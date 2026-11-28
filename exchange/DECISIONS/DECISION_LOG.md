@@ -10348,3 +10348,49 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Unchanged:** no pull, install or run on the owner's PC until all five slices have passed review. Nothing is
   authorised on the owner's PC.
 - Next numbers: EX_334 (Claude's); entry 435; RAT-80.
+
+## 435. 28 November 2026, 23:59 - CLAUDE: reporting slice S2 committed (`9413a82`), for the reviewer's reading
+
+- **S2, on the owner's GO (entry 434; on Fable).** A library with its tests, all under `a_p_r_i_r_DEV/`; nothing
+  printed changes and no engine file is touched: `src/reporting/fair_laws.py` (the laws of fair draws and both
+  tails of an observed total), `src/reporting/measures.py` (the registry of measures and sorts, each track's
+  figures, the ranks, the yardsticks), `src/reporting/track_table.py` (every track's counts through a draw, read
+  relative to that draw), `tests/test_research_reporting_laws.py` (33 tests) and
+  `tests/test_research_reporting_measures.py` (44 tests).
+- **Fingerprints:** engine `7010d3cec419...`, unchanged; reporting `b15203e5eec5...` (was `ad7a6365636e...`);
+  updater unchanged. The 94-file same-bytes test of S1 still passes. No tree has run S1 or S2: still one rebuild
+  a tree, once, after all five slices.
+- **How each law is checked** (the commit message names the function and the test for each): binomial tails
+  against exact fractions, one below 1e-300; MR7.MAIN and MR17.SUM against the exact power of the one-draw law,
+  the far tail on both sides of the reporting limit; MR17.EQ against the full enumeration of a small invented
+  game and of one in which different totals tie exactly, its boundary in whole numbers; MR1 against the full
+  enumeration of a three-division invented game to six draws at four grids (the true tails inside every
+  bracket; the lump; no prize not counted twice; closing as the grid is refined; staying open between equal
+  scores). R3's example is reproduced: no Division 9 win in 291 draws is 2.28673 deficit sigma. The counts: 23
+  distinct tests a Powerball track and 16 an Oz Lotto track; 16 and 11 default text sorts of 33 and 22.
+- **The reviewer's C01 and C02, as met:** the observed profile's own chance is added to both lower bounds only
+  when l_obs < u_obs; binomial tails are in logarithms; each convolved law must hold all its chance or the run
+  refuses; a tail of a convolved law below 1e-290 is a bound, never nought, never a figure and never an exact
+  ranking key; the MR1 lump lies beyond every boundary asked for, and that is checked.
+- **Two things beyond the prototype** (supported by the reviewer, entry 434): the MR1 weights are rounded down
+  and up in whole numbers, never in floating point, and the bounds are moved outward past any rounding; on the
+  prototype's 80 invented tracks every Z bound is within 8.1e-10 of the prototype's, 80 of 80 agreeing to two
+  decimals, in 17 seconds.
+- **Seven readings and choices, set out in the commit message for the reviewer to confirm or correct:** too
+  little history counts as missing but leaves the grid "as declared"; MR0's side reference is "its best division
+  or better at least once"; the names MR4.C.1 (alias MR4.X.1) and MR4.ANY (alias MR4.C.D); a track without a
+  prize has an exact MR1 figure; what a shared rank needs, and the tags "order not resolved" and "provisional
+  key"; what "exact" means for a convolved law; the worked example made in S3, not kept in the registry.
+- **Evidence (the author's; the cloud workspace, Python 3.15.0b4, NumPy 2.5.5, SciPy 1.18.1):** 375 tests pass
+  (298 before, 77 new); pyflakes clean; 282 tracked files, 0 file-form faults; 44 faults planted one at a time,
+  each caught. **Timings on invented Powerball tracks (computing only; nothing is written yet):** one endpoint 14
+  seconds; every endpoint of a 449-draw history at once, 17 seconds for the laws and 10 for measures and ranks.
+  Coding practices met.
+- **Records brought up to date with it:** `doc/ROADMAP.md` (stage 1's status); `exchange/OWNER_REMINDERS.md`,
+  three standing lines that were out of date (the owner's standing instruction, entry 153): "the authority for
+  the active system" now names the simple scheme, RAT-74 and the roadmap in place of the deployment design
+  v0.12; the manual's appendix of methods and its section on changing Python versions are marked done, with a
+  note that `Verify_Tree.bat` was set aside by the scheme.
+- **Next:** the reviewer's independent mathematical and implementation review of `9413a82`; then, on the owner's
+  go, S3 (the ranking reports). No pull, install or run on the owner's PC until all five slices have passed.
+- Next numbers: EX_334 (Claude's); entry 436; RAT-80.

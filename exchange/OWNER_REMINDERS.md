@@ -717,9 +717,14 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
 
 ## Standing reminders
 
-- The authority for the active system (from 22 November 2026): doc/Predictive_Randomness_System_Specification_v0_6.md,
-  doc/Predictive_Randomness_Deployment_Design_v0_12.md and doc/CODING_PRACTICES_v0_1.md (RAT-40). The page that is always
-  current is exchange/CONTINUITY_NOW.md.
+- The authority for the active system (from 26 November 2026; decision log entry 344): the simple scheme v0.2
+  (exchange/Claude_The_Simple_Scheme_v0_2_20261126.md) with the scientific sections of
+  doc/Predictive_Randomness_System_Specification_v0_6.md; for the reports,
+  doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74); for all code,
+  doc/CODING_PRACTICES_v0_1.md (RAT-40). The order of the remaining work is doc/ROADMAP.md (RAT-77). The page that
+  is always current is exchange/CONTINUITY_NOW.md. (From 22 to 26 November 2026 it was the whole specification
+  v0.6 with doc/Predictive_Randomness_Deployment_Design_v0_12.md; the scheme replaced that design and the
+  specification's administrative parts.)
 - Out-of-date statements (owner, 22 November 2026; decision log entry 153): when Claude detects them it is to strongly
   consider fixing them, and not leave them because a reviewer's authorisation was narrower. It shows the exact
   difference and says what it changed.
@@ -758,6 +763,7 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
 - The operations manual's appendix of methods (owner, 25 November 2026; decision log entry 289): when the manual is
   written, after build step 3, it has an appendix listing every method family and, within each, every method, each
   with a brief description.
+  Progress (28 November 2026): DONE. It is Appendix C of the operations manual (RAT-70 and RAT-71).
 - The operations manual's section on changing Python versions (owner, 25 November 2026; decision log entry 305):
   when the manual is written it has a section on the lines of "CHANGING PYTHON VERSIONS - HOWTO AND MANDATORY
   ACTIONS". What it must hold: the reviewer's assessment and the owner's go before anything (W-23); in each tree,
@@ -766,6 +772,10 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
   `Verify_Tree.bat` once after the rebuild, without which every launcher refuses; that `Verify_Tree` does not run
   the test suite; that a tree restored from a backup made before the change may need its `.venv` rebuilt and
   verified again; and how to compare the packages the three trees ended with.
+  Progress (28 November 2026): DONE, as the simple scheme has it: the operations manual's section 8, "Python"
+  (RAT-70 and RAT-71). The list above was written for the design of 22 November: `Verify_Tree.bat` and the
+  verified-environment marker were set aside by the simple scheme (entry 344). The reviewer's view and the
+  owner's go before anything (W-23) stay, as section 8 says.
 - The roles of the two AIs (owner, 25 November 2026; decision log entry 292): when the development of new methods
   is about to begin, reconsider who designs, who codes and who reviews (a reversed trial on one method;
   alternating by method; independent mathematical proposals from both, then one codes and the other reviews).
