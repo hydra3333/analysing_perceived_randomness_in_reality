@@ -10304,3 +10304,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the owner's RAT-78 for H-1 v21r1; then S2 on his go, in the new chat, followed by the reviewer's
   independent mathematical and implementation review.
 - Next numbers: EX_334 (Claude's); entry 433; RAT-78 kept for H-1 v21r1; the next free after it is RAT-80.
+
+## 433. 28 November 2026, 23:01 - OWNER: RAT-78, H-1 v21r1 ratified; installed
+
+- **The owner's words (23:00):** "i Ratify H-1 v21r1 as RAT-78."
+- **RAT-78: H-1 v21r1 installed by Claude in `doc/HANDOVER/`:** `Claude_Primary_Handover_H1_v21r1.md` (the candidate
+  with its status line alone changed to "RATIFIED by the owner, RAT-78"; 468 lines; SHA-256
+  `cd804d4a76f0b95c5821f4eeabe9cf2a38442ad3a8966754d56009823618f2bc`) and its blurb
+  `Claude_Primary_Handover_H1_v21r1_introductory_blurb.md` (the candidate's bytes; SHA-256
+  `82d1967df97c83430aba142af94340ae32618196c9121633d0a5c37b0fdcc9e2`). **H-1 v21r1 supersedes H-1 v20 (RAT-75).**
+  H-1 v21 of entry 431 was never ratified and is not installed.
+- **Both handovers in force are of this evening:** H-1 v21r1 (RAT-78) and H-2 v16 (RAT-79), each current to slice
+  S1's final pass.
+- **Next:** the handover to a new Claude chat by the v21r1 blurb; slice S2 there on the owner's go (Fable), then
+  the reviewer's independent mathematical and implementation review. No pull, install or run on the owner's PC
+  until all five slices have passed review.
+- Next numbers: EX_334 (Claude's); entry 434; RAT-80.
