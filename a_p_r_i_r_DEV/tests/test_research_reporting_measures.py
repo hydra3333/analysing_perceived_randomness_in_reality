@@ -6,7 +6,8 @@ invented tracks of both games and both readouts; the track table is checked on i
 (so that every case of the grid tag can be planted exactly) and on invented trees that the real research job
 has filled. All on invented draws; no test lets the real updater run.
 (doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md, RAT-74, A3 to A7 and A15;
-the code plan v0.2 sections 4 and 5 with the reviewer's C02; R3 v0.5 section 17.6.)
+the code plan v0.2 sections 4 and 5 with the reviewer's C02; the reviewer's S2-C01 to S2-C03 of its reading of
+slice S2; R3 v0.5 section 17.6.)
 """
 import dataclasses
 import math
@@ -41,7 +42,7 @@ def a_row(identity: str, readout: str, scored: int, main_hits: int, powerball_hi
     fields = dict(identity=identity, readout=readout, endpoint_draw=1200, first_target_draw=1200 - scored + 1,
                   expected_count=scored, scored_count=scored, first_scored_draw=1200 - scored + 1 if scored else None,
                   last_scored_draw=1200 if scored else None, missing_by_reason=(), grid_tag=tt.GRID_AS_DECLARED,
-                  grid_reasons=(), retired_from_draw=None, retired_reason=None, main_hits=main_hits,
+                  retired_from_draw=None, retired_reason=None, main_hits=main_hits,
                   powerball_hits=powerball_hits, division_wins=tuple(wins), last_main_hits=(), made_before_count=0,
                   made_after_count=scored, prevailing_from_draw=None)
     fields.update(other)
@@ -308,6 +309,38 @@ class EverySortAndItsRanks(unittest.TestCase):
         self.assertLess(placings[4].rank, placings[3].rank)
         self.assertIsNone(placings[5].rank)
 
+    def test_rates_that_are_equal_in_exact_arithmetic_share_a_rank(self):
+        # The reviewer's S2-C02: 3 Division 9 wins in 29 draws and 9 in 87 are the same wins a draw. Summed as
+        # floats and then divided they come to 0.6233793408774334 and 0.6233793408774333 bits a draw.
+        weight = POWERBALL.division_bits[8]
+        self.assertNotEqual(math.fsum([3 * weight]) / 29, math.fsum([9 * weight]) / 87)        # the fault, as it was
+        rows = [a_row('E_901/A', tt.TOP, 29, 40, 1, wins_of(9, d9=3)), a_row('E_901/B', tt.TOP, 87, 120, 4, wins_of(9, d9=9)),
+                a_row('E_901/C', tt.TOP, 87, 120, 4, wins_of(9, d9=8))]
+        measured = measured_table(POWERBALL, rows)
+        self.assertEqual(measured[0].values['MR1.bits_a_draw'], measured[1].values['MR1.bits_a_draw'])
+        self.assertEqual(measured[0].values['MR1.win_rates'], measured[1].values['MR1.win_rates'])
+        sort = next(s for s in ms.sorts_of(POWERBALL) if s.identity == 'MR1.RAW')
+        self.assertEqual([(p.row_index, p.rank) for p in ms.rank(sort, measured)], [(0, 1), (1, 1), (2, 3)])
+        # MR0 orders by the division wins first, so 9 wins stand above 3; no tolerance is used anywhere.
+        by_divisions = next(s for s in ms.sorts_of(POWERBALL) if s.identity == 'MR0')
+        self.assertEqual([(p.row_index, p.rank) for p in ms.rank(by_divisions, measured)], [(1, 1), (2, 2), (0, 3)])
+
+    def test_equal_say_scores_that_are_equal_in_exact_arithmetic_share_a_rank(self):
+        # 20 draws with 29 main hits and 2 Powerball hits, and 980 draws with 1379 and 56: each excess is seven
+        # times as great over forty-nine times the draws, so both parts of E are equal. Worked in floats from the
+        # excess and the root they came to 1.2588070094138202 and 1.25880700941382.
+        rows = [a_row('E_901/A', tt.TOP, 20, 29, 2, wins_of(9)), a_row('E_901/B', tt.TOP, 980, 1379, 56, wins_of(9)),
+                a_row('E_901/C', tt.TOP, 980, 1379, 55, wins_of(9))]
+        measured = measured_table(POWERBALL, rows)
+        self.assertEqual(measured[0].values['MR17.EQ.exact_parts'], measured[1].values['MR17.EQ.exact_parts'])
+        self.assertEqual(measured[0].figures['MR17.EQ'].observed, measured[1].figures['MR17.EQ'].observed)
+        self.assertAlmostEqual(measured[0].figures['MR17.EQ'].observed, 1.25880700941382, places=12)
+        sort = next(s for s in ms.sorts_of(POWERBALL) if s.identity == 'MR17.EQ.RAW')
+        self.assertEqual([(p.row_index, p.rank) for p in ms.rank(sort, measured)], [(0, 1), (1, 1), (2, 3)])
+        # Their signed Z is not shared: the laws of 20 and of 980 draws are not the same law.
+        by_z = next(s for s in ms.sorts_of(POWERBALL) if s.identity == 'MR17.EQ.Z')
+        self.assertEqual(sorted(p.rank for p in ms.rank(by_z, measured)), [1, 2, 3])
+
     def test_every_sort_ranks_every_track_once(self):
         rows, measured = self.table()
         every = ms.rank_all(POWERBALL, measured)
@@ -359,6 +392,17 @@ class BracketsAndBoundsInAList(unittest.TestCase):
         # Both midpoints are 1.10; b's secondary key is the greater. Two ranks, both tagged.
         self.assertEqual(found, [(1, 1, (ms.ORDER_NOT_RESOLVED,)), (0, 2, (ms.ORDER_NOT_RESOLVED,))])
 
+    def test_distinct_tracks_with_equal_keys_stand_in_the_order_of_the_list_and_a_true_tie_stands_together(self):
+        # The reviewer's S2-C02: the first track's request sorts last as text; its place must not come from that.
+        unresolved = (ms.ORDER_NOT_RESOLVED,)
+        found = self.placings((1.00, 1.20, fl.BRACKET, ('zz',), 1.0), (1.00, 1.20, fl.BRACKET, ('aa',), 1.0),
+                              (1.00, 1.20, fl.BRACKET, ('mm',), 1.0))
+        self.assertEqual(found, [(0, 1, unresolved), (1, 2, unresolved), (2, 3, unresolved)])
+        # The first and the third are one request: a true tie, standing together where the first stands.
+        found = self.placings((1.00, 1.20, fl.BRACKET, ('zz',), 1.0), (1.00, 1.20, fl.BRACKET, ('aa',), 1.0),
+                              (1.00, 1.20, fl.BRACKET, ('zz',), 1.0))
+        self.assertEqual(found, [(0, 1, unresolved), (2, 1, unresolved), (1, 3, unresolved)])
+
     def test_the_same_request_is_a_true_tie_and_needs_no_tag(self):
         found = self.placings((1.00, 1.20, fl.BRACKET, ('same',), 1.0), (0.10, 0.20, fl.BRACKET, ('other',), 1.0),
                               (1.00, 1.20, fl.BRACKET, ('same',), 1.0))
@@ -372,11 +416,16 @@ class BracketsAndBoundsInAList(unittest.TestCase):
         self.assertEqual(found, [(0, 1, both), (2, 2, both), (1, 3, ())])
 
     def test_a_bracket_with_neither_end_finite_is_not_ranked_at_all(self):
-        rows = fabricated((1.0, 1.0, fl.EXACT, ('a',), 1.0), (1.0, 1.0, fl.EXACT, ('b',), 1.0))
-        open_both_ways = ms.Figure('MR1', 0.0, 0.0, fl.Tails(-math.inf, 0.0, -math.inf, 0.0, fl.BRACKET), ('c',))
-        rows[1] = ms.Measured(row=rows[1].row, figures={'MR1': open_both_ways}, values={})
+        rows = fabricated((1.0, 1.0, fl.EXACT, ('a',), 1.0), (1.0, 1.0, fl.EXACT, ('b',), 1.0),
+                          (1.0, 1.0, fl.EXACT, ('c',), 1.0), (2.0, 2.0, fl.EXACT, ('d',), 1.0))
+        for index, request in ((0, ('a',)), (2, ('c',))):
+            open_both_ways = ms.Figure('MR1', 0.0, 0.0, fl.Tails(-math.inf, 0.0, -math.inf, 0.0, fl.BRACKET), request)
+            rows[index] = ms.Measured(row=rows[index].row, figures={'MR1': open_both_ways}, values={})
+        # Two of them: neither has a rank, so no order between them, or against the ranked tracks, is implied;
+        # they are listed after the ranked tracks, in the order given, each tagged.
         self.assertEqual([(p.row_index, p.rank, p.tags) for p in ms.rank(self.SORT, rows)],
-                         [(0, 1, ()), (1, None, (ms.ORDER_NOT_RESOLVED,))])
+                         [(3, 1, ()), (1, 2, ()), (0, None, (ms.ORDER_NOT_RESOLVED,)),
+                          (2, None, (ms.ORDER_NOT_RESOLVED,))])
 
     def test_a_signed_z_of_exactly_nought_is_an_ordinary_value(self):
         nought = fl.Tails(0.0, 0.0, 0.0, 0.0, fl.EXACT)
@@ -464,7 +513,8 @@ class TheTrackTableByHand(unittest.TestCase):
             self.assertEqual((row.expected_count, row.scored_count, row.missing_count), (4, 4, 0))
             self.assertEqual((row.first_scored_draw, row.last_scored_draw, row.endpoint_draw), (1150, 1153, 1153))
             self.assertEqual((row.made_before_count, row.made_after_count, row.prevailing_from_draw), (1, 3, 1152))
-            self.assertEqual((row.grid_tag, row.grid_reasons, row.tags), (tt.GRID_AS_DECLARED, (), ('LOW_N', tt.GRID_AS_DECLARED)))
+            self.assertEqual((row.grid_tag, row.missing_by_reason, row.tags),
+                             (tt.GRID_AS_DECLARED, (), ('LOW_N', tt.GRID_AS_DECLARED)))
         self.assertEqual((top.last_main_hits, worst.last_main_hits), ((2, 3, 0, 2), (0, 1, 4, 1)))
 
     def test_everything_is_read_relative_to_the_requested_draw(self):
@@ -479,21 +529,34 @@ class TheTrackTableByHand(unittest.TestCase):
         self.assertEqual([row.identity for row in early.through(1164)], ['E_901/A', 'E_901/A'])
         self.assertEqual([row.identity for row in early.through(1165)], ['E_901/A', 'E_901/A', 'E_901/B', 'E_901/B'])
 
-    def test_too_little_history_is_counted_as_missing_and_leaves_the_grid_as_declared(self):
-        lines = {1150: ('no forecast', 'INSUFFICIENT_HISTORY'), 1151: ('no forecast', 'INSUFFICIENT_HISTORY'),
-                 1152: plain(), 1153: plain()}
+    def test_too_little_history_answered_inside_the_declared_grid_is_missing_and_selection_unverified(self):
+        # The reviewer's S2-C03. The declared grid already begins at the first draw with enough history, so a
+        # "too little history" inside it is not explained by the declaration, and nothing in the records shows
+        # that it did not depend on the outcomes: it is counted and tagged, and the scored figures are kept.
+        lines = {1150: ('no forecast', 'INSUFFICIENT_HISTORY'), 1151: plain(top=3), 1152: plain(top=1),
+                 1153: ('no forecast', 'INSUFFICIENT_HISTORY')}
         row = tt.TrackTable(some_records([a_state('E_901/A', 1150, lines)], 1153)).through(1153)[0]
         self.assertEqual((row.expected_count, row.scored_count, row.missing_count), (4, 2, 2))
         self.assertEqual(row.missing_by_reason, ((tt.TOO_LITTLE_HISTORY, 2),))
-        self.assertEqual((row.grid_tag, row.grid_reasons), (tt.GRID_AS_DECLARED, ()))
-        self.assertEqual(row.first_scored_draw, 1152)
+        self.assertEqual(row.grid_tag, tt.SELECTION_UNVERIFIED)
+        self.assertIn('selection unverified: too little history inside the declared grid x2', row.tags)
+        self.assertEqual((row.main_hits, row.first_scored_draw, row.last_scored_draw), (4, 1151, 1152))
 
-    def test_each_other_reason_for_a_target_without_a_score_sets_selection_unverified_with_its_count(self):
+    def test_the_draws_before_the_first_declared_target_are_not_expected_and_leave_the_grid_as_declared(self):
+        # The genuine, fixed case of too little history: the method declares that it needs earlier draws, and
+        # the grid begins after them. Nothing is missing, whatever lines the records hold for those draws.
+        lines = {1148: ('no forecast', 'INSUFFICIENT_HISTORY'), 1149: ('no forecast', 'INSUFFICIENT_HISTORY'),
+                 1150: plain(), 1151: plain()}
+        row = tt.TrackTable(some_records([a_state('E_901/A', 1150, lines)], 1151)).through(1151)[0]
+        self.assertEqual((row.expected_count, row.scored_count, row.missing_by_reason), (2, 2, ()))
+        self.assertEqual(row.grid_tag, tt.GRID_AS_DECLARED)
+
+    def test_each_reason_for_a_target_without_a_score_sets_selection_unverified_with_its_count(self):
         lines = {1150: plain(), 1151: ('no forecast', 'METHOD_FAILED'), 1152: ('no forecast', 'METHOD_FAILED'),
                  1153: plain(), 1154: ('not scored',), 1156: plain()}          # 1155 has no line at all
         row = tt.TrackTable(some_records([a_state('E_901/A', 1150, lines)], 1156)).through(1156)[1]
         self.assertEqual(row.grid_tag, tt.SELECTION_UNVERIFIED)
-        self.assertEqual(dict(row.grid_reasons), {'no forecast (METHOD_FAILED)': 2, tt.FORECAST_NOT_SCORED: 1,
+        self.assertEqual(dict(row.missing_by_reason), {'no forecast (METHOD_FAILED)': 2, tt.FORECAST_NOT_SCORED: 1,
                                                   tt.NO_LINE: 1})
         self.assertEqual((row.expected_count, row.scored_count, row.missing_count), (7, 3, 4))
         self.assertIn('selection unverified: ', row.tags[-1])
@@ -509,11 +572,12 @@ class TheTrackTableByHand(unittest.TestCase):
         self.assertEqual(table.through(1155), twin.through(1155))              # before it: no trace at all
         at_it = table.through(1156)[0]                                         # exactly at the endpoint (A3)
         self.assertEqual((at_it.retired_from_draw, at_it.retired_reason), (1156, 'an invented reason'))
-        self.assertEqual((at_it.grid_tag, at_it.grid_reasons), (tt.SELECTION_UNVERIFIED, (('retired from draw 1156', 1),)))
+        self.assertEqual((at_it.grid_tag, at_it.missing_by_reason),
+                         (tt.SELECTION_UNVERIFIED, (('retired from draw 1156', 1),)))
         self.assertEqual((at_it.scored_count, at_it.missing_count), (6, 1))
         self.assertIn('RETIRED from draw 1156: an invented reason', at_it.tags)
         later = table.through(1159)[0]
-        self.assertEqual((later.grid_reasons, later.scored_count, later.last_scored_draw),
+        self.assertEqual((later.missing_by_reason, later.scored_count, later.last_scored_draw),
                          ((('retired from draw 1156', 4),), 6, 1155))
 
     def test_low_n_is_fewer_than_thirty_scored_draws(self):
@@ -624,11 +688,12 @@ class TheTrackTableOnTreesTheJobHasFilled(fx.JobCase):
         expected = fx.LAST_AT_START - fx.FIRST_TOY_TARGET + 1
         self.assertEqual((rows['E_901/TOY_A_V1'].grid_tag, rows['E_901/TOY_A_V1'].missing_count), (tt.GRID_AS_DECLARED, 0))
         failed = rows['E_901/TOY_FAILS_V1']
-        self.assertEqual((failed.grid_tag, failed.grid_reasons, failed.scored_count),
+        self.assertEqual((failed.grid_tag, failed.missing_by_reason, failed.scored_count),
                          (tt.SELECTION_UNVERIFIED, (('no forecast (METHOD_FAILED)', 2),), expected - 2))
+        # A method that answers "too little history" for three draws its declaration says it can forecast.
         short = rows['E_901/TOY_SHORT_V1']
         self.assertEqual((short.grid_tag, short.missing_by_reason, short.scored_count),
-                         (tt.GRID_AS_DECLARED, ((tt.TOO_LITTLE_HISTORY, 3),), expected - 3))
+                         (tt.SELECTION_UNVERIFIED, ((tt.TOO_LITTLE_HISTORY, 3),), expected - 3))
 
     def test_a_method_that_stopped_part_way_keeps_its_scored_draws_and_is_tagged(self):
         # The S1 review's C02 remainder: valid partial research is kept, and the table names what is missing.
@@ -640,7 +705,7 @@ class TheTrackTableOnTreesTheJobHasFilled(fx.JobCase):
         stopped = rows['E_901/TOY_STOPS_V1']
         self.assertEqual((stopped.scored_count, stopped.last_scored_draw), (1156 - fx.FIRST_TOY_TARGET, 1155))
         self.assertEqual(stopped.grid_tag, tt.SELECTION_UNVERIFIED)
-        self.assertEqual(sum(count for _, count in stopped.grid_reasons), fx.LAST_AT_START - 1156 + 1)
+        self.assertEqual(sum(count for _, count in stopped.missing_by_reason), fx.LAST_AT_START - 1156 + 1)
         self.assertEqual(rows['E_901/TOY_A_V1'].grid_tag, tt.GRID_AS_DECLARED)
 
     def test_a_retired_method_is_read_relative_to_each_draw(self):
@@ -654,7 +719,7 @@ class TheTrackTableOnTreesTheJobHasFilled(fx.JobCase):
         before = {row.identity: row for row in table.through(1162) if row.readout == tt.WORST}['E_901/TOY_B_V1']
         self.assertEqual((before.retired_from_draw, before.grid_tag, before.missing_count), (None, tt.GRID_AS_DECLARED, 0))
         at_it = {row.identity: row for row in table.through(1163) if row.readout == tt.WORST}['E_901/TOY_B_V1']
-        self.assertEqual((at_it.retired_from_draw, at_it.grid_reasons), (1163, (('retired from draw 1163', 1),)))
+        self.assertEqual((at_it.retired_from_draw, at_it.missing_by_reason), (1163, (('retired from draw 1163', 1),)))
         at_end = {row.identity: row for row in table.through(fx.LAST_AFTER_NEW)}
         self.assertEqual(at_end['E_901/TOY_B_V1'].last_scored_draw, 1162)
         self.assertEqual(at_end['E_901/TOY_A_V1'].grid_tag, tt.GRID_AS_DECLARED)

@@ -10,12 +10,14 @@ What this file is for
     stand. Nothing is read from a file here; the game's records are given by the caller.
 
     The grid tag (RAT-74 A3). A track's expected targets follow from its declaration and the draw numbers alone:
-    every draw from the first with at least its declared minimum of earlier draws, to the requested draw. Each
-    expected target without a score is counted, by reason. "Too little history" (the method's own typed answer)
-    does not depend on the outcome scored and leaves the grid "as declared". Every other reason sets the tag
-    "selection unverified", with the reason and the count: a forecast the method failed to make; a forecast
-    without a score; a target the records hold no line for; a target from the track's retirement draw on. A
-    retirement from draw R shows, and counts, only in a table through R or a later draw.
+    every draw from the first with at least its declared minimum of earlier draws, to the requested draw. The
+    draws before that first target are the genuine, fixed case of too little history: they are not expected
+    targets and are not counted. Every expected target without a score is counted, by reason, and sets the tag
+    "selection unverified" with the reason and the count: a forecast the method did not make (too little history
+    answered inside the declared grid included: nothing in the records shows that such an answer did not depend
+    on the outcomes, so it is taken conservatively; the reviewer's S2-C03); a forecast without a score; a target
+    the records hold no line for; a target from the track's retirement draw on. The figures are shown either
+    way. A retirement from draw R shows, and counts, only in a table through R or a later draw.
 
 Which part of the design it carries out
     doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74) A3 (tracks, each
@@ -56,8 +58,8 @@ LOW_N_TAG = 'LOW_N'
 RETIRED_TAG = 'RETIRED from draw {draw}: {reason}'
 # The two values of the grid tag (A3).
 GRID_AS_DECLARED, SELECTION_UNVERIFIED = 'grid as declared', 'selection unverified'
-# Why an expected target has no score. The first leaves the grid as declared; each of the others sets the tag.
-TOO_LITTLE_HISTORY = 'too little history'
+# Why an expected target has no score. Each sets the tag "selection unverified".
+TOO_LITTLE_HISTORY = 'too little history inside the declared grid'
 NO_FORECAST_MADE = 'no forecast ({reason})'
 FORECAST_NOT_SCORED = 'forecast not scored'
 NO_LINE = 'the records hold no line'
@@ -78,8 +80,9 @@ class TrackRow:
     first_target_draw: the first draw the method can forecast, from its declared minimum of earlier draws.
     expected_count: its expected targets, first_target_draw to endpoint_draw.
     scored_count: n, the expected targets that have a score.  first_scored_draw, last_scored_draw: or None.
-    missing_by_reason: the expected targets without a score, as ((reason, count), ...) in the order of reason.
-    grid_tag: GRID_AS_DECLARED or SELECTION_UNVERIFIED.  grid_reasons: the reasons that set the tag, with counts.
+    missing_by_reason: the expected targets without a score, as ((reason, count), ...) in the order of reason;
+    these are the reasons of a "selection unverified" tag.
+    grid_tag: GRID_AS_DECLARED, or SELECTION_UNVERIFIED if any expected target has no score.
     retired_from_draw, retired_reason: the retirement, only if it is from endpoint_draw or an earlier draw.
     main_hits: the total of main-barrel numbers of this ticket that were drawn, over its scored draws.
     powerball_hits: how often this ticket's Powerball was drawn; None in a game without one.
@@ -98,7 +101,6 @@ class TrackRow:
     last_scored_draw: int | None
     missing_by_reason: tuple
     grid_tag: str
-    grid_reasons: tuple
     retired_from_draw: int | None
     retired_reason: str | None
     main_hits: int
@@ -131,8 +133,9 @@ class TrackRow:
         found = [LOW_N_TAG] if self.low_n else []
         if self.retired_from_draw is not None:
             found.append(RETIRED_TAG.format(draw=self.retired_from_draw, reason=self.retired_reason))
-        if self.grid_reasons:
-            found.append(f'{self.grid_tag}: ' + '; '.join(f'{reason} x{count}' for reason, count in self.grid_reasons))
+        if self.missing_by_reason:
+            found.append(f'{self.grid_tag}: '
+                         + '; '.join(f'{reason} x{count}' for reason, count in self.missing_by_reason))
         else:
             found.append(self.grid_tag)
         return tuple(found)
@@ -260,7 +263,6 @@ class TrackTable:
         """The TOP row and the WORST row of one method at a draw, from its running counts."""
         running = self.running[state.variant.identity]
         missing = tuple(sorted(running.missing.items()))
-        reasons = tuple((reason, count) for reason, count in missing if reason != TOO_LITTLE_HISTORY)
         retired_from = state.status.withdrawn_from
         shows_retired = retired_from is not None and retired_from <= draw
         return [TrackRow(
@@ -268,7 +270,7 @@ class TrackTable:
             first_target_draw=state.first_target, expected_count=running.expected_count,
             scored_count=running.scored_count, first_scored_draw=running.first_scored_draw,
             last_scored_draw=running.last_scored_draw, missing_by_reason=missing,
-            grid_tag=SELECTION_UNVERIFIED if reasons else GRID_AS_DECLARED, grid_reasons=reasons,
+            grid_tag=SELECTION_UNVERIFIED if missing else GRID_AS_DECLARED,
             retired_from_draw=retired_from if shows_retired else None,
             retired_reason=state.status.withdrawn_reason if shows_retired else None,
             main_hits=running.main_hits[readout],

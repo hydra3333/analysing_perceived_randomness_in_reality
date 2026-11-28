@@ -4,7 +4,8 @@ Each test is named for the rule it proves. Every tail is checked against an orac
 code's way of working: exact fractions, whole-number coefficients of a polynomial power, or the full enumeration
 of a small invented game. No file is read and no draw is used: the only inputs are the games' rules.
 (doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md, RAT-74, A4, A5 and A15; the
-code plan v0.2 section 4 with the reviewer's C01 and C02; R3 v0.5 sections 17.4, 17.5.1 and 17.11.)
+code plan v0.2 section 4 with the reviewer's C01 and C02; the reviewer's S2-C01 and S2-C04 of its reading of
+slice S2; R3 v0.5 sections 17.4, 17.5.1 and 17.11.)
 """
 import itertools
 import math
@@ -266,18 +267,21 @@ class ConvolvedTotals(unittest.TestCase):
         figures = bounds = 0
         for request in requests:
             tails, total = answers[request], request[2]
-            upper = F(sum(counts[total:]), math.comb(35, 7) ** draws)
-            if upper >= F(fl.REPORTING_LIMIT) * (1 + F(1, 10 ** 6)):
-                self.assertEqual((tails.log_up_low, tails.kind), (tails.log_up_high, fl.EXACT), total)
-                self.assertAlmostEqual(tails.log_up_low, exact_log(upper), delta=LOG_TOLERANCE)
-                figures += 1
-            elif upper < F(fl.REPORTING_LIMIT) * (1 - F(1, 10 ** 6)):
-                self.assertEqual((tails.log_up_low, tails.log_up_high, tails.kind),
-                                 (-math.inf, fl.LOG_REPORTING_LIMIT, fl.BOUND), total)
+            upper = exact_log(F(sum(counts[total:]), math.comb(35, 7) ** draws))
+            if tails.log_up_low == -math.inf:
+                # Stated as a bound: the true tail must lie inside the bound that is stated (S2-C04), and it
+                # must indeed be at the limit or below it, rounding aside.
+                self.assertEqual((tails.log_up_high, tails.kind), (fl.LOG_REPORTING_BOUND, fl.BOUND), total)
+                self.assertLess(upper, tails.log_up_high, total)
                 self.assertEqual(tails.excess_sigma_bounds[1], math.inf)
                 self.assertAlmostEqual(tails.signed_z_bounds[0], 36.42, places=2)
                 self.assertEqual(tails.provisional_z, tails.signed_z_bounds[0])    # the finite end, never a midpoint
                 bounds += 1
+            else:
+                self.assertEqual((tails.log_up_low, tails.kind), (tails.log_up_high, fl.EXACT), total)
+                self.assertAlmostEqual(tails.log_up_low, upper, delta=LOG_TOLERANCE)
+                self.assertGreaterEqual(upper, fl.LOG_REPORTING_LIMIT - LOG_TOLERANCE, total)
+                figures += 1
         self.assertGreater(bounds, 5, 'the test must reach below the reporting limit')
         self.assertGreater(figures, 250)
         smallest_figure = min(math.exp(answers[request].log_up_low) for request in requests
@@ -288,10 +292,45 @@ class ConvolvedTotals(unittest.TestCase):
         laws = fl.laws_of_game('POWERBALL')
         request = fl.main_request(449, 0)       # no main hit at all in 449 draws: about 1e-338
         tails = fl.answer(laws, [request])[request]
-        self.assertEqual((tails.kind, tails.log_lo_low, tails.log_lo_high), (fl.BOUND, -math.inf, fl.LOG_REPORTING_LIMIT))
+        self.assertEqual((tails.kind, tails.log_lo_low, tails.log_lo_high), (fl.BOUND, -math.inf, fl.LOG_REPORTING_BOUND))
         self.assertEqual(tails.signed_z_bounds[0], -math.inf)
         self.assertAlmostEqual(tails.signed_z_bounds[1], -36.42, places=2)
         self.assertLess(449 * exact_log(laws.main[0]), fl.LOG_REPORTING_LIMIT)
+
+    def test_a_bound_allows_for_rounding_at_the_limit(self):
+        # A tail that arithmetic gives as a hair under the limit may in truth be a hair over it. The bound that is
+        # stated is the limit and one part in a million more, so the truth is inside it either way.
+        low, high, is_figure = fl.bounds_of_value(fl.REPORTING_LIMIT * (1 - 1e-12))
+        self.assertEqual((low, high, is_figure), (-math.inf, fl.LOG_REPORTING_BOUND, False))
+        self.assertGreater(high, math.log(fl.REPORTING_LIMIT * (1 + 1e-9)))
+        self.assertAlmostEqual(high, fl.LOG_REPORTING_LIMIT + 1e-6, delta=1e-11)
+        self.assertEqual(fl.bounds_of_value(fl.REPORTING_LIMIT), (fl.LOG_REPORTING_LIMIT, fl.LOG_REPORTING_LIMIT, True))
+        for value in (-1e-9, 1.1, math.nan):
+            with self.assertRaises(fl.LawFault):
+                fl.bounds_of_value(value)
+
+    def test_every_hit_in_both_barrels_at_every_draw_is_one_in_134490400_to_the_power_n(self):
+        # The far upper tail of MR17.SUM and of MR17.EQ has a closed form: all seven main numbers and the
+        # Powerball at each of n draws. It is a figure down to the limit (35 draws) and a bound below it (36).
+        laws = fl.laws_of_game('POWERBALL')
+        for draws in (1, 2, 10, 35, 36):
+            exact = -draws * math.log(134490400)
+            whole_ticket, equal_say = fl.sum_request(draws, 8 * draws), fl.equal_say_request(draws, 7 * draws, draws)
+            answers = fl.answer(laws, [whole_ticket, equal_say])
+            for request in (whole_ticket, equal_say):
+                tails = answers[request]
+                self.assertAlmostEqual(tails.log_lo_low, 0.0, delta=1e-12, msg=str(request))        # "at most all": certain
+                if draws <= 35:
+                    self.assertEqual(tails.kind, fl.EXACT, request)
+                    self.assertAlmostEqual(tails.log_up_low, exact, delta=LOG_TOLERANCE, msg=str(request))
+                else:
+                    self.assertLess(exact, fl.LOG_REPORTING_LIMIT)
+                    self.assertEqual((tails.kind, tails.log_up_low, tails.log_up_high),
+                                     (fl.BOUND, -math.inf, fl.LOG_REPORTING_BOUND), request)
+        # And the far lower tail: no hit in either barrel at any draw.
+        no_hit = 30 * (exact_log(laws.main[0]) + math.log(19 / 20))
+        for request in (fl.sum_request(30, 0), fl.equal_say_request(30, 0, 0)):
+            self.assertAlmostEqual(fl.answer(laws, [request])[request].log_lo_low, no_hit, delta=LOG_TOLERANCE)
 
     def test_a_law_that_has_lost_chance_is_refused(self):
         leaking = fl.TotalLaw('an invented total', [F(1, 2), F(499, 1000)])
@@ -440,13 +479,37 @@ class TheRarityBracket(unittest.TestCase):
                 true_z = fl.sigma_of(exact_log(upper)) - fl.sigma_of(exact_log(lower))
                 self.assertTrue(low <= true_z + 1e-9 and true_z - 1e-9 <= high, where)
 
-    def test_the_lump_beyond_the_array_is_in_every_upper_tail_and_in_no_lower_one(self):
-        # Asked alone, a profile's array ends at its own total, so every greater total is in the lump.
+    def test_a_profile_asked_alone_gets_the_figures_it_gets_among_all_the_others_to_the_last_bit(self):
+        # The reviewer's S2-C01. Asked alone, a profile's arrays end at its own total and stop at its own n;
+        # among the others they run on to the greatest total and the greatest n. The bounds must not differ.
         alone, together = self.every_outcome(100, one_at_a_time=True), self.every_outcome(100)
         for key, (tails, upper, lower, _) in alone.items():
             self.assert_inside(tails, upper, lower, key)
-            for name in ('log_up_low', 'log_up_high', 'log_lo_low', 'log_lo_high'):
-                self.assertAlmostEqual(getattr(tails, name), getattr(together[key][0], name), delta=1e-9)
+            self.assertEqual(tails, together[key][0], key)
+
+    def test_the_tails_on_the_grid_are_worked_directly_and_lost_chance_is_refused(self):
+        tails = fl.RarityTails('down', [2, 5], [0.25, 0.125], 0.625, length=4)
+        tails.advance()
+        # One draw: nought with chance 0.625, 2 steps with 0.25, 5 steps (beyond the array) with 0.125.
+        self.assertEqual(list(tails.at_least), [1.0, 0.375, 0.375, 0.125])
+        self.assertEqual(list(tails.at_most), [0.625, 0.625, 0.875, 0.875])
+        tails.check()
+        tails.advance()
+        tails.check()
+        # Two draws reach 3 steps with a prize of 5 steps at either draw, or with the prize of 2 steps at both.
+        self.assertAlmostEqual(float(tails.at_least[3]), (1 - 0.875 ** 2) + 0.25 * 0.25, places=15)
+        leaking = fl.RarityTails('up', [2, 5], [0.25, 0.125], 0.6, length=4)       # the chances sum to 0.975
+        leaking.advance()
+        with self.assertRaises(fl.LawFault) as refused:
+            leaking.check()
+        self.assertIn('rounded up', str(refused.exception))
+
+    def test_the_own_chance_of_a_profile_is_its_exact_multinomial_chance(self):
+        for laws, draws, wins in ((SMALL_GAME, 6, (1, 2, 1)), (fl.laws_of_game('POWERBALL'), 29, (0,) * 8 + (1,)),
+                                  (fl.laws_of_game('POWERBALL'), 449, (0, 0, 0, 0, 0, 1, 0, 2, 5)),
+                                  (fl.laws_of_game('OZLOTTO'), 236, (0, 0, 0, 0, 1, 0, 3))):
+            self.assertEqual(fl.chance_of_profile(draws, wins, laws), float(profile_chance(draws, wins, laws)))
+        self.assertEqual(fl.chance_of_profile(2000, (2000,) + (0,) * 8, fl.laws_of_game('POWERBALL')), 0.0)
 
     def test_a_track_without_a_prize_is_exact_and_is_not_counted_twice(self):
         for draws in (1, 6, 291):
@@ -498,7 +561,7 @@ class TheRarityBracket(unittest.TestCase):
 
     def test_a_bound_below_the_reporting_limit_is_nought_below_and_the_limit_above(self):
         tails = fl.bracket_tails(up_low=1e-300, up_high=1e-295, lo_low=0.5, lo_high=1.0)
-        self.assertEqual((tails.log_up_low, tails.log_up_high, tails.kind), (-math.inf, fl.LOG_REPORTING_LIMIT, fl.BRACKET))
+        self.assertEqual((tails.log_up_low, tails.log_up_high, tails.kind), (-math.inf, fl.LOG_REPORTING_BOUND, fl.BRACKET))
         low, high = tails.signed_z_bounds
         self.assertEqual(high, math.inf)
         self.assertEqual(tails.provisional_z, low)          # one end unbounded: the finite end, labelled by the caller
@@ -518,6 +581,47 @@ class TheRarityBracket(unittest.TestCase):
             with self.assertRaises(fl.LawFault):
                 fl.answer(SMALL_GAME, [request])
 
+    def test_one_division_9_win_in_29_draws_at_the_production_grid_against_its_closed_form(self):
+        # Division 9 is Powerball's least prize, so "at least this rarity" is "any prize at all", and "at most
+        # this rarity" is "no prize, or exactly this one win". The own chance (0.23) is most of P_lo's lower
+        # bound and a third of P_up's (C01; the reviewer's S2-C04).
+        laws = fl.laws_of_game('POWERBALL')
+        request = fl.rarity_request(29, (0,) * 8 + (1,))
+        tails = fl.answer(laws, [request])[request]
+        own = 29 * laws.division_chances[8] * laws.no_prize ** 28
+        upper, lower = 1 - laws.no_prize ** 29, laws.no_prize ** 29 + own
+        self.assertGreater(float(own), 0.23)
+        self.assert_inside(tails, upper, lower, 'one Division 9 win in 29 draws')
+        for low, high, exact in ((tails.log_up_low, tails.log_up_high, upper), (tails.log_lo_low, tails.log_lo_high, lower)):
+            self.assertAlmostEqual(low, exact_log(exact), delta=1e-9)
+            self.assertAlmostEqual(high, exact_log(exact), delta=1e-9)
+
+    def test_five_division_9_wins_in_449_draws_at_the_production_grid_against_enumeration(self):
+        # A history of the real length. Every profile at most as rare as five Division 9 wins is listed (there
+        # are few: the total is about 30 bits) and its exact chance summed; P_up is the rest and the profile itself.
+        laws = fl.laws_of_game('POWERBALL')
+        draws, wins = 449, (0,) * 8 + (5,)
+        observed = rarity(wins, laws)
+        most = [0] * 9
+        for division in range(9):
+            while laws.division_chances[division] ** (most[division] + 1) >= observed:
+                most[division] += 1
+        no_rarer = [other for other in itertools.product(*(range(count + 1) for count in most))
+                    if rarity(other, laws) >= observed]
+        self.assertGreater(len(no_rarer), 20)
+        self.assertEqual([other for other in no_rarer if rarity(other, laws) == observed], [wins])
+        lower = sum(profile_chance(draws, other, laws) for other in no_rarer)
+        own = profile_chance(draws, wins, laws)
+        upper = 1 - lower + own
+        self.assertGreater(own / lower, F(1, 10), 'the own chance must matter in this test')     # it is about a sixth
+        request = fl.rarity_request(draws, wins)
+        tails = fl.answer(laws, [request])[request]
+        self.assert_inside(tails, upper, lower, 'five Division 9 wins in 449 draws')
+        self.assertGreaterEqual(math.exp(tails.log_lo_low), float(own) * (1 - 1e-9))
+        low, high = tails.signed_z_bounds
+        self.assertLess(high - low, 0.005)
+        self.assertAlmostEqual(low, fl.sigma_of(exact_log(upper)) - fl.sigma_of(exact_log(lower)), delta=0.005)
+
     def test_the_real_games_weights_and_a_real_sized_history_give_a_usable_bracket(self):
         # Powerball at a coarse grid (so that the test is quick): a track with a few small prizes in 60 draws.
         laws = fl.laws_of_game('POWERBALL')
@@ -534,6 +638,50 @@ class TheRarityBracket(unittest.TestCase):
         own = 29 * laws.division_chances[8] * laws.no_prize ** 28
         self.assertGreaterEqual(math.exp(one_win.log_up_low), float(own) * (1 - 1e-9))
         self.assertLess(one_win.signed_z_bounds[1] - one_win.signed_z_bounds[0], 0.05)
+
+
+class TheSameRequestTheSameAnswer(unittest.TestCase):
+    """The reviewer's S2-C01 (RAT-74 A15 and 9.12): a track at a draw gets the same figures, to the last bit,
+    whether its draw is worked alone, with the latest draws, or with every draw of the history."""
+
+    def requests_of_a_history(self, laws, most_draws: int) -> dict:
+        """{draws: the requests of four invented tracks at that draw}, for 1 .. most_draws draws: every kind of
+        request the game has, with totals that grow as the draws do."""
+        count = len(laws.division_chances)
+        by_draws = {}
+        for draws in range(1, most_draws + 1):
+            asked = set()
+            for track in range(4):
+                main, prizes = (draws * (3 + track)) // 4, (draws + track) // 9
+                wins = tuple(prizes if division == count - 1 - (track % 2) else (1 if division == 2 and draws > 40 + track
+                                                                              else 0) for division in range(count))
+                asked.add(fl.main_request(draws, main))
+                asked.add(fl.rarity_request(draws, wins))
+                asked.add(fl.binomial_request(draws, laws.division_chances[-1], wins[-1]))
+                if laws.powerball is not None:
+                    powerball = (draws + 3 * track) // 17
+                    asked.add(fl.sum_request(draws, main + powerball))
+                    asked.add(fl.equal_say_request(draws, main, powerball))
+            by_draws[draws] = asked
+        return by_draws
+
+    def test_alone_with_the_latest_draws_and_with_every_draw(self):
+        for laws, most_draws in ((fl.laws_of_game('POWERBALL'), 60), (fl.laws_of_game('OZLOTTO'), 50)):
+            by_draws = self.requests_of_a_history(laws, most_draws)
+            every = fl.answer(laws, set().union(*by_draws.values()), steps_per_bit=50)        # like ALL
+            latest = fl.answer(laws, set().union(*(by_draws[draws] for draws in range(most_draws - 2, most_draws + 1))),
+                               steps_per_bit=50)                                             # like LAST after a catch-up
+            brackets = 0
+            for draws in (7, 31, most_draws - 2, most_draws):
+                alone = fl.answer(laws, by_draws[draws], steps_per_bit=50)                    # like DRAW n
+                for request in by_draws[draws]:
+                    self.assertEqual(alone[request], every[request], request)
+                    if draws >= most_draws - 2:
+                        self.assertEqual(latest[request], every[request], request)
+                    one = fl.answer(laws, [request], steps_per_bit=50)[request]               # the one request alone
+                    self.assertEqual(one, every[request], request)
+                    brackets += every[request].kind == fl.BRACKET
+            self.assertGreater(brackets, 5, 'the test must hold MR1 brackets, where the answer once depended on the rest')
 
 
 if __name__ == '__main__':

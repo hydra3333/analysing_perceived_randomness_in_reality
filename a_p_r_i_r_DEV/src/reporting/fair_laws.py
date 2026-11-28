@@ -7,12 +7,16 @@ What this file is for
     sigma, the deficit sigma and the signed Z. The tails are kept as logarithms, so that a very small one
     survives, and each is kept as a pair of bounds, so that one way of working serves three kinds of figure:
       exact    both bounds are the same (binomial tails; convolved laws above the reporting limit);
-      bracket  MR1, whose law is worked on a fine grid twice, with every weight rounded down and rounded up;
+      bracket  MR1, whose tails are worked on a fine grid twice, with every weight rounded down and rounded up;
       bound    a tail of a convolved law below what ordinary arithmetic holds reliably: "below 1e-290", never
                nought and never a figure.
+    "Exact" means the exact theoretical law, evaluated in 64-bit arithmetic: sums of positive terms only, right
+    to many digits, not to the last one.
     Every law depends only on the game and n, never on the ticket. A caller gathers every (n, observed) a run
     needs, for all its draws and tracks, and asks once: answer() walks n upward once, answering as it goes, and
-    keeps no law afterwards. Nothing here reads a file or a result, and nothing here scores.
+    keeps no law afterwards. The answer to a request never depends on what else was asked with it: the same
+    track at the same draw gets the same figures, to the last bit, asked alone or with every other draw.
+    Nothing here reads a file or a result, and nothing here scores.
 
     The game's chances are not written again here: laws_of_game takes them, as exact fractions, from
     evaluation/divisions.py. A GameLaws can also be made by hand for a small invented game; the tests do that, to
@@ -23,8 +27,10 @@ Which part of the design it carries out
     MR17.EQ), A5.1 (tails and Z), A5.2 (the exact laws), A5.3 (the MR1 bracket) and A5.4 (MR17.EQ's exact tail);
     the code plan v0.2 section 4 with the reviewer's C01 (the observed profile's own chance, added only when
     l_obs < u_obs) and C02 (binomial tails in logarithms; each convolved law checked to hold all its chance; a
-    tail below the reporting limit shown as a bound; the MR1 lump beyond every boundary asked for). The measures'
-    definitions are those of R3 v0.5 section 17 (17.4.4, 17.5.1, 17.6, 17.11).
+    tail below the reporting limit shown as a bound), and the reviewer's S2-C01 (an answer does not depend on
+    the other requests: the MR1 tails are worked directly, so nothing beyond the array is needed) and S2-C04 (a
+    bound allows for rounding at the limit). The measures' definitions are those of R3 v0.5 section 17 (17.4.4,
+    17.5.1, 17.6, 17.11).
 
 Which of the project's own modules it uses
     evaluation.divisions   the exact one-draw chances of each game: main hits, the Powerball, the divisions
@@ -52,6 +58,12 @@ EXACT, BRACKET, BOUND = 'exact', 'bracket', 'bound'
 # plan's limit, the reviewer's C02.
 REPORTING_LIMIT = 1e-290
 LOG_REPORTING_LIMIT = math.log(REPORTING_LIMIT)
+# What "below the limit" is stated as. A tail that ordinary arithmetic gives as just under the limit may in truth
+# lie just over it, by the rounding of the sums that made it (about one part in a million million at most). The
+# bound that is kept is therefore the limit and one part in a million more: far more than that rounding, and
+# far too little to show in "below 1e-290" (the reviewer's S2-C04).
+REPORTING_ALLOWANCE = 1e-6
+LOG_REPORTING_BOUND = LOG_REPORTING_LIMIT + math.log1p(REPORTING_ALLOWANCE)
 # A tail of a half or more gives no sigma: Z_plus and Z_minus are nought there (R3 17.5.1).
 LOG_HALF = math.log(0.5)
 # How far the total of a convolved law may lie from 1 before the run refuses it (C02: no chance lost silently).
@@ -60,8 +72,9 @@ TOTAL_TOLERANCE = 1e-9
 MR1_STEPS_PER_BIT = 10000
 # The rounding of one operation in 64-bit arithmetic, as a part of the result.
 ROUNDING_UNIT = 2.0 ** -53
-# The MR1 bounds are moved outward by this many times the worst rounding their sums can have gathered, so that
-# rounding can never put a bound on the wrong side of the true tail.
+# The MR1 bounds are moved outward by this many times the worst rounding that n draws of sums can have gathered
+# (each draw: one product and one sum for each division and for "no prize"), so that rounding can never put a
+# bound on the wrong side of the true tail. The allowance is made from the request's own n alone.
 OUTWARD_SAFETY = 4
 # The first word of each kind of request (see the request functions below).
 BINOMIAL_REQUEST, MAIN_REQUEST, SUM_REQUEST, EQUAL_SAY_REQUEST, RARITY_REQUEST = 'BINOMIAL', 'MAIN', 'SUM', 'EQ', 'MR1'
@@ -148,14 +161,15 @@ def bounds_of_value(value: float) -> tuple:
     """(log of the lower bound, log of the upper bound, whether it is a figure) for one tail of a convolved law.
 
     value: the tail as ordinary arithmetic gave it. At or above the reporting limit it is a figure, for example
-    (-4.5, -4.5, True) for 0.0111; below it only "below the limit" is known: (-math.inf, LOG_REPORTING_LIMIT,
-    False). Refuses (LawFault) a value that is not a number from 0 to 1 (rounding aside).
+    (-4.5, -4.5, True) for 0.0111; below it only "below the limit" is known, stated with its allowance for
+    rounding: (-math.inf, LOG_REPORTING_BOUND, False). Refuses (LawFault) a value that is not a number from 0 to
+    1 (rounding aside).
     """
     if not 0.0 <= value <= 1.0 + TOTAL_TOLERANCE:
         raise LawFault(f'a tail came out as {value!r}, which is not a chance. The law was worked wrongly; '
                        f'report it.')
     if value < REPORTING_LIMIT:
-        return -math.inf, LOG_REPORTING_LIMIT, False
+        return -math.inf, LOG_REPORTING_BOUND, False
     log_value = min(math.log(value), 0.0)
     return log_value, log_value, True
 
@@ -391,60 +405,74 @@ def whole_bits_bounds(chance: Fraction, steps_per_bit: int) -> tuple:
 
 
 def rarity_array_length(upper_totals) -> int:
-    """How long the MR1 arrays are: one more than the greatest upper total asked about, so that every boundary
-    asked about is inside the array and the lump lies wholly beyond them all (C02). For example 61 for totals
-    up to 60 grid steps."""
+    """How long the MR1 arrays are: one more than the greatest upper total asked about, so that every total
+    asked about has its own place in them. For example 61 for totals up to 60 grid steps."""
     return max(upper_totals) + 1
 
 
-def rarity_step(law: np.ndarray, lump: float, weights, chances, no_prize: float) -> tuple:
-    """One more draw of the MR1 total on the grid: (the law after it, the lump after it).
+class RarityTails:
+    """Both tails of the MR1 total on the grid, for one rounding of the weights, made one draw at a time.
 
-    law: the chance of each total in grid steps, as far as the array runs.  lump: all the chance of totals
-    beyond the array.  weights: each division's weight in whole grid steps.  chances, no_prize: the divisions'
-    chances and the chance of no prize, as floats. Chance that moves past the array's end joins the lump, and
-    the lump never comes back: a total can only grow.
+    at_least[i] is the chance of a total of at least i grid steps and at_most[i] of at most i, for i from 0 to
+    the array's length less one. Each tail is worked directly, as sums of positive terms: a small tail is never
+    one minus a large one, and no chance beyond the array's end is ever needed. Every place is made only from the
+    places at and below it, in the same order of operations whatever the array's length: so a figure depends
+    only on the game, the grid, n and its own total, never on what else was asked with it (the reviewer's S2-C01).
     """
-    size = len(law)
-    after = law * no_prize
-    for weight, chance in zip(weights, chances):
-        if weight < size:
-            after[weight:] += law[:size - weight] * chance
-            lump += float(law[size - weight:].sum()) * chance
-        else:
-            lump += float(law.sum()) * chance
-    return after, lump
+
+    def __init__(self, name: str, weights, chances, no_prize: float, length: int) -> None:
+        """name: which rounding this is, for the messages.  weights: each division's weight in whole grid steps.
+        chances, no_prize: the divisions' chances and the chance of no prize, as floats.  length: the arrays'
+        length (rarity_array_length)."""
+        self.name, self.weights, self.chances, self.no_prize = name, list(weights), list(chances), no_prize
+        self.at_least = np.zeros(length)
+        self.at_least[0] = 1.0                  # before any draw the total is nought
+        self.at_most = np.ones(length)
+        self.draws = 0
+
+    def advance(self) -> None:
+        """Take in one more draw: with a prize of weight w, "at least i" needs "at least i - w" before it (which
+        is certain for i up to w), and "at most i" needs "at most i - w" (which cannot be for i below w)."""
+        length = len(self.at_least)
+        at_least, at_most = self.at_least * self.no_prize, self.at_most * self.no_prize
+        for weight, chance in zip(self.weights, self.chances):
+            reach = min(weight, length)
+            at_least[:reach] += chance
+            if weight < length:
+                at_least[weight:] += self.at_least[:length - weight] * chance
+                at_most[weight:] += self.at_most[:length - weight] * chance
+        self.at_least, self.at_most = at_least, at_most
+        self.draws += 1
+
+    def check(self) -> None:
+        """Refuse (LawFault) tails that no longer hold all the chance between them (C02): "at most i" and "at
+        least i + 1" must sum to 1 at every place, and "at least nought" must be 1."""
+        gap = float(np.abs(self.at_most[:-1] + self.at_least[1:] - 1.0).max()) if len(self.at_least) > 1 else 0.0
+        gap = max(gap, abs(float(self.at_least[0]) - 1.0))
+        if gap > TOTAL_TOLERANCE:
+            raise LawFault(f'the MR1 tails with weights rounded {self.name} miss 1 by {gap!r} after {self.draws} '
+                           f'draws: chance was lost or made. No report is made from them; report this.')
 
 
-def partial_sums(law: np.ndarray, cuts) -> tuple:
-    """The sums of a law below and from each of some places, in one pass.
-
-    law: an array of chances.  cuts: places from 0 to len(law).
-    Returns (below, from_here): below[c] is the sum of law[:c] and from_here[c] the sum of law[c:], each
-    gathered from its own far end. For example partial_sums(np.array([.5, .3, .2]), {1}) is ({1: 0.5}, {1: 0.5}).
-    """
-    size = len(law)
-    inner = sorted(cut for cut in set(cuts) if 0 < cut < size)
-    pieces = np.add.reduceat(law, [0] + inner)
-    rising, falling = np.cumsum(pieces), np.cumsum(pieces[::-1])[::-1]
-    below, from_here = {0: 0.0, size: float(rising[-1])}, {0: float(falling[0]), size: 0.0}
-    for position, cut in enumerate(inner):
-        below[cut], from_here[cut] = float(rising[position]), float(falling[position + 1])
-    return below, from_here
-
-
-def log_chance_of_profile(draws: int, wins, laws: GameLaws) -> float:
-    """The logarithm of the exact multinomial chance of one division profile: division d won wins[d - 1] times
-    in `draws` draws and no prize at the others (the reviewer's C01)."""
-    prizes = sum(wins)
-    return (math.lgamma(draws + 1) - math.lgamma(draws - prizes + 1) - sum(math.lgamma(count + 1) for count in wins)
-            + (draws - prizes) * log_of(laws.no_prize)
-            + sum(count * log_of(chance) for count, chance in zip(wins, laws.division_chances) if count))
+def chance_of_profile(draws: int, wins, laws: GameLaws) -> float:
+    """The exact multinomial chance of one division profile, as the nearest float: division d won wins[d - 1]
+    times in `draws` draws and no prize at the others (the reviewer's C01). It is worked in whole numbers and
+    divided once, for example 0.2336... for one Division 9 win in 29 Powerball draws; a chance too small for a
+    float is 0.0."""
+    ways, left = 1, draws
+    for count in wins:
+        ways *= math.comb(left, count)
+        left -= count
+    top, bottom = ways * laws.no_prize.numerator ** left, laws.no_prize.denominator ** left
+    for count, chance in zip(wins, laws.division_chances):
+        top, bottom = top * chance.numerator ** count, bottom * chance.denominator ** count
+    return top / bottom
 
 
 def bracket_tails(up_low: float, up_high: float, lo_low: float, lo_high: float) -> Tails:
     """The BRACKET Tails of four bounds of chances. A lower bound below the reporting limit is given as nought
-    and an upper bound below it as the limit: neither is ever a figure. Refuses (LawFault) bounds out of order."""
+    and an upper bound below it as the reporting bound: neither is ever a figure. Refuses (LawFault) bounds out
+    of order."""
     if not (0.0 <= up_low <= up_high and 0.0 <= lo_low <= lo_high):
         raise LawFault(f'the MR1 bounds are out of order (P_up {up_low!r} to {up_high!r}, P_lo {lo_low!r} to '
                        f'{lo_high!r}). The bracket was worked wrongly; report it.')
@@ -454,8 +482,8 @@ def bracket_tails(up_low: float, up_high: float, lo_low: float, lo_high: float) 
         return math.log(value) if value >= REPORTING_LIMIT else -math.inf
 
     def log_high(value: float) -> float:
-        """The logarithm of an upper bound: never below the reporting limit, never above 1."""
-        return min(math.log(max(value, REPORTING_LIMIT)), 0.0)
+        """The logarithm of an upper bound: the reporting bound below the limit; never above 1."""
+        return min(math.log(value), 0.0) if value >= REPORTING_LIMIT else LOG_REPORTING_BOUND
 
     return Tails(log_low(up_low), log_high(up_high), log_low(lo_low), log_high(lo_high), BRACKET)
 
@@ -466,13 +494,14 @@ def answer_rarity(laws: GameLaws, requests, steps_per_bit: int, answers: dict) -
     laws: the game's chances.  requests: rarity_request tuples.  steps_per_bit: the grid.
     answers: the dict the answers are put in, {request: Tails}.
     A track without a prize needs no grid: its P_up is 1 and its P_lo the chance of no prize in n draws, both
-    exact. For the others the law of the total is worked twice on the grid, with every weight rounded down (L)
-    and rounded up (U), and the observed total lies between l_obs and u_obs by the same roundings. Then
+    exact. For the others the tails of the total are worked twice on the grid, with every weight rounded down
+    (L) and rounded up (U), and the observed total lies between l_obs and u_obs by the same roundings. Then
         P(L >= u_obs) <= P_up <= P(U >= l_obs)    and    P(U <= l_obs) <= P_lo <= P(L <= u_obs),
     and when l_obs < u_obs the track's own profile, which is in both true tails and in neither lower bound, has
     its exact chance added to both lower bounds. The bounds are then moved outward by more than the rounding
-    their sums can have gathered. Refuses (LawFault) a profile that cannot be, a law that has lost chance, or a
-    boundary outside the array.
+    that n draws of sums can have gathered: an allowance made from the request's own n alone. So the answer to
+    a request is the same, to the last bit, whatever else is asked with it. Refuses (LawFault) a profile that
+    cannot be, tails that have lost chance, or a total outside the array.
     """
     count_of_divisions = len(laws.division_chances)
     by_draws = {}
@@ -492,40 +521,29 @@ def answer_rarity(laws: GameLaws, requests, steps_per_bit: int, answers: dict) -
     observed = {request: (sum(weight * count for weight, count in zip(down, request[2])),
                           sum(weight * count for weight, count in zip(up, request[2])))
                 for found in by_draws.values() for request in found}
-    size = rarity_array_length(upper for _, upper in observed.values())
-    last_draws = max(by_draws)
+    length = rarity_array_length(upper for _, upper in observed.values())
     chances, no_prize = [float(chance) for chance in laws.division_chances], float(laws.no_prize)
-    outward = OUTWARD_SAFETY * (size + last_draws * (count_of_divisions + 2)) * ROUNDING_UNIT
-    low_law, high_law = np.zeros(size), np.zeros(size)
-    low_law[0] = high_law[0] = 1.0
-    low_lump = high_lump = 0.0
-    for draws in range(1, last_draws + 1):
-        low_law, low_lump = rarity_step(low_law, low_lump, down, chances, no_prize)
-        high_law, high_lump = rarity_step(high_law, high_lump, up, chances, no_prize)
-        for name, total in (('down', float(low_law.sum()) + low_lump), ('up', float(high_law.sum()) + high_lump)):
-            if abs(total - 1.0) > TOTAL_TOLERANCE:
-                raise LawFault(f'{laws.game_id}: the MR1 law with weights rounded {name} holds {total!r} of its '
-                               f'chance after {draws} draws, not 1. No report is made from it; report this.')
+    low, high = RarityTails('down', down, chances, no_prize, length), RarityTails('up', up, chances, no_prize, length)
+    for draws in range(1, max(by_draws) + 1):
+        low.advance()
+        high.advance()
         found = by_draws.get(draws)
         if not found:
             continue
+        low.check()
+        high.check()
+        outward = OUTWARD_SAFETY * (draws * (count_of_divisions + 2) + 1) * ROUNDING_UNIT
         for request in found:
             lower, upper = observed[request]
-            if not 0 <= lower <= upper < size:
-                raise LawFault(f'{laws.game_id}: an MR1 boundary ({lower}, {upper}) lies outside the array of '
-                               f'{size}; the lump would be counted wrongly. Report this.')
-        low_below, low_from = partial_sums(low_law, {cut for request in found
-                                                     for cut in (observed[request][1], observed[request][1] + 1)})
-        high_below, high_from = partial_sums(high_law, {cut for request in found
-                                                        for cut in (observed[request][0], observed[request][0] + 1)})
-        for request in found:
-            lower, upper = observed[request]
-            own = math.exp(log_chance_of_profile(draws, request[2], laws)) if lower < upper else 0.0
+            if not 0 <= lower <= upper < length:
+                raise LawFault(f'{laws.game_id}: an MR1 total ({lower}, {upper}) lies outside the array of '
+                               f'{length}. Report this.')
+            own = chance_of_profile(draws, request[2], laws) if lower < upper else 0.0
             answers[request] = bracket_tails(
-                up_low=(low_from[upper] + low_lump + own) * (1.0 - outward),
-                up_high=min((high_from[lower] + high_lump) * (1.0 + outward), 1.0),
-                lo_low=(high_below[lower + 1] + own) * (1.0 - outward),
-                lo_high=min(low_below[upper + 1] * (1.0 + outward), 1.0))
+                up_low=(float(low.at_least[upper]) + own) * (1.0 - outward),
+                up_high=min(float(high.at_least[lower]) * (1.0 + outward), 1.0),
+                lo_low=(float(high.at_most[lower]) + own) * (1.0 - outward),
+                lo_high=min(float(low.at_most[upper]) * (1.0 + outward), 1.0))
 
 
 # ---------------------------------------------------------------- answering a run's requests

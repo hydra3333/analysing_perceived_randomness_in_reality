@@ -18,8 +18,10 @@ Which part of the design it carries out
     doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74) A4 (the measures
     of phase 1 and their sorts), A5.3 (the order of bracketed figures), A6 (ranks) and A7 (the yardsticks);
     Part B section 4 (what becomes of each R3 measure); the code plan v0.2 sections 2 and 4, with the reviewer's
-    C02 (a bounded figure is never an exact ranking key or a falsely resolved order). The definitions are R3
-    v0.5 section 17.6 (MR0, MR1, MR1-T, MR4, MR7); MR17 is defined in A4.
+    C02 (a bounded figure is never an exact ranking key or a falsely resolved order) and S2-C02 (figures that
+    are equal in exact arithmetic are made equal as floats, by reducing the exact fraction before any float is
+    taken; no tolerance decides a tie; between distinct tracks with equal keys the order is the order of the
+    list given). The definitions are R3 v0.5 section 17.6 (MR0, MR1, MR1-T, MR4, MR7); MR17 is defined in A4.
 
 Which of the project's own modules it uses
     reporting.fair_laws     the game's laws, the requests, the tails and sigma
@@ -124,7 +126,8 @@ class Measured:
     row: the TrackRow.  figures: {measure identity: Figure} for the tested measures; empty for a track with no
     scored draw.  values: the other figures, by name: 'MR0.best_division' (or None), 'MR0.side_reference' (the
     Tails of "its best division or better at least once", or None), 'MR1.bits', 'MR1.bits_a_draw',
-    'MR1.expected_bits_a_draw', 'MR1-T', and for Powerball 'MR17.EQ.main_part' and 'MR17.EQ.powerball_part'.
+    'MR1.win_rates' (each division's wins a draw, exact), 'MR1.expected_bits_a_draw', 'MR1-T', and for Powerball
+    'MR17.EQ.main_part', 'MR17.EQ.powerball_part' and 'MR17.EQ.exact_parts' (the two parts' signed squares, exact).
     """
     row: object
     figures: dict
@@ -308,14 +311,28 @@ def best_division(wins) -> int | None:
     return next((number for number, count in enumerate(wins, start=1) if count), None)
 
 
+def signed_square(excess: Fraction, variance: Fraction) -> Fraction:
+    """A total's excess over its fair-draw mean, squared, over its fair-draw variance, with the excess's sign:
+    exact, and reduced, so that equal values are the same fraction. For example Fraction(765, 784) for an
+    excess of 6 and a variance of 40 x 392/425."""
+    square = excess * excess / variance
+    return square if excess >= 0 else -square
+
+
 def equal_say_parts(laws: GameLaws, draws: int, main_hits: int, powerball_hits: int) -> tuple:
     """The two parts of MR17.EQ's E (A4): each barrel's total, less its fair-draw mean, over its fair-draw
-    standard deviation. For example for Powerball, 40 draws, 62 main hits and 3 Powerball hits:
-    (6 / sqrt(40 x 392/425), 1 / sqrt(40 x 0.0475)) = (0.98780, 0.72548); E is their sum."""
-    main_part = float(main_hits - draws * laws.main_mean) / math.sqrt(draws * float(laws.main_variance))
-    powerball_part = (float(powerball_hits - draws * laws.powerball)
-                      / math.sqrt(draws * float(laws.powerball_variance)))
-    return main_part, powerball_part
+    standard deviation; and the same two as exact signed squares.
+
+    Returns (main part, Powerball part, (main signed square, Powerball signed square)). For example for
+    Powerball, 40 draws, 62 main hits and 3 Powerball hits the parts are 6 / sqrt(40 x 392/425) = 0.98780 and
+    1 / sqrt(40 x 0.0475) = 0.72548; E is their sum. Each part is the square root of its exact signed square,
+    taken once, so that two tracks whose parts are equal in exact arithmetic (say 2 over 20 draws and 6 over 180)
+    have the same floats (the reviewer's S2-C02).
+    """
+    squares = (signed_square(main_hits - draws * laws.main_mean, draws * laws.main_variance),
+               signed_square(powerball_hits - draws * laws.powerball, draws * laws.powerball_variance))
+    main_part, powerball_part = (math.copysign(math.sqrt(abs(float(square))), float(square)) for square in squares)
+    return main_part, powerball_part, squares
 
 
 def measure_row(laws: GameLaws, row, answers: dict) -> Measured:
@@ -330,6 +347,10 @@ def measure_row(laws: GameLaws, row, answers: dict) -> Measured:
         return Measured(row=row, figures={}, values={})
     draws, wins = row.scored_count, row.division_wins
     bits = math.fsum(count * weight for count, weight in zip(wins, laws.division_bits))
+    # Bits a draw are made from each division's exact wins a draw, reduced before any float is taken: 3 wins in
+    # 29 draws and 9 in 87 are then the same number, as they are in exact arithmetic (the reviewer's S2-C02).
+    win_rates = tuple(Fraction(count, draws) for count in wins)
+    bits_a_draw = math.fsum(float(rate) * weight for rate, weight in zip(win_rates, laws.division_bits))
     expected_bits = laws.expected_bits_a_draw
     figures = {'MR1': Figure('MR1', bits, draws * expected_bits, answers[asked['MR1']], asked['MR1']),
                'MR7.MAIN': Figure('MR7.MAIN', row.main_hits, draws * laws.main_mean, answers[asked['MR7.MAIN']],
@@ -339,7 +360,8 @@ def measure_row(laws: GameLaws, row, answers: dict) -> Measured:
         figures[identity] = Figure(identity, request[3], draws * chance, answers[request], request)
     values = {'MR0.best_division': best_division(wins),
               'MR0.side_reference': answers[asked['MR0.side_reference']] if 'MR0.side_reference' in asked else None,
-              'MR1.bits': bits, 'MR1.bits_a_draw': bits / draws, 'MR1.expected_bits_a_draw': expected_bits,
+              'MR1.bits': bits, 'MR1.bits_a_draw': bits_a_draw, 'MR1.win_rates': win_rates,
+              'MR1.expected_bits_a_draw': expected_bits,
               'MR1-T': sum((weight * count for weight, count in zip(OWNER_WEIGHTS, wins)), Fraction(0)) / draws}
     if laws.powerball is not None:
         figures['MR7.PB'] = Figure('MR7.PB', row.powerball_hits, draws * laws.powerball, answers[asked['MR7.PB']],
@@ -347,10 +369,11 @@ def measure_row(laws: GameLaws, row, answers: dict) -> Measured:
         figures['MR17.SUM'] = Figure('MR17.SUM', row.main_hits + row.powerball_hits,
                                      draws * (laws.main_mean + laws.powerball), answers[asked['MR17.SUM']],
                                      asked['MR17.SUM'])
-        main_part, powerball_part = equal_say_parts(laws, draws, row.main_hits, row.powerball_hits)
+        main_part, powerball_part, exact_parts = equal_say_parts(laws, draws, row.main_hits, row.powerball_hits)
         figures['MR17.EQ'] = Figure('MR17.EQ', main_part + powerball_part, 0.0, answers[asked['MR17.EQ']],
                                     asked['MR17.EQ'])
         values['MR17.EQ.main_part'], values['MR17.EQ.powerball_part'] = main_part, powerball_part
+        values['MR17.EQ.exact_parts'] = exact_parts
     return Measured(row=row, figures=figures, values=values)
 
 
@@ -368,7 +391,9 @@ class _Key:
     order: the keys, greatest first, for example (1.80, Fraction(6)).
     low, high: the bounds of its signed Z in a Z sort (equal for an exact figure); None in another sort.
     exact: False for a bracket or a bound: its key is then only a provisional place.
-    same: what must be equal for a true tie: the keys themselves for an exact figure, the request for another.
+    same: what must be equal for a true tie. For a bracket or a bound: the request (the same law and the same
+    observed statistic). For a key made of floats from exact figures (bits a draw; E): those exact figures. For
+    any other key: the keys themselves. No tolerance is ever used.
     """
     order: tuple
     low: float | None
@@ -387,16 +412,21 @@ def sort_key(sort: Sort, measured: Measured):
     """
     if not measured.figures:
         return None
+    same = None                             # None: the keys themselves decide a tie
     if sort.kind == BY_DIVISIONS:
         order = tuple(measured.row.division_wins) + (measured.values['MR1.bits_a_draw'],)
+        same = (measured.row.division_wins, measured.values['MR1.win_rates'])
+    elif sort.kind == BY_VALUE and sort.measure == 'MR1':
+        order, same = (measured.values['MR1.bits_a_draw'],), measured.values['MR1.win_rates']
     elif sort.kind == BY_VALUE:
-        order = (measured.values['MR1.bits_a_draw' if sort.measure == 'MR1' else sort.measure],)
+        order = (measured.values[sort.measure],)
     else:
         figure = measured.figures[sort.measure]
         if sort.kind == BY_RATE:
             order = (figure.excess / measured.row.scored_count,)
         elif sort.kind == BY_TOTAL:
             order = (figure.excess,)
+            same = measured.values.get(f'{sort.measure}.exact_parts')
         else:
             low, high = figure.tails.signed_z_bounds
             if figure.tails.kind == EXACT:
@@ -405,7 +435,7 @@ def sort_key(sort: Sort, measured: Measured):
             if provisional is None:
                 return None
             return _Key(order=(provisional, figure.excess), low=low, high=high, exact=False, same=figure.request)
-    return _Key(order=order, low=None, high=None, exact=True, same=order)
+    return _Key(order=order, low=None, high=None, exact=True, same=order if same is None else same)
 
 
 def rank(sort: Sort, measured_rows) -> list:
@@ -417,7 +447,11 @@ def rank(sort: Sort, measured_rows) -> list:
     the same request for a bracket or a bound (the same law and the same observed statistic). Tracks whose
     bounds overlap without being a true tie keep the order of their provisional keys, then of the secondary key,
     then of the list given, and are each tagged ORDER_NOT_RESOLVED, however far apart in the list they stand.
-    A key that is one finite end of an unbounded bracket is tagged PROVISIONAL_KEY.
+    Distinct tracks whose keys are equal without a true tie stand in the order of the list given; the tracks of a
+    true tie stand together, where the first of them stands. A key that is one finite end of an unbounded
+    bracket is tagged PROVISIONAL_KEY. A bracket with neither end finite is not placed at all: it is listed
+    after the ranked tracks, unranked and tagged ORDER_NOT_RESOLVED, and its place there says nothing of its
+    order.
     """
     keyed, unranked = [], []
     for row_index, measured in enumerate(measured_rows):
@@ -427,9 +461,12 @@ def rank(sort: Sort, measured_rows) -> list:
             unranked.append(Placing(row_index, None, (ORDER_NOT_RESOLVED,) if figure is not None else ()))
         else:
             keyed.append((key, row_index))
-    # Greatest key first; a bracket's request keeps true ties together; then the order of the list given.
+    # Greatest key first; then the order of the list given, the tracks of a true tie standing with their first.
+    first_of_tie = {}
+    for key, row_index in keyed:
+        first_of_tie.setdefault((key.exact, key.same), row_index)
     keyed.sort(key=lambda entry: (tuple(-value for value in entry[0].order),
-                                  '' if entry[0].exact else repr(entry[0].same), entry[1]))
+                                  first_of_tie[(entry[0].exact, entry[0].same)], entry[1]))
     unresolved = set()
     for position, (key, _) in enumerate(keyed):
         if key.exact:
