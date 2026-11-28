@@ -10212,3 +10212,33 @@ section 17.2 (unpack it into a new folder, never over the clone).
   before the owner's proof.
 - **Next:** the reviewer reads `8da4330`; Claude goes on to S2 (the laws and measures; on Fable).
 - Next numbers: EX_334 (Claude's); entry 430; RAT-78.
+
+## 430. 28 November 2026, 22:38 - REVIEWER: S1 PASS subject to three items; CLAUDE: corrections (`875e6eb`)
+
+- **The reviewer's reading of S1 (`8da4330`), relayed by the owner (22:32):** PASS subject to focused corrections.
+  The move, the separate fingerprint, the deploy changes, the science identity, the protection against a corrected
+  supplementary number, the explicit blocked state and every declared departure are accepted; no change to the
+  forecasting, scoring or OV-1 mathematics was found; the author's evidence (294 tests, seven planted faults, the
+  94-file comparison) is accepted, with no independent run asked for. Three items:
+  - **S1-C01:** check the identity's structure so that readable but malformed JSON cannot escape as an exception;
+    the blocked reason is a text or an explicit null; an absent series file is told from a header-only series;
+  - **S1-C02:** confirm the difference between a finished scientific pass with valid but incomplete method
+    histories and an interrupted publication; valid partial research is kept, provided the later reports name the
+    missing histories and the selection-unverified cases of A3; no blanket exclusion;
+  - **S1-C03:** in `Run_Reports.bat` only `InputsRefused` was caught, so another fault could keep the other game
+    from its reports; complete the isolation of each game's failure, exact exit statuses, an explicit warning on
+    currency and the NOT CURRENT and pending handling in S3 and S4; **recorded as an acceptance requirement.**
+  No pull, install or run on the owner's PC until all five slices have passed review.
+- **Claude's corrections, commit `875e6eb`:** S1-C01 met (`science_identity.well_formed`; `read_identity` never
+  raises on content; a missing series file is named and refused, a series with only its header is reported).
+  S1-C02 confirmed, with a test: a method that fails keeps its valid lines, the game's identity is written and
+  shows how far each method's lines run, and the job ends "not cleanly"; a game that stops leaves no identity; the
+  A3 tags for such a method come in S3. S1-C03 begun: any fault in one game's reports is now kept to that game,
+  said with "may not be current", and such a run never ends as done or as "nothing was written".
+- **Acceptance requirements carried forward:** S3: NOT CURRENT and pending outputs in the inventory and in
+  `made_times.csv`; the A3 "missing" count and "selection unverified" tag for a method with a shorter history;
+  the reviewer's C04 (entry 428). S4: the same for a workbook that cannot be written. S2: the reviewer's C02.
+- **Tests:** 298 pass (4 new); four more planted faults caught; pyflakes clean; 0 file-form faults. Fingerprints:
+  engine `7010d3cec419...`, reporting `ad7a6365636e...`. No tree has run S1, so it is still one rebuild a tree.
+- **Next:** S2 (the laws and measures), on the owner's go.
+- Next numbers: EX_334 (Claude's); entry 431; RAT-78.

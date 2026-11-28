@@ -4,10 +4,13 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 28 November 2026, 21:03 Australia/Adelaide (entry 429: reporting S1 committed).
+**Last updated:** 28 November 2026, 22:38 Australia/Adelaide (entry 430: S1 passed review).
 
 ## For the owner: NOW
 
+- **REPORTING S1 HAS PASSED REVIEW WITH CORRECTIONS MADE (entry 430; 28 November 2026):** `8da4330` and
+  `875e6eb`. **Waiting on the owner:** his go for S2 (the exact laws and the measures; Fable). **Nothing to pull
+  or run on the owner's PC until all five slices are read.**
 - **REPORTING SLICE S1 IS COMMITTED (entry 429; 28 November 2026), `8da4330`:** the print-outs moved out of the
   engine with the same bytes; the science identity; `Run_Reports.bat`. **Waiting on the reviewer:** its reading.
   **Next for Claude:** S2 (Fable). **Nothing to run on the owner's PC until all five slices are read.**
