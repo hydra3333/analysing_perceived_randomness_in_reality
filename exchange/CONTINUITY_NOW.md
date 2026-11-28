@@ -4,10 +4,15 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 28 November 2026, 22:51 Australia/Adelaide (entry 431: S1 final pass; H-1 v21).
+**Last updated:** 28 November 2026, 22:58 Australia/Adelaide (entry 432: RAT-79; H-1 v21r1).
 
 ## For the owner: NOW
 
+- **RAT-79: H-2 v16 IS INSTALLED BY THE REVIEWER; H-1 v21r1 IS THE CANDIDATE FOR RAT-78 (entry 432; 28 November
+  2026).** v21r1 is v21 with the reviewer's one correction: the proof AND the measurements in DEV come before any
+  installation in QA or PROD. **Waiting on the owner:** RAT-78 for
+  `exchange/HANDOVER_2026_11_28/Claude_Primary_Handover_H1_v21r1.md` and its blurb; then his go for S2 in the new
+  chat. **The owner must not pull and run `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **S1 HAS THE REVIEWER'S FINAL PASS; H-1 v21 IS WRITTEN AS A CANDIDATE (entry 431; 28 November 2026),** in
   `exchange/HANDOVER_2026_11_28/`, for a handover to a new Claude chat that writes slice S2. **Waiting on the
   owner:** RAT-78; then his go for S2 in the new chat. **The owner must not pull and run `a_p_r_i_r_DEV` until all
@@ -1485,6 +1490,11 @@ durable EX messages are authoritative.
 
 ## If a chat ends
 
+- **From entry 432 (28 November 2026): Claude chat ended, or a new one is started to write slice S2:** the blurb of
+  **H-1 v21r1** (not v21): `doc/HANDOVER/Claude_Primary_Handover_H1_v21r1_introductory_blurb.md` once it is
+  ratified (RAT-78); until then the candidate in `exchange/HANDOVER_2026_11_28/`. **ChatGPT reviewer chat ended:**
+  the blurb `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v16_20261128_introductory_blurb.md` (RAT-79), then the
+  decision log from entry 432.
 - **From entry 431 (28 November 2026): Claude chat ended, or a new one is started to write slice S2:** use the
   blurb of H-1 v21: `doc/HANDOVER/Claude_Primary_Handover_H1_v21_introductory_blurb.md` once it is ratified
   (RAT-78); until then the candidate beside H-1 v21 in `exchange/HANDOVER_2026_11_28/`. The new chat reads H-1 v21
@@ -1571,6 +1581,10 @@ build the staged slice 3 tree for reading.
   top of slice 2's tree. Next free EX number after `git fetch`: EX_244 at the time of writing.
 
 ## Installed handovers (authoritative)
+
+**From RAT-79 (28 November 2026, entry 432): for the reviewer, H-2 v16
+(`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v16_20261128.md`, SHA-256
+`7a0b92187964784eb98befe1426350bfa6fced61789e5a885c1e837cdf2ea670`). H-2 v15 (RAT-76) is history.**
 
 **From RAT-76 (28 November 2026, entry 424): for the reviewer, H-2 v15
 (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v15_20261128.md`, SHA-256

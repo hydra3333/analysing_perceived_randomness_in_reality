@@ -10276,3 +10276,31 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **The reviewer's handover** H-2 v15 (RAT-76) is of entry 421; its refresh is the reviewer's own, and should
   name `doc/ROADMAP.md` and the code plan.
 - Next numbers: EX_334 (Claude's); entry 432; RAT-78 (H-1 v21).
+
+## 432. 28 November 2026, 22:58 - RAT-79: H-2 v16 (the reviewer's); the reviewer's correction of H-1 v21: H-1 v21r1
+
+- **Relayed by the owner (22:56), in the reviewer's words:** "The owner has ratified H-2 v16 and its introductory
+  blurb. Both are installed in doc/HANDOVER/". Recorded as relayed, as **RAT-79** (RAT-78 stays kept for H-1 v21,
+  not yet given). Installed by the reviewer, read back by it, ASCII and CRLF; cutoff entry 431:
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v16_20261128.md` (`b7fa49f`;
+  SHA-256 `7a0b92187964784eb98befe1426350bfa6fced61789e5a885c1e837cdf2ea670`) and
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v16_20261128_introductory_blurb.md` (`9100a19`;
+  SHA-256 `747870a915b0056c3bdcc93a56deb8395ec6e478a14142a5b51babcb022a5598`).
+  The candidates are `3ea49a0` and `eadb273`. H-2 v15 (RAT-76) is history.
+- **The reviewer on H-1 v21:** Claude's recording of the reviewer's positions is satisfactory; no further S1 work.
+  **One correction:** section 8's owner steps placed the installation in QA and PROD (route A or B) before the
+  MEASURE item; entry 428 and the roadmap (RAT-77) require both the proof of scientific equivalence and the
+  measurements in DEV before QA and PROD. Claude agrees: the slip came from the list in the code plan's section 9,
+  which has the two steps the other way round although the same plan's "In short" states the roadmap's order.
+- **Corrected, as a new file (nothing overwritten):** `exchange/HANDOVER_2026_11_28/Claude_Primary_Handover_H1_v21r1.md`
+  (SHA-256 `a84dc85fe1cb1178f3a3894f1688063142a6e02972feb47a88ea577a074b6a0a`) and its blurb
+  `exchange/HANDOVER_2026_11_28/Claude_Primary_Handover_H1_v21r1_introductory_blurb.md`
+  (SHA-256 `82d1967df97c83430aba142af94340ae32618196c9121633d0a5c37b0fdcc9e2`).
+  Changed against v21: the header; section 8's owner steps (DEV first: the run, the proof, MEASURE; only then QA
+  and PROD; a note that the plan's section 9 list is overtaken on this order, the passed plan not rewritten); the
+  reviewer's handover named as H-2 v16; entry 432 in section 6; the numbers of section 9. Nothing else. **H-1
+  v21r1 is the candidate for RAT-78; H-1 v21 of entry 431 is overtaken and stays in `exchange/` as written.**
+- **Also aligned:** the reporting line of `exchange/OWNER_REMINDERS.md` (the same order); the continuity page.
+- **Next:** the owner's RAT-78 for H-1 v21r1; then S2 on his go, in the new chat, followed by the reviewer's
+  independent mathematical and implementation review.
+- Next numbers: EX_334 (Claude's); entry 433; RAT-78 kept for H-1 v21r1; the next free after it is RAT-80.
