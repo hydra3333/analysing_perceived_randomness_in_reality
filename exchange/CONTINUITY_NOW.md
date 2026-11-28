@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 09:32 Australia/Adelaide (entry 438: RAT-80 ratified).
+**Last updated:** 29 November 2026, 09:34 Australia/Adelaide (entry 439: S2 final pass; GO for S3).
 
 ## For the owner: NOW
 
@@ -12,12 +12,10 @@ durable EX messages are authoritative.
   `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`. Its T+1 currency rule is built in
   S3 inside the existing inventory; the worksheets in S4; the manual in S5. **The owner's accidental pull needs
   no corrective action (the reviewer agrees):** nothing is to be started in DEV.
-- **REPORTING SLICE S2: THE REVIEWER'S FOUR CORRECTIONS ARE COMMITTED (entry 436; 29 November 2026), `a7c096b`.** The
-  reviewer read S2 (`9413a82`): CONDITIONAL PASS, four focused corrections (reproducibility; true ties and
-  ordering; too little history; the numerical limit). All four are met, in the reporting library and its tests
-  only; the engine's fingerprint is unchanged. **Waiting on the reviewer:** its recheck of `a7c096b`. **Then the
-  owner's go for S3** (the ranking reports). **The owner must not pull and run `a_p_r_i_r_DEV` until all five
-  slices have passed review.**
+- **S2 HAS ITS FINAL PASS; GO FOR S3 (entry 439; 29 November 2026).** S2 is `9413a82` with its corrections `a7c096b`.
+  **In hand (Claude):** S3, the ranking reports in text and CSV, `REPORT_SETTINGS.ini`, LAST, DRAW n and ALL,
+  the inventory and staleness (with RAT-80's T+1 threshold), failures. **The owner must not pull and run
+  `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **THE NEW CLAUDE CHAT'S TAKEOVER IS ACCEPTED; GO FOR S2 (entry 434; 28 November 2026).** The owner accepted
   the takeover from H-1 v21r1 (the reviewer recommended it) and gave the go for slice S2 on Fable. **In hand
   (Claude):** S2, in `a_p_r_i_r_DEV/src/reporting/` and its tests; nothing printed changes. **The owner must not

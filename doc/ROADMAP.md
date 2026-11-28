@@ -11,7 +11,7 @@ to it from their next refresh.
 | Stage | What | Status |
 |---|---|---|
 | 0 | Reporting design and specification | COMPLETE: RAT-74 (`b50d220`) |
-| 1 | Develop, test and install reporting | IN HAND: S1 of 5 has its final pass; S2 is at its recheck (`a7c096b`) |
+| 1 | Develop, test and install reporting | IN HAND: S1 and S2 of 5 have their final pass; S3 is in hand |
 | 1.5 | OWNER REVIEW OF REPORTING | |
 | 2 | BACKUPS | |
 | 3 | TIDY | |

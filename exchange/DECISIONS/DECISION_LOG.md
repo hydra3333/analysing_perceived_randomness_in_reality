@@ -10487,3 +10487,22 @@ section 17.2 (unpack it into a new folder, never over the clone).
   or scientific record is added.
 - **Waiting:** the reviewer's recheck of S2 (`a7c096b`); then the owner's go for S3.
 - Next numbers: EX_334 (Claude's); entry 439; RAT-81.
+
+## 439. 29 November 2026, 09:34 - OWNER: S2 has its final pass; GO for S3
+
+- **The reviewer's focused recheck of `a7c096b`:** "FINAL PASS for S2. S2-C01, C02, C03 and C04 are CLOSED."
+  The direct-tail recurrence, the whole-number multinomial, the fractional win rates, MR17.EQ's exact signed
+  squares, the stable tie ordering and the fixed-grid treatment are accepted; removing `grid_reasons` is an
+  appropriate simplification. "The 1e-6 relative numerical reporting allowance is accepted for the present
+  application. Retain the actual conservative bound internally and describe its nominal limit appropriately in
+  the reports." The extra cost is accepted: "No further optimisation requested before the scheduled DEV
+  MEASURE." The author's evidence is accepted as such; the reviewer read the whole corrective difference and did
+  not run the suite. "No further S2 corrections, redesign, additional testing or administrative machinery
+  requested. Proceed to S3 on the owner's GO."
+- **The owner:** "go S3 now."
+- **For S3, from the recheck:** the reports say "below 1e-290" (the nominal limit) while the figure kept is the
+  conservative bound. From RAT-80: the workbook's T+1 threshold in the inventory's check.
+- **The H-1 refresh** falls due here; Claude holds it to the end of S3 so as not to delay the go. Entries 434 to
+  439 and the continuity page carry everything since H-1 v21r1.
+- **Unchanged:** no pull, install or run on the owner's PC until all five slices have passed review.
+- Next numbers: EX_334 (Claude's); entry 440; RAT-81.
