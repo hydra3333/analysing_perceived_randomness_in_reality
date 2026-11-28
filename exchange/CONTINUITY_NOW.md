@@ -4,15 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 28 November 2026, 23:59 Australia/Adelaide (entry 435: slice S2 committed, `9413a82`).
+**Last updated:** 29 November 2026, 09:19 Australia/Adelaide (entry 436: S2's four corrections committed, `a7c096b`).
 
 ## For the owner: NOW
 
-- **REPORTING SLICE S2 IS COMMITTED (entry 435; 28 November 2026), `9413a82`:** the exact laws and tails, the
-  registry of measures and sorts, the track table; nothing printed changes; the engine's fingerprint is unchanged.
-  **Waiting on the reviewer:** its independent mathematical and implementation review. **Then the owner's go for
-  S3** (the ranking reports). **The owner must not pull and run `a_p_r_i_r_DEV` until all five slices have passed
-  review.**
+- **REPORTING SLICE S2: THE REVIEWER'S FOUR CORRECTIONS ARE COMMITTED (entry 436; 29 November 2026), `a7c096b`.** The
+  reviewer read S2 (`9413a82`): CONDITIONAL PASS, four focused corrections (reproducibility; true ties and
+  ordering; too little history; the numerical limit). All four are met, in the reporting library and its tests
+  only; the engine's fingerprint is unchanged. **Waiting on the reviewer:** its recheck of `a7c096b`. **Then the
+  owner's go for S3** (the ranking reports). **The owner must not pull and run `a_p_r_i_r_DEV` until all five
+  slices have passed review.**
 - **THE NEW CLAUDE CHAT'S TAKEOVER IS ACCEPTED; GO FOR S2 (entry 434; 28 November 2026).** The owner accepted
   the takeover from H-1 v21r1 (the reviewer recommended it) and gave the go for slice S2 on Fable. **In hand
   (Claude):** S2, in `a_p_r_i_r_DEV/src/reporting/` and its tests; nothing printed changes. **The owner must not

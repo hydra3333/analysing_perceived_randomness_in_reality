@@ -10394,3 +10394,48 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's independent mathematical and implementation review of `9413a82`; then, on the owner's
   go, S3 (the ranking reports). No pull, install or run on the owner's PC until all five slices have passed.
 - Next numbers: EX_334 (Claude's); entry 436; RAT-80.
+
+## 436. 29 November 2026, 09:19 - CLAUDE: S2's four corrections committed (`a7c096b`), for the reviewer's recheck
+
+- **The reviewer's reading of S2 (`9413a82`), relayed by the owner ("good work"): CONDITIONAL PASS, with four
+  focused corrections.** The central mathematics is accepted. Of the seven readings set out for it, 2, 3, 4 and
+  7 are accepted outright and 1, 5 and 6 are qualified, by the corrections below. Corrections to be kept
+  proportionate: no architectural redesign, no new dependency, no engine change; to be answered for an S2
+  recheck before S3.
+- **S2-C01, reproducibility - met.** The answer to a request no longer depends on what else is asked with it.
+  The MR1 tails are worked directly ("at least" and "at most" for every total on the grid, sums of positive
+  terms), so the lump beyond the array and the partial sums cut at other requests' boundaries are gone; the
+  outward allowance for rounding is made from the request's own n alone; the profile's own chance is an exact
+  whole-number multinomial. Tested: the same request alone, with the latest draws and with every draw gives
+  identical figures to the last bit, in both games. Also checked at the production grid, outside the suite:
+  endpoint 449's 599 requests and every rank and tag of all 33 sorts are identical alone and among all 449
+  endpoints' 107,510 requests. The full-output test follows in S3, as the reviewer said.
+- **S2-C02, true ties and ordering - met.** Bits a draw are made from the exact fractional win rates before any
+  float: 3 Division 9 wins in 29 draws and 9 in 87 now share an MR1.RAW rank. **The same fault was found in
+  MR17.EQ's E and corrected the same way** (each part is the root of an exact signed square): 20 draws with 29
+  main hits and 2 Powerball hits, and 980 draws with 1379 and 56, now share an MR17.EQ.RAW rank. A true tie is
+  exact equality of the exact things; no tolerance; nothing ranks on a rounded display value. Distinct tracks
+  with equal keys stand in the order of the list, not of the text of their requests; a true tie group stands
+  together; a bracket with neither end finite has no rank and implies no order.
+- **S2-C03, too little history - met.** "Too little history" answered inside the declared grid is missing and
+  sets "selection unverified", with its count; every scored figure is kept. Draws before the first declared
+  target are still not expected. No new metadata and no engine change. The living methods answer "too little
+  history" only below their declared minimum, so this is expected to change nothing in a real report.
+- **S2-C04, the numerical limit - met.** "Exact" is stated as the exact theoretical law evaluated in 64-bit
+  arithmetic. A tail below 1e-290 is stated as below the limit and one part in a million more, which covers the
+  rounding of the sums that made it. New oracles: every hit in every draw, (1/134490400)^n, for MR17.SUM and
+  MR17.EQ (figures at n = 1, 2, 10 and 35; a bound at n = 36); one Division 9 win in 29 draws at the production
+  grid against the closed form; five Division 9 wins in 449 draws against enumeration, where the profile's own
+  chance is about a sixth of the lower bound.
+- **Evidence (the author's; the cloud workspace, Python 3.15.0b4, NumPy 2.5.5, SciPy 1.18.1):** 386 tests pass
+  (375 before; the laws tests 33 to 40, the measures and table tests 44 to 48), the 94-file same-bytes test of
+  S1 among them; 55 of 55 planted faults caught, one at a time; pyflakes clean; 282 tracked files, 0 file-form
+  faults. Engine `7010d3cec419...` and updater `69f204cea1c2...` unchanged; reporting now `2b29ba10036e...`.
+  Coding practices met.
+- **Cost, said plainly:** the MR1 walk carries four tail arrays where it carried two laws. On invented Powerball
+  tracks: the laws for one endpoint 24 seconds (14 before); for every endpoint of a 449-draw history 30 seconds
+  (17 before); measures and ranks 10 seconds, as before. Still well inside what a report run can bear.
+- **Next:** the reviewer's recheck of `a7c096b` against its four findings; then, on the owner's go, S3 (the
+  ranking reports; Opus is enough for it). A short refresh of H-1 is due once S2 has passed. No pull, install or
+  run on the owner's PC until all five slices have passed.
+- Next numbers: EX_334 (Claude's); entry 437; RAT-80.
