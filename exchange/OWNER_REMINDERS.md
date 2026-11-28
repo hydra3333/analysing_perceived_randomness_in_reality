@@ -820,3 +820,9 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
 - A rebuild marks every earlier forecast as made after its result (Claude, 28 November 2026; decision log entries
   412 and 414): the record of forecasts made before a result lasts only until the next change to the engine. Kept
   for a later discussion, with the four deferred ones, before the engine is changed again after the reporting work.
+- The reporting work, standing points until phase 1 is installed (28 November 2026; decision log entries 428 to
+  431; `doc/ROADMAP.md` stage 1): the owner does not pull and run `a_p_r_i_r_DEV` until all five slices have
+  passed review, then once (one rebuild a tree); Claude owes the read-only proof tool
+  `deploy/compare_science_with_backup.py` before the owner's proof; the MEASURE timings in DEV (LAST, ALL, ALL
+  with workbooks) come before his ALL in each tree; the manual's section 2 is rewritten in slice S5 (its Oz Lotto
+  chance figure is wrong: 49/47 = 1.043 is right). Stage 1.5, the owner's review of reporting, follows.

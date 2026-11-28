@@ -10242,3 +10242,37 @@ section 17.2 (unpack it into a new folder, never over the clone).
   engine `7010d3cec419...`, reporting `ad7a6365636e...`. No tree has run S1, so it is still one rebuild a tree.
 - **Next:** S2 (the laws and measures), on the owner's go.
 - Next numbers: EX_334 (Claude's); entry 431; RAT-78.
+
+## 431. 28 November 2026, 22:51 - REVIEWER: FINAL PASS for S1; OWNER: a full handover; H-1 v21 as a candidate
+
+- **The reviewer's recheck of `875e6eb`, relayed by the owner (22:46): FINAL PASS for S1.** S1-C01 and S1-C02 are
+  closed; S1-C03 is met for this slice, the NOT CURRENT and pending handling carried to S3 and S4 as agreed; no
+  further correction, validation machinery or repeated test asked for. Proceed to S2 on the owner's go. No
+  installation or run on the owner's PC until all five slices have passed review.
+- **The owner's words (22:46):** "please fully update the handovers docs and blurb and continuity page and
+  decisions and recent roadmap etc and if you haven't already then pop MR1 benchmark prototype which S2 will want as
+  its starting point somewhere like in exchange and point the new handover blurb or docs to it. Also update anything
+  else you consider necessary which may be lost or short-changed due to a handover. Then we do a handover which I
+  may ask you to participate in." Claude had advised (22:39) that S2 be written in a fresh chat: this one is very
+  long and has been compacted once, and S2 is the slice where a numerical detail lost would matter most.
+- **The MR1 prototype is saved:** `exchange/Claude_MR1_Bracket_Prototype_v0_1_20261128.py`
+  (145 lines; SHA-256 `d9661ac0f7a4fc4ed0443e20a4a05abe633c067d75581c0dc616eef998d06de4`).
+  It is the method of the code plan's benchmark (entry 425), with the reviewer's C01 worked in, run on invented
+  tracks so that the file holds no real result: grid 0.0001 bit, 16.7 seconds for both roundings in the cloud, all
+  80 brackets agreeing to two decimals (widest 0.0007); grid 0.001 bit, 1.4 seconds, 69 of 80. It is a reference
+  for S2 and the reviewer, not part of the living system; `src/reporting/fair_laws.py` replaces it.
+- **H-1 v21 and its blurb are written as CANDIDATES:** `exchange/HANDOVER_2026_11_28/Claude_Primary_Handover_H1_v21.md`
+  (458 lines; SHA-256 `47f7e37bd7e2c592b21398a8e95af59174537e6f8af0e36aafe75aaeb99d3fc8`) and
+  `exchange/HANDOVER_2026_11_28/Claude_Primary_Handover_H1_v21_introductory_blurb.md`
+  (SHA-256 `4201cb85a8d7135cc6caff60006590829377e25f2f9b9f10bd622992e0b44bb9`); both CRLF and ASCII.
+  It would be RAT-78; on ratification Claude installs both in `doc/HANDOVER/`. New in it: the roadmap as the order
+  of work; the two states of the software (the trees' engine, and S1 in the repository, run nowhere); that the
+  owner must not pull and run DEV yet; the five slices with their state; what S2 needs (the files, the rules of
+  A3 to A7, the exact chances already in `src/evaluation/divisions.py`, the prototype, the reviewer's C01 and C02,
+  the tests owed); the acceptance requirements carried to S3, S4 and the proof tool; the owner's steps after the
+  five slices; the lesson on never batching a writing step with the commit that depends on it.
+- **Also brought up to date:** the continuity page (its top block and "If a chat ends"); `doc/ROADMAP.md` (stage
+  1's status); `exchange/OWNER_REMINDERS.md` (the reporting work's standing points).
+- **The reviewer's handover** H-2 v15 (RAT-76) is of entry 421; its refresh is the reviewer's own, and should
+  name `doc/ROADMAP.md` and the code plan.
+- Next numbers: EX_334 (Claude's); entry 432; RAT-78 (H-1 v21).

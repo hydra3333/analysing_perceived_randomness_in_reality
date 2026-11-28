@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 28 November 2026, 22:38 Australia/Adelaide (entry 430: S1 passed review).
+**Last updated:** 28 November 2026, 22:51 Australia/Adelaide (entry 431: S1 final pass; H-1 v21).
 
 ## For the owner: NOW
 
+- **S1 HAS THE REVIEWER'S FINAL PASS; H-1 v21 IS WRITTEN AS A CANDIDATE (entry 431; 28 November 2026),** in
+  `exchange/HANDOVER_2026_11_28/`, for a handover to a new Claude chat that writes slice S2. **Waiting on the
+  owner:** RAT-78; then his go for S2 in the new chat. **The owner must not pull and run `a_p_r_i_r_DEV` until all
+  five slices have passed review.** The order of all remaining work: `doc/ROADMAP.md`.
 - **REPORTING S1 HAS PASSED REVIEW WITH CORRECTIONS MADE (entry 430; 28 November 2026):** `8da4330` and
   `875e6eb`. **Waiting on the owner:** his go for S2 (the exact laws and the measures; Fable). **Nothing to pull
   or run on the owner's PC until all five slices are read.**
@@ -1481,6 +1485,13 @@ durable EX messages are authoritative.
 
 ## If a chat ends
 
+- **From entry 431 (28 November 2026): Claude chat ended, or a new one is started to write slice S2:** use the
+  blurb of H-1 v21: `doc/HANDOVER/Claude_Primary_Handover_H1_v21_introductory_blurb.md` once it is ratified
+  (RAT-78); until then the candidate beside H-1 v21 in `exchange/HANDOVER_2026_11_28/`. The new chat reads H-1 v21
+  and what its section 0 lists: `doc/ROADMAP.md`; the ratified reporting design; the code plan v0.2; slice S1
+  (`8da4330`, `875e6eb`); `exchange/Claude_MR1_Bracket_Prototype_v0_1_20261128.py`; the decision log from entry
+  422. H-1 v20 is overtaken in its sections 5, 6 and 8. **ChatGPT reviewer chat ended:** the blurb of H-2 v15,
+  then the decision log from entry 422 and the code plan v0.2.
 - **From RAT-76 (28 November 2026, entry 424): ChatGPT reviewer chat ended:** start a new reviewer chat with the
   blurb `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v15_20261128_introductory_blurb.md`. **Claude chat ended:** the
   blurb of H-1 v20, as the next bullet says.
