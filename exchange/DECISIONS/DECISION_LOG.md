@@ -10467,3 +10467,23 @@ section 17.2 (unpack it into a new folder, never over the clone).
   in DEV.** Nothing needs undoing: the owner's pull after all five slices brings the same files forward.
 - **Unchanged:** no pull, install or run on the owner's PC until all five slices have passed review.
 - Next numbers: EX_334 (Claude's); entry 438; RAT-80.
+
+## 438. 29 November 2026, 09:32 - OWNER: RAT-80 ratified, the Excel numbers worksheets (v0.4)
+
+- **The reviewer, on the whole of v0.3 at `18950d7`:** "AGREED. All ten readings are accepted. Recommend owner
+  ratification as RAT-80." One clarification of reading 7: "the T+1 workbook dependency encompasses removed
+  forecasts and changes to displayed forecast provenance, not merely added or changed forecast numbers. The
+  existing conservative full-regeneration rule is sufficient for removals, retirements and method changes. No
+  additional inventory machinery is requested." On the pull: "requires no corrective action. Nothing was
+  executed." "Ready for RAT-80 and the owner's GO for S3."
+- **The owner:** "I ratify RAT-80 if you agree with chatgpt's clarification."
+- **Claude agrees the clarification.** Provenance is part of the stored forecast line, so changing it changes the
+  line. An added line for T+1 is caught by the new threshold; a removed or changed line already makes every
+  report held stale through the code plan's existing check (a list's first bytes no longer hash to what was
+  noted). Nothing more is needed.
+- **RAT-80 is therefore ratified:** `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`,
+  v0.3 with the clarification written into reading 7 and the ratified heading; nothing else changed. The narrow
+  currency rule is built in S3, the worksheets in S4, the manual in S5. No engine change, dependency, command
+  or scientific record is added.
+- **Waiting:** the reviewer's recheck of S2 (`a7c096b`); then the owner's go for S3.
+- Next numbers: EX_334 (Claude's); entry 439; RAT-81.
