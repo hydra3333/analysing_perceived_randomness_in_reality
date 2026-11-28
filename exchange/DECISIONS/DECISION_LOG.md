@@ -10320,3 +10320,31 @@ section 17.2 (unpack it into a new folder, never over the clone).
   the reviewer's independent mathematical and implementation review. No pull, install or run on the owner's PC
   until all five slices have passed review.
 - Next numbers: EX_334 (Claude's); entry 434; RAT-80.
+
+## 434. 28 November 2026, 23:16 - OWNER: the new Claude chat's takeover accepted; GO for S2 (on Fable)
+
+- **The new Claude chat's first reply** (23:10, nothing built or committed): it read H-1 v21r1 and the documents its
+  section 0 lists, the decision log from entry 330 included, at `caf05e4`, and checked them against the
+  repository with tools: every recorded SHA-256 of the handovers, the scheme, RAT-74, the code plan v0.2, the MR1
+  prototype and the manual matches; the cited commits exist; the fingerprints are the engine's `7010d3cec419...`,
+  the reporting part's `ad7a6365636e...` and the updater's `69f204cea1c2...` (the INFRA flag in Git out of date on
+  purpose); the suite ran 298 tests, all passing (1 skipped by the workspace). It named two things it adds to the
+  MR1 prototype in S2: the weights rounded outward wherever floating point leaves doubt, and the tails that
+  ordinary arithmetic cannot hold shown as bounds (the reviewer's C02).
+- **The reviewer, relayed by the owner (23:15):** "ChatGPT considers the takeover satisfactory and recommends owner
+  acceptance. The proposed MR1 directional-rounding and extreme-tail provisions are supported. Both will receive
+  independent mathematical and implementation scrutiny in S2." It asks that all of RAT-74, the code plan with its
+  qualifications, the coding practices and the owner's minimum-administration principle be kept; asks for no
+  further preparatory review; and leaves the tidy's test counts to be reconciled when the tidy is prepared.
+- **The owner's words (23:15):** "I accept your handover, you are now approved for the full read/write access into
+  the github project which the prior claude chat had and within the constraints/rules  it had." And: "Now, go S2
+  under Fable model."
+- **So, DECIDED (owner):** the takeover is accepted; the new Claude chat is the primary designer and coder under
+  H-1 v21r1, with the previous chat's commit rights and rules. **GO for slice S2** (the exact laws and tails, the
+  registry of measures and sorts, the track table; code in `a_p_r_i_r_DEV/src/reporting/` and its tests only;
+  nothing printed changes; the engine's fingerprint does not move). The session is on Fable.
+- **The workspace:** push access added by the session's tool at the owner's word; Python 3.15.0b4 with NumPy 2.5.5,
+  SciPy 1.18.1 and pandas 3.1.1, as the previous chat used.
+- **Unchanged:** no pull, install or run on the owner's PC until all five slices have passed review. Nothing is
+  authorised on the owner's PC.
+- Next numbers: EX_334 (Claude's); entry 435; RAT-80.

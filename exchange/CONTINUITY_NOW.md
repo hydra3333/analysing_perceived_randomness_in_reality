@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 28 November 2026, 23:01 Australia/Adelaide (entry 433: RAT-78, H-1 v21r1).
+**Last updated:** 28 November 2026, 23:16 Australia/Adelaide (entry 434: the takeover accepted; GO for S2).
 
 ## For the owner: NOW
 
+- **THE NEW CLAUDE CHAT'S TAKEOVER IS ACCEPTED; GO FOR S2 (entry 434; 28 November 2026).** The owner accepted
+  the takeover from H-1 v21r1 (the reviewer recommended it) and gave the go for slice S2 on Fable. **In hand
+  (Claude):** S2, in `a_p_r_i_r_DEV/src/reporting/` and its tests; nothing printed changes. **The owner must not
+  pull and run `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **RAT-78: H-1 v21r1 IS INSTALLED (entry 433; 28 November 2026).** Both handovers in force are of this evening:
   H-1 v21r1 (RAT-78) and H-2 v16 (RAT-79). **Next:** a new Claude chat, started with the v21r1 blurb, writes slice
   S2 on the owner's go (Fable); the reviewer then reads it. **The owner must not pull and run `a_p_r_i_r_DEV`
