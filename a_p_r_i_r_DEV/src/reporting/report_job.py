@@ -27,6 +27,7 @@ What uses it
 from __future__ import annotations
 
 import argparse
+import traceback
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,8 +42,9 @@ GAMES = ('POWERBALL', 'OZLOTTO')
 # The folders of a game's reports folder whose every file is made again (the README and the side file of making
 # times lie beside them).
 REPORT_FOLDERS = ('league', 'next', 'ov1')
-# The exit codes of Run_Reports.bat: every report asked for is made; reports were made but at least one game was
-# refused or did not finish; nothing was made (the tree, its lock, or every game asked for refused).
+# The exit codes of Run_Reports.bat: every report asked for is made; at least one game was refused or failed while
+# another was made, or a game failed part way (its reports may be partly written); nothing was written (the tree,
+# its lock, or every game asked for was refused before any report was made).
 EXIT_DONE, EXIT_INCOMPLETE, EXIT_REFUSED = 0, 1, 2
 
 
@@ -112,7 +114,8 @@ def run_reports(tree_root: Path, games, *, now=None, say=print) -> int:
     tree_root: the tree's folder.  games: for example ('POWERBALL', 'OZLOTTO').
     now: the clock (a test passes its own).  say: prints one line.
     Returns EXIT_DONE, EXIT_INCOMPLETE or EXIT_REFUSED (see above). A refused game is named with the reason and
-    what to do; the other games are still made.
+    what to do; a game whose reading or making fails for any other cause is named with the fault. Either way the
+    other games are still made, and the run does not end as done.
     """
     now = now or (lambda: datetime.now(timezone.utc))
     started = now().astimezone().strftime('%Y-%m-%d %H:%M')
@@ -120,16 +123,22 @@ def run_reports(tree_root: Path, games, *, now=None, say=print) -> int:
         settings = enter_tree(Path(tree_root))
         say(f'REPORTS - START - {started} - the {settings.role} tree at {settings.tree_root}')
         with tree_lock(settings.tree_root, 'reports', started):
-            made, refused = 0, 0
+            made, refused, failed = 0, 0, 0
             for game_id in games:
                 try:
                     records, exploratory = load_game(settings.tree_root, game_id)
+                    records.role = settings.role
+                    counts = make_reports(records, exploratory, started)
                 except InputsRefused as refusal:
                     refused += 1
                     say(f'{game_id}: REFUSED: {refusal}')
                     continue
-                records.role = settings.role
-                counts = make_reports(records, exploratory, started)
+                except Exception as fault:      # one game's fault must not keep the other game from its reports
+                    failed += 1
+                    say(f'{game_id}: THE REPORTS WERE NOT MADE ({type(fault).__name__}: {fault}). Its reports on '
+                        f'disk may not be current. When the cause is put right, run Run_Reports.bat again.')
+                    say(traceback.format_exc())
+                    continue
                 made += 1
                 say(f'{game_id}: reports made through draw {records.results.last_draw}: '
                     f'{counts["report files"]} report files written, {counts["reports removed"]} removed')
@@ -138,9 +147,11 @@ def run_reports(tree_root: Path, games, *, now=None, say=print) -> int:
         say('REPORTS - END - refused; nothing was written.')
         return EXIT_REFUSED
     say(f'REPORTS - END - {now().astimezone().strftime("%Y-%m-%d %H:%M")} - '
-        + ('every game asked for is reported.' if not refused
-           else f'{refused} of {len(games)} games refused; see above.'))
-    return EXIT_DONE if not refused else EXIT_INCOMPLETE if made else EXIT_REFUSED
+        + ('every game asked for is reported.' if not refused + failed
+           else f'{refused} of {len(games)} games refused and {failed} failed; see above.'))
+    if not refused + failed:
+        return EXIT_DONE
+    return EXIT_INCOMPLETE if made or failed else EXIT_REFUSED
 
 
 def main(arguments, tree_root: Path) -> int:

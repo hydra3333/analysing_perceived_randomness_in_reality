@@ -154,7 +154,7 @@ class TheScienceIdentity(fx.JobCase):
         self.assertIsNone(science_identity.read_identity(tree, fx.GAME))
         code, said = run_reports(tree, (fx.GAME,))
         self.assertEqual(code, report_job.EXIT_REFUSED, said)
-        self.assertTrue(any('there is no record of what its stored science was made from' in line for line in said))
+        self.assertTrue(any('no usable record of what its stored science was made from' in line for line in said))
 
     def test_a_game_that_stops_leaves_no_identity(self):
         tree = self.tree()
@@ -215,6 +215,78 @@ class TheScienceIdentity(fx.JobCase):
         code, said = run_reports(tree, (fx.GAME,))
         self.assertEqual(code, report_job.EXIT_REFUSED, said)
         self.assertTrue(any('E_901/TOY_NEW_V1: a method now installed' in line for line in said), said)
+
+    def test_a_readable_file_of_another_form_is_not_an_identity_and_raises_nothing(self):
+        tree = self.tree()
+        fx.run_job(tree)
+        path = science_identity.identity_path(tree, fx.GAME)
+        good = json.loads(path.read_bytes())
+        self.assertTrue(science_identity.well_formed(good, fx.GAME))
+        for label, change in (
+                ('not a record', lambda d: []),
+                ('methods is a text', lambda d: {**d, 'methods': 'none'}),
+                ('a method without its identity', lambda d: {**d, 'methods': [{'fingerprint': 'ab'}]}),
+                ('no series', lambda d: {k: v for k, v in d.items() if k != 'series'}),
+                ('a series file recorded as absent', lambda d: {**d, 'series': {**d['series'], 'prevailing': None}}),
+                ('the blocked reason is a number', lambda d: {**d, science_identity.BLOCKED_KEY: 7}),
+                ('another game', lambda d: {**d, 'game': 'OZLOTTO'}),
+                ('no results part', lambda d: {**d, 'results': None})):
+            path.write_bytes(json.dumps(change(dict(good))).encode('ascii'))
+            self.assertIsNone(science_identity.read_identity(tree, fx.GAME), label)
+            code, said = run_reports(tree, (fx.GAME,))
+            self.assertEqual(code, report_job.EXIT_REFUSED, (label, said))
+            self.assertTrue(any('no usable record' in line for line in said), (label, said))
+        path.write_bytes(json.dumps({**good, science_identity.BLOCKED_KEY: 'a reason in words'}).encode('ascii'))
+        self.assertEqual(science_identity.read_identity(tree, fx.GAME)[science_identity.BLOCKED_KEY],
+                         'a reason in words')
+
+    def test_a_series_with_no_line_is_reported_and_a_missing_series_file_is_refused(self):
+        tree = self.tree()
+        code, said = fx.run_job(tree)
+        self.assertTrue(any('prevailing OV-1: starts at draw' in line and 'no line yet' in line for line in said), said)
+        self.assertEqual(fx.ledger_lines(tree), [], 'the second series holds its header line and no other')
+        self.assertEqual(run_reports(tree, (fx.GAME,))[0], report_job.EXIT_DONE)
+        (tree / 'results/research' / fx.GAME / 'ov1' / 'prevailing.jsonl').unlink()
+        code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_REFUSED, said)
+        self.assertTrue(any('the prevailing OV-1 series: its file is missing' in line for line in said), said)
+
+    def test_a_method_that_fails_keeps_its_valid_lines_and_the_identity_shows_how_far_they_run(self):
+        # The reviewer's S1-C02: a finished scientific pass with a valid but shorter history is not an
+        # interrupted one. Its identity is written, and says how far each method's lines run.
+        tree = self.tree(variants=('TOY_A_V1', ('TOY_B_V1', {'crash_at': [1156]})))
+        code, said = fx.run_job(tree)
+        self.assertEqual(code, 1, said)
+        stored = science_identity.read_identity(tree, fx.GAME)
+        methods = {method['identity']: method for method in stored['methods']}
+        self.assertEqual(methods['E_901/TOY_A_V1']['last_scored'], fx.LAST_AT_START)
+        self.assertEqual(methods['E_901/TOY_B_V1']['last_scored'], 1155)
+        code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_DONE, said)
+
+    def test_a_fault_in_one_games_reports_does_not_keep_the_other_game_from_its_reports(self):
+        tree = fx.make_tree(self.root / 'both')
+        for game_id in GAMES:
+            fx.write_results(tree, game_id, FIRST_LAST[game_id])
+        fx.add_toy_variant(tree, 'E_901', 'TOY_A_V1')
+        fx.run_job(tree, games=GAMES)
+        real = report_job.make_reports
+
+        def faulty(records, exploratory, made_at):
+            """Fail for the first game only."""
+            if records.game_id == 'POWERBALL':
+                raise OSError('a planted fault while writing')
+            return real(records, exploratory, made_at)
+
+        with mock.patch.object(report_job, 'make_reports', side_effect=faulty):
+            code, said = run_reports(tree)
+        self.assertEqual(code, report_job.EXIT_INCOMPLETE, said)
+        self.assertTrue(any('POWERBALL: THE REPORTS WERE NOT MADE' in line and 'may not be current' in line
+                            for line in said), said)
+        self.assertTrue(any(line.startswith('OZLOTTO: reports made') for line in said), said)
+        with mock.patch.object(report_job, 'make_reports', side_effect=OSError('planted')):
+            code, said = run_reports(tree, ('POWERBALL',))
+        self.assertEqual(code, report_job.EXIT_INCOMPLETE, 'a fault part way is never "nothing was written"')
 
     def test_one_game_refused_and_one_made_is_incomplete(self):
         tree = fx.make_tree(self.root / 'both')

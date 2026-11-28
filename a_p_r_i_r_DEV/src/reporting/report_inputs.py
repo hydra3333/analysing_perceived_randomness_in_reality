@@ -48,13 +48,16 @@ class InputsRefused(Exception):
 
 
 def read_series(tree_root: Path, game_id: str, which: str, kind: str) -> list:
-    """The lines of one stored OV-1 series, each {'line', 'content', 'audit'}; [] if the file holds none.
-    Refuses (InputsRefused) a series file that cannot be read."""
+    """The lines of one stored OV-1 series, each {'line', 'content', 'audit'}; [] for a series that holds its
+    header line and no other (a legitimate series with no line yet).
+    Refuses (InputsRefused) a series file that is missing, holds no complete line, or cannot be read."""
     try:
         listed = lists.read_list(ov1_ledger.ledger_path(tree_root, game_id, which), kind)
     except lists.ListFault as fault:
         raise InputsRefused(f'{game_id}: the {kind.lower()} OV-1 series cannot be read ({fault}). {PUT_RIGHT}')
-    return listed.lines if listed is not None else []
+    if listed is None:
+        raise InputsRefused(f'{game_id}: the {kind.lower()} OV-1 series file is missing or empty. {PUT_RIGHT}')
+    return listed.lines
 
 
 def load_game(tree_root: Path, game_id: str) -> tuple:
@@ -95,9 +98,9 @@ def load_game(tree_root: Path, game_id: str) -> tuple:
     records.foreign = lists_of_variants_not_installed(tree_root, game_id, in_tree)
     stored = science_identity.read_identity(tree_root, game_id)
     if stored is None:
-        raise InputsRefused(f'{game_id}: there is no record of what its stored science was made from (the last '
-                            f'research job did not finish this game, or none has run since the reports moved out '
-                            f'of the engine). {PUT_RIGHT}')
+        raise InputsRefused(f'{game_id}: there is no usable record of what its stored science was made from (the '
+                            f'last research job did not finish this game, none has run since the reports moved '
+                            f'out of the engine, or the record is damaged). {PUT_RIGHT}')
     unlike = science_identity.differences(stored, science_identity.identity_of(records, engine_now))
     if unlike:
         raise InputsRefused(f'{game_id}: the stored science has changed since the research job last finished this '

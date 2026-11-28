@@ -107,6 +107,9 @@ def write_identity(records, engine_fingerprint: str, blocked: str | None) -> Pat
     """
     document = identity_of(records, engine_fingerprint)
     document[BLOCKED_KEY] = blocked
+    if not well_formed(document, records.game_id):          # a series file missing, or a reason that is not text
+        raise ValueError(f'{records.game_id}: the science identity cannot be written: a series file is missing or '
+                         f'the blocked reason is not a text ({blocked!r}).')
     path = identity_path(records.tree_root, records.game_id)
     staged = path.with_name(path.name + '.writing')
     staged.write_bytes(windows_lines(json.dumps(document, indent=1, sort_keys=True) + '\n').encode('ascii'))
@@ -114,33 +117,58 @@ def write_identity(records, engine_fingerprint: str, blocked: str | None) -> Pat
     return path
 
 
+def is_file_identity(value) -> bool:
+    """True if a value is a file's identity as file_identity gives it: [size, SHA-256]."""
+    return (type(value) is list and len(value) == 2 and type(value[0]) is int and type(value[1]) is str)
+
+
+def well_formed(document, game_id: str) -> bool:
+    """True if a value read from an identity file has the form write_identity gives it, for this game: the
+    format and the game; the engine's fingerprint; the results' part; the list of methods, each a record with
+    its identity; the methods not installed; both series files' identities (a series file always exists after a
+    job, with its header line even when it holds no line, so None is not accepted here); and the blocked key,
+    whose value is a text or null. Only the form is checked: differences() compares the values."""
+    if type(document) is not dict or document.get('format') != IDENTITY_FORMAT or document.get('game') != game_id:
+        return False
+    series, methods = document.get('series'), document.get('methods')
+    return (type(document.get('engine_fingerprint')) is str and type(document.get('results')) is dict
+            and type(document.get('not_installed')) is list
+            and type(methods) is list
+            and all(type(method) is dict and type(method.get('identity')) is str for method in methods)
+            and type(series) is dict
+            and all(is_file_identity(series.get(which)) for which in ('prevailing', 'exploratory'))
+            and BLOCKED_KEY in document
+            and (document[BLOCKED_KEY] is None or type(document[BLOCKED_KEY]) is str))
+
+
 def read_identity(tree_root: Path, game_id: str) -> dict | None:
-    """A game's identity as stored, or None if there is none or it cannot be read as one (no format, another
-    game, or no blocked key)."""
+    """A game's identity as stored, or None if there is none or what is there is not one: a file that cannot be
+    read, is not JSON, or is JSON of another form (see well_formed), for example a blocked reason that is
+    neither a text nor null. Never raises on a file's content."""
     path = identity_path(tree_root, game_id)
     try:
         document = json.loads(path.read_bytes().decode('ascii'))
     except (OSError, ValueError):
         return None
-    if (not isinstance(document, dict) or document.get('format') != IDENTITY_FORMAT
-            or document.get('game') != game_id or BLOCKED_KEY not in document):
-        return None
-    return document
+    return document if well_formed(document, game_id) else None
 
 
 def differences(stored: dict, now: dict) -> list:
-    """What differs between a stored identity and the one worked out now, in plain words, for example
-    ['the accepted results file', 'E_002/RECUR_MEAN_ALL_V1: its scores list']; [] if they agree. The blocked
-    reason is not compared (it is known only to the job)."""
+    """What differs between a stored identity (as read_identity returns it, so well formed) and the one worked
+    out now, in plain words, for example ['the accepted results file', 'E_002/RECUR_MEAN_ALL_V1: scores']; [] if
+    they agree. A series file that is missing now is named as missing: a series with no line still has its file,
+    with its header line. The blocked reason is not compared (it is known only to the job)."""
     found = []
     for key, words in (('engine_fingerprint', 'the engine'), ('results', 'the accepted results file'),
                        ('not_installed', 'the methods with results but no software here')):
         if stored.get(key) != now.get(key):
             found.append(words)
     for which in ('prevailing', 'exploratory'):
-        if (stored.get('series') or {}).get(which) != now['series'][which]:
+        if now['series'][which] is None:
+            found.append(f'the {which} OV-1 series: its file is missing')
+        elif stored['series'][which] != now['series'][which]:
             found.append(f'the {which} OV-1 series')
-    theirs = {method.get('identity'): method for method in stored.get('methods') or []}
+    theirs = {method['identity']: method for method in stored['methods']}
     ours = {method['identity']: method for method in now['methods']}
     for identity in sorted(set(theirs) ^ set(ours)):
         found.append(f'{identity}: ' + ('a method now installed' if identity in ours else 'no longer installed'))
