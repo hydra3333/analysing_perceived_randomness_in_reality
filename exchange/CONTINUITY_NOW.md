@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 09:19 Australia/Adelaide (entry 436: S2's four corrections committed, `a7c096b`).
+**Last updated:** 29 November 2026, 09:28 Australia/Adelaide (entry 437: the numbers worksheets proposed for S4).
 
 ## For the owner: NOW
 
+- **EXCEL NUMBERS WORKSHEETS PROPOSED FOR S4 (entry 437; 29 November 2026):** the owner's proposal, agreed by Claude
+  with ten readings, in `exchange/Claude_Reporting_Numbers_Worksheets_Addition_v0_3_20261129.md`; for the
+  reviewer, then the owner's ratification (RAT-80). S3 builds its T+1 currency rule inside the existing
+  inventory. **The owner pulled by accident:** nothing is to be started in DEV; nothing needs undoing.
 - **REPORTING SLICE S2: THE REVIEWER'S FOUR CORRECTIONS ARE COMMITTED (entry 436; 29 November 2026), `a7c096b`.** The
   reviewer read S2 (`9413a82`): CONDITIONAL PASS, four focused corrections (reproducibility; true ties and
   ordering; too little history; the numerical limit). All four are met, in the reporting library and its tests

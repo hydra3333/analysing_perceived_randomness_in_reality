@@ -10439,3 +10439,31 @@ section 17.2 (unpack it into a new folder, never over the clone).
   ranking reports; Opus is enough for it). A short refresh of H-1 is due once S2 has passed. No pull, install or
   run on the owner's PC until all five slices have passed.
 - Next numbers: EX_334 (Claude's); entry 437; RAT-80.
+
+## 437. 29 November 2026, 09:28 - OWNER: the Excel numbers worksheets proposed for S4; an accidental pull
+
+- **The owner's proposal, v0.2 (29 November 2026), relayed to Claude:** "I have a proposed addition for xlsx in
+  S4, if it is OK please add it to S4." One worksheet a game in the existing workbook (Powerball Numbers;
+  OZLOTTO Numbers): for each variant and readout, the actual numbers of draw T as recorded, the stored forecast
+  for T, the stored division won, and the stored forecast for T+1, with match highlighting and status words.
+  Presentation only. **The owner's clarification:** "please consider their T+1 forecast dependency during S3's
+  report inventory and currency implementation ... Please accommodate this using the simplest approach within
+  the existing inventory mechanism. No separate machinery or premature S4 implementation is requested."
+- **Claude agrees:** `exchange/Claude_Reporting_Numbers_Worksheets_Addition_v0_3_20261129.md` holds the owner's
+  v0.2 unchanged in substance (made ASCII and wrapped) and Claude's ten readings for the build (section 10).
+  Checked against the records: the accepted results files hold the numbers unsorted, with the supplementaries;
+  the stored forecast keeps TOP best first and WORST worst first; the stored score keeps each readout's division
+  (0 is no prize); the forecast's envelope says whether the result was on file. Nothing new is stored, no
+  engine file changes, no dependency is added. The T+1 rule is a second threshold in S3's existing staleness
+  check; S4 builds the worksheet.
+- **For:** the reviewer's reading, then the owner's ratification (it would be RAT-80). Until then it authorises
+  nothing; S3 does not wait for it.
+- **An accidental pull (the owner):** "I accidentally did a git pull but nothing further. chatgpt says it's ok
+  as long as I do nothing else and we'll sort it out later." Claude's reading: the pull changed only the
+  software of the repository on the owner's PC, the real DEV tree's included (its settings, environment,
+  results and accepted results are not tracked by Git and were not touched). QA and PROD are separate copies and
+  were not touched. Nothing runs from a pull. The software now there includes S1's engine change, so anything
+  started in DEV now would rebuild DEV's science before the five slices have passed: **nothing is to be started
+  in DEV.** Nothing needs undoing: the owner's pull after all five slices brings the same files forward.
+- **Unchanged:** no pull, install or run on the owner's PC until all five slices have passed review.
+- Next numbers: EX_334 (Claude's); entry 438; RAT-80.
