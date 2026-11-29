@@ -4,11 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 03:01 Australia/Adelaide (entry 481: stage 1.5 done for now; GO for
-phase 2).
+**Last updated:** 30 November 2026, 03:18 Australia/Adelaide (entry 482: the phase 2 design, candidate
+v0.1).
 
 ## For the owner: NOW
 
+- **THE PHASE 2 DESIGN IS WRITTEN, CANDIDATE v0.1 (entry 482; 30 November 2026): `c285d8c`.**
+  `exchange/Claude_Reporting_Phase_2_Design_v0_1_20261130.md`, with the script of its checks beside it. Nothing in it is
+  agreed or built. **Waiting on the owner:** to read it and relay it to the reviewer; its section 10 has ten
+  points for decision (four his alone). **Then:** the reviewer's independent reading; code only after
+  agreement, on Opus, in six slices; reporting part only. **The Fable task is finished.**
 - **GO FOR PHASE 2 OF THE REPORTING PART (entry 481; 30 November 2026).** The rest of stage 1.5 "looks ok".
   Phase 2 (RAT-74 A13): MR16 and MR5; MR10, MR10.BOTTOM, MR11; the draw-detail sheet; "observations worth
   inspecting" (with item 7 of entry 470); charts. **Waiting on the owner:** his go to switch to Fable (High) for

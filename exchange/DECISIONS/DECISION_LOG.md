@@ -11325,3 +11325,30 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Claude, by the owner's model rule:** the design comes first and is a statistical design, so "Suggest
   switching to Fable (High) for this"; waiting for his go. The design goes to the reviewer before any code.
 - Next numbers: EX_334 (Claude's); entry 482; RAT-92.
+
+## 482. 30 November 2026, 03:18 - CLAUDE: the phase 2 design, candidate v0.1 (c285d8c), for the owner and the reviewer
+
+- **The owner's "go" to Fable for the design** (after entry 481). One paper for all of phase 2, as recommended.
+- **Committed, `c285d8c`:** `exchange/Claude_Reporting_Phase_2_Design_v0_1_20261130.md`
+  (SHA-256 `d9a53b984b54...`) and the script of its checks,
+  `exchange/Claude_Reporting_Phase_2_Design_Checks_v0_1_20261130.py`
+  (SHA-256 `937e6e94be8e...`). **A candidate: nothing in it is agreed, ratified or built.**
+- **What it proposes** (reporting part only; no engine file; everything needed is already stored: each forecast
+  line holds the scores and the frozen ranking of every barrel): MR16 (three new tests a track, M2 to M4; its
+  other events are MR4's and MR7.PB's, counted once), MR5, MR10, MR10.BOTTOM and MR11 in a new table of methods;
+  a hit-rate table; the workbook's Methods, Hit rates, two Draw detail, Worth inspecting and Charts sheets.
+- **The statistics found:** MR16's events and MR11 have exact luck figures. MR5's is approximate (within about
+  0.01 in Z at 3 with forecasts held fixed, 449 draws); **proposed beside it: MR5.FROZEN,** exact, on the frozen
+  order. **MR10's normal figure is lopsided:** a shown Z of +3.00 is truly about +2.95 with 449 Powerball draws,
+  +2.92 with 236 Oz Lotto draws and +2.83 with 30 draws; proposed: shown as R3 defines it, with that said.
+- **Item 7 of entry 470 (the blue):** on working it through, no simulation is needed. Proposed: blue for the
+  five tests in which a track stands furthest out (always up to five, a descriptive order); apart from it, what
+  is beyond a yardstick (most draws: nothing); "stands high in several lists" as a description with no chance,
+  because the lists share the same hits. This revises entry 470's "a fair-draw reference that keeps the
+  dependencies": a share of 0.05 over a list holds under any dependence.
+- **The script** reproduces R3's MR16 reference table exactly and makes every figure the paper states; it uses
+  no draw result and no stored record.
+- **Ten points for decision** (the paper's section 10): six for the owner and the reviewer, four for the owner.
+- **Next:** the owner reads it; the reviewer's independent reading; code only after agreement (Opus), in six
+  slices. **The Fable task is finished:** the reading round and the code need only Opus.
+- Next numbers: EX_334 (Claude's); entry 483; RAT-92.
