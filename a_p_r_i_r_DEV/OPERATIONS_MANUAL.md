@@ -309,15 +309,27 @@ in a tree makes the latest draw's alone.
 
 **After `ALL`, a game keeps a ranking report for every scored draw, and keeps them all current.** A run then makes
 again only what is stale. After an ordinary draw that is the new draw's reports. But a change that alters every draw's
-figures makes them all again, which may take about as long as the `ALL` did (not yet measured): a change to the
+figures makes them all again, which takes about as long as the `ALL` did (about 3 minutes in DEV): a change to the
 engine, the reporting part, a method added or changed, a retirement, a correction of an earlier draw's result, the
 sorts switched on (the text reports only), and a copy of data from another tree (the reports name the tree that made
 them). `Run_Reports.bat` says why when it finds reports stale (`<GAME>: reports held are stale: ...`); the research
 job makes them again without saying so. To give up the complete set, delete that game's `reports` folder when no
 command is running in the tree: the next run makes the latest draw's reports and every other print-out again.
 
-**Times on this PC: not yet measured.** The time and disk space of `LAST`, `ALL` and `ALL --workbooks` are measured
-in DEV first, before the reports are installed in QA or PROD, and this manual will give them.
+**Times and sizes on this PC** (measured in DEV on 29 November 2026, Powerball through draw 1593 and Oz Lotto
+through 1710; decision log entry 460):
+
+| Run | Time, both games | Reports folders afterwards (Powerball + Oz Lotto) |
+|---|---|---|
+| `Run_Reports.bat` (LAST), nothing stale | under a second | the latest draw only, about 1.4 MB + 0.9 MB |
+| `Run_Reports.bat ALL` | about 3 minutes (Powerball about 134 s, Oz Lotto about 34 s) | 455 MB + 124 MB = **579 MB**, 10,487 files |
+| `Run_Reports.bat ALL --workbooks` | about 5 minutes | 548 MB + 153 MB = **701 MB**, 11,170 files |
+
+A workbook takes about a quarter of a second and 0.2 MB (Powerball), a little less for Oz Lotto. Each new draw
+adds about 1.2 MB (Powerball) and 0.7 MB (Oz Lotto) to the complete set. **What the trees keep** (the owner,
+entry 461): every draw's text and CSV reports, and the latest draw's workbook alone (`ALL` without
+`--workbooks`); any earlier draw's workbook is made on demand with `Run_Reports.bat DRAW n --game ...`. Every
+backup of a tree holds its reports, so backups grow with them.
 
 **Choosing the reports: `REPORT_SETTINGS.ini`.** Without one, every format is made and the default sorts have
 text reports (16 for Powerball, 11 for Oz Lotto). To change them, copy `REPORT_SETTINGS.example.ini` to
@@ -391,7 +403,7 @@ All software is written in DEV, in the Git repository, and committed there. It r
        set PYTHONPATH=src;src\methods;tests
        .venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_research_*.py"
 
-   About four minutes in the cloud, all on invented draws: 526 pass there (29 November 2026). A few need the
+   About four minutes in the cloud, all on invented draws: 529 pass there (29 November 2026). A few need the
    frozen first system beside the tree and are skipped where it is absent.
 2. **Run DEV's own job** (`Run_Research.bat --no-update` is enough) and look at its totals.
 3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`. A flag records the fingerprint of the files as they
@@ -424,7 +436,7 @@ install is the protection.
 | a method's own files | that method's whole history, both games | a small part of a full fill |
 | a helper shared by several methods (`_shared\`, a family's core) | every method that uses it (`Who_Uses.bat` lists them) | depends on how many |
 | the engine: anything under `src\` outside the methods, the updater and the reporting part | everything, both games | about 49 minutes |
-| the reporting part (`src\reporting\`) | no forecast or score; every ranking report held is made again (section 2) | the latest draw's alone: small; after `ALL`: may be about as long as `ALL` (not yet measured) |
+| the reporting part (`src\reporting\`) | no forecast or score; every ranking report held is made again (section 2) | the latest draw's alone: a second or two; after `ALL`: about as long as `ALL`, about 3 minutes |
 | the updater (`src\updater\`), a launcher (`*.bat`) or this manual | nothing | none |
 
 A rebuild prints one `REBUILD:` line saying why. An engine change deletes the stored results of **both games**,
@@ -501,7 +513,9 @@ and 451):** each step on your own go, in DEV, from a plain command window in DEV
 7. **Only then** QA and PROD, by the route you choose after the proof: **route A,** DEV to QA to PROD
    (`Install.bat QA`, then `Install.bat PROD`); or **route B,** DEV to PROD (`Install.bat PROD`), then
    `Copy_From_PROD.bat both QA`. Each is as steps 3 to 6 at the start of this section, and each tree's own job
-   makes everything again there.
+   makes everything again there. On route B (the owner's choice, entry 458), run `Run_Reports.bat ALL` in PROD
+   after its install: `Copy_From_PROD.bat both QA` then carries every draw's reports to QA, and QA's own job makes
+   them again as QA's (about 3 minutes), so QA needs no `ALL` of its own.
 
 **What the comparison can say:**
 
@@ -714,7 +728,7 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `... could not be replaced (...). Is it open in Excel? ...` | recoverable | a workbook is held open, so it was left as it was and is listed `NOT CURRENT` in `made_times.csv` | close it in Excel; `Run_Reports.bat` |
 | `<GAME>: REFUSED: ... Its existing reports cannot be certified current; nothing was written for <GAME>.` | REFUSED | `REPORT_SETTINGS.ini` is wrong, a `DRAW` is not a scored draw, the tree's accepted results cannot be read, or the tree has no record of what its science was made from (it has never run `Run_Research.bat`) | read it; it says what to put right. A cause of one game's alone leaves the other game's reports made |
 | `<GAME>: THE REPORTS WERE NOT MADE (...)` (`Run_Reports`, exit 1) | recoverable | a fault in the reporting part itself; its traceback follows | report it with the traceback |
-| `<GAME>: reports held are stale: ...` | information | `Run_Reports` found reports made from something that has since changed, and says what; it makes them again | nothing; it may take about as long as `ALL` (section 2) |
+| `<GAME>: reports held are stale: ...` | information | `Run_Reports` found reports made from something that has since changed, and says what; it makes them again | nothing; it takes about as long as `ALL`, about 3 minutes (section 2) |
 | `<GAME>: switched off in ...REPORT_SETTINGS.ini: ...` | information | which formats are off, and which complete format is still written | nothing, if that is what you meant |
 | `REFUSED: "..." is not something the reports can be asked for ...`, `REFUSED: DRAW needs one game ...`, `REFUSED: --workbooks goes with ALL only ...` | REFUSED | `Run_Reports` was typed wrongly (Appendix B); nothing was written | correct the command |
 

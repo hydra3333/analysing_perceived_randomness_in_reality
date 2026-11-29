@@ -10,6 +10,7 @@ and 428; doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md
 import hashlib
 import json
 import shutil
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -71,6 +72,7 @@ def command(tree: Path, *words) -> tuple:
 
 
 _real_run_reports = report_job.run_reports
+_real_csv_report = report_job.ranking_reports.csv_report
 
 
 def reports_folder(tree: Path, game_id: str = fx.GAME) -> Path:
@@ -473,6 +475,45 @@ class WhichDrawsAreReported(fx.JobCase):
         self.assertTrue(any('the inventory cannot be read' in line and 'start again with LAST' in line
                             for line in said), said)
         self.assertEqual(ranked_draws(tree), [fx.LAST_AT_START])
+
+
+class TheSummaryLines(fx.JobCase):
+    """What Run_Reports.bat says of each game: each count and each second is its own (entries 460 and 461)."""
+
+    def test_the_seconds_line_gives_the_rows_and_the_csv_each_its_own_figure(self):
+        counts = report_job.ReportCounts()
+        counts[report_job.TABLE_ROWS_SECONDS], counts['seconds ' + inventory.TABLES] = 1.25, 2.5
+        counts['seconds ' + inventory.TEXT], counts['seconds ' + inventory.WORKBOOKS] = 4.0, 8.0
+        counts['seconds laws'], counts['seconds print-outs'] = 16.0, 0.5
+        self.assertEqual(report_job.timing_line(fx.GAME, counts, 0.75),
+                         f'{fx.GAME}: seconds: reading 0.8, laws 16.0, tables 1.2, text 4.0, CSV 2.5, workbooks 8.0, '
+                         f'print-outs 0.5')
+
+    def test_a_real_run_times_the_rows_apart_from_the_csv(self):
+        tree = self.tree()
+        fx.run_job(tree)
+        with mock.patch.object(report_job.ranking_reports, 'csv_report',
+                               side_effect=lambda made: (time.sleep(0.3), _real_csv_report(made))[1]):
+            code, said = run_reports(tree, (fx.GAME,), report_job.Request(mode=report_job.ALL))
+        self.assertEqual(code, report_job.EXIT_DONE, said)
+        line = next(line for line in said if line.startswith(f'{fx.GAME}: seconds: '))
+        figures = dict(part.rsplit(' ', 1) for part in line.split(': ', 2)[2].split(', '))
+        self.assertGreater(float(figures['CSV']), 0.3 * 14 - 0.1, line)
+        self.assertLess(float(figures['tables']), float(figures['CSV']) / 2, line)
+
+    def test_other_report_files_does_not_count_the_ranking_reports(self):
+        tree = self.tree()
+        fx.run_job(tree)
+        code, said = run_reports(tree, (fx.GAME,), report_job.Request(mode=report_job.ALL))
+        self.assertEqual(code, report_job.EXIT_DONE, said)
+        # 14 draws of 16 text reports and a CSV, and the latest draw's workbook: 239 ranking files
+        self.assertIn(f'{fx.GAME}: reports made: 239 ranking files written for 14 draws, 18 removed; 0 other report '
+                      f'files written, 0 removed', said, 'the print-outs were made by the job and are unchanged')
+        for name in reports_folder(tree).glob('next/*'):
+            name.unlink()
+        code, said = run_reports(tree, (fx.GAME,))
+        self.assertIn(f'{fx.GAME}: reports made: 0 ranking files written for 0 draws, 0 removed; 2 other report '
+                      f'files written, 0 removed', said)
 
 
 class KeepingReportsCurrent(fx.JobCase):

@@ -36,7 +36,8 @@ Which part of the design it carries out
     doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md (RAT-80) section 7 and section 10
     reading 7 (a workbook through draw T is also stale when a forecast for T + 1 changes); A8.3 (which workbooks
     are kept; an explicit workbook request with the format switched off is said) and A10 (the workbook that Excel
-    holds open); the code plan v0.2 section 7.
+    holds open); the code plan v0.2 section 7; and the summary lines put right after the owner's MEASURE in DEV
+    (decision log entries 460 and 461).
 
 Which of the project's own modules it uses
     reporting.fair_laws        the game's laws and the answers to every request of a run
@@ -83,6 +84,13 @@ REPORT_FOLDERS = ('next', 'ov1')
 LEAGUE_FOLDER = 'league'
 # What can be asked of the ranking reports (A10).
 LAST, DRAW, ALL = 'LAST', 'DRAW', 'ALL'
+# The counters of ReportCounts that the run's summary lines print: the seconds spent making the table of each
+# draw's rows (which every format of that draw is written from), and the report files other than the ranking
+# reports that a run wrote. (The seconds of each format are 'seconds <kind>' with kind inventory.TEXT, TABLES or
+# WORKBOOKS; TABLES is 'tables', so the rows' counter has a name of its own. Both faults were found in the owner's
+# MEASURE run in DEV, decision log entry 460.)
+TABLE_ROWS_SECONDS = 'seconds table rows'
+OTHER_FILES_WRITTEN = 'other report files'
 # Why a workbook on disk is not current, for made_times.csv; and what the run says to do about it.
 HELD_OPEN = 'it could not be replaced or removed; is it open in Excel?'
 HELD_OPEN_WORDS = ('Is it open in Excel? It is left as it is and listed NOT CURRENT in made_times.csv; close it and '
@@ -410,7 +418,7 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
                 failures.append(f'{plan.game_id} draw {draw}, every format: {type(fault).__name__}: {fault}')
                 failed_draws.add(draw)
                 continue
-            counts['seconds tables'] += time.perf_counter() - started
+            counts[TABLE_ROWS_SECONDS] += time.perf_counter() - started
             for kind in sorted(plan.make[draw]):
                 started = time.perf_counter()
                 names = []
@@ -469,7 +477,9 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
     def write(name: str, content: str) -> None:
         """Write one report if its bytes differ, and note that this run made it."""
         made.add(name)
-        counts['report files'] += writer.write(name, content)
+        written = writer.write(name, content)
+        counts['report files'] += written
+        counts[OTHER_FILES_WRITTEN] += written
 
     league = writer.root / LEAGUE_FOLDER
     if league.is_dir():
@@ -493,8 +503,9 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
     counts['reports removed'] = remove_reports_no_longer_made(writer.root, made)
     explainer = ranking_reports.csv_columns_name(game_id)   # what every column of the CSV holds: one for the game
     if settings.wants(report_settings.CSV):
-        counts['report files'] += writer.write(explainer, ranking_reports.csv_columns_text(
-            fair_laws.laws_of_game(game_id)))
+        written = writer.write(explainer, ranking_reports.csv_columns_text(fair_laws.laws_of_game(game_id)))
+        counts['report files'] += written
+        counts[OTHER_FILES_WRITTEN] += written
     elif (writer.root / explainer).is_file():
         (writer.root / explainer).unlink()
         counts['reports removed'] += 1
@@ -508,9 +519,11 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
 
 def timing_line(game_id: str, counts: ReportCounts, reading: float) -> str:
     """The timings of one game's reports, the MEASURE item's instrument (code plan section 5), for example
-    'POWERBALL: seconds: reading 2.1, laws 24.0, tables 0.1, text 0.4, CSV 0.2, workbooks 0.3, print-outs 0.3'."""
+    'POWERBALL: seconds: reading 2.1, laws 24.0, tables 0.1, text 0.4, CSV 0.2, workbooks 0.3, print-outs 0.3'.
+    Each figure is its own counter, so the parts add up to the game's time ("tables" is the making of the draws'
+    rows, which every format is written from; "CSV" the writing of the CSVs)."""
     return (f'{game_id}: seconds: reading {reading:.1f}, laws {counts["seconds laws"]:.1f}, tables '
-            f'{counts["seconds tables"]:.1f}, text {counts["seconds " + inventory.TEXT]:.1f}, CSV '
+            f'{counts[TABLE_ROWS_SECONDS]:.1f}, text {counts["seconds " + inventory.TEXT]:.1f}, CSV '
             f'{counts["seconds " + inventory.TABLES]:.1f}, workbooks {counts["seconds " + inventory.WORKBOOKS]:.1f}, '
             f'print-outs {counts["seconds print-outs"]:.1f}')
 
@@ -561,7 +574,8 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
                     say(note)
                 say(f'{game_id}: reports made: {counts["ranking files"]} ranking files written for '
                     f'{counts["ranking draws"]} draws, {counts["ranking files removed"]} removed; '
-                    f'{counts["report files"]} other report files written, {counts["reports removed"]} removed')
+                    f'{counts[OTHER_FILES_WRITTEN]} other report files written, {counts["reports removed"]} '
+                    f'removed')
                 say(timing_line(game_id, counts, reading))
     except (SettingsRefused, LaunchRefused) as refusal:
         say(f'REFUSED: {refusal}')
