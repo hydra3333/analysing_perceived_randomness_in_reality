@@ -125,13 +125,13 @@ class BothGames(fx.JobCase):
 class TheWorkbookOfADraw(BothGames):
     """A8.3: Rankings, Legends, Fair reference and the numbers worksheet; values, never formulas."""
 
-    def test_it_has_the_four_sheets_one_table_and_no_formula_in_either_game(self):
+    def test_it_has_the_five_sheets_two_tables_and_no_formula_in_either_game(self):
         tree = self.both()
         for game_id in GAMES:
             book = book_at(tree, LAST[game_id], game_id)
-            self.assertEqual(book.sheet_names, [wb.RANKINGS_SHEET, wb.LEGENDS_SHEET, wb.FAIR_SHEET,
+            self.assertEqual(book.sheet_names, [wb.RANKINGS_SHEET, wb.HIT_RATES_SHEET, wb.LEGENDS_SHEET, wb.FAIR_SHEET,
                                                 wb.NUMBERS_SHEET[game_id]])
-            self.assertEqual(book.tables, 1)
+            self.assertEqual(book.tables, 2, 'Rankings and Hit rates')
             self.assertEqual(sum(book.sheet(name).formulas for name in book.sheet_names), 0)
         self.assertEqual(wb.NUMBERS_SHEET, {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'})
 
@@ -827,7 +827,7 @@ class WhichWorkbooksAreKept(fx.JobCase):
             code, said = fx.run_job(tree)
         self.assertEqual(code, 1, 'the science stands; the job ends not clean')
         folder = reports_folder(tree) / rr.draw_folder(fx.LAST_AT_START)
-        self.assertEqual(sorted(path.suffix for path in folder.iterdir()), ['.csv'] + ['.txt'] * 16,
+        self.assertEqual(sorted(path.suffix for path in folder.iterdir()), ['.csv'] * 2 + ['.txt'] * 17,
                          'the text and the CSV are made; no workbook and no part of one is left')
         self.assertTrue((reports_folder(tree) / f'ov1/ov1_prevailing_{fx.GAME}.txt').is_file())
         self.assertEqual(held(tree).pending, {fx.LAST_AT_START})

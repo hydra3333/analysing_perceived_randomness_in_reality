@@ -50,11 +50,11 @@ def sort_named(laws, identity: str):
 class TheSettings(unittest.TestCase):
     """A9: one kind of switch, read as ENVIRONMENT.ini is; the defaults; refusals with the names known."""
 
-    def test_no_file_gives_every_format_and_the_sixteen_and_eleven_default_text_sorts(self):
+    def test_no_file_gives_every_format_and_the_seventeen_and_twelve_default_text_sorts(self):
         settings = rs.defaults()
         self.assertEqual(settings.formats, {'text': True, 'csv': True, 'workbook': True})
-        self.assertEqual(len(settings.sorts_with_text(POWERBALL)), 16)
-        self.assertEqual(len(settings.sorts_with_text(OZLOTTO)), 11)
+        self.assertEqual(len(settings.sorts_with_text(POWERBALL)), 17)        # phase 1's 16 and MR16.M3.Z
+        self.assertEqual(len(settings.sorts_with_text(OZLOTTO)), 12)
         self.assertEqual(rs.read_settings(Path('/nonexistent/tree')).digest(), settings.digest())
 
     def test_a_line_switches_one_sort_and_a_line_left_out_keeps_its_default(self):
@@ -196,7 +196,7 @@ class TheTextReport(unittest.TestCase):
         text = self.report('MR7.MAIN.Z')
         for wanted in ('RANKING - POWERBALL - through draw 1200 - MR7.MAIN.Z', rr.HEADLINE, 'the DEV tree at <TREE>',
                        'Tracks shown: 3; ranked: 2; not ranked: 1', 'tracks ranked in this list: 2',
-                       '23 a track, 2 tracks with scores: 46 tests', 'nothing here is a finding'):
+                       '26 a track, 2 tracks with scores: 52 tests', 'nothing here is a finding'):
             self.assertIn(wanted, ' '.join(text.split()), wanted)
         line = f'{ms.yardsticks(2, 46)["list_one_end"]:+.2f}'
         self.assertIn(line, text)

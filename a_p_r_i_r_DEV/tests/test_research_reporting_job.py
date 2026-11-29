@@ -16,7 +16,7 @@ from pathlib import Path
 from unittest import mock
 
 import research_fixtures as fx
-from reporting import inventory, ranking_reports, report_job
+from reporting import hit_rates, inventory, ranking_reports, report_job
 from research import code_identity, method_flags, science_identity
 
 GAMES = ('POWERBALL', 'OZLOTTO')
@@ -371,7 +371,8 @@ class WhichDrawsAreReported(fx.JobCase):
         self.assertEqual(code, 0, said)
         self.assertFalse(league.exists(), 'the league reports are not requests: they are removed')
         self.assertEqual(ranked_draws(tree), [fx.LAST_AT_START])
-        self.assertEqual(len(ranking_bytes(tree, fx.LAST_AT_START)), 18, 'sixteen text sorts, the CSV, the workbook')
+        self.assertEqual(len(ranking_bytes(tree, fx.LAST_AT_START)), 20,
+                         'seventeen text sorts, the two CSVs, the workbook')
         noted = held(tree)
         self.assertEqual((noted.held, noted.reported_to, noted.complete), ({fx.LAST_AT_START}, fx.LAST_AT_START, False))
 
@@ -506,8 +507,8 @@ class TheSummaryLines(fx.JobCase):
         fx.run_job(tree)
         code, said = run_reports(tree, (fx.GAME,), report_job.Request(mode=report_job.ALL))
         self.assertEqual(code, report_job.EXIT_DONE, said)
-        # 14 draws of 16 text reports and a CSV, and the latest draw's workbook: 239 ranking files
-        self.assertIn(f'{fx.GAME}: reports made: 239 ranking files written for 14 draws, 18 removed; 0 other report '
+        # 14 draws of 17 text reports and two CSVs, and the latest draw's workbook: 267 ranking files
+        self.assertIn(f'{fx.GAME}: reports made: 267 ranking files written for 14 draws, 20 removed; 0 other report '
                       f'files written, 0 removed', said, 'the print-outs were made by the job and are unchanged')
         for name in reports_folder(tree).glob('next/*'):
             name.unlink()
@@ -686,15 +687,22 @@ class KeepingReportsCurrent(fx.JobCase):
         self.assertEqual(explainer.name, f'rank_{fx.GAME}_csv_columns.txt')
         text = explainer.read_bytes()
         self.assertIn(b'THE COLUMNS OF THE RANKING CSV - ' + fx.GAME.encode('ascii') + b'\r\n', text)
-        self.assertEqual([path.name for path in reports_folder(tree).rglob('*csv_columns*')], [explainer.name],
-                         'one for the game, not one a draw')
-        self.assertIn(explainer.name, fx.report_text(tree, 'README.txt'))
+        hit_rates_explainer = reports_folder(tree) / hit_rates.columns_name(fx.GAME)
+        self.assertEqual(sorted(path.name for path in reports_folder(tree).rglob('*csv_columns*')),
+                         sorted([explainer.name, hit_rates_explainer.name]), 'one for each CSV of the game, not a draw')
+        self.assertIn(b'THE COLUMNS OF THE HIT-RATE CSV - ' + fx.GAME.encode('ascii') + b'\r\n',
+                      hit_rates_explainer.read_bytes())
+        readme = fx.report_text(tree, 'README.txt')
+        self.assertIn(explainer.name, readme)
+        self.assertIn(hit_rates_explainer.name, readme)
+        self.assertIn(f'rank_{fx.GAME}_d<draw>_hit_rates.csv', readme)
         (tree / 'REPORT_SETTINGS.ini').write_bytes(b'[formats]\r\ntext = off\r\n')
         run_reports(tree, (fx.GAME,))
         self.assertEqual(explainer.read_bytes(), text, 'it does not depend on the text format')
         (tree / 'REPORT_SETTINGS.ini').write_bytes(b'[formats]\r\ncsv = off\r\n')
         run_reports(tree, (fx.GAME,))
         self.assertFalse(explainer.exists())
+        self.assertFalse(hit_rates_explainer.exists())
 
     def test_a_change_of_text_sorts_makes_the_text_again_and_leaves_the_csv_untouched(self):
         tree = self.tree()

@@ -393,8 +393,6 @@ def spread_of(laws, measure: str, draws: int):
     the worked example; None where it is not given."""
     if measure == 'MR7.MAIN':
         return math.sqrt(draws * float(laws.main_variance))
-    if measure == 'MR7.PB':
-        return math.sqrt(draws * float(laws.powerball_variance))
     if measure == 'MR17.SUM':
         return math.sqrt(draws * float(laws.main_variance + laws.powerball_variance))
     if measure == 'MR17.EQ':
@@ -403,11 +401,10 @@ def spread_of(laws, measure: str, draws: int):
         mean = sum(float(c) * w for c, w in zip(laws.division_chances, laws.division_bits))
         square = sum(float(c) * w * w for c, w in zip(laws.division_chances, laws.division_bits))
         return math.sqrt(draws * (square - mean * mean))
-    numbers = next((m.division_numbers for m in measures.division_events(laws) if m.identity == measure), None)
-    if numbers is None:
+    chance = measures.binomial_chance(laws, measure)     # an MR4 event, MR7.PB or an MR16 event: a binomial count
+    if chance is None:
         return None
-    chance = float(laws.division_set_chance(numbers))
-    return math.sqrt(draws * chance * (1.0 - chance))
+    return math.sqrt(draws * float(chance) * (1.0 - float(chance)))
 
 
 def one_in(log_value: float) -> str:

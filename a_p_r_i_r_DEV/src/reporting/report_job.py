@@ -41,6 +41,7 @@ Which part of the design it carries out
 
 Which of the project's own modules it uses
     reporting.fair_laws        the game's laws and the answers to every request of a run
+    reporting.hit_rates        MR16's hit-rate CSV and its companion text
     reporting.inventory        the inventory and the staleness check
     reporting.measures         the requests of each track
     reporting.printouts        the next-draw and OV-1 print-outs, the README, the writer, made_times.csv
@@ -67,7 +68,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from reporting import fair_laws, inventory, measures, printouts, ranking_reports, report_settings, workbook
+from reporting import fair_laws, hit_rates, inventory, measures, printouts, ranking_reports, report_settings
+from reporting import workbook
 from reporting.report_inputs import InputsRefused, load_game
 from reporting.report_settings import ReportSettingsRefused
 from reporting.track_table import TrackTable
@@ -162,7 +164,8 @@ def ranking_files_on_disk(reports_folder: Path) -> set:
 
 def expected_files(game_id: str, draw: int, settings, laws, with_workbook: bool) -> dict:
     """{kind: set of names} of a draw's ranking files as the settings ask for them: inventory.TEXT for the text
-    reports of the sorts with a text file, inventory.TABLES for the CSV, inventory.WORKBOOKS for the workbook.
+    reports of the sorts with a text file, inventory.TABLES for the two CSVs (the track table's and the hit
+    rates'), inventory.WORKBOOKS for the workbook.
 
     with_workbook: whether this draw keeps a workbook (the latest scored draw; a draw that was asked for).
     """
@@ -173,7 +176,7 @@ def expected_files(game_id: str, draw: int, settings, laws, with_workbook: bool)
         found[inventory.TEXT] = {ranking_reports.text_name(game_id, draw, sort)
                                  for sort in settings.sorts_with_text(laws)}
     if settings.wants(report_settings.CSV):
-        found[inventory.TABLES] = {ranking_reports.csv_name(game_id, draw)}
+        found[inventory.TABLES] = {ranking_reports.csv_name(game_id, draw), hit_rates.file_name(game_id, draw)}
     return found
 
 
@@ -437,9 +440,11 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
                             counts['report files'] += writer.write(name, ranking_reports.text_report(
                                 made, sort, text_sorts))
                     else:
-                        name = ranking_reports.csv_name(plan.game_id, draw)
-                        names.append(name)
-                        counts['report files'] += writer.write(name, ranking_reports.csv_report(made))
+                        both = ((ranking_reports.csv_name(plan.game_id, draw), ranking_reports.csv_report),
+                                (hit_rates.file_name(plan.game_id, draw), hit_rates.csv_report))
+                        for name, content in both:
+                            names.append(name)
+                            counts['report files'] += writer.write(name, content(made))
                     counts['ranking files'] += len(names)
                 except Exception as fault:          # the output is left absent and named; the draw stays pending
                     for name in names:
@@ -501,14 +506,17 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
         write(name, content)
     writer.write(printouts.README_NAME, printouts.readme_text(game_id))
     counts['reports removed'] = remove_reports_no_longer_made(writer.root, made)
-    explainer = ranking_reports.csv_columns_name(game_id)   # what every column of the CSV holds: one for the game
-    if settings.wants(report_settings.CSV):
-        written = writer.write(explainer, ranking_reports.csv_columns_text(fair_laws.laws_of_game(game_id)))
-        counts['report files'] += written
-        counts[OTHER_FILES_WRITTEN] += written
-    elif (writer.root / explainer).is_file():
-        (writer.root / explainer).unlink()
-        counts['reports removed'] += 1
+    laws = fair_laws.laws_of_game(game_id)
+    # What every column of each CSV holds: one companion text for the game for each of the two.
+    for explainer, words in ((ranking_reports.csv_columns_name(game_id), ranking_reports.csv_columns_text),
+                             (hit_rates.columns_name(game_id), hit_rates.columns_text)):
+        if settings.wants(report_settings.CSV):
+            written = writer.write(explainer, words(laws))
+            counts['report files'] += written
+            counts[OTHER_FILES_WRITTEN] += written
+        elif (writer.root / explainer).is_file():
+            (writer.root / explainer).unlink()
+            counts['reports removed'] += 1
     writer.tidy_times(counts.not_current)
     counts['seconds print-outs'] += time.perf_counter() - started
     if failures:

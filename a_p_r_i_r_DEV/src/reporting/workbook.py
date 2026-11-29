@@ -1,16 +1,18 @@
 """The workbook of a draw's ranking report: Rankings, Legends, Fair reference and the game's numbers worksheet.
 
 What this file is for
-    For the owner to sort, filter and look. A workbook holds four sheets for one game through one draw:
+    For the owner to sort, filter and look. A workbook holds five sheets for one game through one draw:
       Rankings        the same rows and values as the CSV (ranking_reports.table_values), numbers as numbers, as an
                       Excel table with filters, its heading row and the two identity columns frozen; each
                       measure's columns together and shaded as a group, the owner's MR1-T in bright yellow, the
                       rank columns of the agreed sorts in orange; opened in the order of MR1-T's ranks;
+      Hit rates       MR16 (reporting/hit_rates.py): one row for each track and kind of success, its rate, the
+                      exact interval, the Z, what 3 sigma needs and the power, as an Excel table with filters;
       Legends         what a rank is, the opening order and the colours; every column by its own heading; every
                       measure, sort, tag and rule, with a worked example for every sort, and the warning never
                       to average sigmas, ranks or chances;
-      Fair reference  the game's divisions and their chances, luck's expectations, what the tails and Z mean, and
-                      the yardsticks with their scopes;
+      Fair reference  the game's divisions and their chances, MR16's fair rates, luck's expectations, what the
+                      tails and Z mean, and the yardsticks with their scopes;
       <Game> Numbers  for each method and readout: the numbers actually drawn at the draw, the method's stored
                       forecast for that draw, the stored prize division it won, and its stored forecast for the
                       next draw, with the matches highlighted. A sheet for looking; it scores nothing.
@@ -25,11 +27,14 @@ Which part of the design it carries out
     readings of its section 10; the code plan v0.2 section 7; the reviewer's list for slice S4 (decision log entry
     443: common CSV and Excel table definitions, and Legends from them); the presentation slice agreed after the
     owner's stage 1.5 review (decision log entries 470 to 472): display formats, groups and colours, the opening
-    order, the Legends by heading. Presentation only: no value, rank or tag is changed by any of it.
+    order, the Legends by heading. Presentation only: no value, rank or tag is changed by any of it. The phase 2
+    design, RAT-92 (doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md), sections 3 and 4: the Hit rates
+    sheet.
 
 Which of the project's own modules it uses
     evaluation.divisions       the game's rules for the Fair reference: the barrels' sizes and which matches win
                                which division (read, never changed; no prize table is written here)
+    reporting.hit_rates        the hit-rate table's values and column definitions (MR16)
     reporting.ranking_reports  the table's values, the column definitions, the legends' words, the worked examples
     reporting.measures         the registry of measures and sorts, the yardsticks
     reporting.track_table      the readouts and the names of their keys in a stored line
@@ -48,7 +53,7 @@ from datetime import datetime
 from fractions import Fraction
 
 from evaluation import divisions
-from reporting import measures, ranking_reports, track_table
+from reporting import hit_rates, measures, ranking_reports, track_table
 from research.forecast_engine import FORECAST, INSUFFICIENT_HISTORY, METHOD_FAILED
 from research.game_state import MAIN_BARREL
 
@@ -65,6 +70,9 @@ NUMBERS_PRECISION_WORDS = (
     'is decided on exact figures that a rounded number does not show.')
 # The sheets' names; the numbers worksheet's name is the owner's for each game (RAT-80 section 2).
 RANKINGS_SHEET, LEGENDS_SHEET, FAIR_SHEET = 'Rankings', 'Legends', 'Fair reference'
+HIT_RATES_SHEET = 'Hit rates'
+# The columns of the Hit rates sheet that say which row it is; they are put first and frozen.
+HIT_RATE_IDENTITY = ('line', 'readout', 'event')
 NUMBERS_SHEET = {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'}
 # The creation time every workbook is given, so that the same records give the same bytes. It is not a time of
 # making: that is in made_times.csv, like every report's.
@@ -87,8 +95,19 @@ YARDSTICK_FORMAT, COUNT_FORMAT = '0.00', '0'
 # (Excel does not fit the height of a row whose cells are merged).
 FAIR_WIDTHS = (34, 22, 22, 22, 54)
 WORDS_WRAP_AT, LINE_HEIGHT = 100, 15
-# The headings of the divisions' table on the Fair reference sheet.
+# The headings of the divisions' table on the Fair reference sheet, and of MR16's fair rates beneath it.
 DIVISION_TABLE_HEADINGS = ('Division', 'Chance a draw', 'One in', 'Bits of surprise')
+FAIR_RATE_HEADINGS = ('Event', 'Chance a draw', 'One in', 'What it is')
+# What the Hit rates sheet is, at the head of its part of the Legends.
+HIT_RATES_WORDS = ('One row for each track and kind of success (a yes-or-no event at a draw): its rate, the fair '
+                   'rate, the Clopper-Pearson 95 per cent interval, both tails and the Z, the count a track would '
+                   'need to reach 3 sigma over its own scored draws (k_3), and the power if its true rate were '
+                   'constantly 1.5 or 2 times the fair rate. The interval is a constant-rate reference interval: no '
+                   'coverage is claimed for varying, selected or adaptive rates; the powers hold for those two '
+                   'constant rates only. Any prize, each division and the Powerball are the track table\'s own '
+                   'tests under other names, counted once; at least 2, 3 and 4 main hits are tests of their own. '
+                   'With a few hundred draws the intervals are wide: seeing that plainly keeps a striking count '
+                   'from being over-read. Filter one event, then sort. ' + ranking_reports.HEADLINE)
 # The sort whose ranks give the Rankings sheet its opening order of rows: the owner's own (decision log entries
 # 471 and 472). Tracks that share a rank stay in method order.
 OPENING_SORT = 'MR1-T'
@@ -366,6 +385,30 @@ def write_rankings(book, table) -> None:
     sheet.autofit()
 
 
+def write_hit_rates(book, table) -> None:
+    """The Hit rates sheet: the hit-rate CSV's values (hit_rates.values), the three identity columns first, as a
+    table with filters, each number shown in the format of its column's kind. No value differs from the CSV's."""
+    header, rows = hit_rates.values(table)
+    kinds = {column.name: column.kind for column in hit_rates.columns()}
+    order = [header.index(name) for name in HIT_RATE_IDENTITY]
+    order += [index for index in range(len(header)) if index not in order]
+    sheet = book.add_worksheet(HIT_RATES_SHEET)
+    bold = book.add_format({'bold': True})
+    formats = {kind: book.add_format({'num_format': shown}) for kind, shown in NUMBER_FORMATS.items()}
+    if rows:
+        sheet.add_table(0, 0, len(rows), len(header) - 1,
+                        {'name': 'HitRates', 'style': 'Table Style Light 1', 'autofilter': True,
+                         'columns': [{'header': header[index], 'header_format': bold} for index in order]})
+    else:
+        for column, index in enumerate(order):
+            sheet.write_string(0, column, header[index], bold)
+    for row_number, row in enumerate(rows, start=1):
+        for column, index in enumerate(order):
+            write_cell(sheet, row_number, column, row[index], formats.get(kinds[header[index]]))
+    sheet.freeze_panes(1, len(HIT_RATE_IDENTITY))
+    sheet.autofit()
+
+
 def write_lines(book, sheet, lines, across: int = 1) -> None:
     """Write a sheet of words. Each item of lines is one row:
       (what, None)             a heading (bold);
@@ -470,6 +513,12 @@ def write_legends(book, table) -> None:
              ('', ''), ('EVERY COLUMN OF THE RANKINGS SHEET, by its own heading, in the sheet\'s order (the CSV has '
                         'the same columns)', None)]
     lines += [(name, columns[name].words + '.') for name in in_sheet_order]
+    hit_rate_columns = {column.name: column for column in hit_rates.columns()}
+    lines += [('', ''), (f'THE {HIT_RATES_SHEET.upper()} SHEET (MR16): every column by its own heading, in the '
+                         f'sheet\'s order', None),
+              ('What it is', HIT_RATES_WORDS)]
+    lines += [(f'{name} ({HIT_RATES_SHEET})', hit_rate_columns[name].words + '.') for name in
+              list(HIT_RATE_IDENTITY) + [name for name in hit_rate_columns if name not in HIT_RATE_IDENTITY]]
     lines += [('', ''), ('THE MEASURES: what each one computes', None)]
     for measure in measures.measures_of(laws):
         words = f'{measure.title}: {measure.meaning}'
@@ -561,7 +610,13 @@ def write_fair_reference(book, table) -> None:
                       (laws.division_bits[number - 1], BITS_FORMAT)])
     any_prize = 1 - laws.no_prize
     lines += [['Any prize', (float(any_prize), CHANCE_FORMAT), (float(1 / any_prize), ONE_IN_FORMAT)],
-              ('', ''), ('LUCK\'S EXPECTATIONS A DRAW', None),
+              ('', ''), ('MR16: THE FAIR RATE OF EACH KIND OF SUCCESS, the same for every ticket', None),
+              list(FAIR_RATE_HEADINGS)]
+    for event in hit_rates.events_of(laws):
+        chance = measures.binomial_chance(laws, event.measure)
+        lines.append([event.identity, (float(chance), CHANCE_FORMAT), (float(1 / chance), ONE_IN_FORMAT),
+                      event.title if event.new_test else f'{event.title}: the same test as {event.measure}'])
+    lines += [('', ''), ('LUCK\'S EXPECTATIONS A DRAW', None),
               ('Main hits', float(laws.main_mean), EXPECTATION_FORMAT)]
     if laws.powerball is not None:
         lines.append(('Powerball hits', float(laws.powerball), EXPECTATION_FORMAT))
@@ -712,6 +767,7 @@ def workbook_bytes(table) -> bytes:
                          'created': FIXED_CREATED,
                          'comments': 'A descriptive order. It selects nothing. No formula: every cell is a value.'})
     write_rankings(book, table)
+    write_hit_rates(book, table)
     write_legends(book, table)
     write_fair_reference(book, table)
     write_numbers(book, table)

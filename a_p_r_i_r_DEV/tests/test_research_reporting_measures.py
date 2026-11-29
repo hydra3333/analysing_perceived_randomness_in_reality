@@ -30,21 +30,28 @@ from research.game_state import TargetFacts
 from research.method_flags import MethodStatus
 
 POWERBALL, OZLOTTO = fl.laws_of_game('POWERBALL'), fl.laws_of_game('OZLOTTO')
-# The sorts RAT-74 A4 gives a text file by default: the owner's sixteen for Powerball; Oz Lotto's eleven are those
-# of them that need no Powerball barrel.
-SIXTEEN = ['MR0', 'MR1.RAW', 'MR1.Z', 'MR1-T', 'MR4.ANY.Z', 'MR4.C.3.Z', 'MR4.X.3.Z', 'MR4.B.2-3.Z', 'MR7.MAIN.RATE',
-           'MR7.MAIN.RAW', 'MR7.MAIN.Z', 'MR7.PB.RATE', 'MR7.PB.RAW', 'MR7.PB.Z', 'MR17.SUM.Z', 'MR17.EQ.Z']
-ELEVEN = SIXTEEN[:11]
+# The sorts RAT-74 A4 gives a text file by default, the owner's sixteen for Powerball, with MR16.M3.Z (RAT-92
+# section 2.6) after MR7.MAIN's: seventeen; Oz Lotto's twelve are those of them that need no Powerball barrel.
+SEVENTEEN = ['MR0', 'MR1.RAW', 'MR1.Z', 'MR1-T', 'MR4.ANY.Z', 'MR4.C.3.Z', 'MR4.X.3.Z', 'MR4.B.2-3.Z',
+             'MR7.MAIN.RATE', 'MR7.MAIN.RAW', 'MR7.MAIN.Z', 'MR16.M3.Z', 'MR7.PB.RATE', 'MR7.PB.RAW', 'MR7.PB.Z',
+             'MR17.SUM.Z', 'MR17.EQ.Z']
+TWELVE = SEVENTEEN[:12]
 
 
 def a_row(identity: str, readout: str, scored: int, main_hits: int, powerball_hits, wins, **other) -> tt.TrackRow:
     """A track's row made by hand: `scored` draws, these hits and these division wins; nothing missing."""
+    spread = (divmod(main_hits, scored) if scored else (0, 0))  # hits as even as they can be: whole draws
+    counts = [0] * 8
+    if scored:
+        counts[min(spread[0], 7)] += scored - spread[1]
+        if spread[1]:
+            counts[min(spread[0] + 1, 7)] += spread[1]
     fields = dict(identity=identity, readout=readout, endpoint_draw=1200, first_target_draw=1200 - scored + 1,
                   expected_count=scored, scored_count=scored, first_scored_draw=1200 - scored + 1 if scored else None,
                   last_scored_draw=1200 if scored else None, missing_by_reason=(), grid_tag=tt.GRID_AS_DECLARED,
                   retired_from_draw=None, retired_reason=None, main_hits=main_hits,
                   powerball_hits=powerball_hits, division_wins=tuple(wins), last_main_hits=(), made_before_count=0,
-                  made_after_count=scored, prevailing_from_draw=None)
+                  made_after_count=scored, prevailing_from_draw=None, main_hit_counts=tuple(counts))
     fields.update(other)
     return tt.TrackRow(**fields)
 
@@ -79,15 +86,16 @@ def total_tails(weights, draws: int, total: int) -> tuple:
 class TheRegistry(unittest.TestCase):
     """A4 and A7: the measures, the sorts, and what counts as one test."""
 
-    def test_a_powerball_track_has_23_distinct_tests_and_an_oz_lotto_track_16(self):
-        self.assertEqual((ms.distinct_tests(POWERBALL), ms.distinct_tests(OZLOTTO)), (23, 16))
+    def test_a_powerball_track_has_26_distinct_tests_and_an_oz_lotto_track_19(self):
+        # Phase 1's 23 and 16, and MR16's three events that are tests of their own (RAT-92 section 7).
+        self.assertEqual((ms.distinct_tests(POWERBALL), ms.distinct_tests(OZLOTTO)), (26, 19))
         # MR4 has 2D distinct events: D exact, D cumulative, less the one both name, plus the owner's band.
         self.assertEqual((len(ms.division_events(POWERBALL)), len(ms.division_events(OZLOTTO))), (18, 14))
         self.assertEqual([m.identity for m in ms.measures_of(POWERBALL) if not m.tested], ['MR0', 'MR1-T'])
         self.assertEqual({m.unit for laws in (POWERBALL, OZLOTTO) for m in ms.measures_of(laws)}, {ms.TRACK})
 
     def test_the_count_of_tests_does_not_depend_on_which_sorts_are_switched_on(self):
-        for laws, count in ((POWERBALL, 23), (OZLOTTO, 16)):
+        for laws, count in ((POWERBALL, 26), (OZLOTTO, 19)):
             sorts = ms.sorts_of(laws)
             tested = {m.identity for m in ms.measures_of(laws) if m.tested}
             self.assertEqual({s.measure for s in sorts if s.measure in tested}, tested)    # every test has a sort
@@ -118,10 +126,10 @@ class TheRegistry(unittest.TestCase):
         self.assertEqual(by_measure['MR4.ANY'], ['MR4.ANY.RATE', 'MR4.ANY.Z'])
         self.assertEqual(by_measure['MR17.EQ'], ['MR17.EQ.RAW', 'MR17.EQ.Z'])
 
-    def test_sixteen_sorts_have_a_text_file_by_default_for_powerball_and_eleven_for_oz_lotto(self):
-        self.assertEqual([s.identity for s in ms.sorts_of(POWERBALL) if s.default_on], SIXTEEN)
-        self.assertEqual([s.identity for s in ms.sorts_of(OZLOTTO) if s.default_on], ELEVEN)
-        self.assertEqual((len(ms.sorts_of(POWERBALL)), len(ms.sorts_of(OZLOTTO))), (33, 22))
+    def test_seventeen_sorts_have_a_text_file_by_default_for_powerball_and_twelve_for_oz_lotto(self):
+        self.assertEqual([s.identity for s in ms.sorts_of(POWERBALL) if s.default_on], SEVENTEEN)
+        self.assertEqual([s.identity for s in ms.sorts_of(OZLOTTO) if s.default_on], TWELVE)
+        self.assertEqual((len(ms.sorts_of(POWERBALL)), len(ms.sorts_of(OZLOTTO))), (36, 25))
         self.assertFalse([s.identity for s in ms.sorts_of(OZLOTTO) if 'PB' in s.identity or 'MR17' in s.identity])
 
     def test_every_sort_has_a_title_and_a_file_name_of_plain_lower_case(self):
@@ -188,12 +196,12 @@ class EveryMeasureByHand(unittest.TestCase):
         self.assertEqual(found.figures['MR17.EQ'].expected, 0.0)
         request = fl.equal_say_request(40, 62, 3)
         self.assertEqual(found.figures['MR17.EQ'].tails, fl.answer(POWERBALL, [request])[request])
-        self.assertEqual(len(found.figures), 23)
+        self.assertEqual(len(found.figures), 26)
 
     def test_an_oz_lotto_worst_track(self):
         row = a_row('E_901/A', tt.WORST, 35, 30, None, wins_of(7, d6=1))
         found = measured_table(OZLOTTO, [row])[0]
-        self.assertEqual(len(found.figures), 16)
+        self.assertEqual(len(found.figures), 19)
         self.assertFalse([name for name in list(found.figures) + list(found.values) if 'PB' in name or 'MR17' in name])
         main = found.figures['MR7.MAIN']
         self.assertEqual((main.observed, main.expected), (30, 35 * F(49, 47)))
@@ -441,7 +449,7 @@ class TheYardsticks(unittest.TestCase):
     """A7: reference lines worked out from what is in scope; no figure is fixed in the code."""
 
     def test_the_lines_for_eighty_tracks_are_those_of_the_design(self):
-        lines = ms.yardsticks(tracks_in_list=80, tests_in_game=23 * 80)
+        lines = ms.yardsticks(tracks_in_list=80, tests_in_game=23 * 80)      # phase 1's count; the arithmetic
         self.assertEqual({name: round(z, 2) for name, z in lines.items()},
                          {'illustrative': 2.38, 'list_one_end': 3.23, 'list_both_ends': 3.42, 'game_both_ends': 4.20})
         self.assertEqual(round(ms.yardsticks(80, 16 * 80)['game_both_ends'], 2), 4.11)
@@ -453,7 +461,7 @@ class TheYardsticks(unittest.TestCase):
     def test_they_count_the_tracks_and_tests_actually_in_scope(self):
         rows = [a_row('E_901/A', tt.TOP, 40, 62, 3, wins_of(9)), a_row('E_901/A', tt.WORST, 40, 50, 1, wins_of(9)),
                 a_row('E_902/C', tt.TOP, 0, 0, 0, wins_of(9))]
-        self.assertEqual(ms.tests_in_scope(POWERBALL, rows), 23 * 2)       # the track with no scored draw has no test
+        self.assertEqual(ms.tests_in_scope(POWERBALL, rows), 26 * 2)       # the track with no scored draw has no test
         self.assertNotEqual(ms.yardsticks(2, 46)['list_one_end'], ms.yardsticks(80, 46)['list_one_end'])
         self.assertEqual(ms.yardsticks(0, 0), {'illustrative': None, 'list_one_end': None, 'list_both_ends': None,
                                                'game_both_ends': None})
@@ -656,6 +664,9 @@ class TheTrackTableOnTreesTheJobHasFilled(fx.JobCase):
                     key = tt.SCORE_KEY[row.readout]
                     self.assertEqual(row.scored_count, len(scores))
                     self.assertEqual(row.main_hits, sum(score['matches']['MAIN'][key] for score in scores))
+                    self.assertEqual(row.main_hit_counts,       # MR16's events count draws by their main hits
+                                     tuple(sum(1 for score in scores if score['matches']['MAIN'][key] == hits)
+                                           for hits in range(8)))
                     self.assertEqual(row.division_wins,
                                      tuple(sum(1 for score in scores if score['divisions'][key] == number)
                                            for number in range(1, len(row.division_wins) + 1)))
@@ -735,7 +746,7 @@ class TheTrackTableOnTreesTheJobHasFilled(fx.JobCase):
             for draw, rows in snapshots.items():
                 measured = ms.measure_rows(laws, rows, answers)
                 every = ms.rank_all(laws, measured)
-                self.assertEqual(len(every), 33 if game_id == 'POWERBALL' else 22)
+                self.assertEqual(len(every), 36 if game_id == 'POWERBALL' else 25)
                 for identity, placings in every.items():
                     self.assertEqual(sorted(p.row_index for p in placings), list(range(len(rows))), (draw, identity))
                     self.assertEqual([p for p in placings if p.rank is None], [], (draw, identity))

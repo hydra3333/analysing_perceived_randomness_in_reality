@@ -28,7 +28,8 @@ Which of the project's own modules it uses
     research.game_state        MAIN_BARREL, and the GameRecords the caller gives (read only)
     _common.game_profiles      get_profile: whether the game has a Powerball barrel
     research.forecast_engine   the words FORECAST and INSUFFICIENT_HISTORY of a TARGET line
-    evaluation.divisions       DIVISION_COUNT: how many prize divisions the game has
+    evaluation.divisions       DIVISION_COUNT: how many prize divisions the game has; ENTRY_SIZE: the main
+                               numbers of a ticket (7), the most main hits a draw can give
 
 What uses it
     reporting/measures.py (its rows), and the tests. The ranking reports of slice S3 will.
@@ -39,7 +40,7 @@ from collections import Counter, deque
 from dataclasses import dataclass
 
 from _common.game_profiles import get_profile
-from evaluation.divisions import DIVISION_COUNT
+from evaluation.divisions import DIVISION_COUNT, ENTRY_SIZE
 from research.forecast_engine import FORECAST, INSUFFICIENT_HISTORY
 from research.game_state import MAIN_BARREL
 
@@ -85,6 +86,8 @@ class TrackRow:
     grid_tag: GRID_AS_DECLARED, or SELECTION_UNVERIFIED if any expected target has no score.
     retired_from_draw, retired_reason: the retirement, only if it is from endpoint_draw or an earlier draw.
     main_hits: the total of main-barrel numbers of this ticket that were drawn, over its scored draws.
+    main_hit_counts: how many of its scored draws had 0, 1, ... 7 main hits, for example (40, 120, 90, 30, 8, 1,
+    0, 0); they add up to scored_count, and their weighted sum is main_hits (MR16's events, phase 2).
     powerball_hits: how often this ticket's Powerball was drawn; None in a game without one.
     division_wins: how often the ticket would have won each prize division, Division 1 first.
     last_main_hits: the main-barrel hits at its latest scored draws (at most ten), oldest first.
@@ -110,6 +113,7 @@ class TrackRow:
     made_before_count: int
     made_after_count: int
     prevailing_from_draw: int | None
+    main_hit_counts: tuple
 
     @property
     def missing_count(self) -> int:
@@ -155,6 +159,7 @@ class _Running:
         self.made_before_count = 0
         self.made_after_count = 0
         self.main_hits = {readout: 0 for readout in READOUTS}
+        self.main_hit_counts = {readout: [0] * (ENTRY_SIZE + 1) for readout in READOUTS}
         self.powerball_hits = {readout: 0 for readout in READOUTS}
         self.division_wins = {readout: [0] * division_count for readout in READOUTS}
         self.last_main_hits = {readout: deque(maxlen=LAST_DRAWS_SHOWN) for readout in READOUTS}
@@ -225,11 +230,13 @@ class TrackTable:
             main_hits, division = score['matches'][MAIN_BARREL][key], score['divisions'][key]
             powerball_hits = score['matches'][POWERBALL_BARREL][key] if self.has_powerball else 0
             if (type(main_hits) is not int or type(division) is not int or type(powerball_hits) is not int
-                    or not 0 <= division <= self.division_count or powerball_hits not in (0, 1) or main_hits < 0):
+                    or not 0 <= division <= self.division_count or powerball_hits not in (0, 1)
+                    or not 0 <= main_hits <= ENTRY_SIZE):
                 raise TableFault(f'{self.game_id}: {identity}: the {readout} score for draw {draw} holds main hits '
                                  f'{main_hits!r}, Powerball hits {powerball_hits!r} and division {division!r}, '
                                  f'which a score line cannot hold. Run Run_Research.bat; if it recurs, report it.')
             running.main_hits[readout] += main_hits
+            running.main_hit_counts[readout][main_hits] += 1
             running.powerball_hits[readout] += powerball_hits
             running.last_main_hits[readout].append(main_hits)
             if division:
@@ -278,7 +285,8 @@ class TrackTable:
             division_wins=tuple(running.division_wins[readout]),
             last_main_hits=tuple(running.last_main_hits[readout]),
             made_before_count=running.made_before_count, made_after_count=running.made_after_count,
-            prevailing_from_draw=state.status.eligible_from) for readout in READOUTS]
+            prevailing_from_draw=state.status.eligible_from,
+            main_hit_counts=tuple(running.main_hit_counts[readout])) for readout in READOUTS]
 
     def snapshots(self, draws):
         """The table at each of several draws, walking the draws once: yields (draw, rows) in rising order of
