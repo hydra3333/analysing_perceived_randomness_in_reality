@@ -10627,3 +10627,43 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Waiting on the owner:** his go for S4 (Opus is enough). No pull, install or run on his PC until all five
   slices have passed review.
 - Next numbers: EX_334 (Claude's); entry 445; RAT-82.
+
+## 445. 29 November 2026, 15:30 - OWNER: GO for S4; RAT-82, the reviewer's H-2 v17 ratified in advance and installed
+
+- **The owner, to Claude:** "GO s4".
+- **RAT-82: H-2 v17,** `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v17_20261129.md` (SHA-256
+  `fe1926d5976bf9a25cb726a60b697d2ee5d3e899d3ff44d08c95780f94442e79`),
+  with its blurb, written by the reviewer and installed by the owner (`55d9c20`, `88efd5c`). The owner's words
+  in the reviewer's chat, as H-2 v17 records them: "I ratify yours in advance. I have authorised S4." It is
+  current to H-1 v22 (RAT-81) and sets out what the reviewer will check in S4, among it how a chance too small
+  for a number is to be written. H-2 v16 (RAT-79) is history.
+- **Unchanged:** no pull, install or run on the owner's PC until all five slices have passed review.
+- Next numbers: EX_334 (Claude's); entry 446; RAT-83.
+
+## 446. 29 November 2026, 15:30 - CLAUDE: reporting slice S4 committed (`b007c88`), for the reviewer's reading
+
+- **S4, on the owner's GO (entry 445):** the workbook of a draw, `a_p_r_i_r_DEV/src/reporting/workbook.py`: the
+  sheets Rankings (the CSV's values as an Excel table, numbers as numbers), Legends (from the shared column
+  definitions, with a worked example for every sort), Fair reference, and RAT-80's numbers worksheet ("Powerball
+  Numbers", "OZLOTTO Numbers"). No formula; the same records give the same bytes. No engine file.
+- **Which workbooks are kept:** the latest scored draw's and each draw asked for (DRAW n; ALL --workbooks); the
+  earlier latest's is removed unless asked for; staleness from the existing check with RAT-80's T+1 limit.
+- **A workbook Excel holds open** stays as it is, is listed NOT CURRENT with the reason in `made_times.csv`,
+  is named, keeps its draw pending, and the run ends incomplete; every other output and game is still made;
+  the next run puts it right. A tree without XlsxWriter is told so plainly.
+- **One set of values for the CSV and the workbook** (`ranking_reports.table_values`). **The underflow of entry
+  444, as H-2 v17 sets out:** a positive chance smaller than the smallest normal 64-bit float is written as
+  undefined in both, its logarithm kept; a chance truly nought is 0.0. Against S3 as passed: all 55 text
+  reports of the comparison are byte-identical; the CSVs differ only in those cells.
+- **Seven readings and choices, set out in the commit message for the reviewer:** line and readout first in
+  Rankings; the workbook holds numbers to 16 significant digits (XlsxWriter), said in the Legends; an empty
+  cell in the numbers sheet against "-" in Rankings; a held-open workbook's draw is made again whole at the
+  next run; a workbook is written only if its bytes differ; `.xlsx` added to the file-form checker's binary
+  kinds (the standard's document, RAT-49, not edited); fixed column widths in the numbers sheet.
+- **Evidence (the author's):** 467 tests pass (442 before); the workbook tests read every workbook back with
+  `zipfile` and XML alone; 39 of 39 planted faults caught, one test strengthened on the way; pyflakes clean; 290
+  files, 0 file-form faults. Engine `7010d3cec419...` and updater `69f204cea1c2...` unchanged; reporting now
+  `f22ffade36f5...`. One workbook of 80 invented tracks: 0.3 seconds, 0.25 MB. Coding practices met.
+- **Next:** the reviewer's reading of `b007c88`; then, on the owner's go, S5 (the manual's section 2, the READMEs).
+  No pull, install or run on the owner's PC until all five slices have passed.
+- Next numbers: EX_334 (Claude's); entry 447; RAT-83.

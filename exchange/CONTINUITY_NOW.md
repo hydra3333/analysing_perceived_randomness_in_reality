@@ -4,15 +4,15 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 14:47 Australia/Adelaide (entry 444: RAT-81, H-1 v22 installed).
+**Last updated:** 29 November 2026, 15:30 Australia/Adelaide (entry 446: slice S4 committed, `b007c88`).
 
 ## For the owner: NOW
 
-- **RAT-81: H-1 v22 IS INSTALLED, RATIFIED IN ADVANCE (entry 444; 29 November 2026).** It is current to the reviewer's
-  FINAL PASS for S3. **S1, S2 and S3 of five have passed** (S3 is `638f0df` with `28b0b26`; entry 443).
-  **Waiting on the owner:** his go for S4 (the workbook, RAT-80's numbers worksheets, Legends from the shared
-  column definitions, workbook currency, the workbook Excel holds open). The reviewer's H-2 v16 is now behind
-  (its own to refresh). **The owner must not run `a_p_r_i_r_DEV` until all five slices have passed review.**
+- **REPORTING SLICE S4 IS COMMITTED (entry 446; 29 November 2026), `b007c88`:** the workbook (Rankings, Legends, Fair
+  reference, RAT-80's numbers worksheet), which workbooks are kept, the workbook Excel holds open; no engine file
+  touched. **Waiting on the reviewer:** its reading. **Then the owner's go for S5** (the manual's section 2, the
+  READMEs). **Handovers in force:** H-1 v22 (RAT-81, entry 444) and H-2 v17 (RAT-82, entry 445). **The owner must
+  not run `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **RAT-80 RATIFIED: THE EXCEL NUMBERS WORKSHEETS (entry 438; 29 November 2026):**
   `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`. Its T+1 currency rule is built in
   S3 inside the existing inventory; the worksheets in S4; the manual in S5. **The owner's accidental pull needs
@@ -1507,6 +1507,9 @@ durable EX messages are authoritative.
 
 ## If a chat ends
 
+- **From RAT-82 (entry 445; 29 November 2026): ChatGPT reviewer chat ended:** the blurb
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v17_20261129_introductory_blurb.md`, then the decision log from
+  entry 445. **Claude chat ended:** as the next bullet says (H-1 v22), then the decision log from entry 445.
 - **From RAT-81 (entry 444; 29 November 2026): Claude chat ended, or a new one is started:** the blurb
   `doc/HANDOVER/Claude_Primary_Handover_H1_v22_introductory_blurb.md`; the new chat reads H-1 v22 and what its
   section 0 lists, then the decision log from entry 434. **ChatGPT reviewer chat ended:** the blurb
@@ -1607,6 +1610,10 @@ build the staged slice 3 tree for reading.
   top of slice 2's tree. Next free EX number after `git fetch`: EX_244 at the time of writing.
 
 ## Installed handovers (authoritative)
+
+**From RAT-82 (29 November 2026, entry 445): for the reviewer, H-2 v17
+(`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v17_20261129.md`, SHA-256
+`fe1926d5976bf9a25cb726a60b697d2ee5d3e899d3ff44d08c95780f94442e79`). H-2 v16 (RAT-79) is history.**
 
 **From RAT-81 (29 November 2026, entry 444): for Claude, H-1 v22
 (`doc/HANDOVER/Claude_Primary_Handover_H1_v22.md`, SHA-256
