@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 03:52 Australia/Adelaide (entry 488: RAT-92; the phase 2 code begun).
+**Last updated:** 30 November 2026, 04:18 Australia/Adelaide (entry 489: slice P2-S1 committed, `06f7cab`).
 
 ## For the owner: NOW
 
+- **PHASE 2, SLICE P2-S1 (MR16, THE HIT RATES) IS COMMITTED (entry 489; 30 November 2026): `06f7cab`.**
+  Reporting part only; engine unchanged; 556 tests pass; 30 planted faults caught. **Waiting on the
+  reviewer:** its reading. **Next (Claude):** P2-S2, the method table. **Nothing to install yet:** PROD and
+  QA once, after P2-S6; a look in DEV is optional.
 - **RAT-92: THE PHASE 2 DESIGN IS RATIFIED; THE CODE HAS BEGUN (entry 488; 30 November 2026).** The design:
   `doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md`. Six slices, each one commit for the reviewer;
   reporting part only; no rebuild. **Now:** P2-S1 (MR16 and the hit-rate table), on Opus. **In force:** H-1 v25

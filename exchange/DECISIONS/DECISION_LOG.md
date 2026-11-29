@@ -11482,3 +11482,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **H-1 v25's pointers** brought up to RAT-92 (its section 0, item 10; SHA-256 now `b4c1a502bc4d...`); nothing
   else of it changed.
 - Next numbers: EX_334 (Claude's); entry 489; RAT-93.
+
+## 489. 30 November 2026, 04:18 - CLAUDE: phase 2 slice P2-S1 (MR16, the hit rates) committed, 06f7cab
+
+- **Committed for the reviewer's reading: `06f7cab`,** fourteen files of `a_p_r_i_r_DEV/`. Reporting part only;
+  no engine file: engine `7010d3cec419` and updater `69f204cea1c2` unchanged; reporting `ba1594fe6bde` becomes
+  `7ed22694860a`. Not to be installed yet (PROD and QA once, after P2-S6; RAT-92 section 9).
+- **What it does:** each track's draws counted by their main hits; MR16.M2, M3 and M4 (at least 2, 3, 4 main
+  hits) as exact binomial tests of a track, with Z sorts (MR16.M3.Z has a text file by default): tests a track
+  26 and 19, text sorts 17 and 12. A new hit-rate table (`src/reporting/hit_rates.py`): MR16's 14 events
+  (Powerball) and 11 (Oz Lotto), any prize, each division and the Powerball read the track table's own tails,
+  counted once; for each track and event k, n, the rate, the fair rate, the Clopper-Pearson interval, tails, Z
+  and its rank, k_3, the required rate, the ratio, the powers, the rank by the interval's lower end; "not
+  attainable at this n" (P2-D01). Its CSV and companion text in each draw's folder and the game's; a Hit rates
+  sheet in the workbook, its columns in the Legends, MR16's fair rates on the Fair reference.
+- **Evidence:** R3's MR16 reference table reproduced exactly, k_3 checked against fractions; 556 tests pass;
+  pyflakes clean; 294 files, no file-form fault; 30 planted faults, all caught (two not caught at first: one
+  test strengthened, one planted fault replanted properly). Coding practices met.
+- **The manual** is brought up to date in P2-S6, as the design's section 9 has it.
+- **Next:** the reviewer's reading of `06f7cab`; meanwhile P2-S2 (the method table: MR5, MR5.FROZEN, MR10,
+  MR10.BOTTOM, MR11), on Opus.
+- Next numbers: EX_334 (Claude's); entry 490; RAT-93.
