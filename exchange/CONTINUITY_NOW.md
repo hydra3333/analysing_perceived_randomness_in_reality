@@ -8,10 +8,6 @@ durable EX messages are authoritative.
 
 ## For the owner: NOW
 
-- **RAT-80 RATIFIED: THE EXCEL NUMBERS WORKSHEETS (entry 438; 29 November 2026):**
-  `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`. Its T+1 currency rule is built in
-  S3 inside the existing inventory; the worksheets in S4; the manual in S5. **The owner's accidental pull needs
-  no corrective action (the reviewer agrees):** nothing is to be started in DEV.
 - **REPORTING SLICE S3 IS COMMITTED (entry 440; 29 November 2026), `638f0df`:** the ranking reports in text and CSV,
   `REPORT_SETTINGS.ini` with its self-explaining example, LAST, DRAW n and ALL, the inventory with RAT-80's T+1
   rule; no engine file touched. **Waiting on the reviewer:** its reading. **Then the owner's go for S4.** The H-1
@@ -20,10 +16,6 @@ durable EX messages are authoritative.
   `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`. Its T+1 currency rule is built in
   S3 inside the existing inventory; the worksheets in S4; the manual in S5. **The owner's accidental pull needs
   no corrective action (the reviewer agrees):** nothing is to be started in DEV.
-- **S2 HAS ITS FINAL PASS; GO FOR S3 (entry 439; 29 November 2026).** S2 is `9413a82` with its corrections `a7c096b`.
-  **In hand (Claude):** S3, the ranking reports in text and CSV, `REPORT_SETTINGS.ini`, LAST, DRAW n and ALL,
-  the inventory and staleness (with RAT-80's T+1 threshold), failures. **The owner must not pull and run
-  `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **THE NEW CLAUDE CHAT'S TAKEOVER IS ACCEPTED; GO FOR S2 (entry 434; 28 November 2026).** The owner accepted
   the takeover from H-1 v21r1 (the reviewer recommended it) and gave the go for slice S2 on Fable. **In hand
   (Claude):** S2, in `a_p_r_i_r_DEV/src/reporting/` and its tests; nothing printed changes. **The owner must not
