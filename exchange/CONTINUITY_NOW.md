@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 23:05 Australia/Adelaide (entry 468: RAT-88, H-2 v20).
+**Last updated:** 29 November 2026, 23:13 Australia/Adelaide (entry 469: stage 1.5 now).
 
 ## For the owner: NOW
 
+- **STAGE 1.5 NOW (entry 469; 29 November 2026):** the owner reviews the phase 1 reports in PROD with both AIs;
+  what he finds informs phases 2 and 3, which follow (each on his go); after them, a focused review of their
+  additions and consequential changes only. **The routine:** `Run_Research.bat` in PROD after each draw. **In
+  force:** H-1 v24 (RAT-87), H-2 v20 (RAT-88).
 - **RAT-88: H-2 v20 IS INSTALLED (entry 468; 29 November 2026). Both handovers are current:** H-1 v24 (RAT-87)
   and H-2 v20 (RAT-88). Reporting phase 1 is complete in all three trees. **Next, on the owner's word:** his
   review of the reporting (roadmap stage 1.5); phases 2 and 3. **The routine:** `Run_Research.bat` in PROD after

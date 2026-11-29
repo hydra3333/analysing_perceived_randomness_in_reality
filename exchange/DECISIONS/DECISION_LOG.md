@@ -11056,3 +11056,16 @@ section 17.2 (unpack it into a new folder, never over the clone).
   now SHA-256 `ee7678b0da6c...` (`6ecdfb34cee7...` at entry 467).
 - "No further phase 1 work requested."
 - Next numbers: EX_334 (Claude's); entry 469; RAT-89.
+
+## 469. 29 November 2026, 23:13 - OWNER: stage 1.5 now; then phases 2 and 3; then a focused review of the additions
+
+- **The owner, having discussed it with the reviewer:** "We agree that I should undertake stage 1.5 now,
+  reviewing the actual phase 1 reports with assistance from both AIs. Any useful observations from that review
+  can inform phases 2 and 3. After phases 2 and 3, a focused review of the additions and consequential changes
+  should suffice, rather than repeating the entire stage 1.5 review." "No new administrative framework is
+  needed."
+- **The sequence, recorded in the roadmap:** stage 1.5 (the owner's review of phase 1, with both AIs) now; then
+  phases 2 and 3 of the reporting part (each on his go, as before), shaped by what the review finds; then a
+  focused review of what they add and change; then stage 2. The roadmap's stage 1 item "phases 2 and 3
+  immediately following phase 1" is read as following stage 1.5.
+- Next numbers: EX_334 (Claude's); entry 470; RAT-89.

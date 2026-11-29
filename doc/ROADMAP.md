@@ -11,8 +11,8 @@ to it from their next refresh.
 | Stage | What | Status |
 |---|---|---|
 | 0 | Reporting design and specification | COMPLETE: RAT-74 (`b50d220`) |
-| 1 | Develop, test and install reporting | IN HAND: phase 1 proved (SAME), measured and installed in DEV, QA and PROD (entry 466); phases 2 and 3 to follow |
-| 1.5 | OWNER REVIEW OF REPORTING | can begin: real reports are in every tree (entry 466) |
+| 1 | Develop, test and install reporting | IN HAND: phase 1 proved (SAME), measured and installed in DEV, QA and PROD (entry 466); phases 2 and 3 follow stage 1.5 (entry 469) |
+| 1.5 | OWNER REVIEW OF REPORTING | IN HAND: the review of phase 1 (entry 469); a focused review after phases 2 and 3 |
 | 2 | BACKUPS | |
 | 3 | TIDY | |
 | 4 | BACKUPS | |
@@ -33,6 +33,8 @@ COMPLETE: RAT-74. The consolidated v0.5 design and specification amendment is ra
 - Performance measurements and the ALL decision.
 - Installation in DEV, QA and PROD.
 - Phases 2 and 3 immediately following phase 1, subject to resolving any genuine missing scientific inputs.
+  (Sequence agreed by the owner and the reviewer, decision log entry 469: phases 2 and 3 come after the owner's
+  stage 1.5 review of phase 1, so that its observations can inform them.)
 - Update the operations manual and the handovers.
 
 ## 1.5 OWNER REVIEW OF REPORTING
@@ -43,6 +45,9 @@ With advice:
 - review the latest .xlsx, all tabs;
 - also examine selected historical reports and interesting TOP and WORST performances;
 - make observations and verify them independently with Claude and ChatGPT.
+
+Sequence (decision log entry 469): this full review is of phase 1, now. After phases 2 and 3, a focused review of
+their additions and consequential changes suffices; the whole stage is not repeated.
 
 ## 2. BACKUPS
 
