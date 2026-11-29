@@ -5,7 +5,7 @@ owner's word ("refresh H-1 and ratified in advance", decision log entry 480), fo
 have to take over at any time (this chat is very long). It replaces H-1 v24 (RAT-87), written before the owner's
 review of the reporting (roadmap stage 1.5) began and before the presentation slice that came of it.
 **Status: RATIFIED by the owner in advance, RAT-91 (decision log entry 480): "refresh H-1 and ratified in
-advance".**
+advance".** Its pointers were brought up to the ratified phase 2 design (RAT-92) at entry 488.
 
 ## 0. What this is, and what to read
 
@@ -53,7 +53,11 @@ Read, in this order, and check what you read against the repository:
     - R3 v0.5 section 17 (`doc/Predictive_Randomness_Evaluation_and_Reporting_Specifications_R3_v0_5.md`), the
       source of every measure's definition: **phases 2 and 3 are built from it;**
     - the reviewer's handover H-2 v22, sections 6D and 6E: the agreed sorts and the presentation slice as the
-      reviewer recorded them.
+      reviewer recorded them;
+    - **the phase 2 design, RAT-92 (entry 488): `doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md`**:
+      MR16, MR5 with MR5.FROZEN, MR10, MR10.BOTTOM, MR11; the method and hit-rate tables; the At a glance,
+      Methods, Hit rates, Draw detail, Worth inspecting and Charts sheets; the tan pointers and the blue alarm;
+      the six slices of its section 9. Its design rounds are entries 481 to 488.
 11. **The tidy, stage 3, which waits:** `exchange/Claude_Tree_Tidy_Inventory_And_Procedure_v0_1_20261128.md` and
     the reviewer's `exchange/ChatGPT_Tree_Tidy_Consolidated_Agreement_v0_1_20261128.md`, with entries 394 to 398
     (section 8, item 2).

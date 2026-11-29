@@ -4,11 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 03:48 Australia/Adelaide (entry 487: design v0.2 AGREED; v0.3 for
-ratification).
+**Last updated:** 30 November 2026, 03:52 Australia/Adelaide (entry 488: RAT-92; the phase 2 code begun).
 
 ## For the owner: NOW
 
+- **RAT-92: THE PHASE 2 DESIGN IS RATIFIED; THE CODE HAS BEGUN (entry 488; 30 November 2026).** The design:
+  `doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md`. Six slices, each one commit for the reviewer;
+  reporting part only; no rebuild. **Now:** P2-S1 (MR16 and the hit-rate table), on Opus. **In force:** H-1 v25
+  (RAT-91, pointers to RAT-92), H-2 v22 (RAT-89).
 - **THE PHASE 2 DESIGN IS AGREED BY THE REVIEWER; v0.3 IS CONSOLIDATED FOR RATIFICATION (entry 487; 30 November
   2026): `83af9a9`,** `exchange/Claude_Reporting_Phase_2_Design_v0_3_20261130.md` (the four clarifications; the
   plain-English descriptions, section 5.7). **Waiting on the owner:** ratification (it would be RAT-92), and any

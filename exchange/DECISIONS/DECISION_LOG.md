@@ -11466,3 +11466,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
   `doc/`), and any change he wants to the words of section 5.7. His go for phase 2 is entry 481; the code
   (Opus; six slices; reporting part only) starts on the ratification.
 - Next numbers: EX_334 (Claude's); entry 488; RAT-92.
+
+## 488. 30 November 2026, 03:52 - OWNER: RAT-92, the phase 2 design ratified; "please start code now"
+
+- **The owner: "I Ratify v0.3 as an addition to RAT-74. It would be RAT-92 ? please start code now etc."** Yes:
+  RAT-92 was the next free.
+- **RAT-92:** the phase 2 design v0.3 (`83af9a9`), ratified as an addition to RAT-74, as RAT-80 was. Installed
+  as `doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md`
+  (SHA-256 `95d55e49abb9...`), the exchange copy with its heading alone changed; the exchange copies of v0.1 to
+  v0.3 kept unchanged.
+- **The owner's go for the code** (his go for phase 2 is entry 481): the six slices of the design's section 9,
+  each one commit to `a_p_r_i_r_DEV/` for the reviewer's reading, planted faults, the whole suite, pyflakes,
+  the file-form check, "coding practices met"; reporting part only; no engine file. On Opus. **First: P2-S1**
+  (MR16: M2 to M4 in the registry; the hit-rate table, its CSV, sheet and Legends; the yardstick counts).
+- **H-1 v25's pointers** brought up to RAT-92 (its section 0, item 10; SHA-256 now `b4c1a502bc4d...`); nothing
+  else of it changed.
+- Next numbers: EX_334 (Claude's); entry 489; RAT-93.
