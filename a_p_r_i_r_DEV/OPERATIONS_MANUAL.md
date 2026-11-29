@@ -1,10 +1,15 @@
 # Operations manual - the research system
 
-**Edition 2, 28 November 2026.** Written by the Claude web chat from the commands as built and from what they
+**Edition 3, 29 November 2026.** Written by the Claude web chat from the commands as built and from what they
 printed on the owner's PC on 27 and 28 November 2026. Outline agreed by the owner and the reviewer (decision log
 entry 401); the reviewer's corrections taken in (entries 403 and 404). Edition 2, prepared by the reviewer, adds
 the provisional research identities and Appendix D (entry 405); its operational sections are edition 1's.
-**Status: RATIFIED by the owner, RAT-71 (decision log entry 406).**
+Edition 3 (reporting slice S5, RAT-74) rewrites section 2 for the ranking reports, `Run_Reports.bat` and
+`REPORT_SETTINGS.ini`, corrects its Oz Lotto chance figure (49/47, not 49/45), and brings the other sections up to
+date for the reporting part. Its section 2 was written from the code and from reports made on invented draws; the
+reports have not yet been run on the owner's PC.
+**Status:** edition 2 RATIFIED by the owner, RAT-71 (decision log entry 406). Edition 3 is a candidate, for the
+reviewer's reading of slice S5 and the owner's word.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -31,8 +36,9 @@ Contents
 ## 0. Start here
 
 **What the system does.** For each game (Powerball and Oz Lotto) it fetches the official results, has every
-method forecast every draw from the draws before it only, scores those forecasts, and prints a league table, the
-forecasts for the next draw, and two OV-1 series that sum up the evidence. The expected finding is a carefully
+method forecast every draw from the draws before it only, scores those forecasts, and prints ranking reports of
+every method's TOP and WORST against luck, the forecasts for the next draw, and two OV-1 series that sum up the
+evidence. The expected finding is a carefully
 measured null: no method predicts better than chance.
 
 **The three trees.** Each is a complete, independent copy of the system with its own software, results, Python
@@ -50,13 +56,13 @@ Backups go to `T:\a_p_r_i_r_backups\DEV`, `\QA` and `\PROD`.
 
 | What | Direction | How |
 |---|---|---|
-| software (engine, updater, methods, launchers, this manual) | DEV to QA, DEV to PROD | `Install.bat`, `Create_Tree.bat` (section 3, 5) |
+| software (engine, updater, reporting part, methods, launchers, this manual) | DEV to QA, DEV to PROD | `Install.bat`, `Create_Tree.bat` (section 3, 5) |
 | results and research data | PROD to QA, PROD to DEV | `Copy_From_PROD.bat` (section 6) |
 | software | PROD to QA | `Copy_From_PROD.bat software QA` |
 | official results | the website to each tree | each tree's own updater, inside its own job |
 
 Nothing is ever copied into PROD except software, by `Install.bat` (and, once, DEV's accepted results when
-`Create_Tree.bat PROD` made it). Settings files are never copied.
+`Create_Tree.bat PROD` made it). Settings files (`ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`) are never copied.
 
 **The rules that matter.**
 
@@ -122,6 +128,8 @@ Check three things:
 2. Each game says `finished`, with `results on file through draw` the newest draw.
 3. The last line is **`The job finished.`**
 
+Each game's work ends by making its reports, the ranking reports of the new draw among them (section 2).
+
 If the last line is anything else, read the warnings above it. **They are repeated at the end** ("said again"),
 so you do not have to scroll. The common ones:
 
@@ -132,6 +140,7 @@ so you do not have to scroll. The common ones:
 | `... served a block/challenge page; nothing was bypassed` | the website refused the automated browser: a STOP, not a transient failure | Do not retry for a while. Report it. |
 | `<GAME>: <method>: its forecast for draw N failed and no line was written` | one method's calculation failed; the others went on | Report it. That method tries again in the next job. |
 | `THE BACKUP AFTER THIS JOB WAS NOT MADE (...)` | the results stand, but there is no backup of them | Put the cause right (a full disk, the `T:` drive missing), then `Backup.bat`. |
+| `WARNING: <GAME>: THE REPORTS WERE NOT MADE (...)` | some or all of that game's reports were not made; the forecasts, scores and both OV-1 series stand. When the words in brackets begin `ReportsIncomplete`, everything else was made, and the words after `not made:` name what was not (`Is it open in Excel?` for a workbook held open) | Put the cause right (close the workbook in Excel, correct `REPORT_SETTINGS.ini`), then `Run_Reports.bat`. If it fails again, report it. |
 
 The job's exit code is 0 when it finished cleanly and 1 when it finished "not cleanly" or a game stopped. Section 9
 has every message.
@@ -151,48 +160,161 @@ normally.
     <tree>\results\research\POWERBALL\reports\
     <tree>\results\research\OZLOTTO\reports\
 
-Each holds a `README.txt` that names every file. Every report comes as a `.txt` to read and a `.csv` to open in a
-spreadsheet. **They are print-outs:** made again by every job, never read back, and an edited file is replaced by
-the next job.
+Each holds a `README.txt` that names every file. Draws are named by the game's own draw number, five digits in a
+file name (`d01593`); no report orders or groups anything by date.
 
-| Folder | File | What it is |
+| Where, in the reports folder | File | What it is |
 |---|---|---|
-| `league\` | `league_<GAME>_d<draw>.txt` | every method's record over every draw up to that one; one file per draw |
-| `next\` | `next_draw_<GAME>_d<draw>.txt` | what each method forecast for that draw |
-| `ov1\` | `ov1_prevailing_<GAME>.txt` | the second OV-1 series |
-| `ov1\` | `ov1_exploratory_<GAME>.txt` | the OV-1 series over all scored draws |
+| `rankings\d<draw>\` | `rank_<GAME>_d<draw>_<sort>_<title>.txt` | a **ranking report**: every track as it stood at that draw, ordered by one sort; one file for each sort switched on |
+| `rankings\d<draw>\` | `rank_<GAME>_d<draw>.csv` | every track with every value of every measure and a rank for every sort, one row a track |
+| `rankings\d<draw>\` | `rank_<GAME>_d<draw>.xlsx` | the **workbook**: the CSV's values to sort and filter, the legends, the game's fair reference and the numbers worksheet |
+| the folder itself | `rank_<GAME>_csv_columns.txt` | what every column of the CSV holds, in plain words (one file for the game) |
+| `next\` | `next_draw_<GAME>_d<draw>.txt` and `.csv` | what each method forecast for that draw |
+| `ov1\` | `ov1_prevailing_<GAME>.txt` and `.csv` | the second OV-1 series |
+| `ov1\` | `ov1_exploratory_<GAME>.txt` and `.csv` | the OV-1 series over all scored draws |
+| the folder itself | `made_times.csv` | when each file was last made, and `current`, or `NOT CURRENT:` and why |
+| the folder itself | `REPORT_INVENTORY.json` | bookkeeping: which draws have ranking reports and what they were made from; no report reads it |
 
-The newest league file is the current standing; the newest next-draw file is the forecast for the coming draw.
+**Where to start after a draw:** the newest `rankings\d<draw>\` folder (its workbook, or one of its text reports),
+and the newest `next\` file, which holds every method's forecast for the coming draw.
 
-**The league table.** One row per method, in order of how many of its TOP numbers were drawn **per scored draw**
-(the same order as hits above chance per draw; ties in method order). It is a descriptive order: **it selects
-nothing**. The columns:
+**They are print-outs.** They are made from the stored forecasts, scores, accepted results and status files, and
+nothing reads them back: no forecast, score or OV-1 value depends on them. Do not edit them. An edited next-draw
+or OV-1 file is replaced at the next run; an edited ranking report stays as you left it until its draw's reports
+are next made, and until then it is not what the records give. A deleted file is made again at the next run. The
+old `league\` folder is removed at the first run of these reports: the ranking reports replace the league table.
 
-| Column | Meaning |
+**Tracks.** A track is one method's TOP ticket or its WORST ticket. For every draw each method ranks all the
+numbers; its TOP seven are the ones it ranks most likely, its WORST seven the least likely, both from the same
+ranking, with one Powerball each in Powerball. So 40 methods give 80 tracks a game. Each track is scored over its
+own scored draws up to the draw the report runs to. If a method were useful, its TOP would do better than luck and
+its WORST worse.
+
+**A ranking report** lists every track, ordered by one **sort**: one way of ordering them by one **measure**. It is
+a descriptive order: **it selects nothing**, and nothing in it is a finding. Each text report has, from the top:
+
+1. what it is: the game, the draw it runs to, the tree that made it, and how many of its scored forecasts were made
+   before their result was on file and how many after;
+2. the **yardsticks**: reference lines for the signed Z, for this list and for the game as a whole;
+3. the table: the core columns every report shares, then the columns of the measure it is ordered by, then one rank
+   column for every sort switched on;
+4. underneath, the **legend**: every column, the measure, a worked example from its first ranked line, what TOP and
+   WORST mean, the game's divisions with their chance a draw, every tag, and what the report does not say.
+
+The legend is the reference for the columns; this section gives only what you need to read them. The core columns
+include `main luck`, what fair draws would give in main-barrel hits: 7 x 7 / N a draw, 49/35 = 1.400 for
+Powerball and **49/47 = 1.043 for Oz Lotto** (earlier editions of this manual said 49/45, which was wrong), and,
+in Powerball, `PB luck`, one in 20 a draw.
+
+**The measures.** The full words for each are in `REPORT_SETTINGS.example.ini`, at the foot of every text report
+and on the workbook's Legends sheet.
+
+| Measure | What it counts | Games |
+|---|---|---|
+| MR0 | prizes by division, Division 1 first: a description, not a chance | both |
+| MR1 | prize rarity: each prize worth the bits of surprise of its division under fair draws, in total | both |
+| MR1-T | the owner's top-division score: 0.90 x Division 1 + 0.07 x Division 2 + 0.03 x Division 3 wins a draw; no Z | both |
+| MR4 | how often a division event happened: `C.n` Division n or better, `X.n` exactly Division n, `B.2-3` Division 2 or 3, `ANY` any prize | both (the sorts of Divisions 7 to 9: Powerball only) |
+| MR7 | hits: `MAIN` every main-barrel number drawn, prize or not; `PB` the Powerball | both (`PB` Powerball only) |
+| MR17 | the whole ticket: `SUM` main plus Powerball hits; `EQ` both barrels with an equal say | Powerball only |
+
+A sort's name ends in what it orders by: `.Z`, the measure against luck (the signed Z); `.RATE`, the measure a draw
+above luck; `.RAW`, its total above luck, or the measure's own value. Several sorts of one measure are one test,
+not several.
+
+**Reading Z.** For each track and measure the report gives the exact chance under fair draws of doing at least as
+well (`P_up`) and of doing at most as well (`P_lo`), and turns them into one signed Z: positive where the track did
+better than luck would usually allow, negative where worse. The worked example in the legend says it in words
+("by luck about 1 track in 7 would do at least this well"). Read any Z against the yardsticks printed above the
+table: with 80 tracks and many measures, a few large Zs are expected from luck alone. The yardsticks are reference
+lines for a list fixed in advance and looked at once; these lists are looked at after every draw, so they are not
+error bounds. **Never average sigmas, ranks or chances across tracks or lists.**
+
+**The tags** (in the `tags` column): `LOW_N`, fewer than 30 scored draws; `grid as declared`, every draw the
+method should have forecast has a score; `selection unverified`, some have none, with the reason and how many;
+`RETIRED from draw n`; `order not resolved`, the track's figure is a bracket that overlaps another's; `provisional
+key`, placed by one end of its bracket. A value shown as `-` is undefined, never nought. A tail shown as `<1e-290`
+lies below what ordinary arithmetic holds; the report keeps a bound for it and says which way the Z beside it is
+bounded.
+
+**The CSV** holds everything, whatever is switched off: one row a track, every value of every measure, both tails
+and their logarithms, both sigmas, the Z and its bounds, a rank for every sort, every tag. Its first line is the
+column names; there are no lines of words in it. `rank_<GAME>_csv_columns.txt` says what each column holds.
+
+**The workbook** (`.xlsx`) holds four sheets:
+
+| Sheet | What it holds |
 |---|---|
-| `draws` | how many draws the method has been scored on |
-| `TOP hits`, `TOP/draw` | how many of its seven TOP numbers were drawn, in total and on average per draw |
-| `chance` | what a method choosing at random would average per draw: 49/35 = 1.400 for Powerball's main barrel, 49/45 = 1.089 for Oz Lotto |
-| `TOP diff`, `TOP %` | the difference from chance, per draw and as a percentage of chance |
-| `WORST ...` | the same for its seven WORST numbers (the ones it thinks least likely) |
-| `W#` | its place in the WORST order: the method whose WORST numbers were drawn least often per scored draw is 1 |
-| `T-W/draw` | TOP minus WORST per draw: a method that knew something would score above zero here |
-| `TOP last`, `WORST last` | the hits of its last ten scored draws, one digit each |
-| `PB TOP`, `PB WORST`, `PB chance` | Powerball only: how often its TOP and its WORST Powerball (the separate barrel) was drawn, and how often chance would give |
-| `TOP divs`, `WORST divs` | the prize divisions its TOP and WORST sets would have won, as division x times |
-| `first`, `before`, `after` | its first scored draw; how many of its scored forecasts were made before the result was on file, and how many after (rebuilt ones) |
-| `OV-1 from` | the first draw at which it counts in the second OV-1 series |
-| `NF hist`, `NF fail` | draws with no forecast: too little history, or the calculation failed |
+| `Rankings` | the CSV's rows and values, numbers as numbers, as an Excel table with filters; the heading and the two identity columns frozen |
+| `Legends` | every column, measure, sort and tag, with a worked example for every sort |
+| `Fair reference` | the game's rules (the draw, the ticket, which matches win each division), the divisions' chances, luck's expectations, what the tails and Z mean, and the yardsticks |
+| `Powerball Numbers` or `OZLOTTO Numbers` | for each method and readout: the numbers drawn at that draw, the method's forecast for it, the division it won, and its forecast for the next draw, with matches highlighted (in Oz Lotto, a forecast main number that was drawn as a supplementary is highlighted in a second colour). A sheet for looking: it scores nothing |
 
-"Made before the result was on file" is bookkeeping about this tree's files. It is not evidence that nobody could
-know the result.
+No cell holds a formula: every value was worked out by the reporting part. The file holds each number to 16
+significant digits (the CSV holds every digit), and Excel shows about 15. **Sorting a column yourself is not the
+same as a rank:** a rank can rest on a second key, MR0's order uses several columns, and exact ties are decided on
+exact figures. Use the rank columns; the Legends sheet says why.
 
-**TOP and WORST.** For every draw each method ranks all the numbers. Its TOP seven are the ones it ranks most
-likely, its WORST seven the least likely, both from the same ranking. If a method were useful, its TOP seven would
-be drawn more often than chance and its WORST seven less often.
+Which workbooks are kept: the latest scored draw's, for each game, and every draw's that you ask for (`DRAW n`, or
+`ALL --workbooks`). When a newer draw becomes the latest, the previous latest draw's workbook is removed unless you
+asked for that draw.
 
-**The next-draw report.** For the coming draw, each method's TOP and WORST numbers in each barrel. It is a record
-of what each method said before the result was on file, not a recommendation.
+**A workbook open in Excel cannot be replaced.** The run then leaves it as it is, lists it `NOT CURRENT` in
+`made_times.csv`, makes the draw's other reports and says so (`... Is it open in Excel? ...`); `Run_Reports.bat`
+then ends incomplete, and a research job not cleanly. Close it and run `Run_Reports.bat`: that puts it right. Open
+a copy if you want to keep one open while jobs run.
+
+**Which draws have ranking reports.** Every research job ends each game's work by making that game's reports:
+the ranking reports of every draw scored since they were last brought up to date (after an ordinary draw, the new
+draw alone), and always of the latest draw. To make reports without a research job, `Run_Reports.bat` (it computes
+no forecast and no score):
+
+    cd /d G:\a_p_r_i_r_PROD
+    Run_Reports.bat
+    Run_Reports.bat DRAW 1593 --game POWERBALL
+    Run_Reports.bat ALL --game OZLOTTO
+
+The first is `LAST`, what the job does; the second makes one draw's reports, workbook included, and keeps them;
+the third makes every scored draw's (Appendix B has the full syntax). The first run in a tree makes the latest
+draw's alone.
+
+**After `ALL`, a game keeps a ranking report for every scored draw, and keeps them all current.** A run then makes
+again only what is stale. After an ordinary draw that is the new draw's reports. But a change that alters every
+draw's figures makes them all again, which takes as long as the `ALL` did: a change to the engine, the reporting
+part, a method added or changed, a retirement, a correction of an earlier draw's result, the sorts switched on
+(the text reports only), and a copy of data from another tree (the reports name the tree that made them).
+`Run_Reports.bat` says why when it finds reports stale (`<GAME>: reports held are stale: ...`); the research job
+makes them again without saying so. To give up the complete set, delete that game's
+`reports` folder when no command is running in the tree: the next run makes the latest draw's reports and every
+other print-out again.
+
+**Times on this PC: not yet measured.** The time and disk space of `LAST`, `ALL` and `ALL --workbooks` are measured
+in DEV first, before the reports are installed in QA or PROD, and this manual will give them.
+
+**Choosing the reports: `REPORT_SETTINGS.ini`.** Without one, every format is made and the default sorts have
+text reports (16 for Powerball, 11 for Oz Lotto). To change them, copy `REPORT_SETTINGS.example.ini` to
+`REPORT_SETTINGS.ini` beside it, in the same tree, and change the lines you want. The example says above every
+setting what it does. Each line is a name, `=`, and `on` or `off`:
+
+    [formats]
+    workbook = off
+
+    [text_sorts]
+    MR4.C.1.Z = on
+
+- `[formats]`: `text`, `csv` and `workbook`.
+- `[text_sorts]`: which sorts have a text report, and so a rank column in every text report.
+- A switch chooses what is written, never what is computed: every measure is computed for every track, the CSV and
+  the workbook hold all of them, and the yardsticks do not move. `Run_Reports.bat` says which formats are off and
+  which complete format (the CSV, the workbook) is still written; the research job does not repeat it.
+- A name it does not know, a value other than `on` or `off`, or a name given twice is refused: no report is made in
+  that run, and the message says what is wrong (for a name it does not know, it lists the names it knows).
+- Each tree has its own. An install or a copy from another tree never replaces it, and a backup holds it. In DEV,
+  Git does not keep it.
+
+**The next-draw report.** For a draw whose result is not yet on file (and for every earlier draw some forecast was
+made for before its result was), each method's TOP and WORST numbers in each barrel. It is a record of what each
+method said before the result was on file, not a recommendation.
 
 **The two OV-1 series.** OV-1 combines the methods' TOP and WORST forecasts for the main barrel of each game (not
 the Powerball barrel). It measures whether their combined rankings show unusual agreement or disagreement with the
@@ -217,14 +339,16 @@ be devised, selected and corrected with knowledge of historical results. **Both 
 indicators, and 40 is a reference line only. Reaching it is not proof that anything predicts the draws.** Neither
 series claims a statistical error bound; each print-out says so.
 
-**If a result looks interesting** (a method well above chance, or a score climbing):
+**If a result looks interesting** (a track high in a list, or an OV-1 score climbing):
 
-1. Look at how many draws it rests on. A strong showing over a few dozen draws is common by chance alone among 40
-   methods.
-2. Check it in the second series and on the later draws: does it keep up on draws that came after the method was
+1. Look at how many draws it rests on (`LOW_N` marks fewer than 30), and read its Z against the yardsticks. A
+   strong showing is common by chance alone among 80 tracks and many measures.
+2. Look at the same track in the other lists, and at its other readout. TOP and WORST of one method depend on each
+   other, and the measures overlap: high on one list alone may be luck, or a pattern only that measure sees.
+3. Check it on later draws and in the second OV-1 series: does it keep up on draws that came after the method was
    in place?
-3. Note it; do not act on it. Anything worked out from it in a chat is "suggestive" only.
-4. A real claim would need a separate, pre-registered study on future draws. That is a follow-on project, not
+4. Note it; do not act on it. Anything worked out from it in a chat is "suggestive" only.
+5. A real claim would need a separate, pre-registered study on future draws. That is a follow-on project, not
    something this system declares.
 
 ---
@@ -239,8 +363,8 @@ All software is written in DEV, in the Git repository, and committed there. It r
        set PYTHONPATH=src;src\methods;tests
        .venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_research_*.py"
 
-   About two minutes, all on invented draws. All 280 pass in the cloud. Three of them need the frozen first
-   system beside the tree and are skipped where it is absent (T029, 27 November 2026: 277 passed, 3 skipped).
+   About four minutes in the cloud, all on invented draws: 469 pass there (29 November 2026). A few need the
+   frozen first system beside the tree and are skipped where it is absent.
 2. **Run DEV's own job** (`Run_Research.bat --no-update` is enough) and look at its totals.
 3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`. A flag records the fingerprint of the files as they
    stand; change a file afterwards and its flag is out of date, so it will not be installed. Commit the flag files.
@@ -271,7 +395,8 @@ install is the protection.
 |---|---|---|
 | a method's own files | that method's whole history, both games | a small part of a full fill |
 | a helper shared by several methods (`_shared\`, a family's core) | every method that uses it (`Who_Uses.bat` lists them) | depends on how many |
-| the engine: anything under `src\` outside the methods and the updater | everything, both games | about 49 minutes |
+| the engine: anything under `src\` outside the methods, the updater and the reporting part | everything, both games | about 49 minutes |
+| the reporting part (`src\reporting\`) | no forecast or score; every ranking report held is made again (section 2) | the latest draw's alone: small; after `ALL`: as long as `ALL` |
 | the updater (`src\updater\`), a launcher (`*.bat`) or this manual | nothing | none |
 
 A rebuild prints one `REBUILD:` line saying why. An engine change deletes the stored results of **both games**,
@@ -365,7 +490,7 @@ doubt, keep it and report. Then put the cause right and run `Create_Tree` again.
 
 | Command | What is replaced | Where |
 |---|---|---|
-| `Copy_From_PROD.bat software QA` | QA's engine, updater, launchers, this manual and methods, with PROD's `I_AM_RETIRED` and `IN_PLACE_SINCE` files | QA |
+| `Copy_From_PROD.bat software QA` | QA's engine, updater, reporting part, launchers, this manual and methods, with PROD's `I_AM_RETIRED` and `IN_PLACE_SINCE` files | QA |
 | `Copy_From_PROD.bat data QA` | QA's `source_data` and `results\research` | QA |
 | `Copy_From_PROD.bat both QA` | both of the above, with one backup and one job | QA |
 | `Copy_From_PROD.bat data DEV` | DEV's `source_data` and `results\research` | DEV |
@@ -382,6 +507,9 @@ and run `Run_Research.bat --no-update` in the destination.
 - QA has drifted from PROD (trials, a restore) and you want it to be PROD's twin again: `both QA`. QA's job then
   finds nothing to make again.
 - You want to develop in DEV against PROD's latest results: `data DEV`.
+
+The data copied holds PROD's reports, which name PROD as the tree that made them. So the destination's job makes
+again, for itself, the ranking reports of every draw PROD had them for: all of them, if `ALL` was run in PROD.
 
 ---
 
@@ -440,7 +568,7 @@ again. Each tree's environment is independent: the same names do not guarantee t
 1. Make a full-project backup, and in QA and PROD a `Backup.bat`.
 2. Note the tree's current totals and OV-1 values (the last lines of its last job).
 3. Delete the tree's `.venv`; build it again with the two scripts and the new Python.
-4. **In DEV only:** run the test suite (section 3). All must pass, the same three skipped.
+4. **In DEV only:** run the test suite (section 3). All must pass, with the same ones skipped as before.
 5. Run `Run_Research.bat --rebuild-all --no-update`. It makes everything again (about 49 minutes).
 6. **Compare with step 2:** the same forecast and score totals, and the same values of both OV-1 series to the
    last digit. If anything differs, stop: do not change the next tree; report it. Where it matters, compare the
@@ -480,12 +608,22 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `THE TREE WAS NOT CREATED (...)` | STOP | `Create_Tree` failed part way; normally the folder holds no settings file and is not a tree | follow section 5: delete the folder only after the checks it lists; if in doubt keep it and report |
 | a message in capitals from `Install`, `Retire`, `Copy_From_PROD` or `Restore` (exit 2) | STOP | the command failed, perhaps part way, leaving old and new files mixed | it says what state the tree is in and what to do; the backup it made first is named (section 3, "How an install can end") |
 | `<GAME>: the second OV-1 series stops early: ...` | warning | a method that counts lacks a forecast or score; the series stops there | usually the next job resolves it; report it if it stays |
+| `WARNING: <GAME>: THE REPORTS WERE NOT MADE (...)` (in a job) | recoverable | some or all of that game's reports were not made; the science stands (section 1) | put the cause right, then `Run_Reports.bat` |
+| `REPORTS - END - ... every report asked for is made and current.` (`Run_Reports`, exit 0) | done | everything asked for is made | nothing |
+| `<GAME>: INCOMPLETE: ... not made: ...` (`Run_Reports`, exit 1) | recoverable | everything else was made; each output named was not, and is tried again at the next run | put right what it names; run `Run_Reports.bat` again; if it fails again, report it |
+| `... could not be replaced (...). Is it open in Excel? ...` | recoverable | a workbook is held open, so it was left as it was and is listed `NOT CURRENT` in `made_times.csv` | close it in Excel; `Run_Reports.bat` |
+| `<GAME>: REFUSED: ... Its existing reports cannot be certified current; nothing was written for <GAME>.` | REFUSED | `REPORT_SETTINGS.ini` is wrong, a `DRAW` is not a scored draw, the tree's accepted results cannot be read, or the tree has no record of what its science was made from (it has never run `Run_Research.bat`) | read it; it says what to put right. A cause of one game's alone leaves the other game's reports made |
+| `<GAME>: THE REPORTS WERE NOT MADE (...)` (`Run_Reports`, exit 1) | recoverable | a fault in the reporting part itself; its traceback follows | report it with the traceback |
+| `<GAME>: reports held are stale: ...` | information | `Run_Reports` found reports made from something that has since changed, and says what; it makes them again | nothing; it can take as long as `ALL` (section 2) |
+| `<GAME>: switched off in ...REPORT_SETTINGS.ini: ...` | information | which formats are off, and which complete format is still written | nothing, if that is what you meant |
+| `REFUSED: "..." is not something the reports can be asked for ...`, `REFUSED: DRAW needs one game ...`, `REFUSED: --workbooks goes with ALL only ...` | REFUSED | `Run_Reports` was typed wrongly (Appendix B); nothing was written | correct the command |
 
 **Exit codes** (shown by `echo %ERRORLEVEL%` straight after a command):
 
 | Command | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
 | `Run_Research.bat` | finished | finished not cleanly, or a game stopped | refused | - |
+| `Run_Reports.bat` | every report asked for is made and current | something was made, but some output is missing or not current, or one game was refused while the other was made | refused: nothing was written | - |
 | `Run_Results_Updater.bat` | done (or nothing new) | a check failed | STOP | refused |
 | DEV's commands | done | done, but the destination's job did not finish cleanly (`Make_Installable`: not everything flagged; `Who_Uses`: no method uses that helper, not a failure) | refused, or failed part way | - |
 
@@ -514,7 +652,10 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `ENVIRONMENT.ini` | the settings: this tree's role, and each tree's folder and backup folder | no |
 | `*.bat` at the root | the launchers (Appendix B) | yes |
 | `OPERATIONS_MANUAL.md` | this manual: the edition last installed in this tree | yes (the master) |
-| `src\research\` | the engine: reading results, the permitted view, forecasting, scoring, reports, OV-1, the job | yes |
+| `REPORT_SETTINGS.example.ini` | the report settings, each explained, with their defaults | yes |
+| `REPORT_SETTINGS.ini` | this tree's own report settings, if you made one (section 2) | no |
+| `src\research\` | the engine: reading results, the permitted view, forecasting, scoring, OV-1, the job | yes |
+| `src\reporting\` | the reporting part: the ranking reports, the workbooks, the next-draw and OV-1 print-outs | yes |
 | `src\updater\` | the results updater | yes |
 | `src\methods\` | the 40 methods in 12 families, `_shared\` helpers, `_common\` (the methods' shared code) | yes |
 | `src\I_AM_INSTALLABLE` | the infrastructure's flag | yes |
@@ -526,8 +667,10 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `deploy\`, `tests\` | DEV only: DEV's commands and the test suite | yes |
 
 **The fingerprints.** A fingerprint is a SHA-256 over a set of files.
-- **The engine's** covers every file under `src\` outside the methods and the updater. A difference from
-  `results\research\INFRASTRUCTURE` makes everything again.
+- **The engine's** covers every file under `src\` outside the methods, the updater and the reporting part. A
+  difference from `results\research\INFRASTRUCTURE` makes everything again.
+- **The reporting part's** covers `src\reporting\`. It makes no forecast or score again; a difference from what a
+  game's reports were made with makes those reports again (section 2).
 - **A method's** covers its own files and the helpers its `VARIANT.json` names. A difference from the first line
   of its stored lists makes that method again.
 - **The updater's** and **the root files'** (the launchers, the environment scripts and this manual) decide only
@@ -537,8 +680,8 @@ Read the message before anything else; it names any backup made first. Nothing r
 
 **The job, in order:** take the lock; check the tree is the tree its settings say; fetch with the updater (unless
 `--no-update`); find what is out of date and make that again; forecast every draw that has no forecast, the next
-draw included; score every forecast whose result is on file; make the league, the reports and both OV-1 series;
-add a line to `JOB_LOG.jsonl`; make a backup; release the lock.
+draw included; score every forecast whose result is on file; make both OV-1 series; make the reports (`LAST`,
+section 2); add a line to `JOB_LOG.jsonl`; make a backup; release the lock.
 
 ---
 
@@ -551,8 +694,8 @@ and first checks that the tree is the one its settings say. Run each from that t
 
     Run_Research.bat [--game {POWERBALL | OZLOTTO | BOTH}] [--no-update] [--rebuild family/variant ...] [--rebuild-all]
 
-Fetches new results, makes again what is out of date, forecasts and scores, makes the reports and both OV-1
-series, logs the job and makes a backup (Appendix A).
+Fetches new results, makes again what is out of date, forecasts and scores, makes both OV-1 series and the
+reports (`LAST`, as `Run_Reports.bat` makes them), logs the job and makes a backup (Appendix A).
 
 | Option | What it does | Where it applies |
 |---|---|---|
@@ -585,6 +728,26 @@ already holds to agree, and appends the new draws to this tree's `source_data`. 
 | `--browser` | which installed browser it drives, headless | `chrome` |
 | `--pause seconds` | the least time between two pages; may only lengthen it | 2 |
 
+### Run_Reports.bat (every tree)
+
+    Run_Reports.bat [{LAST | DRAW n | ALL [--workbooks]}] [--game {POWERBALL | OZLOTTO | BOTH}]
+
+Makes the reports from what the tree has stored, without a research job: it computes no forecast, no score and no
+OV-1 line, and fetches nothing. It takes the tree's lock. Section 2 says what the reports are.
+
+| Argument | What it makes | Notes |
+|---|---|---|
+| `LAST` (the default) | the ranking reports of every draw scored since they were last brought up to date, and always of the latest draw | what every research job does |
+| `DRAW n` | the ranking reports of draw `n`, its workbook included, and keeps them | needs one game: `--game POWERBALL` or `--game OZLOTTO`; `n` must be a scored draw |
+| `ALL` | the ranking reports of every scored draw; from then on they are all kept current | the workbook only for the latest draw and the draws asked for |
+| `ALL --workbooks` | the same, with a workbook for every scored draw | `--workbooks` goes with `ALL` only |
+| `--game` | one game, or both; default `BOTH` | the games are worked one after the other, never pooled |
+
+Every run also makes again whatever reports are stale or missing, the next-draw and OV-1 print-outs and the
+README, and removes ranking files the settings no longer ask for. `REPORT_SETTINGS.ini` chooses the formats and
+the text reports (section 2). Ends `REPORTS - END - ... every report asked for is made and current.` when all is
+done; exit codes: section 9.
+
 ### Backup.bat (every tree)
 
     Backup.bat
@@ -602,7 +765,7 @@ Writes the flag `I_AM_INSTALLABLE` with the current fingerprint.
 |---|---|
 | `family/variant ...` | those methods |
 | `ALL` | every method |
-| `INFRA` | the infrastructure (engine, updater and launchers' fingerprints) in `src\` |
+| `INFRA` | the infrastructure (the engine's, the updater's, the reporting part's and the launchers' fingerprints) in `src\` |
 
 Prints `flagged:` or `already flagged, unchanged:` for each, or `NOT FLAGGED:` with the reason. Exit 1 if
 anything named was not flagged.
@@ -655,7 +818,7 @@ draw. Runs no job. To undo: delete the file.
 
 | Argument | What is replaced |
 |---|---|
-| `software` | QA's engine, updater, launchers, this manual and methods, with PROD's `I_AM_RETIRED` and `IN_PLACE_SINCE` |
+| `software` | QA's engine, updater, reporting part, launchers, this manual and methods, with PROD's `I_AM_RETIRED` and `IN_PLACE_SINCE` |
 | `data` | the destination's `source_data` and `results\research` |
 | `both` | both, with one backup and one job |
 | `QA` / `DEV` | the destination; `software` and `both` only to QA |

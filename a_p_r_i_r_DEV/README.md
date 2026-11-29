@@ -24,8 +24,12 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
 - **Steps 5 and 6 (done, 27 and 28 November 2026):** the rehearsal on the owner's PC (TASK_T029 to T031, the last
   comparing this engine with the frozen one: SAME), then the real trees: DEV filled, QA and PROD created, every
   tree giving the same results from the same accepted results. **The system is in production.**
-- **Step 7 (in hand): the how-to** is `OPERATIONS_MANUAL.md` in this folder, the one master; `Create_Tree`,
-  `Install` and `Copy_From_PROD software` put a copy at the root of QA and PROD. Then the tidy of the repository.
+- **Step 7 (done, RAT-71): the how-to** is `OPERATIONS_MANUAL.md` in this folder, the one master; `Create_Tree`,
+  `Install` and `Copy_From_PROD software` put a copy at the root of QA and PROD.
+- **The reporting work (in hand, RAT-74 and RAT-80):** the reporting part `src\reporting\` and `Run_Reports.bat`
+  (below), in five slices: S1 to S4 have passed review, and S5 (the manual's section 2 and these READMEs) is at
+  review. They have not yet run on the owner's PC: the proof that the science is unchanged and the timings are
+  made in DEV before QA and PROD get them (`doc\ROADMAP.md`). Then the tidy of the repository.
 
 ## The settings file, and how a tree knows which tree it is
 
@@ -45,12 +49,12 @@ exception is `Who_Uses.bat`, which only reads and prints: it makes the same chec
 
 For each game: fetch new official results with the tree's updater (unless `--no-update`); read the results on
 file; delete what is out of date and only that; forecast every draw a method has no line for, the next draw
-included; score every forecast whose result is on file; make the league, the
-reports and both OV-1 series again; add one line to `records\JOB_LOG.jsonl`; make a backup. What is out of date:
+included; score every forecast whose result is on file; make both OV-1 series again; start the reporting part
+(below); add one line to `records\JOB_LOG.jsonl`; make a backup. What is out of date:
 
 | What changed | What is made again |
 |---|---|
-| the engine (any file under `src\` outside the method families), or `--rebuild-all` | everything, both games (stored results of methods the tree has no software for included) |
+| the engine (any file under `src\` outside the method families, `src\updater\` and `src\reporting\`), or `--rebuild-all` | everything, both games (stored results of methods the tree has no software for included) |
 | a method's files (its fingerprint is not the one in the first line of its stored lists), or `--rebuild` names it | that method |
 | a list that cannot be read or does not follow on | that method |
 | a draw's result corrected at the source | that draw's scores, and every forecast computed from it |
@@ -61,6 +65,35 @@ If the updater does not finish (the site is down, a page cannot be read, a draw 
 loudly, goes on with the results the tree holds, and ends with exit code 1. A method whose calculation fails
 writes no line; it is reported, and the job goes on with the others (exit code 1 again). An ordinary
 job leaves alone the stored results of a method the tree has no software for, and counts them nowhere.
+
+## The reports (`Run_Reports.bat`, `src\reporting\`)
+
+`Run_Reports.bat [LAST | DRAW <n> | ALL [--workbooks]] [--game POWERBALL|OZLOTTO|BOTH]`
+
+The reporting part makes every report from what the tree has stored, and nothing reads a report back: no
+forecast, score or OV-1 value depends on one. The research job starts it at the end of each game's work (`LAST`);
+`Run_Reports.bat` runs it alone, under the tree's lock, and computes no forecast and no score. For each game, in
+`results\research\<GAME>\reports\`:
+
+- **the ranking reports** of a draw, in `rankings\d<draw>\`: every track (one method's TOP or its WORST) as it
+  stood at that draw, against the exact chances under fair draws. One text report for each sort switched on; the
+  CSV, which holds every measure and a rank for every sort; and the Excel workbook (its Rankings, Legends, Fair
+  reference and numbers sheets; XlsxWriter writes it, and no cell holds a formula). `LAST` makes the draws scored
+  since the last run and always the latest; `DRAW n` one draw, and keeps it; `ALL` every scored draw, and keeps
+  them all current from then on. A workbook is kept for the latest draw and for each draw asked for.
+- the next-draw and OV-1 print-outs, the README, `made_times.csv` (when each file was made, and whether it is
+  current) and `REPORT_INVENTORY.json` (which draws have ranking reports, and what they were made from).
+
+A report is made again when what it was made from changes (the inventory's staleness check), and a file that is
+missing is made again. `REPORT_SETTINGS.ini`, at the tree's root, chooses the formats and which sorts have a text
+report; `REPORT_SETTINGS.example.ini` explains every setting and gives its default. A switch chooses outputs only,
+never a computation. Each tree keeps its own settings file: no install or copy replaces it. A workbook that Excel
+holds open is left as it is, listed `NOT CURRENT`, and put right by the next run once Excel lets go.
+
+The reporting part has its own fingerprint, outside the engine's: a change to it makes the reports again and no
+forecast or score. Exit codes of `Run_Reports.bat`: 0 every report asked for is made and current; 1 something was
+made but some output is missing or not current, or one game was refused while the other was made; 2 refused,
+nothing written. How to read the reports: `OPERATIONS_MANUAL.md` section 2.
 
 ## The three small files beside a method (`src\methods\<family>\<variant>\`)
 
@@ -90,8 +123,9 @@ read fails the backup: none is ever made that silently lacks part of the tree.
 
 - `Make_Installable.bat family/variant ... | ALL | INFRA` writes the flag `I_AM_INSTALLABLE` beside each method
   named (ALL: every method) with the method's fingerprint, and for INFRA once in `src\` with the engine's
-  fingerprint, the updater's and the root launchers'. A flag is out of date as soon as a file it vouches for
-  changes. (Only the engine's fingerprint makes results again; the other two only decide what may be installed.)
+  fingerprint, the updater's, the reporting part's and the root launchers'. A flag is out of date as soon as a file
+  it vouches for changes. (Only the engine's fingerprint makes results again, and the reporting part's the reports;
+  the others only decide what may be installed.)
 - `Who_Uses.bat helper_file` lists every method that uses a helper file. It changes nothing and takes no lock.
 
 ## DEV's commands that touch another tree
@@ -161,8 +195,10 @@ Everything runs on invented draws and toy methods.
 ## The comparison with the frozen engine (`deploy\compare_with_frozen.py`)
 
 It runs each engine in its own Python process and compares what the two trees then hold: every forecast, every
-score, both OV-1 series line by line, and every report file byte for byte. (The frozen engine stores no file of
-its series over all draws; the tool has the frozen engine's own code make it from the frozen tree's stored lists.)
+score, both OV-1 series line by line, and the next-draw and OV-1 print-outs byte for byte. (The ranking reports
+replaced the frozen engine's league table on purpose, and only this engine makes them. The frozen engine stores no
+file of its series over all draws; the tool has the frozen engine's own code make it from the frozen tree's stored
+lists.)
 The reports' wording was changed on purpose afterwards ("retired", "method", the second series exploratory with
 no error bound claimed, nothing set aside): before the byte comparison the frozen engine's report files are given
 the new wording by the tool's declared list `WORDING_CHANGES`, and nothing else is forgiven.
@@ -174,8 +210,8 @@ the new wording by the tool's declared list `WORDING_CHANGES`, and nothing else 
 
 ## Not kept in Git
 
-This tree's `ENVIRONMENT.ini`, `.venv`, `source_data`, `results`, `records`, `scratch` and `transitory_data`
-(see `.gitignore` here).
+This tree's `ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`, `.venv`, `source_data`, `results`, `records`, `scratch` and
+`transitory_data` (see `.gitignore` here).
 
 ## Its Python environment
 

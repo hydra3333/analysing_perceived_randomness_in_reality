@@ -2,6 +2,8 @@
 # Git keeps its software and tests. What the tree holds or makes on the owner's PC is not kept here:
 # its own settings, its Python environment, its accepted results, what it computes, and its working files.
 /ENVIRONMENT.ini
+# The tree's own report settings, if the owner makes one from REPORT_SETTINGS.example.ini (each tree has its own).
+/REPORT_SETTINGS.ini
 /.venv/
 /source_data/
 /results/

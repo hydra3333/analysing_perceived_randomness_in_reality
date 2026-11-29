@@ -13,7 +13,8 @@ What this file is for
     beside the series, because the research job's ending prints it too. Slice S3 replaced the league table by
     the ranking reports (reporting/ranking_reports.py), which use the lines every report begins with, the exact
     decimals and the table layout kept here; made_times.csv gained a column that says whether each file is
-    current (RAT-74 A8.1).
+    current (RAT-74 A8.1). Slice S5 corrected the README's words on an edited file: a ranking report is made
+    again only when its draw is, not at every run.
 
 Which part of the specification it carries out
     doc/Predictive_Randomness_System_Specification_v0_6.md sections 9 (saved reports) and 10.5 and 10.6 (the
@@ -323,7 +324,9 @@ def readme_text(game_id: str) -> str:
         '',
         'These files are print-outs. They are made from the forecast and score lists, the accepted results and the',
         'status files, and are made again whenever those change. They are not evidence and nothing reads them back.',
-        'Do not edit them: the next job would replace an edited file.',
+        'Do not edit them. An edited next-draw or OV-1 file is replaced at the next run; an edited ranking report',
+        'stays until its draw\'s reports are next made, and until then it is not what the records give. A deleted',
+        'file is made again at the next run.',
         '',
         f'rankings/d<draw>/rank_{game_id}_d<draw>_<sort>_<title>.txt',
         '    The ranking reports: each method\'s TOP and WORST as they stood at that draw, ordered by one criterion,',

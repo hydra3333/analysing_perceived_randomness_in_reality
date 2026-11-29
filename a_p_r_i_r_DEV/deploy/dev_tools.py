@@ -5,9 +5,9 @@ What this file is for
       Make_Installable.bat <family>/<variant> ... | ALL | INFRA
           writes the flag I_AM_INSTALLABLE beside each named method (ALL: every method), holding the method's
           fingerprint; INFRA writes the same kind of flag once, in src, holding the engine's fingerprint, the
-          updater's and the root launchers'. A flag says "this version may be installed". It is out of date
-          as soon as a file it vouches for changes, and the install commands then report it and leave that part
-          alone until the flag is made again.
+          updater's, the reporting part's and the root launchers'. A flag says "this version may be installed".
+          It is out of date as soon as a file it vouches for changes, and the install commands then report it
+          and leave that part alone until the flag is made again.
       Who_Uses.bat <helper file>
           lists every method that uses a helper file, so that the owner sees what a change to it would touch.
           It changes nothing, and so it is the one command that takes no lock.
