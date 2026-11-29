@@ -11197,3 +11197,20 @@ section 17.2 (unpack it into a new folder, never over the clone).
   on owner's GO." No repeat equivalence proof, rebuild or benchmark.
 - **Waiting on the reviewer:** the focused recheck of `e05743e`. Nothing is installed or run by this entry.
 - Next numbers: EX_334 (Claude's); entry 475; RAT-90.
+
+## 475. 30 November 2026, 01:32 - REVIEWER: FINAL PASS of the presentation slice (8333f83 and e05743e)
+
+- **The reviewer, relayed by the owner: "e05743e (records 3e99858, entry 474): FINAL PASS."** "P-C01, P-C02 and
+  P-C03 all CLOSED. Corrections correct, simple and proportionate. The entire presentation slice is accepted.
+  Scientific values, ranks, ties and tags unchanged." Engine `7010d3cec419` and updater `69f204cea1c2` unchanged;
+  reporting `b94dc448fcc9`. Author evidence accepted (540 tests, 4 of 4 focused planted faults, pyflakes and file
+  form clean); "independent static inspection". "No further corrections, tests, refinements, scientific rebuild
+  or repeat equivalence proof requested."
+- **The reviewer recommends:** the owner's ratification of the manual's new words, and ordinary deployment on his
+  GO. Item 7 (blue) stays deferred to phase 2.
+- **Open, both the owner's:** (1) ratification of the manual's new words (section 2: how the Rankings sheet is
+  set out, the CSV read by column name, the gold shading; the manual's header still marks them not yet
+  ratified); (2) his GO to install. **A PASS authorises no install or run.**
+- **H-1 is due for a refresh** (v24 predates stage 1.5); proposed for after the installs, so that it records
+  the trees as they then stand.
+- Next numbers: EX_334 (Claude's); entry 476; RAT-90.

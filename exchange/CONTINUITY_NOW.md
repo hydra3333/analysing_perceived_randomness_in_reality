@@ -4,11 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 01:23 Australia/Adelaide (entry 474: the slice corrected after the
-reviewer's CONDITIONAL PASS).
+**Last updated:** 30 November 2026, 01:32 Australia/Adelaide (entry 475: FINAL PASS of the presentation
+slice).
 
 ## For the owner: NOW
 
+- **THE PRESENTATION SLICE HAS THE REVIEWER'S FINAL PASS (entry 475; 30 November 2026):** `8333f83` and
+  `e05743e`; reporting `b94dc448fcc9`, engine unchanged. **Waiting on the owner, two things:** (1) ratify the
+  manual's new words (it would be RAT-90); (2) his GO to install: pull in DEV, `Make_Installable.bat INFRA`,
+  commit the flag, then the trees (reports made again, about 3 minutes a tree; no rebuild). **Then:** H-1's
+  refresh; stage 1.5 continues; phases 2 and 3 on his go (item 7, blue, is phase 2 design, on Fable).
 - **THE PRESENTATION SLICE: CONDITIONAL PASS, CORRECTED (entry 474; 30 November 2026): `e05743e`.** The
   reviewer's three small corrections (P-C01 counts shown whole; P-C02 and P-C03 words) are made; reporting is
   now `b94dc448fcc9`, engine unchanged; 540 tests pass. **Waiting on the reviewer:** its focused recheck. **Then,
