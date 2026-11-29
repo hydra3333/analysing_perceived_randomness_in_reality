@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 19:58 Australia/Adelaide (entry 457: the owner's DEV GO).
+**Last updated:** 29 November 2026, 21:03 Australia/Adelaide (entry 459: the DEV proof, SAME).
 
 ## For the owner: NOW
 
+- **THE DEV PROOF SAYS SAME (entry 459; 29 November 2026).** DEV rebuilt with the new engine (53 minutes); every
+  forecast, score and OV-1 line and every method's establishment and retirement are identical to the backup but
+  for their time. **Next (the owner, in DEV):** MEASURE (`Run_Reports.bat`, `ALL`, `ALL --workbooks`). **Then:**
+  route B (entry 458), on his go.
 - **THE OWNER'S DEV GO (entry 457; 29 November 2026).** In hand (the owner, in DEV, the manual's section 3):
   backup, pull, flag INFRA, the `--no-update` rebuild (about 49 minutes), the proof, MEASURE. **Then (Claude):**
   read the proof's whole output and the MEASURE figures; record them. **QA and PROD wait** for the proof, MEASURE

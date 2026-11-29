@@ -10887,3 +10887,25 @@ section 17.2 (unpack it into a new folder, never over the clone).
   in DEV, then route B, each step on his go. He keeps old results in QA and PROD to be replaced by the install and
   the copy, not deleted by hand (Claude's advice: each makes a backup first and cleans the reports itself).
 - Next numbers: EX_334 (Claude's); entry 459; RAT-87.
+
+## 459. 29 November 2026, 21:03 - OWNER: the DEV proof: RESULT: SAME
+
+- **The owner's DEV steps 1 to 5, as he ran them (output relayed):** `Backup.bat` made
+  `T:\a_p_r_i_r_backups\DEV\DEV_20261129_200124_on_demand.zip`; `git pull` fast-forwarded `37dc57a..9807b05`;
+  `Make_Installable.bat INFRA` flagged engine `7010d3cec419...`, updater `69f204cea1c2...`, launchers
+  `4139394b343b...`, committed by the owner (`28d040d`); `Run_Research.bat --no-update` 20:06 to 20:59 (53
+  minutes): REBUILD of both games (80 stored method results deleted, the engine changed); Powerball 15,198
+  forecasts and 15,158 scores, Oz Lotto 6,678 and 6,638 (as 28 November); 19 and 14 report files (LAST: the
+  latest draw only); prevailing OV-1 0.983267352796 and 0.997794221022, reference line not reached; backup
+  `DEV_20261129_205932_after_job.zip`; "The job finished."
+- **The proof** (`deploy/compare_science_with_backup.py` against the backup of step 1): **RESULT: SAME.** Engines:
+  backup `75c7e6195c53...`, tree `7010d3cec419...`. METHODS: 40 and 40, IN_PLACE_SINCE and I_AM_RETIRED of all 40
+  identical. Accepted results the same file in both (version 5; Powerball through 1593, Oz Lotto through 1710).
+  Every list missing 0, unexpected 0, changed 0: Powerball 40 forecast lists (15,198 lines), 40 score lists
+  (15,158), prevailing 2 lines, over all 449; Oz Lotto 6,678, 6,638, 2 and 236. Allowed differences used: TIME on
+  every forecast and score line only (COMPUTED_IN, RESULTS_FILE, MADE_LATER and AUDIT_SPLIT not needed).
+- **Environment (A12's record; no part of the result):** Python 3.15.2 in both; NumPy 2.5.5, SciPy 1.18.1, pandas
+  3.1.1 in both; one difference, XlsxWriter absent in the backup's last job and 3.3.4 now (installed by the owner
+  on 28 November for the workbooks, `d16fa7b`, after DEV's last job; used only by the reporting part).
+- **The reporting work moved no science (A12; code plan section 9 step 2).** Next: MEASURE in DEV; then route B.
+- Next numbers: EX_334 (Claude's); entry 460; RAT-87.
