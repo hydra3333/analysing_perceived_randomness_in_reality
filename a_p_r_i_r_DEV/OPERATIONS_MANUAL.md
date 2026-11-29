@@ -6,8 +6,9 @@ entry 401); the reviewer's corrections taken in (entries 403 and 404). Edition 2
 the provisional research identities and Appendix D (entry 405); its operational sections are edition 1's.
 Edition 3 (reporting slice S5, RAT-74) rewrites section 2 for the ranking reports, `Run_Reports.bat` and
 `REPORT_SETTINGS.ini`, corrects its Oz Lotto chance figure (49/47, not 49/45), and brings the other sections up to
-date for the reporting part. Its section 2 was written from the code and from reports made on invented draws; the
-reports have not yet been run on the owner's PC.
+date for the reporting part. Its section 2 was written from the code and from reports made on invented draws, and
+checked against the owner's first real runs (29 November 2026: the DEV proof, MEASURE, and the installs in PROD and
+QA; decision log entries 459 to 466).
 **Status: RATIFIED by the owner, RAT-84 (decision log entry 452),** after the reviewer's FINAL PASS of slice S5
 (entry 451); edition 2 was RAT-71 (entry 406). The section on the proof tool `deploy\compare_science_with_backup.py`
 (section 3, Appendix B), ratified by the owner in advance (entry 452), is ratified since the reviewer's final pass
@@ -329,7 +330,8 @@ A workbook takes about a quarter of a second and 0.2 MB (Powerball), a little le
 adds about 1.2 MB (Powerball) and 0.7 MB (Oz Lotto) to the complete set. **What the trees keep** (the owner,
 entry 461): every draw's text and CSV reports, and the latest draw's workbook alone (`ALL` without
 `--workbooks`); any earlier draw's workbook is made on demand with `Run_Reports.bat DRAW n --game ...`. Every
-backup of a tree holds its reports, so backups grow with them.
+backup of a tree holds its reports: with every draw's reports a tree's backup is about 116 MB (about 15 MB
+before), and every job makes one.
 
 **Choosing the reports: `REPORT_SETTINGS.ini`.** Without one, every format is made and the default sorts have
 text reports (16 for Powerball, 11 for Oz Lotto). To change them, copy `REPORT_SETTINGS.example.ini` to

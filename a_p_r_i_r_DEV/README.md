@@ -26,10 +26,11 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
   tree giving the same results from the same accepted results. **The system is in production.**
 - **Step 7 (done, RAT-71): the how-to** is `OPERATIONS_MANUAL.md` in this folder, the one master; `Create_Tree`,
   `Install` and `Copy_From_PROD software` put a copy at the root of QA and PROD.
-- **The reporting work (in hand, RAT-74 and RAT-80):** the reporting part `src\reporting\` and `Run_Reports.bat`
-  (below), in five slices: S1 to S4 have passed review, and S5 (the manual's section 2 and these READMEs) is at
-  review. They have not yet run on the owner's PC: the proof that the science is unchanged and the timings are
-  made in DEV before QA and PROD get them (`doc\ROADMAP.md`). Then the tidy of the repository.
+- **The reporting work, phase 1 (done, RAT-74 and RAT-80):** the reporting part `src\reporting\` and
+  `Run_Reports.bat` (below), in five slices, each passed by the reviewer. On 29 November 2026 the owner rebuilt
+  DEV with it, `deploy\compare_science_with_backup.py` showed the science unchanged (SAME), he measured the
+  reports, and he installed it in PROD and QA. Next: his review of the reports, phases 2 and 3 of the reporting
+  part, then the tidy of the repository (`doc\ROADMAP.md`).
 
 ## The settings file, and how a tree knows which tree it is
 

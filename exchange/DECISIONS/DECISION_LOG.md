@@ -11021,3 +11021,23 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Roadmap stage 1:** phase 1 is installed in DEV, QA and PROD. Its phases 2 and 3 follow (the reporting part
   alone); stage 1.5, the owner's review of the reporting, can begin.
 - Next numbers: EX_334 (Claude's); entry 467; RAT-87.
+
+## 467. 29 November 2026, 23:01 - OWNER: RAT-87, H-1 v24 ratified in advance; phase 1 COMPLETE (the reviewer)
+
+- **The reviewer acknowledges entries 464 to 466 (`09d5239`), relayed by the owner:** "Route B successfully
+  completed as agreed. Reporting phase 1: COMPLETE. Scientific equivalence proved, MEASURE accepted, summary-line
+  corrections passed, and all three trees operational. QA correctly inherited PROD's science without unnecessary
+  rebuilding. Backup sizes reasonable. No further proof runs, corrective work or administrative machinery
+  requested." It recommends refreshing both handovers, beginning the owner's practical reporting review, and
+  phases 2 and 3 on his go. "Routine PROD operations continue unchanged."
+- **The owner: "please fully update your handover stuff and all related files"; then "i ratify h-1 in
+  advance".** RAT-87: H-1 v24 installed, `doc/HANDOVER/Claude_Primary_Handover_H1_v24.md`
+  (SHA-256 `6ecdfb34cee7...`) and its blurb (SHA-256 `e31763bd3afc...`); the candidate in
+  `exchange/HANDOVER_2026_11_29/` differs only in its status, "Handovers in force" and numbers lines and one table
+  row. It supersedes H-1 v23 (RAT-86). In force: H-1 v24 (RAT-87) and H-2 v19 (RAT-85, to be refreshed by the
+  reviewer).
+- **Related files brought up to date:** the manual (its edition note: checked against the owner's first real runs;
+  section 2: a backup with every draw's reports is about 116 MB); the tree's README (phase 1 done); the
+  continuity page; the roadmap and reminders were updated in entry 466. These manual edits reach the trees with
+  the next ordinary install (`Make_Installable.bat INFRA`, then `Install.bat`); nothing needs installing for them.
+- Next numbers: EX_334 (Claude's); entry 468; RAT-88.
