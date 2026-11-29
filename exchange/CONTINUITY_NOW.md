@@ -4,10 +4,18 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 09:34 Australia/Adelaide (entry 439: S2 final pass; GO for S3).
+**Last updated:** 29 November 2026, 11:25 Australia/Adelaide (entry 440: slice S3 committed, `638f0df`).
 
 ## For the owner: NOW
 
+- **RAT-80 RATIFIED: THE EXCEL NUMBERS WORKSHEETS (entry 438; 29 November 2026):**
+  `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`. Its T+1 currency rule is built in
+  S3 inside the existing inventory; the worksheets in S4; the manual in S5. **The owner's accidental pull needs
+  no corrective action (the reviewer agrees):** nothing is to be started in DEV.
+- **REPORTING SLICE S3 IS COMMITTED (entry 440; 29 November 2026), `638f0df`:** the ranking reports in text and CSV,
+  `REPORT_SETTINGS.ini` with its self-explaining example, LAST, DRAW n and ALL, the inventory with RAT-80's T+1
+  rule; no engine file touched. **Waiting on the reviewer:** its reading. **Then the owner's go for S4.** The H-1
+  refresh is due. **The owner must not pull and run `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **RAT-80 RATIFIED: THE EXCEL NUMBERS WORKSHEETS (entry 438; 29 November 2026):**
   `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`. Its T+1 currency rule is built in
   S3 inside the existing inventory; the worksheets in S4; the manual in S5. **The owner's accidental pull needs

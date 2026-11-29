@@ -10506,3 +10506,39 @@ section 17.2 (unpack it into a new folder, never over the clone).
   439 and the continuity page carry everything since H-1 v21r1.
 - **Unchanged:** no pull, install or run on the owner's PC until all five slices have passed review.
 - Next numbers: EX_334 (Claude's); entry 440; RAT-81.
+
+## 440. 29 November 2026, 11:25 - CLAUDE: reporting slice S3 committed (`638f0df`), for the reviewer's reading
+
+- **S3, on the owner's GO (entry 439; on Opus):** the ranking reports in text and CSV replace the league;
+  `REPORT_SETTINGS.ini`; LAST, DRAW n, ALL and `--workbooks`; the inventory and its staleness check; failures,
+  pending draws and exit codes; the timings printed. New: `src/reporting/report_settings.py`, `inventory.py`,
+  `ranking_reports.py`, `tests/test_research_reporting_reports.py` and the root file
+  `REPORT_SETTINGS.example.ini`. Changed: `report_job.py`, `printouts.py` (the league removed; `made_times.csv`
+  gains its status column), `deploy/tree_parts.py`, `deploy/compare_with_frozen.py` (the league and the README no
+  longer compared, said in its output), `Run_Reports.bat` (its usage comment) and five test files. No engine file.
+- **RAT-80, as asked:** the T+1 workbook rule is one more limit inside the existing staleness check (an added
+  forecast for draw F makes the workbooks through F - 1 stale; removals and changes already make everything
+  stale). The worksheets themselves are S4's.
+- **The owner's requirement for the settings file (29 November 2026), met:** an introduction, then above every
+  setting its plain-English words (what the measure is, what the sort orders by and how to read it, the
+  qualification, which games, the default), made from the registry's own texts; blank lines between; the short
+  identifiers kept as the names. A test holds the file to what the code makes and checks every setting's words.
+- **Seven readings and choices, set out in the commit message for the reviewer:** a refusal is said and writes
+  nothing (not marked in `made_times.csv`); LAST always makes the latest draw; DRAW n asks for its workbook; any
+  earlier byte of the results changed makes everything stale; the OV-1 series are not in the ranking inventory;
+  the workbook's bookkeeping is kept for S4; two updater tests run with the ranking formats off.
+- **Why those two tests (the reviewer's question, relayed 29 November 2026):** on the updater's invented pages the
+  toy method's TOP wins Division 1 sixteen times and Division 2 twenty-nine times in 227 draws, about 1,200 bits,
+  which no fair draws give; the exact MR1 walk of that takes about five minutes. Test overhead, not a production
+  cost: no accuracy was reduced. A real track that large would be slow but correct.
+- **Evidence (the author's; the cloud workspace):** 431 tests pass (386 before); the moved print-outs keep their
+  bytes (20 files, digest taken before S3 changed anything); 32 of 32 planted faults caught; pyflakes clean; 287
+  files, 0 file-form faults. Engine `7010d3cec419...` and updater `69f204cea1c2...` unchanged; reporting now
+  `4f6e95533d77...`. Coding practices met.
+- **Timings, invented Powerball tracks (80 tracks, 449 draws):** one endpoint 25 seconds, nearly all the laws;
+  every endpoint about 90 seconds and **451 MB of report text for that one game**, an input to the owner's
+  MEASURE (A14) and to his choice of text sorts.
+- **The H-1 refresh** is due now that S2 has passed and S3 is written.
+- **Next:** the reviewer's reading of `638f0df`; then, on the owner's go, S4 (the workbook and the numbers
+  worksheets). No pull, install or run on the owner's PC until all five slices have passed.
+- Next numbers: EX_334 (Claude's); entry 441; RAT-81.
