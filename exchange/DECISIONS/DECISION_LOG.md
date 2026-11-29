@@ -10582,3 +10582,22 @@ section 17.2 (unpack it into a new folder, never over the clone).
   whenever the CSV format is on. No code changes with this entry.
 - **Waiting:** the reviewer's recheck of `28b0b26`; then the owner's go for S4. The H-1 refresh is due.
 - Next numbers: EX_334 (Claude's); entry 443; RAT-81.
+
+## 443. 29 November 2026, 14:43 - REVIEWER: S3 has its final pass (the recheck of `28b0b26`)
+
+- **The reviewer's focused recheck of `28b0b26` (record `4dd52bc`), relayed by the owner:** "FINAL PASS ...
+  S3-C01, C02, C03 and C04 are CLOSED. No further S3 corrective work is requested." "S1, S2 and S3 are now FINAL
+  PASS." It read the complete corrective difference and the added tests; it did not run the suite. All seven
+  original readings of S3 remain accepted.
+- **The CSV's companion text:** "well implemented, particularly the shared definitions for headings and
+  explanations, with reuse intended for S4 Legends. One file per game is proportionate and useful." (The owner
+  had already kept it: entry 442.)
+- **The stated limit is accepted:** informational notes are not printed in the research job's own reporting
+  path; failures are, in both paths. "Do not modify the scientific engine merely to propagate these
+  informational notes. Complete the workbook-specific format messages in S4 as planned."
+- **For S4, as the reviewer lists it:** the ratified RAT-80 numbers worksheets; the common CSV and Excel table
+  definitions and Legends; workbook currency; the workbook that Excel holds open. On the owner's explicit GO.
+- **Waiting on the owner:** his go for S4 (Opus is enough for it). **The H-1 refresh remains due** (the reviewer
+  says so too); Claude recommends it before S4.
+- **Unchanged:** no pull, install or run on the owner's PC until all five slices have passed review.
+- Next numbers: EX_334 (Claude's); entry 444; RAT-81.
