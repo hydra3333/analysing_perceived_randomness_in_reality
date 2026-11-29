@@ -4,10 +4,13 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 09:28 Australia/Adelaide (entry 491: P2-S1 FINAL PASS; P2-S2 begun).
+**Last updated:** 30 November 2026, 10:16 Australia/Adelaide (entry 492: P2-S2 committed, 73b5de1).
 
 ## For the owner: NOW
 
+- **PHASE 2, SLICE P2-S2 (THE METHOD TABLE) IS COMMITTED (entry 492; 30 November 2026): `73b5de1`.** Reporting
+  part only; engine unchanged; 582 tests pass; 29 planted faults caught. **Waiting on the reviewer:** its
+  reading. **Next (Claude):** P2-S3, the Draw detail sheets. Nothing to install until after P2-S6.
 - **P2-S1 HAS THE REVIEWER'S FINAL PASS; P2-S2 IS BEGUN (entry 491; 30 November 2026).** P2-S1: `06f7cab`,
   `e99d814`. **Now (Claude, Opus):** P2-S2, the method table. Nothing to install until after P2-S6.
 - **P2-S1: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 490; 30 November 2026): `e99d814`.** Two small

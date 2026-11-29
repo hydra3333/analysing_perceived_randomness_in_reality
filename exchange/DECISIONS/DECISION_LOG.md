@@ -11531,3 +11531,20 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **P2-S2 begun** (the method table: MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11; its CSV, text sorts, sheet and
   Legends), on Opus, under the owner's go of entry 488. Not installed until after P2-S6.
 - Next numbers: EX_334 (Claude's); entry 492; RAT-93.
+
+## 492. 30 November 2026, 10:16 - Phase 2 slice P2-S2 (the method table) committed for the reviewer, 73b5de1
+
+- **P2-S2 committed and pushed: `73b5de1`**, reporting part only, under the owner's go of entry 488 and the
+  reviewer's "Proceed with P2-S2" (entry 491). Engine `7010d3cec419` and updater `69f204cea1c2` unchanged;
+  reporting `af3f07a99bff` becomes `af6659fb8f7d`; launcher `bb04d350d19c` becomes `1d7470d24ce3` (the example
+  settings file made again).
+- **What it adds:** one row a method, from each method's stored forecast list read again (read only, each line
+  checked against the records): MR5 and MR10 (both ends) approximate, MR5.FROZEN and MR11 exact; the method CSV,
+  its companion text, a METHOD RANKING text report for each method sort with a text file (7 Powerball, 5 Oz
+  Lotto by default), a Methods sheet, its Legends, and luck of MR5 and MR11 on the Fair reference. The game's
+  yardstick now counts the methods' tests (10 and 5 a method).
+- **Checks:** 582 tests pass (24 new); pyflakes clean; 297 files, no file-form fault; 29 planted faults, all
+  caught (three only after three tests were strengthened).
+- **Waiting on the reviewer:** its reading of `73b5de1`. **Next (Claude):** P2-S3, the two Draw detail sheets,
+  after the reviewer's word. Nothing to install until after P2-S6.
+- Next numbers: EX_334 (Claude's); entry 493; RAT-93.
