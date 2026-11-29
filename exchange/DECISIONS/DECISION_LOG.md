@@ -11443,3 +11443,26 @@ section 17.2 (unpack it into a new folder, never over the clone).
   into the consolidated design with the reviewer's recheck of v0.2, and into the workbook as written there.
 - **The owner sent the v0.2 blurb to the reviewer.** Waiting on its recheck. No code before the design is agreed.
 - Next numbers: EX_334 (Claude's); entry 487; RAT-92.
+
+## 487. 30 November 2026, 03:48 - REVIEWER: the phase 2 design v0.2 AGREED; consolidated as v0.3 for ratification
+
+- **The reviewer, relayed by the owner: "Reporting Phase 2 Design v0.2, 5d17177, entry 485 - AGREED."** "P2-D01
+  to P2-D08 all CLOSED." Section 10: rows 1 to 6, 10 and 11 agreed; the owner's choices 7 to 9 supported; row
+  12 complete; "strong support for MR5.FROZEN and At a glance." The blue's cut-offs, the light tan pointers and
+  the agreement counts at 5, 10 and 15 accepted; the ranking table and the six slices accepted.
+- **Four "minor clarifications to carry into the ratified design and implementation, not another
+  design-review round":** (1) a "selection unverified" track cannot supply the valid crossing that lights the
+  blue; it stays eligible for description; conservative bracket crossings kept; no definite direction from an
+  unresolved bracket. (2) At a glance: MR1-T has no Z; MR1's bracket information kept; no new figure. (3)
+  chart captions drop "the first and last of 80 tracks typically stand this far out"; a typical-first figure is
+  everywhere said to be for ideal independent tests. (4) the undefined zero-variance case kept for MR5 as for
+  MR10.
+- **"Recommend owner ratification and implementation on the owner's authority."**
+- **Consolidated, `83af9a9`:** `exchange/Claude_Reporting_Phase_2_Design_v0_3_20261130.md`
+  (SHA-256 `bc1317fb5378...`): v0.2 with the four clarifications (marked C1 to C4), the three plain-English
+  descriptions the owner asked for (entry 486; its section 5.7, with clarification 3 applied to their wording)
+  and the completed ledger. Nothing is built.
+- **Asked of the owner:** ratification of v0.3 as an addition to RAT-74 (it would be RAT-92; then installed in
+  `doc/`), and any change he wants to the words of section 5.7. His go for phase 2 is entry 481; the code
+  (Opus; six slices; reporting part only) starts on the ratification.
+- Next numbers: EX_334 (Claude's); entry 488; RAT-92.
