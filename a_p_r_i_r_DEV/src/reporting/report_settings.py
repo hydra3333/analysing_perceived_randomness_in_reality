@@ -98,8 +98,9 @@ def settings_from_text(text: str, source: str) -> ReportSettings:
 
     text: the file's text.  source: where it came from, for the messages.
     Returns the ReportSettings. Refuses (ReportSettingsRefused): a text the INI reader rejects (a name given
-    twice included); a section other than [formats] and [text_sorts]; a name the section does not know; a value
-    other than on or off. Each message lists what is known.
+    twice included); a section other than [formats] and [text_sorts], the INI reader's own [DEFAULT] section
+    included (it would give its lines to every section, or hide an unknown name: the reviewer's S3-C03); a name
+    the section does not know; a value other than on or off. Each message lists what is known.
     """
     parser = configparser.ConfigParser(interpolation=None, delimiters=('=',), strict=True)
     parser.optionxform = str
@@ -108,6 +109,10 @@ def settings_from_text(text: str, source: str) -> ReportSettings:
     except configparser.Error as error:
         raise ReportSettingsRefused(f'{source}: not a readable settings file ({error}). Correct it by hand; '
                                     f'{EXAMPLE_NAME} shows every name with its default.') from None
+    if parser.defaults():
+        raise ReportSettingsRefused(f'{source}: [{parser.default_section}] is not a section of the report settings '
+                                    f'(it holds: {", ".join(parser.defaults())}). The sections are '
+                                    f'[{FORMATS_SECTION}] and [{SORTS_SECTION}]; put each line under one of them.')
     known = {FORMATS_SECTION: {kind: True for kind in FORMATS}, SORTS_SECTION: every_sort()}
     chosen = {section: dict(values) for section, values in known.items()}
     for section in parser.sections():
@@ -176,7 +181,32 @@ def games_of_sort(identity: str) -> str:
     """Which games a sort applies to, in words, for example 'both games' or 'Powerball only'."""
     found = [game_id for game_id in GAMES if any(sort.identity == identity for sort in
                                                  measures.sorts_of(fair_laws.laws_of_game(game_id)))]
-    return 'both games' if len(found) == 2 else {'POWERBALL': 'Powerball only', 'OZLOTTO': 'Oz Lotto only'}[found[0]]
+    return 'both games' if len(found) == 2 else f'{GAME_WORDS[found[0]]} only'
+
+
+# The games' names as the example file writes them.
+GAME_WORDS = {'POWERBALL': 'Powerball', 'OZLOTTO': 'Oz Lotto'}
+
+
+def alias_words(identity: str) -> str:
+    """The sentence that names the other identities of a sort's measure, game by game where they differ: MR4.ANY
+    is also MR4.C.9 in Powerball and MR4.C.7 in Oz Lotto, whose last divisions differ (the reviewer's S3-C03).
+    '' for a measure with no other name."""
+    found = {}
+    for game_id in GAMES:
+        laws = fair_laws.laws_of_game(game_id)
+        sort = next((s for s in measures.sorts_of(laws) if s.identity == identity), None)
+        if sort is not None:
+            measure = next(m for m in measures.measures_of(laws) if m.identity == sort.measure)
+            if measure.aliases:
+                found[game_id] = ', '.join(measure.aliases)
+    if not found:
+        return ''
+    if len(set(found.values())) == 1:
+        names = next(iter(found.values()))
+    else:
+        names = ' and '.join(f'{names} in {GAME_WORDS[game_id]}' for game_id, names in found.items())
+    return f' The same event is also named {names}; it is one test, not two.'
 
 
 def sort_words(identity: str) -> str:
@@ -189,8 +219,7 @@ def sort_words(identity: str) -> str:
             break
     measure = next(m for m in measures.measures_of(laws) if m.identity == sort.measure)
     words = f'{sort.identity}: {sort.title}. The measure, {measure.identity} ({measure.title}): {measure.meaning}'
-    if measure.aliases:
-        words += f' The same event is also named {", ".join(measure.aliases)}; it is one test, not two.'
+    words += alias_words(identity)
     words += ' ' + (EQUAL_SAY_RAW_WORDS if sort.identity == 'MR17.EQ.RAW' else KIND_WORDS[sort.kind])
     words += f' Applies to {games_of_sort(identity)}. Default: {ON if sort.default_on else OFF}.'
     return words

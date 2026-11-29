@@ -3,7 +3,8 @@
 Each test is named for the rule it proves and plants the fault that rule must catch. All on invented tracks and
 invented draws; no test lets the real updater run.
 (doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md, RAT-74, A1, A3, A6, A7, A8
-and A9; the code plan v0.2 section 5; the owner's requirement of 29 November 2026 for the example settings file.)
+and A9; the code plan v0.2 section 5; the owner's requirement of 29 November 2026 for the example settings file;
+the reviewer's S3-C01 to S3-C04 of its reading of slice S3.)
 """
 import csv
 import io
@@ -23,11 +24,12 @@ TREE_ROOT = Path(__file__).resolve().parents[1]
 RECORDS = SimpleNamespace(game_id='POWERBALL', role='DEV', tree_root='<TREE>', states=[], foreign=[], cutoff=None)
 
 
-def table_of(laws, rows, draw: int = 1200) -> rr.Table:
+def table_of(laws, rows, draw: int = 1200, **of_records) -> rr.Table:
     """The Table of some invented rows at an invented draw, with the laws' answers to them (a coarse MR1 grid,
-    which changes only how tight MR1's bracket is)."""
+    which changes only how tight MR1's bracket is). of_records: what the invented records hold instead, for
+    example foreign=['E_901/TOY_C_V1']."""
     answers = fl.answer(laws, ms.requests_of(laws, rows), steps_per_bit=200)
-    records = SimpleNamespace(**dict(vars(RECORDS), game_id=laws.game_id))
+    records = SimpleNamespace(**dict(vars(RECORDS), game_id=laws.game_id, **of_records))
     return rr.make_table(laws, records, draw, rows, answers)
 
 
@@ -70,6 +72,25 @@ class TheSettings(unittest.TestCase):
             with self.assertRaises(rs.ReportSettingsRefused) as refused:
                 rs.settings_from_text(text, 'REPORT_SETTINGS.ini')
             self.assertIn(wanted, str(refused.exception), text)
+
+    def test_a_line_in_the_ini_readers_own_default_section_is_refused_alone_or_beside_the_real_sections(self):
+        # The reviewer's S3-C03: [DEFAULT] gives its lines to every section, and alone it would pass unseen.
+        for text in ('[DEFAULT]\nMR7.MAIN.ZZ = on\n', '[DEFAULT]\ntext = off\n[formats]\ncsv = on\n',
+                     '[DEFAULT]\nMR1-T = off\n[text_sorts]\n'):
+            with self.assertRaises(rs.ReportSettingsRefused) as refused:
+                rs.settings_from_text(text, 'REPORT_SETTINGS.ini')
+            self.assertIn('[DEFAULT] is not a section', str(refused.exception), text)
+            self.assertIn('[formats] and [text_sorts]', str(refused.exception))
+
+    def test_an_event_named_differently_in_the_two_games_has_both_names_each_with_its_game(self):
+        # The reviewer's S3-C03: any prize is Division 9 or better in Powerball and Division 7 or better in Oz Lotto.
+        example = ' '.join(line[2:] for line in rs.example_text().split('\n') if line.startswith('; '))
+        for identity in ('MR4.ANY.RATE', 'MR4.ANY.Z'):
+            self.assertIn('also named MR4.C.9 in Powerball and MR4.C.7 in Oz Lotto; it is one test', rs.sort_words(identity))
+        self.assertEqual(example.count('MR4.C.9 in Powerball and MR4.C.7 in Oz Lotto'), 2)
+        self.assertNotIn('also named MR4.C.9;', example)
+        self.assertIn('also named MR4.X.1; it is one test', rs.sort_words('MR4.C.1.Z'), 'the same name in both games')
+        self.assertEqual(rs.alias_words('MR7.MAIN.Z'), '')
 
     def test_the_example_file_in_the_tree_is_the_example_the_code_makes_and_gives_the_defaults(self):
         on_disk = (TREE_ROOT / rs.EXAMPLE_NAME).read_bytes()
@@ -120,6 +141,19 @@ class NumbersAsText(unittest.TestCase):
         self.assertEqual(rr.z_text(1.79, 1.81), '+1.79 to +1.81')
         self.assertEqual(rr.z_text(36.4, math.inf), '>= +36.40')
         self.assertEqual(rr.z_text(-math.inf, -2.5), '<= -2.50')
+
+    def test_how_rare_a_tail_is_reads_one_track_in_n_however_small_the_tail(self):
+        # The reviewer's S3-C01: a reciprocal of 1e15 or more once read "1 track in 1".
+        self.assertEqual(rr.one_in(math.log(1 / 28)), '1 track in 28')
+        self.assertEqual(rr.one_in(-math.log(134490400)), '1 track in 134,490,400')
+        self.assertRegex(rr.one_in(math.log(1e-15) + 1e-9), r'^1 track in 999,999,999,\d{3},\d{3}$',
+                         'written out in full just below a thousand million million')
+        self.assertEqual(rr.one_in(math.log(1e-16)), '1 track in 1.00e16')
+        self.assertEqual(rr.one_in(-40.0), '1 track in 2.35e17')
+        self.assertEqual(rr.one_in(-1000.0), '1 track in 1.97e434', 'from the logarithm: below what a float holds')
+        self.assertEqual(rr.one_in(math.log(9.999e-21)), '1 track in 1.00e20', 'a mantissa that rounds up to ten')
+        for log_value in (-35.0, -100.0, -667.0, -5000.0):
+            self.assertNotEqual(rr.one_in(log_value), '1 track in 1', log_value)
 
     def test_odds_and_divisions_read_as_the_legend_says(self):
         self.assertEqual(rr.odds_text(fl.laws_of_game('POWERBALL').division_chances[0] ** -1), '134,490,400')
@@ -198,6 +232,31 @@ class TheTextReport(unittest.TestCase):
         self.assertIn('<1e-290', line)
         self.assertIn('>= +', line)
 
+    def test_an_extreme_deficit_is_shown_with_z_as_an_upper_bound_and_the_legend_says_both_directions(self):
+        # The reviewer's S3-C01: a bounded signed Z is not always a lower bound.
+        row = a_row('E_901/A', tt.TOP, 600, 0, 0, wins_of(9))               # no main hit in 600 draws
+        table = table_of(POWERBALL, [row])
+        text = rr.text_report(table, sort_named(POWERBALL, 'MR7.MAIN.Z'), self.text_sorts)
+        line = next(line for line in text.split('\n') if line.startswith('1  E_901/A'))
+        self.assertIn('<= -', line)
+        self.assertNotIn('>= ', line)
+        legend = ' '.join(text[text.index('\nLEGEND\n'):].split())
+        self.assertIn('Where that tail is P_up, the signed Z is shown as ">= +x": at least that.', legend)
+        self.assertIn('Where it is P_lo, the signed Z is shown as "<= -x": at most that.', legend)
+        self.assertNotIn('its sigma and Z are lower bounds', legend)
+        self.assertIn('by luck fewer than 1 track in 1.00e290 would do at most this well (P_lo <1e-290', legend)
+
+    def test_the_worked_example_of_a_very_small_exact_tail_says_one_track_in_a_power_of_ten(self):
+        row = a_row('E_901/A', tt.TOP, 60, 84, 60, wins_of(9))             # the Powerball picked at all 60 draws
+        text = ' '.join(rr.text_report(table_of(POWERBALL, [row]), sort_named(POWERBALL, 'MR7.PB.Z'),
+                                       self.text_sorts).split())
+        self.assertIn('by luck about 1 track in 1.15e78 would do at least this well (P_up = 8.67e-79)', text)
+        self.assertNotIn('1 track in 1 ', text)
+        bound = ' '.join(rr.text_report(table_of(POWERBALL, [a_row('E_901/A', tt.TOP, 60, 420, 60, wins_of(9, d1=60))]),
+                                        sort_named(POWERBALL, 'MR17.SUM.Z'), self.text_sorts).split())
+        self.assertIn('by luck fewer than 1 track in 1.00e290 would do at least this well (P_up <1e-290', bound)
+        self.assertNotIn('between fewer than', bound)
+
     def test_no_date_appears_and_nothing_is_ordered_by_anything_but_the_draw_number(self):
         text = self.report('MR1.Z') + rr.csv_report(self.table)
         self.assertIsNone(re.search(r'\b(19|20)\d\d-\d\d-\d\d\b', text))
@@ -225,13 +284,65 @@ class TheCsv(unittest.TestCase):
                 if measure.tested:
                     self.assertIn(f'{measure.identity}.log_P_up_low', header)
 
-    def test_a_bound_is_given_its_nominal_limit_and_its_unknown_lower_end_as_undefined(self):
+    def test_a_bound_is_given_as_the_conservative_bound_kept_never_its_nominal_limit(self):
+        # The reviewer's S3-C01: the machine-readable file holds the actual bound and its logarithm.
         row = a_row('E_901/A', tt.TOP, 60, 420, 60, wins_of(9, d1=60))
         record = next(csv.DictReader(io.StringIO(rr.csv_report(table_of(POWERBALL, [row])))))
         self.assertEqual(record['MR17.SUM.kind'], fl.BOUND)
-        self.assertEqual((record['MR17.SUM.P_up_low'], record['MR17.SUM.P_up_high']), ('-', '1e-290'))
-        self.assertEqual(float(record['MR17.SUM.log_P_up_high']), fl.LOG_REPORTING_LIMIT)
-        self.assertGreater(float(record['MR17.SUM.Z_low']), 36.0, 'the sigma is from the conservative bound kept')
+        self.assertEqual(record['MR17.SUM.P_up_low'], '-', 'the unknown lower end is undefined, never nought')
+        self.assertEqual(float(record['MR17.SUM.log_P_up_high']), fl.LOG_REPORTING_BOUND)
+        self.assertGreater(float(record['MR17.SUM.log_P_up_high']), fl.LOG_REPORTING_LIMIT)
+        self.assertEqual(float(record['MR17.SUM.P_up_high']), math.exp(fl.LOG_REPORTING_BOUND))
+        self.assertNotEqual(record['MR17.SUM.P_up_high'], '1e-290')
+        self.assertEqual(float(record['MR17.SUM.Z_low']), fl.sigma_of(fl.LOG_REPORTING_BOUND))
+        self.assertEqual(record['MR17.SUM.Z_high'], 'inf')
+        deficit = next(csv.DictReader(io.StringIO(rr.csv_report(table_of(
+            POWERBALL, [a_row('E_901/A', tt.TOP, 600, 0, 0, wins_of(9))])))))
+        self.assertEqual((deficit['MR7.MAIN.kind'], deficit['MR7.MAIN.Z_low']), (fl.BOUND, '-inf'))
+        self.assertEqual(float(deficit['MR7.MAIN.Z_high']), -fl.sigma_of(fl.LOG_REPORTING_BOUND))
+
+    def test_what_the_text_says_of_foreign_lists_and_results_not_current_is_in_the_csv_too(self):
+        # The reviewer's S3-C02.
+        held = SimpleNamespace(held=True, variant=SimpleNamespace(identity='E_901/TOY_H_V1'),
+                               foreign_reason='made by other software')
+        table = table_of(POWERBALL, three_tracks(), states=[held], foreign=['E_901/TOY_C_V1'],
+                         cutoff=(1250, 'a correction is awaited'))
+        text = rr.text_report(table, sort_named(POWERBALL, 'MR7.MAIN.Z'), rs.defaults().sorts_with_text(POWERBALL))
+        words = 'E_901/TOY_H_V1 (installed, held: made by other software); E_901/TOY_C_V1 (not installed here)'
+        self.assertIn(f'Foreign lists ignored: {words}', text)
+        rows = list(csv.DictReader(io.StringIO(rr.csv_report(table))))
+        self.assertEqual({row['foreign_lists_ignored'] for row in rows}, {words})
+        self.assertEqual({row['results_not_current_from'] for row in rows}, {'1250 (a correction is awaited)'})
+        plain = next(csv.DictReader(io.StringIO(rr.csv_report(table_of(POWERBALL, three_tracks())))))
+        self.assertEqual((plain['foreign_lists_ignored'], plain['results_not_current_from']), ('none', '-'))
+
+    def test_every_column_of_the_csv_is_explained_in_the_games_one_companion_text(self):
+        # The reviewer's S3-C02: one explainer a game, from the definitions the header is made from.
+        for laws in (POWERBALL, OZLOTTO):
+            powerball_hits = 2 if laws.powerball is not None else None
+            rows = [a_row('E_901/A', tt.TOP, 40, 62, powerball_hits, wins_of(len(laws.division_chances)))]
+            header = next(csv.reader(io.StringIO(rr.csv_report(table_of(laws, rows)))))
+            self.assertEqual(header, rr.csv_header(laws))
+            text = rr.csv_columns_text(laws)
+            self.assertLessEqual(max(len(line) for line in text.split('\n')), rr.LEGEND_WIDTH)
+            fixed = [name for name, _ in rr.fixed_columns(laws)]
+            tested = [measure.identity for measure in ms.measures_of(laws) if measure.tested]
+            explained = set(fixed)
+            for name in fixed:
+                self.assertRegex(text, rf'(?m)^  {re.escape(name)}: \S', name)
+            for part, _ in rr.TAIL_PARTS + rr.RANK_PARTS:
+                self.assertRegex(text, rf'(?m)^  {re.escape(part)}: \S', part)
+            for measure in ms.measures_of(laws):
+                self.assertRegex(text, rf'(?m)^  {re.escape(measure.identity)} \(', measure.identity)
+            for sort in ms.sorts_of(laws):
+                self.assertRegex(text, rf'(?m)^  {re.escape(sort.identity)}: \S', sort.identity)
+            explained |= {f'{identity}.{part}' for identity in tested for part, _ in rr.TAIL_PARTS}
+            explained |= {f'{sort.identity}.{part}' for sort in ms.sorts_of(laws) for part, _ in rr.RANK_PARTS}
+            self.assertEqual(set(header), explained, 'no column is without its explanation')
+            self.assertEqual(len(rr.TAIL_PARTS), 17)
+            self.assertNotIn('d01', text, 'one text for the game, not for a draw')
+        self.assertIn('MR4.C.7', rr.csv_columns_text(OZLOTTO))
+        self.assertNotIn('MR4.C.9', rr.csv_columns_text(OZLOTTO))
 
     def test_the_same_tracks_give_the_same_bytes(self):
         first, second = (rr.csv_report(table_of(POWERBALL, three_tracks())) for _ in range(2))

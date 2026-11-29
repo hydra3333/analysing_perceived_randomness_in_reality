@@ -3,7 +3,8 @@
 What this file is for
     make_reports makes the reports of a game from its records: the ranking reports (text and CSV) of the draws
     asked for, the next-draw report of every draw some forecast was made for before its result was on file, the
-    two OV-1 print-outs and the README. The research job calls it at the end of each game's work (LAST); the
+    two OV-1 print-outs, the README and, with the CSV, the one text that says what every column of the CSV
+    holds. The research job calls it at the end of each game's work (LAST); the
     owner's Run_Reports.bat calls it without a research job, for LAST, DRAW n or ALL, after taking the tree's
     lock and reading and checking each game's stored science (report_inputs.py).
 
@@ -23,6 +24,8 @@ Which part of the design it carries out
     doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74) A2 (the reporting
     part, its command, its lock, its exit codes), A8.1 (the files), A9 (the settings) and A10 (which draws;
     keeping reports current; failures; the inventory); the code plan v0.2 sections 5 and 6; Part B section 1;
+    the reviewer's S3-C02 (the CSV's companion text) and S3-C04 (which complete format is still written when a
+    format is off; a failure of the calculation that a run's draws share) of its reading of slice S3;
     doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md (RAT-80) section 10 reading 7 (the
     workbooks' staleness limit, kept in the inventory; the workbooks themselves come in slice S4).
 
@@ -155,6 +158,39 @@ def remove_file(reports_folder: Path, name: str) -> None:
         parent.rmdir()
 
 
+def draws_in_words(draws) -> str:
+    """Some draws in a few words, for a message: 'draw 1160'; 'draws 1147 to 1160 (14 draws)' for a run of them;
+    'draws 1152, 1160' for a few apart; '31 draws from 1147 to 1190' for many apart."""
+    draws = sorted(draws)
+    if len(draws) == 1:
+        return f'draw {draws[0]}'
+    if draws[-1] - draws[0] + 1 == len(draws):
+        return f'draws {draws[0]} to {draws[-1]} ({len(draws)} draws)'
+    if len(draws) <= 6:
+        return 'draws ' + ', '.join(str(draw) for draw in draws)
+    return f'{len(draws)} draws from {draws[0]} to {draws[-1]}'
+
+
+def format_notes(game_id: str, settings) -> list:
+    """What a run says when a format is switched off (A9): which formats are off, and which complete format (one
+    that holds every measure: the CSV, the workbook) is still written, or that neither was asked for. [] when
+    every format is on."""
+    off = [kind for kind in report_settings.FORMATS if not settings.wants(kind)]
+    if not off:
+        return []
+    if settings.wants(report_settings.CSV):
+        rest = 'The CSV, a complete format, is still written: it holds every measure and every sort.'
+    elif settings.wants(report_settings.WORKBOOK):
+        rest = ('The workbook is the complete format asked for, but this version of the reporting part does not '
+                'make workbooks yet: no complete format is written. Switch csv on to have one.')
+    elif settings.wants(report_settings.TEXT):
+        rest = ('Neither complete format (csv, workbook) is asked for: only the text reading view is written, '
+                'which shows the sorts switched on and not every measure.')
+    else:
+        rest = 'No format is asked for: no ranking report is written. The next-draw and OV-1 print-outs still are.'
+    return [f'{game_id}: switched off in {settings.source}: {", ".join(off)}. {rest}']
+
+
 def scored_draws(table: TrackTable, records) -> list:
     """The draws a ranking report can run to: every draw some track has a score for, below the results-not-current
     marker if there is one."""
@@ -274,10 +310,19 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
     failures, failed_draws = [], set()
     if plan.make:
         started = time.perf_counter()
-        table = TrackTable(records)
-        snapshots = list(table.snapshots(plan.make))
-        asked = measures.requests_of(plan.laws, [row for _, rows in snapshots for row in rows])
-        answers = fair_laws.answer(plan.laws, asked)
+        try:
+            table = TrackTable(records)
+            snapshots = list(table.snapshots(plan.make))
+            asked = measures.requests_of(plan.laws, [row for _, rows in snapshots for row in rows])
+            answers = fair_laws.answer(plan.laws, asked)
+        except Exception as fault:          # the one calculation every draw of this run shares: none can be made
+            snapshots, failed_draws = [], set(plan.make)
+            kinds = set().union(*plan.make.values())
+            formats = ' and '.join(words for kind, words in ((inventory.TEXT, 'text'), (inventory.TABLES, 'CSV'))
+                                   if kind in kinds)
+            failures.append(f'{plan.game_id} {draws_in_words(plan.make)}, {formats}: the track table and the '
+                            f'fair-draw laws that all these reports share could not be worked out '
+                            f'({type(fault).__name__}: {fault}), so none of them was made and each stays pending')
         counts['seconds laws'] += time.perf_counter() - started
         text_sorts = settings.sorts_with_text(plan.laws)
         for draw, rows in snapshots:
@@ -346,6 +391,7 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
     if league.is_dir():
         counts['league files removed'] = sum(1 for path in league.rglob('*') if path.is_file())
         shutil.rmtree(league)
+    counts.notes += format_notes(game_id, settings)
     failures = make_rankings(records, settings, request, scored, writer, counts)
     started = time.perf_counter()
     made_before_result = sorted({target for state in records.workable for target, facts in state.targets.items()
@@ -361,6 +407,13 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
         write(name, content)
     writer.write(printouts.README_NAME, printouts.readme_text(game_id))
     counts['reports removed'] = remove_reports_no_longer_made(writer.root, made)
+    explainer = ranking_reports.csv_columns_name(game_id)   # what every column of the CSV holds: one for the game
+    if settings.wants(report_settings.CSV):
+        counts['report files'] += writer.write(explainer, ranking_reports.csv_columns_text(
+            fair_laws.laws_of_game(game_id)))
+    elif (writer.root / explainer).is_file():
+        (writer.root / explainer).unlink()
+        counts['reports removed'] += 1
     writer.tidy_times()
     counts['seconds print-outs'] += time.perf_counter() - started
     if failures:

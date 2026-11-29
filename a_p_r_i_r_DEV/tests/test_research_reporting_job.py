@@ -577,6 +577,84 @@ class KeepingReportsCurrent(fx.JobCase):
         self.assertIn(str(tree), csv_path.read_text())
         self.assertNotIn('a_p_r_i_r_PROD', csv_path.read_text())
 
+    def test_a_failure_of_the_calculation_the_draws_share_names_them_all_leaves_them_pending_and_is_retried(self):
+        # The reviewer's S3-C04: the track table and the fair-draw laws are worked once for all the draws of a run.
+        from reporting import fair_laws
+        tree = self.tree()
+        fx.run_job(tree)
+        command(tree, 'DRAW', '1152', '--game', fx.GAME)
+        method_flags.write_retired(fx.method_folder(tree, 'E_901', 'TOY_B_V1'), {fx.GAME: 1150}, 'invented')
+        (reports_folder(tree) / f'ov1/ov1_prevailing_{fx.GAME}.txt').unlink()
+        with mock.patch.object(fair_laws, 'answer', side_effect=fair_laws.LawFault('a planted fault in a law')):
+            code, said = fx.run_job(tree)
+        self.assertEqual(code, 1, 'the science stands and the job ends not clean')
+        self.assertEqual(held(tree).pending, {1152, fx.LAST_AT_START})
+        self.assertEqual(ranked_draws(tree), [], 'no stale report is left posing as current')
+        self.assertTrue((reports_folder(tree) / f'ov1/ov1_prevailing_{fx.GAME}.txt').is_file(),
+                        'the print-outs that do not need the laws are still made')
+        with mock.patch.object(fair_laws, 'answer', side_effect=fair_laws.LawFault('a planted fault in a law')):
+            code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_INCOMPLETE, said)
+        line = next(line for line in said if 'INCOMPLETE' in line)
+        for wanted in (f'{fx.GAME} draws 1152, {fx.LAST_AT_START}, text and CSV', 'that all these reports share',
+                       'LawFault: a planted fault in a law', 'none of them was made and each stays pending',
+                       'Each is made at the next run'):
+            self.assertIn(wanted, line)
+        code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_DONE, said)
+        self.assertEqual((ranked_draws(tree), held(tree).pending), ([1152, fx.LAST_AT_START], set()))
+
+    def test_the_draws_of_a_message_are_named_briefly(self):
+        self.assertEqual(report_job.draws_in_words({1160}), 'draw 1160')
+        self.assertEqual(report_job.draws_in_words(range(1147, 1161)), 'draws 1147 to 1160 (14 draws)')
+        self.assertEqual(report_job.draws_in_words({1160, 1152}), 'draws 1152, 1160')
+        self.assertEqual(report_job.draws_in_words(set(range(1147, 1160)) | {1190}), '14 draws from 1147 to 1190')
+
+    def test_a_run_with_a_format_off_says_which_complete_format_is_still_written_or_that_none_is(self):
+        # A9, the reviewer's S3-C04. The workbook itself comes in slice S4, and the words say so until then.
+        from reporting import report_settings
+
+        def notes(text: str) -> list:
+            """What a run says for these settings."""
+            return report_job.format_notes(fx.GAME, report_settings.settings_from_text(text, 'REPORT_SETTINGS.ini'))
+
+        self.assertEqual(notes(''), [], 'nothing is said when every format is on')
+        only = notes('[formats]\ntext = off\n')
+        self.assertEqual(len(only), 1)
+        self.assertIn(f'{fx.GAME}: switched off in REPORT_SETTINGS.ini: text. The CSV, a complete format, is still '
+                      f'written', only[0])
+        self.assertIn('The workbook is the complete format asked for, but', notes('[formats]\ncsv = off\n')[0])
+        self.assertIn('no complete format is written', notes('[formats]\ncsv = off\n')[0])
+        neither = notes('[formats]\ncsv = off\nworkbook = off\n')[0]
+        self.assertIn('switched off in REPORT_SETTINGS.ini: csv, workbook. Neither complete format', neither)
+        self.assertIn('only the text reading view is written', neither)
+        self.assertIn('No format is asked for', notes('[formats]\ntext = off\ncsv = off\nworkbook = off\n')[0])
+        tree = self.tree()
+        fx.run_job(tree)
+        (tree / 'REPORT_SETTINGS.ini').write_bytes(b'[formats]\r\ncsv = off\r\nworkbook = off\r\n')
+        code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_DONE, said)
+        self.assertTrue(any('Neither complete format (csv, workbook) is asked for' in line for line in said), said)
+
+    def test_the_csv_has_one_companion_text_a_game_that_goes_when_the_csv_is_switched_off(self):
+        # The reviewer's S3-C02: what every column holds, once for the game, whatever the text sorts.
+        tree = self.tree()
+        fx.run_job(tree)
+        command(tree, 'DRAW', '1152', '--game', fx.GAME)
+        explainer = reports_folder(tree) / ranking_reports.csv_columns_name(fx.GAME)
+        self.assertEqual(explainer.name, f'rank_{fx.GAME}_csv_columns.txt')
+        text = explainer.read_bytes()
+        self.assertIn(b'THE COLUMNS OF THE RANKING CSV - ' + fx.GAME.encode('ascii') + b'\r\n', text)
+        self.assertEqual([path.name for path in reports_folder(tree).rglob('*csv_columns*')], [explainer.name],
+                         'one for the game, not one a draw')
+        self.assertIn(explainer.name, fx.report_text(tree, 'README.txt'))
+        (tree / 'REPORT_SETTINGS.ini').write_bytes(b'[formats]\r\ntext = off\r\n')
+        run_reports(tree, (fx.GAME,))
+        self.assertEqual(explainer.read_bytes(), text, 'it does not depend on the text format')
+        (tree / 'REPORT_SETTINGS.ini').write_bytes(b'[formats]\r\ncsv = off\r\n')
+        run_reports(tree, (fx.GAME,))
+        self.assertFalse(explainer.exists())
+
     def test_a_change_of_text_sorts_makes_the_text_again_and_leaves_the_csv_untouched(self):
         tree = self.tree()
         fx.run_job(tree)

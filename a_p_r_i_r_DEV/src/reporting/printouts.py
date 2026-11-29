@@ -162,6 +162,14 @@ class ReportWriter:
             os.replace(temporary, path)
 
 
+def foreign_lists(records: GameRecords) -> list:
+    """The stored lists a report leaves out, each in plain words: those of installed methods that are held, and
+    those of methods not installed in the tree; for example ['E_901/TOY_C_V1 (not installed here)']; [] if none."""
+    held = [f'{state.variant.identity} (installed, held: {state.foreign_reason})' for state in records.states
+            if state.held]
+    return held + [f'{identity} (not installed here)' for identity in records.foreign]
+
+
 def preamble(records: GameRecords, title: str, runs_to, variants: int) -> list:
     """The lines every report begins with: its title, the game, the draw it runs to, how many methods it holds,
     the tree that made it, the foreign lists that were ignored, and any marker that derived results are not
@@ -169,9 +177,7 @@ def preamble(records: GameRecords, title: str, runs_to, variants: int) -> list:
 
     runs_to: a draw number, or None for "no draw yet".  variants: how many methods the report holds.
     """
-    held = [f'{state.variant.identity} (installed, held: {state.foreign_reason})' for state in records.states
-            if state.held]
-    foreign = held + [f'{identity} (not installed here)' for identity in records.foreign]
+    foreign = foreign_lists(records)
     lines = [title,
              f'Game: {records.game_id}    Runs to draw: {runs_to if runs_to is not None else "none yet"}    '
              f'Methods: {variants}',
@@ -314,6 +320,8 @@ def readme_text(game_id: str) -> str:
         '    one file for each sort with a text file (REPORT_SETTINGS.ini). A descriptive order. It selects nothing.',
         f'rankings/d<draw>/rank_{game_id}_d<draw>.csv',
         '    Every track, every value, both tails, Z, and a rank for every sort, one row a track.',
+        f'rank_{game_id}_csv_columns.txt',
+        '    What every column of that CSV holds, in plain words (one file for the game, not one a draw).',
         'REPORT_INVENTORY.json',
         '    Which draws have ranking reports and what they were made from, so that a stale one is made again.',
         '    Bookkeeping only: no report reads it.',
