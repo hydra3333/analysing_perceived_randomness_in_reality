@@ -3,24 +3,32 @@
 What this file is for
     The proof that a change of the engine moved no science. Before a pull that changes the engine, the owner
     makes a backup of DEV; after it, DEV's own job (with --no-update) makes every result again with the new
-    engine. This tool then compares, for each game, every record of the tree with the same record in the
-    backup: each method's forecast list and score list, and both OV-1 series, header and line by line. A record
-    is missing (in the backup, not in the tree), unexpected (in the tree, not in the backup) or changed (in
-    both, and different). It says each, and ends SAME only if there is none.
+    engine. This tool then compares the tree with the backup:
+      - the methods: which methods the tree's software holds (the roster), and each method's establishment
+        (its IN_PLACE_SINCE file, which also holds its fingerprint) and retirement (its I_AM_RETIRED file),
+        byte for byte, so that a retirement or an establishment that no stored line shows yet is still seen;
+      - for each game, every record: each method's forecast list and score list, and both OV-1 series, header
+        and line by line.
+    A thing is missing (in the backup, not in the tree), unexpected (in the tree, not in the backup) or changed
+    (in both, and different). It says each, and ends SAME only if there is none.
 
     Making a record again necessarily changes a few fields that say when and where it was made, not what it
     says. Those fields, and the one direction each may change in, are listed in ALLOWED_DIFFERENCES below, each
     with its reason; nothing else is forgiven, and the tool prints the list and how often each was used. Every
-    other field is compared exactly: every forecast's content (what the method was given, as a digest, and all
-    it computed) and its digest, every score's content, every list's header, and every OV-1 line's content (its
-    cohort, weights, X, Z, logarithms and score). The accepted results themselves must be the same file in the
-    backup and the tree, or nothing is compared.
+    other field is compared exactly, and by type as well as value (true is not 1, and 1 is not 1.0): every
+    forecast's content (what the method was given, as a digest, and all it computed) and its digest, every
+    score's content, every list's header, and every OV-1 line's content (its cohort, weights, X, Z, logarithms
+    and score). The accepted results themselves must be the same file in the backup and the tree, or nothing is
+    compared. A list is compared draw by draw, and its lines must ascend by draw as the engine requires: a list
+    that does not is not compared (exit 2), like one that cannot be read.
 
     It is read-only: it writes nothing anywhere, takes no lock, and refuses while the tree's lock exists (a
     command is running). It reads no draw value for itself and prints none: it compares records as they are.
     The reports are not compared: they are print-outs made from these records, and the reporting work changed
     them on purpose. SCIENCE_IDENTITY.json and INFRASTRUCTURE are not compared either: they say what the records
-    were made from, which is what a rebuild changes; the tool prints both trees' engine fingerprints instead.
+    were made from, which is what a rebuild changes; the tool prints both engine fingerprints instead, and the
+    Python and package versions the last research job recorded in the backup's job log and in the tree's (for
+    the record of the proof; they are no part of the result).
 
     Usage, in DEV's folder, with DEV's own Python:
         .venv\\Scripts\\python.exe -I -B deploy\\compare_science_with_backup.py <backup>
@@ -28,18 +36,23 @@ What this file is for
     (nothing was compared, or the comparison could not be completed; the message says why).
 
 Which part of the design it carries out
-    The read-only proof tool owed before the owner's proof in DEV (decision log entries 428, 432, 451 and 452;
-    doc/ROADMAP.md stage 1): complete records, not totals; only justified envelope differences normalised, each
-    named and justified; missing, unexpected and changed reported apart; exit 0, 1 or 2.
+    doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74) A12 (the proof in
+    DEV: every forecast's content and digest, every score, both OV-1 series, each method's identity, targets and
+    establishment draw; the envelope alone set aside, every normalising stated; the environment's versions
+    recorded) and the code plan v0.2 section 8 (retirement too; missing, unexpected and changed apart; exit 0, 1
+    or 2); decision log entries 451 and 452; the reviewer's PROOF-C01 to PROOF-C03 of its reading of this tool.
 
 Which of the project's own modules it uses
-    research.ov1_ledger     the two series' file names
-    research.reader         results_on_file, results_paths: the accepted results' version now, and the ledger
-    research.research_job   GAMES
-    research.settings       SettingsRefused
-    research.tree_lock      enter_tree (the folder is the DEV tree its settings say), LOCK_NAME, RECORDS_FOLDER
-    research.variant_lists  the folders and names of the lists
-    tree_tools              find_backup and check_backup, the same checks Restore.bat makes of a backup
+    research.method_flags     the names of a method's IN_PLACE_SINCE and I_AM_RETIRED files
+    research.ov1_ledger       the two series' file names
+    research.reader           results_on_file, results_paths: the accepted results' version and last draw now,
+                              and the version ledger
+    research.research_job     GAMES, JOB_LOG
+    research.settings         SettingsRefused
+    research.tree_lock        enter_tree (the folder is the DEV tree its settings say), LOCK_NAME, RECORDS_FOLDER
+    research.variant_folders  how a method's folder is known (its declaration or its method.py)
+    research.variant_lists    the folders and names of the lists
+    tree_tools                find_backup and check_backup, the same checks Restore.bat makes of a backup
 
 What uses it
     the owner, by hand, in DEV; and the tests.
@@ -67,7 +80,7 @@ EXIT_SAME, EXIT_DIFFERENT, EXIT_REFUSED = 0, 1, 2
 FORECASTS, SCORES, PREVAILING, EXPLORATORY = 'forecasts', 'scores', 'prevailing OV-1 series', 'OV-1 series over all'
 # The fields that may differ between a record in the backup and the same record made again, and how. Each entry:
 # (its name, the kinds of list it applies to, the field, the rule, why the rule is justified). Nothing else may
-# differ. The rules are applied by allowed() below, one branch for each name.
+# differ. The rules are applied by differences() below, one branch for each name.
 ALLOWED_DIFFERENCES = (
     ('TIME', (FORECASTS, SCORES), 'envelope.time', 'any value',
      'the clock time at which the line was computed: a line made again is made later. Nothing reads it.'),
@@ -81,20 +94,28 @@ ALLOWED_DIFFERENCES = (
      'given is in its forecast\'s content (permitted_view_digest, a digest of exactly the earlier draws it saw), '
      'and what was scored is in its score\'s content (the numbers drawn): both are compared exactly, so a change '
      'to any draw a line depends on still shows.'),
-    ('MADE_LATER', (FORECASTS,), 'envelope.target_result_on_file', 'may change from false to true, never back',
+    ('MADE_LATER', (FORECASTS,), 'envelope.target_result_on_file',
+     'may change from false to true, never back, and only for a draw whose result is on file now',
      'whether the draw\'s result was on file when the forecast was made: a forecast made again for a draw '
      'whose result has since arrived is made with the result on file. It is bookkeeping about the tree\'s '
      'files, not part of the forecast; the forecast\'s content, which is all the method computed, is compared.'),
     ('AUDIT_SPLIT', (PREVAILING, EXPLORATORY), 'audit',
-     'the same total; counts may move from before to after the result, and to this tree\'s role, never back',
+     'whole counts, none negative, with the same total; counts may move from before the result to after it, and '
+     'to this tree\'s role, never back',
      'an OV-1 line\'s audit counts its counted forecasts by MADE_LATER and COMPUTED_IN: it moves only as they '
      'do. The number counted, and the line\'s whole content, are compared exactly.'),
 )
 # How many records of each kind of finding are named, for each game and kind of list; the counts are always given.
 NAMED_AT_MOST = 20
-# Where a tree keeps what is compared, from its folder.
+# Where a tree keeps what is compared, from its folder; and the program every method's folder holds.
 RESEARCH = 'results/research'
 SOURCE_DATA = 'source_data'
+METHODS = 'src/methods'
+METHOD_PROGRAM = 'method.py'
+# What a finding says where two records differ and no one field can be named.
+WHOLE_RECORD = 'the record as a whole'
+# The three fields of an OV-1 line's audit.
+AUDIT_BEFORE, AUDIT_AFTER, AUDIT_WHERE = 'counted_before_result', 'counted_after_result', 'computed_in'
 
 
 @dataclass(frozen=True)
@@ -104,10 +125,12 @@ class ThisTree:
     computed_in: this tree's own, as a line computed here records it, for example {'role': 'DEV', 'tree_root':
     'E:\\...\\a_p_r_i_r_DEV'}.  results_now: (version, SHA-256) of the game's accepted results on file now.
     results_known: every (version, SHA-256) the game's version ledger records, the one now included.
+    last_draw: the last draw of the accepted results on file now.
     """
     computed_in: dict
     results_now: tuple = (None, None)
     results_known: frozenset = frozenset()
+    last_draw: int = 0
 
 
 class Refused(Exception):
@@ -173,19 +196,20 @@ def parse_list(data: bytes, where: str) -> tuple:
 
 def key_of(kind: str, record: dict, where: str) -> int:
     """The draw a line is for: its target (a forecast or a score) or its draw (an OV-1 line). Refuses (Refused)
-    a line that has none."""
+    a line that has none, or whose draw is not a whole number (true is not a draw)."""
     content = record.get('content')
     name = 'draw' if kind in (PREVAILING, EXPLORATORY) else 'target'
     key = content.get(name) if isinstance(content, dict) else None
-    if not isinstance(key, int):
+    if type(key) is not int:
         raise Refused(f'{where}: a line names no draw, so it cannot be compared.')
     return key
 
 
-def results_versions(tree_root: Path, game_id: str) -> tuple:
-    """(results_now, results_known) of a game in the tree, for ThisTree: the version and SHA-256 its version
-    ledger gives the accepted results on file now (through the engine's own reader, which checks that they
-    agree), and every (version, SHA-256) the ledger records. Refuses (Refused) if they cannot be read."""
+def results_now(tree_root: Path, game_id: str) -> tuple:
+    """(results_now, results_known, last_draw) of a game in the tree, for ThisTree: the version and SHA-256 its
+    version ledger gives the accepted results on file now and their last draw (through the engine's own reader,
+    which checks that they agree), and every (version, SHA-256) the ledger records. Refuses (Refused) if they
+    cannot be read."""
     from research.reader import ResultsRefused, results_on_file, results_paths
     try:
         now = results_on_file(tree_root, game_id)
@@ -193,29 +217,33 @@ def results_versions(tree_root: Path, game_id: str) -> tuple:
         known = frozenset((int(row['version']), row['master_sha256']) for row in rows)
     except (ResultsRefused, OSError, ValueError, KeyError, UnicodeDecodeError) as fault:
         raise Refused(f'{game_id}: the accepted results or their version ledger cannot be read ({fault}).') from None
-    return (now.version, now.sha256), known
+    return (now.version, now.sha256), known, now.last_draw
 
 
-def by_draw(kind: str, lines: list, where: str) -> dict:
-    """{draw: line} of a list's lines. Refuses (Refused) a list with two lines for one draw."""
-    found = {}
+def lines_by_draw(kind: str, lines: list, where: str) -> dict:
+    """{draw: line} of a list's lines, which must ascend by draw as the engine requires of every list (so no draw
+    has two lines). Refuses (Refused) a list whose lines do not: the engine would not accept it, and a
+    comparison draw by draw would hide its order (the reviewer's PROOF-C02)."""
+    found, last = {}, None
     for line in lines:
         key = key_of(kind, line, where)
-        if key in found:
-            raise Refused(f'{where} holds two lines for draw {key}, so it cannot be compared.')
+        if last is not None and key <= last:
+            raise Refused(f'{where}: the line for draw {key} follows the line for draw {last}. The lines of a '
+                          f'list ascend by draw, one a draw; the engine accepts no other, so this list cannot be '
+                          f'compared.')
         found[key] = line
+        last = key
     return found
 
 
 # ---------------------------------------------------------------- comparing two records
 
-# A value no field holds, for a field that one record has and the other has not.
-MISSING = object()
-
-
-def without(record: dict, name: str) -> dict:
-    """A record without one of its top-level fields, for example without({'a': 1, 'b': 2}, 'b') is {'a': 1}."""
-    return {key: value for key, value in record.items() if key != name}
+def exact(value) -> str:
+    """A value read from a record, as one text that is equal only for an equal value of the same type: true is
+    not 1, 1 is not 1.0, and a dictionary's keys are taken in order of name. Every comparison of two values here
+    is a comparison of these texts (the reviewer's PROOF-C02: Python's own == holds True equal to 1). For example
+    exact(True) is 'true', exact(1) is '1' and exact({'b': 1.0, 'a': [1]}) is '{"a":[1],"b":1.0}'."""
+    return json.dumps(value, sort_keys=True, separators=(',', ':'))
 
 
 def leaves(record, path: str = '') -> dict:
@@ -229,24 +257,53 @@ def leaves(record, path: str = '') -> dict:
     return found
 
 
-def audit_moved_only_as_allowed(old: dict, new: dict, here: ThisTree) -> bool:
+def differences_of_fields(old: dict, new: dict) -> list:
+    """Every field in which two records differ, exactly and by type, sorted: for example ['content.x']; [] only
+    if the two are the same throughout. Whether they differ is decided on the whole records; the fields are
+    their names, and WHOLE_RECORD stands where they differ and no field's name shows it."""
+    if exact(old) == exact(new):
+        return []
+    a, b = leaves(old), leaves(new)
+    names = sorted(name or WHOLE_RECORD for name in set(a) | set(b)
+                   if name not in a or name not in b or exact(a[name]) != exact(b[name]))
+    return names or [WHOLE_RECORD]
+
+
+def is_count(value) -> bool:
+    """Whether a value is a whole number that is not negative (and not true or false)."""
+    return type(value) is int and value >= 0
+
+
+def audit_counts(audit) -> tuple | None:
+    """(counted before the result, counted after it, {role: counted}) of an OV-1 line's audit, or None if it is
+    not an audit: exactly its three fields, every count a whole number that is not negative, and the roles'
+    counts adding up to the number counted."""
+    if not isinstance(audit, dict) or set(audit) != {AUDIT_BEFORE, AUDIT_AFTER, AUDIT_WHERE}:
+        return None
+    before, after, where = audit[AUDIT_BEFORE], audit[AUDIT_AFTER], audit[AUDIT_WHERE]
+    if not (is_count(before) and is_count(after) and isinstance(where, dict)
+            and all(is_count(count) for count in where.values()) and sum(where.values()) == before + after):
+        return None
+    return before, after, where
+
+
+def audit_moved_only_as_allowed(old, new, here: ThisTree) -> bool:
     """AUDIT_SPLIT: whether an OV-1 line's audit in the tree differs from the backup's only as MADE_LATER and
-    COMPUTED_IN allow: the same number counted; no fewer counted as made after the result; and no more counted
-    as computed in any tree but this one."""
-    try:
-        before = (old['counted_before_result'], old['counted_after_result'], dict(old['computed_in']))
-        after = (new['counted_before_result'], new['counted_after_result'], dict(new['computed_in']))
-        if set(old) != set(new) or set(old) != {'counted_before_result', 'counted_after_result', 'computed_in'}:
-            return False
-        total = before[0] + before[1]
-        if after[0] + after[1] != total or after[1] < before[1]:
-            return False
-        if sum(before[2].values()) != total or sum(after[2].values()) != total:
-            return False
-        return all(count <= before[2].get(role, 0) for role, count in after[2].items()
-                   if role != here.computed_in['role'])
-    except (KeyError, TypeError, AttributeError):
+    COMPUTED_IN allow: both are audits (audit_counts); the same number counted; no fewer counted as made after
+    the result; and no more counted as computed in any tree but this one."""
+    before, after = audit_counts(old), audit_counts(new)
+    if before is None or after is None:
         return False
+    return (after[0] + after[1] == before[0] + before[1] and after[1] >= before[1]
+            and all(count <= before[2].get(role, 0) for role, count in after[2].items()
+                    if role != here.computed_in['role']))
+
+
+def results_pair(envelope: dict):
+    """(version, SHA-256) of the accepted results a line's envelope names, or None unless the version is a whole
+    number and the SHA-256 a text."""
+    version, sha256 = envelope.get('results_version'), envelope.get('results_sha256')
+    return (version, sha256) if type(version) is int and type(sha256) is str else None
 
 
 def differences(kind: str, old: dict, new: dict, here: ThisTree) -> tuple:
@@ -255,59 +312,53 @@ def differences(kind: str, old: dict, new: dict, here: ThisTree) -> tuple:
     kind: the kind of list.  old: the backup's record.  new: the tree's.  here: what the allowed differences of
     this game are judged against.
     Returns (the fields that differ and are not allowed, sorted; the names of the allowed differences used). For
-    example (['content.barrels.MAIN.top'], ['TIME']) for a forecast whose TOP numbers differ; ([], []) for one
-    that is the same.
+    example (['content.barrels.MAIN.top'], []) for a forecast whose TOP numbers differ; ([], ['TIME']) for one
+    made again later and otherwise the same; ([], []) for one that is the same.
+    Every field that differs is found first (differences_of_fields); a rule of ALLOWED_DIFFERENCES then forgives
+    its own field, and only when its condition holds; whatever is left is not allowed.
     """
+    differing = differences_of_fields(old, new)
+    forgiven, used = set(), []
+
+    def under(*fields) -> set:
+        """The differing fields that are one of these fields or lie inside one."""
+        return {name for name in differing if any(name == field or name.startswith(field + '.') for field in fields)}
+
+    def forgive(rule: str, fields: set) -> None:
+        """Note that a rule forgives these fields."""
+        forgiven.update(fields)
+        used.append(rule)
+
     if kind in (PREVAILING, EXPLORATORY):
-        not_allowed = differences_of_fields(without(old, 'audit'), without(new, 'audit'))
-        used = []
-        if old.get('audit') != new.get('audit'):
-            if audit_moved_only_as_allowed(old.get('audit'), new.get('audit'), here):
-                used.append('AUDIT_SPLIT')
-            else:
-                not_allowed = sorted(not_allowed + ['audit'])
-        return not_allowed, used if not not_allowed else []
-    old_envelope, new_envelope = old.get('envelope'), new.get('envelope')
-    if not isinstance(old_envelope, dict) or not isinstance(new_envelope, dict):
-        return differences_of_fields(old, new), []
-    used, not_allowed = [], []
-    results_fields = ('results_version', 'results_sha256')
-    old_file = tuple(old_envelope.get(name, MISSING) for name in results_fields)
-    new_file = tuple(new_envelope.get(name, MISSING) for name in results_fields)
-    if old_file != new_file and new_file == here.results_now and old_file in here.results_known:
-        used.append('RESULTS_FILE')
-        old_envelope = without(without(old_envelope, results_fields[0]), results_fields[1])
-        new_envelope = without(without(new_envelope, results_fields[0]), results_fields[1])
-    for name in sorted(set(old_envelope) | set(new_envelope)):
-        a, b = old_envelope.get(name, MISSING), new_envelope.get(name, MISSING)
-        if a == b:
-            continue
-        if MISSING not in (a, b) and name == 'time':
-            used.append('TIME')
-        elif MISSING not in (a, b) and name == 'computed_in' and b == here.computed_in:
-            used.append('COMPUTED_IN')
-        elif kind == FORECASTS and name == 'target_result_on_file' and a is False and b is True:
-            used.append('MADE_LATER')
-        else:
-            not_allowed.append(f'envelope.{name}')
-    not_allowed = sorted(not_allowed + differences_of_fields(without(old, 'envelope'), without(new, 'envelope')))
+        if under('audit') and audit_moved_only_as_allowed(old.get('audit'), new.get('audit'), here):
+            forgive('AUDIT_SPLIT', under('audit'))
+    elif isinstance(old.get('envelope'), dict) and isinstance(new.get('envelope'), dict):
+        before, after = old['envelope'], new['envelope']
+        if under('envelope.time') and 'time' in before and 'time' in after:
+            forgive('TIME', under('envelope.time'))
+        if (under('envelope.computed_in') and 'computed_in' in before
+                and exact(after.get('computed_in')) == exact(here.computed_in)):
+            forgive('COMPUTED_IN', under('envelope.computed_in'))
+        results = under('envelope.results_version', 'envelope.results_sha256')
+        if results and results_pair(after) == here.results_now and results_pair(before) in here.results_known:
+            forgive('RESULTS_FILE', results)
+        if (kind == FORECASTS and under('envelope.target_result_on_file')
+                and before.get('target_result_on_file') is False and after.get('target_result_on_file') is True
+                and new['content']['target'] <= here.last_draw):
+            forgive('MADE_LATER', under('envelope.target_result_on_file'))
+    not_allowed = sorted(set(differing) - forgiven)
     return not_allowed, used if not not_allowed else []
-
-
-def differences_of_fields(old: dict, new: dict) -> list:
-    """Every field in which two records differ, exactly, sorted: for example ['content.x']."""
-    a, b = leaves(old), leaves(new)
-    return sorted(name for name in set(a) | set(b) if a.get(name, MISSING) != b.get(name, MISSING))
 
 
 # ---------------------------------------------------------------- comparing two lists
 
 class Findings:
-    """What the comparison of one game's lists of one kind found.
+    """What one part of the comparison found (one game's lists of one kind; or the methods).
 
     lists: how many lists were compared.  lines: how many lines the backup and the tree hold (a pair).
-    missing, unexpected: (method or None, draw or 'the list', 'header') of each.  changed: (method, draw or
-    'header', fields).  allowed: Counter of the allowed differences used, by name.
+    missing, unexpected, changed: each finding as the words that name it, for example 'E_901/TOY_A_V1 draw 1150'
+    or, changed, 'E_901/TOY_A_V1 draw 1150: content.x'.  allowed: Counter of the allowed differences used, by
+    name.
     """
 
     def __init__(self) -> None:
@@ -317,7 +368,7 @@ class Findings:
         self.allowed = Counter()
 
     def found_any(self) -> bool:
-        """Whether any record is missing, unexpected or changed."""
+        """Whether anything is missing, unexpected or changed."""
         return bool(self.missing or self.unexpected or self.changed)
 
 
@@ -326,30 +377,101 @@ def compare_list(kind: str, method, old_data, new_data, here: ThisTree, findings
 
     old_data, new_data: the file's bytes in the backup and in the tree, or None where it has none.
     method: the method the list is of, or None for a series.  where: the file's name in the tree.
-    Refuses (Refused) a list that cannot be read.
+    Refuses (Refused) a list that cannot be read or whose lines do not ascend by draw.
     """
     findings.lists += 1
+    whose = f'{method} ' if method else ''
     old = parse_list(old_data, f'the backup: {where}') if old_data is not None else None
     new = parse_list(new_data, f'the tree: {where}') if new_data is not None else None
-    old_lines = by_draw(kind, old[1], f'the backup: {where}') if old else {}
-    new_lines = by_draw(kind, new[1], f'the tree: {where}') if new else {}
+    old_lines = lines_by_draw(kind, old[1], f'the backup: {where}') if old else {}
+    new_lines = lines_by_draw(kind, new[1], f'the tree: {where}') if new else {}
     findings.lines[0] += len(old_lines)
     findings.lines[1] += len(new_lines)
     if old is None:
-        findings.unexpected.append((method, 'the list', where))
+        findings.unexpected.append(f'{whose}the list ({where})')
     elif new is None:
-        findings.missing.append((method, 'the list', where))
-    elif old[0] != new[0]:
-        findings.changed.append((method, 'header', differences_of_fields(old[0], new[0])))
+        findings.missing.append(f'{whose}the list ({where})')
+    elif differences_of_fields(old[0], new[0]):
+        findings.changed.append(f'{whose}header: ' + ', '.join(differences_of_fields(old[0], new[0])))
     for draw in sorted(set(old_lines) - set(new_lines)):
-        findings.missing.append((method, draw, ''))
+        findings.missing.append(f'{whose}draw {draw}')
     for draw in sorted(set(new_lines) - set(old_lines)):
-        findings.unexpected.append((method, draw, ''))
+        findings.unexpected.append(f'{whose}draw {draw}')
     for draw in sorted(set(old_lines) & set(new_lines)):
         not_allowed, used = differences(kind, old_lines[draw], new_lines[draw], here)
         if not_allowed:
-            findings.changed.append((method, draw, not_allowed))
+            findings.changed.append(f'{whose}draw {draw}: ' + ', '.join(not_allowed))
         findings.allowed.update(used)
+
+
+# ---------------------------------------------------------------- comparing the methods
+
+def method_identities(names) -> set:
+    """The methods a tree's software holds, from its files' names: every family/variant whose folder under
+    src/methods holds a declaration or a method.py, as the engine knows a method's folder; for example
+    {'E_002/RECUR_MEAN_ALL_V1', ...}."""
+    from research.variant_folders import DECLARATION_NAME, FAMILY_FOLDER_PATTERN
+    found = set()
+    for name in names:
+        parts = name.split('/')
+        if (len(parts) == 5 and '/'.join(parts[:2]) == METHODS and FAMILY_FOLDER_PATTERN.match(parts[2])
+                and parts[4] in (DECLARATION_NAME, METHOD_PROGRAM)):
+            found.add(f'{parts[2]}/{parts[3]}')
+    return found
+
+
+def tree_method_file_names(tree_root: Path) -> list:
+    """The name of every file that lies directly in a method's folder of the tree, from the tree's folder."""
+    return sorted(path.relative_to(tree_root).as_posix() for path in (Path(tree_root) / METHODS).glob('*/*/*')
+                  if path.is_file())
+
+
+def flag_fields(data: bytes) -> dict:
+    """{key: value} of a small file's "key = value" lines, only to name what differs between two of them: a
+    comment line stands under 'a comment line', any other line under its own text."""
+    found = {}
+    for line in data.decode('ascii', 'replace').splitlines():
+        key, separator, value = line.partition(' = ')
+        if line.lstrip().startswith(';'):
+            found['a comment line'] = line
+        else:
+            found[key.strip() if separator else line] = value.strip()
+    return found
+
+
+def compare_methods(backup_names, tree_names, from_backup, from_tree) -> Findings:
+    """Compare the methods of the backup with those of the tree (the reviewer's PROOF-C01): the roster, and for
+    each method in both its IN_PLACE_SINCE (its fingerprint, and each game's establishment draw) and its
+    I_AM_RETIRED (each game's retirement draw, and the reason), byte for byte. No rule forgives anything here: a
+    rebuild after a change of the engine writes neither file.
+
+    backup_names, tree_names: the names of the files in the backup and of the tree's method folders.
+    from_backup, from_tree: give a file's bytes from its name, or None.
+    Returns the Findings: a method, or one of its two files, missing or unexpected; a file changed, with the keys
+    that differ.
+    """
+    from research.method_flags import IN_PLACE_NAME, RETIRED_NAME
+    old, new = method_identities(backup_names), method_identities(tree_names)
+    findings = Findings()
+    findings.lines = [len(old), len(new)]
+    findings.missing += [f'{identity} (the method\'s software)' for identity in sorted(old - new)]
+    findings.unexpected += [f'{identity} (the method\'s software)' for identity in sorted(new - old)]
+    for identity in sorted(old & new):
+        findings.lists += 1
+        for file_name in (IN_PLACE_NAME, RETIRED_NAME):
+            name = f'{METHODS}/{identity}/{file_name}'
+            before, after = from_backup(name), from_tree(name)
+            if before == after:
+                continue
+            if after is None:
+                findings.missing.append(f'{identity} {file_name}')
+            elif before is None:
+                findings.unexpected.append(f'{identity} {file_name}')
+            else:
+                a, b = flag_fields(before), flag_fields(after)
+                keys = sorted(key for key in set(a) | set(b) if a.get(key) != b.get(key))
+                findings.changed.append(f'{identity} {file_name}: ' + (', '.join(keys) or 'its bytes'))
+    return findings
 
 
 # ---------------------------------------------------------------- the whole comparison
@@ -362,20 +484,53 @@ def engine_of(data) -> str:
     return found[1].decode('ascii')[:12] + '...' if found else 'none recorded'
 
 
-def say_findings(game_id: str, kind: str, findings: Findings, say) -> None:
-    """Say what the comparison of one game's lists of one kind found: one line of counts, then each finding,
-    at most NAMED_AT_MOST of each kind."""
-    used = ', '.join(f'{name} {times}' for name, times in sorted(findings.allowed.items())) or 'none'
-    say(f'{game_id}: {kind}: {findings.lists} lists, {findings.lines[0]} lines in the backup and '
-        f'{findings.lines[1]} in the tree; missing {len(findings.missing)}, unexpected {len(findings.unexpected)}, '
-        f'changed {len(findings.changed)}; allowed differences used: {used}')
+def environment_of(data) -> dict | None:
+    """The Python and package versions the last research job recorded, from a job log's bytes: {'python':
+    '3.15.0', 'packages': {'numpy': '2.5.5', ...}}; None if there is no job log or no line of it records them."""
+    found = None
+    for line in (data or b'').decode('ascii', 'replace').splitlines():
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(record, dict) and isinstance(record.get('python'), str) \
+                and isinstance(record.get('packages'), dict):
+            found = {'python': record['python'], 'packages': record['packages']}
+    return found
+
+
+def say_environments(old, new, say) -> None:
+    """Say the Python and package versions the last research job recorded in the backup and in the tree (A12:
+    the environment's versions are recorded with the proof). They are no part of the result."""
+    def words(environment) -> str:
+        """One environment in words, or 'none recorded'."""
+        if environment is None:
+            return 'none recorded'
+        return f'Python {environment["python"]}; ' + '; '.join(f'{name} {version}' for name, version
+                                                                in sorted(environment['packages'].items()))
+
+    where = 'The Python and packages the last research job recorded (records/JOB_LOG.jsonl; no part of the result)'
+    if old is not None and exact(old) == exact(new):
+        say(f'{where}: the same in the backup and the tree: {words(new)}.')
+        return
+    say(f'{where}: in the backup: {words(old)}.')
+    say(f'  in the tree: {words(new)}.')
+    if old is not None and new is not None:
+        a, b = dict(old['packages'], Python=old['python']), dict(new['packages'], Python=new['python'])
+        say('  THEY DIFFER in: ' + '; '.join(f'{name} {a.get(name, "absent")} -> {b.get(name, "absent")}'
+                                             for name in sorted(set(a) | set(b)) if a.get(name) != b.get(name))
+            + '. Results made in different environments can differ for that reason alone (A12).')
+
+
+def say_findings(title: str, prefix: str, findings: Findings, say) -> None:
+    """Say what one part of the comparison found: its line of counts (title), then each finding, at most
+    NAMED_AT_MOST of each kind, each as '  MISSING    <prefix> <the finding>'."""
+    say(f'{title}; missing {len(findings.missing)}, unexpected {len(findings.unexpected)}, '
+        f'changed {len(findings.changed)}')
     for word, found in (('MISSING', findings.missing), ('UNEXPECTED', findings.unexpected),
                         ('CHANGED', findings.changed)):
-        for method, draw, detail in found[:NAMED_AT_MOST]:
-            what = f'{method} ' if method else ''
-            at = f'draw {draw}' if isinstance(draw, int) else draw
-            fields = (': ' + ', '.join(detail)) if word == 'CHANGED' else (f' ({detail})' if detail else '')
-            say(f'  {word:<10} {game_id} {kind} {what}{at}{fields}')
+        for finding in found[:NAMED_AT_MOST]:
+            say(f'  {word:<10} {prefix} {finding}')
         if len(found) > NAMED_AT_MOST:
             say(f'  ... and {len(found) - NAMED_AT_MOST} more {word.lower()}')
 
@@ -386,7 +541,7 @@ def compare(tree_root: Path, backup_name: str, say=print) -> int:
     backup_name: a file name in DEV's backup folder, or a full path.  say: prints one line.
     Returns EXIT_SAME, EXIT_DIFFERENT or EXIT_REFUSED.
     """
-    from research.research_job import GAMES
+    from research.research_job import GAMES, JOB_LOG
     from research.settings import SettingsRefused
     from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, LaunchRefused, enter_tree
     import tree_tools
@@ -400,8 +555,8 @@ def compare(tree_root: Path, backup_name: str, say=print) -> int:
         names = set(tree_tools.check_backup(path, settings, 'DEV'))
         computed_here = {'role': settings.role, 'tree_root': str(root)}
         say(f'COMPARE SCIENCE WITH BACKUP - the DEV tree at {root} - the backup {path}')
-        say('Read-only: nothing is written. Every field of every record is compared exactly, except these, each '
-            'only as its rule says:')
+        say('Read-only: nothing is written. Every field of every record is compared exactly, by type as well as '
+            'value, except these, each only as its rule says:')
         for name, kinds, field, rule, why in ALLOWED_DIFFERENCES:
             say(f'  {name}: {field} of {" and ".join(kinds)}: {rule}. Why: {why}')
         with zipfile.ZipFile(path) as archive:
@@ -418,25 +573,35 @@ def compare(tree_root: Path, backup_name: str, say=print) -> int:
             say(f'The engine the stored results were made with: in the backup {old_engine}; in the tree '
                 f'{new_engine}.')
             if old_engine == new_engine:
-                say('NOTE: the same engine fingerprint made both. How many lines were made again since the backup '
-                    'shows below as TIME; where none were, SAME shows only that nothing changed.')
+                say('NOTE: the same engine fingerprint made both. How many forecast and score lines were made again '
+                    'since the backup shows below as TIME; where none were, SAME shows only that nothing changed.')
+            say_environments(environment_of(from_backup(JOB_LOG)), environment_of(from_tree(JOB_LOG)), say)
+            methods = compare_methods(names, tree_method_file_names(root), from_backup, from_tree)
+            say_findings(f'METHODS: {methods.lines[0]} in the backup and {methods.lines[1]} in the tree; the '
+                         f'establishment (IN_PLACE_SINCE) and retirement (I_AM_RETIRED) files of the '
+                         f'{methods.lists} in both compared byte for byte', 'method', methods, say)
+            different = methods.found_any()
             backup_science = sorted(name for name in names if science_name(name))
             tree_science = tree_science_names(root)
-            different = False
             for game_id in GAMES:
                 master = f'{SOURCE_DATA}/{game_id}_results_master.csv'
                 old_master, new_master = from_backup(master), from_tree(master)
                 if old_master is None and new_master is None:
-                    say(f'{game_id}: no accepted results in the backup or the tree: nothing to compare.')
+                    stored = [name for name in backup_science + tree_science if science_name(name)[0] == game_id]
+                    if stored:
+                        raise Refused(f'{game_id}: neither the backup nor the tree holds accepted results '
+                                      f'({master}), yet stored records of it exist ({stored[0]}, for one). '
+                                      f'Records without the results they were made from cannot be compared.')
+                    say(f'{game_id}: no accepted results and no stored records in the backup or the tree: nothing '
+                        f'to compare.')
                     continue
                 if old_master != new_master:
                     raise Refused(f'{game_id}: the accepted results ({master}) are not the same in the backup and '
                                   f'the tree, so the science made from them cannot be compared. The comparison '
                                   f'needs the tree\'s job run with --no-update after the backup.')
-                results_now, results_known = results_versions(root, game_id)
-                here = ThisTree(computed_here, results_now, results_known)
-                say(f'{game_id}: the accepted results are the same file in both (version {results_now[0]}; the '
-                    f'version ledger records {len(results_known)}).')
+                here = ThisTree(computed_here, *results_now(root, game_id))
+                say(f'{game_id}: the accepted results are the same file in both (version {here.results_now[0]}, '
+                    f'through draw {here.last_draw}; the version ledger records {len(here.results_known)}).')
                 for kind in (FORECASTS, SCORES, PREVAILING, EXPLORATORY):
                     findings = Findings()
                     files = sorted({name for name in backup_science + tree_science
@@ -444,7 +609,10 @@ def compare(tree_root: Path, backup_name: str, say=print) -> int:
                     for name in files:
                         compare_list(kind, science_name(name)[2], from_backup(name), from_tree(name), here,
                                      findings, name)
-                    say_findings(game_id, kind, findings, say)
+                    used = ', '.join(f'{name} {times}' for name, times in sorted(findings.allowed.items()))
+                    say_findings(f'{game_id}: {kind}: {findings.lists} lists, {findings.lines[0]} lines in the '
+                                 f'backup and {findings.lines[1]} in the tree; allowed differences used: '
+                                 f'{used or "none"}', f'{game_id} {kind}', findings, say)
                     different |= findings.found_any()
     except (Refused, SettingsRefused, LaunchRefused, tree_tools.CommandRefused) as refusal:
         say(f'REFUSED: {refusal}')
@@ -455,11 +623,11 @@ def compare(tree_root: Path, backup_name: str, say=print) -> int:
         say('RESULT: NOT COMPARED.')
         return EXIT_REFUSED
     if different:
-        say('RESULT: DIFFERENT: some records are missing, unexpected or changed (named above). Do not install. '
-            'Keep the backup, and report it.')
+        say('RESULT: DIFFERENT: something is missing, unexpected or changed (named above). Do not install. Keep '
+            'the backup, and report it.')
         return EXIT_DIFFERENT
-    say('RESULT: SAME: every forecast, score and OV-1 line of the tree is the same as in the backup, but for the '
-        'allowed differences listed above.')
+    say('RESULT: SAME: the methods, each one\'s establishment and retirement, and every forecast, score and OV-1 '
+        'line of the tree are the same as in the backup, but for the allowed differences listed above.')
     return EXIT_SAME
 
 

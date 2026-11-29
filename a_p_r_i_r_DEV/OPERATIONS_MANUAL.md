@@ -390,7 +390,7 @@ All software is written in DEV, in the Git repository, and committed there. It r
        set PYTHONPATH=src;src\methods;tests
        .venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_research_*.py"
 
-   About four minutes in the cloud, all on invented draws: 506 pass there (29 November 2026). A few need the
+   About four minutes in the cloud, all on invented draws: 526 pass there (29 November 2026). A few need the
    frozen first system beside the tree and are skipped where it is absent.
 2. **Run DEV's own job** (`Run_Research.bat --no-update` is enough) and look at its totals.
 3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`. A flag records the fingerprint of the files as they
@@ -442,24 +442,34 @@ with the old results proves nothing there.
 **Proving that a change moved no science** (DEV only; `deploy\compare_science_with_backup.py`). Before a pull
 that changes the engine, and before any change meant to leave the results alone, make a backup of DEV; after
 DEV's job has made everything again, compare every record of DEV with that backup. The comparison reads only: it
-writes nothing, takes no lock, and refuses while a command is running in DEV. For each game it compares every
-method's forecast list and score list and both OV-1 series, header and line by line, and names each record that is
-**missing** (in the backup, not in DEV), **unexpected** (in DEV, not in the backup) or **changed** (with the fields
-that differ). Every field is compared exactly except five, each only in the one direction its rule allows, because
-making a record again necessarily changes them:
+writes nothing, takes no lock, and refuses while a command is running in DEV. It compares:
+
+- **the methods:** which methods DEV's software holds, and each method's `IN_PLACE_SINCE` (its fingerprint and
+  establishment draws) and `I_AM_RETIRED` (its retirement draws) files, byte for byte, so that a retirement or an
+  establishment that no stored line shows yet is still seen. Nothing is allowed to differ here;
+- **for each game, every record:** every method's forecast list and score list and both OV-1 series, header and
+  line by line.
+
+It names each thing that is **missing** (in the backup, not in DEV), **unexpected** (in DEV, not in the backup) or
+**changed** (with the fields that differ). Every field of every record is compared exactly, and by type as well as
+value (`true` is not `1`), except five, each only in the one direction its rule allows, because making a record
+again necessarily changes them:
 
 | Name | Field | May change | Why |
 |---|---|---|---|
 | `TIME` | a forecast's or score's `time` | to any time | the clock time it was computed; nothing reads it |
 | `COMPUTED_IN` | a forecast's or score's `computed_in` | to this tree's own role and folder only | the tree that computed it: a line made again is computed here (after `Copy_From_PROD.bat data DEV`, the backup's lines name PROD) |
 | `RESULTS_FILE` | a forecast's or score's `results_version` and `results_sha256` | from a version the game's version ledger records, to the version on file now only | the version of the accepted results file it was computed with. What the method was given is in the forecast's content (a digest of exactly the earlier draws it saw) and what was scored in the score's content: both are compared exactly |
-| `MADE_LATER` | a forecast's `target_result_on_file` | from false to true only | a forecast made again for a draw whose result has since arrived is made with the result on file: bookkeeping, not part of the forecast |
-| `AUDIT_SPLIT` | an OV-1 line's `audit` | the same total; only from before the result to after, and to this tree | the audit counts the line's forecasts by the two fields above; the line's content is compared exactly |
+| `MADE_LATER` | a forecast's `target_result_on_file` | from false to true only, and only for a draw whose result is on file now | a forecast made again for a draw whose result has since arrived is made with the result on file: bookkeeping, not part of the forecast |
+| `AUDIT_SPLIT` | an OV-1 line's `audit` | whole counts, none negative, with the same total; only from before the result to after, and to this tree | the audit counts the line's forecasts by `MADE_LATER` and `COMPUTED_IN`; the line's content is compared exactly |
 
 The accepted results must be the same file in the backup and in DEV, so the job between them must be run with
-`--no-update`. The comparison prints the list above, how often each rule was used, and the engine fingerprint the
-records were made with in the backup and in DEV. The reports are not compared: they are print-outs of these
-records.
+`--no-update`. A list's lines must ascend by draw, as the engine requires: a list that does not is not compared.
+The comparison prints the list above, how often each rule was used, the engine fingerprint the records were made
+with in the backup and in DEV, and the Python and package versions the last research job recorded in each (from
+`records\JOB_LOG.jsonl`). The versions are the record of the environment the proof was made in; they are no part
+of the result, but results made in different environments can differ for that reason alone, so it says loudly
+where they differ. The reports are not compared: they are print-outs of these records.
 
 **The order for a change of the engine, the first time being the reporting work (decision log entries 428, 432
 and 451):** each step on your own go, in DEV, from a plain command window in DEV's folder
@@ -478,22 +488,27 @@ and 451):** each step on your own go, in DEV, from a plain command window in DEV
        .venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py DEV_20261130_101500_on_demand.zip
 
    with the name from step 1 (or a full path). It should end `RESULT: SAME` (exit 0), with the two engine
-   fingerprints different and `TIME` used on every line. Anything else: stop, keep the backup, and report the whole
-   output.
+   fingerprints different, the methods line ending `missing 0, unexpected 0, changed 0`, and `TIME` used on every
+   forecast and score line (an OV-1 line records no time). Keep the whole output: it is the record of the proof,
+   the Python and package versions included. Anything else: stop, keep the backup, and report the whole output.
 6. **MEASURE in DEV:** `Run_Reports.bat` (LAST), `Run_Reports.bat ALL`, then `Run_Reports.bat ALL --workbooks`;
-   note each run's duration, each game's `seconds:` line and the size of each game's `reports` folder. After `ALL`,
-   DEV keeps every draw's reports current (section 2); delete DEV's `reports` folders afterwards if you would rather
-   not.
-7. **Only then** install to QA and PROD (steps 3 to 6 at the start of this section); each install's own job makes
-   everything again there.
+   note each run's duration, each game's `seconds:` line and the size of each game's `reports` folder. Afterwards
+   DEV would keep a workbook for every draw, and keep them all current. Unless you want that complete collection
+   of workbooks, delete both games' `reports` folders (with no command running in DEV) and run `Run_Reports.bat ALL`:
+   DEV then keeps every draw's text and CSV reports, and the latest draw's workbook alone. (For the latest draw's
+   reports alone, run plain `Run_Reports.bat` instead.)
+7. **Only then** QA and PROD, by the route you choose after the proof: **route A,** DEV to QA to PROD
+   (`Install.bat QA`, then `Install.bat PROD`); or **route B,** DEV to PROD (`Install.bat PROD`), then
+   `Copy_From_PROD.bat both QA`. Each is as steps 3 to 6 at the start of this section, and each tree's own job
+   makes everything again there.
 
 **What the comparison can say:**
 
 | Its last line | Exit | What to do |
 |---|---|---|
-| `RESULT: SAME: ...` | 0 | nothing: every record is the same, but for the differences listed |
+| `RESULT: SAME: ...` | 0 | nothing: the methods and every record are the same, but for the differences listed |
 | `RESULT: DIFFERENT: ...`, after `MISSING`, `UNEXPECTED` or `CHANGED` lines naming the method, the draw and the fields | 1 | do not install; keep the backup; report the whole output |
-| `RESULT: NOT COMPARED.`, after `REFUSED: ...` | 2 | read the reason: the accepted results differ (the job was not run with `--no-update`), a command is running, the backup is not DEV's or was not found, or a list cannot be read. Nothing was compared |
+| `RESULT: NOT COMPARED.`, after `REFUSED: ...` | 2 | read the reason: the accepted results differ (the job was not run with `--no-update`), a command is running, the backup is not DEV's or was not found, or a list cannot be read or its lines do not ascend by draw. It is not a result: do not install; if the reason is not one you can put right, report it |
 
 ---
 
@@ -936,10 +951,11 @@ is renamed aside, never deleted. Then rebuild its `.venv` and run its job (secti
 
     .venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py backup_file.zip
 
-Compares every forecast, score and OV-1 line of DEV with those in one of DEV's own backups (a name in DEV's backup
-folder, or a full path), and names every record missing, unexpected or changed. Reads only: writes nothing and
-takes no lock; refuses while a command is running. The five allowed differences and what to do with each result:
-section 3. Exit 0 SAME, 1 DIFFERENT, 2 not compared.
+Compares DEV's methods (the roster, and each one's establishment and retirement files) and every forecast, score
+and OV-1 line of DEV with those in one of DEV's own backups (a name in DEV's backup folder, or a full path), and
+names everything missing, unexpected or changed. Reads only: writes nothing and takes no lock; refuses while a
+command is running. The five allowed differences and what to do with each result: section 3. Exit 0 SAME, 1
+DIFFERENT, 2 not compared.
 
 ### The test suite (DEV only)
 

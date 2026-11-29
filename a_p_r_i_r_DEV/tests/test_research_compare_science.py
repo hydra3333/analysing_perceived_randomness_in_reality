@@ -2,7 +2,8 @@
 
 Each test is named for the rule it proves and plants the fault that rule must catch. Every allowed difference is
 tested both ways: the change it forgives, and the change it must not. All on invented draws and toy methods; no
-test lets the real updater run. (Decision log entries 451 and 452.)
+test lets the real updater run. (Decision log entries 451 and 452; RAT-74 A12 and the code plan v0.2 section 8;
+the reviewer's PROOF-C01 to PROOF-C03.)
 """
 import contextlib
 import io
@@ -13,7 +14,7 @@ from pathlib import Path
 import research_fixtures as fx
 import tree_fixtures as tf                                  # puts deploy on the import path; MOMENT
 import compare_science_with_backup as proof                 # noqa: E402
-from research import backup, research_job                   # noqa: E402
+from research import backup, method_flags, research_job     # noqa: E402
 from research.settings import read_settings                 # noqa: E402
 
 # A time after the fixed time of fx.run_job, for a job that makes everything again later.
@@ -34,6 +35,11 @@ def list_path(tree: Path, which: str, variant: str = 'TOY_A_V1') -> Path:
     if which in ('forecasts', 'scores'):
         return tree / 'results/research' / fx.GAME / 'variants/E_901' / variant / f'{which}.jsonl'
     return tree / 'results/research' / fx.GAME / 'ov1' / f'{which}.jsonl'
+
+
+def method_file(tree: Path, name: str, variant: str = 'TOY_A_V1') -> Path:
+    """One of the small files beside a toy method: 'IN_PLACE_SINCE' or 'I_AM_RETIRED'."""
+    return fx.method_folder(tree, 'E_901', variant) / name
 
 
 def all_bytes(folder: Path) -> dict:
@@ -96,7 +102,11 @@ class TheSameScience(ProofCase):
         said = self.assert_same(self.back_up())
         self.assertIn('NOTE: the same engine fingerprint made both', '\n'.join(said))
         for kind in (proof.FORECASTS, proof.SCORES, proof.PREVAILING, proof.EXPLORATORY):
-            self.assertIn('missing 0, unexpected 0, changed 0; allowed differences used: none', counts_line(said, kind))
+            self.assertIn('allowed differences used: none; missing 0, unexpected 0, changed 0',
+                          counts_line(said, kind))
+        self.assertIn('METHODS: 2 in the backup and 2 in the tree; the establishment (IN_PLACE_SINCE) and retirement '
+                      '(I_AM_RETIRED) files of the 2 in both compared byte for byte; missing 0, unexpected 0, '
+                      'changed 0', said)
 
     def test_a_new_engine_that_makes_everything_again_later_gives_the_same_science(self):
         made = self.back_up()
@@ -106,6 +116,9 @@ class TheSameScience(ProofCase):
         self.assertNotIn('NOTE: the same engine', '\n'.join(said), 'the engine changed, so the note is not said')
         lines = len(fx.list_lines(self.dev, 'E_901', 'TOY_A_V1')) + len(fx.list_lines(self.dev, 'E_901', 'TOY_B_V1'))
         self.assertIn(f'allowed differences used: TIME {lines}', counts_line(said, proof.FORECASTS))
+        self.assertIn('IN_PLACE_SINCE', '\n'.join(said))
+        self.assertTrue(any(line.startswith('METHODS: ') and line.endswith('missing 0, unexpected 0, changed 0')
+                            for line in said), 'a rebuild after an engine change writes neither small file')
 
     def test_every_allowed_difference_is_printed_with_its_rule_and_its_reason(self):
         said = '\n'.join(self.assert_same(self.back_up()))
@@ -143,6 +156,13 @@ class MadeLater(ProofCase):
                            lambda line: line['envelope'].update(target_result_on_file=False))
         self.assert_different(self.made, f'CHANGED    {fx.GAME} forecasts E_901/TOY_A_V1 draw {fx.FIRST_TOY_TARGET}: '
                                          f'envelope.target_result_on_file')
+
+    def test_a_forecast_for_a_draw_not_yet_on_file_cannot_be_said_to_be_made_after_its_result(self):
+        target = fx.LAST_AT_START + 2                           # the next draw: its result is not on file
+        self.assertEqual(fx.list_lines(self.dev, 'E_901', 'TOY_A_V1')[-1]['content']['target'], target)
+        fx.alter_list_line(list_path(self.dev, 'forecasts'), target - fx.FIRST_TOY_TARGET,
+                           lambda line: line['envelope'].update(target_result_on_file=True))
+        self.assert_different(self.made, f'forecasts E_901/TOY_A_V1 draw {target}: envelope.target_result_on_file')
 
     def test_an_audit_cannot_move_from_after_the_result_to_before_it(self):
         lines = fx.ledger_lines(self.dev, which='exploratory')
@@ -242,6 +262,16 @@ class EverythingElseIsCompared(ProofCase):
                            lambda line: line['content'].update(score_lower_bound='9.999999999999'))
         self.assert_different(self.made, f'{proof.EXPLORATORY} draw {fx.FIRST_TOY_TARGET}: content.score_lower_bound')
 
+    def test_true_is_not_one_and_one_is_not_one_point_nought(self):
+        self.assertEqual(fx.list_lines(self.dev, 'E_901', 'TOY_A_V1', 'scores')[0]['content']['matches']['MAIN']['top'], 1)
+        fx.alter_list_line(list_path(self.dev, 'scores'), 0,
+                           lambda line: line['content']['matches']['MAIN'].update(top=True))
+        fx.alter_list_line(list_path(self.dev, 'forecasts'), -1,
+                           lambda header: header.update(first_target=float(header['first_target'])))
+        said = self.assert_different(self.made, f'scores E_901/TOY_A_V1 draw {fx.FIRST_TOY_TARGET}: '
+                                                f'content.matches.MAIN.top')
+        self.assertIn(f'  CHANGED    {fx.GAME} forecasts E_901/TOY_A_V1 header: first_target', said)
+
     def test_a_score_line_taken_away_is_missing(self):
         path = list_path(self.dev, 'scores')
         lines = path.read_bytes().split(b'\r\n')
@@ -270,6 +300,82 @@ class EverythingElseIsCompared(ProofCase):
         extra.parent.mkdir(parents=True)
         extra.write_bytes(list_path(self.dev, 'forecasts').read_bytes())
         self.assert_different(self.made, 'UNEXPECTED POWERBALL forecasts E_901/TOY_C_V1 the list')
+
+
+class TheMethodsAreCompared(ProofCase):
+    """PROOF-C01: the roster, and each method's establishment and retirement, also where no stored line shows it."""
+
+    def setUp(self):
+        super().setUp()
+        self.made = self.back_up()
+
+    def test_a_retirement_from_a_draw_no_line_has_reached_is_unexpected(self):
+        method_flags.write_retired(fx.method_folder(self.dev, 'E_901', 'TOY_A_V1'),
+                                   {fx.GAME: fx.LAST_AT_START + 2}, 'retired after the backup')
+        said = self.assert_different(self.made, 'UNEXPECTED method E_901/TOY_A_V1 I_AM_RETIRED')
+        for kind in (proof.FORECASTS, proof.SCORES, proof.PREVAILING, proof.EXPLORATORY):
+            self.assertIn('missing 0, unexpected 0, changed 0', counts_line(said, kind), 'no stored line shows it')
+
+    def test_a_retirement_taken_away_is_missing_and_one_moved_is_changed(self):
+        for variant, draw in (('TOY_A_V1', fx.LAST_AT_START + 2), ('TOY_B_V1', fx.LAST_AT_START + 3)):
+            method_flags.write_retired(fx.method_folder(self.dev, 'E_901', variant), {fx.GAME: draw}, 'a reason')
+        made = self.back_up()
+        method_file(self.dev, 'I_AM_RETIRED').unlink()
+        method_flags.write_retired(fx.method_folder(self.dev, 'E_901', 'TOY_B_V1'),
+                                   {fx.GAME: fx.LAST_AT_START + 4}, 'a reason')
+        said = self.assert_different(made, 'MISSING    method E_901/TOY_A_V1 I_AM_RETIRED')
+        self.assertIn(f'  CHANGED    method E_901/TOY_B_V1 I_AM_RETIRED: retired_from_{fx.GAME}', said)
+
+    def test_an_establishment_draw_that_differs_is_changed(self):
+        path = method_file(self.dev, 'IN_PLACE_SINCE', 'TOY_B_V1')
+        was = f'in_place_since_{fx.GAME} = {fx.LAST_AT_START}'.encode('ascii')
+        self.assertEqual(path.read_bytes().count(was), 1)
+        path.write_bytes(path.read_bytes().replace(was, was[:-1] + b'9'))
+        self.assert_different(self.made, f'CHANGED    method E_901/TOY_B_V1 IN_PLACE_SINCE: in_place_since_{fx.GAME}')
+
+    def test_a_method_fingerprint_that_differs_is_changed(self):
+        path = method_file(self.dev, 'IN_PLACE_SINCE')
+        pairs = method_flags.read_flag(path)
+        path.write_bytes(path.read_bytes().replace(pairs['fingerprint'].encode('ascii'), b'2' * 64))
+        self.assert_different(self.made, 'CHANGED    method E_901/TOY_A_V1 IN_PLACE_SINCE: fingerprint')
+
+    def test_a_small_file_that_differs_only_in_a_comment_or_a_line_ending_is_still_changed(self):
+        path = method_file(self.dev, 'IN_PLACE_SINCE')
+        path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
+        self.assert_different(self.made, 'CHANGED    method E_901/TOY_A_V1 IN_PLACE_SINCE: its bytes')
+
+    def test_an_establishment_file_taken_away_is_missing(self):
+        method_file(self.dev, 'IN_PLACE_SINCE').unlink()
+        self.assert_different(self.made, 'MISSING    method E_901/TOY_A_V1 IN_PLACE_SINCE')
+
+    def test_a_method_the_backup_lacks_is_unexpected_and_one_the_tree_lacks_is_missing(self):
+        self.add_variant(self.dev, 'TOY_C_V1')
+        for path in sorted(fx.method_folder(self.dev, 'E_901', 'TOY_B_V1').iterdir()):
+            path.unlink()
+        said = self.assert_different(self.made, "UNEXPECTED method E_901/TOY_C_V1 (the method's software)")
+        self.assertIn("  MISSING    method E_901/TOY_B_V1 (the method's software)", said)
+        self.assertTrue(any(line.startswith('METHODS: 2 in the backup and 2 in the tree; ') and ' of the 1 in both '
+                            in line for line in said))
+
+
+class TheEnvironmentIsRecorded(ProofCase):
+    """A12: the Python and package versions the last job recorded are said, and are no part of the result."""
+
+    def test_the_same_environment_is_said_once(self):
+        said = self.assert_same(self.back_up())
+        self.assertTrue(any('the last research job recorded' in line
+                            and ': the same in the backup and the tree: Python ' in line for line in said), said)
+
+    def test_a_different_python_is_said_and_does_not_change_the_result(self):
+        made = self.back_up()
+        fx.alter_list_line(self.dev / 'records' / 'JOB_LOG.jsonl', -1, lambda line: line.update(python='9.9.9'))
+        said = self.assert_same(made)
+        self.assertTrue(any(line.startswith('  THEY DIFFER in: Python ') and ' -> 9.9.9' in line for line in said))
+
+    def test_a_tree_with_no_job_log_says_none_recorded(self):
+        made = self.back_up()
+        (self.dev / 'records' / 'JOB_LOG.jsonl').unlink()
+        self.assertIn('  in the tree: none recorded.', self.assert_same(made))
 
 
 class ItRefusesWhatItCannotCompare(ProofCase):
@@ -301,6 +407,27 @@ class ItRefusesWhatItCannotCompare(ProofCase):
         path = list_path(self.dev, 'scores')
         path.write_bytes(path.read_bytes()[:-5])
         self.assert_refused(made, 'does not end with a whole line')
+
+    def test_a_list_whose_lines_do_not_ascend_by_draw_is_refused(self):
+        made = self.back_up()
+        path = list_path(self.dev, 'scores')
+        lines = path.read_bytes().split(b'\r\n')
+        path.write_bytes(b'\r\n'.join(lines[:2] + [lines[3], lines[2]] + lines[4:]))
+        self.assert_refused(made, f'the line for draw {fx.FIRST_TOY_TARGET + 1} follows the line for draw '
+                                  f'{fx.FIRST_TOY_TARGET + 2}')
+
+    def test_a_list_with_two_lines_for_one_draw_is_refused(self):
+        made = self.back_up()
+        path = list_path(self.dev, 'exploratory')
+        lines = path.read_bytes().split(b'\r\n')
+        path.write_bytes(b'\r\n'.join(lines[:2] + lines[1:]))
+        self.assert_refused(made, f'the line for draw {fx.FIRST_TOY_TARGET} follows the line for draw '
+                                  f'{fx.FIRST_TOY_TARGET}')
+
+    def test_stored_records_of_a_game_with_no_accepted_results_on_either_side_are_refused(self):
+        for name in ('results_master.csv', 'results_master_ledger.csv'):
+            (self.dev / 'source_data' / f'{fx.GAME}_{name}').unlink()
+        self.assert_refused(self.back_up(), 'neither the backup nor the tree holds accepted results')
 
     def test_a_line_that_is_not_a_record_is_refused(self):
         made = self.back_up()
@@ -339,7 +466,7 @@ class TheRulesThemselves(unittest.TestCase):
     """differences() on records made by hand: each rule forgives exactly its own change."""
 
     HERE = proof.ThisTree({'role': 'DEV', 'tree_root': 'E:\\DEV'}, (2, 'b' * 64),
-                          frozenset({(1, 'a' * 64), (2, 'b' * 64)}))
+                          frozenset({(1, 'a' * 64), (2, 'b' * 64)}), last_draw=1600)
 
     @staticmethod
     def forecast(**envelope) -> dict:
@@ -353,7 +480,33 @@ class TheRulesThemselves(unittest.TestCase):
         old = self.forecast(time='a', target_result_on_file=False, computed_in={'role': 'PROD', 'tree_root': 'G:\\'})
         new = self.forecast(results_version=2, results_sha256='b' * 64)
         self.assertEqual(proof.differences(proof.FORECASTS, old, new, self.HERE),
-                         ([], ['RESULTS_FILE', 'COMPUTED_IN', 'MADE_LATER', 'TIME']))
+                         ([], ['TIME', 'COMPUTED_IN', 'RESULTS_FILE', 'MADE_LATER']))
+        self.assertEqual(proof.differences(proof.FORECASTS, self.forecast(), self.forecast(), self.HERE), ([], []))
+
+    def test_made_later_needs_the_draws_result_on_file_now(self):
+        old, new = self.forecast(target_result_on_file=False), self.forecast()
+        before = proof.ThisTree(self.HERE.computed_in, self.HERE.results_now, self.HERE.results_known, last_draw=1599)
+        self.assertEqual(proof.differences(proof.FORECASTS, old, new, self.HERE), ([], ['MADE_LATER']))
+        self.assertEqual(proof.differences(proof.FORECASTS, old, new, before), (['envelope.target_result_on_file'], []))
+
+    def test_values_are_compared_by_type_as_well_as_value(self):
+        self.assertEqual((proof.exact(True), proof.exact(1), proof.exact(1.0)), ('true', '1', '1.0'))
+        for value, other in ((1, True), (0, False), (1, 1.0), ([1, 2], [True, 2]), ({'a': [0]}, {'a': [False]})):
+            old, new = self.forecast(), self.forecast()
+            old['content']['value'], new['content']['value'] = value, other
+            self.assertTrue(proof.differences(proof.FORECASTS, old, new, self.HERE)[0], (value, other))
+            self.assertTrue(proof.differences_of_fields({'x': value}, {'x': other}), (value, other))
+        self.assertEqual(proof.differences_of_fields({'a.b': 1}, {'a': {'b': 1}}), [proof.WHOLE_RECORD])
+
+    def test_a_results_version_that_is_true_is_not_version_one(self):
+        old = self.forecast(results_version=True)
+        new = self.forecast(results_version=2, results_sha256='b' * 64)
+        self.assertEqual(proof.differences(proof.SCORES, old, new, self.HERE),
+                         (['envelope.results_sha256', 'envelope.results_version'], []))
+        truly_here = self.forecast(computed_in={'role': 'DEV', 'tree_root': 'E:\\DEV'})
+        not_here = self.forecast(computed_in={'role': 'DEV', 'tree_root': 'E:\\DEV', 'more': 1})
+        self.assertEqual(proof.differences(proof.SCORES, not_here, truly_here, self.HERE), ([], ['COMPUTED_IN']))
+        self.assertTrue(proof.differences(proof.SCORES, truly_here, not_here, self.HERE)[0])
 
     def test_results_file_moves_only_from_a_recorded_version_to_the_one_now(self):
         now = {'results_version': 2, 'results_sha256': 'b' * 64}
@@ -377,6 +530,21 @@ class TheRulesThemselves(unittest.TestCase):
         self.assertEqual(proof.differences(proof.FORECASTS, self.forecast(), new, self.HERE),
                          (['content.status'], []))
 
+    def test_an_allowed_audit_move_does_not_hide_a_change_of_the_lines_content(self):
+        old = {'line': 'EXPLORATORY', 'content': {'draw': 1600, 'x': 1},
+               'audit': {'counted_before_result': 1, 'counted_after_result': 0, 'computed_in': {'DEV': 1}}}
+        moved = dict(old, audit={'counted_before_result': 0, 'counted_after_result': 1, 'computed_in': {'DEV': 1}})
+        self.assertEqual(proof.differences(proof.EXPLORATORY, old, moved, self.HERE), ([], ['AUDIT_SPLIT']))
+        self.assertEqual(proof.differences(proof.EXPLORATORY, old, dict(moved, content={'draw': 1600, 'x': 2}),
+                                           self.HERE), (['content.x'], []))
+
+    def test_a_line_whose_draw_is_true_names_no_draw(self):
+        for kind, content in ((proof.SCORES, {'target': True}), (proof.PREVAILING, {'draw': 1600.0}),
+                              (proof.FORECASTS, {})):
+            with self.assertRaises(proof.Refused):
+                proof.key_of(kind, {'content': content}, 'a list')
+        self.assertEqual(proof.key_of(proof.EXPLORATORY, {'content': {'draw': 1600}}, 'a list'), 1600)
+
     def test_audit_split_keeps_the_total_and_moves_only_forward_and_home(self):
         old = {'counted_before_result': 2, 'counted_after_result': 1, 'computed_in': {'PROD': 3}}
         good = {'counted_before_result': 0, 'counted_after_result': 3, 'computed_in': {'DEV': 3}}
@@ -386,8 +554,17 @@ class TheRulesThemselves(unittest.TestCase):
                     {'counted_before_result': 3, 'counted_after_result': 0, 'computed_in': {'PROD': 3}},
                     {'counted_before_result': 0, 'counted_after_result': 3, 'computed_in': {'QA': 3}},
                     {'counted_before_result': 0, 'counted_after_result': 3, 'computed_in': {'DEV': 2}},
-                    {'counted_before_result': 0, 'counted_after_result': 3, 'computed_in': {'DEV': 3}, 'x': 1}):
+                    {'counted_before_result': 0, 'counted_after_result': 3, 'computed_in': {'DEV': 3}, 'x': 1},
+                    {'counted_before_result': -1, 'counted_after_result': 4, 'computed_in': {'DEV': 3}},
+                    {'counted_before_result': 0, 'counted_after_result': 3, 'computed_in': {'DEV': 4, 'PROD': -1}},
+                    {'counted_before_result': False, 'counted_after_result': 3, 'computed_in': {'DEV': 3}},
+                    {'counted_before_result': 0, 'counted_after_result': 3.0, 'computed_in': {'DEV': 3}},
+                    {'counted_before_result': 0, 'counted_after_result': 3, 'computed_in': {'DEV': 2, 'QA': True}},
+                    None):
             self.assertFalse(proof.audit_moved_only_as_allowed(old, bad, self.HERE), bad)
+        self.assertFalse(proof.audit_moved_only_as_allowed(
+            {'counted_before_result': True, 'counted_after_result': 2, 'computed_in': {'PROD': 3}}, good, self.HERE),
+            'the backup\'s audit must be whole counts too')
 
 
 if __name__ == '__main__':
