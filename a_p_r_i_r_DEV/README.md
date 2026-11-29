@@ -132,6 +132,10 @@ read fails the backup: none is ever made that silently lacks part of the tree.
   it vouches for changes. (Only the engine's fingerprint makes results again, and the reporting part's the reports;
   the others only decide what may be installed.)
 - `Who_Uses.bat helper_file` lists every method that uses a helper file. It changes nothing and takes no lock.
+- `deploy\compare_science_with_backup.py <backup>`, run with DEV's own Python (`.venv\Scripts\python.exe -I -B`),
+  compares every forecast, score and OV-1 line of DEV with one of DEV's backups and names each record missing,
+  unexpected or changed; only five fields that making a record again must change are allowed to differ, each in
+  one direction (`OPERATIONS_MANUAL.md` section 3). It writes nothing. Exit 0 SAME, 1 DIFFERENT, 2 not compared.
 
 ## DEV's commands that touch another tree
 
