@@ -10,6 +10,7 @@ import csv
 import io
 import math
 import re
+import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -296,6 +297,37 @@ class TheCsv(unittest.TestCase):
         self.assertNotEqual(record['MR17.SUM.P_up_high'], '1e-290')
         self.assertEqual(float(record['MR17.SUM.Z_low']), fl.sigma_of(fl.LOG_REPORTING_BOUND))
         self.assertEqual(record['MR17.SUM.Z_high'], 'inf')
+        # A chance too small for an ordinary number is undefined, never nought; its logarithm holds it.
+        self.assertEqual(record['MR4.C.1.P_up_low'], '-')
+        self.assertLess(float(record['MR4.C.1.log_P_up_low']), -1000.0)
+        self.assertEqual(rr.chance_and_log(-800.0, fl.EXACT, True), (None, -800.0))
+        self.assertEqual(rr.chance_and_log(-math.inf, fl.BRACKET, False), (0.0, -math.inf), 'a true bound of nought')
+
+    def test_a_positive_chance_no_number_can_hold_is_undefined_in_either_tail_and_a_true_nought_is_nought(self):
+        # The reviewer's item for S4 (H-2 v17): numerical underflow is told from a chance that is truly nought,
+        # and the limit is the number format's own (the smallest normal float), not a round figure.
+        smallest = sys.float_info.min
+        self.assertEqual(rr.SMALLEST_CHANCE_SHOWN, smallest)
+        self.assertEqual(rr.chance_and_log(math.log(smallest * 2), fl.EXACT, True)[0], math.exp(math.log(smallest * 2)))
+        below = math.log(smallest) - 1.0                       # a subnormal float: positive, but not held
+        self.assertGreater(math.exp(below), 0.0)
+        self.assertEqual(rr.chance_and_log(below, fl.EXACT, False), (None, below))
+        self.assertEqual(rr.chance_and_log(-5000.0, fl.EXACT, True), (None, -5000.0))
+        self.assertEqual(rr.chance_and_log(-math.inf, fl.EXACT, True), (0.0, -math.inf))
+        self.assertEqual(rr.chance_and_log(-math.inf, fl.BOUND, False), (None, None), 'a bound\'s unknown end')
+        # Both tails of one figure: an upper tail and a lower tail no number holds, each with its logarithm,
+        # the sigmas and the signed Z still worked from the logarithms.
+        names = [part for part, _ in rr.TAIL_PARTS]
+        for tails in (fl.Tails(-900.0, -900.0, 0.0, 0.0, fl.EXACT), fl.Tails(0.0, 0.0, -900.0, -900.0, fl.EXACT)):
+            cells = dict(zip(names, rr.tail_cells(ms.Figure('MR7.PB', 60, 3.0, tails, ('x',)))))
+            small = 'P_up' if tails.log_up_low < 0 else 'P_lo'
+            other = 'P_lo' if small == 'P_up' else 'P_up'
+            self.assertEqual((cells[f'{small}_low'], cells[f'{small}_high']), (None, None))
+            self.assertEqual((cells[f'log_{small}_low'], cells[f'log_{small}_high']), (-900.0, -900.0))
+            self.assertEqual((cells[f'{other}_low'], cells[f'{other}_high']), (1.0, 1.0))
+            self.assertEqual(abs(cells['Z_low']), fl.sigma_of(-900.0))
+            self.assertEqual(cells['Z_low'] > 0, small == 'P_up')
+            self.assertEqual([rr.csv_cell(cells[f'{small}_low']), rr.csv_cell(cells[f'log_{small}_low'])], ['-', '-900.0'])
         deficit = next(csv.DictReader(io.StringIO(rr.csv_report(table_of(
             POWERBALL, [a_row('E_901/A', tt.TOP, 600, 0, 0, wins_of(9))])))))
         self.assertEqual((deficit['MR7.MAIN.kind'], deficit['MR7.MAIN.Z_low']), (fl.BOUND, '-inf'))

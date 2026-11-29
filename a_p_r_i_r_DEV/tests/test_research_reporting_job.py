@@ -369,7 +369,7 @@ class WhichDrawsAreReported(fx.JobCase):
         self.assertEqual(code, 0, said)
         self.assertFalse(league.exists(), 'the league reports are not requests: they are removed')
         self.assertEqual(ranked_draws(tree), [fx.LAST_AT_START])
-        self.assertEqual(len(ranking_bytes(tree, fx.LAST_AT_START)), 17, 'sixteen text sorts and the CSV')
+        self.assertEqual(len(ranking_bytes(tree, fx.LAST_AT_START)), 18, 'sixteen text sorts, the CSV, the workbook')
         noted = held(tree)
         self.assertEqual((noted.held, noted.reported_to, noted.complete), ({fx.LAST_AT_START}, fx.LAST_AT_START, False))
 
@@ -596,7 +596,7 @@ class KeepingReportsCurrent(fx.JobCase):
             code, said = run_reports(tree, (fx.GAME,))
         self.assertEqual(code, report_job.EXIT_INCOMPLETE, said)
         line = next(line for line in said if 'INCOMPLETE' in line)
-        for wanted in (f'{fx.GAME} draws 1152, {fx.LAST_AT_START}, text and CSV', 'that all these reports share',
+        for wanted in (f'{fx.GAME} draws 1152, {fx.LAST_AT_START}, text and CSV and workbook', 'reports share',
                        'LawFault: a planted fault in a law', 'none of them was made and each stays pending',
                        'Each is made at the next run'):
             self.assertIn(wanted, line)
@@ -611,7 +611,7 @@ class KeepingReportsCurrent(fx.JobCase):
         self.assertEqual(report_job.draws_in_words(set(range(1147, 1160)) | {1190}), '14 draws from 1147 to 1190')
 
     def test_a_run_with_a_format_off_says_which_complete_format_is_still_written_or_that_none_is(self):
-        # A9, the reviewer's S3-C04. The workbook itself comes in slice S4, and the words say so until then.
+        # A9, the reviewer's S3-C04; the workbook's words completed in slice S4.
         from reporting import report_settings
 
         def notes(text: str) -> list:
@@ -623,8 +623,8 @@ class KeepingReportsCurrent(fx.JobCase):
         self.assertEqual(len(only), 1)
         self.assertIn(f'{fx.GAME}: switched off in REPORT_SETTINGS.ini: text. The CSV, a complete format, is still '
                       f'written', only[0])
-        self.assertIn('The workbook is the complete format asked for, but', notes('[formats]\ncsv = off\n')[0])
-        self.assertIn('no complete format is written', notes('[formats]\ncsv = off\n')[0])
+        self.assertIn('The workbook is the complete format still written, for the latest scored draw and for each '
+                      'draw asked for', notes('[formats]\ncsv = off\n')[0])
         neither = notes('[formats]\ncsv = off\nworkbook = off\n')[0]
         self.assertIn('switched off in REPORT_SETTINGS.ini: csv, workbook. Neither complete format', neither)
         self.assertIn('only the text reading view is written', neither)

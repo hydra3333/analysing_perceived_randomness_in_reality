@@ -120,7 +120,13 @@ class ReportWriter:
         Returns True if the file was written. The bytes go to a temporary name first and are then renamed, so a
         crash leaves the old file or the new one.
         """
-        data = windows_lines(text).encode('ascii')
+        return self.write_bytes(name, windows_lines(text).encode('ascii'))
+
+    def write_bytes(self, name: str, data: bytes) -> bool:
+        """Write one report file from its bytes (a workbook, say) unless the file on disk already holds exactly
+        them. Returns True if it was written. If the file on disk cannot be replaced (Windows refuses while Excel
+        holds a workbook open) the PermissionError passes to the caller, the old file stays as it was, and the
+        temporary file is removed."""
         path = self.root / name
         if path.is_file() and path.read_bytes() == data:
             return False
@@ -128,7 +134,11 @@ class ReportWriter:
         temporary = path.with_name(path.name + '.writing')
         with open(temporary, 'wb') as stream:
             stream.write(data)
-        os.replace(temporary, path)
+        try:
+            os.replace(temporary, path)
+        except PermissionError:
+            temporary.unlink()
+            raise
         self.written.append(name)
         # The time is noted at once, at the end of the side file, so that a job that is interrupted has still
         # recorded when it made each file; tidy_times puts the side file in order at the end of the job.
@@ -320,6 +330,11 @@ def readme_text(game_id: str) -> str:
         '    one file for each sort with a text file (REPORT_SETTINGS.ini). A descriptive order. It selects nothing.',
         f'rankings/d<draw>/rank_{game_id}_d<draw>.csv',
         '    Every track, every value, both tails, Z, and a rank for every sort, one row a track.',
+        f'rankings/d<draw>/rank_{game_id}_d<draw>.xlsx',
+        '    The Excel workbook of a draw: the CSV\'s values as a table to sort and filter, legends, the game\'s fair',
+        '    reference, and the numbers sheet (the numbers drawn beside each method\'s forecast). Kept for the latest',
+        '    draw and for each draw asked for by DRAW n or ALL --workbooks. A workbook that is open in Excel cannot',
+        '    be replaced: close it and run Run_Reports.bat.',
         f'rank_{game_id}_csv_columns.txt',
         '    What every column of that CSV holds, in plain words (one file for the game, not one a draw).',
         'REPORT_INVENTORY.json',

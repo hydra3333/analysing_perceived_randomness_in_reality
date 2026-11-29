@@ -1,8 +1,9 @@
 """The reporting part's work for one game, and Run_Reports.bat.
 
 What this file is for
-    make_reports makes the reports of a game from its records: the ranking reports (text and CSV) of the draws
-    asked for, the next-draw report of every draw some forecast was made for before its result was on file, the
+    make_reports makes the reports of a game from its records: the ranking reports of the draws asked for (text,
+    CSV and, for the latest draw and each draw asked for, the workbook), the next-draw report of every draw some
+    forecast was made for before its result was on file, the
     two OV-1 print-outs, the README and, with the CSV, the one text that says what every column of the CSV
     holds. The research job calls it at the end of each game's work (LAST); the
     owner's Run_Reports.bat calls it without a research job, for LAST, DRAW n or ALL, after taking the tree's
@@ -18,6 +19,12 @@ What this file is for
     first, then made. An output whose making fails is left absent, named, and kept pending for the next run; the
     run then ends incomplete. The old league reports are removed: the ranking reports replace them.
 
+    Workbooks: one is kept for the latest scored draw of each game and for every draw asked for by DRAW n or by
+    ALL --workbooks; when a newer draw becomes the latest, the earlier latest draw's workbook is removed unless
+    that draw was asked for. A workbook that Windows will not let be replaced or removed (Excel holds it open) is
+    left as it is, listed NOT CURRENT in made_times.csv with the reason, and named; the other reports of that
+    draw are still made, the run ends incomplete, and the next run puts it right.
+
     Nothing here computes a forecast, a score or an OV-1 line, or writes outside the game's reports folder.
 
 Which part of the design it carries out
@@ -26,8 +33,10 @@ Which part of the design it carries out
     keeping reports current; failures; the inventory); the code plan v0.2 sections 5 and 6; Part B section 1;
     the reviewer's S3-C02 (the CSV's companion text) and S3-C04 (which complete format is still written when a
     format is off; a failure of the calculation that a run's draws share) of its reading of slice S3;
-    doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md (RAT-80) section 10 reading 7 (the
-    workbooks' staleness limit, kept in the inventory; the workbooks themselves come in slice S4).
+    doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md (RAT-80) section 7 and section 10
+    reading 7 (a workbook through draw T is also stale when a forecast for T + 1 changes); A8.3 (which workbooks
+    are kept; an explicit workbook request with the format switched off is said) and A10 (the workbook that Excel
+    holds open); the code plan v0.2 section 7.
 
 Which of the project's own modules it uses
     reporting.fair_laws        the game's laws and the answers to every request of a run
@@ -38,6 +47,7 @@ Which of the project's own modules it uses
     reporting.report_inputs    load_game: a game's stored science, read and checked
     reporting.report_settings  REPORT_SETTINGS.ini
     reporting.track_table      every track's counts through a draw
+    reporting.workbook         the workbook of a draw
     research.code_identity     the reporting part's fingerprint
     research.science_identity  what the stored science was made from, as the job wrote it
     research.tree_lock         enter_tree, tree_lock: the tree's identity and its lock
@@ -56,7 +66,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from reporting import fair_laws, inventory, measures, printouts, ranking_reports, report_settings
+from reporting import fair_laws, inventory, measures, printouts, ranking_reports, report_settings, workbook
 from reporting.report_inputs import InputsRefused, load_game
 from reporting.report_settings import ReportSettingsRefused
 from reporting.track_table import TrackTable
@@ -73,6 +83,10 @@ REPORT_FOLDERS = ('next', 'ov1')
 LEAGUE_FOLDER = 'league'
 # What can be asked of the ranking reports (A10).
 LAST, DRAW, ALL = 'LAST', 'DRAW', 'ALL'
+# Why a workbook on disk is not current, for made_times.csv; and what the run says to do about it.
+HELD_OPEN = 'it could not be replaced or removed; is it open in Excel?'
+HELD_OPEN_WORDS = ('Is it open in Excel? It is left as it is and listed NOT CURRENT in made_times.csv; close it and '
+                   'run Run_Reports.bat again')
 # The exit codes of Run_Reports.bat: every report asked for is made and current; something was made but some
 # output is missing or not current, or one game was refused while another was made; nothing was written (the
 # tree, its lock, the command line, or every game asked for was refused before any report was made).
@@ -81,11 +95,13 @@ EXIT_DONE, EXIT_INCOMPLETE, EXIT_REFUSED = 0, 1, 2
 
 class ReportCounts(Counter):
     """What a game's reports wrote and removed, and the seconds each part took, as counts; with notes, the lines
-    the run says about the reports (stale reports found and why, say)."""
+    the run says about the reports (stale reports found and why, say); and not_current, {file: why} for a file
+    that is on disk but could not be brought up to date (a workbook that Excel holds open)."""
 
     def __init__(self) -> None:
         super().__init__()
         self.notes = []
+        self.not_current = {}
 
 
 class RequestRefused(InputsRefused):
@@ -136,10 +152,15 @@ def ranking_files_on_disk(reports_folder: Path) -> set:
     return {path.relative_to(reports_folder).as_posix() for path in folder.rglob('*') if path.is_file()}
 
 
-def expected_files(game_id: str, draw: int, settings, laws) -> dict:
+def expected_files(game_id: str, draw: int, settings, laws, with_workbook: bool) -> dict:
     """{kind: set of names} of a draw's ranking files as the settings ask for them: inventory.TEXT for the text
-    reports of the sorts with a text file, inventory.TABLES for the CSV. (The workbook comes in slice S4.)"""
-    found = {inventory.TEXT: set(), inventory.TABLES: set()}
+    reports of the sorts with a text file, inventory.TABLES for the CSV, inventory.WORKBOOKS for the workbook.
+
+    with_workbook: whether this draw keeps a workbook (the latest scored draw; a draw that was asked for).
+    """
+    found = {inventory.TEXT: set(), inventory.TABLES: set(), inventory.WORKBOOKS: set()}
+    if with_workbook and settings.wants(report_settings.WORKBOOK):
+        found[inventory.WORKBOOKS] = {ranking_reports.workbook_name(game_id, draw)}
     if settings.wants(report_settings.TEXT):
         found[inventory.TEXT] = {ranking_reports.text_name(game_id, draw, sort)
                                  for sort in settings.sorts_with_text(laws)}
@@ -181,14 +202,28 @@ def format_notes(game_id: str, settings) -> list:
     if settings.wants(report_settings.CSV):
         rest = 'The CSV, a complete format, is still written: it holds every measure and every sort.'
     elif settings.wants(report_settings.WORKBOOK):
-        rest = ('The workbook is the complete format asked for, but this version of the reporting part does not '
-                'make workbooks yet: no complete format is written. Switch csv on to have one.')
+        rest = ('The workbook is the complete format still written, for the latest scored draw and for each draw '
+                'asked for by DRAW n or ALL --workbooks; the other draws held have no complete format.')
     elif settings.wants(report_settings.TEXT):
         rest = ('Neither complete format (csv, workbook) is asked for: only the text reading view is written, '
                 'which shows the sorts switched on and not every measure.')
     else:
         rest = 'No format is asked for: no ranking report is written. The next-draw and OV-1 print-outs still are.'
     return [f'{game_id}: switched off in {settings.source}: {", ".join(off)}. {rest}']
+
+
+def workbook_request_note(game_id: str, settings, request) -> list:
+    """What a run says when a workbook was asked for outright (DRAW n; ALL --workbooks) while the workbook format
+    is switched off (A8.3): no workbook is made, and the draws stay noted as asked for. [] otherwise."""
+    if settings.wants(report_settings.WORKBOOK) or not (request.mode == DRAW or request.workbooks):
+        return []
+    return [f'{game_id}: a workbook was asked for, but the workbook format is switched off in {settings.source}: '
+            f'none is made. The draws stay noted as asked for, and their workbooks are made once it is switched on.']
+
+
+def draw_of_name(name: str) -> int:
+    """The draw a ranking file belongs to, from its name: 1160 for 'rankings/d01160/rank_POWERBALL_d01160.xlsx'."""
+    return int(name.split('/')[1][1:])
 
 
 def scored_draws(table: TrackTable, records) -> list:
@@ -258,14 +293,15 @@ class RankingPlan:
             asked |= scored_set
         self.wanted = held | new
         self.latest = latest
+        with_workbook = (asked | ({latest} if latest is not None else set())) & self.wanted
         on_disk = ranking_files_on_disk(self.reports_folder)
         self.make = {}
-        expected_all = set()
+        expected_of, expected_all = {}, set()
         for draw in sorted(self.wanted):
-            expected = expected_files(game_id, draw, settings, self.laws)
-            expected_all |= expected[inventory.TEXT] | expected[inventory.TABLES]
+            expected = expected_of[draw] = expected_files(game_id, draw, settings, self.laws, draw in with_workbook)
+            expected_all |= set().union(*expected.values())
             kinds = set()
-            for kind in (inventory.TEXT, inventory.TABLES):
+            for kind in (inventory.TEXT, inventory.TABLES, inventory.WORKBOOKS):
                 names = expected[kind]
                 if not names:
                     continue
@@ -274,8 +310,7 @@ class RankingPlan:
                     kinds.add(kind)
             if kinds:
                 self.make[draw] = kinds
-        made_kinds = {name for draw, kinds in self.make.items() for kind in kinds
-                      for name in expected_files(game_id, draw, settings, self.laws)[kind]}
+        made_kinds = {name for draw, kinds in self.make.items() for kind in kinds for name in expected_of[draw][kind]}
         self.remove = sorted((on_disk - expected_all) | (on_disk & made_kinds))
         new_reported_to = latest if request.mode in (LAST, ALL) and latest is not None else reported_to
         self.before = inventory.Inventory(made_from=self.now.made_from, lists=self.now.lists,
@@ -293,6 +328,34 @@ class RankingPlan:
                                    workbooks_asked=before.workbooks_asked, pending=set(failed))
 
 
+def make_workbook(game_id: str, draw: int, table, writer, counts: ReportCounts) -> str | None:
+    """Make one draw's workbook and put it in place. Returns None, or why it was not made, in plain words.
+
+    table: the draw's ranking_reports.Table.  writer: the game's ReportWriter.  counts: the run's counts.
+    A workbook already found held open when the stale files were removed is not tried again. If Windows will not
+    let the old workbook be replaced, it stays as it is and is noted NOT CURRENT; if XlsxWriter is not in the
+    tree's Python, or the workbook cannot be worked out, the old one (if any) was already removed as stale.
+    """
+    name = ranking_reports.workbook_name(game_id, draw)
+    if name in counts.not_current:
+        return None
+    try:
+        data = workbook.workbook_bytes(table)
+    except ImportError as fault:
+        return (f'{game_id} draw {draw}, workbook: the package XlsxWriter is not in this tree\'s Python ({fault}). '
+                f'Run install_upgrade_dependencies_into_venv.bat in this tree, or switch workbook off in '
+                f'{report_settings.SETTINGS_NAME}')
+    except Exception as fault:
+        return f'{game_id} draw {draw}, workbook: {type(fault).__name__}: {fault}'
+    try:
+        counts['report files'] += writer.write_bytes(name, data)
+    except PermissionError as fault:
+        counts.not_current[name] = HELD_OPEN
+        return f'{game_id} draw {draw}, workbook: {name} could not be replaced ({fault}). {HELD_OPEN_WORDS}'
+    counts['ranking files'] += 1
+    return None
+
+
 def make_rankings(records, settings, request: Request, scored: list, writer, counts: ReportCounts) -> list:
     """Make, and remove, a game's ranking reports as the RankingPlan says; keep the inventory.
 
@@ -304,10 +367,19 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
     counts.notes += plan.notes
     folder = plan.reports_folder
     inventory.write_inventory(folder, plan.before)          # a stopped run leaves the draws it was making pending
-    for name in plan.remove:
-        remove_file(folder, name)
-        counts['ranking files removed'] += 1
     failures, failed_draws = [], set()
+    for name in plan.remove:
+        try:
+            remove_file(folder, name)
+        except PermissionError as fault:        # Windows refuses while Excel holds the workbook open
+            if not name.endswith('.xlsx'):
+                raise
+            counts.not_current[name] = HELD_OPEN
+            failed_draws.add(draw_of_name(name))
+            failures.append(f'{plan.game_id} draw {draw_of_name(name)}, workbook: {name} could not be removed '
+                            f'({fault}). {HELD_OPEN_WORDS}')
+            continue
+        counts['ranking files removed'] += 1
     if plan.make:
         started = time.perf_counter()
         try:
@@ -318,8 +390,8 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
         except Exception as fault:          # the one calculation every draw of this run shares: none can be made
             snapshots, failed_draws = [], set(plan.make)
             kinds = set().union(*plan.make.values())
-            formats = ' and '.join(words for kind, words in ((inventory.TEXT, 'text'), (inventory.TABLES, 'CSV'))
-                                   if kind in kinds)
+            formats = ' and '.join(words for kind, words in ((inventory.TEXT, 'text'), (inventory.TABLES, 'CSV'),
+                                                             (inventory.WORKBOOKS, 'workbook')) if kind in kinds)
             failures.append(f'{plan.game_id} {draws_in_words(plan.make)}, {formats}: the track table and the '
                             f'fair-draw laws that all these reports share could not be worked out '
                             f'({type(fault).__name__}: {fault}), so none of them was made and each stays pending')
@@ -337,6 +409,13 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
             for kind in sorted(plan.make[draw]):
                 started = time.perf_counter()
                 names = []
+                if kind == inventory.WORKBOOKS:
+                    failure = make_workbook(plan.game_id, draw, made, writer, counts)
+                    if failure:
+                        failures.append(failure)
+                        failed_draws.add(draw)
+                    counts[f'seconds {kind}'] += time.perf_counter() - started
+                    continue
                 try:
                     if kind == inventory.TEXT:
                         for sort in text_sorts:
@@ -391,7 +470,7 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
     if league.is_dir():
         counts['league files removed'] = sum(1 for path in league.rglob('*') if path.is_file())
         shutil.rmtree(league)
-    counts.notes += format_notes(game_id, settings)
+    counts.notes += format_notes(game_id, settings) + workbook_request_note(game_id, settings, request)
     failures = make_rankings(records, settings, request, scored, writer, counts)
     started = time.perf_counter()
     made_before_result = sorted({target for state in records.workable for target, facts in state.targets.items()
@@ -414,7 +493,7 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
     elif (writer.root / explainer).is_file():
         (writer.root / explainer).unlink()
         counts['reports removed'] += 1
-    writer.tidy_times()
+    writer.tidy_times(counts.not_current)
     counts['seconds print-outs'] += time.perf_counter() - started
     if failures:
         raise ReportsIncomplete(f'{game_id}: the reports are incomplete; not made: ' + '; '.join(failures)
@@ -424,10 +503,11 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
 
 def timing_line(game_id: str, counts: ReportCounts, reading: float) -> str:
     """The timings of one game's reports, the MEASURE item's instrument (code plan section 5), for example
-    'POWERBALL: seconds: reading 2.1, laws 24.0, tables 0.1, text 0.4, CSV 0.2, print-outs 0.3'."""
+    'POWERBALL: seconds: reading 2.1, laws 24.0, tables 0.1, text 0.4, CSV 0.2, workbooks 0.3, print-outs 0.3'."""
     return (f'{game_id}: seconds: reading {reading:.1f}, laws {counts["seconds laws"]:.1f}, tables '
             f'{counts["seconds tables"]:.1f}, text {counts["seconds " + inventory.TEXT]:.1f}, CSV '
-            f'{counts["seconds " + inventory.TABLES]:.1f}, print-outs {counts["seconds print-outs"]:.1f}')
+            f'{counts["seconds " + inventory.TABLES]:.1f}, workbooks {counts["seconds " + inventory.WORKBOOKS]:.1f}, '
+            f'print-outs {counts["seconds print-outs"]:.1f}')
 
 
 def run_reports(tree_root: Path, games, request: Request = Request(), *, now=None, say=print) -> int:

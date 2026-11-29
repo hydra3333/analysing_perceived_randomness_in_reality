@@ -1,0 +1,473 @@
+"""The workbook of a draw's ranking report: Rankings, Legends, Fair reference and the game's numbers worksheet.
+
+What this file is for
+    For the owner to sort, filter and look. A workbook holds four sheets for one game through one draw:
+      Rankings        the same rows and values as the CSV (ranking_reports.table_values), numbers as numbers, as an
+                      Excel table with filters, its heading row and the two identity columns frozen;
+      Legends         every column, measure, sort, tag and rule, with a worked example for every sort, and the
+                      warning never to average sigmas, ranks or chances;
+      Fair reference  the game's divisions and their chances, luck's expectations, what the tails and Z mean, and
+                      the yardsticks with their scopes;
+      <Game> Numbers  for each method and readout: the numbers actually drawn at the draw, the method's stored
+                      forecast for that draw, the stored prize division it won, and its stored forecast for the
+                      next draw, with the matches highlighted. A sheet for looking; it scores nothing.
+    No formula is written anywhere: every cell holds a value the reporting part worked out. The workbook is made
+    with XlsxWriter, in memory, with a fixed creation time, so that the same records give the same bytes; Excel
+    is not needed to make it. Nothing here reads a workbook back.
+
+Which part of the design it carries out
+    doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74) A8.3 (the workbook's
+    sheets; no formula recomputes a figure) and A1 (draw numbers only; no date);
+    doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md (RAT-80), sections 2 to 6 and the ten
+    readings of its section 10; the code plan v0.2 section 7; the reviewer's list for slice S4 (decision log entry
+    443: common CSV and Excel table definitions, and Legends from them).
+
+Which of the project's own modules it uses
+    reporting.ranking_reports  the table's values, the column definitions, the legends' words, the worked examples
+    reporting.measures         the registry of measures and sorts, the yardsticks
+    reporting.track_table      the readouts and the names of their keys in a stored line
+    research.forecast_engine   the words a stored forecast line uses for its status and reason
+    research.game_state        MAIN_BARREL
+
+What uses it
+    reporting/report_job.py, and the tests.
+"""
+from __future__ import annotations
+
+import io
+import math
+from datetime import datetime
+from fractions import Fraction
+
+from reporting import measures, ranking_reports, track_table
+from research.forecast_engine import FORECAST, INSUFFICIENT_HISTORY, METHOD_FAILED
+from research.game_state import MAIN_BARREL
+
+# What the Legends say of the numbers a workbook holds. XlsxWriter writes a number to 16 significant digits, one
+# fewer than a float can need, so a value here may differ from the CSV's in its last digit.
+NUMBERS_PRECISION_WORDS = (
+    'Every cell holds a value the reporting part worked out; there is no formula. A number is held here to 16 '
+    'significant digits; the CSV holds every digit. The rank columns are the ranks: sorting a value column yourself '
+    'orders the rounded values, which can differ from a rank only where two values agree to 16 digits.')
+# The sheets' names; the numbers worksheet's name is the owner's for each game (RAT-80 section 2).
+RANKINGS_SHEET, LEGENDS_SHEET, FAIR_SHEET = 'Rankings', 'Legends', 'Fair reference'
+NUMBERS_SHEET = {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'}
+# The creation time every workbook is given, so that the same records give the same bytes. It is not a time of
+# making: that is in made_times.csv, like every report's.
+FIXED_CREATED = datetime(2026, 1, 1)
+# The two columns of the Rankings sheet that say which track a row is; they are put first and frozen.
+IDENTITY_COLUMNS = ('line', 'readout')
+# The other barrel of each game in the numbers worksheet: forecast in Powerball, drawn only in Oz Lotto.
+POWERBALL_BARREL = track_table.POWERBALL_BARREL
+SUPPLEMENTARIES_DRAWN = 3
+# The background of each group of number cells, and the two highlights of a forecast number that was drawn
+# (RAT-80 section 5): subtle for the groups, stronger for a match, each with text that reads well on it.
+ACTUAL_FILL, FORECAST_FILL, NEXT_FILL = '#EDEDED', '#FFF8DC', '#E8E4F3'
+MAIN_MATCH_FILL, MAIN_MATCH_TEXT = '#C6EFCE', '#006100'
+SUPPLEMENTARY_MATCH_FILL, SUPPLEMENTARY_MATCH_TEXT = '#BDD7EE', '#1F4E78'
+# The kinds of match a forecast number can have with the numbers drawn.
+MAIN_MATCH, SUPPLEMENTARY_MATCH = 'main', 'supplementary'
+# Column widths of the numbers worksheet, in Excel's character units.
+SEPARATOR_WIDTH, NUMBER_WIDTH, NAME_WIDTH, STATUS_WIDTH = 2, 6, 40, 44
+# What the status cells say (RAT-80 reading 5), from stored facts only.
+MADE_BEFORE = 'made before the result was on file'
+MADE_AFTER = 'made after the result was on file (retrospective)'
+NOT_SCORED = 'forecast not scored'
+NOT_YET_MADE = 'not yet made'
+NO_FORECAST_WORDS = {INSUFFICIENT_HISTORY: 'no forecast: too little history', METHOD_FAILED: 'no forecast: method '
+                                                                                             'failed'}
+
+
+class WorkbookFault(ValueError):
+    """The records do not hold what a workbook needs (a draw that is not on file, a line that is not numbers).
+    The message says what and where."""
+
+
+# ---------------------------------------------------------------- the numbers worksheet's values
+
+def actual_numbers(results, draw: int) -> tuple:
+    """The numbers drawn at a draw, in the order the accepted results file holds them (RAT-80 reading 2): never
+    the scoring representation, which sorts them and does not keep Oz Lotto's supplementaries.
+
+    results: the game's ResultsOnFile.  draw: a draw on file.
+    Returns (the seven main numbers, the others): the others are [the Powerball] for Powerball and the three
+    supplementary numbers for Oz Lotto; for example ([31, 4, 17, 22, 9, 35, 12], [6]).
+    Refuses (WorkbookFault) a draw that is not on file or a line whose fields are not whole numbers.
+    """
+    if not results.first_draw <= draw <= results.last_draw:
+        raise WorkbookFault(f'{results.game_id}: draw {draw} is not on file (draws {results.first_draw} to '
+                            f'{results.last_draw} are), so its numbers cannot be shown.')
+    line = results.raw.split(b'\n')[1 + draw - results.first_draw].rstrip(b'\r').decode('ascii')
+    fields = line.split(',')
+    others = 1 if results.game_id == 'POWERBALL' else SUPPLEMENTARIES_DRAWN
+    try:
+        if int(fields[0]) != draw or len(fields) != 9 + others:
+            raise ValueError('not the line of that draw')
+        numbers = [int(field) for field in fields[2:]]
+    except ValueError as fault:
+        raise WorkbookFault(f'{results.game_id}: the accepted results line of draw {draw} cannot be read as '
+                            f'numbers ({fault}). Run Run_Research.bat; if it recurs, report it.') from None
+    return numbers[:7], numbers[7:]
+
+
+def match_kind(barrel: str, number: int, actual_main, actual_others, has_powerball: bool):
+    """Whether a forecast number was drawn, for the highlight only (RAT-80 section 5); it scores nothing.
+
+    barrel: MAIN_BARREL or POWERBALL_BARREL, the barrel the number was forecast for.
+    Returns MAIN_MATCH for a main number that is among the main numbers drawn, wherever it stands, and for a
+    forecast Powerball that is the Powerball drawn; SUPPLEMENTARY_MATCH for an Oz Lotto main number that is among
+    the supplementary numbers drawn; None otherwise. A match across barrels is not a match: a Powerball main
+    number equal to the Powerball drawn, or a forecast Powerball equal to a main number drawn, gives None.
+    """
+    if barrel == MAIN_BARREL:
+        if number in actual_main:
+            return MAIN_MATCH
+        return SUPPLEMENTARY_MATCH if not has_powerball and number in actual_others else None
+    return MAIN_MATCH if has_powerball and [number] == list(actual_others) else None
+
+
+def forecast_of(state, target: int, readout: str, has_powerball: bool) -> tuple:
+    """A method's stored forecast for a target as one readout shows it: (the seven main numbers in stored
+    order, the Powerball or None), or (None, None) when it has no forecast for that target. Stored order is best
+    first for TOP and worst first for WORST; nothing is sorted (RAT-80 reading 3)."""
+    facts = state.targets.get(target)
+    retired_from = state.status.withdrawn_from
+    if facts is None or facts.status != FORECAST or (retired_from is not None and target >= retired_from):
+        return None, None
+    key = track_table.SCORE_KEY[readout]
+    powerball = facts.sets[POWERBALL_BARREL][key] if has_powerball else None
+    return list(facts.sets[MAIN_BARREL][key]), (powerball[0] if powerball else None)
+
+
+def status_of(state, target: int, wants_score: bool) -> str:
+    """What a status cell says of a method's forecast for a target (RAT-80 reading 5), from stored facts only.
+
+    wants_score: True for the draw the workbook runs to, whose forecast should have a score.
+    For example 'made before the result was on file', 'retired from draw 1163', 'first target is draw 1150'.
+    """
+    retired_from = state.status.withdrawn_from
+    if retired_from is not None and target >= retired_from:
+        return f'retired from draw {retired_from}'
+    if target < state.first_target:
+        return f'first target is draw {state.first_target}'
+    facts = state.targets.get(target)
+    if facts is None:
+        return NOT_YET_MADE
+    if facts.status != FORECAST:
+        return NO_FORECAST_WORDS.get(facts.reason, f'no forecast: {facts.reason}')
+    words = MADE_AFTER if facts.result_on_file else MADE_BEFORE
+    if wants_score and target not in state.score_contents:
+        words += '; ' + NOT_SCORED
+    return words
+
+
+def number_rows(records, draw: int, has_powerball: bool) -> list:
+    """The rows of the numbers worksheet: one for each readout of each method that has a target at or before
+    the draw (the Rankings sheet's tracks), or whose first target is the next draw; in method order, TOP before
+    WORST (RAT-80 reading 1).
+
+    Each row is a dict: 'identity', 'title' (from the method's declaration), 'readout', 'forecast' and 'next'
+    ((main numbers or None, Powerball or None)), 'division' (the stored division, 0 for no prize, None where
+    there is no score), 'status' and 'next_status'.
+    """
+    rows = []
+    for state in records.workable:
+        if state.first_target > draw + 1:
+            continue
+        score = state.score_contents.get(draw)
+        for readout in track_table.READOUTS:
+            rows.append({
+                'identity': state.variant.identity, 'title': str(state.variant.declaration.get('title', '')),
+                'readout': readout, 'forecast': forecast_of(state, draw, readout, has_powerball),
+                'next': forecast_of(state, draw + 1, readout, has_powerball),
+                'division': score['divisions'][track_table.SCORE_KEY[readout]] if score is not None else None,
+                'status': status_of(state, draw, True), 'next_status': status_of(state, draw + 1, False)})
+    return rows
+
+
+def numbers_key(game_id: str, has_powerball: bool) -> list:
+    """The short key of the numbers worksheet (RAT-80 section 5): its headings, colours, highlighting, the order
+    of a readout's numbers, and what an empty cell means. It is under the sheet's rows and in the Legends."""
+    other = 'the Powerball drawn' if has_powerball else 'the three supplementary numbers drawn'
+    lines = [
+        f'Key to the {NUMBERS_SHEET[game_id]} sheet. A sheet for looking: it scores nothing and ranks nothing.',
+        'The draw number above each group says which draw its numbers belong to: the draw this workbook runs to '
+        '(current) and the draw after it (next). Draws are named by the game\'s own draw numbers.',
+        f'Actual (grey): the seven main numbers drawn at the current draw, in the order the accepted results hold '
+        f'them, and {other}; repeated on every row so that each forecast can be compared at a glance.',
+        'Forecast (pale yellow): the method\'s stored numbers for the current draw. Next (pale lilac): its stored '
+        'numbers for the next draw.',
+        'Order of a readout\'s numbers: TOP is the method\'s best numbers, best first; WORST is its worst, worst '
+        'first. Neither is a forecast of the order in which the balls are drawn.',
+        'Green: a forecast main number that is among the main numbers drawn, wherever it stands in the row'
+        + ('; a forecast Powerball that is the Powerball drawn. A main number equal to the Powerball, or a '
+           'Powerball equal to a main number, is not a match.' if has_powerball else
+           '. Blue: a forecast main number that is among the supplementary numbers drawn.'),
+        'Next numbers are never highlighted, in any workbook: the next draw\'s result is not shown here.',
+        'Won / Division: the prize division the current forecast won, as stored with its score; 0 is a scored '
+        'forecast that won no prize.',
+        'An empty number or division cell means there is none to show; the status column beside it says why '
+        '(no forecast, not scored, retired, not yet made, or a first target that comes later).',
+        'Status: whether the forecast was made before its result was on file, or after it (a look back).']
+    return lines
+
+
+# ---------------------------------------------------------------- writing
+
+def cell_value(value):
+    """A value of the table as a cell holds it: a number as a number (an exact fraction as its float); words as
+    words; 'inf' and '-inf' as words; yes and no; '-' for a value that is undefined."""
+    if value is None:
+        return '-'
+    if isinstance(value, bool):
+        return 'yes' if value else 'no'
+    if isinstance(value, Fraction):
+        value = float(value)
+    if isinstance(value, float) and not math.isfinite(value):
+        return 'inf' if value > 0 else '-inf'
+    return value
+
+
+def write_cell(sheet, row: int, column: int, value, cell_format=None) -> None:
+    """Write one value as its own kind of cell: a number is never written as words, and words that look like a
+    number (the last ten hits, say) are never written as a number."""
+    value = cell_value(value)
+    if isinstance(value, (int, float)):
+        sheet.write_number(row, column, value, cell_format)
+    else:
+        sheet.write_string(row, column, str(value), cell_format)
+
+
+def write_rankings(book, table) -> None:
+    """The Rankings sheet: the CSV's values, the two identity columns first, as a table with filters."""
+    header, rows = ranking_reports.table_values(table)
+    order = [header.index(name) for name in IDENTITY_COLUMNS]
+    order += [index for index in range(len(header)) if index not in order]
+    sheet = book.add_worksheet(RANKINGS_SHEET)
+    bold = book.add_format({'bold': True})
+    if rows:
+        sheet.add_table(0, 0, len(rows), len(header) - 1,
+                        {'name': 'Rankings', 'style': 'Table Style Light 1', 'autofilter': True,
+                         'columns': [{'header': header[index], 'header_format': bold} for index in order]})
+    else:
+        for column, index in enumerate(order):
+            sheet.write_string(0, column, header[index], bold)
+    for row_number, row in enumerate(rows, start=1):
+        for column, index in enumerate(order):
+            write_cell(sheet, row_number, column, row[index])
+    sheet.freeze_panes(1, len(IDENTITY_COLUMNS))
+    sheet.autofit()
+
+
+def write_lines(book, sheet, lines) -> None:
+    """Write a sheet of words: each item of lines is (what, words) in two columns, a heading where words is
+    None (bold), or a number in the second column."""
+    bold, wrap = book.add_format({'bold': True}), book.add_format({'text_wrap': True, 'valign': 'top'})
+    top = book.add_format({'valign': 'top'})
+    for row, (what, words) in enumerate(lines):
+        if words is None:
+            sheet.write_string(row, 0, what, bold)
+        else:
+            sheet.write_string(row, 0, what, top)
+            write_cell(sheet, row, 1, words, wrap if isinstance(words, str) else top)
+    sheet.set_column(0, 0, 34)
+    sheet.set_column(1, 1, 120)
+
+
+def write_legends(book, table) -> None:
+    """The Legends sheet: every column, measure, sort, tag and rule, with a worked example for every sort, from
+    the definitions the CSV's header and its companion text are made from."""
+    laws = table.laws
+    lines = [(f'LEGENDS - {laws.game_id} - through draw {table.draw}', None),
+             ('How to read', ranking_reports.HEADLINE + ' ' + ranking_reports.NOT_SAID_WORDS),
+             ('Numbers in this workbook', NUMBERS_PRECISION_WORDS),
+             ('TOP and WORST', ranking_reports.TOP_AND_WORST_WORDS),
+             ('', ''), ('THE COLUMNS OF THE RANKINGS SHEET (the same as the CSV\'s)', None)]
+    lines += [(name, words + '.') for name, words in ranking_reports.fixed_columns(laws)]
+    lines += [('', ''), ('EACH MEASURE TESTED AGAINST LUCK: <measure>.<part>', None)]
+    lines += [(part, words + '.') for part, words in ranking_reports.TAIL_PARTS]
+    lines += [('', ''), ('THE MEASURES', None)]
+    for measure in measures.measures_of(laws):
+        words = f'{measure.title}: {measure.meaning}'
+        if measure.aliases:
+            words += f' The same event is also named {", ".join(measure.aliases)}: one test.'
+        lines.append((measure.identity, words))
+    lines += [('', ''), ('EACH SORT: <sort>.<part>', None)]
+    lines += [(part, words + '.') for part, words in ranking_reports.RANK_PARTS]
+    lines += [('', ''), ('THE SORTS, each with a worked example from its first ranked line', None)]
+    for sort in measures.sorts_of(laws):
+        example = ' '.join(line.strip() for line in ranking_reports.worked_example(
+            table, sort, table.placings[sort.identity]))
+        lines.append((sort.identity, f'{sort.title}. {example}'))
+    lines += [('', ''), ('TAGS', None)]
+    lines += [('', ' '.join(line.strip() for line in ranking_reports.wrapped(words)))
+              for words in ranking_reports.tag_words()]
+    lines += [('', ''), (f'THE {NUMBERS_SHEET[laws.game_id].upper()} SHEET', None)]
+    lines += [('', words) for words in numbers_key(laws.game_id, laws.powerball is not None)]
+    write_lines(book, book.add_worksheet(LEGENDS_SHEET), lines)
+
+
+def write_fair_reference(book, table) -> None:
+    """The Fair reference sheet: the game's divisions and their chances under fair draws, luck's expectations a
+    draw, what the tails and Z mean, and the yardsticks with their scopes."""
+    laws = table.laws
+    lines = [(f'FAIR REFERENCE - {laws.game_id}', None),
+             ('What this is', 'What fair draws give, worked from the game\'s rules alone: nothing here is fitted to '
+                              'any result.'),
+             ('', ''), ('THE DIVISIONS: the chance a draw of each, for one ticket of seven numbers'
+                        + (' and one Powerball' if laws.powerball is not None else ''), None)]
+    for number, chance in enumerate(laws.division_chances, start=1):
+        lines.append((f'Division {number}: chance a draw', float(chance)))
+        lines.append((f'Division {number}: one in', float(1 / chance)))
+        lines.append((f'Division {number}: bits of surprise', laws.division_bits[number - 1]))
+    lines += [('Any prize: chance a draw', float(1 - laws.no_prize)),
+              ('Any prize: one in', float(1 / (1 - laws.no_prize))),
+              ('', ''), ('LUCK\'S EXPECTATIONS A DRAW', None),
+              ('Main hits', float(laws.main_mean))]
+    if laws.powerball is not None:
+        lines.append(('Powerball hits', float(laws.powerball)))
+    lines += [('Prizes of any division', float(1 - laws.no_prize)),
+              ('Bits of surprise (MR1)', laws.expected_bits_a_draw),
+              ('', ''), ('THE TAILS AND Z', None)]
+    lines += [(name, ranking_reports.CRITERION_WORDS[name] + '.') for name in ('P_up', 'P_lo', 'Z')]
+    yard = measures.yardsticks(table.tracks_with_scores, table.tests_in_scope)
+    tracks, tests = table.tracks_with_scores, table.tests_in_scope
+    lines += [('', ''), ('THE YARDSTICKS: reference lines for the signed Z', None),
+              ('Tracks with scores', tracks), ('Distinct tests a track', measures.distinct_tests(laws)),
+              ('Tests in scope', tests),
+              (f'Illustrative: the typical greatest of {tracks} ideal independent one-sided tests',
+               yard['illustrative']),
+              (f'This list: 0.05 shared over {tracks} tracks at one end', yard['list_one_end']),
+              (f'This list: 0.05 shared over both ends ({2 * tracks})', yard['list_both_ends']),
+              (f'The game: 0.05 shared over all {tests} tests at both ends', yard['game_both_ends']),
+              ('What they are', ranking_reports.STANDING_WORDS + ' The illustrative line is not an estimate for '
+                                'these tracks, which depend on each other.')]
+    write_lines(book, book.add_worksheet(FAIR_SHEET), lines)
+
+
+def number_columns(has_powerball: bool) -> list:
+    """The columns of the numbers worksheet, in the owner's order (RAT-80 sections 3 and 4), each as (heading,
+    group, index): group is 'separator', 'identity', 'title', 'readout', 'actual', 'actual_other', 'forecast',
+    'forecast_other', 'division', 'next', 'next_other', 'status' or 'next_status'; index is the number's place in
+    its group."""
+    separator = [('', 'separator', 0)]
+    columns = separator + [('Method ID', 'identity', 0), ('Method name', 'title', 0), ('Readout', 'readout', 0)]
+    columns += separator + [(f'Actual {place}', 'actual', place - 1) for place in range(1, 8)]
+    if has_powerball:
+        columns.append(('Actual PB', 'actual_other', 0))
+    else:
+        columns += [(f'Supp {place}', 'actual_other', place - 1) for place in range(1, SUPPLEMENTARIES_DRAWN + 1)]
+    columns += separator + [(f'Forecast {place}', 'forecast', place - 1) for place in range(1, 8)]
+    if has_powerball:
+        columns.append(('Forecast PB', 'forecast_other', 0))
+    columns += separator + [('Division', 'division', 0)]
+    columns += separator + [(f'Next {place}', 'next', place - 1) for place in range(1, 8)]
+    if has_powerball:
+        columns.append(('Next PB', 'next_other', 0))
+    return columns + separator + [('Current status', 'status', 0), ('Next status', 'next_status', 0)]
+
+
+def write_numbers(book, table) -> None:
+    """The game's numbers worksheet (RAT-80): two bold heading rows, one row for each readout of each method,
+    numbers as numbers, the matches of the current forecast highlighted by fixed cell formats (no conditional
+    formatting and no formula), both heading rows and the method's columns frozen, and the key underneath."""
+    laws, records, draw = table.laws, table.records, table.draw
+    game_id, has_powerball = laws.game_id, laws.powerball is not None
+    actual_main, actual_others = actual_numbers(records.results, draw)
+    rows = number_rows(records, draw, has_powerball)
+    columns = number_columns(has_powerball)
+    sheet = book.add_worksheet(NUMBERS_SHEET[game_id])
+    centred = {'align': 'center', 'valign': 'vcenter'}
+    heading = book.add_format({'bold': True, 'text_wrap': True, **centred})
+    words = book.add_format({'valign': 'top'})
+    wrapped = book.add_format({'valign': 'top', 'text_wrap': True})
+    plain = {'actual': book.add_format({'bg_color': ACTUAL_FILL, **centred}),
+             'forecast': book.add_format({'bg_color': FORECAST_FILL, **centred}),
+             'next': book.add_format({'bg_color': NEXT_FILL, **centred}),
+             'division': book.add_format(centred)}
+    highlight = {MAIN_MATCH: book.add_format({'bg_color': MAIN_MATCH_FILL, 'font_color': MAIN_MATCH_TEXT,
+                                              'bold': True, **centred}),
+                 SUPPLEMENTARY_MATCH: book.add_format({'bg_color': SUPPLEMENTARY_MATCH_FILL, 'bold': True,
+                                                       'font_color': SUPPLEMENTARY_MATCH_TEXT, **centred})}
+
+    def span(*groups) -> tuple:
+        """(first column, last column) of the columns of some groups."""
+        found = [index for index, (_, group, _) in enumerate(columns) if group in groups]
+        return found[0], found[-1]
+
+    # Heading row 1: the identifying text over the method's columns, and each group's draw number over the group.
+    first, last = span('identity', 'title', 'readout')
+    sheet.merge_range(0, first, 0, last, f'{game_id} Current Draw: {draw}    {game_id} Next Draw: {draw + 1}', heading)
+    for groups, value in ((('actual', 'actual_other'), draw), (('forecast', 'forecast_other'), draw),
+                          (('next', 'next_other'), draw + 1)):
+        first, last = span(*groups)
+        sheet.merge_range(0, first, 0, last, value, heading)
+    sheet.write_string(0, span('division')[0], 'Won', heading)
+    sheet.set_row(0, 32)
+    # Heading row 2: each column's own short heading.
+    for column, (name, group, _) in enumerate(columns):
+        if group != 'separator':
+            sheet.write_string(1, column, name, heading)
+
+    def write_number(row: int, column: int, number, cell_format) -> None:
+        """A number cell, or an empty cell of the same colour where there is no number to show."""
+        if number is None:
+            sheet.write_blank(row, column, None, cell_format)
+        else:
+            sheet.write_number(row, column, number, cell_format)
+
+    for row_number, row in enumerate(rows, start=2):
+        for column, (_, group, place) in enumerate(columns):
+            if group in ('identity', 'readout', 'status', 'next_status'):
+                sheet.write_string(row_number, column, row[group], wrapped if 'status' in group else words)
+            elif group == 'title':
+                sheet.write_string(row_number, column, row['title'], wrapped)
+            elif group == 'actual':
+                write_number(row_number, column, actual_main[place], plain['actual'])
+            elif group == 'actual_other':
+                write_number(row_number, column, actual_others[place], plain['actual'])
+            elif group == 'division':
+                write_number(row_number, column, row['division'], plain['division'])
+            elif group in ('forecast', 'forecast_other'):
+                main, other = row['forecast']
+                barrel = MAIN_BARREL if group == 'forecast' else POWERBALL_BARREL
+                number = (main[place] if main is not None else None) if group == 'forecast' else other
+                kind = match_kind(barrel, number, actual_main, actual_others, has_powerball) \
+                    if number is not None else None
+                write_number(row_number, column, number, highlight[kind] if kind else plain['forecast'])
+            elif group in ('next', 'next_other'):           # never highlighted: the next result is not shown
+                main, other = row['next']
+                number = (main[place] if main is not None else None) if group == 'next' else other
+                write_number(row_number, column, number, plain['next'])
+    for line_number, line in enumerate(numbers_key(game_id, has_powerball), start=len(rows) + 3):
+        sheet.write_string(line_number, span('identity')[0], line, words)
+    for column, (_, group, _) in enumerate(columns):
+        longest = max([len(row[group]) for row in rows] + [10]) if group in ('identity', 'readout') else 0
+        width = {'separator': SEPARATOR_WIDTH, 'title': NAME_WIDTH, 'status': STATUS_WIDTH,
+                 'next_status': STATUS_WIDTH, 'identity': longest + 2, 'readout': longest + 2,
+                 'division': NUMBER_WIDTH + 3}.get(group, NUMBER_WIDTH + (3 if 'other' in group else 0))
+        sheet.set_column(column, column, width)
+    sheet.freeze_panes(2, span('readout')[1] + 1)
+
+
+def workbook_bytes(table) -> bytes:
+    """The workbook of a table's draw, as the bytes of an .xlsx file.
+
+    table: the ranking_reports.Table of the draw, with its game's records.
+    Returns the file's bytes; the same records and settings give the same bytes.
+    Refuses: ImportError if XlsxWriter is not in the tree's Python (the caller says what to do); WorkbookFault if
+    the records do not hold what the numbers worksheet needs.
+    """
+    import xlsxwriter                       # here, so that a tree without it still makes every other report
+    buffer = io.BytesIO()
+    book = xlsxwriter.Workbook(buffer, {'in_memory': True, 'strings_to_numbers': False,
+                                        'strings_to_formulas': False, 'strings_to_urls': False})
+    book.set_properties({'title': f'Rankings - {table.laws.game_id} - through draw {table.draw}',
+                         'created': FIXED_CREATED,
+                         'comments': 'A descriptive order. It selects nothing. No formula: every cell is a value.'})
+    write_rankings(book, table)
+    write_legends(book, table)
+    write_fair_reference(book, table)
+    write_numbers(book, table)
+    book.close()
+    return buffer.getvalue()

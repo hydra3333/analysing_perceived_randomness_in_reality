@@ -52,6 +52,7 @@ FORM_BY_SUFFIX = {
     '.jsonl': CRLF,     # line-record files: the lists, both OV-1 series, the job log
     '.sh': LF,          # shell scripts of the cloud helpers; none is part of the living project
     '.zip': BINARY,
+    '.xlsx': BINARY,    # a ranking report's workbook (RAT-74 A8.3): a ZIP of XML, written by XlsxWriter
     '.pdf': BINARY,
     '.png': BINARY,
     '.jpg': BINARY,

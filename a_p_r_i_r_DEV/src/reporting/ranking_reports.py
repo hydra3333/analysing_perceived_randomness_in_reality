@@ -11,8 +11,9 @@ What this file is for
     track, every value of every measure, both tails with their logarithms, both sigmas, the signed Z and its
     bounds, a rank for every sort switched on or off, every tag; no prose rows. What each of its columns holds
     is said once for the game in a companion text file (csv_columns_text), made from the same definitions the CSV's
-    header is made from, so that the two cannot drift apart (the reviewer's S3-C02); the workbook's Legends sheet
-    of slice S4 uses them too.
+    header is made from, so that the two cannot drift apart (the reviewer's S3-C02). The values of each row are
+    made once (table_values), as numbers and words; the CSV writes them as text and the workbook's Rankings sheet
+    (reporting/workbook.py) writes the same values as cells, and its Legends sheet uses the same definitions.
 
     Nothing here computes a chance: the figures come from reporting/measures.py and reporting/fair_laws.py. The
     same records and settings give the same bytes. A tail below 1e-290 is shown as "<1e-290", the nominal limit;
@@ -33,13 +34,14 @@ Which of the project's own modules it uses
     reporting.track_table  the tags' words, the readouts
 
 What uses it
-    reporting/report_job.py, and the tests.
+    reporting/report_job.py, reporting/workbook.py, and the tests.
 """
 from __future__ import annotations
 
 import csv
 import io
 import math
+import sys
 import textwrap
 from dataclasses import dataclass
 from fractions import Fraction
@@ -54,10 +56,25 @@ RANKINGS_FOLDER = 'rankings'
 HEADLINE = 'A descriptive order. It selects nothing.'
 STANDING_WORDS = ('These are reference lines for a list fixed in advance and looked at once. This is a look back '
                   'over history, repeated at every draw, so they are not error bounds and nothing here is a finding.')
+# What every legend says of the two readouts, and what no report says: in the text reports and the workbook.
+TOP_AND_WORST_WORDS = (
+    'TOP and WORST: a method ranks every number; TOP is its best seven, WORST its worst seven, from one ranking. A '
+    'high place for TOP means its favoured numbers were drawn more than luck would usually allow; a high place for '
+    'WORST means its least favoured numbers were. The foot of a list is the other end of the same order. TOP and '
+    'WORST of one method depend on each other, and methods and criteria overlap: a track high on one list alone may '
+    'be luck, or a pattern only that measure sees.')
+NOT_SAID_WORDS = (
+    'What this report does not say: that any method forecasts draws, that a place will repeat, or that any figure '
+    'is more than a description of history. The methods and their design were chosen with the history in view, so '
+    'every table is exploratory whatever its tag. Never average sigmas, ranks or chances across tracks or lists.')
 # How a tail below the reporting limit is shown: its nominal limit (the kept bound is a little above it).
 BELOW_LIMIT = '<1e-290'
 # A rank whose order with another track is not resolved carries this mark in the rank columns.
 UNRESOLVED_MARK = '*'
+# The smallest chance a chance column holds as a number: the smallest normal 64-bit float (about 2.2e-308). Below
+# it a float loses digits and then becomes nought, and Excel holds no number at all; the logarithm column still
+# holds the chance. It is the number format's own limit, not a threshold of the science (the reviewer, H-2 v17).
+SMALLEST_CHANCE_SHOWN = sys.float_info.min
 # How wide the legend's lines are.
 LEGEND_WIDTH = 110
 # Below this many, "1 track in N" is written out in full; above it, as a power of ten.
@@ -80,6 +97,11 @@ def csv_columns_name(game_id: str) -> str:
     """The companion of a game's CSVs that says what every column holds, from the reports folder: one file for
     the game, for example 'rank_POWERBALL_csv_columns.txt'."""
     return f'rank_{game_id}_csv_columns.txt'
+
+
+def workbook_name(game_id: str, draw: int) -> str:
+    """The workbook of a draw, for example 'rankings/d01593/rank_POWERBALL_d01593.xlsx' (A8.1)."""
+    return f'{draw_folder(draw)}/rank_{game_id}_d{draw:05d}.xlsx'
 
 
 def csv_name(game_id: str, draw: int) -> str:
@@ -510,18 +532,10 @@ def legend(table: Table, sort, placings) -> list:
                          'worse; greatest first. Ties on Z are ordered by the total above luck; a rank is shared '
                          'only by a true tie.', '  ')
     lines += [''] + worked_example(table, sort, placings)
-    lines += [''] + wrapped('TOP and WORST: a method ranks every number; TOP is its best seven, WORST its worst '
-                            'seven, from one ranking. A high place for TOP means its favoured numbers were drawn '
-                            'more than luck would usually allow; a high place for WORST means its least favoured '
-                            'numbers were. The foot of a list is the other end of the same order. TOP and WORST of '
-                            'one method depend on each other, and methods and criteria overlap: a track high on one '
-                            'list alone may be luck, or a pattern only that measure sees.')
+    lines += [''] + wrapped(TOP_AND_WORST_WORDS)
     lines += [''] + division_lines(laws)
     lines += [''] + tag_lines()
-    lines += [''] + wrapped('What this report does not say: that any method forecasts draws, that a place will '
-                            'repeat, or that any figure is more than a description of history. The methods and '
-                            'their design were chosen with the history in view, so every table is exploratory '
-                            'whatever its tag. Never average sigmas, ranks or chances across tracks or lists.')
+    lines += [''] + wrapped(NOT_SAID_WORDS)
     return lines
 
 
@@ -544,9 +558,16 @@ def division_lines(laws) -> list:
 
 
 def tag_lines() -> list:
-    """Every tag a report can show, for the legend."""
+    """Every tag a report can show, for a text report's legend."""
     lines = ['Tags:']
-    for words in (f'{track_table.GRID_AS_DECLARED}: every expected target from the method\'s declaration to this '
+    for words in tag_words():
+        lines += wrapped(words, '  ')
+    return lines
+
+
+def tag_words() -> tuple:
+    """What every tag a report can show means, one sentence group a tag: for the text legends and the workbook."""
+    return (f'{track_table.GRID_AS_DECLARED}: every expected target from the method\'s declaration to this '
                   f'draw has a score.',
                   f'{track_table.SELECTION_UNVERIFIED}: some expected target has no score, with the reason and how '
                   f'many: no forecast, too little history inside the declared grid, a forecast not scored, no line, '
@@ -560,9 +581,7 @@ def tag_lines() -> list:
                   f'figure kept for it is an upper bound of the tail, so its sigma is a lower bound. Where that tail '
                   f'is P_up, the signed Z is shown as ">= +x": at least that. Where it is P_lo, the signed Z is shown '
                   f'as "<= -x": at most that.',
-                  'A value that is undefined is shown as "-", never as nought.'):
-        lines += wrapped(words, '  ')
-    return lines
+                  'A value that is undefined is shown as "-", never as nought.')
 
 
 # ---------------------------------------------------------------- the files
@@ -595,7 +614,10 @@ TAIL_PARTS = (
     ('kind', 'how the two tails are known: "exact" (one figure each); "bracket" (MR1: a lower and an upper bound '
              'that enclose the true tail); "bound" (a tail known only to lie below the reporting limit)'),
     ('P_up_low', 'P_up is the chance under fair draws of at least the observed total, the observed included. This '
-                 'is its lower bound: equal to P_up_high when exact; "-" when only an upper bound is known'),
+                 'is its lower bound: equal to P_up_high when exact; "-" when only an upper bound is known. In '
+                 'each of the four chance columns "-" is also written where the chance is positive but smaller '
+                 'than an ordinary number or an Excel cell can hold (about 2.2e-308): the chance is not nought, '
+                 'and the logarithm column beside it holds it'),
     ('P_up_high', 'the upper bound of P_up. For kind "bound" it is the bound actually kept: 1e-290 and one part in '
                   'a million more, which allows for rounding; the text reports show it as "<1e-290"'),
     ('log_P_up_low', 'the natural logarithm of P_up_low; it holds tails too small for an ordinary number'),
@@ -768,11 +790,14 @@ def csv_columns_text(laws) -> str:
     return '\n'.join(lines) + '\n'
 
 
-def csv_number(value) -> str:
-    """A number as the CSV holds it: a float's shortest exact text, an exact fraction's float, 'inf' and
-    '-inf' for unbounded ends, '-' for undefined."""
+def csv_cell(value) -> str:
+    """One value of a row as the CSV holds it: words as they are; a whole number as it is; a float as its
+    shortest exact text and an exact fraction as its float's; 'inf' and '-inf' for unbounded ends; yes and no;
+    '-' for None, which is a value that is undefined."""
     if value is None:
         return '-'
+    if isinstance(value, str):
+        return value
     if isinstance(value, bool):
         return 'yes' if value else 'no'
     if isinstance(value, int):
@@ -785,33 +810,48 @@ def csv_number(value) -> str:
     return repr(value)
 
 
-def log_for_csv(log_value: float, kind: str, upper: bool) -> tuple:
-    """(the chance, its logarithm) for a CSV column: the figures as they are kept, so that the upper end of a
-    bound is the conservative bound itself (a little above 1e-290), never its nominal limit; '-' for the unknown
-    lower end of a bound."""
+def chance_and_log(log_value: float, kind: str, upper: bool) -> tuple:
+    """(the chance, its natural logarithm) for a pair of columns, as they are kept: the upper end of a bound is
+    the conservative bound itself (a little above 1e-290), never its nominal limit. Undefined (None, None) for the
+    unknown lower end of a bound.
+
+    A chance that is positive but smaller than SMALLEST_CHANCE_SHOWN cannot be held by the number of both formats
+    (only an exact binomial tail of an extreme history can be so small): it is undefined, never nought, and its
+    logarithm holds it: (None, its logarithm). A chance that is truly nought (a logarithm of -inf: the lower
+    bound of a bracket, say) is 0.0 with -inf.
+    """
     if kind == BOUND and not upper and log_value == -math.inf:
-        return '-', '-'
-    return csv_number(math.exp(log_value)), csv_number(log_value)
+        return None, None
+    if log_value == -math.inf:
+        return 0.0, log_value
+    chance = math.exp(log_value)
+    return (None if chance < SMALLEST_CHANCE_SHOWN else chance), log_value
 
 
 def tail_cells(figure) -> list:
-    """The CSV cells of one tested measure of one track (see TAIL_PARTS)."""
+    """The values of one tested measure of one track, in the order of TAIL_PARTS; all undefined for a track the
+    measure has no figure for."""
     if figure is None:
-        return ['-'] * len(TAIL_PARTS)
+        return [None] * len(TAIL_PARTS)
     tails = figure.tails
-    cells = [csv_number(figure.observed), csv_number(figure.expected), tails.kind]
+    cells = [figure.observed, figure.expected, tails.kind]
     for low, high in ((tails.log_up_low, tails.log_up_high), (tails.log_lo_low, tails.log_lo_high)):
-        low_p, low_log = log_for_csv(low, tails.kind, False)
-        high_p, high_log = log_for_csv(high, tails.kind, True)
+        low_p, low_log = chance_and_log(low, tails.kind, False)
+        high_p, high_log = chance_and_log(high, tails.kind, True)
         cells += [low_p, high_p, low_log, high_log]
     for pair in (tails.excess_sigma_bounds, tails.deficit_sigma_bounds, tails.signed_z_bounds):
-        cells += [csv_number(pair[0]), csv_number(pair[1])]
+        cells += [pair[0], pair[1]]
     return cells
 
 
-def csv_report(table: Table) -> str:
-    """The CSV of the table's draw: one row a track, every value; no prose rows (A8.3). Its header is
-    csv_header(); what the text reports say of foreign lists and of results not current is in columns here."""
+def table_values(table: Table) -> tuple:
+    """Every value of the table's draw, made once for the CSV and for the workbook's Rankings sheet.
+
+    Returns (header, rows): the column names (csv_header) and one row a track in the table's order, each value a
+    whole number, a float, an exact fraction, words, or None where it is undefined. What the text reports say of
+    foreign lists and of results not current is in columns here. Refuses (ValueError) a row whose values do not
+    match the header.
+    """
     laws, records = table.laws, table.records
     tested = [m.identity for m in measures.measures_of(laws) if m.tested]
     sorts = measures.sorts_of(laws)
@@ -822,46 +862,54 @@ def csv_report(table: Table) -> str:
     common = [laws.game_id, table.draw, records.role, str(records.tree_root),
               '; '.join(foreign_lists(records)) or 'none', not_current, len(table.measured),
               table.tracks_with_scores, measures.distinct_tests(laws), table.tests_in_scope] + [
-        csv_number(yard[key]) for key in ('illustrative', 'list_one_end', 'list_both_ends', 'game_both_ends')]
-    out = io.StringIO()
-    writer = csv.writer(out, lineterminator='\n')
-    writer.writerow(header)
+        yard[key] for key in ('illustrative', 'list_one_end', 'list_both_ends', 'game_both_ends')]
+    rows = []
     for index, item in enumerate(table.measured):
         row, values, draws = item.row, item.values, item.row.scored_count
         main_luck = luck_of_main(table, row) if draws else None
-        cells = common + [row.identity, row.readout, draws, csv_number(row.first_scored_draw),
-                          csv_number(row.last_scored_draw), row.expected_count, row.missing_count,
+        cells = common + [row.identity, row.readout, draws, row.first_scored_draw, row.last_scored_draw,
+                          row.expected_count, row.missing_count,
                           '; '.join(f'{reason} x{times}' for reason, times in row.missing_by_reason) or '-',
-                          row.grid_tag, 'yes' if row.low_n else 'no', csv_number(row.retired_from_draw),
-                          row.retired_reason or '-', row.main_hits, csv_number(main_luck),
-                          csv_number(Fraction(row.main_hits, draws) if draws else None),
-                          csv_number((row.main_hits - main_luck) / draws if draws else None)]
+                          row.grid_tag, 'yes' if row.low_n else 'no', row.retired_from_draw,
+                          row.retired_reason or '-', row.main_hits, main_luck,
+                          Fraction(row.main_hits, draws) if draws else None,
+                          (row.main_hits - main_luck) / draws if draws else None]
         if laws.powerball is not None:
             pb_luck = draws * laws.powerball if draws else None
-            cells += [row.powerball_hits, csv_number(pb_luck),
-                      csv_number(Fraction(row.powerball_hits, draws) if draws else None),
-                      csv_number((row.powerball_hits - pb_luck) / draws if draws else None)]
+            cells += [row.powerball_hits, pb_luck, Fraction(row.powerball_hits, draws) if draws else None,
+                      (row.powerball_hits - pb_luck) / draws if draws else None]
         side = values.get('MR0.side_reference')
-        side_cells = ['-', '-']
+        side_cells = [None, None]
         if side is not None:
-            side_cells = [log_for_csv(side.log_up_low, side.kind, False)[0],
-                          log_for_csv(side.log_up_high, side.kind, True)[0]]
-        cells += [row.prizes, csv_number(draws * (1 - laws.no_prize) if draws else None),
+            side_cells = [chance_and_log(side.log_up_low, side.kind, False)[0],
+                          chance_and_log(side.log_up_high, side.kind, True)[0]]
+        cells += [row.prizes, draws * (1 - laws.no_prize) if draws else None,
                   divisions_text(row.division_wins)] + list(row.division_wins)
         cells += [''.join(str(hits) for hits in row.last_main_hits) or '-', row.made_before_count,
-                  row.made_after_count, csv_number(row.prevailing_from_draw), '; '.join(row.tags) or '-',
-                  csv_number(values.get('MR0.best_division'))] + side_cells
-        cells += [csv_number(values.get('MR1.bits')), csv_number(values.get('MR1.bits_a_draw')),
-                  csv_number(values.get('MR1.expected_bits_a_draw')), csv_number(values.get('MR1-T'))]
+                  row.made_after_count, row.prevailing_from_draw, '; '.join(row.tags) or '-',
+                  values.get('MR0.best_division')] + side_cells
+        cells += [values.get('MR1.bits'), values.get('MR1.bits_a_draw'), values.get('MR1.expected_bits_a_draw'),
+                  values.get('MR1-T')]
         if laws.powerball is not None:
-            cells += [csv_number(values.get('MR17.EQ.main_part')), csv_number(values.get('MR17.EQ.powerball_part'))]
+            cells += [values.get('MR17.EQ.main_part'), values.get('MR17.EQ.powerball_part')]
         for identity in tested:
             cells += tail_cells(item.figures.get(identity))
         for sort in sorts:
             placing = by_row[sort.identity][index]
-            cells += [csv_number(placing.rank), '; '.join(placing.tags) or '-']
+            cells += [placing.rank, '; '.join(placing.tags) or '-']
         if len(cells) != len(header):           # the header and the cells are made apart: they must agree
-            raise ValueError(f'{laws.game_id} draw {table.draw}: a CSV row of {len(cells)} cells under a header of '
+            raise ValueError(f'{laws.game_id} draw {table.draw}: a row of {len(cells)} values under a header of '
                              f'{len(header)} columns. The reporting part is at fault; report it.')
-        writer.writerow(cells)
+        rows.append(cells)
+    return header, rows
+
+
+def csv_report(table: Table) -> str:
+    """The CSV of the table's draw: its column names, then one row a track with every value (table_values) as
+    text; no prose rows (A8.3)."""
+    header, rows = table_values(table)
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator='\n')
+    writer.writerow(header)
+    writer.writerows([csv_cell(value) for value in row] for row in rows)
     return out.getvalue()

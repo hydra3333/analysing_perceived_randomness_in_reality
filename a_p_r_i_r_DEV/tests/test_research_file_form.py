@@ -149,8 +149,8 @@ class EverythingAJobWrites(fx.JobCase):
         tree = self.after_two_jobs()
         paths = self.written_files(tree)
         names = {Path(path).suffix or Path(path).name for path in paths}
-        self.assertLessEqual({'.txt', '.csv', '.jsonl', 'INFRASTRUCTURE', 'IN_PLACE_SINCE', 'I_AM_RETIRED'}, names,
-                             paths)
+        self.assertLessEqual({'.txt', '.csv', '.jsonl', '.xlsx', 'INFRASTRUCTURE', 'IN_PLACE_SINCE', 'I_AM_RETIRED'},
+                             names, paths)
         faults = file_form.faults_of_files(tree, paths)
         self.assertEqual(faults, [], '\n' + file_form.describe(faults))
 
@@ -158,7 +158,11 @@ class EverythingAJobWrites(fx.JobCase):
         tree = self.after_two_jobs()
         paths = self.written_files(tree)
         self.assertTrue(any(path.endswith('.jsonl') for path in paths) and any(path.endswith('.txt') for path in paths))
+        self.assertEqual(file_form.form_of(next(path for path in paths if path.endswith('.xlsx'))),
+                         file_form.BINARY, 'a workbook is not text: it has no line endings to check')
         for path in paths:
+            if path.endswith('.xlsx'):
+                continue
             data = (tree / path).read_bytes()
             self.assertEqual(data.count(b'\n'), data.count(b'\r\n'), path)
             self.assertGreater(data.count(b'\r\n'), 0, path)
