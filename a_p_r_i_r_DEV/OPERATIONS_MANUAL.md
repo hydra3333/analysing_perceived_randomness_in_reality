@@ -285,12 +285,14 @@ exact figures. Use the rank columns; the Legends sheet says why.
 472; presentation only, no value differs from the CSV's):
 
 - **Numbers are shown in one form for each kind of figure**, so that a column can be compared by eye: a chance as
-  `1.234E-09`, a logarithm to three decimals, a sigma or a Z to two, a count whole. The cell still holds the full
-  value: click it to see every digit.
+  `1.234E-09`, a logarithm to three decimals, a sigma or a Z to two, a count whole. The form only changes what is
+  shown: the stored value is unchanged, and selecting the cell shows it to Excel's own precision (about 15
+  digits). The CSV keeps the more precise figure.
 - **Each measure's columns are together and shaded as a group**, in two pale shades by turns. **Bright yellow** is
   `MR1-T`, the owner's own top-division score, with its rank and tags.
 - **The sheet opens in the order of `MR1-T.rank`**; tracks that share a rank are in method order. While no track
-  has won a Division 1, 2 or 3 they all share rank 1, and the rows are in method order. To see another order, sort
+  has won a Division 1, 2 or 3, every track with a scored draw shares rank 1 and those rows are in method order; a
+  track with no rank (`-`) comes after all the ranked ones. To see another order, sort
   a column with its drop-down, which sorts by that column alone (how Excel then orders tracks that share a value
   is Excel's own affair).
 - **Orange rank columns are the "agreed sorts"**, the strongest shade first: Powerball `MR7.MAIN.Z`, `MR1.Z`,
@@ -300,7 +302,8 @@ exact figures. Use the rank columns; the Legends sheet says why.
   rank column is `MR17.EQ.Z`, the whole ticket in one column. The colours are aids to finding a column; they are
   not findings and select nothing.
 - **A rank** is a track's place among all the tracks of the game (80 at present: 40 methods, each with a TOP and
-  a WORST). Tracks share a rank only when their figures are exactly equal, and then take up the places after it:
+  a WORST). Tracks share a rank only when their ranking keys are exactly equal (the figure the sort orders by, and
+  any second key it has), and then take up the places after it:
   76, 76, 76, 79. A missing number is such a place, not a missing track. `-` means the sort is undefined for the
   track or its order could not be given.
 

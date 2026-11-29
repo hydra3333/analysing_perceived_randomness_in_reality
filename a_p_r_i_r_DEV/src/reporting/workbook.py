@@ -379,18 +379,19 @@ def rank_words(table) -> str:
     return (f'A rank is a track\'s place in one sort; 1 is first in that sort\'s order. This sheet holds {tracks} '
             f'tracks (each method has two: its TOP ticket and its WORST), all ranked together, so here a rank can '
             f'be as great as {tracks}; that number is not fixed, and changes when a method is added or retired. '
-            f'Ranks are competition ranks: tracks share a rank only when their figures are exactly equal, and the '
-            f'tracks that share one take up the places after it, so the next rank is higher by as many: 76, 76, 76, '
-            f'79. The numbers left out are those places, not tracks left out. A rank of "-" means that the sort is '
-            f'undefined for the track (it has no scored draw, say), or that its order could not be given (see the '
-            f'tags).')
+            f'Ranks are competition ranks: tracks share a rank only when their ranking keys are exactly equal (the '
+            f'figure the sort orders by, and any second key it has), and the tracks that share one take up the '
+            f'places after it, so the next rank is higher by as many: 76, 76, 76, 79. The numbers left out are '
+            f'those places, not tracks left out. A rank of "-" means that the sort is undefined for the track (it '
+            f'has no scored draw, say), or that its order could not be given (see the tags).')
 
 
 def opening_words() -> str:
     """How the Rankings sheet's rows are ordered when the workbook is opened, for the Legends."""
     return (f'The Rankings sheet opens with its rows in the order of {OPENING_SORT}.rank, the owner\'s top-division '
             f'score, the least rank first; tracks that share a rank stand in method order, TOP before WORST. While '
-            f'no track has won Division 1, 2 or 3 every track shares rank 1, and the rows are then in method order. '
+            f'no track has won Division 1, 2 or 3 every track with a scored draw shares rank 1, and those rows are '
+            f'then in method order. A track the sort gives no rank ("-") stands after all the ranked ones. '
             f'Any other order is made by sorting a column with its drop-down, which sorts by that column alone; '
             f'how Excel then orders tracks that share a value is Excel\'s own affair and is not promised here. '
             f'The opening order selects nothing.')

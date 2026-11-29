@@ -13,6 +13,7 @@ import hashlib
 import io
 import json
 import unittest
+from fractions import Fraction
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
@@ -296,7 +297,9 @@ class ThePresentation(unittest.TestCase):
         row = next(number for number in range(2, sheet.height + 1)
                    if (sheet.value(number, 1), sheet.value(number, 2)) == (record['line'], record['readout']))
         for name, form in (('scored', '0'), ('MR0.W9', '0'), ('MR7.MAIN.Z.rank', '0'), ('main_luck', '0.000'),
-                           ('MR7.MAIN.observed', '0.000'), ('main_a_draw', '0.00000'), ('MR1-T', '0.00000'),
+                           ('MR7.MAIN.observed', '0'), ('MR7.PB.observed', '0'), ('MR4.ANY.observed', '0'),
+                           ('MR17.SUM.observed', '0'), ('MR1.observed', '0.000'), ('MR17.EQ.observed', '0.000'),
+                           ('MR7.MAIN.expected', '0.000'), ('main_a_draw', '0.00000'), ('MR1-T', '0.00000'),
                            ('MR7.MAIN.P_up_low', '0.000E+00'), ('MR4.C.8.P_lo_high', '0.000E+00'),
                            ('MR0.side_reference.P_up_low', '0.000E+00'), ('MR7.PB.log_P_up_low', '0.000'),
                            ('MR1.excess_sigma_low', '0.00'), ('MR7.MAIN.Z_low', '0.00'),
@@ -327,6 +330,16 @@ class ThePresentation(unittest.TestCase):
                 numbers = [cell for cell in map(wb.cell_value, cells) if isinstance(cell, (int, float))]
                 if numbers and name != 'last_ten':
                     self.assertNotEqual(kinds[name], rr.WORDS, name)
+                # The reviewer's P-C01: a column is shown as a count exactly when it holds whole numbers (an
+                # observed total of hits is 62, not 62.000), and an expectation keeps its decimals.
+                whole = all(isinstance(cell, int) for cell in cells if isinstance(cell, (int, float, Fraction)))
+                if numbers and name != 'last_ten' and name.endswith(('.observed', '.rank')):
+                    self.assertEqual(kinds[name] == rr.COUNT, whole, name)
+                if kinds[name] == rr.COUNT:
+                    self.assertTrue(whole, f'{name}: a count would hide the decimals of a figure')
+            self.assertEqual({name.rsplit('.', 1)[0] for name in header
+                              if name.endswith('.observed') and kinds[name] != rr.COUNT},
+                             {'MR1', 'MR17.EQ'} & {measure.identity for measure in ms.measures_of(laws)})
 
     def test_the_owners_measure_is_bright_yellow_and_the_other_groups_two_pale_shades_by_turns(self):
         from test_research_reporting_reports import POWERBALL, OZLOTTO, table_of
@@ -422,11 +435,13 @@ class ThePresentation(unittest.TestCase):
             said = {sheet.value(row, 1): sheet.value(row, 2) for row in range(1, sheet.height + 1)}
             ranks = said['Ranks']
             for wanted in ('This sheet holds 6 tracks', 'as great as 6', 'that number is not fixed',
+                           'only when their ranking keys are exactly equal', 'any second key',
                            '76, 76, 76, 79', 'not tracks left out', 'A rank of "-"'):
                 self.assertIn(wanted, ranks)
             self.assertNotIn('80', ranks, 'the number of tracks is counted, not written in')
             opens = said['The order of the rows']
             for wanted in ('MR1-T.rank', 'stand in method order', 'sorts by that column alone',
+                           'every track with a scored draw shares rank 1', 'stands after all the ranked ones',
                            'is not promised here', 'selects nothing'):
                 self.assertIn(wanted, opens)
             colours = said['The colours']

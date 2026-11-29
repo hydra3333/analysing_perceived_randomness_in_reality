@@ -106,6 +106,10 @@ TAIL_KINDS = {'observed': FIGURE, 'expected': FIGURE, 'kind': WORDS, 'P_up_low':
               'log_P_lo_low': LOG, 'log_P_lo_high': LOG, 'excess_sigma_low': SIGMA, 'excess_sigma_high': SIGMA,
               'deficit_sigma_low': SIGMA, 'deficit_sigma_high': SIGMA, 'Z_low': SIGMA, 'Z_high': SIGMA}
 RANK_KINDS = {'rank': COUNT, 'tags': WORDS}
+# The tested measures whose observed total is not a whole number: MR1's is bits of surprise and MR17.EQ's the
+# score E. Every other tested measure counts something (hits, prizes, wins of a division), and its observed total
+# is shown as a count (the reviewer's P-C01).
+OBSERVED_NOT_WHOLE = ('MR1', 'MR17.EQ')
 
 
 def draw_folder(draw: int) -> str:
@@ -788,6 +792,14 @@ def kind_of_fixed(name: str) -> str:
     return next((kind for kind, names in FIXED_KINDS.items() if name in names), WORDS)
 
 
+def kind_of_tail(identity: str, part: str) -> str:
+    """The kind of one of a tested measure's columns: TAIL_KINDS, but a COUNT for the observed total of a measure
+    that counts. For example ('MR7.MAIN', 'observed') is COUNT and ('MR1', 'observed') is FIGURE."""
+    if part == 'observed' and identity not in OBSERVED_NOT_WHOLE:
+        return COUNT
+    return TAIL_KINDS[part]
+
+
 def canonical_columns(laws) -> list:
     """Every column of a game as table_values() first makes its values: the fixed columns, then each tested
     measure's, then each sort's. Each is a Column, with its group, its kind and its own words."""
@@ -797,7 +809,7 @@ def canonical_columns(laws) -> list:
                for name, words in fixed_columns(laws)]
     for measure in registry:
         if measure.tested:
-            columns += [Column(f'{measure.identity}.{part}', measure.identity, TAIL_KINDS[part],
+            columns += [Column(f'{measure.identity}.{part}', measure.identity, kind_of_tail(measure.identity, part),
                                f'{measure.identity} ({measure.title}): {words}') for part, words in TAIL_PARTS]
     for sort in measures.sorts_of(laws):
         columns += [Column(f'{sort.identity}.{part}', sort.measure, RANK_KINDS[part],
