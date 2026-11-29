@@ -10812,3 +10812,28 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's reading. On its final pass: H-1 refreshed (H-2 by the reviewer), then the owner's
   separate go for his DEV steps. The DEV hold stays until then.
 - Next numbers: EX_334 (Claude's); entry 454; RAT-85.
+
+## 454. 29 November 2026, 19:20 - CLAUDE: the proof tool's four corrections committed (`0c0f959`), for the recheck
+
+- **The reviewer's reading of the proof tool (`18f8495`), relayed by the owner: CONDITIONAL PASS.** "Overall
+  approach sound"; "all five normalisations accepted in principle"; RESULTS_FILE "specifically accepted". One
+  blocking finding (PROOF-C01) and three others. The owner switched this chat to Fable for the corrections.
+- **PROOF-C01 (blocking) - met.** The methods are compared: the roster, and each method's `IN_PLACE_SINCE`
+  (fingerprint, establishment draws) and `I_AM_RETIRED` (retirement draws), byte for byte; a method or a file
+  missing or unexpected, a file changed with its keys named. Nothing is forgiven there. A retirement or an
+  establishment that no stored line shows yet is now seen. Existing files only; no new record.
+- **PROOF-C02 - met.** A list's lines must ascend by draw, or it is not compared (exit 2, like an unreadable
+  one); every value is compared by type as well as value (true is not 1); a game with stored records and no
+  accepted results on either side is refused, not passed over.
+- **PROOF-C03 - met.** MADE_LATER only for a draw whose result is on file now; an audit's counts whole, none
+  negative, the roles adding up, on both sides.
+- **PROOF-C04 - met.** The manual: TIME said of forecast and score lines; routes A and B the owner's choice
+  after the proof; after MEASURE, DEV's `reports` folders deleted and ALL run unless the workbook collection is
+  wanted; the environment recorded. For that record the tool prints the Python and package versions the last
+  research job recorded in the backup and in the tree, and where they differ: no part of the result.
+- **Evidence (the author's):** 57 focused tests (37 before); 40 of 40 faults planted in the tool caught. 526
+  tests pass; pyflakes clean; 292 files, 0 file-form faults. Engine `7010d3cec419...`, updater
+  `69f204cea1c2...`, reporting `55cce5249f1d...` unchanged.
+- **Next:** the reviewer's recheck. On FINAL PASS the manual's proof section is ratified (entry 452), both
+  handovers are refreshed, and the owner's separate go for his DEV steps follows. The DEV hold stays until then.
+- Next numbers: EX_334 (Claude's); entry 455; RAT-85.

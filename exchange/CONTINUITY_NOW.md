@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 18:29 Australia/Adelaide (entry 453: the proof tool committed, `18f8495`).
+**Last updated:** 29 November 2026, 19:20 Australia/Adelaide (entry 454: the proof tool's corrections, `0c0f959`).
 
 ## For the owner: NOW
 
+- **THE PROOF TOOL'S FOUR CORRECTIONS ARE COMMITTED (entry 454; 29 November 2026), `0c0f959`.** The reviewer read
+  the tool (`18f8495`): CONDITIONAL PASS, PROOF-C01 (blocking: methods' establishment and retirement) to C04, all
+  met. **Waiting on the reviewer:** its recheck. **On FINAL PASS:** H-1 refreshed (H-2 by the reviewer), then the
+  owner's separate go for his DEV steps (the manual's section 3). **The DEV hold stays until then.**
 - **THE PROOF TOOL IS COMMITTED (entry 453; 29 November 2026), `18f8495`:** `deploy/compare_science_with_backup.py`,
   read-only, with five named and justified allowed differences, 37 tests, and its manual section (the agreed DEV
   order). **Waiting on the reviewer:** its reading. **Then:** H-1 refreshed (H-2 by the reviewer), and the owner's
