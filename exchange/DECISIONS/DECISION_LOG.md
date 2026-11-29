@@ -10930,3 +10930,15 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **The owner's timing lines:** `echo %time% & ... & echo %time%` printed the start time twice (CMD expands
   `%time%` once a line; Claude's command was wrong); the runs' own START and END lines give the minutes.
 - Next numbers: EX_334 (Claude's); entry 461; RAT-87.
+
+## 461. 29 November 2026, 21:29 - OWNER: what the trees keep; the summary lines fixed before route B
+
+- **The owner: yes to "every draw's text and CSV reports, plus only the latest draw's workbook, in all three
+  trees".** In DEV: delete both games' `reports` folders (nothing else) and run `Run_Reports.bat ALL`. In PROD:
+  after `Install.bat PROD`, `Run_Reports.bat ALL`. QA: `Copy_From_PROD.bat both QA` copies PROD's reports and QA's
+  job remakes them for QA. Any past draw's workbook on demand: `Run_Reports.bat DRAW n --game ...`.
+- **The owner: yes to "fix all three in one small commit to the reporting part and the manual, with no engine
+  file. ChatGPT reads it, then you pull and re-flag INFRA in DEV, and PROD gets correct lines from the start."**
+  The three: the `seconds:` line's shared counter; "other report files" counting the ranking files; the manual's
+  measured times (entry 460) in place of "not yet measured".
+- Next numbers: EX_334 (Claude's); entry 462; RAT-87.
