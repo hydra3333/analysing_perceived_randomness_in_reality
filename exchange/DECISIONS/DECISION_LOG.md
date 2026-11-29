@@ -10667,3 +10667,28 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's reading of `b007c88`; then, on the owner's go, S5 (the manual's section 2, the READMEs).
   No pull, install or run on the owner's PC until all five slices have passed.
 - Next numbers: EX_334 (Claude's); entry 447; RAT-83.
+
+## 447. 29 November 2026, 17:04 - CLAUDE: S4's three corrections committed (`45d40c0`), for the reviewer's recheck
+
+- **The reviewer's reading of S4 (`b007c88`), relayed by the owner ("looking good"): CONDITIONAL PASS, three
+  focused corrections.** "The implementation is fundamentally sound. RAT-80 Numbers worksheets PASS." The common
+  typed CSV and Excel definitions, the underflow handling ("sys.float_info.min is a reasonable common CSV/Excel
+  normal-number threshold"), workbook retention, T+1 currency, held-open handling and missing XlsxWriter are
+  accepted; all seven readings agreed, reading 2 with S4-C01 and reading 5 subject to A10's prior removal of
+  stale files. Engine separation, coding practices and overhead PASS. Static review; no run, no Excel on
+  Windows.
+- **S4-C01 - met.** The Legends no longer say a manual sort differs from a rank only where values agree to 16
+  digits: they tell the file's precision (16 digits) from Excel's own (about 15) and name what else a rank
+  rests on (second keys, MR0's order, provisional keys, figures made from two columns, exact ties).
+- **S4-C02 - met.** The Fair reference states the game's rules: the draw, the ticket, the barrels' sizes, and
+  which matches win each division, derived from `evaluation/divisions.py` (its constants,
+  `classification_cells()` and `division()`); no prize table is written in the reporting part.
+- **S4-C03 - met.** Any ordinary failure to write a workbook comes back through the existing failure return:
+  game, draw, workbook and cause said; the draw pending; the other outputs still made; nothing half written.
+- **Evidence (the author's):** 469 tests pass (467 before); 7 of 7 faults planted against the corrections caught;
+  pyflakes clean; 290 tracked files, 0 file-form faults. Engine `7010d3cec419...` and updater `69f204cea1c2...`
+  unchanged; reporting now `b0f3ed1d4a14...`. Coding practices met.
+- **Next:** the reviewer's recheck of `45d40c0`; then, on the owner's go, S5; then the read-only proof tool
+  `deploy/compare_science_with_backup.py`, owed before the owner's proof. The proof and MEASURE in DEV come
+  before QA and PROD. No pull, install or run on the owner's PC until all five slices have passed.
+- Next numbers: EX_334 (Claude's); entry 448; RAT-83.

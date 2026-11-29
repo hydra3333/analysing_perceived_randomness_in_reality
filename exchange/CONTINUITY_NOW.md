@@ -4,15 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 15:30 Australia/Adelaide (entry 446: slice S4 committed, `b007c88`).
+**Last updated:** 29 November 2026, 17:04 Australia/Adelaide (entry 447: S4's corrections committed, `45d40c0`).
 
 ## For the owner: NOW
 
-- **REPORTING SLICE S4 IS COMMITTED (entry 446; 29 November 2026), `b007c88`:** the workbook (Rankings, Legends, Fair
-  reference, RAT-80's numbers worksheet), which workbooks are kept, the workbook Excel holds open; no engine file
-  touched. **Waiting on the reviewer:** its reading. **Then the owner's go for S5** (the manual's section 2, the
-  READMEs). **Handovers in force:** H-1 v22 (RAT-81, entry 444) and H-2 v17 (RAT-82, entry 445). **The owner must
-  not run `a_p_r_i_r_DEV` until all five slices have passed review.**
+- **REPORTING SLICE S4: THE REVIEWER'S THREE CORRECTIONS ARE COMMITTED (entry 447; 29 November 2026), `45d40c0`.** The
+  reviewer read S4 (`b007c88`): CONDITIONAL PASS, RAT-80's numbers worksheets passed, three focused corrections
+  (the Legends' words on precision and sorting; the game's rules in the Fair reference; an ordinary failure to
+  write a workbook). All three are met; no engine file touched. **Waiting on the reviewer:** its recheck. **Then
+  the owner's go for S5.** **Handovers in force:** H-1 v22 (RAT-81) and H-2 v17 (RAT-82). **The owner must not
+  run `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **RAT-80 RATIFIED: THE EXCEL NUMBERS WORKSHEETS (entry 438; 29 November 2026):**
   `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`. Its T+1 currency rule is built in
   S3 inside the existing inventory; the worksheets in S4; the manual in S5. **The owner's accidental pull needs
