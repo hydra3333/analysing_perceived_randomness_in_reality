@@ -10878,3 +10878,12 @@ section 17.2 (unpack it into a new folder, never over the clone).
   He runs each himself. **QA and PROD are not part of this go:** they wait for the proof, MEASURE and his choice
   of route A or B.
 - Next numbers: EX_334 (Claude's); entry 458; RAT-87.
+
+## 458. 29 November 2026, 20:23 - OWNER: route B, after the proof and MEASURE in DEV
+
+- **The owner chooses route B** for QA and PROD (RAT-74 A12; the manual's section 3, step 7): from DEV,
+  `Install.bat PROD --show`, `Install.bat PROD` (PROD's own job rebuilds), then `Copy_From_PROD.bat both QA` (QA
+  becomes PROD's twin). **In the agreed order** ("i mean your sequence"): the proof says SAME in DEV, then MEASURE
+  in DEV, then route B, each step on his go. He keeps old results in QA and PROD to be replaced by the install and
+  the copy, not deleted by hand (Claude's advice: each makes a backup first and cleans the reports itself).
+- Next numbers: EX_334 (Claude's); entry 459; RAT-87.
