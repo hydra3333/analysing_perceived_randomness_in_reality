@@ -261,8 +261,9 @@ class TheFiles(unittest.TestCase):
         buffer = io.BytesIO()
         book = xlsxwriter.Workbook(buffer, {'in_memory': True})
         wb.write_hit_rates(book, table)
-        wb.write_legends(book, table)
-        wb.write_fair_reference(book, table)
+        from test_research_reporting_reports import no_methods
+        wb.write_legends(book, table, no_methods(table))
+        wb.write_fair_reference(book, table, no_methods(table))
         book.close()
         read = xlsx_read.Book(buffer.getvalue())
         sheet = read.sheet(wb.HIT_RATES_SHEET)
@@ -298,7 +299,8 @@ class TheFiles(unittest.TestCase):
         self.assertIn('MR16.M3.Z', text)
         self.assertIn('Worked example: ', text)
         self.assertIn('luck\'s spread here is about', text)
-        self.assertIn('26 a track, 2 tracks with scores: 52 tests', ' '.join(text.split()))
+        self.assertIn('26 a track, 2 tracks with scores; 10 a method, 1 method with scores: 62 tests',
+                      ' '.join(text.split()))
 
 
 if __name__ == '__main__':

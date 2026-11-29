@@ -64,8 +64,12 @@ class ReportSettings:
         return self.formats[kind]
 
     def sorts_with_text(self, laws) -> tuple:
-        """The sorts of a game that have a text file, in the registry's order (A4)."""
+        """The sorts of a game's track table that have a text file, in the registry's order (A4)."""
         return tuple(sort for sort in measures.sorts_of(laws) if self.text_sorts[sort.identity])
+
+    def method_sorts_with_text(self, laws) -> tuple:
+        """The sorts of a game's method table that have a text file, in the registry's order (RAT-92 2.6)."""
+        return tuple(sort for sort in measures.method_sorts_of(laws) if self.text_sorts[sort.identity])
 
     def digest(self) -> str:
         """One SHA-256 over every setting as it is in force, so that the reports can note what they were made
@@ -80,11 +84,13 @@ class ReportSettings:
 
 
 def every_sort() -> dict:
-    """{sort identity: on by default}, for every sort of either game, in the registry's order."""
+    """{sort identity: on by default}, for every sort of either game, the track table's and then the method
+    table's, in the registry's order."""
     found = {}
-    for game_id in GAMES:
-        for sort in measures.sorts_of(fair_laws.laws_of_game(game_id)):
-            found.setdefault(sort.identity, sort.default_on)
+    for sorts_of in (measures.sorts_of, measures.method_sorts_of):
+        for game_id in GAMES:
+            for sort in sorts_of(fair_laws.laws_of_game(game_id)):
+                found.setdefault(sort.identity, sort.default_on)
     return found
 
 
@@ -172,6 +178,16 @@ KIND_WORDS = {
     measures.BY_DIVISIONS: ('After the divisions, ties are ordered by prize rarity a draw. A description: its side '
                             'reference (the chance by luck of the best division won, or better, at least once) is '
                             'not the p-value of the order.')}
+# What each kind of sort of the method table orders by and how to read it (RAT-92 2.6).
+METHOD_KIND_WORDS = {
+    measures.BY_Z: ('A sort of the method table, one row a method. Ordered by the signed Z of the measure, greatest '
+                    'first: positive in the favourable direction. For MR5.FROZEN and MR11 Z comes from an exact '
+                    'chance; for MR5, MR10 and MR10.BOTTOM it is a normal figure, approximate and not calibrated, and '
+                    'a yardstick it crosses is a description. Ties are ordered by the total above luck.'),
+    measures.BY_RATE: ('A sort of the method table. Ordered by the gain a draw above luck, worked from the method\'s '
+                       'own ties, greatest first. A description, not an additional test.'),
+    measures.BY_TOTAL: ('A sort of the method table. MR5: the mean rank of the numbers drawn, least first; MR11: the '
+                        'mean of TOP\'s hits less WORST\'s, greatest first. A description, not an additional test.')}
 # The one sort whose words differ from its kind's: E is on the fair-draw scale already.
 EQUAL_SAY_RAW_WORDS = ('Ordered by E itself, greatest first. A description, not an additional test: E is already on '
                        'the fair-draw scale, but it is not Z and no chance is attached to the order.')
@@ -180,7 +196,8 @@ EQUAL_SAY_RAW_WORDS = ('Ordered by E itself, greatest first. A description, not 
 def games_of_sort(identity: str) -> str:
     """Which games a sort applies to, in words, for example 'both games' or 'Powerball only'."""
     found = [game_id for game_id in GAMES if any(sort.identity == identity for sort in
-                                                 measures.sorts_of(fair_laws.laws_of_game(game_id)))]
+                                                 measures.sorts_of(fair_laws.laws_of_game(game_id))
+                                                 + measures.method_sorts_of(fair_laws.laws_of_game(game_id)))]
     return 'both games' if len(found) == 2 else f'{GAME_WORDS[found[0]]} only'
 
 
@@ -214,13 +231,18 @@ def sort_words(identity: str) -> str:
     by and how to read it, any qualification, which games it applies to, and its default."""
     for game_id in GAMES:
         laws = fair_laws.laws_of_game(game_id)
-        sort = next((s for s in measures.sorts_of(laws) if s.identity == identity), None)
+        sort = next((s for s in measures.sorts_of(laws) + measures.method_sorts_of(laws) if s.identity == identity),
+                    None)
         if sort is not None:
             break
-    measure = next(m for m in measures.measures_of(laws) if m.identity == sort.measure)
+    measure = next(m for m in measures.measures_of(laws) + measures.method_measures_of(laws)
+                   if m.identity == sort.measure)
     words = f'{sort.identity}: {sort.title}. The measure, {measure.identity} ({measure.title}): {measure.meaning}'
     words += alias_words(identity)
-    words += ' ' + (EQUAL_SAY_RAW_WORDS if sort.identity == 'MR17.EQ.RAW' else KIND_WORDS[sort.kind])
+    if measure.unit == measures.METHOD:
+        words += ' ' + METHOD_KIND_WORDS[sort.kind]
+    else:
+        words += ' ' + (EQUAL_SAY_RAW_WORDS if sort.identity == 'MR17.EQ.RAW' else KIND_WORDS[sort.kind])
     words += f' Applies to {games_of_sort(identity)}. Default: {ON if sort.default_on else OFF}.'
     return words
 
@@ -256,10 +278,11 @@ def example_text() -> str:
     for kind in FORMATS:
         lines += comment_lines(FORMAT_WORDS[kind] + f' Default: {ON}.') + [f'{kind} = {ON}', '']
     lines += [f'[{SORTS_SECTION}]']
-    lines += comment_lines('Which sorts have a text file, and so a rank column in every text report. A sort is one '
-                           'ordering of the table of tracks. The CSV and the workbook hold every sort whatever is '
-                           'chosen here. Several sorts of one measure are one test. A sort of the Powerball barrel '
-                           'is used for Powerball only; in Oz Lotto it has no effect.')
+    lines += comment_lines('Which sorts have a text file, and so a rank column in every text report of its table. A '
+                           'sort is one ordering of the table of tracks or, from MR5 on, of the table of methods. The '
+                           'CSVs and the workbook hold every sort whatever is chosen here. Several sorts of one '
+                           'measure are one test. A sort of the Powerball barrel is used for Powerball only; in Oz '
+                           'Lotto it has no effect.')
     lines.append('')
     for identity, default_on in every_sort().items():
         lines += comment_lines(sort_words(identity)) + [f'{identity} = {ON if default_on else OFF}', '']

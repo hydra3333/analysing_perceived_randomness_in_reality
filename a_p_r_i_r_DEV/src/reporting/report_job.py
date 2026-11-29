@@ -42,6 +42,8 @@ Which part of the design it carries out
 Which of the project's own modules it uses
     reporting.fair_laws        the game's laws and the answers to every request of a run
     reporting.hit_rates        MR16's hit-rate CSV and its companion text
+    reporting.method_table     the method table (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11), from the stored lists
+    reporting.method_reports   its CSV, companion text and text reports
     reporting.inventory        the inventory and the staleness check
     reporting.measures         the requests of each track
     reporting.printouts        the next-draw and OV-1 print-outs, the README, the writer, made_times.csv
@@ -68,8 +70,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from reporting import fair_laws, hit_rates, inventory, measures, printouts, ranking_reports, report_settings
-from reporting import workbook
+from reporting import fair_laws, hit_rates, inventory, measures, method_reports, method_table, printouts
+from reporting import ranking_reports, report_settings, workbook
 from reporting.report_inputs import InputsRefused, load_game
 from reporting.report_settings import ReportSettingsRefused
 from reporting.track_table import TrackTable
@@ -174,9 +176,10 @@ def expected_files(game_id: str, draw: int, settings, laws, with_workbook: bool)
         found[inventory.WORKBOOKS] = {ranking_reports.workbook_name(game_id, draw)}
     if settings.wants(report_settings.TEXT):
         found[inventory.TEXT] = {ranking_reports.text_name(game_id, draw, sort)
-                                 for sort in settings.sorts_with_text(laws)}
+                                 for sort in settings.sorts_with_text(laws) + settings.method_sorts_with_text(laws)}
     if settings.wants(report_settings.CSV):
-        found[inventory.TABLES] = {ranking_reports.csv_name(game_id, draw), hit_rates.file_name(game_id, draw)}
+        found[inventory.TABLES] = {ranking_reports.csv_name(game_id, draw), hit_rates.file_name(game_id, draw),
+                                   method_reports.file_name(game_id, draw)}
     return found
 
 
@@ -339,10 +342,11 @@ class RankingPlan:
                                    workbooks_asked=before.workbooks_asked, pending=set(failed))
 
 
-def make_workbook(game_id: str, draw: int, table, writer, counts: ReportCounts) -> str | None:
+def make_workbook(game_id: str, draw: int, table, writer, counts: ReportCounts, methods) -> str | None:
     """Make one draw's workbook and put it in place. Returns None, or why it was not made, in plain words.
 
     table: the draw's ranking_reports.Table.  writer: the game's ReportWriter.  counts: the run's counts.
+    methods: the draw's method_table.MethodTable.
     A workbook already found held open when the stale files were removed is not tried again. If Windows will not
     let the old workbook be replaced, it stays as it is and is noted NOT CURRENT; if XlsxWriter is not in the
     tree's Python, the workbook cannot be worked out, or the file cannot be written (a full disk, say), the old
@@ -353,7 +357,7 @@ def make_workbook(game_id: str, draw: int, table, writer, counts: ReportCounts) 
     if name in counts.not_current:
         return None
     try:
-        data = workbook.workbook_bytes(table)
+        data = workbook.workbook_bytes(table, methods)
     except ImportError as fault:
         return (f'{game_id} draw {draw}, workbook: the package XlsxWriter is not in this tree\'s Python ({fault}). '
                 f'Run install_upgrade_dependencies_into_venv.bat in this tree, or switch workbook off in '
@@ -401,22 +405,26 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
         try:
             table = TrackTable(records)
             snapshots = list(table.snapshots(plan.make))
+            history = method_table.MethodHistory(records)      # each method's forecast list read again, read only
             asked = measures.requests_of(plan.laws, [row for _, rows in snapshots for row in rows])
+            asked |= method_table.requests_of(history, plan.laws, [rows for _, rows in snapshots])
             answers = fair_laws.answer(plan.laws, asked)
         except Exception as fault:          # the one calculation every draw of this run shares: none can be made
             snapshots, failed_draws = [], set(plan.make)
             kinds = set().union(*plan.make.values())
             formats = ' and '.join(words for kind, words in ((inventory.TEXT, 'text'), (inventory.TABLES, 'CSV'),
                                                              (inventory.WORKBOOKS, 'workbook')) if kind in kinds)
-            failures.append(f'{plan.game_id} {draws_in_words(plan.make)}, {formats}: the track table and the '
-                            f'fair-draw laws that all these reports share could not be worked out '
+            failures.append(f'{plan.game_id} {draws_in_words(plan.make)}, {formats}: the track table, the methods\' '
+                            f'stored lists and the fair-draw laws that all these reports share could not be worked out '
                             f'({type(fault).__name__}: {fault}), so none of them was made and each stays pending')
         counts['seconds laws'] += time.perf_counter() - started
         text_sorts = settings.sorts_with_text(plan.laws)
+        method_sorts = settings.method_sorts_with_text(plan.laws)
         for draw, rows in snapshots:
             started = time.perf_counter()
             try:
                 made = ranking_reports.make_table(plan.laws, records, draw, rows, answers)
+                methods = method_table.make_table(history, made, answers)
             except Exception as fault:              # one draw's fault must not keep the others from their reports
                 failures.append(f'{plan.game_id} draw {draw}, every format: {type(fault).__name__}: {fault}')
                 failed_draws.add(draw)
@@ -426,7 +434,7 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
                 started = time.perf_counter()
                 names = []
                 if kind == inventory.WORKBOOKS:
-                    failure = make_workbook(plan.game_id, draw, made, writer, counts)
+                    failure = make_workbook(plan.game_id, draw, made, writer, counts, methods)
                     if failure:
                         failures.append(failure)
                         failed_draws.add(draw)
@@ -439,12 +447,18 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
                             names.append(name)
                             counts['report files'] += writer.write(name, ranking_reports.text_report(
                                 made, sort, text_sorts))
-                    else:
-                        both = ((ranking_reports.csv_name(plan.game_id, draw), ranking_reports.csv_report),
-                                (hit_rates.file_name(plan.game_id, draw), hit_rates.csv_report))
-                        for name, content in both:
+                        for sort in method_sorts:
+                            name = ranking_reports.text_name(plan.game_id, draw, sort)
                             names.append(name)
-                            counts['report files'] += writer.write(name, content(made))
+                            counts['report files'] += writer.write(name, method_reports.text_report(
+                                methods, sort, method_sorts))
+                    else:
+                        every = ((ranking_reports.csv_name(plan.game_id, draw), ranking_reports.csv_report, made),
+                                 (hit_rates.file_name(plan.game_id, draw), hit_rates.csv_report, made),
+                                 (method_reports.file_name(plan.game_id, draw), method_reports.csv_report, methods))
+                        for name, content, source in every:
+                            names.append(name)
+                            counts['report files'] += writer.write(name, content(source))
                     counts['ranking files'] += len(names)
                 except Exception as fault:          # the output is left absent and named; the draw stays pending
                     for name in names:
@@ -509,7 +523,8 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
     laws = fair_laws.laws_of_game(game_id)
     # What every column of each CSV holds: one companion text for the game for each of the two.
     for explainer, words in ((ranking_reports.csv_columns_name(game_id), ranking_reports.csv_columns_text),
-                             (hit_rates.columns_name(game_id), hit_rates.columns_text)):
+                             (hit_rates.columns_name(game_id), hit_rates.columns_text),
+                             (method_reports.columns_name(game_id), method_reports.columns_text)):
         if settings.wants(report_settings.CSV):
             written = writer.write(explainer, words(laws))
             counts['report files'] += written

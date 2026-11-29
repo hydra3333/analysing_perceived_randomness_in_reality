@@ -233,6 +233,12 @@ class Table:
         return sum(1 for item in self.measured if item.row.scored_count > 0)
 
     @property
+    def methods_with_scores(self) -> int:
+        """How many methods have at least one scored draw (each method's TOP track stands for it): the methods
+        whose tests of the method table count in the game's yardstick (RAT-92 section 7)."""
+        return sum(1 for item in self.measured if item.row.scored_count > 0 and item.row.readout == track_table.TOP)
+
+    @property
     def forecasts_before_and_after(self) -> tuple:
         """(scored forecasts made before their result was on file, after), over the table's methods: each
         method's count once, since a method's TOP and WORST are one forecast."""
@@ -368,9 +374,11 @@ def yardstick_lines(table: Table, sort, ranked: int) -> list:
                      f'{lines_of["list_both_ends"]:+.2f}.', '  ')
     if lines_of['game_both_ends'] is not None:
         tests = measures.distinct_tests(table.laws)
+        per_method, methods = measures.distinct_method_tests(table.laws), table.methods_with_scores
         lines += wrapped(f'Conditional reference for the game: 0.05 shared over every distinct test of every measure '
                          f'computed for {table.laws.game_id}, its report switched on or off ({tests} a track, '
-                         f'{table.tracks_with_scores} tracks with scores: {table.tests_in_scope} tests), at both '
+                         f'{table.tracks_with_scores} tracks with scores; {per_method} a method, {methods} '
+                         f'method{"" if methods == 1 else "s"} with scores: {table.tests_in_scope} tests), at both '
                          f'ends: {lines_of["game_both_ends"]:+.2f}.', '  ')
     lines += wrapped(STANDING_WORDS, '  ')
     return lines

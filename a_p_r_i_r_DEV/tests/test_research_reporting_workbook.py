@@ -21,7 +21,7 @@ from unittest import mock
 import research_fixtures as fx
 import xlsx_read
 from reporting import fair_laws as fl, inventory, measures as ms, printouts, ranking_reports as rr, report_job
-from reporting import track_table as tt, workbook as wb
+from reporting import method_table as mt, track_table as tt, workbook as wb
 from reporting.report_inputs import load_game
 from research import method_flags
 from test_research_reporting_job import command, held, ranked_draws, reports_folder, run_reports
@@ -68,9 +68,23 @@ def table_at(tree: Path, draw: int, game_id: str = fx.GAME) -> rr.Table:
     return rr.make_table(laws, records, draw, rows, answers)
 
 
+def tables_at(tree: Path, draw: int, game_id: str = fx.GAME) -> tuple:
+    """(the ranking table, the method table) of a game of an invented tree through a draw, as table_at makes the
+    first; the second from the methods' stored lists, read again."""
+    records, _ = load_game(tree, game_id)
+    records.role = 'DEV'
+    laws = fl.laws_of_game(game_id)
+    rows = tt.TrackTable(records).through(draw)
+    history = mt.MethodHistory(records)
+    asked = ms.requests_of(laws, rows) | mt.requests_of(history, laws, [rows])
+    answers = fl.answer(laws, asked, steps_per_bit=200)
+    table = rr.make_table(laws, records, draw, rows, answers)
+    return table, mt.make_table(history, table, answers)
+
+
 def book_at(tree: Path, draw: int, game_id: str = fx.GAME) -> xlsx_read.Book:
     """The workbook of a draw, made and read back."""
-    return xlsx_read.Book(wb.workbook_bytes(table_at(tree, draw, game_id)))
+    return xlsx_read.Book(wb.workbook_bytes(*tables_at(tree, draw, game_id)))
 
 
 def drawn(tree: Path, game_id: str, draw: int) -> list:
@@ -129,17 +143,17 @@ class TheWorkbookOfADraw(BothGames):
         tree = self.both()
         for game_id in GAMES:
             book = book_at(tree, LAST[game_id], game_id)
-            self.assertEqual(book.sheet_names, [wb.RANKINGS_SHEET, wb.HIT_RATES_SHEET, wb.LEGENDS_SHEET, wb.FAIR_SHEET,
-                                                wb.NUMBERS_SHEET[game_id]])
-            self.assertEqual(book.tables, 2, 'Rankings and Hit rates')
+            self.assertEqual(book.sheet_names, [wb.RANKINGS_SHEET, wb.METHODS_SHEET, wb.HIT_RATES_SHEET,
+                                                wb.LEGENDS_SHEET, wb.FAIR_SHEET, wb.NUMBERS_SHEET[game_id]])
+            self.assertEqual(book.tables, 3, 'Rankings, Methods and Hit rates')
             self.assertEqual(sum(book.sheet(name).formulas for name in book.sheet_names), 0)
         self.assertEqual(wb.NUMBERS_SHEET, {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'})
 
     def test_the_rankings_sheet_holds_the_csvs_values_numbers_as_numbers_with_the_identity_columns_first(self):
         tree = self.both()
         for game_id in GAMES:
-            table = table_at(tree, LAST[game_id], game_id)
-            sheet = xlsx_read.Book(wb.workbook_bytes(table)).sheet(wb.RANKINGS_SHEET)
+            table, methods = tables_at(tree, LAST[game_id], game_id)
+            sheet = xlsx_read.Book(wb.workbook_bytes(table, methods)).sheet(wb.RANKINGS_SHEET)
             rows = list(csv.DictReader(io.StringIO(rr.csv_report(table))))
             header = sheet.row(1)
             self.assertEqual(header[:2], ['line', 'readout'])
@@ -219,8 +233,8 @@ class TheWorkbookOfADraw(BothGames):
         tree = self.both()
         for game_id in GAMES:
             laws = fl.laws_of_game(game_id)
-            table = table_at(tree, LAST[game_id], game_id)
-            sheet = xlsx_read.Book(wb.workbook_bytes(table)).sheet(wb.FAIR_SHEET)
+            table, methods = tables_at(tree, LAST[game_id], game_id)
+            sheet = xlsx_read.Book(wb.workbook_bytes(table, methods)).sheet(wb.FAIR_SHEET)
             found = {sheet.value(row, 1): (sheet.value(row, 2), sheet.kind(row, 2)) for row in range(1, sheet.height + 1)}
             shown = {sheet.value(row, 1): sheet.number_format(row, 2) for row in range(1, sheet.height + 1)}
             # The owner's review: the divisions are a table, one row each, so that each column holds one kind of
@@ -298,7 +312,7 @@ class TheWorkbookOfADraw(BothGames):
 
     def test_the_same_records_give_the_same_bytes_with_a_fixed_creation_time_and_no_time_of_making(self):
         tree = self.both()
-        first, second = (wb.workbook_bytes(table_at(tree, LAST['POWERBALL'])) for _ in range(2))
+        first, second = (wb.workbook_bytes(*tables_at(tree, LAST['POWERBALL'])) for _ in range(2))
         self.assertEqual(hashlib.sha256(first).hexdigest(), hashlib.sha256(second).hexdigest())
         self.assertIn('2026-01-01T00:00:00Z', xlsx_read.Book(first).created)
         self.assertEqual(xlsx_read.Book(first).created.count('2026-01-01T00:00:00Z'), 2, 'created and modified')
@@ -448,7 +462,9 @@ class ThePresentation(unittest.TestCase):
                     for name in 'ABC' for readout in tt.READOUTS]
             buffer = io.BytesIO()
             book = xlsxwriter.Workbook(buffer, {'in_memory': True})
-            wb.write_legends(book, table_of(laws, rows))
+            from test_research_reporting_reports import no_methods
+            table = table_of(laws, rows)
+            wb.write_legends(book, table, no_methods(table))
             book.close()
             sheet = xlsx_read.Book(buffer.getvalue()).sheet(wb.LEGENDS_SHEET)
             said = {sheet.value(row, 1): sheet.value(row, 2) for row in range(1, sheet.height + 1)}
@@ -633,7 +649,7 @@ class TheNumbersWorksheet(BothGames):
         self.assertEqual(said_of('TOY_N_V1'), (f'first target is draw {draw + 1}', wb.MADE_AFTER, 'blank'))
         self.assertEqual(sheet.fill(rows[('E_901/TOY_F_V1', 'TOP')], columns['Forecast 1']), FORECAST,
                          'an empty cell keeps its group\'s colour')
-        rankings = xlsx_read.Book(wb.workbook_bytes(table_at(tree, draw))).sheet(wb.RANKINGS_SHEET)
+        rankings = xlsx_read.Book(wb.workbook_bytes(*tables_at(tree, draw))).sheet(wb.RANKINGS_SHEET)
         self.assertNotIn('E_901/TOY_N_V1', [rankings.value(row, 1) for row in range(2, rankings.height + 1)],
                          'a method whose first target is the next draw is in the numbers sheet only')
         latest = book_at(tree, fx.LAST_AT_START).sheet('Powerball Numbers')
@@ -803,13 +819,14 @@ class WhichWorkbooksAreKept(fx.JobCase):
         path.write_bytes(b'an older workbook')
         counts = report_job.ReportCounts()
         writer = printouts.ReportWriter(tree, fx.GAME, '2026-12-01 20:10')
+        table, methods = tables_at(tree, fx.LAST_AT_START)
         with mock.patch.object(printouts.os, 'replace', side_effect=PermissionError(13, 'in use')):
-            failure = report_job.make_workbook(fx.GAME, fx.LAST_AT_START, table_at(tree, fx.LAST_AT_START), writer, counts)
+            failure = report_job.make_workbook(fx.GAME, fx.LAST_AT_START, table, writer, counts, methods)
         self.assertIn('could not be replaced', failure)
         self.assertEqual(counts.not_current, {name: report_job.HELD_OPEN})
         self.assertEqual(path.read_bytes(), b'an older workbook')
         self.assertEqual([p.name for p in path.parent.iterdir() if p.name.endswith('.writing')], [])
-        self.assertIsNone(report_job.make_workbook(fx.GAME, fx.LAST_AT_START, None, writer, counts),
+        self.assertIsNone(report_job.make_workbook(fx.GAME, fx.LAST_AT_START, None, writer, counts, None),
                           'a workbook already found held open is not tried again in the same run')
 
     def test_a_workbook_that_cannot_be_written_is_named_kept_pending_and_the_other_reports_are_still_made(self):
@@ -827,7 +844,7 @@ class WhichWorkbooksAreKept(fx.JobCase):
             code, said = fx.run_job(tree)
         self.assertEqual(code, 1, 'the science stands; the job ends not clean')
         folder = reports_folder(tree) / rr.draw_folder(fx.LAST_AT_START)
-        self.assertEqual(sorted(path.suffix for path in folder.iterdir()), ['.csv'] * 2 + ['.txt'] * 17,
+        self.assertEqual(sorted(path.suffix for path in folder.iterdir()), ['.csv'] * 3 + ['.txt'] * 24,
                          'the text and the CSV are made; no workbook and no part of one is left')
         self.assertTrue((reports_folder(tree) / f'ov1/ov1_prevailing_{fx.GAME}.txt').is_file())
         self.assertEqual(held(tree).pending, {fx.LAST_AT_START})

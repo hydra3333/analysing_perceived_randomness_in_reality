@@ -35,6 +35,15 @@ def table_of(laws, rows, draw: int = 1200, **of_records) -> rr.Table:
     return rr.make_table(laws, records, draw, rows, answers)
 
 
+def no_methods(table: rr.Table):
+    """A method table of no methods beside an invented track table: for the sheets and words that need one where
+    the invented rows have no stored lists to read."""
+    from reporting import method_table as mt
+    return mt.MethodTable(laws=table.laws, records=table.records, draw=table.draw, methods=[],
+                          placings={sort.identity: [] for sort in ms.method_sorts_of(table.laws)},
+                          tests_in_scope=table.tests_in_scope)
+
+
 def three_tracks():
     """Three invented Powerball tracks, the third with no scored draw yet."""
     return [a_row('E_901/A', tt.TOP, 40, 62, 3, wins_of(9, d8=1, d9=2)),
@@ -55,6 +64,8 @@ class TheSettings(unittest.TestCase):
         self.assertEqual(settings.formats, {'text': True, 'csv': True, 'workbook': True})
         self.assertEqual(len(settings.sorts_with_text(POWERBALL)), 17)        # phase 1's 16 and MR16.M3.Z
         self.assertEqual(len(settings.sorts_with_text(OZLOTTO)), 12)
+        self.assertEqual(len(settings.method_sorts_with_text(POWERBALL)), 7)    # RAT-92 2.6: each measure's Z
+        self.assertEqual(len(settings.method_sorts_with_text(OZLOTTO)), 5)
         self.assertEqual(rs.read_settings(Path('/nonexistent/tree')).digest(), settings.digest())
 
     def test_a_line_switches_one_sort_and_a_line_left_out_keeps_its_default(self):
@@ -196,7 +207,8 @@ class TheTextReport(unittest.TestCase):
         text = self.report('MR7.MAIN.Z')
         for wanted in ('RANKING - POWERBALL - through draw 1200 - MR7.MAIN.Z', rr.HEADLINE, 'the DEV tree at <TREE>',
                        'Tracks shown: 3; ranked: 2; not ranked: 1', 'tracks ranked in this list: 2',
-                       '26 a track, 2 tracks with scores: 52 tests', 'nothing here is a finding'):
+                       '26 a track, 2 tracks with scores; 10 a method, 1 method with scores: 62 tests',
+                       'nothing here is a finding'):
             self.assertIn(wanted, ' '.join(text.split()), wanted)
         line = f'{ms.yardsticks(2, 46)["list_one_end"]:+.2f}'
         self.assertIn(line, text)

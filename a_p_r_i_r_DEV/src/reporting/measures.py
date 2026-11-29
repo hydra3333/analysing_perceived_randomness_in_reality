@@ -49,6 +49,12 @@ BY_Z, BY_RATE, BY_TOTAL, BY_VALUE, BY_DIVISIONS = 'Z', 'RATE', 'RAW', 'VALUE', '
 # The unit every measure of phase 1 is taken on: one readout of one method (A3; R3 17.3.4A). Phase 2 adds measures
 # of a method's whole ranking and of its TOP and WORST pair, which get tables of their own.
 TRACK = 'track'
+# The unit of the measures of phase 2's method table: one method's whole ranking, or its TOP and WORST pair, one
+# row a method (RAT-92 section 3). Never doubled into two track rows.
+METHOD = 'method'
+# The method sorts that have a text file by default (RAT-92 section 2.6).
+METHOD_DEFAULT_ON = frozenset(('MR5.MAIN.Z', 'MR5.FROZEN.MAIN.Z', 'MR5.FROZEN.PB.Z', 'MR10.MAIN.Z',
+                               'MR10.BOTTOM.MAIN.Z', 'MR11.MAIN.Z', 'MR11.PB.Z'))
 # The owner's weights of the three top divisions in MR1-T (MRD-14; R3 17.6): a declared preference.
 OWNER_WEIGHTS = (Fraction(90, 100), Fraction(7, 100), Fraction(3, 100))
 # The share of chance the conditional yardsticks spread over the tests in scope (A7).
@@ -313,6 +319,69 @@ def sorts_of(laws: GameLaws) -> tuple:
     return tuple(found)
 
 
+@lru_cache(maxsize=None)
+def method_measures_of(laws: GameLaws) -> tuple:
+    """Every measure of the method table (RAT-92 sections 2.3 to 2.5), in the order its columns stand: ten for
+    Powerball (each for both barrels), five for Oz Lotto. Each is a test of its own; MR5 and MR10 (both ends)
+    have approximate figures, MR5.FROZEN and MR11 exact ones."""
+    main_barrel = [
+        ('MR5', 'mean rank of the drawn numbers',
+         'Where the numbers drawn stood in the method\'s whole ranking: the mean of their places, 1 being the '
+         'method\'s favourite; numbers it scored equally share the middle of their places. Lower is better; '
+         'positive Z means the drawn numbers stood nearer the top than luck gives. Approximate: a normal figure, '
+         'not calibrated (R3\'s simulation reference for it is not built).'),
+        ('MR5.FROZEN', 'mean place of the drawn numbers, frozen order',
+         'The same in the frozen ranking as stored, in which ties were put in an order before the draw by the '
+         'ratified tie rule: the places of the numbers drawn are then a fair draw of places, the same law at '
+         'every draw, so the figure is exact. Lower is better; positive Z means nearer the top.'),
+        ('MR10', 'top-weighted gain',
+         'Each place r counts 1 / log2(1 + r), so the very top counts far more (place 1 counts 1.0, place 35 '
+         'about 0.19); a draw\'s gain is the count of the numbers drawn. Positive Z means the drawn numbers stood '
+         'nearer the very top than luck gives. Approximate: a normal figure, not calibrated.'),
+        ('MR10.BOTTOM', 'bottom-weighted gain',
+         'The same counted from the bottom of the ranking. Positive Z means the drawn numbers stood nearer the '
+         'very bottom than luck gives: an inverse placement. Approximate: a normal figure, not calibrated.'),
+        ('MR11', 'TOP against WORST',
+         'At each draw both tickets are scored, the TOP ticket\'s hits less the WORST ticket\'s. Under fair draws '
+         'neither is likelier to win a draw, so the count of TOP\'s wins among the draws that are not tied is an '
+         'exact sign test. Positive Z: the favoured numbers beat the least favoured more often than luck gives; '
+         'negative: an inverse signal.')]
+    barrels = ('MAIN', 'PB') if laws.powerball is not None else ('MAIN',)
+    found = []
+    for base, title, meaning in main_barrel:
+        for barrel in barrels:
+            words = title if barrel == 'MAIN' else f'{title}, the Powerball'
+            found.append(Measure(f'{base}.{barrel}', words, meaning=meaning, tested=True, unit=METHOD))
+    return tuple(found)
+
+
+@lru_cache(maxsize=None)
+def method_sorts_of(laws: GameLaws) -> tuple:
+    """Every sort of the method table (RAT-92 section 2.6), in the order of its measures: seventeen for Powerball
+    and nine for Oz Lotto, of which seven and five have a text file by default."""
+    kinds = {'MR5': (BY_TOTAL, BY_Z), 'MR5.FROZEN': (BY_Z,), 'MR10': (BY_RATE, BY_Z), 'MR10.BOTTOM': (BY_RATE, BY_Z),
+             'MR11': (BY_TOTAL, BY_Z)}
+    found = []
+    for measure in method_measures_of(laws):
+        base = measure.identity.rsplit('.', 1)[0]
+        for kind in kinds[base]:
+            if base == 'MR11' and kind == BY_TOTAL and measure.identity.endswith('.PB'):
+                continue                    # R3 and RAT-92 2.6 give MR11.PB its Z sort alone
+            words = measure.title
+            title = {BY_Z: f'{words} against luck', BY_RATE: f'{words} a draw above luck',
+                     BY_TOTAL: (f'{words}, least first' if base == 'MR5' else f'{words}, the mean difference')}[kind]
+            identity = f'{measure.identity}.{kind}'
+            found.append(Sort(identity=identity, measure=measure.identity, kind=kind, title=title,
+                              file_title=_file_form(title), default_on=identity in METHOD_DEFAULT_ON))
+    return tuple(found)
+
+
+def distinct_method_tests(laws: GameLaws) -> int:
+    """How many distinct tests against luck one method has in the method table: 10 for Powerball and 5 for Oz
+    Lotto (RAT-92 section 7). The approximate tests are counted: they are looked at, so they count."""
+    return sum(1 for measure in method_measures_of(laws) if measure.tested)
+
+
 def canonical_measure(laws: GameLaws, identity: str) -> str:
     """The identity a measure is registered under, for an identity or one of its aliases; for example
     'MR4.C.1' for 'MR4.X.1', and for Powerball 'MR4.ANY' for 'MR4.C.9'. Refuses (KeyError) an unknown one."""
@@ -569,10 +638,13 @@ def typical_greatest_of(tests: int) -> float:
 
 
 def tests_in_scope(laws: GameLaws, rows) -> int:
-    """How many distinct tests the game's table holds: the distinct tests of a track, for every track that has a
-    scored draw. For example 26 x 80 = 2080 for Powerball's eighty tracks. It counts what is computed, whether
-    or not its sort has a text file."""
-    return distinct_tests(laws) * sum(1 for row in rows if row.scored_count > 0)
+    """How many distinct tests the game's reports hold: the distinct tests of a track, for every track that has a
+    scored draw, and the distinct tests of a method, for every method that has one (its TOP row stands for it).
+    For example 26 x 80 + 10 x 40 = 2480 for Powerball's forty methods (RAT-92 section 7). It counts what is
+    computed, whether or not its sort has a text file."""
+    tracks = sum(1 for row in rows if row.scored_count > 0)
+    methods = sum(1 for row in rows if row.scored_count > 0 and row.readout == 'TOP')
+    return distinct_tests(laws) * tracks + distinct_method_tests(laws) * methods
 
 
 def yardsticks(tracks_in_list: int, tests_in_game: int) -> dict:

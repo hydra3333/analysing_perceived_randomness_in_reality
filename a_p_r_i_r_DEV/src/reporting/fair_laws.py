@@ -78,6 +78,9 @@ ROUNDING_UNIT = 2.0 ** -53
 OUTWARD_SAFETY = 4
 # The first word of each kind of request (see the request functions below).
 BINOMIAL_REQUEST, MAIN_REQUEST, SUM_REQUEST, EQUAL_SAY_REQUEST, RARITY_REQUEST = 'BINOMIAL', 'MAIN', 'SUM', 'EQ', 'MR1'
+# The request of MR5.FROZEN (phase 2, RAT-92 section 2.3): the total of the places, in a frozen ranking, of the
+# numbers drawn.
+PLACES_REQUEST = 'PLACES'
 
 
 class LawFault(ValueError):
@@ -272,6 +275,28 @@ def sum_request(draws: int, observed: int) -> tuple:
 def equal_say_request(draws: int, main_observed: int, powerball_observed: int) -> tuple:
     """Ask for the tails of MR17.EQ for these two totals over `draws` draws."""
     return EQUAL_SAY_REQUEST, draws, main_observed, powerball_observed
+
+
+def places_request(barrel: int, drawn: int, draws: int, observed: int) -> tuple:
+    """Ask for the tails of a total of `observed` places over `draws` draws, `drawn` numbers drawn at a draw from a
+    barrel of `barrel` (MR5.FROZEN), for example places_request(35, 7, 291, 5000). The tails are answered with the
+    favourable end first: a low total is favourable (the numbers drawn stood near the top)."""
+    return PLACES_REQUEST, barrel, drawn, draws, observed
+
+
+def places_one_draw(barrel: int, drawn: int) -> tuple:
+    """The exact law of the total of the places of `drawn` numbers drawn from a barrel of `barrel`, the places a
+    fair draw of `drawn` of 1 .. barrel: the chances of a total of drawn x (drawn + 1) / 2, the least, and every
+    total after it. For example for 35 and 7 the totals run from 28 to 224, and luck's mean total is 126."""
+    ways = [dict() for _ in range(drawn + 1)]
+    ways[0][0] = 1
+    for place in range(1, barrel + 1):
+        for taken in range(drawn - 1, -1, -1):
+            for total, count in list(ways[taken].items()):
+                ways[taken + 1][total + place] = ways[taken + 1].get(total + place, 0) + count
+    least = drawn * (drawn + 1) // 2
+    choices = math.comb(barrel, drawn)
+    return tuple(Fraction(ways[drawn].get(total, 0), choices) for total in range(least, max(ways[drawn]) + 1))
 
 
 def rarity_request(draws: int, wins) -> tuple:
@@ -619,6 +644,35 @@ def answer_totals(laws: GameLaws, requests, answers: dict) -> None:
                                                    powerball_chances, offsets)
 
 
+def answer_places(laws: GameLaws, requests, answers: dict) -> None:
+    """Answer every MR5.FROZEN request, walking n upward once for each barrel and keeping no law. Each Tails has
+    the favourable end as its P_up: P_up = P(total <= observed), P_lo = P(total >= observed); both include the
+    observed total. A tail below the reporting limit is a bound, as for MR7.MAIN (A5.2; the reviewer's P2-D02).
+
+    Refuses (LawFault) a total that cannot be, and a law that has lost chance.
+    """
+    by_barrel = {}
+    for request in requests:
+        _, barrel, drawn, draws, observed = request if len(request) == 5 else (None,) * 5
+        least = drawn * (drawn + 1) // 2 if type(drawn) is int else None
+        if (type(barrel) is not int or type(drawn) is not int or not 1 <= drawn < barrel or type(draws) is not int
+                or draws < 1 or type(observed) is not int
+                or not draws * least <= observed <= draws * (least + drawn * (barrel - drawn))):
+            raise LawFault(f'{laws.game_id}: {request!r} asks for a total of places that cannot be.')
+        by_barrel.setdefault((barrel, drawn), {}).setdefault(draws, []).append(request)
+    for (barrel, drawn), by_draws in by_barrel.items():
+        law = TotalLaw(f'the places of {drawn} numbers of {barrel}', places_one_draw(barrel, drawn))
+        least = drawn * (drawn + 1) // 2
+        for draws in range(1, max(by_draws) + 1):
+            law.advance()
+            if draws not in by_draws:
+                continue
+            at_least, at_most = law.tails()
+            for request in by_draws[draws]:
+                place = request[4] - draws * least
+                answers[request] = tails_of_values(float(at_most[place]), float(at_least[place]))
+
+
 def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT) -> dict:
     """Answer everything a run asks of a game's fair-draw laws, each law walked upward in n once.
 
@@ -627,7 +681,8 @@ def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT) -> 
     Returns {request: Tails}, for example {('MAIN', 291, 420): Tails(...), ...}. No law is kept afterwards.
     Refuses (LawFault) a request it does not know or that cannot be, and a law that has lost chance.
     """
-    sorted_out = {BINOMIAL_REQUEST: [], MAIN_REQUEST: [], SUM_REQUEST: [], EQUAL_SAY_REQUEST: [], RARITY_REQUEST: []}
+    sorted_out = {BINOMIAL_REQUEST: [], MAIN_REQUEST: [], SUM_REQUEST: [], EQUAL_SAY_REQUEST: [], RARITY_REQUEST: [],
+                  PLACES_REQUEST: []}
     for request in set(requests):
         if not isinstance(request, tuple) or not request or request[0] not in sorted_out:
             raise LawFault(f'{laws.game_id}: {request!r} is not a request this file knows. Use the request '
@@ -637,4 +692,5 @@ def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT) -> 
     answer_binomials(laws, sorted_out[BINOMIAL_REQUEST], answers)
     answer_totals(laws, sorted_out[MAIN_REQUEST] + sorted_out[SUM_REQUEST] + sorted_out[EQUAL_SAY_REQUEST], answers)
     answer_rarity(laws, sorted_out[RARITY_REQUEST], steps_per_bit, answers)
+    answer_places(laws, sorted_out[PLACES_REQUEST], answers)
     return answers

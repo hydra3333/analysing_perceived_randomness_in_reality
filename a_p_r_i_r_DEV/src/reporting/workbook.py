@@ -6,6 +6,9 @@ What this file is for
                       Excel table with filters, its heading row and the two identity columns frozen; each
                       measure's columns together and shaded as a group, the owner's MR1-T in bright yellow, the
                       rank columns of the agreed sorts in orange; opened in the order of MR1-T's ranks;
+      Methods         the method table (reporting/method_reports.py): one row a method, MR5, MR5.FROZEN, MR10,
+                      MR10.BOTTOM and MR11, the same values as the method CSV, as an Excel table with filters,
+                      each measure's columns shaded as a group, numbers shown by kind;
       Hit rates       MR16 (reporting/hit_rates.py): one row for each track and kind of success, its rate, the
                       exact interval, the Z, what 3 sigma needs and the power, as an Excel table with filters;
       Legends         what a rank is, the opening order and the colours; every column by its own heading; every
@@ -29,12 +32,13 @@ Which part of the design it carries out
     owner's stage 1.5 review (decision log entries 470 to 472): display formats, groups and colours, the opening
     order, the Legends by heading. Presentation only: no value, rank or tag is changed by any of it. The phase 2
     design, RAT-92 (doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md), sections 3 and 4: the Hit rates
-    sheet.
+    sheet, the Methods sheet, their Legends, and luck's figures of MR5 and MR11 on the Fair reference.
 
 Which of the project's own modules it uses
     evaluation.divisions       the game's rules for the Fair reference: the barrels' sizes and which matches win
                                which division (read, never changed; no prize table is written here)
     reporting.hit_rates        the hit-rate table's values and column definitions (MR16)
+    reporting.method_reports   the method table's values, column definitions and worked examples
     reporting.ranking_reports  the table's values, the column definitions, the legends' words, the worked examples
     reporting.measures         the registry of measures and sorts, the yardsticks
     reporting.track_table      the readouts and the names of their keys in a stored line
@@ -53,7 +57,7 @@ from datetime import datetime
 from fractions import Fraction
 
 from evaluation import divisions
-from reporting import hit_rates, measures, ranking_reports, track_table
+from reporting import hit_rates, measures, method_reports, ranking_reports, track_table
 from research.forecast_engine import FORECAST, INSUFFICIENT_HISTORY, METHOD_FAILED
 from research.game_state import MAIN_BARREL
 
@@ -73,6 +77,8 @@ RANKINGS_SHEET, LEGENDS_SHEET, FAIR_SHEET = 'Rankings', 'Legends', 'Fair referen
 HIT_RATES_SHEET = 'Hit rates'
 # The columns of the Hit rates sheet that say which row it is; they are put first and frozen.
 HIT_RATE_IDENTITY = ('line', 'readout', 'event')
+METHODS_SHEET = 'Methods'
+METHOD_IDENTITY = ('line',)
 NUMBERS_SHEET = {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'}
 # The creation time every workbook is given, so that the same records give the same bytes. It is not a time of
 # making: that is in made_times.csv, like every report's.
@@ -386,6 +392,81 @@ def write_rankings(book, table) -> None:
     sheet.autofit()
 
 
+def group_fills(columns) -> dict:
+    """{column name: fill} of a table whose measures' columns are shaded as groups, in the two shades of
+    GROUP_FILLS by turns, in the order of the columns; the columns of the file and of the line have none."""
+    fills, shade_of = {}, {}
+    for column in columns:
+        if column.group == ranking_reports.CORE_GROUP:
+            continue
+        shade_of.setdefault(column.group, GROUP_FILLS[len(shade_of) % len(GROUP_FILLS)])
+        fills[column.name] = shade_of[column.group]
+    return fills
+
+
+def write_methods(book, methods) -> None:
+    """The Methods sheet: the method CSV's values (method_reports.values), the line first, as a table with
+    filters, in method order; each number shown in the format of its column's kind and each measure's columns
+    shaded as a group. No value differs from the CSV's."""
+    header, rows = method_reports.values(methods)
+    columns = method_reports.columns(methods.laws)
+    kinds = {column.name: column.kind for column in columns}
+    fills = group_fills(columns)
+    order = [header.index(name) for name in METHOD_IDENTITY]
+    order += [index for index in range(len(header)) if index not in order]
+    sheet = book.add_worksheet(METHODS_SHEET)
+    made = {}
+
+    def cell_format(name: str, heading: bool = False):
+        """The format of a column's cells, or of its heading: its fill, and for a cell its number format."""
+        properties = {'bold': True} if heading else {}
+        if name in fills:
+            properties.update(bg_color=fills[name], border=1, border_color=GRID_COLOUR)
+        if not heading and kinds[name] in NUMBER_FORMATS:
+            properties['num_format'] = NUMBER_FORMATS[kinds[name]]
+        key = tuple(sorted(properties.items()))
+        if key not in made:
+            made[key] = book.add_format(properties)
+        return made[key]
+
+    if rows:
+        sheet.add_table(0, 0, len(rows), len(header) - 1,
+                        {'name': 'Methods', 'style': 'Table Style Light 1', 'autofilter': True,
+                         'columns': [{'header': header[index], 'header_format': cell_format(header[index], True)}
+                                     for index in order]})
+    else:
+        for column, index in enumerate(order):
+            sheet.write_string(0, column, header[index], cell_format(header[index], True))
+    for row_number, row in enumerate(rows, start=1):
+        for column, index in enumerate(order):
+            write_cell(sheet, row_number, column, row[index], cell_format(header[index]))
+    sheet.freeze_panes(1, len(METHOD_IDENTITY))
+    sheet.autofit()
+
+
+def method_legend_lines(methods) -> list:
+    """The Legends' part for the Methods sheet: what it is, every column by its own heading, the method measures,
+    and the method sorts with a worked example from the first ranked line of each."""
+    laws = methods.laws
+    columns = method_reports.columns(laws)
+    by_name = {column.name: column for column in columns}
+    in_sheet_order = list(METHOD_IDENTITY) + [column.name for column in columns if column.name not in METHOD_IDENTITY]
+    lines = [('', ''), (f'THE {METHODS_SHEET.upper()} SHEET (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11): every column '
+                        f'by its own heading, in the sheet\'s order', None),
+             (f'What the {METHODS_SHEET} sheet is', method_reports.UNIT_WORDS + ' ' + method_reports.APPROXIMATE_NOTE)]
+    lines += [(f'{name} ({METHODS_SHEET})', by_name[name].words + '.') for name in in_sheet_order]
+    lines += [('', ''), ('THE METHOD MEASURES: what each one computes', None)]
+    lines += [(f'{measure.identity} (the measure)', f'{measure.title}: {measure.meaning}')
+              for measure in measures.method_measures_of(laws)]
+    lines += [('', ''), ('THE METHOD SORTS: each ordering of the methods, with a worked example from its first ranked '
+                         'line', None)]
+    for sort in measures.method_sorts_of(laws):
+        example = ' '.join(line.strip() for line in method_reports.worked_example(
+            methods, sort, methods.placings[sort.identity]))
+        lines.append((f'{sort.identity} (the sort)', f'{sort.title}. {example}'))
+    return lines
+
+
 def write_hit_rates(book, table) -> None:
     """The Hit rates sheet: the hit-rate CSV's values (hit_rates.values), the three identity columns first, as a
     table with filters, each number shown in the format of its column's kind. No value differs from the CSV's."""
@@ -497,10 +578,10 @@ def colour_words(laws) -> str:
     return words + ' The colours are aids to finding a column. They are not findings and select nothing.'
 
 
-def write_legends(book, table) -> None:
-    """The Legends sheet: what a rank is, the opening order and the colours; every column of the Rankings sheet
-    by its own heading, in the sheet's order; every measure, sort (with a worked example), tag and rule. From the
-    definitions the CSV's header and its companion text are made from."""
+def write_legends(book, table, methods) -> None:
+    """The Legends sheet: what a rank is, the opening order and the colours; every column of the Rankings, Hit
+    rates and Methods sheets by its own heading, in the sheet's order; every measure, sort (with a worked
+    example), tag and rule. From the definitions the CSVs' headers and their companion texts are made from."""
     laws = table.laws
     columns = {column.name: column for column in ranking_reports.column_definitions(laws)}
     in_sheet_order = list(IDENTITY_COLUMNS) + [name for name in columns if name not in IDENTITY_COLUMNS]
@@ -520,6 +601,7 @@ def write_legends(book, table) -> None:
               ('What it is', HIT_RATES_WORDS)]
     lines += [(f'{name} ({HIT_RATES_SHEET})', hit_rate_columns[name].words + '.') for name in
               list(HIT_RATE_IDENTITY) + [name for name in hit_rate_columns if name not in HIT_RATE_IDENTITY]]
+    lines += method_legend_lines(methods)
     lines += [('', ''), ('THE MEASURES: what each one computes', None)]
     for measure in measures.measures_of(laws):
         words = f'{measure.title}: {measure.meaning}'
@@ -593,7 +675,7 @@ def rule_lines(game_id: str) -> list:
     return lines
 
 
-def write_fair_reference(book, table) -> None:
+def write_fair_reference(book, table, methods) -> None:
     """The Fair reference sheet: the game's rules, a table of its divisions (each one's chance a draw written out
     in full, "one in" and bits of surprise), luck's expectations a draw, what the tails and Z mean, and the
     yardsticks with their scopes."""
@@ -622,7 +704,19 @@ def write_fair_reference(book, table) -> None:
     if laws.powerball is not None:
         lines.append(('Powerball hits', float(laws.powerball), EXPECTATION_FORMAT))
     lines += [('Prizes of any division', float(1 - laws.no_prize), EXPECTATION_FORMAT),
-              ('Bits of surprise (MR1)', laws.expected_bits_a_draw, EXPECTATION_FORMAT),
+              ('Bits of surprise (MR1)', laws.expected_bits_a_draw, EXPECTATION_FORMAT)]
+    for measure in measures.method_measures_of(laws):
+        luck = method_reports.expected_of(laws, measure.identity)
+        if luck is not None:
+            lines.append((f'{measure.identity}: {measure.title}', float(luck), EXPECTATION_FORMAT))
+        if measure.identity.startswith('MR11'):
+            wins, losses, ties = method_reports.pair_chances_of(laws, measure.identity)
+            lines += [(f'{measure.identity}: the chance a draw that TOP has more hits', float(wins), CHANCE_FORMAT),
+                      (f'{measure.identity}: the chance a draw that WORST has more hits', float(losses),
+                       CHANCE_FORMAT),
+                      (f'{measure.identity}: the chance a draw of a tie', float(ties), CHANCE_FORMAT)]
+    lines += [('MR10, MR10.BOTTOM', 'Luck\'s gain a draw depends on each method\'s own ties, so it is shown on '
+                                    'the method\'s own row of the Methods sheet.'),
               ('', ''), ('THE TAILS AND Z', None)]
     lines += [(name, ranking_reports.CRITERION_WORDS[name] + '.') for name in ('P_up', 'P_lo', 'Z')]
     yard = measures.yardsticks(table.tracks_with_scores, table.tests_in_scope)
@@ -635,8 +729,10 @@ def write_fair_reference(book, table) -> None:
                yard['illustrative'], YARDSTICK_FORMAT),
               (f'This list: 0.05 shared over {tracks} tracks at one end', yard['list_one_end'], YARDSTICK_FORMAT),
               (f'This list: 0.05 shared over both ends ({2 * tracks})', yard['list_both_ends'], YARDSTICK_FORMAT),
-              (f'The game: 0.05 shared over all {tests} tests at both ends', yard['game_both_ends'],
-               YARDSTICK_FORMAT),
+              ('Methods with scores', methods.methods_with_scores, COUNT_FORMAT),
+              ('Distinct tests a method', measures.distinct_method_tests(laws), COUNT_FORMAT),
+              (f'The game: 0.05 shared over all {tests} tests (the tracks\' and the methods\') at both ends',
+               yard['game_both_ends'], YARDSTICK_FORMAT),
               ('What they are', ranking_reports.STANDING_WORDS + ' The illustrative line is not an estimate for '
                                 'these tracks, which depend on each other.')]
     sheet = book.add_worksheet(FAIR_SHEET)
@@ -752,10 +848,11 @@ def write_numbers(book, table) -> None:
     sheet.freeze_panes(2, span('readout')[1] + 1)
 
 
-def workbook_bytes(table) -> bytes:
+def workbook_bytes(table, methods) -> bytes:
     """The workbook of a table's draw, as the bytes of an .xlsx file.
 
-    table: the ranking_reports.Table of the draw, with its game's records.
+    table: the ranking_reports.Table of the draw, with its game's records.  methods: the draw's
+    method_table.MethodTable.
     Returns the file's bytes; the same records and settings give the same bytes.
     Refuses: ImportError if XlsxWriter is not in the tree's Python (the caller says what to do); WorkbookFault if
     the records do not hold what the numbers worksheet needs.
@@ -767,10 +864,14 @@ def workbook_bytes(table) -> bytes:
     book.set_properties({'title': f'Rankings - {table.laws.game_id} - through draw {table.draw}',
                          'created': FIXED_CREATED,
                          'comments': 'A descriptive order. It selects nothing. No formula: every cell is a value.'})
+    if (methods.laws.game_id, methods.draw) != (table.laws.game_id, table.draw):
+        raise WorkbookFault(f'{table.laws.game_id} draw {table.draw}: the method table given is of '
+                            f'{methods.laws.game_id} draw {methods.draw}. The reporting part is at fault; report it.')
     write_rankings(book, table)
+    write_methods(book, methods)
     write_hit_rates(book, table)
-    write_legends(book, table)
-    write_fair_reference(book, table)
+    write_legends(book, table, methods)
+    write_fair_reference(book, table, methods)
     write_numbers(book, table)
     book.close()
     return buffer.getvalue()

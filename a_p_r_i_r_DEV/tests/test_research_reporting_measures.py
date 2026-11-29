@@ -461,7 +461,8 @@ class TheYardsticks(unittest.TestCase):
     def test_they_count_the_tracks_and_tests_actually_in_scope(self):
         rows = [a_row('E_901/A', tt.TOP, 40, 62, 3, wins_of(9)), a_row('E_901/A', tt.WORST, 40, 50, 1, wins_of(9)),
                 a_row('E_902/C', tt.TOP, 0, 0, 0, wins_of(9))]
-        self.assertEqual(ms.tests_in_scope(POWERBALL, rows), 26 * 2)       # the track with no scored draw has no test
+        # The track with no scored draw has no test; the one method with scores has the method table's ten.
+        self.assertEqual(ms.tests_in_scope(POWERBALL, rows), 26 * 2 + 10 * 1)
         self.assertNotEqual(ms.yardsticks(2, 46)['list_one_end'], ms.yardsticks(80, 46)['list_one_end'])
         self.assertEqual(ms.yardsticks(0, 0), {'illustrative': None, 'list_one_end': None, 'list_both_ends': None,
                                                'game_both_ends': None})
@@ -750,7 +751,7 @@ class TheTrackTableOnTreesTheJobHasFilled(fx.JobCase):
                 for identity, placings in every.items():
                     self.assertEqual(sorted(p.row_index for p in placings), list(range(len(rows))), (draw, identity))
                     self.assertEqual([p for p in placings if p.rank is None], [], (draw, identity))
-            self.assertEqual(ms.tests_in_scope(laws, rows), ms.distinct_tests(laws) * 4)
+            self.assertEqual(ms.tests_in_scope(laws, rows), ms.distinct_tests(laws) * 4 + ms.distinct_method_tests(laws) * 2)
 
     def test_the_new_files_are_in_the_reporting_part_and_leave_the_engines_fingerprint_alone(self):
         living = Path(code_identity.__file__).resolve().parents[2]
