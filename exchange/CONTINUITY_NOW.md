@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 21:24 Australia/Adelaide (entry 460: MEASURE in DEV).
+**Last updated:** 29 November 2026, 21:35 Australia/Adelaide (entry 462: the summary lines, `e9be34c`).
 
 ## For the owner: NOW
 
+- **THE SUMMARY LINES AND THE MANUAL'S MEASURED TIMES ARE COMMITTED (entry 462; 29 November 2026), `e9be34c`.** The
+  trees keep every draw's text and CSV reports and the latest workbook (entry 461). **Waiting on the reviewer:**
+  its reading. **Then (the owner, in DEV):** pull, flag INFRA, delete both `reports` folders, `Run_Reports.bat
+  ALL`; **then route B** (`Install.bat PROD`, `Run_Reports.bat ALL` in PROD, `Copy_From_PROD.bat both QA`).
 - **MEASURE IN DEV IS DONE (entry 460; 29 November 2026).** ALL about 3 minutes and 579 MB for both games; ALL
   with every workbook about 5 minutes and 701 MB. **Waiting on the owner:** what DEV, QA and PROD keep (Claude's
   recommendation), and whether the two summary-line faults and the manual's measured times are fixed before

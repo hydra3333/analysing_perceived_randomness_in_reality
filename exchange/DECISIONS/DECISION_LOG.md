@@ -10942,3 +10942,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
   The three: the `seconds:` line's shared counter; "other report files" counting the ranking files; the manual's
   measured times (entry 460) in place of "not yet measured".
 - Next numbers: EX_334 (Claude's); entry 462; RAT-87.
+
+## 462. 29 November 2026, 21:35 - CLAUDE: the summary lines and the manual's measured times (`e9be34c`)
+
+- **For the reviewer's reading, before route B (the owner, entry 461).** `src/reporting/report_job.py`: the
+  rows' timer has its own counter (`TABLE_ROWS_SECONDS`), so "tables" and "CSV" in the `seconds:` line are no
+  longer one figure printed twice; the print-outs and the CSV's companion text have their own counter
+  (`OTHER_FILES_WRITTEN`), so "other report files written" no longer counts the ranking files. The research job's
+  own count is unchanged. No figure of any report was or is affected.
+- **The manual:** section 2's "not yet measured" replaced by entry 460's times and sizes, what the trees keep
+  (entry 461) and route B's `Run_Reports.bat ALL` in PROD (entry 458); sections 3 and 9 say "about 3 minutes".
+- **Evidence (the author's):** 3 new tests (none covered these lines before); 3 of 3 planted faults caught, two
+  of them the original faults. 529 tests pass; pyflakes clean; 292 files, 0 file-form faults. Engine
+  `7010d3cec419...` and updater `69f204cea1c2...` unchanged; reporting now `cccbfe58b8e0...`.
+- **Then, on the reviewer's pass and the owner's go, in DEV:** pull; `Make_Installable.bat INFRA` and the flag
+  committed; both games' `reports` folders deleted and `Run_Reports.bat ALL` (entry 461); then route B.
+- Next numbers: EX_334 (Claude's); entry 463; RAT-87.
