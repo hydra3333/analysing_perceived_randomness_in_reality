@@ -11521,3 +11521,13 @@ section 17.2 (unpack it into a new folder, never over the clone).
   overnight, as said then (it was announced but the turn ended).
 - **Waiting on the reviewer:** its focused recheck of `e99d814`. **Next (Claude, on the owner's word):** P2-S2.
 - Next numbers: EX_334 (Claude's); entry 491; RAT-93.
+
+## 491. 30 November 2026, 09:28 - REVIEWER: FINAL PASS of P2-S1 (06f7cab, e99d814); P2-S2 begun
+
+- **The reviewer, relayed by the owner: "P2-S1 corrective commit e99d814, entry 490 - FINAL PASS."** "P2-S1-C01
+  and P2-S1-C02 both CLOSED." "Entire P2-S1 accepted." Engine `7010d3cec419` and updater `69f204cea1c2`
+  unchanged; reporting `af3f07a99bff`. "No further corrections, tests, refinements or administrative work
+  requested. Proceed with P2-S2 under the existing owner's authority."
+- **P2-S2 begun** (the method table: MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11; its CSV, text sorts, sheet and
+  Legends), on Opus, under the owner's go of entry 488. Not installed until after P2-S6.
+- Next numbers: EX_334 (Claude's); entry 492; RAT-93.

@@ -4,10 +4,12 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 09:24 Australia/Adelaide (entry 490: P2-S1 corrected, `e99d814`).
+**Last updated:** 30 November 2026, 09:28 Australia/Adelaide (entry 491: P2-S1 FINAL PASS; P2-S2 begun).
 
 ## For the owner: NOW
 
+- **P2-S1 HAS THE REVIEWER'S FINAL PASS; P2-S2 IS BEGUN (entry 491; 30 November 2026).** P2-S1: `06f7cab`,
+  `e99d814`. **Now (Claude, Opus):** P2-S2, the method table. Nothing to install until after P2-S6.
 - **P2-S1: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 490; 30 November 2026): `e99d814`.** Two small
   corrections (a shared rank on equal keys; rare probabilities written out). **Waiting on the reviewer:** its
   focused recheck. **Next (Claude, on the owner's word):** P2-S2, the method table (not yet begun).
