@@ -11429,3 +11429,17 @@ section 17.2 (unpack it into a new folder, never over the clone).
   to 9 (the colour on an agreed sort; the default text files; the four charts).
 - **No code before the design is agreed.** The Fable task is finished again; the rest is Opus.
 - Next numbers: EX_334 (Claude's); entry 486; RAT-92.
+
+## 486. 30 November 2026, 03:46 - OWNER: "yes to all" on the phase 2 design's rows; plain-English descriptions asked
+
+- **The owner: "yes to all."** The rows of design v0.2's ledger that were asked of him are agreed: 1 (MR5.FROZEN
+  beside MR5), 2 (MR10's Z as R3 defines it, labelled approximate), 3 (MR10's descriptive sort by gain a draw
+  above luck), 4 (approximate tests counted in the yardsticks), 7 (on an agreed sort the orange or pink stays on
+  the rank column; tan or blue on its heading and tags column), 8 (the default text files of section 2.6), 9
+  (the four charts of section 6). The reviewer had agreed 1 to 4 and supported 7 to 9 (entry 484).
+- **The owner asks more:** for the section "tracks that stand high, or low, in several lists" (his agreement
+  idea), "also include in it a good description in plain english about what is being shown and the same for
+  the blue rare alarm and the At a glance sheet." Claude drafts the three descriptions for his reading; they go
+  into the consolidated design with the reviewer's recheck of v0.2, and into the workbook as written there.
+- **The owner sent the v0.2 blurb to the reviewer.** Waiting on its recheck. No code before the design is agreed.
+- Next numbers: EX_334 (Claude's); entry 487; RAT-92.

@@ -4,11 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 03:40 Australia/Adelaide (entry 485: the owner's blue and tan; design
-v0.2).
+**Last updated:** 30 November 2026, 03:46 Australia/Adelaide (entry 486: the owner's "yes to all";
+descriptions asked).
 
 ## For the owner: NOW
 
+- **THE OWNER'S "YES TO ALL" ON DESIGN v0.2's ROWS (entry 486; 30 November 2026);** and he asks for a good
+  plain-English description in the workbook of the "stands high in several lists" section, the blue alarm and
+  the At a glance sheet. Claude has drafted the three for his reading. **Waiting on the reviewer:** its recheck
+  of v0.2 (`5d17177`). **Then:** one consolidated design with the descriptions, for ratification as an addition
+  to RAT-74; then code on Opus.
 - **PHASE 2 DESIGN v0.2 IS WRITTEN (entry 485; 30 November 2026): `5d17177`,**
   `exchange/Claude_Reporting_Phase_2_Design_v0_2_20261130.md`. The reviewer's eight corrections are taken in;
   blue is the reviewer's rare alarm; light tan marks each report's five pointers; the "At a glance" sheet is
