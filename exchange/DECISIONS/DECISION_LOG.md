@@ -11286,3 +11286,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **No STOP anywhere.** Engine `7010d3cec419` and updater `69f204cea1c2` unchanged; reporting `ba1594fe6bde`.
 - **Then:** the QA copy's end confirmed; H-1's refresh; stage 1.5 continues; phases 2 and 3 on the owner's go.
 - Next numbers: EX_334 (Claude's); entry 480; RAT-91.
+
+## 480. 30 November 2026, 02:56 - OWNER: QA made PROD's twin again; RAT-91, H-1 v25 ratified in advance
+
+- **QA (output relayed):** `Copy_From_PROD.bat both QA`: backup
+  `T:\a_p_r_i_r_backups\QA\QA_20261130_024457_before_copy_from_PROD.zip`; "the QA tree's src folder and
+  launchers are now PROD's"; "14 files of accepted results and 10654 files of computed results are now PROD's";
+  QA's own job 02:45 to 02:52 with no rebuild (0 forecasts, 0 scores, 0 series files) and 7,640 and 2,839 report
+  files; backup `QA_20261130_025115_after_job.zip`; "Copy finished: the QA tree's results are up to date with
+  what it now holds." **The presentation slice is in all three trees;** reporting `ba1594fe6bde`, engine
+  `7010d3cec419` and updater `69f204cea1c2` unchanged. No STOP anywhere.
+- **The owner: "looks good. refresh H-1 and ratified in advance. quick glance at txt and csv and ok so far, i
+  think we move on to next steps, please list them."**
+- **RAT-91: H-1 v25 ratified in advance and installed:**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v25.md` (SHA-256 `12bff4a5eee2...`) and its blurb
+  (SHA-256 `49f75bc2e2f0...`), ASCII and CRLF, written straight into `doc/HANDOVER/`. It replaces H-1 v24
+  (RAT-87): stage 1.5 begun, the presentation slice built and installed, item 7 deferred to phase 2's design,
+  the lessons of 30 November. **Handovers in force:** H-1 v25 (RAT-91), H-2 v22 (RAT-89).
+- **Next, on the owner's word:** stage 1.5 continues (the text reports in depth, the `next` and OV-1 files,
+  selected draws) or he declares it done; then phases 2 and 3 of the reporting part, each new measure's
+  statistics and item 7 on Fable first. The routine: `Run_Research.bat` in PROD after Tuesday's Oz Lotto draw.
+- Next numbers: EX_334 (Claude's); entry 481; RAT-92.
