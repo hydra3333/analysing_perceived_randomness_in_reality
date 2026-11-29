@@ -11214,3 +11214,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **H-1 is due for a refresh** (v24 predates stage 1.5); proposed for after the installs, so that it records
   the trees as they then stand.
 - Next numbers: EX_334 (Claude's); entry 476; RAT-90.
+
+## 476. 30 November 2026, 01:35 - OWNER: RAT-90, the manual's new words ratified; GO to install the slice
+
+- **The owner: "1. ratified. 2. go install".**
+- **RAT-90:** the operations manual's new words of the presentation slice (section 2: "How the Rankings sheet is
+  set out", the CSV read by column name, the gold shading of a prize), after the reviewer's FINAL PASS (entry
+  475). The manual's header records it (`a44b74e`: three header lines, nothing else). It stays edition 3.
+- **GO to install the presentation slice** (`8333f83`, `e05743e`, `a44b74e`), by route B as on 29 November:
+  DEV (pull, `Make_Installable.bat INFRA`, commit the flag, `Run_Reports.bat ALL`, and a look at the new workbook
+  in Excel: its first on-screen check), then `Install.bat PROD`, then `Copy_From_PROD.bat both QA`. Engine
+  `7010d3cec419` and updater `69f204cea1c2` unchanged, so no rebuild; reporting `b94dc448fcc9`; each tree makes
+  its reports again (about 3 minutes after `ALL`). The owner runs every command; neither AI runs anything.
+- **If the workbook looks wrong on screen** (a shade, a format): stop before PROD and say so; it is a small
+  change to the reporting part.
+- **Then:** H-1's refresh; stage 1.5 continues; phases 2 and 3 on the owner's go.
+- Next numbers: EX_334 (Claude's); entry 477; RAT-91.

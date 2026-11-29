@@ -4,11 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 01:32 Australia/Adelaide (entry 475: FINAL PASS of the presentation
+**Last updated:** 30 November 2026, 01:35 Australia/Adelaide (entry 476: RAT-90; GO to install the
 slice).
 
 ## For the owner: NOW
 
+- **RAT-90 AND THE GO TO INSTALL THE PRESENTATION SLICE (entry 476; 30 November 2026).** The manual's new words
+  are ratified. **The owner is installing, route B:** DEV (`git pull`, `Make_Installable.bat INFRA`, commit the
+  flag, `Run_Reports.bat ALL`, look at the workbook in Excel), `Install.bat PROD`, `Copy_From_PROD.bat both QA`.
+  No rebuild (engine `7010d3cec419`); reporting `b94dc448fcc9`; about 3 minutes of reports a tree. **Waiting on
+  the owner:** his output, and how the workbook looks. **Then:** H-1's refresh; stage 1.5 continues.
 - **THE PRESENTATION SLICE HAS THE REVIEWER'S FINAL PASS (entry 475; 30 November 2026):** `8333f83` and
   `e05743e`; reporting `b94dc448fcc9`, engine unchanged. **Waiting on the owner, two things:** (1) ratify the
   manual's new words (it would be RAT-90); (2) his GO to install: pull in DEV, `Make_Installable.bat INFRA`,
