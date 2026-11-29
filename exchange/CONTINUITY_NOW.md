@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 23:01 Australia/Adelaide (entry 467: RAT-87, H-1 v24).
+**Last updated:** 29 November 2026, 23:05 Australia/Adelaide (entry 468: RAT-88, H-2 v20).
 
 ## For the owner: NOW
 
+- **RAT-88: H-2 v20 IS INSTALLED (entry 468; 29 November 2026). Both handovers are current:** H-1 v24 (RAT-87)
+  and H-2 v20 (RAT-88). Reporting phase 1 is complete in all three trees. **Next, on the owner's word:** his
+  review of the reporting (roadmap stage 1.5); phases 2 and 3. **The routine:** `Run_Research.bat` in PROD after
+  each draw. Nothing is on hold.
 - **RAT-87: H-1 v24 IS INSTALLED; REPORTING PHASE 1 IS COMPLETE (entry 467; 29 November 2026).** All three trees
   run the reporting work. **The routine is unchanged:** `Run_Research.bat` in PROD after each draw. **Next, on the
   owner's word:** his review of the reporting (roadmap stage 1.5); phases 2 and 3 of the reporting part. **In
@@ -1584,6 +1588,9 @@ durable EX messages are authoritative.
 
 ## If a chat ends
 
+- **From RAT-88 (entry 468; 29 November 2026): ChatGPT reviewer chat ended:** the blurb
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v20_20261129_introductory_blurb.md`, then the decision log from
+  entry 468. **Claude chat ended:** as the RAT-87 bullet says (H-1 v24).
 - **From RAT-87 (entry 467; 29 November 2026): Claude chat ended, or a new one is started:** the blurb
   `doc/HANDOVER/Claude_Primary_Handover_H1_v24_introductory_blurb.md`; the new chat reads H-1 v24 and what its section 0
   lists, then the decision log from entry 456. **ChatGPT reviewer chat ended:** as the RAT-85 bullet says, or
@@ -1703,9 +1710,14 @@ build the staged slice 3 tree for reading.
 
 ## Installed handovers (authoritative)
 
+**From RAT-88 (29 November 2026, entry 468): for the reviewer, H-2 v20
+(`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v20_20261129.md`, SHA-256
+`78dade3976d9899af25f8cebb0a7e19a652c6fd9f0429113dcd6e45a96220102`). H-2 v19 (RAT-85) is history.**
+
 **From RAT-87 (29 November 2026, entry 467): for Claude, H-1 v24
 (`doc/HANDOVER/Claude_Primary_Handover_H1_v24.md`, SHA-256
-`6ecdfb34cee75550fcb92b0feb98026b6d67161c4faa80ac63d6b793292fc086`). H-1 v23 (RAT-86) is history.**
+`ee7678b0da6c3d587a6b1fd9b0d291dd93c577a3cd6ef753319cb174164d2903`; its pointers to H-2 updated at entry 468,
+was `6ecdfb34cee7...` at ratification). H-1 v23 (RAT-86) is history.**
 
 **From RAT-86 (29 November 2026, entry 456): for Claude, H-1 v23
 (`doc/HANDOVER/Claude_Primary_Handover_H1_v23.md`, SHA-256

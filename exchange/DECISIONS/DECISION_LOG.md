@@ -11041,3 +11041,18 @@ section 17.2 (unpack it into a new folder, never over the clone).
   continuity page; the roadmap and reminders were updated in entry 466. These manual edits reach the trees with
   the next ordinary install (`Make_Installable.bat INFRA`, then `Install.bat`); nothing needs installing for them.
 - Next numbers: EX_334 (Claude's); entry 468; RAT-88.
+
+## 468. 29 November 2026, 23:05 - OWNER: RAT-88, H-2 v20 ratified in advance and installed by the reviewer
+
+- **The reviewer, relayed by the owner: "H-2 v20 refresh COMPLETE, ratified in advance by the owner."**
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v20_20261129.md`
+  (`5a86bed`, SHA-256 `78dade3976d9...`) and its blurb (`016597e`, SHA-256 `8604f573e694...`), verified by the
+  reviewer by exact readback, ASCII and CRLF, and by Claude's hashes. Fully updated through entry 467. It
+  supersedes H-2 v19 (RAT-85). **Both handovers in force are current:** H-1 v24 (RAT-87) and H-2 v20 (RAT-88).
+- **The reviewer's correction of its own arithmetic:** the DEV proof compared 44,361 scientific record lines,
+  not 44,363 (15,198 + 15,158 + 2 + 449 + 6,678 + 6,638 + 2 + 236; checked). Every count and the verdict unchanged.
+- **H-1 v24's two pointers to the reviewer's handover** (sections 1 and 6) and a line under its status brought
+  up to H-2 v20, at the owner's word ("update the related handover pointers"); nothing else changed. H-1 v24 is
+  now SHA-256 `ee7678b0da6c...` (`6ecdfb34cee7...` at entry 467).
+- "No further phase 1 work requested."
+- Next numbers: EX_334 (Claude's); entry 469; RAT-89.

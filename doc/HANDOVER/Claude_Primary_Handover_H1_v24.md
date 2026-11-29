@@ -4,7 +4,8 @@ Version v24, 29 November 2026, late evening. Written by the Claude web chat (pri
 owner's word ("please fully update your handover stuff and all related files", decision log entry 467), for the
 next Claude chat, which may have to take over at any time (this chat is very long). It replaces H-1 v23 (RAT-86),
 written before the owner's DEV proof, MEASURE and the installs in PROD and QA.
-**Status: RATIFIED by the owner in advance, RAT-87 (decision log entry 467): "i ratify h-1 in advance".**
+**Status: RATIFIED by the owner in advance, RAT-87 (decision log entry 467): "i ratify h-1 in advance".** Its two
+pointers to the reviewer's handover were brought up to H-2 v20 at the owner's word (entry 468).
 
 ## 0. What this is, and what to read
 
@@ -63,8 +64,8 @@ expected outcome is a carefully measured null. It is speculative research, and t
 - **The project owner** (GitHub `hydra3333`): sole decider and authoriser. **Never write his personal name in
   anything committed.** He relays between the two AI chats.
 - **The Claude web chat (you):** the primary designer and coder.
-- **The ChatGPT chat:** the independent reviewer. Its handover in force is **H-2 v19**
-  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v19_20261129.md` and its blurb beside it; RAT-85, entry 455). It
+- **The ChatGPT chat:** the independent reviewer. Its handover in force is **H-2 v20**
+  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v20_20261129.md` and its blurb beside it; RAT-88, entry 468). It
   commits its own files; never edit them unless the owner asks for that one change. It reads each commit from
   GitHub and runs nothing. Open reviewer findings: none.
 - **Claude Code on the owner's PC:** a local runner only, under its rulebook v0.8 (RAT-66) and the permission
@@ -242,7 +243,7 @@ The operations manual says how it is used; the scheme and the README say how it 
 - **The second OV-1 series:** DEV has lines for 1592 to 1593 (0.983) and 1709 to 1710 (0.998), "not reached"; QA
   and PROD start at 1594 and 1711, "no line yet", until their next draws.
 - **The owner's review of the reporting is roadmap stage 1.5 and can begin:** real reports are in every tree.
-- **Handovers in force:** this one (RAT-87); H-2 v19 (RAT-85), which the reviewer means to refresh.
+- **Handovers in force:** this one (RAT-87); H-2 v20 (RAT-88, entry 468), the reviewer's own.
 - **Authorised on the owner's PC:** nothing beyond what he runs himself.
 
 | Entry | What |
