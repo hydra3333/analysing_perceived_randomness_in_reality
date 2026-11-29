@@ -11368,3 +11368,39 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Presentation only;** no new statistic; reporting part only. It goes into design v0.2 with the reviewer's
   comments on v0.1, as an owner decision, and would be built with slice P2-S4 (it needs the blue columns).
 - Next numbers: EX_334 (Claude's); entry 484; RAT-92.
+
+## 484. 30 November 2026, 03:30 - REVIEWER: CONDITIONAL AGREEMENT on the phase 2 design v0.1; a revised design first
+
+- **The reviewer, relayed by the owner: "INDEPENDENT REVIEW - Reporting Phase 2 Design v0.1, c285d8c, entry
+  482. Verdict: CONDITIONAL AGREEMENT, revised design before code."** It read the paper, the checks script,
+  RAT-74 A3, A5 to A8, A13, B4, B5 and R3's definitions; "selected arithmetic independently recalculated, full
+  simulations not rerun."
+- **Mathematics accepted:** MR16's binomial laws, intervals, aliases and three new tests a track; MR5's
+  mid-ranks kept; "strong support for MR5.FROZEN" (exact under adaptive walk-forward on a fixed grid, beside
+  MR5, not replacing it); MR10 and MR10.BOTTOM as R3 defines them, approximate, with the descriptive sort by
+  gain a draw above luck; MR11's exact sign test, no total-D test now; the test counts 2,480 and 1,720 and the
+  yardsticks 4.263 and 4.181 checked; the two detail sheets, the blocks of 50 draws, the two tables, the shared
+  definitions, the charts and the order of work accepted in principle.
+- **Eight design corrections:** **P2-D01** MR16 shows k_3 / n as the required observed rate; a 3-sigma
+  threshold not attainable at that n is labelled so; R3's zero-history and boundary cases kept; power is
+  conditional on the stated constant-rate alternatives. **P2-D02** MR5.FROZEN is built with the established
+  inclusive-tail, far-tail and conservative-bound practice; a floating-point demonstration does not establish
+  far-tail accuracy; the fixed-grid qualification kept. **P2-D03** the accuracy figures for MR5 and MR10 are
+  illustrations for the cases tested (fixed order, untied main ranking), not general error bounds: no
+  generalised direction or size, no claim that the order is hardly affected; no adjusted statistic. **P2-D04**
+  MR11 on paired scored draws only; "no paired draws" told apart from "all tied". **P2-D05** approximate tests
+  counted in the yardstick; a crossing by an approximate Z is descriptive; a definite MR1 crossing by its
+  conservative bound. **P2-D06** the blue needs revision and the owner's decision: the five furthest-out tests
+  do not answer his question about agreement between sorts, and Bonferroni is no reference for agreement;
+  suggested: blue for the same track at the same end near the top or foot of sorts of at least two categories,
+  with at least one valid crossing of the game's yardstick; up to five, able to highlight none; or defer blue.
+  "Do not silently supersede entry 470." **P2-D07** the ranking amendments and direction-correct secondary keys
+  stated (MR5 lower is better; MR10.BOTTOM positive is inverse placement); rank ties at the 5, 10, 15
+  boundaries handled so that identity order cannot make agreement. **P2-D08** charts: "highest and lowest
+  observed signed Z", not "luckiest and unluckiest"; retrospective selection stated.
+- **The decision table:** yes to 1 to 4 with those qualifications; 5 conditional on the revised blue; **no to
+  an automatic five blue (6);** the owner's choices 7 to 9 supported; 10: a look in DEV is useful and optional,
+  not `ALL` after every slice.
+- **Claude accepts all eight.** One is the owner's to decide (P2-D06, the blue). Then design v0.2, which also
+  takes in the owner's short-view sheet (entry 483). No code before it is agreed.
+- Next numbers: EX_334 (Claude's); entry 485; RAT-92.

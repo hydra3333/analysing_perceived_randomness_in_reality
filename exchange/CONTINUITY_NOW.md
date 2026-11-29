@@ -4,11 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 03:27 Australia/Adelaide (entry 483: the owner's short-view sheet, for
-design v0.2).
+**Last updated:** 30 November 2026, 03:30 Australia/Adelaide (entry 484: the reviewer's CONDITIONAL
+AGREEMENT on design v0.1).
 
 ## For the owner: NOW
 
+- **PHASE 2 DESIGN v0.1: THE REVIEWER'S CONDITIONAL AGREEMENT (entry 484; 30 November 2026).** The mathematics
+  is accepted; eight design corrections (P2-D01 to D08), all accepted by Claude. **Waiting on the owner:** the
+  blue (P2-D06): the reviewer's rule (blue only with a crossing of the game's yardstick and agreement of
+  another category; able to show none), the furthest-out five kept as plain pointers; or defer blue. **Then:**
+  design v0.2 (Fable), with the short-view sheet of entry 483; the reviewer's recheck; code on Opus.
 - **THE PHASE 2 DESIGN IS WRITTEN, CANDIDATE v0.1 (entry 482; 30 November 2026): `c285d8c`.**
   `exchange/Claude_Reporting_Phase_2_Design_v0_1_20261130.md`, with the script of its checks beside it. Nothing in it is
   agreed or built. **Waiting on the owner:** to read it and relay it to the reviewer; its section 10 has ten
