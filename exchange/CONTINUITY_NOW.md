@@ -4,11 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 02:56 Australia/Adelaide (entry 480: the slice in all three trees;
-RAT-91, H-1 v25).
+**Last updated:** 30 November 2026, 03:01 Australia/Adelaide (entry 481: stage 1.5 done for now; GO for
+phase 2).
 
 ## For the owner: NOW
 
+- **GO FOR PHASE 2 OF THE REPORTING PART (entry 481; 30 November 2026).** The rest of stage 1.5 "looks ok".
+  Phase 2 (RAT-74 A13): MR16 and MR5; MR10, MR10.BOTTOM, MR11; the draw-detail sheet; "observations worth
+  inspecting" (with item 7 of entry 470); charts. **Waiting on the owner:** his go to switch to Fable (High) for
+  the design. **Then:** the design paper, the reviewer's reading, the owner's agreement, and only then code
+  (Opus), in slices; reporting part only, no rebuild. **In force:** H-1 v25 (RAT-91), H-2 v22 (RAT-89).
 - **RAT-91: H-1 v25 IS INSTALLED; THE PRESENTATION SLICE IS IN ALL THREE TREES (entry 480; 30 November 2026).**
   No rebuild, no STOP; reporting `ba1594fe6bde`, engine `7010d3cec419`. **In force:** H-1 v25 (RAT-91), H-2 v22
   (RAT-89). **Next, on the owner's word:** stage 1.5 continues, or he declares it done; then phases 2 and 3 of

@@ -11307,3 +11307,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
   selected draws) or he declares it done; then phases 2 and 3 of the reporting part, each new measure's
   statistics and item 7 on Fable first. The routine: `Run_Research.bat` in PROD after Tuesday's Oz Lotto draw.
 - Next numbers: EX_334 (Claude's); entry 481; RAT-92.
+
+## 481. 30 November 2026, 03:01 - OWNER: the rest of stage 1.5 "looks ok"; GO for phase 2 of the reporting part
+
+- **The owner: "rest of 1.5 looks ok. why only 2 results in ov1_prevailing_POWERBALL.txt ? lets do phase 2 of
+  reporting now."**
+- **Stage 1.5, the owner's review of phase 1, is done for now:** its eight observations (entry 470) gave the
+  presentation slice (installed, entry 480) and item 7, which goes to phase 2's design. After phases 2 and 3, a
+  focused review of their additions (entry 469).
+- **His question, answered, no fault:** the second OV-1 series counts each method only from the draw after it
+  was first used in that tree. DEV's methods were in place at Powerball 1591, so DEV has two lines (1592 and
+  1593); QA and PROD start at 1594 and have none yet. It gains one line a draw. The exploratory series holds
+  every scored draw. (The manual's section 2, "The two OV-1 series".)
+- **GO for phase 2 of the reporting part** (RAT-74 A13): MR16 first and MR5; then MR10, MR10.BOTTOM, MR11; the
+  workbook's draw-detail sheet; the "observations worth inspecting" sheet (with item 7 of entry 470); charts.
+  Reporting part only; no engine file; no rebuild.
+- **Claude, by the owner's model rule:** the design comes first and is a statistical design, so "Suggest
+  switching to Fable (High) for this"; waiting for his go. The design goes to the reviewer before any code.
+- Next numbers: EX_334 (Claude's); entry 482; RAT-92.
