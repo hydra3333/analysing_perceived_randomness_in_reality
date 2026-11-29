@@ -10837,3 +10837,25 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's recheck. On FINAL PASS the manual's proof section is ratified (entry 452), both
   handovers are refreshed, and the owner's separate go for his DEV steps follows. The DEV hold stays until then.
 - Next numbers: EX_334 (Claude's); entry 455; RAT-85.
+
+## 455. 29 November 2026, 19:55 - OWNER: the proof tool's FINAL PASS; RAT-85 (H-2 v19); H-1 v23 a candidate
+
+- **The reviewer's recheck of `0c0f959` (records `f58b1ca`, entry 454), relayed by the owner: FINAL PASS.**
+  "PROOF-C01 through C04 CLOSED. All five permitted normalisations accepted. Retain the additional Python/package
+  version information: useful A12 evidence, informational only." "The owner and reviewer have agreed on
+  sufficient software correctness for this infrequently used utility: 'Our objective is scientific research, not
+  perfecting supporting software.' The utility is fit for purpose. No further corrections, refinements, tests or
+  optimisation requested." Independent static inspection, not independent execution.
+- **S1 to S5 and the proof tool all have their FINAL PASS.** The manual's proof section, ratified in advance by
+  the owner (entry 452), is ratified; its status line says so (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`).
+- **RAT-85: H-2 v19 ratified by the owner** ("H-2 v19 is now ratified by the owner, superseding v18"):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v19_20261129.md`
+  (`8407e88`, SHA-256 `44a0de5bf17c...`) and its blurb (`bf1940f`, SHA-256 `b5425b2aad53...`). It supersedes
+  H-2 v18 (RAT-83).
+- **H-1 v23, a candidate for the owner's ratification (proposed RAT-86),** refreshed as he asked (entry 452):
+  `exchange/HANDOVER_2026_11_29/Claude_Primary_Handover_H1_v23.md`
+  (SHA-256 `168d7b4697e7...`) and its blurb (SHA-256 `234edfcb12c2...`). On ratification it is installed in
+  `doc/HANDOVER/`. Until then H-1 v22 (RAT-81) is in force.
+- **Next, on the owner's separate go (the DEV hold stays until then):** in DEV, backup, pull, flag INFRA, the
+  `--no-update` rebuild, the proof, MEASURE (the manual's section 3); only then QA and PROD by his chosen route.
+- Next numbers: EX_334 (Claude's); entry 456; RAT-86 (proposed for H-1 v23), then RAT-87.

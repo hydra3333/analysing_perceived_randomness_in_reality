@@ -4,10 +4,15 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 19:20 Australia/Adelaide (entry 454: the proof tool's corrections, `0c0f959`).
+**Last updated:** 29 November 2026, 19:55 Australia/Adelaide (entry 455: proof tool passed; RAT-85; H-1 v23).
 
 ## For the owner: NOW
 
+- **THE PROOF TOOL HAS ITS FINAL PASS; RAT-85: H-2 v19; H-1 v23 IS A CANDIDATE (entry 455; 29 November 2026).** S1
+  to S5 and the proof tool have all passed; the manual's edition 3 and its proof section are ratified. **Waiting on
+  the owner:** RAT-86 for H-1 v23 (`exchange/HANDOVER_2026_11_29/`), and, when he chooses, his separate go for his
+  DEV steps (the manual's section 3). **Handovers in force:** H-1 v22 (RAT-81) and H-2 v19 (RAT-85). **The DEV
+  hold stays until his go.**
 - **THE PROOF TOOL'S FOUR CORRECTIONS ARE COMMITTED (entry 454; 29 November 2026), `0c0f959`.** The reviewer read
   the tool (`18f8495`): CONDITIONAL PASS, PROOF-C01 (blocking: methods' establishment and retirement) to C04, all
   met. **Waiting on the reviewer:** its recheck. **On FINAL PASS:** H-1 refreshed (H-2 by the reviewer), then the
@@ -1541,6 +1546,11 @@ durable EX messages are authoritative.
 
 ## If a chat ends
 
+- **From RAT-85 (entry 455; 29 November 2026): ChatGPT reviewer chat ended:** the blurb
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v19_20261129_introductory_blurb.md`, then the decision log from
+  entry 455. **Claude chat ended:** the blurb of H-1 v23
+  if it is ratified (in `doc/HANDOVER/`), otherwise as the RAT-81 bullet says (H-1 v22) and the decision log from
+  entry 445.
 - **From RAT-83 (entry 448; 29 November 2026): ChatGPT reviewer chat ended:** the blurb
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v18_20261129_introductory_blurb.md`, then the decision log from
   entry 448. **Claude chat ended:** as the RAT-81 bullet says (H-1 v22), then the decision log from entry 445.
@@ -1647,6 +1657,10 @@ build the staged slice 3 tree for reading.
   top of slice 2's tree. Next free EX number after `git fetch`: EX_244 at the time of writing.
 
 ## Installed handovers (authoritative)
+
+**From RAT-85 (29 November 2026, entry 455): for the reviewer, H-2 v19
+(`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v19_20261129.md`, SHA-256
+`44a0de5bf17cae0ffa79006fbf919da9f824d0ca8e8308a8f27f0d5e3c7ac73f`). H-2 v18 (RAT-83) is history.**
 
 **From RAT-83 (29 November 2026, entry 448): for the reviewer, H-2 v18
 (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v18_20261129.md`, SHA-256

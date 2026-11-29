@@ -837,7 +837,8 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
   ALL with workbooks) are both made in DEV before anything is installed in QA or PROD** (entries 428 and 432),
   and before his ALL there; the manual's section 2 is rewritten in slice S5 (its Oz Lotto chance figure is wrong:
   49/47 = 1.043 is right). Stage 1.5, the owner's review of reporting, follows.
-  Progress (29 November 2026; decision log entries 434 to 451): all five slices have the reviewer's FINAL PASS
+  Progress (29 November 2026; decision log entries 434 to 455): all five slices and the proof tool
+  (`deploy/compare_science_with_backup.py`, entry 455) have the reviewer's FINAL PASS
   (S4 the workbook, with RAT-80's Excel numbers worksheets,
   `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`; S5 the manual's edition 3, the
   reviewer recommending its ratification, and the READMEs). Next: the proof tool, then the DEV steps. The owner
