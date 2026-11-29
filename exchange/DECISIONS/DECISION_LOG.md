@@ -11230,3 +11230,25 @@ section 17.2 (unpack it into a new folder, never over the clone).
   change to the reporting part.
 - **Then:** H-1's refresh; stage 1.5 continues; phases 2 and 3 on the owner's go.
 - Next numbers: EX_334 (Claude's); entry 477; RAT-91.
+
+## 477. 30 November 2026, 02:22 - OWNER: the slice seen in DEV; the Fair reference's chances written out (203f3e1)
+
+- **The owner pulled, flagged the infrastructure (`d91c464`), made the reports in DEV and looked at the workbook
+  in Excel** (its first look on screen; reporting `b94dc448fcc9`): "other things look good."
+- **His question on the numbers worksheet, answered, no fault:** the "Forecast" group seemed to hold the next
+  draw's numbers. It holds each method's stored forecast for the current draw (made from the draws before it);
+  for most methods one more draw does not change the best or worst seven, so the two groups are often equal.
+  Checked by Claude on an invented tree (a draw's "Forecast" equals the previous workbook's "Next" on every row
+  and differs from its own "Next"). The owner, after a broader look: "perfectly correct ... No data issue arises."
+- **His observation on the Fair reference:** the three kinds of figure in one column look uneven, and a chance
+  such as 7.435E-09 "is too hard for many humans". **Agreed with him:** the Rankings sheet's chance columns stay
+  in E notation, consistently (tail chances go down to 1e-290 and cannot be written out); the Fair reference
+  changes.
+- **Made, `203f3e1` (Fair reference sheet only):** the divisions as a table, one row each (Division, Chance a
+  draw, One in, Bits of surprise; a row for any prize); a chance shown with twelve decimals (0.000000007435),
+  the cell holding the full value; words spread over the columns beside a line's name. No value changed; the
+  manual and the Legends unchanged. 6 of 6 planted faults caught; 540 tests pass; pyflakes and file form clean.
+  Engine `7010d3cec419` and updater `69f204cea1c2` unchanged; reporting is now `ba1594fe6bde`.
+- **Waiting on the reviewer:** its reading of `203f3e1`. **The installs in PROD and QA wait for that** (the GO
+  of entry 476 stands); in DEV the flag must be made again after the pull (the reporting part changed).
+- Next numbers: EX_334 (Claude's); entry 478; RAT-91.

@@ -4,11 +4,17 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 01:35 Australia/Adelaide (entry 476: RAT-90; GO to install the
-slice).
+**Last updated:** 30 November 2026, 02:22 Australia/Adelaide (entry 477: the Fair reference's table,
+`203f3e1`).
 
 ## For the owner: NOW
 
+- **ONE MORE SMALL CHANGE BEFORE PROD (entry 477; 30 November 2026): `203f3e1`.** The owner saw the slice in
+  DEV ("other things look good") and asked for the Fair reference's chances written out in full; its divisions
+  are now a table. Reporting `ba1594fe6bde`; engine unchanged; 540 tests pass. **Waiting on the reviewer:** its
+  reading of `203f3e1`. **Then the owner (the GO of entry 476 stands):** `git pull`, `Make_Installable.bat
+  INFRA` again, commit the flag, `Run_Reports.bat ALL` and a look in DEV, `Install.bat PROD`,
+  `Copy_From_PROD.bat both QA`. **Then:** H-1's refresh; stage 1.5 continues.
 - **RAT-90 AND THE GO TO INSTALL THE PRESENTATION SLICE (entry 476; 30 November 2026).** The manual's new words
   are ratified. **The owner is installing, route B:** DEV (`git pull`, `Make_Installable.bat INFRA`, commit the
   flag, `Run_Reports.bat ALL`, look at the workbook in Excel), `Install.bat PROD`, `Copy_From_PROD.bat both QA`.
