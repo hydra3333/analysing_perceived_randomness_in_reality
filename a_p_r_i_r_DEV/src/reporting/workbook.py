@@ -3,9 +3,12 @@
 What this file is for
     For the owner to sort, filter and look. A workbook holds four sheets for one game through one draw:
       Rankings        the same rows and values as the CSV (ranking_reports.table_values), numbers as numbers, as an
-                      Excel table with filters, its heading row and the two identity columns frozen;
-      Legends         every column, measure, sort, tag and rule, with a worked example for every sort, and the
-                      warning never to average sigmas, ranks or chances;
+                      Excel table with filters, its heading row and the two identity columns frozen; each
+                      measure's columns together and shaded as a group, the owner's MR1-T in bright yellow, the
+                      rank columns of the agreed sorts in orange; opened in the order of MR1-T's ranks;
+      Legends         what a rank is, the opening order and the colours; every column by its own heading; every
+                      measure, sort, tag and rule, with a worked example for every sort, and the warning never
+                      to average sigmas, ranks or chances;
       Fair reference  the game's divisions and their chances, luck's expectations, what the tails and Z mean, and
                       the yardsticks with their scopes;
       <Game> Numbers  for each method and readout: the numbers actually drawn at the draw, the method's stored
@@ -20,7 +23,9 @@ Which part of the design it carries out
     sheets; no formula recomputes a figure) and A1 (draw numbers only; no date);
     doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md (RAT-80), sections 2 to 6 and the ten
     readings of its section 10; the code plan v0.2 section 7; the reviewer's list for slice S4 (decision log entry
-    443: common CSV and Excel table definitions, and Legends from them).
+    443: common CSV and Excel table definitions, and Legends from them); the presentation slice agreed after the
+    owner's stage 1.5 review (decision log entries 470 to 472): display formats, groups and colours, the opening
+    order, the Legends by heading. Presentation only: no value, rank or tag is changed by any of it.
 
 Which of the project's own modules it uses
     evaluation.divisions       the game's rules for the Fair reference: the barrels' sizes and which matches win
@@ -65,6 +70,32 @@ NUMBERS_SHEET = {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'}
 FIXED_CREATED = datetime(2026, 1, 1)
 # The two columns of the Rankings sheet that say which track a row is; they are put first and frozen.
 IDENTITY_COLUMNS = ('line', 'readout')
+# How a number cell shows its value, by the kind of its column (ranking_reports); the cell holds the full value.
+# Chances in one scientific form, so that their exponents can be compared down a column.
+NUMBER_FORMATS = {ranking_reports.COUNT: '0', ranking_reports.FIGURE: '0.000', ranking_reports.RATE: '0.00000',
+                  ranking_reports.CHANCE: '0.000E+00', ranking_reports.LOG: '0.000', ranking_reports.SIGMA: '0.00'}
+# The formats of the Fair reference sheet's figures: a chance; "one in"; bits of surprise; an expectation a draw;
+# a yardstick; a count.
+CHANCE_FORMAT, ONE_IN_FORMAT, BITS_FORMAT, EXPECTATION_FORMAT = '0.000E+00', '#,##0.00', '0.00', '0.000'
+YARDSTICK_FORMAT, COUNT_FORMAT = '0.00', '0'
+# The sort whose ranks give the Rankings sheet its opening order of rows: the owner's own (decision log entries
+# 471 and 472). Tracks that share a rank stay in method order.
+OPENING_SORT = 'MR1-T'
+# The fills of the Rankings sheet's columns, heading and cells alike. A measure's columns are shaded as a group,
+# the groups in two pale shades by turns, so that the group boundaries show; the owner's measure is bright yellow.
+OWNERS_MEASURE, OWNERS_FILL = 'MR1-T', '#FFFF00'
+GROUP_FILLS = ('#F2F2F2', '#E6F0E6')
+# A filled cell hides Excel's own grid lines, so each filled cell of the Rankings sheet has a thin border of this
+# colour in their place.
+GRID_COLOUR = '#BFBFBF'
+# The agreed sorts of each game, whose rank columns are orange, the first the strongest shade; and the sort that
+# shows a whole Powerball ticket in one column, whose rank column is pink. Each AI first chose three sorts from
+# how the measures are built, without the results; the two then agreed (decision log entries 470 and 472).
+AGREED_SORTS = {'POWERBALL': ('MR7.MAIN.Z', 'MR1.Z', 'MR7.PB.Z'), 'OZLOTTO': ('MR7.MAIN.Z', 'MR1.Z', 'MR4.ANY.Z')}
+AGREED_FILLS = ('#FF8C00', '#FFA940', '#FFC680')
+WHOLE_TICKET_SORT = {'POWERBALL': 'MR17.EQ.Z'}
+WHOLE_TICKET_FILL = '#FF8FC7'
+AGREED_LABEL = 'AGREED SORTS - preferred for detecting potential predictive advantages'
 # The other barrel of each game in the numbers worksheet: forecast in Powerball, drawn only in Oz Lotto.
 POWERBALL_BARREL = track_table.POWERBALL_BARREL
 SUPPLEMENTARIES_DRAWN = 3
@@ -73,6 +104,8 @@ SUPPLEMENTARIES_DRAWN = 3
 ACTUAL_FILL, FORECAST_FILL, NEXT_FILL = '#EDEDED', '#FFF8DC', '#E8E4F3'
 MAIN_MATCH_FILL, MAIN_MATCH_TEXT = '#C6EFCE', '#006100'
 SUPPLEMENTARY_MATCH_FILL, SUPPLEMENTARY_MATCH_TEXT = '#BDD7EE', '#1F4E78'
+# The background of a "Won / Division" cell that holds a prize (a division that is not nought): pale gold.
+PRIZE_FILL = '#FFD966'
 # The kinds of match a forecast number can have with the numbers drawn.
 MAIN_MATCH, SUPPLEMENTARY_MATCH = 'main', 'supplementary'
 # Column widths of the numbers worksheet, in Excel's character units.
@@ -213,7 +246,7 @@ def numbers_key(game_id: str, has_powerball: bool) -> list:
            '. Blue: a forecast main number that is among the supplementary numbers drawn.'),
         'Next numbers are never highlighted, in any workbook: the next draw\'s result is not shown here.',
         'Won / Division: the prize division the current forecast won, as stored with its score; 0 is a scored '
-        'forecast that won no prize.',
+        'forecast that won no prize. A prize (any division but 0) is shaded gold.',
         'An empty number or division cell means there is none to show; the status column beside it says why '
         '(no forecast, not scored, retired, not yet made, or a first target that comes later).',
         'Status: whether the forecast was made before its result was on file, or after it (a look back).']
@@ -246,67 +279,169 @@ def write_cell(sheet, row: int, column: int, value, cell_format=None) -> None:
         sheet.write_string(row, column, str(value), cell_format)
 
 
+def column_fills(laws) -> dict:
+    """{column name: fill colour} of the Rankings sheet's columns that have one. The columns of a measure are
+    shaded as a group, the groups in the two shades of GROUP_FILLS by turns, in the order of the columns; the
+    owner's measure is OWNERS_FILL; the rank column of each agreed sort is one of AGREED_FILLS, the first the
+    strongest, and that of the whole-ticket sort WHOLE_TICKET_FILL, each in place of its group's shade. The
+    columns of the file and of the track have no fill.
+    Refuses (WorkbookFault) if an agreed sort is not a sort of the game: its colour would mark nothing.
+    """
+    columns = ranking_reports.column_definitions(laws)
+    fills, shade_of = {}, {}
+    for column in columns:
+        if column.group == ranking_reports.CORE_GROUP:
+            continue
+        if column.group not in shade_of:
+            shade_of[column.group] = OWNERS_FILL if column.group == OWNERS_MEASURE else GROUP_FILLS[
+                len([group for group in shade_of if group != OWNERS_MEASURE]) % len(GROUP_FILLS)]
+        fills[column.name] = shade_of[column.group]
+    marked = list(zip(AGREED_SORTS[laws.game_id], AGREED_FILLS))
+    if laws.game_id in WHOLE_TICKET_SORT:
+        marked.append((WHOLE_TICKET_SORT[laws.game_id], WHOLE_TICKET_FILL))
+    for sort, fill in marked:
+        if f'{sort}.rank' not in fills:
+            raise WorkbookFault(f'{laws.game_id}: {sort} is marked as an agreed sort but is not a sort of the '
+                                f'game. The reporting part is at fault; report it.')
+        fills[f'{sort}.rank'] = fill
+    return fills
+
+
+def opening_order(header: list, rows: list) -> list:
+    """The rows of the Rankings sheet in the order it opens in: by the rank of OPENING_SORT, the least first, a
+    track the sort gives no rank last; tracks that share a rank in the order given (method order, TOP before
+    WORST). The rows themselves are not changed. For example ranks [2, 1, None, 1] give rows 2, 4, 1, 3."""
+    place = header.index(f'{OPENING_SORT}.rank')
+    return sorted(rows, key=lambda row: (row[place] is None, row[place] if row[place] is not None else 0))
+
+
 def write_rankings(book, table) -> None:
-    """The Rankings sheet: the CSV's values, the two identity columns first, as a table with filters."""
+    """The Rankings sheet: the CSV's values, the two identity columns first, as a table with filters; each
+    number shown in the format of its column's kind, each measure's columns filled as column_fills() says, and
+    the rows in the opening order. No value differs from the CSV's."""
     header, rows = ranking_reports.table_values(table)
+    rows = opening_order(header, rows)
+    kinds = {column.name: column.kind for column in ranking_reports.column_definitions(table.laws)}
+    fills = column_fills(table.laws)
     order = [header.index(name) for name in IDENTITY_COLUMNS]
     order += [index for index in range(len(header)) if index not in order]
     sheet = book.add_worksheet(RANKINGS_SHEET)
-    bold = book.add_format({'bold': True})
+    made = {}
+
+    def cell_format(name: str, heading: bool = False):
+        """The format of a column's cells, or of its heading: its fill, and for a cell its number format."""
+        properties = {'bold': True} if heading else {}
+        if name in fills:
+            properties.update(bg_color=fills[name], border=1, border_color=GRID_COLOUR)
+        if not heading and kinds[name] in NUMBER_FORMATS:
+            properties['num_format'] = NUMBER_FORMATS[kinds[name]]
+        key = tuple(sorted(properties.items()))
+        if key not in made:
+            made[key] = book.add_format(properties)
+        return made[key]
+
     if rows:
         sheet.add_table(0, 0, len(rows), len(header) - 1,
                         {'name': 'Rankings', 'style': 'Table Style Light 1', 'autofilter': True,
-                         'columns': [{'header': header[index], 'header_format': bold} for index in order]})
+                         'columns': [{'header': header[index], 'header_format': cell_format(header[index], True)}
+                                     for index in order]})
     else:
         for column, index in enumerate(order):
-            sheet.write_string(0, column, header[index], bold)
+            sheet.write_string(0, column, header[index], cell_format(header[index], True))
     for row_number, row in enumerate(rows, start=1):
         for column, index in enumerate(order):
-            write_cell(sheet, row_number, column, row[index])
+            write_cell(sheet, row_number, column, row[index], cell_format(header[index]))
     sheet.freeze_panes(1, len(IDENTITY_COLUMNS))
     sheet.autofit()
 
 
 def write_lines(book, sheet, lines) -> None:
-    """Write a sheet of words: each item of lines is (what, words) in two columns, a heading where words is
-    None (bold), or a number in the second column."""
+    """Write a sheet of words: each item of lines is (what, words) in two columns; a heading where words is None
+    (bold); or (what, number, format), a number in the second column shown in that number format (the cell holds
+    the full value)."""
     bold, wrap = book.add_format({'bold': True}), book.add_format({'text_wrap': True, 'valign': 'top'})
-    top = book.add_format({'valign': 'top'})
-    for row, (what, words) in enumerate(lines):
+    top, formats = book.add_format({'valign': 'top'}), {}
+    for row, (what, words, *shown) in enumerate(lines):
         if words is None:
             sheet.write_string(row, 0, what, bold)
-        else:
-            sheet.write_string(row, 0, what, top)
-            write_cell(sheet, row, 1, words, wrap if isinstance(words, str) else top)
+            continue
+        sheet.write_string(row, 0, what, top)
+        if shown and shown[0] not in formats:
+            formats[shown[0]] = book.add_format({'valign': 'top', 'align': 'left', 'num_format': shown[0]})
+        write_cell(sheet, row, 1, words, wrap if isinstance(words, str) else formats[shown[0]] if shown else top)
     sheet.set_column(0, 0, 34)
     sheet.set_column(1, 1, 120)
 
 
+def rank_words(table) -> str:
+    """What a rank is, for the Legends, with the number of tracks this sheet holds (not a fixed number)."""
+    tracks = len(table.measured)
+    return (f'A rank is a track\'s place in one sort; 1 is first in that sort\'s order. This sheet holds {tracks} '
+            f'tracks (each method has two: its TOP ticket and its WORST), all ranked together, so here a rank can '
+            f'be as great as {tracks}; that number is not fixed, and changes when a method is added or retired. '
+            f'Ranks are competition ranks: tracks share a rank only when their figures are exactly equal, and the '
+            f'tracks that share one take up the places after it, so the next rank is higher by as many: 76, 76, 76, '
+            f'79. The numbers left out are those places, not tracks left out. A rank of "-" means that the sort is '
+            f'undefined for the track (it has no scored draw, say), or that its order could not be given (see the '
+            f'tags).')
+
+
+def opening_words() -> str:
+    """How the Rankings sheet's rows are ordered when the workbook is opened, for the Legends."""
+    return (f'The Rankings sheet opens with its rows in the order of {OPENING_SORT}.rank, the owner\'s top-division '
+            f'score, the least rank first; tracks that share a rank stand in method order, TOP before WORST. While '
+            f'no track has won Division 1, 2 or 3 every track shares rank 1, and the rows are then in method order. '
+            f'Any other order is made by sorting a column with its drop-down, which sorts by that column alone; '
+            f'how Excel then orders tracks that share a value is Excel\'s own affair and is not promised here. '
+            f'The opening order selects nothing.')
+
+
+def colour_words(laws) -> str:
+    """What the fills of the Rankings sheet's columns mean, for the Legends."""
+    agreed = ', '.join(AGREED_SORTS[laws.game_id])
+    words = (f'Each measure\'s columns stand together and are shaded as a group, in two pale shades by turns, so '
+             f'that the groups can be told apart. Bright yellow: {OWNERS_MEASURE}, the owner\'s own top-division '
+             f'score. Orange, the first the strongest shade: the rank columns of the {AGREED_LABEL}: {agreed}. '
+             f'They are independent initial choices of the two AI chats, followed by agreement through '
+             f'discussion, made from how the measures are built and not from any result: sorts in which a '
+             f'predictive advantage, if there were one, would be likeliest to show. They do not say that a track '
+             f'ranked high has one, and no sort is the most sensitive to every kind of departure from luck.')
+    if laws.game_id in WHOLE_TICKET_SORT:
+        words += (f' MR7.PB.Z is coarse: one number in 20 a draw gives few hits and many shared ranks. Pink: '
+                  f'the rank column of {WHOLE_TICKET_SORT[laws.game_id]}, both barrels with an equal say: the '
+                  f'whole ticket in one column, beside the two barrels\' own.')
+    return words + ' The colours are aids to finding a column. They are not findings and select nothing.'
+
+
 def write_legends(book, table) -> None:
-    """The Legends sheet: every column, measure, sort, tag and rule, with a worked example for every sort, from
-    the definitions the CSV's header and its companion text are made from."""
+    """The Legends sheet: what a rank is, the opening order and the colours; every column of the Rankings sheet
+    by its own heading, in the sheet's order; every measure, sort (with a worked example), tag and rule. From the
+    definitions the CSV's header and its companion text are made from."""
     laws = table.laws
+    columns = {column.name: column for column in ranking_reports.column_definitions(laws)}
+    in_sheet_order = list(IDENTITY_COLUMNS) + [name for name in columns if name not in IDENTITY_COLUMNS]
     lines = [(f'LEGENDS - {laws.game_id} - through draw {table.draw}', None),
              ('How to read', ranking_reports.HEADLINE + ' ' + ranking_reports.NOT_SAID_WORDS),
+             ('Ranks', rank_words(table)),
+             ('The order of the rows', opening_words()),
+             ('The colours', colour_words(laws)),
              ('Numbers in this workbook', NUMBERS_PRECISION_WORDS),
              ('TOP and WORST', ranking_reports.TOP_AND_WORST_WORDS),
-             ('', ''), ('THE COLUMNS OF THE RANKINGS SHEET (the same as the CSV\'s)', None)]
-    lines += [(name, words + '.') for name, words in ranking_reports.fixed_columns(laws)]
-    lines += [('', ''), ('EACH MEASURE TESTED AGAINST LUCK: <measure>.<part>', None)]
-    lines += [(part, words + '.') for part, words in ranking_reports.TAIL_PARTS]
-    lines += [('', ''), ('THE MEASURES', None)]
+             ('', ''), ('EVERY COLUMN OF THE RANKINGS SHEET, by its own heading, in the sheet\'s order (the CSV has '
+                        'the same columns)', None)]
+    lines += [(name, columns[name].words + '.') for name in in_sheet_order]
+    lines += [('', ''), ('THE MEASURES: what each one computes', None)]
     for measure in measures.measures_of(laws):
         words = f'{measure.title}: {measure.meaning}'
         if measure.aliases:
             words += f' The same event is also named {", ".join(measure.aliases)}: one test.'
-        lines.append((measure.identity, words))
-    lines += [('', ''), ('EACH SORT: <sort>.<part>', None)]
-    lines += [(part, words + '.') for part, words in ranking_reports.RANK_PARTS]
-    lines += [('', ''), ('THE SORTS, each with a worked example from its first ranked line', None)]
+        lines.append((f'{measure.identity} (the measure)', words))
+    lines += [('', ''), ('THE SORTS: each ordering of the tracks, with a worked example from its first ranked line',
+                        None)]
     for sort in measures.sorts_of(laws):
         example = ' '.join(line.strip() for line in ranking_reports.worked_example(
             table, sort, table.placings[sort.identity]))
-        lines.append((sort.identity, f'{sort.title}. {example}'))
+        lines.append((f'{sort.identity} (the sort)', f'{sort.title}. {example}'))
     lines += [('', ''), ('TAGS', None)]
     lines += [('', ' '.join(line.strip() for line in ranking_reports.wrapped(words)))
               for words in ranking_reports.tag_words()]
@@ -376,29 +511,31 @@ def write_fair_reference(book, table) -> None:
              ('', ''), ('THE DIVISIONS: the chance a draw of each, for one ticket of seven numbers'
                         + (' and one Powerball' if laws.powerball is not None else ''), None)]
     for number, chance in enumerate(laws.division_chances, start=1):
-        lines.append((f'Division {number}: chance a draw', float(chance)))
-        lines.append((f'Division {number}: one in', float(1 / chance)))
-        lines.append((f'Division {number}: bits of surprise', laws.division_bits[number - 1]))
-    lines += [('Any prize: chance a draw', float(1 - laws.no_prize)),
-              ('Any prize: one in', float(1 / (1 - laws.no_prize))),
+        lines.append((f'Division {number}: chance a draw', float(chance), CHANCE_FORMAT))
+        lines.append((f'Division {number}: one in', float(1 / chance), ONE_IN_FORMAT))
+        lines.append((f'Division {number}: bits of surprise', laws.division_bits[number - 1], BITS_FORMAT))
+    lines += [('Any prize: chance a draw', float(1 - laws.no_prize), CHANCE_FORMAT),
+              ('Any prize: one in', float(1 / (1 - laws.no_prize)), ONE_IN_FORMAT),
               ('', ''), ('LUCK\'S EXPECTATIONS A DRAW', None),
-              ('Main hits', float(laws.main_mean))]
+              ('Main hits', float(laws.main_mean), EXPECTATION_FORMAT)]
     if laws.powerball is not None:
-        lines.append(('Powerball hits', float(laws.powerball)))
-    lines += [('Prizes of any division', float(1 - laws.no_prize)),
-              ('Bits of surprise (MR1)', laws.expected_bits_a_draw),
+        lines.append(('Powerball hits', float(laws.powerball), EXPECTATION_FORMAT))
+    lines += [('Prizes of any division', float(1 - laws.no_prize), EXPECTATION_FORMAT),
+              ('Bits of surprise (MR1)', laws.expected_bits_a_draw, EXPECTATION_FORMAT),
               ('', ''), ('THE TAILS AND Z', None)]
     lines += [(name, ranking_reports.CRITERION_WORDS[name] + '.') for name in ('P_up', 'P_lo', 'Z')]
     yard = measures.yardsticks(table.tracks_with_scores, table.tests_in_scope)
     tracks, tests = table.tracks_with_scores, table.tests_in_scope
     lines += [('', ''), ('THE YARDSTICKS: reference lines for the signed Z', None),
-              ('Tracks with scores', tracks), ('Distinct tests a track', measures.distinct_tests(laws)),
-              ('Tests in scope', tests),
+              ('Tracks with scores', tracks, COUNT_FORMAT),
+              ('Distinct tests a track', measures.distinct_tests(laws), COUNT_FORMAT),
+              ('Tests in scope', tests, COUNT_FORMAT),
               (f'Illustrative: the typical greatest of {tracks} ideal independent one-sided tests',
-               yard['illustrative']),
-              (f'This list: 0.05 shared over {tracks} tracks at one end', yard['list_one_end']),
-              (f'This list: 0.05 shared over both ends ({2 * tracks})', yard['list_both_ends']),
-              (f'The game: 0.05 shared over all {tests} tests at both ends', yard['game_both_ends']),
+               yard['illustrative'], YARDSTICK_FORMAT),
+              (f'This list: 0.05 shared over {tracks} tracks at one end', yard['list_one_end'], YARDSTICK_FORMAT),
+              (f'This list: 0.05 shared over both ends ({2 * tracks})', yard['list_both_ends'], YARDSTICK_FORMAT),
+              (f'The game: 0.05 shared over all {tests} tests at both ends', yard['game_both_ends'],
+               YARDSTICK_FORMAT),
               ('What they are', ranking_reports.STANDING_WORDS + ' The illustrative line is not an estimate for '
                                 'these tracks, which depend on each other.')]
     write_lines(book, book.add_worksheet(FAIR_SHEET), lines)
@@ -428,8 +565,9 @@ def number_columns(has_powerball: bool) -> list:
 
 def write_numbers(book, table) -> None:
     """The game's numbers worksheet (RAT-80): two bold heading rows, one row for each readout of each method,
-    numbers as numbers, the matches of the current forecast highlighted by fixed cell formats (no conditional
-    formatting and no formula), both heading rows and the method's columns frozen, and the key underneath."""
+    numbers as numbers, the matches of the current forecast and every prize won highlighted by fixed cell formats
+    (no conditional formatting and no formula), both heading rows and the method's columns frozen, and the key
+    underneath."""
     laws, records, draw = table.laws, table.records, table.draw
     game_id, has_powerball = laws.game_id, laws.powerball is not None
     actual_main, actual_others = actual_numbers(records.results, draw)
@@ -443,7 +581,8 @@ def write_numbers(book, table) -> None:
     plain = {'actual': book.add_format({'bg_color': ACTUAL_FILL, **centred}),
              'forecast': book.add_format({'bg_color': FORECAST_FILL, **centred}),
              'next': book.add_format({'bg_color': NEXT_FILL, **centred}),
-             'division': book.add_format(centred)}
+             'division': book.add_format(centred),
+             'prize': book.add_format({'bg_color': PRIZE_FILL, 'bold': True, **centred})}
     highlight = {MAIN_MATCH: book.add_format({'bg_color': MAIN_MATCH_FILL, 'font_color': MAIN_MATCH_TEXT,
                                               'bold': True, **centred}),
                  SUPPLEMENTARY_MATCH: book.add_format({'bg_color': SUPPLEMENTARY_MATCH_FILL, 'bold': True,
@@ -485,8 +624,8 @@ def write_numbers(book, table) -> None:
                 write_number(row_number, column, actual_main[place], plain['actual'])
             elif group == 'actual_other':
                 write_number(row_number, column, actual_others[place], plain['actual'])
-            elif group == 'division':
-                write_number(row_number, column, row['division'], plain['division'])
+            elif group == 'division':         # a prize (a division that is not nought) is shaded
+                write_number(row_number, column, row['division'], plain['prize' if row['division'] else 'division'])
             elif group in ('forecast', 'forecast_other'):
                 main, other = row['forecast']
                 barrel = MAIN_BARREL if group == 'forecast' else POWERBALL_BARREL

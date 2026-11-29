@@ -9,7 +9,10 @@ What this file is for
     is the legend: every column, the criterion, a worked example from its first ranked line, what TOP and WORST
     mean, the game's divisions, every tag and what the report does not say. The CSV is rectangular: one row a
     track, every value of every measure, both tails with their logarithms, both sigmas, the signed Z and its
-    bounds, a rank for every sort switched on or off, every tag; no prose rows. What each of its columns holds
+    bounds, a rank for every sort switched on or off, every tag; no prose rows. Its columns stand in groups: the
+    columns of the file and of the track first, then each measure's own columns together (its values, its tails
+    and Z, and the rank and tags of each of its sorts), so that a measure is read in one place (the owner's
+    review of the workbook, decision log entries 470 to 472). What each of its columns holds
     is said once for the game in a companion text file (csv_columns_text), made from the same definitions the CSV's
     header is made from, so that the two cannot drift apart (the reviewer's S3-C02). The values of each row are
     made once (table_values), as numbers and words; the CSV writes them as text and the workbook's Rankings sheet
@@ -24,7 +27,8 @@ Which part of the design it carries out
     doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74) A1 (draw numbers
     only; descriptive words), A3 (tags), A6 (ranks), A7 (the yardsticks), A8.1 to A8.4 (the files, the reading
     view, the CSV, the introduction and the legend); the code plan v0.2 section 5; the reviewer's S3-C01 and
-    S3-C02 of its reading of slice S3.
+    S3-C02 of its reading of slice S3; the presentation slice agreed after the owner's stage 1.5 review
+    (decision log entries 470 to 472): each measure's columns together, every column defined by its own name.
 
 Which of the project's own modules it uses
     reporting.fair_laws    the game's laws, the kinds of figure, the reporting limit
@@ -79,6 +83,29 @@ SMALLEST_CHANCE_SHOWN = sys.float_info.min
 LEGEND_WIDTH = 110
 # Below this many, "1 track in N" is written out in full; above it, as a power of ten.
 COUNT_IN_FULL_BELOW = 1e15
+# The group of a column that belongs to no one measure: the columns of the file and of the track.
+CORE_GROUP = 'core'
+# The kinds of value a column holds, by which the workbook chooses how a cell shows its number (the cell and the
+# CSV hold every digit either way): words; a whole number; a figure (a total or an expectation); a rate a draw; a
+# chance; a natural logarithm of a chance; a sigma, a Z or a yardstick.
+WORDS, COUNT, FIGURE, RATE, CHANCE, LOG, SIGMA = 'words', 'count', 'figure', 'rate', 'chance', 'log', 'sigma'
+# The kind of each column of fixed_columns() that is not words (MR0.W<n>, the wins of a division, are counts).
+FIXED_KINDS = {
+    COUNT: ('draw', 'tracks', 'tracks_with_scores', 'tests_a_track', 'tests_in_scope', 'scored', 'first_scored',
+            'last_scored', 'expected_targets', 'missing', 'retired_from', 'main_hits', 'pb_hits', 'prizes',
+            'made_before', 'made_after', 'ov1_from', 'MR0.best_division'),
+    SIGMA: ('yardstick_illustrative', 'yardstick_list_one_end', 'yardstick_list_both_ends',
+            'yardstick_game_both_ends'),
+    FIGURE: ('main_luck', 'pb_luck', 'prize_luck', 'MR1.bits', 'MR17.EQ.main_part', 'MR17.EQ.powerball_part'),
+    RATE: ('main_a_draw', 'main_excess_a_draw', 'pb_a_draw', 'pb_excess_a_draw', 'MR1.bits_a_draw',
+           'MR1.expected_bits_a_draw', 'MR1-T'),
+    CHANCE: ('MR0.side_reference.P_up_low', 'MR0.side_reference.P_up_high')}
+# The kind of each part of a tested measure's columns (TAIL_PARTS) and of a sort's (RANK_PARTS).
+TAIL_KINDS = {'observed': FIGURE, 'expected': FIGURE, 'kind': WORDS, 'P_up_low': CHANCE, 'P_up_high': CHANCE,
+              'log_P_up_low': LOG, 'log_P_up_high': LOG, 'P_lo_low': CHANCE, 'P_lo_high': CHANCE,
+              'log_P_lo_low': LOG, 'log_P_lo_high': LOG, 'excess_sigma_low': SIGMA, 'excess_sigma_high': SIGMA,
+              'deficit_sigma_low': SIGMA, 'deficit_sigma_high': SIGMA, 'Z_low': SIGMA, 'Z_high': SIGMA}
+RANK_KINDS = {'rank': COUNT, 'tags': WORDS}
 
 
 def draw_folder(draw: int) -> str:
@@ -731,20 +758,74 @@ def fixed_columns(laws) -> list:
     return columns
 
 
-def tail_columns(identity: str) -> list:
-    """The CSV columns of one tested measure, for example 'MR7.MAIN.observed', ..., 'MR7.MAIN.Z_high'."""
-    return [f'{identity}.{part}' for part, _ in TAIL_PARTS]
+@dataclass(frozen=True)
+class Column:
+    """One column of the CSV and of the workbook's Rankings sheet.
+
+    name: its heading, for example 'MR7.MAIN.Z.rank'.  group: CORE_GROUP, or the identity of the measure it
+    belongs to, for example 'MR7.MAIN'.  kind: WORDS, COUNT, FIGURE, RATE, CHANCE, LOG or SIGMA.
+    words: what it holds, in plain words, without a full stop.
+    """
+    name: str
+    group: str
+    kind: str
+    words: str
+
+
+def group_of_fixed(name: str, identities) -> str:
+    """The group of one of the fixed columns: the measure whose identity it is or begins with (the longest, so
+    that 'MR1-T' is MR1-T's and 'MR1.bits' is MR1's), or CORE_GROUP. For example 'MR0.W3' is 'MR0' and 'scored'
+    is CORE_GROUP."""
+    owners = [identity for identity in identities if name == identity or name.startswith(identity + '.')]
+    return max(owners, key=len) if owners else CORE_GROUP
+
+
+def kind_of_fixed(name: str) -> str:
+    """The kind of one of the fixed columns: from FIXED_KINDS, COUNT for the wins of a division (MR0.W<n>), and
+    WORDS otherwise."""
+    if name.startswith('MR0.W'):
+        return COUNT
+    return next((kind for kind, names in FIXED_KINDS.items() if name in names), WORDS)
+
+
+def canonical_columns(laws) -> list:
+    """Every column of a game as table_values() first makes its values: the fixed columns, then each tested
+    measure's, then each sort's. Each is a Column, with its group, its kind and its own words."""
+    registry = measures.measures_of(laws)
+    identities = [measure.identity for measure in registry]
+    columns = [Column(name, group_of_fixed(name, identities), kind_of_fixed(name), words)
+               for name, words in fixed_columns(laws)]
+    for measure in registry:
+        if measure.tested:
+            columns += [Column(f'{measure.identity}.{part}', measure.identity, TAIL_KINDS[part],
+                               f'{measure.identity} ({measure.title}): {words}') for part, words in TAIL_PARTS]
+    for sort in measures.sorts_of(laws):
+        columns += [Column(f'{sort.identity}.{part}', sort.measure, RANK_KINDS[part],
+                           f'the sort {sort.identity} ({sort.title}): {words}') for part, words in RANK_PARTS]
+    return columns
+
+
+def column_definitions(laws) -> list:
+    """Every column of a game's CSV and Rankings sheet, in the file's order: the columns of CORE_GROUP first, then
+    each measure's columns together, the measures in the registry's order; inside a group, the measure's own
+    values, its tails and Z, then the rank and tags of each of its sorts. The header, the companion text and the
+    workbook's Legends are all made from this list.
+
+    Refuses (ValueError) if a column belongs to a group that is neither CORE_GROUP nor a measure of the game:
+    it would be left out of the file.
+    """
+    columns = canonical_columns(laws)
+    groups = [CORE_GROUP] + [measure.identity for measure in measures.measures_of(laws)]
+    strays = sorted({column.group for column in columns} - set(groups))
+    if strays:
+        raise ValueError(f'{laws.game_id}: columns of {", ".join(strays)} belong to no measure of the game. The '
+                         f'reporting part is at fault; report it.')
+    return [column for group in groups for column in columns if column.group == group]
 
 
 def csv_header(laws) -> list:
-    """Every column name of a game's CSV, in order: the fixed columns, each tested measure's, each sort's."""
-    header = [name for name, _ in fixed_columns(laws)]
-    for measure in measures.measures_of(laws):
-        if measure.tested:
-            header += tail_columns(measure.identity)
-    for sort in measures.sorts_of(laws):
-        header += [f'{sort.identity}.{part}' for part, _ in RANK_PARTS]
-    return header
+    """Every column name of a game's CSV, in the file's order (column_definitions)."""
+    return [column.name for column in column_definitions(laws)]
 
 
 def csv_columns_text(laws) -> str:
@@ -764,13 +845,18 @@ def csv_columns_text(laws) -> str:
             f'their design were chosen with the history in view. Never average sigmas, ranks or chances across '
             f'tracks or lists.'):
         lines += wrapped(paragraph) + ['']
-    lines.append('THE COLUMNS OF THE FILE AND OF EACH TRACK, in the file\'s order')
-    for name, words in fixed_columns(laws):
-        lines += wrapped(f'{name}: {words}.', '  ')
-    lines += [''] + wrapped('EACH MEASURE THAT IS TESTED AGAINST LUCK has seventeen columns, named '
-                            '<measure>.<part>, for example MR7.MAIN.Z_low. The parts:')
-    for part, words in TAIL_PARTS:
-        lines += wrapped(f'{part}: {words}.', '  ')
+    lines += wrapped('How the columns are arranged: the columns of the file and of the track come first; then '
+                     'each measure has its own columns together: its values, then (if it is tested against luck) '
+                     'seventeen columns named <measure>.<part>, then two columns for each of its sorts, named '
+                     '<sort>.rank and <sort>.tags.') + ['']
+    lines.append('EVERY COLUMN, by its own name, in the file\'s order')
+    group = None
+    for column in column_definitions(laws):
+        if column.group != group:
+            group = column.group
+            lines += ['', 'The columns of the file and of the track:' if group == CORE_GROUP
+                      else f'The columns of {group}:']
+        lines += wrapped(f'{column.name}: {column.words}.', '  ')
     lines += ['', 'THE MEASURES']
     for measure in measures.measures_of(laws):
         words = f'{measure.identity} ({measure.title}): {measure.meaning}'
@@ -779,10 +865,6 @@ def csv_columns_text(laws) -> str:
         if not measure.tested:
             words += ' It has no <measure>.<part> columns; its figures are among the columns above.'
         lines += wrapped(words, '  ')
-    lines += [''] + wrapped('EACH SORT has two columns, named <sort>.<part>, for example MR7.MAIN.Z.rank. The '
-                            'parts:')
-    for part, words in RANK_PARTS:
-        lines += wrapped(f'{part}: {words}.', '  ')
     lines += [''] + wrapped('THE SORTS (each is one ordering of the table; several sorts of one measure are one '
                             'test)')
     for sort in measures.sorts_of(laws):
@@ -849,14 +931,17 @@ def table_values(table: Table) -> tuple:
 
     Returns (header, rows): the column names (csv_header) and one row a track in the table's order, each value a
     whole number, a float, an exact fraction, words, or None where it is undefined. What the text reports say of
-    foreign lists and of results not current is in columns here. Refuses (ValueError) a row whose values do not
-    match the header.
+    foreign lists and of results not current is in columns here. The values are made in the order of
+    canonical_columns() and then put in the file's order, each under its own name. Refuses (ValueError) a row
+    whose values do not match the columns.
     """
     laws, records = table.laws, table.records
     tested = [m.identity for m in measures.measures_of(laws) if m.tested]
     sorts = measures.sorts_of(laws)
     yard = measures.yardsticks(table.tracks_with_scores, table.tests_in_scope)
+    made_in = [column.name for column in canonical_columns(laws)]
     header = csv_header(laws)
+    order = [made_in.index(name) for name in header]
     by_row = {sort.identity: {p.row_index: p for p in table.placings[sort.identity]} for sort in sorts}
     not_current = f'{records.cutoff[0]} ({records.cutoff[1]})' if records.cutoff is not None else '-'
     common = [laws.game_id, table.draw, records.role, str(records.tree_root),
@@ -897,10 +982,10 @@ def table_values(table: Table) -> tuple:
         for sort in sorts:
             placing = by_row[sort.identity][index]
             cells += [placing.rank, '; '.join(placing.tags) or '-']
-        if len(cells) != len(header):           # the header and the cells are made apart: they must agree
+        if len(cells) != len(made_in):          # the columns and the cells are made apart: they must agree
             raise ValueError(f'{laws.game_id} draw {table.draw}: a row of {len(cells)} values under a header of '
-                             f'{len(header)} columns. The reporting part is at fault; report it.')
-        rows.append(cells)
+                             f'{len(made_in)} columns. The reporting part is at fault; report it.')
+        rows.append([cells[index] for index in order])
     return header, rows
 
 

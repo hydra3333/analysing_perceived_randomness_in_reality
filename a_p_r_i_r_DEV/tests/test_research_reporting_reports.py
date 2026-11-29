@@ -14,6 +14,7 @@ import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 from reporting import fair_laws as fl, measures as ms, ranking_reports as rr, report_settings as rs
 from reporting import track_table as tt
@@ -360,10 +361,17 @@ class TheCsv(unittest.TestCase):
             fixed = [name for name, _ in rr.fixed_columns(laws)]
             tested = [measure.identity for measure in ms.measures_of(laws) if measure.tested]
             explained = set(fixed)
-            for name in fixed:
-                self.assertRegex(text, rf'(?m)^  {re.escape(name)}: \S', name)
-            for part, _ in rr.TAIL_PARTS + rr.RANK_PARTS:
-                self.assertRegex(text, rf'(?m)^  {re.escape(part)}: \S', part)
+            # Every column under its own name, once, in the file's order (the owner's review: a heading he looked
+            # for was explained only as a pattern).
+            columns, place = text.split('THE MEASURES')[0], 0
+            for name in header:
+                found = re.compile(rf'(?m)^  {re.escape(name)}: \S').search(columns, place)
+                self.assertIsNotNone(found, f'{name}: not explained under its own name, or out of the file\'s order')
+                place = found.end()
+                self.assertEqual(len(re.findall(rf'(?m)^  {re.escape(name)}: \S', columns)), 1, name)
+            for part, words in rr.TAIL_PARTS:
+                self.assertIn(' '.join(f'MR7.MAIN.{part}: MR7.MAIN (main hits): {words}.'.split()),
+                              ' '.join(text.split()), part)
             for measure in ms.measures_of(laws):
                 self.assertRegex(text, rf'(?m)^  {re.escape(measure.identity)} \(', measure.identity)
             for sort in ms.sorts_of(laws):
@@ -375,6 +383,75 @@ class TheCsv(unittest.TestCase):
             self.assertNotIn('d01', text, 'one text for the game, not for a draw')
         self.assertIn('MR4.C.7', rr.csv_columns_text(OZLOTTO))
         self.assertNotIn('MR4.C.9', rr.csv_columns_text(OZLOTTO))
+
+    def test_each_measures_columns_stand_together_its_values_then_its_tails_then_its_sorts_ranks_and_tags(self):
+        # The owner's review of the workbook (decision log entries 470 to 472): a measure is read in one place.
+        for laws in (POWERBALL, OZLOTTO):
+            columns = rr.column_definitions(laws)
+            header = [column.name for column in columns]
+            self.assertEqual(header, rr.csv_header(laws))
+            self.assertEqual(sorted(header), sorted(column.name for column in rr.canonical_columns(laws)),
+                             'the same columns as before, each once')
+            runs = []
+            for column in columns:
+                if not runs or runs[-1] != column.group:
+                    runs.append(column.group)
+            self.assertEqual(runs, [rr.CORE_GROUP] + [measure.identity for measure in ms.measures_of(laws)])
+            self.assertEqual(header[:3], ['game', 'draw', 'tree_role'])
+            start = header.index('MR7.MAIN.observed')
+            wanted = [f'MR7.MAIN.{part}' for part, _ in rr.TAIL_PARTS]
+            for sort in ('MR7.MAIN.RATE', 'MR7.MAIN.RAW', 'MR7.MAIN.Z'):
+                wanted += [f'{sort}.rank', f'{sort}.tags']
+            self.assertEqual(header[start:start + len(wanted)], wanted)
+            mr1 = [column.name for column in columns if column.group == 'MR1']
+            self.assertEqual(mr1[:4], ['MR1.bits', 'MR1.bits_a_draw', 'MR1.expected_bits_a_draw', 'MR1.observed'])
+            self.assertEqual(mr1[-4:], ['MR1.RAW.rank', 'MR1.RAW.tags', 'MR1.Z.rank', 'MR1.Z.tags'])
+            self.assertEqual([column.name for column in columns if column.group == 'MR1-T'],
+                             ['MR1-T', 'MR1-T.rank', 'MR1-T.tags'])
+            self.assertEqual([column.name for column in columns if column.group == 'MR0'][-2:], ['MR0.rank', 'MR0.tags'])
+            for sort in ms.sorts_of(laws):
+                self.assertEqual({column.group for column in columns if column.name.startswith(sort.identity + '.')
+                                  and column.name.split('.')[-1] in ('rank', 'tags')}, {sort.measure}, sort.identity)
+
+    def test_a_value_stays_under_its_own_name_when_the_columns_are_put_in_groups(self):
+        # The values are made in one order and written in another: a wrong move would put a figure under another
+        # column's name. Each value is checked here against the track's own figures, by name.
+        table = table_of(POWERBALL, three_tracks())
+        header, rows = rr.table_values(table)
+        self.assertEqual(header, rr.csv_header(POWERBALL))
+        first = dict(zip(header, rows[0]))
+        measured = table.measured[0]
+        figure = measured.figures['MR7.MAIN']
+        self.assertEqual((first['line'], first['readout'], first['scored'], first['main_hits']), ('E_901/A', 'TOP', 40, 62))
+        self.assertEqual((first['MR7.MAIN.observed'], first['MR7.MAIN.expected']), (figure.observed, figure.expected))
+        self.assertEqual((first['MR0.W8'], first['MR0.W9'], first['pb_hits']), (1, 2, 3))
+        for sort in ms.sorts_of(POWERBALL):
+            placing = next(p for p in table.placings[sort.identity] if p.row_index == 0)
+            self.assertEqual(first[f'{sort.identity}.rank'], placing.rank, sort.identity)
+        self.assertEqual(first['MR1-T'], measured.values['MR1-T'])
+
+    def test_a_column_that_belongs_to_no_measure_of_the_game_is_refused_not_left_out(self):
+        stray = ms.Sort('MR99.Z', 'MR99', ms.BY_Z, 'a stray', 'a_stray', False)
+        with mock.patch.object(ms, 'sorts_of', lambda laws: [stray]):
+            with self.assertRaisesRegex(ValueError, 'columns of MR99 belong to no measure of the game'):
+                rr.column_definitions(POWERBALL)
+
+    def test_every_column_has_a_kind_and_the_kinds_of_the_fixed_columns_name_real_columns(self):
+        for laws in (POWERBALL, OZLOTTO):
+            columns = rr.column_definitions(laws)
+            kinds = {column.name: column.kind for column in columns}
+            self.assertEqual(len(kinds), len(columns))
+            self.assertEqual((kinds['line'], kinds['scored'], kinds['main_luck'], kinds['main_a_draw']),
+                             (rr.WORDS, rr.COUNT, rr.FIGURE, rr.RATE))
+            self.assertEqual((kinds['MR7.MAIN.P_up_low'], kinds['MR7.MAIN.log_P_up_low'], kinds['MR7.MAIN.Z_low'],
+                              kinds['MR7.MAIN.Z.rank'], kinds['MR7.MAIN.Z.tags'], kinds['MR7.MAIN.kind'], kinds['MR0.W1']),
+                             (rr.CHANCE, rr.LOG, rr.SIGMA, rr.COUNT, rr.WORDS, rr.WORDS, rr.COUNT))
+        both = {column.name for laws in (POWERBALL, OZLOTTO) for column in rr.column_definitions(laws)}
+        named = [name for names in rr.FIXED_KINDS.values() for name in names]
+        self.assertEqual(len(named), len(set(named)), 'a column has one kind')
+        self.assertEqual(set(named) - both, set(), 'a kind is given to a column that exists')
+        self.assertEqual(set(rr.TAIL_KINDS), {part for part, _ in rr.TAIL_PARTS})
+        self.assertEqual(set(rr.RANK_KINDS), {part for part, _ in rr.RANK_PARTS})
 
     def test_the_same_tracks_give_the_same_bytes(self):
         first, second = (rr.csv_report(table_of(POWERBALL, three_tracks())) for _ in range(2))

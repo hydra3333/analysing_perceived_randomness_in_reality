@@ -5,7 +5,8 @@ test lets the real updater run. Workbooks are read back with the standard librar
 test needs Excel.
 (doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md, RAT-74, A8.3, A10 and A15;
 doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md, RAT-80, sections 3 to 8 and the readings
-of section 10; the code plan v0.2 section 7.)
+of section 10; the code plan v0.2 section 7; the presentation slice agreed after the owner's stage 1.5 review,
+decision log entries 470 to 472: class ThePresentation.)
 """
 import csv
 import hashlib
@@ -29,6 +30,30 @@ LAST = {'POWERBALL': 1160, 'OZLOTTO': 1490}
 # The fills a cell can have in the numbers worksheet, as the reader gives them.
 ACTUAL, FORECAST, NEXT = wb.ACTUAL_FILL[1:], wb.FORECAST_FILL[1:], wb.NEXT_FILL[1:]
 GREEN, BLUE = wb.MAIN_MATCH_FILL[1:], wb.SUPPLEMENTARY_MATCH_FILL[1:]
+GOLD = wb.PRIZE_FILL[1:]
+
+
+def rankings_of(table) -> xlsx_read.Sheet:
+    """The Rankings sheet of a table, written alone and read back."""
+    import xlsxwriter
+    buffer = io.BytesIO()
+    book = xlsxwriter.Workbook(buffer, {'in_memory': True})
+    wb.write_rankings(book, table)
+    book.close()
+    return xlsx_read.Book(buffer.getvalue()).sheet(wb.RANKINGS_SHEET)
+
+
+def six_tracks() -> list:
+    """Six invented Powerball tracks whose MR1-T ranks are 4, 4, 2, 2, 1 and none, in that order: the first two
+    won no top division; the next two each won one Division 3; the fifth one Division 1; the sixth has no scored
+    draw."""
+    from test_research_reporting_measures import a_row, wins_of
+    return [a_row('E_901/A', tt.TOP, 40, 62, 3, wins_of(9, d8=1, d9=2)),
+            a_row('E_901/A', tt.WORST, 40, 50, 1, wins_of(9, d9=1)),
+            a_row('E_901/D', tt.TOP, 40, 61, 2, wins_of(9, d3=1)),
+            a_row('E_901/B', tt.TOP, 40, 60, 2, wins_of(9, d3=1)),
+            a_row('E_901/B', tt.WORST, 40, 60, 2, wins_of(9, d1=1)),
+            a_row('E_901/C', tt.TOP, 0, 0, 0, wins_of(9))]
 
 
 def table_at(tree: Path, draw: int, game_id: str = fx.GAME) -> rr.Table:
@@ -117,10 +142,14 @@ class TheWorkbookOfADraw(BothGames):
             rows = list(csv.DictReader(io.StringIO(rr.csv_report(table))))
             header = sheet.row(1)
             self.assertEqual(header[:2], ['line', 'readout'])
-            self.assertEqual(sorted(header), sorted(rows[0]))
+            self.assertEqual(header, ['line', 'readout'] + [name for name in rows[0] if name not in ('line', 'readout')],
+                             'after the two identity columns, the CSV\'s own order of columns')
             self.assertEqual(sheet.frozen, (1, 2), 'the heading row and the two identity columns')
             self.assertEqual(sheet.height, len(rows) + 1)
-            for number, row in enumerate(rows, start=2):
+            of_track = {(row['line'], row['readout']): row for row in rows}
+            self.assertEqual(len(of_track), len(rows))
+            for number in range(2, sheet.height + 1):   # each row against the CSV's row of the same track
+                row = of_track.pop((sheet.value(number, 1), sheet.value(number, 2)))
                 for column, name in enumerate(header, start=1):
                     value, kind, text = sheet.value(number, column), sheet.kind(number, column), row[name]
                     try:
@@ -131,18 +160,14 @@ class TheWorkbookOfADraw(BothGames):
                         self.assertTrue(kind == 'number' and close(value, wanted), (game_id, name, value, wanted))
                     else:
                         self.assertEqual((kind, value), ('words', text), (game_id, name))
+            self.assertEqual(of_track, {}, 'every track of the CSV is a row of the sheet')
 
     def test_a_chance_no_number_can_hold_is_undefined_in_the_workbook_as_in_the_csv_with_its_logarithm(self):
         # The reviewer's item for S4 (H-2 v17): Excel and the CSV agree, and the logarithm is kept.
-        import xlsxwriter
         from test_research_reporting_reports import POWERBALL, table_of
         from test_research_reporting_measures import a_row, wins_of
         table = table_of(POWERBALL, [a_row('E_901/A', tt.TOP, 60, 420, 60, wins_of(9, d1=60))])
-        buffer = io.BytesIO()
-        book = xlsxwriter.Workbook(buffer, {'in_memory': True})
-        wb.write_rankings(book, table)
-        book.close()
-        sheet = xlsx_read.Book(buffer.getvalue()).sheet(wb.RANKINGS_SHEET)
+        sheet = rankings_of(table)
         header = sheet.row(1)
         record = next(csv.DictReader(io.StringIO(rr.csv_report(table))))
         for name in ('MR4.C.1.P_up_low', 'MR4.C.1.P_up_high'):
@@ -159,23 +184,31 @@ class TheWorkbookOfADraw(BothGames):
         tree = self.both()
         for game_id in GAMES:
             laws = fl.laws_of_game(game_id)
-            sheet = book_at(tree, LAST[game_id], game_id).sheet(wb.LEGENDS_SHEET)
+            book = book_at(tree, LAST[game_id], game_id)
+            sheet = book.sheet(wb.LEGENDS_SHEET)
             pairs = [(sheet.value(row, 1), sheet.value(row, 2)) for row in range(1, sheet.height + 1)]
             explained = dict(pairs)
-            for name, words in rr.fixed_columns(laws) + list(rr.TAIL_PARTS) + list(rr.RANK_PARTS):
-                self.assertIn((name, words + '.'), pairs, name)
+            # Every heading of the Rankings sheet has a row of its own, under its own name, in the sheet's order
+            # (the owner's review: a heading he looked for was not in the Legends), with the shared words.
+            headings = book.sheet(wb.RANKINGS_SHEET).row(1)
+            words_of = {column.name: column.words + '.' for column in rr.column_definitions(laws)}
+            names = [name for name, _ in pairs]
+            start = names.index(headings[0])
+            self.assertEqual(names[start:start + len(headings)], headings)
+            for name in headings:
+                self.assertEqual(explained[name], words_of[name], name)
+            self.assertEqual(explained['MR1-T.rank'].count('MR1-T'), 1)
             said = explained['Numbers in this workbook']       # the reviewer's S4-C01
             for wanted in ('16 significant digits', 'Excel itself works with and shows about 15',
                            'sorting a value column yourself is not the same thing', 'a second key', 'MR0 is ordered by',
                            'provisional key', 'made from two columns', 'an exact tie'):
                 self.assertIn(wanted, said)
             self.assertNotIn('only where two values agree', said)
-            for measure in ms.measures_of(laws):        # MR0 and MR1-T name a measure and a sort: both are there
-                self.assertTrue(any(name == measure.identity and measure.meaning in words for name, words in pairs),
-                                measure.identity)
+            for measure in ms.measures_of(laws):        # MR0 and MR1-T name a measure and a sort: each says which
+                self.assertIn(measure.meaning, explained[f'{measure.identity} (the measure)'])
             for sort in ms.sorts_of(laws):
-                self.assertTrue(any(name == sort.identity and 'Worked example: ' in words for name, words in pairs),
-                                sort.identity)
+                self.assertIn('Worked example: ', explained[f'{sort.identity} (the sort)'])
+            self.assertEqual(len(names), len(set(names) - {''}) + names.count(''), 'no name is explained twice')
             everything = ' '.join(str(words) for _, words in pairs)
             self.assertIn('Never average sigmas, ranks or chances', everything)
             for line in wb.numbers_key(game_id, laws.powerball is not None):
@@ -188,10 +221,19 @@ class TheWorkbookOfADraw(BothGames):
             table = table_at(tree, LAST[game_id], game_id)
             sheet = xlsx_read.Book(wb.workbook_bytes(table)).sheet(wb.FAIR_SHEET)
             found = {sheet.value(row, 1): (sheet.value(row, 2), sheet.kind(row, 2)) for row in range(1, sheet.height + 1)}
+            shown = {sheet.value(row, 1): sheet.number_format(row, 2) for row in range(1, sheet.height + 1)}
             for number, chance in enumerate(laws.division_chances, start=1):
-                for name, wanted in ((f'Division {number}: chance a draw', float(chance)),
-                                     (f'Division {number}: one in', float(1 / chance))):
+                # The owner's review: one form for each kind of figure, so that a column of them can be compared;
+                # the cell still holds the full value.
+                for what, wanted, form in (('chance a draw', float(chance), '0.000E+00'),
+                                           ('one in', float(1 / chance), '#,##0.00'),
+                                           ('bits of surprise', laws.division_bits[number - 1], '0.00')):
+                    name = f'Division {number}: {what}'
                     self.assertTrue(found[name][1] == 'number' and close(found[name][0], wanted), name)
+                    self.assertEqual(shown[name], form, name)
+            self.assertEqual((shown['Any prize: chance a draw'], shown['Any prize: one in']), ('0.000E+00', '#,##0.00'))
+            self.assertEqual((shown['Main hits'], shown['Bits of surprise (MR1)'], shown['Tests in scope']),
+                             ('0.000', '0.000', '0'))
             self.assertTrue(close(found['Main hits'][0], float(laws.main_mean)))
             self.assertEqual('Powerball hits' in found, laws.powerball is not None)
             yard = ms.yardsticks(table.tracks_with_scores, table.tests_in_scope)
@@ -240,6 +282,165 @@ class TheWorkbookOfADraw(BothGames):
         self.assertEqual(hashlib.sha256(first).hexdigest(), hashlib.sha256(second).hexdigest())
         self.assertIn('2026-01-01T00:00:00Z', xlsx_read.Book(first).created)
         self.assertEqual(xlsx_read.Book(first).created.count('2026-01-01T00:00:00Z'), 2, 'created and modified')
+
+
+class ThePresentation(unittest.TestCase):
+    """The owner's stage 1.5 review (decision log entries 470 to 472): formats, groups, colours, opening order.
+    Presentation only: the values, ranks and tags are those of the CSV (TheWorkbookOfADraw)."""
+
+    def test_a_number_is_shown_in_the_form_of_its_columns_kind_and_the_cell_still_holds_the_full_value(self):
+        from test_research_reporting_reports import POWERBALL, table_of
+        table = table_of(POWERBALL, six_tracks())
+        sheet, record = rankings_of(table), next(csv.DictReader(io.StringIO(rr.csv_report(table))))
+        header = sheet.row(1)
+        row = next(number for number in range(2, sheet.height + 1)
+                   if (sheet.value(number, 1), sheet.value(number, 2)) == (record['line'], record['readout']))
+        for name, form in (('scored', '0'), ('MR0.W9', '0'), ('MR7.MAIN.Z.rank', '0'), ('main_luck', '0.000'),
+                           ('MR7.MAIN.observed', '0.000'), ('main_a_draw', '0.00000'), ('MR1-T', '0.00000'),
+                           ('MR7.MAIN.P_up_low', '0.000E+00'), ('MR4.C.8.P_lo_high', '0.000E+00'),
+                           ('MR0.side_reference.P_up_low', '0.000E+00'), ('MR7.PB.log_P_up_low', '0.000'),
+                           ('MR1.excess_sigma_low', '0.00'), ('MR7.MAIN.Z_low', '0.00'),
+                           ('yardstick_game_both_ends', '0.00')):
+            column = header.index(name) + 1
+            self.assertEqual((sheet.kind(row, column), sheet.number_format(row, column)), ('number', form), name)
+            self.assertTrue(close(sheet.value(row, column), float(record[name])), name)
+        kinds = {column.name: column.kind for column in rr.column_definitions(POWERBALL)}
+        for column, name in enumerate(header, start=1):     # every column, by the shared definitions
+            for number in range(2, sheet.height + 1):
+                if sheet.kind(number, column) == 'number':
+                    self.assertEqual(sheet.number_format(number, column), wb.NUMBER_FORMATS[kinds[name]], name)
+        self.assertEqual(set(kinds.values()), {rr.WORDS, rr.COUNT, rr.FIGURE, rr.RATE, rr.CHANCE, rr.LOG, rr.SIGMA})
+
+    def test_no_column_of_numbers_is_left_to_the_kind_words(self):
+        # A column whose kind was forgotten would be shown in Excel's general form: the fault the review found.
+        from test_research_reporting_reports import POWERBALL, OZLOTTO, table_of
+        from test_research_reporting_measures import a_row, wins_of
+        for laws in (POWERBALL, OZLOTTO):
+            divisions = len(laws.division_chances)
+            hits = 2 if laws.powerball is not None else None
+            rows = [a_row('E_901/A', tt.TOP, 40, 62, hits, wins_of(divisions, d1=1, d2=1)),
+                    a_row('E_901/A', tt.WORST, 40, 50, hits, wins_of(divisions, **{f'd{divisions}': 1}),
+                          retired_from_draw=1190, retired_reason='withdrawn', prevailing_from_draw=1170)]
+            header, values = rr.table_values(table_of(laws, rows))
+            kinds = {column.name: column.kind for column in rr.column_definitions(laws)}
+            for name, cells in zip(header, zip(*values)):
+                numbers = [cell for cell in map(wb.cell_value, cells) if isinstance(cell, (int, float))]
+                if numbers and name != 'last_ten':
+                    self.assertNotEqual(kinds[name], rr.WORDS, name)
+
+    def test_the_owners_measure_is_bright_yellow_and_the_other_groups_two_pale_shades_by_turns(self):
+        from test_research_reporting_reports import POWERBALL, OZLOTTO, table_of
+        from test_research_reporting_measures import a_row, wins_of
+        for laws in (POWERBALL, OZLOTTO):
+            hits = 2 if laws.powerball is not None else None
+            sheet = rankings_of(table_of(laws, [a_row('E_901/A', tt.TOP, 40, 62, hits,
+                                                      wins_of(len(laws.division_chances)))]))
+            header = sheet.row(1)
+            group = {column.name: column.group for column in rr.column_definitions(laws)}
+            marked = {f'{sort}.rank' for sort in wb.AGREED_SORTS[laws.game_id]}
+            marked |= {f'{sort}.rank' for sort in (wb.WHOLE_TICKET_SORT.get(laws.game_id),) if sort}
+            shade, runs = {}, []
+            for column, name in enumerate(header, start=1):
+                fills = {sheet.fill(number, column) for number in (1, 2)}
+                self.assertEqual(len(fills), 1, f'{name}: the heading and the cells have one fill')
+                if group[name] == rr.CORE_GROUP:
+                    self.assertEqual(fills, {None}, name)
+                elif name not in marked:
+                    shade.setdefault(group[name], set()).update(fills)
+                    if not runs or runs[-1] != group[name]:
+                        runs.append(group[name])
+            self.assertEqual(len(runs), len(set(runs)), 'each measure\'s columns stand together')
+            self.assertEqual(runs, [measure.identity for measure in ms.measures_of(laws)])
+            self.assertTrue(all(len(fills) == 1 for fills in shade.values()), 'one shade a group')
+            self.assertEqual(shade['MR1-T'], {'FFFF00'})
+            self.assertEqual([name for name in header if group[name] == 'MR1-T'], ['MR1-T', 'MR1-T.rank', 'MR1-T.tags'])
+            others = [next(iter(shade[name])) for name in runs if name != 'MR1-T']
+            self.assertEqual(set(others), {colour[1:] for colour in wb.GROUP_FILLS})
+            self.assertTrue(all(first != second for first, second in zip(others, others[1:])), 'by turns')
+
+    def test_the_rank_columns_of_the_agreed_sorts_are_orange_and_the_whole_ticket_sort_pink_in_powerball_alone(self):
+        from test_research_reporting_reports import POWERBALL, OZLOTTO, table_of
+        from test_research_reporting_measures import a_row, wins_of
+        self.assertEqual(wb.AGREED_SORTS, {'POWERBALL': ('MR7.MAIN.Z', 'MR1.Z', 'MR7.PB.Z'),
+                                           'OZLOTTO': ('MR7.MAIN.Z', 'MR1.Z', 'MR4.ANY.Z')})
+        self.assertEqual(wb.WHOLE_TICKET_SORT, {'POWERBALL': 'MR17.EQ.Z'})
+        oranges, pink = ['FF8C00', 'FFA940', 'FFC680'], 'FF8FC7'
+        for laws in (POWERBALL, OZLOTTO):
+            hits = 2 if laws.powerball is not None else None
+            sheet = rankings_of(table_of(laws, [a_row('E_901/A', tt.TOP, 40, 62, hits,
+                                                      wins_of(len(laws.division_chances)))]))
+            header = sheet.row(1)
+            found = {name: sheet.fill(2, column) for column, name in enumerate(header, start=1)}
+            self.assertEqual([found[f'{sort}.rank'] for sort in wb.AGREED_SORTS[laws.game_id]], oranges)
+            coloured = {name for name, fill in found.items() if fill in oranges + [pink]}
+            wanted = {f'{sort}.rank' for sort in wb.AGREED_SORTS[laws.game_id]}
+            if laws.game_id == 'POWERBALL':
+                self.assertEqual(found['MR17.EQ.Z.rank'], pink)
+                wanted.add('MR17.EQ.Z.rank')
+            self.assertEqual(coloured, wanted, 'no other column has an orange or the pink')
+            for sort in wb.AGREED_SORTS[laws.game_id]:      # the tags beside a rank keep the group's shade
+                self.assertIn(found[f'{sort}.tags'], [colour[1:] for colour in wb.GROUP_FILLS])
+
+    def test_an_agreed_sort_that_is_no_sort_of_the_game_is_refused_not_passed_over(self):
+        from test_research_reporting_reports import OZLOTTO
+        with mock.patch.dict(wb.AGREED_SORTS, {'OZLOTTO': ('MR7.MAIN.Z', 'MR1.Z', 'MR7.PB.Z')}):
+            with self.assertRaisesRegex(wb.WorkbookFault, 'MR7.PB.Z is marked as an agreed sort'):
+                wb.column_fills(OZLOTTO)
+
+    def test_the_sheet_opens_in_the_order_of_the_owners_rank_ties_in_method_order_and_the_csv_does_not_change(self):
+        from test_research_reporting_reports import POWERBALL, table_of
+        table = table_of(POWERBALL, six_tracks())
+        given = [(row.identity, row.readout) for row in six_tracks()]
+        in_csv = [(row['line'], row['readout'], row['MR1-T.rank'])
+                  for row in csv.DictReader(io.StringIO(rr.csv_report(table)))]
+        self.assertEqual([row[:2] for row in in_csv], given, 'the CSV stays in method order')
+        self.assertEqual([row[2] for row in in_csv], ['4', '4', '2', '2', '1', '-'])
+        sheet = rankings_of(table)
+        column = sheet.row(1).index('MR1-T.rank') + 1
+        opened = [(sheet.value(number, 1), sheet.value(number, 2), sheet.value(number, column))
+                  for number in range(2, sheet.height + 1)]
+        self.assertEqual(opened, [('E_901/B', 'WORST', 1.0), ('E_901/D', 'TOP', 2.0), ('E_901/B', 'TOP', 2.0),
+                                  ('E_901/A', 'TOP', 4.0), ('E_901/A', 'WORST', 4.0), ('E_901/C', 'TOP', '-')])
+        header = ['line', 'MR1-T.rank']
+        rows = [['a', 2], ['b', 1], ['c', None], ['d', 1]]
+        self.assertEqual([row[0] for row in wb.opening_order(header, rows)], ['b', 'd', 'a', 'c'])
+        self.assertEqual([row[0] for row in rows], ['a', 'b', 'c', 'd'], 'the rows given are not changed')
+
+    def test_the_legends_say_what_a_rank_is_how_the_sheet_opens_and_what_the_colours_mean_and_claim_no_edge(self):
+        import xlsxwriter
+        from test_research_reporting_reports import POWERBALL, OZLOTTO, table_of
+        from test_research_reporting_measures import a_row, wins_of
+        for laws in (POWERBALL, OZLOTTO):
+            hits = 2 if laws.powerball is not None else None
+            rows = [a_row(f'E_901/{name}', readout, 40, 62, hits, wins_of(len(laws.division_chances)))
+                    for name in 'ABC' for readout in tt.READOUTS]
+            buffer = io.BytesIO()
+            book = xlsxwriter.Workbook(buffer, {'in_memory': True})
+            wb.write_legends(book, table_of(laws, rows))
+            book.close()
+            sheet = xlsx_read.Book(buffer.getvalue()).sheet(wb.LEGENDS_SHEET)
+            said = {sheet.value(row, 1): sheet.value(row, 2) for row in range(1, sheet.height + 1)}
+            ranks = said['Ranks']
+            for wanted in ('This sheet holds 6 tracks', 'as great as 6', 'that number is not fixed',
+                           '76, 76, 76, 79', 'not tracks left out', 'A rank of "-"'):
+                self.assertIn(wanted, ranks)
+            self.assertNotIn('80', ranks, 'the number of tracks is counted, not written in')
+            opens = said['The order of the rows']
+            for wanted in ('MR1-T.rank', 'stand in method order', 'sorts by that column alone',
+                           'is not promised here', 'selects nothing'):
+                self.assertIn(wanted, opens)
+            colours = said['The colours']
+            self.assertIn('AGREED SORTS - preferred for detecting potential predictive advantages: '
+                          + ', '.join(wb.AGREED_SORTS[laws.game_id]), colours)
+            for wanted in ('independent initial choices of the two AI chats, followed by agreement through discussion',
+                           'not from any result', 'They do not say that a track ranked high has one',
+                           'no sort is the most sensitive to every kind of departure', 'Bright yellow: MR1-T',
+                           'They are not findings and select nothing.'):
+                self.assertIn(wanted, colours)
+            self.assertEqual('Pink' in colours, laws.game_id == 'POWERBALL')
+            self.assertEqual('MR7.PB.Z is coarse' in colours, laws.game_id == 'POWERBALL')
+            for unwanted in ('most powerful', 'best sorts', 'correlat', 'real edge'):
+                self.assertNotIn(unwanted, colours)
 
 
 class TheNumbersWorksheet(BothGames):
@@ -322,8 +523,11 @@ class TheNumbersWorksheet(BothGames):
                 division = stored(tree, identity.split('/')[1], 'scores', draw)['divisions'][tt.SCORE_KEY[readout]]
                 self.assertEqual((sheet.value(row, columns['Division']), sheet.kind(row, columns['Division'])),
                                  (division, 'number'))
+                # The owner's review: a prize stands out; nought, a forecast that won nothing, does not.
+                self.assertEqual(sheet.fill(row, columns['Division']), GOLD if division else None, (draw, division))
                 seen.add(division)
         self.assertIn(0, seen, 'nought is written as the number 0, not left empty')
+        self.assertGreater(len(seen), 1, 'a prize was won somewhere in these draws, so the fill was tried')
 
     def test_a_forecast_number_that_was_drawn_is_highlighted_wherever_it_stands_and_a_next_number_never(self):
         tree = self.both()

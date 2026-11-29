@@ -3,8 +3,8 @@
 What this file is for
     The reporting part writes workbooks with XlsxWriter, which only writes. The tests must not assume Excel or
     add a dependency, so this small reader opens the ZIP and reads the XML: each sheet's cells with their kinds
-    (a number, words), the fill colour and boldness of a cell's style, merged ranges, frozen panes, and whether
-    any cell holds a formula. It reads only what the tests ask of the workbooks this project writes.
+    (a number, words), the fill colour, boldness and number format of a cell's style, merged ranges, frozen
+    panes, and whether any cell holds a formula. It reads only what the tests ask of the workbooks this project writes.
 
 Which part of the design it serves
     RAT-74 A15 ("standard ZIP/XML readback is sufficient"); the code plan v0.2 section 7; RAT-80 section 8.
@@ -24,6 +24,9 @@ from xml.etree import ElementTree
 MAIN = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 RELATION = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
 PACKAGE = '{http://schemas.openxmlformats.org/package/2006/relationships}'
+# The number formats a workbook names by number alone, of which this project's workbooks use these (the standard's
+# built-in formats); every other format is written out in the workbook's own styles.
+BUILT_IN_FORMATS = {0: 'General', 1: '0', 2: '0.00', 3: '#,##0', 4: '#,##0.00', 11: '0.00E+00'}
 
 
 def column_number(letters: str) -> int:
@@ -81,6 +84,10 @@ class Sheet:
         """Whether the cell's font is bold."""
         return self.book.bolds[self.cells.get((row, column), (None, 'blank', 0))[2]]
 
+    def number_format(self, row: int, column: int) -> str:
+        """How the cell shows a number, for example '0.000E+00'; 'General' if its style names no format."""
+        return self.book.number_formats[self.cells.get((row, column), (None, 'blank', 0))[2]]
+
     def row(self, row: int) -> list:
         """A row's values from its first column to the sheet's last."""
         return [self.value(row, column) for column in range(1, self.width + 1)]
@@ -106,6 +113,10 @@ class Book:
         formats = styles.find(f'{MAIN}cellXfs')
         self.fills = [fills[int(entry.get('fillId', '0'))] for entry in formats]
         self.bolds = [fonts[int(entry.get('fontId', '0'))] for entry in formats]
+        written = dict(BUILT_IN_FORMATS)
+        for entry in styles.iter(f'{MAIN}numFmt'):
+            written[int(entry.get('numFmtId'))] = entry.get('formatCode')
+        self.number_formats = [written[int(entry.get('numFmtId', '0'))] for entry in formats]
         targets = {relation.get('Id'): relation.get('Target')
                    for relation in self.xml('xl/_rels/workbook.xml.rels').iter(f'{PACKAGE}Relationship')}
         self.paths = {sheet.get('name'): 'xl/' + targets[sheet.get(f'{RELATION}id')]

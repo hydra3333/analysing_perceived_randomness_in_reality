@@ -12,7 +12,9 @@ QA; decision log entries 459 to 466).
 **Status: RATIFIED by the owner, RAT-84 (decision log entry 452),** after the reviewer's FINAL PASS of slice S5
 (entry 451); edition 2 was RAT-71 (entry 406). The section on the proof tool `deploy\compare_science_with_backup.py`
 (section 3, Appendix B), ratified by the owner in advance (entry 452), is ratified since the reviewer's final pass
-of it (entry 455).
+of it (entry 455). **Not yet ratified:** section 2's words on how the Rankings sheet is set out, the grouped
+columns of the CSV and the gold shading of a prize (the presentation slice, entries 470 to 473), which await the
+reviewer's reading and the owner's ratification.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -260,14 +262,17 @@ bounded.
 
 **The CSV** holds everything, whatever is switched off: one row a track, every value of every measure, both tails
 and their logarithms, both sigmas, the Z and its bounds, a rank for every sort, every tag. Its first line is the
-column names; there are no lines of words in it. `rank_<GAME>_csv_columns.txt` says what each column holds.
+column names; there are no lines of words in it. Its columns stand in groups: the columns of the file and of the
+track first, then each measure's own columns together (its values, its tails and Z, then the rank and tags of each
+of its sorts). Read it by column name, never by position. `rank_<GAME>_csv_columns.txt` says what each column
+holds, under the column's own name.
 
 **The workbook** (`.xlsx`) holds four sheets:
 
 | Sheet | What it holds |
 |---|---|
-| `Rankings` | the CSV's rows and values, numbers as numbers, as an Excel table with filters; the heading and the two identity columns frozen |
-| `Legends` | every column, measure, sort and tag, with a worked example for every sort |
+| `Rankings` | the CSV's rows and values, numbers as numbers, as an Excel table with filters; the heading and the two identity columns frozen; each measure's columns together and shaded as a group |
+| `Legends` | what a rank is, the order the sheet opens in and what the colours mean; every column under its own heading; every measure, sort and tag, with a worked example for every sort |
 | `Fair reference` | the game's rules (the draw, the ticket, which matches win each division), the divisions' chances, luck's expectations, what the tails and Z mean, and the yardsticks |
 | `Powerball Numbers` or `OZLOTTO Numbers` | for each method and readout: the numbers drawn at that draw, the method's forecast for it, the division it won, and its forecast for the next draw, with matches highlighted (in Oz Lotto, a forecast main number that was drawn as a supplementary is highlighted in a second colour). A sheet for looking: it scores nothing |
 
@@ -276,13 +281,37 @@ significant digits (the CSV holds every digit), and Excel shows about 15. **Sort
 same as a rank:** a rank can rest on a second key, MR0's order uses several columns, and exact ties are decided on
 exact figures. Use the rank columns; the Legends sheet says why.
 
+**How the Rankings sheet is set out** (the owner's review of the first workbooks, decision log entries 470 to
+472; presentation only, no value differs from the CSV's):
+
+- **Numbers are shown in one form for each kind of figure**, so that a column can be compared by eye: a chance as
+  `1.234E-09`, a logarithm to three decimals, a sigma or a Z to two, a count whole. The cell still holds the full
+  value: click it to see every digit.
+- **Each measure's columns are together and shaded as a group**, in two pale shades by turns. **Bright yellow** is
+  `MR1-T`, the owner's own top-division score, with its rank and tags.
+- **The sheet opens in the order of `MR1-T.rank`**; tracks that share a rank are in method order. While no track
+  has won a Division 1, 2 or 3 they all share rank 1, and the rows are in method order. To see another order, sort
+  a column with its drop-down, which sorts by that column alone (how Excel then orders tracks that share a value
+  is Excel's own affair).
+- **Orange rank columns are the "agreed sorts"**, the strongest shade first: Powerball `MR7.MAIN.Z`, `MR1.Z`,
+  `MR7.PB.Z`; Oz Lotto `MR7.MAIN.Z`, `MR1.Z`, `MR4.ANY.Z`. Each AI first chose three from how the measures are
+  built, without the results, and the two then agreed: the sorts in which a predictive advantage, if there were
+  one, would be likeliest to show. They do not say that a track ranked high has one. In Powerball the **pink**
+  rank column is `MR17.EQ.Z`, the whole ticket in one column. The colours are aids to finding a column; they are
+  not findings and select nothing.
+- **A rank** is a track's place among all the tracks of the game (80 at present: 40 methods, each with a TOP and
+  a WORST). Tracks share a rank only when their figures are exactly equal, and then take up the places after it:
+  76, 76, 76, 79. A missing number is such a place, not a missing track. `-` means the sort is undefined for the
+  track or its order could not be given.
+
 **Reading the numbers worksheet.** The numbers drawn are in the order the accepted results hold them. A
 method's numbers are in its stored order: TOP best first, WORST worst first. That is not a forecast of the order in
 which the balls are drawn. Green marks a forecast main number among the main numbers drawn, wherever it stands,
 and in Powerball a forecast Powerball that is the Powerball drawn; in Oz Lotto, blue marks a forecast main number
 among the supplementary numbers drawn. The next draw's numbers are never highlighted. Division `0` is a scored
-forecast that won no prize; an empty cell means there is nothing to show, and the status column beside it says
-why. The key under the sheet's rows (and on the Legends sheet) says all this in full.
+forecast that won no prize, and a prize (any other division) is shaded gold; an empty cell means there is nothing
+to show, and the status column beside it says why. The key under the sheet's rows (and on the Legends sheet) says
+all this in full.
 
 Which workbooks are kept: the latest scored draw's, for each game, and every draw's that you ask for (`DRAW n`, or
 `ALL --workbooks`). When a newer draw becomes the latest, the previous latest draw's workbook is removed unless you
