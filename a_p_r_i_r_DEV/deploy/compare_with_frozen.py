@@ -83,6 +83,8 @@ def claim_changes() -> tuple:
             ('\r\n'.join(f'# {line}' for line in frozen), '\r\n'.join(f'# {line}' for line in new)))
 
 
+# The report folders both engines make, compared byte for byte (the league and the README are not: RAT-74 S3).
+COMPARED_REPORT_FOLDERS = ('next', 'ov1')
 # The declared changes of the reports' wording, as (the frozen engine's text, the simplified engine's text), applied
 # in this order to the frozen engine's report files (whose lines end CRLF) before they are compared. Each keeps the
 # columns of a table where it stands: a column's name is replaced together with the spaces that pad it.
@@ -239,13 +241,15 @@ def series_over_all_draws(tree: Path, game_id: str) -> list:
 
 
 def report_files(tree: Path, game_id: str) -> dict:
-    """Every report file of a game with its bytes, the tree's own path replaced by <TREE>; the side file of
-    making times and anything the frozen engine set aside are left out."""
+    """The report files of a game that both engines make, with their bytes, the tree's own path replaced by
+    <TREE>: the next-draw reports and both OV-1 print-outs. The league reports and the README are not compared:
+    slice S3 of the reporting work replaced the league by the ranking reports (RAT-74), which the frozen engine
+    does not make, and the README describes them."""
     top = tree / RESEARCH / game_id / 'reports'
     found = {}
     for path in sorted(top.rglob('*')):
         relative = path.relative_to(top).as_posix()
-        if path.is_file() and relative != 'made_times.csv' and not relative.startswith('not_current/'):
+        if path.is_file() and relative.split('/', 1)[0] in COMPARED_REPORT_FOLDERS:
             found[relative] = path.read_bytes().replace(str(tree).encode('ascii'), b'<TREE>')
     return found
 
@@ -310,7 +314,8 @@ def compare_trees(frozen: Path, new: Path, say=print) -> bool:
               f' ({len(frozen_reports)} and {len(new_reports)})')
         unlike = [name for name in sorted(set(frozen_reports) & set(new_reports))
                   if frozen_reports[name] != new_reports[name]]
-        check(f'{game_id}: every report file, byte for byte (league, next draw, both OV-1 print-outs, README)',
+        check(f'{game_id}: every report file both engines make, byte for byte (next draw, both OV-1 print-outs; '
+              f'not the league, which the ranking reports replaced, nor the README)',
               unlike, [], f' (the frozen engine\'s given the new wording: {reworded} replacements of '
                           f'{len(WORDING_CHANGES)} declared kinds)' + (f'; differing: {", ".join(unlike[:10])}'
                                                                      if unlike else ''))

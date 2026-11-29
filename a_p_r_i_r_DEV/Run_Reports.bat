@@ -1,7 +1,8 @@
 @echo off
 setlocal DisableDelayedExpansion
 rem The reports alone, from the stored science (RAT-74). Computes no forecast and no score.
-rem Usage: Run_Reports.bat [--game POWERBALL^|OZLOTTO^|BOTH]
+rem Usage: Run_Reports.bat [LAST ^| DRAW ^<n^> ^| ALL [--workbooks]] [--game POWERBALL^|OZLOTTO^|BOTH]
+rem LAST (the default) reports each newly scored draw; DRAW n needs one game; REPORT_SETTINGS.ini chooses formats.
 rem It runs src\research_command.py with this tree's own Python, in isolated mode and writing no cache;
 rem what is typed after the command is passed on unchanged. The tree it works in is the folder this file is in.
 set "ROOT=%~dp0"

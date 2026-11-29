@@ -45,7 +45,7 @@ from research.tree_lock import enter_tree, tree_lock
 # deploy\ and tests\ stay in DEV.)
 ROOT_FILES = ('Run_Research.bat', 'Run_Reports.bat', 'Run_Results_Updater.bat', 'Backup.bat', 'create_venv.bat',
               'install_upgrade_dependencies_into_venv.bat', 'activate_venv.bat', 'deactivate_venv.bat',
-              'OPERATIONS_MANUAL.md')
+              'OPERATIONS_MANUAL.md', 'REPORT_SETTINGS.example.ini')
 # Where a tree keeps its methods, its accepted results and what it computes, from the tree root.
 METHODS_FOLDER = 'src/methods'
 SOURCE_DATA = 'source_data'

@@ -385,6 +385,11 @@ class TheJobFetchesFirst(fx.JobCase):
         shutil.rmtree(tree / 'source_data')
         compare.make_tree(updater, tree, HELD, frozen=False)
         self.add_variant(tree, 'TOY_A_V1', games=('POWERBALL', 'OZLOTTO'), minimum=220)
+        # These tests are of the updater and the job, not of the reports. On the updater's invented pages the toy
+        # method's TOP wins Division 1 sixteen times and Division 2 twenty-nine times in 227 Powerball draws, as no
+        # fair draws would; the exact MR1 walk of a total that large (about 1,200 bits) takes some five minutes.
+        # The ranking reports are switched off here (RAT-74 A9); the print-outs are still made and checked.
+        (tree / 'REPORT_SETTINGS.ini').write_bytes(b'[formats]\r\ntext = off\r\ncsv = off\r\nworkbook = off\r\n')
         return tree
 
     def test_after_the_website_stops_the_updater_nothing_more_is_fetched_in_that_job_and_both_games_are_worked(self):

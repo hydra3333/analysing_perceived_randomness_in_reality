@@ -1,4 +1,4 @@
-"""The print-outs: the league tables, the next-draw reports and the two OV-1 print-outs.
+"""The print-outs: the next-draw reports and the two OV-1 print-outs, and what every report shares.
 
 What this file is for
     Reports are print-outs for the owner. They are made from the lists, the results and the status files alone,
@@ -10,8 +10,10 @@ What this file is for
 
     This file was the engine's research/reports.py. It moved into the reporting part unchanged in what it
     prints (RAT-74, slice S1 of the code plan); the line on the prevailing series moved to research/ov1_ledger.py,
-    beside the series, because the research job's ending prints it too. The league table is replaced by the
-    ranking reports in slice S3.
+    beside the series, because the research job's ending prints it too. Slice S3 replaced the league table by
+    the ranking reports (reporting/ranking_reports.py), which use the lines every report begins with, the exact
+    decimals and the table layout kept here; made_times.csv gained a column that says whether each file is
+    current (RAT-74 A8.1).
 
 Which part of the specification it carries out
     doc/Predictive_Randomness_System_Specification_v0_6.md sections 9 (saved reports) and 10.5 and 10.6 (the
@@ -20,7 +22,7 @@ Which part of the specification it carries out
     doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74) A2 and A11.
 
 Which of the project's own modules it uses
-    research.game_state     GameRecords, MAIN_BARREL: the game's records in memory
+    research.game_state     GameRecords: the game's records in memory
     research.ov1_numeric    BAR, the kernel's bar, for the print-outs
     research.ov1_ledger     prevailing_status_line: the line on the prevailing series
     research.variant_lists  RESEARCH_FOLDER
@@ -36,13 +38,13 @@ import csv
 import io
 import os
 import textwrap
-from collections import Counter, deque
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 
 from _common.game_profiles import get_profile
 from research import ov1_numeric as kernel
-from research.game_state import MAIN_BARREL, GameRecords
+from research.game_state import GameRecords
 from research.ov1_ledger import prevailing_status_line
 from research.variant_lists import RESEARCH_FOLDER
 from research.windows_text import LINE_ENDING, windows_lines
@@ -51,9 +53,6 @@ from research.windows_text import LINE_ENDING, windows_lines
 REPORTS_FOLDER = 'reports'
 MADE_TIMES_NAME = 'made_times.csv'
 README_NAME = 'README.txt'
-LEAGUE_HEADLINE = 'A descriptive order. It selects nothing.'
-REBUILT_NOTE = ('rebuilt with the current population: a method\'s figures at draws before its installation were '
-                'computed afterwards; this is not a table published at that draw\'s date')
 EXPLORATORY_HEADLINE = ('OV-1 EXPLORATORY RETROSPECTIVE - over all draws; no error bound applies; 40 is a '
                         'reference line only')
 # What the second OV-1 series is, as its print-out says it in every tree. Both series are exploratory indicators
@@ -69,20 +68,13 @@ PREVAILING_CLAIM = (
     'independent of observed results.')
 # The claim is one long sentence group; the text report breaks it into lines of at most this many characters.
 CLAIM_LINE_WIDTH = 110
-# How many of a method's latest scored draws the league table shows one by one.
-LAST_DRAWS_SHOWN = 10
+# What made_times.csv says of a file that is current; a file that is not says NOT CURRENT and why (RAT-74 A8.1).
+CURRENT = 'current'
 
 
 def reports_root(tree_root: Path, game_id: str) -> Path:
     """The active reports folder of a game, for example <tree>/results/research/POWERBALL/reports."""
     return Path(tree_root) / RESEARCH_FOLDER / game_id / REPORTS_FOLDER
-
-
-def league_names(game_id: str, draw: int) -> tuple:
-    """The two league files of a draw, from the reports folder, for example
-    ('league/league_POWERBALL_d01601.txt', 'league/league_POWERBALL_d01601.csv')."""
-    stem = f'league/league_{game_id}_d{draw:05d}'
-    return stem + '.txt', stem + '.csv'
 
 
 def next_draw_names(game_id: str, draw: int) -> tuple:
@@ -144,18 +136,24 @@ class ReportWriter:
             stream.write(f'{name},{self.made}\n')
         return True
 
-    def tidy_times(self) -> None:
+    def tidy_times(self, not_current: dict | None = None) -> None:
         """Put the side file of making times in order: one row for each report file in the active folder, with
-        the latest time noted for it, sorted by name."""
+        the latest time noted for it and whether it is current, sorted by name.
+
+        not_current: {name: why} for files that are on disk but not current (a workbook Excel holds open, for
+        example); every other file is current.
+        """
         path = self.root / MADE_TIMES_NAME
         if not path.is_file():
             return
+        not_current = not_current or {}
         times = {}
         for row in csv.reader(io.StringIO(path.read_text(encoding='ascii'))):
-            if len(row) == 2 and row[0] != 'file':
+            if len(row) in (2, 3) and row[0] != 'file':
                 times[row[0]] = row[1]
-        text = 'file,made\n' + ''.join(f'{name},{when}\n' for name, when in sorted(times.items())
-                                       if (self.root / name).is_file())
+        text = 'file,made,status\n' + ''.join(
+            f'{name},{when},{("NOT CURRENT: " + not_current[name]) if name in not_current else CURRENT}\n'
+            for name, when in sorted(times.items()) if (self.root / name).is_file())
         data = windows_lines(text).encode('ascii')
         # Compared as bytes, so that a side file in another form is put right as well as one in another order.
         if path.read_bytes() != data:
@@ -200,152 +198,6 @@ def as_table(header: list, rows: list) -> list:
     cells = [[str(cell) for cell in row] for row in [header] + rows]
     widths = [max(len(row[column]) for row in cells) for column in range(len(header))]
     return ['  '.join(cell.ljust(width) for cell, width in zip(row, widths)).rstrip() for row in cells]
-
-
-class LeagueTable:
-    """The cumulative league figures of one game, built draw by draw.
-
-    add_draw(T) takes in every variant's line for draw T; render(T) then gives the report for T: each variant
-    over every draw up to T it has a score for. Variants that are held are left out (their lists are foreign).
-    """
-
-    def __init__(self, records: GameRecords):
-        """records: the game's records in memory. The table reads them as they stand when each draw is added."""
-        self.records = records
-        self.profile = get_profile(records.game_id)
-        self.barrel_sizes = {b.barrel_id: b.high - b.low + 1 for b in self.profile.barrels}
-        self.side_barrel = 'POWERBALL' if 'POWERBALL' in self.barrel_sizes else None
-        self.rows = {}
-
-    def _row(self, identity: str) -> dict:
-        """The running figures of one variant (made on first use)."""
-        return self.rows.setdefault(identity, {
-            'draws': 0, 'hits': Counter(), 'side_hits': Counter(), 'side_selected': 0,
-            'divisions': {'top': Counter(), 'worst': Counter()}, 'last': deque(maxlen=LAST_DRAWS_SHOWN),
-            'first': None, 'before': 0, 'after': 0, 'no_forecast': Counter()})
-
-    def add_draw(self, draw: int) -> bool:
-        """Take in every variant's line for one draw. Returns True if any variant has a score for it."""
-        any_score = False
-        for state in self.records.workable:
-            facts = state.targets.get(draw)
-            if facts is None:
-                continue
-            row = self._row(state.variant.identity)
-            if facts.status != 'FORECAST':
-                row['no_forecast'][facts.reason] += 1
-                continue
-            score = state.score_contents.get(draw)
-            if score is None:
-                continue
-            any_score = True
-            row['draws'] += 1
-            row['first'] = draw if row['first'] is None else row['first']
-            row['after' if facts.result_on_file else 'before'] += 1
-            main = score['matches'][MAIN_BARREL]
-            row['last'].append((main['top'], main['worst']))
-            for which in ('top', 'worst'):
-                row['hits'][which] += main[which]
-                row['divisions'][which][score['divisions'][which]] += 1
-                if self.side_barrel:
-                    row['side_hits'][which] += score['matches'][self.side_barrel][which]
-            if self.side_barrel:
-                row['side_selected'] = len(facts.sets[self.side_barrel]['top'])
-        return any_score
-
-    def render(self, draw: int) -> tuple:
-        """The league report for a draw, from the figures taken in so far.
-
-        Returns (the .txt text, the .csv text).
-        """
-        chance = Fraction(7 * 7, self.barrel_sizes[MAIN_BARREL])
-        figures = []
-        for state in self.records.workable:
-            identity = state.variant.identity
-            row = self.rows.get(identity) or self._row(identity)
-            draws = row['draws']
-            per = {which: (Fraction(row['hits'][which], draws) if draws else None) for which in ('top', 'worst')}
-            figures.append((state, row, per))
-        scored = [entry for entry in figures if entry[1]['draws']]
-        top_order = sorted(scored, key=lambda e: (-e[2]['top'], e[0].variant.identity))
-        worst_rank = {e[0].variant.identity: rank for rank, e in enumerate(
-            sorted(scored, key=lambda e: (e[2]['worst'], e[0].variant.identity)), start=1)}
-        ordered = top_order + sorted((e for e in figures if not e[1]['draws']), key=lambda e: e[0].variant.identity)
-        header = ['order_top', 'method', 'draws_scored', 'top_hits', 'top_hits_a_draw', 'chance_hits_a_draw',
-                  'top_difference_a_draw', 'top_difference_percent', f'top_last_{LAST_DRAWS_SHOWN}', 'worst_hits',
-                  'worst_hits_a_draw', 'worst_difference_a_draw', 'worst_difference_percent',
-                  f'worst_last_{LAST_DRAWS_SHOWN}', 'order_worst', 'top_minus_worst_a_draw']
-        if self.side_barrel:
-            header += ['powerball_top_hits', 'powerball_worst_hits', 'powerball_chance_hits']
-        header += ['top_divisions', 'worst_divisions', 'first_scored_draw', 'scored_forecasts_made_before_result',
-                   'scored_forecasts_made_after_result', 'prevailing_ov1_first_draw',
-                   'no_forecast_insufficient_history', 'no_forecast_method_failed', 'note']
-        short = ['#', 'method', 'draws', 'TOP hits', 'TOP/draw', 'chance', 'TOP diff', 'TOP %', 'TOP last',
-                 'WORST hits', 'WORST/draw', 'WORST diff', 'WORST %', 'WORST last', 'W#', 'T-W/draw']
-        if self.side_barrel:
-            short += ['PB TOP', 'PB WORST', 'PB chance']
-        short += ['TOP divs', 'WORST divs', 'first', 'before', 'after', 'OV-1 from', 'NF hist', 'NF fail', 'note']
-        rows, rebuilt = [], False
-        for position, (state, row, per) in enumerate(ordered, start=1):
-            draws, identity = row['draws'], state.variant.identity
-            rebuilt = rebuilt or row['after'] > 0
-
-            def figure(which: str) -> list:
-                """Hits, hits a draw, difference a draw and in per cent, and the last draws, for TOP or WORST."""
-                if not draws:
-                    return [0, '-', '-', '-', '-']
-                difference = per[which] - chance
-                return [row['hits'][which], fixed(per[which]), fixed(difference), fixed(difference / chance * 100, 1),
-                        ''.join(str(pair[0 if which == 'top' else 1]) for pair in row['last'])]
-
-            top, worst = figure('top'), figure('worst')
-            cells = [position if draws else '-', identity, draws, top[0], top[1], fixed(chance), top[2], top[3],
-                     top[4] or '-', worst[0], worst[1], worst[2], worst[3], worst[4] or '-',
-                     worst_rank.get(identity, '-'), fixed(per['top'] - per['worst']) if draws else '-']
-            if self.side_barrel:
-                cells += [row['side_hits']['top'], row['side_hits']['worst'],
-                          fixed(Fraction(draws * row['side_selected'], self.barrel_sizes[self.side_barrel]))
-                          if draws else '-']
-            cells += [self._divisions(row['divisions'][which]) for which in ('top', 'worst')]
-            cells += [row['first'] if row['first'] is not None else '-', row['before'], row['after'],
-                      state.status.eligible_from if state.status.eligible_from is not None else '-',
-                      row['no_forecast']['INSUFFICIENT_HISTORY'], row['no_forecast']['METHOD_FAILED'],
-                      self._note(state, draw)]
-            rows.append(cells)
-        lines = preamble(self.records, f'LEAGUE TABLE - {self.records.game_id} - through draw {draw}', draw, len(rows))
-        lines.append(LEAGUE_HEADLINE)
-        lines += ['Ordered by TOP hits above chance a draw (ties by name). "W#": the order by WORST hits a draw, 1 = '
-                  'fewest.',
-                  'Chance: seven times seven over the barrel size, a draw. "diff" and "%": hits a draw above chance.',
-                  f'"last": the main-barrel hits at each of the latest {LAST_DRAWS_SHOWN} scored draws, oldest first. '
-                  f'Divisions: <division>x<times won>.',
-                  '"first": first scored draw. "before" and "after": scored forecasts made before and after the result '
-                  'was on file.',
-                  '"OV-1 from": first draw in the prevailing OV-1. "NF": NO_FORECAST lines, by reason. "PB": the '
-                  'Powerball barrel.',
-                  'The .csv beside this file holds the same columns under their full names.']
-        if rebuilt:
-            lines.append(REBUILT_NOTE)
-        text = '\n'.join(lines + [''] + as_table(short, rows)) + '\n'
-        return text, as_csv(lines, header, rows)
-
-    @staticmethod
-    def _divisions(counts: Counter) -> str:
-        """Prize divisions won as text, for example '8x3 9x12'; '-' if none."""
-        won = sorted((division, times) for division, times in counts.items() if division)
-        return ' '.join(f'{division}x{times}' for division, times in won) or '-'
-
-    @staticmethod
-    def _note(state, draw: int) -> str:
-        """The status note of a method in a league report: its retirement, and a forecast left unscored by it."""
-        withdrawn_from = state.status.withdrawn_from
-        if withdrawn_from is None:
-            return ''
-        note = f'RETIRED from draw {withdrawn_from}: {state.status.withdrawn_reason}'
-        facts = state.targets.get(withdrawn_from)
-        if facts is not None and facts.status == 'FORECAST' and draw >= withdrawn_from:
-            note += f' (its forecast for draw {withdrawn_from}: not scored: retired)'
-        return note
 
 
 def next_draw_report(records: GameRecords, draw: int) -> tuple:
@@ -457,9 +309,14 @@ def readme_text(game_id: str) -> str:
         'status files, and are made again whenever those change. They are not evidence and nothing reads them back.',
         'Do not edit them: the next job would replace an edited file.',
         '',
-        f'league/league_{game_id}_d<draw>.txt and .csv',
-        '    One for every draw that has any score: each method over every draw up to that one. A descriptive',
-        '    order. It selects nothing.',
+        f'rankings/d<draw>/rank_{game_id}_d<draw>_<sort>_<title>.txt',
+        '    The ranking reports: each method\'s TOP and WORST as they stood at that draw, ordered by one criterion,',
+        '    one file for each sort with a text file (REPORT_SETTINGS.ini). A descriptive order. It selects nothing.',
+        f'rankings/d<draw>/rank_{game_id}_d<draw>.csv',
+        '    Every track, every value, both tails, Z, and a rank for every sort, one row a track.',
+        'REPORT_INVENTORY.json',
+        '    Which draws have ranking reports and what they were made from, so that a stale one is made again.',
+        '    Bookkeeping only: no report reads it.',
         f'next/next_draw_{game_id}_d<draw>.txt and .csv',
         '    What each method forecast for a draw. One for every draw that some forecast was made for before its',
         '    result was on file.',
@@ -469,5 +326,6 @@ def readme_text(game_id: str) -> str:
         f'ov1/ov1_exploratory_{game_id}.txt and .csv',
         '    The same calculation over all scored history. A retrospective: no error bound applies.',
         f'{MADE_TIMES_NAME}',
-        '    When each file was last made (kept here so that the same records give the same report bytes).',
+        '    When each file was last made, and whether it is current (kept here so that the same records give the',
+        '    same report bytes).',
         '']) + '\n'

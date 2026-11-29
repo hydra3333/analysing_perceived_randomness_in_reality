@@ -1,0 +1,246 @@
+"""Tests of slice S3 of the reporting work: the report settings, the text ranking reports and their CSV.
+
+Each test is named for the rule it proves and plants the fault that rule must catch. All on invented tracks and
+invented draws; no test lets the real updater run.
+(doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md, RAT-74, A1, A3, A6, A7, A8
+and A9; the code plan v0.2 section 5; the owner's requirement of 29 November 2026 for the example settings file.)
+"""
+import csv
+import io
+import math
+import re
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+from reporting import fair_laws as fl, measures as ms, ranking_reports as rr, report_settings as rs
+from reporting import track_table as tt
+from test_research_reporting_measures import a_row, wins_of
+
+POWERBALL, OZLOTTO = fl.laws_of_game('POWERBALL'), fl.laws_of_game('OZLOTTO')
+TREE_ROOT = Path(__file__).resolve().parents[1]
+# The records a report's first lines need, invented: a DEV tree with no foreign lists.
+RECORDS = SimpleNamespace(game_id='POWERBALL', role='DEV', tree_root='<TREE>', states=[], foreign=[], cutoff=None)
+
+
+def table_of(laws, rows, draw: int = 1200) -> rr.Table:
+    """The Table of some invented rows at an invented draw, with the laws' answers to them (a coarse MR1 grid,
+    which changes only how tight MR1's bracket is)."""
+    answers = fl.answer(laws, ms.requests_of(laws, rows), steps_per_bit=200)
+    records = SimpleNamespace(**dict(vars(RECORDS), game_id=laws.game_id))
+    return rr.make_table(laws, records, draw, rows, answers)
+
+
+def three_tracks():
+    """Three invented Powerball tracks, the third with no scored draw yet."""
+    return [a_row('E_901/A', tt.TOP, 40, 62, 3, wins_of(9, d8=1, d9=2)),
+            a_row('E_901/A', tt.WORST, 40, 50, 1, wins_of(9, d9=1)),
+            a_row('E_901/B', tt.TOP, 0, 0, 0, wins_of(9))]
+
+
+def sort_named(laws, identity: str):
+    """The Sort of a game with this identity."""
+    return next(sort for sort in ms.sorts_of(laws) if sort.identity == identity)
+
+
+class TheSettings(unittest.TestCase):
+    """A9: one kind of switch, read as ENVIRONMENT.ini is; the defaults; refusals with the names known."""
+
+    def test_no_file_gives_every_format_and_the_sixteen_and_eleven_default_text_sorts(self):
+        settings = rs.defaults()
+        self.assertEqual(settings.formats, {'text': True, 'csv': True, 'workbook': True})
+        self.assertEqual(len(settings.sorts_with_text(POWERBALL)), 16)
+        self.assertEqual(len(settings.sorts_with_text(OZLOTTO)), 11)
+        self.assertEqual(rs.read_settings(Path('/nonexistent/tree')).digest(), settings.digest())
+
+    def test_a_line_switches_one_sort_and_a_line_left_out_keeps_its_default(self):
+        settings = rs.settings_from_text('[text_sorts]\nMR1-T = off\nMR4.ANY.RATE = on\n', 'test')
+        on = {sort.identity for sort in settings.sorts_with_text(POWERBALL)}
+        self.assertNotIn('MR1-T', on)
+        self.assertIn('MR4.ANY.RATE', on)
+        self.assertIn('MR7.MAIN.Z', on, 'a line left out keeps its default')
+        self.assertNotEqual(settings.text_digest(), rs.defaults().text_digest())
+
+    def test_an_unknown_name_section_or_value_or_a_name_given_twice_is_refused_with_the_names_known(self):
+        for text, wanted in (('[text_sorts]\nMR7.MAIN.ZZ = on\n', 'MR7.MAIN.Z'),
+                             ('[formats]\nxlsx = on\n', 'text, csv, workbook'),
+                             ('[colours]\nred = on\n', '[formats] and [text_sorts]'),
+                             ('[formats]\ntext = yes\n', 'on or off'),
+                             ('[formats]\ntext = on\ntext = off\n', 'not a readable settings file')):
+            with self.assertRaises(rs.ReportSettingsRefused) as refused:
+                rs.settings_from_text(text, 'REPORT_SETTINGS.ini')
+            self.assertIn(wanted, str(refused.exception), text)
+
+    def test_the_example_file_in_the_tree_is_the_example_the_code_makes_and_gives_the_defaults(self):
+        on_disk = (TREE_ROOT / rs.EXAMPLE_NAME).read_bytes()
+        self.assertEqual(on_disk, rs.example_text().replace('\n', '\r\n').encode('ascii'))
+        self.assertEqual(rs.settings_from_text(rs.example_text(), 'example').digest(), rs.defaults().digest())
+
+    def test_every_setting_of_the_example_has_plain_words_above_it_and_a_blank_line_after_it(self):
+        # The owner's requirement (29 November 2026): readable without another document.
+        lines = rs.example_text().split('\n')
+        settings = [index for index, line in enumerate(lines) if re.fullmatch(r'[\w.\-]+ = (on|off)', line)]
+        self.assertEqual(len(settings), 3 + len(rs.every_sort()))
+        for index in settings:
+            self.assertTrue(lines[index - 1].startswith('; '), lines[index])
+            self.assertEqual(lines[index + 1], '', lines[index])
+            above = []
+            for line in reversed(lines[:index]):
+                if not line.startswith(';'):
+                    break
+                above.insert(0, line[2:])
+            words = ' '.join(above)
+            name = lines[index].split(' = ')[0]
+            self.assertIn('Default: ', words, name)
+            if name not in rs.FORMATS:
+                self.assertIn(f'{name}:', words, name)
+                self.assertRegex(words, r'Applies to (both games|Powerball only|Oz Lotto only)\.', name)
+        comments = ' '.join(line[2:] for line in lines if line.startswith('; '))
+        self.assertIn('Nothing here changes a computation', comments)
+        self.assertIn('copy this file to REPORT_SETTINGS.ini', comments)
+
+    def test_the_example_is_a_root_file_carried_by_installs_and_the_owners_own_file_is_not(self):
+        from tree_parts import ROOT_FILES
+        self.assertIn(rs.EXAMPLE_NAME, ROOT_FILES)
+        self.assertNotIn(rs.SETTINGS_NAME, ROOT_FILES, 'an install or a copy never replaces the owner\'s settings')
+
+
+class NumbersAsText(unittest.TestCase):
+    """How figures are shown: exact where exact, a bracket's two bounds, the nominal limit of a bound."""
+
+    def test_a_tail_below_the_limit_is_shown_as_its_nominal_limit_and_a_bracket_as_its_two_bounds(self):
+        self.assertEqual(rr.tail_text(-math.inf, fl.LOG_REPORTING_BOUND, fl.BOUND), '<1e-290')
+        self.assertEqual(rr.tail_text(math.log(0.0360), math.log(0.0360), fl.EXACT), '0.0360')
+        self.assertEqual(rr.tail_text(math.log(0.0123), math.log(0.0131), fl.BRACKET), '0.0123 to 0.0131')
+        self.assertEqual(rr.chance_text(math.log(2.41e-6)), '2.41e-06')
+        self.assertEqual(rr.chance_text(-1000.0), '5.08e-435', 'below what a float holds, from the logarithm')
+
+    def test_z_is_one_figure_where_its_bounds_agree_and_both_where_they_do_not(self):
+        self.assertEqual(rr.z_text(1.801, 1.803), '+1.80')
+        self.assertEqual(rr.z_text(1.79, 1.81), '+1.79 to +1.81')
+        self.assertEqual(rr.z_text(36.4, math.inf), '>= +36.40')
+        self.assertEqual(rr.z_text(-math.inf, -2.5), '<= -2.50')
+
+    def test_odds_and_divisions_read_as_the_legend_says(self):
+        self.assertEqual(rr.odds_text(fl.laws_of_game('POWERBALL').division_chances[0] ** -1), '134,490,400')
+        self.assertEqual(rr.divisions_text((0, 0, 0, 0, 0, 0, 1, 4, 9)), '7x1 8x4 9x9')
+        self.assertEqual(rr.divisions_text((0,) * 9), '-')
+
+
+class TheTextReport(unittest.TestCase):
+    """A8.2 and A8.4: the core columns, the criterion's columns, a rank column for every sort with a text file;
+    the introduction, the yardsticks and a legend entry for every column printed."""
+
+    def setUp(self):
+        self.table = table_of(POWERBALL, three_tracks())
+        self.text_sorts = rs.defaults().sorts_with_text(POWERBALL)
+
+    def report(self, identity: str) -> str:
+        """The text report of one sort of the invented table."""
+        return rr.text_report(self.table, sort_named(POWERBALL, identity), self.text_sorts)
+
+    def test_the_table_has_the_core_columns_then_the_criterion_then_a_rank_column_for_every_text_sort(self):
+        text = self.report('MR7.MAIN.Z')
+        heading = next(line for line in text.split('\n') if line.startswith('#  line'))
+        names = re.split(r'\s{2,}', heading.strip())
+        core = ['#'] + rr.core_headings(POWERBALL)
+        self.assertEqual(names[:len(core)], core)
+        criterion = rr.criterion_headings(sort_named(POWERBALL, 'MR7.MAIN.Z'))
+        self.assertEqual(names[len(core):len(core) + len(criterion)], criterion)
+        self.assertEqual(names[len(core) + len(criterion):], [sort.identity for sort in self.text_sorts])
+
+    def test_every_column_printed_has_its_legend_entry(self):
+        for sort in ms.sorts_of(POWERBALL):
+            text = rr.text_report(self.table, sort, self.text_sorts)
+            legend = text[text.index('\nLEGEND\n'):]
+            for heading in rr.core_headings(POWERBALL) + rr.criterion_headings(sort):
+                self.assertTrue(re.search(rf'(^ *|, ){re.escape(heading)}(,|:)', legend, re.M), (sort.identity, heading))
+
+    def test_the_introduction_states_the_game_the_draw_the_tree_the_counts_and_the_yardsticks_with_their_scope(self):
+        text = self.report('MR7.MAIN.Z')
+        for wanted in ('RANKING - POWERBALL - through draw 1200 - MR7.MAIN.Z', rr.HEADLINE, 'the DEV tree at <TREE>',
+                       'Tracks shown: 3; ranked: 2; not ranked: 1', 'tracks ranked in this list: 2',
+                       '23 a track, 2 tracks with scores: 46 tests', 'nothing here is a finding'):
+            self.assertIn(wanted, ' '.join(text.split()), wanted)
+        line = f'{ms.yardsticks(2, 46)["list_one_end"]:+.2f}'
+        self.assertIn(line, text)
+
+    def test_the_worked_example_is_worked_from_the_first_ranked_line_with_its_actual_reference(self):
+        text = ' '.join(self.report('MR7.MAIN.Z').split())
+        self.assertIn('Worked example: E_901/A TOP, the first ranked line, over 40 scored draws', text)
+        self.assertIn('its reference is exact', text)
+        self.assertIn('As intuition only, and approximate', text)
+        rate = ' '.join(self.report('MR7.MAIN.RATE').split())
+        self.assertIn('(62 - 56.000) / 40 = +0.1500 a draw above luck', rate)
+
+    def test_a_description_says_it_is_not_an_additional_test_and_mr1_t_that_it_has_no_p_value(self):
+        self.assertIn('not an additional test', ' '.join(self.report('MR7.MAIN.RATE').split()))
+        self.assertIn('MR1-T has no p-value', ' '.join(self.report('MR1-T').split()))
+        self.assertIn('not the p-value of its order', ' '.join(self.report('MR0').split()))
+
+    def test_a_list_with_no_ranked_track_says_so_and_states_no_yardstick(self):
+        table = table_of(POWERBALL, [a_row('E_901/B', tt.TOP, 0, 0, 0, wins_of(9))])
+        text = ' '.join(rr.text_report(table, sort_named(POWERBALL, 'MR7.MAIN.Z'), self.text_sorts).split())
+        self.assertIn('no track has an applicable value', text)
+        self.assertIn('no reference line is stated', text)
+
+    def test_a_track_with_no_scored_draw_is_listed_last_unranked_with_dashes_never_noughts(self):
+        lines = self.report('MR7.MAIN.Z').split('\n')
+        rows = [line for line in lines if line.startswith(('1 ', '2 ', '- '))]
+        self.assertTrue(rows[-1].startswith('-  E_901/B'), rows)
+        self.assertIn(' -  ', rows[-1])
+
+    def test_a_tail_below_the_limit_is_shown_as_the_nominal_limit_with_z_as_a_lower_bound(self):
+        row = a_row('E_901/A', tt.TOP, 60, 420, 60, wins_of(9, d1=60))     # every hit in every draw
+        table = table_of(POWERBALL, [row])
+        text = rr.text_report(table, sort_named(POWERBALL, 'MR17.SUM.Z'), self.text_sorts)
+        line = next(line for line in text.split('\n') if line.startswith('1  E_901/A'))
+        self.assertIn('<1e-290', line)
+        self.assertIn('>= +', line)
+
+    def test_no_date_appears_and_nothing_is_ordered_by_anything_but_the_draw_number(self):
+        text = self.report('MR1.Z') + rr.csv_report(self.table)
+        self.assertIsNone(re.search(r'\b(19|20)\d\d-\d\d-\d\d\b', text))
+        self.assertNotIn('Date', text)
+
+
+class TheCsv(unittest.TestCase):
+    """A8.3: rectangular, one row a track, every value, a rank for every sort, no prose rows."""
+
+    def test_it_is_rectangular_with_a_rank_for_every_sort_switched_on_or_off_and_no_prose_rows(self):
+        for laws in (POWERBALL, OZLOTTO):
+            powerball_hits = 2 if laws.powerball is not None else None
+            rows = [a_row('E_901/A', tt.TOP, 40, 62, powerball_hits, wins_of(len(laws.division_chances), d6=1)),
+                    a_row('E_901/A', tt.WORST, 40, 50, powerball_hits, wins_of(len(laws.division_chances)))]
+            text = rr.csv_report(table_of(laws, rows))
+            self.assertFalse(any(line.startswith('#') for line in text.split('\n')))
+            table = list(csv.reader(io.StringIO(text)))
+            header = table[0]
+            self.assertEqual(len(header), len(set(header)), 'every column has a name of its own')
+            self.assertTrue(all(len(row) == len(header) for row in table[1:]))
+            self.assertEqual(len(table), 3)
+            for sort in ms.sorts_of(laws):
+                self.assertIn(f'{sort.identity}.rank', header)
+            for measure in ms.measures_of(laws):
+                if measure.tested:
+                    self.assertIn(f'{measure.identity}.log_P_up_low', header)
+
+    def test_a_bound_is_given_its_nominal_limit_and_its_unknown_lower_end_as_undefined(self):
+        row = a_row('E_901/A', tt.TOP, 60, 420, 60, wins_of(9, d1=60))
+        record = next(csv.DictReader(io.StringIO(rr.csv_report(table_of(POWERBALL, [row])))))
+        self.assertEqual(record['MR17.SUM.kind'], fl.BOUND)
+        self.assertEqual((record['MR17.SUM.P_up_low'], record['MR17.SUM.P_up_high']), ('-', '1e-290'))
+        self.assertEqual(float(record['MR17.SUM.log_P_up_high']), fl.LOG_REPORTING_LIMIT)
+        self.assertGreater(float(record['MR17.SUM.Z_low']), 36.0, 'the sigma is from the conservative bound kept')
+
+    def test_the_same_tracks_give_the_same_bytes(self):
+        first, second = (rr.csv_report(table_of(POWERBALL, three_tracks())) for _ in range(2))
+        self.assertEqual(first, second)
+        text_sorts = rs.defaults().sorts_with_text(POWERBALL)
+        sort = sort_named(POWERBALL, 'MR1.Z')
+        self.assertEqual(rr.text_report(table_of(POWERBALL, three_tracks()), sort, text_sorts),
+                         rr.text_report(table_of(POWERBALL, three_tracks()), sort, text_sorts))
+
+
+if __name__ == '__main__':
+    unittest.main()

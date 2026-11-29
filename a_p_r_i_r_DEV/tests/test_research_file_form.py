@@ -85,7 +85,7 @@ class TheReportFiles(unittest.TestCase):
         self.assertEqual(self.side_file.read_bytes().count(b'\r\n'), 2)
         self.writer.tidy_times()
         self.assertEqual(self.side_file.read_bytes(),
-                         b'file,made\r\na.csv,2026-12-01 20:10\r\nb.txt,2026-12-01 20:10\r\n')
+                         b'file,made,status\r\na.csv,2026-12-01 20:10,current\r\nb.txt,2026-12-01 20:10,current\r\n')
 
     def test_a_side_file_in_lf_form_but_already_in_order_is_still_put_right(self):
         self.writer.write('a.csv', 'x\n')

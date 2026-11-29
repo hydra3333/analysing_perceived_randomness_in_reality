@@ -14,17 +14,25 @@ import shutil
 import subprocess
 import sys
 import unittest
+from fractions import Fraction
 from pathlib import Path
 from unittest import mock
 
 import research_command
 import research_fixtures as fx
-from reporting import printouts as reports
+from reporting import measures, printouts as reports, ranking_reports
+from reporting.fair_laws import laws_of_game
 from research import code_identity, method_flags, research_job, tree_lock
 
 GAME = fx.GAME
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
 LAST_AT_START, LAST_AFTER_NEW = fx.LAST_AT_START, fx.LAST_AFTER_NEW
+
+
+def ranking_text(tree: Path, draw: int, sort_identity: str = 'MR7.MAIN.Z') -> str:
+    """The text of one ranking report of the game at a draw, for example the main hits against luck."""
+    sort = next(s for s in measures.sorts_of(laws_of_game(GAME)) if s.identity == sort_identity)
+    return fx.report_text(tree, ranking_reports.text_name(GAME, draw, sort))
 # Words the engine's own files must never hold: it starts no program and opens no connection.
 FORBIDDEN_IMPORTS = ('subprocess', 'socket', 'urllib', 'http', 'requests', 'ftplib', 'smtplib', 'multiprocessing')
 FORBIDDEN_CALLS = ('system', 'popen', 'startfile', 'spawnl', 'spawnv', 'execl', 'execv', 'kill')
@@ -336,9 +344,13 @@ class WhatIsOutOfDateIsMadeAgain(fx.JobCase):
         self.assertEqual(code, 0, said)
         self.assertEqual(contents(tree, 'TOY_A_V1')[-1]['target'], LAST_AT_START + 1)
         self.assertEqual(contents(tree, 'TOY_A_V1', 'scores')[-1]['target'], LAST_AT_START)
-        # The league reports of the six draws no longer on file, and the next-draw report of the draw after them.
-        self.assertTrue(any(f'{GAME}: 14 report files that the records no longer give were removed' in line
+        # The next-draw report of the draw after the six no longer on file; the ranking reports of the draw that
+        # was the latest are removed with them (they are counted apart, as ranking files).
+        self.assertTrue(any(f'{GAME}: 2 report files that the records no longer give were removed' in line
                             for line in said), [line for line in said if 'removed' in line])
+        self.assertFalse((tree / f'results/research/{GAME}/reports' / ranking_reports.draw_folder(LAST_AFTER_NEW))
+                         .exists(), 'the ranking reports of a draw no longer on file are removed')
+        self.assertIn(f'through draw {LAST_AT_START}', ranking_text(tree, LAST_AT_START))
         fresh = self.tree(name='fresh')
         fx.run_job(fresh)
         self.assertEqual(contents(tree, 'TOY_A_V1'), contents(fresh, 'TOY_A_V1'))
@@ -364,7 +376,7 @@ class WhatIsOutOfDateIsMadeAgain(fx.JobCase):
                                 in line for line in said), said)
             self.assertEqual({name: data for name, data in fx.files_under(tree).items()
                               if 'TOY_C_V1' in name and '/variants/' in name}, left)
-        text = fx.report_text(tree, f'league/league_{GAME}_d{LAST_AT_START:05d}.txt')
+        text = ranking_text(tree, LAST_AT_START)
         self.assertIn('Methods: 2', text)
         self.assertIn('E_901/TOY_C_V1 (not installed here)', text)
         self.assertEqual({member['variant'] for line in fx.ledger_lines(tree, which='exploratory')
@@ -426,7 +438,7 @@ class RetiredAndInPlace(fx.JobCase):
         self.assertEqual(contents(tree, 'TOY_B_V1')[-1]['target'], LAST_AT_START,
                          'no forecast for its retirement draw or later: the one it held for that draw is dropped')
         self.assertEqual(contents(tree, 'TOY_A_V1')[-1]['target'], LAST_AFTER_NEW + 1)
-        text = fx.report_text(tree, f'league/league_{GAME}_d{LAST_AFTER_NEW:05d}.txt')
+        text = ranking_text(tree, LAST_AFTER_NEW)
         self.assertIn(f'RETIRED from draw {LAST_AT_START + 1}: no reason was written', text)
         for line in fx.ledger_lines(tree):
             self.assertEqual([member['variant'] for member in line['content']['cohort']], ['E_901/TOY_A_V1'])
@@ -446,8 +458,7 @@ class RetiredAndInPlace(fx.JobCase):
                             'dropped' in line for line in said), said)
         self.assertEqual(contents(tree, 'TOY_B_V1')[-1]['target'], 1154)
         self.assertEqual(contents(tree, 'TOY_B_V1', 'scores')[-1]['target'], 1154)
-        self.assertIn('RETIRED from draw 1155: the table was wrong',
-                      fx.report_text(tree, f'league/league_{GAME}_d{LAST_AT_START:05d}.txt'))
+        self.assertIn('RETIRED from draw 1155: the table was wrong', ranking_text(tree, LAST_AT_START))
         code, said = fx.run_job(tree)
         self.assertTrue(any('0 forecasts, 0 scores, 0 series files, 0 report files' in line for line in said), said)
 
@@ -538,34 +549,32 @@ class Reports(fx.JobCase):
     def test_a_changed_report_formatter_leaves_no_file_of_the_old_format(self):
         tree = self.tree()
         fx.run_job(tree)
-        with mock.patch.object(reports, 'LEAGUE_HEADLINE', 'A NEW HEADLINE. It selects nothing.'):
+        with mock.patch.object(ranking_reports, 'HEADLINE', 'A NEW HEADLINE. It selects nothing.'), \
+                mock.patch.object(code_identity, 'reporting_fingerprint', return_value='a changed reporting part'):
             fx.run_job(tree)
-        league = sorted((tree / 'results/research' / GAME / 'reports/league').iterdir())
-        self.assertEqual(len(league), 2 * (LAST_AT_START - fx.FIRST_TOY_TARGET + 1))
-        for path in league:
+        folder = tree / 'results/research' / GAME / 'reports' / ranking_reports.draw_folder(LAST_AT_START)
+        texts = sorted(path for path in folder.iterdir() if path.suffix == '.txt')
+        self.assertEqual(len(texts), 16, 'the sixteen default text sorts of Powerball')
+        for path in texts:
             self.assertIn('A NEW HEADLINE', path.read_text(encoding='ascii'), path.name)
 
-    def test_the_league_figures_are_those_of_the_score_list(self):
+    def test_the_ranking_figures_are_those_of_the_score_list(self):
         tree = self.tree()
         fx.run_job(tree)
-        through = [content for content in contents(tree, 'TOY_A_V1', 'scores') if content['target'] <= 1155]
-        top_hits = sum(s['matches']['MAIN']['top'] for s in through)
-        worst_hits = sum(s['matches']['MAIN']['worst'] for s in through)
-        rows = list(csv.reader(io.StringIO(fx.report_text(tree, f'league/league_{GAME}_d01155.csv'))))
-        header = next(row for row in rows if row and row[0] == 'order_top')
-        row = dict(zip(header, next(row for row in rows if len(row) > 1 and row[1] == 'E_901/TOY_A_V1')))
-        self.assertEqual((row['draws_scored'], row['top_hits'], row['worst_hits']),
-                         (str(len(through)), str(top_hits), str(worst_hits)))
-        self.assertEqual(row['top_hits_a_draw'], f'{top_hits / len(through):.3f}')
-        self.assertEqual(row['chance_hits_a_draw'], '1.400')
-        self.assertEqual(row['first_scored_draw'], str(fx.FIRST_TOY_TARGET))
-        self.assertEqual(row['scored_forecasts_made_before_result'], '0')
-        self.assertEqual(row['prevailing_ov1_first_draw'], str(LAST_AT_START + 1))
-        self.assertEqual(row[f'top_last_{reports.LAST_DRAWS_SHOWN}'],
-                         ''.join(str(s['matches']['MAIN']['top']) for s in through[-reports.LAST_DRAWS_SHOWN:]))
-        text = fx.report_text(tree, f'league/league_{GAME}_d01155.txt')
-        for wanted in (reports.LEAGUE_HEADLINE, f'the DEV tree at {tree}', 'Runs to draw: 1155', 'Methods: 2',
-                       'Foreign lists ignored: none'):
+        through = contents(tree, 'TOY_A_V1', 'scores')
+        self.assertEqual(through[-1]['target'], LAST_AT_START)
+        rows = list(csv.DictReader(io.StringIO(fx.report_text(tree, ranking_reports.csv_name(GAME, LAST_AT_START)))))
+        for readout, key in (('TOP', 'top'), ('WORST', 'worst')):
+            row = next(row for row in rows if (row['line'], row['readout']) == ('E_901/TOY_A_V1', readout))
+            hits = sum(s['matches']['MAIN'][key] for s in through)
+            self.assertEqual((row['scored'], row['main_hits'], row['first_scored'], row['last_scored']),
+                             (str(len(through)), str(hits), str(fx.FIRST_TOY_TARGET), str(LAST_AT_START)))
+            self.assertEqual(float(row['main_luck']), float(Fraction(49, 35) * len(through)))
+            self.assertEqual(row['last_ten'], ''.join(str(s['matches']['MAIN'][key]) for s in through[-10:]))
+            self.assertEqual((row['made_before'], row['ov1_from']), ('0', str(LAST_AT_START + 1)))
+        text = ranking_text(tree, LAST_AT_START)
+        for wanted in (ranking_reports.HEADLINE, f'the DEV tree at {tree}', f'Runs to draw: {LAST_AT_START}',
+                       'Methods: 2', 'Foreign lists ignored: none'):
             self.assertIn(wanted, text)
 
     def test_the_next_draw_report_shows_each_forecast_as_its_list_holds_it(self):
@@ -585,7 +594,7 @@ class Reports(fx.JobCase):
         fx.run_job(tree)
         made = fx.FIXED_TIME.astimezone().strftime('%Y-%m-%d %H:%M')
         times = fx.report_text(tree, reports.MADE_TIMES_NAME)
-        self.assertIn(f'league/league_{GAME}_d01160.txt,{made}', times)
+        self.assertIn(f'{ranking_reports.csv_name(GAME, LAST_AT_START)},{made},current', times)
         for name, data in fx.files_under(tree, f'results/research/{GAME}/reports').items():
             self.assertNotIn(made.encode('ascii'), data, name)
 

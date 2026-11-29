@@ -1,25 +1,43 @@
 """The reporting part's work for one game, and Run_Reports.bat.
 
 What this file is for
-    make_reports makes every report of a game from its records: the league report of every scored draw, the
-    next-draw report of every draw some forecast was made for before its result was on file, the two OV-1
-    print-outs and the README. A file is written only if its bytes would change, and every report file the
-    records no longer give is removed. The research job calls it at the end of each game's work, with the
-    records it holds. Run_Reports.bat calls it without a research job: the tree's lock is taken, each game's
-    stored science is read and checked (report_inputs.py), and the reports are made from it. Nothing here
-    computes a forecast, a score or an OV-1 line, or writes outside the game's reports folder.
+    make_reports makes the reports of a game from its records: the ranking reports (text and CSV) of the draws
+    asked for, the next-draw report of every draw some forecast was made for before its result was on file, the
+    two OV-1 print-outs and the README. The research job calls it at the end of each game's work (LAST); the
+    owner's Run_Reports.bat calls it without a research job, for LAST, DRAW n or ALL, after taking the tree's
+    lock and reading and checking each game's stored science (report_inputs.py).
 
-    In this slice (S1 of the code plan) the reports are exactly those the engine made before; the ranking
-    reports, the settings and LAST, DRAW and ALL come in slice S3.
+    Which ranking reports are made: LAST makes the reports of every draw scored since the reports were last
+    brought up to date, and always the latest (the latest alone where none have been made yet, and where the
+    accepted results have become shorter than the draw last reported); DRAW n makes those
+    of draw n; ALL makes those of every scored draw again and establishes complete coverage, which every later
+    run keeps. Every run also makes again every report held that is stale (inventory.py), every report pending
+    after a failure, and every file of a draw held that is missing; and removes every ranking file the settings
+    no longer ask for, and the reports of a draw the accepted results no longer support. Stale files are removed
+    first, then made. An output whose making fails is left absent, named, and kept pending for the next run; the
+    run then ends incomplete. The old league reports are removed: the ranking reports replace them.
+
+    Nothing here computes a forecast, a score or an OV-1 line, or writes outside the game's reports folder.
 
 Which part of the design it carries out
     doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74) A2 (the reporting
-    part, its lock, its exit codes) and Part B section 1, 9.1 and 9.9.
+    part, its command, its lock, its exit codes), A8.1 (the files), A9 (the settings) and A10 (which draws;
+    keeping reports current; failures; the inventory); the code plan v0.2 sections 5 and 6; Part B section 1;
+    doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md (RAT-80) section 10 reading 7 (the
+    workbooks' staleness limit, kept in the inventory; the workbooks themselves come in slice S4).
 
 Which of the project's own modules it uses
-    reporting.printouts       the report files themselves
-    reporting.report_inputs   load_game: a game's stored science, read and checked
-    research.tree_lock        enter_tree, tree_lock: the tree's identity and its lock
+    reporting.fair_laws        the game's laws and the answers to every request of a run
+    reporting.inventory        the inventory and the staleness check
+    reporting.measures         the requests of each track
+    reporting.printouts        the next-draw and OV-1 print-outs, the README, the writer, made_times.csv
+    reporting.ranking_reports  the text and CSV ranking reports
+    reporting.report_inputs    load_game: a game's stored science, read and checked
+    reporting.report_settings  REPORT_SETTINGS.ini
+    reporting.track_table      every track's counts through a draw
+    research.code_identity     the reporting part's fingerprint
+    research.science_identity  what the stored science was made from, as the job wrote it
+    research.tree_lock         enter_tree, tree_lock: the tree's identity and its lock
 
 What uses it
     research/research_job.py (at the end of each game), src/research_command.py (Run_Reports.bat), and the tests.
@@ -27,34 +45,75 @@ What uses it
 from __future__ import annotations
 
 import argparse
+import shutil
+import time
 import traceback
 from collections import Counter
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from reporting import printouts
+from reporting import fair_laws, inventory, measures, printouts, ranking_reports, report_settings
 from reporting.report_inputs import InputsRefused, load_game
+from reporting.report_settings import ReportSettingsRefused
+from reporting.track_table import TrackTable
+from research import code_identity, science_identity
 from research.settings import SettingsRefused
 from research.tree_lock import LaunchRefused, enter_tree, tree_lock
 
 # The games, in the order a run for BOTH works them. They are never pooled.
 GAMES = ('POWERBALL', 'OZLOTTO')
-# The folders of a game's reports folder whose every file is made again (the README and the side file of making
-# times lie beside them).
-REPORT_FOLDERS = ('league', 'next', 'ov1')
-# The exit codes of Run_Reports.bat: every report asked for is made; at least one game was refused or failed while
-# another was made, or a game failed part way (its reports may be partly written); nothing was written (the tree,
-# its lock, or every game asked for was refused before any report was made).
+# The folders of a game's reports folder whose every file is made again at every run (the rankings are kept by
+# the inventory; the README and the side file of making times lie beside them).
+REPORT_FOLDERS = ('next', 'ov1')
+# The folder of the league reports, which the ranking reports replace (removed at the first run).
+LEAGUE_FOLDER = 'league'
+# What can be asked of the ranking reports (A10).
+LAST, DRAW, ALL = 'LAST', 'DRAW', 'ALL'
+# The exit codes of Run_Reports.bat: every report asked for is made and current; something was made but some
+# output is missing or not current, or one game was refused while another was made; nothing was written (the
+# tree, its lock, the command line, or every game asked for was refused before any report was made).
 EXIT_DONE, EXIT_INCOMPLETE, EXIT_REFUSED = 0, 1, 2
 
 
+class ReportCounts(Counter):
+    """What a game's reports wrote and removed, and the seconds each part took, as counts; with notes, the lines
+    the run says about the reports (stale reports found and why, say)."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.notes = []
+
+
+class RequestRefused(InputsRefused):
+    """What was asked cannot be made for a game (a DRAW that is not a scored draw of it). Nothing is written."""
+
+
+class ReportsIncomplete(Exception):
+    """Some reports of a game were not made. Everything else was made; the message names each output not made
+    and why; counts holds what was written. The research job ends "not clean" on it; Run_Reports.bat ends 1."""
+
+    def __init__(self, message: str, counts: ReportCounts):
+        super().__init__(message)
+        self.counts = counts
+
+
+@dataclass(frozen=True)
+class Request:
+    """What a run asks of the ranking reports: mode LAST, DRAW or ALL; draw, for DRAW; workbooks, for ALL
+    --workbooks (every scored draw's workbook asked for)."""
+    mode: str = LAST
+    draw: int | None = None
+    workbooks: bool = False
+
+
 def remove_reports_no_longer_made(reports_folder: Path, made: set) -> int:
-    """Delete every file of the league, next-draw and OV-1 report folders that this run did not make: a report
-    for a draw the results no longer hold, a next-draw report of a forecast that has since been made again, a
-    file left half written. What stays is exactly what the records now give.
+    """Delete every file of the next-draw and OV-1 report folders that this run did not make: a next-draw report
+    of a forecast that has since been made again, a file left half written. What stays is exactly what the
+    records now give.
 
     reports_folder: the game's reports folder.  made: the names this run made (written or found unchanged), from
-    that folder with forward slashes, for example {'league/league_POWERBALL_d01601.txt', ...}.
+    that folder with forward slashes, for example {'next/next_draw_POWERBALL_d01602.txt', ...}.
     Returns how many files were deleted.
     """
     removed = 0
@@ -66,17 +125,215 @@ def remove_reports_no_longer_made(reports_folder: Path, made: set) -> int:
     return removed
 
 
-def make_reports(records, exploratory: list, made_at: str) -> Counter:
-    """Make every report of one game again from its records; write each file whose bytes differ; delete each
-    report no longer made.
+def ranking_files_on_disk(reports_folder: Path) -> set:
+    """Every file under the rankings folder, from the reports folder with forward slashes."""
+    folder = reports_folder / ranking_reports.RANKINGS_FOLDER
+    if not folder.is_dir():
+        return set()
+    return {path.relative_to(reports_folder).as_posix() for path in folder.rglob('*') if path.is_file()}
+
+
+def expected_files(game_id: str, draw: int, settings, laws) -> dict:
+    """{kind: set of names} of a draw's ranking files as the settings ask for them: inventory.TEXT for the text
+    reports of the sorts with a text file, inventory.TABLES for the CSV. (The workbook comes in slice S4.)"""
+    found = {inventory.TEXT: set(), inventory.TABLES: set()}
+    if settings.wants(report_settings.TEXT):
+        found[inventory.TEXT] = {ranking_reports.text_name(game_id, draw, sort)
+                                 for sort in settings.sorts_with_text(laws)}
+    if settings.wants(report_settings.CSV):
+        found[inventory.TABLES] = {ranking_reports.csv_name(game_id, draw)}
+    return found
+
+
+def remove_file(reports_folder: Path, name: str) -> None:
+    """Delete one report file, and its draw's folder once it is empty."""
+    path = reports_folder / name
+    if path.is_file():
+        path.unlink()
+    parent = path.parent
+    if parent.is_dir() and parent != reports_folder and not any(parent.iterdir()):
+        parent.rmdir()
+
+
+def scored_draws(table: TrackTable, records) -> list:
+    """The draws a ranking report can run to: every draw some track has a score for, below the results-not-current
+    marker if there is one."""
+    draws = table.scored_draws()
+    if records.cutoff is not None:
+        draws = [draw for draw in draws if draw < records.cutoff[0]]
+    return draws
+
+
+def check_request(game_id: str, request: Request, scored: list) -> None:
+    """Refuse (RequestRefused) a DRAW that is not a scored draw of the game, saying which draws are."""
+    if request.mode == DRAW and request.draw not in set(scored):
+        span = f'draws {scored[0]} to {scored[-1]}' if scored else 'no draw yet'
+        raise RequestRefused(f'{game_id}: draw {request.draw} has no scored forecast, so it has no ranking report. '
+                             f'The draws that can be reported are {span} (by the game\'s own draw numbers).')
+
+
+class RankingPlan:
+    """What a run does with a game's ranking reports: which draws it holds, which it makes and in which kinds,
+    which files it removes, and the inventory it keeps.
+
+    made from: the records, the settings and the request, and the inventory as it was. Nothing is written here.
+    """
+
+    def __init__(self, records, settings, request: Request, scored: list, reporting_fingerprint: str):
+        game_id = records.game_id
+        self.game_id, self.settings, self.request = game_id, settings, request
+        self.laws = fair_laws.laws_of_game(game_id)
+        self.reports_folder = printouts.reports_root(records.tree_root, game_id)
+        identity = science_identity.read_identity(records.tree_root, game_id)
+        if identity is None:
+            raise InputsRefused(f'{game_id}: there is no record of what its stored science was made from. '
+                                f'Run Run_Research.bat in this tree first.')
+        self.now = inventory.new_inventory(records, identity, reporting_fingerprint, settings.text_digest())
+        self.notes = []
+        try:
+            noted = inventory.read_inventory(self.reports_folder)
+        except inventory.InventoryFault as fault:
+            noted = None
+            self.notes.append(f'{game_id}: {fault} The reports start again with LAST.')
+        self.noted = noted
+        self.stale = inventory.staleness(noted, self.now, records) if noted is not None else None
+        if self.stale is not None and self.stale.reasons:
+            self.notes.append(f'{game_id}: reports held are stale: ' + '; '.join(self.stale.reasons))
+        scored_set = set(scored)
+        held = noted.held & scored_set if noted else set()
+        self.unsupported = (noted.held - scored_set) if noted else set()
+        pending = noted.pending & scored_set if noted else set()
+        reported_to = noted.reported_to if noted else None
+        complete = noted.complete if noted else False
+        asked = noted.workbooks_asked & scored_set if noted else set()
+        latest = scored[-1] if scored else None
+        if request.mode == ALL:
+            new, complete = set(scored), True
+        elif request.mode == DRAW:
+            new = {request.draw}
+            asked.add(request.draw)
+        elif latest is None:
+            new = set()
+        else:                                      # the latest always; and every draw scored since the last run
+            new = {latest} | {draw for draw in scored if reported_to is not None and draw > reported_to}
+        if complete:
+            new |= scored_set                      # complete coverage, once established, is kept
+        if request.workbooks:
+            asked |= scored_set
+        self.wanted = held | new
+        self.latest = latest
+        on_disk = ranking_files_on_disk(self.reports_folder)
+        self.make = {}
+        expected_all = set()
+        for draw in sorted(self.wanted):
+            expected = expected_files(game_id, draw, settings, self.laws)
+            expected_all |= expected[inventory.TEXT] | expected[inventory.TABLES]
+            kinds = set()
+            for kind in (inventory.TEXT, inventory.TABLES):
+                names = expected[kind]
+                if not names:
+                    continue
+                if (request.mode == ALL or draw in pending or draw not in held or not names <= on_disk
+                        or (self.stale is not None and self.stale.is_stale(kind, draw))):
+                    kinds.add(kind)
+            if kinds:
+                self.make[draw] = kinds
+        made_kinds = {name for draw, kinds in self.make.items() for kind in kinds
+                      for name in expected_files(game_id, draw, settings, self.laws)[kind]}
+        self.remove = sorted((on_disk - expected_all) | (on_disk & made_kinds))
+        new_reported_to = latest if request.mode in (LAST, ALL) and latest is not None else reported_to
+        self.before = inventory.Inventory(made_from=self.now.made_from, lists=self.now.lists,
+                                          results=self.now.results, text_sorts=self.now.text_sorts,
+                                          held=set(self.wanted), reported_to=reported_to, complete=complete,
+                                          workbooks_asked=asked, pending=pending | set(self.make))
+        self.after_reported_to = new_reported_to
+
+    def finished(self, failed: set) -> inventory.Inventory:
+        """The inventory to keep once the making is over: failed, the draws whose making failed (still pending)."""
+        before = self.before
+        return inventory.Inventory(made_from=before.made_from, lists=before.lists, results=before.results,
+                                   text_sorts=before.text_sorts, held=before.held,
+                                   reported_to=self.after_reported_to, complete=before.complete,
+                                   workbooks_asked=before.workbooks_asked, pending=set(failed))
+
+
+def make_rankings(records, settings, request: Request, scored: list, writer, counts: ReportCounts) -> list:
+    """Make, and remove, a game's ranking reports as the RankingPlan says; keep the inventory.
+
+    writer: the game's ReportWriter.  counts: the run's counts, added to ('ranking files', 'ranking files
+    removed', and the seconds of each part) and to whose notes the plan's notes go. Returns the outputs that
+    failed, each in plain words; [] if none.
+    """
+    plan = RankingPlan(records, settings, request, scored, code_identity.reporting_fingerprint(records.tree_root))
+    counts.notes += plan.notes
+    folder = plan.reports_folder
+    inventory.write_inventory(folder, plan.before)          # a stopped run leaves the draws it was making pending
+    for name in plan.remove:
+        remove_file(folder, name)
+        counts['ranking files removed'] += 1
+    failures, failed_draws = [], set()
+    if plan.make:
+        started = time.perf_counter()
+        table = TrackTable(records)
+        snapshots = list(table.snapshots(plan.make))
+        asked = measures.requests_of(plan.laws, [row for _, rows in snapshots for row in rows])
+        answers = fair_laws.answer(plan.laws, asked)
+        counts['seconds laws'] += time.perf_counter() - started
+        text_sorts = settings.sorts_with_text(plan.laws)
+        for draw, rows in snapshots:
+            started = time.perf_counter()
+            try:
+                made = ranking_reports.make_table(plan.laws, records, draw, rows, answers)
+            except Exception as fault:              # one draw's fault must not keep the others from their reports
+                failures.append(f'{plan.game_id} draw {draw}, every format: {type(fault).__name__}: {fault}')
+                failed_draws.add(draw)
+                continue
+            counts['seconds tables'] += time.perf_counter() - started
+            for kind in sorted(plan.make[draw]):
+                started = time.perf_counter()
+                names = []
+                try:
+                    if kind == inventory.TEXT:
+                        for sort in text_sorts:
+                            name = ranking_reports.text_name(plan.game_id, draw, sort)
+                            names.append(name)
+                            counts['report files'] += writer.write(name, ranking_reports.text_report(
+                                made, sort, text_sorts))
+                    else:
+                        name = ranking_reports.csv_name(plan.game_id, draw)
+                        names.append(name)
+                        counts['report files'] += writer.write(name, ranking_reports.csv_report(made))
+                    counts['ranking files'] += len(names)
+                except Exception as fault:          # the output is left absent and named; the draw stays pending
+                    for name in names:
+                        remove_file(folder, name)
+                    words = 'text' if kind == inventory.TEXT else 'CSV'
+                    failures.append(f'{plan.game_id} draw {draw}, {words}: {type(fault).__name__}: {fault}')
+                    failed_draws.add(draw)
+                counts[f'seconds {kind}'] += time.perf_counter() - started
+    inventory.write_inventory(folder, plan.finished(failed_draws))
+    counts['ranking draws'] += len(plan.make)
+    return failures
+
+
+def make_reports(records, exploratory: list, made_at: str, request: Request = Request()) -> ReportCounts:
+    """Make the reports of one game from its records: the ranking reports as asked (LAST by default, as the
+    research job asks), and every next-draw and OV-1 print-out and the README again; write each file whose bytes
+    differ; delete each report no longer made.
 
     records: the game's GameRecords, with its second OV-1 series (ledger_lines, blocked).
     exploratory: the lines of the exploratory series.  made_at: the local time of making, for the side file,
-    for example '2026-12-01 20:10'.
-    Returns the counts {'report files': written, 'reports removed': removed}.
+    for example '2026-12-01 20:10'.  request: what is asked of the ranking reports.
+    Returns the counts, for example {'report files': 3, 'reports removed': 0, 'ranking files': 17, ...}.
+    Refuses, having written nothing: ReportSettingsRefused (the settings file); RequestRefused (a DRAW that is
+    not a scored draw); InputsRefused (no record of what the stored science was made from). Raises
+    ReportsIncomplete, having made everything else, when some output could not be made.
     """
-    game_id, last_draw = records.game_id, records.results.last_draw
-    counts = Counter()
+    game_id = records.game_id
+    settings = report_settings.read_settings(records.tree_root)
+    scored = scored_draws(TrackTable(records), records)
+    check_request(game_id, request, scored)
+    counts = ReportCounts()
     writer = printouts.ReportWriter(records.tree_root, game_id, made_at)
     made = set()
 
@@ -85,12 +342,12 @@ def make_reports(records, exploratory: list, made_at: str) -> Counter:
         made.add(name)
         counts['report files'] += writer.write(name, content)
 
-    league = printouts.LeagueTable(records)
-    lowest = min((state.first_target for state in records.workable), default=last_draw + 1)
-    for draw in range(lowest, last_draw + 1):
-        if league.add_draw(draw):
-            for name, content in zip(printouts.league_names(game_id, draw), league.render(draw)):
-                write(name, content)
+    league = writer.root / LEAGUE_FOLDER
+    if league.is_dir():
+        counts['league files removed'] = sum(1 for path in league.rglob('*') if path.is_file())
+        shutil.rmtree(league)
+    failures = make_rankings(records, settings, request, scored, writer, counts)
+    started = time.perf_counter()
     made_before_result = sorted({target for state in records.workable for target, facts in state.targets.items()
                                  if not facts.result_on_file})
     for draw in made_before_result:
@@ -105,63 +362,120 @@ def make_reports(records, exploratory: list, made_at: str) -> Counter:
     writer.write(printouts.README_NAME, printouts.readme_text(game_id))
     counts['reports removed'] = remove_reports_no_longer_made(writer.root, made)
     writer.tidy_times()
+    counts['seconds print-outs'] += time.perf_counter() - started
+    if failures:
+        raise ReportsIncomplete(f'{game_id}: the reports are incomplete; not made: ' + '; '.join(failures)
+                                + '. Each is made at the next run; if it fails again, report it.', counts)
     return counts
 
 
-def run_reports(tree_root: Path, games, *, now=None, say=print) -> int:
+def timing_line(game_id: str, counts: ReportCounts, reading: float) -> str:
+    """The timings of one game's reports, the MEASURE item's instrument (code plan section 5), for example
+    'POWERBALL: seconds: reading 2.1, laws 24.0, tables 0.1, text 0.4, CSV 0.2, print-outs 0.3'."""
+    return (f'{game_id}: seconds: reading {reading:.1f}, laws {counts["seconds laws"]:.1f}, tables '
+            f'{counts["seconds tables"]:.1f}, text {counts["seconds " + inventory.TEXT]:.1f}, CSV '
+            f'{counts["seconds " + inventory.TABLES]:.1f}, print-outs {counts["seconds print-outs"]:.1f}')
+
+
+def run_reports(tree_root: Path, games, request: Request = Request(), *, now=None, say=print) -> int:
     """Run_Reports.bat: make the reports of each game asked for from its stored science, without a research job.
 
-    tree_root: the tree's folder.  games: for example ('POWERBALL', 'OZLOTTO').
+    tree_root: the tree's folder.  games: for example ('POWERBALL', 'OZLOTTO').  request: LAST, DRAW n or ALL.
     now: the clock (a test passes its own).  say: prints one line.
     Returns EXIT_DONE, EXIT_INCOMPLETE or EXIT_REFUSED (see above). A refused game is named with the reason and
-    what to do; a game whose reading or making fails for any other cause is named with the fault. Either way the
-    other games are still made, and the run does not end as done.
+    what to do; a game whose making fails is named with the fault. Either way the other games are still made,
+    and the run does not end as done.
     """
     now = now or (lambda: datetime.now(timezone.utc))
     started = now().astimezone().strftime('%Y-%m-%d %H:%M')
     try:
         settings = enter_tree(Path(tree_root))
-        say(f'REPORTS - START - {started} - the {settings.role} tree at {settings.tree_root}')
+        say(f'REPORTS - START - {started} - the {settings.role} tree at {settings.tree_root} - {request.mode}'
+            + (f' {request.draw}' if request.mode == DRAW else '') + (' --workbooks' if request.workbooks else ''))
         with tree_lock(settings.tree_root, 'reports', started):
-            made, refused, failed = 0, 0, 0
+            done, refused, incomplete = 0, 0, 0
             for game_id in games:
+                reading = time.perf_counter()
                 try:
                     records, exploratory = load_game(settings.tree_root, game_id)
                     records.role = settings.role
-                    counts = make_reports(records, exploratory, started)
-                except InputsRefused as refusal:
+                    reading = time.perf_counter() - reading
+                    counts = make_reports(records, exploratory, started, request)
+                except (InputsRefused, ReportSettingsRefused) as refusal:
                     refused += 1
-                    say(f'{game_id}: REFUSED: {refusal}')
+                    say(f'{game_id}: REFUSED: {refusal} Its existing reports cannot be certified current; '
+                        f'nothing was written for {game_id}.')
+                    continue
+                except ReportsIncomplete as shortfall:
+                    incomplete += 1
+                    for note in shortfall.counts.notes:
+                        say(note)
+                    say(f'{game_id}: INCOMPLETE: {shortfall}')
                     continue
                 except Exception as fault:      # one game's fault must not keep the other game from its reports
-                    failed += 1
+                    incomplete += 1
                     say(f'{game_id}: THE REPORTS WERE NOT MADE ({type(fault).__name__}: {fault}). Its reports on '
                         f'disk may not be current. When the cause is put right, run Run_Reports.bat again.')
                     say(traceback.format_exc())
                     continue
-                made += 1
-                say(f'{game_id}: reports made through draw {records.results.last_draw}: '
-                    f'{counts["report files"]} report files written, {counts["reports removed"]} removed')
+                done += 1
+                for note in counts.notes:
+                    say(note)
+                say(f'{game_id}: reports made: {counts["ranking files"]} ranking files written for '
+                    f'{counts["ranking draws"]} draws, {counts["ranking files removed"]} removed; '
+                    f'{counts["report files"]} other report files written, {counts["reports removed"]} removed')
+                say(timing_line(game_id, counts, reading))
     except (SettingsRefused, LaunchRefused) as refusal:
         say(f'REFUSED: {refusal}')
         say('REPORTS - END - refused; nothing was written.')
         return EXIT_REFUSED
     say(f'REPORTS - END - {now().astimezone().strftime("%Y-%m-%d %H:%M")} - '
-        + ('every game asked for is reported.' if not refused + failed
-           else f'{refused} of {len(games)} games refused and {failed} failed; see above.'))
-    if not refused + failed:
+        + ('every report asked for is made and current.' if not refused + incomplete
+           else f'{refused} of {len(games)} games refused and {incomplete} incomplete; see above.'))
+    if not refused + incomplete:
         return EXIT_DONE
-    return EXIT_INCOMPLETE if made or failed else EXIT_REFUSED
+    return EXIT_REFUSED if refused == len(games) else EXIT_INCOMPLETE
 
 
-def main(arguments, tree_root: Path) -> int:
+def request_of(chosen, say) -> tuple | None:
+    """(the Request, the games) the command line asks for, or None (said why) if it cannot be done."""
+    games = GAMES if chosen.game == 'BOTH' else (chosen.game,)
+    words = chosen.what
+    if not words or words == [LAST]:
+        mode, draw = LAST, None
+    elif words[0] == ALL and len(words) == 1:
+        mode, draw = ALL, None
+    elif words[0] == DRAW and len(words) == 2 and words[1].isdigit():
+        mode, draw = DRAW, int(words[1])
+    else:
+        say(f'REFUSED: "{" ".join(words)}" is not something the reports can be asked for. Use LAST, DRAW <draw '
+            f'number> or ALL [--workbooks], with --game POWERBALL, OZLOTTO or BOTH.')
+        return None
+    if mode == DRAW and chosen.game == 'BOTH':
+        say('REFUSED: DRAW needs one game (--game POWERBALL or --game OZLOTTO): the two games\' draw numbers are '
+            'unrelated, so one number cannot name a draw of both.')
+        return None
+    if chosen.workbooks and mode != ALL:
+        say('REFUSED: --workbooks goes with ALL only. A DRAW n run keeps the workbook of draw n; LAST keeps the '
+            'latest draw\'s.')
+        return None
+    return Request(mode=mode, draw=draw, workbooks=chosen.workbooks), games
+
+
+def main(arguments, tree_root: Path, say=print) -> int:
     """The command line of Run_Reports.bat.
 
-    arguments: what the owner typed after the command, for example ['--game', 'OZLOTTO'].
-    tree_root: the tree the launcher lies in.  Returns the exit code of run_reports().
+    arguments: what the owner typed after the command, for example ['DRAW', '1593', '--game', 'POWERBALL'].
+    tree_root: the tree the launcher lies in.  Returns the exit code of run_reports(), or EXIT_REFUSED for a
+    command line that cannot be done.
     """
     parser = argparse.ArgumentParser(prog='Run_Reports.bat', description='Make the reports from the stored science.')
+    parser.add_argument('what', nargs='*', help='LAST (the default), DRAW <draw number>, or ALL')
     parser.add_argument('--game', default='BOTH', choices=GAMES + ('BOTH',),
                         help='the game to report (default: BOTH)')
-    chosen = parser.parse_args(arguments)
-    return run_reports(tree_root, GAMES if chosen.game == 'BOTH' else (chosen.game,))
+    parser.add_argument('--workbooks', action='store_true', help='with ALL: a workbook for every scored draw')
+    asked = request_of(parser.parse_args(arguments), say)
+    if asked is None:
+        return EXIT_REFUSED
+    request, games = asked
+    return run_reports(tree_root, games, request, say=say)

@@ -53,18 +53,19 @@ class TwoTreesCompared(fx.JobCase):
         new_reports = compare.report_files(self.trees[1], GAME)
         frozen_reports, made = compare.frozen_report_files(self.trees[1], GAME)
         self.assertEqual((frozen_reports, made), (new_reports, 0), 'the new wording is left as it is')
-        league = self.trees[0] / 'results/research' / GAME / f'reports/league/league_{GAME}_d01160.txt'
-        text = league.read_bytes()
-        old = text.replace(b'Methods: ', b'Variants: ').replace(b'  method  ', b'  variant ')
+        # The league is no longer compared (the ranking reports replaced it, RAT-74 S3); a next-draw report is.
+        report = self.trees[0] / 'results/research' / GAME / f'reports/next/next_draw_{GAME}_d01167.txt'
+        text = report.read_bytes()
+        old = text.replace(b'Methods: ', b'Variants: ')
         self.assertNotEqual(old, text)
-        league.write_bytes(old)
+        report.write_bytes(old)
         same, different = self.compared()
         self.assertTrue(same, 'the frozen engine\'s words are given the new ones')
-        league.write_bytes(old.replace(b'Variants: ', b'Entries: '))
+        report.write_bytes(old.replace(b'Variants: ', b'Entries: '))
         same, different = self.compared()
         self.assertEqual(len(different), 1, 'a wording that is not on the declared list is not forgiven')
         self.assertIn('every report file', different[0])
-        self.assertIn(f'league/league_{GAME}_d01160.txt', different[0])
+        self.assertIn(f'next/next_draw_{GAME}_d01167.txt', different[0])
 
     def test_each_planted_difference_is_found_and_named(self):
         research = self.trees[1] / 'results/research' / GAME
@@ -104,7 +105,7 @@ class TwoTreesCompared(fx.JobCase):
             shutil.rmtree(research)
             shutil.copytree(pristine, research)
         for name, wanted in ((f'reports/ov1/ov1_exploratory_{GAME}.csv', 'every report file'),
-                             (f'reports/league/league_{GAME}_d01160.txt', 'every report file')):
+                             (f'reports/next/next_draw_{GAME}_d01167.txt', 'every report file')):
             path = research / name
             path.write_bytes(path.read_bytes().replace(b'1', b'2', 1))
             same, different = self.compared()
