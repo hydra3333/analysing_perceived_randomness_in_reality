@@ -10988,3 +10988,16 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **DEV now keeps every draw's text and CSV reports and the latest draw's workbook** (entry 461).
 - **Next, each step on the owner's go: route B** (entry 458).
 - Next numbers: EX_334 (Claude's); entry 465; RAT-87.
+
+## 465. 29 November 2026, 22:39 - OWNER: the reporting work is installed in PROD (route B, step 1 of it)
+
+- **The owner's `Install.bat PROD --show`, then `Install.bat PROD` (output relayed):** "infrastructure: 19 files
+  added or replaced, 1 removed"; backup `T:\a_p_r_i_r_backups\PROD\PROD_20261129_214412_before_install.zip`;
+  "Installed into the PROD tree: 19 infrastructure files, 0 methods"; then PROD's own job, 21:44 to 22:39 (55
+  minutes): REBUILD of both games (80 stored method results deleted, the engine changed); Powerball 15,198
+  forecasts and 15,158 scores, Oz Lotto 6,678 and 6,638 (the same as DEV and as 28 November); 19 and 14 report
+  files (LAST: the latest draw); prevailing OV-1 "starts at draw 1594; no line yet" and "starts at draw 1711; no
+  line yet", as before in PROD; backup `PROD_20261129_223856_after_job.zip`; "The job finished." "Install
+  finished: the PROD tree has the software and its results are up to date with it."
+- **Next, on the owner's go:** `Run_Reports.bat ALL` in PROD (entry 461); then `Copy_From_PROD.bat both QA`.
+- Next numbers: EX_334 (Claude's); entry 466; RAT-87.
