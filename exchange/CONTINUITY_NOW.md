@@ -4,10 +4,13 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 21:37 Australia/Adelaide (entry 463: `e9be34c` FINAL PASS).
+**Last updated:** 29 November 2026, 21:42 Australia/Adelaide (entry 464: DEV done; route B next).
 
 ## For the owner: NOW
 
+- **DEV IS DONE (entry 464; 29 November 2026):** the proof SAME, MEASURE, the fix pulled and flagged (`010b802`),
+  every draw's reports made. **Next, each step on the owner's go, route B (entry 458), from DEV:** `Install.bat
+  PROD --show`; `Install.bat PROD` (about 53 minutes); `Run_Reports.bat ALL` in PROD; `Copy_From_PROD.bat both QA`.
 - **THE SUMMARY-LINE FIX HAS ITS FINAL PASS (entry 463; 29 November 2026), `e9be34c`.** **Next (the owner, in
   DEV):** pull, `Make_Installable.bat INFRA` and the flag committed, `Run_Reports.bat ALL` (its `reports` folders
   are already deleted). **Then route B, each step on his go:** `Install.bat PROD --show`, `Install.bat PROD`,

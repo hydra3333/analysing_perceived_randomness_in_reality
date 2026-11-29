@@ -10973,3 +10973,18 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **The owner had already deleted DEV's two `reports` folders** (his word, 21:36); nothing else was touched, and
   the next run makes them again.
 - Next numbers: EX_334 (Claude's); entry 464; RAT-87.
+
+## 464. 29 November 2026, 21:42 - OWNER: DEV holds the fix and every draw's reports; ready for route B
+
+- **The owner's steps in DEV (output relayed):** `git pull` fast-forwarded `28d040d..7361f02`;
+  `Make_Installable.bat INFRA` flagged engine `7010d3cec419...`, updater `69f204cea1c2...`, launchers
+  `531de1fbdf63...` (the manual is a root file), committed by him (`010b802`); `Run_Reports.bat ALL`, 21:38 to
+  21:41: Powerball 7,634 ranking files for 449 draws and 7 other report files; Oz Lotto 2,833 for 236 draws and
+  7; "every report asked for is made and current."
+- **The two summary lines are right on his PC:** "7 other report files" (the next-draw pair, the four OV-1
+  print-outs and the CSV's companion text); "tables" and "CSV" now differ (Powerball 17.4 and 15.2 s; Oz Lotto 4.9
+  and 4.8). This run's parts add up to about 162 s for Powerball and 39 s for Oz Lotto (entry 460's run: about
+  134 and 34): run-to-run variation; "about 3 minutes" for both games stands.
+- **DEV now keeps every draw's text and CSV reports and the latest draw's workbook** (entry 461).
+- **Next, each step on the owner's go: route B** (entry 458).
+- Next numbers: EX_334 (Claude's); entry 465; RAT-87.
