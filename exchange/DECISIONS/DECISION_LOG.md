@@ -11176,3 +11176,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
   `Make_Installable.bat INFRA`, then the installs; each tree makes its reports again (about 3 minutes after
   `ALL`); no rebuild.
 - Next numbers: EX_334 (Claude's); entry 474; RAT-90.
+
+## 474. 30 November 2026, 01:23 - REVIEWER: CONDITIONAL PASS of the presentation slice; CLAUDE: corrected (e05743e)
+
+- **The reviewer, relayed by the owner: "presentation slice 8333f83, entry 473, CONDITIONAL PASS."** Accepted:
+  scientific preservation, the shared column definitions, the CSV's grouping and order, the opening order, the
+  colours, the Legends' entry for every column, coding practices, item 7 left out; both of Claude's choices (the
+  longer CSV companion text; the thin grey borders); the track's summary columns left in the core group. The
+  author's evidence accepted. "Independent static inspection, not independent execution or Excel inspection."
+- **Three small corrections, each made in `e05743e`:** **P-C01** an observed total that is a count is shown
+  whole (62, not 62.000): every MR4 event, MR7.MAIN, MR7.PB, MR17.SUM; MR1 and MR17.EQ keep three decimals, and
+  expectations stay decimal. **P-C02** the Legends and the manual say every track WITH A SCORED DRAW shares rank
+  1 when no Division 1 to 3 is won, and that unranked tracks come last (the code was already so). **P-C03** the
+  manual no longer says "click it to see every digit": the stored value is unchanged, seen to Excel's precision,
+  and the CSV keeps the more precise figure; ranks are shared on equal ranking keys, not merely equal figures.
+- **Evidence:** 4 of 4 planted faults caught (the first is the original fault); 540 tests pass; pyflakes and
+  file form clean. Engine `7010d3cec419` and updater `69f204cea1c2` unchanged; reporting is now `b94dc448fcc9`.
+- **The reviewer's words on what follows:** "Focused correction and recheck only. No additional mutation
+  campaign requested." "After the small corrections pass, recommend manual ratification and ordinary deployment
+  on owner's GO." No repeat equivalence proof, rebuild or benchmark.
+- **Waiting on the reviewer:** the focused recheck of `e05743e`. Nothing is installed or run by this entry.
+- Next numbers: EX_334 (Claude's); entry 475; RAT-90.

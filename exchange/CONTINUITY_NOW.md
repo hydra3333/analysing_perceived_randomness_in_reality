@@ -4,11 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 00:59 Australia/Adelaide (entry 473: the presentation slice committed;
-RAT-89).
+**Last updated:** 30 November 2026, 01:23 Australia/Adelaide (entry 474: the slice corrected after the
+reviewer's CONDITIONAL PASS).
 
 ## For the owner: NOW
 
+- **THE PRESENTATION SLICE: CONDITIONAL PASS, CORRECTED (entry 474; 30 November 2026): `e05743e`.** The
+  reviewer's three small corrections (P-C01 counts shown whole; P-C02 and P-C03 words) are made; reporting is
+  now `b94dc448fcc9`, engine unchanged; 540 tests pass. **Waiting on the reviewer:** its focused recheck. **Then,
+  on the owner's word:** ratify the manual's new words; pull in DEV, `Make_Installable.bat INFRA`, the installs
+  (reports made again, about 3 minutes a tree; no rebuild). **H-1 is due for a refresh** after the pass.
 - **THE PRESENTATION SLICE IS WITH THE REVIEWER (entry 473; 30 November 2026): `8333f83`.** Items 1 to 6 and 8
   of entry 470, reporting part only (engine `7010d3cec419` unchanged; reporting `d064ffbbc959`); 540 tests pass.
   The reviewer agreed the proposal at entry 472. **Waiting on the reviewer:** its reading of the commit. **Then,
