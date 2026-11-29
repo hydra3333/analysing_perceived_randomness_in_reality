@@ -10735,3 +10735,27 @@ section 17.2 (unpack it into a new folder, never over the clone).
   read by the reviewer, before the owner's proof. The proof and MEASURE in DEV come before QA and PROD. No pull,
   install or run on the owner's PC until all five slices have passed.
 - Next numbers: EX_334 (Claude's); entry 450; RAT-84.
+
+## 450. 29 November 2026, 17:45 - CLAUDE: S5's four corrections committed (`e5f92a4`), for the reviewer's recheck
+
+- **The reviewer's reading of S5 (`d434ef9`), relayed by the owner: CONDITIONAL PASS, four focused documentary
+  corrections.** "The manual is substantially improved." Its structure, the related section updates, the Oz Lotto
+  49/47 correction, the `.gitignore` line and the `dev_tools.py` header are accepted; coding practices and overhead
+  PASS. Static review. Manual edition 3 stays a candidate pending final review and the owner's ratification.
+- **S5-C01 - met.** What "exact" means (each measure's exact law, evaluated numerically) and the figures that are
+  not one plain number (MR1's brackets; the `<1e-290` bound; a positive chance below the CSV and Excel number
+  range, shown "-" with its logarithm kept; MR0's side reference only; MR1-T with no chance or Z). The MR4 row:
+  only Divisions 8 and 9 are Powerball's alone (`C.7` too, Oz Lotto's Division 7 or better being `ANY`).
+- **S5-C02 - met.** Edition 2's qualification restored: "made before the result was on file" is bookkeeping about
+  the tree's files; a forecast made again is ordinarily recorded as made after, even with the same numbers.
+- **S5-C03 - met.** A paragraph on reading the numbers worksheet, pointing to its key.
+- **S5-C04 - met.** A missing expected file is made again; DRAW n's workbook is subject to the format switch, the
+  request kept; remaking every held draw "may take about as long as ALL (not yet measured)"; exit 1 is
+  "incomplete"; the inventory is read to keep reports current, never for a figure (the reports' README too);
+  foreign and held lists named; each sort's qualifications summarised.
+- **Owed with the proof tool (the reviewer):** the manual then documents the tool's actual invocation and exit
+  codes and the agreed order (DEV backup, pull, flag INFRA, `--no-update` rebuild, detailed equivalence proof,
+  DEV MEASURE, only then QA and PROD), and accounts for the owner's accidental earlier pull. No syntax invented now.
+- **Evidence (the author's):** 469 tests pass; pyflakes clean; 290 tracked files, 0 file-form faults. Engine
+  `7010d3cec419...` and updater `69f204cea1c2...` unchanged; reporting now `55cce5249f1d...` (README text only).
+- Next numbers: EX_334 (Claude's); entry 451; RAT-84.

@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 17:27 Australia/Adelaide (entry 449: slice S5 committed, `d434ef9`).
+**Last updated:** 29 November 2026, 17:45 Australia/Adelaide (entry 450: S5's corrections committed, `e5f92a4`).
 
 ## For the owner: NOW
 
+- **S5: THE REVIEWER'S FOUR CORRECTIONS ARE COMMITTED (entry 450; 29 November 2026), `e5f92a4`.** The reviewer read
+  S5 (`d434ef9`): CONDITIONAL PASS, four documentary corrections, all met. **Waiting on the reviewer:** its
+  recheck. **Then (Claude):** the read-only proof tool, read by the reviewer, with its manual entry. **The owner
+  must not run `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **REPORTING SLICE S5 IS COMMITTED (entry 449; 29 November 2026), `d434ef9`:** the manual's edition 3 (section 2
   rewritten for the reports; the Oz Lotto chance figure 49/47), the tree's README and the reports' README. No
   engine file touched. **Waiting on the reviewer:** its reading of S5. **Then (Claude):** the read-only proof tool
