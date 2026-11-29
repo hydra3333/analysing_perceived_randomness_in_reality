@@ -3,10 +3,10 @@
 Date: 29 November 2026
 Project: hydra3333/analysing_perceived_randomness_in_reality
 Status: RATIFIED IN ADVANCE by owner in reviewer chat ("i ratify h-2 in advance").
-Effective on publication; Claude to record RAT number (next at cutoff RAT-87).
+Effective on publication; Claude to record RAT number (next at cutoff RAT-88).
 Supersedes H-2 v19 (RAT-85, entry 455).
-H-1 v23 (RAT-86, entry 456) installed; Claude's post-deployment refresh due.
-Repository cutoff: main 09d523931cffb8758fdb92c7d2c2289aca4207e5, decision log entry 466.
+H-1 v24 (RAT-87, entry 467) installed and current at cutoff.
+Repository evidence cutoff: main 6b81d0931d22f403e5511a0a211a3644ef4d72ea, entry 467.
 RAT-74 reporting design, RAT-77 roadmap, RAT-80 Numbers worksheets, RAT-84 manual ed3.
 Reporting phase 1 COMPLETE: S1-S5, comparison tool, scientific equivalence proof,
 MEASURE, summary corrections and route B deployment all passed/completed.
@@ -32,10 +32,9 @@ Read, in order:
 3. exchange/DECISIONS/DECISION_LOG.md from entry 330 through the newest entry, not merely this cutoff.
 4. doc/ROADMAP.md (RAT-77); exchange/CONTINUITY_NOW.md, current top block;
    exchange/OWNER_REMINDERS.md for deferred work. The roadmap adds no approval step.
-5. Latest ratified H-1 in doc/HANDOVER/; at cutoff Claude_Primary_Handover_H1_v23.md
-   (RAT-86, entry 456; SHA-256 c383cee554ea... as recorded). Read the successor when
-   installed; v23 predates the owner execution steps, which are now COMPLETE (6C).
-   RAT-77 order controls. Read actual ratified runner rulebook and task files as relevant;
+5. Latest ratified H-1 in doc/HANDOVER/; at cutoff Claude_Primary_Handover_H1_v24.md
+   (RAT-87, entry 467; SHA-256 6ecdfb34cee7... as recorded). Read sections 0, 4-9;
+   owner execution steps COMPLETE (6C). RAT-77 order controls. Read actual ratified runner rulebook and task files as relevant;
    T029-T031 are completed.
 6. doc/CODING_PRACTICES_v0_1.md (RAT-40) and doc/FILE_FORM_STANDARD_v0_2.md (RAT-49), binding as
    modified by the simple scheme (section 5 below).
@@ -46,7 +45,7 @@ Read, in order:
 8. RAT-74: doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md
    (entry 421, main b50d220). Read both parts; A is detailed design, B the binding specification
    amendment and R3 dispositions. This is the single governing reporting document; see 6A.
-   Read exchange/Claude_Reporting_Code_Plan_v0_2_20261128.md (304d6e1) and entries 428-466 plus subsequent records.
+   Read exchange/Claude_Reporting_Code_Plan_v0_2_20261128.md (304d6e1) and entries 428-467 plus subsequent records.
    RAT-80: doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md
    (830cda1, entry 438); read all of it for workbook interpretation and S5 documentation.
    Read S1-S5 implementation/correction commits 8da4330/875e6eb, 9413a82/a7c096b,
@@ -248,6 +247,9 @@ handover. Independent maths and numerical checks where needed; do not turn these
 framework. Minimum admin is a governing principle. Use existing mechanisms and simple remedies;
 no redundant validation, speculative safeguards, repeated tests or review cycles without material
 reason. Do not reopen settled choices merely for preference. Do not weaken scientific correctness.
+Entry 467 H-1 v24 records practical lessons: test owner-facing summary lines where material;
+check commands given to the owner as carefully as code (CMD expansion in timing example).
+Keep tests proportionate, no blanket retrospective test campaign.
 Owner working preference: plain English, question/why/recommendation/options, disclose uncertainty,
 short milestone process note. Every response says what owner should do next. Discuss before EX;
 issue numbered EX only when asked. Paste-ready short relay block when useful. Fresh fetch before
@@ -439,7 +441,7 @@ at b50d220, 777 lines ASCII/CRLF, SHA-256
 c0f6b1edc52512fb7d9d8e1d395346ab2723bffa2dde6a4d591795440d400f48.
 Claude reports title/status only changed from candidate. Earlier candidates remain history,
 not alternative authority. At entry 421 no implementation yet; see 6B for code plan and S1.
-No reviewer independent runtime execution of reporting suite; owner MEASURE later completed (6C).
+No reviewer independent runtime execution of reporting suite; owner proof, MEASURE and deployment completed (6C).
 
 Core ratified design (read full A1 for precise definitions; this is a recovery index):
 - Game-specific DRAW NUMBER only scientific time axis (MRD-12). Dates/times only
@@ -638,14 +640,15 @@ See 6C for actual evidence. No reopening or repeat. Phase 2/3 reporting only, on
 stage 1.5 practical owner review can begin, with observations informing the later work.
 No owner PC operations on a review PASS.
 
-## 6C. Reporting position and evidence (entries 432-466)
+## 6C. Reporting position and evidence (entries 432-467)
 
 Authority and deployment:
 - RAT-79 H-2 v16 installed (b7fa49f handover, 9100a19 blurb), entry 432.
   RAT-78 H-1 v21r1 installed caf05e4, entry 433; new Claude takeover/GO for S2 entry 434.
   RAT-81 H-1 v22 installed 2ae0a9b, entry 444. H-2 v17 RAT-82 entry 445.
   H-2 v18 RAT-83 entry 448 (551d7c0/4b5e144); H-2 v19 RAT-85 entry 455
-  (8407e88/bf1940f); H-1 v23 RAT-86 entry 456. H-2 v20 advance-ratified in chat.
+  (8407e88/bf1940f); H-1 v23 RAT-86 entry 456. H-1 v24 RAT-87 entry 467;
+  H-2 v20 advance-ratified in chat, actual RAT to be recorded by Claude.
 - S1 FINAL PASS 875e6eb (431); S2 FINAL PASS a7c096b (439); S3 FINAL PASS 28b0b26 (443).
   S4 b007c88/45d40c0 FINAL PASS entry 448. S5 d434ef9/e5f92a4 FINAL PASS entry 451.
   Manual edition 3 RAT-84 and proof tool GO entry 452; proof 18f8495/0c0f959
@@ -658,6 +661,10 @@ Authority and deployment:
   PB 1593 / Oz 1710, 40 variants and 80 tracks/game, 449/236 scored endpoints.
   All text/CSV endpoints and latest workbook. No phase 1 execution hold remains.
   Normal owner PROD jobs continue. No new phase 2/3 implementation GO assumed.
+  Entry 467 (6b81d09) updates H-1 v24, README, manual edition note and backup size,
+  continuity and installed handovers. Documentation only; no result fingerprint
+  change. Master manual/README newer than installed copies by these small edits;
+  carry them on next ordinary install, no extra installation or rebuild.
 - Owner's accidental earlier pull into DEV without execution was accounted for by
   comparing stored pre-rebuild science, not source bytes. No reset or undo occurred.
 - Owner's separate backup batch discussion: NTFS compression inheritance tested on
@@ -986,7 +993,7 @@ CURRENT: all three trees operational with phase 1, same accepted draws PB 1593/O
 0.983267352796, Oz 1709-1710 0.997794221022. QA/PROD start 1594/1711, no line yet.
 Local establishment intentionally differs. Routine owner PROD Run_Research after each draw
 continues. Phase 1 proof, MEASURE and route B complete. No pending phase 1 findings.
-Immediate: owner review can begin, phases 2 and 3 on owner GO; H-1 refresh due.
+Immediate: owner review can begin, phases 2 and 3 on owner GO; both handovers refreshed.
 Ratified roadmap doc/ROADMAP.md (RAT-77); follow living status:
 0. Reporting design complete RAT-74.
 1. DEVELOP/TEST/INSTALL REPORTING: phase 1 COMPLETE; phases 2 and 3 outstanding,
@@ -1020,8 +1027,8 @@ No script or PC operation authorised to AI.
 
 Step 7: how-to COMPLETE (manual update after reporting), final handovers and CRLF conversion of
 remaining LF decision log and continuity still to do in tidy sequence; trim continuity without
-losing useful material. H-1 v23 RAT-86 and H-2 v20 advance-ratified; Claude records new RAT.
-Continuity entry 466 records complete phase 1; older NOW bullets are history.
+losing useful material. H-1 v24 RAT-87 and H-2 v20 advance-ratified; Claude records new RAT.
+Continuity entry 467 records complete phase 1 and H-1 refresh; older NOW bullets are history.
 Do not mistake stale instructions for live tasks.
 
 Step 8: FOUR deferred discussions BEFORE any new scientific method:
