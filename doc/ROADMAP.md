@@ -11,7 +11,7 @@ to it from their next refresh.
 | Stage | What | Status |
 |---|---|---|
 | 0 | Reporting design and specification | COMPLETE: RAT-74 (`b50d220`) |
-| 1 | Develop, test and install reporting | IN HAND: S1 to S5 passed (entry 451); next the proof tool, then the DEV proof and MEASURE |
+| 1 | Develop, test and install reporting | IN HAND: S1 to S5 passed (entry 451); the proof tool at review (`18f8495`); then the DEV proof and MEASURE |
 | 1.5 | OWNER REVIEW OF REPORTING | |
 | 2 | BACKUPS | |
 | 3 | TIDY | |

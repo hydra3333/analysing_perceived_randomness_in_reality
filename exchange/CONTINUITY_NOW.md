@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 17:52 Australia/Adelaide (entry 452: RAT-84; go for the proof tool).
+**Last updated:** 29 November 2026, 18:29 Australia/Adelaide (entry 453: the proof tool committed, `18f8495`).
 
 ## For the owner: NOW
 
+- **THE PROOF TOOL IS COMMITTED (entry 453; 29 November 2026), `18f8495`:** `deploy/compare_science_with_backup.py`,
+  read-only, with five named and justified allowed differences, 37 tests, and its manual section (the agreed DEV
+  order). **Waiting on the reviewer:** its reading. **Then:** H-1 refreshed (H-2 by the reviewer), and the owner's
+  separate go for his DEV steps. **The DEV hold stays until then.**
 - **RAT-84: THE OPERATIONS MANUAL'S EDITION 3 IS RATIFIED; GO FOR THE PROOF TOOL (entry 452; 29 November 2026).**
   The tool's manual section is ratified in advance, conditional on the reviewer's final pass. **In hand
   (Claude, Opus):** `deploy/compare_science_with_backup.py`, each normalisation named and justified, with focused

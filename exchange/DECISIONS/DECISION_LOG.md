@@ -10789,3 +10789,26 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **"Refresh H-1 after the proof tool passes, before my DEV operations. ChatGPT will similarly refresh H-2."**
 - **"The DEV execution hold remains until the proof tool passes and I give my separate GO."**
 - Next numbers: EX_334 (Claude's); entry 453; RAT-85.
+
+## 453. 29 November 2026, 18:29 - CLAUDE: the proof tool committed (`18f8495`), for the reviewer's reading
+
+- **`deploy/compare_science_with_backup.py`** (DEV only, read-only): every forecast, score and OV-1 line of DEV
+  against one of DEV's backups, header and line by line; each record missing, unexpected or changed named, with
+  its fields; exit 0 SAME, 1 DIFFERENT, 2 not compared. It writes nothing and takes no lock; it refuses while the
+  lock exists, and unless the accepted results are the same file in both. Restore's checks find the backup.
+- **The five allowed differences** (the owner: "explicitly enumerate and justify each"), each in one table that
+  the code applies, every run prints with its use counts, and the tests hold both ways: TIME (any); COMPUTED_IN
+  (only to this tree's own role and folder); RESULTS_FILE (only from a version the ledger records to the version
+  on file now; what a method saw is in `permitted_view_digest`, what was scored in the score's content, both
+  compared exactly); MADE_LATER (`target_result_on_file` false to true, forecasts only); AUDIT_SPLIT (the total
+  kept; counts move only forward and to this tree). Everything else exactly, a failure's `detail` included.
+  RESULTS_FILE was found needed by the tests: a score made before a later draw records the older file.
+- **Evidence (the author's):** 37 focused tests; 21 of 21 faults planted in the tool caught (one first missed,
+  masked by a second check: a case added). 506 tests pass; pyflakes clean; 292 files, 0 file-form faults.
+  Engine `7010d3cec419...`, updater `69f204cea1c2...`, reporting `55cce5249f1d...` unchanged.
+- **The manual's section on it** (ratified in advance, conditional on the reviewer's final pass, entry 452):
+  section 3 (the five rules; the agreed DEV order, with the accidental pull of 29 November; what each result
+  means), Appendix B, section 9, section 8 (a Python change), and the test count.
+- **Next:** the reviewer's reading. On its final pass: H-1 refreshed (H-2 by the reviewer), then the owner's
+  separate go for his DEV steps. The DEV hold stays until then.
+- Next numbers: EX_334 (Claude's); entry 454; RAT-85.
