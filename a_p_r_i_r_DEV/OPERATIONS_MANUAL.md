@@ -12,9 +12,9 @@ QA; decision log entries 459 to 466).
 **Status: RATIFIED by the owner, RAT-84 (decision log entry 452),** after the reviewer's FINAL PASS of slice S5
 (entry 451); edition 2 was RAT-71 (entry 406). The section on the proof tool `deploy\compare_science_with_backup.py`
 (section 3, Appendix B), ratified by the owner in advance (entry 452), is ratified since the reviewer's final pass
-of it (entry 455). **Not yet ratified:** section 2's words on how the Rankings sheet is set out, the grouped
-columns of the CSV and the gold shading of a prize (the presentation slice, entries 470 to 473), which await the
-reviewer's reading and the owner's ratification.
+of it (entry 455). Section 2's words on how the Rankings sheet is set out, the grouped columns of the CSV and
+the gold shading of a prize (the presentation slice, entries 470 to 475) are **ratified by the owner, RAT-90
+(entry 476),** after the reviewer's FINAL PASS of them (entry 475).
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
