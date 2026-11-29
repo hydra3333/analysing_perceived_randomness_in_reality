@@ -11103,3 +11103,17 @@ section 17.2 (unpack it into a new folder, never over the clone).
   Data > Sort for levels); the rankings are cumulative, each track over its own scored draws to the draw; MR1-T
   is 0 for every track and so every rank is 1, which the odds make likely (no Division 1 to 3 win yet).
 - Next numbers: EX_334 (Claude's); entry 471; RAT-89.
+
+## 471. 30 November 2026, 00:33 - OWNER: GO for one presentation slice (items 1 to 6 and 8); the row order; the name
+
+- **The owner: "yes to your 'One small presentation slice now: items 1 to 6 and 8, before phase 2' so you'll
+  need to gain consensus on the proposal details and slice reordering with chatgpt."** Claude writes the
+  proposal for the reviewer first; no code until it is agreed.
+- **Item 5:** "can we start it in my i think it was MR1-T ranking order?" Claude proposes: the workbook's
+  Rankings open in MR1-T rank order, ties (every track today: no Division 1 to 3 win) broken by MR7.MAIN.Z rank,
+  then method order; the CSV stays in method order. For the reviewer's agreement.
+- **Item 8:** the owner sees the orange and pink sorts as "agreed likely good sortings" rather than "starting
+  sorts". Claude proposes the label "AGREED SORTS: most likely to show a real edge first (chosen by both AIs on
+  design grounds)": they are the sorts in which a real edge would show soonest, not a claim that the tracks at
+  their top are good. For the owner's word and the reviewer's.
+- Next numbers: EX_334 (Claude's); entry 472; RAT-89.

@@ -4,10 +4,13 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 00:25 Australia/Adelaide (entry 470: the owner's first observations).
+**Last updated:** 30 November 2026, 00:33 Australia/Adelaide (entry 471: GO for the presentation slice).
 
 ## For the owner: NOW
 
+- **GO FOR ONE PRESENTATION SLICE OF THE REPORTING PART (entry 471; 30 November 2026):** items 1 to 6 and 8 of
+  entry 470. **Waiting on the reviewer:** agreement on the proposal's details (the row order, the label, the
+  colours, the column grouping). **Then (Claude, Opus):** the code, for the reviewer's reading.
 - **STAGE 1.5: THE OWNER'S FIRST OBSERVATIONS ARE RECORDED (entry 470; 30 November 2026):** eight items on the
   workbook (formats, column grouping, colours, the Legends, the starting sorts in orange; his "interesting this
   draw" idea for phase 2). **Waiting on the owner:** item 5 (the Rankings' row order), and his go for one small
