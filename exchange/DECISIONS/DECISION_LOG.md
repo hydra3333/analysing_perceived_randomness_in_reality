@@ -11352,3 +11352,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the owner reads it; the reviewer's independent reading; code only after agreement (Opus), in six
   slices. **The Fable task is finished:** the reading round and the code need only Opus.
 - Next numbers: EX_334 (Claude's); entry 483; RAT-92.
+
+## 483. 30 November 2026, 03:27 - OWNER: a short-view sheet for the workbook, to be added to the phase 2 design
+
+- **The owner's idea, while the reviewer reads design v0.1:** a smaller view of the workbook for the chosen
+  ranking criteria: line, readout, game, draw, tree_role, tracks, tracks_with_scores, prizes, prize_luck,
+  divisions, MR0.W1 to W9, MR0.best_division, MR1-T.rank, the agreed sorts' rank columns, the blue "interesting"
+  rank columns, and an explanation of why each is there.
+- **Claude's advice and the owner's choices:** "I think the short-view sheet in the one workbook" (a first
+  sheet, the same rows, only those columns; not a second file) "and yes to your other suggestions": `scored`,
+  the main and Powerball hits with luck's expectation, and the signed Z beside each rank column; and yes to the
+  simplification, read by Claude as: game, draw, tree_role, tracks and tracks_with_scores shown once in a line
+  under the table, not as five columns. The "why" of each column: a hover note on its heading and a key under
+  the rows, from the shared definitions, with the cautions of the Worth inspecting sheet.
+- **Presentation only;** no new statistic; reporting part only. It goes into design v0.2 with the reviewer's
+  comments on v0.1, as an owner decision, and would be built with slice P2-S4 (it needs the blue columns).
+- Next numbers: EX_334 (Claude's); entry 484; RAT-92.
