@@ -10859,3 +10859,13 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next, on the owner's separate go (the DEV hold stays until then):** in DEV, backup, pull, flag INFRA, the
   `--no-update` rebuild, the proof, MEASURE (the manual's section 3); only then QA and PROD by his chosen route.
 - Next numbers: EX_334 (Claude's); entry 456; RAT-86 (proposed for H-1 v23), then RAT-87.
+
+## 456. 29 November 2026, 19:57 - OWNER: RAT-86, H-1 v23 ratified and installed
+
+- **The owner: "ratify H-1 v23".** Installed: `doc/HANDOVER/Claude_Primary_Handover_H1_v23.md`
+  (SHA-256 `c383cee554ea...`) and its blurb (SHA-256 `234edfcb12c2...`). The installed copy differs from
+  the candidate of entry 455 only in its status line, its "Handovers in force" line, its numbers line and one
+  row of section 6's table. It supersedes H-1 v22 (RAT-81). Both handovers in force are of this evening:
+  H-1 v23 (RAT-86) and H-2 v19 (RAT-85).
+- **Next, on the owner's separate go (the DEV hold stays until then):** his DEV steps (the manual's section 3).
+- Next numbers: EX_334 (Claude's); entry 457; RAT-87.
