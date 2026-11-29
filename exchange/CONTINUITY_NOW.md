@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 22:39 Australia/Adelaide (entry 465: installed in PROD).
+**Last updated:** 29 November 2026, 22:57 Australia/Adelaide (entry 466: all three trees installed).
 
 ## For the owner: NOW
 
+- **THE REPORTING WORK IS IN DEV, QA AND PROD (entry 466; 29 November 2026).** The DEV proof said SAME; MEASURE is
+  done; every tree keeps every draw's text and CSV reports and the latest workbook. **The routine is unchanged:**
+  `Run_Research.bat` in PROD after each draw. **Next:** the owner's review of the reporting (roadmap stage 1.5);
+  phases 2 and 3 of the reporting part, on his go; H-1 is due a refresh (v23 was written before his DEV steps).
 - **THE REPORTING WORK IS INSTALLED IN PROD (entry 465; 29 November 2026):** rebuilt in 55 minutes, the same
   totals as DEV. **Next, on the owner's go:** in PROD `Run_Reports.bat ALL` (about 3 minutes); then from DEV
   `Copy_From_PROD.bat both QA`. PROD's routine after each draw is unchanged: `Run_Research.bat`.

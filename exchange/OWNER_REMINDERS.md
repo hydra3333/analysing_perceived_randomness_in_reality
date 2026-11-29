@@ -837,6 +837,9 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
   ALL with workbooks) are both made in DEV before anything is installed in QA or PROD** (entries 428 and 432),
   and before his ALL there; the manual's section 2 is rewritten in slice S5 (its Oz Lotto chance figure is wrong:
   49/47 = 1.043 is right). Stage 1.5, the owner's review of reporting, follows.
+  DONE for phase 1 (29 November 2026; decision log entries 457 to 466): the owner's DEV proof said SAME, MEASURE
+  was made (ALL about 3 minutes and 579 MB), and phase 1 is installed in DEV, QA and PROD by route B; every tree
+  keeps every draw's text and CSV reports and the latest workbook. Still owed: phases 2 and 3, and stage 1.5.
   Progress (29 November 2026; decision log entries 434 to 455): all five slices and the proof tool
   (`deploy/compare_science_with_backup.py`, entry 455) have the reviewer's FINAL PASS
   (S4 the workbook, with RAT-80's Excel numbers worksheets,

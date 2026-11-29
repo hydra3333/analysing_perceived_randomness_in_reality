@@ -11,8 +11,8 @@ to it from their next refresh.
 | Stage | What | Status |
 |---|---|---|
 | 0 | Reporting design and specification | COMPLETE: RAT-74 (`b50d220`) |
-| 1 | Develop, test and install reporting | IN HAND: S1 to S5 and the proof tool passed (entry 455); next the owner's DEV proof and MEASURE, then QA and PROD |
-| 1.5 | OWNER REVIEW OF REPORTING | |
+| 1 | Develop, test and install reporting | IN HAND: phase 1 proved (SAME), measured and installed in DEV, QA and PROD (entry 466); phases 2 and 3 to follow |
+| 1.5 | OWNER REVIEW OF REPORTING | can begin: real reports are in every tree (entry 466) |
 | 2 | BACKUPS | |
 | 3 | TIDY | |
 | 4 | BACKUPS | |

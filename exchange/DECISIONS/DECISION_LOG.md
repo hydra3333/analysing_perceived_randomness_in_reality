@@ -11001,3 +11001,23 @@ section 17.2 (unpack it into a new folder, never over the clone).
   finished: the PROD tree has the software and its results are up to date with it."
 - **Next, on the owner's go:** `Run_Reports.bat ALL` in PROD (entry 461); then `Copy_From_PROD.bat both QA`.
 - Next numbers: EX_334 (Claude's); entry 466; RAT-87.
+
+## 466. 29 November 2026, 22:57 - OWNER: route B complete; DEV, QA and PROD all hold the reporting work
+
+- **PROD (output relayed):** `Run_Reports.bat ALL`, 22:40 to 22:43: Powerball 7,634 ranking files for 449 draws,
+  Oz Lotto 2,833 for 236 (18 and 13 removed and made again); "every report asked for is made and current."
+- **QA:** `Copy_From_PROD.bat both QA`: backup `QA_20261129_224343_before_copy_from_PROD.zip`; "the QA tree's src
+  folder and launchers are now PROD's"; "14 files of accepted results and 10654 files of computed results are now
+  PROD's"; QA's own job 22:45 to 22:53 with **no rebuild** (0 forecasts, 0 scores, 0 series files written) and its
+  reports made again as QA's (7,640 and 2,839 report files); "The job finished." "Copy finished: the QA tree's
+  results are up to date with what it now holds."
+- **All three trees now hold:** the engine `7010d3cec419...`, the reporting part `cccbfe58b8e0...`, the manual's
+  edition 3, results through Powerball 1593 and Oz Lotto 1710 (15,198 and 15,158; 6,678 and 6,638), every draw's
+  text and CSV ranking reports and the latest draw's workbook (entry 461).
+- **The owner's backups afterwards** (`Backup.bat` in each tree) and their sizes (his `dir`): with every draw's
+  reports a tree's backup is about 116 MB (DEV 116,984,962 bytes; PROD 115,977,535; QA 115,949,767), against 14 to
+  17 MB before: 579 MB of reports compress to about 100 MB. Every after-job backup is now that size; 3.1 TB is
+  free on `T:`. The system never deletes a backup; the owner removes old ones when he wants the space.
+- **Roadmap stage 1:** phase 1 is installed in DEV, QA and PROD. Its phases 2 and 3 follow (the reporting part
+  alone); stage 1.5, the owner's review of the reporting, can begin.
+- Next numbers: EX_334 (Claude's); entry 467; RAT-87.
