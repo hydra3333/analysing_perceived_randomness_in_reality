@@ -4,10 +4,15 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 17:16 Australia/Adelaide (entry 448: S4 FINAL PASS; RAT-83; go S5).
+**Last updated:** 29 November 2026, 17:27 Australia/Adelaide (entry 449: slice S5 committed, `d434ef9`).
 
 ## For the owner: NOW
 
+- **REPORTING SLICE S5 IS COMMITTED (entry 449; 29 November 2026), `d434ef9`:** the manual's edition 3 (section 2
+  rewritten for the reports; the Oz Lotto chance figure 49/47), the tree's README and the reports' README. No
+  engine file touched. **Waiting on the reviewer:** its reading of S5. **Then (Claude):** the read-only proof tool
+  `deploy/compare_science_with_backup.py`, read by the reviewer. **Handovers in force:** H-1 v22 (RAT-81) and H-2
+  v18 (RAT-83). **The owner must not run `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **S4 HAS THE REVIEWER'S FINAL PASS; RAT-83: H-2 v18 IS INSTALLED; GO S5 (entry 448; 29 November 2026).** S1 to S4
   have passed; RAT-80's numbers worksheets passed in full. **In hand (Claude, Opus):** S5, the manual's section 2
   and the READMEs; then the read-only proof tool `deploy/compare_science_with_backup.py`, read by the reviewer.

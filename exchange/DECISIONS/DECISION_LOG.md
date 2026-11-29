@@ -10711,3 +10711,27 @@ section 17.2 (unpack it into a new folder, never over the clone).
   DEV-only read-only `deploy/compare_science_with_backup.py`, owed before the owner's proof and read by the
   reviewer. The DEV execution and install hold stays; the DEV proof AND MEASURE come before QA and PROD.
 - Next numbers: EX_334 (Claude's); entry 449; RAT-84.
+
+## 449. 29 November 2026, 17:27 - CLAUDE: slice S5 committed (`d434ef9`), for the reviewer's reading
+
+- **The manual, edition 3 (a candidate):** section 2 rewritten for the ranking reports, the CSV, the workbook and
+  its numbers worksheet, `Run_Reports.bat` (LAST, DRAW n, ALL) and `REPORT_SETTINGS.ini`; the Oz Lotto chance
+  figure corrected (49/47 = 1.043, not 49/45). Written from the code and from reports made on invented draws;
+  times on the owner's PC are left to MEASURE. It states a consequence of A10's staleness rule: after ALL, a
+  change that alters every draw's figures (the engine, the reporting part, a method, a retirement, a corrected
+  earlier draw, a data copy from another tree) makes every held draw's reports again, as long as the ALL took;
+  deleting a game's `reports` folder gives the complete set up. Under the owner's standing instruction on stale
+  statements, the other sections are brought up to date for the reporting part (sections 0, 1, 3, 6, 8 and 9,
+  Appendices A and B, Appendix B gaining `Run_Reports.bat`).
+- **The tree's `README.md`:** a section on the reports; the work's status; the job; the INFRA flag; the frozen
+  comparison's scope (the next-draw and OV-1 print-outs only). **The reports' `README.txt`:** it said an edited
+  file is replaced by the next job, which is untrue of a ranking report (made again only when its draw is).
+- **Beyond the documents, two small changes, named for the reviewer:** DEV's `.gitignore` leaves out a DEV tree's
+  own `REPORT_SETTINGS.ini`, as it does `ENVIRONMENT.ini`; the header of `deploy/dev_tools.py` names the
+  reporting part's fingerprint in the INFRA flag. Neither changes what any command does.
+- **Evidence (the author's):** 469 tests pass; pyflakes clean; 290 tracked files, 0 file-form faults. Engine
+  `7010d3cec419...` and updater `69f204cea1c2...` unchanged; reporting now `905c3f7c5dd2...`. Coding practices met.
+- **Next:** the reviewer's reading of S5; then the read-only proof tool `deploy/compare_science_with_backup.py`,
+  read by the reviewer, before the owner's proof. The proof and MEASURE in DEV come before QA and PROD. No pull,
+  install or run on the owner's PC until all five slices have passed.
+- Next numbers: EX_334 (Claude's); entry 450; RAT-84.
