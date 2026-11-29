@@ -87,8 +87,11 @@ COUNT_IN_FULL_BELOW = 1e15
 CORE_GROUP = 'core'
 # The kinds of value a column holds, by which the workbook chooses how a cell shows its number (the cell and the
 # CSV hold every digit either way): words; a whole number; a figure (a total or an expectation); a rate a draw; a
-# chance; a natural logarithm of a chance; a sigma, a Z or a yardstick.
+# chance, a tail that may be far too small to write out; a natural logarithm of a chance; a sigma, a Z or a
+# yardstick; and a probability that is never so small (a fair rate, an interval's end, a power), written out in
+# full as the Fair reference's chances are (the owner's choice; the reviewer's P2-S1-C02).
 WORDS, COUNT, FIGURE, RATE, CHANCE, LOG, SIGMA = 'words', 'count', 'figure', 'rate', 'chance', 'log', 'sigma'
+PROBABILITY = 'probability'
 # The kind of each column of fixed_columns() that is not words (MR0.W<n>, the wins of a division, are counts).
 FIXED_KINDS = {
     COUNT: ('draw', 'tracks', 'tracks_with_scores', 'tests_a_track', 'tests_in_scope', 'scored', 'first_scored',

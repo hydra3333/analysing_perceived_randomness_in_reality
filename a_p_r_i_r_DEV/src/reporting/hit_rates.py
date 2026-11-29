@@ -44,7 +44,7 @@ import csv
 import io
 
 from reporting import fair_laws, measures, ranking_reports
-from reporting.ranking_reports import CHANCE, COUNT, FIGURE, LOG, RATE, SIGMA, WORDS, Column
+from reporting.ranking_reports import CHANCE, COUNT, FIGURE, LOG, PROBABILITY, RATE, SIGMA, WORDS, Column
 
 # The level k_3 is set at: the upper tail of a standard normal at 3 (R3 17.5.3: 0.00134990), in logarithms.
 THREE_SIGMA = 3.0
@@ -198,10 +198,17 @@ def hit_rates(table) -> list:
     return found
 
 
+def bound_key(rate: HitRate) -> tuple:
+    """A row's two keys in the rank by lower bound: (the interval's lower end, the signed Z), both exact floats
+    of exact figures, compared by equality alone; for example (0.0, 0.0) for no prize at all."""
+    return rate.interval[0], rate.tails.signed_z_bounds[0]
+
+
 def bound_ranks(rates: list) -> dict:
     """The rank of each row by its interval's lower bound within its event, greatest first; then its signed Z,
-    greatest first (RAT-92 section 2.6). Competition ranks; a rank is shared only by rows with the same k and n
-    (then every figure is the same); rows with equal keys otherwise stand in the table's order. Rows with no
+    greatest first (RAT-92 section 2.6). Competition ranks; a rank is shared by rows whose two keys are equal,
+    whatever their k and n: no prize over 40 draws and over 90 both have a lower bound of 0 and a Z of 0, and
+    share a rank (the reviewer's P2-S1-C01). Rows that share a rank stand in the table's order. Rows with no
     figure are unranked.
 
     Returns {(event identity, row index): rank or None}.
@@ -209,16 +216,10 @@ def bound_ranks(rates: list) -> dict:
     ranks = {}
     for event in dict.fromkeys(rate.event for rate in rates):
         ranked = [rate for rate in rates if rate.event == event and rate.successes is not None]
-        first_of_tie = {}
-        for rate in ranked:
-            first_of_tie.setdefault((rate.successes, rate.draws), rate.row_index)
-        # The rows of a true tie stand together, where the first of them stands (as measures.rank has it).
-        ranked.sort(key=lambda rate: (-rate.interval[0], -rate.tails.signed_z_bounds[0],
-                                      first_of_tie[(rate.successes, rate.draws)], rate.row_index))
+        ranked.sort(key=lambda rate: (-bound_key(rate)[0], -bound_key(rate)[1], rate.row_index))
         place = 0
         for position, rate in enumerate(ranked):
-            previous = ranked[position - 1] if position else None
-            if previous is None or (previous.successes, previous.draws) != (rate.successes, rate.draws):
+            if position == 0 or bound_key(ranked[position - 1]) != bound_key(rate):
                 place = position + 1
             ranks[(event.identity, rate.row_index)] = place
         for rate in rates:
@@ -262,12 +263,14 @@ def columns() -> list:
                                 'in the yardsticks. For MR16.M2 to M4 it is the event itself, a test of its own'),
         ('successes', COUNT, 'k: the track\'s scored draws with the event'),
         ('rate', RATE, 'k / n: the track\'s rate of the event a draw'),
-        ('fair_rate', RATE, 'p: the exact chance of the event a draw under fair draws, the same for every ticket'),
+        ('fair_rate', PROBABILITY, 'p: the exact chance of the event a draw under fair draws, the same for every '
+                                   'ticket'),
         ('expected', FIGURE, 'n x p: luck\'s expectation of k'),
-        ('interval_low', RATE, 'the lower end of the Clopper-Pearson 95 per cent interval for the rate: 0 for k = 0'),
-        ('interval_high', RATE, 'its upper end: 1 for k = n. A constant-rate reference interval: its coverage holds '
-                                'only for independent draws with one common rate, and none is claimed for varying, '
-                                'selected or adaptive rates'),
+        ('interval_low', PROBABILITY, 'the lower end of the Clopper-Pearson 95 per cent interval for the rate: 0 '
+                                      'for k = 0'),
+        ('interval_high', PROBABILITY, 'its upper end: 1 for k = n. A constant-rate reference interval: its '
+                                       'coverage holds only for independent draws with one common rate, and none is '
+                                       'claimed for varying, selected or adaptive rates'),
         ('P_up', CHANCE, 'the chance under fair draws of at least k in n draws, k included; "-" where it is too '
                          'small for a number to hold, its logarithm beside it holding it'),
         ('log_P_up', LOG, 'the natural logarithm of P_up'),
@@ -284,12 +287,12 @@ def columns() -> list:
         ('needed_rate', RATE, 'k_3 / n: the observed rate a result must reach to be 3 sigma over this many draws. '
                               'Not the smallest true advantage the draws can detect'),
         ('needed_ratio', FIGURE, 'k_3 / (n x p): how many times luck\'s rate that is'),
-        ('power_1.5x', RATE, 'the chance of reaching k_3 if the track\'s true rate were constantly 1.5 times the '
-                             'fair rate. A description of that one constant rate only'),
-        ('power_2x', RATE, 'the same if the true rate were constantly 2 times the fair rate'),
+        ('power_1.5x', PROBABILITY, 'the chance of reaching k_3 if the track\'s true rate were constantly 1.5 '
+                                    'times the fair rate. A description of that one constant rate only'),
+        ('power_2x', PROBABILITY, 'the same if the true rate were constantly 2 times the fair rate'),
         ('interval_low.rank', COUNT, 'the track\'s rank within the event by the interval\'s lower end, greatest '
                                      'first, then by Z: the rate the data most surely supports (R3\'s descriptive '
-                                     'order). Shared only by tracks with the same k and n')]
+                                     'order). Shared by tracks whose lower end and Z are both equal')]
     return [Column(name, ranking_reports.CORE_GROUP, kind, words) for name, kind, words in found]
 
 

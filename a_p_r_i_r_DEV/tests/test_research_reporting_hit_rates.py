@@ -175,7 +175,7 @@ class TheHitRates(unittest.TestCase):
                 if name != 'Z.tags':
                     self.assertIsNone(line[name], (line['event'], name))
 
-    def test_the_rank_by_lower_bound_is_within_the_event_greatest_first_and_shared_only_by_equal_k_and_n(self):
+    def test_the_rank_by_lower_bound_is_within_the_event_greatest_first_and_shared_by_equal_keys(self):
         rows = [with_counts(a_row(f'E_901/{name}', readout, 0, 0, 0, wins_of(9)), counts)
                 for name, readout, counts in (('A', tt.TOP, (20, 10, 6, 4, 0, 0, 0, 0)),
                                               ('A', tt.WORST, (20, 10, 6, 4, 0, 0, 0, 0)),
@@ -190,6 +190,38 @@ class TheHitRates(unittest.TestCase):
         self.assertEqual(found, [2, 2, 4, 1])
         planted = [rate for rate in rates if rate.event.identity == 'MR16.M3']
         self.assertEqual(sorted({rate.row_index for rate in planted}), [0, 1, 2, 3])
+
+    def test_equal_keys_share_a_rank_whatever_the_tracks_draws(self):
+        # The reviewer's P2-S1-C01: no Division 1 over 40 and over 90 draws are both a lower end of 0 and a Z of 0.
+        rows = [with_counts(a_row(f'E_901/{name}', tt.TOP, 0, 0, 0, wins_of(9)), counts)
+                for name, counts in (('A', (20, 10, 6, 4, 0, 0, 0, 0)), ('B', (45, 25, 12, 8, 0, 0, 0, 0)),
+                                     ('C', (30, 6, 4, 0, 0, 0, 0, 0)))]
+        rates = hr.hit_rates(table_of(POWERBALL, rows))
+        division_1 = [rate for rate in rates if rate.event.identity == 'MR16.PD1']
+        self.assertEqual([(rate.successes, rate.draws) for rate in division_1], [(0, 40), (0, 90), (0, 40)])
+        self.assertEqual({hr.bound_key(rate) for rate in division_1}, {(0.0, 0.0)})
+        ranks = hr.bound_ranks(rates)
+        self.assertEqual([ranks[('MR16.PD1', rate.row_index)] for rate in division_1], [1, 1, 1])
+        # No prize at all over 40 and over 90 draws: the lower ends are 0, but luck expected 0.9 and 2.0 prizes, so
+        # the Zs differ and the ranks do too; the two of 40 draws share.
+        any_prize = [rate for rate in rates if rate.event.identity == 'MR16.ANYDIV']
+        self.assertNotEqual(hr.bound_key(any_prize[0]), hr.bound_key(any_prize[1]))
+        self.assertEqual([ranks[('MR16.ANYDIV', rate.row_index)] for rate in any_prize], [1, 3, 1])
+        self.assertIn('Shared by tracks whose lower end and Z are both equal',
+                      next(column.words for column in hr.columns() if column.name == 'interval_low.rank'))
+
+    def test_a_rare_probability_is_shown_written_out_never_as_nought(self):
+        # The reviewer's P2-S1-C02: a fair rate, an interval's end and a power shown as the Fair reference's
+        # chances are, with twelve decimals, so that Division 1's chance (7.4e-9) shows four figures, not 0.00000.
+        kinds = {column.name: column.kind for column in hr.columns()}
+        for name in ('fair_rate', 'interval_low', 'interval_high', 'power_1.5x', 'power_2x'):
+            self.assertEqual(kinds[name], rr.PROBABILITY, name)
+        self.assertEqual(wb.NUMBER_FORMATS[rr.PROBABILITY], wb.CHANCE_FORMAT)
+        rates = hr.hit_rates(table_of(POWERBALL, three_tracks()))
+        division_1 = next(rate for rate in rates if rate.event.identity == 'MR16.PD1' and rate.successes is not None)
+        for value in (float(division_1.chance), *division_1.powers):
+            self.assertGreater(value, 0.0)
+            self.assertGreaterEqual(value * 1e12, 1000, 'at least four figures in twelve decimals')
 
 
 class TheFiles(unittest.TestCase):

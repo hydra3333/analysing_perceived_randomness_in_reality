@@ -82,7 +82,8 @@ IDENTITY_COLUMNS = ('line', 'readout')
 # How a number cell shows its value, by the kind of its column (ranking_reports); the cell holds the full value.
 # Chances in one scientific form, so that their exponents can be compared down a column.
 NUMBER_FORMATS = {ranking_reports.COUNT: '0', ranking_reports.FIGURE: '0.000', ranking_reports.RATE: '0.00000',
-                  ranking_reports.CHANCE: '0.000E+00', ranking_reports.LOG: '0.000', ranking_reports.SIGMA: '0.00'}
+                  ranking_reports.CHANCE: '0.000E+00', ranking_reports.LOG: '0.000', ranking_reports.SIGMA: '0.00',
+                  ranking_reports.PROBABILITY: '0.000000000000'}
 # The formats of the Fair reference sheet's figures: a division's chance, written out in full so that its size
 # shows by where its digits begin (the owner's review: a form such as 7.435E-09 is too hard for many readers;
 # twelve decimals show the rarest division of either game to four figures); "one in"; bits of surprise; an
