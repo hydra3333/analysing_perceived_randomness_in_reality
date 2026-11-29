@@ -11268,3 +11268,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **The whole presentation slice is passed:** `8333f83`, `e05743e`, `a44b74e` (RAT-90), `203f3e1`.
 - **Then:** H-1's refresh; stage 1.5 continues; phases 2 and 3 on the owner's go.
 - Next numbers: EX_334 (Claude's); entry 479; RAT-91.
+
+## 479. 30 November 2026, 02:46 - OWNER: the presentation slice is in DEV and PROD; the copy to QA started
+
+- **DEV (output relayed):** `Make_Installable.bat INFRA` ("flagged: the infrastructure (engine 7010d3cec419...,
+  updater 69f204cea1c2..., launchers a6c4c684eed4...)"), the flag committed and pushed (`3a18e21`);
+  `Run_Reports.bat ALL`, 02:30 to 02:33: "reports held are stale: the reporting part changed"; Powerball 7,634
+  ranking files written for 449 draws, Oz Lotto 2,833 for 236; "every report asked for is made and current."
+- **PROD:** `Install.bat PROD --show`, then `Install.bat PROD`: "infrastructure: 3 files added or replaced, 0
+  removed. The engine's fingerprint is the same ...: no forecast or score is made again on its account." Backup
+  `T:\a_p_r_i_r_backups\PROD\PROD_20261130_023609_before_install.zip`; PROD's own job (updater left out),
+  02:36 to 02:43: both games "written: 0 forecasts, 0 scores, 0 series files" and 7,635 and 2,834 report files
+  (every draw's reports made again; no `ALL` needed); backup `PROD_20261130_024218_after_job.zip`; "Install
+  finished: the PROD tree has the software and its results are up to date with it."
+- **QA:** `Copy_From_PROD.bat both QA` started; its output was not complete when the owner relayed this.
+- **The owner, on the workbook and the reports:** "looks good. quick scan of .txt and .csv look ok."
+- **No STOP anywhere.** Engine `7010d3cec419` and updater `69f204cea1c2` unchanged; reporting `ba1594fe6bde`.
+- **Then:** the QA copy's end confirmed; H-1's refresh; stage 1.5 continues; phases 2 and 3 on the owner's go.
+- Next numbers: EX_334 (Claude's); entry 480; RAT-91.

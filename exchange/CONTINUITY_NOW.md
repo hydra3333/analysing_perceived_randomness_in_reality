@@ -4,11 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 02:23 Australia/Adelaide (entry 478: FINAL PASS of `203f3e1`; the
-owner's "yes go").
+**Last updated:** 30 November 2026, 02:46 Australia/Adelaide (entry 479: the slice is in DEV and PROD; QA
+copying).
 
 ## For the owner: NOW
 
+- **THE PRESENTATION SLICE IS INSTALLED IN DEV AND PROD (entry 479; 30 November 2026);** no rebuild, no STOP;
+  reporting `ba1594fe6bde`; the owner: "looks good". **QA:** `Copy_From_PROD.bat both QA` was running; its end
+  is still to be confirmed. **Next:** H-1's refresh (v24 predates stage 1.5; Opus); stage 1.5 continues with
+  the owner's further observations; phases 2 and 3 on his go (each new measure's statistics, and item 7, on
+  Fable). **The routine:** `Run_Research.bat` in PROD after each draw.
 - **THE WHOLE PRESENTATION SLICE IS PASSED; THE OWNER IS INSTALLING (entry 478; 30 November 2026).** Route B:
   DEV (`git pull`, `Make_Installable.bat INFRA` again, commit the flag, `Run_Reports.bat ALL`, a look at the
   workbook), `Install.bat PROD`, `Copy_From_PROD.bat both QA`. No rebuild (engine `7010d3cec419`); reporting
