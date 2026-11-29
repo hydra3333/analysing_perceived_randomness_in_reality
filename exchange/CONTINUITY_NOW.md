@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 21:03 Australia/Adelaide (entry 459: the DEV proof, SAME).
+**Last updated:** 29 November 2026, 21:24 Australia/Adelaide (entry 460: MEASURE in DEV).
 
 ## For the owner: NOW
 
+- **MEASURE IN DEV IS DONE (entry 460; 29 November 2026).** ALL about 3 minutes and 579 MB for both games; ALL
+  with every workbook about 5 minutes and 701 MB. **Waiting on the owner:** what DEV, QA and PROD keep (Claude's
+  recommendation), and whether the two summary-line faults and the manual's measured times are fixed before
+  route B (entry 458).
 - **THE DEV PROOF SAYS SAME (entry 459; 29 November 2026).** DEV rebuilt with the new engine (53 minutes); every
   forecast, score and OV-1 line and every method's establishment and retirement are identical to the backup but
   for their time. **Next (the owner, in DEV):** MEASURE (`Run_Reports.bat`, `ALL`, `ALL --workbooks`). **Then:**

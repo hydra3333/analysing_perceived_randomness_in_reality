@@ -10909,3 +10909,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
   on 28 November for the workbooks, `d16fa7b`, after DEV's last job; used only by the reporting part).
 - **The reporting work moved no science (A12; code plan section 9 step 2).** Next: MEASURE in DEV; then route B.
 - Next numbers: EX_334 (Claude's); entry 460; RAT-87.
+
+## 460. 29 November 2026, 21:24 - OWNER: MEASURE in DEV (A14), the figures
+
+- **The owner's runs in DEV (output relayed), each game's own `seconds:` line;** "tables" and "CSV" in that line
+  are one counter printed twice (a fault of the summary line, below), so each total counts it once:
+
+| Run | Wall clock | Powerball | Oz Lotto | Reports afterwards (Powerball + Oz Lotto) |
+|---|---|---|---|---|
+| `Run_Reports.bat` (LAST; nothing stale) | under 1 s | reading 0.9 s | reading 0.4 s | the latest draw only |
+| `Run_Reports.bat ALL` | 21:06 to 21:09, about 3 min | about 134 s (laws 49.8, text 56.7, tables and CSV 26.0) | about 34 s | 7,644 files 455.0 MB + 2,843 files 124.0 MB = 579 MB |
+| `Run_Reports.bat ALL --workbooks` | 21:17 to 21:22, about 5 min | about 239 s (workbooks 110.4) | about 66 s (workbooks 33.2) | 8,092 files 547.9 MB + 3,078 files 153.2 MB = 701 MB |
+
+- **Per workbook:** Powerball 0.25 s and about 0.21 MB; Oz Lotto 0.14 s and about 0.12 MB (449 and 236 of them).
+  A draw's text and CSV grow with its history: Powerball about 0.32 MB early to 1.19 MB at its latest draws. The
+  cloud's estimate on invented tracks (451 MB of text for Powerball) is confirmed (455 MB). 913 GB free on `E:`.
+- **Two faults of the run's summary lines, found in this output (no figure of any report is affected):** the
+  `seconds:` line prints one counter as both "tables" and "CSV" (`inventory.TABLES` is 'tables', the name of the
+  table-making counter too); and "N other report files written" counts the ranking files as well.
+- **The owner's timing lines:** `echo %time% & ... & echo %time%` printed the start time twice (CMD expands
+  `%time%` once a line; Claude's command was wrong); the runs' own START and END lines give the minutes.
+- Next numbers: EX_334 (Claude's); entry 461; RAT-87.
