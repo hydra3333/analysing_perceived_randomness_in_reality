@@ -10958,3 +10958,18 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Then, on the reviewer's pass and the owner's go, in DEV:** pull; `Make_Installable.bat INFRA` and the flag
   committed; both games' `reports` folders deleted and `Run_Reports.bat ALL` (entry 461); then route B.
 - Next numbers: EX_334 (Claude's); entry 463; RAT-87.
+
+## 463. 29 November 2026, 21:37 - REVIEWER: FINAL PASS for the summary lines and the manual's times (`e9be34c`)
+
+- **The reviewer's reading of `e9be34c` (records `b33de80`, entries 459 to 462), relayed by the owner: FINAL
+  PASS.** "Both summary-line corrections are correct and proportionate. Three additional tests sufficient. Manual
+  measured times, storage, owner retention policy and route B accepted." "No scientific or report figure
+  affected. No repeat DEV scientific equivalence proof or engine rebuild required." "MEASURE results support the
+  owner's choice of complete historical text/CSV and latest workbook in all three trees. No optimisation
+  warranted." Independent static inspection. No further corrections requested.
+- **It recommends, on the owner's go:** in DEV, pull, flag INFRA and commit, both games' `reports` folders
+  deleted while idle, `Run_Reports.bat ALL`; then route B as agreed. "QA should inherit PROD's computed science
+  and regenerate its reports without an unnecessary scientific rebuild."
+- **The owner had already deleted DEV's two `reports` folders** (his word, 21:36); nothing else was touched, and
+  the next run makes them again.
+- Next numbers: EX_334 (Claude's); entry 464; RAT-87.
