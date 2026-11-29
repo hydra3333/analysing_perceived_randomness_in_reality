@@ -4,11 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 03:30 Australia/Adelaide (entry 484: the reviewer's CONDITIONAL
-AGREEMENT on design v0.1).
+**Last updated:** 30 November 2026, 03:40 Australia/Adelaide (entry 485: the owner's blue and tan; design
+v0.2).
 
 ## For the owner: NOW
 
+- **PHASE 2 DESIGN v0.2 IS WRITTEN (entry 485; 30 November 2026): `5d17177`,**
+  `exchange/Claude_Reporting_Phase_2_Design_v0_2_20261130.md`. The reviewer's eight corrections are taken in;
+  blue is the reviewer's rare alarm; light tan marks each report's five pointers; the "At a glance" sheet is
+  in. **Waiting on the reviewer:** its recheck. **Waiting on the owner:** yes to its ledger rows 1 to 4 and 7
+  to 9 (section 10). **Then:** code on Opus, six slices, reporting part only. **The Fable task is finished.**
 - **PHASE 2 DESIGN v0.1: THE REVIEWER'S CONDITIONAL AGREEMENT (entry 484; 30 November 2026).** The mathematics
   is accepted; eight design corrections (P2-D01 to D08), all accepted by Claude. **Waiting on the owner:** the
   blue (P2-D06): the reviewer's rule (blue only with a crossing of the game's yardstick and agreement of

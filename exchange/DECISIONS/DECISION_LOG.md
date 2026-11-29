@@ -11404,3 +11404,28 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Claude accepts all eight.** One is the owner's to decide (P2-D06, the blue). Then design v0.2, which also
   takes in the owner's short-view sheet (entry 483). No code before it is agreed.
 - Next numbers: EX_334 (Claude's); entry 485; RAT-92.
+
+## 485. 30 November 2026, 03:40 - OWNER: the reviewer's blue, with plain pointers in light tan; design v0.2 (5d17177)
+
+- **The owner, on P2-D06:** the reviewer's rule is strict ("a rare alarm, not an every-draw guide"), and: "OK
+  to ChatGPT's blue, plus plain pointers as light tan or other unused colour." Of what the pointers should be:
+  "I'd hoped for something like we discussed earlier but am unclear in my mind what would be good so go with
+  your suggestions."
+- **So decided:** **blue** is the reviewer's alarm (a track beyond the game's yardstick in one test, with a test
+  of another category agreeing; up to five columns; able to highlight none). **Light tan** marks each report's
+  **pointers:** the five tests whose furthest place (the ranked track with the greatest signed Z without regard
+  to sign, first or last) is furthest of all, one a category and track; a descriptive guide to where to look.
+  The owner's own idea (tracks that stand in the first 5, 10 and 15 of several lists) is a section of the
+  Worth inspecting sheet, as a description with no chance attached.
+- **Design v0.2 committed, `5d17177`:** `exchange/Claude_Reporting_Phase_2_Design_v0_2_20261130.md`
+  (SHA-256 `979bcd491c0f...`); v0.1 kept unchanged. It takes in P2-D01 to P2-D08, each marked where it lands; the
+  blue's proposed cut-offs for the reviewer (an exact figure, or MR1's conservative bound, beyond the game's
+  yardstick; agreement = the first or last 5 of a test of another category; a tie group that straddles the
+  fifth place stands in for no one); the "At a glance" sheet of entry 483; the phase 2 ranking keys in full;
+  and a ledger (its section 10).
+- **Still asked:** of the reviewer, its recheck (the eight corrections as taken in, the blue's cut-offs, the At
+  a glance sheet, the ranking table). Of the owner: his yes to rows 1 to 4 (MR5.FROZEN; MR10 as R3 defines it;
+  MR10's descriptive sort; approximate tests counted), with each of which the reviewer agrees, and to rows 7
+  to 9 (the colour on an agreed sort; the default text files; the four charts).
+- **No code before the design is agreed.** The Fable task is finished again; the rest is Opus.
+- Next numbers: EX_334 (Claude's); entry 486; RAT-92.
