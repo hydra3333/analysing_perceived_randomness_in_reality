@@ -164,7 +164,12 @@ class TheWorkbookOfADraw(BothGames):
             explained = dict(pairs)
             for name, words in rr.fixed_columns(laws) + list(rr.TAIL_PARTS) + list(rr.RANK_PARTS):
                 self.assertIn((name, words + '.'), pairs, name)
-            self.assertIn('16 significant digits', explained['Numbers in this workbook'])
+            said = explained['Numbers in this workbook']       # the reviewer's S4-C01
+            for wanted in ('16 significant digits', 'Excel itself works with and shows about 15',
+                           'sorting a value column yourself is not the same thing', 'a second key', 'MR0 is ordered by',
+                           'provisional key', 'made from two columns', 'an exact tie'):
+                self.assertIn(wanted, said)
+            self.assertNotIn('only where two values agree', said)
             for measure in ms.measures_of(laws):        # MR0 and MR1-T name a measure and a sort: both are there
                 self.assertTrue(any(name == measure.identity and measure.meaning in words for name, words in pairs),
                                 measure.identity)
@@ -193,6 +198,41 @@ class TheWorkbookOfADraw(BothGames):
             self.assertTrue(any(kind == 'number' and close(value, yard['game_both_ends'])
                                 for value, kind in found.values()))
             self.assertIn('not error bounds', found['What they are'][0])
+
+    def test_the_fair_reference_states_the_games_rules_from_the_engines_own_rule_and_no_table_of_its_own(self):
+        # The reviewer's S4-C02 (A8.3: "the game's rules"). The expected words are written here by hand from the
+        # operators' rules; the code under test derives them from evaluation.divisions.
+        wanted = {
+            'POWERBALL': ['Division 1: 7 main numbers and the Powerball',
+                          'Division 2: 7 main numbers without the Powerball',
+                          'Division 3: 6 main numbers and the Powerball',
+                          'Division 4: 6 main numbers without the Powerball',
+                          'Division 5: 5 main numbers and the Powerball',
+                          'Division 6: 4 main numbers and the Powerball',
+                          'Division 7: 5 main numbers without the Powerball',
+                          'Division 8: 3 main numbers and the Powerball',
+                          'Division 9: 2 main numbers and the Powerball'],
+            'OZLOTTO': ['Division 1: 7 main numbers',
+                        'Division 2: 6 main numbers and at least 1 supplementary number',
+                        'Division 3: 6 main numbers and no supplementary number',
+                        'Division 4: 5 main numbers and at least 1 supplementary number',
+                        'Division 5: 5 main numbers and no supplementary number',
+                        'Division 6: 4 main numbers',
+                        'Division 7: 3 main numbers and at least 1 supplementary number']}
+        tree = self.both()
+        for game_id in GAMES:
+            self.assertEqual([wb.qualification_words(game_id, number) for number in range(1, len(wanted[game_id]) + 1)],
+                             wanted[game_id])
+            sheet = book_at(tree, LAST[game_id], game_id).sheet(wb.FAIR_SHEET)
+            pairs = [(sheet.value(row, 1), sheet.value(row, 2)) for row in range(1, sheet.height + 1)]
+            self.assertEqual([words for name, words in pairs if name == 'Wins'], wanted[game_id])
+            found = dict(pairs)
+            self.assertIn('at most one division', found['A prize'])
+        self.assertIn('drawn from a barrel of 35 (1 to 35), and 1 Powerball from a separate barrel of 20',
+                      dict(wb.rule_lines('POWERBALL'))['A draw'])
+        self.assertIn('drawn from a barrel of 47 (1 to 47), and then 3 supplementary numbers from the 40 that remain',
+                      dict(wb.rule_lines('OZLOTTO'))['A draw'])
+        self.assertIn('no supplementary numbers of its own', dict(wb.rule_lines('OZLOTTO'))['A ticket'])
 
     def test_the_same_records_give_the_same_bytes_with_a_fixed_creation_time_and_no_time_of_making(self):
         tree = self.both()
@@ -533,6 +573,37 @@ class WhichWorkbooksAreKept(fx.JobCase):
         self.assertEqual([p.name for p in path.parent.iterdir() if p.name.endswith('.writing')], [])
         self.assertIsNone(report_job.make_workbook(fx.GAME, fx.LAST_AT_START, None, writer, counts),
                           'a workbook already found held open is not tried again in the same run')
+
+    def test_a_workbook_that_cannot_be_written_is_named_kept_pending_and_the_other_reports_are_still_made(self):
+        # The reviewer's S4-C03: an ordinary failure of the file system, not a workbook held open.
+        tree = self.tree()
+        real = printouts.os.replace
+
+        def full_disk(source, target):
+            """The disk is full when the workbook is put in place; every other file is written."""
+            if str(target).endswith('.xlsx'):
+                raise OSError(28, 'No space left on device')
+            real(source, target)
+
+        with mock.patch.object(printouts.os, 'replace', side_effect=full_disk):
+            code, said = fx.run_job(tree)
+        self.assertEqual(code, 1, 'the science stands; the job ends not clean')
+        folder = reports_folder(tree) / rr.draw_folder(fx.LAST_AT_START)
+        self.assertEqual(sorted(path.suffix for path in folder.iterdir()), ['.csv'] + ['.txt'] * 16,
+                         'the text and the CSV are made; no workbook and no part of one is left')
+        self.assertTrue((reports_folder(tree) / f'ov1/ov1_prevailing_{fx.GAME}.txt').is_file())
+        self.assertEqual(held(tree).pending, {fx.LAST_AT_START})
+        with mock.patch.object(printouts.os, 'replace', side_effect=full_disk):
+            code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_INCOMPLETE, said)
+        line = next(line for line in said if 'INCOMPLETE' in line)
+        for wanted in (f'{fx.GAME} draw {fx.LAST_AT_START}, workbook', rr.workbook_name(fx.GAME, fx.LAST_AT_START),
+                       'could not be written', 'No space left on device', 'Each is made at the next run'):
+            self.assertIn(wanted, line)
+        self.assertNotIn('NOT CURRENT', fx.report_text(tree, printouts.MADE_TIMES_NAME), 'nothing stale is on disk')
+        code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_DONE, said)
+        self.assertEqual((self.workbooks(tree), held(tree).pending), ([fx.LAST_AT_START], set()))
 
     def test_without_xlsxwriter_the_workbook_is_named_as_not_made_and_every_other_report_is_made(self):
         tree = self.tree()

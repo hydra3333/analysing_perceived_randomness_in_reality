@@ -334,7 +334,9 @@ def make_workbook(game_id: str, draw: int, table, writer, counts: ReportCounts) 
     table: the draw's ranking_reports.Table.  writer: the game's ReportWriter.  counts: the run's counts.
     A workbook already found held open when the stale files were removed is not tried again. If Windows will not
     let the old workbook be replaced, it stays as it is and is noted NOT CURRENT; if XlsxWriter is not in the
-    tree's Python, or the workbook cannot be worked out, the old one (if any) was already removed as stale.
+    tree's Python, the workbook cannot be worked out, or the file cannot be written (a full disk, say), the old
+    one (if any) was already removed as stale and nothing is left half written. In every case the caller keeps
+    the draw pending and goes on to the other outputs (the reviewer's S4-C03).
     """
     name = ranking_reports.workbook_name(game_id, draw)
     if name in counts.not_current:
@@ -352,6 +354,9 @@ def make_workbook(game_id: str, draw: int, table, writer, counts: ReportCounts) 
     except PermissionError as fault:
         counts.not_current[name] = HELD_OPEN
         return f'{game_id} draw {draw}, workbook: {name} could not be replaced ({fault}). {HELD_OPEN_WORDS}'
+    except OSError as fault:
+        return (f'{game_id} draw {draw}, workbook: {name} could not be written ({type(fault).__name__}: {fault}); '
+                f'no part of it is left on disk')
     counts['ranking files'] += 1
     return None
 

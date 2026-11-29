@@ -124,20 +124,20 @@ class ReportWriter:
 
     def write_bytes(self, name: str, data: bytes) -> bool:
         """Write one report file from its bytes (a workbook, say) unless the file on disk already holds exactly
-        them. Returns True if it was written. If the file on disk cannot be replaced (Windows refuses while Excel
-        holds a workbook open) the PermissionError passes to the caller, the old file stays as it was, and the
-        temporary file is removed."""
+        them. Returns True if it was written. If the bytes cannot be written or put in place (Windows refuses
+        while Excel holds a workbook open; the disk is full) the OSError passes to the caller, the file on disk
+        stays as it was, and the temporary file is removed."""
         path = self.root / name
         if path.is_file() and path.read_bytes() == data:
             return False
         path.parent.mkdir(parents=True, exist_ok=True)
         temporary = path.with_name(path.name + '.writing')
-        with open(temporary, 'wb') as stream:
-            stream.write(data)
         try:
+            with open(temporary, 'wb') as stream:
+                stream.write(data)
             os.replace(temporary, path)
-        except PermissionError:
-            temporary.unlink()
+        except OSError:
+            temporary.unlink(missing_ok=True)
             raise
         self.written.append(name)
         # The time is noted at once, at the end of the side file, so that a job that is interrupted has still

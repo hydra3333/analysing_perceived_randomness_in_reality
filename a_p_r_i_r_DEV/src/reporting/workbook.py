@@ -23,6 +23,8 @@ Which part of the design it carries out
     443: common CSV and Excel table definitions, and Legends from them).
 
 Which of the project's own modules it uses
+    evaluation.divisions       the game's rules for the Fair reference: the barrels' sizes and which matches win
+                               which division (read, never changed; no prize table is written here)
     reporting.ranking_reports  the table's values, the column definitions, the legends' words, the worked examples
     reporting.measures         the registry of measures and sorts, the yardsticks
     reporting.track_table      the readouts and the names of their keys in a stored line
@@ -39,16 +41,22 @@ import math
 from datetime import datetime
 from fractions import Fraction
 
+from evaluation import divisions
 from reporting import measures, ranking_reports, track_table
 from research.forecast_engine import FORECAST, INSUFFICIENT_HISTORY, METHOD_FAILED
 from research.game_state import MAIN_BARREL
 
-# What the Legends say of the numbers a workbook holds. XlsxWriter writes a number to 16 significant digits, one
-# fewer than a float can need, so a value here may differ from the CSV's in its last digit.
+# What the Legends say of the numbers a workbook holds, and of sorting them by hand (the reviewer's S4-C01).
+# XlsxWriter writes a number into the file to 16 significant digits, one fewer than a float can need, so a value
+# here may differ from the CSV's in its last digit; Excel itself then works with about 15.
 NUMBERS_PRECISION_WORDS = (
-    'Every cell holds a value the reporting part worked out; there is no formula. A number is held here to 16 '
-    'significant digits; the CSV holds every digit. The rank columns are the ranks: sorting a value column yourself '
-    'orders the rounded values, which can differ from a rank only where two values agree to 16 digits.')
+    'Every cell holds a value the reporting part worked out; there is no formula. The file holds each number to 16 '
+    'significant digits (the CSV holds every digit), and Excel itself works with and shows about 15. The rank '
+    'columns are the ranks, and sorting a value column yourself is not the same thing. A rank can also rest on a '
+    'second key (after Z, the total above luck); MR0 is ordered by the wins of Division 1, then Division 2 and so '
+    'on, then by prize rarity, which no single column holds; a bracketed figure is placed by a provisional key and '
+    'may be tagged "order not resolved"; a rate or a total above luck is made from two columns; and an exact tie '
+    'is decided on exact figures that a rounded number does not show.')
 # The sheets' names; the numbers worksheet's name is the owner's for each game (RAT-80 section 2).
 RANKINGS_SHEET, LEGENDS_SHEET, FAIR_SHEET = 'Rankings', 'Legends', 'Fair reference'
 NUMBERS_SHEET = {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'}
@@ -307,13 +315,64 @@ def write_legends(book, table) -> None:
     write_lines(book, book.add_worksheet(LEGENDS_SHEET), lines)
 
 
+def qualification_words(game_id: str, division_number: int) -> str:
+    """Which matches win a division, in words, worked from the game's own rule (evaluation.divisions): every
+    combination of main matches and the other match is classified by divisions.division, and those that give
+    this division are put into words. For example 'Division 7: 5 main numbers without the Powerball' for
+    Powerball and 'Division 2: 6 main numbers and at least 1 supplementary number' for Oz Lotto."""
+    powerball = game_id == divisions.POWERBALL
+    possible, winning = {}, {}
+    for main, other in divisions.classification_cells(game_id):
+        won = divisions.division(game_id, main, other) if powerball else divisions.division(
+            game_id, main, supplementary_matches=other)
+        possible.setdefault(main, set()).add(other)
+        if won == division_number:
+            winning.setdefault(main, set()).add(other)
+    parts = []
+    for main in sorted(winning, reverse=True):
+        others = winning[main]
+        if others == possible[main]:
+            parts.append(f'{main} main numbers')
+        elif powerball:
+            parts.append(f'{main} main numbers ' + ('and the Powerball' if others == {1} else 'without the Powerball'))
+        elif others == {0}:
+            parts.append(f'{main} main numbers and no supplementary number')
+        elif others == possible[main] - {0}:
+            parts.append(f'{main} main numbers and at least 1 supplementary number')
+        else:
+            parts.append(f'{main} main numbers and {" or ".join(str(n) for n in sorted(others))} supplementary numbers')
+    return f'Division {division_number}: ' + '; or '.join(parts)
+
+
+def rule_lines(game_id: str) -> list:
+    """The game's rules for the Fair reference (A8.3; the reviewer's S4-C02): how a draw is made, what a ticket
+    is, and which matches win each division, from the constants and the rule of evaluation.divisions."""
+    pool, entry = divisions.MAIN_POOL[game_id], divisions.ENTRY_SIZE
+    if game_id == divisions.POWERBALL:
+        draw = (f'{entry} main numbers are drawn from a barrel of {pool} (1 to {pool}), and 1 Powerball from a '
+                f'separate barrel of {divisions.PB_POOL} (1 to {divisions.PB_POOL}).')
+        ticket = (f'{entry} main numbers and 1 Powerball. A main number is matched only against the main numbers '
+                  f'drawn, and the Powerball only against the Powerball drawn.')
+    else:
+        draw = (f'{entry} main numbers are drawn from a barrel of {pool} (1 to {pool}), and then '
+                f'{divisions.SUPP_COUNT} supplementary numbers from the {pool - entry} that remain.')
+        ticket = (f'{entry} main numbers. A ticket has no supplementary numbers of its own: a supplementary match '
+                  f'is one of the ticket\'s main numbers among the supplementary numbers drawn.')
+    lines = [('THE RULES OF THE GAME', None), ('A draw', draw), ('A ticket', ticket),
+             ('A prize', 'A ticket wins at most one division at a draw: the highest it qualifies for.')]
+    lines += [('Wins', qualification_words(game_id, number))
+              for number in range(1, divisions.DIVISION_COUNT[game_id] + 1)]
+    return lines
+
+
 def write_fair_reference(book, table) -> None:
-    """The Fair reference sheet: the game's divisions and their chances under fair draws, luck's expectations a
-    draw, what the tails and Z mean, and the yardsticks with their scopes."""
+    """The Fair reference sheet: the game's rules, its divisions and their chances under fair draws, luck's
+    expectations a draw, what the tails and Z mean, and the yardsticks with their scopes."""
     laws = table.laws
     lines = [(f'FAIR REFERENCE - {laws.game_id}', None),
              ('What this is', 'What fair draws give, worked from the game\'s rules alone: nothing here is fitted to '
                               'any result.'),
+             ('', '')] + rule_lines(laws.game_id) + [
              ('', ''), ('THE DIVISIONS: the chance a draw of each, for one ticket of seven numbers'
                         + (' and one Powerball' if laws.powerball is not None else ''), None)]
     for number, chance in enumerate(laws.division_chances, start=1):
