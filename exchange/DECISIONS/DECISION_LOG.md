@@ -11134,3 +11134,45 @@ section 17.2 (unpack it into a new folder, never over the clone).
   this slice; item 7 deferred to phase 2. Colours accepted. The Legends from the shared definitions wherever
   practicable; numeric values, missing-value markers, measures, ranks and tags unchanged. Reporting part only.
 - Next numbers: EX_334 (Claude's); entry 473; RAT-89.
+
+## 473. 30 November 2026, 00:59 - CLAUDE: the presentation slice committed (8333f83); RAT-89, H-2 v22 recorded
+
+- **The presentation slice is committed for the reviewer's reading: `8333f83`** (items 1 to 6 and 8 of entry
+  470; go entry 471; agreement entry 472). Six files of `a_p_r_i_r_DEV/`: `src/reporting/ranking_reports.py`,
+  `src/reporting/workbook.py`, `OPERATIONS_MANUAL.md`, and three test files. **Reporting part only:** no engine
+  file; engine `7010d3cec419` and updater `69f204cea1c2` unchanged; reporting `cccbfe58b8e0` becomes
+  `d064ffbbc959`. No value, rank, tie or tag is changed.
+- **What it does.** One shared list of columns (name, group, kind, words) now makes the CSV's header, its
+  companion text, the Rankings sheet and the Legends. (1) Fair reference: chance `0.000E+00`, one in `#,##0.00`,
+  bits `0.00`, expectations `0.000`; the Rankings' numbers shown by their column's kind (chance `0.000E+00`,
+  logarithm `0.000`, sigma and Z `0.00`, count `0`, figure `0.000`, rate `0.00000`); every cell holds the full
+  value. (2) Numbers worksheet: a prize shaded gold. (3) Each measure's columns together (values, tails and Z,
+  then its sorts' rank and tags), in the CSV and the sheet alike; filled as groups in two pale shades; MR1-T
+  bright yellow. (4) The Legends name every column under its own heading, in the sheet's order; "(the measure)"
+  and "(the sort)" told apart. (5) The sheet opens in the order of MR1-T.rank alone, ties in method order; the
+  CSV's rows stay in method order. (6) The Legends say what a rank is, with the sheet's own count of tracks.
+  (8) The agreed sorts' rank columns in three oranges, MR17.EQ.Z pink in Powerball, with the agreed label and
+  cautions.
+- **The reviewer's qualifications of entry 472, how each was met:** (a) no program reads a ranking CSV by
+  position (searched: none); no compatibility code. (b) The Legends and the manual promise only the opening
+  order; how Excel orders ties after a click is said to be Excel's own. (c) The label and "independent initial
+  choices ... followed by agreement through discussion" are in the Legends; a test refuses "most powerful",
+  "best sorts", "real edge" and any correlation figure there. (d) Item 7 is not in the slice.
+- **Two choices of Claude's to be read:** the CSV's companion text now names every column (about 900 to 1,050
+  lines a game, where it gave patterns); and a thin grey border on each filled cell of the Rankings sheet,
+  because a fill hides Excel's own grid lines.
+- **Evidence:** 11 new tests and 5 changed (`tests/xlsx_read.py` now reads number formats); the suite is 540
+  tests, all passing; 32 planted faults, each caught; pyflakes clean; file form clean; coding practices met.
+- **The manual:** section 2 gains "How the Rankings sheet is set out", the CSV read by column name, and the gold
+  shading. Its header marks those words NOT YET RATIFIED: they await the reviewer's reading and the owner.
+- **RAT-89: H-2 v22 is in force.** The reviewer's handover, ratified in advance by the owner ("please update
+  your handover now (I ratify it in advance)") and committed by the owner:
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v22_20261130.md`
+  (`0f1ad42`, SHA-256 `5702055c3beb...`) and its blurb (`0d3cbea`, SHA-256 `b609f28324db...`); ASCII and CRLF;
+  hashes taken by Claude. It supersedes H-2 v20 (RAT-88) and the unratified v21 candidate. H-1 v24's pointers
+  to it are brought up to date (its SHA-256 is now `a24befb161dd...`).
+- **H-1 is due for a refresh** once this slice has passed: v24 was written before stage 1.5 began.
+- **Nothing is installed or run by this entry.** After the reviewer's pass and on the owner's word: pull in DEV,
+  `Make_Installable.bat INFRA`, then the installs; each tree makes its reports again (about 3 minutes after
+  `ALL`); no rebuild.
+- Next numbers: EX_334 (Claude's); entry 474; RAT-90.

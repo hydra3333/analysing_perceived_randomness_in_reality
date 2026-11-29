@@ -4,10 +4,17 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 00:33 Australia/Adelaide (entry 471: GO for the presentation slice).
+**Last updated:** 30 November 2026, 00:59 Australia/Adelaide (entry 473: the presentation slice committed;
+RAT-89).
 
 ## For the owner: NOW
 
+- **THE PRESENTATION SLICE IS WITH THE REVIEWER (entry 473; 30 November 2026): `8333f83`.** Items 1 to 6 and 8
+  of entry 470, reporting part only (engine `7010d3cec419` unchanged; reporting `d064ffbbc959`); 540 tests pass.
+  The reviewer agreed the proposal at entry 472. **Waiting on the reviewer:** its reading of the commit. **Then,
+  on the owner's word:** pull in DEV, `Make_Installable.bat INFRA`, the installs (reports made again, about 3
+  minutes a tree; no rebuild); ratify the manual's new words. **In force:** H-1 v24 (RAT-87), H-2 v22 (RAT-89).
+  **H-1 is due for a refresh** after the slice passes. Item 7 (blue) waits for phase 2's design (Fable).
 - **GO FOR ONE PRESENTATION SLICE OF THE REPORTING PART (entry 471; 30 November 2026):** items 1 to 6 and 8 of
   entry 470. **Waiting on the reviewer:** agreement on the proposal's details (the row order, the label, the
   colours, the column grouping). **Then (Claude, Opus):** the code, for the reviewer's reading.
@@ -1599,6 +1606,9 @@ durable EX messages are authoritative.
 
 ## If a chat ends
 
+- **From RAT-89 (entry 473; 30 November 2026): ChatGPT reviewer chat ended:** the blurb
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v22_20261130_introductory_blurb.md`, then the decision log from
+  entry 473. **Claude chat ended:** as the RAT-87 bullet says (H-1 v24), then the decision log from entry 468.
 - **From RAT-88 (entry 468; 29 November 2026): ChatGPT reviewer chat ended:** the blurb
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v20_20261129_introductory_blurb.md`, then the decision log from
   entry 468. **Claude chat ended:** as the RAT-87 bullet says (H-1 v24).
@@ -1720,6 +1730,12 @@ build the staged slice 3 tree for reading.
   top of slice 2's tree. Next free EX number after `git fetch`: EX_244 at the time of writing.
 
 ## Installed handovers (authoritative)
+
+**From RAT-89 (30 November 2026, entry 473): for the reviewer, H-2 v22
+(`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v22_20261130.md`, SHA-256
+`5702055c3beb4f3a30751f159006daf6ff11f0a7647e1c72b15e2bb71b50cd3f`). H-2 v20 (RAT-88) is history; v21 was a
+candidate, never ratified. H-1 v24's SHA-256, after its pointers were brought up to H-2 v22, is
+`a24befb161dde7eae5119fa49c00cce3f7055a515357f56f290002377d11147e`.**
 
 **From RAT-88 (29 November 2026, entry 468): for the reviewer, H-2 v20
 (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v20_20261129.md`, SHA-256
