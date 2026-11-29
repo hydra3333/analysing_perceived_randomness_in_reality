@@ -10869,3 +10869,12 @@ section 17.2 (unpack it into a new folder, never over the clone).
   H-1 v23 (RAT-86) and H-2 v19 (RAT-85).
 - **Next, on the owner's separate go (the DEV hold stays until then):** his DEV steps (the manual's section 3).
 - Next numbers: EX_334 (Claude's); entry 457; RAT-87.
+
+## 457. 29 November 2026, 19:58 - OWNER: "DEV GO"
+
+- **The owner gives his separate go for his DEV steps** (the DEV hold of entries 452 and 455 is lifted for DEV
+  alone), in the order of the manual's section 3: `Backup.bat`; `git pull`; `Make_Installable.bat INFRA` and the
+  flag committed; `Run_Research.bat --no-update` (about 49 minutes); the proof tool against that backup; MEASURE.
+  He runs each himself. **QA and PROD are not part of this go:** they wait for the proof, MEASURE and his choice
+  of route A or B.
+- Next numbers: EX_334 (Claude's); entry 458; RAT-87.

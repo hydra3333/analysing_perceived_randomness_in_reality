@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 19:57 Australia/Adelaide (entry 456: RAT-86, H-1 v23 installed).
+**Last updated:** 29 November 2026, 19:58 Australia/Adelaide (entry 457: the owner's DEV GO).
 
 ## For the owner: NOW
 
+- **THE OWNER'S DEV GO (entry 457; 29 November 2026).** In hand (the owner, in DEV, the manual's section 3):
+  backup, pull, flag INFRA, the `--no-update` rebuild (about 49 minutes), the proof, MEASURE. **Then (Claude):**
+  read the proof's whole output and the MEASURE figures; record them. **QA and PROD wait** for the proof, MEASURE
+  and his choice of route.
 - **RAT-86: H-1 v23 IS RATIFIED AND INSTALLED (entry 456; 29 November 2026).** Both handovers in force are of this
   evening: H-1 v23 (RAT-86) and H-2 v19 (RAT-85). **Waiting on the owner, when he chooses:** his separate go for his
   DEV steps (the manual's section 3): backup, pull, flag INFRA, the `--no-update` rebuild, the proof, MEASURE; then
