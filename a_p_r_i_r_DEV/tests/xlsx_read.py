@@ -44,7 +44,8 @@ def place_of(reference: str) -> tuple:
 
 
 class Sheet:
-    """One sheet as read back: cells {(row, column): (value, kind, style)}, kind 'number', 'words' or 'blank'."""
+    """One sheet as read back: cells {(row, column): (value, kind, style)}, kind 'number', 'words' or 'blank';
+    merged (the merged ranges, for example 'B4:E4'); heights (the rows given a height); frozen; height; width."""
 
     def __init__(self, book, root) -> None:
         """book: the Book it belongs to.  root: the sheet's parsed XML."""
@@ -62,6 +63,9 @@ class Sheet:
             else:
                 self.cells[place] = (value.text, kind, style)
         self.merged = [merge.get('ref') for merge in root.iter(f'{MAIN}mergeCell')]
+        # {row: height} of the rows whose height the workbook sets itself.
+        self.heights = {int(entry.get('r')): float(entry.get('ht')) for entry in root.iter(f'{MAIN}row')
+                        if entry.get('customHeight') == '1'}
         pane = root.find(f'.//{MAIN}pane')
         self.frozen = None if pane is None or pane.get('state') != 'frozen' else (
             int(float(pane.get('ySplit', '0'))), int(float(pane.get('xSplit', '0'))))

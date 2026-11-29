@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import io
 import math
+import textwrap
 from datetime import datetime
 from fractions import Fraction
 
@@ -74,10 +75,20 @@ IDENTITY_COLUMNS = ('line', 'readout')
 # Chances in one scientific form, so that their exponents can be compared down a column.
 NUMBER_FORMATS = {ranking_reports.COUNT: '0', ranking_reports.FIGURE: '0.000', ranking_reports.RATE: '0.00000',
                   ranking_reports.CHANCE: '0.000E+00', ranking_reports.LOG: '0.000', ranking_reports.SIGMA: '0.00'}
-# The formats of the Fair reference sheet's figures: a chance; "one in"; bits of surprise; an expectation a draw;
-# a yardstick; a count.
-CHANCE_FORMAT, ONE_IN_FORMAT, BITS_FORMAT, EXPECTATION_FORMAT = '0.000E+00', '#,##0.00', '0.00', '0.000'
+# The formats of the Fair reference sheet's figures: a division's chance, written out in full so that its size
+# shows by where its digits begin (the owner's review: a form such as 7.435E-09 is too hard for many readers;
+# twelve decimals show the rarest division of either game to four figures); "one in"; bits of surprise; an
+# expectation a draw; a yardstick; a count. Each cell holds the full value.
+CHANCE_FORMAT, ONE_IN_FORMAT, BITS_FORMAT, EXPECTATION_FORMAT = '0.000000000000', '#,##0.00', '0.00', '0.000'
 YARDSTICK_FORMAT, COUNT_FORMAT = '0.00', '0'
+# The Fair reference sheet's columns: the name of a line, three narrow columns for figures (the divisions' table
+# has one kind of figure in each), and one more; a line's words are spread over the last four. Words are taken to
+# wrap at WORDS_WRAP_AT characters, a little short of the four columns' width, when a row's height is worked out
+# (Excel does not fit the height of a row whose cells are merged).
+FAIR_WIDTHS = (34, 22, 22, 22, 54)
+WORDS_WRAP_AT, LINE_HEIGHT = 100, 15
+# The headings of the divisions' table on the Fair reference sheet.
+DIVISION_TABLE_HEADINGS = ('Division', 'Chance a draw', 'One in', 'Bits of surprise')
 # The sort whose ranks give the Rankings sheet its opening order of rows: the owner's own (decision log entries
 # 471 and 472). Tracks that share a rank stay in method order.
 OPENING_SORT = 'MR1-T'
@@ -355,22 +366,50 @@ def write_rankings(book, table) -> None:
     sheet.autofit()
 
 
-def write_lines(book, sheet, lines) -> None:
-    """Write a sheet of words: each item of lines is (what, words) in two columns; a heading where words is None
-    (bold); or (what, number, format), a number in the second column shown in that number format (the cell holds
-    the full value)."""
+def write_lines(book, sheet, lines, across: int = 1) -> None:
+    """Write a sheet of words. Each item of lines is one row:
+      (what, None)             a heading (bold);
+      (what, words)            a name and its words;
+      (what, number, format)   a name and a number shown in that number format (the cell holds the full value);
+      [cell, cell, ...]        a row of a table: each cell words, None (empty) or (number, format); a row of
+                               words alone is the table's heading row (bold).
+    across: how many columns, from the second, a line's words are spread over (merged), with the row's height
+    worked out from the words; 1 for words in the second column alone, whose height Excel fits itself.
+    """
     bold, wrap = book.add_format({'bold': True}), book.add_format({'text_wrap': True, 'valign': 'top'})
-    top, formats = book.add_format({'valign': 'top'}), {}
-    for row, (what, words, *shown) in enumerate(lines):
+    name_format = book.add_format({'text_wrap': True, 'valign': 'top'})
+    bold_right, formats = book.add_format({'bold': True, 'align': 'right'}), {}
+
+    def number_format(shown: str):
+        """The format of a number cell shown in this number format."""
+        if shown not in formats:
+            formats[shown] = book.add_format({'valign': 'top', 'num_format': shown})
+        return formats[shown]
+
+    for row, line in enumerate(lines):
+        if isinstance(line, list):
+            heading = all(isinstance(cell, str) for cell in line)
+            for column, cell in enumerate(line):
+                if isinstance(cell, tuple):
+                    write_cell(sheet, row, column, cell[0], number_format(cell[1]))
+                elif cell is not None:
+                    sheet.write_string(row, column, cell, (bold_right if column else bold) if heading else None)
+            continue
+        what, words, *shown = line
         if words is None:
             sheet.write_string(row, 0, what, bold)
-            continue
-        sheet.write_string(row, 0, what, top)
-        if shown and shown[0] not in formats:
-            formats[shown[0]] = book.add_format({'valign': 'top', 'align': 'left', 'num_format': shown[0]})
-        write_cell(sheet, row, 1, words, wrap if isinstance(words, str) else formats[shown[0]] if shown else top)
-    sheet.set_column(0, 0, 34)
-    sheet.set_column(1, 1, 120)
+        elif not isinstance(words, str):
+            sheet.write_string(row, 0, what, name_format)
+            write_cell(sheet, row, 1, words, number_format(shown[0]) if shown else None)
+        elif across > 1 and words:
+            sheet.write_string(row, 0, what, name_format)
+            sheet.merge_range(row, 1, row, across, words, wrap)
+            height = len(textwrap.wrap(words, WORDS_WRAP_AT))
+            if height > 1:
+                sheet.set_row(row, LINE_HEIGHT * height)
+        else:
+            sheet.write_string(row, 0, what, name_format)
+            sheet.write_string(row, 1, words, wrap)
 
 
 def rank_words(table) -> str:
@@ -448,7 +487,10 @@ def write_legends(book, table) -> None:
               for words in ranking_reports.tag_words()]
     lines += [('', ''), (f'THE {NUMBERS_SHEET[laws.game_id].upper()} SHEET', None)]
     lines += [('', words) for words in numbers_key(laws.game_id, laws.powerball is not None)]
-    write_lines(book, book.add_worksheet(LEGENDS_SHEET), lines)
+    sheet = book.add_worksheet(LEGENDS_SHEET)
+    write_lines(book, sheet, lines)
+    sheet.set_column(0, 0, 34)
+    sheet.set_column(1, 1, 120)
 
 
 def qualification_words(game_id: str, division_number: int) -> str:
@@ -502,8 +544,9 @@ def rule_lines(game_id: str) -> list:
 
 
 def write_fair_reference(book, table) -> None:
-    """The Fair reference sheet: the game's rules, its divisions and their chances under fair draws, luck's
-    expectations a draw, what the tails and Z mean, and the yardsticks with their scopes."""
+    """The Fair reference sheet: the game's rules, a table of its divisions (each one's chance a draw written out
+    in full, "one in" and bits of surprise), luck's expectations a draw, what the tails and Z mean, and the
+    yardsticks with their scopes."""
     laws = table.laws
     lines = [(f'FAIR REFERENCE - {laws.game_id}', None),
              ('What this is', 'What fair draws give, worked from the game\'s rules alone: nothing here is fitted to '
@@ -511,12 +554,13 @@ def write_fair_reference(book, table) -> None:
              ('', '')] + rule_lines(laws.game_id) + [
              ('', ''), ('THE DIVISIONS: the chance a draw of each, for one ticket of seven numbers'
                         + (' and one Powerball' if laws.powerball is not None else ''), None)]
+    # A table, one row a division, so that each column holds one kind of figure and can be read straight down.
+    lines.append(list(DIVISION_TABLE_HEADINGS))
     for number, chance in enumerate(laws.division_chances, start=1):
-        lines.append((f'Division {number}: chance a draw', float(chance), CHANCE_FORMAT))
-        lines.append((f'Division {number}: one in', float(1 / chance), ONE_IN_FORMAT))
-        lines.append((f'Division {number}: bits of surprise', laws.division_bits[number - 1], BITS_FORMAT))
-    lines += [('Any prize: chance a draw', float(1 - laws.no_prize), CHANCE_FORMAT),
-              ('Any prize: one in', float(1 / (1 - laws.no_prize)), ONE_IN_FORMAT),
+        lines.append([f'Division {number}', (float(chance), CHANCE_FORMAT), (float(1 / chance), ONE_IN_FORMAT),
+                      (laws.division_bits[number - 1], BITS_FORMAT)])
+    any_prize = 1 - laws.no_prize
+    lines += [['Any prize', (float(any_prize), CHANCE_FORMAT), (float(1 / any_prize), ONE_IN_FORMAT)],
               ('', ''), ('LUCK\'S EXPECTATIONS A DRAW', None),
               ('Main hits', float(laws.main_mean), EXPECTATION_FORMAT)]
     if laws.powerball is not None:
@@ -539,7 +583,10 @@ def write_fair_reference(book, table) -> None:
                YARDSTICK_FORMAT),
               ('What they are', ranking_reports.STANDING_WORDS + ' The illustrative line is not an estimate for '
                                 'these tracks, which depend on each other.')]
-    write_lines(book, book.add_worksheet(FAIR_SHEET), lines)
+    sheet = book.add_worksheet(FAIR_SHEET)
+    write_lines(book, sheet, lines, across=len(FAIR_WIDTHS) - 1)
+    for column, width in enumerate(FAIR_WIDTHS):
+        sheet.set_column(column, column, width)
 
 
 def number_columns(has_powerball: bool) -> list:

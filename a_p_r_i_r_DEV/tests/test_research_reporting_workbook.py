@@ -223,16 +223,35 @@ class TheWorkbookOfADraw(BothGames):
             sheet = xlsx_read.Book(wb.workbook_bytes(table)).sheet(wb.FAIR_SHEET)
             found = {sheet.value(row, 1): (sheet.value(row, 2), sheet.kind(row, 2)) for row in range(1, sheet.height + 1)}
             shown = {sheet.value(row, 1): sheet.number_format(row, 2) for row in range(1, sheet.height + 1)}
+            # The owner's review: the divisions are a table, one row each, so that each column holds one kind of
+            # figure; a chance is written out in full, not as 7.435E-09; the cell still holds the full value.
+            top = next(row for row in range(1, sheet.height + 1) if sheet.value(row, 1) == 'Division')
+            self.assertEqual([sheet.value(top, column) for column in range(1, 5)],
+                             ['Division', 'Chance a draw', 'One in', 'Bits of surprise'])
+            self.assertTrue(all(sheet.bold(top, column) for column in range(1, 5)))
+            forms = ['0.000000000000', '#,##0.00', '0.00']
             for number, chance in enumerate(laws.division_chances, start=1):
-                # The owner's review: one form for each kind of figure, so that a column of them can be compared;
-                # the cell still holds the full value.
-                for what, wanted, form in (('chance a draw', float(chance), '0.000E+00'),
-                                           ('one in', float(1 / chance), '#,##0.00'),
-                                           ('bits of surprise', laws.division_bits[number - 1], '0.00')):
-                    name = f'Division {number}: {what}'
-                    self.assertTrue(found[name][1] == 'number' and close(found[name][0], wanted), name)
-                    self.assertEqual(shown[name], form, name)
-            self.assertEqual((shown['Any prize: chance a draw'], shown['Any prize: one in']), ('0.000E+00', '#,##0.00'))
+                row = top + number
+                self.assertEqual(sheet.value(row, 1), f'Division {number}')
+                for column, wanted, form in zip((2, 3, 4), (float(chance), float(1 / chance),
+                                                            laws.division_bits[number - 1]), forms):
+                    self.assertTrue(sheet.kind(row, column) == 'number' and close(sheet.value(row, column), wanted),
+                                    (number, column))
+                    self.assertEqual(sheet.number_format(row, column), form, (number, column))
+                self.assertGreaterEqual(float(chance) * 1e12, 1000, 'twelve decimals show at least four figures')
+            last = top + len(laws.division_chances) + 1
+            self.assertEqual(sheet.value(last, 1), 'Any prize')
+            self.assertTrue(close(sheet.value(last, 2), float(1 - laws.no_prize)))
+            self.assertTrue(close(sheet.value(last, 3), float(1 / (1 - laws.no_prize))))
+            self.assertEqual([sheet.number_format(last, 2), sheet.number_format(last, 3), sheet.kind(last, 4)],
+                             forms[:2] + ['blank'])
+            self.assertNotIn('E+00', ' '.join(sheet.number_format(row, column) for row in range(1, sheet.height + 1)
+                                              for column in range(1, 6)), 'no figure of this sheet in E notation')
+            # A line's words are spread over the four columns beside its name, and a long line's row is made tall
+            # enough (Excel does not fit a merged row itself); the words are still in the second column's cell.
+            row = next(row for row in range(1, sheet.height + 1) if sheet.value(row, 1) == 'What they are')
+            self.assertIn(f'B{row}:E{row}', sheet.merged)
+            self.assertGreaterEqual(sheet.heights[row], 15 * (len(sheet.value(row, 2)) // 100 + 1))
             self.assertEqual((shown['Main hits'], shown['Bits of surprise (MR1)'], shown['Tests in scope']),
                              ('0.000', '0.000', '0'))
             self.assertTrue(close(found['Main hits'][0], float(laws.main_mean)))
