@@ -11117,3 +11117,20 @@ section 17.2 (unpack it into a new folder, never over the clone).
   design grounds)": they are the sorts in which a real edge would show soonest, not a claim that the tracks at
   their top are good. For the owner's word and the reviewer's.
 - Next numbers: EX_334 (Claude's); entry 472; RAT-89.
+
+## 472. 30 November 2026, 00:40 - REVIEWER: AGREED, the presentation slice (items 1 to 6 and 8 of entry 470)
+
+- **The owner revised item 5 first:** no tie-breaker by another sort, because no single drop-down sort could
+  reproduce it and every order on the sheet should be one he can recreate by clicking: the Rankings open sorted
+  by MR1-T rank alone, ties in method order.
+- **The reviewer, relayed by the owner: "AGREED to the single presentation slice under owner GO entry 471",**
+  with qualifications: (a) the CSV's column reordering accepted; keep the shared column definitions and the
+  CSV's method row order; check existing consumers for positional dependence; no compatibility machinery. (b)
+  MR1-T rank alone, ties in method order, preferred; a deterministic opening order; do not promise Excel's
+  interactive tie behaviour; the Legends give the actual track count (80 now), not a permanent limit, and
+  explain unavailable ranks. (c) **Label: "AGREED SORTS - preferred for detecting potential predictive
+  advantages"**, with "independent initial choices followed by agreement through discussion"; no claim of
+  universally superior power, nor that highly ranked tracks have a real edge. (d) Items 1 to 6 and 8 all in
+  this slice; item 7 deferred to phase 2. Colours accepted. The Legends from the shared definitions wherever
+  practicable; numeric values, missing-value markers, measures, ranks and tags unchanged. Reporting part only.
+- Next numbers: EX_334 (Claude's); entry 473; RAT-89.
