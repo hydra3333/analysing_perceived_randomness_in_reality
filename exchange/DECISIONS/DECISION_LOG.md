@@ -10542,3 +10542,34 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's reading of `638f0df`; then, on the owner's go, S4 (the workbook and the numbers
   worksheets). No pull, install or run on the owner's PC until all five slices have passed.
 - Next numbers: EX_334 (Claude's); entry 441; RAT-81.
+
+## 441. 29 November 2026, 13:00 - CLAUDE: S3's four corrections committed (`28b0b26`), for the reviewer's recheck
+
+- **The reviewer's reading of S3 (`638f0df`), relayed by the owner ("very nice work. thanks."): CONDITIONAL PASS,
+  four focused corrections.** "Architectural separation PASS ... No active ranking/report-generation logic has
+  been introduced into the scientific engine." The settings file requirement is met in substance; all seven
+  readings are accepted; the two updater tests with ranking formats off are "an appropriate solution". "The
+  owner's acceptance of several minutes of reporting computation is noted ... Defer optimisation and storage
+  decisions to MEASURE." Static inspection; no independent run of the suite.
+- **S3-C01, numerical presentation - met.** "1 track in N" is worked from the logarithm (it had read "1 track
+  in 1" for a tail below 1e-15); the CSV holds the conservative bound kept and its logarithm, not the nominal
+  limit; the legend says a bounded Z is "at least" for an extreme excess and "at most" for an extreme deficit.
+  Found with it and put right: the worked example of a bound read "between fewer than ... and fewer than ...".
+- **S3-C02, CSV completeness - met.** Two columns carry the preamble's qualifications (foreign and held lists;
+  results not current). **One companion text a game, `rank_<GAME>_csv_columns.txt`,** says what every column
+  holds, made from the definitions the header itself is made from (S4's Legends will use them); written with
+  the CSV whatever the other formats; not one a draw; no prose rows. The reviewer recommended it "subject to
+  owner agreement": it is built, and the owner's word on it is asked.
+- **S3-C03, settings - met.** MR4.ANY is "also named MR4.C.9 in Powerball and MR4.C.7 in Oz Lotto"; a line
+  under the INI reader's `[DEFAULT]` section is refused.
+- **S3-C04, operational diagnostics - met.** A run with a format off says which complete format is still
+  written, or that none is (the workbook's line is completed in S4). A failure of the calculation a run's draws
+  share names the game, the draws, the formats and the fault, leaves them pending, still makes the other
+  print-outs, and ends incomplete. **A limit, stated:** inside a research job the run's notes are not printed
+  (the engine's one call passes no way to say them, and the engine is not changed); failures are.
+- **Evidence (the author's):** 442 tests pass (431 before); 15 of 15 faults planted against the corrections
+  caught; pyflakes clean; 287 tracked files, 0 file-form faults. Engine `7010d3cec419...` and updater
+  `69f204cea1c2...` unchanged; reporting now `4dbbdd1403a4...`. Coding practices met.
+- **Next:** the reviewer's recheck of `28b0b26`; the owner's word on the companion text; then his go for S4. The
+  H-1 refresh is still due. No pull, install or run on the owner's PC until all five slices have passed.
+- Next numbers: EX_334 (Claude's); entry 442; RAT-81.
