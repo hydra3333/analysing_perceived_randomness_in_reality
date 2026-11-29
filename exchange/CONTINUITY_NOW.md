@@ -4,11 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 02:22 Australia/Adelaide (entry 477: the Fair reference's table,
-`203f3e1`).
+**Last updated:** 30 November 2026, 02:23 Australia/Adelaide (entry 478: FINAL PASS of `203f3e1`; the
+owner's "yes go").
 
 ## For the owner: NOW
 
+- **THE WHOLE PRESENTATION SLICE IS PASSED; THE OWNER IS INSTALLING (entry 478; 30 November 2026).** Route B:
+  DEV (`git pull`, `Make_Installable.bat INFRA` again, commit the flag, `Run_Reports.bat ALL`, a look at the
+  workbook), `Install.bat PROD`, `Copy_From_PROD.bat both QA`. No rebuild (engine `7010d3cec419`); reporting
+  `ba1594fe6bde`. **Waiting on the owner:** his output, and how the workbook looks. **Then:** H-1's refresh;
+  stage 1.5 continues; phases 2 and 3 on his go.
 - **ONE MORE SMALL CHANGE BEFORE PROD (entry 477; 30 November 2026): `203f3e1`.** The owner saw the slice in
   DEV ("other things look good") and asked for the Fair reference's chances written out in full; its divisions
   are now a table. Reporting `ba1594fe6bde`; engine unchanged; 540 tests pass. **Waiting on the reviewer:** its

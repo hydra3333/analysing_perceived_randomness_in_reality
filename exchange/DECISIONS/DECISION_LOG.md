@@ -11252,3 +11252,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Waiting on the reviewer:** its reading of `203f3e1`. **The installs in PROD and QA wait for that** (the GO
   of entry 476 stands); in DEV the flag must be made again after the pull (the reporting part changed).
 - Next numbers: EX_334 (Claude's); entry 478; RAT-91.
+
+## 478. 30 November 2026, 02:23 - REVIEWER: FINAL PASS of 203f3e1; OWNER: "yes go"
+
+- **The reviewer, relayed by the owner: "203f3e1, entry 477 - FINAL PASS."** The Fair reference's table, the
+  twelve-decimal form of a division's chance, the layout of the words and the shared implementation accepted;
+  "Rankings scientific notation correctly retained. All underlying scientific values unchanged." Author evidence
+  accepted (540 tests, 6 of 6 planted faults, pyflakes and file form clean); "independent static review, not
+  Excel inspection". "No further corrections, tests, manual amendments, scientific rebuild or repeat equivalence
+  proof requested."
+- **The owner: "yes go".** The installs go on under his GO of entry 476, by route B: DEV (`git pull`,
+  `Make_Installable.bat INFRA` again, commit the flag, `Run_Reports.bat ALL`, a look at the workbook), then
+  `Install.bat PROD`, then `Copy_From_PROD.bat both QA`. Engine `7010d3cec419` and updater `69f204cea1c2`
+  unchanged (no rebuild); reporting `ba1594fe6bde`. The owner runs every command.
+- **The whole presentation slice is passed:** `8333f83`, `e05743e`, `a44b74e` (RAT-90), `203f3e1`.
+- **Then:** H-1's refresh; stage 1.5 continues; phases 2 and 3 on the owner's go.
+- Next numbers: EX_334 (Claude's); entry 479; RAT-91.
