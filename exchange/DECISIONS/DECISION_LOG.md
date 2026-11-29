@@ -10601,3 +10601,29 @@ section 17.2 (unpack it into a new folder, never over the clone).
   says so too); Claude recommends it before S4.
 - **Unchanged:** no pull, install or run on the owner's PC until all five slices have passed review.
 - Next numbers: EX_334 (Claude's); entry 444; RAT-81.
+
+## 444. 29 November 2026, 14:47 - OWNER: RAT-81, H-1 v22 ratified in advance; the records brought up to date
+
+- **The owner:** "go handover, i ratify it in advance after you ensure related docs are also up to date eg
+  decisions, continuity etc etc."
+- **RAT-81: H-1 v22,** `doc/HANDOVER/Claude_Primary_Handover_H1_v22.md` (SHA-256
+  `2bb36dd3c2be7072ffce29ed1b9a4bb391157997e423646fa64ababcc6a699a1`), with its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v22_introductory_blurb.md`. It is H-1 v21r1 (RAT-78) changed in
+  sections 0, 4, 5, 6, 7, 8 and 9 for the work of entries 434 to 443: slices S2 and S3 written, corrected and
+  passed; RAT-80; the owner's accidental pull; what S2 and S3 settled that later work must keep; what the next chat
+  needs for S4; the state of the tests and timings; three working practices learned. Made by exact replacements
+  from v21r1, its statements checked against the repository (the commits named exist; the test counts are those
+  of the files). H-1 v21r1 stays in `doc/HANDOVER/` as history.
+- **Brought up to date with it:** this log; `exchange/CONTINUITY_NOW.md` (its top block, "If a chat ends" and
+  "Installed handovers"); `exchange/OWNER_REMINDERS.md` (the reporting work's standing points). `doc/ROADMAP.md`
+  was already current (entry 443).
+- **Not Claude's to change, and now behind:** the reviewer's handover H-2 v16 (RAT-79) was written before S2, S3
+  and RAT-80; the reviewer refreshes it when the owner asks. The operations manual's section 2 and the tree's
+  `README.md` still describe the league: they are slice S5's work, not yet authorised.
+- **One thing found while writing it, for the reviewer with S4:** in the CSV a chance column holds 0.0 for an
+  exact tail smaller than a float can hold (below about 1e-308; an extreme invented history only); the logarithm
+  beside it and the text reports are right. To be written as undefined when S4 makes each row's values once for
+  the CSV and the workbook. No code changes with this entry.
+- **Waiting on the owner:** his go for S4 (Opus is enough). No pull, install or run on his PC until all five
+  slices have passed review.
+- Next numbers: EX_334 (Claude's); entry 445; RAT-82.

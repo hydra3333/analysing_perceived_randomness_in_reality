@@ -4,15 +4,15 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 14:43 Australia/Adelaide (entry 443: S3 has its final pass).
+**Last updated:** 29 November 2026, 14:47 Australia/Adelaide (entry 444: RAT-81, H-1 v22 installed).
 
 ## For the owner: NOW
 
-- **S1, S2 AND S3 HAVE THEIR FINAL PASS (entry 443; 29 November 2026).** S3 is `638f0df` with its corrections
-  `28b0b26`; the CSV's companion text is kept (entry 442). **Waiting on the owner:** his go for S4 (the workbook,
-  RAT-80's numbers worksheets, Legends from the shared column definitions, workbook currency, the workbook Excel
-  holds open). **The H-1 refresh is due, recommended before S4.** **The owner must not pull and run
-  `a_p_r_i_r_DEV` until all five slices have passed review.**
+- **RAT-81: H-1 v22 IS INSTALLED, RATIFIED IN ADVANCE (entry 444; 29 November 2026).** It is current to the reviewer's
+  FINAL PASS for S3. **S1, S2 and S3 of five have passed** (S3 is `638f0df` with `28b0b26`; entry 443).
+  **Waiting on the owner:** his go for S4 (the workbook, RAT-80's numbers worksheets, Legends from the shared
+  column definitions, workbook currency, the workbook Excel holds open). The reviewer's H-2 v16 is now behind
+  (its own to refresh). **The owner must not run `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **RAT-80 RATIFIED: THE EXCEL NUMBERS WORKSHEETS (entry 438; 29 November 2026):**
   `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`. Its T+1 currency rule is built in
   S3 inside the existing inventory; the worksheets in S4; the manual in S5. **The owner's accidental pull needs
@@ -1507,6 +1507,11 @@ durable EX messages are authoritative.
 
 ## If a chat ends
 
+- **From RAT-81 (entry 444; 29 November 2026): Claude chat ended, or a new one is started:** the blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v22_introductory_blurb.md`; the new chat reads H-1 v22 and what its
+  section 0 lists, then the decision log from entry 434. **ChatGPT reviewer chat ended:** the blurb
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v16_20261128_introductory_blurb.md`, then the decision log from
+  entry 432 (H-2 v16 was written before S2, S3 and RAT-80).
 - **From RAT-78 (entry 433; 28 November 2026): Claude chat ended, or a new one is started:** the blurb
   `doc/HANDOVER/Claude_Primary_Handover_H1_v21r1_introductory_blurb.md`; the new chat reads H-1 v21r1 and what its
   section 0 lists, then the decision log from entry 422. **ChatGPT reviewer chat ended:** the blurb
@@ -1602,6 +1607,10 @@ build the staged slice 3 tree for reading.
   top of slice 2's tree. Next free EX number after `git fetch`: EX_244 at the time of writing.
 
 ## Installed handovers (authoritative)
+
+**From RAT-81 (29 November 2026, entry 444): for Claude, H-1 v22
+(`doc/HANDOVER/Claude_Primary_Handover_H1_v22.md`, SHA-256
+`2bb36dd3c2be7072ffce29ed1b9a4bb391157997e423646fa64ababcc6a699a1`). H-1 v21r1 (RAT-78) is history.**
 
 **From RAT-78 (28 November 2026, entry 433): for Claude, H-1 v21r1
 (`doc/HANDOVER/Claude_Primary_Handover_H1_v21r1.md`, SHA-256
