@@ -10692,3 +10692,22 @@ section 17.2 (unpack it into a new folder, never over the clone).
   `deploy/compare_science_with_backup.py`, owed before the owner's proof. The proof and MEASURE in DEV come
   before QA and PROD. No pull, install or run on the owner's PC until all five slices have passed.
 - Next numbers: EX_334 (Claude's); entry 448; RAT-83.
+
+## 448. 29 November 2026, 17:16 - OWNER: S4 FINAL PASS; RAT-83 (H-2 v18, installed by the reviewer); GO S5
+
+- **The reviewer's recheck of `45d40c0` (records `e3bb41e`, entry 447), relayed by the owner ("very good"):
+  FINAL PASS.** "Complete corrective diff and additional tests independently inspected. S4-C01, C02 and C03 are
+  CLOSED. All seven original S4 readings remain accepted. RAT-80 Numbers worksheets PASS in full." "Scientific
+  correctness, architectural separation, coding practices and minimum software administrative overhead PASS. No
+  further S4 work requested." Independent static recheck, not independent test execution. "S1-S4 are now FINAL
+  PASS."
+- **RAT-83: H-2 v18 is installed** under the owner's advance ratification, effective on S4's final pass:
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v18_20261129.md` (`551d7c0`, SHA-256 `4436cb36b5c2...`)
+  and its blurb `..._introductory_blurb.md` (`4b5e144`, SHA-256 `c5e37f1a704d...`), verified by the reviewer by
+  exact readback, ASCII and CRLF. It supersedes H-2 v17 (RAT-82).
+  "No additional ratification of H-2 v18 is required."
+- **The owner: "Go S5."** S5: the manual's section 2 rewritten for the ranking reports (its Oz Lotto chance
+  figure corrected: 49/47 = 1.043), the tree's `README.md` and the reports' README. Opus. Then the permanent
+  DEV-only read-only `deploy/compare_science_with_backup.py`, owed before the owner's proof and read by the
+  reviewer. The DEV execution and install hold stays; the DEV proof AND MEASURE come before QA and PROD.
+- Next numbers: EX_334 (Claude's); entry 449; RAT-84.

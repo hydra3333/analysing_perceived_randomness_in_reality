@@ -837,8 +837,9 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
   ALL with workbooks) are both made in DEV before anything is installed in QA or PROD** (entries 428 and 432),
   and before his ALL there; the manual's section 2 is rewritten in slice S5 (its Oz Lotto chance figure is wrong:
   49/47 = 1.043 is right). Stage 1.5, the owner's review of reporting, follows.
-  Progress (29 November 2026; decision log entries 434 to 444): slices S1, S2 and S3 have the reviewer's FINAL PASS; S4
-  (the workbook) and S5 (the manual's section 2 and the READMEs) remain. RAT-80 adds the owner's Excel numbers
-  worksheets to S4 (`doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`). The owner
+  Progress (29 November 2026; decision log entries 434 to 448): slices S1 to S4 have the reviewer's FINAL PASS
+  (S4 is the workbook, with RAT-80's Excel numbers worksheets,
+  `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`); S5 (the manual's section 2 and the
+  READMEs) is in hand on the owner's go (entry 448). The owner
   pulled once by accident and ran nothing: no action is needed, and nothing is to be started in DEV. The
   storage of ALL (about 451 MB of text a game on invented tracks) is a question for his MEASURE.
