@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 23:13 Australia/Adelaide (entry 469: stage 1.5 now).
+**Last updated:** 30 November 2026, 00:25 Australia/Adelaide (entry 470: the owner's first observations).
 
 ## For the owner: NOW
 
+- **STAGE 1.5: THE OWNER'S FIRST OBSERVATIONS ARE RECORDED (entry 470; 30 November 2026):** eight items on the
+  workbook (formats, column grouping, colours, the Legends, the starting sorts in orange; his "interesting this
+  draw" idea for phase 2). **Waiting on the owner:** item 5 (the Rankings' row order), and his go for one small
+  presentation slice of the reporting part. Phases 2 and 3 follow.
 - **STAGE 1.5 NOW (entry 469; 29 November 2026):** the owner reviews the phase 1 reports in PROD with both AIs;
   what he finds informs phases 2 and 3, which follow (each on his go); after them, a focused review of their
   additions and consequential changes only. **The routine:** `Run_Research.bat` in PROD after each draw. **In

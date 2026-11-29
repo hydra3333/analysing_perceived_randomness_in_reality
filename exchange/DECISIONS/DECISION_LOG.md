@@ -11069,3 +11069,37 @@ section 17.2 (unpack it into a new folder, never over the clone).
   focused review of what they add and change; then stage 2. The roadmap's stage 1 item "phases 2 and 3
   immediately following phase 1" is read as following stage 1.5.
 - Next numbers: EX_334 (Claude's); entry 470; RAT-89.
+
+## 470. 30 November 2026, 00:25 - OWNER: stage 1.5, his first observations of the phase 1 workbook
+
+- **The owner reviewed PROD's latest Powerball workbook and reports** (29 November, 23:18 to 00:24; "finished
+  observing for now"). His observations, as the running list agreed with him:
+  1. **Fair reference:** figures in mixed formats and exponents ("7.43547E-09" beside "0.000852552"): give each
+     kind of figure one fixed display format (chances one scientific format; "one in" with thousands separators;
+     bits and expectations fixed decimals). The cells keep their full values.
+  2. **Numbers sheet:** highlight every non-zero "Won / Division" with a background colour.
+  3. **Rankings:** each measure's columns side by side (value, tails, Z, then its sorts' ranks and tags; now the
+     ranks and tags are some 400 columns from their values); **MR1-T in bright yellow**; the other groups in two
+     alternating pale shades.
+  4. **Legends:** every column heading by its own name (now `<sort>.rank` and `<sort>.tags` appear only as
+     patterns); the three kinds of entry (the measure, the sort, the worked example) labelled plainly.
+  5. **Rankings:** rows to open in one sort's order rather than method order: open, for his choice.
+  6. **Legends:** plain words on what a rank is: 1 to 80 (each method's TOP and WORST), rows in method order
+     until sorted, competition ranks with the gaps ties leave ("76, 76, 76, 79").
+  7. **His idea: highlight in blue the most interesting sorts each draw** (those whose top-ranked tracks agree,
+     widening 5, 10, 15 as needed). A statistical design question for phase 2's "observations worth
+     inspecting" (A13): a fixed stated rule with a fair-draw reference that keeps the dependencies between
+     measures and between tracks, and that can highlight nothing (Claude; the reviewer agrees).
+  8. **Starting sorts, highlighted:** each AI chose three independently on design grounds, without the real
+     results (Claude: Powerball MR7.MAIN.Z, MR17.EQ.Z, MR1.Z; Oz Lotto MR7.MAIN.Z, MR4.ANY.Z, MR1.Z; the reviewer:
+     Powerball MR7.MAIN.Z, MR1.Z, MR7.PB.Z; Oz Lotto MR7.MAIN.Z, MR1.Z, MR4.ANY.Z); five of six matched, and
+     Claude then took MR7.PB.Z on the design argument (MR17.EQ adds no information once both barrels are shown).
+     **The owner: "yes" to option A:** the three agreed sorts in three shades of bright orange (Powerball
+     MR7.MAIN.Z, MR1.Z, MR7.PB.Z; Oz Lotto MR7.MAIN.Z, MR1.Z, MR4.ANY.Z), and MR17.EQ.Z in pink in Powerball as the
+     whole-ticket view. The Legends: "independent initial choices, followed by agreement through discussion";
+     MR7.PB.Z is coarse; the 1/sqrt(2) correlation is exact only for the barrels' standardised totals, so it is
+     not quoted (the reviewer's two qualifications).
+- **Answered in the chat, no change asked:** a sort in Excel replaces the last (ties keep the previous order;
+  Data > Sort for levels); the rankings are cumulative, each track over its own scored draws to the draw; MR1-T
+  is 0 for every track and so every rank is 1, which the odds make likely (no Division 1 to 3 win yet).
+- Next numbers: EX_334 (Claude's); entry 471; RAT-89.
