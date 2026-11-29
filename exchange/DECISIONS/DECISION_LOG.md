@@ -10573,3 +10573,12 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's recheck of `28b0b26`; the owner's word on the companion text; then his go for S4. The
   H-1 refresh is still due. No pull, install or run on the owner's PC until all five slices have passed.
 - Next numbers: EX_334 (Claude's); entry 442; RAT-81.
+
+## 442. 29 November 2026, 14:31 - OWNER: the CSV's companion text is kept
+
+- **The owner:** "yes keep the the CSV explainer." So `rank_<GAME>_csv_columns.txt` stays as built in `28b0b26`
+  (entry 441; the reviewer's S3-C02 had recommended it subject to his agreement): one text a game, saying what
+  every column of the ranking CSV holds, made from the definitions the CSV's header is made from, written
+  whenever the CSV format is on. No code changes with this entry.
+- **Waiting:** the reviewer's recheck of `28b0b26`; then the owner's go for S4. The H-1 refresh is due.
+- Next numbers: EX_334 (Claude's); entry 443; RAT-81.

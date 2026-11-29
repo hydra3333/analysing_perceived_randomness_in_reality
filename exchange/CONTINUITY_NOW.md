@@ -4,16 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 13:00 Australia/Adelaide (entry 441: S3's corrections committed, `28b0b26`).
+**Last updated:** 29 November 2026, 14:31 Australia/Adelaide (entry 442: the CSV's companion text is kept).
 
 ## For the owner: NOW
 
 - **REPORTING SLICE S3: THE REVIEWER'S FOUR CORRECTIONS ARE COMMITTED (entry 441; 29 November 2026), `28b0b26`.** The
   reviewer read S3 (`638f0df`): CONDITIONAL PASS, the architecture and all seven readings accepted, four focused
   corrections (presentation of very small tails; CSV completeness and its companion text; settings; diagnostics).
-  All four are met; no engine file touched. **Waiting on the reviewer:** its recheck. **Waiting on the owner:**
-  his word on the CSV's companion text (built; recommended), then his go for S4. The H-1 refresh is due. **The
-  owner must not pull and run `a_p_r_i_r_DEV` until all five slices have passed review.**
+  All four are met; no engine file touched. **Waiting on the reviewer:** its recheck. The owner keeps the CSV's
+  companion text (entry 442). **Then the owner's go for S4.** The H-1 refresh is due. **The owner must not
+  pull and run `a_p_r_i_r_DEV` until all five slices have passed review.**
 - **RAT-80 RATIFIED: THE EXCEL NUMBERS WORKSHEETS (entry 438; 29 November 2026):**
   `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`. Its T+1 currency rule is built in
   S3 inside the existing inventory; the worksheets in S4; the manual in S5. **The owner's accidental pull needs
