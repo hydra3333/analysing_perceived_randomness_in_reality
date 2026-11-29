@@ -11503,3 +11503,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's reading of `06f7cab`; meanwhile P2-S2 (the method table: MR5, MR5.FROZEN, MR10,
   MR10.BOTTOM, MR11), on Opus.
 - Next numbers: EX_334 (Claude's); entry 490; RAT-93.
+
+## 490. 30 November 2026, 09:24 - REVIEWER: CONDITIONAL PASS of P2-S1; CLAUDE: corrected (e99d814)
+
+- **The reviewer, relayed by the owner: "P2-S1, 06f7cab, entry 489 - CONDITIONAL PASS."** "Scientific
+  mathematics PASS: MR16 events, exact binomial tails, alias reuse, Clopper-Pearson intervals, k_3, required
+  rate and ratio, conditional power, unattainable thresholds, zero-history cases and distinct test counts."
+  Author evidence accepted; "independent static review, not independent execution." "P2-S2 may continue."
+- **Two focused corrections, made in `e99d814`:** **P2-S1-C01** the rank by the interval's lower end was shared
+  only by equal k and n; RAT-92 2.6 orders by the lower end then the signed Z, so equal keys share a rank
+  whatever the draws (no Division 1 over 40 and over 90 draws: 0 and 0). **P2-S1-C02** the fair rate showed in
+  the five-decimal form, so a rare one read 0.00000: a new kind, PROBABILITY (fair rate, the interval's ends,
+  the powers), shown with the Fair reference's twelve decimals; stored values and the CSV unchanged.
+- **Evidence:** two tests new; 5 of 5 planted faults caught (two the original faults); 558 tests pass; pyflakes
+  and file form clean. Engine `7010d3cec419` and updater `69f204cea1c2` unchanged; reporting `af3f07a99bff`.
+- **The owner, back in the morning:** asked where things stand; Claude's slice P2-S2 had not been begun
+  overnight, as said then (it was announced but the turn ended).
+- **Waiting on the reviewer:** its focused recheck of `e99d814`. **Next (Claude, on the owner's word):** P2-S2.
+- Next numbers: EX_334 (Claude's); entry 491; RAT-93.

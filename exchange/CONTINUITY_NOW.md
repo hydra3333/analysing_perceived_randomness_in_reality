@@ -4,10 +4,13 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 04:18 Australia/Adelaide (entry 489: slice P2-S1 committed, `06f7cab`).
+**Last updated:** 30 November 2026, 09:24 Australia/Adelaide (entry 490: P2-S1 corrected, `e99d814`).
 
 ## For the owner: NOW
 
+- **P2-S1: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 490; 30 November 2026): `e99d814`.** Two small
+  corrections (a shared rank on equal keys; rare probabilities written out). **Waiting on the reviewer:** its
+  focused recheck. **Next (Claude, on the owner's word):** P2-S2, the method table (not yet begun).
 - **PHASE 2, SLICE P2-S1 (MR16, THE HIT RATES) IS COMMITTED (entry 489; 30 November 2026): `06f7cab`.**
   Reporting part only; engine unchanged; 556 tests pass; 30 planted faults caught. **Waiting on the
   reviewer:** its reading. **Next (Claude):** P2-S2, the method table. **Nothing to install yet:** PROD and
