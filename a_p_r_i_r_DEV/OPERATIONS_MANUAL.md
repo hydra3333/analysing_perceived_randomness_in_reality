@@ -8,8 +8,9 @@ Edition 3 (reporting slice S5, RAT-74) rewrites section 2 for the ranking report
 `REPORT_SETTINGS.ini`, corrects its Oz Lotto chance figure (49/47, not 49/45), and brings the other sections up to
 date for the reporting part. Its section 2 was written from the code and from reports made on invented draws; the
 reports have not yet been run on the owner's PC.
-**Status:** edition 2 RATIFIED by the owner, RAT-71 (decision log entry 406). Edition 3 is a candidate, for the
-reviewer's reading of slice S5 and the owner's word.
+**Status: RATIFIED by the owner, RAT-84 (decision log entry 452),** after the reviewer's FINAL PASS of slice S5
+(entry 451); edition 2 was RAT-71 (entry 406). The owner ratified in advance the section on the proof tool
+`deploy\compare_science_with_backup.py`, to be added once the reviewer's final reading of it passes.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was

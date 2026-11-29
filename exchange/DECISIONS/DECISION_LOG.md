@@ -10777,3 +10777,15 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **The DEV execution hold stays** until the tool passes review and the owner gives his explicit go. DEV backup,
   rebuild, the scientific equivalence proof and MEASURE come before QA and PROD.
 - Next numbers: EX_334 (Claude's); entry 452; RAT-84.
+
+## 452. 29 November 2026, 17:52 - OWNER: RAT-84 (the operations manual, edition 3); GO for the proof tool
+
+- **The owner:** "Ratify operations manual edition 3 (RAT-84). I also ratify in advance the proof tool's manual
+  addition, conditional upon ChatGPT's final review PASS." Its status line says so (`a_p_r_i_r_DEV`,
+  `OPERATIONS_MANUAL.md`).
+- **"GO for the proof tool.** Explicitly enumerate and justify each permitted normalisation, with appropriate
+  focused tests. Maximum scientific rigour and minimum software administrative overhead remain the guiding
+  principles." The tool: `deploy/compare_science_with_backup.py`, DEV only, read-only (entry 451). Opus.
+- **"Refresh H-1 after the proof tool passes, before my DEV operations. ChatGPT will similarly refresh H-2."**
+- **"The DEV execution hold remains until the proof tool passes and I give my separate GO."**
+- Next numbers: EX_334 (Claude's); entry 453; RAT-85.

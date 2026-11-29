@@ -4,10 +4,15 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 17:47 Australia/Adelaide (entry 451: S5 FINAL PASS; all five slices passed).
+**Last updated:** 29 November 2026, 17:52 Australia/Adelaide (entry 452: RAT-84; go for the proof tool).
 
 ## For the owner: NOW
 
+- **RAT-84: THE OPERATIONS MANUAL'S EDITION 3 IS RATIFIED; GO FOR THE PROOF TOOL (entry 452; 29 November 2026).**
+  The tool's manual section is ratified in advance, conditional on the reviewer's final pass. **In hand
+  (Claude, Opus):** `deploy/compare_science_with_backup.py`, each normalisation named and justified, with focused
+  tests. **Then:** the reviewer's reading; H-1 refreshed (and H-2 by the reviewer) before the owner's DEV steps.
+  **The DEV hold stays** until the tool passes and the owner gives his separate go.
 - **ALL FIVE REPORTING SLICES HAVE THE REVIEWER'S FINAL PASS (entry 451; 29 November 2026).** S5's recheck of
   `e5f92a4`: FINAL PASS. **Waiting on the owner:** his word on the manual's edition 3 (the reviewer recommends
   ratification), and his go for the read-only proof tool `deploy/compare_science_with_backup.py` (Claude, then the
