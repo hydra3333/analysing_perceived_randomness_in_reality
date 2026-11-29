@@ -4,10 +4,16 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 29 November 2026, 17:45 Australia/Adelaide (entry 450: S5's corrections committed, `e5f92a4`).
+**Last updated:** 29 November 2026, 17:47 Australia/Adelaide (entry 451: S5 FINAL PASS; all five slices passed).
 
 ## For the owner: NOW
 
+- **ALL FIVE REPORTING SLICES HAVE THE REVIEWER'S FINAL PASS (entry 451; 29 November 2026).** S5's recheck of
+  `e5f92a4`: FINAL PASS. **Waiting on the owner:** his word on the manual's edition 3 (the reviewer recommends
+  ratification), and his go for the read-only proof tool `deploy/compare_science_with_backup.py` (Claude, then the
+  reviewer). **The DEV hold stays** until that tool passes review and the owner gives his explicit go; then DEV
+  backup, pull, flag INFRA, `--no-update` rebuild, the proof and MEASURE, before QA and PROD. **Handovers in
+  force:** H-1 v22 (RAT-81) and H-2 v18 (RAT-83).
 - **S5: THE REVIEWER'S FOUR CORRECTIONS ARE COMMITTED (entry 450; 29 November 2026), `e5f92a4`.** The reviewer read
   S5 (`d434ef9`): CONDITIONAL PASS, four documentary corrections, all met. **Waiting on the reviewer:** its
   recheck. **Then (Claude):** the read-only proof tool, read by the reviewer, with its manual entry. **The owner

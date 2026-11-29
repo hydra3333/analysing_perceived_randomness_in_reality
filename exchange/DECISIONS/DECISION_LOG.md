@@ -10759,3 +10759,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Evidence (the author's):** 469 tests pass; pyflakes clean; 290 tracked files, 0 file-form faults. Engine
   `7010d3cec419...` and updater `69f204cea1c2...` unchanged; reporting now `55cce5249f1d...` (README text only).
 - Next numbers: EX_334 (Claude's); entry 451; RAT-84.
+
+## 451. 29 November 2026, 17:47 - OWNER: S5 FINAL PASS; all five reporting slices have passed review
+
+- **The reviewer's recheck of `e5f92a4` (records `b388c10`, entry 450), relayed by the owner: FINAL PASS.**
+  "S5-C01, C02, C03 and C04 are CLOSED." "The MR4 game-specific distinctions are correct." "Scientific correctness,
+  architectural separation, coding practices and minimum software administrative overhead PASS." Independent
+  static inspection, not independent execution. Engine `7010d3cec419...` and updater `69f204cea1c2...` unchanged;
+  reporting `55cce5249f1d...`. **"S1-S5 are now all FINAL PASS."**
+- **The reviewer recommends the owner's ratification of the operations manual's edition 3**, with the comparison
+  tool's instructions added when it is complete. Edition 3 stays a candidate until the owner's word.
+- **Next (as agreed): the permanent DEV-only, read-only `deploy/compare_science_with_backup.py`.** The reviewer:
+  "Compare complete scientific records, not merely totals; normalize only justified operational envelope
+  differences; report missing, unexpected and changed records separately; exit 0/1/2. Include focused tests and
+  the actual invocation in the manual." "No new administrative mechanisms, no additional real-history rehearsal
+  and no reopening of S1-S5."
+- **The DEV execution hold stays** until the tool passes review and the owner gives his explicit go. DEV backup,
+  rebuild, the scientific equivalence proof and MEASURE come before QA and PROD.
+- Next numbers: EX_334 (Claude's); entry 452; RAT-84.
