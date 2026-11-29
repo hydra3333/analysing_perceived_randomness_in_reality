@@ -173,22 +173,30 @@ file name (`d01593`); no report orders or groups anything by date.
 | `ov1\` | `ov1_prevailing_<GAME>.txt` and `.csv` | the second OV-1 series |
 | `ov1\` | `ov1_exploratory_<GAME>.txt` and `.csv` | the OV-1 series over all scored draws |
 | the folder itself | `made_times.csv` | when each file was last made, and `current`, or `NOT CURRENT:` and why |
-| the folder itself | `REPORT_INVENTORY.json` | bookkeeping: which draws have ranking reports and what they were made from; no report reads it |
+| the folder itself | `REPORT_INVENTORY.json` | bookkeeping: which draws have ranking reports and what they were made from. A run reads it only to decide which reports are current and which draws are covered; no figure in any report comes from it |
 
 **Where to start after a draw:** the newest `rankings\d<draw>\` folder (its workbook, or one of its text reports),
 and the newest `next\` file, which holds every method's forecast for the coming draw.
 
 **They are print-outs.** They are made from the stored forecasts, scores, accepted results and status files, and
-nothing reads them back: no forecast, score or OV-1 value depends on them. Do not edit them. An edited next-draw
-or OV-1 file is replaced at the next run; an edited ranking report stays as you left it until its draw's reports
-are next made, and until then it is not what the records give. A deleted file is made again at the next run. The
-old `league\` folder is removed at the first run of these reports: the ranking reports replace the league table.
+nothing reads them back: no forecast, score or OV-1 value depends on them. Do not edit them. An edited next-draw or
+OV-1 file is replaced at the next run; an edited ranking report stays as you left it until its draw's reports are next
+made, and until then it is not what the records give. A missing file that the reports still ask for (by the settings
+and the draws held) is made again at the next run. The old `league\` folder is removed at the first run of these
+reports: the ranking reports replace the league table.
 
 **Tracks.** A track is one method's TOP ticket or its WORST ticket. For every draw each method ranks all the
 numbers; its TOP seven are the ones it ranks most likely, its WORST seven the least likely, both from the same
 ranking, with one Powerball each in Powerball. So 40 methods give 80 tracks a game. Each track is scored over its
 own scored draws up to the draw the report runs to. If a method were useful, its TOP would do better than luck and
-its WORST worse.
+its WORST worse. The reports leave out the stored lists of a method not installed in the tree and of an installed
+method that is held; every report names them on its line `Foreign lists ignored:`.
+
+**Before and after.** Every report counts the scored forecasts that were made before their result was on file
+and those made after. "Made before the result was on file" is bookkeeping about this tree's files. It is not
+evidence that nobody could know the result. A forecast made again for an earlier draw (after a change of the
+engine or of a method, say) is ordinarily recorded as made after, a look back, even when its numbers are the same
+as before.
 
 **A ranking report** lists every track, ordered by one **sort**: one way of ordering them by one **measure**. It is
 a descriptive order: **it selects nothing**, and nothing in it is a finding. Each text report has, from the top:
@@ -214,21 +222,31 @@ and on the workbook's Legends sheet.
 | MR0 | prizes by division, Division 1 first: a description, not a chance | both |
 | MR1 | prize rarity: each prize worth the bits of surprise of its division under fair draws, in total | both |
 | MR1-T | the owner's top-division score: 0.90 x Division 1 + 0.07 x Division 2 + 0.03 x Division 3 wins a draw; no Z | both |
-| MR4 | how often a division event happened: `C.n` Division n or better, `X.n` exactly Division n, `B.2-3` Division 2 or 3, `ANY` any prize | both (the sorts of Divisions 7 to 9: Powerball only) |
+| MR4 | how often a division event happened: `C.n` Division n or better, `X.n` exactly Division n, `B.2-3` Division 2 or 3, `ANY` any prize | both; Divisions 8 and 9 Powerball only (`C.7` too, because in Oz Lotto Division 7 or better is any prize, `ANY`) |
 | MR7 | hits: `MAIN` every main-barrel number drawn, prize or not; `PB` the Powerball | both (`PB` Powerball only) |
 | MR17 | the whole ticket: `SUM` main plus Powerball hits; `EQ` both barrels with an equal say | Powerball only |
 
 A sort's name ends in what it orders by: `.Z`, the measure against luck (the signed Z); `.RATE`, the measure a draw
 above luck; `.RAW`, its total above luck, or the measure's own value. Several sorts of one measure are one test,
-not several.
+not several. Each sort's own qualifications are in its legend: a `.RATE` or `.RAW` sort is a description, not a
+test (a short history can stand high by chance); MR0 is ordered by Division 1 wins, then Division 2 and so on,
+then prize rarity; ties on Z are ordered by the total above luck, and a rank is shared only by a true tie; a
+track that a sort cannot place (one with no scored draw, say) is listed last with `-` as its rank.
 
-**Reading Z.** For each track and measure the report gives the exact chance under fair draws of doing at least as
-well (`P_up`) and of doing at most as well (`P_lo`), and turns them into one signed Z: positive where the track did
-better than luck would usually allow, negative where worse. The worked example in the legend says it in words
-("by luck about 1 track in 7 would do at least this well"). Read any Z against the yardsticks printed above the
-table: with 80 tracks and many measures, a few large Zs are expected from luck alone. The yardsticks are reference
-lines for a list fixed in advance and looked at once; these lists are looked at after every draw, so they are not
-error bounds. **Never average sigmas, ranks or chances across tracks or lists.**
+**Reading Z.** For each track and each measure tested against luck, the report gives the chance under fair draws of
+doing at least as well (`P_up`) and of doing at most as well (`P_lo`), and turns them into one signed Z: positive
+where the track did better than luck would usually allow, negative where worse. The worked example in the legend says
+it in words ("by luck about 1 track in 7 would do at least this well"). Read any Z against the yardsticks printed
+above the table: with 80 tracks and many measures, a few large Zs are expected from luck alone. The yardsticks are
+reference lines for a list fixed in advance and looked at once; these lists are looked at after every draw, so they
+are not error bounds. **Never average sigmas, ranks or chances across tracks or lists.**
+
+**What the chances are.** They come from each measure's exact law under fair draws, evaluated numerically (in ordinary
+64-bit arithmetic). Four kinds of figure are not one plain number: MR1's chances and Z are a bracket of two bounds
+where those differ; a tail below 1e-290 is a bound (shown `<1e-290`); a chance that is positive but too small for a
+CSV or Excel number (below about 2.2e-308) is shown `-` in its column, while its logarithm column still holds it; and
+MR0 and MR1-T are not tested at all. MR1-T has no chance and no Z; MR0 has only a side reference, the chance by luck
+of its best division or better at least once, which is not the chance of its place in the order.
 
 **The tags** (in the `tags` column): `LOW_N`, fewer than 30 scored draws; `grid as declared`, every draw the
 method should have forecast has a score; `selection unverified`, some have none, with the reason and how many;
@@ -255,6 +273,14 @@ significant digits (the CSV holds every digit), and Excel shows about 15. **Sort
 same as a rank:** a rank can rest on a second key, MR0's order uses several columns, and exact ties are decided on
 exact figures. Use the rank columns; the Legends sheet says why.
 
+**Reading the numbers worksheet.** The numbers drawn are in the order the accepted results hold them. A
+method's numbers are in its stored order: TOP best first, WORST worst first. That is not a forecast of the order in
+which the balls are drawn. Green marks a forecast main number among the main numbers drawn, wherever it stands,
+and in Powerball a forecast Powerball that is the Powerball drawn; in Oz Lotto, blue marks a forecast main number
+among the supplementary numbers drawn. The next draw's numbers are never highlighted. Division `0` is a scored
+forecast that won no prize; an empty cell means there is nothing to show, and the status column beside it says
+why. The key under the sheet's rows (and on the Legends sheet) says all this in full.
+
 Which workbooks are kept: the latest scored draw's, for each game, and every draw's that you ask for (`DRAW n`, or
 `ALL --workbooks`). When a newer draw becomes the latest, the previous latest draw's workbook is removed unless you
 asked for that draw.
@@ -274,19 +300,19 @@ no forecast and no score):
     Run_Reports.bat DRAW 1593 --game POWERBALL
     Run_Reports.bat ALL --game OZLOTTO
 
-The first is `LAST`, what the job does; the second makes one draw's reports, workbook included, and keeps them;
-the third makes every scored draw's (Appendix B has the full syntax). The first run in a tree makes the latest
-draw's alone.
+The first is `LAST`, what the job does; the second makes one draw's reports and keeps them, its workbook included if
+the workbook format is on (if it is off, the run says so and makes none, and the request is kept: the workbook is made
+once the format is switched on); the third makes every scored draw's (Appendix B has the full syntax). The first run
+in a tree makes the latest draw's alone.
 
 **After `ALL`, a game keeps a ranking report for every scored draw, and keeps them all current.** A run then makes
-again only what is stale. After an ordinary draw that is the new draw's reports. But a change that alters every
-draw's figures makes them all again, which takes as long as the `ALL` did: a change to the engine, the reporting
-part, a method added or changed, a retirement, a correction of an earlier draw's result, the sorts switched on
-(the text reports only), and a copy of data from another tree (the reports name the tree that made them).
-`Run_Reports.bat` says why when it finds reports stale (`<GAME>: reports held are stale: ...`); the research job
-makes them again without saying so. To give up the complete set, delete that game's
-`reports` folder when no command is running in the tree: the next run makes the latest draw's reports and every
-other print-out again.
+again only what is stale. After an ordinary draw that is the new draw's reports. But a change that alters every draw's
+figures makes them all again, which may take about as long as the `ALL` did (not yet measured): a change to the
+engine, the reporting part, a method added or changed, a retirement, a correction of an earlier draw's result, the
+sorts switched on (the text reports only), and a copy of data from another tree (the reports name the tree that made
+them). `Run_Reports.bat` says why when it finds reports stale (`<GAME>: reports held are stale: ...`); the research
+job makes them again without saying so. To give up the complete set, delete that game's `reports` folder when no
+command is running in the tree: the next run makes the latest draw's reports and every other print-out again.
 
 **Times on this PC: not yet measured.** The time and disk space of `LAST`, `ALL` and `ALL --workbooks` are measured
 in DEV first, before the reports are installed in QA or PROD, and this manual will give them.
@@ -396,7 +422,7 @@ install is the protection.
 | a method's own files | that method's whole history, both games | a small part of a full fill |
 | a helper shared by several methods (`_shared\`, a family's core) | every method that uses it (`Who_Uses.bat` lists them) | depends on how many |
 | the engine: anything under `src\` outside the methods, the updater and the reporting part | everything, both games | about 49 minutes |
-| the reporting part (`src\reporting\`) | no forecast or score; every ranking report held is made again (section 2) | the latest draw's alone: small; after `ALL`: as long as `ALL` |
+| the reporting part (`src\reporting\`) | no forecast or score; every ranking report held is made again (section 2) | the latest draw's alone: small; after `ALL`: may be about as long as `ALL` (not yet measured) |
 | the updater (`src\updater\`), a launcher (`*.bat`) or this manual | nothing | none |
 
 A rebuild prints one `REBUILD:` line saying why. An engine change deletes the stored results of **both games**,
@@ -614,7 +640,7 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `... could not be replaced (...). Is it open in Excel? ...` | recoverable | a workbook is held open, so it was left as it was and is listed `NOT CURRENT` in `made_times.csv` | close it in Excel; `Run_Reports.bat` |
 | `<GAME>: REFUSED: ... Its existing reports cannot be certified current; nothing was written for <GAME>.` | REFUSED | `REPORT_SETTINGS.ini` is wrong, a `DRAW` is not a scored draw, the tree's accepted results cannot be read, or the tree has no record of what its science was made from (it has never run `Run_Research.bat`) | read it; it says what to put right. A cause of one game's alone leaves the other game's reports made |
 | `<GAME>: THE REPORTS WERE NOT MADE (...)` (`Run_Reports`, exit 1) | recoverable | a fault in the reporting part itself; its traceback follows | report it with the traceback |
-| `<GAME>: reports held are stale: ...` | information | `Run_Reports` found reports made from something that has since changed, and says what; it makes them again | nothing; it can take as long as `ALL` (section 2) |
+| `<GAME>: reports held are stale: ...` | information | `Run_Reports` found reports made from something that has since changed, and says what; it makes them again | nothing; it may take about as long as `ALL` (section 2) |
 | `<GAME>: switched off in ...REPORT_SETTINGS.ini: ...` | information | which formats are off, and which complete format is still written | nothing, if that is what you meant |
 | `REFUSED: "..." is not something the reports can be asked for ...`, `REFUSED: DRAW needs one game ...`, `REFUSED: --workbooks goes with ALL only ...` | REFUSED | `Run_Reports` was typed wrongly (Appendix B); nothing was written | correct the command |
 
@@ -623,7 +649,7 @@ Read the message before anything else; it names any backup made first. Nothing r
 | Command | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
 | `Run_Research.bat` | finished | finished not cleanly, or a game stopped | refused | - |
-| `Run_Reports.bat` | every report asked for is made and current | something was made, but some output is missing or not current, or one game was refused while the other was made | refused: nothing was written | - |
+| `Run_Reports.bat` | every report asked for is made and current | incomplete: some output asked for was not made or is not current, or one game was refused while the other was worked | refused: nothing was written | - |
 | `Run_Results_Updater.bat` | done (or nothing new) | a check failed | STOP | refused |
 | DEV's commands | done | done, but the destination's job did not finish cleanly (`Make_Installable`: not everything flagged; `Who_Uses`: no method uses that helper, not a failure) | refused, or failed part way | - |
 
@@ -738,7 +764,7 @@ OV-1 line, and fetches nothing. It takes the tree's lock. Section 2 says what th
 | Argument | What it makes | Notes |
 |---|---|---|
 | `LAST` (the default) | the ranking reports of every draw scored since they were last brought up to date, and always of the latest draw | what every research job does |
-| `DRAW n` | the ranking reports of draw `n`, its workbook included, and keeps them | needs one game: `--game POWERBALL` or `--game OZLOTTO`; `n` must be a scored draw |
+| `DRAW n` | the ranking reports of draw `n`, and keeps them; its workbook too if the workbook format is on (if it is off, the run says so and the request is kept) | needs one game: `--game POWERBALL` or `--game OZLOTTO`; `n` must be a scored draw |
 | `ALL` | the ranking reports of every scored draw; from then on they are all kept current | the workbook only for the latest draw and the draws asked for |
 | `ALL --workbooks` | the same, with a workbook for every scored draw | `--workbooks` goes with `ALL` only |
 | `--game` | one game, or both; default `BOTH` | the games are worked one after the other, never pooled |

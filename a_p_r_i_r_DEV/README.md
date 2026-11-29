@@ -78,22 +78,27 @@ forecast, score or OV-1 value depends on one. The research job starts it at the 
 - **the ranking reports** of a draw, in `rankings\d<draw>\`: every track (one method's TOP or its WORST) as it
   stood at that draw, against the exact chances under fair draws. One text report for each sort switched on; the
   CSV, which holds every measure and a rank for every sort; and the Excel workbook (its Rankings, Legends, Fair
-  reference and numbers sheets; XlsxWriter writes it, and no cell holds a formula). `LAST` makes the draws scored
+  reference and numbers sheets; XlsxWriter writes it, and no cell holds a formula). The chances come from each
+  measure's exact law under fair draws, evaluated numerically; MR1's are brackets where their bounds differ, a
+  tail below 1e-290 is a bound, and MR0 and MR1-T have no Z. `LAST` makes the draws scored
   since the last run and always the latest; `DRAW n` one draw, and keeps it; `ALL` every scored draw, and keeps
-  them all current from then on. A workbook is kept for the latest draw and for each draw asked for.
+  them all current from then on. A workbook is kept for the latest draw and for each draw asked for, while the
+  workbook format is on.
 - the next-draw and OV-1 print-outs, the README, `made_times.csv` (when each file was made, and whether it is
-  current) and `REPORT_INVENTORY.json` (which draws have ranking reports, and what they were made from).
+  current) and `REPORT_INVENTORY.json` (which draws have ranking reports, and what they were made from; read
+  only to keep the reports current, never for a figure).
 
-A report is made again when what it was made from changes (the inventory's staleness check), and a file that is
-missing is made again. `REPORT_SETTINGS.ini`, at the tree's root, chooses the formats and which sorts have a text
-report; `REPORT_SETTINGS.example.ini` explains every setting and gives its default. A switch chooses outputs only,
-never a computation. Each tree keeps its own settings file: no install or copy replaces it. A workbook that Excel
-holds open is left as it is, listed `NOT CURRENT`, and put right by the next run once Excel lets go.
+A report is made again when what it was made from changes (the inventory's staleness check), and a missing file that
+the settings and the draws held still ask for is made again. `REPORT_SETTINGS.ini`, at the tree's root, chooses the
+formats and which sorts have a text report; `REPORT_SETTINGS.example.ini` explains every setting and gives its
+default. A switch chooses outputs only, never a computation. Each tree keeps its own settings file: no install or copy
+replaces it. A workbook that Excel holds open is left as it is, listed `NOT CURRENT`, and put right by the next run
+once Excel lets go.
 
 The reporting part has its own fingerprint, outside the engine's: a change to it makes the reports again and no
-forecast or score. Exit codes of `Run_Reports.bat`: 0 every report asked for is made and current; 1 something was
-made but some output is missing or not current, or one game was refused while the other was made; 2 refused,
-nothing written. How to read the reports: `OPERATIONS_MANUAL.md` section 2.
+forecast or score. Exit codes of `Run_Reports.bat`: 0 every report asked for is made and current; 1 incomplete:
+some output asked for was not made or is not current, or one game was refused while the other was worked; 2
+refused, nothing written. How to read the reports: `OPERATIONS_MANUAL.md` section 2.
 
 ## The three small files beside a method (`src\methods\<family>\<variant>\`)
 
