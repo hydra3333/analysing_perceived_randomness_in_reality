@@ -12118,3 +12118,20 @@ section 17.2 (unpack it into a new folder, never over the clone).
   and proves it on Opus (the seven payload files, README, specification outline, shared cases, `diagnose.py`,
   one regression test; no engine file, no INFRA, no install).
 - Next numbers: EX_334 (Claude's); entry 521; RAT-101.
+
+## 521. 30 November 2026, 20:47 - OWNER: RAT-101, the method template design v0.3 RATIFIED; implementation GO
+
+- **RAT-101:** the owner: "ratified. go." The two v0.3 documents in `a_p_r_i_r_DEV/method_template/`, where they
+  stay (his decision, entry 502): `Method_Template_Detailed_Design_v0_3_CANDIDATE_20261130.md` (`98b5047`, blob
+  `6b72c6cea8f6441c8c44886673bd579ac426b8b3`) and
+  `Method_Template_Design_Decisions_Risks_And_Questions_v0_3_20261130.md` (`324714b`, blob
+  `965f8aba1f93d4da440c61cbe4c434e246826090`), with Claude's two implementation readings of entry 520. They are
+  the reviewer's files; Claude does not edit them (the word CANDIDATE in the design's name and status is the
+  reviewer's to change if it wishes).
+- **IMPLEMENTATION GO for Claude:** the seven inert payload files, the README, the specification outline, the
+  shared cases, `diagnose.py` and one regression test, as v0.3 sets out. No engine, updater, reporting or
+  deployment file; no INFRA flag, rebuild or install; nothing runs on the owner's PC until he runs the diagnostic
+  in DEV himself after the reviewer's pass.
+- **Model:** the build is Opus work; the session was on Fable when the GO came, so Claude paused for the owner to
+  switch (his standing rule).
+- Next numbers: EX_334 (Claude's); entry 522; RAT-102.
