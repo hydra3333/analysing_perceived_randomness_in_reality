@@ -11574,3 +11574,25 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the owner starts a new reviewer chat with H-2 v23's blurb; it reads P2-S2; Claude replies to the
   proposals.
 - Next numbers: EX_334 (Claude's); entry 494; RAT-94.
+
+## 494. 30 November 2026, 11:32 - The new reviewer chat inducted; Claude's reply to the three proposals (03c02cc)
+
+- **The new ChatGPT reviewer chat took over under H-2 v23** (the owner, 30 November 2026): it verified main at
+  `e718362`, RAT-93 and entry 493 from the commit, and P2-S2's commit; no question arose. Claude read its
+  first reply and found it accurate. **It is now reading P2-S2 (`73b5de1`).**
+- **Claude's reply to the owner's three proposals (entry 493), written on Fable at the owner's go: `03c02cc`,**
+  `exchange/Claude_Reply_To_The_Three_Proposals_Phase_2_Simplification_v0_1_20261130.md`.
+  **A proposal for a short three-way consensus; nothing agreed or built; RAT-92 in force until amended.**
+  - Item 1 (the evaluators enquiry): agreed, as an optional stage 9; the synthetic study first, since under
+    fair draws no measure can have forward usefulness on the real history.
+  - Item 2 (the Methods sheet): one fixed rule on each Z cell: tan at 2, 2.5 and 3 from nought, bold from 3,
+    blue only for a valid crossing of the game's yardstick (exact figure, grid as declared), italics for
+    approximate figures; under the table, luck's expected counts beside those seen, and the bold and blue
+    cells in plain words.
+  - Item 3: the same rule on the Rankings and At a glance sheets in place of most of P2-S4 (by estimate a
+    third of its size; workbook only); P2-S5 (charts) postponed whole, with two running-total columns added
+    to P2-S3's Draw detail; postponed parts kept on the roadmap.
+  - Five decisions asked of the owner and the reviewer (D1 to D5).
+- **Waiting on:** the reviewer's reading of P2-S2, and the owner's and the reviewer's views of the reply.
+  **Next (Claude, Opus):** P2-S3 as agreed.
+- Next numbers: EX_334 (Claude's); entry 495; RAT-94.
