@@ -12315,3 +12315,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Tests in scope would become** 2,640 for Powerball's forty methods (from 2,480) and 1,880 for Oz Lotto (1,720).
 - **Next:** the reviewer's reading; then the owner's ratification (RAT-105). **No implementation GO.**
 - Next numbers: EX_334 (Claude's); entry 531; RAT-105.
+
+## 531. 30 November 2026, 22:43 - REVIEWER: phase 3 amendment AGREED IN PRINCIPLE; OWNER: P3-5 yes; v0.2 written
+
+- **The reviewer's reading of v0.1 (`eb4eeba`), relayed: "AGREED IN PRINCIPLE, with minor qualifications."**
+  P3-1, P3-2, P3-4, P3-6 agreed; P3-3 agreed (reuse of MR1's bracketing machinery and a grid of its own,
+  provisionally about 1,000 steps a bit: "Your numerical and software-reuse arguments are persuasive"); P3-5: it
+  recommends yes. Seven qualifications: (1) MR12 is an exact law with bracketed chances, so BRACKET and MR1's
+  conservative rules stay; (2) the 0.05 width is a benchmark target, honest wider bounds reported, no clipping or
+  silent change of grid; (3) masses of exactly m hits kept apart from the cumulative chances of the weights, MR1's
+  answers unchanged to the last bit, request independence kept; (4) MR12's added time and memory measured in the
+  ordinary DEV measurement, no advance optimisation; (5) MR8's low end is an unusually short run, not by itself
+  inverse skill, and its reference's assumption described; (6) MR8's mean from the actual stretches, shared, no
+  disproportionate work; (7) two wordings of section 6. Yardsticks 28 and 21 accepted, each measure counted once.
+  **Template impact assessment:** no boilerplate change; the regression runs in the ordinary suite; "included
+  briefly in future proposals and reviews at the owner's direction." "No second broad design review is necessary."
+- **The owner: "i concur with claude":** P3-5 is yes (one Z sort a measure, each with a text file by default).
+- **v0.2 written (`ef285ab`):** `exchange/Claude_Reporting_Phase_3_Amendment_v0_2_20261130.md`, SHA-256
+  `38a8c3b6d930ac69b98eafb92c30f1a53e867585b487f1563d5fdce1eb2b1855`. All seven qualifications taken in; a
+  section 6A with the template assessment; the ledger records every position.
+- **Next:** the owner's ratification of v0.2 (RAT-105); then it is installed in `doc/`. **No implementation GO.**
+- Next numbers: EX_334 (Claude's); entry 532; RAT-105.
