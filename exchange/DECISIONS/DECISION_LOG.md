@@ -11981,3 +11981,16 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next, on the owner's go:** `Copy_From_PROD.bat both QA` from DEV. **The owner: "boilerplate next ? please
   wait."** Claude waits for his word before the method template.
 - Next numbers: EX_334 (Claude's); entry 515; RAT-99.
+
+## 515. 30 November 2026, 20:04 - OWNER: RAT-99, H-1 v27 ratified
+
+- **RAT-99:** the owner: "ratified": H-1 v27, the Claude web chat's handover, candidate `6e265f2` in
+  `exchange/HANDOVER_2026_11_30/`. Installed in `doc/HANDOVER/` with its blurb, its status line saying so and its
+  install lines brought up to entry 514 (PROD installed; QA's copy next), its "handovers in force" and section 7's
+  handover row corrected. `doc/HANDOVER/Claude_Primary_Handover_H1_v27.md` SHA-256
+  `19fbc344824f43f735a400248268f616355fed5a7aa751f6f6613755979fb214`. H-1 v26 (RAT-94) is history.
+- **If the Claude chat ends:** the blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v27_introductory_blurb.md`; the
+  new chat reads H-1 v27 and its section 0, then the decision log from entry 498. **The reviewer:** H-2 v24.
+- **Next, on the owner's go:** `Copy_From_PROD.bat both QA` from DEV; then, at his word, the method template
+  (Fable).
+- Next numbers: EX_334 (Claude's); entry 516; RAT-100.
