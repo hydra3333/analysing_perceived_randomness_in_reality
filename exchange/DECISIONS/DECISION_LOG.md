@@ -12365,3 +12365,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **If the Claude chat ends:** the blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v29_introductory_blurb.md`; the
   new chat reads H-1 v29 and its section 0, then the decision log from entry 526. **The reviewer:** H-2 v26.
 - Next numbers: EX_334 (Claude's); entry 534; RAT-107.
+
+## 534. 1 December 2026, 07:07 - OWNER: build all three slices without waiting; CLAUDE: P3-S1 (MR12) built (`d5bb551`)
+
+- **The owner (06:27): "i am away from home today. please start them in sequence without waiting for my go on any
+  of them, and then I will give all 3 of them in one large blurb to chatgpt when I get home".** So P3-S1, P3-S2
+  and P3-S3 are built one after another, each committed and recorded; one paste for the reviewer at the end.
+  Readings that would have been put to him are taken conservatively and listed in each commit.
+- **P3-S1, MR12 (main barrel), `d5bb551`:** MR1's bracket machinery made generic (`answer_bit_totals`: the
+  outcomes' masses, the chances of the weights and the weightless outcome as arguments); MR12 on a grid of its own,
+  1,000 steps a bit; one sort `MR12.Z`, a text file by default.
+- **Evidence (cloud):** MR1's answers bit-identical (139 compared, four pinned); MR12's bracket holds every exact
+  tail of 1 to 4 draws, both games (988 profiles); benchmark: widest Z bracket 0.0334 (600 Powerball draws), 0.0285
+  at 450, target 0.05 met; one walk 15.9 s and 37 MB to 600 Powerball draws, 7.0 s to 400 Oz Lotto draws; planted
+  faults 20 of 20 caught; suite 691 pass; pyflakes and file form clean. **Engine and updater unchanged** (no
+  rebuild); reporting `77648add432c`, launchers `85c67e8c5db2` (the settings example gains MR12.Z).
+- Next: P3-S2 (MR8). Next numbers: EX_334 (Claude's); entry 535; RAT-107.
