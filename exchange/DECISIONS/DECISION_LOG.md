@@ -11938,3 +11938,13 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's focused recheck; the owner's final look in DEV; his ratification of the revision;
   then INFRA, `Install.bat PROD`, `Copy_From_PROD.bat both QA`.
 - Next numbers: EX_334 (Claude's); entry 512; RAT-98.
+
+## 512. 30 November 2026, 19:47 - OWNER: RAT-98, the revised headline Z ratified
+
+- **RAT-98:** the owner: "ratified": the headline Z as revised in entry 510 and built in entry 511 (`e062a88`,
+  `078bf92`). The reviewer's focused recheck and the owner's look in DEV were not relayed to Claude in words; the
+  ratification is the owner's. The manual's status line says so (the commit with this entry). Fingerprints now:
+  engine `7010d3cec419`, updater `69f204cea1c2`, reporting `1182cb62c466`, launchers `88fd605a4612`.
+- **Next, each on the owner's go:** in DEV `git pull` then `Make_Installable.bat INFRA`, the flag committed;
+  `Install.bat PROD`; `Copy_From_PROD.bat both QA`. Then H-1's refresh; then the method template (Fable).
+- Next numbers: EX_334 (Claude's); entry 513; RAT-99.
