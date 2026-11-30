@@ -11651,3 +11651,23 @@ section 17.2 (unpack it into a new folder, never over the clone).
   RAT-92 for the owner's ratification; H-1 v26 (ratified in advance by the owner); a request to the reviewer for
   its H-2 refresh. Then P2-S3.
 - Next numbers: EX_334 (Claude's); entry 497; RAT-94.
+
+## 497. 30 November 2026, 11:52 - CLAUDE: amendment A1 for ratification (6f02c3a); RAT-94, H-1 v26; H-2 refresh asked
+
+- **Amendment A1 of RAT-92, for the owner's ratification: `6f02c3a`,**
+  `exchange/Claude_Reporting_Phase_2_Amendment_A1_v0_1_20261130.md`.
+  The consensus of entry 496 written down: one shading rule on each Z of the Methods, Rankings and At a glance
+  sheets (D1 to D4; the reviewer's S4-C01 to S4-C03 taken in), At a glance with fixed columns, running totals on
+  P2-S3's Draw detail (D5, with the reviewer's conditions), the postponed work, the new plain-English words, the
+  slices and the ledger. Not another design round. On ratification (it would be RAT-95) it is installed in `doc/`
+  beside RAT-92.
+- **RAT-94: H-1 v26 is in force**, ratified in advance by the owner ("Update your own handover (ratified in
+  advance)", his proposals of entry 493; "go", 11:47):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v26.md` (SHA-256 `65b7a601a5ab...`) and its opening blurb beside it.
+  It supersedes H-1 v25 (RAT-91); sections 0 and 4 to 9 changed.
+- **The H-2 refresh is asked of the reviewer** (authorised by the owner in advance, entries 493 and 496).
+- **Correction of two records' times:** entries 495 and 496 were written at 11:38 and 11:48 (their commits'
+  times), not at the "12:10" and "11:58" they state; the times were typed, not read from the clock. Nothing else in
+  them is affected.
+- **Next:** the owner ratifies amendment A1 or asks for changes; the reviewer refreshes H-2; Claude (Opus): P2-S3.
+- Next numbers: EX_334 (Claude's); entry 498; RAT-95.
