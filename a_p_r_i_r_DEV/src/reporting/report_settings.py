@@ -163,10 +163,10 @@ FORMAT_WORDS = {
           'method (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11), with a rank for every method sort. Each has a '
           'companion text naming every column. Nothing in them depends on the sorts chosen below.'),
     WORKBOOK: ('The Excel workbook, nine sheets: At a glance (the short view, first); Rankings, Methods and Hit rates '
-               '(the three CSVs as tables to sort and filter, each Z shaded by how far it stands from luck); '
-               'Legends; the game\'s Fair reference; the numbers sheet; and the two Draw detail sheets (one row for '
-               'each scored draw of each track, and of each method). One is kept for the latest draw of each game, '
-               'and for every draw asked for by DRAW n or by ALL --workbooks.')}
+               '(the three CSVs as tables to sort and filter; on At a glance, Rankings and Methods each Z is shaded '
+               'by how far it stands from luck); Legends; the game\'s Fair reference; the numbers sheet; and the two '
+               'Draw detail sheets (one row for each scored draw of each track, and of each method). One is kept for '
+               'the latest draw of each game, and for every draw asked for by DRAW n or by ALL --workbooks.')}
 # What each kind of sort orders by and how to read it, for the example file.
 KIND_WORDS = {
     measures.BY_Z: ('Ordered by the signed Z of the measure, greatest first: positive where the track did better '
