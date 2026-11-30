@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 15:14 Australia/Adelaide (entry 504: P2-S6 corrected, 68746f3).
+**Last updated:** 30 November 2026, 16:15 Australia/Adelaide (entry 505: DEV measured; headline Z colours).
 
 ## For the owner: NOW
 
+- **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
+  4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
+  Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour
+  key. **Waiting on the reviewer:** its agreement. Then Claude builds it; the owner looks; the manual; installs.
 - **P2-S6: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 504; 30 November 2026): `68746f3`.** The manual is a
   primary operational deliverable (the owner). **Waiting on the reviewer:** its recheck. **Now (the owner, with
   Claude):** the closeout in DEV: pull, `Run_Reports.bat` (it remakes every draw: the measurement), the look in

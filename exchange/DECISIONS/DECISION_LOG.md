@@ -11816,3 +11816,31 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's recheck; the owner's ratification of section 2's words (after the measurement's
   figures are in, so that one ratification covers them); the closeout in DEV, on his go.
 - Next numbers: EX_334 (Claude's); entry 505; RAT-97.
+
+## 505. 30 November 2026, 16:15 - OWNER: the DEV measurement of phase 2; his look; a small change (headline Z colours)
+
+- **The reviewer's recheck of `68746f3`:** S6-C01 CLOSED; S6-C02 accepted with one refinement (the settings
+  example implied that the Hit rates sheet is shaded; only At a glance, Rankings and Methods are). Made in
+  `78b976e` (the example, the reports README, the DEV README) before the owner's run.
+- **The owner's run in DEV** (after `git pull` to `78b976e`; an earlier run he stopped with Ctrl+C at 15:20 had
+  left nothing harmful): `Run_Reports.bat` 15:25 to 15:29: "reports held are stale: the reporting part changed";
+  Powerball 12,124 ranking files for 449 draws, seconds reading 1.0, laws 47.0, tables 20.0, text 73.4, CSV 45.0,
+  workbooks 5.1, print-outs 0.4; Oz Lotto 4,721 for 236 draws, 1.0, 10.2, 5.2, 20.0, 14.7, 2.0, 0.2; END "every
+  report asked for is made and current". A second run: 0 files, about 1.3 s and 0.5 s. Reports folders by Size:
+  Powerball 710 MB (745,065,051 bytes; 12,136 files), Oz Lotto 210 MB (221,190,358 bytes; 4,733 files); the
+  latest Powerball workbook 3,324,714 bytes. The counts are exactly 449 x 27 + 1 and 236 x 20 + 1.
+- **His look at At a glance:** 23 of 2,080 figures shaded (2 tan, none bold or blue) against "about 94.6" for
+  scale: fewer, as expected of exact tests on discrete counts. He asked what yellow and pink were (the colour key
+  was only in the words at the top: Claude's omission), and for one number telling how each track compares with
+  chance, made to stand out.
+- **The owner's decisions (after discussion; nothing built):** a headline Z, shown by its **text colour** on At a
+  glance and Rankings (the Z cells, both ends, and their headings), not bold, the cells' fills and shading
+  unchanged: Powerball **MR17.EQ.Z in dark purple #4B2C83**, with **MR7.MAIN.Z in plum #8E3373** as its
+  cross-check; Oz Lotto **MR7.MAIN.Z in dark purple #4B2C83**. Under those two tables, in the dark purple, how to
+  read the Z (TOP and WORST together; Powerball's equal-say note), and the colour key. The CSVs and the text
+  reports are left alone. Contrast worked out by Claude: #4B2C83 at least 4.9:1 on every background a Z cell can
+  have; #8E3373 6.2 to 7.3 on the usual ones, 3.4 on deep tan and 4.0 on blue. **For the reviewer's agreement
+  before any code.**
+- **Next:** the reviewer's view; the change built and seen in DEV; then the manual's figures (S6-C03), its
+  ratification, INFRA and the installs.
+- Next numbers: EX_334 (Claude's); entry 506; RAT-97.
