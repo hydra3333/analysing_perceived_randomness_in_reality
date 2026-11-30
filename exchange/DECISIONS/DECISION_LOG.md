@@ -11700,3 +11700,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
   is authorised by this paper"; Claude's view is to be given at stage 6.
 - **Next (Claude, Opus):** P2-S3, the Draw detail sheets with A1's running totals.
 - Next numbers: EX_334 (Claude's); entry 499; RAT-97.
+
+## 499. 30 November 2026, 12:28 - CLAUDE: phase 2 slice P2-S3 (the Draw detail sheets) committed, 862c1c6
+
+- **P2-S3 committed and pushed: `862c1c6`**, reporting part only, as RAT-92 4.2 and amendment A1 (RAT-95)
+  section 4 have it. Engine `7010d3cec419` and updater `69f204cea1c2` unchanged; reporting `65c9bae230ef`
+  becomes `14ae508bb80e`.
+- **What it adds:** two workbook sheets after the numbers sheet. **Draw detail:** one row for each scored draw
+  of each track (draw, block, line, readout, made before or after, main hits, the Powerball hit or the
+  supplementary matches, division) with A1's running totals of main hits, and of Powerball hits, above luck so
+  far, at the track's own counted scored draws only, barrels apart, nothing at gaps; checked against the track
+  table's counts. **Draw detail (methods):** one row for each scored draw of each method, each barrel: mean
+  mid-rank and frozen place of the numbers drawn, the MR10 and MR10.BOTTOM gains with luck's, D. The block of 50
+  draws anchored at multiples of 50. Legends: every column, and four worked examples. At Powerball's present
+  size the two sheets add about 2.4 seconds and 1.7 MB to a workbook (timed in the cloud).
+- **Checks:** 600 tests pass (11 new); pyflakes clean; 299 files, no file-form fault; 17 planted faults, all
+  caught (three only after three tests were strengthened).
+- **Waiting on the reviewer:** its reading of `862c1c6`. **Next (Claude, Opus):** P2-S4 as simplified by A1.
+- Next numbers: EX_334 (Claude's); entry 500; RAT-97.

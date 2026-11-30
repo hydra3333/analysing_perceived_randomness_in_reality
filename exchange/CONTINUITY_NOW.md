@@ -4,10 +4,13 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 12:12 Australia/Adelaide (entry 498: RAT-95, A1; RAT-96, H-2 v24).
+**Last updated:** 30 November 2026, 12:28 Australia/Adelaide (entry 499: P2-S3 committed, 862c1c6).
 
 ## For the owner: NOW
 
+- **PHASE 2, SLICE P2-S3 (THE DRAW DETAIL SHEETS) IS COMMITTED (entry 499; 30 November 2026): `862c1c6`.**
+  Reporting part only; 600 tests pass; 17 planted faults caught. **Waiting on the reviewer:** its reading.
+  **Next (Claude, Opus):** P2-S4 as simplified by amendment A1. Nothing to install yet.
 - **RAT-95: AMENDMENT A1 RATIFIED; RAT-96: H-2 v24 IN FORCE (entry 498; 30 November 2026).** A1:
   `doc/Predictive_Randomness_Reporting_Phase_2_Amendment_A1_v0_2.md` (RAT-92 is read with it).
   **Now (Claude, Opus):** P2-S3, the Draw detail sheets with the running totals. **In force:** H-1 v26 (RAT-94),
