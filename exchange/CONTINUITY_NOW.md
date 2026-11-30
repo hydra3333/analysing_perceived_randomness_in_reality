@@ -4,16 +4,15 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 21:50 Australia/Adelaide (entry 523: the template corrections, ffb92b7).
+**Last updated:** 30 November 2026, 21:54 Australia/Adelaide (entry 524: template FINAL PASS; Windows proof passes).
 
 ## For the owner: NOW
 
 - **PHASE 2 OF THE REPORTING PART IS INSTALLED IN ALL THREE TREES (entry 519; 30 November 2026).** Reporting
   `1182cb62c466`; no rebuild; no STOP; a backup is about 189 MB. **THE METHOD TEMPLATE:** Claude's examination
   (`bb4cf4b`) AGREED by the reviewer with one qualification Claude accepts; the owner's O1 to O3 settled.
-  Design v0.3 RATIFIED (RAT-101); built `71aa954` (entry 522); review CONDITIONAL PASS; **corrected, `ffb92b7`
-  (entry 523): 13 of 13; suite 676.** Waiting on: the reviewer's focused recheck; the owner's two diagnose runs in
-  DEV; his acceptance.
+  Design v0.3 RATIFIED (RAT-101); built `71aa954`, corrected `ffb92b7`; **reviewer FINAL PASS; the owner's
+  Windows run in DEV passes (13 of 13; E_009 interface check PASS) (entry 524).** Waiting on: his acceptance.
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour

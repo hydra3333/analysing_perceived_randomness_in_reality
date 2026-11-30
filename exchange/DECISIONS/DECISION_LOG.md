@@ -12181,3 +12181,16 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's focused recheck of `ffb92b7`; then the owner, after `git pull`, runs `diagnose.py
   template` and `diagnose.py E_009/EXP_DECAY_5_6_V1` in DEV; his acceptance.
 - Next numbers: EX_334 (Claude's); entry 524; RAT-102.
+
+## 524. 30 November 2026, 21:54 - REVIEWER and OWNER: method template FINAL PASS; the owner's Windows proof passes
+
+- **The reviewer's focused recheck of `ffb92b7` (entry 523): FINAL PASS.** MT-S01, MT-S02 and MT-C01 to MT-C05 all
+  closed; the author's evidence accepted; the four uncaught proof mutations satisfactorily explained; nothing more
+  requested. No engine, updater, reporting, deployment or existing-method change; no INFRA, rebuild or install.
+  "The method template satisfies the intent of RAT-101."
+- **The owner's run in DEV (his PC, Windows, DEV's own Python 3.15.2, after `git pull`):** `diagnose.py template`
+  ended `TEMPLATE PROOF PASS: all 13 cases passed.`; `diagnose.py E_009/EXP_DECAY_5_6_V1` ended `INTERFACE CHECK
+  PASS (not a proof of the science).` Both worked in a temporary folder that they removed; nothing was written to DEV.
+- **Next:** the owner's acceptance of the method template (RAT-102); then the handover refresh (H-1 v27 runs to
+  entry 515). The manual's template guidance and measured backup size wait for the next ordinary install (D6, D19).
+- Next numbers: EX_334 (Claude's); entry 525; RAT-102.
