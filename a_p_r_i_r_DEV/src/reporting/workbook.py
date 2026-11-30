@@ -104,7 +104,7 @@ GLANCE_COUNT_WORDS = {
 GLANCE_WORDS = ('What this sheet is. The short view of the Rankings sheet: every track (each method\'s TOP ticket and '
                 'its WORST ticket), one row each, with the columns most worth a first look; every figure is copied '
                 'from the Rankings sheet. Rank 1 is first in that list. The colours are explained under the table: '
-                'the headline Z (dark purple text), the key to the colours, and the shading of the Z columns. The '
+                'the headline Z (dark red text), the key to the colours, and the shading of the Z columns. The '
                 'two counts say in how many of the track\'s tests it stands 2 or more from luck, '
                 'above and below, out of all its tests, not only those shown. Sort by any column with its drop-down. '
                 'It is a descriptive order. It selects nothing.')
@@ -164,14 +164,18 @@ AGREED_FILLS = ('#FF8C00', '#FFA940', '#FFC680')
 WHOLE_TICKET_SORT = {'POWERBALL': 'MR17.EQ.Z'}
 WHOLE_TICKET_FILL = '#FF8FC7'
 AGREED_LABEL = 'AGREED SORTS - preferred for detecting potential predictive advantages'
-# The headline Z of each game (the owner's decision, decision log entry 505; the reviewer's agreement, entry 506):
-# the measures whose Z cells (both ends) and their headings, on the At a glance and Rankings sheets only, are shown
-# in a text colour of their own, not bold, each cell's fill and shading unchanged. The first measure of a game is
-# its headline, in the first colour (dark purple); a second is its cross-check, in the second (plum). The colours
-# keep a contrast of at least 3.4 to 1 on every fill a Z cell can have, 4.9 to 1 or more for the dark purple.
+# The headline Z of each game (the owner's decision, decision log entry 505; the reviewer's agreement, entry 506;
+# the colours and the place on At a glance revised by the owner after his look, entry 510): the measures whose Z
+# cells (both ends) and their headings, on the At a glance and Rankings sheets only, are shown in a text colour of
+# their own, not bold, each cell's fill and shading unchanged. The first measure of a game is its headline, in the
+# first colour (dark red); a second is its main-barrel cross-check, in the second (dark blue). Both keep a contrast
+# of at least 3.3 to 1 on every fill a Z cell can have (deep tan is the least) and stand apart from black text.
 HEADLINE_Z = {'POWERBALL': ('MR17.EQ', 'MR7.MAIN'), 'OZLOTTO': ('MR7.MAIN',)}
-HEADLINE_COLOURS = ('#4B2C83', '#8E3373')
-HEADLINE_COLOUR_NAMES = ('dark purple', 'plum')
+HEADLINE_COLOURS = ('#AA2200', '#005B94')
+HEADLINE_COLOUR_NAMES = ('dark red', 'dark blue')
+# What the key and the Legends say of the headline's colour (the owner's direction, entry 510).
+NOT_ADVERSE_WORDS = ('Dark red text does not mean an adverse result: it only marks the headline; the '
+                     'sign of the Z says which way a figure points.')
 # The other barrel of each game in the numbers worksheet: forecast in Powerball, drawn only in Oz Lotto.
 POWERBALL_BARREL = track_table.POWERBALL_BARREL
 SUPPLEMENTARIES_DRAWN = 3
@@ -498,13 +502,13 @@ def headline_lines(laws, tracks_with_scores: int) -> list:
               f'either way is ordinary.', colour),
              (f'For scale: an ideal standard-normal figure stands beyond 2 either way about 1 time in '
               f'{one_in(beyond_two)}{among}, and beyond 3 about 1 time in {one_in(beyond_three)}. These are ideal '
-              f'references for scale, not calibrated expectations for these figures. Blue is the rare alarm (the '
-              f'shading lines below).', colour),
+              f'references for scale, not calibrated expectations for these figures. A blue fill is the rare '
+              f'alarm (the shading lines below).', colour),
              ('A track\'s TOP ticket positive together with its WORST ticket negative would be a particularly '
               'interesting potential predictive pattern; the reverse, a potential inverse-predictive pattern. Even '
               '3 or more is a place to look, not a finding.', colour)]
     for check, check_colour, name in zip(checks, HEADLINE_COLOURS[1:], HEADLINE_COLOUR_NAMES[1:]):
-        lines.append((f'THE CROSS-CHECK ({name} text): {check}.Z, {by_identity[check].title}. Each barrel '
+        lines.append((f'THE MAIN-BARREL CROSS-CHECK ({name} text): {check}.Z, {by_identity[check].title}. Each barrel '
                       f'contributes equally to the fair-draw variance of {headline}, so a main-only advantage may '
                       f'appear weaker there than in {check}.Z.', check_colour))
     return lines
@@ -517,10 +521,13 @@ def colour_key_lines(laws) -> list:
              f'the rank columns of the agreed sorts, {agreed}, the first the strongest shade.']
     if laws.game_id in WHOLE_TICKET_SORT:
         lines.append(f'Pink: {WHOLE_TICKET_SORT[laws.game_id]}.rank, the whole ticket in one column.')
-    texts = [f'{name.capitalize()} text: the {"headline" if place == 0 else "cross-check"} Z, {measure}.Z.'
-             for place, (measure, name) in enumerate(zip(HEADLINE_Z[laws.game_id], HEADLINE_COLOUR_NAMES))]
-    lines.append(' '.join(texts) + ' Tan, deep tan and blue fills of a Z cell: the shading, explained below. '
-                 'The colours are aids to finding a column. They are not findings and select nothing.')
+    texts = [f'{name.capitalize()} TEXT: the {"headline Z" if place == 0 else "main-barrel cross-check"}, '
+             f'{measure}.Z.' for place, (measure, name) in enumerate(zip(HEADLINE_Z[laws.game_id],
+                                                                         HEADLINE_COLOUR_NAMES))]
+    lines.append(' '.join(texts) + ' ' + NOT_ADVERSE_WORDS)
+    lines.append('Blue FILL of a Z cell: the rare statistical alarm of the shading rule; pale tan, tan and deep tan '
+                 'fills: the other shades. All explained below. The colours are aids to finding a column. They are '
+                 'not findings and select nothing.')
     return lines
 
 
@@ -670,18 +677,22 @@ def detail_legend_lines(laws) -> list:
 
 def glance_columns(laws) -> list:
     """The fixed columns of the At a glance sheet (A1 section 3), as names of the Rankings sheet's columns and,
-    last, its two counts: who, scored, hits and luck, prizes, each division's wins, the best division, MR1-T's
-    rank, and each agreed sort's rank with both ends of its signed Z."""
+    last, its two counts: who, scored, hits and luck, prizes, the headline Z (both ends of each HEADLINE_Z
+    measure, together, just before the divisions; the owner, entry 510), each division's wins, the best division,
+    MR1-T's rank, and each agreed sort's rank with both ends of its signed Z where that is not already shown."""
     names = ['line', 'readout', 'scored', 'main_hits', 'main_luck']
     if laws.powerball is not None:
         names += ['pb_hits', 'pb_luck']
-    names += ['prizes', 'prize_luck'] + [f'MR0.W{number}' for number in range(1, len(laws.division_chances) + 1)]
+    headline = [f'{measure}.{end}' for measure in HEADLINE_Z[laws.game_id] for end in ('Z_low', 'Z_high')]
+    names += ['prizes', 'prize_luck'] + headline
+    names += [f'MR0.W{number}' for number in range(1, len(laws.division_chances) + 1)]
     names += ['MR0.best_division', 'MR1-T.rank']
     by_identity = {sort.identity: sort for sort in measures.sorts_of(laws)}
     for identity in AGREED_SORTS[laws.game_id] + ((WHOLE_TICKET_SORT[laws.game_id],)
                                                    if laws.game_id in WHOLE_TICKET_SORT else ()):
         measure = by_identity[identity].measure
-        names += [f'{identity}.rank', f'{measure}.Z_low', f'{measure}.Z_high']
+        names += [f'{identity}.rank'] + [name for name in (f'{measure}.Z_low', f'{measure}.Z_high')
+                                         if name not in headline]
     return names + list(GLANCE_COUNTS)
 
 
@@ -836,8 +847,10 @@ def colour_words(laws) -> str:
                   f'whole ticket in one column, beside the two barrels\' own.')
     for place, (measure, name) in enumerate(zip(HEADLINE_Z[laws.game_id], HEADLINE_COLOUR_NAMES)):
         words += (f' {name.capitalize()} text (At a glance and Rankings): the Z_low and Z_high cells, and their '
-                  f'headings, of {measure}.Z, the {"headline Z" if place == 0 else "cross-check"}; not bold, the '
-                  f'cell\'s fill and shading unchanged.')
+                  f'headings, of {measure}.Z, the {"headline Z" if place == 0 else "main-barrel cross-check"}; not '
+                  f'bold, the cell\'s fill and shading unchanged.')
+    words += (' ' + NOT_ADVERSE_WORDS + ' Blue text is not the blue fill: a blue fill on a Z cell is the rare '
+              'statistical alarm of the shading rule.')
     return words + ' The colours are aids to finding a column. They are not findings and select nothing.'
 
 

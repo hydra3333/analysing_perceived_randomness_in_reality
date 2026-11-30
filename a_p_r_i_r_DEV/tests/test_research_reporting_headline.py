@@ -2,7 +2,8 @@
 
 Each test is named for the rule it proves and plants the fault that rule must catch. All on invented tracks; no test
 lets the real updater run. (The owner's decision, decision log entry 505; agreed by the reviewer with two wording
-qualifications, entry 506. Presentation only: no value, rank, CSV or text report changes.)
+qualifications, entry 506; its colours and its place on At a glance revised by the owner, entry 510. Presentation
+only: no value, rank, CSV or text report changes.)
 """
 import unittest
 from unittest import mock
@@ -52,9 +53,27 @@ class TheColours(unittest.TestCase):
     """The headline Z's cells and headings, both ends, in their text colours on At a glance and Rankings only."""
 
     def test_each_game_names_its_headline_and_powerball_its_cross_check(self):
-        self.assertEqual(wb.headline_fonts(POWERBALL), {'MR17.EQ.Z_low': '#4B2C83', 'MR17.EQ.Z_high': '#4B2C83',
-                                                        'MR7.MAIN.Z_low': '#8E3373', 'MR7.MAIN.Z_high': '#8E3373'})
-        self.assertEqual(wb.headline_fonts(OZLOTTO), {'MR7.MAIN.Z_low': '#4B2C83', 'MR7.MAIN.Z_high': '#4B2C83'})
+        self.assertEqual(wb.headline_fonts(POWERBALL), {'MR17.EQ.Z_low': '#AA2200', 'MR17.EQ.Z_high': '#AA2200',
+                                                        'MR7.MAIN.Z_low': '#005B94', 'MR7.MAIN.Z_high': '#005B94'})
+        self.assertEqual(wb.headline_fonts(OZLOTTO), {'MR7.MAIN.Z_low': '#AA2200', 'MR7.MAIN.Z_high': '#AA2200'})
+        self.assertEqual(wb.HEADLINE_COLOUR_NAMES, ('dark red', 'dark blue'))
+
+    def test_at_a_glance_puts_the_headline_z_together_just_before_the_divisions_and_keeps_each_rank(self):
+        for laws, expected in ((POWERBALL, ['MR17.EQ.Z_low', 'MR17.EQ.Z_high', 'MR7.MAIN.Z_low', 'MR7.MAIN.Z_high']),
+                               (OZLOTTO, ['MR7.MAIN.Z_low', 'MR7.MAIN.Z_high'])):
+            names = wb.glance_columns(laws)
+            first = names.index('MR0.W1')
+            self.assertEqual(names[first - len(expected):first], expected, laws.game_id)
+            self.assertEqual(names[first - len(expected) - 1], 'prize_luck', laws.game_id)
+            self.assertEqual(len(names), len(set(names)), 'each column once')
+            self.assertGreater(names.index('MR7.MAIN.Z.rank'), names.index('MR1-T.rank'), 'the rank stays')
+            for name in ('MR1.Z_low', 'MR1.Z_high'):
+                self.assertEqual(names.index(name), names.index('MR1.Z.rank') + 1 + name.endswith('high'))
+        self.assertGreater(wb.glance_columns(POWERBALL).index('MR17.EQ.Z.rank'),
+                           wb.glance_columns(POWERBALL).index('MR7.PB.Z_high'))
+        rankings = [column.name for column in rr.column_definitions(POWERBALL)]
+        self.assertLess(rankings.index('MR7.MAIN.Z_high'), rankings.index('MR7.MAIN.Z.rank'),
+                        'Rankings keeps its order')
 
     def test_the_headline_cells_and_headings_take_their_colour_and_no_other_cell_does(self):
         for laws in (POWERBALL, OZLOTTO):
@@ -102,11 +121,12 @@ class TheColours(unittest.TestCase):
                 wb.headline_fonts(OZLOTTO)
 
     def test_the_colours_can_be_read_on_every_fill_a_z_cell_can_have(self):
-        fills = ['#FFFFFF', *wb.GROUP_FILLS, *sh.SHADE_FILLS.values(), sh.BLUE_FILL]
-        for fill in fills:
-            self.assertGreaterEqual(contrast(wb.HEADLINE_COLOURS[0], fill), 4.5, fill)
-            self.assertGreaterEqual(contrast(wb.HEADLINE_COLOURS[1], fill), 3.0, fill)
-        self.assertGreaterEqual(contrast(wb.HEADLINE_COLOURS[1], '#FFFFFF'), 7.0)
+        fills = ['#FFFFFF', '#D9D9D9', *wb.GROUP_FILLS, *sh.SHADE_FILLS.values(), sh.BLUE_FILL]
+        for colour in wb.HEADLINE_COLOURS:
+            for fill in fills:
+                self.assertGreaterEqual(contrast(colour, fill), 3.3, (colour, fill))
+            self.assertGreaterEqual(contrast(colour, '#FFFFFF'), 7.0, colour)
+            self.assertGreaterEqual(contrast(colour, '#000000'), 2.9, (colour, 'stands apart from black text'))
 
 
 class TheWords(unittest.TestCase):
@@ -128,14 +148,16 @@ class TheWords(unittest.TestCase):
     def test_the_words_carry_the_reviewers_qualifications(self):
         for laws, headline in ((POWERBALL, 'MR17.EQ.Z'), (OZLOTTO, 'MR7.MAIN.Z')):
             said = ' '.join(words for words, _ in wb.headline_lines(laws, 80))
-            self.assertIn(f'THE HEADLINE Z (dark purple text): {headline}', said)
+            self.assertIn(f'THE HEADLINE Z (dark red text): {headline}', said)
+            self.assertIn('A blue fill is the rare alarm', said)
             self.assertIn('about 1 time in 22 (about 3.6 of the 80 tracks with scores here)', said)
             self.assertIn('about 1 time in 370', said)
             self.assertIn('ideal references for scale, not calibrated expectations', said)
             self.assertIn('a particularly interesting potential predictive pattern; the reverse, a potential '
                           'inverse-predictive pattern', said)
             self.assertIn('not a finding', said)
-        checks = [line for line in wb.headline_lines(POWERBALL, 80) if line[0].startswith('THE CROSS-CHECK')]
+        checks = [line for line in wb.headline_lines(POWERBALL, 80)
+                  if line[0].startswith('THE MAIN-BARREL CROSS-CHECK (dark blue text): MR7.MAIN.Z')]
         self.assertEqual(len(checks), 1)
         self.assertEqual(checks[0][1], wb.HEADLINE_COLOURS[1])
         self.assertIn('contributes equally to the fair-draw variance of MR17.EQ', checks[0][0])
@@ -159,14 +181,18 @@ class TheWords(unittest.TestCase):
             rankings = [words for words, _ in words_below(sheet_of(wb.write_rankings, table, name=wb.RANKINGS_SHEET))]
             self.assertNotIn(key[0], rankings)
             said = ' '.join(key)
-            for words in ('Yellow: MR1-T.rank', 'Orange', 'Dark purple text: the headline Z',
-                          'They are not findings and select nothing'):
+            for words in ('Yellow: MR1-T.rank', 'Orange', 'Dark red TEXT: the headline Z',
+                          'Dark red text does not mean an adverse result', 'Blue FILL of a Z cell: the rare '
+                          'statistical alarm', 'They are not findings and select nothing'):
                 self.assertIn(words, said)
         self.assertIn('Pink: MR17.EQ.Z.rank', ' '.join(wb.colour_key_lines(POWERBALL)))
-        self.assertIn('Plum text: the cross-check Z, MR7.MAIN.Z', ' '.join(wb.colour_key_lines(POWERBALL)))
+        self.assertIn('Dark blue TEXT: the main-barrel cross-check, MR7.MAIN.Z',
+                      ' '.join(wb.colour_key_lines(POWERBALL)))
         self.assertNotIn('Pink', ' '.join(wb.colour_key_lines(OZLOTTO)))
-        self.assertNotIn('Plum', ' '.join(wb.colour_key_lines(OZLOTTO)))
+        self.assertNotIn('Dark blue', ' '.join(wb.colour_key_lines(OZLOTTO)))
         self.assertNotIn('orange and pink are the agreed sorts', wb.GLANCE_WORDS)
+        self.assertIn(f'the headline Z ({wb.HEADLINE_COLOUR_NAMES[0]} text)', wb.GLANCE_WORDS,
+                      'the words at the top name the headline\'s colour')
 
     def test_the_legends_explain_the_headline_z_and_its_colours(self):
         for laws in (POWERBALL, OZLOTTO):
@@ -175,9 +201,11 @@ class TheWords(unittest.TestCase):
             said = {sheet.value(row, 1): sheet.value(row, 2) for row in range(1, sheet.height + 1)}
             self.assertEqual(said['The headline Z'],
                              ' '.join(words for words, _ in wb.headline_lines(laws, table.tracks_with_scores)))
-            self.assertIn(f'Dark purple text (At a glance and Rankings): the Z_low and Z_high cells, and their '
+            self.assertIn(f'Dark red text (At a glance and Rankings): the Z_low and Z_high cells, and their '
                           f'headings, of {wb.HEADLINE_Z[laws.game_id][0]}.Z, the headline Z', said['The colours'])
-            self.assertEqual('Plum text (At a glance' in said['The colours'], laws is POWERBALL)
+            self.assertEqual('Dark blue text (At a glance' in said['The colours'], laws is POWERBALL)
+            self.assertIn(wb.NOT_ADVERSE_WORDS, said['The colours'])
+            self.assertIn('Blue text is not the blue fill', said['The colours'])
 
 
 def invented_methods_of(table):
