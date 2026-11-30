@@ -11777,3 +11777,22 @@ section 17.2 (unpack it into a new folder, never over the clone).
   measurement, the one install); then a diversion to the template. "Please concentrate on completing reporting."
 - **Next:** the reviewer's recheck of `637dfa3`; **Claude (Opus):** P2-S6, the manual and the READMEs.
 - Next numbers: EX_334 (Claude's); entry 503; RAT-97.
+
+## 503. 30 November 2026, 15:01 - REVIEWER: FINAL PASS of P2-S4; CLAUDE: P2-S6 (manual, READMEs) committed, f856938
+
+- **The reviewer, relayed by the owner: "ChatGPT independent review - P2-S4, 637dfa3, entry 502: FINAL PASS."**
+  C01 and C02 "both CLOSED". Independent static recheck, not independent suite execution. "P2-S6 documentation
+  and agreed phase 2 closeout may proceed. No installation GO implied. Method template v0.2 remains parked until
+  reporting is complete, as agreed."
+- **P2-S6 committed and pushed: `f856938`** (the last slice of phase 2): the manual's section 2 for all of phase
+  2 (the files, the method table, the new measures with exact and approximate said, what the game's yardstick
+  counts, the nine sheets, the shading of the Z columns, the Draw detail and charting a running total, the
+  default text sorts now 17 + 7 and 12 + 5, "if a result looks interesting"), the DEV README, and the reports
+  folder's README. Reporting `acfbb887e206` becomes `abbb67797922` (the README's words); launcher `1d7470d24ce3`
+  becomes `1a308a6cb08d` (the manual). The manual's heading says its phase 2 words await the owner's
+  ratification (it would be RAT-97). 614 tests pass. Engine and updater unchanged.
+- **Next:** the reviewer reads `f856938`; the owner ratifies section 2's new words (or asks for changes); then,
+  each on his go: his look at the workbook in Excel in DEV, `Run_Reports.bat ALL` and the measurement in DEV,
+  flag INFRA, `Install.bat PROD`, `Copy_From_PROD.bat both QA` (no rebuild: the engine is unchanged). Then the
+  diversion to the method template.
+- Next numbers: EX_334 (Claude's); entry 504; RAT-97.

@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 14:02 Australia/Adelaide (entry 502: P2-S4 corrected, 637dfa3).
+**Last updated:** 30 November 2026, 15:01 Australia/Adelaide (entry 503: P2-S6 committed, f856938).
 
 ## For the owner: NOW
 
+- **P2-S4 HAS THE REVIEWER'S FINAL PASS; P2-S6 (THE MANUAL AND THE READMEs) IS COMMITTED (entry 503; 30 November
+  2026): `f856938`.** The last slice of phase 2. **Waiting on the reviewer:** its reading. **Waiting on the
+  owner:** ratification of section 2's new words. **Then, each on his go:** the look in DEV, ALL and the
+  measurement, INFRA, the installs of PROD and QA (no rebuild); then the method template.
 - **P2-S4: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 502; 30 November 2026): `637dfa3`.** **Waiting on
   the reviewer:** its recheck. **Next (Claude, Opus):** P2-S6. Then the owner's look in DEV, ALL, the measurement
   and the one install; then the method template (its v0.2 in `a_p_r_i_r_DEV/method_template/`, paused for
