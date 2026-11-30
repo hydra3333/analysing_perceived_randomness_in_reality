@@ -16,8 +16,8 @@ of it (entry 455). Section 2's words on how the Rankings sheet is set out, the g
 the gold shading of a prize (the presentation slice, entries 470 to 475) are **ratified by the owner, RAT-90
 (entry 476),** after the reviewer's FINAL PASS of them (entry 475). **Section 2's words for phase 2 of the
 reporting part** (RAT-92 with its amendment A1, RAT-95: MR16, the method table, the Methods, Hit rates, At a
-glance and Draw detail sheets, the shading of each Z; slice P2-S6, decision log entry 503) **await the owner's
-ratification.**
+glance and Draw detail sheets, the shading of each Z; slice P2-S6, decision log entry 503; the headline Z's colours,
+entries 505 and 506) **await the owner's ratification.**
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -312,8 +312,8 @@ companion text.
 
 | Sheet | What it holds |
 |---|---|
-| `At a glance` | the first sheet: every track, one row each, with the columns most worth a first look, copied from the Rankings sheet (who, scored draws, hits and luck's, prizes, each division's wins, MR1-T's rank, each agreed sort's rank with its Z), and two counts: in how many of its tests the track stands 2 or more above luck, and 2 or more below |
-| `Rankings` | the CSV's rows and values, numbers as numbers, as an Excel table with filters; the heading and the two identity columns frozen; each measure's columns together and shaded as a group; each Z shaded by the rule below |
+| `At a glance` | the first sheet: every track, one row each, with the columns most worth a first look, copied from the Rankings sheet (who, scored draws, hits and luck's, prizes, each division's wins, MR1-T's rank, each agreed sort's rank with its Z), and two counts: in how many of its tests the track stands 2 or more above luck, and 2 or more below; the headline Z in its text colour (below), and under the table how to read it and the key to the colours |
+| `Rankings` | the CSV's rows and values, numbers as numbers, as an Excel table with filters; the heading and the two identity columns frozen; each measure's columns together and shaded as a group; each Z shaded by the rule below; the headline Z in its text colour, with how to read it under the table |
 | `Methods` | the method CSV's rows and values, one row a method, set out as the Rankings sheet is, each Z shaded by the same rule (approximate ones in italics) |
 | `Hit rates` | the hit-rate CSV's rows, as a table with filters: choose an event, then sort by its interval's lower end or its Z |
 | `Legends` | what a rank is, the order the sheet opens in and what the colours and the shading mean; every column of every sheet under its own heading; every measure, sort and tag, with a worked example for every sort |
@@ -347,6 +347,19 @@ exact figures. Use the rank columns; the Legends sheet says why.
   one, would be likeliest to show. They do not say that a track ranked high has one. In Powerball the **pink**
   rank column is `MR17.EQ.Z`, the whole ticket in one column. The colours are aids to finding a column; they are
   not findings and select nothing.
+- **The headline Z** (the owner's decision, decision log entries 505 and 506), on the At a glance and Rankings
+  sheets only: the Z cells (`Z_low` and `Z_high`) of one measure a game, and their headings, are in a text colour of
+  their own, not bold, each cell's fill and shading unchanged. Powerball: `MR17.EQ.Z` in **dark purple**, the whole
+  ticket with both barrels an equal say, and `MR7.MAIN.Z` in **plum**, its cross-check. Oz Lotto: `MR7.MAIN.Z` in
+  dark purple. How to read it: 0 is exactly luck; a positive Z means more hits than luck gives, a negative one
+  fewer; within about 1 either way is ordinary. For scale, an ideal standard-normal figure stands beyond 2 either
+  way about 1 time in 22 (about 3.6 of 80 tracks) and beyond 3 about 1 time in 370: ideal references for scale, not
+  calibrated expectations for these figures. A track's TOP ticket positive together with its WORST ticket negative
+  would be a particularly interesting potential predictive pattern; the reverse, a potential inverse-predictive
+  pattern. Even 3 or more is a place to look, not a finding. In Powerball each barrel contributes equally to the
+  fair-draw variance of `MR17.EQ`, so a main-only advantage may appear weaker there than in `MR7.MAIN.Z`: that is
+  why the plum cross-check stands beside it. These words stand under both tables in the same colours; the key to
+  every colour of the sheet stands under At a glance; the Legends say both.
 - **A rank** is a track's place among all the tracks of the game (80 at present: 40 methods, each with a TOP and
   a WORST). Tracks share a rank only when their ranking keys are exactly equal (the figure the sort orders by, and
   any second key it has), and then take up the places after it:
@@ -416,29 +429,31 @@ in a tree makes the latest draw's alone.
 
 **After `ALL`, a game keeps a ranking report for every scored draw, and keeps them all current.** A run then makes
 again only what is stale. After an ordinary draw that is the new draw's reports. But a change that alters every draw's
-figures makes them all again, which takes about as long as the `ALL` did (about 3 minutes in DEV): a change to the
+figures makes them all again, which takes about as long as the `ALL` did (about 4 minutes in DEV): a change to the
 engine, the reporting part, a method added or changed, a retirement, a correction of an earlier draw's result, the
 sorts switched on (the text reports only), and a copy of data from another tree (the reports name the tree that made
 them). `Run_Reports.bat` says why when it finds reports stale (`<GAME>: reports held are stale: ...`); the research
 job makes them again without saying so. To give up the complete set, delete that game's `reports` folder when no
 command is running in the tree: the next run makes the latest draw's reports and every other print-out again.
 
-**Times and sizes on this PC** (measured in DEV on 29 November 2026, Powerball through draw 1593 and Oz Lotto
-through 1710; decision log entry 460). These are phase 1's. Phase 2 adds two CSVs, the method text reports and five
-workbook sheets; its times and sizes are measured in DEV before it is installed, and replace this table then:
+**Times and sizes on this PC** (phase 2, measured in DEV on 30 November 2026, Powerball 449 scored draws and Oz
+Lotto 236; decision log entry 505):
 
 | Run | Time, both games | Reports folders afterwards (Powerball + Oz Lotto) |
 |---|---|---|
-| `Run_Reports.bat` (LAST), nothing stale | under a second | the latest draw only, about 1.4 MB + 0.9 MB |
-| `Run_Reports.bat ALL` | about 3 minutes (Powerball about 134 s, Oz Lotto about 34 s) | 455 MB + 124 MB = **579 MB**, 10,487 files |
-| `Run_Reports.bat ALL --workbooks` | about 5 minutes | 548 MB + 153 MB = **701 MB**, 11,170 files |
+| `Run_Reports.bat` (LAST), nothing stale | about 2 seconds (about 1.3 s + 0.5 s) | the latest draw only: about 5 MB for Powerball, less for Oz Lotto (estimated from the figures below) |
+| `Run_Reports.bat ALL` | about 4 minutes (Powerball about 192 s, Oz Lotto about 53 s) | 710 MB + 210 MB = **920 MB**, 16,869 files |
+| `Run_Reports.bat ALL --workbooks` | not measured; estimated about 45 minutes (Powerball about 40, Oz Lotto about 8) | not measured; estimated about 1.4 GB more for Powerball's workbooks alone |
 
-A workbook takes about a quarter of a second and 0.2 MB (Powerball), a little less for Oz Lotto. Each new draw
-adds about 1.2 MB (Powerball) and 0.7 MB (Oz Lotto) to the complete set. **What the trees keep** (the owner,
-entry 461): every draw's text and CSV reports, and the latest draw's workbook alone (`ALL` without
-`--workbooks`); any earlier draw's workbook is made on demand with `Run_Reports.bat DRAW n --game ...`. Every
-backup of a tree holds its reports: with every draw's reports a tree's backup is about 116 MB (about 15 MB
-before), and every job makes one.
+Of the 192 seconds of Powerball's `ALL`, its `seconds:` line gave reading 1.0, laws 47.0, tables 20.0, text 73.4,
+CSV 45.0, workbooks 5.1 and print-outs 0.4 (Oz Lotto 1.0, 10.2, 5.2, 20.0, 14.7, 2.0 and 0.2). A workbook takes
+about 5 seconds and 3.2 MB (Powerball; the latest measured was 3,324,714 bytes), about 2 seconds for Oz Lotto. Each
+new draw adds about 1.6 MB (Powerball) and 0.9 MB (Oz Lotto) to the complete set of text and CSV reports. **What the
+trees keep** (the owner, entry 461): every draw's text and CSV reports, and the latest draw's workbook alone (`ALL`
+without `--workbooks`); any earlier draw's workbook is made on demand with `Run_Reports.bat DRAW n --game ...`.
+Every backup of a tree holds its reports: with every draw's reports a tree's backup was about 116 MB in phase 1
+(about 15 MB before); phase 2's reports are about 1.6 times as large, so expect roughly 180 MB (an estimate; the
+first backup after the install shows the true size), and every job makes one.
 
 **Choosing the reports: `REPORT_SETTINGS.ini`.** Without one, every format is made and the default sorts have text
 reports (17 sorts of the track table and 7 of the method table for Powerball; 12 and 5 for Oz Lotto). To change
@@ -515,7 +530,7 @@ All software is written in DEV, in the Git repository, and committed there. It r
        set PYTHONPATH=src;src\methods;tests
        .venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_research_*.py"
 
-   About four minutes in the cloud, all on invented draws: 529 pass there (29 November 2026). A few need the
+   About five minutes in the cloud, all on invented draws: 625 pass there (30 November 2026). A few need the
    frozen first system beside the tree and are skipped where it is absent.
 2. **Run DEV's own job** (`Run_Research.bat --no-update` is enough) and look at its totals.
 3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`. A flag records the fingerprint of the files as they
@@ -548,7 +563,7 @@ install is the protection.
 | a method's own files | that method's whole history, both games | a small part of a full fill |
 | a helper shared by several methods (`_shared\`, a family's core) | every method that uses it (`Who_Uses.bat` lists them) | depends on how many |
 | the engine: anything under `src\` outside the methods, the updater and the reporting part | everything, both games | about 49 minutes |
-| the reporting part (`src\reporting\`) | no forecast or score; every ranking report held is made again (section 2) | the latest draw's alone: a second or two; after `ALL`: about as long as `ALL`, about 3 minutes |
+| the reporting part (`src\reporting\`) | no forecast or score; every ranking report held is made again (section 2) | the latest draw's alone: about 10 seconds (estimated); after `ALL`: about as long as `ALL`, about 4 minutes |
 | the updater (`src\updater\`), a launcher (`*.bat`) or this manual | nothing | none |
 
 A rebuild prints one `REBUILD:` line saying why. An engine change deletes the stored results of **both games**,
@@ -627,7 +642,7 @@ and 451):** each step on your own go, in DEV, from a plain command window in DEV
    `Copy_From_PROD.bat both QA`. Each is as steps 3 to 6 at the start of this section, and each tree's own job
    makes everything again there. On route B (the owner's choice, entry 458), run `Run_Reports.bat ALL` in PROD
    after its install: `Copy_From_PROD.bat both QA` then carries every draw's reports to QA, and QA's own job makes
-   them again as QA's (about 3 minutes), so QA needs no `ALL` of its own.
+   them again as QA's (about 4 minutes), so QA needs no `ALL` of its own.
 
 **What the comparison can say:**
 
@@ -840,7 +855,7 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `... could not be replaced (...). Is it open in Excel? ...` | recoverable | a workbook is held open, so it was left as it was and is listed `NOT CURRENT` in `made_times.csv` | close it in Excel; `Run_Reports.bat` |
 | `<GAME>: REFUSED: ... Its existing reports cannot be certified current; nothing was written for <GAME>.` | REFUSED | `REPORT_SETTINGS.ini` is wrong, a `DRAW` is not a scored draw, the tree's accepted results cannot be read, or the tree has no record of what its science was made from (it has never run `Run_Research.bat`) | read it; it says what to put right. A cause of one game's alone leaves the other game's reports made |
 | `<GAME>: THE REPORTS WERE NOT MADE (...)` (`Run_Reports`, exit 1) | recoverable | a fault in the reporting part itself; its traceback follows | report it with the traceback |
-| `<GAME>: reports held are stale: ...` | information | `Run_Reports` found reports made from something that has since changed, and says what; it makes them again | nothing; it takes about as long as `ALL`, about 3 minutes (section 2) |
+| `<GAME>: reports held are stale: ...` | information | `Run_Reports` found reports made from something that has since changed, and says what; it makes them again | nothing; it takes about as long as `ALL`, about 4 minutes (section 2) |
 | `<GAME>: switched off in ...REPORT_SETTINGS.ini: ...` | information | which formats are off, and which complete format is still written | nothing, if that is what you meant |
 | `REFUSED: "..." is not something the reports can be asked for ...`, `REFUSED: DRAW needs one game ...`, `REFUSED: --workbooks goes with ALL only ...` | REFUSED | `Run_Reports` was typed wrongly (Appendix B); nothing was written | correct the command |
 
