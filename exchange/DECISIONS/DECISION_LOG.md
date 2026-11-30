@@ -11859,3 +11859,22 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** Claude builds it (one commit), and the manual's update (S6-C03 and the colours); the reviewer reads
   both; the owner looks in DEV.
 - Next numbers: EX_334 (Claude's); entry 507; RAT-97.
+
+## 507. 30 November 2026, 16:44 - CLAUDE: the headline Z built (`9ddd9ad`); the manual's figures and colours (`7dc375f`)
+
+- **`9ddd9ad`** (code, `a_p_r_i_r_DEV`): on At a glance and Rankings, the headline Z's Z_low and Z_high cells and
+  headings in their text colours (Powerball MR17.EQ dark purple #4B2C83, MR7.MAIN plum #8E3373; Oz Lotto MR7.MAIN
+  dark purple), not bold, fills and shading unchanged; under both tables how to read it in those colours, with
+  the reviewer's two qualifications and the MR17.EQ variance wording (entry 506); under At a glance the colour key;
+  the Legends say both; At a glance's top words no longer call pink an agreed sort. No value, rank, CSV or text
+  report changes. Tests: 11 new (`tests/test_research_reporting_headline.py`, among them a contrast check of both
+  colours on every fill a Z cell can have); the test reader reads text colours; suite 625 pass; planted faults 25
+  of 25 caught. Engine `7010d3cec419` and updater `69f204cea1c2` unchanged; reporting `0e1077cabce8`.
+- **`7dc375f`** (manual): S6-C03, the phase 1 times and sizes replaced by DEV's measurement (entry 505); `ALL
+  --workbooks` (about 45 minutes, about 1.4 GB more for Powerball) and a backup (roughly 180 MB) given as
+  estimates, said to be so; "about 3 minutes" becomes "about 4" throughout; the suite's count 625. The headline Z
+  described in section 2 with its reading; the status line names it among the words awaiting ratification.
+- **Next:** the reviewer reads both commits; the owner looks in DEV (`git pull`, `Run_Reports.bat`, which finds
+  the reports stale and makes them again, about 4 minutes; open a copy of the workbook). Then RAT-97 (section 2),
+  INFRA and the installs, each on the owner's go.
+- Next numbers: EX_334 (Claude's); entry 508; RAT-97.
