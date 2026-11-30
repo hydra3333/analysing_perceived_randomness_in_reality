@@ -16,7 +16,7 @@ What this file is for
         3 or more                  deep tan and bold
         a valid crossing           blue and bold, in place of the tan
 
-    A valid crossing: an exact law (an exact figure, a bound of an exact law, or MR1's bracket) whose whole
+    A valid crossing: an exact law (an exact figure, a bound of an exact law, or MR1's or MR12's bracket) whose whole
     interval lies beyond the game's both-ends yardstick in one direction, of a track or method tagged "grid as
     declared". The approximate figures (MR5, MR10, MR10.BOTTOM) are in italics, are never blue, and are not
     shaded at all for a method with fewer than 30 scored draws. A figure is counted once, however many cells
@@ -24,7 +24,8 @@ What this file is for
 
 Which part of the design it carries out
     Amendment A1 of the phase 2 design, RAT-95 (doc/Predictive_Randomness_Reporting_Phase_2_Amendment_A1_v0_2.md),
-    sections 2.1 to 2.5 and 6, with the reviewer's clarifications S4-C01 to S4-C03 (decision log entry 496).
+    sections 2.1 to 2.5 and 6, with the reviewer's clarifications S4-C01 to S4-C03 (decision log entry 496). MR12
+    (the phase 3 amendment, RAT-105, section 5) is shaded by the same rule, its bracket as MR1's.
 
 Which of the project's own modules it uses
     reporting.measures         the registry of measures, the yardsticks
@@ -61,6 +62,7 @@ DIRECTIONS = {
     'MR1': ('rarer prizes than luck gives', 'commoner prizes than luck gives'),
     'MR4': ('more prizes of this kind than luck gives', 'fewer prizes of this kind than luck gives'),
     'MR7': ('more hits than luck gives', 'fewer hits than luck gives'),
+    'MR12': ('more surprising main hits than luck gives', 'less surprising main hits than luck gives'),
     'MR16': ('more such draws than luck gives', 'fewer such draws than luck gives'),
     'MR17': ('more hits than luck gives', 'fewer hits than luck gives'),
     'MR5': ('the numbers drawn stood nearer the top of its ranking', 'the numbers drawn stood nearer the foot of its '

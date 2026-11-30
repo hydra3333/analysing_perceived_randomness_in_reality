@@ -7,7 +7,8 @@ What this file is for
     sigma, the deficit sigma and the signed Z. The tails are kept as logarithms, so that a very small one
     survives, and each is kept as a pair of bounds, so that one way of working serves three kinds of figure:
       exact    both bounds are the same (binomial tails; convolved laws above the reporting limit);
-      bracket  MR1, whose tails are worked on a fine grid twice, with every weight rounded down and rounded up;
+      bracket  MR1 and MR12, whose tails are worked on a fine grid twice, with every weight rounded down and
+               rounded up;
       bound    a tail of a convolved law below what ordinary arithmetic holds reliably: "below 1e-290", never
                nought and never a figure.
     "Exact" means the exact theoretical law, evaluated in 64-bit arithmetic: sums of positive terms only, right
@@ -30,7 +31,10 @@ Which part of the design it carries out
     tail below the reporting limit shown as a bound), and the reviewer's S2-C01 (an answer does not depend on
     the other requests: the MR1 tails are worked directly, so nothing beyond the array is needed) and S2-C04 (a
     bound allows for rounding at the limit). The measures' definitions are those of R3 v0.5 section 17 (17.4.4,
-    17.5.1, 17.6, 17.11).
+    17.5.1, 17.6, 17.11). The phase 3 amendment, RAT-105
+    (doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md) section 3.2: MR12's tails, the main barrel's
+    information gain, worked by the same bracket as MR1's on a grid of its own, the weights from the cumulative
+    chances of at least m main hits and the outcomes' chances from the masses of exactly m.
 
 Which of the project's own modules it uses
     evaluation.divisions   the exact one-draw chances of each game: main hits, the Powerball, the divisions
@@ -70,6 +74,10 @@ LOG_HALF = math.log(0.5)
 TOTAL_TOLERANCE = 1e-9
 # The MR1 grid: this many steps to one bit (a step of 0.0001 bit), fixed by the benchmark of the code plan.
 MR1_STEPS_PER_BIT = 10000
+# The MR12 grid (RAT-105 section 3.2): coarser than MR1's, because MR12's totals are large (about 0.9 bit at every
+# draw, against MR1's rare prizes). Fixed by P3-S1's benchmark so that the two ends of a Z differ by no more than
+# about 0.05 at the real histories' lengths: a target, not a guarantee; a wider bracket is reported as it is.
+MR12_STEPS_PER_BIT = 1000
 # The rounding of one operation in 64-bit arithmetic, as a part of the result.
 ROUNDING_UNIT = 2.0 ** -53
 # The MR1 bounds are moved outward by this many times the worst rounding that n draws of sums can have gathered
@@ -78,6 +86,8 @@ ROUNDING_UNIT = 2.0 ** -53
 OUTWARD_SAFETY = 4
 # The first word of each kind of request (see the request functions below).
 BINOMIAL_REQUEST, MAIN_REQUEST, SUM_REQUEST, EQUAL_SAY_REQUEST, RARITY_REQUEST = 'BINOMIAL', 'MAIN', 'SUM', 'EQ', 'MR1'
+# The request of MR12 (phase 3, RAT-105 section 3): the bits of surprise of a track's main hits.
+INFORMATION_REQUEST = 'MR12'
 # The request of MR5.FROZEN (phase 2, RAT-92 section 2.3): the total of the places, in a frozen ranking, of the
 # numbers drawn.
 PLACES_REQUEST = 'PLACES'
@@ -240,6 +250,31 @@ class GameLaws:
         """Fair draws' expected MR1 bits a draw, for example 0.153679 for Powerball (R3 17.6, MR1)."""
         return math.fsum(float(chance) * bits for chance, bits in zip(self.division_chances, self.division_bits))
 
+    @cached_property
+    def main_at_least(self) -> tuple:
+        """The exact chance at one draw of at least m main hits, for m = 0 to 7, for example Fraction(41971, 336226)
+        for Powerball and 3 or more (0.1248297, R3 17.4.4). The first is 1."""
+        return tuple(sum(self.main[hits:], Fraction(0)) for hits in range(len(self.main)))
+
+    @cached_property
+    def main_hit_bits(self) -> tuple:
+        """MR12's weight of each count of main hits, -log2 of the chance of at least that many (R3 17.6, MR12):
+        0.0 for no hit, then for Powerball about 0.28, 1.21, 3.00, 5.78, 9.69, 15.06 and 22.68 bits for 1 to 7."""
+        return (0.0,) + tuple(-log_of(chance) / math.log(2.0) for chance in self.main_at_least[1:])
+
+    @cached_property
+    def expected_main_bits_a_draw(self) -> float:
+        """Fair draws' expected MR12 bits a draw: 0.911756 for Powerball and 0.879151 for Oz Lotto (R3 17.6)."""
+        return math.fsum(float(chance) * bits for chance, bits in zip(self.main, self.main_hit_bits))
+
+    @cached_property
+    def main_bits_spread(self) -> float:
+        """The fair-draw standard deviation of one draw's MR12 bits: 1.138676 for Powerball, 1.143974 for Oz Lotto
+        (R3 17.6)."""
+        mean = self.expected_main_bits_a_draw
+        return math.sqrt(math.fsum(float(chance) * (bits - mean) ** 2
+                                   for chance, bits in zip(self.main, self.main_hit_bits)))
+
     def division_set_chance(self, division_numbers) -> Fraction:
         """The chance of a prize in any of a set of divisions, for example division_set_chance((2, 3))."""
         return sum((self.division_chances[number - 1] for number in sorted(set(division_numbers))), Fraction(0))
@@ -303,6 +338,13 @@ def rarity_request(draws: int, wins) -> tuple:
     """Ask for the tails of MR1 for a track that won division d `wins[d - 1]` times in `draws` draws, for example
     rarity_request(291, (0, 0, 0, 0, 0, 0, 1, 2, 5))."""
     return RARITY_REQUEST, draws, tuple(wins)
+
+
+def information_request(draws: int, hit_counts) -> tuple:
+    """Ask for the tails of MR12 for a track whose scored draws had exactly m main hits `hit_counts[m - 1]` times,
+    for m = 1 to 7, in `draws` draws (the rest had none); for example information_request(291, (120, 90, 30, 8, 1,
+    0, 0)). It is built from a track's counts of main hits by number of hits, as the track table keeps them."""
+    return INFORMATION_REQUEST, draws, tuple(hit_counts)
 
 
 # ---------------------------------------------------------------- binomial tails, in logarithms
@@ -436,7 +478,8 @@ def rarity_array_length(upper_totals) -> int:
 
 
 class RarityTails:
-    """Both tails of the MR1 total on the grid, for one rounding of the weights, made one draw at a time.
+    """Both tails of a total of bits on the grid (MR1's, or MR12's), for one rounding of the weights, made one
+    draw at a time.
 
     at_least[i] is the chance of a total of at least i grid steps and at_most[i] of at most i, for i from 0 to
     the array's length less one. Each tail is worked directly, as sums of positive terms: a small tail is never
@@ -445,11 +488,13 @@ class RarityTails:
     only on the game, the grid, n and its own total, never on what else was asked with it (the reviewer's S2-C01).
     """
 
-    def __init__(self, name: str, weights, chances, no_prize: float, length: int) -> None:
-        """name: which rounding this is, for the messages.  weights: each division's weight in whole grid steps.
-        chances, no_prize: the divisions' chances and the chance of no prize, as floats.  length: the arrays'
-        length (rarity_array_length)."""
+    def __init__(self, name: str, weights, chances, no_prize: float, length: int, measure: str = 'MR1') -> None:
+        """name: which rounding this is, for the messages.  weights: each outcome's weight in whole grid steps (for
+        MR1 each division's; for MR12 each count of main hits from 1 to 7).  chances, no_prize: the outcomes'
+        chances and the chance of the outcome that weighs nothing (no prize; no main hit), as floats.
+        length: the arrays' length (rarity_array_length).  measure: 'MR1' or 'MR12', for the messages."""
         self.name, self.weights, self.chances, self.no_prize = name, list(weights), list(chances), no_prize
+        self.measure = measure
         self.at_least = np.zeros(length)
         self.at_least[0] = 1.0                  # before any draw the total is nought
         self.at_most = np.ones(length)
@@ -475,31 +520,41 @@ class RarityTails:
         gap = float(np.abs(self.at_most[:-1] + self.at_least[1:] - 1.0).max()) if len(self.at_least) > 1 else 0.0
         gap = max(gap, abs(float(self.at_least[0]) - 1.0))
         if gap > TOTAL_TOLERANCE:
-            raise LawFault(f'the MR1 tails with weights rounded {self.name} miss 1 by {gap!r} after {self.draws} '
-                           f'draws: chance was lost or made. No report is made from them; report this.')
+            raise LawFault(f'the {self.measure} tails with weights rounded {self.name} miss 1 by {gap!r} after '
+                           f'{self.draws} draws: chance was lost or made. No report is made from them; report this.')
 
 
-def chance_of_profile(draws: int, wins, laws: GameLaws) -> float:
-    """The exact multinomial chance of one division profile, as the nearest float: division d won wins[d - 1]
-    times in `draws` draws and no prize at the others (the reviewer's C01). It is worked in whole numbers and
-    divided once, for example 0.2336... for one Division 9 win in 29 Powerball draws; a chance too small for a
-    float is 0.0."""
+def chance_of_counts(draws: int, counts, chances, nothing: Fraction) -> float:
+    """The exact multinomial chance of one profile of outcomes, as the nearest float: outcome i happened
+    counts[i] times in `draws` draws, and the outcome that weighs nothing at the others (the reviewer's C01).
+
+    counts: how often each outcome happened.  chances: each outcome's exact chance a draw (the masses: for MR12 the
+    chance of exactly m main hits, never of at least m).  nothing: the exact chance of the weightless outcome.
+    It is worked in whole numbers and divided once, for example 0.2336... for one Division 9 win in 29 Powerball
+    draws; a chance too small for a float is 0.0.
+    """
     ways, left = 1, draws
-    for count in wins:
+    for count in counts:
         ways *= math.comb(left, count)
         left -= count
-    top, bottom = ways * laws.no_prize.numerator ** left, laws.no_prize.denominator ** left
-    for count, chance in zip(wins, laws.division_chances):
+    top, bottom = ways * nothing.numerator ** left, nothing.denominator ** left
+    for count, chance in zip(counts, chances):
         top, bottom = top * chance.numerator ** count, bottom * chance.denominator ** count
     return top / bottom
 
 
-def bracket_tails(up_low: float, up_high: float, lo_low: float, lo_high: float) -> Tails:
+def chance_of_profile(draws: int, wins, laws: GameLaws) -> float:
+    """The exact multinomial chance of one division profile, as the nearest float: division d won wins[d - 1]
+    times in `draws` draws and no prize at the others (chance_of_counts, for MR1)."""
+    return chance_of_counts(draws, wins, laws.division_chances, laws.no_prize)
+
+
+def bracket_tails(up_low: float, up_high: float, lo_low: float, lo_high: float, measure: str = 'MR1') -> Tails:
     """The BRACKET Tails of four bounds of chances. A lower bound below the reporting limit is given as nought
-    and an upper bound below it as the reporting bound: neither is ever a figure. Refuses (LawFault) bounds out
-    of order."""
+    and an upper bound below it as the reporting bound: neither is ever a figure. measure: 'MR1' or 'MR12', for
+    the message. Refuses (LawFault) bounds out of order."""
     if not (0.0 <= up_low <= up_high and 0.0 <= lo_low <= lo_high):
-        raise LawFault(f'the MR1 bounds are out of order (P_up {up_low!r} to {up_high!r}, P_lo {lo_low!r} to '
+        raise LawFault(f'the {measure} bounds are out of order (P_up {up_low!r} to {up_high!r}, P_lo {lo_low!r} to '
                        f'{lo_high!r}). The bracket was worked wrongly; report it.')
 
     def log_low(value: float) -> float:
@@ -513,42 +568,50 @@ def bracket_tails(up_low: float, up_high: float, lo_low: float, lo_high: float) 
     return Tails(log_low(up_low), log_high(up_high), log_low(lo_low), log_high(lo_high), BRACKET)
 
 
-def answer_rarity(laws: GameLaws, requests, steps_per_bit: int, answers: dict) -> None:
-    """Answer every MR1 request (A5.3, with the reviewer's C01 and C02), walking n upward once.
+def answer_bit_totals(game_id: str, measure: str, requests, chances, weight_chances, nothing: Fraction,
+                      steps_per_bit: int, answers: dict) -> None:
+    """Answer every request for the tails of a total of bits, MR1's or MR12's (A5.3, with the reviewer's C01 and
+    C02; RAT-105 section 3.2), walking n upward once.
 
-    laws: the game's chances.  requests: rarity_request tuples.  steps_per_bit: the grid.
-    answers: the dict the answers are put in, {request: Tails}.
-    A track without a prize needs no grid: its P_up is 1 and its P_lo the chance of no prize in n draws, both
-    exact. For the others the tails of the total are worked twice on the grid, with every weight rounded down
-    (L) and rounded up (U), and the observed total lies between l_obs and u_obs by the same roundings. Then
+    game_id, measure: for the messages, for example 'POWERBALL' and 'MR12'.  requests: tuples (kind, n, counts),
+    counts[i] being how often outcome i happened in the n draws.  chances: each outcome's exact chance a draw, the
+    MASSES (MR1: each division's; MR12: exactly m main hits, m = 1 to 7).  weight_chances: the exact chances its
+    weights are made from, -log2 of each (MR1: the same; MR12: AT LEAST m main hits).  nothing: the exact chance
+    of the outcome that weighs nothing (no prize; no main hit).  steps_per_bit: the grid.  answers: the dict the
+    answers are put in, {request: Tails}.
+    A track with only the weightless outcome needs no grid: its P_up is 1 and its P_lo the chance of that outcome
+    at all n draws, both exact. For the others the tails of the total are worked twice on the grid, with every
+    weight rounded down (L) and rounded up (U), and the observed total lies between l_obs and u_obs by the same
+    roundings. Then
         P(L >= u_obs) <= P_up <= P(U >= l_obs)    and    P(U <= l_obs) <= P_lo <= P(L <= u_obs),
     and when l_obs < u_obs the track's own profile, which is in both true tails and in neither lower bound, has
-    its exact chance added to both lower bounds. The bounds are then moved outward by more than the rounding
-    that n draws of sums can have gathered: an allowance made from the request's own n alone. So the answer to
-    a request is the same, to the last bit, whatever else is asked with it. Refuses (LawFault) a profile that
-    cannot be, tails that have lost chance, or a total outside the array.
+    its exact chance (from the masses) added to both lower bounds. The bounds are then moved outward by more than
+    the rounding that n draws of sums can have gathered: an allowance made from the request's own n alone. So the
+    answer to a request is the same, to the last bit, whatever else is asked with it. Refuses (LawFault) a profile
+    that cannot be, tails that have lost chance, or a total outside the array.
     """
-    count_of_divisions = len(laws.division_chances)
+    count_of_outcomes = len(chances)
     by_draws = {}
     for request in requests:
-        draws, wins = (request[1], request[2]) if len(request) == 3 else (None, ())
-        if (type(draws) is not int or draws < 1 or len(wins) != count_of_divisions
-                or any(type(count) is not int or count < 0 for count in wins) or sum(wins) > draws):
-            raise LawFault(f'{laws.game_id}: MR1 was asked for {wins!r} in {draws!r} draws, which cannot be.')
-        if any(wins):
+        draws, counts = (request[1], request[2]) if len(request) == 3 else (None, ())
+        if (type(draws) is not int or draws < 1 or len(counts) != count_of_outcomes
+                or any(type(count) is not int or count < 0 for count in counts) or sum(counts) > draws):
+            raise LawFault(f'{game_id}: {measure} was asked for {counts!r} in {draws!r} draws, which cannot be.')
+        if any(counts):
             by_draws.setdefault(draws, []).append(request)
         else:
-            answers[request] = exact_tails(0.0, draws * log_of(laws.no_prize))
+            answers[request] = exact_tails(0.0, draws * log_of(nothing))
     if not by_draws:
         return
-    rounded = [whole_bits_bounds(chance, steps_per_bit) for chance in laws.division_chances]
+    rounded = [whole_bits_bounds(chance, steps_per_bit) for chance in weight_chances]
     down, up = [pair[0] for pair in rounded], [pair[1] for pair in rounded]
     observed = {request: (sum(weight * count for weight, count in zip(down, request[2])),
                           sum(weight * count for weight, count in zip(up, request[2])))
                 for found in by_draws.values() for request in found}
     length = rarity_array_length(upper for _, upper in observed.values())
-    chances, no_prize = [float(chance) for chance in laws.division_chances], float(laws.no_prize)
-    low, high = RarityTails('down', down, chances, no_prize, length), RarityTails('up', up, chances, no_prize, length)
+    floats, nothing_float = [float(chance) for chance in chances], float(nothing)
+    low = RarityTails('down', down, floats, nothing_float, length, measure)
+    high = RarityTails('up', up, floats, nothing_float, length, measure)
     for draws in range(1, max(by_draws) + 1):
         low.advance()
         high.advance()
@@ -557,18 +620,33 @@ def answer_rarity(laws: GameLaws, requests, steps_per_bit: int, answers: dict) -
             continue
         low.check()
         high.check()
-        outward = OUTWARD_SAFETY * (draws * (count_of_divisions + 2) + 1) * ROUNDING_UNIT
+        outward = OUTWARD_SAFETY * (draws * (count_of_outcomes + 2) + 1) * ROUNDING_UNIT
         for request in found:
             lower, upper = observed[request]
             if not 0 <= lower <= upper < length:
-                raise LawFault(f'{laws.game_id}: an MR1 total ({lower}, {upper}) lies outside the array of '
+                raise LawFault(f'{game_id}: an {measure} total ({lower}, {upper}) lies outside the array of '
                                f'{length}. Report this.')
-            own = chance_of_profile(draws, request[2], laws) if lower < upper else 0.0
+            own = chance_of_counts(draws, request[2], chances, nothing) if lower < upper else 0.0
             answers[request] = bracket_tails(
                 up_low=(float(low.at_least[upper]) + own) * (1.0 - outward),
                 up_high=min(float(high.at_least[lower]) * (1.0 + outward), 1.0),
                 lo_low=(float(high.at_most[lower]) + own) * (1.0 - outward),
-                lo_high=min(float(low.at_most[upper]) * (1.0 + outward), 1.0))
+                lo_high=min(float(low.at_most[upper]) * (1.0 + outward), 1.0), measure=measure)
+
+
+def answer_rarity(laws: GameLaws, requests, steps_per_bit: int, answers: dict) -> None:
+    """Answer every MR1 request (answer_bit_totals, with each division's chance as both its mass and its weight's
+    chance, and no prize as the weightless outcome). Refuses (LawFault) as answer_bit_totals does."""
+    answer_bit_totals(laws.game_id, 'MR1', requests, laws.division_chances, laws.division_chances, laws.no_prize,
+                      steps_per_bit, answers)
+
+
+def answer_information(laws: GameLaws, requests, steps_per_bit: int, answers: dict) -> None:
+    """Answer every MR12 request (RAT-105 section 3.2): answer_bit_totals with the masses of exactly 1 to 7 main
+    hits as the outcomes' chances, the chances of at least 1 to 7 main hits as their weights' chances, and no main
+    hit as the weightless outcome. Refuses (LawFault) as answer_bit_totals does."""
+    answer_bit_totals(laws.game_id, 'MR12', requests, laws.main[1:], laws.main_at_least[1:], laws.main[0],
+                      steps_per_bit, answers)
 
 
 # ---------------------------------------------------------------- answering a run's requests
@@ -673,16 +751,18 @@ def answer_places(laws: GameLaws, requests, answers: dict) -> None:
                 answers[request] = tails_of_values(float(at_most[place]), float(at_least[place]))
 
 
-def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT) -> dict:
+def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT,
+           information_steps_per_bit: int = MR12_STEPS_PER_BIT) -> dict:
     """Answer everything a run asks of a game's fair-draw laws, each law walked upward in n once.
 
     laws: the game's chances (laws_of_game).  requests: any number of the request tuples above, for all the
     draws and tracks of the run; a request made twice is answered once.  steps_per_bit: the MR1 grid.
+    information_steps_per_bit: the MR12 grid.
     Returns {request: Tails}, for example {('MAIN', 291, 420): Tails(...), ...}. No law is kept afterwards.
     Refuses (LawFault) a request it does not know or that cannot be, and a law that has lost chance.
     """
     sorted_out = {BINOMIAL_REQUEST: [], MAIN_REQUEST: [], SUM_REQUEST: [], EQUAL_SAY_REQUEST: [], RARITY_REQUEST: [],
-                  PLACES_REQUEST: []}
+                  INFORMATION_REQUEST: [], PLACES_REQUEST: []}
     for request in set(requests):
         if not isinstance(request, tuple) or not request or request[0] not in sorted_out:
             raise LawFault(f'{laws.game_id}: {request!r} is not a request this file knows. Use the request '
@@ -692,5 +772,6 @@ def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT) -> 
     answer_binomials(laws, sorted_out[BINOMIAL_REQUEST], answers)
     answer_totals(laws, sorted_out[MAIN_REQUEST] + sorted_out[SUM_REQUEST] + sorted_out[EQUAL_SAY_REQUEST], answers)
     answer_rarity(laws, sorted_out[RARITY_REQUEST], steps_per_bit, answers)
+    answer_information(laws, sorted_out[INFORMATION_REQUEST], information_steps_per_bit, answers)
     answer_places(laws, sorted_out[PLACES_REQUEST], answers)
     return answers

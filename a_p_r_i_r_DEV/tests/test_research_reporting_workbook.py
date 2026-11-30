@@ -383,7 +383,7 @@ class ThePresentation(unittest.TestCase):
                     self.assertTrue(whole, f'{name}: a count would hide the decimals of a figure')
             self.assertEqual({name.rsplit('.', 1)[0] for name in header
                               if name.endswith('.observed') and kinds[name] != rr.COUNT},
-                             {'MR1', 'MR17.EQ'} & {measure.identity for measure in ms.measures_of(laws)})
+                             {'MR1', 'MR12', 'MR17.EQ'} & {measure.identity for measure in ms.measures_of(laws)})
 
     def test_the_owners_measure_is_bright_yellow_and_the_other_groups_two_pale_shades_by_turns(self):
         from test_research_reporting_reports import POWERBALL, OZLOTTO, table_of
@@ -858,7 +858,7 @@ class WhichWorkbooksAreKept(fx.JobCase):
             code, said = fx.run_job(tree)
         self.assertEqual(code, 1, 'the science stands; the job ends not clean')
         folder = reports_folder(tree) / rr.draw_folder(fx.LAST_AT_START)
-        self.assertEqual(sorted(path.suffix for path in folder.iterdir()), ['.csv'] * 3 + ['.txt'] * 24,
+        self.assertEqual(sorted(path.suffix for path in folder.iterdir()), ['.csv'] * 3 + ['.txt'] * 25,
                          'the text and the CSV are made; no workbook and no part of one is left')
         self.assertTrue((reports_folder(tree) / f'ov1/ov1_prevailing_{fx.GAME}.txt').is_file())
         self.assertEqual(held(tree).pending, {fx.LAST_AT_START})

@@ -112,7 +112,7 @@ RANK_KINDS = {'rank': COUNT, 'tags': WORDS}
 # The tested measures whose observed total is not a whole number: MR1's is bits of surprise and MR17.EQ's the
 # score E. Every other tested measure counts something (hits, prizes, wins of a division), and its observed total
 # is shown as a count (the reviewer's P-C01).
-OBSERVED_NOT_WHOLE = ('MR1', 'MR17.EQ')
+OBSERVED_NOT_WHOLE = ('MR1', 'MR12', 'MR17.EQ')
 
 
 def draw_folder(draw: int) -> str:
@@ -330,7 +330,7 @@ def criterion_cells(sort, item, placing) -> list:
         return [signed_text(figure.observed, 4), signed_text(values['MR17.EQ.main_part'], 4),
                 signed_text(values['MR17.EQ.powerball_part'], 4), p_up, p_lo, z, order]
     draws = item.row.scored_count
-    return [figure.observed, number_text(figure.expected), signed_text(figure.excess),
+    return [number_text(figure.observed), number_text(figure.expected), signed_text(figure.excess),
             signed_text(figure.excess / draws, 4), p_up, p_lo, z, order]
 
 
@@ -410,6 +410,8 @@ def spread_of(laws, measure: str, draws: int):
         return math.sqrt(draws * float(laws.main_variance + laws.powerball_variance))
     if measure == 'MR17.EQ':
         return math.sqrt(2.0)
+    if measure == 'MR12':
+        return math.sqrt(draws) * laws.main_bits_spread
     if measure == 'MR1':
         mean = sum(float(c) * w for c, w in zip(laws.division_chances, laws.division_bits))
         square = sum(float(c) * w * w for c, w in zip(laws.division_chances, laws.division_bits))
@@ -671,10 +673,11 @@ def text_report(table: Table, sort, text_sorts) -> str:
 # What each of a tested measure's columns holds, as (the column's last part, words): <measure>.<part>.
 TAIL_PARTS = (
     ('observed', 'what was observed: the measure\'s total over the track\'s scored draws (for MR1 the total bits of '
-                 'surprise; for MR17.EQ the score E)'),
+                 'surprise of its prizes; for MR12 those of its main hits; for MR17.EQ the score E)'),
     ('expected', 'fair draws\' expectation of that total over the same number of draws (nought for E)'),
-    ('kind', 'how the two tails are known: "exact" (one figure each); "bracket" (MR1: a lower and an upper bound '
-             'that enclose the true tail); "bound" (a tail known only to lie below the reporting limit)'),
+    ('kind', 'how the two tails are known: "exact" (one figure each); "bracket" (MR1 and MR12: an exact law, its '
+             'tails given as a lower and an upper bound that enclose the true tail); "bound" (a tail known only to '
+             'lie below the reporting limit)'),
     ('P_up_low', 'P_up is the chance under fair draws of at least the observed total, the observed included. This '
                  'is its lower bound: equal to P_up_high when exact; "-" when only an upper bound is known. In '
                  'each of the four chance columns "-" is also written where the chance is positive but smaller '

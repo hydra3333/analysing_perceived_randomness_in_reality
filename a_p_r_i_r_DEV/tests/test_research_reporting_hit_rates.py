@@ -79,8 +79,9 @@ class TheEvents(unittest.TestCase):
                 self.assertEqual(ms.main_hit_chance(laws, hits), exact)
                 self.assertAlmostEqual(float(exact), printed, delta=5e-7 * printed + 5e-7)
 
-    def test_the_three_new_tests_raise_the_tests_of_a_track_to_26_and_19(self):
-        self.assertEqual((ms.distinct_tests(POWERBALL), ms.distinct_tests(OZLOTTO)), (26, 19))
+    def test_the_three_new_tests_each_count_once_among_the_tests_of_a_track(self):
+        # Phase 1's 23 and 16, these three, and MR12 of phase 3 (RAT-105): 27 and 20.
+        self.assertEqual((ms.distinct_tests(POWERBALL), ms.distinct_tests(OZLOTTO)), (27, 20))
         self.assertEqual([s.identity for s in ms.sorts_of(POWERBALL) if s.measure.startswith('MR16')],
                          ['MR16.M2.Z', 'MR16.M3.Z', 'MR16.M4.Z'])
         self.assertEqual([s.identity for s in ms.sorts_of(POWERBALL) if s.default_on and s.measure.startswith('MR16')],
@@ -299,7 +300,7 @@ class TheFiles(unittest.TestCase):
         self.assertIn('MR16.M3.Z', text)
         self.assertIn('Worked example: ', text)
         self.assertIn('luck\'s spread here is about', text)
-        self.assertIn('26 a track, 2 tracks with scores; 10 a method, 1 method with scores: 62 tests',
+        self.assertIn('27 a track, 2 tracks with scores; 10 a method, 1 method with scores: 64 tests',
                       ' '.join(text.split()))
 
 

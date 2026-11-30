@@ -24,8 +24,9 @@ Which part of the design it carries out
     C02 (a bounded figure is never an exact ranking key or a falsely resolved order) and S2-C02 (figures that
     are equal in exact arithmetic are made equal as floats, by reducing the exact fraction before any float is
     taken; no tolerance decides a tie; between distinct tracks with equal keys the order is the order of the
-    list given). The definitions are R3 v0.5 section 17.6 (MR0, MR1, MR1-T, MR4, MR7, MR16); MR17 is defined in
-    A4.
+    list given). The definitions are R3 v0.5 section 17.6 (MR0, MR1, MR1-T, MR4, MR7, MR12, MR16); MR17 is defined
+    in A4. The phase 3 amendment, RAT-105 (doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md), adds
+    MR12, the main barrel only (section 3), a test of its own with one sort by its Z.
 
 Which of the project's own modules it uses
     reporting.fair_laws     the game's laws, the requests, the tails and sigma
@@ -64,11 +65,12 @@ ORDER_NOT_RESOLVED = 'order not resolved'
 PROVISIONAL_KEY = 'provisional key'
 # The division event the owner's original band names, when the game has at least three divisions (MR4.B.2-3).
 OWNER_BAND = (2, 3)
-# The sorts that have a text file by default (A4; the owner's sixteen for Powerball and eleven for Oz Lotto).
+# The sorts that have a text file by default (A4: the owner's sixteen for Powerball and eleven for Oz Lotto; RAT-92:
+# MR16.M3.Z; RAT-105 P3-5: MR12.Z).
 DEFAULT_ON = frozenset((
     'MR0', 'MR1.RAW', 'MR1.Z', 'MR1-T', 'MR4.ANY.Z', 'MR4.C.3.Z', 'MR4.X.3.Z', 'MR4.B.2-3.Z', 'MR7.MAIN.RATE',
     'MR7.MAIN.RAW', 'MR7.MAIN.Z', 'MR7.PB.RATE', 'MR7.PB.RAW', 'MR7.PB.Z', 'MR17.SUM.Z', 'MR17.EQ.Z',
-    'MR16.M3.Z'))
+    'MR16.M3.Z', 'MR12.Z'))
 # MR16's events that are tests of their own: at least this many main hits at a draw (RAT-92 section 2.2). Each has
 # the same chance for every ticket, so the count of such draws is binomial under fair draws, exactly.
 MAIN_HIT_EVENTS = (2, 3, 4)
@@ -254,8 +256,8 @@ def binomial_chance(laws: GameLaws, identity: str) -> Fraction | None:
 
 @lru_cache(maxsize=None)
 def measures_of(laws: GameLaws) -> tuple:
-    """Every measure of a game, in the registry's order (A4, then MR16's events after MR7.MAIN): 21 for Oz Lotto,
-    28 for Powerball (MR0 and MR1-T, which are descriptions, and 19 or 26 that are tested against luck)."""
+    """Every measure of a game, in the registry's order (A4, then MR16's events and MR12 after MR7.MAIN): 22 for
+    Oz Lotto, 29 for Powerball (MR0 and MR1-T, which are descriptions, and 20 or 27 that are tested against luck)."""
     found = [
         Measure('MR0', 'prizes by division', tested=False,
                 meaning='How often the ticket would have won each prize division, Division 1 first. The list is '
@@ -274,6 +276,14 @@ def measures_of(laws: GameLaws) -> tuple:
                          meaning='Every main-barrel number of the ticket that was drawn, prize or not, in total; '
                                  'against the exact fair-draw law of that total over the same number of draws.'))
     found += list(main_hit_events())
+    found.append(Measure('MR12', 'main-hit information', tested=True,
+                         meaning='Each scored draw is worth the bits of surprise of its count of main hits under fair '
+                                 'draws, -log2 of the chance of at least that many: 0 bits for none, about 3 bits for '
+                                 'three hits and 23 for seven in Powerball (4 and 26 in Oz Lotto), prize or not. MR12 '
+                                 'is their total. It weights the draws with many hits far more than main hits (MR7) '
+                                 'does, and mostly follows it. Its Z says how unusual that total is under fair draws, '
+                                 'given as a bracket where the two bounds differ. The main barrel only: the Powerball '
+                                 'form would repeat MR7.PB.'))
     if laws.powerball is not None:
         found += [
             Measure('MR7.PB', 'Powerball hits', tested=True,
@@ -291,8 +301,8 @@ def measures_of(laws: GameLaws) -> tuple:
 
 @lru_cache(maxsize=None)
 def sorts_of(laws: GameLaws) -> tuple:
-    """Every sort of a game, in the order of A4's table with MR16's after MR7.MAIN's: 36 for Powerball and 25 for
-    Oz Lotto, of which seventeen and twelve have a text file by default."""
+    """Every sort of a game, in the order of A4's table with MR16's and MR12's after MR7.MAIN's: 37 for Powerball
+    and 26 for Oz Lotto, of which eighteen and thirteen have a text file by default."""
     by_identity = {measure.identity: measure for measure in measures_of(laws)}
     wanted = [('MR0', 'MR0', BY_DIVISIONS), ('MR1.RAW', 'MR1', BY_VALUE), ('MR1.Z', 'MR1', BY_Z),
               ('MR1-T', 'MR1-T', BY_VALUE), ('MR4.ANY.RATE', 'MR4.ANY', BY_RATE)]
@@ -302,6 +312,7 @@ def sorts_of(laws: GameLaws) -> tuple:
         wanted += [(f'{identity}.{kind}', identity, kind) for kind in (BY_RATE, BY_TOTAL, BY_Z)]
         if identity == 'MR7.MAIN':
             wanted += [(f'{event.identity}.Z', event.identity, BY_Z) for event in main_hit_events()]
+            wanted.append(('MR12.Z', 'MR12', BY_Z))
     wanted += [('MR17.SUM.RATE', 'MR17.SUM', BY_RATE), ('MR17.SUM.Z', 'MR17.SUM', BY_Z),
                ('MR17.EQ.RAW', 'MR17.EQ', BY_TOTAL), ('MR17.EQ.Z', 'MR17.EQ', BY_Z)]
     found = []
@@ -403,7 +414,7 @@ def canonical_measure(laws: GameLaws, identity: str) -> str:
 
 
 def distinct_tests(laws: GameLaws) -> int:
-    """How many distinct tests against luck one track has in a game (A7): 26 for Powerball and 19 for Oz Lotto.
+    """How many distinct tests against luck one track has in a game (A7): 27 for Powerball and 20 for Oz Lotto.
     Identical events count once and several sorts of one measure count once; it does not depend on which sorts
     are switched on, because every measure is always computed."""
     return sum(1 for measure in measures_of(laws) if measure.tested)
@@ -415,7 +426,8 @@ def requests_of_row(laws: GameLaws, row) -> dict:
     """What one track asks of the game's laws: {measure identity: request}, with 'MR0.side_reference' where the
     track has a prize; {} for a track with no scored draw.
 
-    row: a TrackRow.  For example {'MR7.MAIN': ('MAIN', 291, 420), 'MR1': ('MR1', 291, (0, ..., 5)), ...}.
+    row: a TrackRow.  For example {'MR7.MAIN': ('MAIN', 291, 420), 'MR1': ('MR1', 291, (0, ..., 5)),
+    'MR12': ('MR12', 291, (120, 90, 30, 8, 1, 0, 0)), ...}.
     """
     draws, wins = row.scored_count, row.division_wins
     if draws < 1:
@@ -425,6 +437,8 @@ def requests_of_row(laws: GameLaws, row) -> dict:
     for hits in MAIN_HIT_EVENTS:
         asked[f'MR16.M{hits}'] = fair_laws.binomial_request(draws, main_hit_chance(laws, hits),
                                                             draws_with_main_hits(row, hits))
+    draws_with_main_hits(row, 0)            # the counts are checked against the row before MR12 is asked of them
+    asked['MR12'] = fair_laws.information_request(draws, row.main_hit_counts[1:])
     for identity, numbers, chance in event_chances(laws):
         asked[identity] = fair_laws.binomial_request(draws, chance, sum(wins[number - 1] for number in numbers))
     if laws.powerball is not None:
@@ -501,6 +515,10 @@ def measure_row(laws: GameLaws, row, answers: dict) -> Measured:
         request = asked[identity]
         figures[identity] = Figure(identity, request[3], draws * main_hit_chance(laws, hits), answers[request],
                                    request)
+    # MR12's bits are summed from the counts, so two tracks with the same counts have the same float.
+    main_bits = math.fsum(count * bits for count, bits in zip(row.main_hit_counts, laws.main_hit_bits))
+    figures['MR12'] = Figure('MR12', main_bits, draws * laws.expected_main_bits_a_draw, answers[asked['MR12']],
+                             asked['MR12'])
     values = {'MR0.best_division': best_division(wins),
               'MR0.side_reference': answers[asked['MR0.side_reference']] if 'MR0.side_reference' in asked else None,
               'MR1.bits': bits, 'MR1.bits_a_draw': bits_a_draw, 'MR1.win_rates': win_rates,
@@ -661,7 +679,7 @@ def typical_greatest_of(tests: int) -> float:
 def tests_in_scope(laws: GameLaws, rows) -> int:
     """How many distinct tests the game's reports hold: the distinct tests of a track, for every track that has a
     scored draw, and the distinct tests of a method, for every method that has one (its TOP row stands for it).
-    For example 26 x 80 + 10 x 40 = 2480 for Powerball's forty methods (RAT-92 section 7). It counts what is
+    For example 27 x 80 + 10 x 40 = 2560 for Powerball's forty methods (RAT-92 section 7; RAT-105). It counts what is
     computed, whether or not its sort has a text file."""
     tracks = sum(1 for row in rows if row.scored_count > 0)
     methods = sum(1 for row in rows if row.scored_count > 0 and row.readout == 'TOP')
