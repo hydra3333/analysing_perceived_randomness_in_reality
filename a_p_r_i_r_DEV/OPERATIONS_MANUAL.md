@@ -185,6 +185,22 @@ file name (`d01593`); no report orders or groups anything by date.
 | the folder itself | `made_times.csv` | when each file was last made, and `current`, or `NOT CURRENT:` and why |
 | the folder itself | `REPORT_INVENTORY.json` | bookkeeping: which draws have ranking reports and what they were made from. A run reads it only to decide which reports are current and which draws are covered; no figure in any report comes from it |
 
+**What I want to do, and what I run** (in the tree, for example `cd /d G:\a_p_r_i_r_PROD`; Appendix B has every
+option):
+
+| What I want to do | What I run, or do |
+|---|---|
+| see the new draw's reports | nothing: the research job made them. Open the newest `rankings\d<draw>\` folder's workbook, At a glance first |
+| bring the reports up to date without a research job | `Run_Reports.bat` (LAST): it makes what is stale and the latest draw's |
+| one earlier draw's reports, its workbook included | `Run_Reports.bat DRAW 1593 --game POWERBALL` (it keeps that draw's workbook) |
+| every scored draw's reports | `Run_Reports.bat ALL` (add `--workbooks` for every draw's workbook too: slow and large) |
+| look at a workbook while jobs may run | open a copy of it: a workbook open in Excel cannot be replaced |
+| a run says `... Is it open in Excel?`, or `made_times.csv` lists a workbook `NOT CURRENT` | close it in Excel, then `Run_Reports.bat` |
+| change which text reports or formats are made | copy `REPORT_SETTINGS.example.ini` to `REPORT_SETTINGS.ini` beside it, change the lines, then `Run_Reports.bat` |
+| know what a column means | the workbook's Legends sheet, or the CSV's companion text `rank_<GAME>_..._csv_columns.txt` |
+| a run says `reports held are stale: ...` | nothing to do: that run makes them again (about as long as an `ALL`) |
+| give up the complete set of every draw's reports | delete that game's `reports` folder when no command is running; the next run makes the latest draw's |
+
 **Where to start after a draw:** the newest `rankings\d<draw>\` folder (its workbook, or one of its text reports),
 and the newest `next\` file, which holds every method's forecast for the coming draw.
 
@@ -350,8 +366,13 @@ Under each shaded table are a few plain lines: the key; how many figures could b
 beside what that many ideal independent figures would give "for scale" (an illustration, not a calibrated
 expectation: these figures depend on one another, and no chance is put on a count); each bold or blue figure,
 strongest first, in its measure's own words (which way it points); and what a shade might mean. **Even if every
-method were pure luck, some figures would be shaded**: with 80 tracks and 26 tests each, about 95 shaded cells, 26 of them
-tan or stronger and 6 bold, are what ideal independent figures would give on the Powerball Rankings sheet. A shade is a place to
+method were pure luck, some figures would be shaded**: with 80 tracks and 26 tests each (2,080 figures), about 95
+shaded figures, 26 of them tan or stronger and 6 bold, are what ideal independent figures would give on the
+Powerball Rankings sheet. A figure is counted once, though its two Z cells (the lower and upper bound) both take its
+shade. The marks are compared with the unrounded figure, not the one shown to two decimals (a Z shown as 2.00 may
+be just under 2 and unshaded). Under the table, up to ten bold or blue figures are listed in words, strongest first,
+then "and n more". The lines under At a glance count the whole track table behind it, every test of every track, not
+only the columns it shows. A shade is a place to
 look, not a finding.
 
 **The Draw detail sheets** are for looking yourself: filter one block of 50 draws (the `block` column), make a

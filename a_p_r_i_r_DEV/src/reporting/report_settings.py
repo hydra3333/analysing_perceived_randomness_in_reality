@@ -154,12 +154,18 @@ def read_settings(tree_root: Path) -> ReportSettings:
 FORMAT_WORDS = {
     TEXT: ('The text reports: one plain-text file for each sort switched on below, for every draw reported. Each '
            'is a reading view: the core columns, the columns of the criterion it is ordered by, a rank column for '
-           'every sort switched on, an introduction with the yardsticks, and a legend underneath.'),
-    CSV: ('The CSV: one file for every draw reported, one row a track, with every value of every measure, both '
-          'tails and their logarithms, both sigmas, the signed Z, and a rank for every sort, switched on or off. '
-          'Nothing in it depends on the sorts chosen below.'),
-    WORKBOOK: ('The Excel workbook: the same rows and columns as the CSV as a table to sort and filter, with '
-               'sheets of legends and of the game\'s fair reference. One is kept for the latest draw of each game, '
+           'every sort of its table switched on, an introduction with the yardsticks, and a legend underneath. A '
+           'sort of the track table gives a RANKING report (one row a track); a sort of the method table (MR5 on) '
+           'a METHOD RANKING report (one row a method).'),
+    CSV: ('The CSVs: three files for every draw reported. The track table, one row a track, with every value of '
+          'every measure, both tails and their logarithms, both sigmas, the signed Z and a rank for every sort; '
+          'the hit rates (MR16), one row for each track and kind of success; and the method table, one row a '
+          'method (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11), with a rank for every method sort. Each has a '
+          'companion text naming every column. Nothing in them depends on the sorts chosen below.'),
+    WORKBOOK: ('The Excel workbook, nine sheets: At a glance (the short view, first); Rankings, Methods and Hit rates '
+               '(the three CSVs as tables to sort and filter, each Z shaded by how far it stands from luck); '
+               'Legends; the game\'s Fair reference; the numbers sheet; and the two Draw detail sheets (one row for '
+               'each scored draw of each track, and of each method). One is kept for the latest draw of each game, '
                'and for every draw asked for by DRAW n or by ALL --workbooks.')}
 # What each kind of sort orders by and how to read it, for the example file.
 KIND_WORDS = {
@@ -271,8 +277,10 @@ def example_text() -> str:
             'computation: every measure is always computed for every track, the CSV and the workbook always hold all '
             'of them, and the yardsticks (the reference lines for Z) do not move when a sort is switched on or off. '
             'A change of these settings makes the affected reports again at the next run, and nothing else.',
-            'Words used below: a track is one method\'s TOP or its WORST ticket. Luck means fair draws. Every '
-            'figure is a description of history, looked back on; nothing here is a finding.'):
+            'Words used below: a track is one method\'s TOP or its WORST ticket; the track table has one row a '
+            'track (80 for 40 methods). Some measures belong to a method\'s whole ranking, or to its TOP and WORST '
+            'together: they make the method table, one row a method. Luck means fair draws. Every figure is a '
+            'description of history, looked back on; nothing here is a finding.'):
         lines += comment_lines(paragraph) + [';']
     lines[-1:] = ['', f'[{FORMATS_SECTION}]', '; The formats written for every draw reported. Default: all on.', '']
     for kind in FORMATS:
