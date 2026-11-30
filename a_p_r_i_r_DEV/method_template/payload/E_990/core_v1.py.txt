@@ -49,25 +49,32 @@ METHOD_ID = 'E_990'
 # numbers of each draw as a set, without dates. It equals "observation_view" in every VARIANT.json of the family.
 OBSERVATION_VIEW = 'UNORDERED_SET'
 # BEGIN TEMPLATE_DEMO_ONLY - REMOVE AND REPLACE FOR A REAL METHOD
-# The text stored with a probability vector, saying how it was computed. A real method that returns
-# probabilities says how its own were computed; most methods return scores alone and need no such text.
+# The words that go with a probability vector, saying how it was computed. The readout passes them, with the
+# vector, to verify(); the stored forecast keeps neither. A real method that returns probabilities says how its own
+# were computed; most methods return scores alone and need no such words.
 PROVENANCE = ('TEMPLATE_DEMO_ONLY empirical inclusion frequency: each number\'s count in the window divided by the '
               'window, exact, rounded once to float64')
 # END TEMPLATE_DEMO_ONLY
 
 
-def _config(task):
-    """Check that a task is for this family and its view, and return the variant's fixed settings (KEEP; ADAPT
-    the messages if you wish).
+def _config(task, view):
+    """Check that a task is for this family and its view, and that the view is the one built for this task;
+    return the variant's fixed settings (KEEP; ADAPT the messages if you wish).
 
     task: the frozen MethodTask the engine built (research/forecast_engine.make_task), for example one with
         method_id 'E_990', variant_id 'DEMO_LAST2_V1', game_id 'POWERBALL', target_draw_number 1146,
         observation_view 'UNORDERED_SET', include_dates False.
+    view: the permitted view the engine built with it (research/reader.permitted_view): its game_id, method_id,
+        variant_id, target and kind must be the task's, it holds no dates unless the task asks for them, and
+        every draw in it is before the target.
     Returns the variant's line of VARIANTS, for example VariantSettings(window=2, minimum_earlier_draws=2,
         float_scores=False, publishes_probabilities=False).
     Refuses (ValueError) a task for another method (for example method_id 'E_020' written as 'E_020' instead of
-    'E_20'), an unknown variant, or any view but the unordered one without dates. The engine then records the
-    target as a method failure; such a refusal means the code and its declaration disagree.
+    'E_20'), an unknown variant, any view but the unordered one without dates, or a view that was not built for
+    this task. Such a refusal means the code and its declaration disagree. Raised in compute(), it is not a
+    declared failure of the mathematics: the engine passes it on, the job writes no line for that target, passes
+    the method over for the rest of the job and ends "not cleanly". Raised in verify(), the engine records
+    NO_FORECAST with the reason METHOD_FAILED.
     """
     if task.method_id != METHOD_ID:
         raise ValueError(f'this module computes {METHOD_ID} only; the task is for {task.method_id!r}. The method ID '
@@ -80,6 +87,13 @@ def _config(task):
         raise ValueError(f'{METHOD_ID} uses the {OBSERVATION_VIEW} view without dates; the task asks for '
                          f'{task.observation_view!r} with include_dates={task.include_dates}. Correct '
                          f'"observation_view" in VARIANT.json.')
+    task_says = (task.game_id, task.method_id, task.variant_id, task.target_draw_number, task.observation_view)
+    view_says = (view.game_id, view.method_id, view.variant_id, view.target, view.kind)
+    if (view_says != task_says or view.draw_date is not None
+            or any(int(draw) >= task.target_draw_number for draw in view.draw_number)):
+        raise ValueError(f'{METHOD_ID}: the view (game, method, variant, target, kind {view_says}) is not the one '
+                         f'built for the task {task_says}, holds dates, or holds a draw at or after the target. '
+                         f'Only the engine builds a view; a test that builds its own must build it for its task.')
     return VARIANTS[task.variant_id]
 
 
@@ -155,24 +169,30 @@ def compute(task, view) -> MethodOutput:
                               'POWERBALL': BarrelOutput(ranking=ScoredRanking({1: 0, 2: 0, 3: 1, ..., 5: 1, ...}))})
     With fewer earlier draws than the variant's minimum it returns MethodOutput(barrels={}), which the engine
     records as NO_FORECAST with the reason INSUFFICIENT_HISTORY.
-    Refuses (ValueError, from _config) a task that is not this family's. A real method whose own mathematics
-    cannot produce a forecast for a target raises research.method_api.MethodFailed with what failed; the engine
-    records NO_FORECAST, METHOD_FAILED. Any other exception is a fault: the job writes no line for that target,
-    passes this method over for the rest of the job, goes on with the others and ends "not cleanly".
+    Refuses (ValueError, from _config) a task that is not this family's, or a view not built for it. A real method
+    whose own mathematics cannot produce a forecast for a target raises research.method_api.MethodFailed with what
+    failed; the engine records NO_FORECAST, METHOD_FAILED. Any other exception is a fault: the job writes no line
+    for that target, passes this method over for the rest of the job, goes on with the others and ends "not
+    cleanly".
     """
-    settings = _config(task)
+    settings = _config(task, view)
     rows = view.simple_rows()
     if not _has_enough_history(rows, settings):
         return MethodOutput(barrels={})
     barrels = {}
     for barrel in get_profile(task.game_id).barrels:
+        # BEGIN TEMPLATE_DEMO_ONLY - REMOVE AND REPLACE: the demonstration's scores (counts, as floats for
+        # DEMO_LAST3_V1) and its probabilities (count / window). Replace with your calculation; keep its result:
+        # `scores` holds every number's score, all int or all float; `probability` is None or a
+        # ProbabilityVector of one float a number, in number order, with its PROVENANCE words.
         counts = compute_scores(_barrel_draws(rows, barrel.barrel_id), barrel.low, barrel.high, settings.window)
         scores = {number: float(count) for number, count in counts.items()} if settings.float_scores else counts
         probability = None
         if settings.publishes_probabilities:
             probability = ProbabilityVector([float(Fraction(counts[number], settings.window))
                                              for number in range(barrel.low, barrel.high + 1)], PROVENANCE)
-        barrels[barrel.barrel_id] = BarrelOutput(ranking=ScoredRanking(scores), probability=probability)
+        # END TEMPLATE_DEMO_ONLY
+        barrels[barrel.barrel_id] = BarrelOutput(ranking=ScoredRanking(scores), probability=probability)  # KEEP
     return MethodOutput(barrels=barrels)
 
 
@@ -189,7 +209,7 @@ def verify(task, view, forecast, diagnostic) -> None:
     engine then records NO_FORECAST with the reason METHOD_FAILED. It checks the scores (and any probabilities)
     only: the ranking, the tie order, TOP and WORST are the engine's, read out from the scores.
     """
-    settings = _config(task)
+    settings = _config(task, view)
     if diagnostic is not None:
         raise ValueError(f'{METHOD_ID} declares no diagnostic record, but one was given.')
     if not isinstance(forecast, dict):
@@ -210,8 +230,12 @@ def verify(task, view, forecast, diagnostic) -> None:
     for barrel in barrels:
         record = forecast['barrels'][barrel.barrel_id]
         numbers = range(barrel.low, barrel.high + 1)
+        # BEGIN TEMPLATE_DEMO_ONLY - REMOVE AND REPLACE: the second route's scores, and below its probabilities.
+        # Replace with your own second calculation; keep the comparisons (score types and values; the vector and
+        # its provenance, or no probability) and their refusals.
         counts = verify_scores(_barrel_draws(rows, barrel.barrel_id), barrel.low, barrel.high, settings.window)
         wanted = [float(counts[number]) if settings.float_scores else counts[number] for number in numbers]
+        # END TEMPLATE_DEMO_ONLY
         found = record['scores']
         if [type(score) for score in found] != [type(score) for score in wanted] or found != wanted:
             raise ValueError(f'{METHOD_ID} check: the scores of barrel {barrel.barrel_id} differ from the second '
@@ -221,7 +245,9 @@ def verify(task, view, forecast, diagnostic) -> None:
                 raise ValueError(f'{METHOD_ID} check: barrel {barrel.barrel_id} has a probability vector, but '
                                  f'this variant publishes none.')
             continue
+        # BEGIN TEMPLATE_DEMO_ONLY - REMOVE AND REPLACE: the demonstration's exact chances, count / window.
         chances = [Fraction(counts[number], settings.window) for number in numbers]
+        # END TEMPLATE_DEMO_ONLY
         if any(not 0 <= chance <= 1 for chance in chances) or sum(chances) != barrel.selected:
             raise ValueError(f'{METHOD_ID} check: the probabilities of barrel {barrel.barrel_id} are not each '
                              f'between 0 and 1 summing exactly to {barrel.selected}.')

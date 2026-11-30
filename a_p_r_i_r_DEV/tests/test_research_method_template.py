@@ -10,8 +10,15 @@ HOW TO COPY THIS FILE FOR A REAL METHOD (design section 5, item 4)
       - replace the block between the TEMPLATE_DEMO_ONLY lines: SUBJECT becomes
         dc.living_subject('E_0nn', ('YOUR_VARIANT_V1', ...)), and KNOWN your own invented draws and the answers
         you have worked out by hand from your specification (never by running your code);
-      - keep the class TheGenericCases; delete each of its tests whose rule your specification does not have
-        (for example the short-history test, if your method always answers);
+      - keep the class TheGenericCases, and adapt its invented draws and cases to your specification. The cases
+        assume today's common interface: both games, the unordered view without dates, a score for every number
+        checked against a table of hand-worked scores by number, deterministic output, and a forecast at each
+        target in KNOWN.scores. Where your specification differs, adapt the fixture or the case; do not simply
+        delete a test that fails;
+      - tell apart a case that does not apply from one not yet proved: delete a test only when your specification
+        says its rule does not hold for your method (for example the short-history test, if your method always
+        answers), with a comment above the class naming the test and quoting the specification; a rule that does
+        hold but is not yet proved keeps its test, failing, until it is;
       - delete the classes marked TEMPLATE ONLY;
       - add your method's own tests: its known answers at more targets, its refusals, a planted fault for each
         rule, and anything else its science needs. Passing the generic cases proves the interface, not the science.
@@ -200,6 +207,19 @@ class PlantedFaultsAreCaught(Case):
         self.caught(dc.case_tasks_for_another_variant_method_or_view_are_refused,
                     '    if task.method_id != METHOD_ID:', '    if False:')
 
+    def test_a_core_that_takes_a_view_built_for_another_task_is_caught(self):
+        self.caught(dc.case_tasks_for_another_variant_method_or_view_are_refused,
+                    '    if (view_says != task_says or view.draw_date is not None', '    if (False')
+
+    def test_a_lost_demonstration_boundary_in_the_payload_is_caught(self):
+        self.caught(dc.case_payload_copies_exactly_and_is_found,
+                    '# END TEMPLATE_DEMO_ONLY\r\n\r\n\r\ndef _has_enough_history',
+                    '\r\n\r\n\r\ndef _has_enough_history')
+
+    def test_a_declaration_that_loses_its_demonstration_mark_is_caught(self):
+        self.caught(dc.case_payload_copies_exactly_and_is_found, '"title": "E_990 - TEMPLATE_DEMO_ONLY count',
+                    '"title": "E_990 - count', 'E_990/DEMO_LAST2_V1/VARIANT.json.txt')
+
     def test_a_core_that_takes_another_view_is_caught(self):
         self.caught(dc.case_tasks_for_another_variant_method_or_view_are_refused,
                     '    if task.observation_view != OBSERVATION_VIEW or task.include_dates:', '    if False:')
@@ -263,6 +283,7 @@ class TheNamedInterfaceCheck(unittest.TestCase):
             result, lines = self.check(identity)
             self.assertEqual(result, 'INTERFACE CHECK PASS (not a proof of the science)')
             self.assertTrue(any('not applicable' in line for line in lines), identity)
+            self.assertTrue(any('scope: the current common interface' in line for line in lines), identity)
 
     def test_a_legal_target_short_of_the_minimum_is_reported_not_judged(self):
         result, lines = self.check('E_008/HIER_PERIODS_P13_V1')
@@ -312,6 +333,65 @@ class TheProofsOwnMachinery(unittest.TestCase):
         finally:
             del sys.modules['E_990']
 
+    def test_a_demonstration_name_left_only_in_a_path_is_found(self):
+        with tempfile.TemporaryDirectory() as folder:
+            renamed = Path(folder) / 'methods' / 'E_020' / 'DEMO_LAST2_V1'
+            renamed.mkdir(parents=True)
+            (renamed / 'method.py').write_bytes(b'"""A real method left in a demonstration folder."""\r\n')
+            self.assertEqual(dc.demonstration_marks(Path(folder)),
+                             ['methods/E_020/DEMO_LAST2_V1/method.py: its path holds DEMO_LAST2_V1'])
+
+    def test_a_planted_score_always_differs_and_keeps_its_type(self):
+        for score, changed in ((3, 4), (2.0, 3.0), (0.0, 1.0), (1e17, -1e17), (1.7976931348623157e308,
+                                                                               -1.7976931348623157e308)):
+            self.assertEqual(dc.changed_score(score), changed)
+            self.assertIs(type(dc.changed_score(score)), type(score))
+
+    def test_an_earlier_import_of_a_shared_helper_never_stands_in_for_the_trees_copy(self):
+        """A _shared helper imported before from DEV is set aside, with its package: the tree's own copy is the
+        one used, and afterwards everything is as it was."""
+        import importlib
+        before = importlib.import_module('_shared.occurrence_counts_v1')
+        package_before = sys.modules['_shared']
+        with tempfile.TemporaryDirectory() as folder:
+            methods = Path(folder) / 'methods'
+            for name in ('E_009', '_shared'):
+                shutil.copytree(dc.LIVING_METHODS / name, methods / name,
+                                ignore=shutil.ignore_patterns('__pycache__'))
+            helper = methods / '_shared' / 'occurrence_counts_v1.py'
+            helper.write_bytes(helper.read_bytes() + b'PLANTED_COPY = True\r\n')
+            subject = dc.living_subject('E_009', ('EXP_DECAY_5_6_V1',), methods)
+            self.assertEqual(subject.helper_modules, ('_shared.occurrence_counts_v1',))
+            tree = dc.make_fixture_tree(Path(folder), 'tree', subject)
+            with dc.imports_from(tree, subject):
+                dc.load_method(dc.the_variant(tree, subject, 'EXP_DECAY_5_6_V1'))
+                used = sys.modules['_shared.occurrence_counts_v1']
+                self.assertTrue(getattr(used, 'PLANTED_COPY', False))
+                self.assertIs(sys.modules['E_009.core_v1'].OC, used)
+                dc.check_origins(tree, subject)
+            self.assertIs(sys.modules['_shared.occurrence_counts_v1'], before)
+            self.assertIs(sys.modules['_shared'], package_before)
+            self.assertFalse(hasattr(before, 'PLANTED_COPY'))
+
+    def test_a_helper_imported_from_outside_the_tree_while_computing_is_refused(self):
+        """compute() importing, as it runs, a _shared helper the tree has no copy of (so Python finds DEV's):
+        the origins checked after the target is computed refuse it."""
+        with tempfile.TemporaryDirectory() as folder:
+            methods = Path(folder) / 'methods'
+            for name in ('E_009', '_shared'):
+                shutil.copytree(dc.LIVING_METHODS / name, methods / name,
+                                ignore=shutil.ignore_patterns('__pycache__'))
+            core = methods / 'E_009' / 'core_v1.py'
+            first_route = b'    exact = _exact(task, view, second=False)\r\n'
+            core.write_bytes(core.read_bytes().replace(first_route, b'    import _shared.recurrence_gaps_v1  '
+                                                       b'# noqa: F401\r\n' + first_route))
+            subject = dc.living_subject('E_009', ('EXP_DECAY_5_6_V1',), methods)
+            tree = dc.make_fixture_tree(Path(folder), 'tree', subject)
+            dc.fx.write_results(tree, 'POWERBALL', 1150)
+            with self.assertRaises(dc.CaseFailed) as refusal:
+                dc.observe(tree, subject, 'EXP_DECAY_5_6_V1', 'POWERBALL', 1146)
+            self.assertIn('_shared.recurrence_gaps_v1', str(refusal.exception))
+
     def test_the_marker_scan_passes_over_pythons_caches_and_finds_the_source(self):
         with tempfile.TemporaryDirectory() as folder:
             cache = Path(folder) / 'methods' / 'E_020' / '__pycache__'
@@ -348,7 +428,21 @@ class TheProofsOwnMachinery(unittest.TestCase):
 
 
 class TheInterfaceCheckNeedsAForecast(unittest.TestCase):
-    """TEMPLATE ONLY. A variant that makes no forecast at its first target is NOT PROVED, never passed."""
+    """TEMPLATE ONLY. A variant that makes no forecast at its first target is NOT PROVED, never passed; one with a
+    view outside the check's scope is NOT CHECKED, never passed."""
+
+    def test_a_variant_with_another_view_is_not_checked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            methods = Path(folder) / 'methods'
+            for name in ('E_009', '_shared'):
+                shutil.copytree(dc.LIVING_METHODS / name, methods / name,
+                                ignore=shutil.ignore_patterns('__pycache__'))
+            declaration = methods / 'E_009' / 'EXP_DECAY_5_6_V1' / 'VARIANT.json'
+            declaration.write_bytes(declaration.read_bytes().replace(b'"UNORDERED_SET"', b'"OPERATOR_DRAWN_ORDER"'))
+            with tempfile.TemporaryDirectory() as work:
+                with self.assertRaises(dc.CaseFailed) as failure:
+                    dc.check_named_variant(dc.Report(), 'E_009/EXP_DECAY_5_6_V1', Path(work), methods)
+            self.assertIn('NOT CHECKED', str(failure.exception))
 
     def test_a_variant_that_never_forecasts_is_not_proved(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -34,8 +34,11 @@ is marked `TEMPLATE_DEMO_ONLY` everywhere, and must all be removed and replaced.
 - `<family>/<variant>` is the **interface check** of one method in DEV's `src\methods`, read only, on invented
   draws: found, loaded, a forecast at its first target that its verify() accepted, the same when asked again, the
   same when later draws change, refused by verify() when a score is altered. One draw short of its minimum, where
-  that is a legal target, what the method answers is reported, not judged. It ends `INTERFACE CHECK PASS (not a
-  proof of the science)` (exit 0), `FAILED` (exit 1), or `REFUSED` for a name that is not a variant folder (exit 2).
+  that is a legal target, what the method answers is reported, not judged. It prints its scope first: today's
+  common interface (a score for every number, an optional probability vector, the `UNORDERED_SET` view,
+  deterministic output) in the games the method declares. A method with another view is reported `NOT CHECKED`
+  and fails: it needs checks of its own. It ends `INTERFACE CHECK PASS (not a proof of the science)` (exit 0),
+  `FAILED` (exit 1), or `REFUSED` for a name that is not a variant folder (exit 2).
 
 It takes seconds. It works in a temporary folder that it removes; it writes nothing to DEV, reads no real results,
 never runs the results updater and makes no backup.
@@ -59,7 +62,13 @@ never runs the results updater and makes no backup.
    real probabilities.
 5. **Write its tests**: copy `tests\test_research_method_template.py` to `tests\test_research_method_E_0nn.py` and
    follow the instructions at its top: your own invented draws and answers worked out by hand, the generic cases,
-   and your method's own known-answer tests with a planted fault for each rule.
+   and your method's own known-answer tests with a planted fault for each rule. The generic cases assume today's
+   common interface: both games, the unordered view without dates, a score for every number checked against a
+   table of hand-worked scores by number, deterministic output, and a forecast at each target you give answers
+   for. Where your specification differs, **adapt the invented draws or the case; do not simply delete a test that
+   fails.** Delete a generic test only when your specification says its rule does not hold for your method, with
+   a comment naming the test and quoting the specification. A rule that holds but is not yet proved keeps its
+   test, failing, until it is.
 6. **Check it**: the whole suite (the permanent guard in it fails while any file under `src\` still holds a mark of
    the demonstration, naming the file and line), and `diagnose.py E_0nn/<VARIANT>`.
 7. **Commit it on `main` for the other AI's review.** The owner pulls only after the review passes: once pulled,
@@ -74,6 +83,15 @@ known answers and an independent review prove its science.
 Documented, not built (design section 6.1): the drawn-order and paired views, stochastic methods with seeds, dates,
 a native joint selection, stored probabilities, method diagnostics. When a real method needs one, it is designed
 and proved in that method first, and brought into the template afterwards only if that is easy and useful.
+
+## What the proof leaves to the engine's own tests
+
+Of 41 faults planted in the proof's own code (decision log entries 522 and 523), 37 are caught by the proof itself.
+One removes a backstop in `changed_score` that cannot fire while that function is right; its own test checks its
+values. The other three remove checks that guard only against a change in the engine, which no fault in a method can
+reach, and the engine's own tests cover them: the status the engine gives a target one draw short of a method's
+minimum (reported here, not judged), whether a research job ends cleanly, and which files a variant's fingerprint
+covers.
 
 ## Keeping it working
 

@@ -30,7 +30,8 @@ Which of the project's own modules it uses
     research.forecast_engine    compute_target: one variant's forecast for one target, as the job makes it;
                                 read_out (watched, never changed): the readout's call
     research.variant_folders    find_variants, read_variant, load_method: how the engine finds and imports methods
-    research.reader             results_on_file, header_for: the invented results the engine reads
+    research.reader             results_on_file, header_for: the invented results the engine reads;
+                                permitted_view: views built for another task (case 3)
     research.method_api         MethodFailed: a method's declared failure (shown once, case 10)
     research.code_identity      infrastructure_files: what the engine's fingerprint covers (case 12)
     tree_parts (deploy/)        infrastructure_paths: what an install would carry (case 12)
@@ -45,6 +46,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib
+import json
 import math
 import re
 import shutil
@@ -61,7 +63,7 @@ from _common.contract_task import MethodTask
 from _common.game_profiles import get_profile
 from research import code_identity, forecast_engine
 from research.method_api import MethodFailed
-from research.reader import header_for, results_on_file
+from research.reader import header_for, permitted_view, results_on_file
 from research.variant_folders import VariantRefused, find_variants, load_method, read_variant
 
 # Where things are: this folder, the DEV tree it lies in, the inert payload, and DEV's living methods.
@@ -84,6 +86,13 @@ CACHE_FOLDER, CACHE_ENDINGS = '__pycache__', ('.pyc', '.pyo')
 IDENTITY_PATTERN = re.compile(r'(E_\d{3})/([A-Z0-9_]{3,96})\Z')
 # The games, in the order every case works them.
 GAMES = ('POWERBALL', 'OZLOTTO')
+# How many marked demonstration blocks ("# BEGIN TEMPLATE_DEMO_ONLY" ... "# END TEMPLATE_DEMO_ONLY") each payload file
+# must hold, so that the template's proof notices a boundary lost from the original payload (case 1).
+REQUIRED_BLOCKS = {'E_990/core_v1.py': 5, 'E_990/variants.py': 1}
+BLOCK_BEGIN, BLOCK_END = '# BEGIN TEMPLATE_DEMO_ONLY', '# END TEMPLATE_DEMO_ONLY'
+# The interface the generic cases and the named check cover: the one view every living method uses. A method with
+# another view is reported as outside their scope, never passed.
+CHECKED_VIEW = 'UNORDERED_SET'
 
 
 class CaseFailed(AssertionError):
@@ -272,9 +281,16 @@ def make_fixture_tree(workdir: Path, name: str, subject: Subject, rows_by_game: 
 
 
 def _module_names(subject: Subject) -> list:
-    """The names in sys.modules that belong to the subject: its family's and its outside helpers', for example
-    ['E_990', 'E_990.core_v1', 'E_990.DEMO_LAST2_V1.method']."""
-    tops = [subject.family] + list(subject.helper_modules)
+    """The names in sys.modules that belong to the subject: its family's package and everything under it, and the
+    top package of each declared outside helper with everything under it (for the helper
+    '_shared.occurrence_counts_v1', '_shared' and every '_shared.*'), so that no earlier import of a package or of
+    a sibling helper stands in for the tree's copy.
+
+    subject: whose modules.
+    Returns the names, for example ['E_990', 'E_990.core_v1', 'E_990.DEMO_LAST2_V1.method'], or for E_009
+    ['E_009', 'E_009.core_v1', ..., '_shared', '_shared.occurrence_counts_v1']; [] when none is imported.
+    """
+    tops = [subject.family] + sorted({helper.split('.')[0] for helper in subject.helper_modules})
     return [name for name in sys.modules if any(name == top or name.startswith(top + '.') for top in tops)]
 
 
@@ -303,9 +319,14 @@ def imports_from(tree: Path, subject: Subject):
 
 
 def check_origins(tree: Path, subject: Subject) -> list:
-    """Refuse (CaseFailed) unless every imported module of the subject was loaded from this tree's copy.
+    """Refuse (CaseFailed) unless every imported module of the subject (see _module_names) was loaded from this
+    tree's copy. A namespace package, which has no file of its own (such as _shared), is passed over; the modules
+    under it are checked.
 
-    Returns the modules checked, for example ['E_990', 'E_990.DEMO_LAST2_V1.method', 'E_990.core_v1', ...].
+    tree: the invented tree.  subject: whose modules.
+    Returns the names checked, for example ['E_990', 'E_990.DEMO_LAST2_V1.method', 'E_990.core_v1', ...].
+    Refuses (CaseFailed), naming the module and where it came from, for example a _shared helper imported from
+    DEV's own src/methods because the tree has no copy of it.
     """
     names = sorted(_module_names(subject))
     root = (tree / 'src' / 'methods').resolve()
@@ -318,8 +339,12 @@ def check_origins(tree: Path, subject: Subject) -> list:
 
 
 def the_variant(tree: Path, subject: Subject, variant: str):
-    """The engine's Variant for one variant of the tree, refusing (CaseFailed) if the engine refuses it or does
-    not find it. Returns, for example, Variant(family='E_990', variant='DEMO_LAST2_V1', ...)."""
+    """The engine's own Variant for one variant of an invented tree, as the research job finds it.
+
+    tree: the invented tree.  subject: the method.  variant: for example 'DEMO_LAST2_V1'.
+    Returns the Variant, for example Variant(family='E_990', variant='DEMO_LAST2_V1', fingerprint='c23b...', ...).
+    Refuses (CaseFailed) if the engine refuses the folder (naming why) or does not find it.
+    """
     variants, refused = find_variants(tree / 'src' / 'methods')
     named = [why for identity, why in refused if identity == subject.identity(variant)]
     expect(not named, f'{subject.identity(variant)} is accepted by the engine', 'no refusal', named)
@@ -342,7 +367,12 @@ class Watched:
     """
 
     def __init__(self, module, events: list, alter=None, instead=None):
-        """See the class."""
+        """Keep the method and the planted faults; nothing is called yet.
+
+        module: the imported method.py.  events: the shared list of calls.  alter, instead: see the class.
+        Returns nothing. Afterwards task, view, output, record, diagnostic and verify_said hold what was observed
+        (None until observed), for example verify_said 'accepted' or 'refused: E_990 check: ...'.
+        """
         self.module, self.events, self.alter, self.instead = module, events, alter, instead
         self.task = self.view = self.output = self.record = self.diagnostic = self.verify_said = None
 
@@ -375,7 +405,9 @@ def watching_readout(events: list):
     original = forecast_engine.read_out
 
     def watched(*arguments, **keywords):
-        """The real readout, its call recorded."""
+        """The engine's real readout, called with exactly what the engine gave and returning exactly what it
+        returns (research/readout.read_out: the records of every barrel, or None for "too little history"); the
+        call is first recorded as 'readout'. It raises whatever the real readout raises."""
         events.append('readout')
         return original(*arguments, **keywords)
 
@@ -405,9 +437,10 @@ def observe(tree: Path, subject: Subject, variant: str, game_id: str, target: in
     target: the draw to forecast.  alter, instead: planted faults (see Watched).
     Returns the Observation, for example Observation(content={'status': 'FORECAST', ...}, detail=None, ...,
         events=['compute', 'readout', 'verify']). An exception compute_target passes on is kept, not raised.
-    Refuses (CaseFailed) if the variant is not found, or any of its modules comes from elsewhere.
+    Refuses (CaseFailed) if the variant is not found, or any of its modules comes from elsewhere, before or after
+    the target is computed.
     """
-    events = []
+    events, content, detail, fault = [], None, None, None
     with imports_from(tree, subject):
         found = the_variant(tree, subject, variant)
         watched = Watched(load_method(found), events, alter=alter, instead=instead)
@@ -416,24 +449,38 @@ def observe(tree: Path, subject: Subject, variant: str, game_id: str, target: in
             try:
                 content, detail = forecast_engine.compute_target(found, watched, results_on_file(tree, game_id),
                                                                  target)
-            except Exception as fault:          # an unexpected exception is the engine's to pass on: kept here
-                return Observation(None, None, watched, events, fault)
-    return Observation(content, detail, watched, events)
+            except Exception as error:          # an unexpected exception is the engine's to pass on: kept here
+                fault = error
+        check_origins(tree, subject)            # again: what compute() and verify() imported as they ran
+    return Observation(content, detail, watched, events, fault)
 
 
 def barrels_of(game_id: str) -> dict:
-    """{barrel ID: barrel} of a game, for example {'MAIN': Barrel(1..35, 7), 'POWERBALL': Barrel(1..20, 1)}."""
+    """A game's barrels by their IDs.
+
+    game_id: 'POWERBALL' or 'OZLOTTO'.
+    Returns {barrel ID: the profile's barrel (low, high, selected)}, for example {'MAIN': <1 to 35, 7 drawn>,
+    'POWERBALL': <1 to 20, 1 drawn>}; Oz Lotto has MAIN only. Refuses (ValueError, from get_profile) another game.
+    """
     return {barrel.barrel_id: barrel for barrel in get_profile(game_id).barrels}
 
 
 def vector(barrel, given: dict, default=0) -> list:
-    """Every number's value in label order, from a {number: value} with the rest `default`; for example
-    vector(Barrel(1..5), {2: 1}) is [0, 1, 0, 0, 0]."""
+    """Every number's value in number order, as the engine stores scores.
+
+    barrel: a profile's barrel (low, high).  given: {number: value} for the numbers that are not `default`.
+    default: the value of every number not in `given`, for example 0 or Fraction(0).
+    Returns one value a number from low to high, for example vector(<1 to 5>, {2: 1}) is [0, 1, 0, 0, 0].
+    """
     return [given.get(number, default) for number in range(barrel.low, barrel.high + 1)]
 
 
 def target_of(game_id: str, offset: int) -> int:
-    """The draw `offset` draws after a game's first, for example target_of('POWERBALL', 3) is 1147."""
+    """The draw number `offset` draws after a game's first draw.
+
+    game_id: the game.  offset: 0 for the first draw, for example 3.
+    Returns the draw number, for example target_of('POWERBALL', 3) is 1147 and target_of('OZLOTTO', 3) is 1477.
+    """
     return get_profile(game_id).first_draw + offset
 
 
@@ -443,13 +490,26 @@ def target_of(game_id: str, offset: int) -> int:
 # ---------------------------------------------------------------------------------------------------------------
 
 def case_payload_copies_exactly_and_is_found(report, subject, known, workdir):
-    """TEMPLATE. The seven inert files copy byte for byte with only '.txt' dropped, and the engine finds both
-    variants, with their declared files and helpers in their fingerprints, and refuses nothing."""
+    """TEMPLATE. The seven inert files copy byte for byte with only '.txt' dropped; the original payload keeps
+    every marked demonstration block (REQUIRED_BLOCKS) and the marked titles and descriptions; and the engine
+    finds both variants, with their declared files and helpers in their fingerprints, and refuses nothing."""
     tree = make_fixture_tree(workdir, 'copy', subject)
     for source, relative in subject.copies:
         copied = tree / 'src' / 'methods' / relative
         expect(copied.read_bytes() == source.read_bytes(), f'{relative} is a byte-for-byte copy of {source.name}')
     expect(len(subject.copies) == 7, 'the payload holds seven files', 7, len(subject.copies))
+    for source, relative in subject.copies:
+        text = source.read_bytes().decode('ascii')
+        blocks = (text.count(BLOCK_BEGIN), text.count(BLOCK_END))
+        wanted = REQUIRED_BLOCKS.get(relative, 0)
+        expect(blocks == (wanted, wanted), f'{relative}: its marked demonstration blocks, begun and ended',
+               (wanted, wanted), blocks)
+        if relative.endswith('VARIANT.json'):
+            declaration = json.loads(text)
+            expect(SENTINEL in declaration['title'] and SENTINEL in declaration['description'],
+                   f'{relative}: its title and description are marked {SENTINEL}')
+    report.note(f'the payload\'s demonstration is marked: {sum(REQUIRED_BLOCKS.values())} blocks begun and ended, '
+                f'both declarations\' title and description')
     for variant in subject.variants:
         found = the_variant(tree, subject, variant)
         listed = [path for path, _ in found.fingerprint_lines]
@@ -474,29 +534,60 @@ def case_methods_load_from_the_copy(report, subject, known, workdir):
 
 
 def case_tasks_for_another_variant_method_or_view_are_refused(report, subject, known, workdir):
-    """GENERIC. compute() refuses (ValueError) a task for another variant, another method ID (the zero-padding
-    trap: E_020 is method E_20) and another view; a planted mistake in the code or its declaration then fails
-    loudly at the first target."""
+    """GENERIC. compute() and verify() refuse (ValueError) a task for another variant, another method ID (the
+    zero-padding trap: E_020 is method E_20) and another view; and a view that was not built for the task: for
+    another target, another game, another variant, or one holding dates. A planted mistake in the code or its
+    declaration then fails loudly at the first target."""
     game_id = GAMES[0]
-    tree = make_fixture_tree(workdir, 'identity', subject, {game_id: known.rows[game_id]})
+    tree = make_fixture_tree(workdir, 'identity', subject, {name: known.rows[name] for name in GAMES})
     variant = subject.variants[0]
     observation = observe(tree, subject, variant, game_id, target_of(game_id, len(known.rows[game_id]) - 1))
-    task, view = observation.watched.task, observation.watched.view
+    task = observation.watched.task
     expect(task is not None, 'compute() was called')
     wrong = {'variant': dict(variant_id=(subject.variants[1] if len(subject.variants) > 1 else 'NOT_THIS_V1')),
              'method ID': dict(method_id=subject.family),
              'view': dict(observation_view='OPERATOR_DRAWN_ORDER')}
     if subject.family == f'E_{int(subject.family[2:])}':          # no padding to drop, as for E_990
         wrong['method ID'] = dict(method_id=f'E_{int(subject.family[2:]) + 1}')
+    rows = results_on_file(tree, game_id)
     with imports_from(tree, subject):
         module = load_method(the_variant(tree, subject, variant))
         for what, change in wrong.items():
+            other_task = MethodTask(**dict(task.as_dict(), **change))
+            # the view the engine would build for that task, so that only the task's own check can refuse it
+            its_view = permitted_view(rows, method_id=other_task.method_id, variant_id=other_task.variant_id,
+                                      target=other_task.target_draw_number,
+                                      observation_view=other_task.observation_view, include_dates=False)
             try:
-                module.compute(MethodTask(**dict(task.as_dict(), **change)), view)
+                module.compute(other_task, its_view)
             except ValueError as refusal:
                 report.note(f'a task with another {what} is refused: {str(refusal)[:100]}')
                 continue
             raise CaseFailed(f'{subject.identity(variant)}: compute() accepted a task with another {what}')
+        other = subject.variants[1] if len(subject.variants) > 1 else 'NOT_THIS_V1'
+        target = task.target_draw_number
+
+        def view_for(game, variant_id, at, dates=False):
+            """A view the engine's reader builds for other values than the task's (game, variant, target, dates):
+            for example view_for('OZLOTTO', variant, the target) is Oz Lotto's view."""
+            at = at if game == game_id else target_of(game, len(known.rows[game]) - 1)
+            return permitted_view(results_on_file(tree, game), method_id=task.method_id, variant_id=variant_id,
+                                  target=at, observation_view=task.observation_view, include_dates=dates)
+
+        wrong_views = {'another target': view_for(game_id, variant, target - 1),
+                       'another game': view_for(GAMES[1], variant, target),
+                       'another variant': view_for(game_id, other, target),
+                       'dates in it': view_for(game_id, variant, target, dates=True)}
+        record = observation.watched.record
+        for what, wrong_view in wrong_views.items():
+            for name, call in (('compute', lambda: module.compute(task, wrong_view)),
+                               ('verify', lambda: module.verify(task, wrong_view, record, None))):
+                try:
+                    call()
+                except ValueError:
+                    continue
+                raise CaseFailed(f'{subject.identity(variant)}: {name}() accepted a view with {what}')
+            report.note(f'a view with {what} is refused by compute() and verify()')
 
 
 def case_the_engine_calls_compute_readout_verify_with_earlier_draws_only(report, subject, known, workdir):
@@ -682,10 +773,24 @@ def case_later_draws_change_nothing_and_an_earlier_one_does(report, subject, kno
         report.note('OZLOTTO: supplementary numbers changed, every forecast the same (a method never sees them)')
 
 
-def _changed_score(score):
-    """Another finite score of the same type, for a planted fault: 3 becomes 4, 2.0 becomes 3.0."""
-    changed = score + 1 if type(score) is int else score + 1.0 if abs(score) < 1e300 else score / 2
-    return changed if math.isfinite(changed) else 0.0
+def changed_score(score):
+    """Another finite score of the same type that certainly differs, for a planted fault.
+
+    score: an int or a finite float.
+    Returns score + 1 for an int (3 becomes 4); for a float, score + 1.0 when that differs and is finite (2.0
+    becomes 3.0), else -score (1e17 + 1.0 equals 1e17, so 1e17 becomes -1e17; -score differs from every finite
+    score but 0.0, for which + 1.0 already differs).
+    Refuses (CaseFailed) if no such value was found (it never happens for a finite score).
+    """
+    if type(score) is int:
+        changed = score + 1
+    else:
+        changed = score + 1.0
+        if changed == score or not math.isfinite(changed):
+            changed = -score
+    expect(changed != score and type(changed) is type(score) and math.isfinite(changed),
+           'the planted score differs from the original, with the same type', score, changed)
+    return changed
 
 
 def alter_one_score(output):
@@ -696,7 +801,7 @@ def alter_one_score(output):
     barrel = output.barrels[barrel_id]
     scores = dict(barrel.ranking.scores)
     first = min(scores)
-    scores[first] = _changed_score(scores[first])
+    scores[first] = changed_score(scores[first])
     return replace(output, barrels=dict(output.barrels, **{barrel_id: replace(barrel,
                                                                               ranking=ScoredRanking(scores))}))
 
@@ -791,6 +896,7 @@ def case_a_whole_job_forecasts_and_scores_as_expected(report, subject, known, wo
     tree = make_fixture_tree(workdir, 'job', subject, {game_id: known.rows[game_id] for game_id in GAMES})
     with imports_from(tree, subject):
         code, said = fx.run_job(tree, games=GAMES)
+        check_origins(tree, subject)
     trouble = [line for line in said if 'WARNING' in line or 'failed' in line or 'STOPPED' in line]
     expect(code == 0 and not trouble and 'The job finished.' in said, 'the job ends cleanly',
            'exit 0, no warning', (code, trouble[:3]))
@@ -844,7 +950,8 @@ def case_the_template_is_outside_the_living_system(report, subject, known, workd
 
 def demonstration_marks(folder: Path) -> list:
     """Every mark of the demonstration left in the files under a folder: a line holding TEMPLATE_DEMO_ONLY,
-    E_990, DEMO_LAST2_V1 or DEMO_LAST3_V1, or a file named like an inert payload file (.py.txt, .json.txt).
+    E_990, DEMO_LAST2_V1 or DEMO_LAST3_V1, a path (folder or file name) holding one of them, or a file named like
+    an inert payload file (.py.txt, .json.txt).
     Python's caches are passed over (they are made from the source, which is scanned).
 
     folder: for example DEV's src.
@@ -904,7 +1011,12 @@ TEMPLATE_CASES = (
 
 
 def title_of(case) -> str:
-    """A case's name in words, for example 'the known answers come out' for case_the_known_answers_come_out."""
+    """A case's name in words, as the diagnostic prints it.
+
+    case: a case function.
+    Returns its name without 'case_' and with spaces, for example 'the known answers come out' for
+    case_the_known_answers_come_out.
+    """
     name = case.__name__
     return (name[len('case_'):] if name.startswith('case_') else name).replace('_', ' ')
 
@@ -960,6 +1072,12 @@ def check_named_variant(report, identity: str, workdir: Path, methods_root: Path
     report.note(f'{identity}: {len(subject.copies)} declared files, no mark of the demonstration; outside helpers '
                 f'{", ".join(subject.helper_modules) or "none"}')
     declaration = read_variant(methods_root, family, variant).declaration
+    expect(declaration['observation_view'] == CHECKED_VIEW, f'{identity}: NOT CHECKED: its view '
+           f'{declaration["observation_view"]} is outside the interface this check covers ({CHECKED_VIEW}); it '
+           f'needs checks of its own', CHECKED_VIEW, declaration['observation_view'])
+    report.note(f'{identity}: scope: the current common interface (scores for every number, an optional '
+                f'probability vector, the {CHECKED_VIEW} view, deterministic) in {", ".join(declaration["games"])}; '
+                f'its science and any other capability are not checked here')
     for game_id in declaration['games']:
         profile = get_profile(game_id)
         minimum = declaration['minimum_earlier_draws'][game_id]
@@ -1008,6 +1126,8 @@ def marks_in_file(source: Path, relative: str) -> list:
     Returns, for example, ['E_020/core_v1.py:41: E_990'], or [] for a clean file.
     """
     marks = [f'{relative}: named like the payload'] if source.name.endswith(INERT_NAME_ENDINGS) else []
+    marks += [f'{relative}: its path holds {name}' for name in DEMO_NAMES
+              if any(name in part for part in relative.split('/'))]
     text = source.read_bytes().decode('ascii', errors='replace')
     for number, line in enumerate(text.splitlines(), start=1):
         marks += [f'{relative}:{number}: {name}' for name in DEMO_NAMES if name in line]
