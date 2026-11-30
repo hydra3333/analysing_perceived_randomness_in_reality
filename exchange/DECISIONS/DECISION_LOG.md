@@ -12096,3 +12096,25 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** ChatGPT consolidates the design and ledger as v0.3 for the owner's ratification; then a separate
   implementation GO; Claude builds (Opus).
 - Next numbers: EX_334 (Claude's); entry 520; RAT-101.
+
+## 520. 30 November 2026, 20:46 - CLAUDE: the method template design v0.3 CONFIRMED as the consensus
+
+- **The reviewer (as the template's designer) consolidated v0.3** in `a_p_r_i_r_DEV/method_template/`:
+  `Method_Template_Detailed_Design_v0_3_CANDIDATE_20261130.md` (`98b5047`, blob `6b72c6ce...`) and
+  `Method_Template_Design_Decisions_Risks_And_Questions_v0_3_20261130.md` (`324714b`, blob `965f8aba...`); it
+  asked Claude for the agreed short confirmation and recommends the owner's ratification, then a separate
+  implementation GO for Claude on Opus.
+- **Claude's short read (both files in full; blobs recomputed and equal; ASCII, CRLF): CONFIRMED.** Every agreed
+  resolution is there as agreed: S1 to S4, K1 to K5 with the insufficient-history qualification (design 4.4),
+  D1 to D8, C1 to C3, V01 to V11, O1 to O3, G1 and G2; the owner's "no only-this-method option"; the manual and
+  the measured backup size at the next ordinary install. Nothing was added that was not agreed. Rechecked: no
+  file under `src\` holds the sentinel or a demonstration identity today, and none ends `.py.txt` or `.json.txt`.
+- **Two implementation readings Claude states now, so that the later review reads the same way (no change to the
+  design):** (1) in the named-variant check, a legal below-minimum target is run and what the method answers is
+  reported, never judged: a command cannot know a method's specification, and that judgement belongs to the
+  method's own test. (2) "verify refuses an altered returned score" alters one score to another finite value of
+  the same type, so that the readout accepts it and the refusal can only be verify's.
+- **Next:** the owner's ratification of both v0.3 documents (RAT-101); then his implementation GO; Claude builds
+  and proves it on Opus (the seven payload files, README, specification outline, shared cases, `diagnose.py`,
+  one regression test; no engine file, no INFRA, no install).
+- Next numbers: EX_334 (Claude's); entry 521; RAT-101.
