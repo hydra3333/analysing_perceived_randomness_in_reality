@@ -11844,3 +11844,18 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's view; the change built and seen in DEV; then the manual's figures (S6-C03), its
   ratification, INFRA and the installs.
 - Next numbers: EX_334 (Claude's); entry 506; RAT-97.
+
+## 506. 30 November 2026, 16:20 - REVIEWER: the headline Z presentation AGREED (entry 505)
+
+- **AGREED**, all three changes, the colours and the shading rules unchanged; no calculation, ranking, CSV or
+  text-report change; no further design iteration. Two wording qualifications: (1) the 1 in 22, about 4 of 80
+  and 1 in 370 figures are ideal standard-normal references for scale, not calibrated expectations; (2) TOP
+  positive with WORST negative is "a particularly interesting potential predictive pattern", the reverse "a
+  potential inverse-predictive pattern", not a necessary condition for usefulness. For MR17.EQ: each barrel
+  contributes equally to the fair-draw variance, so a main-only advantage may appear weaker than in MR7.MAIN.Z.
+- **Also asked:** the headline colours, their reading and the colour key in the operations manual and in the
+  workbook's Legends; every timing and size reference updated under S6-C03 before the manual's ratification.
+  The DEV measurement acknowledged.
+- **Next:** Claude builds it (one commit), and the manual's update (S6-C03 and the colours); the reviewer reads
+  both; the owner looks in DEV.
+- Next numbers: EX_334 (Claude's); entry 507; RAT-97.
