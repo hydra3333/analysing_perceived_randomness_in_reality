@@ -12238,3 +12238,40 @@ section 17.2 (unpack it into a new folder, never over the clone).
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v26_20261130_introductory_blurb.md`, then the decision log from
   entry 525. **If the Claude chat ends:** as entry 526 says (H-1 v28).
 - Next numbers: EX_334 (Claude's); entry 528; RAT-105.
+
+## 528. 30 November 2026, 22:15 - OWNER and REVIEWER: phase 3 reconsidered for value; CLAUDE's assessment
+
+- **The owner (relayed paper, with the reviewer):** "Which are value for money, also including the level of
+  difficulty to develop and implement? Maybe MR2, MR12, MR13? We have a dilemma of saturation of measures already."
+  The reviewer's preliminary view: MR12 (MAIN only) implement; MR2 as concise description, no ranking family; MR13
+  for Claude's assessment; MR8 optional; MR3, MR6, MR9, MR14, MR15 kept in R3 and deferred. It proposes a principle:
+  a new measure should see a different kind of relationship, read existing evidence in a substantially different
+  way, or save effort. **The owner: "no go on design/develop until I give a specific go."**
+- **Claude's independent assessment (Fable; from R3 v0.5's definitions, the living code and the fair-draw laws; no
+  draw value used):**
+  - **Checked and agreed:** the stored forecast keeps scores, ranking, TOP and WORST, not the probability vector
+    (`forecast_engine.py`), so MR6 and MR14 need an engine change and a rebuild of every tree; 9 of the 40 methods
+    return probabilities. Powerball-barrel MR12 is 4.32 bits times the hit count: a duplicate. MR13 is a function
+    of MR7's total and n alone.
+  - **MR12 (MAIN): yes; the cheapest.** It needs only the per-track count of draws by main hits, already held. Its
+    fair mean and sd recomputed equal to R3's. Under a fair draw its per-draw score correlates 0.906 (Powerball)
+    and 0.923 (Oz Lotto) with the hit count MR7 totals: mostly the same evidence, weighted towards big-match
+    draws. Its Z is approximate (per-draw skewness 2.4) and labelled so.
+  - **MR13: defer.** At n = 450 a track exactly at luck gives log10 BF_plus -1.0 at the ratified scale 0.5, and
+    -0.7 or -1.3 at 0.25 or 1.0: its "evidence for chance" moves a band with the prior. An MR7 Z of 2 is 0.1
+    ("barely worth mentioning"), of 3 is 1.2, of 4 is 2.6. It ranks as MR7 does, detects nothing MR7 does not,
+    costs about as much as MR12 and MR8 together, and can be added at any time from two stored numbers.
+  - **MR8: add, ahead of MR13.** Every measure now reported is blind to the order of the draws; MR8 is the
+    cheapest one that is not, and its fair chance is exact. It is coarse (Powerball, 450 draws: a longest run of
+    at least 3, 4, 5, 6 has chance 0.54, 0.09, 0.012, 0.0015), so it shows only a striking burst.
+  - **MR2: lines of description only, no sort, no Z.** Only Division 9 (about 6.9 wins expected in 450 Powerball
+    draws) and Division 8 (2.4) can have two wins; the mean gap mostly restates the win count, and a regularity
+    figure from six gaps is noise. Its worth is that it reads naturally.
+  - **MR3, MR9, MR15, MR6, MR14: defer, definitions kept.** Nothing is lost: all but MR6 and MR14 are computed from
+    stored scores at any time, and a rebuild makes every past forecast again when the engine first stores
+    probabilities.
+  - **Recommended scope:** MR12 (MAIN) and MR8; MR2's lines if the owner wants them; then the owner's focused
+    review. Two new tests a game (26 to 28 for Powerball tracks, 19 to 21 for Oz Lotto).
+- **Next:** the reviewer's reply and the owner's choice; then a focused amendment of the governing design for
+  ratification. No design or implementation GO.
+- Next numbers: EX_334 (Claude's); entry 529; RAT-105.
