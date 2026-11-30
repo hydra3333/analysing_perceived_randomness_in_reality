@@ -12021,3 +12021,29 @@ section 17.2 (unpack it into a new folder, never over the clone).
   against the living code, KISS, findings split into substantive and optional. **No implementation GO.**
 - **Model:** a cold design examination is Fable work: Claude suggests switching and waits.
 - Next numbers: EX_334 (Claude's); entry 517; RAT-101.
+
+## 517. 30 November 2026, 20:19 - CLAUDE: the method template design v0.2 examined (`bb4cf4b`)
+
+- **Before it (relayed by the owner):** Claude agreed the template-only roles; ChatGPT concurred with the
+  examination's scope and ledger form, asked for no further evidence, asked both AIs to reread the coding
+  practices, and favours two demonstration variants. **"OWNER GO - Proceed on Fable with the independent
+  examination ... Design examination and proposed resolutions only. No implementation GO yet."**
+- **The paper:** `exchange/Claude_Method_Template_Design_Examination_v0_1_20261130.md` (`bb4cf4b`; Fable).
+  **Verdict:** sound in its science and correct against the living code; its known answers recomputed and right;
+  no engine change needed; direction agreed (two variants kept).
+- **Substantive (4):** S1 the staging folder is ignored by Git, so a staged method could not be reviewed, and the
+  manual already says methods are written in DEV's `src\methods`: no staging, commit on main for review as all
+  code. S2 the marker check as a permanent suite test over `src\`. S3 the payload's comments written from the
+  living system, not the 39 wrappers' first-system words. S4 the template's own test as the copyable pattern for
+  a method's known-answer tests.
+- **Simplifications (5):** K1 no child process or copied infrastructure: the existing fixtures carry the proof
+  in-process (an uncommitted probe: the design's five rows, both games, E_990 with minima 2 and 3, the real job,
+  exit 0 in 4.9 s, the predicted schedule, 37 and 30 report files). K2 the engine's failure answers shown once,
+  not re-tested; planted faults only where the payload's own code runs. K3 T11 by three read-only assertions.
+  K4 no marker variable. K5 candidate mode reduced to the marker test and a read-only interface check.
+- **Details (8), confirmations (3);** one slip found: the positive control 15 to 16 collides with an Oz Lotto
+  supplementary at f+2 (use 19). **Questions:** owner O1 (no staging), O2 (comments on test methods), O3 (engine
+  failure paths shown once); ChatGPT G1 (any isolation the child gives), G2 (the test file as pattern).
+- **Next:** ChatGPT's reply and the owner's answers; then ChatGPT's consolidated design; ratification; a separate
+  implementation GO. QA's copy from PROD: output not yet relayed.
+- Next numbers: EX_334 (Claude's); entry 518; RAT-101.

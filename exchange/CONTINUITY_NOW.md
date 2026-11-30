@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 20:05 Australia/Adelaide (entry 516: RAT-100, H-2 v25; template direction).
+**Last updated:** 30 November 2026, 20:19 Australia/Adelaide (entry 517: template design examined).
 
 ## For the owner: NOW
 
@@ -14,7 +14,8 @@ durable EX messages are authoritative.
   key. Built `9ddd9ad`, manual `7dc375f`: **FINAL PASS (entry 508); every phase 2 slice passed; S6-C03 closed.**
   RAT-97: manual section 2 ratified (entry 509). **Revised after the owner's look (entry 510): dark red and dark
   blue, moved.** Installed in PROD (entry 514); RAT-99 H-1 v27; RAT-100 H-2 v25; **QA's copy started (entry 516).**
-  **Then the method template:** Claude's independent examination of v0.2 (Fable); no implementation GO.
+  **The method template:** Claude's examination of v0.2 done (`bb4cf4b`, entry 517). **Waiting on:** ChatGPT's
+  reply and the owner's answers O1 to O3; QA copy's output. No implementation GO.
 - **P2-S6: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 504; 30 November 2026): `68746f3`.** The manual is a
   primary operational deliverable (the owner). **Waiting on the reviewer:** its recheck. **Now (the owner, with
   Claude):** the closeout in DEV: pull, `Run_Reports.bat` (it remakes every draw: the measurement), the look in
