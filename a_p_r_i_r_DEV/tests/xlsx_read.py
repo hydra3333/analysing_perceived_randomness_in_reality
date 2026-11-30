@@ -88,6 +88,10 @@ class Sheet:
         """Whether the cell's font is bold."""
         return self.book.bolds[self.cells.get((row, column), (None, 'blank', 0))[2]]
 
+    def italic(self, row: int, column: int) -> bool:
+        """Whether the cell's font is italic."""
+        return self.book.italics[self.cells.get((row, column), (None, 'blank', 0))[2]]
+
     def number_format(self, row: int, column: int) -> str:
         """How the cell shows a number, for example '0.000E+00'; 'General' if its style names no format."""
         return self.book.number_formats[self.cells.get((row, column), (None, 'blank', 0))[2]]
@@ -110,6 +114,7 @@ class Book:
                 self.strings.append(''.join(text.text or '' for text in item.iter(f'{MAIN}t')))
         styles = self.xml('xl/styles.xml')
         fonts = [font.find(f'{MAIN}b') is not None for font in styles.find(f'{MAIN}fonts')]
+        italics = [font.find(f'{MAIN}i') is not None for font in styles.find(f'{MAIN}fonts')]
         fills = []
         for fill in styles.find(f'{MAIN}fills'):
             colour = fill.find(f'{MAIN}patternFill/{MAIN}fgColor')
@@ -117,6 +122,7 @@ class Book:
         formats = styles.find(f'{MAIN}cellXfs')
         self.fills = [fills[int(entry.get('fillId', '0'))] for entry in formats]
         self.bolds = [fonts[int(entry.get('fontId', '0'))] for entry in formats]
+        self.italics = [italics[int(entry.get('fontId', '0'))] for entry in formats]
         written = dict(BUILT_IN_FORMATS)
         for entry in styles.iter(f'{MAIN}numFmt'):
             written[int(entry.get('numFmtId'))] = entry.get('formatCode')

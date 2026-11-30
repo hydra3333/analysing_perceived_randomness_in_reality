@@ -21,7 +21,7 @@ from unittest import mock
 import research_fixtures as fx
 import xlsx_read
 from reporting import fair_laws as fl, inventory, measures as ms, printouts, ranking_reports as rr, report_job
-from reporting import method_table as mt, track_table as tt, workbook as wb
+from reporting import method_table as mt, shading, track_table as tt, workbook as wb
 from reporting.report_inputs import load_game
 from research import method_flags
 from test_research_reporting_job import command, held, ranked_draws, reports_folder, run_reports
@@ -87,6 +87,15 @@ def book_at(tree: Path, draw: int, game_id: str = fx.GAME) -> xlsx_read.Book:
     return xlsx_read.Book(wb.workbook_bytes(*tables_at(tree, draw, game_id)))
 
 
+def table_rows(sheet) -> range:
+    """The row numbers of a shaded sheet's table, under its heading row and above the blank row before the lines of
+    the shading."""
+    last = 1
+    while sheet.value(last + 1, 1) is not None:
+        last += 1
+    return range(2, last + 1)
+
+
 def drawn(tree: Path, game_id: str, draw: int) -> list:
     """The numbers of a draw as the accepted results file holds them, read here apart from the code under test."""
     text = (tree / 'source_data' / f'{game_id}_results_master.csv').read_text(encoding='ascii')
@@ -143,10 +152,11 @@ class TheWorkbookOfADraw(BothGames):
         tree = self.both()
         for game_id in GAMES:
             book = book_at(tree, LAST[game_id], game_id)
-            self.assertEqual(book.sheet_names, [wb.RANKINGS_SHEET, wb.METHODS_SHEET, wb.HIT_RATES_SHEET,
-                                                wb.LEGENDS_SHEET, wb.FAIR_SHEET, wb.NUMBERS_SHEET[game_id],
-                                                wb.TRACK_DETAIL_SHEET, wb.METHOD_DETAIL_SHEET])
-            self.assertEqual(book.tables, 5, 'Rankings, Methods, Hit rates and the two Draw detail sheets')
+            self.assertEqual(book.sheet_names, [wb.GLANCE_SHEET, wb.RANKINGS_SHEET, wb.METHODS_SHEET,
+                                                wb.HIT_RATES_SHEET, wb.LEGENDS_SHEET, wb.FAIR_SHEET,
+                                                wb.NUMBERS_SHEET[game_id], wb.TRACK_DETAIL_SHEET,
+                                                wb.METHOD_DETAIL_SHEET], 'At a glance first')
+            self.assertEqual(book.tables, 6, 'At a glance, Rankings, Methods, Hit rates and the two Draw detail sheets')
             self.assertEqual(sum(book.sheet(name).formulas for name in book.sheet_names), 0)
         self.assertEqual(wb.NUMBERS_SHEET, {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'})
 
@@ -161,10 +171,10 @@ class TheWorkbookOfADraw(BothGames):
             self.assertEqual(header, ['line', 'readout'] + [name for name in rows[0] if name not in ('line', 'readout')],
                              'after the two identity columns, the CSV\'s own order of columns')
             self.assertEqual(sheet.frozen, (1, 2), 'the heading row and the two identity columns')
-            self.assertEqual(sheet.height, len(rows) + 1)
+            self.assertEqual(list(table_rows(sheet)), list(range(2, len(rows) + 2)), 'the lines of the shading below')
             of_track = {(row['line'], row['readout']): row for row in rows}
             self.assertEqual(len(of_track), len(rows))
-            for number in range(2, sheet.height + 1):   # each row against the CSV's row of the same track
+            for number in table_rows(sheet):   # each row against the CSV's row of the same track
                 row = of_track.pop((sheet.value(number, 1), sheet.value(number, 2)))
                 for column, name in enumerate(header, start=1):
                     value, kind, text = sheet.value(number, column), sheet.kind(number, column), row[name]
@@ -387,8 +397,11 @@ class ThePresentation(unittest.TestCase):
             marked = {f'{sort}.rank' for sort in wb.AGREED_SORTS[laws.game_id]}
             marked |= {f'{sort}.rank' for sort in (wb.WHOLE_TICKET_SORT.get(laws.game_id),) if sort}
             shade, runs = {}, []
+            shading_fills = {fill[1:] for fill in (*shading.SHADE_FILLS.values(), shading.BLUE_FILL)}
             for column, name in enumerate(header, start=1):
                 fills = {sheet.fill(number, column) for number in (1, 2)}
+                if wb.z_measure(name) is not None and sheet.fill(2, column) in shading_fills:
+                    fills = {sheet.fill(1, column)}     # a Z cell takes its shade in place of its group's fill
                 self.assertEqual(len(fills), 1, f'{name}: the heading and the cells have one fill')
                 if group[name] == rr.CORE_GROUP:
                     self.assertEqual(fills, {None}, name)
@@ -445,7 +458,7 @@ class ThePresentation(unittest.TestCase):
         sheet = rankings_of(table)
         column = sheet.row(1).index('MR1-T.rank') + 1
         opened = [(sheet.value(number, 1), sheet.value(number, 2), sheet.value(number, column))
-                  for number in range(2, sheet.height + 1)]
+                  for number in table_rows(sheet)]
         self.assertEqual(opened, [('E_901/B', 'WORST', 1.0), ('E_901/D', 'TOP', 2.0), ('E_901/B', 'TOP', 2.0),
                                   ('E_901/A', 'TOP', 4.0), ('E_901/A', 'WORST', 4.0), ('E_901/C', 'TOP', '-')])
         header = ['line', 'MR1-T.rank']

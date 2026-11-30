@@ -216,11 +216,15 @@ WORKED_EXAMPLES = (
                                     'TOP tickets and all WORST tickets, block by block. Filter line first to see one '
                                     'method. Compare a sum with luck\'s expectation (the Fair reference gives it a '
                                     'draw), never with another block\'s Z.'),
-    ('Never average a Z, a rank or a chance', 'A Z, a rank or a chance belongs to the list and the number of draws '
-                                              'it was worked over: an average of them over blocks, tracks or methods '
-                                              'is no figure of anything. Add counts, and compare the total with '
-                                              'luck\'s expectation over the same draws.'),
+    ('Never average a Z, a rank or a chance', 'A Z, a chance or a rank in a list (a league or sort placing) '
+                                              'belongs to the list and the number of draws it was worked over: an '
+                                              'average of them over blocks, tracks or methods is no figure of '
+                                              'anything. Add counts, and compare the total with luck\'s expectation '
+                                              'over the same draws. The per-draw mean mid-ranks and frozen places of '
+                                              'the methods\' sheet are different: their mean over a method\'s draws '
+                                              'is its MR5 and MR5.FROZEN figure.'),
     ('Charting a running total', 'Filter one line and one readout, select the draw column and '
-                                 'main_above_luck_so_far, and insert a chart. The values are given only at the '
-                                 'track\'s own scored draws; nothing is filled in between them. A line that climbs '
-                                 'steadily and one that jumps once can end at the same total.'))
+                                 'main_above_luck_so_far, and insert an XY (scatter) chart with lines, so that the '
+                                 'draw numbers stand on a numeric axis and a gap of draws keeps its width. The values '
+                                 'are given only at the track\'s own scored draws; nothing is filled in between them. '
+                                 'A line that climbs steadily and one that jumps once can end at the same total.'))

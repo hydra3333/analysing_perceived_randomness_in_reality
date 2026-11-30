@@ -1,7 +1,9 @@
 """The workbook of a draw's ranking report: Rankings, Legends, Fair reference and the game's numbers worksheet.
 
 What this file is for
-    For the owner to sort, filter and look. A workbook holds five sheets for one game through one draw:
+    For the owner to sort, filter and look. A workbook holds these sheets for one game through one draw:
+      At a glance     the short view of the Rankings sheet, first: every track, fixed columns, the agreed sorts'
+                      ranks with their Z, two counts of tests at 2 or beyond (amendment A1, RAT-95, section 3);
       Rankings        the same rows and values as the CSV (ranking_reports.table_values), numbers as numbers, as an
                       Excel table with filters, its heading row and the two identity columns frozen; each
                       measure's columns together and shaded as a group, the owner's MR1-T in bright yellow, the
@@ -36,7 +38,8 @@ Which part of the design it carries out
     order, the Legends by heading. Presentation only: no value, rank or tag is changed by any of it. The phase 2
     design, RAT-92 (doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md), sections 3 and 4: the Hit rates
     sheet, the Methods sheet, their Legends, and luck's figures of MR5 and MR11 on the Fair reference; section 4.2
-    and amendment A1 (RAT-95) section 4: the two Draw detail sheets.
+    and amendment A1 (RAT-95) section 4: the two Draw detail sheets; A1 sections 2, 3 and 6: the shading of each
+    Z on the Rankings, Methods and At a glance sheets (reporting/shading.py), the lines under them, At a glance.
 
 Which of the project's own modules it uses
     evaluation.divisions       the game's rules for the Fair reference: the barrels' sizes and which matches win
@@ -44,6 +47,7 @@ Which of the project's own modules it uses
     reporting.hit_rates        the hit-rate table's values and column definitions (MR16)
     reporting.method_reports   the method table's values, column definitions and worked examples
     reporting.draw_detail      the two Draw detail sheets' values, column definitions and worked examples
+    reporting.shading          the shading of each Z and the lines under each shaded table
     reporting.ranking_reports  the table's values, the column definitions, the legends' words, the worked examples
     reporting.measures         the registry of measures and sorts, the yardsticks
     reporting.track_table      the readouts and the names of their keys in a stored line
@@ -62,7 +66,7 @@ from datetime import datetime
 from fractions import Fraction
 
 from evaluation import divisions
-from reporting import draw_detail, hit_rates, measures, method_reports, ranking_reports, track_table
+from reporting import draw_detail, hit_rates, measures, method_reports, ranking_reports, shading, track_table
 from research.forecast_engine import FORECAST, INSUFFICIENT_HISTORY, METHOD_FAILED
 from research.game_state import MAIN_BARREL
 
@@ -83,6 +87,21 @@ HIT_RATES_SHEET = 'Hit rates'
 # The columns of the Hit rates sheet that say which row it is; they are put first and frozen.
 HIT_RATE_IDENTITY = ('line', 'readout', 'event')
 METHODS_SHEET = 'Methods'
+# The At a glance sheet (amendment A1 section 3): its name, the row its table starts at (under its title and its
+# words), its two counts, and its words at the top (A1 6D).
+GLANCE_SHEET, GLANCE_TOP = 'At a glance', 3
+GLANCE_COUNTS = ('tests_at_plus_2', 'tests_at_minus_2')
+GLANCE_COUNT_WORDS = {
+    'tests_at_plus_2': 'of the track\'s distinct tests, how many stand 2 or more above luck, by the end of the figure '
+                       'nearer nought (all its tests, not only those shown here)',
+    'tests_at_minus_2': 'the same, 2 or more below luck'}
+GLANCE_WORDS = ('What this sheet is. The short view of the Rankings sheet: every track (each method\'s TOP ticket and '
+                'its WORST ticket), one row each, with the columns most worth a first look; every figure is copied '
+                'from the Rankings sheet. Rank 1 is first in that list. Yellow is your own top-division score (it '
+                'has no Z); orange and pink are the agreed sorts. The shading of the Z columns is explained under '
+                'the table. The two counts say in how many of the track\'s tests it stands 2 or more from luck, '
+                'above and below, out of all its tests, not only those shown. Sort by any column with its drop-down. '
+                'It is a descriptive order. It selects nothing.')
 TRACK_DETAIL_SHEET, METHOD_DETAIL_SHEET = 'Draw detail', 'Draw detail (methods)'
 METHOD_IDENTITY = ('line',)
 NUMBERS_SHEET = {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'}
@@ -358,44 +377,85 @@ def opening_order(header: list, rows: list) -> list:
     return sorted(rows, key=lambda row: (row[place] is None, row[place] if row[place] is not None else 0))
 
 
-def write_rankings(book, table) -> None:
-    """The Rankings sheet: the CSV's values, the two identity columns first, as a table with filters; each
-    number shown in the format of its column's kind, each measure's columns filled as column_fills() says, and
-    the rows in the opening order. No value differs from the CSV's."""
-    header, rows = ranking_reports.table_values(table)
-    rows = opening_order(header, rows)
-    kinds = {column.name: column.kind for column in ranking_reports.column_definitions(table.laws)}
-    fills = column_fills(table.laws)
-    order = [header.index(name) for name in IDENTITY_COLUMNS]
-    order += [index for index in range(len(header)) if index not in order]
-    sheet = book.add_worksheet(RANKINGS_SHEET)
+def cell_formats(book, fills: dict, kinds: dict):
+    """A function giving the format of a cell of a shaded table, made once a sheet: (column name, heading,
+    shade) -> an XlsxWriter format. A column's fill, a cell's number format by its column's kind, and a Z cell's
+    shade (shading.Shade: its fill in place of the column's, bold, italic); formats are shared between cells."""
     made = {}
 
-    def cell_format(name: str, heading: bool = False):
-        """The format of a column's cells, or of its heading: its fill, and for a cell its number format."""
+    def cell_format(name: str, heading: bool = False, shade=None):
+        """The format of a column's cells, or of its heading: its fill, and for a cell its number format and shade."""
         properties = {'bold': True} if heading else {}
         if name in fills:
             properties.update(bg_color=fills[name], border=1, border_color=GRID_COLOUR)
         if not heading and kinds[name] in NUMBER_FORMATS:
             properties['num_format'] = NUMBER_FORMATS[kinds[name]]
+        if shade is not None:
+            properties.update(shade.properties())
         key = tuple(sorted(properties.items()))
         if key not in made:
             made[key] = book.add_format(properties)
         return made[key]
+    return cell_format
 
+
+def z_measure(name: str) -> str | None:
+    """The measure whose Z a column holds, for example 'MR7.MAIN' for 'MR7.MAIN.Z_low'; None for another column."""
+    for end in ('.Z_low', '.Z_high'):
+        if name.endswith(end):
+            return name[:-len(end)]
+    return None
+
+
+def write_table_rows(book, sheet, table_name: str, header: list, rows: list, order: list, cell_format, shade_of,
+                     top: int = 0) -> None:
+    """Write a shaded table's heading and rows from row `top`, as an Excel table with filters: the columns in
+    `order` (indexes into header), each Z cell shaded by shade_of(row, measure) (a Shade or None)."""
     if rows:
-        sheet.add_table(0, 0, len(rows), len(header) - 1,
-                        {'name': 'Rankings', 'style': 'Table Style Light 1', 'autofilter': True,
+        sheet.add_table(top, 0, top + len(rows), len(header) - 1,
+                        {'name': table_name, 'style': 'Table Style Light 1', 'autofilter': True,
                          'columns': [{'header': header[index], 'header_format': cell_format(header[index], True)}
                                      for index in order]})
     else:
         for column, index in enumerate(order):
-            sheet.write_string(0, column, header[index], cell_format(header[index], True))
-    for row_number, row in enumerate(rows, start=1):
+            sheet.write_string(top, column, header[index], cell_format(header[index], True))
+    measures_of = [z_measure(header[index]) for index in order]
+    for row_number, row in enumerate(rows, start=top + 1):
         for column, index in enumerate(order):
-            write_cell(sheet, row_number, column, row[index], cell_format(header[index]))
+            measure = measures_of[column]
+            shade = shade_of(row, measure) if measure is not None else None
+            write_cell(sheet, row_number, column, row[index], cell_format(header[index], shade=shade))
+
+
+def write_words_below(sheet, first_row: int, lines: list, wrap) -> None:
+    """Plain lines under a table, one a row in the first column, from first_row (after the sheet's columns are
+    fitted, so that they do not widen it)."""
+    for offset, line in enumerate(lines):
+        if line:
+            sheet.write_string(first_row + offset, 0, line, wrap)
+
+
+def write_rankings(book, table) -> None:
+    """The Rankings sheet: the CSV's values, the two identity columns first, as a table with filters; each
+    number shown in the format of its column's kind, each measure's columns filled as column_fills() says, each
+    Z shaded by the rule of reporting/shading.py, the rows in the opening order, and under the table the lines of
+    the shading. No value differs from the CSV's."""
+    header, rows = ranking_reports.table_values(table)
+    rows = opening_order(header, rows)
+    kinds = {column.name: column.kind for column in ranking_reports.column_definitions(table.laws)}
+    cell_format = cell_formats(book, column_fills(table.laws), kinds)
+    shades, eligible = shading.track_shades(table)
+    line, readout = header.index('line'), header.index('readout')
+    order = [header.index(name) for name in IDENTITY_COLUMNS]
+    order += [index for index in range(len(header)) if index not in order]
+    sheet = book.add_worksheet(RANKINGS_SHEET)
+    write_table_rows(book, sheet, 'Rankings', header, rows, order, cell_format,
+                     lambda row, measure: shades.get((row[line], row[readout]), {}).get(measure))
     sheet.freeze_panes(1, len(IDENTITY_COLUMNS))
     sheet.autofit()
+    lists = measures.yardsticks(table.tracks_with_scores, table.tests_in_scope)
+    write_words_below(sheet, len(rows) + 2, shading.summary_lines(
+        eligible, lists['list_both_ends'], lists['game_both_ends'], 'track'), book.add_format({}))
 
 
 def group_fills(columns) -> dict:
@@ -412,42 +472,24 @@ def group_fills(columns) -> dict:
 
 def write_methods(book, methods) -> None:
     """The Methods sheet: the method CSV's values (method_reports.values), the line first, as a table with
-    filters, in method order; each number shown in the format of its column's kind and each measure's columns
-    shaded as a group. No value differs from the CSV's."""
+    filters, in method order; each number shown in the format of its column's kind, each measure's columns
+    shaded as a group, each Z shaded by the rule of reporting/shading.py (approximate figures in italics), and
+    under the table the lines of the shading. No value differs from the CSV's."""
     header, rows = method_reports.values(methods)
     columns = method_reports.columns(methods.laws)
-    kinds = {column.name: column.kind for column in columns}
-    fills = group_fills(columns)
+    cell_format = cell_formats(book, group_fills(columns), {column.name: column.kind for column in columns})
+    shades, eligible = shading.method_shades(methods)
+    line = header.index('line')
     order = [header.index(name) for name in METHOD_IDENTITY]
     order += [index for index in range(len(header)) if index not in order]
     sheet = book.add_worksheet(METHODS_SHEET)
-    made = {}
-
-    def cell_format(name: str, heading: bool = False):
-        """The format of a column's cells, or of its heading: its fill, and for a cell its number format."""
-        properties = {'bold': True} if heading else {}
-        if name in fills:
-            properties.update(bg_color=fills[name], border=1, border_color=GRID_COLOUR)
-        if not heading and kinds[name] in NUMBER_FORMATS:
-            properties['num_format'] = NUMBER_FORMATS[kinds[name]]
-        key = tuple(sorted(properties.items()))
-        if key not in made:
-            made[key] = book.add_format(properties)
-        return made[key]
-
-    if rows:
-        sheet.add_table(0, 0, len(rows), len(header) - 1,
-                        {'name': 'Methods', 'style': 'Table Style Light 1', 'autofilter': True,
-                         'columns': [{'header': header[index], 'header_format': cell_format(header[index], True)}
-                                     for index in order]})
-    else:
-        for column, index in enumerate(order):
-            sheet.write_string(0, column, header[index], cell_format(header[index], True))
-    for row_number, row in enumerate(rows, start=1):
-        for column, index in enumerate(order):
-            write_cell(sheet, row_number, column, row[index], cell_format(header[index]))
+    write_table_rows(book, sheet, 'Methods', header, rows, order, cell_format,
+                     lambda row, measure: shades.get(row[line], {}).get(measure))
     sheet.freeze_panes(1, len(METHOD_IDENTITY))
     sheet.autofit()
+    lists = measures.yardsticks(methods.methods_with_scores, methods.tests_in_scope)
+    write_words_below(sheet, len(rows) + 2, shading.summary_lines(
+        eligible, lists['list_both_ends'], lists['game_both_ends'], 'method'), book.add_format({}))
 
 
 def method_legend_lines(methods) -> list:
@@ -505,6 +547,20 @@ def write_draw_details(book, table, methods) -> None:
     write_detail(book, METHOD_DETAIL_SHEET, 'MethodDrawDetail', header, rows, draw_detail.method_columns(laws), 3)
 
 
+def shading_legend_lines(laws, columns: dict) -> list:
+    """The Legends' part for the shading and the At a glance sheet: the rule in plain words, the reference for
+    scale, what a shade might mean, and every column of At a glance by its own heading."""
+    lines = [('', ''), ('THE SHADING OF THE Z COLUMNS (Rankings, Methods, At a glance)', None),
+             ('The rule', shading.KEY_WORDS), ('The counts under each table', shading.SCALE_WORDS),
+             ('What a shade might mean', shading.MEANING_WORDS),
+             ('', ''), (f'THE {GLANCE_SHEET.upper()} SHEET: every column by its own heading', None),
+             (f'What the {GLANCE_SHEET} sheet is', GLANCE_WORDS)]
+    for name in glance_columns(laws):
+        words = GLANCE_COUNT_WORDS[name] if name in GLANCE_COUNT_WORDS else columns[name].words
+        lines.append((f'{name} ({GLANCE_SHEET})', words + '.'))
+    return lines
+
+
 def detail_legend_lines(laws) -> list:
     """The Legends' part for the two Draw detail sheets: what they are, every column by its own heading, and the
     worked examples of their use."""
@@ -519,6 +575,61 @@ def detail_legend_lines(laws) -> list:
         lines += [(f'{column.name} ({sheet})', column.words + '.') for column in columns]
     lines += [(f'{title} (Draw detail)', words) for title, words in draw_detail.WORKED_EXAMPLES]
     return lines
+
+
+def glance_columns(laws) -> list:
+    """The fixed columns of the At a glance sheet (A1 section 3), as names of the Rankings sheet's columns and,
+    last, its two counts: who, scored, hits and luck, prizes, each division's wins, the best division, MR1-T's
+    rank, and each agreed sort's rank with both ends of its signed Z."""
+    names = ['line', 'readout', 'scored', 'main_hits', 'main_luck']
+    if laws.powerball is not None:
+        names += ['pb_hits', 'pb_luck']
+    names += ['prizes', 'prize_luck'] + [f'MR0.W{number}' for number in range(1, len(laws.division_chances) + 1)]
+    names += ['MR0.best_division', 'MR1-T.rank']
+    by_identity = {sort.identity: sort for sort in measures.sorts_of(laws)}
+    for identity in AGREED_SORTS[laws.game_id] + ((WHOLE_TICKET_SORT[laws.game_id],)
+                                                   if laws.game_id in WHOLE_TICKET_SORT else ()):
+        measure = by_identity[identity].measure
+        names += [f'{identity}.rank', f'{measure}.Z_low', f'{measure}.Z_high']
+    return names + list(GLANCE_COUNTS)
+
+
+def write_at_a_glance(book, table) -> None:
+    """The At a glance sheet, the workbook's first: every track in the Rankings sheet's opening order, its fixed
+    columns copied from the Rankings sheet's values, the two counts of tests at 2 or beyond, the colours of the
+    Rankings sheet on its rank columns and the shading on its Z columns; above, what it is; under it, the game,
+    the draw, the tree, the tracks and the lines of the shading, which concern the whole track table."""
+    laws = table.laws
+    header, rows = ranking_reports.table_values(table)
+    rows = opening_order(header, rows)
+    names = glance_columns(laws)
+    missing = [name for name in names if name not in header and name not in GLANCE_COUNTS]
+    if missing:
+        raise WorkbookFault(f'{laws.game_id}: the At a glance sheet names columns the Rankings sheet does not '
+                            f'have: {", ".join(missing)}. The reporting part is at fault; report it.')
+    counts = shading.counts_at_two(table)
+    line, readout = header.index('line'), header.index('readout')
+    shown = [[row[header.index(name)] for name in names[:-len(GLANCE_COUNTS)]]
+             + list(counts[(row[line], row[readout])]) for row in rows]
+    kinds = {column.name: column.kind for column in ranking_reports.column_definitions(laws)}
+    kinds.update({name: ranking_reports.COUNT for name in GLANCE_COUNTS})
+    fills = {name: fill for name, fill in column_fills(laws).items() if name.endswith('.rank')}
+    cell_format = cell_formats(book, fills, kinds)
+    shades, eligible = shading.track_shades(table)
+    sheet = book.add_worksheet(GLANCE_SHEET)
+    bold, wrap = book.add_format({'bold': True}), book.add_format({})
+    sheet.write_string(0, 0, f'AT A GLANCE - {laws.game_id} - through draw {table.draw}', bold)
+    sheet.write_string(1, 0, GLANCE_WORDS, wrap)
+    write_table_rows(book, sheet, 'AtAGlance', names, shown, list(range(len(names))), cell_format,
+                     lambda row, measure: shades.get((row[0], row[1]), {}).get(measure), top=GLANCE_TOP)
+    sheet.freeze_panes(GLANCE_TOP + 1, 2)
+    sheet.autofit()
+    lists = measures.yardsticks(table.tracks_with_scores, table.tests_in_scope)
+    below = [f'Game: {laws.game_id}. Runs to draw: {table.draw}. Tree: {table.records.role}. Tracks: '
+             f'{len(table.measured)}; with scores: {table.tracks_with_scores}. The lines below concern the whole '
+             f'track table behind this sheet (every test of every track), not only the columns shown.', '']
+    below += shading.summary_lines(eligible, lists['list_both_ends'], lists['game_both_ends'], 'track')
+    write_words_below(sheet, GLANCE_TOP + len(shown) + 2, below, wrap)
 
 
 def write_hit_rates(book, table) -> None:
@@ -657,6 +768,7 @@ def write_legends(book, table, methods) -> None:
               list(HIT_RATE_IDENTITY) + [name for name in hit_rate_columns if name not in HIT_RATE_IDENTITY]]
     lines += method_legend_lines(methods)
     lines += detail_legend_lines(laws)
+    lines += shading_legend_lines(laws, columns)
     lines += [('', ''), ('THE MEASURES: what each one computes', None)]
     for measure in measures.measures_of(laws):
         words = f'{measure.title}: {measure.meaning}'
@@ -925,6 +1037,7 @@ def workbook_bytes(table, methods) -> bytes:
     if (methods.laws.game_id, methods.draw) != (table.laws.game_id, table.draw):
         raise WorkbookFault(f'{table.laws.game_id} draw {table.draw}: the method table given is of '
                             f'{methods.laws.game_id} draw {methods.draw}. The reporting part is at fault; report it.')
+    write_at_a_glance(book, table)
     write_rankings(book, table)
     write_methods(book, methods)
     write_hit_rates(book, table)
