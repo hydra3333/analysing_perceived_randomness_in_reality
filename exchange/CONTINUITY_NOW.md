@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 22:22 Australia/Adelaide (entry 529: phase 3 reduced, agreed in principle).
+**Last updated:** 30 November 2026, 22:35 Australia/Adelaide (entry 530: the phase 3 amendment candidate).
 
 ## For the owner: NOW
 
@@ -12,9 +12,9 @@ durable EX messages are authoritative.
   `1182cb62c466`; no rebuild; no STOP; a backup is about 189 MB. **THE METHOD TEMPLATE:** Claude's examination
   (`bb4cf4b`) AGREED by the reviewer with one qualification Claude accepts; the owner's O1 to O3 settled.
   **ACCEPTED, RAT-102 (entry 525):** built `71aa954`, corrected `ffb92b7`, reviewer FINAL PASS, the owner's
-  Windows proof in DEV. H-1 v28 ratified, RAT-103 (entry 526); H-2 v26, RAT-104 (entry 527). **Phase 3 reduced,
-  agreed in principle by all three (entries 528, 529): MR12 (MAIN) and MR8; MR13 and the rest deferred.
-  Waiting on the owner: MR2's lines in or out, and his specific go for the short amendment. NO implementation GO.**
+  Windows proof in DEV. H-1 v28 ratified, RAT-103 (entry 526); H-2 v26, RAT-104 (entry 527). **Phase 3 reduced to
+  MR12 (MAIN) and MR8 (entries 528 to 530; MR2 out for now). Amendment candidate `eb4eeba`: waiting on the
+  reviewer's reading, then the owner's ratification (RAT-105). NO implementation GO.**
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour

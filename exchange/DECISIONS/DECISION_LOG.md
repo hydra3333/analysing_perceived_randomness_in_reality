@@ -12294,3 +12294,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
   preference"); and his specific go for the short focused amendment of the governing design (his word of entry
   528: no design or development without one). **No implementation GO.**
 - Next numbers: EX_334 (Claude's); entry 530; RAT-105.
+
+## 530. 30 November 2026, 22:35 - OWNER: MR2 out for now; go for the phase 3 amendment, for the reviewer's reading
+
+- **The owner:** "1. agree MR2's descriptive lines out for now. 2. agreed go to the extent the proposal formed goes
+  to chatgpt for review." So phase 3 is option B exactly: MR12 (main barrel) and MR8.
+- **The candidate (`eb4eeba`; Fable):** `exchange/Claude_Reporting_Phase_3_Amendment_v0_1_20261130.md`, an amendment
+  of RAT-74 section A13's line for phase 3 alone. It carries the agreed scope, the principle for later additions,
+  and what is deferred and what each would need. **For the reviewer's reading, four points of Claude's:**
+  - **P3-3, MR12's chance exact, through MR1's machinery** (weights and chances given as arguments; a BRACKET, so
+    nothing new downstream), on a grid of its own. Evidence: the track table has no approximate figures, so a
+    labelled normal figure would need a path of its own; and the normal figure flatters (a normal Z of 3.00 at 450
+    Powerball draws is exactly about 2.86). Cost, timed in the cloud for 450 draws: 0.7 s a game at 100 steps a
+    bit (bracket too wide), 10 s at 1,000 (2.85 to 2.88), 174 s at MR1's 10,000. Proposed: about 1,000 steps a
+    bit; R3's labelled normal figure only if the owner's measured time is unwelcome, by agreement.
+  - **P3-4, MR8 read at both ends** (P_lo, the chance of a longest run of at most R, beside R3's P_up).
+  - **P3-5, one sort a measure, by Z,** each with a text file by default (the owner's to choose).
+  - **P3-6,** the first of several equal longest runs is shown; MR8's "luck" column is the fair-draw mean longest
+    run (2.64 for 450 Powerball draws, 1.82 for Oz Lotto).
+- **Tests in scope would become** 2,640 for Powerball's forty methods (from 2,480) and 1,880 for Oz Lotto (1,720).
+- **Next:** the reviewer's reading; then the owner's ratification (RAT-105). **No implementation GO.**
+- Next numbers: EX_334 (Claude's); entry 531; RAT-105.
