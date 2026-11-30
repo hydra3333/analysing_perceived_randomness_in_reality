@@ -11948,3 +11948,18 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next, each on the owner's go:** in DEV `git pull` then `Make_Installable.bat INFRA`, the flag committed;
   `Install.bat PROD`; `Copy_From_PROD.bat both QA`. Then H-1's refresh; then the method template (Fable).
 - Next numbers: EX_334 (Claude's); entry 513; RAT-99.
+
+## 513. 30 November 2026, 19:48 - REVIEWER: FINAL PASS of `e062a88`, `078bf92`; OWNER: DEV look; INFRA `b648dc5`
+
+- **Reviewer:** FINAL PASS of the revised headline Z and its manual words (focused static review; the author's
+  626 pass and 26 of 26 planted faults acknowledged); nothing further asked for.
+- **The owner in DEV (output relayed):** `Run_Reports.bat` 19:33 to 19:37: both games "reports held are stale:
+  the reporting part changed"; Powerball 12,124 ranking files for 449 draws (seconds: reading 0.9, laws 48.8,
+  tables 21.3, text 78.3, CSV 45.9, workbooks 5.2, print-outs 0.3); Oz Lotto 4,721 for 236 (0.4, 10.3, 5.3, 20.9,
+  15.4, 2.0, 0.1); END "every report asked for is made and current". His look: ratified (RAT-98, entry 512).
+- **INFRA:** after `git pull` to `cc2d786`, `Make_Installable.bat INFRA`: "flagged: the infrastructure (engine
+  7010d3cec419..., updater 69f204cea1c2..., launchers 88fd605a4612...)"; committed and pushed as `b648dc5`. Claude
+  checked the flag: all four fingerprints equal the files' (reporting `1182cb62c466`). Since PROD's last install
+  (flag `3a18e21`), 16 files differ: 13 of the reporting part, the manual, the settings example and the flag.
+- **Next, on the owner's go:** `Install.bat PROD --show`, then `Install.bat PROD`; then `Copy_From_PROD.bat both QA`.
+- Next numbers: EX_334 (Claude's); entry 514; RAT-99.
