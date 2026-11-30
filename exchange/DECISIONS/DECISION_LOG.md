@@ -12275,3 +12275,22 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's reply and the owner's choice; then a focused amendment of the governing design for
   ratification. No design or implementation GO.
 - Next numbers: EX_334 (Claude's); entry 529; RAT-105.
+
+## 529. 30 November 2026, 22:22 - OWNER and REVIEWER: phase 3's reduced scope AGREED in principle (option B)
+
+- **The owner: "I concur."** The reviewer (relayed) concurs with Claude's assessment of entry 528 and now favours
+  option B: "The distinction between aggregate performance and sensitivity to temporal ordering is scientifically
+  important. MR8 provides genuinely additional sensitivity, whereas MR13 primarily provides an alternative
+  interpretation of information already captured by MR7."
+- **Agreed in principle by all three:** MR12, MAIN barrel only; MR8, with its exact fair-draw streak reference and
+  correct handling of gaps; MR13 deferred, potentially useful in the final scientific write-up; MR3, MR6, MR9,
+  MR14 and MR15 deferred, their definitions retained in R3; phases 1 and 2 not reopened; **the value-for-money
+  principle adopted for future reporting additions:** a new measure should see a scientifically different kind of
+  relationship, read existing evidence in a substantially different way, or usefully reduce the effort of finding
+  what is interesting; another valid ranking alone is not enough.
+- **The reviewer on MR12:** reuse the bracketed-tail machinery only if straightforward and worthwhile; otherwise a
+  clearly labelled APPROX_UNCALIBRATED significance.
+- **Open, the owner's:** whether MR2's descriptive lines are in phase 3 (the reviewer: "subject to the owner's
+  preference"); and his specific go for the short focused amendment of the governing design (his word of entry
+  528: no design or development without one). **No implementation GO.**
+- Next numbers: EX_334 (Claude's); entry 530; RAT-105.
