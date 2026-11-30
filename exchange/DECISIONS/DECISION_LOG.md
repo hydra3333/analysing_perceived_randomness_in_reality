@@ -12353,3 +12353,15 @@ section 17.2 (unpack it into a new folder, never over the clone).
   or run on the owner's PC until he does them himself, as for phase 2.
 - **Model:** the build is Opus work.
 - Next numbers: EX_334 (Claude's); entry 533; RAT-106.
+
+## 533. 1 December 2026, 06:24 - OWNER: RAT-106, H-1 v29 ratified; the phase 3 implementation GO in effect
+
+- **RAT-106:** the owner: "ratified": H-1 v29, the Claude web chat's handover, candidate `09a0b8a` in
+  `exchange/HANDOVER_2026_11_30/`. Installed in `doc/HANDOVER/` with its blurb, its status, "handovers in force",
+  its entry table and its numbers set as ratified. `doc/HANDOVER/Claude_Primary_Handover_H1_v29.md` SHA-256
+  `78d20c2714a0f30f1e2dcda60bb58d731df0e33cc7aab08dd63e328d60590c74`. H-1 v28 (RAT-103) is history.
+- **The implementation GO of entry 532 is in effect** (the refresh is done): P3-S1 (MR12), P3-S2 (MR8), P3-S3 (the
+  manual), on Opus, each for the reviewer's reading.
+- **If the Claude chat ends:** the blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v29_introductory_blurb.md`; the
+  new chat reads H-1 v29 and its section 0, then the decision log from entry 526. **The reviewer:** H-2 v26.
+- Next numbers: EX_334 (Claude's); entry 534; RAT-107.
