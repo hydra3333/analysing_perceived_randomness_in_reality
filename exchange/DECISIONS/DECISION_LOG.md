@@ -11671,3 +11671,32 @@ section 17.2 (unpack it into a new folder, never over the clone).
   them is affected.
 - **Next:** the owner ratifies amendment A1 or asks for changes; the reviewer refreshes H-2; Claude (Opus): P2-S3.
 - Next numbers: EX_334 (Claude's); entry 498; RAT-95.
+
+## 498. 30 November 2026, 12:12 - OWNER: RAT-95, amendment A1 ratified; RAT-96, H-2 v24 recorded
+
+- **The reviewer, relayed by the owner:** it read the whole of amendment A1 (`6f02c3a`) and found it records the
+  consensus faithfully (D1 to D5, S4-C01 to C03, the running totals' conditions, stage 9), and the roadmap's
+  changes satisfactory. One editorial correction: section 6C's general sentence ("a positive figure would mean
+  the method's favoured numbers are drawn more often ...") contradicts section 2.5 for MR10.BOTTOM and MR11;
+  replaced by: "The direction of a shaded figure depends on the measure concerned. If the relationship were
+  genuine, it might reveal predictive or inverse-predictive information. Read the figure according to its
+  measure's definition." "I recommend owner ratification of A1 with that correction."
+- **The owner: "I ratify amendment A1 with the reviewer's correction; go".** **RAT-95.** The correction is made
+  as v0.2 (`exchange/Claude_Reporting_Phase_2_Amendment_A1_v0_2_20261130.md`; v0.1 kept unchanged; nothing else
+  changed), installed in `doc/` with its heading alone changed:
+  `doc/Predictive_Randomness_Reporting_Phase_2_Amendment_A1_v0_2.md` (SHA-256 `7f0ea01e9316...`).
+  **RAT-92 is read with it:** its sections 4.1, 5, 5.7 and 6 and its slice list are replaced; P2-S5 postponed.
+- **RAT-96: the reviewer's handover H-2 v24 is in force**, ratified in advance by the owner (entries 493, 496):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v24_20261130.md` (`9de5070`;
+  SHA-256 `297fef8d98f9...`) and its opening blurb beside it (`94f44fa`). It supersedes H-2 v23 (RAT-93).
+  **Checked by Claude before recording:** both files end "END.", ASCII and CRLF throughout; against v23 only
+  section 6F's heading among the headings, and the cutoff (entry 497, `4f38e84`), commits, fingerprints, test
+  counts and RAT numbers agree with the records.
+- **Pointers brought up to date:** H-1 v26 (to H-2 v24, RAT-96, and the ratified A1, RAT-95; SHA-256 now
+  `a03cbcc8883b...`), its opening blurb, `doc/ROADMAP.md` (stage 1's status names A1), the continuity page.
+- **Also on main, for the roadmap's stage 6 discussion and not for now:** a proposal by the reviewer at the
+  owner's request, `doc/ChatGPT_Proposed_Collaborative_New_Method_Workflow_v0_1_20261130.md` (`ed23811`,
+  committed by the owner): how two AIs might share the design of new methods (a role trial). "No role change ...
+  is authorised by this paper"; Claude's view is to be given at stage 6.
+- **Next (Claude, Opus):** P2-S3, the Draw detail sheets with A1's running totals.
+- Next numbers: EX_334 (Claude's); entry 499; RAT-97.

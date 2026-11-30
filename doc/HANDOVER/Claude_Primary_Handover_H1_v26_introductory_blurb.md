@@ -24,7 +24,7 @@ presentation slice (column groups, colours, formats, the agreed sorts), passed b
 three trees on 30 November with no rebuild. The same day phase 2 of the reporting part was designed and ratified
 (RAT-92) and its first two slices passed (MR16, the hit rates; the method table), in DEV's source only; then the
 three of us agreed a simpler end to phase 2 (one shading rule on each Z in place of most of P2-S4, the charts
-postponed), written down as amendment A1 for my ratification. NOW (H-1 v26 section 8, item 1): P2-S3, the Draw
+postponed), written down as amendment A1, which I ratified (RAT-95). NOW (H-1 v26 section 8, item 1): P2-S3, the Draw
 detail sheets; then the simplified P2-S4, P2-S6 (the manual), the measurement in DEV and one install of PROD and
 QA, each on my go; then phase 3. Nothing is on hold, and nothing is authorised on my PC beyond what I run myself.
 

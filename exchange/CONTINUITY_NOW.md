@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 11:52 Australia/Adelaide (entry 497: amendment A1; RAT-94, H-1 v26).
+**Last updated:** 30 November 2026, 12:12 Australia/Adelaide (entry 498: RAT-95, A1; RAT-96, H-2 v24).
 
 ## For the owner: NOW
 
+- **RAT-95: AMENDMENT A1 RATIFIED; RAT-96: H-2 v24 IN FORCE (entry 498; 30 November 2026).** A1:
+  `doc/Predictive_Randomness_Reporting_Phase_2_Amendment_A1_v0_2.md` (RAT-92 is read with it).
+  **Now (Claude, Opus):** P2-S3, the Draw detail sheets with the running totals. **In force:** H-1 v26 (RAT-94),
+  H-2 v24 (RAT-96).
 - **AMENDMENT A1 OF RAT-92 IS WRITTEN FOR RATIFICATION; RAT-94: H-1 v26 IS IN FORCE (entry 497; 30 November
   2026).** A1: `exchange/Claude_Reporting_Phase_2_Amendment_A1_v0_1_20261130.md` (`6f02c3a`).
   **Waiting on the owner:** ratification of A1 (it would be RAT-95). **Waiting on the reviewer:** its H-2
@@ -1713,6 +1717,9 @@ durable EX messages are authoritative.
 
 ## If a chat ends
 
+- **From RAT-96 (entry 498; 30 November 2026): ChatGPT reviewer chat ended:** the blurb
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v24_20261130_introductory_blurb.md`, then the decision log from
+  entry 497. **Claude chat ended:** as the RAT-94 bullet says (H-1 v26).
 - **From RAT-94 (entry 497; 30 November 2026): Claude chat ended, or a new one is started:** the blurb
   `doc/HANDOVER/Claude_Primary_Handover_H1_v26_introductory_blurb.md`; the new chat reads H-1 v26 and what its section 0
   lists, then the decision log from entry 481. **ChatGPT reviewer chat ended:** as the RAT-93 bullet says (H-2 v23),
@@ -1847,6 +1854,12 @@ build the staged slice 3 tree for reading.
   top of slice 2's tree. Next free EX number after `git fetch`: EX_244 at the time of writing.
 
 ## Installed handovers (authoritative)
+
+**From RAT-96 (30 November 2026, entry 498): for the reviewer, H-2 v24
+(`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v24_20261130.md`, SHA-256
+`297fef8d98f9dcd91d00547d2e362e823ab9009737150fe512be617e434b69a8`). H-2 v23 (RAT-93) is history. H-1 v26's SHA-256, after its
+pointers were brought up to H-2 v24 and to amendment A1 (RAT-95), is
+`a03cbcc8883bce65d0799af8dafaf43177c0882dc52166e907da80b7cef360d3`.**
 
 **From RAT-94 (30 November 2026, entry 497): for Claude, H-1 v26
 (`doc/HANDOVER/Claude_Primary_Handover_H1_v26.md`, SHA-256

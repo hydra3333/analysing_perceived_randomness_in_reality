@@ -44,10 +44,11 @@ Read, in this order, and check what you read against the repository:
       (Part A the design, Part B amendment A1; A13 is phases 2 and 3); and its supplementary addition, RAT-80,
       `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`;
     - **the phase 2 design, RAT-92 (entry 488): `doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md`,**
-      **read with its amendment A1:** `exchange/Claude_Reporting_Phase_2_Amendment_A1_v0_1_20261130.md`
-      (`6f02c3a`; the consensus of entry 496, for the owner's ratification; once ratified it is installed in
-      `doc/` beside RAT-92). The amendment replaces RAT-92's sections 4.1, 5, 5.7 and 6 and its slice list;
-      the measures, tables, files and yardsticks of RAT-92 stand;
+      **read with its amendment A1, RAT-95 (entry 498):**
+      `doc/Predictive_Randomness_Reporting_Phase_2_Amendment_A1_v0_2.md` (the consensus of entry 496, with the
+      reviewer's one editorial correction; its candidates v0.1 and v0.2 in `exchange/`). The amendment replaces
+      RAT-92's sections 4.1, 5, 5.7 and 6 and its slice list; the measures, tables, files and yardsticks of
+      RAT-92 stand;
     - **phase 2 as committed, each slice with its corrections and the reviewer's FINAL PASS:** P2-S1 (MR16, the
       hit rates) `06f7cab`, `e99d814`; P2-S2 (the method table) `73b5de1`, `f46ff1f`. **Read each commit's
       message:** it says where each rule is in the code and which test proves it;
@@ -58,7 +59,7 @@ Read, in this order, and check what you read against the repository:
       `deploy/compare_science_with_backup.py`, and their tests;
     - R3 v0.5 section 17 (`doc/Predictive_Randomness_Evaluation_and_Reporting_Specifications_R3_v0_5.md`), the
       source of every measure's definition: **phase 3 is built from it;**
-    - the reviewer's handover H-2 v23, sections 6D to 6F (a refresh, H-2 v24, is requested at entry 497);
+    - the reviewer's handover H-2 v24, sections 6D to 6F;
     - Claude's reply to the three proposals (`03c02cc`), with decisions D1 to D5:
       `exchange/Claude_Reply_To_The_Three_Proposals_Phase_2_Simplification_v0_1_20261130.md`.
 11. **The tidy, stage 3, which waits:** `exchange/Claude_Tree_Tidy_Inventory_And_Procedure_v0_1_20261128.md` and
@@ -75,8 +76,8 @@ expected outcome is a carefully measured null. It is speculative research, and t
 - **The project owner** (GitHub `hydra3333`): sole decider and authoriser. **Never write his personal name in
   anything committed.** He relays between the two AI chats.
 - **The Claude web chat (you):** the primary designer and coder.
-- **The ChatGPT chat:** the independent reviewer. Its handover in force is **H-2 v23**
-  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v23_20261130.md` and its blurb beside it; RAT-93, entry 493). It
+- **The ChatGPT chat:** the independent reviewer. Its handover in force is **H-2 v24**
+  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v24_20261130.md` and its blurb beside it; RAT-96, entry 498). It
   commits its own files; never edit them unless the owner asks for that one change. It reads each commit from
   GitHub and runs nothing. Open reviewer findings: none.
 - **Claude Code on the owner's PC:** a local runner only, under its rulebook v0.8 (RAT-66) and the permission
@@ -290,15 +291,13 @@ The operations manual says how it is used; the scheme and the README say how it 
   one fixed shading rule on each Z of the Methods, Rankings and At a glance sheets (tan at 2, 2.5 and 3 from
   nought, bold from 3, blue for a valid crossing of the game's yardstick alone, approximate figures in italics),
   At a glance with fixed columns, running totals on P2-S3's Draw detail, the charts postponed. **Amendment A1**
-  writes it down for the owner's ratification (`6f02c3a`; it would be RAT-95).
-- **Next:** the owner ratifies amendment A1 (or asks for changes); the reviewer refreshes H-2; then **P2-S3**
-  (section 8, item 1), on Opus.
+  writes it down: ratified, RAT-95 (entry 498).
+- **Next: P2-S3** (section 8, item 1), on Opus.
 - **The tests:** 589 in `a_p_r_i_r_DEV`, all passing in the cloud in about four and a half minutes; pyflakes
   clean; the file-form check finds no fault in 297 files.
-- **The reviewer:** a new ChatGPT chat since entry 494, under H-2 v23 (RAT-93). It checks each commit from GitHub
-  and runs nothing; it read P2-S2 and its corrections carefully and reproduced a floating-point fault itself.
-- **Handovers in force:** this one (RAT-94); H-2 v23 (RAT-93, entry 493), the reviewer's own, with H-2 v24
-  requested.
+- **The reviewer:** a new ChatGPT chat since entry 494, now under H-2 v24 (RAT-96). It checks each commit from
+  GitHub and runs nothing; it read P2-S2 and its corrections carefully and reproduced a floating-point fault itself.
+- **Handovers in force:** this one (RAT-94); H-2 v24 (RAT-96, entry 498), the reviewer's own.
 - **Authorised on the owner's PC:** nothing beyond what he runs himself. **Open reviewer findings:** none.
 
 | Entry | What |
@@ -612,7 +611,8 @@ direction.
   tidying. Lines of documents at most 120 characters.
 - **Commit trailer:** the attribution lines the session gives you.
 - **Numbers at this writing:** next EX is EX_334 (Claude's); next decision log entry 498; this document is
-  RAT-94; amendment A1 would be RAT-95. The decision log's last line is the authority.
+  RAT-94; amendment A1 is RAT-95 and H-2 v24 RAT-96 (entry 498); the next free is RAT-97. The decision log's
+  last line is the authority.
 
 ## 10. Taking over
 
