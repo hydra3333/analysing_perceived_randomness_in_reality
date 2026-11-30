@@ -12135,3 +12135,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Model:** the build is Opus work; the session was on Fable when the GO came, so Claude paused for the owner to
   switch (his standing rule).
 - Next numbers: EX_334 (Claude's); entry 522; RAT-102.
+
+## 522. 30 November 2026, 21:17 - CLAUDE: the method template built and proved (`71aa954`)
+
+- **Model:** the owner first thought of Fable (his weekly allowance resets tomorrow), then switched to Opus as
+  recommended; built on Opus.
+- **`71aa954`** in `a_p_r_i_r_DEV/method_template/`: the seven inert payload files (`payload/E_990/`), README,
+  specification outline, `diagnostic_cases.py` (13 cases of the template's proof, 9 generic for any method; the
+  read-only interface check of a named living variant), `diagnose.py` (`template` and `<family>/<variant>`; exits
+  0, 1, 2); and `tests/test_research_method_template.py`, the permanent regression and the copyable pattern for a
+  method's own tests (the demonstration's draws and hand-worked answers in one marked block at its top).
+- **Evidence (cloud, Linux, Python 3.15; not yet the owner's PC):** `diagnose.py template` 13 of 13 in about 2 s,
+  real engine and a real job, both games; interface check PASS on E_009/EXP_DECAY_5_6_V1 (scores),
+  E_006/BETA_BERNOULLI_FULL_MEMORY_V1 (probabilities) and E_008/HIER_PERIODS_P13_V1 (minimum 26: its short target
+  reported, not judged); 42 new tests; suite 668 pass. Planted faults: 14 in the payload all caught; 30 in the
+  proof's own code, 27 caught; the 3 not caught guard against engine changes and no payload fault can reach them.
+  pyflakes and file form clean. **No fingerprint moved** (engine `7010d3cec419`, updater `69f204cea1c2`,
+  reporting `1182cb62c466`, launchers `88fd605a4612`): the INFRA flag stands; nothing to install.
+- **Next:** the reviewer's implementation review; then the owner, after `git pull`, runs `diagnose.py template`
+  once in DEV; his acceptance. The manual's section 4 and the measured backup size wait for the next ordinary
+  install (D6, D19).
+- Next numbers: EX_334 (Claude's); entry 523; RAT-102.

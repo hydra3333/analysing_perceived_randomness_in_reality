@@ -4,15 +4,15 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 20:47 Australia/Adelaide (entry 521: RAT-101; template implementation GO).
+**Last updated:** 30 November 2026, 21:17 Australia/Adelaide (entry 522: the method template built, 71aa954).
 
 ## For the owner: NOW
 
 - **PHASE 2 OF THE REPORTING PART IS INSTALLED IN ALL THREE TREES (entry 519; 30 November 2026).** Reporting
   `1182cb62c466`; no rebuild; no STOP; a backup is about 189 MB. **THE METHOD TEMPLATE:** Claude's examination
   (`bb4cf4b`) AGREED by the reviewer with one qualification Claude accepts; the owner's O1 to O3 settled.
-  Design v0.3 (`98b5047`, `324714b`) **RATIFIED, RAT-101; IMPLEMENTATION GO (entry 521).** Claude builds it on
-  Opus (no engine file, no INFRA, no install); then the reviewer's review; the owner runs the diagnostic in DEV.
+  Design v0.3 RATIFIED (RAT-101); **built and proved, `71aa954` (entry 522): 13 of 13; suite 668.** Waiting on:
+  the reviewer's implementation review; the owner's `diagnose.py template` in DEV; his acceptance.
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour
