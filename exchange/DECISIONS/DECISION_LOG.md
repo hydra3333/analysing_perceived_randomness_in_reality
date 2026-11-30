@@ -11994,3 +11994,30 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next, on the owner's go:** `Copy_From_PROD.bat both QA` from DEV; then, at his word, the method template
   (Fable).
 - Next numbers: EX_334 (Claude's); entry 516; RAT-100.
+
+## 516. 30 November 2026, 20:05 - OWNER: RAT-100, H-2 v25; the method template direction; QA's copy started
+
+- **RAT-100:** H-2 v25, the reviewer's handover, ratified in advance by the owner in the reviewer's chat and
+  committed by the reviewer (`64e8926`, blurb `ecd2b79`); it asks Claude to record the number.
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v25_20261130.md` SHA-256
+  `0d7f81a3852eb51dc5df6daba7a5f979b1a9d4217eeac5e9564bd105cfabb6f8`.
+  H-2 v24 (RAT-96) is history. Its section 6G.2 holds the template's design position.
+- **The owner: "copy to QA started"** (`Copy_From_PROD.bat both QA`, from DEV, about 20:05).
+- **OWNER DIRECTION (relayed paper, agreed by the owner and the reviewer): the method template.** For the template
+  only: **ChatGPT designs; Claude examines the design independently;** both resolve findings, the owner where
+  needed; the owner ratifies; **Claude implements and tests after an implementation GO;** ChatGPT reviews the
+  implementation; the owner accepts. Roles for later methods stay a separate discussion. Goals: copyable
+  boilerplate from the living methods (39 of 40 share near-identical entry-point code); proven by separately
+  runnable diagnostics on the boilerplate itself, not a separate dummy method; the method's interactions with the
+  real infrastructure, success and failure paths; simple, checkable demonstration mathematics, clearly marked for
+  removal; a development diagnostic (not an engine control) that refuses while demonstration markers remain; the
+  proof kept as a regression test; score-only and optional probability outputs; N-1, determinism, independent
+  verification, both games and barrels, TOP and WORST from one frozen ranking; least overhead. Every function
+  commented (purpose, parameters, returns with examples, refusals); KEEP, ADAPT and REMOVE AND REPLACE marks. Home
+  `a_p_r_i_r_DEV/method_template/` (outside discovery, imports, fingerprints, installs). Q1 to Q4 of the v0.2
+  ledger agreed; two simple demonstration variants; no extension built speculatively. **Asked of Claude:** an
+  independent examination of v0.2 (design `Method_Template_Detailed_Design_v0_2_DRAFT_20261130.md`, ledger
+  `Method_Template_Design_Decisions_Risks_And_Questions_v0_2_20261130.md`, with the investigation and findings)
+  against the living code, KISS, findings split into substantive and optional. **No implementation GO.**
+- **Model:** a cold design examination is Fable work: Claude suggests switching and waits.
+- Next numbers: EX_334 (Claude's); entry 517; RAT-101.
