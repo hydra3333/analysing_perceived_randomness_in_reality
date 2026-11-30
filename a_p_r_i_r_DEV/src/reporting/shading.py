@@ -82,6 +82,9 @@ KEY_WORDS = ('What the shading means. Each Z says how far a figure stands from w
              'bounded figure of a method or track whose draws were fixed in advance (grid as declared). A bracket '
              'or a bound is judged by its end nearer nought. Italics mark an approximate figure (MR5, MR10, '
              'MR10.BOTTOM): a description, never blue, and not shaded for a method with fewer than 30 scored draws.')
+REFERENCE_WORDS = ('Each "for scale" count is an illustration for scale: what that many ideal, independent standard-'
+                   'normal figures would give. It is not a calibrated expectation for this collection of exact '
+                   'discrete, approximate and selection-unverified figures, which depend on one another.')
 SCALE_WORDS = ('How busy should this be? Even if every method were pure luck, some figures would be shaded: the '
                'reference beside each count is what that many ideal, independent figures would give, for scale. These '
                'figures are not independent (a method\'s measures are views of one ranking; a track\'s are worked from '
@@ -260,6 +263,7 @@ def summary_lines(eligible: list, list_yardstick, yardstick, unit: str) -> list:
     shaded = [sum(1 for item in eligible if item.shade.level >= level) for level in (1, 2, 3)]
     blue = sum(1 for item in eligible if item.shade.blue)
     scale = [count * chance for chance in REFERENCE_CHANCES]
+    blue_scale = None if yardstick is None else count * math.erfc(yardstick / math.sqrt(2.0))
     lines = [KEY_WORDS, '',
              f'Figures eligible for shading in this table: {count} (each test of each {unit} with a defined Z, once).',
              f'Shaded (2 or more from nought): {shaded[0]}; for scale, {count} ideal independent figures would give '
@@ -267,7 +271,9 @@ def summary_lines(eligible: list, list_yardstick, yardstick, unit: str) -> list:
              f'Tan or stronger (2.5 or more): {shaded[1]}; for scale, about {scale[1]:.1f}.',
              f'Deep tan and bold (3 or more): {shaded[2]}; for scale, about {scale[2]:.1f}.',
              f'Blue (beyond the game\'s yardstick{"" if yardstick is None else f" of {yardstick:.2f}"}, exact or '
-             f'safely bounded, grid as declared): {blue}.', SCALE_WORDS, '']
+             f'safely bounded, grid as declared): {blue}'
+             + ('.' if blue_scale is None else f'; for scale, about {blue_scale:.4f}.'),
+             REFERENCE_WORDS, SCALE_WORDS, '']
     strong = sorted((item for item in eligible if item.shade.blue or item.shade.level == len(MARKS)),
                     key=lambda item: -magnitude(item.low, item.high))
     lines.append('The bold and blue figures, strongest first:' if strong else

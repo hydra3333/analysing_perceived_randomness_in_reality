@@ -91,6 +91,9 @@ METHODS_SHEET = 'Methods'
 # words), its two counts, and its words at the top (A1 6D).
 GLANCE_SHEET, GLANCE_TOP = 'At a glance', 3
 GLANCE_COUNTS = ('tests_at_plus_2', 'tests_at_minus_2')
+# About how many characters of the words at the top of At a glance stand on one line of their merged cell, for
+# the row's height (the cell spans the whole table; a lower figure only leaves room to spare).
+GLANCE_WRAP_AT = 150
 GLANCE_COUNT_WORDS = {
     'tests_at_plus_2': 'of the track\'s distinct tests, how many stand 2 or more above luck, by the end of the figure '
                        'nearer nought (all its tests, not only those shown here)',
@@ -618,12 +621,13 @@ def write_at_a_glance(book, table) -> None:
     shades, eligible = shading.track_shades(table)
     sheet = book.add_worksheet(GLANCE_SHEET)
     bold, wrap = book.add_format({'bold': True}), book.add_format({})
-    sheet.write_string(0, 0, f'AT A GLANCE - {laws.game_id} - through draw {table.draw}', bold)
-    sheet.write_string(1, 0, GLANCE_WORDS, wrap)
     write_table_rows(book, sheet, 'AtAGlance', names, shown, list(range(len(names))), cell_format,
                      lambda row, measure: shades.get((row[0], row[1]), {}).get(measure), top=GLANCE_TOP)
     sheet.freeze_panes(GLANCE_TOP + 1, 2)
-    sheet.autofit()
+    sheet.autofit()                         # the table's columns first, so that the words above do not widen them
+    sheet.write_string(0, 0, f'AT A GLANCE - {laws.game_id} - through draw {table.draw}', bold)
+    sheet.merge_range(1, 0, 1, len(names) - 1, GLANCE_WORDS, book.add_format({'text_wrap': True, 'valign': 'top'}))
+    sheet.set_row(1, LINE_HEIGHT * len(textwrap.wrap(GLANCE_WORDS, GLANCE_WRAP_AT)))
     lists = measures.yardsticks(table.tracks_with_scores, table.tests_in_scope)
     below = [f'Game: {laws.game_id}. Runs to draw: {table.draw}. Tree: {table.records.role}. Tracks: '
              f'{len(table.measured)}; with scores: {table.tracks_with_scores}. The lines below concern the whole '

@@ -71,6 +71,10 @@ class Sheet:
             int(float(pane.get('ySplit', '0'))), int(float(pane.get('xSplit', '0'))))
         self.height = max((row for row, _ in self.cells), default=0)
         self.width = max((column for _, column in self.cells), default=0)
+        self.column_widths = {}
+        for entry in root.iter(f'{MAIN}col'):
+            for column in range(int(entry.get('min')), int(entry.get('max')) + 1):
+                self.column_widths[column] = float(entry.get('width', '0'))
 
     def value(self, row: int, column: int):
         """A cell's value: a float, words, or None for an empty or absent cell."""

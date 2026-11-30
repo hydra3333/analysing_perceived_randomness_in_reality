@@ -187,6 +187,11 @@ class TheTables(unittest.TestCase):
         self.assertEqual(lines[0], sh.KEY_WORDS)
         self.assertEqual(lines[-1], sh.MEANING_WORDS)
         self.assertIn(sh.SCALE_WORDS, lines)
+        self.assertIn(sh.REFERENCE_WORDS, lines)
+        blue_line = next(line for line in lines if line.startswith('Blue ('))
+        self.assertTrue(blue_line.endswith(f'; for scale, about {count * math.erfc(YARD / math.sqrt(2)):.4f}.'),
+                        blue_line)
+        self.assertIn('not a calibrated expectation', sh.REFERENCE_WORDS)
         many = [eligible[0]] * (sh.LISTED_AT_MOST + 3)
         many = [replace_shade(item, sh.Shade(3, False, False)) for item in many]
         self.assertEqual(sh.summary_lines(many, 3.0, YARD, 'track')[-3], '... and 3 more.')
@@ -252,6 +257,11 @@ class TheSheets(unittest.TestCase):
             self.assertEqual(sheet.row(top), wb.glance_columns(laws))
             self.assertEqual(sheet.value(1, 1), f'AT A GLANCE - {laws.game_id} - through draw {table.draw}')
             self.assertEqual(sheet.value(2, 1), wb.GLANCE_WORDS)
+            # The reviewer's P2-S4-C02: the words at the top are written after the columns are fitted, so the
+            # frozen first column keeps the width of the track names, and the words wrap across the table.
+            self.assertLess(sheet.column_widths.get(1, 0), 40, 'the first column is not widened by the words')
+            self.assertTrue(any(ref.startswith('A2:') for ref in sheet.merged))
+            self.assertGreater(sheet.heights.get(2, 0), 15, 'the words\' row is tall enough to read')
             header, values = rr.table_values(table)
             values = wb.opening_order(header, values)
             for offset, row in enumerate(values, start=top + 1):
