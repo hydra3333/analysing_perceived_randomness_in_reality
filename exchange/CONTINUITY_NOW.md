@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 19:48 Australia/Adelaide (entry 513: FINAL PASS; INFRA flagged b648dc5).
+**Last updated:** 30 November 2026, 20:02 Australia/Adelaide (entry 514: phase 2 installed in PROD).
 
 ## For the owner: NOW
 
@@ -13,8 +13,8 @@ durable EX messages are authoritative.
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour
   key. Built `9ddd9ad`, manual `7dc375f`: **FINAL PASS (entry 508); every phase 2 slice passed; S6-C03 closed.**
   RAT-97: manual section 2 ratified (entry 509). **Revised after the owner's look (entry 510): dark red and dark
-  blue, moved.** FINAL PASS; RAT-98; **INFRA flagged `b648dc5` (entry 513).** Next, on the owner's go:
-  `Install.bat PROD`, then `Copy_From_PROD.bat both QA`; then H-1's refresh.
+  blue, moved.** FINAL PASS; RAT-98; INFRA `b648dc5`; **installed in PROD (entry 514).** Next, on the owner's
+  go: `Copy_From_PROD.bat both QA` (from DEV). H-1 v27 candidate `6e265f2` for ratification.
 - **P2-S6: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 504; 30 November 2026): `68746f3`.** The manual is a
   primary operational deliverable (the owner). **Waiting on the reviewer:** its recheck. **Now (the owner, with
   Claude):** the closeout in DEV: pull, `Run_Reports.bat` (it remakes every draw: the measurement), the look in

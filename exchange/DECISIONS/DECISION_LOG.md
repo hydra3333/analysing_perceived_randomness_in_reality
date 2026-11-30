@@ -11963,3 +11963,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
   (flag `3a18e21`), 16 files differ: 13 of the reporting part, the manual, the settings example and the flag.
 - **Next, on the owner's go:** `Install.bat PROD --show`, then `Install.bat PROD`; then `Copy_From_PROD.bat both QA`.
 - Next numbers: EX_334 (Claude's); entry 514; RAT-99.
+
+## 514. 30 November 2026, 20:02 - OWNER: phase 2 of the reporting part installed in PROD
+
+- **From DEV (output relayed):** `Install.bat PROD --show`, then `Install.bat PROD`: "infrastructure: 15 files
+  added or replaced, 0 removed. The engine's fingerprint is the same ...: no forecast or score is made again on its
+  account." Backup `T:\a_p_r_i_r_backups\PROD\PROD_20261130_195043_before_install.zip`; "Installed into the PROD
+  tree: 15 infrastructure files, 0 methods"; PROD's own job (updater left out), 19:52 to 20:01: Powerball through
+  1593, "written: 0 forecasts, 0 scores, 0 series files, 12127 report files", prevailing OV-1 "starts at draw 1594;
+  no line yet"; Oz Lotto through 1710, 0, 0, 0, 4724 report files, "starts at draw 1711; no line yet"; backup
+  `PROD_20261130_195932_after_job.zip`; "Install finished: the PROD tree has the software and its results are up
+  to date with it." **No STOP.**
+- **Against Claude's expectation:** 15 files, not about 16: the flag file `I_AM_INSTALLABLE` is never copied by
+  `Install` (H-1 section 5), so the 15 are 13 of the reporting part, the manual and the settings example.
+  12,127 and 4,724 report files: every draw's ranking files (12,124 and 4,721, as in DEV) and three companion
+  texts at the folder's top, one for each CSV (phase 1 had one).
+- **Next, on the owner's go:** `Copy_From_PROD.bat both QA` from DEV. **The owner: "boilerplate next ? please
+  wait."** Claude waits for his word before the method template.
+- Next numbers: EX_334 (Claude's); entry 515; RAT-99.
