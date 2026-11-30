@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 11:32 Australia/Adelaide (entry 494: the reply to the three proposals).
+**Last updated:** 30 November 2026, 12:10 Australia/Adelaide (entry 495: P2-S2 corrected, f46ff1f; D1 to D5).
 
 ## For the owner: NOW
 
+- **P2-S2: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 495; 30 November 2026): `f46ff1f`.** Four
+  corrections (far tails as bounds; MR10 on a flat ranking; the approximate tests counted; MR11's wins and ties).
+  **The owner: yes to D1 to D5** of the reply to the three proposals. **Waiting on the reviewer:** its recheck
+  of `f46ff1f` and its view of D1 to D5. **Next (Claude, Opus):** P2-S3 as agreed. Nothing to install yet.
 - **CLAUDE'S REPLY TO THE THREE PROPOSALS IS WRITTEN (entry 494; 30 November 2026): `03c02cc`,**
   `exchange/Claude_Reply_To_The_Three_Proposals_Phase_2_Simplification_v0_1_20261130.md`.
   A proposal: one shading rule on each Z cell in place of most of P2-S4; the charts postponed; five decisions

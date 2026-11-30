@@ -11596,3 +11596,29 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Waiting on:** the reviewer's reading of P2-S2, and the owner's and the reviewer's views of the reply.
   **Next (Claude, Opus):** P2-S3 as agreed.
 - Next numbers: EX_334 (Claude's); entry 495; RAT-94.
+
+## 495. 30 November 2026, 12:10 - REVIEWER: CONDITIONAL PASS of P2-S2; corrected (f46ff1f); the owner: yes to D1 to D5
+
+- **The reviewer (the new chat), relayed by the owner: "INDEPENDENT REVIEW - P2-S2, 73b5de1, entry 492. Verdict:
+  CONDITIONAL PASS."** The mathematics of MR5, MR5.FROZEN, MR10, MR10.BOTTOM and MR11 accepted, and the frozen
+  law, tail directions, tie-dependent moments, sign test, separate barrels and game-wide counts. Four
+  corrections: **C01** an exact law's tail below the reporting limit (MR5.FROZEN) placed by an infinity, its
+  upper bound lost, its text and worked example wrong; **C02** MR10 on a flat ranking gave a false Z from
+  rounding (the reviewer reproduced about -3.332 for Powerball and +3.243 for Oz Lotto; Claude confirmed both);
+  **C03** the yardsticks to count the approximate tests (240 of 2480, 120 of 1720) and say their crossings are
+  descriptive (RAT-92 section 7); **C04** MR11's text reports to show TOP's wins, WORST's wins and ties. A
+  qualification: the digest check compares recorded fields, and the ranking check did not test score order.
+  "P2-S3 may proceed using the corrected shared computations. Focused recheck of the corrections only."
+- **Corrected: `f46ff1f`**, reporting part only; engine and updater unchanged; reporting `af6659fb8f7d` becomes
+  `65c9bae230ef`. C01: a bound handled as the track table handles one (provisional key; the method sorts now use
+  the track table's own ordering, shared; both ends of each tail and of Z kept; the shared worded example).
+  C02: a flat ranking's gain set exactly to its expectation, no spread. C03: one shared sentence with the actual
+  count, in the track and method reports, the method CSV and the Fair reference. C04: three columns. And the
+  ranking is now refused unless it runs from the highest score to the lowest; the digest check is described as
+  what it is. 589 tests pass; 14 planted faults caught.
+- **The owner, on Claude's reply to the three proposals (`03c02cc`, entry 494): "yes to D1 D2 D3 D4 D5"**, and on
+  being told that D4 puts the same shading on the Rankings and At a glance sheets as well as the Methods sheet:
+  "keep yes to D4". **Waiting on the reviewer:** its view of D1 to D5; then the consensus is recorded (the
+  roadmap, an amendment of RAT-92 for the owner's ratification, H-1 and H-2). Nothing of it is built until then.
+- **Next:** the reviewer's recheck of `f46ff1f` and its view of D1 to D5. **Claude (Opus):** P2-S3 as agreed.
+- Next numbers: EX_334 (Claude's); entry 496; RAT-94.
