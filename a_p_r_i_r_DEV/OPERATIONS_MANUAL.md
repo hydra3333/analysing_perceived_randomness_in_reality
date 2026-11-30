@@ -14,7 +14,10 @@ QA; decision log entries 459 to 466).
 (section 3, Appendix B), ratified by the owner in advance (entry 452), is ratified since the reviewer's final pass
 of it (entry 455). Section 2's words on how the Rankings sheet is set out, the grouped columns of the CSV and
 the gold shading of a prize (the presentation slice, entries 470 to 475) are **ratified by the owner, RAT-90
-(entry 476),** after the reviewer's FINAL PASS of them (entry 475).
+(entry 476),** after the reviewer's FINAL PASS of them (entry 475). **Section 2's words for phase 2 of the
+reporting part** (RAT-92 with its amendment A1, RAT-95: MR16, the method table, the Methods, Hit rates, At a
+glance and Draw detail sheets, the shading of each Z; slice P2-S6, decision log entry 503) **await the owner's
+ratification.**
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -170,10 +173,12 @@ file name (`d01593`); no report orders or groups anything by date.
 
 | Where, in the reports folder | File | What it is |
 |---|---|---|
-| `rankings\d<draw>\` | `rank_<GAME>_d<draw>_<sort>_<title>.txt` | a **ranking report**: every track as it stood at that draw, ordered by one sort; one file for each sort switched on |
+| `rankings\d<draw>\` | `rank_<GAME>_d<draw>_<sort>_<title>.txt` | a **ranking report**: every track as it stood at that draw, ordered by one sort; one file for each sort switched on. A sort of the method table (MR5 on) gives a **METHOD RANKING** report, one row a method |
 | `rankings\d<draw>\` | `rank_<GAME>_d<draw>.csv` | every track with every value of every measure and a rank for every sort, one row a track |
-| `rankings\d<draw>\` | `rank_<GAME>_d<draw>.xlsx` | the **workbook**: the CSV's values to sort and filter, the legends, the game's fair reference and the numbers worksheet |
-| the folder itself | `rank_<GAME>_csv_columns.txt` | what every column of the CSV holds, in plain words (one file for the game) |
+| `rankings\d<draw>\` | `rank_<GAME>_d<draw>_hit_rates.csv` | MR16, the hit rates: one row for each track and kind of success, its rate and an exact interval |
+| `rankings\d<draw>\` | `rank_<GAME>_d<draw>_methods.csv` | the method table: one row a method, every value of MR5, MR5.FROZEN, MR10, MR10.BOTTOM and MR11 and a rank for every method sort |
+| `rankings\d<draw>\` | `rank_<GAME>_d<draw>.xlsx` | the **workbook**: At a glance, the CSVs' values to sort and filter with each Z shaded by how far it stands from luck, the legends, the game's fair reference, the numbers worksheet and the draw detail |
+| the folder itself | `rank_<GAME>_csv_columns.txt`, `rank_<GAME>_hit_rates_csv_columns.txt`, `rank_<GAME>_methods_csv_columns.txt` | what every column of each CSV holds, in plain words (one file each for the game) |
 | `next\` | `next_draw_<GAME>_d<draw>.txt` and `.csv` | what each method forecast for that draw |
 | `ov1\` | `ov1_prevailing_<GAME>.txt` and `.csv` | the second OV-1 series |
 | `ov1\` | `ov1_exploratory_<GAME>.txt` and `.csv` | the OV-1 series over all scored draws |
@@ -196,6 +201,11 @@ ranking, with one Powerball each in Powerball. So 40 methods give 80 tracks a ga
 own scored draws up to the draw the report runs to. If a method were useful, its TOP would do better than luck and
 its WORST worse. The reports leave out the stored lists of a method not installed in the tree and of an installed
 method that is held; every report names them on its line `Foreign lists ignored:`.
+
+**Methods.** Some measures belong to a method's whole ranking, or to its TOP and WORST together, not to one
+ticket (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11). They make up the **method table**: one row a method, 40 a game,
+so that a method is never counted twice. Each method is measured over its own scored draws, read again from its
+stored forecast list (read only, each line checked against the records).
 
 **Before and after.** Every report counts the scored forecasts that were made before their result was on file
 and those made after. "Made before the result was on file" is bookkeeping about this tree's files. It is not
@@ -229,7 +239,11 @@ and on the workbook's Legends sheet.
 | MR1-T | the owner's top-division score: 0.90 x Division 1 + 0.07 x Division 2 + 0.03 x Division 3 wins a draw; no Z | both |
 | MR4 | how often a division event happened: `C.n` Division n or better, `X.n` exactly Division n, `B.2-3` Division 2 or 3, `ANY` any prize | both; Divisions 8 and 9 Powerball only (`C.7` too, because in Oz Lotto Division 7 or better is any prize, `ANY`) |
 | MR7 | hits: `MAIN` every main-barrel number drawn, prize or not; `PB` the Powerball | both (`PB` Powerball only) |
+| MR16 | hit rates: in how many of a track's scored draws a kind of success happened (any prize, each division, at least 2, 3 or 4 main hits, the Powerball), with an exact 95 per cent interval and what 3 sigma would need. `M2`, `M3`, `M4` are tests of their own (Z sorts in the track table); the others are MR4's and MR7.PB's tests under other names, counted once | both |
 | MR17 | the whole ticket: `SUM` main plus Powerball hits; `EQ` both barrels with an equal say | Powerball only |
+| MR5 | a method: where the numbers drawn stood in its whole ranking, the mean place (numbers scored equally share the middle of their places); **approximate**. `MR5.FROZEN`: the same in the frozen order as stored; **exact** | both; each barrel |
+| MR10, MR10.BOTTOM | a method: the same weighted towards the very top, or the very foot, of its ranking (a positive MR10.BOTTOM is an inverse placement); **approximate** | both; each barrel |
+| MR11 | a method: TOP against WORST, at how many paired draws its TOP ticket had more hits than its WORST (an exact sign test; ties left out) | both; each barrel |
 
 A sort's name ends in what it orders by: `.Z`, the measure against luck (the signed Z); `.RATE`, the measure a draw
 above luck; `.RAW`, its total above luck, or the measure's own value. Several sorts of one measure are one test,
@@ -244,37 +258,53 @@ where the track did better than luck would usually allow, negative where worse. 
 it in words ("by luck about 1 track in 7 would do at least this well"). Read any Z against the yardsticks printed
 above the table: with 80 tracks and many measures, a few large Zs are expected from luck alone. The yardsticks are
 reference lines for a list fixed in advance and looked at once; these lists are looked at after every draw, so they
-are not error bounds. **Never average sigmas, ranks or chances across tracks or lists.**
+are not error bounds. **Never average sigmas, ranks or chances across tracks or lists** (a rank here is a place in a
+list; the per-draw mean ranks of the Draw detail sheet are another thing: their mean over a method's draws is its
+MR5).
+
+**What the game's yardstick counts.** Every test of the game, the tracks' and the methods': 26 a track and 10 a
+method in Powerball, 19 and 5 in Oz Lotto, for every track and method with a scored draw. With all forty methods
+that is 2,480 and 1,720 tests, and a line near 4.26 and 4.18. Of the methods' tests, 6 a method in Powerball and 3
+in Oz Lotto have **approximate** figures (MR5, MR10, MR10.BOTTOM): normal figures, not calibrated, marked
+"(approx.)" in the text and in italics in the workbook. They are counted, but a line crossed by one of them is a
+description, not a crossing; every report says how many there are.
 
 **What the chances are.** They come from each measure's exact law under fair draws, evaluated numerically (in ordinary
 64-bit arithmetic). Four kinds of figure are not one plain number: MR1's chances and Z are a bracket of two bounds
 where those differ; a tail below 1e-290 is a bound (shown `<1e-290`); a chance that is positive but too small for a
 CSV or Excel number (below about 2.2e-308) is shown `-` in its column, while its logarithm column still holds it; and
 MR0 and MR1-T are not tested at all. MR1-T has no chance and no Z; MR0 has only a side reference, the chance by luck
-of its best division or better at least once, which is not the chance of its place in the order.
+of its best division or better at least once, which is not the chance of its place in the order. MR5, MR10 and
+MR10.BOTTOM have no exact law: their Z is approximate, as above.
 
-**The tags** (in the `tags` column): `LOW_N`, fewer than 30 scored draws; `grid as declared`, every draw the
-method should have forecast has a score; `selection unverified`, some have none, with the reason and how many;
-`RETIRED from draw n`; `order not resolved`, the track's figure is a bracket that overlaps another's; `provisional
-key`, placed by one end of its bracket. A value shown as `-` is undefined, never nought. A tail shown as `<1e-290`
-lies below what ordinary arithmetic holds; the report keeps a bound for it and says which way the Z beside it is
-bounded.
+**The tags** (in the `tags` column): `LOW_N`, fewer than 30 scored draws; `grid as declared`, every draw the method
+should have forecast has a score; `selection unverified`, some have none, with the reason and how many; `RETIRED
+from draw n`; `order not resolved`, the track's figure is a bracket (or, in the method table, a bound) that overlaps
+another's; `provisional key`, placed by one end of its bracket or bound. A value shown as `-` is undefined, never
+nought. A tail shown as `<1e-290` lies below what ordinary arithmetic holds; the report keeps a bound for it and
+says which way the Z beside it is bounded.
 
 **The CSV** holds everything, whatever is switched off: one row a track, every value of every measure, both tails
 and their logarithms, both sigmas, the Z and its bounds, a rank for every sort, every tag. Its first line is the
 column names; there are no lines of words in it. Its columns stand in groups: the columns of the file and of the
 track first, then each measure's own columns together (its values, its tails and Z, then the rank and tags of each
 of its sorts). Read it by column name, never by position. `rank_<GAME>_csv_columns.txt` says what each column
-holds, under the column's own name.
+holds, under the column's own name. The hit-rate CSV and the method CSV are made the same way, each with its own
+companion text.
 
-**The workbook** (`.xlsx`) holds four sheets:
+**The workbook** (`.xlsx`) holds nine sheets:
 
 | Sheet | What it holds |
 |---|---|
-| `Rankings` | the CSV's rows and values, numbers as numbers, as an Excel table with filters; the heading and the two identity columns frozen; each measure's columns together and shaded as a group |
-| `Legends` | what a rank is, the order the sheet opens in and what the colours mean; every column under its own heading; every measure, sort and tag, with a worked example for every sort |
-| `Fair reference` | the game's rules (the draw, the ticket, which matches win each division), the divisions' chances, luck's expectations, what the tails and Z mean, and the yardsticks |
+| `At a glance` | the first sheet: every track, one row each, with the columns most worth a first look, copied from the Rankings sheet (who, scored draws, hits and luck's, prizes, each division's wins, MR1-T's rank, each agreed sort's rank with its Z), and two counts: in how many of its tests the track stands 2 or more above luck, and 2 or more below |
+| `Rankings` | the CSV's rows and values, numbers as numbers, as an Excel table with filters; the heading and the two identity columns frozen; each measure's columns together and shaded as a group; each Z shaded by the rule below |
+| `Methods` | the method CSV's rows and values, one row a method, set out as the Rankings sheet is, each Z shaded by the same rule (approximate ones in italics) |
+| `Hit rates` | the hit-rate CSV's rows, as a table with filters: choose an event, then sort by its interval's lower end or its Z |
+| `Legends` | what a rank is, the order the sheet opens in and what the colours and the shading mean; every column of every sheet under its own heading; every measure, sort and tag, with a worked example for every sort |
+| `Fair reference` | the game's rules (the draw, the ticket, which matches win each division), the divisions' chances, MR16's fair rates, luck's expectations (MR5's and MR11's among them), what the tails and Z mean, and the yardsticks |
 | `Powerball Numbers` or `OZLOTTO Numbers` | for each method and readout: the numbers drawn at that draw, the method's forecast for it, the division it won, and its forecast for the next draw, with matches highlighted (in Oz Lotto, a forecast main number that was drawn as a supplementary is highlighted in a second colour). A sheet for looking: it scores nothing |
+| `Draw detail` | one row for each scored draw of each track: the draw, its block of 50 draws (`1550-1599`), made before or after the result, the hits, the division, and the running total of hits above luck so far |
+| `Draw detail (methods)` | one row for each scored draw of each method: where the numbers drawn stood in its ranking and frozen order, the MR10 gains with luck's, and TOP's hits less WORST's |
 
 No cell holds a formula: every value was worked out by the reporting part. The file holds each number to 16
 significant digits (the CSV holds every digit), and Excel shows about 15. **Sorting a column yourself is not the
@@ -306,6 +336,29 @@ exact figures. Use the rank columns; the Legends sheet says why.
   any second key it has), and then take up the places after it:
   76, 76, 76, 79. A missing number is such a place, not a missing track. `-` means the sort is undefined for the
   track or its order could not be given.
+
+**The shading of the Z columns** (amendment A1 of the phase 2 design, RAT-95). On the Rankings, Methods and At a
+glance sheets every Z is shaded by one fixed rule, by how far it stands from nought, either way: **pale tan** from 2,
+**tan** from 2.5, **deep tan and bold** from 3. **Blue and bold** is the rare alarm: a figure of an exact law (an
+exact figure, a bound, or MR1's bracket) wholly beyond the game's yardstick, of a track or method whose draws were
+fixed in advance ("grid as declared"). A bracket or a bound is judged by its end nearer nought; one that spans
+nought is not shaded. Approximate figures (MR5, MR10, MR10.BOTTOM) are in *italics*, are never blue, and are not
+shaded at all for a method with fewer than 30 scored draws. Nothing is forced: a sheet where nothing stands out has
+no shading.
+
+Under each shaded table are a few plain lines: the key; how many figures could be shaded and how many are, each
+beside what that many ideal independent figures would give "for scale" (an illustration, not a calibrated
+expectation: these figures depend on one another, and no chance is put on a count); each bold or blue figure,
+strongest first, in its measure's own words (which way it points); and what a shade might mean. **Even if every
+method were pure luck, some figures would be shaded**: with 80 tracks and 26 tests each, about 95 shaded cells, 26 of them
+tan or stronger and 6 bold, are what ideal independent figures would give on the Powerball Rankings sheet. A shade is a place to
+look, not a finding.
+
+**The Draw detail sheets** are for looking yourself: filter one block of 50 draws (the `block` column), make a
+PivotTable of block by readout with the sum of `main_hits`, or chart one track's running total. For the chart,
+filter one line and one readout, select `draw` and `main_above_luck_so_far`, and insert an XY (scatter) chart with
+lines, so that the draw numbers stand on a numeric axis and a gap of draws keeps its width; values are given only at
+the track's own scored draws, nothing is filled in between. The Legends give these examples in full.
 
 **Reading the numbers worksheet.** The numbers drawn are in the order the accepted results hold them. A
 method's numbers are in its stored order: TOP best first, WORST worst first. That is not a forecast of the order in
@@ -350,7 +403,8 @@ job makes them again without saying so. To give up the complete set, delete that
 command is running in the tree: the next run makes the latest draw's reports and every other print-out again.
 
 **Times and sizes on this PC** (measured in DEV on 29 November 2026, Powerball through draw 1593 and Oz Lotto
-through 1710; decision log entry 460):
+through 1710; decision log entry 460). These are phase 1's. Phase 2 adds two CSVs, the method text reports and five
+workbook sheets; its times and sizes are measured in DEV before it is installed, and replace this table then:
 
 | Run | Time, both games | Reports folders afterwards (Powerball + Oz Lotto) |
 |---|---|---|
@@ -365,10 +419,10 @@ entry 461): every draw's text and CSV reports, and the latest draw's workbook al
 backup of a tree holds its reports: with every draw's reports a tree's backup is about 116 MB (about 15 MB
 before), and every job makes one.
 
-**Choosing the reports: `REPORT_SETTINGS.ini`.** Without one, every format is made and the default sorts have
-text reports (16 for Powerball, 11 for Oz Lotto). To change them, copy `REPORT_SETTINGS.example.ini` to
-`REPORT_SETTINGS.ini` beside it, in the same tree, and change the lines you want. The example says above every
-setting what it does. Each line is a name, `=`, and `on` or `off`:
+**Choosing the reports: `REPORT_SETTINGS.ini`.** Without one, every format is made and the default sorts have text
+reports (17 sorts of the track table and 7 of the method table for Powerball; 12 and 5 for Oz Lotto). To change
+them, copy `REPORT_SETTINGS.example.ini` to `REPORT_SETTINGS.ini` beside it, in the same tree, and change the lines
+you want. The example says above every setting what it does. Each line is a name, `=`, and `on` or `off`:
 
     [formats]
     workbook = off
@@ -416,9 +470,12 @@ series claims a statistical error bound; each print-out says so.
 **If a result looks interesting** (a track high in a list, or an OV-1 score climbing):
 
 1. Look at how many draws it rests on (`LOW_N` marks fewer than 30), and read its Z against the yardsticks. A
-   strong showing is common by chance alone among 80 tracks and many measures.
-2. Look at the same track in the other lists, and at its other readout. TOP and WORST of one method depend on each
-   other, and the measures overlap: high on one list alone may be luck, or a pattern only that measure sees.
+   strong showing is common by chance alone among 80 tracks and many measures: compare the shaded counts under
+   the table with their reference for scale. Is the figure exact, or approximate (italic)?
+2. Look at the same track in the other lists, and at its other readout (At a glance counts its tests at 2 or
+   beyond). TOP and WORST of one method depend on each other, and the measures overlap: high on one list alone may
+   be luck, or a pattern only that measure sees. For a method, does its other barrel, or its TOP against WORST
+   (MR11), point the same way? On the Draw detail sheet, did it build steadily or come in one streak?
 3. Check it on later draws and in the second OV-1 series: does it keep up on draws that came after the method was
    in place?
 4. Note it; do not act on it. Anything worked out from it in a chat is "suggestive" only.

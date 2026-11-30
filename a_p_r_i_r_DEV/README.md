@@ -78,10 +78,13 @@ forecast, score or OV-1 value depends on one. The research job starts it at the 
 
 - **the ranking reports** of a draw, in `rankings\d<draw>\`: every track (one method's TOP or its WORST) as it
   stood at that draw, against the exact chances under fair draws. One text report for each sort switched on; the
-  CSV, which holds every measure and a rank for every sort; and the Excel workbook (its Rankings, Legends, Fair
-  reference and numbers sheets; XlsxWriter writes it, and no cell holds a formula). The chances come from each
+  CSV, which holds every measure and a rank for every sort; the hit-rate CSV (MR16) and the method CSV (MR5,
+  MR5.FROZEN, MR10, MR10.BOTTOM, MR11, one row a method); and the Excel workbook (At a glance, Rankings, Methods,
+  Hit rates, Legends, Fair reference, the numbers sheet and the two Draw detail sheets, each Z shaded by one fixed
+  rule; XlsxWriter writes it, and no cell holds a formula). The chances come from each
   measure's exact law under fair draws, evaluated numerically; MR1's are brackets where their bounds differ, a
-  tail below 1e-290 is a bound, and MR0 and MR1-T have no Z. `LAST` makes the draws scored
+  tail below 1e-290 is a bound, MR0 and MR1-T have no Z, and MR5, MR10 and MR10.BOTTOM have approximate figures
+  (normal figures, not calibrated). `LAST` makes the draws scored
   since the last run and always the latest; `DRAW n` one draw, and keeps it; `ALL` every scored draw, and keeps
   them all current from then on. A workbook is kept for the latest draw and for each draw asked for, while the
   workbook format is on.
