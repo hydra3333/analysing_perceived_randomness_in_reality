@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 15:01 Australia/Adelaide (entry 503: P2-S6 committed, f856938).
+**Last updated:** 30 November 2026, 15:14 Australia/Adelaide (entry 504: P2-S6 corrected, 68746f3).
 
 ## For the owner: NOW
 
+- **P2-S6: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 504; 30 November 2026): `68746f3`.** The manual is a
+  primary operational deliverable (the owner). **Waiting on the reviewer:** its recheck. **Now (the owner, with
+  Claude):** the closeout in DEV: pull, `Run_Reports.bat` (it remakes every draw: the measurement), the look in
+  Excel; then the manual's figures (S6-C03), its ratification, INFRA and the installs.
 - **P2-S4 HAS THE REVIEWER'S FINAL PASS; P2-S6 (THE MANUAL AND THE READMEs) IS COMMITTED (entry 503; 30 November
   2026): `f856938`.** The last slice of phase 2. **Waiting on the reviewer:** its reading. **Waiting on the
   owner:** ratification of section 2's new words. **Then, each on his go:** the look in DEV, ALL and the

@@ -11796,3 +11796,23 @@ section 17.2 (unpack it into a new folder, never over the clone).
   flag INFRA, `Install.bat PROD`, `Copy_From_PROD.bat both QA` (no rebuild: the engine is unchanged). Then the
   diversion to the method template.
 - Next numbers: EX_334 (Claude's); entry 504; RAT-97.
+
+## 504. 30 November 2026, 15:14 - REVIEWER: CONDITIONAL PASS of P2-S6; corrected (68746f3); the manual primary
+
+- **The reviewer, relayed by the owner: "ChatGPT independent review - P2-S6, f856938, entry 503: CONDITIONAL PASS
+  (documentation only)."** S6-C01: "95 shaded cells" to be distinct figures; say the thresholds are unrounded,
+  At a glance's counts are of the whole track table, and the list stops at ten. S6-C02: the example settings
+  file and its generating text to describe the three CSVs, the nine-sheet workbook and the track and method
+  tables. S6-C03: after the DEV measurement, replace every phase 1 timing and size reference in the manual,
+  installation and troubleshooting included (at the measurement closeout). And: a compact "What I want to do -
+  what I should run" table near the start of section 2.
+- **The owner:** "I thoroughly endorse chatgpt's comment: 'My recommendation for the manual generally: we should
+  continue treating it as a primary operational deliverable, rather than merely supplementary documentation. It
+  needs to remain usable without you having to consult either AI.'" He looks forward to being guided through the
+  closeout, may find something in the workbook, and may ask about it.
+- **Corrected: `68746f3`** (documents and the example's words only; reporting `abbb67797922` becomes
+  `e4dcc08a2be6`, launcher `1a308a6cb08d` becomes `5ffff0386233`): S6-C01 and S6-C02 as asked; the operator table
+  "What I want to do, and what I run" at the start of section 2. S6-C03 waits for the measurement. 614 tests pass.
+- **Next:** the reviewer's recheck; the owner's ratification of section 2's words (after the measurement's
+  figures are in, so that one ratification covers them); the closeout in DEV, on his go.
+- Next numbers: EX_334 (Claude's); entry 505; RAT-97.
