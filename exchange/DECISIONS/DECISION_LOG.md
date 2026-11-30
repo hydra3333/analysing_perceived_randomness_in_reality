@@ -12156,3 +12156,28 @@ section 17.2 (unpack it into a new folder, never over the clone).
   once in DEV; his acceptance. The manual's section 4 and the measured backup size wait for the next ordinary
   install (D6, D19).
 - Next numbers: EX_334 (Claude's); entry 523; RAT-102.
+
+## 523. 30 November 2026, 21:50 - CLAUDE: the reviewer's template corrections made (`ffb92b7`)
+
+- **The reviewer's implementation review of `71aa954`:** CONDITIONAL PASS, with MT-S01, MT-S02 and MT-C01 to MT-C05
+  to correct and a focused recheck; the owner: "good work". Made on Opus, within the implementation GO (entry 521).
+- **`ffb92b7`**, four files in `a_p_r_i_r_DEV/` (the payload's `core_v1.py.txt`, `diagnostic_cases.py`, the README,
+  the template's test file):
+  - **MT-S01:** the payload refuses, in compute and verify, a view not built for its task (another game, method,
+    variant, target or kind, any date, a draw at or after the target); the identity case requires it, with views
+    built by the engine's own reader, and now pairs each wrong task with the view built for it.
+  - **MT-S02:** the proof sets aside and restores the top package of each declared helper (`_shared`), and checks
+    the modules' origins again after computing and after the job; two tests prove it on a planted copy of `_shared`.
+  - **MT-C01:** the planted score change always differs and keeps its type. **MT-C02:** the payload's wording on
+    refusals and provenance matches the engine. **MT-C03:** a demonstration name in a path is flagged; the
+    original payload must keep its 6 marked blocks and its marked declarations. **MT-C04:** the generic cases'
+    assumptions are stated; adapt, do not delete; the named check prints its scope, and another view is NOT CHECKED
+    and fails. **MT-C05:** full comments on the helpers.
+- **Evidence (cloud, Linux, Python 3.15):** template tests 50 (was 42); suite 676 pass; `diagnose.py template` 13 of
+  13; the named check passes on all 40 living variants. Faults planted in the proof's own code: 41, 37 caught; not
+  caught: the 3 engine-side guards of entry 522, and a backstop in `changed_score` that cannot fire while it is
+  right (its own test checks its values). pyflakes and file form clean. **No fingerprint moved** (engine
+  `7010d3cec419`, updater `69f204cea1c2`, reporting `1182cb62c466`, launchers `88fd605a4612`); nothing to install.
+- **Next:** the reviewer's focused recheck of `ffb92b7`; then the owner, after `git pull`, runs `diagnose.py
+  template` and `diagnose.py E_009/EXP_DECAY_5_6_V1` in DEV; his acceptance.
+- Next numbers: EX_334 (Claude's); entry 524; RAT-102.
