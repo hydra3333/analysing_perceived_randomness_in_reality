@@ -21,8 +21,9 @@ entries 505 and 506; the measured times and sizes) are **ratified by the owner, 
 reviewer's FINAL PASS of them (entry 508). The headline Z's colours and place, revised by the owner after his look
 in DEV (dark red and dark blue, entry 510), are **ratified by the owner, RAT-98 (entry 512).** Section 2's words
 for **phase 3** of the reporting part (RAT-105: MR12 and MR8), section 4's words on **the method template**
-(RAT-101, RAT-102) and the **measured size of a backup** (entry 519), slice P3-S3, are a **candidate** for the
-owner's ratification after the reviewer's reading.
+(RAT-101, RAT-102) and the **measured size of a backup** (entry 519), slice P3-S3, are **ratified by the owner,
+RAT-107 (entry 537),** after the reviewer's FINAL PASS of them; phase 3's times are the cloud's until his
+measurement in DEV.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -551,7 +552,7 @@ All software is written in DEV, in the Git repository, and committed there. It r
        set PYTHONPATH=src;src\methods;tests
        .venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_research_*.py"
 
-   About five minutes in the cloud, all on invented draws: 625 pass there (30 November 2026). A few need the
+   About seven minutes in the cloud, all on invented draws: 706 pass there (1 December 2026). A few need the
    frozen first system beside the tree and are skipped where it is absent.
 2. **Run DEV's own job** (`Run_Research.bat --no-update` is enough) and look at its totals.
 3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`. A flag records the fingerprint of the files as they

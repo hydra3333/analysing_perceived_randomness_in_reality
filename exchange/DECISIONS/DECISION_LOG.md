@@ -12413,3 +12413,27 @@ section 17.2 (unpack it into a new folder, never over the clone).
   reading; corrections if any; his ratification of the manual's words; then, as for phase 2, his measurement and look
   in DEV, INFRA, `Install.bat PROD`, `Copy_From_PROD.bat both QA`. No install or run on his PC is authorised yet.
 - Next numbers: EX_334 (Claude's); entry 537; RAT-107.
+
+## 537. 1 December 2026, 08:18 - REVIEWER: phase 3 FINAL PASS; OWNER: accepted, RAT-107; his temporary direction
+
+- **The reviewer (relayed): "Reporting phase 3 - FINAL PASS, all three slices"** (`d5bb551`, `ca9c50f`, `14772ee`);
+  no blocking finding, no corrective work. MR12's masses and cumulative weights, own-profile multinomial, no-hit
+  outcome, 1,000-step grid ("Retain the grid") and BRACKET accepted; MR8's stretches, gaps, TOP and WORST apart,
+  earliest equal run, both tails direct and the mean from actual stretches accepted, the cutoff "proportionate". Its
+  own checks, with a different recurrence for MR8, agree; MR12's means and spreads confirmed. Every reading taken in
+  the owner's absence accepted; entry 536's fingerprint correction noted. **Evidence distinction:** the reviewer
+  inspected the changes and recalculated the mathematics; the 706 passing tests and 42 caught plants are Claude's
+  execution evidence; it did not run the suite. **Template impact: NONE.**
+- **The owner: "Thanks. Accepted and ratified."** RAT-107: phase 3's three slices accepted, and the operations
+  manual's phase 3 words ratified (section 2 for MR12 and MR8; section 4 on the method template; the measured backup
+  size). The manual's status block now says so, and its section 3 test count is brought up to date (706, about seven
+  minutes): launchers `9cedd771e333`, reporting `a421106cd98c`; engine and updater unchanged.
+- **The owner's temporary process direction (relayed by the reviewer):** while he is away from his PC, the usual
+  development and independent review continue, but he will rely on the review findings and forgo his own PC testing
+  as a prerequisite to ratification. Scientific, implementation, testing and review standards unchanged; omitted owner
+  tests are never represented as passed; any material Windows-specific uncertainty is reported. He hopes to return to
+  the normal process tonight. **It authorises no install, rebuild, deletion or other operational action.**
+- **Outstanding, on the owner's return and go:** his measurement and look in DEV (MR12's added time and memory,
+  qualification 4); INFRA; `Install.bat PROD`; `Copy_From_PROD.bat both QA`. Not yet run on Windows: phase 3 as a
+  whole (its suite, its reports on real histories, its run times).
+- Next numbers: EX_334 (Claude's); entry 538; RAT-108.
