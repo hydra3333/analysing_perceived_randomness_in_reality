@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 1 December 2026, 08:18 Australia/Adelaide (entry 537: RAT-107, phase 3 accepted).
+**Last updated:** 1 December 2026, 08:29 Australia/Adelaide (entry 538: the tidy candidate v0.2).
 
 ## For the owner: NOW
 
@@ -17,7 +17,9 @@ durable EX messages are authoritative.
   H-1 v29 ratified, RAT-106 (entry 533). The owner, away: all three slices built in sequence, one paste at the end
   (entry 534). **PHASE 3 BUILT (`d5bb551`, `ca9c50f`, `14772ee`), reviewer FINAL PASS, ACCEPTED and the manual's
   words RATIFIED, RAT-107 (entry 537). Outstanding, on the owner's return: his DEV measurement and look, INFRA,
-  `Install.bat PROD`, `Copy_From_PROD.bat both QA`. Nothing of phase 3 has run on Windows yet.**
+  `Install.bat PROD`, `Copy_From_PROD.bat both QA`. Nothing of phase 3 has run on Windows yet.** The owner put the
+  install off; **the tidy (stage 3) is prepared: candidate v0.2 and its exact list (`ffb8526`, entry 538), for the
+  reviewer's reading and the owner's Q1, Q2 and ratification. Nothing authorised.**
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour

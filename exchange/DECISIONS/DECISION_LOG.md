@@ -12437,3 +12437,26 @@ section 17.2 (unpack it into a new folder, never over the clone).
   qualification 4); INFRA; `Install.bat PROD`; `Copy_From_PROD.bat both QA`. Not yet run on Windows: phase 3 as a
   whole (its suite, its reports on real histories, its run times).
 - Next numbers: EX_334 (Claude's); entry 538; RAT-108.
+
+## 538. 1 December 2026, 08:29 - OWNER: install later, prepare the tidy; CLAUDE: tidy candidate v0.2 and P1 (`ffb8526`)
+
+- **The owner (08:20 and 08:22):** "I forego install etc until later. What are next steps." Then: "Yes please prepary
+  tidy, i assume it is mainly or wholly at the root level rather than underneath dev. Once prepared we will skip to
+  another step." Phase 3's install (stage 1) waits for him; the tidy (stage 3) is prepared now, run later.
+- **The candidate (`ffb8526`; Opus):** `exchange/Claude_Tree_Tidy_Inventory_And_Procedure_v0_2_20261201.md`, with the
+  exact list `exchange/Claude_Tree_Tidy_Removal_List_P1_v0_2_20261201.txt` and the script that makes it from the
+  rules, `exchange/CLAUDE_WEB_TOOLS/tidy2/make_p1.py` (it remakes the list exactly; run again at the GO, any
+  difference reported). It takes in the reviewer's agreement (entry 396) and C01 to C04. **The owner's assumption is
+  right:** the tidy is at the top level; in DEV only the two comparison tools and their 8 tests go (706 to 698), no
+  file under `a_p_r_i_r_DEV/src` changes, no fingerprint moves.
+- **By its rules at `1f10de8`:** 2,607 of 5,235 tracked files and 101.3 MB removed (the first system's root files,
+  software and data stubs; GAIS; review; superseded documents in doc, older handovers and registers among them; in
+  exchange only copies of code and data: zips, diffs and code in work-package copy folders); 2,628 files and 91.5 MB
+  kept, every message and written file of exchange among them (v0.1 kept 425). The same 2,607 paths at `ffb8526`.
+- **Changes from v0.1, besides exchange:** the AI roles papers kept (stage 6); the Mode H design r7 kept (its drafts
+  go); the owner's stocktake kept; `NEW_FILE` added to the helpers moved for the updater tests (v0.1 missed it).
+- **Questions for the owner:** Q1, the old `doc/METHOD_TEMPLATE/` (kept through the tidy by entry 398; Claude
+  recommends removing it now that RAT-102's template exists); Q2, anything else to keep.
+- **Next:** the reviewer's reading; the owner's answers and ratification; the tidy itself after phase 3's install and
+  stage 2's backups, on his separate GO. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 539; RAT-108.
