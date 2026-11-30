@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 1 December 2026, 07:07 Australia/Adelaide (entry 534: P3-S1 built, d5bb551).
+**Last updated:** 1 December 2026, 07:37 Australia/Adelaide (entry 535: P3-S2 built, ca9c50f).
 
 ## For the owner: NOW
 
@@ -15,7 +15,7 @@ durable EX messages are authoritative.
   Windows proof in DEV. H-1 v28 ratified, RAT-103 (entry 526); H-2 v26, RAT-104 (entry 527). **Phase 3 reduced to
   MR12 (MAIN) and MR8 (entries 528 to 530; MR2 out for now). v0.2 RATIFIED, RAT-105 (entry 532), in `doc/`.
   H-1 v29 ratified, RAT-106 (entry 533). The owner, away: all three slices built in sequence, one paste at the end
-  (entry 534). P3-S1 (MR12) built `d5bb551`; P3-S2 (MR8) next, then P3-S3 (the manual).**
+  (entry 534). P3-S1 (MR12) built `d5bb551`; P3-S2 (MR8) built `ca9c50f`; P3-S3 (the manual) next.**
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour

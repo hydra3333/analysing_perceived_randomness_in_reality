@@ -12381,3 +12381,17 @@ section 17.2 (unpack it into a new folder, never over the clone).
   faults 20 of 20 caught; suite 691 pass; pyflakes and file form clean. **Engine and updater unchanged** (no
   rebuild); reporting `77648add432c`, launchers `85c67e8c5db2` (the settings example gains MR12.Z).
 - Next: P3-S2 (MR8). Next numbers: EX_334 (Claude's); entry 535; RAT-107.
+
+## 535. 1 December 2026, 07:37 - CLAUDE: P3-S2 (MR8) built (`ca9c50f`)
+
+- **MR8, the longest run of draws with 3 or more main hits (RAT-105 section 4):** the track table keeps each track's
+  stretches of consecutive scored draws and each readout's longest run; `fair_laws` builds, once a run, the chance
+  a run of r is and is not reached within L draws; P_up a sum and P_lo a product of positive terms (P3-4); the
+  "luck" mean over the actual stretches, one request per structure, shared (P3-6, qualification 6); a low end worded
+  as a short run, not by itself inverse skill (qualification 5). One sort `MR8.Z`, a text file by default.
+- **Evidence (cloud):** both tails and the mean equal the listed law (every success sequence, 7 structures, both
+  games); the amendment's figures reproduced (0.536, 0.0907, 0.0118, 0.00147; 2.64 and 1.82); planted faults 22 of
+  22 caught (two first missed and one false catch: tests strengthened, all planted again and caught); suite 706
+  pass; pyflakes and file form clean. **Engine and updater unchanged**; reporting `a421106cd98c`, launchers
+  `fdf65398085a`.
+- Next: P3-S3 (the manual's words, the READMEs, the two waiting edits). Next numbers: EX_334; entry 536; RAT-107.
