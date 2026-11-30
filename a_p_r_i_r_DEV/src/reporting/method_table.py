@@ -115,14 +115,18 @@ def barrel_draw(record: dict, drawn, hits_top: int, hits_worst: int, where: str)
     """One barrel's figures at one draw, from the forecast's stored record of the barrel (its 'label_low',
     'label_high', 'selected_count', 'scores', 'ranking', 'top', 'worst') and the numbers drawn.
 
-    Refuses (MethodFault) a record whose ranking is not every number once, whose TOP and WORST are not its two
-    ends, or whose numbers drawn are not in the barrel: the figure would otherwise rest on a ranking that is not
-    the one the tickets were read from.
+    Refuses (MethodFault) a record whose ranking is not every number once, does not run from the highest score
+    to the lowest, whose TOP and WORST are not its two ends, or whose numbers drawn are not in the barrel: the
+    figure would otherwise rest on a ranking that is not the one the tickets were read from.
+
+    A ranking whose numbers were all scored equally (flat) has every weight equal, so MR10's gain is exactly its
+    expectation with no spread: it is set so, exactly, rather than left to rounding (the reviewer's P2-S2-C02).
     """
     low, high, picked = record['label_low'], record['label_high'], record['selected_count']
     size = high - low + 1
     scores, ranking = record['scores'], record['ranking']
     if (len(scores) != size or sorted(ranking) != list(range(low, high + 1))
+            or any(scores[a - low] < scores[b - low] for a, b in zip(ranking, ranking[1:]))
             or set(ranking[:picked]) != set(record['top']) or set(ranking[size - picked:]) != set(record['worst'])
             or not set(drawn) <= set(ranking) or len(set(drawn)) != len(drawn)):
         raise MethodFault(f'{where}: the stored ranking does not agree with its own scores, tickets or the numbers '
@@ -135,9 +139,14 @@ def barrel_draw(record: dict, drawn, hits_top: int, hits_worst: int, where: str)
     rank_variance = drawn_count * spread * Fraction(size - drawn_count, size - 1)
     places = {number: place for place, number in enumerate(ranking, start=1)}
     gains = {}
+    flat = len(set(ranks.values())) == 1
     for bottom in (False, True):
         weights = gain_weights(ranks, size, bottom)
         values = list(weights.values())
+        if flat:                            # every weight the same: no excess and no spread, exactly
+            gain = drawn_count * values[0]
+            gains[bottom] = (gain, gain, 0.0)
+            continue
         gains[bottom] = (math.fsum(weights[number] for number in sorted(drawn)),
                          drawn_count * math.fsum(values) / size,
                          drawn_count * (size - drawn_count) / (size - 1) * population_variance(values))
@@ -170,8 +179,9 @@ class MethodHistory:
 
     def __init__(self, records) -> None:
         """records: the game's GameRecords, read and checked by reporting/report_inputs.py. Each method's forecast
-        list is read again here, read only. Refuses (MethodFault) a forecast line that is not the one the records
-        hold for its draw, and a score whose forecast is not that line."""
+        list is read again here, read only. Refuses (MethodFault) a forecast line whose recorded content digest is
+        not the one the records hold for its draw, and a score whose recorded forecast digest is not that one. The
+        digests are compared as recorded, not worked out again: reading the list checks its own form."""
         self.game_id = records.game_id
         self.by_method, self.sizes = {}, {}
         for state in records.workable:
@@ -214,7 +224,9 @@ class MethodFigure:
     measure: its identity, for example 'MR5.FROZEN.MAIN'.  kind: EXACT_WORDS or APPROXIMATE_WORDS.
     observed, expected: a draw (the mean rank or place, the gain, the difference), luck's beside it.
     excess: the total above luck in the measure's favourable direction (the secondary key of its Z sort).
-    z: the signed Z (positive favourable), or None where it is undefined (with why in `undefined`).
+    z: the signed Z (positive favourable), or None where it is undefined (with why in `undefined`). For a tail
+    known only to lie below the reporting limit it is the finite end of its bounds, its provisional key (A5.3);
+    its bounds are the tails' signed_z_bounds.
     tails: the exact Tails (None for an approximate figure).  request: what was asked of the laws, or None.
     extra: what else it shows, by name (MR11's wins and ties).
     """
@@ -291,7 +303,7 @@ def figures_of(history: MethodHistory, count: int, totals: dict, answers: dict |
         tails = answers[request] if answers is not None else None
         found[f'MR5.FROZEN.{channel}'] = MethodFigure(
             f'MR5.FROZEN.{channel}', EXACT_WORDS, Fraction(places, count * picked), Fraction(size + 1, 2),
-            expected - places, None if tails is None else tails.signed_z_bounds[0], tails, request)
+            expected - places, None if tails is None else tails.provisional_z, tails, request)
         # MR10 and MR10.BOTTOM: each total is exact, so the figures are the same whatever else a run asks.
         for prefix, name in (('gain', f'MR10.{channel}'), ('bottom', f'MR10.BOTTOM.{channel}')):
             gain = total['gain' if prefix == 'gain' else 'bottom_gain']
@@ -310,7 +322,7 @@ def figures_of(history: MethodHistory, count: int, totals: dict, answers: dict |
             tails = fair_laws.exact_tails(0.0, 0.0)     # every paired draw tied: Z is 0, both sigmas nought
         found[f'MR11.{channel}'] = MethodFigure(
             f'MR11.{channel}', EXACT_WORDS, total['difference'] / count, Fraction(0), wins - losses,
-            None if tails is None else tails.signed_z_bounds[0], tails, request,
+            None if tails is None else tails.provisional_z, tails, request,
             extra={'top_wins': wins, 'worst_wins': losses, 'ties': count - untied})
     return found
 
@@ -328,41 +340,44 @@ def requests_of(history: MethodHistory, laws, tables_rows) -> set:
 # ---------------------------------------------------------------- the ranks
 
 def sort_key(sort, method: MethodRow):
-    """A method's key in a method sort (RAT-92 section 2.6), greatest first, or None where it is undefined.
-    Z sorts: the signed Z, then the total above luck in the favourable direction. MR5's descriptive sort: the
-    mean rank, least first. MR10's: gain a draw above luck. MR11's: the mean difference."""
+    """A method's key in a method sort (RAT-92 section 2.6), as measures.Key, or None where it is undefined.
+    Z sorts: the signed Z, then the total above luck in the favourable direction; a tail known only as a bound is
+    placed by its provisional key and is tied only with the same request (A5.3), as a track's is. MR5's
+    descriptive sort: the mean rank, least first. MR10's: gain a draw above luck. MR11's: the mean difference."""
     figure = method.figures.get(sort.measure)
     if figure is None:
         return None
     if sort.kind == BY_Z:
         if figure.z is None:
             return None
-        return (figure.z, float(figure.excess))
+        if figure.tails is not None and figure.tails.kind != fair_laws.EXACT:
+            low, high = figure.tails.signed_z_bounds
+            return measures.Key(order=(figure.z, float(figure.excess)), low=low, high=high, exact=False,
+                                same=figure.request)
+        order = (figure.z, float(figure.excess))
+        return measures.Key(order=order, low=figure.z, high=figure.z, exact=True, same=order)
     if sort.kind == BY_RATE:
-        return (float(figure.observed - figure.expected),)
-    if sort.measure.startswith('MR5'):
-        return (-float(figure.observed),)
-    return (float(figure.observed),)
+        order = (float(figure.observed - figure.expected),)
+    elif sort.measure.startswith('MR5'):
+        order = (-float(figure.observed),)
+    else:
+        order = (float(figure.observed),)
+    return measures.Key(order=order, low=None, high=None, exact=True, same=order)
 
 
 def rank(sort, methods: list) -> list:
-    """One method sort: every method's place and rank, as measures.rank gives a track's (A6): competition ranks,
-    greatest key first, a rank shared only by equal keys, methods with equal keys in method order, undefined
-    ones last and unranked. A figure that is a bound has its provisional key and is tagged so."""
+    """One method sort: every method's place and rank, by the track table's own rule (measures.placings_of; A6):
+    competition ranks, greatest key first, a rank shared only by a true tie, methods with equal keys in method
+    order, undefined ones last and unranked. A bound is placed by its provisional key and tagged so; bounds that
+    overlap are tagged "order not resolved"."""
     keyed, unranked = [], []
     for index, method in enumerate(methods):
         key = sort_key(sort, method)
-        (unranked if key is None else keyed).append((key, index))
-    keyed.sort(key=lambda entry: (tuple(-value for value in entry[0]), entry[1]))
-    placings, place = [], 0
-    for position, (key, index) in enumerate(keyed):
-        if position == 0 or key != keyed[position - 1][0]:
-            place = position + 1
-        figure = methods[index].figures[sort.measure]
-        tags = (measures.PROVISIONAL_KEY,) if (sort.kind == BY_Z and figure.tails is not None
-                                               and figure.tails.kind != fair_laws.EXACT) else ()
-        placings.append(Placing(index, place, tags))
-    return placings + [Placing(index, None, ()) for _, index in unranked]
+        if key is None:
+            unranked.append(Placing(index, None, ()))
+        else:
+            keyed.append((key, index))
+    return measures.placings_of(keyed, unranked)
 
 
 def rank_all(laws, methods: list) -> dict:

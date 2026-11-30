@@ -33,11 +33,11 @@ import io
 from fractions import Fraction
 
 from evaluation import divisions
-from reporting import measures, method_table, ranking_reports
+from reporting import fair_laws, measures, method_table, ranking_reports
 from reporting.measures import BY_RATE, BY_TOTAL, BY_Z
 from reporting.printouts import as_table, preamble
-from reporting.ranking_reports import (CHANCE, CORE_GROUP, COUNT, FIGURE, LOG, SIGMA, WORDS, Column, chance_text,
-                                       number_text, signed_text, wrapped, z_text)
+from reporting.ranking_reports import (CHANCE, CORE_GROUP, COUNT, FIGURE, LOG, SIGMA, WORDS, Column, number_text,
+                                       signed_text, tail_text, wrapped, z_text)
 
 # What the method table's words say of an approximate figure, wherever one is shown.
 APPROXIMATE_NOTE = ('Approximate: a normal figure, not calibrated. R3\'s simulation reference for it is not built. '
@@ -66,15 +66,25 @@ FIGURE_PARTS = (
     ('expected_a_draw', FIGURE, 'luck\'s figure a draw beside it (for MR10 worked from the method\'s own ties)'),
     ('excess', FIGURE, 'the total above luck in the favourable direction (a lower rank or place, a greater gain, '
                        'more TOP wins than WORST wins): the second key of its Z sort'),
-    ('kind', WORDS, '"exact" (MR5.FROZEN, MR11) or "approximate" (MR5, MR10, MR10.BOTTOM: a normal figure, not '
-                    'calibrated)'),
-    ('P_up', CHANCE, 'for an exact figure, the chance under fair draws of a result at least as favourable, the '
-                     'observed included; "-" for an approximate figure'),
-    ('log_P_up', LOG, 'the natural logarithm of P_up'),
-    ('P_lo', CHANCE, 'the chance under fair draws of a result at least as unfavourable, the observed included'),
-    ('log_P_lo', LOG, 'the natural logarithm of P_lo'),
-    ('Z', SIGMA, 'the signed Z: positive in the favourable direction. For an exact figure from its two tails; for an '
-                 'approximate one the normal figure (total above luck over its fair spread)'),
+    ('kind', WORDS, '"exact" (MR5.FROZEN, MR11), "bound" (an exact law whose tail lies below what ordinary '
+                    'arithmetic holds reliably: only bounds of it are known) or "approximate" (MR5, MR10, '
+                    'MR10.BOTTOM: a normal figure, not calibrated)'),
+    ('P_up_low', CHANCE, 'P_up, the chance under fair draws of a result at least as favourable, the observed '
+                         'included: its lower bound (the same as its upper bound for an exact figure; "-" where '
+                         'only an upper bound is known, and for an approximate figure)'),
+    ('P_up_high', CHANCE, 'the upper bound of P_up: for a bound, the conservative bound itself'),
+    ('log_P_up_low', LOG, 'the natural logarithm of P_up_low'),
+    ('log_P_up_high', LOG, 'the natural logarithm of P_up_high'),
+    ('P_lo_low', CHANCE, 'P_lo, the chance under fair draws of a result at least as unfavourable, the observed '
+                         'included: its lower bound'),
+    ('P_lo_high', CHANCE, 'the upper bound of P_lo'),
+    ('log_P_lo_low', LOG, 'the natural logarithm of P_lo_low'),
+    ('log_P_lo_high', LOG, 'the natural logarithm of P_lo_high'),
+    ('Z_low', SIGMA, 'the signed Z, positive in the favourable direction, or its lower bound ("-inf" where it is '
+                     'unbounded below). For an exact figure from its two tails; for an approximate one the normal '
+                     'figure (total above luck over its fair spread), the same in both columns'),
+    ('Z_high', SIGMA, 'the upper bound of the signed Z ("inf" where it is unbounded above); the same as Z_low for '
+                      'an exact or approximate figure. A bound is placed in its sorts by its finite end'),
     ('Z_note', WORDS, 'why Z is "-" where it is ("no variance: every number was scored equally"; "no paired '
                       'scored draw"); "-" otherwise'))
 # The extra columns of MR11.
@@ -95,6 +105,9 @@ def fixed_columns() -> list:
                                   'Powerball, 5 for Oz Lotto; the approximate ones counted)'),
         ('tests_in_scope', COUNT, 'every distinct test of the game, the tracks\' and the methods\', for every track '
                                   'and method with a scored draw: the count the game\'s yardstick is shared over'),
+        ('approximate_tests', COUNT, 'how many of those tests have approximate figures (MR5, MR10 and MR10.BOTTOM, '
+                                     'each barrel, of every method with a scored draw): a line crossed by one of '
+                                     'them is a description, not a crossing'),
         ('yardstick_illustrative', SIGMA, 'for that many ideal independent one-sided tests as there are methods '
                                           'with scores, the typical greatest Z: an illustration, not an estimate for '
                                           'these methods, which depend on each other'),
@@ -142,14 +155,17 @@ def figure_cells(figure, extra: bool) -> list:
     """The values of one method measure of one method, in the order of FIGURE_PARTS (and PAIR_PARTS)."""
     if figure is None:
         return [None] * (len(FIGURE_PARTS) + (len(PAIR_PARTS) if extra else 0))
-    cells = [figure.observed, figure.expected, figure.excess, figure.kind]
-    if figure.tails is not None:
-        tails = figure.tails
-        cells += [ranking_reports.chance_and_log(tails.log_up_low, tails.kind, False)[0], tails.log_up_low,
-                  ranking_reports.chance_and_log(tails.log_lo_low, tails.kind, False)[0], tails.log_lo_low]
+    tails = figure.tails
+    cells = [figure.observed, figure.expected, figure.excess, figure.kind if tails is None else tails.kind]
+    if tails is not None:                   # both ends of each tail, as the track table keeps them
+        for low, high in ((tails.log_up_low, tails.log_up_high), (tails.log_lo_low, tails.log_lo_high)):
+            low_p, low_log = ranking_reports.chance_and_log(low, tails.kind, False)
+            high_p, high_log = ranking_reports.chance_and_log(high, tails.kind, True)
+            cells += [low_p, high_p, low_log, high_log]
+        cells += list(tails.signed_z_bounds) if figure.z is not None else [None, None]
     else:
-        cells += [None] * 4
-    cells += [figure.z, figure.undefined or '-']
+        cells += [None] * 8 + [figure.z, figure.z]
+    cells += [figure.undefined or '-']
     if extra:
         cells += [figure.extra.get(name) for name, _, _ in PAIR_PARTS]
     return cells
@@ -167,7 +183,8 @@ def values(table) -> tuple:
     by_index = {sort.identity: {p.row_index: p for p in table.placings[sort.identity]} for sort in sorts}
     yard = measures.yardsticks(table.methods_with_scores, table.tests_in_scope)
     common = [laws.game_id, table.draw, records.role, len(table.methods), table.methods_with_scores,
-              measures.distinct_method_tests(laws), table.tests_in_scope] + [
+              measures.distinct_method_tests(laws), table.tests_in_scope,
+              measures.approximate_method_tests(laws) * table.methods_with_scores] + [
         yard[key] for key in ('illustrative', 'list_one_end', 'list_both_ends', 'game_both_ends')]
     rows = []
     for index, method in enumerate(table.methods):
@@ -231,32 +248,36 @@ def columns_text(laws) -> str:
 # ---------------------------------------------------------------- the text reports
 
 def tag_lines() -> list:
-    """Every tag a method report can show, for its legend: the track reports' own words, but for the bracket's
-    "order not resolved", which no method figure has, and with "provisional key" said of a method."""
+    """Every tag a method report can show, for its legend: the track reports' own words, with "order not
+    resolved" and "provisional key" said of a method's bound (a method figure is never a bracket)."""
     lines = ['Tags:']
     for words in ranking_reports.tag_words():
         if words.startswith(measures.ORDER_NOT_RESOLVED):
-            continue
+            words = (f'{measures.ORDER_NOT_RESOLVED}: the method\'s figure is a bound that overlaps another '
+                     f'method\'s; their order is not resolved.')
         if words.startswith(measures.PROVISIONAL_KEY):
-            words = (f'{measures.PROVISIONAL_KEY}: the method is placed by one end of a bound of its tail, so its '
-                     f'place is not yet sure.')
+            words = f'{measures.PROVISIONAL_KEY}: the method is placed by the finite end of its bound.'
         lines += wrapped(words, '  ')
     return lines
 
 
-def figure_text(figure) -> list:
+def figure_text(figure, pair: bool = False) -> list:
     """The criterion's columns of one method in a text report: its figure a draw, luck's, both tails (exact
-    figures) and Z."""
+    figures, with a bound shown as a bound) and Z; for MR11 (pair) also TOP's wins, WORST's wins and the ties."""
     if figure is None:
-        return ['-'] * 5
+        return ['-'] * (8 if pair else 5)
     if figure.tails is not None:
         tails = figure.tails
-        p_up, p_lo = chance_text(tails.log_up_low), chance_text(tails.log_lo_low)
+        p_up = tail_text(tails.log_up_low, tails.log_up_high, tails.kind)
+        p_lo = tail_text(tails.log_lo_low, tails.log_lo_high, tails.kind)
         z = z_text(*tails.signed_z_bounds) if figure.z is not None else '-'
     else:
         p_up = p_lo = '-'
         z = f'{figure.z:+.2f} (approx.)' if figure.z is not None else '-'
-    return [number_text(figure.observed, 4), number_text(figure.expected, 4), p_up, p_lo, z]
+    cells = [number_text(figure.observed, 4), number_text(figure.expected, 4), p_up, p_lo, z]
+    if pair:
+        cells = cells[:2] + [figure.extra[name] for name, _, _ in PAIR_PARTS] + cells[2:]
+    return cells
 
 
 def yardstick_lines(table, sort, ranked: int, approximate: bool) -> list:
@@ -278,6 +299,7 @@ def yardstick_lines(table, sort, ranked: int, approximate: bool) -> list:
     lines += wrapped(f'Conditional reference for the game: 0.05 shared over every distinct test of every measure '
                      f'computed for {table.laws.game_id}, the tracks\' and the methods\' ({table.tests_in_scope} '
                      f'tests), at both ends: {lines_of["game_both_ends"]:+.2f}.', '  ')
+    lines += wrapped(ranking_reports.approximate_words(table.laws, table.methods_with_scores), '  ')
     if approximate:
         lines += wrapped(APPROXIMATE_NOTE, '  ')
     lines += wrapped(ranking_reports.STANDING_WORDS, '  ')
@@ -302,14 +324,13 @@ def worked_example(table, sort, placings) -> list:
     if figure.tails is None:
         return wrapped(f'Worked example: {who}: total above luck {signed_text(figure.excess, 3)}, over its fair '
                        f'spread, gives Z = {figure.z:+.2f}. {APPROXIMATE_NOTE}')
-    side = 'P_up' if figure.z > 0 else 'P_lo' if figure.z < 0 else None
-    if side is None:
+    tails = figure.tails
+    luck = ranking_reports.tail_luck(tails, 'at least as favourable', 'at least as unfavourable', 'method')
+    if luck is None:
         return wrapped(f'Worked example: {who}: neither tail is below a half, so its signed Z is 0.')
-    log_tail = figure.tails.log_up_low if side == 'P_up' else figure.tails.log_lo_low
-    words = 'at least as favourable' if side == 'P_up' else 'at least as unfavourable'
-    rarity = ranking_reports.one_in(log_tail).replace('track', 'method')
-    return wrapped(f'Worked example: {who}: by luck about {rarity} would do {words} ({side} = '
-                   f'{chance_text(log_tail)}, exact); that is Z = {figure.z:+.2f}.')
+    reference = 'exact' if tails.kind == fair_laws.EXACT else 'a bound of an exact law'
+    return wrapped(f'Worked example: {who}: {luck}; that is Z = {z_text(*tails.signed_z_bounds)} (its reference '
+                   f'is {reference}).')
 
 
 def text_report(table, sort, text_sorts) -> str:
@@ -324,8 +345,10 @@ def text_report(table, sort, text_sorts) -> str:
                       and method.figures[sort.measure].kind == method_table.APPROXIMATE_WORDS
                       for method in table.methods)
     by_index = {s.identity: {p.row_index: p for p in table.placings[s.identity]} for s in text_sorts}
-    headings = ['#', 'line', 'scored', 'first', 'last', 'missing', 'TOP hits', 'WORST hits', 'a draw',
-                'luck a draw', 'P_up', 'P_lo', 'Z', 'tags'] + [s.identity for s in text_sorts]
+    pair = sort.measure.startswith('MR11')
+    headings = (['#', 'line', 'scored', 'first', 'last', 'missing', 'TOP hits', 'WORST hits', 'a draw',
+                 'luck a draw'] + (['TOP wins', 'WORST wins', 'ties'] if pair else []) + ['P_up', 'P_lo', 'Z', 'tags']
+                + [s.identity for s in text_sorts])
     rows = []
     for placing in placings:
         method = table.methods[placing.row_index]
@@ -334,7 +357,7 @@ def text_report(table, sort, text_sorts) -> str:
                      top.first_scored_draw or '-', top.last_scored_draw or '-', top.missing_count,
                      top.main_hits if top.scored_count else '-',
                      method.worst_main_hits if top.scored_count else '-']
-                    + figure_text(method.figures.get(sort.measure))
+                    + figure_text(method.figures.get(sort.measure), pair)
                     + ['; '.join(top.tags + placing.tags)]
                     + [ranking_reports.rank_text(by_index[s.identity][placing.row_index]) for s in text_sorts])
     ranked = sum(1 for placing in placings if placing.rank is not None)
@@ -350,15 +373,19 @@ def text_report(table, sort, text_sorts) -> str:
     legend += wrapped('#: the place in this list (a competition rank: 1, 1, 3; "-" for a method the sort does not '
                       'rank). line: the method and variant. scored, first, last, missing: its scored draws, the first '
                       'and last, and expected targets without a score. TOP hits, WORST hits: each ticket\'s main hits '
-                      'in total, for context. a draw, luck a draw: the criterion\'s figure a draw and luck\'s. P_up, '
-                      'P_lo: an exact figure\'s two tails (P_up the favourable end); "-" for an approximate one. Z: '
-                      'the signed Z, positive in the favourable direction. Then one rank column for each method '
-                      'sort with a text file.')
+                      'in total, for context. a draw, luck a draw: the criterion\'s figure a draw and luck\'s. '
+                      + ('TOP wins, WORST wins, ties: the paired draws at which TOP\'s ticket had more hits, WORST\'s '
+                         'had more, and both had as many (ties are left out of the sign test). ' if pair else '')
+                      + 'P_up, P_lo: an exact figure\'s two tails (P_up the favourable end; "<1e-290" for a tail '
+                      'known only to lie below that); "-" for an approximate one. Z: the signed Z, positive in the '
+                      'favourable direction (">= +x" where only a bound is known). Then one rank column for each '
+                      'method sort with a text file.')
     legend += ['', f'The criterion: {sort.identity}, {sort.title}.']
     legend += wrapped(f'{measure.identity} ({measure.title}): {measure.meaning}', '  ')
     if sort.kind == BY_Z:
         legend += wrapped('Greatest Z first; ties on Z are ordered by the total above luck; a rank is shared only '
-                          'by equal keys.', '  ')
+                          'by a true tie (equal keys of exact figures; for a bound, the same law and the same '
+                          'observed total).', '  ')
     legend += [''] + worked_example(table, sort, placings)
     legend += [''] + wrapped(ranking_reports.TOP_AND_WORST_WORDS)
     legend += [''] + tag_lines()

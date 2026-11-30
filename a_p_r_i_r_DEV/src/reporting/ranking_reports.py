@@ -380,6 +380,8 @@ def yardstick_lines(table: Table, sort, ranked: int) -> list:
                          f'{table.tracks_with_scores} tracks with scores; {per_method} a method, {methods} '
                          f'method{"" if methods == 1 else "s"} with scores: {table.tests_in_scope} tests), at both '
                          f'ends: {lines_of["game_both_ends"]:+.2f}.', '  ')
+        if methods:
+            lines += wrapped(approximate_words(table.laws, methods), '  ')
     lines += wrapped(STANDING_WORDS, '  ')
     return lines
 
@@ -418,21 +420,53 @@ def spread_of(laws, measure: str, draws: int):
     return math.sqrt(draws * float(chance) * (1.0 - float(chance)))
 
 
-def one_in(log_value: float) -> str:
+def one_in(log_value: float, unit: str = 'track') -> str:
     """How rare a tail is, as '1 track in N', from the tail's natural logarithm: N written out below a thousand
     million million ('1 track in 28'; '1 track in 134,490,400'), and as a power of ten above it ('1 track in
     3.16e45'), worked from the logarithm so that a tail too small for a float is still a figure. A tail of 1 or
-    more is '1 track in 1'."""
+    more is '1 track in 1'. unit: 'track', or 'method' for the method table. The logarithm must be finite: a
+    tail known only as a bound is worded by tail_luck()."""
     if log_value >= 0.0:
-        return '1 track in 1'
+        return f'1 {unit} in 1'
     exponent = -log_value / math.log(10.0)
     if exponent < math.log10(COUNT_IN_FULL_BELOW):
-        return f'1 track in {math.exp(-log_value):,.0f}'
+        return f'1 {unit} in {math.exp(-log_value):,.0f}'
     power = math.floor(exponent)
     mantissa = round(10.0 ** (exponent - power), 2)
     if mantissa >= 10.0:
         mantissa, power = mantissa / 10.0, power + 1
-    return f'1 track in {mantissa:.2f}e{power}'
+    return f'1 {unit} in {mantissa:.2f}e{power}'
+
+
+def tail_luck(tails, up_words: str, low_words: str, unit: str = 'track') -> str | None:
+    """What luck gives for the worked example of a Z sort, from the tail on the side of its signed Z: for example
+    'by luck about 1 track in 5 would do at least this well (P_up = 0.1820)'; for a bracket 'between ... and
+    ...'; for a tail known only to lie below the reporting limit 'fewer than ...'. None where neither tail is
+    below a half (Z is 0). up_words, low_words: what the two sides are called ('at least this well')."""
+    low, high = tails.signed_z_bounds
+    if high > 0.0:
+        side, log_low, log_high, words = 'P_up', tails.log_up_low, tails.log_up_high, up_words
+    elif low < 0.0:
+        side, log_low, log_high, words = 'P_lo', tails.log_lo_low, tails.log_lo_high, low_words
+    else:
+        return None
+    if tails.kind == EXACT:
+        return f'by luck about {one_in(log_low, unit)} would do {words} ({side} = {chance_text(log_low)})'
+    if log_low == -math.inf:                # known only to lie below the limit: no "between" can be stated
+        return (f'by luck fewer than {one_in(fair_laws.LOG_REPORTING_LIMIT, unit)} would do {words} ({side} '
+                f'{tail_text(log_low, log_high, tails.kind)}: below what ordinary arithmetic holds reliably)')
+    return (f'by luck between {one_in(log_high, unit)} and {one_in(log_low, unit)} would do {words} ({side} '
+            f'{tail_text(log_low, log_high, tails.kind)})')
+
+
+def approximate_words(laws, methods_with_scores: int) -> str:
+    """The words every yardstick of the game carries on its approximate tests (RAT-92 section 7; the reviewer's
+    P2-S2-C03), with their actual count: for example 'Of these tests, 240 have approximate figures (MR5, MR10 and
+    MR10.BOTTOM of 40 methods): a line crossed by one of them is a description, not a crossing.'"""
+    count = measures.approximate_method_tests(laws) * methods_with_scores
+    return (f'Of these tests, {count} have approximate figures (MR5, MR10 and MR10.BOTTOM of {methods_with_scores} '
+            f'method{"" if methods_with_scores == 1 else "s"}): a line crossed by one of them is a description, '
+            f'not a crossing.')
 
 
 def worked_example(table: Table, sort, placings) -> list:
@@ -476,21 +510,10 @@ def worked_example(table: Table, sort, placings) -> list:
                        f'over {draws} draws: {number_text(values["MR1.bits_a_draw"], 4)} bits a draw, against '
                        f'luck\'s {number_text(values["MR1.expected_bits_a_draw"], 4)} a draw.')
     low, high = tails.signed_z_bounds
-    if high > 0.0:
-        side, log_low, log_high, words = 'P_up', tails.log_up_low, tails.log_up_high, 'at least this well'
-    elif low < 0.0:
-        side, log_low, log_high, words = 'P_lo', tails.log_lo_low, tails.log_lo_high, 'at most this well'
-    else:
+    luck = tail_luck(tails, 'at least this well', 'at most this well')
+    if luck is None:
         return wrapped(f'Worked example: {who}: neither tail is below a half, so its signed Z is 0.')
     reference = {EXACT: 'exact', BRACKET: 'a bracket of two exact bounds', BOUND: 'a bound'}[tails.kind]
-    if tails.kind == EXACT:
-        luck = f'by luck about {one_in(log_low)} would do {words} ({side} = {chance_text(log_low)})'
-    elif log_low == -math.inf:              # known only to lie below the limit: no "between" can be stated
-        luck = (f'by luck fewer than {one_in(fair_laws.LOG_REPORTING_LIMIT)} would do {words} ({side} '
-                f'{tail_text(log_low, log_high, tails.kind)}: below what ordinary arithmetic holds reliably)')
-    else:
-        luck = (f'by luck between {one_in(log_high)} and {one_in(log_low)} would do {words} ({side} '
-                f'{tail_text(log_low, log_high, tails.kind)})')
     text = f'Worked example: {who}: {luck}; that is Z = {z_text(low, high)} (its reference is {reference}).'
     spread = spread_of(table.laws, sort.measure, draws)
     if spread:

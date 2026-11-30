@@ -376,6 +376,17 @@ def method_sorts_of(laws: GameLaws) -> tuple:
     return tuple(found)
 
 
+# The method measures whose figures are approximate: a normal figure, not calibrated (RAT-92 2.1, P2-D05).
+APPROXIMATE_METHOD_MEASURES = ('MR5', 'MR10', 'MR10.BOTTOM')
+
+
+def approximate_method_tests(laws: GameLaws) -> int:
+    """How many of a method's tests have approximate figures: 6 for Powerball (MR5, MR10 and MR10.BOTTOM, each
+    barrel) and 3 for Oz Lotto."""
+    return sum(1 for measure in method_measures_of(laws)
+               if measure.identity.rsplit('.', 1)[0] in APPROXIMATE_METHOD_MEASURES)
+
+
 def distinct_method_tests(laws: GameLaws) -> int:
     """How many distinct tests against luck one method has in the method table: 10 for Powerball and 5 for Oz
     Lotto (RAT-92 section 7). The approximate tests are counted: they are looked at, so they count."""
@@ -517,8 +528,8 @@ def measure_rows(laws: GameLaws, rows, answers: dict) -> list:
 # ---------------------------------------------------------------- the ranks
 
 @dataclass(frozen=True)
-class _Key:
-    """What a track is ordered by in one sort.
+class Key:
+    """What a track (or, in the method table, a method) is ordered by in one sort.
 
     order: the keys, greatest first, for example (1.80, Fraction(6)).
     low, high: the bounds of its signed Z in a Z sort (equal for an exact figure); None in another sort.
@@ -562,12 +573,12 @@ def sort_key(sort: Sort, measured: Measured):
         else:
             low, high = figure.tails.signed_z_bounds
             if figure.tails.kind == EXACT:
-                return _Key(order=(low, figure.excess), low=low, high=high, exact=True, same=(low, figure.excess))
+                return Key(order=(low, figure.excess), low=low, high=high, exact=True, same=(low, figure.excess))
             provisional = figure.tails.provisional_z
             if provisional is None:
                 return None
-            return _Key(order=(provisional, figure.excess), low=low, high=high, exact=False, same=figure.request)
-    return _Key(order=order, low=None, high=None, exact=True, same=order if same is None else same)
+            return Key(order=(provisional, figure.excess), low=low, high=high, exact=False, same=figure.request)
+    return Key(order=order, low=None, high=None, exact=True, same=order if same is None else same)
 
 
 def rank(sort: Sort, measured_rows) -> list:
@@ -593,6 +604,16 @@ def rank(sort: Sort, measured_rows) -> list:
             unranked.append(Placing(row_index, None, (ORDER_NOT_RESOLVED,) if figure is not None else ()))
         else:
             keyed.append((key, row_index))
+    return placings_of(keyed, unranked)
+
+
+def placings_of(keyed: list, unranked: list) -> list:
+    """The places of one sort from its keys, by rank()'s rule, for the track table and the method table alike.
+
+    keyed: [(Key, row index)], in the list's own order.  unranked: the Placings of the rows with no key.
+    Returns the ranked Placings, greatest key first, then the unranked ones.
+    """
+    keyed = list(keyed)
     # Greatest key first; then the order of the list given, the tracks of a true tie standing with their first.
     first_of_tie = {}
     for key, row_index in keyed:

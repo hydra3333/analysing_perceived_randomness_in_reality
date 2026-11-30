@@ -731,10 +731,13 @@ def write_fair_reference(book, table, methods) -> None:
               (f'This list: 0.05 shared over both ends ({2 * tracks})', yard['list_both_ends'], YARDSTICK_FORMAT),
               ('Methods with scores', methods.methods_with_scores, COUNT_FORMAT),
               ('Distinct tests a method', measures.distinct_method_tests(laws), COUNT_FORMAT),
+              ('Tests with approximate figures', measures.approximate_method_tests(laws) * methods.methods_with_scores,
+               COUNT_FORMAT),
               (f'The game: 0.05 shared over all {tests} tests (the tracks\' and the methods\') at both ends',
                yard['game_both_ends'], YARDSTICK_FORMAT),
               ('What they are', ranking_reports.STANDING_WORDS + ' The illustrative line is not an estimate for '
-                                'these tracks, which depend on each other.')]
+                                'these tracks, which depend on each other. '
+                                + ranking_reports.approximate_words(laws, methods.methods_with_scores))]
     sheet = book.add_worksheet(FAIR_SHEET)
     write_lines(book, sheet, lines, across=len(FAIR_WIDTHS) - 1)
     for column, width in enumerate(FAIR_WIDTHS):
