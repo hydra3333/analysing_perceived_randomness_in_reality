@@ -52,8 +52,8 @@ Read, in this order, and check what you read against the repository:
       `a_p_r_i_r_DEV/src/reporting/` with `deploy/compare_science_with_backup.py`, and their tests;
     - R3 v0.5 section 17 (`doc/Predictive_Randomness_Evaluation_and_Reporting_Specifications_R3_v0_5.md`), the
       source of every measure's definition: **phases 2 and 3 are built from it;**
-    - the reviewer's handover H-2 v22, sections 6D and 6E: the agreed sorts and the presentation slice as the
-      reviewer recorded them;
+    - the reviewer's handover H-2 v23, sections 6D and 6E: the agreed sorts and the presentation slice as the
+      reviewer recorded them; and its section 6F: the phase 2 position and the owner's three proposals;
     - **the phase 2 design, RAT-92 (entry 488): `doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md`**:
       MR16, MR5 with MR5.FROZEN, MR10, MR10.BOTTOM, MR11; the method and hit-rate tables; the At a glance,
       Methods, Hit rates, Draw detail, Worth inspecting and Charts sheets; the tan pointers and the blue alarm;
@@ -72,8 +72,8 @@ expected outcome is a carefully measured null. It is speculative research, and t
 - **The project owner** (GitHub `hydra3333`): sole decider and authoriser. **Never write his personal name in
   anything committed.** He relays between the two AI chats.
 - **The Claude web chat (you):** the primary designer and coder.
-- **The ChatGPT chat:** the independent reviewer. Its handover in force is **H-2 v22**
-  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v22_20261130.md` and its blurb beside it; RAT-89, entry 473). It
+- **The ChatGPT chat:** the independent reviewer. Its handover in force is **H-2 v23**
+  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v23_20261130.md` and its blurb beside it; RAT-93, entry 493). It
   commits its own files; never edit them unless the owner asks for that one change. It reads each commit from
   GitHub and runs nothing. Open reviewer findings: none.
 - **Claude Code on the owner's PC:** a local runner only, under its rulebook v0.8 (RAT-66) and the permission
@@ -278,7 +278,7 @@ The operations manual says how it is used; the scheme and the README say how it 
   clean; the file-form check finds no fault in 292 tracked files.
 - **The second OV-1 series:** DEV has lines for 1592 to 1593 (0.983) and 1709 to 1710 (0.998), "not reached"; QA
   and PROD start at 1594 and 1711, "no line yet", until their next draws.
-- **Handovers in force:** this one (RAT-91); H-2 v22 (RAT-89, entry 473), the reviewer's own.
+- **Handovers in force:** this one (RAT-91); H-2 v23 (RAT-93, entry 493), the reviewer's own.
 - **Authorised on the owner's PC:** nothing beyond what he runs himself. **Open reviewer findings:** none.
 
 | Entry | What |

@@ -11548,3 +11548,29 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Waiting on the reviewer:** its reading of `73b5de1`. **Next (Claude):** P2-S3, the two Draw detail sheets,
   after the reviewer's word. Nothing to install until after P2-S6.
 - Next numbers: EX_334 (Claude's); entry 493; RAT-93.
+
+## 493. 30 November 2026, 10:52 - RAT-93: H-2 v23 recorded; the reviewer's chat ended; the owner's three proposals
+
+- **The reviewer's ChatGPT chat reached its maximum length and ended** (the owner, 30 November 2026), after it
+  had published its handover and before it could read P2-S2 (`73b5de1`, entry 492).
+- **RAT-93: the reviewer's handover H-2 v23 is in force**, ratified in advance by the owner ("then update your
+  handover which is ratified in advance"): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v23_20261130.md` (`1e796e5`;
+  SHA-256 `c5393c999c7c...`) and its opening blurb beside it (`91bd9f9`). It supersedes H-2 v22 (RAT-89).
+  **Checked by Claude before recording:** both files complete (each ends "END."), ASCII and CRLF throughout;
+  against v22 only the header, the reading list, a new section 6F, section 7 and pointers differ; nothing else
+  in the repository was touched; its commits, entry numbers, fingerprints and counts agree with the records.
+  Its evidence cutoff is entry 491, so it says "P2-S2 begun": P2-S2 was committed in the same minute.
+- **H-1 v25's pointers** brought up to H-2 v23 (three places; SHA-256 now `61d5fd3799d2...`); nothing else in
+  it is changed.
+- **The owner's three proposals, received through the reviewer's last message ("Proposal XX"; H-2 v23 section
+  6F holds them); NOT YET AGREED, nothing of them built:** (1) OWNER DIRECTION: add to the end of the roadmap
+  an optional enquiry, "evaluation of the evaluators" (whether some ranking measures are better than others at
+  finding methods that later show an advantage); no design or code now. (2) A simple visual reading of the
+  Methods sheet: two or three shades of one colour and bold, by fixed documented rules, with plain words under
+  the table; Claude to propose a scheme. (3) Before P2-S4 and P2-S5, Claude to assess each for cost against
+  usefulness, and whether (2) could replace or reduce P2-S4; postponed parts stay on the roadmap. **P2-S2 and
+  P2-S3 proceed as agreed. RAT-92 stays in force until amended.** A short three-way consensus, then the
+  records, H-1 and H-2 are brought up to date (both ratified in advance by the owner).
+- **Next:** the owner starts a new reviewer chat with H-2 v23's blurb; it reads P2-S2; Claude replies to the
+  proposals.
+- Next numbers: EX_334 (Claude's); entry 494; RAT-94.
