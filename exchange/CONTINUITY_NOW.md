@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 22:43 Australia/Adelaide (entry 531: phase 3 amendment v0.2).
+**Last updated:** 30 November 2026, 22:52 Australia/Adelaide (entry 532: RAT-105, phase 3 ratified).
 
 ## For the owner: NOW
 
@@ -13,8 +13,8 @@ durable EX messages are authoritative.
   (`bb4cf4b`) AGREED by the reviewer with one qualification Claude accepts; the owner's O1 to O3 settled.
   **ACCEPTED, RAT-102 (entry 525):** built `71aa954`, corrected `ffb92b7`, reviewer FINAL PASS, the owner's
   Windows proof in DEV. H-1 v28 ratified, RAT-103 (entry 526); H-2 v26, RAT-104 (entry 527). **Phase 3 reduced to
-  MR12 (MAIN) and MR8 (entries 528 to 530; MR2 out for now). The reviewer agreed v0.1 in principle; v0.2 with
-  its qualifications (`ef285ab`, entry 531) waits on the owner's ratification (RAT-105). NO implementation GO.**
+  MR12 (MAIN) and MR8 (entries 528 to 530; MR2 out for now). v0.2 RATIFIED, RAT-105 (entry 532), in `doc/`.
+  Implementation GO from the handover refresh (H-1 v29); then P3-S1 (MR12), P3-S2 (MR8), P3-S3 (the manual).**
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour

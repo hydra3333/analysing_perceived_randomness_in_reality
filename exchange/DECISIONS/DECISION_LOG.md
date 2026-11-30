@@ -12336,3 +12336,20 @@ section 17.2 (unpack it into a new folder, never over the clone).
   section 6A with the template assessment; the ledger records every position.
 - **Next:** the owner's ratification of v0.2 (RAT-105); then it is installed in `doc/`. **No implementation GO.**
 - Next numbers: EX_334 (Claude's); entry 532; RAT-105.
+
+## 532. 30 November 2026, 22:52 - OWNER: RAT-105, phase 3 amendment v0.2 RATIFIED; implementation GO after the refresh
+
+- **The owner: "ok to refresh after ratification. I ratify v0.2 as RAT-105 and give the implementation GO afte the
+  refresh".**
+- **RAT-105:** the reporting phase 3 amendment v0.2 (`ef285ab`), an amendment of RAT-74 section A13's phase 3 line:
+  phase 3 is MR12 (main barrel) and MR8; MR2, MR3, MR9, MR13, MR15, MR12's Powerball form, MR6 and MR14 deferred,
+  their definitions kept in R3; the principle for later reporting additions. Installed as
+  `doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md`, SHA-256
+  `31071a0f76afb596dfb19ba2e5f64527be582c73ff28f7ba5901b971bb73c805`: the exchange copy with its title, status and one
+  location phrase changed.
+- **IMPLEMENTATION GO, taking effect after the handover refresh (H-1 v29):** the slices P3-S1 (MR12), P3-S2 (MR8)
+  and P3-S3 (the manual's words, with the two edits waiting for an ordinary install), each committed for the
+  reviewer's reading. The reporting part only; no engine, updater or method file; no INFRA flag, rebuild, install
+  or run on the owner's PC until he does them himself, as for phase 2.
+- **Model:** the build is Opus work.
+- Next numbers: EX_334 (Claude's); entry 533; RAT-106.
