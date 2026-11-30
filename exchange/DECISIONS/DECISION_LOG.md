@@ -11878,3 +11878,15 @@ section 17.2 (unpack it into a new folder, never over the clone).
   the reports stale and makes them again, about 4 minutes; open a copy of the workbook). Then RAT-97 (section 2),
   INFRA and the installs, each on the owner's go.
 - Next numbers: EX_334 (Claude's); entry 508; RAT-97.
+
+## 508. 30 November 2026, 16:49 - REVIEWER: FINAL PASS of `9ddd9ad` and `7dc375f`; S6-C03 CLOSED
+
+- **FINAL PASS:** the headline Z presentation, its words, the colour key, the Legends and the tests accepted.
+  **S6-C03 CLOSED:** the manual's measured figures and its stated estimates satisfactory. The author's evidence
+  (625 pass; 25 of 25 planted faults caught) acknowledged; the review was static and of the documents, not an
+  independent run of the suite. **Every phase 2 slice and the presentation changes since have a FINAL PASS.** No
+  further correction or test asked for.
+- **Next, each on the owner's go:** his look in DEV (`git pull`, `Run_Reports.bat`, open a copy of the workbook);
+  RAT-97 (section 2 of the manual); INFRA (`Make_Installable.bat INFRA`, the flag committed); `Install.bat PROD`;
+  `Copy_From_PROD.bat both QA`.
+- Next numbers: EX_334 (Claude's); entry 509; RAT-97.
