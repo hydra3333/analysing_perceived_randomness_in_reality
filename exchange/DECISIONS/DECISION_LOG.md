@@ -11920,3 +11920,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
   alarm) apart. Legends, manual and tests to match. Presentation only.
 - **Next:** Claude builds it; the reviewer's focused recheck; the owner's final look in DEV; then INFRA, installs.
 - Next numbers: EX_334 (Claude's); entry 511; RAT-98.
+
+## 511. 30 November 2026, 18:38 - CLAUDE: the revised headline Z built (`e062a88`) and the manual (`078bf92`)
+
+- **`e062a88`** (code): HEADLINE_COLOURS dark red #AA2200 and dark blue #005B94 (names "dark red", "dark blue");
+  At a glance's headline Z columns together just before MR0.W1 (glance_columns; their rank columns stay; each
+  column once); the key: "Dark red TEXT: the headline Z", "Dark blue TEXT: the main-barrel cross-check", the words
+  that dark red text does not mean an adverse result (NOT_ADVERSE_WORDS), and "Blue FILL of a Z cell: the rare
+  statistical alarm"; the Legends the same, with "Blue text is not the blue fill"; the reading line "a blue fill
+  is the rare alarm"; the cross-check line "THE MAIN-BARREL CROSS-CHECK (dark blue text)". Entry 506's wording
+  kept. Tests: the headline file now 12 (the move; contrast at least 3.3 to 1 on every Z-cell fill, the table's
+  grey stripe included, 7.0 on white, 2.9 against black). Suite 626 pass. Planted faults 26 of 26 (one missed at
+  first, a stale colour in At a glance's top words; a test added; caught on replanting). Engine `7010d3cec419`,
+  updater `69f204cea1c2` unchanged; reporting `1182cb62c466`; launchers `31cc7c7aa4ee` (the manual).
+- **`078bf92`** (manual): the headline Z bullet rewritten for the colours, the move and the two distinctions; the
+  status line says the revision awaits the reviewer's recheck and the owner's ratification.
+- **Next:** the reviewer's focused recheck; the owner's final look in DEV; his ratification of the revision;
+  then INFRA, `Install.bat PROD`, `Copy_From_PROD.bat both QA`.
+- Next numbers: EX_334 (Claude's); entry 512; RAT-98.
