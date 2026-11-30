@@ -18,7 +18,8 @@ the gold shading of a prize (the presentation slice, entries 470 to 475) are **r
 reporting part** (RAT-92 with its amendment A1, RAT-95: MR16, the method table, the Methods, Hit rates, At a
 glance and Draw detail sheets, the shading of each Z; slice P2-S6, decision log entry 503; the headline Z's colours,
 entries 505 and 506; the measured times and sizes) are **ratified by the owner, RAT-97 (entry 509),** after the
-reviewer's FINAL PASS of them (entry 508).
+reviewer's FINAL PASS of them (entry 508). The headline Z's colours and place revised by the owner after his look
+in DEV (dark red and dark blue, entry 510) await the reviewer's recheck and the owner's ratification.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -313,7 +314,7 @@ companion text.
 
 | Sheet | What it holds |
 |---|---|
-| `At a glance` | the first sheet: every track, one row each, with the columns most worth a first look, copied from the Rankings sheet (who, scored draws, hits and luck's, prizes, each division's wins, MR1-T's rank, each agreed sort's rank with its Z), and two counts: in how many of its tests the track stands 2 or more above luck, and 2 or more below; the headline Z in its text colour (below), and under the table how to read it and the key to the colours |
+| `At a glance` | the first sheet: every track, one row each, with the columns most worth a first look, copied from the Rankings sheet (who, scored draws, hits and luck's, prizes, each division's wins, MR1-T's rank, each agreed sort's rank with its Z), and two counts: in how many of its tests the track stands 2 or more above luck, and 2 or more below; the headline Z in its text colour, its columns together just before the divisions' (below), and under the table how to read it and the key to the colours |
 | `Rankings` | the CSV's rows and values, numbers as numbers, as an Excel table with filters; the heading and the two identity columns frozen; each measure's columns together and shaded as a group; each Z shaded by the rule below; the headline Z in its text colour, with how to read it under the table |
 | `Methods` | the method CSV's rows and values, one row a method, set out as the Rankings sheet is, each Z shaded by the same rule (approximate ones in italics) |
 | `Hit rates` | the hit-rate CSV's rows, as a table with filters: choose an event, then sort by its interval's lower end or its Z |
@@ -348,19 +349,24 @@ exact figures. Use the rank columns; the Legends sheet says why.
   one, would be likeliest to show. They do not say that a track ranked high has one. In Powerball the **pink**
   rank column is `MR17.EQ.Z`, the whole ticket in one column. The colours are aids to finding a column; they are
   not findings and select nothing.
-- **The headline Z** (the owner's decision, decision log entries 505 and 506), on the At a glance and Rankings
+- **The headline Z** (the owner's decisions, decision log entries 505, 506 and 510), on the At a glance and Rankings
   sheets only: the Z cells (`Z_low` and `Z_high`) of one measure a game, and their headings, are in a text colour of
-  their own, not bold, each cell's fill and shading unchanged. Powerball: `MR17.EQ.Z` in **dark purple**, the whole
-  ticket with both barrels an equal say, and `MR7.MAIN.Z` in **plum**, its cross-check. Oz Lotto: `MR7.MAIN.Z` in
-  dark purple. How to read it: 0 is exactly luck; a positive Z means more hits than luck gives, a negative one
-  fewer; within about 1 either way is ordinary. For scale, an ideal standard-normal figure stands beyond 2 either
-  way about 1 time in 22 (about 3.6 of 80 tracks) and beyond 3 about 1 time in 370: ideal references for scale, not
-  calibrated expectations for these figures. A track's TOP ticket positive together with its WORST ticket negative
-  would be a particularly interesting potential predictive pattern; the reverse, a potential inverse-predictive
-  pattern. Even 3 or more is a place to look, not a finding. In Powerball each barrel contributes equally to the
-  fair-draw variance of `MR17.EQ`, so a main-only advantage may appear weaker there than in `MR7.MAIN.Z`: that is
-  why the plum cross-check stands beside it. These words stand under both tables in the same colours; the key to
-  every colour of the sheet stands under At a glance; the Legends say both.
+  their own, not bold, each cell's fill and shading unchanged; the rank columns keep their own fills and black text.
+  Powerball: `MR17.EQ.Z` in **dark red**, the whole ticket with both barrels an equal say, and `MR7.MAIN.Z` in
+  **dark blue**, its main-barrel cross-check. Oz Lotto: `MR7.MAIN.Z` in dark red. **Dark red text does not mean an
+  adverse result:** it only marks the headline; the sign of the Z says which way a figure points. **Dark blue text
+  is not the blue fill:** a blue fill on a Z cell is the rare statistical alarm of the shading rule. On At a glance
+  these columns stand together just before `MR0.W1` (Powerball `MR17.EQ.Z_low`, `MR17.EQ.Z_high`, `MR7.MAIN.Z_low`,
+  `MR7.MAIN.Z_high`; Oz Lotto `MR7.MAIN.Z_low`, `MR7.MAIN.Z_high`); their rank columns stay with the agreed sorts.
+  The Rankings sheet keeps the CSV's order. How to read it: 0 is exactly luck; a positive Z means more hits than
+  luck gives, a negative one fewer; within about 1 either way is ordinary. For scale, an ideal standard-normal
+  figure stands beyond 2 either way about 1 time in 22 (about 3.6 of 80 tracks) and beyond 3 about 1 time in 370:
+  ideal references for scale, not calibrated expectations for these figures. A track's TOP ticket positive together
+  with its WORST ticket negative would be a particularly interesting potential predictive pattern; the reverse, a
+  potential inverse-predictive pattern. Even 3 or more is a place to look, not a finding. In Powerball each barrel
+  contributes equally to the fair-draw variance of `MR17.EQ`, so a main-only advantage may appear weaker there than
+  in `MR7.MAIN.Z`: that is why the dark blue cross-check stands beside it. These words stand under both tables in
+  the same colours; the key to every colour of the sheet stands under At a glance; the Legends say both.
 - **A rank** is a track's place among all the tracks of the game (80 at present: 40 methods, each with a TOP and
   a WORST). Tracks share a rank only when their ranking keys are exactly equal (the figure the sort orders by, and
   any second key it has), and then take up the places after it:
