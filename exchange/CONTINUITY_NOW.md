@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 17:07 Australia/Adelaide (entry 509: RAT-97, the manual ratified).
+**Last updated:** 30 November 2026, 18:14 Australia/Adelaide (entry 510: headline Z revised: dark red, dark blue).
 
 ## For the owner: NOW
 
@@ -12,8 +12,8 @@ durable EX messages are authoritative.
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour
   key. Built `9ddd9ad`, manual `7dc375f`: **FINAL PASS (entry 508); every phase 2 slice passed; S6-C03 closed.**
-  **RAT-97: manual section 2 ratified (entry 509).** Waiting on the owner: his look in DEV; then INFRA,
-  `Install.bat PROD`, `Copy_From_PROD.bat both QA`.
+  RAT-97: manual section 2 ratified (entry 509). **Revised after the owner's look (entry 510): dark red and dark
+  blue, moved on At a glance.** Claude builds it; reviewer's recheck; owner's look; INFRA; installs.
 - **P2-S6: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 504; 30 November 2026): `68746f3`.** The manual is a
   primary operational deliverable (the owner). **Waiting on the reviewer:** its recheck. **Now (the owner, with
   Claude):** the closeout in DEV: pull, `Run_Reports.bat` (it remakes every draw: the measurement), the look in

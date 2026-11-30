@@ -11901,3 +11901,22 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Still open:** the owner's look in DEV (his `Run_Reports.bat` at 16:48 was running); then, each on his go,
   INFRA (`Make_Installable.bat INFRA`, the flag committed), `Install.bat PROD`, `Copy_From_PROD.bat both QA`.
 - Next numbers: EX_334 (Claude's); entry 510; RAT-98.
+
+## 510. 30 November 2026, 18:14 - OWNER: the headline Z revised (dark red, dark blue, moved); reviewer concurs
+
+- **The owner's look in DEV (after `9ddd9ad`):** on Powerball's At a glance the plum MR7.MAIN.Z cells were too
+  close to the dark purple and both hard to tell from black. After Claude's swatches (the workbook's backgrounds;
+  bright colours and lighter shades; the Okabe-Ito, Tol and ColorBrewer palettes) and ChatGPT's own comparison,
+  the owner chose, and the reviewer concurs (no further design iteration):
+- **Colours** (text of the Z_low and Z_high cells and their headings, At a glance and Rankings only; no added bold;
+  fills, shading and bold rules unchanged; rank columns keep their fills and black text): **dark red #AA2200** for
+  the headline (Powerball MR17.EQ.Z; Oz Lotto MR7.MAIN.Z), **dark blue #005B94** for Powerball's main-barrel
+  cross-check MR7.MAIN.Z. Contrast (Claude's): 7.2 on white, 4.8 on tan, 3.3 on deep tan, 3.9 on the blue fill;
+  2.9 against black (darker than Tol vibrant red and blue, chosen for deep tan and blue).
+- **At a glance:** the headline Z columns together, immediately left of MR0.W1 (Powerball MR17.EQ.Z_low, _high,
+  MR7.MAIN.Z_low, _high; Oz Lotto MR7.MAIN.Z_low, _high); their rank columns stay. Rankings keeps its order.
+- **Words:** the reading in dark red, the cross-check line in dark blue, entry 506's wording kept; the key tells
+  dark red text (the headline; not an adverse result), dark blue text (the cross-check) and blue fill (the rare
+  alarm) apart. Legends, manual and tests to match. Presentation only.
+- **Next:** Claude builds it; the reviewer's focused recheck; the owner's final look in DEV; then INFRA, installs.
+- Next numbers: EX_334 (Claude's); entry 511; RAT-98.
