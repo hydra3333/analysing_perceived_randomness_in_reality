@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 21:55 Australia/Adelaide (entry 525: RAT-102, the method template accepted).
+**Last updated:** 30 November 2026, 21:58 Australia/Adelaide (H-1 v28 candidate, 4248fd0; entry 525 the last).
 
 ## For the owner: NOW
 
@@ -12,7 +12,8 @@ durable EX messages are authoritative.
   `1182cb62c466`; no rebuild; no STOP; a backup is about 189 MB. **THE METHOD TEMPLATE:** Claude's examination
   (`bb4cf4b`) AGREED by the reviewer with one qualification Claude accepts; the owner's O1 to O3 settled.
   **ACCEPTED, RAT-102 (entry 525):** built `71aa954`, corrected `ffb92b7`, reviewer FINAL PASS, the owner's
-  Windows proof in DEV. Next: the handover refresh (H-1 v28); then reporting phase 3.
+  Windows proof in DEV. **H-1 v28 candidate written (`4248fd0`): waiting on the owner's ratification (RAT-103).**
+  Then reporting phase 3.
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour
