@@ -11757,3 +11757,23 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Waiting on the reviewer:** its reading of `f3aacec`. **Next (Claude, Opus):** P2-S6, the manual's section 2
   and the READMEs for all of phase 2 (the owner ratifies the manual's words); then the measurement in DEV.
 - Next numbers: EX_334 (Claude's); entry 502; RAT-97.
+
+## 502. 30 November 2026, 14:02 - REVIEWER: CONDITIONAL PASS of P2-S4; corrected (637dfa3); the method template
+
+- **The reviewer, relayed by the owner: "ChatGPT independent review - P2-S4, f3aacec, entry 501: CONDITIONAL
+  PASS."** "The substantive statistical implementation is accepted." Two corrections: **P2-S4-C01** a reference
+  count for scale beside the blue count, at the game's unrounded yardstick, and words that the references are
+  illustrations, not calibrated expectations for this collection of figures (S4-C01); **P2-S4-C02** At a glance
+  wrote its words before the columns were fitted, which could widen its frozen first column to about 1,790
+  pixels (the reviewer reproduced it); fit first, keep the words readable, and check the width.
+- **Corrected: `637dfa3`**, the workbook alone; reporting `fd16a1d6deca` becomes `acfbb887e206`. C01: the blue
+  count's reference, and one shared sentence on what every reference is. C02: title and words written after the
+  fit, merged across the table and wrapped; measured here, the first column was about 256 characters wide before
+  and about 16 after; a test holds it. 614 tests pass; 6 planted faults caught.
+- **The owner:** the method-template papers live in `a_p_r_i_r_DEV/method_template/` (his decision). He and the
+  reviewer reached substantive consensus on the template: consolidated design and decision ledger v0.2 there
+  (`00b7f2e`, `6f1ccfd`); paused for Claude's independent examination at a convenient point; no implementation
+  authorised. **The order:** reporting first (the reviewer's recheck, P2-S6, the owner's look in DEV, ALL and the
+  measurement, the one install); then a diversion to the template. "Please concentrate on completing reporting."
+- **Next:** the reviewer's recheck of `637dfa3`; **Claude (Opus):** P2-S6, the manual and the READMEs.
+- Next numbers: EX_334 (Claude's); entry 503; RAT-97.

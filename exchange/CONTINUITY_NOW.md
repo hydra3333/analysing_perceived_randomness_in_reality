@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 13:40 Australia/Adelaide (entry 501: P2-S4 committed, f3aacec).
+**Last updated:** 30 November 2026, 14:02 Australia/Adelaide (entry 502: P2-S4 corrected, 637dfa3).
 
 ## For the owner: NOW
 
+- **P2-S4: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 502; 30 November 2026): `637dfa3`.** **Waiting on
+  the reviewer:** its recheck. **Next (Claude, Opus):** P2-S6. Then the owner's look in DEV, ALL, the measurement
+  and the one install; then the method template (its v0.2 in `a_p_r_i_r_DEV/method_template/`, paused for
+  Claude's examination; nothing authorised).
 - **PHASE 2, SLICE P2-S4 (THE SHADING AND AT A GLANCE, AS A1 HAS IT) IS COMMITTED (entry 501; 30 November 2026):
   `f3aacec`.** The workbook alone; 614 tests pass; 20 planted faults caught. **Waiting on the reviewer:** its
   reading. **Next (Claude, Opus):** P2-S6, the manual and the READMEs; then the measurement in DEV.
