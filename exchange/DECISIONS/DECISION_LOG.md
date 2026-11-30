@@ -12209,3 +12209,16 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Waiting for the next ordinary install:** the manual's template guidance and the measured backup size (D6, D19).
 - **Next:** Claude refreshes the handover, H-1 v27 to v28 (v27 runs to entry 515); then reporting phase 3.
 - Next numbers: EX_334 (Claude's); entry 526; RAT-103.
+
+## 526. 30 November 2026, 22:02 - OWNER: RAT-103, H-1 v28 ratified
+
+- **RAT-103:** the owner: "ratified": H-1 v28, the Claude web chat's handover, candidate `4248fd0` in
+  `exchange/HANDOVER_2026_11_30/`. Installed in `doc/HANDOVER/` with its blurb, its status line, "handovers in
+  force", its entry table and its numbers set as ratified. `doc/HANDOVER/Claude_Primary_Handover_H1_v28.md`
+  SHA-256 `4dcb54eef2eede9c5cd8396b486ffdd33a29f2ce120d53d4a7b05168f722a03e`. H-1 v27 (RAT-99) is history.
+- **If the Claude chat ends:** the blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v28_introductory_blurb.md`; the
+  new chat reads H-1 v28 and its section 0, then the decision log from entry 514. **The reviewer:** H-2 v25, or its
+  refresh if the reviewer makes one (the owner asked it, entry 525's paste).
+- **The owner asked for a brief description of reporting phase 3** (given in the chat; the next work, designed
+  first).
+- Next numbers: EX_334 (Claude's); entry 527; RAT-104.

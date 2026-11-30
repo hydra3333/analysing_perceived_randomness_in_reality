@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 21:58 Australia/Adelaide (H-1 v28 candidate, 4248fd0; entry 525 the last).
+**Last updated:** 30 November 2026, 22:02 Australia/Adelaide (entry 526: RAT-103, H-1 v28 ratified).
 
 ## For the owner: NOW
 
@@ -12,8 +12,7 @@ durable EX messages are authoritative.
   `1182cb62c466`; no rebuild; no STOP; a backup is about 189 MB. **THE METHOD TEMPLATE:** Claude's examination
   (`bb4cf4b`) AGREED by the reviewer with one qualification Claude accepts; the owner's O1 to O3 settled.
   **ACCEPTED, RAT-102 (entry 525):** built `71aa954`, corrected `ffb92b7`, reviewer FINAL PASS, the owner's
-  Windows proof in DEV. **H-1 v28 candidate written (`4248fd0`): waiting on the owner's ratification (RAT-103).**
-  Then reporting phase 3.
+  Windows proof in DEV. **H-1 v28 ratified, RAT-103 (entry 526).** Next: reporting phase 3, designed first.
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour
@@ -1752,6 +1751,10 @@ durable EX messages are authoritative.
 
 ## If a chat ends
 
+- **From RAT-103 (entry 526; 30 November 2026): Claude chat ended, or a new one is started:** the blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v28_introductory_blurb.md`; the new chat reads H-1 v28 and what its
+  section 0 lists, then the decision log from entry 514. **ChatGPT reviewer chat ended:** as the RAT-100 bullet
+  says (H-2 v25), or its refresh once recorded.
 - **From RAT-100 (entry 516; 30 November 2026): ChatGPT reviewer chat ended:** the blurb
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v25_20261130_introductory_blurb.md`, then the decision log from
   entry 513. **Claude chat ended:** as the RAT-99 bullet says (H-1 v27).
@@ -1896,6 +1899,10 @@ build the staged slice 3 tree for reading.
   top of slice 2's tree. Next free EX number after `git fetch`: EX_244 at the time of writing.
 
 ## Installed handovers (authoritative)
+
+**From RAT-103 (30 November 2026, entry 526): for Claude, H-1 v28
+(`doc/HANDOVER/Claude_Primary_Handover_H1_v28.md`, SHA-256
+`4dcb54eef2eede9c5cd8396b486ffdd33a29f2ce120d53d4a7b05168f722a03e`). H-1 v27 (RAT-99) is history.**
 
 **From RAT-100 (30 November 2026, entry 516): for the reviewer, H-2 v25
 (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v25_20261130.md`, SHA-256
