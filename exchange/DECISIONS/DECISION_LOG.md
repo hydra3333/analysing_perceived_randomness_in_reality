@@ -11622,3 +11622,32 @@ section 17.2 (unpack it into a new folder, never over the clone).
   roadmap, an amendment of RAT-92 for the owner's ratification, H-1 and H-2). Nothing of it is built until then.
 - **Next:** the reviewer's recheck of `f46ff1f` and its view of D1 to D5. **Claude (Opus):** P2-S3 as agreed.
 - Next numbers: EX_334 (Claude's); entry 496; RAT-94.
+
+## 496. 30 November 2026, 11:58 - REVIEWER: FINAL PASS of P2-S2; THREE-WAY CONSENSUS on the simpler end of phase 2
+
+- **The reviewer, relayed by the owner: "P2-S2 corrective commit f46ff1f - FINAL PASS."** C01 to C04 "all
+  CLOSED. Both qualifications resolved." "Entire P2-S2 accepted. P2-S3 proceeds." Independent static review,
+  not independent suite execution. Engine and updater unchanged; reporting `65c9bae230ef`.
+- **Consensus on Claude's reply to the three proposals (`03c02cc`, entry 494): the owner "yes to D1 D2 D3 D4 D5"
+  (entry 495); the reviewer "D1, D2, D3, D4 and D5 ALL AGREED ... Three-way substantive consensus reached."**
+  Agreed: tan shading of each Z cell at 2, 2.5 and 3, bold from 3 (D1); blue for a valid crossing of the game's
+  yardstick alone (D2); approximate figures in italics (D3); the same rule on the Methods, Rankings and At a
+  glance sheets in place of most of P2-S4 (D4); P2-S5 postponed, with running totals of hits above luck on
+  P2-S3's Draw detail (D5); the evaluators enquiry as optional stage 9.
+- **The reviewer's three clarifications, for the amendment ("not another design round"):** **S4-C01** the
+  standard-normal counts beside the observed ones are an illustration for scale, not a calibrated expectation;
+  counted over the figures actually eligible for shading (approximate LOW_N figures left out). **S4-C02** blue
+  includes valid conservative bounds of exact laws (MR5.FROZEN's included) and MR1's brackets: the whole interval
+  beyond the yardstick in one direction; grid as declared; approximate, selection-unverified and undefined
+  figures never blue; comparisons on unrounded figures. **S4-C03** each distinct observation counted once (not its
+  two Z-bound cells, aliases or sorts); a bounded figure by its conservative magnitude; an interval straddling
+  nought has no direction; At a glance's counts are of the whole track table; directional words respect each
+  measure (MR10.BOTTOM's positive is an inverse placement; MR11's are paired wins). **D5's running totals:** each
+  track's own scored draws, barrels apart, by draw number, nothing invented at gaps. **Stage 9:** the synthetic
+  studies first; the whole proposed enquiry kept.
+- **Recorded now:** `doc/ROADMAP.md`: stage 1's status and phase 2's slices as simplified; the postponed
+  reporting work kept as optional (the charts, the Worth inspecting sheet, the five pointers, blue's second
+  condition, the 5, 10 and 15 counts); stage 9 added, with its section. **Next (Claude):** the short amendment of
+  RAT-92 for the owner's ratification; H-1 v26 (ratified in advance by the owner); a request to the reviewer for
+  its H-2 refresh. Then P2-S3.
+- Next numbers: EX_334 (Claude's); entry 497; RAT-94.

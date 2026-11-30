@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 12:10 Australia/Adelaide (entry 495: P2-S2 corrected, f46ff1f; D1 to D5).
+**Last updated:** 30 November 2026, 11:58 Australia/Adelaide (entry 496: P2-S2 FINAL PASS; consensus).
 
 ## For the owner: NOW
 
+- **P2-S2 HAS THE REVIEWER'S FINAL PASS; THE THREE-WAY CONSENSUS ON A SIMPLER END TO PHASE 2 IS REACHED (entry
+  496; 30 November 2026).** One shading rule on each Z cell replaces most of P2-S4; P2-S5 postponed; stage 9
+  added to the roadmap. **Now (Claude):** the short RAT-92 amendment for the owner's ratification, H-1 v26, the
+  H-2 refresh request; then P2-S3. Nothing to install yet.
 - **P2-S2: THE REVIEWER'S CONDITIONAL PASS; CORRECTED (entry 495; 30 November 2026): `f46ff1f`.** Four
   corrections (far tails as bounds; MR10 on a flat ranking; the approximate tests counted; MR11's wins and ties).
   **The owner: yes to D1 to D5** of the reply to the three proposals. **Waiting on the reviewer:** its recheck

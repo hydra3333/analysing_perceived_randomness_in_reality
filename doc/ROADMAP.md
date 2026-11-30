@@ -11,7 +11,7 @@ to it from their next refresh.
 | Stage | What | Status |
 |---|---|---|
 | 0 | Reporting design and specification | COMPLETE: RAT-74 (`b50d220`) |
-| 1 | Develop, test and install reporting | IN HAND: phase 1 installed in DEV, QA and PROD (entry 466); phase 2 designed and ratified (RAT-92, entry 488), its code in hand; phase 3 after it |
+| 1 | Develop, test and install reporting | IN HAND: phase 1 installed in DEV, QA and PROD (entry 466); phase 2 designed and ratified (RAT-92, entry 488), simplified by consensus (entry 496); P2-S1 and P2-S2 passed; P2-S3 next; phase 3 after it |
 | 1.5 | OWNER REVIEW OF REPORTING | The review of phase 1 done for now (entry 481); its presentation slice installed in all three trees (RAT-90; entry 480); a focused review after phases 2 and 3 (entry 469) |
 | 2 | BACKUPS | |
 | 3 | TIDY | |
@@ -20,6 +20,7 @@ to it from their next refresh.
 | 6 | Future scientific methods: priorities and working arrangements | |
 | 7 | Actual scientific research | |
 | 8 | Performance engineering | Deferred |
+| 9 | Evaluation of the evaluators (optional) | The owner's direction, agreed by all three (entry 496); revisit at the very end of the project |
 
 ## 0. Reporting design and specification
 
@@ -36,6 +37,16 @@ COMPLETE: RAT-74. The consolidated v0.5 design and specification amendment is ra
   (Sequence agreed by the owner and the reviewer, decision log entry 469: phases 2 and 3 come after the owner's
   stage 1.5 review of phase 1, so that its observations can inform them.)
 - Update the operations manual and the handovers.
+- **Phase 2's slices as simplified by consensus (entry 496):** P2-S1 MR16, the hit rates (passed); P2-S2 the
+  method table (passed); P2-S3 the two Draw detail sheets, with a running total of hits above luck for each
+  track; P2-S4 simplified: one fixed shading rule on each Z cell of the Methods, Rankings and At a glance sheets,
+  and At a glance with fixed columns; P2-S6 the manual and the READMEs; then the measurement in DEV and one
+  install of PROD and QA.
+- **Postponed reporting work, kept as optional (entry 496):** P2-S5, the charts the program draws (the running
+  totals of P2-S3 let the owner chart any track in Excel meanwhile); the Worth inspecting sheet and its text file;
+  the five tan pointer sorts; the blue alarm's second condition (another category agreeing); the counts of
+  standing in the first and last 5, 10 and 15. Taken up only if the owner asks, after he has used the simpler
+  scheme.
 
 ## 1.5 OWNER REVIEW OF REPORTING
 
@@ -88,6 +99,26 @@ walk-forward evaluation and examination of the rankings. Repeat for each new met
 Deferred until the project is sufficiently mature and the owner authorises it. Profiling Python, NumPy, SciPy,
 multiprocessing and native-library execution. Subsequently consider selective Cython, Numba or other acceleration
 where justified by measurements.
+
+## 9. Evaluation of the evaluators: the comparative predictive usefulness of the ranking measures (optional)
+
+The owner's direction (30 November 2026), agreed by the reviewer and Claude (entry 496). An optional further line
+of scientific enquiry, revisited at the very end of the project; not a commitment to implement, and no design,
+code or records for it until then.
+
+The question: are some of the reporting and ranking measures better than others at finding forecasting methods
+that go on to show a genuine predictive, or inverse-predictive, advantage? Possibilities: whether a high (or low)
+historical ranking under a measure is followed by better (or worse) later performance; whether agreement between
+several measures adds information; whether some measures are more sensitive to particular kinds of relationship;
+whether combinations of measures do better than single ones; synthetic fair-draw histories with planted
+relationships of known size, to measure sensitivity and false positives; and a leakage-free walk-forward
+evaluation of the ranking measures themselves.
+
+Retrospective explanatory usefulness is kept apart from genuine forward-looking predictive usefulness. **The
+synthetic studies come first** (fair histories, and histories with planted effects): if the draws are fair, no
+measure can have forward usefulness on the real history, so the real-history study is read in the light of the
+synthetic one. The whole enquiry as proposed is kept, inverse relationships, combinations, false positives and
+the walk-forward included.
 
 ## Where earlier commitments sit in this roadmap
 
