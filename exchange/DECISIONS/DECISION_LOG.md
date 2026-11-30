@@ -12222,3 +12222,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **The owner asked for a brief description of reporting phase 3** (given in the chat; the next work, designed
   first).
 - Next numbers: EX_334 (Claude's); entry 527; RAT-104.
+
+## 527. 30 November 2026, 22:03 - OWNER: RAT-104, H-2 v26 (ratified in advance)
+
+- **RAT-104:** H-2 v26, the reviewer's handover, ratified in advance by the owner in the reviewer's chat and
+  committed by the reviewer (`3767b01`, blurb `4e88b5b`); the reviewer, relayed by the owner: "H-2 v26 is already
+  prepared and owner-ratified in advance. Claude can record its RAT number."
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v26_20261130.md` SHA-256
+  `68b6f523b4c2d82ac5172ba12d68a37afe4dba7099efcc32eb44b3ea38841845`. Its evidence cutoff is entry 525 (`91d2d55`).
+  H-2 v25 (RAT-100) is history.
+- **H-1 v28's pointers** to the reviewer's handover (sections 0, 1 and 6, and its numbers line) brought up to H-2
+  v26; nothing else changed. Its SHA-256 is now
+  `90eef3489c9e4c2bfe03d7684bc846c18e9949692e407e9a32eba285d125b146`.
+- **If the ChatGPT chat ends:** the blurb
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v26_20261130_introductory_blurb.md`, then the decision log from
+  entry 525. **If the Claude chat ends:** as entry 526 says (H-1 v28).
+- Next numbers: EX_334 (Claude's); entry 528; RAT-105.

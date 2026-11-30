@@ -65,7 +65,7 @@ Read, in this order, and check what you read against the repository:
       `deploy/compare_science_with_backup.py`, and their tests;
     - R3 v0.5 section 17 (`doc/Predictive_Randomness_Evaluation_and_Reporting_Specifications_R3_v0_5.md`), the
       source of every measure's definition: **phase 3 is built from it;**
-    - the reviewer's handover, now H-2 v25 (RAT-100, entry 516), on phase 2;
+    - the reviewer's handover, now H-2 v26 (RAT-104, entry 527), on phase 2;
     - Claude's reply to the three proposals (`03c02cc`), with decisions D1 to D5:
       `exchange/Claude_Reply_To_The_Three_Proposals_Phase_2_Simplification_v0_1_20261130.md`.
 11. **The tidy, stage 3, which waits:** `exchange/Claude_Tree_Tidy_Inventory_And_Procedure_v0_1_20261128.md` and
@@ -86,8 +86,8 @@ expected outcome is a carefully measured null. It is speculative research, and t
 - **The project owner** (GitHub `hydra3333`): sole decider and authoriser. **Never write his personal name in
   anything committed.** He relays between the two AI chats.
 - **The Claude web chat (you):** the primary designer and coder.
-- **The ChatGPT chat:** the independent reviewer. Its handover in force is **H-2 v25**
-  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v25_20261130.md` and its blurb beside it; RAT-100, entry 516). **For
+- **The ChatGPT chat:** the independent reviewer. Its handover in force is **H-2 v26**
+  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v26_20261130.md` and its blurb beside it; RAT-104, entry 527). **For
   the method template alone** (entry 516) the roles were turned round: ChatGPT designed, Claude examined, both
   resolved, Claude built; the roles for later methods are a separate discussion (stage 6). It commits its own
   files; never edit them unless the owner asks for that one change. It reads each commit from
@@ -357,9 +357,9 @@ The operations manual says how it is used; the scheme and the README say how it 
   is gone; its result stands in the log.
 - **The tests:** 676 in `a_p_r_i_r_DEV` (50 of them the template's), all passing in the cloud in about six and a
   half minutes; the file-form check clean.
-- **The reviewer:** a ChatGPT chat under H-2 v25 (RAT-100). It checks each commit from GitHub and runs nothing; its
+- **The reviewer:** a ChatGPT chat under H-2 v26 (RAT-104). It checks each commit from GitHub and runs nothing; its
   reviews are static. **Open reviewer findings:** none.
-- **Handovers in force:** this one (RAT-103, entry 526); H-2 v25 (RAT-100).
+- **Handovers in force:** this one (RAT-103, entry 526); H-2 v26 (RAT-104, entry 527).
 - **Authorised on the owner's PC:** nothing beyond what he runs himself.
 - **Next:** reporting phase 3, designed first (section 8, item 1); suggest Fable for its statistics.
 
@@ -703,8 +703,8 @@ direction.
 - **Documents:** every new text file CRLF and ASCII; the decision log and the continuity page are LF until the
   tidying. Lines of documents at most 120 characters.
 - **Commit trailer:** the attribution lines the session gives you.
-- **Numbers at this writing:** next EX is EX_334 (Claude's); next decision log entry 527; this document is
-  RAT-103 (entry 526; RAT-100 is H-2 v25, RAT-101 and RAT-102 the template's); the next free is RAT-104. The
+- **Numbers at this writing:** next EX is EX_334 (Claude's); next decision log entry 528; this document is
+  RAT-103 (entry 526; RAT-101 and RAT-102 are the template's, RAT-104 H-2 v26); the next free is RAT-105. The
   decision log's last line is the authority.
 
 ## 10. Taking over
