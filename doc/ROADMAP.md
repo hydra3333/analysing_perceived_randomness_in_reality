@@ -11,7 +11,7 @@ to it from their next refresh.
 | Stage | What | Status |
 |---|---|---|
 | 0 | Reporting design and specification | COMPLETE: RAT-74 (`b50d220`) |
-| 1 | Develop, test and install reporting | IN HAND: phase 1 installed in DEV, QA and PROD (entry 466); phase 2 designed and ratified (RAT-92, entry 488), simplified by consensus (entry 496; amendment A1, RAT-95), complete and passed with the headline Z (entries 491 to 513; RAT-97, RAT-98), its install in PROD and QA begun on 30 November; then the method-template diversion (entry 502); phase 3 after it |
+| 1 | Develop, test and install reporting | IN HAND: phase 1 installed in DEV, QA and PROD (entry 466); phase 2 designed and ratified (RAT-92, entry 488), simplified by consensus (entry 496; amendment A1, RAT-95), complete and passed with the headline Z (entries 491 to 513; RAT-97, RAT-98), installed in DEV, QA and PROD on 30 November (entries 514, 519); now the method-template diversion (entries 502, 516 to 519); phase 3 after it |
 | 1.5 | OWNER REVIEW OF REPORTING | The review of phase 1 done for now (entry 481); its presentation slice installed in all three trees (RAT-90; entry 480); a focused review after phases 2 and 3 (entry 469) |
 | 2 | BACKUPS | |
 | 3 | TIDY | |

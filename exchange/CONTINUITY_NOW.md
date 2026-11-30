@@ -4,10 +4,14 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 20:27 Australia/Adelaide (entry 518: owner answers O1 to O3).
+**Last updated:** 30 November 2026, 20:33 Australia/Adelaide (entry 519: phase 2 in all three trees).
 
 ## For the owner: NOW
 
+- **PHASE 2 OF THE REPORTING PART IS INSTALLED IN ALL THREE TREES (entry 519; 30 November 2026).** Reporting
+  `1182cb62c466`; no rebuild; no STOP; a backup is about 189 MB. **THE METHOD TEMPLATE:** Claude's examination
+  (`bb4cf4b`) AGREED by the reviewer with one qualification Claude accepts; the owner's O1 to O3 settled.
+  **Waiting on:** ChatGPT's consolidated design v0.3; the owner's ratification; an implementation GO.
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour

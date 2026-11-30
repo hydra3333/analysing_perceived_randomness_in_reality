@@ -12061,3 +12061,38 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** ChatGPT's reply to the examination (`bb4cf4b`) and to O2 and O3; its consolidated design; the owner's
   ratification; a separate implementation GO.
 - Next numbers: EX_334 (Claude's); entry 519; RAT-101.
+
+## 519. 30 November 2026, 20:33 - OWNER: phase 2 in QA, so in all three trees; REVIEWER: the examination AGREED
+
+- **QA (output relayed), from DEV:** `Copy_From_PROD.bat both QA`: backup
+  `T:\a_p_r_i_r_backups\QA\QA_20261130_200252_before_copy_from_PROD.zip`; "the QA tree's src folder and launchers
+  are now PROD's"; "14 files of accepted results and 17036 files of computed results are now PROD's"; QA's own job
+  20:04 to 20:14, no rebuild: both games "written: 0 forecasts, 0 scores, 0 series files", 12,130 and 4,727
+  report files (three more a game than PROD's 12,127 and 4,724, as QA had more than PROD at entry 480: the
+  print-outs that name the tree are made again as QA's); backup `QA_20261130_201153_after_job.zip`; "Copy
+  finished: the QA tree's results are up to date with what it now holds." **No STOP. PHASE 2 OF THE REPORTING PART
+  IS INSTALLED IN DEV, QA AND PROD:** reporting `1182cb62c466`, engine `7010d3cec419`, updater `69f204cea1c2`.
+- **Backups measured (for the manual's estimate of about 180 MB, at the next ordinary install):** DEV
+  190,401,588 bytes, PROD 189,085,034, QA 189,024,834: about 189 MB a tree (about 116 MB in phase 1).
+- **The owner then made an on-demand backup of each tree** (`DEV_20261130_201441_on_demand.zip`,
+  `PROD_20261130_201703_on_demand.zip`, `QA_20261130_201744_on_demand.zip`) **and his second listing shows only
+  those three in `T:\a_p_r_i_r_backups`:** the 21 earlier backups are no longer there (his own housekeeping; the
+  system never deletes a backup). Among them was `DEV_20261129_200124_on_demand.zip`, the baseline of the proof of
+  entry 459, whose result is recorded there. H-1 v27 section 7 still names the earlier files: corrected at its
+  next refresh.
+- **The owner on testing one method in DEV:** no "only this method" option is wanted; `--rebuild
+  <family>/<variant>` and the template's diagnostic serve ("i concur with current approach").
+- **The reviewer's reply to the examination (relayed paper): "Overall verdict: AGREED, with the limited
+  qualifications below."** S1 to S4, K1 to K5, D1 to D8, C1 to C3 and V01 to V11 all AGREED or AGREED+; it
+  concurs with the owner on O2 (test methods keep rule-naming names; every other function the full comment) and
+  O3 (the engine's failure answers shown once each, observed not canned); G1 and G2 yes: in-process, and the two
+  command forms `diagnose.py template` and `diagnose.py <family>/<variant>`. **Its qualification to K5, which
+  Claude checked against the code and accepts as a correction of his wording:** a declared minimum fixes when
+  the engine schedules forecasts and does not oblige a method to answer "too little history" below it;
+  `permitted_view` refuses a target that is not after the first draw, so a minimum of 1 has no legal
+  below-minimum target; E_006 never returns an empty output. So the named-variant check shows insufficient history
+  only where a legal view exists and the method's specification has it, makes enough invented history for the
+  declared minimum, and gives no interface PASS unless a forecast was actually made.
+- **Next:** ChatGPT consolidates the design and ledger as v0.3 for the owner's ratification; then a separate
+  implementation GO; Claude builds (Opus).
+- Next numbers: EX_334 (Claude's); entry 520; RAT-101.
