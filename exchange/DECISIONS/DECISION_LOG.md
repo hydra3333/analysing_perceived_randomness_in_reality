@@ -12047,3 +12047,17 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** ChatGPT's reply and the owner's answers; then ChatGPT's consolidated design; ratification; a separate
   implementation GO. QA's copy from PROD: output not yet relayed.
 - Next numbers: EX_334 (Claude's); entry 518; RAT-101.
+
+## 518. 30 November 2026, 20:27 - OWNER: his answers to the examination's questions O1 to O3
+
+- **O1 (no staging folder; new methods written directly in `src\methods` and committed for review): "yes ... they
+  will not get installed until we intentionally make_installable so I see no issue there."** DECIDED. (Claude's
+  note: that holds for QA and PROD; DEV itself computes a new method at its next job after a pull, and makes it
+  again if a correction changes its fingerprint.)
+- **O2 (test methods keep rule-naming names, a comment only where needed; every other function the full comment
+  with examples): "I lean yes, lets ask chatgpt to see if they concur."** Leaning yes; for ChatGPT's view.
+- **O3 (the engine's own failure answers shown once in the diagnostic, not re-tested): "I lean yes, lets ask
+  chatgpt to see if they concur."** Leaning yes; for ChatGPT's view.
+- **Next:** ChatGPT's reply to the examination (`bb4cf4b`) and to O2 and O3; its consolidated design; the owner's
+  ratification; a separate implementation GO.
+- Next numbers: EX_334 (Claude's); entry 519; RAT-101.
