@@ -3,7 +3,7 @@
 What this file is for
     The reporting part writes workbooks with XlsxWriter, which only writes. The tests must not assume Excel or
     add a dependency, so this small reader opens the ZIP and reads the XML: each sheet's cells with their kinds
-    (a number, words), the fill colour, boldness and number format of a cell's style, merged ranges, frozen
+    (a number, words), the fill colour, boldness, text colour and number format of a cell's style, merged ranges, frozen
     panes, and whether any cell holds a formula. It reads only what the tests ask of the workbooks this project writes.
 
 Which part of the design it serves
@@ -96,6 +96,10 @@ class Sheet:
         """Whether the cell's font is italic."""
         return self.book.italics[self.cells.get((row, column), (None, 'blank', 0))[2]]
 
+    def font_colour(self, row: int, column: int):
+        """The cell's text colour as 'RRGGBB', or None for the default."""
+        return self.book.font_colours[self.cells.get((row, column), (None, 'blank', 0))[2]]
+
     def number_format(self, row: int, column: int) -> str:
         """How the cell shows a number, for example '0.000E+00'; 'General' if its style names no format."""
         return self.book.number_formats[self.cells.get((row, column), (None, 'blank', 0))[2]]
@@ -119,6 +123,10 @@ class Book:
         styles = self.xml('xl/styles.xml')
         fonts = [font.find(f'{MAIN}b') is not None for font in styles.find(f'{MAIN}fonts')]
         italics = [font.find(f'{MAIN}i') is not None for font in styles.find(f'{MAIN}fonts')]
+        colours = []
+        for font in styles.find(f'{MAIN}fonts'):
+            colour = font.find(f'{MAIN}color')
+            colours.append(colour.get('rgb')[-6:] if colour is not None and colour.get('rgb') else None)
         fills = []
         for fill in styles.find(f'{MAIN}fills'):
             colour = fill.find(f'{MAIN}patternFill/{MAIN}fgColor')
@@ -127,6 +135,7 @@ class Book:
         self.fills = [fills[int(entry.get('fillId', '0'))] for entry in formats]
         self.bolds = [fonts[int(entry.get('fontId', '0'))] for entry in formats]
         self.italics = [italics[int(entry.get('fontId', '0'))] for entry in formats]
+        self.font_colours = [colours[int(entry.get('fontId', '0'))] for entry in formats]
         written = dict(BUILT_IN_FORMATS)
         for entry in styles.iter(f'{MAIN}numFmt'):
             written[int(entry.get('numFmtId'))] = entry.get('formatCode')

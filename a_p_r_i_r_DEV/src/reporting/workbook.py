@@ -7,7 +7,8 @@ What this file is for
       Rankings        the same rows and values as the CSV (ranking_reports.table_values), numbers as numbers, as an
                       Excel table with filters, its heading row and the two identity columns frozen; each
                       measure's columns together and shaded as a group, the owner's MR1-T in bright yellow, the
-                      rank columns of the agreed sorts in orange; opened in the order of MR1-T's ranks;
+                      rank columns of the agreed sorts in orange; opened in the order of MR1-T's ranks; the
+                      headline Z (and Powerball's cross-check) in a text colour of its own, here and on At a glance;
       Methods         the method table (reporting/method_reports.py): one row a method, MR5, MR5.FROZEN, MR10,
                       MR10.BOTTOM and MR11, the same values as the method CSV, as an Excel table with filters,
                       each measure's columns shaded as a group, numbers shown by kind;
@@ -39,7 +40,9 @@ Which part of the design it carries out
     design, RAT-92 (doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md), sections 3 and 4: the Hit rates
     sheet, the Methods sheet, their Legends, and luck's figures of MR5 and MR11 on the Fair reference; section 4.2
     and amendment A1 (RAT-95) section 4: the two Draw detail sheets; A1 sections 2, 3 and 6: the shading of each
-    Z on the Rankings, Methods and At a glance sheets (reporting/shading.py), the lines under them, At a glance.
+    Z on the Rankings, Methods and At a glance sheets (reporting/shading.py), the lines under them, At a glance;
+    the headline Z's text colours, its reading and the colour key (the owner's decision, decision log entry 505,
+    agreed by the reviewer with two wording qualifications, entry 506).
 
 Which of the project's own modules it uses
     evaluation.divisions       the game's rules for the Fair reference: the barrels' sizes and which matches win
@@ -100,9 +103,9 @@ GLANCE_COUNT_WORDS = {
     'tests_at_minus_2': 'the same, 2 or more below luck'}
 GLANCE_WORDS = ('What this sheet is. The short view of the Rankings sheet: every track (each method\'s TOP ticket and '
                 'its WORST ticket), one row each, with the columns most worth a first look; every figure is copied '
-                'from the Rankings sheet. Rank 1 is first in that list. Yellow is your own top-division score (it '
-                'has no Z); orange and pink are the agreed sorts. The shading of the Z columns is explained under '
-                'the table. The two counts say in how many of the track\'s tests it stands 2 or more from luck, '
+                'from the Rankings sheet. Rank 1 is first in that list. The colours are explained under the table: '
+                'the headline Z (dark purple text), the key to the colours, and the shading of the Z columns. The '
+                'two counts say in how many of the track\'s tests it stands 2 or more from luck, '
                 'above and below, out of all its tests, not only those shown. Sort by any column with its drop-down. '
                 'It is a descriptive order. It selects nothing.')
 TRACK_DETAIL_SHEET, METHOD_DETAIL_SHEET = 'Draw detail', 'Draw detail (methods)'
@@ -161,6 +164,14 @@ AGREED_FILLS = ('#FF8C00', '#FFA940', '#FFC680')
 WHOLE_TICKET_SORT = {'POWERBALL': 'MR17.EQ.Z'}
 WHOLE_TICKET_FILL = '#FF8FC7'
 AGREED_LABEL = 'AGREED SORTS - preferred for detecting potential predictive advantages'
+# The headline Z of each game (the owner's decision, decision log entry 505; the reviewer's agreement, entry 506):
+# the measures whose Z cells (both ends) and their headings, on the At a glance and Rankings sheets only, are shown
+# in a text colour of their own, not bold, each cell's fill and shading unchanged. The first measure of a game is
+# its headline, in the first colour (dark purple); a second is its cross-check, in the second (plum). The colours
+# keep a contrast of at least 3.4 to 1 on every fill a Z cell can have, 4.9 to 1 or more for the dark purple.
+HEADLINE_Z = {'POWERBALL': ('MR17.EQ', 'MR7.MAIN'), 'OZLOTTO': ('MR7.MAIN',)}
+HEADLINE_COLOURS = ('#4B2C83', '#8E3373')
+HEADLINE_COLOUR_NAMES = ('dark purple', 'plum')
 # The other barrel of each game in the numbers worksheet: forecast in Powerball, drawn only in Oz Lotto.
 POWERBALL_BARREL = track_table.POWERBALL_BARREL
 SUPPLEMENTARIES_DRAWN = 3
@@ -380,17 +391,21 @@ def opening_order(header: list, rows: list) -> list:
     return sorted(rows, key=lambda row: (row[place] is None, row[place] if row[place] is not None else 0))
 
 
-def cell_formats(book, fills: dict, kinds: dict):
+def cell_formats(book, fills: dict, kinds: dict, fonts: dict = None):
     """A function giving the format of a cell of a shaded table, made once a sheet: (column name, heading,
-    shade) -> an XlsxWriter format. A column's fill, a cell's number format by its column's kind, and a Z cell's
-    shade (shading.Shade: its fill in place of the column's, bold, italic); formats are shared between cells."""
-    made = {}
+    shade) -> an XlsxWriter format. A column's fill, its text colour (fonts: {column name: colour}, for heading
+    and cells alike), a cell's number format by its column's kind, and a Z cell's shade (shading.Shade: its fill
+    in place of the column's, bold, italic); formats are shared between cells."""
+    made, fonts = {}, fonts or {}
 
     def cell_format(name: str, heading: bool = False, shade=None):
-        """The format of a column's cells, or of its heading: its fill, and for a cell its number format and shade."""
+        """The format of a column's cells, or of its heading: its fill and text colour, and for a cell its number
+        format and shade."""
         properties = {'bold': True} if heading else {}
         if name in fills:
             properties.update(bg_color=fills[name], border=1, border_color=GRID_COLOUR)
+        if name in fonts:
+            properties['font_color'] = fonts[name]
         if not heading and kinds[name] in NUMBER_FORMATS:
             properties['num_format'] = NUMBER_FORMATS[kinds[name]]
         if shade is not None:
@@ -430,23 +445,95 @@ def write_table_rows(book, sheet, table_name: str, header: list, rows: list, ord
             write_cell(sheet, row_number, column, row[index], cell_format(header[index], shade=shade))
 
 
-def write_words_below(sheet, first_row: int, lines: list, wrap) -> None:
-    """Plain lines under a table, one a row in the first column, from first_row (after the sheet's columns are
-    fitted, so that they do not widen it)."""
+def write_words_below(book, sheet, first_row: int, lines: list) -> None:
+    """Lines under a table, one a row in the first column, from first_row (after the sheet's columns are fitted,
+    so that they do not widen it). A line given as (words, colour) is written in that text colour; any other in
+    the default colour; an empty line is left empty."""
+    formats = {None: book.add_format({})}
     for offset, line in enumerate(lines):
-        if line:
-            sheet.write_string(first_row + offset, 0, line, wrap)
+        words, colour = line if isinstance(line, tuple) else (line, None)
+        if words:
+            if colour not in formats:
+                formats[colour] = book.add_format({'font_color': colour})
+            sheet.write_string(first_row + offset, 0, words, formats[colour])
+
+
+def headline_fonts(laws) -> dict:
+    """{column name: text colour} of the headline Z's cells of the game (HEADLINE_Z): both ends of each measure's
+    signed Z, the headline in the first of HEADLINE_COLOURS, a cross-check in the second.
+    Refuses (WorkbookFault) if a headline measure has no Z columns in the Rankings sheet: its colour would mark
+    nothing."""
+    names = {column.name for column in ranking_reports.column_definitions(laws)}
+    fonts = {}
+    for measure, colour in zip(HEADLINE_Z[laws.game_id], HEADLINE_COLOURS):
+        for end in ('Z_low', 'Z_high'):
+            if f'{measure}.{end}' not in names:
+                raise WorkbookFault(f'{laws.game_id}: {measure} is named as a headline Z but has no {end} column. '
+                                    f'The reporting part is at fault; report it.')
+            fonts[f'{measure}.{end}'] = colour
+    return fonts
+
+
+def one_in(chance: float) -> int:
+    """The whole number n of "about 1 time in n" for a chance; for example 22 for 0.0455."""
+    return round(1.0 / chance)
+
+
+def headline_lines(laws, tracks_with_scores: int) -> list:
+    """The lines under the At a glance and Rankings tables that say how to read the headline Z, as (words,
+    colour): the headline's lines in its colour, a cross-check's line in its own. The figures for scale are those
+    of an ideal standard-normal figure (shading.REFERENCE_CHANCES), with the reviewer's qualifications (decision
+    log entry 506)."""
+    by_identity = {measure.identity: measure for measure in measures.measures_of(laws)}
+    headline, *checks = HEADLINE_Z[laws.game_id]
+    colour = HEADLINE_COLOURS[0]
+    more, fewer = shading.DIRECTIONS[headline.split('.')[0]]
+    beyond_two, beyond_three = shading.REFERENCE_CHANCES[0], shading.REFERENCE_CHANCES[-1]
+    among = (f' (about {beyond_two * tracks_with_scores:.1f} of the {tracks_with_scores} tracks with scores here)'
+             if tracks_with_scores else '')
+    lines = [(f'THE HEADLINE Z ({HEADLINE_COLOUR_NAMES[0]} text): {headline}.Z, {by_identity[headline].title}. Its two '
+              f'cells, Z_low and Z_high, are the two ends of one figure (equal when it is exact): how far the '
+              f'track\'s result stands from what luck gives.', colour),
+             (f'How to read it: 0 is exactly luck; a positive Z means {more}, a negative one {fewer}. Within about 1 '
+              f'either way is ordinary.', colour),
+             (f'For scale: an ideal standard-normal figure stands beyond 2 either way about 1 time in '
+              f'{one_in(beyond_two)}{among}, and beyond 3 about 1 time in {one_in(beyond_three)}. These are ideal '
+              f'references for scale, not calibrated expectations for these figures. Blue is the rare alarm (the '
+              f'shading lines below).', colour),
+             ('A track\'s TOP ticket positive together with its WORST ticket negative would be a particularly '
+              'interesting potential predictive pattern; the reverse, a potential inverse-predictive pattern. Even '
+              '3 or more is a place to look, not a finding.', colour)]
+    for check, check_colour, name in zip(checks, HEADLINE_COLOURS[1:], HEADLINE_COLOUR_NAMES[1:]):
+        lines.append((f'THE CROSS-CHECK ({name} text): {check}.Z, {by_identity[check].title}. Each barrel '
+                      f'contributes equally to the fair-draw variance of {headline}, so a main-only advantage may '
+                      f'appear weaker there than in {check}.Z.', check_colour))
+    return lines
+
+
+def colour_key_lines(laws) -> list:
+    """The key to the colours of the At a glance sheet, under its table."""
+    agreed = ', '.join(AGREED_SORTS[laws.game_id])
+    lines = [f'THE COLOURS. Yellow: {OWNERS_MEASURE}.rank, the owner\'s own top-division score (it has no Z). Orange: '
+             f'the rank columns of the agreed sorts, {agreed}, the first the strongest shade.']
+    if laws.game_id in WHOLE_TICKET_SORT:
+        lines.append(f'Pink: {WHOLE_TICKET_SORT[laws.game_id]}.rank, the whole ticket in one column.')
+    texts = [f'{name.capitalize()} text: the {"headline" if place == 0 else "cross-check"} Z, {measure}.Z.'
+             for place, (measure, name) in enumerate(zip(HEADLINE_Z[laws.game_id], HEADLINE_COLOUR_NAMES))]
+    lines.append(' '.join(texts) + ' Tan, deep tan and blue fills of a Z cell: the shading, explained below. '
+                 'The colours are aids to finding a column. They are not findings and select nothing.')
+    return lines
 
 
 def write_rankings(book, table) -> None:
     """The Rankings sheet: the CSV's values, the two identity columns first, as a table with filters; each
     number shown in the format of its column's kind, each measure's columns filled as column_fills() says, each
-    Z shaded by the rule of reporting/shading.py, the rows in the opening order, and under the table the lines of
-    the shading. No value differs from the CSV's."""
+    Z shaded by the rule of reporting/shading.py, the headline Z's cells in their text colours (headline_fonts),
+    the rows in the opening order, and under the table how to read the headline Z and the lines of the shading.
+    No value differs from the CSV's."""
     header, rows = ranking_reports.table_values(table)
     rows = opening_order(header, rows)
     kinds = {column.name: column.kind for column in ranking_reports.column_definitions(table.laws)}
-    cell_format = cell_formats(book, column_fills(table.laws), kinds)
+    cell_format = cell_formats(book, column_fills(table.laws), kinds, headline_fonts(table.laws))
     shades, eligible = shading.track_shades(table)
     line, readout = header.index('line'), header.index('readout')
     order = [header.index(name) for name in IDENTITY_COLUMNS]
@@ -457,8 +544,9 @@ def write_rankings(book, table) -> None:
     sheet.freeze_panes(1, len(IDENTITY_COLUMNS))
     sheet.autofit()
     lists = measures.yardsticks(table.tracks_with_scores, table.tests_in_scope)
-    write_words_below(sheet, len(rows) + 2, shading.summary_lines(
-        eligible, lists['list_both_ends'], lists['game_both_ends'], 'track'), book.add_format({}))
+    below = headline_lines(table.laws, table.tracks_with_scores) + ['']
+    below += shading.summary_lines(eligible, lists['list_both_ends'], lists['game_both_ends'], 'track')
+    write_words_below(book, sheet, len(rows) + 2, below)
 
 
 def group_fills(columns) -> dict:
@@ -491,8 +579,8 @@ def write_methods(book, methods) -> None:
     sheet.freeze_panes(1, len(METHOD_IDENTITY))
     sheet.autofit()
     lists = measures.yardsticks(methods.methods_with_scores, methods.tests_in_scope)
-    write_words_below(sheet, len(rows) + 2, shading.summary_lines(
-        eligible, lists['list_both_ends'], lists['game_both_ends'], 'method'), book.add_format({}))
+    write_words_below(book, sheet, len(rows) + 2, shading.summary_lines(
+        eligible, lists['list_both_ends'], lists['game_both_ends'], 'method'))
 
 
 def method_legend_lines(methods) -> list:
@@ -600,8 +688,9 @@ def glance_columns(laws) -> list:
 def write_at_a_glance(book, table) -> None:
     """The At a glance sheet, the workbook's first: every track in the Rankings sheet's opening order, its fixed
     columns copied from the Rankings sheet's values, the two counts of tests at 2 or beyond, the colours of the
-    Rankings sheet on its rank columns and the shading on its Z columns; above, what it is; under it, the game,
-    the draw, the tree, the tracks and the lines of the shading, which concern the whole track table."""
+    Rankings sheet on its rank columns, the shading on its Z columns and the headline Z's text colours; above,
+    what it is; under it, how to read the headline Z, the key to the colours, the game, the draw, the tree, the
+    tracks and the lines of the shading, which concern the whole track table."""
     laws = table.laws
     header, rows = ranking_reports.table_values(table)
     rows = opening_order(header, rows)
@@ -617,10 +706,10 @@ def write_at_a_glance(book, table) -> None:
     kinds = {column.name: column.kind for column in ranking_reports.column_definitions(laws)}
     kinds.update({name: ranking_reports.COUNT for name in GLANCE_COUNTS})
     fills = {name: fill for name, fill in column_fills(laws).items() if name.endswith('.rank')}
-    cell_format = cell_formats(book, fills, kinds)
+    cell_format = cell_formats(book, fills, kinds, headline_fonts(laws))
     shades, eligible = shading.track_shades(table)
     sheet = book.add_worksheet(GLANCE_SHEET)
-    bold, wrap = book.add_format({'bold': True}), book.add_format({})
+    bold = book.add_format({'bold': True})
     write_table_rows(book, sheet, 'AtAGlance', names, shown, list(range(len(names))), cell_format,
                      lambda row, measure: shades.get((row[0], row[1]), {}).get(measure), top=GLANCE_TOP)
     sheet.freeze_panes(GLANCE_TOP + 1, 2)
@@ -629,11 +718,12 @@ def write_at_a_glance(book, table) -> None:
     sheet.merge_range(1, 0, 1, len(names) - 1, GLANCE_WORDS, book.add_format({'text_wrap': True, 'valign': 'top'}))
     sheet.set_row(1, LINE_HEIGHT * len(textwrap.wrap(GLANCE_WORDS, GLANCE_WRAP_AT)))
     lists = measures.yardsticks(table.tracks_with_scores, table.tests_in_scope)
-    below = [f'Game: {laws.game_id}. Runs to draw: {table.draw}. Tree: {table.records.role}. Tracks: '
+    below = headline_lines(laws, table.tracks_with_scores) + [''] + colour_key_lines(laws) + ['']
+    below += [f'Game: {laws.game_id}. Runs to draw: {table.draw}. Tree: {table.records.role}. Tracks: '
              f'{len(table.measured)}; with scores: {table.tracks_with_scores}. The lines below concern the whole '
              f'track table behind this sheet (every test of every track), not only the columns shown.', '']
     below += shading.summary_lines(eligible, lists['list_both_ends'], lists['game_both_ends'], 'track')
-    write_words_below(sheet, GLANCE_TOP + len(shown) + 2, below, wrap)
+    write_words_below(book, sheet, GLANCE_TOP + len(shown) + 2, below)
 
 
 def write_hit_rates(book, table) -> None:
@@ -744,6 +834,10 @@ def colour_words(laws) -> str:
         words += (f' MR7.PB.Z is coarse: one number in 20 a draw gives few hits and many shared ranks. Pink: '
                   f'the rank column of {WHOLE_TICKET_SORT[laws.game_id]}, both barrels with an equal say: the '
                   f'whole ticket in one column, beside the two barrels\' own.')
+    for place, (measure, name) in enumerate(zip(HEADLINE_Z[laws.game_id], HEADLINE_COLOUR_NAMES)):
+        words += (f' {name.capitalize()} text (At a glance and Rankings): the Z_low and Z_high cells, and their '
+                  f'headings, of {measure}.Z, the {"headline Z" if place == 0 else "cross-check"}; not bold, the '
+                  f'cell\'s fill and shading unchanged.')
     return words + ' The colours are aids to finding a column. They are not findings and select nothing.'
 
 
@@ -759,6 +853,7 @@ def write_legends(book, table, methods) -> None:
              ('Ranks', rank_words(table)),
              ('The order of the rows', opening_words()),
              ('The colours', colour_words(laws)),
+             ('The headline Z', ' '.join(words for words, _ in headline_lines(laws, table.tracks_with_scores))),
              ('Numbers in this workbook', NUMBERS_PRECISION_WORDS),
              ('TOP and WORST', ranking_reports.TOP_AND_WORST_WORDS),
              ('', ''), ('EVERY COLUMN OF THE RANKINGS SHEET, by its own heading, in the sheet\'s order (the CSV has '
