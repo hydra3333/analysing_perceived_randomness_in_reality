@@ -12395,3 +12395,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
   pass; pyflakes and file form clean. **Engine and updater unchanged**; reporting `a421106cd98c`, launchers
   `fdf65398085a`.
 - Next: P3-S3 (the manual's words, the READMEs, the two waiting edits). Next numbers: EX_334; entry 536; RAT-107.
+
+## 536. 1 December 2026, 07:40 - CLAUDE: P3-S3 (the manual's words) built (`14772ee`); phase 3 ready for the reading
+
+- **P3-S3, `14772ee`:** the operations manual's section 2 for MR12 and MR8 (measures table, the yardstick's count of
+  28 and 21 a track, 2,640 and 1,880 tests, lines near 4.28 and 4.20; MR12's bracket beside MR1's; the "for scale"
+  figures for 2,240 figures: about 102 shaded, 28 tan or stronger, 6 bold; MR12's walk about 9 s and 2.5 s a run,
+  LAST about 13 s, to be replaced by the owner's DEV measurement; default text reports 19 and 14); section 4 points
+  to the method template, with its interface check, and Appendix B gains `diagnose.py` (D6); the backup's measured
+  size, about 189 MB a tree (D19). Its status block names these words as a candidate for the owner's ratification
+  after the reviewer's reading. DEV's README brought up to date.
+- **A correction of `14772ee`'s message:** the launcher fingerprint at that commit is `363c7a1be0da` (the message
+  says `9383c7738751`, computed before a last rewrap of one paragraph). Engine `7010d3cec419` and updater
+  `69f204cea1c2` unchanged throughout phase 3; reporting `a421106cd98c`.
+- **Phase 3 is built:** P3-S1 `d5bb551`, P3-S2 `ca9c50f`, P3-S3 `14772ee`, each committed for the reviewer's
+  reading. **Next:** the owner gives the reviewer one paste covering all three (his word of entry 534); its
+  reading; corrections if any; his ratification of the manual's words; then, as for phase 2, his measurement and look
+  in DEV, INFRA, `Install.bat PROD`, `Copy_From_PROD.bat both QA`. No install or run on his PC is authorised yet.
+- Next numbers: EX_334 (Claude's); entry 537; RAT-107.

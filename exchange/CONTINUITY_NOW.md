@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 1 December 2026, 07:37 Australia/Adelaide (entry 535: P3-S2 built, ca9c50f).
+**Last updated:** 1 December 2026, 07:40 Australia/Adelaide (entry 536: phase 3 built, for the reading).
 
 ## For the owner: NOW
 
@@ -12,10 +12,11 @@ durable EX messages are authoritative.
   `1182cb62c466`; no rebuild; no STOP; a backup is about 189 MB. **THE METHOD TEMPLATE:** Claude's examination
   (`bb4cf4b`) AGREED by the reviewer with one qualification Claude accepts; the owner's O1 to O3 settled.
   **ACCEPTED, RAT-102 (entry 525):** built `71aa954`, corrected `ffb92b7`, reviewer FINAL PASS, the owner's
-  Windows proof in DEV. H-1 v28 ratified, RAT-103 (entry 526); H-2 v26, RAT-104 (entry 527). **Phase 3 reduced to
-  MR12 (MAIN) and MR8 (entries 528 to 530; MR2 out for now). v0.2 RATIFIED, RAT-105 (entry 532), in `doc/`.
+  Windows proof in DEV. H-1 v28 ratified, RAT-103 (entry 526); H-2 v26, RAT-104 (entry 527). Phase 3 reduced to
+  MR12 (MAIN) and MR8 (entries 528 to 530; MR2 out for now); v0.2 RATIFIED, RAT-105 (entry 532), in `doc/`.
   H-1 v29 ratified, RAT-106 (entry 533). The owner, away: all three slices built in sequence, one paste at the end
-  (entry 534). P3-S1 (MR12) built `d5bb551`; P3-S2 (MR8) built `ca9c50f`; P3-S3 (the manual) next.**
+  (entry 534). **PHASE 3 BUILT: P3-S1 (MR12) `d5bb551`, P3-S2 (MR8) `ca9c50f`, P3-S3 (the manual) `14772ee`
+  (entries 534 to 536). Waiting on: the reviewer's reading of all three (one paste from the owner).**
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour
