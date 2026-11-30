@@ -17,7 +17,8 @@ the gold shading of a prize (the presentation slice, entries 470 to 475) are **r
 (entry 476),** after the reviewer's FINAL PASS of them (entry 475). **Section 2's words for phase 2 of the
 reporting part** (RAT-92 with its amendment A1, RAT-95: MR16, the method table, the Methods, Hit rates, At a
 glance and Draw detail sheets, the shading of each Z; slice P2-S6, decision log entry 503; the headline Z's colours,
-entries 505 and 506) **await the owner's ratification.**
+entries 505 and 506; the measured times and sizes) are **ratified by the owner, RAT-97 (entry 509),** after the
+reviewer's FINAL PASS of them (entry 508).
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
