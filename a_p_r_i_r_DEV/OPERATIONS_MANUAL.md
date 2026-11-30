@@ -19,7 +19,10 @@ reporting part** (RAT-92 with its amendment A1, RAT-95: MR16, the method table, 
 glance and Draw detail sheets, the shading of each Z; slice P2-S6, decision log entry 503; the headline Z's colours,
 entries 505 and 506; the measured times and sizes) are **ratified by the owner, RAT-97 (entry 509),** after the
 reviewer's FINAL PASS of them (entry 508). The headline Z's colours and place, revised by the owner after his look
-in DEV (dark red and dark blue, entry 510), are **ratified by the owner, RAT-98 (entry 512).**
+in DEV (dark red and dark blue, entry 510), are **ratified by the owner, RAT-98 (entry 512).** Section 2's words
+for **phase 3** of the reporting part (RAT-105: MR12 and MR8), section 4's words on **the method template**
+(RAT-101, RAT-102) and the **measured size of a backup** (entry 519), slice P3-S3, are a **candidate** for the
+owner's ratification after the reviewer's reading.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -258,6 +261,8 @@ and on the workbook's Legends sheet.
 | MR4 | how often a division event happened: `C.n` Division n or better, `X.n` exactly Division n, `B.2-3` Division 2 or 3, `ANY` any prize | both; Divisions 8 and 9 Powerball only (`C.7` too, because in Oz Lotto Division 7 or better is any prize, `ANY`) |
 | MR7 | hits: `MAIN` every main-barrel number drawn, prize or not; `PB` the Powerball | both (`PB` Powerball only) |
 | MR16 | hit rates: in how many of a track's scored draws a kind of success happened (any prize, each division, at least 2, 3 or 4 main hits, the Powerball), with an exact 95 per cent interval and what 3 sigma would need. `M2`, `M3`, `M4` are tests of their own (Z sorts in the track table); the others are MR4's and MR7.PB's tests under other names, counted once | both |
+| MR12 | main-hit information: each scored draw worth the bits of surprise of its count of main hits under fair draws (-log2 of the chance of at least that many: 0 for none, about 3 for three hits), prize or not, in total; it weights draws with many hits far more than MR7 does, and mostly follows it. Its chances and Z are a **bracket**, as MR1's | both; main barrel only (a Powerball form would repeat MR7.PB) |
+| MR8 | the longest run of consecutive draws, by draw number, with 3 or more main hits at each; a draw without a score ends a run. Against the exact chance over the track's own stretches of scored draws; its "luck" is fair draws' mean longest run over the same stretches. It sees bursts that totals miss, and is coarse: only a striking burst stands out. A negative Z is an unusually short longest run, not by itself inverse skill | both |
 | MR17 | the whole ticket: `SUM` main plus Powerball hits; `EQ` both barrels with an equal say | Powerball only |
 | MR5 | a method: where the numbers drawn stood in its whole ranking, the mean place (numbers scored equally share the middle of their places); **approximate**. `MR5.FROZEN`: the same in the frozen order as stored; **exact** | both; each barrel |
 | MR10, MR10.BOTTOM | a method: the same weighted towards the very top, or the very foot, of its ranking (a positive MR10.BOTTOM is an inverse placement); **approximate** | both; each barrel |
@@ -280,20 +285,22 @@ are not error bounds. **Never average sigmas, ranks or chances across tracks or 
 list; the per-draw mean ranks of the Draw detail sheet are another thing: their mean over a method's draws is its
 MR5).
 
-**What the game's yardstick counts.** Every test of the game, the tracks' and the methods': 26 a track and 10 a
-method in Powerball, 19 and 5 in Oz Lotto, for every track and method with a scored draw. With all forty methods
-that is 2,480 and 1,720 tests, and a line near 4.26 and 4.18. Of the methods' tests, 6 a method in Powerball and 3
-in Oz Lotto have **approximate** figures (MR5, MR10, MR10.BOTTOM): normal figures, not calibrated, marked
-"(approx.)" in the text and in italics in the workbook. They are counted, but a line crossed by one of them is a
-description, not a crossing; every report says how many there are.
+**What the game's yardstick counts.** Every test of the game, the tracks' and the methods': 28 a track and 10 a
+method in Powerball, 21 and 5 in Oz Lotto, for every track and method with a scored draw (phase 3 added MR12 and
+MR8, each one test whichever tail is read). With all forty methods that is 2,640 and 1,880 tests, and a line near
+4.28 and 4.20. Of the methods' tests, 6 a method in Powerball and 3 in Oz Lotto have **approximate** figures (MR5,
+MR10, MR10.BOTTOM): normal figures, not calibrated, marked "(approx.)" in the text and in italics in the workbook.
+They are counted, but a line crossed by one of them is a description, not a crossing; every report says how many
+there are.
 
-**What the chances are.** They come from each measure's exact law under fair draws, evaluated numerically (in ordinary
-64-bit arithmetic). Four kinds of figure are not one plain number: MR1's chances and Z are a bracket of two bounds
-where those differ; a tail below 1e-290 is a bound (shown `<1e-290`); a chance that is positive but too small for a
-CSV or Excel number (below about 2.2e-308) is shown `-` in its column, while its logarithm column still holds it; and
-MR0 and MR1-T are not tested at all. MR1-T has no chance and no Z; MR0 has only a side reference, the chance by luck
-of its best division or better at least once, which is not the chance of its place in the order. MR5, MR10 and
-MR10.BOTTOM have no exact law: their Z is approximate, as above.
+**What the chances are.** They come from each measure's exact law under fair draws, evaluated numerically (in
+ordinary 64-bit arithmetic). Four kinds of figure are not one plain number: MR1's and MR12's chances and Z are a
+bracket of two bounds where those differ (an exact law, its chances worked on a fine grid twice and enclosed); a
+tail below 1e-290 is a bound (shown `<1e-290`); a chance that is positive but too small for a CSV or Excel number
+(below about 2.2e-308) is shown `-` in its column, while its logarithm column still holds it; and MR0 and MR1-T are
+not tested at all. MR1-T has no chance and no Z; MR0 has only a side reference, the chance by luck of its best
+division or better at least once, which is not the chance of its place in the order. MR5, MR10 and MR10.BOTTOM have
+no exact law: their Z is approximate, as above.
 
 **The tags** (in the `tags` column): `LOW_N`, fewer than 30 scored draws; `grid as declared`, every draw the method
 should have forecast has a score; `selection unverified`, some have none, with the reason and how many; `RETIRED
@@ -374,20 +381,20 @@ exact figures. Use the rank columns; the Legends sheet says why.
   track or its order could not be given.
 
 **The shading of the Z columns** (amendment A1 of the phase 2 design, RAT-95). On the Rankings, Methods and At a
-glance sheets every Z is shaded by one fixed rule, by how far it stands from nought, either way: **pale tan** from 2,
-**tan** from 2.5, **deep tan and bold** from 3. **Blue and bold** is the rare alarm: a figure of an exact law (an
-exact figure, a bound, or MR1's bracket) wholly beyond the game's yardstick, of a track or method whose draws were
-fixed in advance ("grid as declared"). A bracket or a bound is judged by its end nearer nought; one that spans
-nought is not shaded. Approximate figures (MR5, MR10, MR10.BOTTOM) are in *italics*, are never blue, and are not
-shaded at all for a method with fewer than 30 scored draws. Nothing is forced: a sheet where nothing stands out has
-no shading.
+glance sheets every Z is shaded by one fixed rule, by how far it stands from nought, either way: **pale tan** from
+2, **tan** from 2.5, **deep tan and bold** from 3. **Blue and bold** is the rare alarm: a figure of an exact law (an
+exact figure, a bound, or MR1's or MR12's bracket) wholly beyond the game's yardstick, of a track or method whose
+draws were fixed in advance ("grid as declared"). A bracket or a bound is judged by its end nearer nought; one that
+spans nought is not shaded. Approximate figures (MR5, MR10, MR10.BOTTOM) are in *italics*, are never blue, and are
+not shaded at all for a method with fewer than 30 scored draws. Nothing is forced: a sheet where nothing stands out
+has no shading.
 
 Under each shaded table are a few plain lines: the key; how many figures could be shaded and how many are, each
 beside what that many ideal independent figures would give "for scale" (an illustration, not a calibrated
 expectation: these figures depend on one another, and no chance is put on a count); each bold or blue figure,
 strongest first, in its measure's own words (which way it points); and what a shade might mean. **Even if every
-method were pure luck, some figures would be shaded**: with 80 tracks and 26 tests each (2,080 figures), about 95
-shaded figures, 26 of them tan or stronger and 6 bold, are what ideal independent figures would give on the
+method were pure luck, some figures would be shaded**: with 80 tracks and 28 tests each (2,240 figures), about 102
+shaded figures, 28 of them tan or stronger and 6 bold, are what ideal independent figures would give on the
 Powerball Rankings sheet. A figure is counted once, though its two Z cells (the lower and upper bound) both take its
 shade. The marks are compared with the unrounded figure, not the one shown to two decimals (a Z shown as 2.00 may
 be just under 2 and unshaded). Under the table, up to ten bold or blue figures are listed in words, strongest first,
@@ -452,6 +459,12 @@ Lotto 236; decision log entry 505):
 | `Run_Reports.bat ALL` | about 4 minutes (Powerball about 192 s, Oz Lotto about 53 s) | 710 MB + 210 MB = **920 MB**, 16,869 files |
 | `Run_Reports.bat ALL --workbooks` | not measured; estimated about 45 minutes (Powerball about 40, Oz Lotto about 8) | not measured; estimated about 1.4 GB more for Powerball's workbooks alone |
 
+**Phase 3 adds to every run, `LAST` and `ALL` alike, one walk of MR12's law:** about 9 seconds for Powerball and
+2.5 for Oz Lotto at these lengths, measured in the cloud on invented draws (MR8's law takes under a tenth of a
+second), so `LAST` takes about 13 seconds for both games and the research job as much more; it shows in the `laws`
+figure of the `seconds:` line. The owner's measurement in DEV after phase 3's install, with the time and memory it
+records, replaces these figures. Phase 3 also adds two text reports a draw for each game.
+
 Of the 192 seconds of Powerball's `ALL`, its `seconds:` line gave reading 1.0, laws 47.0, tables 20.0, text 73.4,
 CSV 45.0, workbooks 5.1 and print-outs 0.4 (Oz Lotto 1.0, 10.2, 5.2, 20.0, 14.7, 2.0 and 0.2). A workbook takes
 about 5 seconds and 3.2 MB (Powerball; the latest measured was 3,324,714 bytes), about 2 seconds for Oz Lotto. Each
@@ -459,11 +472,12 @@ new draw adds about 1.6 MB (Powerball) and 0.9 MB (Oz Lotto) to the complete set
 trees keep** (the owner, entry 461): every draw's text and CSV reports, and the latest draw's workbook alone (`ALL`
 without `--workbooks`); any earlier draw's workbook is made on demand with `Run_Reports.bat DRAW n --game ...`.
 Every backup of a tree holds its reports: with every draw's reports a tree's backup was about 116 MB in phase 1
-(about 15 MB before); phase 2's reports are about 1.6 times as large, so expect roughly 180 MB (an estimate; the
-first backup after the install shows the true size), and every job makes one.
+(about 15 MB before) and **about 189 MB with phase 2's**, measured after its install (DEV 190.4 MB, PROD 189.1 MB,
+QA 189.0 MB, 30 November 2026; decision log entry 519); phase 3's two more text reports a draw add a little. Every
+job makes one.
 
 **Choosing the reports: `REPORT_SETTINGS.ini`.** Without one, every format is made and the default sorts have text
-reports (17 sorts of the track table and 7 of the method table for Powerball; 12 and 5 for Oz Lotto). To change
+reports (19 sorts of the track table and 7 of the method table for Powerball; 14 and 5 for Oz Lotto). To change
 them, copy `REPORT_SETTINGS.example.ini` to `REPORT_SETTINGS.ini` beside it, in the same tree, and change the lines
 you want. The example says above every setting what it does. Each line is a name, `=`, and `on` or `off`:
 
@@ -680,9 +694,23 @@ A variant's folder, `src\methods\<family>\<variant>\`, holds:
 All three small files are kept in Git in DEV. None is copied by `Install.bat` or `Create_Tree.bat`: each tree
 keeps its own.
 
-**Adding a method.** Write its specification, then its code and tests in DEV (section 3). The method template in
-`doc\METHOD_TEMPLATE\` is being reconsidered: a simplified template, proven boilerplate and a dummy method will be
-agreed before the first new method (decision log entry 398). Until then, copy the shape of an existing family.
+**Adding a method: the method template** (`method_template\` in DEV; RAT-101, accepted RAT-102). Write the
+method's specification first (the template's `METHOD_SPECIFICATION_TEMPLATE.md`), then its code and tests in DEV,
+starting from the template: its `README.md` says how. In short: copy the inert payload (`payload\E_990\`) into
+`src\methods\E_0nn\`, dropping `.txt` from each file; adapt it at its `KEEP`, `ADAPT` and `REMOVE AND REPLACE`
+marks; replace the demonstration's science inside every `TEMPLATE_DEMO_ONLY` block and remove every such mark (the
+suite fails while one is left under `src\`); copy `tests\test_research_method_template.py` as the method's own test;
+then run the suite and the template's check of the method. A new method is committed for the reviewer like any code
+and reaches QA and PROD only through `Make_Installable.bat` and `Install.bat`; DEV computes it at its next job.
+
+    cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+    .venv\Scripts\python.exe -I -B method_template\diagnose.py E_0nn/<VARIANT>
+
+It ends `INTERFACE CHECK PASS (not a proof of the science)` (exit 0), `FAILED` (exit 1) or `REFUSED` (exit 2).
+Passing it, and the template's generic tests, proves that a method works with the engine; only its own known
+answers and the reviewer's reading prove its science. `diagnose.py template` proves the template itself (13
+cases). Both read DEV only, on invented draws, in seconds, and write nothing to DEV; the folder is outside every
+fingerprint and install, and is in DEV's backups.
 
 **Retiring a method.** In DEV:
 
@@ -1105,6 +1133,15 @@ and OV-1 line of DEV with those in one of DEV's own backups (a name in DEV's bac
 names everything missing, unexpected or changed. Reads only: writes nothing and takes no lock; refuses while a
 command is running. The five allowed differences and what to do with each result: section 3. Exit 0 SAME, 1
 DIFFERENT, 2 not compared.
+
+### method_template\diagnose.py (DEV only)
+
+    .venv\Scripts\python.exe -I -B method_template\diagnose.py template
+    .venv\Scripts\python.exe -I -B method_template\diagnose.py <family>/<variant>
+
+`template` proves the method template (13 cases, both games, the real engine on invented draws); a
+`<family>/<variant>` of DEV's `src\methods` gets the interface check (section 4). Reads only; works in a temporary
+folder it removes. Exit 0 PASS, 1 FAILED, 2 REFUSED (a name that is not a variant folder).
 
 ### The test suite (DEV only)
 

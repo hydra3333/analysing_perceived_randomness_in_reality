@@ -29,8 +29,14 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
 - **The reporting work, phase 1 (done, RAT-74 and RAT-80):** the reporting part `src\reporting\` and
   `Run_Reports.bat` (below), in five slices, each passed by the reviewer. On 29 November 2026 the owner rebuilt
   DEV with it, `deploy\compare_science_with_backup.py` showed the science unchanged (SAME), he measured the
-  reports, and he installed it in PROD and QA. Next: his review of the reports, phases 2 and 3 of the reporting
-  part, then the tidy of the repository (`doc\ROADMAP.md`).
+  reports, and he installed it in PROD and QA.
+- **Phase 2 (done, RAT-92 with amendment A1, RAT-95):** MR16, the method table, the shading of each Z, At a glance
+  and the Draw detail sheets; installed in DEV, QA and PROD on 30 November 2026.
+- **The method template (done, RAT-101 and RAT-102):** `method_template\`, the starting point of every new method
+  (below).
+- **Phase 3 (RAT-105), built for the reviewer's reading:** MR12, the main barrel's information gain, and MR8, the
+  longest run of draws with three or more main hits; the other measures R3 lists are deferred. Then its install,
+  the owner's focused review of the reports, and the rest of `doc\ROADMAP.md`.
 
 ## The settings file, and how a tree knows which tree it is
 
@@ -76,18 +82,17 @@ forecast, score or OV-1 value depends on one. The research job starts it at the 
 `Run_Reports.bat` runs it alone, under the tree's lock, and computes no forecast and no score. For each game, in
 `results\research\<GAME>\reports\`:
 
-- **the ranking reports** of a draw, in `rankings\d<draw>\`: every track (one method's TOP or its WORST) as it
-  stood at that draw, against the exact chances under fair draws. One text report for each sort switched on; the
-  CSV, which holds every measure and a rank for every sort; the hit-rate CSV (MR16) and the method CSV (MR5,
-  MR5.FROZEN, MR10, MR10.BOTTOM, MR11, one row a method); and the Excel workbook (At a glance, Rankings, Methods,
-  Hit rates, Legends, Fair reference, the numbers sheet and the two Draw detail sheets; on At a glance, Rankings
-  and Methods each Z is shaded by one fixed rule; XlsxWriter writes it, and no cell holds a formula). The chances come from each
-  measure's exact law under fair draws, evaluated numerically; MR1's are brackets where their bounds differ, a
-  tail below 1e-290 is a bound, MR0 and MR1-T have no Z, and MR5, MR10 and MR10.BOTTOM have approximate figures
-  (normal figures, not calibrated). `LAST` makes the draws scored
-  since the last run and always the latest; `DRAW n` one draw, and keeps it; `ALL` every scored draw, and keeps
-  them all current from then on. A workbook is kept for the latest draw and for each draw asked for, while the
-  workbook format is on.
+- **the ranking reports** of a draw, in `rankings\d<draw>\`: every track (one method's TOP or its WORST) as it stood
+  at that draw, against the exact chances under fair draws. One text report for each sort switched on; the CSV,
+  which holds every measure and a rank for every sort; the hit-rate CSV (MR16) and the method CSV (MR5, MR5.FROZEN,
+  MR10, MR10.BOTTOM, MR11, one row a method); and the Excel workbook (At a glance, Rankings, Methods, Hit rates,
+  Legends, Fair reference, the numbers sheet and the two Draw detail sheets; on At a glance, Rankings and Methods
+  each Z is shaded by one fixed rule; XlsxWriter writes it, and no cell holds a formula). The chances come from each
+  measure's exact law under fair draws, evaluated numerically; MR1's and MR12's are brackets where their bounds
+  differ, a tail below 1e-290 is a bound, MR0 and MR1-T have no Z, and MR5, MR10 and MR10.BOTTOM have approximate
+  figures (normal figures, not calibrated). `LAST` makes the draws scored since the last run and always the latest;
+  `DRAW n` one draw, and keeps it; `ALL` every scored draw, and keeps them all current from then on. A workbook is
+  kept for the latest draw and for each draw asked for, while the workbook format is on.
 - the next-draw and OV-1 print-outs, the README, `made_times.csv` (when each file was made, and whether it is
   current) and `REPORT_INVENTORY.json` (which draws have ranking reports, and what they were made from; read
   only to keep the reports current, never for a figure).
@@ -103,6 +108,13 @@ The reporting part has its own fingerprint, outside the engine's: a change to it
 forecast or score. Exit codes of `Run_Reports.bat`: 0 every report asked for is made and current; 1 incomplete:
 some output asked for was not made or is not current, or one game was refused while the other was worked; 2
 refused, nothing written. How to read the reports: `OPERATIONS_MANUAL.md` section 2.
+
+## New methods (`method_template\`)
+
+A new method starts from the method template: its specification first, then the template's inert payload copied
+into `src\methods\E_0nn\`, adapted, and given its own test; `method_template\diagnose.py E_0nn/<VARIANT>` checks its
+interface with the engine. `method_template\README.md` says how, and the operations manual's section 4 in short.
+The folder is outside every fingerprint and install; nothing in it runs in a job.
 
 ## The three small files beside a method (`src\methods\<family>\<variant>\`)
 
