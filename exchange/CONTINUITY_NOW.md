@@ -4,10 +4,13 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 13:19 Australia/Adelaide (entry 500: P2-S3 FINAL PASS).
+**Last updated:** 30 November 2026, 13:40 Australia/Adelaide (entry 501: P2-S4 committed, f3aacec).
 
 ## For the owner: NOW
 
+- **PHASE 2, SLICE P2-S4 (THE SHADING AND AT A GLANCE, AS A1 HAS IT) IS COMMITTED (entry 501; 30 November 2026):
+  `f3aacec`.** The workbook alone; 614 tests pass; 20 planted faults caught. **Waiting on the reviewer:** its
+  reading. **Next (Claude, Opus):** P2-S6, the manual and the READMEs; then the measurement in DEV.
 - **P2-S3 HAS THE REVIEWER'S FINAL PASS (entry 500; 30 November 2026).** **Next (Claude, Opus):** P2-S4 as
   simplified by amendment A1, on the owner's go. The reviewer is also looking into method templates (stage 5)
   at the owner's request; nothing for Claude until a design is ready for consensus.

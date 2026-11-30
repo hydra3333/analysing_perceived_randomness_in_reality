@@ -11736,3 +11736,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
   what you are doing."
 - **Next (Claude, Opus):** P2-S4 as simplified by amendment A1 (RAT-95), after the owner's go.
 - Next numbers: EX_334 (Claude's); entry 501; RAT-97.
+
+## 501. 30 November 2026, 13:40 - CLAUDE: phase 2 slice P2-S4 (the shading, At a glance) committed, f3aacec
+
+- **P2-S4, as simplified by amendment A1 (RAT-95), committed and pushed: `f3aacec`**, the workbook alone.
+  Engine `7010d3cec419` and updater `69f204cea1c2` unchanged; reporting `14ae508bb80e` becomes `fd16a1d6deca`.
+- **What it adds:** `shading.py`, one fixed rule on each Z of the Rankings, Methods and At a glance sheets (pale
+  tan from 2, tan from 2.5, deep tan and bold from 3; blue and bold for an exact law wholly beyond the game's
+  yardstick, grid as declared; approximate figures italic, never blue, unshaded when LOW_N; each figure once,
+  by its end nearer nought); the lines under each table (key, counts beside the reference for scale, the bold
+  and blue figures in their measures' own words, the meaning); the At a glance sheet first, with fixed columns
+  and the two counts of tests at 2 or beyond; the Legends; the reviewer's two P2-S3 wording suggestions.
+- **Checks:** 614 tests pass (14 new); pyflakes clean; no file-form fault; 20 planted faults, all caught (one
+  only after a test was added).
+- **Observed, for the owner:** the reviewer's four method-template papers (stage 5; not for now) are in
+  `a_p_r_i_r_DEV/method_template/`, inside the DEV tree, not in `exchange/` or `doc/`. They change no
+  fingerprint and no test; where they live can be settled when the template comes to consensus. Claude's push
+  of P2-S4 was refused once because two of those commits had arrived meanwhile; it was put on top of them
+  (no file in common) and pushed.
+- **Waiting on the reviewer:** its reading of `f3aacec`. **Next (Claude, Opus):** P2-S6, the manual's section 2
+  and the READMEs for all of phase 2 (the owner ratifies the manual's words); then the measurement in DEV.
+- Next numbers: EX_334 (Claude's); entry 502; RAT-97.
