@@ -12460,3 +12460,32 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's reading; the owner's answers and ratification; the tidy itself after phase 3's install and
   stage 2's backups, on his separate GO. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 539; RAT-108.
+
+## 539. 1 December 2026, 08:50 - OWNER: Q1, Q2 answered; REVIEWER: T-C01 to T-C04; CLAUDE: tidy candidate v0.3
+
+- **The owner (08:36):** "Q1 yes q2 no": the old `doc/METHOD_TEMPLATE/` is removed at the tidy; nothing else kept
+  beyond the reviewer's exceptions. Then (08:38): "Go with chatgpt suggestions if you agree."
+- **The reviewer (relayed 08:36): v0.2 at `ffb8526` AGREED IN PRINCIPLE, with focused corrections.** Checked against
+  GitHub's tree: 2,607 unique paths, all present; 101,304,424 bytes; no protected path listed; R6 reproduced exactly.
+  **T-C01:** keep four scientific reference scripts at their paths
+  (`review/W1_Install_v1/tools/reference_wave1_examples.py`, `review/W2_Install_v1/tools/reference_wave2.py`,
+  `review/Claude_Review_Methods_Kit_v2/scripts/07_statistical_toys.py`,
+  `exchange/CLAUDE_WEB_TOOLS/mhupb/slice2/ov1_bruteforce_evidence.py`; no byte-identical copy kept), with what
+  explains them; explicit exceptions suffice. **T-C02:** at the GO, a path not in the ratified list needs the owner's
+  explicit approval; no silent widening. **T-C03:** confirm the handovers, blurbs and register in force before
+  finalising; protect successors. **T-C04:** `git show` is the read-only route; `git checkout <tag> -- <path>` is a
+  restoration. P3 concurred (706 to 698, `NEW_FILE` kept); template impact NONE; the owner's absence waives no
+  operational prerequisite. No operational authority.
+- **Claude agrees with all four and has taken them in (Opus):**
+  `exchange/Claude_Tree_Tidy_Inventory_And_Procedure_v0_3_20261201.md`, the list
+  `exchange/Claude_Tree_Tidy_Removal_List_P1_v0_3_20261201.txt` (2,613 paths at `037e911`) and its script
+  `exchange/CLAUDE_WEB_TOOLS/tidy2/make_p1_v0_3.py` (remakes it exactly). Against v0.2: five files kept by name (the
+  four, and the kit's `README_How_Claude_Checked_v2.md`, which explains `07_statistical_toys.py`); the old template's
+  11 files added to R5; nothing else differs. Kept 2,625 files, 91.6 MB; removed 101.3 MB. T-C03: H-1 v29 and H-2 v26
+  with their blurbs, and register v0.33, are in force with no successor; the script now stops if a newer one is
+  tracked. T-C02 in P1; T-C04 in Appendix B. Found in passing: `ov1_bruteforce_evidence.py` imports
+  `evaluation.ov1_numeric` from a tree of its time; the same kernel (equal apart from line endings) is DEV's
+  `src/research/ov1_numeric.py`; the file is kept unchanged.
+- **Next:** the owner's ratification of v0.3 and its list (RAT-108 if so). The tidy itself after phase 3's install and
+  stage 2's backups, on his separate operational GO. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 540; RAT-108.
