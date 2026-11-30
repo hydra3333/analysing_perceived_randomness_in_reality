@@ -11718,3 +11718,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
   caught (three only after three tests were strengthened).
 - **Waiting on the reviewer:** its reading of `862c1c6`. **Next (Claude, Opus):** P2-S4 as simplified by A1.
 - Next numbers: EX_334 (Claude's); entry 500; RAT-97.
+
+## 500. 30 November 2026, 13:19 - REVIEWER: FINAL PASS of P2-S3 (862c1c6); P2-S4 next
+
+- **The reviewer, relayed by the owner: "ChatGPT independent review - P2-S3, 862c1c6, entry 499: FINAL PASS."**
+  All requirements accepted (counted draws, retirement and endpoint, fixed blocks, separate track and method
+  rows, exact running excess at each track's own scored draws, separate barrels, Oz Lotto's supplementaries);
+  "Particularly approve retaining MethodHistory's actual per-draw figures ... rather than duplicating the
+  scientific calculations." Independent static and mathematical review, not independent suite execution.
+- **Two documentation suggestions, not conditions:** (1) recommend an XY scatter chart with lines and a numeric
+  draw-number axis for a running total, so that gaps keep their spacing; (2) say that "never average a rank"
+  concerns league and sort placings, not the per-draw mid-ranks and frozen places, whose means are MR5 and
+  MR5.FROZEN. **Claude takes both into P2-S4's Legends words** (P2-S4 rewrites the Legends anyway); the manual's
+  words follow in P2-S6.
+- **The owner:** he has asked the reviewer to look into method templates (roadmap stage 5); its findings are
+  preliminary; Claude need do nothing with it until a design is ready for consensus. "The main focus is still
+  what you are doing."
+- **Next (Claude, Opus):** P2-S4 as simplified by amendment A1 (RAT-95), after the owner's go.
+- Next numbers: EX_334 (Claude's); entry 501; RAT-97.

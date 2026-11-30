@@ -4,10 +4,13 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 30 November 2026, 12:28 Australia/Adelaide (entry 499: P2-S3 committed, 862c1c6).
+**Last updated:** 30 November 2026, 13:19 Australia/Adelaide (entry 500: P2-S3 FINAL PASS).
 
 ## For the owner: NOW
 
+- **P2-S3 HAS THE REVIEWER'S FINAL PASS (entry 500; 30 November 2026).** **Next (Claude, Opus):** P2-S4 as
+  simplified by amendment A1, on the owner's go. The reviewer is also looking into method templates (stage 5)
+  at the owner's request; nothing for Claude until a design is ready for consensus.
 - **PHASE 2, SLICE P2-S3 (THE DRAW DETAIL SHEETS) IS COMMITTED (entry 499; 30 November 2026): `862c1c6`.**
   Reporting part only; 600 tests pass; 17 planted faults caught. **Waiting on the reviewer:** its reading.
   **Next (Claude, Opus):** P2-S4 as simplified by amendment A1. Nothing to install yet.
