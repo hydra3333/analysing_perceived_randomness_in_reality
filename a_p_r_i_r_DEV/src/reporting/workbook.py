@@ -11,6 +11,9 @@ What this file is for
                       each measure's columns shaded as a group, numbers shown by kind;
       Hit rates       MR16 (reporting/hit_rates.py): one row for each track and kind of success, its rate, the
                       exact interval, the Z, what 3 sigma needs and the power, as an Excel table with filters;
+      Draw detail, Draw detail (methods)
+                      (reporting/draw_detail.py) one row for each scored draw of each track, and of each method,
+                      with the block of 50 draws and the running totals of hits above luck, as Excel tables;
       Legends         what a rank is, the opening order and the colours; every column by its own heading; every
                       measure, sort, tag and rule, with a worked example for every sort, and the warning never
                       to average sigmas, ranks or chances;
@@ -32,13 +35,15 @@ Which part of the design it carries out
     owner's stage 1.5 review (decision log entries 470 to 472): display formats, groups and colours, the opening
     order, the Legends by heading. Presentation only: no value, rank or tag is changed by any of it. The phase 2
     design, RAT-92 (doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md), sections 3 and 4: the Hit rates
-    sheet, the Methods sheet, their Legends, and luck's figures of MR5 and MR11 on the Fair reference.
+    sheet, the Methods sheet, their Legends, and luck's figures of MR5 and MR11 on the Fair reference; section 4.2
+    and amendment A1 (RAT-95) section 4: the two Draw detail sheets.
 
 Which of the project's own modules it uses
     evaluation.divisions       the game's rules for the Fair reference: the barrels' sizes and which matches win
                                which division (read, never changed; no prize table is written here)
     reporting.hit_rates        the hit-rate table's values and column definitions (MR16)
     reporting.method_reports   the method table's values, column definitions and worked examples
+    reporting.draw_detail      the two Draw detail sheets' values, column definitions and worked examples
     reporting.ranking_reports  the table's values, the column definitions, the legends' words, the worked examples
     reporting.measures         the registry of measures and sorts, the yardsticks
     reporting.track_table      the readouts and the names of their keys in a stored line
@@ -57,7 +62,7 @@ from datetime import datetime
 from fractions import Fraction
 
 from evaluation import divisions
-from reporting import hit_rates, measures, method_reports, ranking_reports, track_table
+from reporting import draw_detail, hit_rates, measures, method_reports, ranking_reports, track_table
 from research.forecast_engine import FORECAST, INSUFFICIENT_HISTORY, METHOD_FAILED
 from research.game_state import MAIN_BARREL
 
@@ -78,6 +83,7 @@ HIT_RATES_SHEET = 'Hit rates'
 # The columns of the Hit rates sheet that say which row it is; they are put first and frozen.
 HIT_RATE_IDENTITY = ('line', 'readout', 'event')
 METHODS_SHEET = 'Methods'
+TRACK_DETAIL_SHEET, METHOD_DETAIL_SHEET = 'Draw detail', 'Draw detail (methods)'
 METHOD_IDENTITY = ('line',)
 NUMBERS_SHEET = {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'}
 # The creation time every workbook is given, so that the same records give the same bytes. It is not a time of
@@ -467,6 +473,54 @@ def method_legend_lines(methods) -> list:
     return lines
 
 
+def write_detail(book, name: str, table_name: str, header: list, rows: list, columns: list, frozen: int) -> None:
+    """One Draw detail sheet: its rows as an Excel table with filters, in the order given, each number shown in
+    the format of its column's kind, the heading row and the first `frozen` columns frozen. No value differs from
+    what reporting/draw_detail.py gives."""
+    kinds = {column.name: column.kind for column in columns}
+    sheet = book.add_worksheet(name)
+    bold = book.add_format({'bold': True})
+    formats = {kind: book.add_format({'num_format': shown}) for kind, shown in NUMBER_FORMATS.items()}
+    if rows:
+        sheet.add_table(0, 0, len(rows), len(header) - 1,
+                        {'name': table_name, 'style': 'Table Style Light 1', 'autofilter': True,
+                         'columns': [{'header': heading, 'header_format': bold} for heading in header]})
+    else:
+        for column, heading in enumerate(header):
+            sheet.write_string(0, column, heading, bold)
+    cell_formats = [formats.get(kinds[heading]) for heading in header]
+    for row_number, row in enumerate(rows, start=1):
+        for column, value in enumerate(row):
+            write_cell(sheet, row_number, column, value, cell_formats[column])
+    sheet.freeze_panes(1, frozen)
+    sheet.autofit()
+
+
+def write_draw_details(book, table, methods) -> None:
+    """The two Draw detail sheets: one row for each scored draw of each track, and of each method."""
+    laws = table.laws
+    header, rows = draw_detail.track_values(laws, table.records, [item.row for item in table.measured])
+    write_detail(book, TRACK_DETAIL_SHEET, 'DrawDetail', header, rows, draw_detail.track_columns(laws), 4)
+    header, rows = draw_detail.method_values(methods)
+    write_detail(book, METHOD_DETAIL_SHEET, 'MethodDrawDetail', header, rows, draw_detail.method_columns(laws), 3)
+
+
+def detail_legend_lines(laws) -> list:
+    """The Legends' part for the two Draw detail sheets: what they are, every column by its own heading, and the
+    worked examples of their use."""
+    lines = [('', ''), (f'THE {TRACK_DETAIL_SHEET.upper()} SHEETS: one row for each scored draw of each track, and of '
+                        f'each method', None),
+             ('What they are', 'The draws behind the totals of the Rankings and Methods sheets, for filtering, '
+                               'grouping and charting. A track\'s or a method\'s rows are its own scored draws up to '
+                               'the report\'s draw: a draw at which it was not scored has no row. The rows stand in '
+                               'method order, TOP before WORST, then by draw number. No date appears anywhere.')]
+    for sheet, columns in ((TRACK_DETAIL_SHEET, draw_detail.track_columns(laws)),
+                           (METHOD_DETAIL_SHEET, draw_detail.method_columns(laws))):
+        lines += [(f'{column.name} ({sheet})', column.words + '.') for column in columns]
+    lines += [(f'{title} (Draw detail)', words) for title, words in draw_detail.WORKED_EXAMPLES]
+    return lines
+
+
 def write_hit_rates(book, table) -> None:
     """The Hit rates sheet: the hit-rate CSV's values (hit_rates.values), the three identity columns first, as a
     table with filters, each number shown in the format of its column's kind. No value differs from the CSV's."""
@@ -602,6 +656,7 @@ def write_legends(book, table, methods) -> None:
     lines += [(f'{name} ({HIT_RATES_SHEET})', hit_rate_columns[name].words + '.') for name in
               list(HIT_RATE_IDENTITY) + [name for name in hit_rate_columns if name not in HIT_RATE_IDENTITY]]
     lines += method_legend_lines(methods)
+    lines += detail_legend_lines(laws)
     lines += [('', ''), ('THE MEASURES: what each one computes', None)]
     for measure in measures.measures_of(laws):
         words = f'{measure.title}: {measure.meaning}'
@@ -876,5 +931,6 @@ def workbook_bytes(table, methods) -> bytes:
     write_legends(book, table, methods)
     write_fair_reference(book, table, methods)
     write_numbers(book, table)
+    write_draw_details(book, table, methods)
     book.close()
     return buffer.getvalue()

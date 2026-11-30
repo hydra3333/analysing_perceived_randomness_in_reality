@@ -144,8 +144,9 @@ class TheWorkbookOfADraw(BothGames):
         for game_id in GAMES:
             book = book_at(tree, LAST[game_id], game_id)
             self.assertEqual(book.sheet_names, [wb.RANKINGS_SHEET, wb.METHODS_SHEET, wb.HIT_RATES_SHEET,
-                                                wb.LEGENDS_SHEET, wb.FAIR_SHEET, wb.NUMBERS_SHEET[game_id]])
-            self.assertEqual(book.tables, 3, 'Rankings, Methods and Hit rates')
+                                                wb.LEGENDS_SHEET, wb.FAIR_SHEET, wb.NUMBERS_SHEET[game_id],
+                                                wb.TRACK_DETAIL_SHEET, wb.METHOD_DETAIL_SHEET])
+            self.assertEqual(book.tables, 5, 'Rankings, Methods, Hit rates and the two Draw detail sheets')
             self.assertEqual(sum(book.sheet(name).formulas for name in book.sheet_names), 0)
         self.assertEqual(wb.NUMBERS_SHEET, {'POWERBALL': 'Powerball Numbers', 'OZLOTTO': 'OZLOTTO Numbers'})
 

@@ -174,7 +174,8 @@ class MethodHistory:
     """Every method's scored draws and running totals, worked once for a run from its stored lines.
 
     by_method: {method identity: (its scored draws, rising; {barrel: [the totals over its first i draws, for i =
-    0 .. n]})}.  sizes: {barrel: (barrel size, numbers drawn at a draw)}.
+    0 .. n]})}.  items: {method identity: [{barrel: BarrelDraw} of each of its scored draws, in the same order]}
+    (for the Draw detail sheet of methods).  sizes: {barrel: (barrel size, numbers drawn at a draw)}.
     """
 
     def __init__(self, records) -> None:
@@ -183,10 +184,10 @@ class MethodHistory:
         not the one the records hold for its draw, and a score whose recorded forecast digest is not that one. The
         digests are compared as recorded, not worked out again: reading the list checks its own form."""
         self.game_id = records.game_id
-        self.by_method, self.sizes = {}, {}
+        self.by_method, self.items, self.sizes = {}, {}, {}
         for state in records.workable:
             identity = state.variant.identity
-            draws, running = [], {}
+            draws, running, items = [], {}, []
             if state.forecasts is not None and state.score_contents:
                 listed = lists.read_list(state.forecasts.path, lists.FORECASTS_KIND)
                 lines = {} if listed is None else {line['content']['target']: line for line in listed.lines}
@@ -198,10 +199,12 @@ class MethodHistory:
                         raise MethodFault(f'{where}: the forecast line read again is not the one the records hold '
                                           f'for that draw. Run Run_Research.bat; if it recurs, report it.')
                     draws.append(draw)
-                    for barrel, item in self.figures_of(line['content'], score, where).items():
+                    items.append(self.figures_of(line['content'], score, where))
+                    for barrel, item in items[-1].items():
                         sums = running.setdefault(barrel, [tuple(Fraction(0) for _ in TOTALS)])
                         sums.append(tuple(a + b for a, b in zip(sums[-1], totals_of(item))))
             self.by_method[identity] = (draws, running)
+            self.items[identity] = items
 
     def figures_of(self, content: dict, score: dict, where: str) -> dict:
         """{barrel: BarrelDraw} of one scored forecast, from its line's content and its score line's content."""
@@ -388,13 +391,15 @@ def rank_all(laws, methods: list) -> dict:
 @dataclass(frozen=True)
 class MethodTable:
     """Everything a draw's method reports need: the laws, the records, the draw, the methods in method order,
-    every method sort's placings, and the tests in scope of the game (the same as the track table's)."""
+    every method sort's placings, the tests in scope of the game (the same as the track table's), and the
+    MethodHistory they were worked from (for the Draw detail sheet of methods; None for a table of no methods)."""
     laws: object
     records: object
     draw: int
     methods: list
     placings: dict
     tests_in_scope: int
+    history: object = None
 
     @property
     def methods_with_scores(self) -> int:
@@ -408,7 +413,7 @@ def make_table(history: MethodHistory, track_table, answers: dict) -> MethodTabl
     rows = [item.row for item in track_table.measured]
     methods = method_rows(history, laws, rows, answers)
     return MethodTable(laws=laws, records=track_table.records, draw=track_table.draw, methods=methods,
-                       placings=rank_all(laws, methods), tests_in_scope=track_table.tests_in_scope)
+                       placings=rank_all(laws, methods), tests_in_scope=track_table.tests_in_scope, history=history)
 
 
 # ---------------------------------------------------------------- what fair draws give (the Fair reference)
