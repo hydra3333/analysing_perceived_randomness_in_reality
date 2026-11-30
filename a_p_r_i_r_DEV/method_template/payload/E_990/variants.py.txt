@@ -1,0 +1,56 @@
+"""E_990: TEMPLATE_DEMO_ONLY - the fixed settings of each variant of the method template's demonstration family.
+
+What this file is for
+    One table, VARIANTS, with one line for each variant of the family: the settings that variant always uses.
+    Nothing is computed here. A variant's settings never change: a different setting is a new variant with a new
+    name (and a new folder, VARIANT.json and line here).
+
+    COPYING THIS FILE FOR A REAL METHOD (ADAPT): keep the file, the name VARIANTS and the idea of one frozen line a
+    variant. Replace the fields of VariantSettings with the settings your science needs, and the lines with your
+    variants. Keep minimum_earlier_draws equal to the same number in each variant's VARIANT.json (the template's
+    test checks that they agree in effect: the first draw each variant answers for).
+
+Which part of the specification it carries out
+    The method template, design v0.3 (RAT-101), sections 1 and 2. A real family names its own specification.
+
+Which of the project's own modules it uses
+    None.
+
+What uses it
+    E_990/core_v1.py, which looks a variant's line up by the task's variant ID.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from types import MappingProxyType
+
+
+@dataclass(frozen=True)
+class VariantSettings:
+    """The fixed settings of one variant (ADAPT: the fields are the demonstration's; a real family has its own).
+
+    window: how many of the latest earlier draws are counted, for example 2 (TEMPLATE_DEMO_ONLY).
+    minimum_earlier_draws: the fewest earlier draws the variant answers for, for example 2; it equals the
+        variant's "minimum_earlier_draws" in its VARIANT.json (KEEP this field in some form: compute() needs it).
+    float_scores: True to return the scores as floats, False as whole numbers (TEMPLATE_DEMO_ONLY: shows that
+        the engine accepts both; a real method returns what its science gives).
+    publishes_probabilities: True to return a probability vector beside the scores (KEEP the idea if your method
+        has real probabilities; most methods return scores alone).
+    """
+    window: int
+    minimum_earlier_draws: int
+    float_scores: bool
+    publishes_probabilities: bool
+
+
+# BEGIN TEMPLATE_DEMO_ONLY - REMOVE AND REPLACE FOR A REAL METHOD
+# The two demonstration variants: count each number in the last 2 earlier draws (whole-number scores, no
+# probabilities), and in the last 3 (the same counts as floats, with the counts divided by 3 as probabilities).
+# Replace both lines, their names and their settings with your own variants.
+VARIANTS = MappingProxyType({
+    'DEMO_LAST2_V1': VariantSettings(window=2, minimum_earlier_draws=2, float_scores=False,
+                                     publishes_probabilities=False),
+    'DEMO_LAST3_V1': VariantSettings(window=3, minimum_earlier_draws=3, float_scores=True,
+                                     publishes_probabilities=True),
+})
+# END TEMPLATE_DEMO_ONLY

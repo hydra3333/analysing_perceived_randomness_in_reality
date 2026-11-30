@@ -1,0 +1,231 @@
+"""E_990: TEMPLATE_DEMO_ONLY - the shared calculation of the method template's demonstration family.
+
+What this file is for
+    It holds the whole calculation of the family. compute() turns the draws before a target into one score for
+    every number of every barrel of the game; verify() works the same scores out again by a second, differently
+    written route and refuses the forecast record if anything differs. Each variant's method.py passes its task
+    here; the variant's fixed settings are looked up in variants.py by the task's variant ID.
+
+    The demonstration's science (TEMPLATE_DEMO_ONLY, to be removed and replaced): a number's score is how many of
+    the latest `window` earlier draws hold it. The LAST3 variant also returns that count divided by 3 as an
+    empirical inclusion frequency (a probability vector). It is no research idea: it exists so that the
+    template's test can check every interaction with the engine against answers worked out by hand.
+
+    COPYING THIS FILE FOR A REAL METHOD: every function below is marked KEEP (the engine needs it as it is), ADAPT
+    (keep its job and signature, change its details) or REMOVE AND REPLACE (demonstration science). Rewrite this
+    header for your family. Keep the division of work: the engine builds the permitted view (the draws before
+    the target, and nothing else), reads the ranking, the tie order, TOP and WORST out of your scores
+    (research/readout.read_out), and stores and scores the forecast; your code only computes scores from the view
+    and checks them. It reads no file, uses no clock, no network and no randomness, and keeps nothing between
+    calls.
+
+Which part of the specification it carries out
+    The method template, design v0.3 (RAT-101), sections 1 and 2. A real family names its own specification.
+
+Which of the project's own modules it uses
+    E_990.variants              VARIANTS: each variant's fixed settings (ADAPT the package name)
+    _common.contract_forecast   MethodOutput, BarrelOutput, ScoredRanking, ProbabilityVector: what compute()
+                                returns (KEEP)
+    _common.game_profiles       get_profile: each game's barrels (lowest and highest number, how many are drawn)
+                                (KEEP)
+
+What uses it
+    E_990/<variant>/method.py of every variant of the family; and, through them,
+    research/forecast_engine.compute_target, which calls compute() and then verify() for one target.
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+
+from E_990.variants import VARIANTS                    # ADAPT: your family's package, for example E_020.variants
+from _common.contract_forecast import BarrelOutput, MethodOutput, ProbabilityVector, ScoredRanking
+from _common.game_profiles import get_profile
+
+# The family's ID as the engine gives it in every task (ADAPT). It is the folder's name WITHOUT the zero padding:
+# the folder E_020 is the method E_20 (research/variant_folders.Variant.method_id). The template's folder E_990
+# has no padding to drop, which is why its ID looks the same as its folder.
+METHOD_ID = 'E_990'
+# The one view of the earlier draws the family accepts (KEEP unless your declaration names another view): the
+# numbers of each draw as a set, without dates. It equals "observation_view" in every VARIANT.json of the family.
+OBSERVATION_VIEW = 'UNORDERED_SET'
+# BEGIN TEMPLATE_DEMO_ONLY - REMOVE AND REPLACE FOR A REAL METHOD
+# The text stored with a probability vector, saying how it was computed. A real method that returns
+# probabilities says how its own were computed; most methods return scores alone and need no such text.
+PROVENANCE = ('TEMPLATE_DEMO_ONLY empirical inclusion frequency: each number\'s count in the window divided by the '
+              'window, exact, rounded once to float64')
+# END TEMPLATE_DEMO_ONLY
+
+
+def _config(task):
+    """Check that a task is for this family and its view, and return the variant's fixed settings (KEEP; ADAPT
+    the messages if you wish).
+
+    task: the frozen MethodTask the engine built (research/forecast_engine.make_task), for example one with
+        method_id 'E_990', variant_id 'DEMO_LAST2_V1', game_id 'POWERBALL', target_draw_number 1146,
+        observation_view 'UNORDERED_SET', include_dates False.
+    Returns the variant's line of VARIANTS, for example VariantSettings(window=2, minimum_earlier_draws=2,
+        float_scores=False, publishes_probabilities=False).
+    Refuses (ValueError) a task for another method (for example method_id 'E_020' written as 'E_020' instead of
+    'E_20'), an unknown variant, or any view but the unordered one without dates. The engine then records the
+    target as a method failure; such a refusal means the code and its declaration disagree.
+    """
+    if task.method_id != METHOD_ID:
+        raise ValueError(f'this module computes {METHOD_ID} only; the task is for {task.method_id!r}. The method ID '
+                         f'is the family folder without its zero padding (folder E_020 is method E_20): correct '
+                         f'METHOD_ID in core_v1.py.')
+    if task.variant_id not in VARIANTS:
+        raise ValueError(f'{METHOD_ID} has no variant {task.variant_id!r} in variants.py. Add its line there, with '
+                         f'the same name as its folder and VARIANT.json.')
+    if task.observation_view != OBSERVATION_VIEW or task.include_dates:
+        raise ValueError(f'{METHOD_ID} uses the {OBSERVATION_VIEW} view without dates; the task asks for '
+                         f'{task.observation_view!r} with include_dates={task.include_dates}. Correct '
+                         f'"observation_view" in VARIANT.json.')
+    return VARIANTS[task.variant_id]
+
+
+def _barrel_draws(rows, barrel_id):
+    """The numbers drawn in one barrel at each earlier draw, oldest first (KEEP; the name is the family's own).
+
+    rows: the permitted view's rows, view.simple_rows(), oldest first, for example
+        [{'draw': 1144, 'main': [1, 2, 3, 4, 5, 6, 7], 'powerball': 3}, ...]. An Oz Lotto row has no 'powerball'
+        and never its supplementary numbers: a method never sees those.
+    barrel_id: 'MAIN' or 'POWERBALL'.
+    Returns one list of numbers a draw, for example [[3], [5]] for the POWERBALL barrel of two draws (a list of one
+    number each, never [3, 5]), or [[1, 2, 3, 4, 5, 6, 7], ...] for MAIN.
+    Refuses (ValueError) any other barrel.
+    """
+    if barrel_id == 'MAIN':
+        return [list(row['main']) for row in rows]
+    if barrel_id == 'POWERBALL':
+        return [[row['powerball']] for row in rows]
+    raise ValueError(f'{METHOD_ID} knows the barrels MAIN and POWERBALL only, not {barrel_id!r}.')
+
+
+# BEGIN TEMPLATE_DEMO_ONLY - REMOVE AND REPLACE FOR A REAL METHOD
+# The demonstration's science, written twice by different routes: compute_scores() goes draw by draw,
+# verify_scores() number by number. Replace both with your method's calculation and a second, differently
+# written check of it. Keep each one's contract: every number of the barrel gets an exact score, none is left out.
+def compute_scores(selections, low, high, window):
+    """The first route: each number's count in the latest `window` draws, going through the draws.
+
+    selections: the numbers drawn in one barrel at each earlier draw, oldest first, as _barrel_draws() returns
+        them, for example [[3], [5]].  low, high: the barrel's lowest and highest number, for example 1 and 20.
+    window: how many of the latest draws to count, for example 2. The caller has checked that there are at least
+        that many draws.
+    Returns {number: count} for every number from low to high, for example {1: 0, 2: 0, 3: 1, 4: 0, 5: 1, ...,
+    20: 0}: whole numbers, never a partial map.
+    """
+    counts = {number: 0 for number in range(low, high + 1)}
+    for drawn in selections[-window:]:
+        for number in drawn:
+            counts[number] += 1
+    return counts
+
+
+def verify_scores(selections, low, high, window):
+    """The second route: the same counts, going through the numbers (written differently, so that one mistake
+    is not made twice). Arguments and result as for compute_scores(); for example
+    verify_scores([[3], [5]], 1, 20, 2) is {1: 0, 2: 0, 3: 1, 4: 0, 5: 1, ..., 20: 0}."""
+    latest = selections[len(selections) - window:]
+    return {number: sum(1 for drawn in latest if number in drawn) for number in range(low, high + 1)}
+# END TEMPLATE_DEMO_ONLY
+
+
+def _has_enough_history(rows, settings):
+    """True if the view holds at least the variant's minimum of earlier draws (KEEP).
+
+    rows: view.simple_rows().  settings: the variant's line of VARIANTS.
+    Returns True or False, for example False for 1 earlier draw when the minimum is 2. The engine never asks for
+    a target before the declared minimum in a research job, but a direct call may (the template's test does).
+    """
+    return len(rows) >= settings.minimum_earlier_draws
+
+
+def compute(task, view) -> MethodOutput:
+    """Compute every number's score for one target draw, from the draws before it only (KEEP the name and the
+    arguments: method.py calls it with what the engine gives).
+
+    task: the frozen MethodTask.  view: the permitted view (research/reader.permitted_view): the draws before the
+        target and nothing else; view.simple_rows() gives them as plain numbers.
+    Returns a MethodOutput with one BarrelOutput for every barrel of the game, each holding a ScoredRanking with
+    a score for every number (all whole numbers or all floats, finite), and a ProbabilityVector where the variant
+    publishes one; for example, for DEMO_LAST2_V1 in Powerball at target 1146 (earlier draws 1144 and 1145 of
+    the template's invented draws):
+        MethodOutput(barrels={'MAIN': BarrelOutput(ranking=ScoredRanking({1: 1, ..., 7: 2, ..., 14: 0, ...})),
+                              'POWERBALL': BarrelOutput(ranking=ScoredRanking({1: 0, 2: 0, 3: 1, ..., 5: 1, ...}))})
+    With fewer earlier draws than the variant's minimum it returns MethodOutput(barrels={}), which the engine
+    records as NO_FORECAST with the reason INSUFFICIENT_HISTORY.
+    Refuses (ValueError, from _config) a task that is not this family's. A real method whose own mathematics
+    cannot produce a forecast for a target raises research.method_api.MethodFailed with what failed; the engine
+    records NO_FORECAST, METHOD_FAILED. Any other exception is a fault: the job writes no line for that target,
+    passes this method over for the rest of the job, goes on with the others and ends "not cleanly".
+    """
+    settings = _config(task)
+    rows = view.simple_rows()
+    if not _has_enough_history(rows, settings):
+        return MethodOutput(barrels={})
+    barrels = {}
+    for barrel in get_profile(task.game_id).barrels:
+        counts = compute_scores(_barrel_draws(rows, barrel.barrel_id), barrel.low, barrel.high, settings.window)
+        scores = {number: float(count) for number, count in counts.items()} if settings.float_scores else counts
+        probability = None
+        if settings.publishes_probabilities:
+            probability = ProbabilityVector([float(Fraction(counts[number], settings.window))
+                                             for number in range(barrel.low, barrel.high + 1)], PROVENANCE)
+        barrels[barrel.barrel_id] = BarrelOutput(ranking=ScoredRanking(scores), probability=probability)
+    return MethodOutput(barrels=barrels)
+
+
+def verify(task, view, forecast, diagnostic) -> None:
+    """Check the forecast record the engine assembled from compute()'s output against the second route (KEEP the
+    name and the arguments; ADAPT the checks to your science).
+
+    task, view: as for compute().  forecast: the record the engine built (research/readout.method_facing_record),
+        for example {'record_status': 'PREDICTION_AVAILABLE', 'barrels': {'MAIN': {'scores': [1, 1, ...],
+        'ranking': [...], 'top': {'labels': [...]}, 'worst': {'labels': [...]}, 'probability': {'kind': 'NONE'},
+        ...}, ...}}, or {'record_status': 'INSUFFICIENT_HISTORY', 'barrels': {}} when compute() returned no barrel.
+    diagnostic: always None in this system.
+    Returns None when the record is right. Raises ValueError, saying which barrel and what, when it is not; the
+    engine then records NO_FORECAST with the reason METHOD_FAILED. It checks the scores (and any probabilities)
+    only: the ranking, the tie order, TOP and WORST are the engine's, read out from the scores.
+    """
+    settings = _config(task)
+    if diagnostic is not None:
+        raise ValueError(f'{METHOD_ID} declares no diagnostic record, but one was given.')
+    if not isinstance(forecast, dict):
+        raise ValueError(f'{METHOD_ID} check: the forecast record is not a record.')
+    rows = view.simple_rows()
+    if not _has_enough_history(rows, settings):
+        if forecast.get('record_status') != 'INSUFFICIENT_HISTORY' or forecast.get('barrels'):
+            raise ValueError(f'{METHOD_ID} check: too few earlier draws ({len(rows)}), but the record is not '
+                             f'INSUFFICIENT_HISTORY with no barrel.')
+        return
+    if forecast.get('record_status') != 'PREDICTION_AVAILABLE':
+        raise ValueError(f'{METHOD_ID} check: enough earlier draws, but the record is '
+                         f'{forecast.get("record_status")!r}.')
+    barrels = get_profile(task.game_id).barrels
+    if set(forecast['barrels']) != {barrel.barrel_id for barrel in barrels}:
+        raise ValueError(f'{METHOD_ID} check: the record has the barrels {sorted(forecast["barrels"])}, not the '
+                         f'game\'s.')
+    for barrel in barrels:
+        record = forecast['barrels'][barrel.barrel_id]
+        numbers = range(barrel.low, barrel.high + 1)
+        counts = verify_scores(_barrel_draws(rows, barrel.barrel_id), barrel.low, barrel.high, settings.window)
+        wanted = [float(counts[number]) if settings.float_scores else counts[number] for number in numbers]
+        found = record['scores']
+        if [type(score) for score in found] != [type(score) for score in wanted] or found != wanted:
+            raise ValueError(f'{METHOD_ID} check: the scores of barrel {barrel.barrel_id} differ from the second '
+                             f'route\'s.')
+        if not settings.publishes_probabilities:
+            if record['probability'] != {'kind': 'NONE'}:
+                raise ValueError(f'{METHOD_ID} check: barrel {barrel.barrel_id} has a probability vector, but '
+                                 f'this variant publishes none.')
+            continue
+        chances = [Fraction(counts[number], settings.window) for number in numbers]
+        if any(not 0 <= chance <= 1 for chance in chances) or sum(chances) != barrel.selected:
+            raise ValueError(f'{METHOD_ID} check: the probabilities of barrel {barrel.barrel_id} are not each '
+                             f'between 0 and 1 summing exactly to {barrel.selected}.')
+        if record['probability'] != {'kind': 'RETURNED', 'vector': [float(chance) for chance in chances],
+                                     'provenance': PROVENANCE}:
+            raise ValueError(f'{METHOD_ID} check: the probability vector or its provenance of barrel '
+                             f'{barrel.barrel_id} differs from the second route\'s.')

@@ -1,0 +1,22 @@
+"""E_990: TEMPLATE_DEMO_ONLY - the method template's demonstration family: the family's package file.
+
+What this file is for
+    It makes the family folder a Python package, so that the family's files import as E_990.core_v1 and
+    E_990.variants. It holds no code. Each variant has its own folder here (method.py and VARIANT.json); the
+    calculation they share is core_v1.py and their fixed settings are in variants.py.
+
+    COPYING THIS FILE FOR A REAL METHOD (ADAPT): keep the file and its name (__init__.py); rewrite this text for
+    your family: its name, what it is, the files it holds, and the specification it carries out. Remove every
+    TEMPLATE_DEMO_ONLY mark.
+
+Which part of the specification it carries out
+    The method template: a_p_r_i_r_DEV/method_template/Method_Template_Detailed_Design_v0_3_CANDIDATE_20261130.md
+    (RAT-101), section 1. A real family names its own scientific specification here.
+
+Which of the project's own modules it uses
+    None.
+
+What uses it
+    Python, whenever a file of this family is imported (research/variant_folders.load_method imports a variant's
+    method.py, which imports E_990.core_v1).
+"""

@@ -1,0 +1,23 @@
+{
+  "family": "E_990",
+  "variant": "DEMO_LAST3_V1",
+  "title": "E_990 - TEMPLATE_DEMO_ONLY count in the last 3 earlier draws",
+  "description": "TEMPLATE_DEMO_ONLY: the method template's demonstration variant DEMO_LAST3_V1, never a research method. Its settings are the DEMO_LAST3_V1 line of E_990/variants.py; the calculation is E_990/core_v1.py.",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 3,
+    "OZLOTTO": 3
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_990/__init__.py",
+    "E_990/core_v1.py",
+    "E_990/variants.py"
+  ]
+}
