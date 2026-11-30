@@ -11890,3 +11890,14 @@ section 17.2 (unpack it into a new folder, never over the clone).
   RAT-97 (section 2 of the manual); INFRA (`Make_Installable.bat INFRA`, the flag committed); `Install.bat PROD`;
   `Copy_From_PROD.bat both QA`.
 - Next numbers: EX_334 (Claude's); entry 509; RAT-97.
+
+## 509. 30 November 2026, 17:07 - OWNER: RAT-97, section 2 of the operations manual for phase 2 RATIFIED
+
+- **RAT-97:** the owner: "manual ratified". Section 2's words for phase 2 of the reporting part (MR16, the method
+  table, the Methods, Hit rates, At a glance and Draw detail sheets, the shading of each Z, the headline Z's
+  colours, the measured times and sizes), after the reviewer's FINAL PASS (entry 508). The manual's status line
+  says so (the commit with this entry). The manual is one of the root files the launcher fingerprint covers:
+  launchers now `62d79e6630f3`; engine `7010d3cec419`, updater `69f204cea1c2`, reporting `0e1077cabce8`.
+- **Still open:** the owner's look in DEV (his `Run_Reports.bat` at 16:48 was running); then, each on his go,
+  INFRA (`Make_Installable.bat INFRA`, the flag committed), `Install.bat PROD`, `Copy_From_PROD.bat both QA`.
+- Next numbers: EX_334 (Claude's); entry 510; RAT-98.
