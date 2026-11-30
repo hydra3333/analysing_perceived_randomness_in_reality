@@ -34,7 +34,9 @@ Which part of the design it carries out
     17.5.1, 17.6, 17.11). The phase 3 amendment, RAT-105
     (doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md) section 3.2: MR12's tails, the main barrel's
     information gain, worked by the same bracket as MR1's on a grid of its own, the weights from the cumulative
-    chances of at least m main hits and the outcomes' chances from the masses of exactly m.
+    chances of at least m main hits and the outcomes' chances from the masses of exactly m. Section 4: MR8's
+    exact law, the longest run of draws with at least three main hits over a track's own stretches of
+    consecutive scored draws, both tails worked directly, and fair draws' mean longest run beside it.
 
 Which of the project's own modules it uses
     evaluation.divisions   the exact one-draw chances of each game: main hits, the Powerball, the divisions
@@ -88,6 +90,16 @@ OUTWARD_SAFETY = 4
 BINOMIAL_REQUEST, MAIN_REQUEST, SUM_REQUEST, EQUAL_SAY_REQUEST, RARITY_REQUEST = 'BINOMIAL', 'MAIN', 'SUM', 'EQ', 'MR1'
 # The request of MR12 (phase 3, RAT-105 section 3): the bits of surprise of a track's main hits.
 INFORMATION_REQUEST = 'MR12'
+# The requests of MR8 (phase 3, RAT-105 section 4): the tails of a longest run, and fair draws' mean longest run
+# over the same stretches. The second is answered with a float, the mean, not a Tails.
+LONGEST_RUN_REQUEST, RUN_LUCK_REQUEST = 'MR8', 'MR8.LUCK'
+# MR8's h (R3 v0.5, MR8; declared in advance): a draw is a success for a track when its ticket has at least this
+# many main hits there. A different h would be a new test.
+LONGEST_RUN_HITS = 3
+# The mean longest run is summed over r = 1, 2, ... while the chance of a run of r or more can still exceed this:
+# bounded by n times the success chance to the power r, where n is the request's own scored draws, so that the
+# mean depends on the request alone. What is left out is far below a float's precision of the mean.
+NEGLIGIBLE_RUN_CHANCE = 1e-17
 # The request of MR5.FROZEN (phase 2, RAT-92 section 2.3): the total of the places, in a frozen ranking, of the
 # numbers drawn.
 PLACES_REQUEST = 'PLACES'
@@ -345,6 +357,19 @@ def information_request(draws: int, hit_counts) -> tuple:
     for m = 1 to 7, in `draws` draws (the rest had none); for example information_request(291, (120, 90, 30, 8, 1,
     0, 0)). It is built from a track's counts of main hits by number of hits, as the track table keeps them."""
     return INFORMATION_REQUEST, draws, tuple(hit_counts)
+
+
+def longest_run_request(stretches, longest: int) -> tuple:
+    """Ask for the tails of MR8 for a track whose scored draws fall in stretches of consecutive draw numbers of
+    these lengths, in draw order, and whose longest run of successes is `longest`; for example
+    longest_run_request((291,), 4), or longest_run_request((120, 30, 141), 3) for a track with two gaps."""
+    return LONGEST_RUN_REQUEST, tuple(stretches), longest
+
+
+def run_luck_request(stretches) -> tuple:
+    """Ask for fair draws' mean longest run over stretches of these lengths (MR8's "luck"), for example
+    run_luck_request((291,)). The answer is a float."""
+    return RUN_LUCK_REQUEST, tuple(stretches)
 
 
 # ---------------------------------------------------------------- binomial tails, in logarithms
@@ -751,6 +776,103 @@ def answer_places(laws: GameLaws, requests, answers: dict) -> None:
                 answers[request] = tails_of_values(float(at_most[place]), float(at_least[place]))
 
 
+class RunTables:
+    """For one success chance a draw, the chance that a run of r successes is, and is not, reached within L
+    consecutive draws, for r = 1 .. most_run and L = 0 .. most_draws: the tables MR8's tails and mean are made
+    from (R3 v0.5, MR8: the dynamic programme over run lengths 0 .. r - 1, the mass that reaches r absorbed).
+
+    reached[r][L] and not_reached[r][L] are each worked directly, as sums of positive terms: neither is ever one
+    less the other, so a tiny tail keeps its digits. Each place depends only on r, L and the chance, never on how
+    far the tables run, so an answer never depends on what else was asked with it.
+    """
+
+    def __init__(self, chance: float, most_run: int, most_draws: int, measure: str = 'MR8') -> None:
+        """chance: the success chance a draw, for example 0.1248297 for Powerball.  most_run, most_draws: how far
+        the tables run.  measure: for the messages. Refuses (LawFault) tables that have lost or made chance."""
+        self.reached, self.not_reached = {}, {}
+        for run in range(1, most_run + 1):
+            lengths = np.zeros(run)             # the chance of each current run length 0 .. run - 1, not yet reached
+            lengths[0] = 1.0
+            reached, not_reached = [0.0], [1.0]
+            absorbed = 0.0
+            for _ in range(most_draws):
+                absorbed += chance * lengths[-1]
+                after = np.empty(run)
+                after[0] = (1.0 - chance) * lengths.sum()
+                after[1:] = chance * lengths[:-1]
+                lengths = after
+                reached.append(absorbed)
+                not_reached.append(float(lengths.sum()))
+            gap = max(abs(a + b - 1.0) for a, b in zip(reached, not_reached))
+            if gap > TOTAL_TOLERANCE:
+                raise LawFault(f'the {measure} tables for a run of {run} miss 1 by {gap!r}: chance was lost or made. '
+                               f'No report is made from them; report this.')
+            self.reached[run], self.not_reached[run] = reached, not_reached
+
+
+def runs_needed_for_mean(chance: float, draws: int) -> int:
+    """How many terms of the mean longest run are summed for `draws` scored draws: the least r at which draws x
+    chance ** r falls below NEGLIGIBLE_RUN_CHANCE (a bound of the chance of a run of r or more), at least 1. For
+    example 23 for 600 Powerball draws."""
+    run = 1
+    while draws * chance ** run >= NEGLIGIBLE_RUN_CHANCE:
+        run += 1
+    return run
+
+
+def longest_run_tails(tables: RunTables, stretches, longest: int) -> tuple:
+    """(P_up, P_lo) of a longest run over stretches of these lengths: P_up the chance of a longest run of at least
+    `longest`, the sum over the stretches of "no run of that length before this stretch, and one within it"; P_lo
+    the chance of a longest run of at most `longest`, the product over the stretches of "no run of one more".
+    Both are sums and products of positive terms. A longest run of 0 has P_up = 1."""
+    at_least = 1.0
+    if longest > 0:
+        at_least, before = 0.0, 1.0
+        for length in stretches:
+            at_least += before * tables.reached[longest][length]
+            before *= tables.not_reached[longest][length]
+    at_most = 1.0
+    for length in stretches:
+        at_most *= tables.not_reached[longest + 1][length]
+    return at_least, at_most
+
+
+def answer_longest_runs(laws: GameLaws, requests, answers: dict) -> None:
+    """Answer every MR8 request and every request for its mean (RAT-105 section 4), from one set of tables.
+
+    laws: the game's chances; the success chance is that of at least LONGEST_RUN_HITS main hits.
+    requests: longest_run_request and run_luck_request tuples.  answers: the dict the answers are put in: a Tails
+    for a longest run (EXACT, or BOUND below the reporting limit), a float for a mean, for example 2.64 for one
+    stretch of 450 Powerball draws (the sum over r of the chance of a longest run of at least r).
+    Refuses (LawFault) stretches that cannot be (none, or a length that is not a whole number of at least 1), a
+    longest run longer than the longest stretch, and tables that have lost chance.
+    """
+    if not requests:
+        return
+    chance = float(laws.main_at_least[LONGEST_RUN_HITS])
+    most_run, most_draws = 1, 1
+    for request in requests:
+        stretches = request[1] if len(request) >= 2 else None
+        longest = request[2] if request[0] == LONGEST_RUN_REQUEST and len(request) == 3 else 0
+        if (not isinstance(stretches, tuple) or not stretches or len(request) != (3 if request[0] == LONGEST_RUN_REQUEST
+                                                                                  else 2)
+                or any(type(length) is not int or length < 1 for length in stretches)
+                or type(longest) is not int or not 0 <= longest <= max(stretches)):
+            raise LawFault(f'{laws.game_id}: {request!r} asks for a longest run that cannot be.')
+        most_draws = max(most_draws, max(stretches))
+        most_run = max(most_run, longest + 1, runs_needed_for_mean(chance, sum(stretches))
+                       if request[0] == RUN_LUCK_REQUEST else 1)
+    tables = RunTables(chance, most_run, most_draws)
+    for request in requests:
+        if request[0] == LONGEST_RUN_REQUEST:
+            answers[request] = tails_of_values(*longest_run_tails(tables, request[1], request[2]))
+        else:
+            stretches = request[1]
+            answers[request] = math.fsum(longest_run_tails(tables, stretches, run)[0]
+                                         for run in range(1, runs_needed_for_mean(chance, sum(stretches)))
+                                         if run <= max(stretches))
+
+
 def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT,
            information_steps_per_bit: int = MR12_STEPS_PER_BIT) -> dict:
     """Answer everything a run asks of a game's fair-draw laws, each law walked upward in n once.
@@ -758,11 +880,12 @@ def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT,
     laws: the game's chances (laws_of_game).  requests: any number of the request tuples above, for all the
     draws and tracks of the run; a request made twice is answered once.  steps_per_bit: the MR1 grid.
     information_steps_per_bit: the MR12 grid.
-    Returns {request: Tails}, for example {('MAIN', 291, 420): Tails(...), ...}. No law is kept afterwards.
+    Returns {request: Tails}, for example {('MAIN', 291, 420): Tails(...), ...}, and for a request for MR8's mean
+    the mean, a float. No law is kept afterwards.
     Refuses (LawFault) a request it does not know or that cannot be, and a law that has lost chance.
     """
     sorted_out = {BINOMIAL_REQUEST: [], MAIN_REQUEST: [], SUM_REQUEST: [], EQUAL_SAY_REQUEST: [], RARITY_REQUEST: [],
-                  INFORMATION_REQUEST: [], PLACES_REQUEST: []}
+                  INFORMATION_REQUEST: [], LONGEST_RUN_REQUEST: [], RUN_LUCK_REQUEST: [], PLACES_REQUEST: []}
     for request in set(requests):
         if not isinstance(request, tuple) or not request or request[0] not in sorted_out:
             raise LawFault(f'{laws.game_id}: {request!r} is not a request this file knows. Use the request '
@@ -773,5 +896,6 @@ def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT,
     answer_totals(laws, sorted_out[MAIN_REQUEST] + sorted_out[SUM_REQUEST] + sorted_out[EQUAL_SAY_REQUEST], answers)
     answer_rarity(laws, sorted_out[RARITY_REQUEST], steps_per_bit, answers)
     answer_information(laws, sorted_out[INFORMATION_REQUEST], information_steps_per_bit, answers)
+    answer_longest_runs(laws, sorted_out[LONGEST_RUN_REQUEST] + sorted_out[RUN_LUCK_REQUEST], answers)
     answer_places(laws, sorted_out[PLACES_REQUEST], answers)
     return answers

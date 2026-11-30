@@ -554,7 +554,7 @@ class Reports(fx.JobCase):
             fx.run_job(tree)
         folder = tree / 'results/research' / GAME / 'reports' / ranking_reports.draw_folder(LAST_AT_START)
         texts = sorted(path for path in folder.iterdir() if path.suffix == '.txt')
-        self.assertEqual(len(texts), 25, 'the eighteen default text sorts of the tracks and seven of the methods')
+        self.assertEqual(len(texts), 26, 'the nineteen default text sorts of the tracks and seven of the methods')
         for path in texts:
             self.assertIn('A NEW HEADLINE', path.read_text(encoding='ascii'), path.name)
 

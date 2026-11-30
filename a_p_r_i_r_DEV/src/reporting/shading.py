@@ -63,6 +63,8 @@ DIRECTIONS = {
     'MR4': ('more prizes of this kind than luck gives', 'fewer prizes of this kind than luck gives'),
     'MR7': ('more hits than luck gives', 'fewer hits than luck gives'),
     'MR12': ('more surprising main hits than luck gives', 'less surprising main hits than luck gives'),
+    'MR8': ('a longer run of draws with 3 or more main hits than luck gives',
+            'a shorter longest run than luck gives (not by itself inverse skill)'),
     'MR16': ('more such draws than luck gives', 'fewer such draws than luck gives'),
     'MR17': ('more hits than luck gives', 'fewer hits than luck gives'),
     'MR5': ('the numbers drawn stood nearer the top of its ranking', 'the numbers drawn stood nearer the foot of its '

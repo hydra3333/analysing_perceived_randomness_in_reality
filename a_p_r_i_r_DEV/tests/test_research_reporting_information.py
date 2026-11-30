@@ -16,7 +16,7 @@ from reporting import measures as ms
 from reporting import ranking_reports as rr
 from reporting import shading
 from reporting import track_table as tt
-from test_research_reporting_measures import a_row, measured_table, wins_of
+from test_research_reporting_measures import a_row, measured_table, simple_runs, wins_of
 
 POWERBALL, OZLOTTO = fl.laws_of_game('POWERBALL'), fl.laws_of_game('OZLOTTO')
 # MR1's answers to four requests before P3-S1 generalised its machinery, as the exact bits of their four bounds'
@@ -61,7 +61,8 @@ def holds(tails, up: F, low: F) -> bool:
 def with_counts(row, counts):
     """A row with these counts of draws by main hits (0 to 7), its main hits made to agree."""
     return tt.TrackRow(**dict(vars(row), main_hit_counts=tuple(counts),
-                              main_hits=sum(hits * count for hits, count in enumerate(counts))))
+                              main_hits=sum(hits * count for hits, count in enumerate(counts)),
+                              **simple_runs(counts, row.endpoint_draw)))
 
 
 class TheWeightsAndConstants(unittest.TestCase):

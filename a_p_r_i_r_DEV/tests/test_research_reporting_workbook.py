@@ -858,7 +858,7 @@ class WhichWorkbooksAreKept(fx.JobCase):
             code, said = fx.run_job(tree)
         self.assertEqual(code, 1, 'the science stands; the job ends not clean')
         folder = reports_folder(tree) / rr.draw_folder(fx.LAST_AT_START)
-        self.assertEqual(sorted(path.suffix for path in folder.iterdir()), ['.csv'] * 3 + ['.txt'] * 25,
+        self.assertEqual(sorted(path.suffix for path in folder.iterdir()), ['.csv'] * 3 + ['.txt'] * 26,
                          'the text and the CSV are made; no workbook and no part of one is left')
         self.assertTrue((reports_folder(tree) / f'ov1/ov1_prevailing_{fx.GAME}.txt').is_file())
         self.assertEqual(held(tree).pending, {fx.LAST_AT_START})

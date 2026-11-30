@@ -96,7 +96,8 @@ PROBABILITY = 'probability'
 FIXED_KINDS = {
     COUNT: ('draw', 'tracks', 'tracks_with_scores', 'tests_a_track', 'tests_in_scope', 'scored', 'first_scored',
             'last_scored', 'expected_targets', 'missing', 'retired_from', 'main_hits', 'pb_hits', 'prizes',
-            'made_before', 'made_after', 'ov1_from', 'MR0.best_division'),
+            'made_before', 'made_after', 'ov1_from', 'MR0.best_division', 'MR8.run_first_draw', 'MR8.run_last_draw',
+            'MR8.stretches'),
     SIGMA: ('yardstick_illustrative', 'yardstick_list_one_end', 'yardstick_list_both_ends',
             'yardstick_game_both_ends'),
     FIGURE: ('main_luck', 'pb_luck', 'prize_luck', 'MR1.bits', 'MR17.EQ.main_part', 'MR17.EQ.powerball_part'),
@@ -300,6 +301,8 @@ def criterion_headings(sort) -> list:
         return ['bits', 'bits/draw', 'luck bits/draw', 'P_up', 'P_lo', 'Z', 'order']
     if sort.measure == 'MR17.EQ':
         return ['E', 'main part', 'PB part', 'P_up', 'P_lo', 'Z', 'order']
+    if sort.measure == 'MR8':
+        return ['longest run', 'luck run', 'run from', 'run to', 'stretches', 'P_up', 'P_lo', 'Z', 'order']
     return ['observed', 'luck', 'above luck', 'above/draw', 'P_up', 'P_lo', 'Z', 'order']
 
 
@@ -329,6 +332,9 @@ def criterion_cells(sort, item, placing) -> list:
     if sort.measure == 'MR17.EQ':
         return [signed_text(figure.observed, 4), signed_text(values['MR17.EQ.main_part'], 4),
                 signed_text(values['MR17.EQ.powerball_part'], 4), p_up, p_lo, z, order]
+    if sort.measure == 'MR8':
+        return [figure.observed, number_text(figure.expected, 2), number_text(values['MR8.run_first_draw']),
+                number_text(values['MR8.run_last_draw']), values['MR8.stretches'], p_up, p_lo, z, order]
     draws = item.row.scored_count
     return [number_text(figure.observed), number_text(figure.expected), signed_text(figure.excess),
             signed_text(figure.excess / draws, 4), p_up, p_lo, z, order]
@@ -577,7 +583,13 @@ CRITERION_WORDS = {
     'side reference P': 'by luck, the chance of at least one win of that division or better in n draws; a side '
                         'reference only',
     'MR1 bits/draw': 'MR1 bits a draw, the second key of the order',
-    'MR1-T': '(0.90 x Division 1 wins + 0.07 x Division 2 wins + 0.03 x Division 3 wins) a draw'}
+    'MR1-T': '(0.90 x Division 1 wins + 0.07 x Division 2 wins + 0.03 x Division 3 wins) a draw',
+    'longest run': 'MR8: the longest run of consecutive scored draws with 3 or more main hits at each',
+    'luck run': 'fair draws\' mean longest run over the same stretches of scored draws',
+    'run from': 'the first draw of the first run of that length, or "-"',
+    'run to': 'the last draw of the first run of that length, or "-"',
+    'stretches': 'how many stretches of consecutive draw numbers the track\'s scored draws fall in; a draw '
+                 'without a score ends one, and a run'}
 
 
 def legend(table: Table, sort, placings) -> list:
@@ -674,7 +686,8 @@ def text_report(table: Table, sort, text_sorts) -> str:
 TAIL_PARTS = (
     ('observed', 'what was observed: the measure\'s total over the track\'s scored draws (for MR1 the total bits of '
                  'surprise of its prizes; for MR12 those of its main hits; for MR17.EQ the score E)'),
-    ('expected', 'fair draws\' expectation of that total over the same number of draws (nought for E)'),
+    ('expected', 'fair draws\' expectation of that total over the same number of draws (nought for E; for MR8 the '
+                 'mean longest run over the same stretches of scored draws)'),
     ('kind', 'how the two tails are known: "exact" (one figure each); "bracket" (MR1 and MR12: an exact law, its '
              'tails given as a lower and an upper bound that enclose the true tail); "bound" (a tail known only to '
              'lie below the reporting limit)'),
@@ -788,7 +801,12 @@ def fixed_columns(laws) -> list:
                 ('MR1.bits_a_draw', 'those bits a draw'),
                 ('MR1.expected_bits_a_draw', 'fair draws\' expectation of bits a draw'),
                 ('MR1-T', '(0.90 x Division 1 wins + 0.07 x Division 2 wins + 0.03 x Division 3 wins) a draw: the '
-                          'owner\'s declared preference; it has no chance and no Z')]
+                          'owner\'s declared preference; it has no chance and no Z'),
+                ('MR8.run_first_draw', 'the first draw of the first longest run of draws with 3 or more main hits '
+                                       '(MR8); "-" if none'),
+                ('MR8.run_last_draw', 'the last draw of that run; "-" if none'),
+                ('MR8.stretches', 'how many stretches of consecutive draw numbers the track\'s scored draws fall in: '
+                                  'a draw without a score ends a stretch, and a run')]
     if powerball:
         columns += [('MR17.EQ.main_part', 'the main barrel\'s part of E: (main hits - 1.4 n) / sqrt(n x 392/425)'),
                     ('MR17.EQ.powerball_part', 'the Powerball barrel\'s part of E: (pb hits - n/20) / sqrt(n x '
@@ -1020,7 +1038,8 @@ def table_values(table: Table) -> tuple:
                   row.made_after_count, row.prevailing_from_draw, '; '.join(row.tags) or '-',
                   values.get('MR0.best_division')] + side_cells
         cells += [values.get('MR1.bits'), values.get('MR1.bits_a_draw'), values.get('MR1.expected_bits_a_draw'),
-                  values.get('MR1-T')]
+                  values.get('MR1-T'), values.get('MR8.run_first_draw'), values.get('MR8.run_last_draw'),
+                  values.get('MR8.stretches')]
         if laws.powerball is not None:
             cells += [values.get('MR17.EQ.main_part'), values.get('MR17.EQ.powerball_part')]
         for identity in tested:

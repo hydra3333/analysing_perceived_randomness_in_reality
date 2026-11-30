@@ -18,7 +18,7 @@ from scipy.stats import binom
 import xlsx_read
 from reporting import fair_laws as fl, hit_rates as hr, measures as ms, ranking_reports as rr
 from reporting import track_table as tt, workbook as wb
-from test_research_reporting_measures import a_row, wins_of
+from test_research_reporting_measures import a_row, simple_runs, wins_of
 from test_research_reporting_reports import OZLOTTO, POWERBALL, table_of
 
 # R3 17.4.4: P(main matches >= m) for m = 2, 3, 4, as R3 prints them.
@@ -32,6 +32,7 @@ def with_counts(row, counts) -> tt.TrackRow:
     fields = dict(vars(row))
     fields.update(main_hit_counts=tuple(counts), scored_count=sum(counts),
                   main_hits=sum(number * count for number, count in enumerate(counts)))
+    fields.update(simple_runs(counts, row.endpoint_draw))
     return tt.TrackRow(**fields)
 
 
@@ -80,8 +81,8 @@ class TheEvents(unittest.TestCase):
                 self.assertAlmostEqual(float(exact), printed, delta=5e-7 * printed + 5e-7)
 
     def test_the_three_new_tests_each_count_once_among_the_tests_of_a_track(self):
-        # Phase 1's 23 and 16, these three, and MR12 of phase 3 (RAT-105): 27 and 20.
-        self.assertEqual((ms.distinct_tests(POWERBALL), ms.distinct_tests(OZLOTTO)), (27, 20))
+        # Phase 1's 23 and 16, these three, and MR12 and MR8 of phase 3 (RAT-105): 28 and 21.
+        self.assertEqual((ms.distinct_tests(POWERBALL), ms.distinct_tests(OZLOTTO)), (28, 21))
         self.assertEqual([s.identity for s in ms.sorts_of(POWERBALL) if s.measure.startswith('MR16')],
                          ['MR16.M2.Z', 'MR16.M3.Z', 'MR16.M4.Z'])
         self.assertEqual([s.identity for s in ms.sorts_of(POWERBALL) if s.default_on and s.measure.startswith('MR16')],
@@ -300,7 +301,7 @@ class TheFiles(unittest.TestCase):
         self.assertIn('MR16.M3.Z', text)
         self.assertIn('Worked example: ', text)
         self.assertIn('luck\'s spread here is about', text)
-        self.assertIn('27 a track, 2 tracks with scores; 10 a method, 1 method with scores: 64 tests',
+        self.assertIn('28 a track, 2 tracks with scores; 10 a method, 1 method with scores: 66 tests',
                       ' '.join(text.split()))
 
 

@@ -62,8 +62,8 @@ class TheSettings(unittest.TestCase):
     def test_no_file_gives_every_format_and_the_default_text_sorts(self):
         settings = rs.defaults()
         self.assertEqual(settings.formats, {'text': True, 'csv': True, 'workbook': True})
-        self.assertEqual(len(settings.sorts_with_text(POWERBALL)), 18)        # phase 1's 16, MR16.M3.Z and MR12.Z
-        self.assertEqual(len(settings.sorts_with_text(OZLOTTO)), 13)
+        self.assertEqual(len(settings.sorts_with_text(POWERBALL)), 19)        # phase 1's 16, MR16.M3.Z, MR12.Z, MR8.Z
+        self.assertEqual(len(settings.sorts_with_text(OZLOTTO)), 14)
         self.assertEqual(len(settings.method_sorts_with_text(POWERBALL)), 7)    # RAT-92 2.6: each measure's Z
         self.assertEqual(len(settings.method_sorts_with_text(OZLOTTO)), 5)
         self.assertEqual(rs.read_settings(Path('/nonexistent/tree')).digest(), settings.digest())
@@ -207,7 +207,7 @@ class TheTextReport(unittest.TestCase):
         text = self.report('MR7.MAIN.Z')
         for wanted in ('RANKING - POWERBALL - through draw 1200 - MR7.MAIN.Z', rr.HEADLINE, 'the DEV tree at <TREE>',
                        'Tracks shown: 3; ranked: 2; not ranked: 1', 'tracks ranked in this list: 2',
-                       '27 a track, 2 tracks with scores; 10 a method, 1 method with scores: 64 tests',
+                       '28 a track, 2 tracks with scores; 10 a method, 1 method with scores: 66 tests',
                        'nothing here is a finding'):
             self.assertIn(wanted, ' '.join(text.split()), wanted)
         line = f'{ms.yardsticks(2, 46)["list_one_end"]:+.2f}'

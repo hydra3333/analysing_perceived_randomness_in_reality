@@ -371,8 +371,8 @@ class WhichDrawsAreReported(fx.JobCase):
         self.assertEqual(code, 0, said)
         self.assertFalse(league.exists(), 'the league reports are not requests: they are removed')
         self.assertEqual(ranked_draws(tree), [fx.LAST_AT_START])
-        self.assertEqual(len(ranking_bytes(tree, fx.LAST_AT_START)), 29,
-                         'eighteen track text sorts and seven method ones, the three CSVs, the workbook')
+        self.assertEqual(len(ranking_bytes(tree, fx.LAST_AT_START)), 30,
+                         'nineteen track text sorts and seven method ones, the three CSVs, the workbook')
         noted = held(tree)
         self.assertEqual((noted.held, noted.reported_to, noted.complete), ({fx.LAST_AT_START}, fx.LAST_AT_START, False))
 
@@ -507,9 +507,9 @@ class TheSummaryLines(fx.JobCase):
         fx.run_job(tree)
         code, said = run_reports(tree, (fx.GAME,), report_job.Request(mode=report_job.ALL))
         self.assertEqual(code, report_job.EXIT_DONE, said)
-        # 14 draws of 25 text reports (18 of the tracks, 7 of the methods) and three CSVs, and the latest draw's
-        # workbook: 393 ranking files
-        self.assertIn(f'{fx.GAME}: reports made: 393 ranking files written for 14 draws, 29 removed; 0 other report '
+        # 14 draws of 26 text reports (19 of the tracks, 7 of the methods) and three CSVs, and the latest draw's
+        # workbook: 407 ranking files
+        self.assertIn(f'{fx.GAME}: reports made: 407 ranking files written for 14 draws, 30 removed; 0 other report '
                       f'files written, 0 removed', said, 'the print-outs were made by the job and are unchanged')
         for name in reports_folder(tree).glob('next/*'):
             name.unlink()

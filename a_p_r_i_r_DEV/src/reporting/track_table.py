@@ -22,7 +22,10 @@ What this file is for
 Which part of the design it carries out
     doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74) A3 (tracks, each
     on its own scored draws; the grid tag; LOW_N; everything read relative to the report's own endpoint) and the
-    counted columns of A8.2; the code plan v0.2 section 5; R3 v0.5 17.3.4 and 17.3.7A.
+    counted columns of A8.2; the code plan v0.2 section 5; R3 v0.5 17.3.4 and 17.3.7A. The phase 3 amendment,
+    RAT-105 (doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md) section 4: for MR8, each track's
+    stretches of consecutive scored draw numbers (a draw without a score ends one) and its longest run, within a
+    stretch, of draws with at least three main hits.
 
 Which of the project's own modules it uses
     research.game_state        MAIN_BARREL, and the GameRecords the caller gives (read only)
@@ -30,6 +33,7 @@ Which of the project's own modules it uses
     research.forecast_engine   the words FORECAST and INSUFFICIENT_HISTORY of a TARGET line
     evaluation.divisions       DIVISION_COUNT: how many prize divisions the game has; ENTRY_SIZE: the main
                                numbers of a ticket (7), the most main hits a draw can give
+    reporting.fair_laws        LONGEST_RUN_HITS: MR8's h, the main hits that make a draw a success
 
 What uses it
     reporting/measures.py (its rows), and the tests. The ranking reports of slice S3 will.
@@ -43,6 +47,7 @@ from _common.game_profiles import get_profile
 from evaluation.divisions import DIVISION_COUNT, ENTRY_SIZE
 from research.forecast_engine import FORECAST, INSUFFICIENT_HISTORY
 from research.game_state import MAIN_BARREL
+from reporting.fair_laws import LONGEST_RUN_HITS
 
 # The two readouts of a method, in the order their tracks are listed, and the name a score line gives each.
 TOP, WORST = 'TOP', 'WORST'
@@ -93,6 +98,11 @@ class TrackRow:
     last_main_hits: the main-barrel hits at its latest scored draws (at most ten), oldest first.
     made_before_count, made_after_count: scored forecasts made before, and after, the result was on file.
     prevailing_from_draw: the first draw at which the method counts in the prevailing OV-1 in this tree, or None.
+    stretch_lengths: the lengths, in draw order, of the runs of consecutive draw numbers its scored draws fall in,
+    for example (120, 30, 141) for two gaps; they add up to scored_count; () with no scored draw (MR8).
+    longest_run: the longest run of consecutive scored draws, within one stretch, at each of which this ticket had
+    at least LONGEST_RUN_HITS main hits, for example 4; 0 if none had (MR8).
+    longest_run_last_draw: the last draw of the first run of that length, or None if longest_run is 0.
     """
     identity: str
     readout: str
@@ -114,6 +124,14 @@ class TrackRow:
     made_after_count: int
     prevailing_from_draw: int | None
     main_hit_counts: tuple
+    stretch_lengths: tuple
+    longest_run: int
+    longest_run_last_draw: int | None
+
+    @property
+    def longest_run_first_draw(self) -> int | None:
+        """The first draw of the first longest run, for example 1203 for a run of 4 ending at 1206; None if none."""
+        return None if self.longest_run_last_draw is None else self.longest_run_last_draw - self.longest_run + 1
 
     @property
     def missing_count(self) -> int:
@@ -163,6 +181,10 @@ class _Running:
         self.powerball_hits = {readout: 0 for readout in READOUTS}
         self.division_wins = {readout: [0] * division_count for readout in READOUTS}
         self.last_main_hits = {readout: deque(maxlen=LAST_DRAWS_SHOWN) for readout in READOUTS}
+        self.stretch_lengths = []
+        self.run_now = {readout: 0 for readout in READOUTS}
+        self.longest_run = {readout: 0 for readout in READOUTS}
+        self.longest_run_last_draw = {readout: None for readout in READOUTS}
 
 
 class TrackTable:
@@ -218,6 +240,11 @@ class TrackTable:
         score: the score line's content (research/scoring.py): the matches in each barrel and the division, for
         'top' and for 'worst'. Refuses (TableFault) a line whose figures are not what a score line can hold.
         """
+        follows = running.last_scored_draw is not None and draw == running.last_scored_draw + 1
+        if follows:
+            running.stretch_lengths[-1] += 1
+        else:
+            running.stretch_lengths.append(1)      # the first scored draw, or one after a draw without a score
         running.scored_count += 1
         running.first_scored_draw = draw if running.first_scored_draw is None else running.first_scored_draw
         running.last_scored_draw = draw
@@ -239,6 +266,11 @@ class TrackTable:
             running.main_hit_counts[readout][main_hits] += 1
             running.powerball_hits[readout] += powerball_hits
             running.last_main_hits[readout].append(main_hits)
+            success = main_hits >= LONGEST_RUN_HITS
+            running.run_now[readout] = (running.run_now[readout] + 1 if follows else 1) if success else 0
+            if running.run_now[readout] > running.longest_run[readout]:
+                running.longest_run[readout] = running.run_now[readout]
+                running.longest_run_last_draw[readout] = draw
             if division:
                 running.division_wins[readout][division - 1] += 1
 
@@ -286,7 +318,9 @@ class TrackTable:
             last_main_hits=tuple(running.last_main_hits[readout]),
             made_before_count=running.made_before_count, made_after_count=running.made_after_count,
             prevailing_from_draw=state.status.eligible_from,
-            main_hit_counts=tuple(running.main_hit_counts[readout])) for readout in READOUTS]
+            main_hit_counts=tuple(running.main_hit_counts[readout]),
+            stretch_lengths=tuple(running.stretch_lengths), longest_run=running.longest_run[readout],
+            longest_run_last_draw=running.longest_run_last_draw[readout]) for readout in READOUTS]
 
     def snapshots(self, draws):
         """The table at each of several draws, walking the draws once: yields (draw, rows) in rising order of
