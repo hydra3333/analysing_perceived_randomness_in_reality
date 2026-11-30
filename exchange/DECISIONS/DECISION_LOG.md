@@ -12194,3 +12194,18 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the owner's acceptance of the method template (RAT-102); then the handover refresh (H-1 v27 runs to
   entry 515). The manual's template guidance and measured backup size wait for the next ordinary install (D6, D19).
 - Next numbers: EX_334 (Claude's); entry 525; RAT-102.
+
+## 525. 30 November 2026, 21:55 - OWNER: RAT-102, the method template ACCEPTED
+
+- **RAT-102:** the owner: "accepted." The method template in `a_p_r_i_r_DEV/method_template/` as built in
+  `71aa954` and corrected in `ffb92b7` (entries 522, 523): the payload of seven inert files, the README, the
+  specification outline, the proof (`diagnostic_cases.py`, `diagnose.py`) and
+  `a_p_r_i_r_DEV/tests/test_research_method_template.py`; with the reviewer's FINAL PASS and the owner's Windows
+  proof in DEV (entry 524). It satisfies RAT-101.
+- **What it does not change:** no engine, updater, reporting, deployment or existing-method file; no fingerprint;
+  no INFRA flag, rebuild or install. The folder is in DEV and DEV's backups only.
+- **Roadmap:** stage 5's template work is done early, as a diversion from stage 1; stage 1 returns to reporting
+  phase 3. Stage 5's rereading of `doc/CODING_PRACTICES_v0_1.md` by both AIs is not recorded as done.
+- **Waiting for the next ordinary install:** the manual's template guidance and the measured backup size (D6, D19).
+- **Next:** Claude refreshes the handover, H-1 v27 to v28 (v27 runs to entry 515); then reporting phase 3.
+- Next numbers: EX_334 (Claude's); entry 526; RAT-103.
