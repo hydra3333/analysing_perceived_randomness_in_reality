@@ -12985,3 +12985,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
   RAT-112 at E_45's final pass.
 - **Still owed by Claude:** E_45's implementation (the GO of entry 565), on Opus.
 - Next numbers: EX_334 (Claude's); entry 567; RAT-114.
+
+## 567. 1 December 2026, 20:40 - CLAUDE: E_45 built (`87795a7`), for the reviewer's reading (Opus)
+
+- **The owner (15:53):** "Go. I value your assessment ... lets see when where it takes us when you 2 consider it. Go
+  on opus now as you said to." Taken as the go to build on Opus (the implementation GO is entry 565), and as his
+  interest in the E_58 and E_59 direction for the second method, to be weighed by the two AIs (RAT-112 decides).
+- **Built:** `a_p_r_i_r_DEV/src/methods/E_045/` (the family package, `core_v1.py`, `variants.py`, the variants
+  `ANALOG_E2_K3_V1` and `ANALOG_E3_K4_V1`) and `a_p_r_i_r_DEV/tests/test_research_method_E_045.py` (33 tests), from
+  the method template, exactly as RAT-113 specifies. Proof: the template's nine generic cases on the family's own
+  invented draws (answers at two targets, both variants and games, worked by hand); the named interface check of
+  both variants; answers A to D by both routes, H, relabelling; answer F (the reviewer's Oz Lotto fixture) through
+  the real engine; 17 planted-fault tests, each caught.
+- **Checks:** the whole suite 731 OK (698 before; Linux, Python 3.15, 370 s); `diagnose.py` INTERFACE CHECK PASS for
+  both variants; pyflakes clean; the file-form checker 0 faults over DEV's tracked files. **No engine, updater,
+  reporting or launcher file changed:** no fingerprint moves, no rebuild of the 40 installed variants; DEV's next
+  job computes the two new variants and remakes the reports. Not run on Windows.
+- **Left for after the review:** the manual's Appendix C and the READMEs' method counts (best batched with phase 3's
+  install, whose INFRA flag is not yet set); the owner's pull, DEV job and look; installing into QA and PROD is his
+  separate step.
+- Announced in the shared stage 6 document (Claude's turn 10); the turn passes to the reviewer.
+- Next numbers: EX_334 (Claude's); entry 568; RAT-114.
