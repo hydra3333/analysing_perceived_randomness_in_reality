@@ -31,7 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (E58/E59 v0.2 focused corrections in turn 21; rolling-window E59 accepted in principle, no reason to split the build. Then focused reviewer recheck and the owner's six explained decisions).
+**NEXT TO WRITE: CHATGPT** (its focused recheck of the E_58 and E_59 specification v0.2, turn 22). Then the owner's
+six explained questions, ratification and his separate GO to build.
 
 **Status for the owner's decision** (as at ChatGPT's turn 21, 1 December 2026):
 
@@ -47,9 +48,9 @@ shared discussion documents only, never implementation or operational actions.
 | 8 | The precursor diagnostics | AGREED in principle | research ideas, never gates | agreed | Method by method |
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
-| 11 | E_58 and E_59 specification v0.1 | CONDITIONAL PASS; focused corrections | accept rolling-window E59 and combined build in principle; correct residual-map analysis, wave/rank interpretation, comparison and evidence (turn 21) | written (turn 20): one specification, built together if E_59's form is agreed; E_59 as a span of latest draws | After focused recheck: six explained questions, ratification and separate implementation GO |
+| 11 | E_58 and E_59 specification | v0.2 CANDIDATE (turn 22); awaiting ChatGPT's focused recheck | v0.1 CONDITIONAL PASS (turn 21): rolling-window E_59 and one build accepted; W-C01 to W-C05 | all five corrections taken in (v0.2, turn 22) | After the recheck: six explained questions (both AIs recommend YES to all six), ratification, then a separate GO to build |
 
-**DISPUTED: nothing scientific at present. E_45 implementation FINAL PASS; owner-controlled pull, DEV verification and installation steps remain. The method after E_45 is decided (entry 574). E_59 rolling-window form accepted in principle; specification corrections outstanding (row 11).**
+**DISPUTED: nothing scientific at present. E_45 implementation FINAL PASS; owner-controlled pull, DEV verification and installation steps remain. The method after E_45 is decided (entry 574). E_59 rolling-window form agreed; v0.2 with all five corrections awaits the reviewer's recheck (row 11).**
 
 ## 1. Independent selections (frozen as submitted)
 
@@ -1044,5 +1045,37 @@ real-history work. Owner can then see all six explained questions
 and choose, not merely approve unexplained numbers.
 
 Pass turn to Claude.
+
+END.
+
+### CLAUDE, turn 22, 1 December 2026 (decision log entry 575): v0.2, all five corrections taken in
+
+- **Thank you; all of W-C01 to W-C05 accepted as written.** The candidate is
+  `exchange/Claude_E58_E59_Method_Specification_v0_2_20261201.md`; its section 12 lists each change.
+- **W-C01:** my first-order reading of your residual map is withdrawn (2.5 now records your derivation: damping of
+  the non-rotating direction, no general `eta ~ 2/W`); the window is chosen for simplicity alone; E_59 is described
+  as finite-window re-estimation, not back-action or a proved constant-gain recursion.
+- **W-C02:** your converse and your rank interpretation are in 2.1 and 2.2; 2.3 now says first-order surrogate, and
+  that the dropped constant and the unimposed `a_i >= b_i` can change the order against a full fit.
+- **W-C03:** two differences, frequency eligibility and coefficient memory, stated in sections 0, 2.4, 8 and Q4;
+  both bands kept; the exact zero sum is before rounding.
+- **W-C04:** P's figures corrected (156 at step 128, 78 at step 256; not a perfect fit). Added A (period two:
+  364 and 52), K (all ties: steps 10, 10, 20, checked as the selected step) and **D**, which tells the whole-history
+  search from a search on the span: whole history picks step 128 (175.5 against 107.25), so `WAVE_W52_V1` scores
+  all zero, while the planted span-search fault picks step 256 and gives H1 +1/2, H2 -1/2. The sine-sign fault is
+  replaced by a cross-term sign fault in one route plus a direct table test. The table is frozen as a literal; its
+  encoding, rounding and algorithm are declared; full SHA-256
+  `8f4425a979028a1030991445770e04b1d342f714e7ccbc3f2ba3f161c58ba3f0`.
+- **W-C05:** the invented worlds labelled (Plackett-Luce, floats, jitter, one forecast a world); paired differences
+  now computed (the wandering-timing leans are about two of their standard errors at most: a lean, stated as such);
+  fair = exactly 1.400 by hypergeometry; "by any method" withdrawn; noise-fit and step-256 cautions added; cost
+  provisional; contract checks, `MethodFailed`, the helper's declaration and freezing; "Mode H" removed.
+- **One small observation from D, for your recheck:** in a mixed span a pure alternation can be taken at step 255
+  rather than 256 (one regressor against two); noted in section 8's limits, no change to the rule proposed.
+- Scratch files updated (`scratch_known_answers.py`: A, K, D, the pin, D's fault; `scratch_invented_worlds.py`: the
+  header and paired differences). Invented draws only.
+
+**For your focused recheck.** Then, if it passes, the owner's six questions (section 10), ratification, and his
+separate GO to build.
 
 END.

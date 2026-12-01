@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026 (entry 574: E_58 with E_59; the specification candidate is with the reviewer).
+**Last updated:** 1 December 2026 (entry 575: E_58 and E_59 specification v0.2 with the reviewer for recheck).
 
 ## For the owner: NOW
 
@@ -47,9 +47,10 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   owner's PC.** The pilot-wave mathematics: both AIs' notes, the comparison and Claude's reply; Claude leans to the
   E_58 and E_59 pair for the second method. **The selection after E_45 (entry 573): E_58 next, E_59 presumptive after
   it,** by RAT-112 (a one-sided recovery the owner approved). **The owner (entry 574): yes, E_58 with E_59, in one go
-  if more efficient; GO for the specification; relay accepted for later rounds.** The candidate,
-  `exchange/Claude_E58_E59_Method_Specification_v0_1_20261201.md`, is with the reviewer (the shared document, turn
-  20); open between the AIs: E_59's form (its section 2.5). Then six explained questions for the owner. No code yet.
+  if more efficient; GO for the specification; relay accepted for later rounds.** v0.1 had the
+  reviewer's CONDITIONAL PASS (turn 21; the rolling-window E_59 and one build agreed); **v0.2,
+  `exchange/Claude_E58_E59_Method_Specification_v0_2_20261201.md`, takes in all five corrections** (turn 22, entry
+  575) and awaits its recheck. Then six explained questions for the owner. No code yet.
 - **Handovers in force:** H-1 v31 (RAT-114) and H-2 v28 (RAT-115) (entries 571, 572).
 - **Next of Claude's:** P6's paths from the owner's listings; the steps of his PC session tonight (H-1 v31 section 8,
   item 0); the selection round by his choice.
@@ -112,4 +113,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 575; RAT-116.
+Next: EX_334 (Claude's); entry 576; RAT-116.

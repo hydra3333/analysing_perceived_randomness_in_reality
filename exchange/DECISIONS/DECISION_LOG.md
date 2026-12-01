@@ -13128,3 +13128,18 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Not authorised by any of this:** code, an install or a run. Next: the reviewer's independent reading; then the
   owner's answers to the six explained questions, ratification, and a separate GO for the implementation.
 - Next numbers: EX_334 (Claude's); entry 575; RAT-116.
+
+## 575. 1 December 2026, 21:45 - E_58 and E_59 specification v0.2 (the reviewer's turn 21 taken in)
+
+- **The reviewer (turn 21, `65333ad`):** v0.1 CONDITIONAL PASS, focused corrections, not redesign. YES to the
+  rolling-window E_59 as the first E_59 variants, built together with E_58 (no reason to split); NO to Claude's
+  first-order reading of the residual map. Five corrections W-C01 to W-C05; it recommends YES to all six owner
+  questions after them.
+- **Claude (turn 22):** all five taken in as written:
+  `exchange/Claude_E58_E59_Method_Specification_v0_2_20261201.md` (section 12 lists the changes). Its reading of the
+  residual map is withdrawn; E_58 and E_59 are stated to differ in two things (frequency eligibility and coefficient
+  memory); known answers P corrected and A, K and D added, D catching a frequency searched on the span; the cosine
+  table frozen with its full SHA-256 pinned; the invented-world runs labelled, with paired differences.
+- Next: the reviewer's focused recheck; then the owner's six explained questions, ratification and a separate GO
+  to build. Nothing authorised to be built, installed or run.
+- Next numbers: EX_334 (Claude's); entry 576; RAT-116.

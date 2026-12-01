@@ -1,6 +1,10 @@
-# Scratch check for the E_58 and E_59 specification v0.1, section 8: invented worlds, floating point, the specified rule
-# (frequency by the whole history within the variant's band; coefficients from the variant's span; target at lag 0).
-# Invented draws only; a fixed seed. It is not the method's code. Run: python -I scratch_invented_worlds.py  (about 2 minutes)
+# Scratch check for the E_58 and E_59 specification (v0.1 section 8; v0.2 section 8 with paired differences): invented
+# worlds, floating point, the specified rule (frequency by the whole history within the variant's band; coefficients
+# from the variant's span; target at lag 0). NOT the method: floating point, and ties in the TOP seven broken by a tiny
+# random jitter. The invented draws are made by Gumbel top-k, i.e. sequential weighted sampling without replacement
+# (Plackett-Luce), NOT the product-weight set law: an independently specified planted effect, not self-recovery of the
+# method's own law. One forecast (the last draw) per invented world. A fixed seed.
+# Run: python -I scratch_invented_worlds.py  (about 2 minutes)
 import numpy as np
 rng = np.random.default_rng(5859); HALF = 256
 def fit(Y, m):
@@ -28,5 +32,9 @@ for kind, kappa, worlds in (('fair', 0, 800), ('steady wave', 0.35, 600), ('slow
         for window in (None, 104, 52):
             s = scores(I[:-1], window); top = np.argsort(-s + rng.uniform(0, 1e-12, len(s)))[:7]
             hits.setdefault(window, []).append(I[-1, top].sum())
-    print(f'{kind} (swing {kappa}; {worlds} worlds; a fair draw gives 1.400):',
-          '; '.join(f"{'all' if w is None else w}: {np.mean(v):.3f} +/- {np.std(v) / worlds ** .5:.3f}" for w, v in hits.items()))
+    h = {w: np.array(v) for w, v in hits.items()}
+    print(f'{kind} (swing {kappa}; {worlds} worlds; a fair draw gives exactly 1.400):',
+          '; '.join(f"{'all' if w is None else w}: {v.mean():.3f} +/- {v.std(ddof=1) / worlds ** .5:.3f}" for w, v in h.items()))
+    for w in (104, 52):
+        d = h[w] - h[None]
+        print(f'    paired difference W{w} minus all: {d.mean():+.3f} +/- {d.std(ddof=1) / worlds ** .5:.3f}')
