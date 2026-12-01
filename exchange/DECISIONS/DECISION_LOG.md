@@ -12964,3 +12964,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
   his separate step, not authorised by this.
 - Recorded in the shared stage 6 document (Claude's turn 8).
 - Next numbers: EX_334 (Claude's); entry 566; RAT-114.
+
+## 566. 1 December 2026, 20:05 - CLAUDE: reply on the pilot-wave mathematics (Fable); the two notes compared
+
+- `exchange/Claude_Pilot_Wave_Mathematics_Reply_v0_1_20261201.md`, and Claude's turn 9 in the shared document.
+- **The reviewer's corrections of Claude's note, all accepted:** its proof that no unitary has all interior
+  k-minors of equal modulus (F6 is a theorem; read step by step); its log-law form of F3; F4 exact for mixed states
+  too (checked); F7 limited to the unmixed chain, and Claude's "consecutive draws share about 1.4" was the fair
+  expectation written as if observed (nothing was read from the history); model C needs a current, not a changing
+  law.
+- **The reviewer's own construction, checked exactly on a small case:** coherent sums of product amplitudes (Gram
+  matrix, inclusion chances, projected hopping elements). Claude's reading: the symmetric counterpart of the
+  determinants; with two equal-modulus components the law is 1 + g cos(the total hidden phase of the draw), a
+  seven-body interaction whose single-number chances stay fair to four decimals, so TOP, WORST and the hit-count
+  measures are nearly blind to it and its evidence is a set likelihood. Without fitting, the only bases are a
+  declared split (a parity) or phases by the numbering (the draw sum modulo n).
+- **Claude's provisional view of the adventurous second method:** the catalogued E_58 and E_59 pair with the
+  reviewer's product-weight readout (ranking by weight is ranking by inclusion chance); the coherent family as a
+  set-likelihood study; the guided jumps (C) first on a ring in a stationary current-carrying state. No decision:
+  RAT-112 at E_45's final pass.
+- **Still owed by Claude:** E_45's implementation (the GO of entry 565), on Opus.
+- Next numbers: EX_334 (Claude's); entry 567; RAT-114.
