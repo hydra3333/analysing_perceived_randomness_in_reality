@@ -12865,3 +12865,16 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - Standing from now, for both AIs. Kept here and in the continuity page's working approach; Claude adds it to the
   shared stage 6 document's rules at its next turn there (the turn line now names the owner's decisions).
 - Next numbers: EX_334 (Claude's); entry 561; RAT-112.
+
+## 561. 1 December 2026, 17:10 - OWNER: E_45 approved, GO specification; RAT-112; GO pilot-wave mathematics
+
+- **The owner (15:02):** "Approve E_45, go spec. Ratify 112. Go maths. Pls let chatgot know of those".
+- **E_45 (the owner's Method B, delay-embedded nearest analogues) is the next method; GO for its method
+  specification,** which both AIs agree before any code. No implementation authorised.
+- **RAT-112: the method selection process ratified,** with its commitment convention:
+  `doc/Method_Selection_Process_v1_0.md` (the shared document's section 6).
+- **GO for the pilot-wave mathematics (E_57, E_58, E_59, E_68), each AI independently:** discussion only, no code,
+  no run on real history.
+- **The reviewer told through the shared document** (Claude's turn 4): the three decisions in its status table,
+  rule 7 (entry 560) added, the turn passed to the reviewer. The roadmap's stage 6 line brought up to date.
+- Next numbers: EX_334 (Claude's); entry 562; RAT-113.

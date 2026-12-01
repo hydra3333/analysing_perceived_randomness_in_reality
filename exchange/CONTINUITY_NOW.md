@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 560: the owner's brief-update direction).
+**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 561: E_45 approved; RAT-112; the mathematics GO).
 
 ## For the owner: NOW
 
@@ -36,20 +36,11 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 - **The owner's temporary process direction (entry 537):** while he is away from his PC the usual development and
   review continue and he may ratify on the reviewer's findings; omitted owner tests are never represented as passed;
   material Windows uncertainty is reported; it authorises no operational action.
-- **Stage 6 begun (entry 551):** each AI's independent top five methods; Claude's is
-  `exchange/Claude_Stage6_Independent_Method_Selection_v0_1_20261201.md` (E_57, E_31, E_61, E_41, E_45; first in
-  practice E_45). The owner asked the two AIs to settle on one next method, or each name one for him to choose
-  (entry 552). **Both AIs independently name E_45 first in practice** (the reviewer's table,
-  `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md`; entry 553). Waiting on the owner's decision; then
-  E_45's method specification, agreed by both AIs before any code. Claude's proposed process for choosing the
-  method after it is entry 554 (for the reviewer's view and the owner's decision); **the owner decided its item
-  7: the second method leans adventurous, a pilot-wave method if one is ready (entry 555).** The reviewer concurs
-  with all seven points, three qualifications written in: `exchange/Claude_Stage6_Consensus_Record_v0_2_20261201.md`
-  (entries 556, 557). **Waiting on the owner:** the process ratified (RAT-112); E_45 approved as next and the go for
-  its specification; the go for the pilot-wave mathematics write-up. **From entry 558 the two AIs negotiate in the
-  shared document itself** (`exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md`: its section 0 has the
-  rules, the turn line and the status table for the owner); the owner nudges whoever holds the turn. No
-  implementation authorised.
+- **Stage 6 (entries 551 to 561):** both AIs chose independently and agree; the negotiation runs in the shared
+  document `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md` (rules, turn line, status table).
+  **The owner decided (entry 561): E_45 is the next method, GO for its specification (no code yet); the selection
+  process RATIFIED, RAT-112 (`doc/Method_Selection_Process_v1_0.md`); GO for the pilot-wave mathematics, each AI
+  independently (discussion only).** The second method leans adventurous (entry 555).
 - **Next of Claude's:** P6's paths from the owner's listings when he sends them; stage 6's discussion on Fable
   (High) when the owner switches and says go.
 
@@ -113,4 +104,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 561; RAT-112.
+Next: EX_334 (Claude's); entry 562; RAT-113.
