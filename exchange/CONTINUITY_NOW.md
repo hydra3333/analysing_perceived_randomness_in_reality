@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 13:40 Australia/Adelaide (entry 548: the page cut down; records in CRLF).
+**Last updated:** 1 December 2026, 14:05 Australia/Adelaide (entry 549: H-1 v30 candidate).
 
 ## For the owner: NOW
 
@@ -35,7 +35,8 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 - **The owner's temporary process direction (entry 537):** while he is away from his PC the usual development and
   review continue and he may ratify on the reviewer's findings; omitted owner tests are never represented as passed;
   material Windows uncertainty is reported; it authorises no operational action.
-- **Next of Claude's:** H-1 v30 for the reviewer's reading and the owner's ratification; then stage 6 on Fable
+- **Next of Claude's:** H-1 v30 (candidate, entry 549) waits for the reviewer's reading and the owner's
+  ratification; then stage 6 on Fable
   (High) when the owner switches and says go.
 
 ## Live obligations and ideas (none dropped)
@@ -65,7 +66,7 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 - **For Claude: H-1 v29** (RAT-106, entry 533): `doc/HANDOVER/Claude_Primary_Handover_H1_v29.md`, SHA-256
   `78d20c2714a0f30f1e2dcda60bb58d731df0e33cc7aab08dd63e328d60590c74`; blurb
   `doc/HANDOVER/Claude_Primary_Handover_H1_v29_introductory_blurb.md`; then the decision log from entry 526.
-  **H-1 v30 is a candidate** (entry 548), in `exchange/HANDOVER_2026_12_01/`.
+  **H-1 v30 is a candidate** (entry 549), in `exchange/HANDOVER_2026_12_01/`.
 - **For the reviewer: H-2 v26** (RAT-104, entry 527): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v26_20261130.md`,
   SHA-256 `68b6f523b4c2d82ac5172ba12d68a37afe4dba7099efcc32eb44b3ea38841845`; blurb
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v26_20261130_introductory_blurb.md`; then the decision log from entry

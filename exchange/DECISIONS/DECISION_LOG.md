@@ -12648,3 +12648,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
   entries are appended in CRLF.
 - **Next:** H-1 v30's candidate (P7's handover refresh), at the owner's word; H-2's refresh is the reviewer's.
 - Next numbers: EX_334 (Claude's); entry 549; RAT-110.
+
+## 549. 1 December 2026, 14:05 - CLAUDE: H-1 v30 CANDIDATE (the tidy's P7 handover refresh)
+
+- **At the owner's word** ("do handover updates now please after p7", entry 548; Opus):
+  `exchange/HANDOVER_2026_12_01/Claude_Primary_Handover_H1_v30.md` (SHA-256 `8b887de8ac9409d4dfeb0f0df0115cb110d5723792a074efa1e551b45fdea474`) and its blurb
+  `exchange/HANDOVER_2026_12_01/Claude_Primary_Handover_H1_v30_introductory_blurb.md` (SHA-256 `f464ae9720a394512eee4d48ae0b19e4fe0824b0bc4aa2e2bff9c3a3de4e14bb`). It replaces
+  H-1 v29 (RAT-106) when ratified. Changed: section 0 (the reading list: entries 533 to 548, the cut continuity
+  page, the tidy as done); 1 (the runner under v0.9, DEV's Python); 2 (the first system retired: nothing of it
+  comes back; the frozen top level is now `.claude/`, `.vscode/`, the root files, `results/`); 5 (phase 3 as
+  accepted; the frozen comparison retired); 6 (rewritten: where things stand at 13:45, entries 533 to 548); 7
+  (where things now are); 8 (phase 3 done, its install left; the tidy done but P6 and the handovers; step 7's rest
+  done); 9 (CRLF records; the numbers). Sections 3, 4 and 10 unchanged.
+- **H-2's refresh is the reviewer's own** (its files; Claude never edits them).
+- **Next:** the reviewer's reading; the owner's ratification (RAT-110 if so); then the candidate goes into
+  `doc/HANDOVER/` with its status words changed, and the continuity page's handover section follows.
+- Next numbers: EX_334 (Claude's); entry 550; RAT-110.
