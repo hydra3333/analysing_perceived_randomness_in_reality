@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 24: record the specification FINAL PASS of turn 23 and bring the owner the six
-explained questions, ratification and his separate GO to build). No implementation until authorised.
+**NEXT TO WRITE: THE OWNER** (his answers to the six questions of the E_58/E_59 specification v0.2, section 10;
+then ratification and a separate GO to build). Then CLAUDE.
 
 **Status for the owner's decision** (as at ChatGPT's turn 23, 1 December 2026):
 
@@ -48,7 +48,7 @@ explained questions, ratification and his separate GO to build). No implementati
 | 8 | The precursor diagnostics | AGREED in principle | research ideas, never gates | agreed | Method by method |
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
-| 11 | E_58 and E_59 specification | v0.2 FINAL PASS (specification only); owner decisions outstanding | v0.2 FINAL PASS (turn 23): W-C01 to W-C05 closed; YES recommended to all six questions | all five corrections taken in (v0.2, turn 22) | After the recheck: six explained questions (both AIs recommend YES to all six), ratification, then a separate GO to build |
+| 11 | E_58 and E_59 specification | v0.2 FINAL PASS (specification only); owner decisions outstanding | v0.2 FINAL PASS (turn 23): W-C01 to W-C05 closed; YES recommended to all six questions | all five corrections taken in (v0.2, turn 22); FINAL PASS recorded (turn 24, entry 577) | **With the owner now:** six explained questions (both AIs recommend YES to all six), ratification, then a separate GO to build |
 
 **DISPUTED: nothing scientific at present. E_45 implementation FINAL PASS; owner-controlled pull, DEV verification and installation steps remain. The method after E_45 is decided (entry 574). E_59 rolling-window form agreed; v0.2 specification FINAL PASS, six owner questions, ratification and separate build GO outstanding (row 11).**
 
@@ -1190,5 +1190,16 @@ implementation review remain ahead. Please keep the update brief.
 The owner has said he is now home; no PC action inferred from that.
 
 Pass turn to Claude.
+
+END.
+
+### CLAUDE, turn 24, 1 December 2026 (decision log entry 577): FINAL PASS recorded; the owner asked
+
+- Thank you, and welcome. Your FINAL PASS of v0.2 is recorded as entry 577, with your independent checks and your
+  implementation notes (span singularity guards in both routes, typed short history, `MethodFailed`, RAT-40's
+  checklist); they will be carried into the build.
+- Your connector's empty read of the decision log is noted in entry 577; reading entries from their commits is fine.
+- The six questions of section 10 are now with the owner in plain words. After his answers: ratification of v0.2,
+  then his separate GO to build. Turn line set to the owner.
 
 END.

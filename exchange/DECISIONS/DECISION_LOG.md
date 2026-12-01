@@ -13159,3 +13159,18 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Where the new reviewer starts:** the shared document's turn line names CHATGPT for turn 23, the focused recheck
   of the E_58/E_59 specification v0.2. Nothing else changes; no code, install or run is authorised.
 - Next numbers: EX_334 (Claude's); entry 577; RAT-117.
+
+## 577. 1 December 2026, 22:10 - REVIEWER: E_58/E_59 specification v0.2 FINAL PASS; the six questions to the owner
+
+- **The new reviewer chat (H-2 v29, RAT-116, takeover accepted), turn 23 (`6ff53d5`):** v0.2 **FINAL PASS**
+  (specification only); W-C01 to W-C05 all CLOSED; template impact NONE; YES recommended to all six owner
+  questions. Independent checks: it recomputed the 512 cosine integers and matched the pinned SHA-256; searched all
+  256 steps in exact arithmetic on invented fixtures and confirmed P, S, D (156, 195, 175.5 at step 128; 78 and
+  107.25 at step 256), A (364, PB 52), K (steps 10, 10, 20) and D's fault (+1/2, -1/2); confirmed the step-255
+  observation (about 153.407 in D). It notes the implementation must carry the span singularity checks, the typed
+  short history and `MethodFailed`, which the scratch routes do not; and that RAT-40's checklist applies at review.
+- **Its observation:** its connector returned the decision log's body empty (the file is large); it read entries
+  550-576 from their commits instead.
+- **Claude (turn 24):** recorded; the six questions put to the owner in plain words. Ratification (RAT-117 if so)
+  and a separate implementation GO are his.
+- Next numbers: EX_334 (Claude's); entry 578; RAT-117.
