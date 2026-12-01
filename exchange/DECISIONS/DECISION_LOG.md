@@ -12535,3 +12535,29 @@ section 17.2 (unpack it into a new folder, never over the clone).
   the untracked leftovers from Claude's list; P7 (handovers refreshed, continuity page cut down, CRLF). The tag, P3
   and P4 are undone, if ever, by `git revert` of P4 then P3 on his authority (section 4).
 - Next numbers: EX_334 (Claude's); entry 542; RAT-109.
+
+## 542. 1 December 2026, 12:55 - REVIEWER: P2 to P4 FINAL PASS; OWNER: pulled (P5); CLAUDE: rulebook v0.9 candidate
+
+- **The reviewer (relayed 12:41): RAT-108 tree tidy P2/P3/P4 FINAL PASS.** Verified against GitHub's tree at
+  `36daa67`, `2cd6e3e`, `969c05d` and `f294042`: the annotated tag `7f25b5c` resolves to `36daa67`; P3's seven paths
+  as agreed; the eight fixture definitions text-identical; updater tests 27 to 25, the no-real-browser safeguard kept;
+  P4 removes exactly the 2,613 ratified paths, adds `ARCHIVE_INDEX.md` and changes only the root `README.md` and the
+  two VS Code paths; DEV/src (`afff40a`), results (`897fb2d`), the method template and the runner's folder unchanged;
+  5,241 tracked files before P3, 2,627 after P4. No corrective work. Claude's 698 accepted as author evidence (the
+  reviewer did not run the suite). Template impact NONE. Local install, verified backups, P5 and P6 outstanding and
+  not to be represented as done; proceed with the rulebook v0.9 candidate; P7 outstanding.
+- **The owner (12:41 to 12:43), P5:** before pulling he ran DEV's `Backup.bat`; then `git pull` and `git status`,
+  "all good"; then `Run_Research.bat` in DEV: its output "looked ok" but was cleared before it was kept, so P5's
+  detailed checks (no `REBUILD`, 0 forecasts and 0 scores, OV-1 unchanged, a backup made) rest on his look, not on a
+  record. **Recorded as is:** a DEV backup, not the full-tree backup with its external copies verified that P0 and
+  stage 2 ask; that remains outstanding, and is required before P6.
+- **P4a, the rulebook v0.9 CANDIDATE (Opus):** `exchange/CLAUDE_WEB_TOOLS/rulebook_v0_9/CLAUDE_v0_9_CANDIDATE.md`
+  with `COVER_NOTE.md`. The first system retired in section 1; rule 6 becomes "nothing of the first system comes
+  back"; rule 8 ends (number kept); TASK_T031's exceptions end; **the one real change, section 5: the runner's Python
+  is DEV's, an interpreter only** (full path, `-I -B`, no activation, `pip`, install or upgrade, never DEV's programs
+  against DEV). Every prohibition stays. Root `CLAUDE.md`: no change. `.claude/settings.json`: no change needed;
+  **Q1 for the owner:** add the one deny `"Edit(/a_p_r_i_r_DEV/**)"` (Claude recommends; `.claude/` is the frozen top
+  level, so his specific authority) or leave it. Not in force: v0.8 governs until ratified and installed.
+- **Next:** the reviewer's reading of the candidate; the owner's Q1 and ratification; then the install of v0.9;
+  then his verified full-tree backup and P6 (Claude's list of leftover paths); P7. Phase 3's install still waits.
+- Next numbers: EX_334 (Claude's); entry 543; RAT-109.
