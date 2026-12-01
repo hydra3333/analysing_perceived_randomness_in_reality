@@ -13295,3 +13295,21 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   the order of events. This entry's time is the clock's.
 - **Next:** the reviewer's reading; the owner's ratification (RAT-118 and RAT-119 if so).
 - Next numbers: EX_334 (Claude's); entry 584; RAT-118.
+
+## 584. 2 December 2026, 09:43 - OWNER: "handovers pre-ratified": RAT-118 (H-1 v32) and RAT-119 (H-2 v30) installed
+
+- **The owner (09:42), while the candidates of entry 583 were being written:** "handovers pre-ratified". Installed:
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v32.md`,
+    SHA-256 `c2aefc3658212b7c81bcd130b1ba1c94bd90bb7c2ea2ca1f41e064d36a4b3e01`;
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v32_introductory_blurb.md`,
+    SHA-256 `3a544f355db06c8c06e4a5ca111a85f071071164cd29ac8b282d033d5f201081`;
+  - `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v30_20261202.md`,
+    SHA-256 `7a63cd5013964488923ef726dc99583211ae5179de4176e51a36bef9857b569a`;
+  - `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v30_20261202_introductory_blurb.md`,
+    SHA-256 `cfe8d8a249c1060bbf7ea58f0750be3d3f1d6c6eb54b52b55e22c13cd9b4397c`;
+- **Differences from the candidates (`f865ee3`):** H-1 v32: its status sentence and section 6's "handovers in force"
+  line; its blurb byte for byte. H-2 v30: its status lines, section 0 item 4 (H-1 v32 in force) and section 7 item 2
+  (pre-ratified; corrections recorded by Claude); its blurb's title.
+- **In force now:** H-1 v32 (RAT-118) and H-2 v30 (RAT-119). H-1 v31 (RAT-114) and H-2 v29 (RAT-116) are history. A
+  new Claude chat starts from H-1 v32's blurb; a new reviewer chat from H-2 v30's.
+- Next numbers: EX_334 (Claude's); entry 585; RAT-120.

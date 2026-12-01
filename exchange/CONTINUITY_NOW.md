@@ -51,9 +51,7 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   579):** `doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md`; the owner's names `DBB_PILOT_WAVE_ALL_V1`,
   `DBB_PILOT_WAVE_W104_V1`, `DBB_PILOT_WAVE_W52_V1`. **Built: `0a99c00` (entry 580;** 31 tests; suite 762 OK; about 5
   minutes added to the first DEV run); **the reviewer's implementation FINAL PASS (turn 26, entry 582).** Next: the owner's PC steps.
-- **Handovers in force:** H-1 v31 (RAT-114, entry 572) and H-2 v29 (RAT-116, entry 576: a new reviewer chat, its
-  handover written by Claude at the owner's request). **Candidates H-1 v32 and H-2 v30** in
-  `exchange/HANDOVER_2026_12_02/` (entry 583), for the reviewer's reading and the owner's ratification.
+- **Handovers in force:** H-1 v32 (RAT-118) and H-2 v30 (RAT-119), pre-ratified by the owner (entry 584).
 - **Next of Claude's:** the handover refresh (H-1 v32, H-2 v30); the owner's pull, DEV run
   (`Run_Research.bat --no-update`), `Make_Installable.bat` of the three variants with `INFRA`, install to PROD and
   copy to QA, each on his go; then a handover refresh (H-1 and H-2).
@@ -82,24 +80,24 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v31** (RAT-114, entry 572): `doc/HANDOVER/Claude_Primary_Handover_H1_v31.md`, SHA-256
-  `8411bedf615d5009d451dab2d3af4230d688e40b5a7e9ef6bfd5343e08af9a62`; blurb
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v31_introductory_blurb.md` (SHA-256
-  `a6b02e0f1fbbeb4e023cc0f7c7442ff36b3deca75b8881f7f22779a9222a8d33`); then the decision log from entry 549. H-1 v30
-  (RAT-110) is history.
-- **For the reviewer: H-2 v29** (RAT-116, entry 576): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v29_20261201.md`
-  (SHA-256 `71fc22f0caee6b226a120340ec61254eb6c209bca95e397be9081031a165993d`) and its blurb beside it (SHA-256
-  `3903a9cb0be890b45b3026ab7d81dfe7b486f1b2868375e0e6b06b6fcf174d94`); its section 0A says how the shared
-  document works. H-2 v28 (RAT-115) is history.
+- **For Claude: H-1 v32** (RAT-118, entry 584): `doc/HANDOVER/Claude_Primary_Handover_H1_v32.md`, SHA-256
+  `c2aefc3658212b7c81bcd130b1ba1c94bd90bb7c2ea2ca1f41e064d36a4b3e01`; blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v32_introductory_blurb.md` (SHA-256
+  `3a544f355db06c8c06e4a5ca111a85f071071164cd29ac8b282d033d5f201081`); then the decision log from entry 570. H-1 v31
+  (RAT-114) is history.
+- **For the reviewer: H-2 v30** (RAT-119, entry 584): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v30_20261202.md`
+  (SHA-256 `7a63cd5013964488923ef726dc99583211ae5179de4176e51a36bef9857b569a`) and its blurb beside it (SHA-256
+  `cfe8d8a249c1060bbf7ea58f0750be3d3f1d6c6eb54b52b55e22c13cd9b4397c`); its section 0A says how the shared
+  document works. H-2 v29 (RAT-116) is history.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
 
-- A new ChatGPT chat under H-2 v29 (from 1 December 2026, evening; the previous one reached its length limit after
-  its turn 21). It reads each commit from GitHub and runs nothing; its reviews are static. It may
+- A new ChatGPT chat (from 1 December 2026, evening; the previous one reached its length limit after its turn 21),
+  under H-2 v30 (RAT-119). It reads each commit from GitHub and runs nothing; its reviews are static. It may
   commit its own replies to `exchange/` and its H-2 files to `doc/HANDOVER/` (entries 50, 56); fetch before reading
-  or numbering anything; never edit its files. **Open: its recheck of the E_58/E_59 specification v0.2** (turn 23;
-  its W-C01 to W-C05 of turn 21 were all taken in, entry 575).
+  or numbering anything; never edit its files. **Open findings: none** (its last: the E_58/E_59 implementation
+  FINAL PASS, turn 26, entry 582).
 
 ## Mode H state
 
@@ -118,4 +116,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 584; RAT-118.
+Next: EX_334 (Claude's); entry 585; RAT-120.
