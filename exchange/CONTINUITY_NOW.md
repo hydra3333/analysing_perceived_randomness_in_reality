@@ -20,8 +20,8 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `.vscode`'s two paths); the reviewer's FINAL PASS (entry 542); the owner's pull and P5's research job in DEV, PASS
   (entry 546). **Outstanding:** his full-tree backup run and its external copies verified; then P6, his deletion of
   the leftovers from `exchange/Claude_Tree_Tidy_P6_Leftovers_v0_1_20261201.md` (he sends `dir /s /b review` and
-  `git status --ignored --short` first); P7's handover refresh is done (H-1 v30, RAT-110; H-2 v27, RAT-111; entry 550). The owner plans
-  the PC clean-up late tonight.
+  `git status --ignored --short` first). P7's handover refresh is done (H-1 v30, RAT-110; H-2 v27, RAT-111;
+  entry 550). The owner plans the PC clean-up late tonight.
 - **The runner's rulebook v0.9 and its settings: RATIFIED, RAT-109, and installed (entry 545).** The runner's Python
   is DEV's, `-I -B`, an interpreter only; the settings deny editing `a_p_r_i_r_DEV` (the owner's authority, entry
   544); the setup template is the installed file byte for byte.
