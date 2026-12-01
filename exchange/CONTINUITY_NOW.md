@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 21:55 Australia/Adelaide (entry 571: a fresh blind round; H-2 v28, RAT-115).
+**Last updated:** 1 December 2026, 21:55 Australia/Adelaide (entry 572: H-1 v31 and H-2 v28 in force).
 
 ## For the owner: NOW
 
@@ -47,7 +47,7 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   owner's PC.** The pilot-wave mathematics: both AIs' notes, the comparison and Claude's reply; Claude leans to the
   E_58 and E_59 pair for the second method. **The owner chose a fresh blind round (entry 571):** both round 2 digests
   are committed; the reviewer reveals first, then Claude. Claude's sealed text is in this chat's workspace only.
-- **Handovers:** H-1 v31 candidate (entry 570; RAT-114 if ratified); H-2 v28 RATIFIED, RAT-115 (entry 571).
+- **Handovers in force:** H-1 v31 (RAT-114) and H-2 v28 (RAT-115) (entries 571, 572).
 - **Next of Claude's:** P6's paths from the owner's listings; the steps of his PC session tonight (H-1 v31 section 8,
   item 0); the selection round by his choice.
 
@@ -75,12 +75,11 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
 ## Installed handovers (authoritative)
 
-- **H-1 v31 is a candidate** (entry 570): `exchange/HANDOVER_2026_12_01b/`. Until ratified:
-- **For Claude: H-1 v30** (RAT-110, entry 550): `doc/HANDOVER/Claude_Primary_Handover_H1_v30.md`, SHA-256
-  `4646026a077530ca7426edb022b6ecf484ea20ace769252bbbe5e1ac47750e77`; blurb
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v30_introductory_blurb.md` (SHA-256
-  `f464ae9720a394512eee4d48ae0b19e4fe0824b0bc4aa2e2bff9c3a3de4e14bb`); then the decision log from entry 533. H-1 v29
-  (RAT-106) is history.
+- **For Claude: H-1 v31** (RAT-114, entry 572): `doc/HANDOVER/Claude_Primary_Handover_H1_v31.md`, SHA-256
+  `8411bedf615d5009d451dab2d3af4230d688e40b5a7e9ef6bfd5343e08af9a62`; blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v31_introductory_blurb.md` (SHA-256
+  `a6b02e0f1fbbeb4e023cc0f7c7442ff36b3deca75b8881f7f22779a9222a8d33`); then the decision log from entry 549. H-1 v30
+  (RAT-110) is history.
 - **For the reviewer: H-2 v28** (RAT-115, entry 571): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v28_20261201.md`
   (SHA-256 `f1b6203f250c3042acd0b6e894842537b9f82177bd8a5649c4ecd159e78a7fb3`) and its blurb beside it (SHA-256
   `69ee68fa3e22724fa4834ac59888df93d14f07f844743972bcdb4dd7c7a43ba9`). H-2 v27 (RAT-111) is history.
@@ -110,4 +109,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 572; RAT-116 (RAT-114 reserved for H-1 v31).
+Next: EX_334 (Claude's); entry 573; RAT-116.

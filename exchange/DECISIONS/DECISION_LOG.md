@@ -13070,3 +13070,14 @@ section 17.2 (unpack it into a new folder, never over the clone).
   `69ee68fa3e22724fa4834ac59888df93d14f07f844743972bcdb4dd7c7a43ba9`), commits `f1b8de1`, `e3062ad`, `5bc09f5`. H-2 v27
   (RAT-111) is history. RAT-114 is kept for H-1 v31 if the owner ratifies it.
 - Next numbers: EX_334 (Claude's); entry 572; RAT-116 (RAT-114 reserved for H-1 v31).
+
+## 572. 1 December 2026, 22:15 - OWNER: RAT-115 and RAT-114 ratified; H-1 v31 installed
+
+- **The owner (17:23):** "Ratified 115 114". **RAT-115: H-2 v28** (as recorded in entry 571). **RAT-114: H-1 v31,**
+  installed as `doc/HANDOVER/Claude_Primary_Handover_H1_v31.md` with its status words alone changed (SHA-256
+  `8411bedf615d5009d451dab2d3af4230d688e40b5a7e9ef6bfd5343e08af9a62`) and its blurb byte for byte the candidate's
+  (SHA-256 `a6b02e0f1fbbeb4e023cc0f7c7442ff36b3deca75b8881f7f22779a9222a8d33`). H-1 v30 (RAT-110) is history.
+- **In force now:** H-1 v31 (RAT-114) and H-2 v28 (RAT-115). A new Claude chat starts from H-1 v31's blurb and reads
+  the decision log from entry 549.
+- The selection round: both round 2 digests in; the reviewer reveals first.
+- Next numbers: EX_334 (Claude's); entry 573; RAT-116.
