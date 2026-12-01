@@ -131,6 +131,7 @@
       "Edit(/.claude/**)",
       "Edit(/.git/**)",
       "Edit(/.venv/**)",
+      "Edit(/a_p_r_i_r_DEV/**)",
       "Edit(/*.*)",
       "Edit(/LICENSE)",
       "Edit(**/CLAUDE.md)",

@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 1 December 2026, 12:55 Australia/Adelaide (entry 543: P5's Run_Research still running).
+**Last updated:** 1 December 2026, 12:55 Australia/Adelaide (entry 545: the runner's rulebook v0.9 ratified, RAT-109, and installed).
 
 ## For the owner: NOW
 
@@ -23,8 +23,8 @@ durable EX messages are authoritative.
   v0.3 and its list of 2,613 paths at `037e911` (entry 539) RATIFIED, RAT-108 (entry 540). **THE OWNER BROUGHT IT
   FORWARD (entry 541): his tag `before_tidy_20261201` (36daa67); P3 `2cd6e3e` (DEV, 698 tests); P4 `969c05d` (the
   2,613 paths). Reviewer FINAL PASS (entry 542). The owner pulled after a DEV backup; P5's Run_Research is still
-  running, its checks not yet known (entry 543). Rulebook v0.9 CANDIDATE (P4a) for the reviewer and the owner's Q1 and ratification. Before P6
-  (deleting leftovers): v0.9 installed AND his verified full-tree backup. Phase 3's install still waits.**
+  running, its checks not yet known (entry 543). Rulebook v0.9 RATIFIED, RAT-109, and installed with its settings (entry 545). Before P6
+  (deleting leftovers): his verified full-tree backup. Phase 3's install still waits.**
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour

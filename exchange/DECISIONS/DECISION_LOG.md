@@ -12579,3 +12579,26 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's reading of v0.9 and this settings candidate; the owner's ratification (RAT-109); the
   install of both in one commit. P5's Run_Research result still to come.
 - Next numbers: EX_334 (Claude's); entry 545; RAT-109.
+
+## 545. 1 December 2026, 12:58 - REVIEWER: rulebook v0.9 CONDITIONAL PASS (RB-C01 to RB-C03); OWNER: RATIFIED, RAT-109; installed
+
+- **The reviewer (relayed 12:48): v0.9 at `db1718a` CONDITIONAL PASS.** Concurs with the interpreter change, the end
+  of the first system's exceptions and every prohibition kept; the settings candidate valid and exactly the installed
+  file plus the owner's deny, PASS. **RB-C01:** section 2A item 6 still spoke of the orphan marker; name rule 6 as it
+  now is. **RB-C02:** name `Run_Reports.bat` in rule 7(b). **RB-C03:** the runner's setup template
+  `CLAUDE_CODE_WORKING_FOLDER_TREE/root_files/.claude/settings.json` lacked 28 of the installed denies (the QA and
+  PROD drives among them) and had two obsolete ones: a regression if the README's setup steps were reused;
+  synchronise it with the ratified settings, or retire it; the owner to agree the small extra scope. New task files
+  use the agreed interpreter path and flags; old tasks unchanged.
+- **The owner (12:48):** "ratified if you agree". **Claude agrees with all three:** RB-C01 and RB-C02 made
+  (`exchange/CLAUDE_WEB_TOOLS/rulebook_v0_9/CLAUDE_v0_9r1_CANDIDATE.md`, 3 lines against the candidate); RB-C03 by
+  synchronising: the template is now byte for byte the installed v0.9 settings, and the README's paragraph on what the
+  settings do now says what they do (the updater and the first system's launchers, the `T:` and `G:` drives, DEV by
+  name). The template of the root `CLAUDE.md` has the installed text (line endings apart): no change.
+- **RAT-109: the runner's rulebook v0.9 (r1) and its settings ratified and installed** in one commit:
+  `CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md` (r1, its status words alone changed), `.claude/settings.json` (the one
+  deny `"Edit(/a_p_r_i_r_DEV/**)"` added, the owner's specific authority of entry 544), the setup template and the
+  README. The runner reads them at its next session; its Python is now DEV's, `-I -B`, an interpreter only.
+- **Still to come:** P5's Run_Research result (pending); the owner's verified full-tree backup; then P6 (Claude's list
+  of leftover paths, the owner deletes); P7. The reviewer's final look at the corrections, for information.
+- Next numbers: EX_334 (Claude's); entry 546; RAT-110.
