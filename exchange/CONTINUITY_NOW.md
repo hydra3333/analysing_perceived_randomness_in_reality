@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 21:55 Australia/Adelaide (entry 570: H-1 v31 candidate; the selection round paused).
+**Last updated:** 1 December 2026, 21:55 Australia/Adelaide (entry 571: a fresh blind round; H-2 v28, RAT-115).
 
 ## For the owner: NOW
 
@@ -45,10 +45,9 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`), built (`87795a7`, 33 tests, suite 731 OK), the
   reviewer's FINAL PASS (entry 568); the manual and README updated (`71b8460`). **Not yet pulled or run on the
   owner's PC.** The pilot-wave mathematics: both AIs' notes, the comparison and Claude's reply; Claude leans to the
-  E_58 and E_59 pair for the second method. **The selection round for the next method is PAUSED (entry 569):** the
-  reviewer withdrew its digest; Claude's sealed statement is held in this chat's workspace only. **The owner chooses:**
-  a fresh blind round (Claude recommends), his relay, or naming the method.
-- **Handovers:** H-1 v31 candidate (entry 570); the reviewer's H-2 v28 announced, pre-ratified, to be committed.
+  E_58 and E_59 pair for the second method. **The owner chose a fresh blind round (entry 571):** both round 2 digests
+  are committed; the reviewer reveals first, then Claude. Claude's sealed text is in this chat's workspace only.
+- **Handovers:** H-1 v31 candidate (entry 570; RAT-114 if ratified); H-2 v28 RATIFIED, RAT-115 (entry 571).
 - **Next of Claude's:** P6's paths from the owner's listings; the steps of his PC session tonight (H-1 v31 section 8,
   item 0); the selection round by his choice.
 
@@ -82,16 +81,14 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `doc/HANDOVER/Claude_Primary_Handover_H1_v30_introductory_blurb.md` (SHA-256
   `f464ae9720a394512eee4d48ae0b19e4fe0824b0bc4aa2e2bff9c3a3de4e14bb`); then the decision log from entry 533. H-1 v29
   (RAT-106) is history.
-- **For the reviewer: H-2 v27** (RAT-111, entry 550): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v27_20261201.md`
-  (blob `315fc377c18a27e13eace9fe5a3874bfbd7804a3`, commit `b082200`); blurb
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v27_20261201_introductory_blurb.md` (blob
-  `58334bc8c635d96b937ad7d785064dc3e75b84ee`, commit `e26063f`); evidence cutoff entry 549. H-2 v26 (RAT-104) is
-  history. The file's own status line says CANDIDATE; it is the reviewer's to change.
+- **For the reviewer: H-2 v28** (RAT-115, entry 571): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v28_20261201.md`
+  (SHA-256 `f1b6203f250c3042acd0b6e894842537b9f82177bd8a5649c4ecd159e78a7fb3`) and its blurb beside it (SHA-256
+  `69ee68fa3e22724fa4834ac59888df93d14f07f844743972bcdb4dd7c7a43ba9`). H-2 v27 (RAT-111) is history.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
 
-- A ChatGPT chat under H-2 v27. It reads each commit from GitHub and runs nothing; its reviews are static. It may
+- A ChatGPT chat under H-2 v28. It reads each commit from GitHub and runs nothing; its reviews are static. It may
   commit its own replies to `exchange/` and its H-2 files to `doc/HANDOVER/` (entries 50, 56); fetch before reading
   or numbering anything; never edit its files. **Open findings: none** (its last: the tidy's FINAL PASS, entry 542;
   the rulebook's corrections RB-C01 to RB-C03 made, entry 545; H-1 v30 recommended, entry 550).
@@ -113,4 +110,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 571; RAT-114.
+Next: EX_334 (Claude's); entry 572; RAT-116 (RAT-114 reserved for H-1 v31).

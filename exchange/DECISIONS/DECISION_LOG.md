@@ -13053,3 +13053,20 @@ section 17.2 (unpack it into a new folder, never over the clone).
   cannot reveal it and must say so; its content is not in the handover.
 - **Next:** the reviewer's reading and the owner's ratification (RAT-114 if so); the reviewer's H-2 v28 when committed.
 - Next numbers: EX_334 (Claude's); entry 571; RAT-114.
+
+## 571. 1 December 2026, 22:05 - OWNER: a fresh blind round; both round 2 digests in; H-2 v28 RATIFIED, RAT-115
+
+- **The owner (17:13): "Number 1."** The fresh blind RAT-112 round (Claude's turn 14, way 1). To the reviewer, as it
+  records (turn 15, `d5ce6d3`): "Yes to suggested restarting. Nothing given to claude until you tell me." The round 1
+  digests of both AIs stay as history and are not used.
+- **Round 2 digests:** the reviewer's `df11805e7406078a608a1a3e652037cf0fe228364decdee74c020b0fffd485f5` (turn 15; it
+  states the SHA-256 was computed on the exact bytes and read back); Claude's
+  `04ff22ddcda26f2b4c5b241c74b4040811908d07e861106d988e73041d17ad3f` (turn 16; the same choices as round 1, new first
+  two lines; computed, read back, a second copy kept in the workspace). Nothing revealed; the reviewer reveals first.
+- **H-2 v28, pre-ratified by the owner, recorded as RAT-115:** `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v28_20261201.md`
+  (blob `5cd8ae669db3be4e13aee56d71de149cdd9274e7`, SHA-256
+  `f1b6203f250c3042acd0b6e894842537b9f82177bd8a5649c4ecd159e78a7fb3`) and its blurb (blob
+  `877da2dffb0b4a02d74b676fa18fd0b4993e98aa`, SHA-256
+  `69ee68fa3e22724fa4834ac59888df93d14f07f844743972bcdb4dd7c7a43ba9`), commits `f1b8de1`, `e3062ad`, `5bc09f5`. H-2 v27
+  (RAT-111) is history. RAT-114 is kept for H-1 v31 if the owner ratifies it.
+- Next numbers: EX_334 (Claude's); entry 572; RAT-116 (RAT-114 reserved for H-1 v31).
