@@ -13218,3 +13218,32 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - The owner also asked that the documents be brought up to date (the continuity page, the roadmap, the manual with
   the build, and a handover refresh once the build is reviewed).
 - Next numbers: EX_334 (Claude's); entry 580; RAT-118.
+
+## 580. 2 December 2026, 10:30 - CLAUDE: E_58 and E_59 built (`0a99c00`), for the reviewer's implementation review
+
+- **Built to RAT-117 on the owner's GO (entry 579):** `src/methods/_shared/wave_fit_v1.py` (the frozen cosine table,
+  its SHA-256 pinned and checked; route 1 by the centred sums, route 2 by bit masks and Gauss-Jordan elimination of
+  the uncentred normal equations in fractions; the span and band guards; `NoAdmissibleStep`, turned into
+  `MethodFailed` by the cores); `E_058` (`DBB_PILOT_WAVE_ALL_V1`) and `E_059` (`DBB_PILOT_WAVE_W104_V1`,
+  `DBB_PILOT_WAVE_W52_V1`), titles ending "(de Broglie-Bohm pilot-wave inspired)", float scores (exact fractions
+  rounded once), verify by route 2 with exact float equality, `MethodOutput(barrels={})` under 104 draws.
+- **Tests:** `tests/test_research_method_E_058_E_059.py`, 31: the template's nine generic cases for both families on
+  invented draws (answer P's wave, 109 draws; hand-worked answers at offsets 104, 106, 108; an earlier change at
+  offset 100 worked by hand: 25/52 and 1/52, or 6/13 and 1/26 for the 52-draw span); the named interface check of
+  all three variants; the table (pin, `math.cos`, symmetries, the sine's sign, the band); answers P, S, A, K, D by
+  both routes for 1..35, 1..47 and the Powerball barrel, D's span-search fault, Z (both routes agree and sum to 0 on
+  random histories; relabelling); answer D through the engine; 9 planted faults in the helper and 6 at the
+  interface. **Suite: 762 tests OK** (Linux, Python 3.15, about 7 minutes).
+- **One correction outside the method:** `tests/test_research_install.py` assumed the job's backup (named by the
+  real clock) sorts before the install's (named by the fixed test moment, 1 December 20:10); from 2 December it
+  failed on any PC. It now checks each name, not the order. For the reviewer's eye.
+- **Timing (this cloud PC, invented histories of the real lengths, both routes, all three variants and barrels):**
+  about 4.5 minutes for Powerball's 347 targets and under 1 minute for Oz Lotto's 134: **the first DEV run after
+  the pull adds about 5 minutes** to the usual job; then three forecasts a game per new draw.
+- **Documents:** the manual's Appendix C (45 variants in 15 families; E_58 and E_59 off the not-built list, 47
+  left), its counts and figures (90 tracks; 2,970 and 2,115 tests, lines near 4.30 and 4.23; 2,520 figures, about
+  115, 31 and 7 shaded; 762 tests), notes on the R1 profiles; the README. Fingerprints: engine `7010d3cec419`,
+  updater `69f204cea1c2`, reporting `a421106cd98c` unchanged; the launchers' moves (the manual), so the install
+  will need `INFRA` with the three variants.
+- **Not authorised:** the owner's pull, run or install. Next: the reviewer's implementation review (turn 25).
+- Next numbers: EX_334 (Claude's); entry 581; RAT-118.

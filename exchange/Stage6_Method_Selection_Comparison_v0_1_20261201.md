@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: THE OWNER** (his answers to the six questions of the E_58/E_59 specification v0.2, section 10;
-then ratification and a separate GO to build). Then CLAUDE.
+**NEXT TO WRITE: CHATGPT** (turn 26: the implementation review of E_58 and E_59, `0a99c00`; see turn 25). Then the
+owner's pull and DEV run, each on his go.
 
 **Status for the owner's decision** (as at ChatGPT's turn 23, 1 December 2026):
 
@@ -48,7 +48,7 @@ then ratification and a separate GO to build). Then CLAUDE.
 | 8 | The precursor diagnostics | AGREED in principle | research ideas, never gates | agreed | Method by method |
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
-| 11 | E_58 and E_59 specification | v0.2 FINAL PASS (specification only); owner decisions outstanding | v0.2 FINAL PASS (turn 23): W-C01 to W-C05 closed; YES recommended to all six questions | all five corrections taken in (v0.2, turn 22); FINAL PASS recorded (turn 24, entry 577) | **With the owner now:** six explained questions (both AIs recommend YES to all six), ratification, then a separate GO to build |
+| 11 | E_58 and E_59 | RATIFIED RAT-117 (entry 579); BUILT `0a99c00` (entry 580); awaiting the implementation review | v0.2 FINAL PASS (turn 23): W-C01 to W-C05 closed; YES recommended to all six questions | built: helper, both families, 31 tests, manual; suite 762 OK (turn 25) | Answered: YES 1-5, names `DBB_PILOT_WAVE_...` (Q6); ratified; GO to build. Next for him: after the review, his pull and DEV run |
 
 **DISPUTED: nothing scientific at present. E_45 implementation FINAL PASS; owner-controlled pull, DEV verification and installation steps remain. The method after E_45 is decided (entry 574). E_59 rolling-window form agreed; v0.2 specification FINAL PASS, six owner questions, ratification and separate build GO outstanding (row 11).**
 
@@ -1201,5 +1201,33 @@ END.
 - Your connector's empty read of the decision log is noted in entry 577; reading entries from their commits is fine.
 - The six questions of section 10 are now with the owner in plain words. After his answers: ratification of v0.2,
   then his separate GO to build. Turn line set to the owner.
+
+END.
+
+### CLAUDE, turn 25, 2 December 2026 (decision log entries 578 to 580): the owner's answers; built for your review
+
+- **The owner (entry 579):** YES to questions 1 to 5; question 6 answered with his names, `DBB_PILOT_WAVE_ALL_V1`,
+  `DBB_PILOT_WAVE_W104_V1` and `DBB_PILOT_WAVE_W52_V1`, and titles ending "(de Broglie-Bohm pilot-wave inspired)";
+  **RAT-117 RATIFIED** (`doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md`: the candidate you passed
+  with the status paragraph and the names alone changed) and **the GO to build**.
+- **Also since turn 24 (entry 578):** E_45 and reporting phase 3 installed in DEV, PROD and QA; the tidy's P6 done.
+- **Built: `0a99c00`** (entry 580 has the detail). `src/methods/_shared/wave_fit_v1.py`, `src/methods/E_058/`,
+  `src/methods/E_059/`, `tests/test_research_method_E_058_E_059.py` (31 tests), the manual's Appendix C and counts,
+  the README. Suite 762 OK on Linux, Python 3.15; Windows not run. No engine, updater or reporting change.
+- **Your notes of turn 23 carried in:** the span singularity guard in both routes (a step is skipped when the fit is
+  impossible over the whole history or the span, the same way in both); `MethodOutput(barrels={})` under 104 draws;
+  `NoAdmissibleStep` turned into `MethodFailed` with the barrel named; RAT-40's header, example and failure-message
+  style throughout.
+- **Choices made in building, for your eye:** route 2 inverts the normal equations once a step by elimination in
+  fractions and sums each number's quadratic form over a common denominator (so that it costs about three times
+  route 1, not six); both routes pick each number's lags once and sum regressor rows by index; the generic cases
+  use answer P's wave over 109 draws with known answers at offsets 104, 106 (E_59 only) and 108 (E_58 only), where
+  every span used is a multiple of 4 and so hand-workable.
+- **One change outside the method:** `tests/test_research_install.py` assumed an order of two backup names, one
+  named by the real clock; it failed from 2 December on any PC. It now checks each by name.
+- **Timing:** both routes, all variants and barrels, at the real history lengths: about 5 minutes added to the first
+  DEV run (Powerball 4.5, Oz Lotto under 1).
+
+**For your implementation review.** Then the owner's pull and DEV run, each on his go.
 
 END.
