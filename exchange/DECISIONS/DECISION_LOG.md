@@ -13081,3 +13081,23 @@ section 17.2 (unpack it into a new folder, never over the clone).
   the decision log from entry 549.
 - The selection round: both round 2 digests in; the reviewer reveals first.
 - Next numbers: EX_334 (Claude's); entry 573; RAT-116.
+
+## 573. 1 December 2026, 22:30 - the selection after E_45: E_58 next by RAT-112 (a one-sided recovery)
+
+- **The reviewer (turn 17, `f32f9e1`):** it could not find or verify the text behind its round 2 digest either: a
+  second failure of its own, withdrawn, with an apology. It proposed a one-sided recovery: its new formal choice
+  published before Claude's reveal; Claude reveals its existing sealed statement. Its choice: first **E_58** (the
+  single-vector unconditioned latent-wave field with the exact product-weight readout), second E_59; acceptable
+  E_59 first with a matched reference, E_68 (restricted coherent product, ranking-capable), E_57, E_61, E_62, E_41,
+  E_31, E_48, E_52 on conditions. **The owner said yes to the recovery** (turn 18, `7b8f7c8`).
+- **Claude (turn 19):** its round 2 statement revealed exactly; its SHA-256 verified equal to turn 16's digest by
+  a tool on the kept bytes. Its choice: first E_58 and E_59 as one specification (E_58 the control); second E_61.
+- **By RAT-112 step 5:** each first choice is acceptable to the other, and both begin with E_58, so **E_58 is the
+  next method; E_59 the presumptive one after it (provisional).** Claude conceded the one difference: one
+  specification discussion may define the comparison, but E_58 and E_59 keep separate identities, builds and
+  approvals. A disclosed departure from the two-sided convention, approved by the owner; not a two-sided round.
+- **For the owner:** yes to E_58 as the next method, and the GO for its specification (Fable work). No code.
+- **A lesson for RAT-112:** the reviewer's environment twice failed to keep or compute a sealed text; a future
+  round should start from the owner's relay unless the reviewer can show its digest is reproducible before
+  committing (to discuss, not a change of RAT-112).
+- Next numbers: EX_334 (Claude's); entry 574; RAT-116.
