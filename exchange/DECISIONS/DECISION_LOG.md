@@ -12620,3 +12620,14 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Still to come:** his verified full-tree backup; then P6 from Claude's list of full paths (with the owner's word on
   `private_results_checks\` and `records\`); P7. Phase 3's install in QA and PROD is unaffected.
 - Next numbers: EX_334 (Claude's); entry 547; RAT-110.
+
+## 547. 1 December 2026, 13:10 - OWNER: private_results_checks and records can go; CLAUDE: the P6 list v0.1
+
+- **The owner (12:51):** "private_results_checks is not one of mine. probably a leftover from distant past and can be
+  deleted, check its date. records can be deleted". Its date in his `dir`: 25 October 2026, the first system's time.
+- **Claude:** `exchange/Claude_Tree_Tidy_P6_Leftovers_v0_1_20261201.md`: A, nine top-level leftovers to delete whole
+  (`.venv`, `ENVIRONMENT.ini`, `GAIS`, `private_results_checks`, `records`, `source_data`, `src`, `tests`,
+  `transitory_data`); B, `review\` not whole (four tracked files stay; exact paths of the rest from his `dir /s /b
+  review`); C, anything else from his read-only `git status --ignored --short`, never DEV's own ignored data.
+  **Not authorised by itself:** after his verified full-tree backup only, by hand.
+- Next numbers: EX_334 (Claude's); entry 548; RAT-110.
