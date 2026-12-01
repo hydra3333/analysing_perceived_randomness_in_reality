@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 15:50 Australia/Adelaide (entry 555: the second method leans adventurous).
+**Last updated:** 1 December 2026, 15:50 Australia/Adelaide (entry 556: the stage 6 consensus recorded).
 
 ## For the owner: NOW
 
@@ -43,8 +43,10 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md`; entry 553). Waiting on the owner's decision; then
   E_45's method specification, agreed by both AIs before any code. Claude's proposed process for choosing the
   method after it is entry 554 (for the reviewer's view and the owner's decision); **the owner decided its item
-  7: the second method leans adventurous, a pilot-wave method if one is ready (entry 555).** No implementation
-  authorised.
+  7: the second method leans adventurous, a pilot-wave method if one is ready (entry 555).** The reviewer concurs
+  with the process (tie-breakers only); the consensus is in `exchange/Claude_Stage6_Consensus_Record_v0_1_20261201.md`
+  (entry 556). **Waiting on the owner:** E_45 approved as next and the go for its specification; the go for the
+  pilot-wave mathematics write-up. No implementation authorised.
 - **Next of Claude's:** P6's paths from the owner's listings when he sends them; stage 6's discussion on Fable
   (High) when the owner switches and says go.
 
@@ -105,4 +107,4 @@ independent "how the process went" note from each AI. Reviewer rights unchanged.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 556; RAT-112.
+Next: EX_334 (Claude's); entry 557; RAT-112.
