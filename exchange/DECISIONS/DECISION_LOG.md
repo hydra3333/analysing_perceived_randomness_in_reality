@@ -12901,3 +12901,27 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's independent reading; the owner's answers to Q1 to Q6; then his separate GO to implement.
   Claude's pilot-wave mathematics follows now. No code authorised.
 - Next numbers: EX_334 (Claude's); entry 563; RAT-113.
+
+## 563. 1 December 2026, 18:30 - CLAUDE: its independent note on the pilot-wave mathematics (Fable)
+
+- **On the GO of entry 561 (discussion only):** `exchange/Claude_Pilot_Wave_Mathematics_v0_1_20261201.md`, written
+  before any note of the reviewer's on the subject existed. Every identity checked on small invented matrices by a
+  scratch calculation; nothing run on real history; no method proposed.
+- **Its main points:** (0) every law on the seven-sets is the law of some wave, so "a configuration-space wave"
+  alone restricts nothing: the content is the family of waves, how the wave changes between draws, and what a draw
+  does to it. (F1 to F7) one determinant gives a legal law with avoidance only; mixed states are exactly E_57, with
+  fair draws at inverse temperature 0, and near fairness the wave part is a second-order effect; one common unitary
+  keeps every law legal and fair draws fair, and makes all numbers' chances oscillate at shared frequencies; a draw
+  that fixes the configuration gives a Markov chain by the squared minors of U, whose inclusion chances are a
+  doubly stochastic trigger matrix; that chain seems not to contain fair draws (numerical search; not a proof), so
+  fairness is nested by mixing; a unitary near the identity is ruled out by how little consecutive draws share.
+- **Three models under "latent-wave field":** A, independent draws from an evolving state (a multi-orbital variant
+  of E_58); B, the draw fixes the configuration (a variant of E_59; the collapse reading); C, an uncollapsed wave
+  guiding actual configurations by Bell's jump process (toward E_68; the strictly de Broglie-Bohm one). A and C
+  agree on every single draw and differ only in the dependence between consecutive draws.
+- **Near fair draws** each model reduces to a familiar first-order statistic (frequencies and pair counts; the
+  pooled periodogram; the lag-1 trigger table). **The real obstacle** is a small family with a meaning: a hidden
+  ring, or a few collective modes. Provisional view: A with one or two modes is the most tractable wave model; C the
+  most Bohmian and not yet computable. Four questions left for the reviewer after its own note.
+- The shared stage 6 document's turn is the reviewer's; Claude has not written in it since turn 4.
+- Next numbers: EX_334 (Claude's); entry 564; RAT-113.
