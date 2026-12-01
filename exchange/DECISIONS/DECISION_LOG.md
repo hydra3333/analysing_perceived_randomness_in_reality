@@ -12489,3 +12489,17 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the owner's ratification of v0.3 and its list (RAT-108 if so). The tidy itself after phase 3's install and
   stage 2's backups, on his separate operational GO. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 540; RAT-108.
+
+## 540. 1 December 2026, 12:16 - OWNER: the tidy v0.3 and its list RATIFIED, RAT-108
+
+- **The owner (12:15), back for a short while:** "ratified RAT-108". He ratifies the tidy candidate v0.3,
+  `exchange/Claude_Tree_Tidy_Inventory_And_Procedure_v0_3_20261201.md`, and its exact list,
+  `exchange/Claude_Tree_Tidy_Removal_List_P1_v0_3_20261201.txt` (2,613 paths at `037e911`, made by
+  `exchange/CLAUDE_WEB_TOOLS/tidy2/make_p1_v0_3.py`; entry 539). This is his specific authority for removing those
+  paths of the frozen top level, and those only; a path not in the list needs his explicit approval (T-C02).
+- **Not authorised:** the tidy itself. Before it (P0): phase 3 installed in DEV, QA and PROD; stage 2's backups run
+  and verified; the clean-tree checks. Then his separate operational GO. The rulebook v0.9 (P4a) is a later
+  candidate of its own.
+- `doc/ROADMAP.md` stage 3's status line and the continuity page updated.
+- **Next:** the owner's choice of the next step; Claude suggests stage 6 on Fable (High).
+- Next numbers: EX_334 (Claude's); entry 541; RAT-109.
