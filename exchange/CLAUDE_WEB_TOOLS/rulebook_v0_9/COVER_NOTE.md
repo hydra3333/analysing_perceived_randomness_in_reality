@@ -41,7 +41,8 @@ Every prohibition of v0.8 stays (rules 1 to 5, 7(a), 9 to 12; sections 2A, 3, 4,
 - **One optional addition, for the owner (Q1):** the settings have no deny for editing `a_p_r_i_r_DEV\`; the
   rulebook (rule 11, section 3) forbids it, but the settings, the second fence, do not. Adding the one line
   `"Edit(/a_p_r_i_r_DEV/**)"` would close that. Claude recommends it. `.claude\` is the frozen top level, so it needs
-  the owner's specific authority; the other choice is to leave the settings as they are.
+  the owner's specific authority. **The owner said yes (entry 544):** `settings_v0_9_CANDIDATE.json` in this folder is
+  the installed file with that one line added.
 - `tools\cc_clone.py` needs no change: it is started by whatever Python the task file names.
 
 ## Installing it, once ratified (Claude)

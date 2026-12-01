@@ -12568,3 +12568,14 @@ section 17.2 (unpack it into a new folder, never over the clone).
   it was not. P5's run in DEV is **still running**; its checks (no `REBUILD`, 0 forecasts and 0 scores, OV-1
   unchanged, a backup made) are **not yet known**. The rest of entry 542 stands.
 - Next numbers: EX_334 (Claude's); entry 544; RAT-109.
+
+## 544. 1 December 2026, 12:48 - OWNER: Q1 yes, the deny for editing a_p_r_i_r_DEV in the runner's settings
+
+- **The owner (12:46):** yes to adding the one deny line `"Edit(/a_p_r_i_r_DEV/**)"` to `.claude/settings.json`:
+  his specific authority for that one change to the frozen top level, made with the install of the rulebook v0.9
+  once he ratifies it.
+- **Claude:** `exchange/CLAUDE_WEB_TOOLS/rulebook_v0_9/settings_v0_9_CANDIDATE.json`, the installed settings with
+  that one line added after `"Edit(/.venv/**)"`, nothing else changed (checked; valid JSON).
+- **Next:** the reviewer's reading of v0.9 and this settings candidate; the owner's ratification (RAT-109); the
+  install of both in one commit. P5's Run_Research result still to come.
+- Next numbers: EX_334 (Claude's); entry 545; RAT-109.
