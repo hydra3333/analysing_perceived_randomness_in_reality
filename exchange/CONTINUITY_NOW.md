@@ -37,20 +37,20 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   review continue and he may ratify on the reviewer's findings; omitted owner tests are never represented as passed;
   material Windows uncertainty is reported; it authorises no operational action.
 - **Stage 6 (entries 551 to 561):** both AIs chose independently and agree; the negotiation runs in the shared
-  document `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md` (rules, turn line, status table).
-  **The owner decided (entry 561): E_45 is the next method, GO for its specification (no code yet); the selection
-  process RATIFIED, RAT-112 (`doc/Method_Selection_Process_v1_0.md`); GO for the pilot-wave mathematics, each AI
-  independently (discussion only).** The second method leans adventurous (entry 555). **E_45's specification,
-  candidate v0.1: `exchange/Claude_E45_Method_Specification_v0_1_20261201.md` (entry 562), for the reviewer's reading
-  and the owner's answers to its Q1 to Q6; then his separate GO to implement.** Claude's independent pilot-wave
-  note: `exchange/Claude_Pilot_Wave_Mathematics_v0_1_20261201.md` (entry 563); the reviewer's
-  `exchange/ChatGPT_Pilot_Wave_Mathematics_v0_1_20261201.md` and its comparison (entry 564). **E_45's specification v0.2 is RATIFIED, RAT-113**
-  (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`; reviewer FINAL PASS; Q1 to Q6 YES), **with the GO
-  for implementation (entry 565):** Claude builds `src/methods/E_045/` and its tests and commits for the reviewer;
-  the owner pulls only after the review passes. **The build is owed (Opus).** The pilot-wave mathematics: both
-  notes, the reviewer's comparison and Claude's reply (`exchange/Claude_Pilot_Wave_Mathematics_Reply_v0_1_20261201.md`,
-  entry 566); Claude leans to the E_58 and E_59 pair as the adventurous second method; no decision before E_45's
-  final pass (RAT-112).
+  document `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md` (rules, turn line, status table). **The
+  owner decided (entry 561): E_45 is the next method, GO for its specification (no code yet); the selection process
+  RATIFIED, RAT-112 (`doc/Method_Selection_Process_v1_0.md`); GO for the pilot-wave mathematics, each AI independently
+  (discussion only).** The second method leans adventurous (entry 555). **E_45's specification, candidate v0.1:
+  `exchange/Claude_E45_Method_Specification_v0_1_20261201.md` (entry 562), for the reviewer's reading and the owner's
+  answers to its Q1 to Q6; then his separate GO to implement.** Claude's independent pilot-wave note:
+  `exchange/Claude_Pilot_Wave_Mathematics_v0_1_20261201.md` (entry 563); the reviewer's
+  `exchange/ChatGPT_Pilot_Wave_Mathematics_v0_1_20261201.md` and its comparison (entry 564). **E_45's specification
+  v0.2 is RATIFIED, RAT-113** (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`; reviewer FINAL PASS; Q1
+  to Q6 YES), **with the GO for implementation (entry 565):** Claude builds `src/methods/E_045/` and its tests and
+  commits for the reviewer; the owner pulls only after the review passes. **The build is owed (Opus).** The pilot-wave
+  mathematics: both notes, the reviewer's comparison and Claude's reply
+  (`exchange/Claude_Pilot_Wave_Mathematics_Reply_v0_1_20261201.md`, entry 566); Claude leans to the E_58 and E_59 pair
+  as the adventurous second method; no decision before E_45's final pass (RAT-112).
 - **Next of Claude's:** P6's paths from the owner's listings when he sends them; stage 6's discussion on Fable
   (High) when the owner switches and says go.
 
