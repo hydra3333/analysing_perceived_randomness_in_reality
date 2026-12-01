@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 1 December 2026, 12:55 Australia/Adelaide (entry 542: P2 to P4 FINAL PASS; pulled; rulebook v0.9 candidate).
+**Last updated:** 1 December 2026, 12:55 Australia/Adelaide (entry 543: P5's Run_Research still running).
 
 ## For the owner: NOW
 
@@ -22,8 +22,8 @@ durable EX messages are authoritative.
   (T-C01 to T-C04, all taken in); the owner answered Q1 (remove the old template) and Q2 (nothing more); candidate
   v0.3 and its list of 2,613 paths at `037e911` (entry 539) RATIFIED, RAT-108 (entry 540). **THE OWNER BROUGHT IT
   FORWARD (entry 541): his tag `before_tidy_20261201` (36daa67); P3 `2cd6e3e` (DEV, 698 tests); P4 `969c05d` (the
-  2,613 paths). Reviewer FINAL PASS (entry 542). The owner pulled after a DEV backup; his Run_Research looked OK
-  (output not kept). Rulebook v0.9 CANDIDATE (P4a) for the reviewer and the owner's Q1 and ratification. Before P6
+  2,613 paths). Reviewer FINAL PASS (entry 542). The owner pulled after a DEV backup; P5's Run_Research is still
+  running, its checks not yet known (entry 543). Rulebook v0.9 CANDIDATE (P4a) for the reviewer and the owner's Q1 and ratification. Before P6
   (deleting leftovers): v0.9 installed AND his verified full-tree backup. Phase 3's install still waits.**
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and

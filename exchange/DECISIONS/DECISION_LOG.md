@@ -12561,3 +12561,10 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's reading of the candidate; the owner's Q1 and ratification; then the install of v0.9;
   then his verified full-tree backup and P6 (Claude's list of leftover paths); P7. Phase 3's install still waits.
 - Next numbers: EX_334 (Claude's); entry 543; RAT-109.
+
+## 543. 1 December 2026, 12:46 - CORRECTION of entry 542: the owner's Run_Research is still running
+
+- **The owner (12:44):** "no, run_reaearch is still running." Entry 542 read his "it looked ok" as the run's result;
+  it was not. P5's run in DEV is **still running**; its checks (no `REBUILD`, 0 forecasts and 0 scores, OV-1
+  unchanged, a backup made) are **not yet known**. The rest of entry 542 stands.
+- Next numbers: EX_334 (Claude's); entry 544; RAT-109.
