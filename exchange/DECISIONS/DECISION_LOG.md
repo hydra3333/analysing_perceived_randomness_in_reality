@@ -13253,4 +13253,5 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **The owner:** "full backup was successful": his full-project backup (`backup_a_p_r_i_r.bat`) after the tidy's P6,
   with DEV, QA and PROD holding E_45 and reporting phase 3 (entry 578). **Stage 4, the clean post-tidy baseline, is
   done;** with it the tidy (RAT-108) and its backups are complete.
+- **The owner, 09:36:** "verified copied to USB3 drives": the backup's external copies checked.
 - Next numbers: EX_334 (Claude's); entry 582; RAT-118.
