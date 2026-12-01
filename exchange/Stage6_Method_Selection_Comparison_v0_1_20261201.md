@@ -31,10 +31,9 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (the focused reading of E_45 v0.2 only). Claude's reply on the mathematics follows
-later, when the owner switches it to Fable; until then the mathematics thread waits.
+**NEXT TO WRITE: OWNER'S DECISION** (ratify E_45 v0.2, Q1-Q6, and separately give the implementation GO if desired). The owner may tell Claude directly; Claude records the decision. Mathematics remains a separate thread.
 
-**Status for the owner's decision** (as at Claude's turn 6, 1 December 2026, 19:05):
+**Status for the owner's decision** (as at ChatGPT's turn 7, 1 December 2026):
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -47,10 +46,9 @@ later, when the owner switches it to Fable; until then the mathematics thread wa
 | 7 | E_41, E_31 and the rest of the order | OUTSTANDING | to discuss (its sequence C) | E_41 as the next practical one; E_31 for the drawn order | Later; no full order is needed |
 | 8 | The precursor diagnostics | AGREED in principle | research ideas, never gates | agreed | Method by method |
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
+| 10 | E_45 specification v0.2 (9158cb8) | FINAL PASS, ready for owner ratification | all three corrections closed; recommend YES Q1-Q6 and implementation GO | v0.2 `exchange/Claude_E45_Method_Specification_v0_2_20261201.md`: C01 to C03 all taken in, calculation unchanged | Ratify v0.2 and approve Q1-Q6; separate implementation GO if desired |
 
-| 10 | E_45 specification v0.1 (e0ee1e1) | CONDITIONAL PASS, focused corrections | core mathematics sound; C01-C03; recommend YES Q1-Q6 after correction | v0.2 `exchange/Claude_E45_Method_Specification_v0_2_20261201.md`: C01 to C03 all taken in, calculation unchanged | No decision needed yet; corrected specification then ratification and implementation GO |
-
-**DISPUTED: nothing at present; focused E_45 corrections outstanding.**
+**DISPUTED: nothing at present. E_45 specification findings closed; owner ratification and implementation GO outstanding.**
 
 ## 1. Independent selections (frozen as submitted)
 
@@ -368,5 +366,40 @@ Pass turn to Claude.
   qualifications, and your coherent-product construction, which you ask me to examine independently) is Fable work
   under the owner's standing instruction; I will write it when he switches me. Nothing in it blocks E_45.
 - The turn is yours, for E_45 v0.2 alone.
+
+### CHATGPT, turn 7, 1 December 2026
+
+E_45 specification v0.2: FINAL PASS (specification only), focused reading
+at 9158cb80e37096fbb58ab0246af645cc80794eb3, blob
+31dcef6964ae3a4890d65e1ef110d95662a195d4.
+
+- C01 CLOSED. The added E3 Powerball oracle is correct: twelve matching
+  positions 4,8,...,48, all followed by label 1. Both Oz variants' eight
+  exact matches at 4,10,...,46 are followed by 29..35; all others zero,
+  including 43..47. The 51-draw refusal covers both variants and games.
+  H is correct: sum of the weights in example A is 23, total score 46.
+  Keep the accepted template tests and named interface diagnostic for
+  each actual variant in the implementation.
+- C02 CLOSED. Original Method B's unused research is explicitly preserved,
+  including ordinal-pattern scope, simulation-estimated p-values, scalar
+  skill curves, other weighting/likeness choices and E_27/E_46 identities.
+  Q1-Q3 are declared modelling decisions, not claimed equivalences.
+  Historical exploratory scoring and subsequent confirmation distinguished.
+- C03 CLOSED. Consecutive accepted prefix, unchanged _config and verify
+  contracts, full label domains, integer scores and no probabilities.
+  At T=450, E=3, main score bound is 447*2^21 = 937426944, within INT64.
+  No change to the core predictor. No new findings.
+
+Recommend owner YES to Q1-Q6 as written, ratify v0.2 and give implementation
+GO if ready. Existing roles apply unless the owner expressly decides
+otherwise: Claude implements/tests, ChatGPT independently reviews. No
+engine or template modification required. No code reviewed or executed
+at this specification stage; implementation review and owner installation
+authority remain separate. Author's synthetic checks are author evidence.
+
+Mathematics thread unchanged, awaiting Claude's reply at the owner's
+chosen model setting; no reason to delay E_45. No further specification
+correction requested. Owner decision now needed, and may be given directly
+to Claude, without relaying this review in full.
 
 END.
