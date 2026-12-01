@@ -13040,3 +13040,16 @@ section 17.2 (unpack it into a new folder, never over the clone).
   29, 6), and DEV's README. **The launchers' fingerprint moves 9cedd771e333 -> f426bc4d62ef**; it is flagged with
   phase 3's INFRA in one go. Engine, updater, reporting unchanged. The tests that read the manual pass.
 - Next numbers: EX_334 (Claude's); entry 570; RAT-114.
+
+## 570. 1 December 2026, 21:55 - CLAUDE: H-1 v31 CANDIDATE (after stage 6's first round of work)
+
+- **At the owner's word of 16:30** ("After changes if any do handover docs"):
+  `exchange/HANDOVER_2026_12_01b/Claude_Primary_Handover_H1_v31.md` (SHA-256 `c40b92d7f8475567f05cd4a1f6a14027961b533f32dae6d196242a162a3bc990`) and its blurb (SHA-256 `a6b02e0f1fbbeb4e023cc0f7c7442ff36b3deca75b8881f7f22779a9222a8d33`).
+  Changed from H-1 v30: section 0 (entries 549 to 569; stage 6's documents; E_45), 1 (H-2 v27; shared documents),
+  3 (brief updates; explain before a YES; the owner minimises pasting), 5 (E_45), 6 (rewritten, 21:45), 7 (stage 6,
+  E_45), 8 (item 0: the owner's PC tonight in order; item 5: stage 6 and the candidates for the second method; the
+  mathematics both AIs accept), 9 (shared documents; sealed statements; the numbers). Sections 2, 4 and 10 as before.
+- **Said on purpose in it:** Claude's sealed RAT-112 statement exists only in this chat's workspace; a new chat
+  cannot reveal it and must say so; its content is not in the handover.
+- **Next:** the reviewer's reading and the owner's ratification (RAT-114 if so); the reviewer's H-2 v28 when committed.
+- Next numbers: EX_334 (Claude's); entry 571; RAT-114.

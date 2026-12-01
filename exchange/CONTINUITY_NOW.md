@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 567: E_45 built, in review).
+**Last updated:** 1 December 2026, 21:55 Australia/Adelaide (entry 570: H-1 v31 candidate; the selection round paused).
 
 ## For the owner: NOW
 
@@ -30,29 +30,27 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   or PROD.** Outstanding, on his go: his look in Excel (the DEV measurement is largely done by entry 546), the
   INFRA flag (`Make_Installable.bat INFRA` in DEV, committed), `Install.bat PROD --show` then `Install.bat PROD`,
   `Copy_From_PROD.bat both QA`. Fingerprints then: engine `7010d3cec419` and updater `69f204cea1c2` unchanged;
-  reporting `a421106cd98c`; launchers `9cedd771e333`.
+  reporting `a421106cd98c`; launchers `f426bc4d62ef` (the manual changed for E_45, entry 569; one INFRA flag for both).
+- **E_45 to install with it:** `Make_Installable.bat E_045/ANALOG_E2_K3_V1 E_045/ANALOG_E3_K4_V1` in DEV after the
+  DEV run and his look; then the same installs carry it to PROD and QA.
 - **In production:** 40 methods a game; results through Powerball 1593 and Oz Lotto 1710 as last recorded; the
   routine is `Run_Research.bat` in PROD after each draw.
 - **The owner's temporary process direction (entry 537):** while he is away from his PC the usual development and
   review continue and he may ratify on the reviewer's findings; omitted owner tests are never represented as passed;
   material Windows uncertainty is reported; it authorises no operational action.
-- **Stage 6 (entries 551 to 561):** both AIs chose independently and agree; the negotiation runs in the shared
-  document `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md` (rules, turn line, status table). **The
-  owner decided (entry 561): E_45 is the next method, GO for its specification (no code yet); the selection process
-  RATIFIED, RAT-112 (`doc/Method_Selection_Process_v1_0.md`); GO for the pilot-wave mathematics, each AI independently
-  (discussion only).** The second method leans adventurous (entry 555). **E_45's specification, candidate v0.1:
-  `exchange/Claude_E45_Method_Specification_v0_1_20261201.md` (entry 562), for the reviewer's reading and the owner's
-  answers to its Q1 to Q6; then his separate GO to implement.** Claude's independent pilot-wave note:
-  `exchange/Claude_Pilot_Wave_Mathematics_v0_1_20261201.md` (entry 563); the reviewer's
-  `exchange/ChatGPT_Pilot_Wave_Mathematics_v0_1_20261201.md` and its comparison (entry 564). **E_45's specification
-  v0.2 is RATIFIED, RAT-113** (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`; reviewer FINAL PASS; Q1
-  to Q6 YES), **with the GO for implementation (entry 565):** Claude builds `src/methods/E_045/` and its tests and
-  commits for the reviewer; the owner pulls only after the review passes. **Built `87795a7` (entry 567): 33 tests,
-  suite 731 OK; in the reviewer's hands.** The pilot-wave mathematics: both notes, the reviewer's comparison and
-  Claude's reply (`exchange/Claude_Pilot_Wave_Mathematics_Reply_v0_1_20261201.md`, entry 566); Claude leans to the
-  E_58 and E_59 pair as the adventurous second method; no decision before E_45's final pass (RAT-112).
-- **Next of Claude's:** P6's paths from the owner's listings when he sends them; stage 6's discussion on Fable
-  (High) when the owner switches and says go.
+- **Stage 6 (entries 551 to 570):** the two AIs negotiate in the shared document
+  `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md` (rules, turn line, the owner's status table). The
+  selection process is RATIFIED, RAT-112 (`doc/Method_Selection_Process_v1_0.md`); the second method leans
+  adventurous (entry 555). **E_45, the first new method:** specified (RAT-113,
+  `doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`), built (`87795a7`, 33 tests, suite 731 OK), the
+  reviewer's FINAL PASS (entry 568); the manual and README updated (`71b8460`). **Not yet pulled or run on the
+  owner's PC.** The pilot-wave mathematics: both AIs' notes, the comparison and Claude's reply; Claude leans to the
+  E_58 and E_59 pair for the second method. **The selection round for the next method is PAUSED (entry 569):** the
+  reviewer withdrew its digest; Claude's sealed statement is held in this chat's workspace only. **The owner chooses:**
+  a fresh blind round (Claude recommends), his relay, or naming the method.
+- **Handovers:** H-1 v31 candidate (entry 570); the reviewer's H-2 v28 announced, pre-ratified, to be committed.
+- **Next of Claude's:** P6's paths from the owner's listings; the steps of his PC session tonight (H-1 v31 section 8,
+  item 0); the selection round by his choice.
 
 ## Live obligations and ideas (none dropped)
 
@@ -78,6 +76,7 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
 ## Installed handovers (authoritative)
 
+- **H-1 v31 is a candidate** (entry 570): `exchange/HANDOVER_2026_12_01b/`. Until ratified:
 - **For Claude: H-1 v30** (RAT-110, entry 550): `doc/HANDOVER/Claude_Primary_Handover_H1_v30.md`, SHA-256
   `4646026a077530ca7426edb022b6ecf484ea20ace769252bbbe5e1ac47750e77`; blurb
   `doc/HANDOVER/Claude_Primary_Handover_H1_v30_introductory_blurb.md` (SHA-256
@@ -114,4 +113,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 568; RAT-114.
+Next: EX_334 (Claude's); entry 571; RAT-114.
