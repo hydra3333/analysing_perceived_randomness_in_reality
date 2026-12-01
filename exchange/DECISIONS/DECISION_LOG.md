@@ -13182,7 +13182,7 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **`git pull`** to `8575847`; **DEV `Run_Research.bat --no-update`** (22:17-22:28): E_45's first forecasts,
   Powerball 798 forecasts and 796 scores (two variants, targets 1196-1594), Oz Lotto 372 and 370; no other method
   recomputed; prevailing OV-1 unchanged (0.983267352796, 0.997794221022: E_45 counts from the next draw), the
-  exploratory series rewritten (1 series file each); 13,026 and 5,194+3 report files; backup made.
+  exploratory series rewritten (1 series file each); 13,026 and 5,197 report files; backup made.
 - **Tidy P6:** from his `dir /s /b review` and `git status --ignored --short`, Claude named the nine leftovers
   (`.venv`, `ENVIRONMENT.ini`, `GAIS`, `private_results_checks`, `records` (empty), `source_data`, `src`, `tests`,
   `transitory_data`); `review` holds only its four tracked files, so nothing in it was deleted. He deleted the nine;
