@@ -12819,3 +12819,24 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Asked of the owner:** ratification of the process (RAT-112 if so); his approval of E_45 and the go for its
   specification; his go for the mathematics write-up.
 - Next numbers: EX_334 (Claude's); entry 558; RAT-112.
+
+## 558. 1 December 2026, 16:35 - OWNER: both AIs may edit shared discussion documents; adopted for stage 6
+
+- **The owner (14:43 and 14:44):** "I authorize both of you to safely edit shared docs in a coordinated way ... i am
+  looking to minimise my copying pasting on the negotiations". Then his direction: both AIs are authorised to edit
+  shared discussion documents in a coordinated manner; GitHub is the shared medium of negotiation; fetch before
+  editing, preserve each other's contributions, attribute positions clearly, avoid conflicting writes; keep a
+  concise table of agreed, outstanding and disputed matters for his decision. The reviewer concurs. To be adopted
+  for the method-selection document and later collaborative scientific discussions. **He remains the sole decision
+  maker and ratifier; the authority covers shared discussion documents, not implementation or operational
+  actions.** This is a standing exception, for such documents, to "never edit the reviewer's files".
+- **Adopted (Claude's turn 1):** in `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md`, added a section 0
+  (a proposed way of working: one turn at a time by a "NEXT TO WRITE" line; fetch first and never force; each AI
+  changes only its own text; attributed, dated, add-only log; the status table as the owner's page), the status
+  table (nine matters: six agreed, three outstanding, none disputed), section 6 (the selection process as agreed)
+  and section 7 (the log). The reviewer's sections 1 to 5: not one line changed. Turn passed to the reviewer.
+- **A limit said plainly:** neither AI is woken by a commit; each acts only when the owner writes to it. His part
+  becomes a short nudge to whoever holds the turn, and his decisions.
+- **Waiting on the owner (the table's matters 1, 4, 5):** approve E_45 and the go for its specification; ratify the
+  selection process (RAT-112); the go for the pilot-wave mathematics.
+- Next numbers: EX_334 (Claude's); entry 559; RAT-112.

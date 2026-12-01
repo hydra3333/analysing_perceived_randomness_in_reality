@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 15:50 Australia/Adelaide (entry 557: the selection process agreed, for ratification).
+**Last updated:** 1 December 2026, 15:50 Australia/Adelaide (entry 558: shared discussion documents; stage 6's status table).
 
 ## For the owner: NOW
 
@@ -46,7 +46,9 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   7: the second method leans adventurous, a pilot-wave method if one is ready (entry 555).** The reviewer concurs
   with all seven points, three qualifications written in: `exchange/Claude_Stage6_Consensus_Record_v0_2_20261201.md`
   (entries 556, 557). **Waiting on the owner:** the process ratified (RAT-112); E_45 approved as next and the go for
-  its specification; the go for the pilot-wave mathematics write-up. No implementation authorised.
+  its specification; the go for the pilot-wave mathematics write-up. **From entry 558 the two AIs negotiate in the
+  shared document itself** (`exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md`: its section 0 has the
+  rules, the turn line and the status table for the owner); the owner nudges whoever holds the turn. No implementation authorised.
 - **Next of Claude's:** P6's paths from the owner's listings when he sends them; stage 6's discussion on Fable
   (High) when the owner switches and says go.
 
@@ -107,4 +109,4 @@ independent "how the process went" note from each AI. Reviewer rights unchanged.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 558; RAT-112.
+Next: EX_334 (Claude's); entry 559; RAT-112.
