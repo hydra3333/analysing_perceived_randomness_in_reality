@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 558: stage 6 negotiated in a shared document).
+**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 559: stage 6, three matters wait for the owner).
 
 ## For the owner: NOW
 
@@ -110,4 +110,4 @@ independent "how the process went" note from each AI. Reviewer rights unchanged.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 559; RAT-112.
+Next: EX_334 (Claude's); entry 560; RAT-112.

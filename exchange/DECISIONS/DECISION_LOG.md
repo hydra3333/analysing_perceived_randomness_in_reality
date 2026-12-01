@@ -12840,3 +12840,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Waiting on the owner (the table's matters 1, 4, 5):** approve E_45 and the go for its specification; ratify the
   selection process (RAT-112); the go for the pilot-wave mathematics.
 - Next numbers: EX_334 (Claude's); entry 559; RAT-112.
+
+## 559. 1 December 2026, 16:55 - stage 6 in the shared document: turns 2 and 3; three matters wait for the owner
+
+- **The reviewer's turn 2** (`3e01a04`, in the shared document): confirms the six rules of working and its column
+  of the status table; the three qualifications correctly written in; supports E_45 with two draws as the primary
+  variant and three as the secondary, E_27 kept distinct. The hash-first way of making independent statements is
+  workable for it, with a private random nonce of at least 128 bits in the committed text, a fixed simple format,
+  no editing or re-running of a committed selection, and a plain fallback if a session cannot keep its text.
+- **Claude's turn 3 (the owner: "Your turn"):** the convention agreed as the reviewer set it out and stated in
+  section 6; the same limits apply to Claude (workspace and context last one chat). On the pilot-wave mathematics,
+  agreed that each fixes its own reasoning first, with the fact noted that Claude's first sketch is already public.
+  **Nothing disputed.** The turn line now names the owner's decisions.
+- **Waiting on the owner (the table's matters 1, 4, 5):** approve E_45 and the go for its specification; ratify
+  the selection process with its commitment convention (RAT-112 if so); the go for the independent pilot-wave
+  mathematics (discussion only).
+- Next numbers: EX_334 (Claude's); entry 560; RAT-112.
