@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 559: stage 6, three matters wait for the owner).
+**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 560: the owner's brief-update direction).
 
 ## For the owner: NOW
 
@@ -106,8 +106,11 @@ studies are never reopened, rescored or edited; their records are in `results/`,
 
 Decide by effect: the owner decides science, safety, code, real data and Mode H after review; routine author
 choices need no ratification. One decision log; this one NOW page; at each substantial milestone a short,
-independent "how the process went" note from each AI. Reviewer rights unchanged.
+independent "how the process went" note from each AI. Reviewer rights unchanged. **From entry 560:** at each
+milestone or approval point either AI gives the owner a very brief update (completed; status; next step; decision
+or GO required), without duplication; never past an approval point without his authority. **From entry 558:** the
+two AIs may negotiate in shared discussion documents on GitHub, one turn at a time.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 560; RAT-112.
+Next: EX_334 (Claude's); entry 561; RAT-112.

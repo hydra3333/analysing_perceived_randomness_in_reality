@@ -12856,3 +12856,12 @@ section 17.2 (unpack it into a new folder, never over the clone).
   the selection process with its commitment convention (RAT-112 if so); the go for the independent pilot-wave
   mathematics (discussion only).
 - Next numbers: EX_334 (Claude's); entry 560; RAT-112.
+
+## 560. 1 December 2026, 17:00 - OWNER: a very brief update at each milestone or approval point
+
+- **The owner (15:00):** at each significant milestone, or whenever his approval is needed, give him a very brief
+  update: **completed; current status; next step; decision or GO required, if any.** Either AI may give it; avoid
+  duplicate updates and unnecessary relaying. **Never proceed beyond an owner approval point without authority.**
+- Standing from now, for both AIs. Kept here and in the continuity page's working approach; Claude adds it to the
+  shared stage 6 document's rules at its next turn there (the turn line now names the owner's decisions).
+- Next numbers: EX_334 (Claude's); entry 561; RAT-112.
