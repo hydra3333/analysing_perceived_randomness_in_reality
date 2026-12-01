@@ -1,0 +1,24 @@
+{
+  "family": "E_058",
+  "variant": "DBB_PILOT_WAVE_ALL_V1",
+  "title": "E_58 - Unconditioned Coupled Latent-Wave Field (de Broglie-Bohm pilot-wave inspired)",
+  "description": "Variant DBB_PILOT_WAVE_ALL_V1: one shared rhythm chosen from every earlier draw; each number's timing on it fitted from every earlier draw; its fixed settings are the DBB_PILOT_WAVE_ALL_V1 line of E_058/variants.py; the calculation is E_058/core_v1.py with _shared/wave_fit_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_058/__init__.py",
+    "E_058/core_v1.py",
+    "E_058/variants.py",
+    "_shared/wave_fit_v1.py"
+  ]
+}

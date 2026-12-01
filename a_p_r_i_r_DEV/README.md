@@ -38,8 +38,12 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
   draws with three or more main hits; the other measures R3 lists are deferred. In DEV; its install in QA and PROD,
   the owner's focused review of the reports, and the rest of `doc\ROADMAP.md` follow.
 - **The first new method from the template (RAT-113): E_45,** the owner's Method B (delay-embedded nearest
-  analogues), `src\methods\E_045\`, two variants, reviewed (FINAL PASS, 1 December 2026). DEV holds 42 methods in
-  13 families; QA and PROD hold 40 until it is installed there.
+  analogues), `src\methods\E_045\`, two variants, reviewed (FINAL PASS, 1 December 2026); installed in all three
+  trees (2 December 2026).
+- **The second (RAT-117): E_58 and E_59,** the coupled latent-wave field (de Broglie-Bohm pilot-wave inspired),
+  `src\methods\E_058\` and `src\methods\E_059\` with the shared helper `src\methods\_shared\wave_fit_v1.py`,
+  three variants (2 December 2026), for the reviewer's reading. DEV holds 45 methods in 15 families; QA and PROD
+  hold 42 until they are installed there.
 
 ## The settings file, and how a tree knows which tree it is
 

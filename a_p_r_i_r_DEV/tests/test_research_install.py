@@ -707,8 +707,11 @@ class TheDestinationsOwnJobInItsOwnProcess(tf.TreesCase):
         self.assertEqual([line['how'] for line in log], ['finished'])
         made = sorted(path.name for path in self.places['QA'][1].iterdir())
         self.assertEqual(len(made), 2, made)
-        self.assertRegex(made[0], r'^QA_\d{8}_\d{6}_after_job\.zip$')
-        self.assertEqual(made[1], 'QA_20261201_201012_before_install.zip')
+        # The job's backup is named by the real clock and the install's by the fixed test moment, so their order
+        # depends on the day the test runs: each is checked by name, not by place.
+        self.assertIn('QA_20261201_201012_before_install.zip', made)
+        after = [name for name in made if name != 'QA_20261201_201012_before_install.zip']
+        self.assertRegex(after[0], r'^QA_\d{8}_\d{6}_after_job\.zip$')
         self.assertTrue(self.no_lock_is_left())
         wrong = subprocess.run(command[:-1] + ['0' * 16], cwd=qa, capture_output=True, text=True)
         self.assertEqual(wrong.returncode, 2, wrong.stdout + wrong.stderr)

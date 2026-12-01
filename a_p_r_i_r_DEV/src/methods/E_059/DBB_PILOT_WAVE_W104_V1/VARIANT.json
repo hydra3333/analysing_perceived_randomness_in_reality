@@ -1,0 +1,24 @@
+{
+  "family": "E_059",
+  "variant": "DBB_PILOT_WAVE_W104_V1",
+  "title": "E_59 - Draw-Conditioned Coupled Latent-Wave Field (de Broglie-Bohm pilot-wave inspired)",
+  "description": "Variant DBB_PILOT_WAVE_W104_V1: one shared rhythm chosen from every earlier draw; each number's timing on it fitted from the latest 104 earlier draws; its fixed settings are the DBB_PILOT_WAVE_W104_V1 line of E_059/variants.py; the calculation is E_059/core_v1.py with _shared/wave_fit_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_059/__init__.py",
+    "E_059/core_v1.py",
+    "E_059/variants.py",
+    "_shared/wave_fit_v1.py"
+  ]
+}
