@@ -12503,3 +12503,35 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - `doc/ROADMAP.md` stage 3's status line and the continuity page updated.
 - **Next:** the owner's choice of the next step; Claude suggests stage 6 on Fable (High).
 - Next numbers: EX_334 (Claude's); entry 541; RAT-109.
+
+## 541. 1 December 2026, 12:50 - OWNER: the tidy now, Claude's part first; the tidy done on GitHub (P2 to P4)
+
+- **The owner (12:16):** "lets do the tidy now". Claude asked, as P0 (phase 3's install; stage 2's verified backups)
+  was not met. **The owner chose:** Claude's part now on GitHub; his pull later, after his backup is verified. This
+  is his operational GO for P1 to P4 and his decision to bring them before P0; P5 and P6 still wait for P0's backup.
+- **P1:** the list remade at `36daa67` and again at P3's commit: the ratified 2,613 paths, no difference (T-C02: no
+  path added). T-C03: the same handovers and register in force.
+- **P2, the tag:** Claude's push of the tag was refused by this session's permissions (HTTP 403; not retried; local
+  tag deleted, nothing changed): a STOP, reported. **The owner made and pushed it on his PC** (12:27, after pulling
+  to `36daa67`): `before_tidy_20261201`, annotated (`7f25b5c`), peeled to `36daa67`; checked on GitHub.
+- **P3 (`2cd6e3e`):** `deploy/compare_with_frozen.py` with `tests/test_research_compare.py` (6 tests) and
+  `deploy/compare_updater_with_frozen.py` with `TheSameAsTheFrozenUpdater` (2 tests) removed; `NEW_FILE`, `TODAY`,
+  `HELD`, `load`, `invented_draw`, `page_text`, `InventedPages` and `make_tree` moved to `tests/updater_fixtures.py`,
+  each definition checked equal to the tool's at the tag; `test_research_updater.py`'s imports adjusted; DEV's README
+  (three places) and `test_research_forecasts.py`'s header say the comparisons passed and the tag holds the tools.
+  Checks: **698 tests OK** (Linux, Python 3.15, 370 s; was 706); the tree of `a_p_r_i_r_DEV/src` is the tag's
+  (`afff40a`), so no fingerprint moves. Neither DEV's README nor `deploy/` nor `tests/` is under any fingerprint.
+  The updater's comment naming the tool is left (agreed).
+- **P4 (`969c05d`):** `git rm` of exactly the 2,613 listed paths (the staged deletions compared with the list:
+  equal); the root `README.md` (Appendix A); `ARCHIVE_INDEX.md` (Appendix B, the dates filled in; one sentence added
+  on the five files kept by name, and one on DEV's retired tools); `.vscode/settings.json`, the two paths alone.
+  Checks: only those three files added or changed; the trees of `results` (`897fb2d`) and `a_p_r_i_r_DEV/src` are the
+  tag's. Tracked now: 2,627 files. Pushed.
+- **For the owner, when his backup is verified (P5):** before, `git status` clean; `git pull`; after, `git status`
+  clean; then in DEV `Run_Research.bat --no-update`: no `REBUILD` line, 0 forecasts and 0 scores written, the OV-1
+  values and establishment records unchanged, a backup made. Until then he does not pull past `36daa67`. Phase 3's
+  install is unaffected (DEV's commands, DEV's files).
+- **Still to come:** the runner's rulebook v0.9 candidate (P4a; reviewed; ratified before P6); P6, his deletion of
+  the untracked leftovers from Claude's list; P7 (handovers refreshed, continuity page cut down, CRLF). The tag, P3
+  and P4 are undone, if ever, by `git revert` of P4 then P3 on his authority (section 4).
+- Next numbers: EX_334 (Claude's); entry 542; RAT-109.

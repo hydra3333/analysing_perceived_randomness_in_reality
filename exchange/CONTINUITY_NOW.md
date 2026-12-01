@@ -4,7 +4,7 @@ Living page (P0 and P3, adopted 14 November 2026). Updated in place by the Claud
 keeps the history. It is a recovery index, not a handover, and grants no permission; the installed handovers and the
 durable EX messages are authoritative.
 
-**Last updated:** 1 December 2026, 12:16 Australia/Adelaide (entry 540: the tidy v0.3 ratified, RAT-108).
+**Last updated:** 1 December 2026, 12:50 Australia/Adelaide (entry 541: the tidy done on GitHub; the owner pulls later).
 
 ## For the owner: NOW
 
@@ -20,8 +20,11 @@ durable EX messages are authoritative.
   `Install.bat PROD`, `Copy_From_PROD.bat both QA`. Nothing of phase 3 has run on Windows yet.** The owner put the
   install off; **the tidy (stage 3) is prepared: v0.2 (`ffb8526`, entry 538) AGREED IN PRINCIPLE by the reviewer
   (T-C01 to T-C04, all taken in); the owner answered Q1 (remove the old template) and Q2 (nothing more); candidate
-  v0.3 and its list of 2,613 paths at `037e911` (entry 539) RATIFIED, RAT-108 (entry 540). It runs after phase 3's
-  install and stage 2's backups, on his separate operational GO; nothing authorised.**
+  v0.3 and its list of 2,613 paths at `037e911` (entry 539) RATIFIED, RAT-108 (entry 540). **THE OWNER BROUGHT IT
+  FORWARD (entry 541): his tag `before_tidy_20261201` (36daa67); P3 `2cd6e3e` (DEV, 698 tests); P4 `969c05d` (the
+  2,613 paths). DO NOT PULL past `36daa67` until his full-tree backup is run and verified (stage 2); then P5's
+  checks. Phase 3's install still waits, from DEV as before. Next of Claude's: the rulebook v0.9 candidate (P4a),
+  before P6.**
 - **PHASE 2 MEASURED IN DEV; THE OWNER'S LOOK; A SMALL CHANGE DECIDED (entry 505; 30 November 2026).** ALL about
   4 minutes; reports 710 + 210 MB; workbook 3.3 MB. Decided: a headline Z by text colour on At a glance and
   Rankings (Powerball MR17.EQ.Z dark purple, MR7.MAIN.Z plum; Oz Lotto MR7.MAIN.Z dark purple) and the colour
