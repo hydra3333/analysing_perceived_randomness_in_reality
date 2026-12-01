@@ -12732,3 +12732,23 @@ section 17.2 (unpack it into a new folder, never over the clone).
   work (set-to-ranking; the proof for the drawn-order view; seeds and a budget).
 - Nothing decided; no implementation authorised.
 - Next numbers: EX_334 (Claude's); entry 553; RAT-112.
+
+## 553. 1 December 2026, 15:35 - the reviewer's comparison table read; both AIs already agree: E_45 first
+
+- **The reviewer's table** (`0686a5d`, its file `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md`),
+  read by Claude only after its own selection and entry 552 were committed. The reviewer's curiosity ranking: E_59,
+  E_45, E_48, E_62, E_52, with E_68 of special interest; **its first in practice: E_45.** The owner has added E_68 to
+  his stated interests. The two lists share only E_45, and both name it first in practice.
+- **So the negotiation the owner asked for is settled at its first step: both AIs recommend E_45 as the next method.**
+  The process of entry 552 was not needed for it; it stays available if the two differ on the second method, which
+  both now leave until E_45's design and the pilot-wave mathematics have been discussed.
+- **Claude accepts the reviewer's five qualifications:** (1) an evolving multi-orbital determinantal model is a
+  variant or extension, not the catalogued E_58, and a single antisymmetric determinant or a mixture is a restricted
+  class of configuration-space wave; identities kept distinct in R2; (2) dependence at fixed marginals changes the
+  spread of hits, not the mean, and a joint selection must not pass as an inclusion ranking; (3) E_27 and E_45 keep
+  their own identities: E_45 begins with a genuinely delay-embedded variant, E_27 is not relabelled; (4) E_41's
+  likelihood ratio needs a predictable, normalised law on the legal outcomes, and makes no new gate; (5) the
+  precursors are research ideas, never gates, and synthetic work stays apart from real history.
+- **Next:** the owner's decision. If E_45: its method specification (the template's
+  `METHOD_SPECIFICATION_TEMPLATE.md`), agreed by both AIs before any code. Nothing authorised.
+- Next numbers: EX_334 (Claude's); entry 554; RAT-112.
