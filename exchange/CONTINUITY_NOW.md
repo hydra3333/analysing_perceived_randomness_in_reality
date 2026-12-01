@@ -19,8 +19,8 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   tests); P4 `969c05d` (the 2,613 ratified paths of the frozen top level; `ARCHIVE_INDEX.md`; the root `README.md`;
   `.vscode`'s two paths); the reviewer's FINAL PASS (entry 542); the owner's pull and P5's research job in DEV, PASS
   (entry 546). **P6 done (entry 578):** after his full-project backup he deleted the nine leftovers; `review` keeps
-  its four tracked files; the ignored run records under `results\` were left alone. P7 done (entry 550). **Left:**
-  stage 4, his post-tidy full-project backup with checked copies.
+  its four tracked files; the ignored run records under `results\` were left alone. P7 done (entry 550). **Stage 4 done
+  (entry 581):** his post-tidy full-project backup.
 - **The runner's rulebook v0.9 and its settings: RATIFIED, RAT-109, and installed (entry 545).** The runner's Python
   is DEV's, `-I -B`, an interpreter only; the settings deny editing `a_p_r_i_r_DEV` (the owner's authority, entry
   544); the setup template is the installed file byte for byte.
@@ -117,4 +117,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 581; RAT-118.
+Next: EX_334 (Claude's); entry 582; RAT-118.
