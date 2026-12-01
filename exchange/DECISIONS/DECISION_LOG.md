@@ -13143,3 +13143,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - Next: the reviewer's focused recheck; then the owner's six explained questions, ratification and a separate GO
   to build. Nothing authorised to be built, installed or run.
 - Next numbers: EX_334 (Claude's); entry 576; RAT-116.
+
+## 576. 1 December 2026, 21:50 - OWNER: a new reviewer chat; H-2 v29 written by Claude, pre-ratified, RAT-116
+
+- **The owner (21:41):** the reviewer chat ended ("You've reached the maximum length for this conversation") just
+  after posting its v0.1 CONDITIONAL PASS, whose full text it had already committed as turn 21 (`65333ad`). He asked
+  Claude to bring the reviewer's handover and blurb up to date, **pre-ratified so that he can use them now**, with a
+  clear segment on how the shared-document process works, so that a new reviewer chat starts at once from here.
+- **H-2 v29, RAT-116:** `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v29_20261201.md` (SHA-256 `71fc22f0caee6b226a120340ec61254eb6c209bca95e397be9081031a165993d`) and its blurb
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v29_20261201_introductory_blurb.md` (SHA-256 `3903a9cb0be890b45b3026ab7d81dfe7b486f1b2868375e0e6b06b6fcf174d94`). Written by Claude
+  at the owner's request (a disclosed exception to "never edit the reviewer's files": new files, nothing of v28
+  changed). It is v28 with the header, section 0 items 3, 4 and 10, a new section 0A (how we work now), 6J.4 marked
+  resolved, a new 6K (entries 570-576) and a new section 7 (the old one kept as 7B). The new reviewer may propose
+  corrections in its first reply. H-2 v28 (RAT-115) is history. H-1 v31 (RAT-114) stays in force for Claude.
+- **Where the new reviewer starts:** the shared document's turn line names CHATGPT for turn 23, the focused recheck
+  of the E_58/E_59 specification v0.2. Nothing else changes; no code, install or run is authorised.
+- Next numbers: EX_334 (Claude's); entry 577; RAT-117.

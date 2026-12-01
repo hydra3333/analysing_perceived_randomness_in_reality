@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026 (entry 575: E_58 and E_59 specification v0.2 with the reviewer for recheck).
+**Last updated:** 1 December 2026 (entry 576: new reviewer chat on H-2 v29; v0.2 awaits its recheck, turn 23).
 
 ## For the owner: NOW
 
@@ -51,7 +51,8 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   reviewer's CONDITIONAL PASS (turn 21; the rolling-window E_59 and one build agreed); **v0.2,
   `exchange/Claude_E58_E59_Method_Specification_v0_2_20261201.md`, takes in all five corrections** (turn 22, entry
   575) and awaits its recheck. Then six explained questions for the owner. No code yet.
-- **Handovers in force:** H-1 v31 (RAT-114) and H-2 v28 (RAT-115) (entries 571, 572).
+- **Handovers in force:** H-1 v31 (RAT-114, entry 572) and H-2 v29 (RAT-116, entry 576: a new reviewer chat, its
+  handover written by Claude at the owner's request).
 - **Next of Claude's:** P6's paths from the owner's listings; the steps of his PC session tonight (H-1 v31 section 8,
   item 0); the selection round by his choice.
 
@@ -84,17 +85,19 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `doc/HANDOVER/Claude_Primary_Handover_H1_v31_introductory_blurb.md` (SHA-256
   `a6b02e0f1fbbeb4e023cc0f7c7442ff36b3deca75b8881f7f22779a9222a8d33`); then the decision log from entry 549. H-1 v30
   (RAT-110) is history.
-- **For the reviewer: H-2 v28** (RAT-115, entry 571): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v28_20261201.md`
-  (SHA-256 `f1b6203f250c3042acd0b6e894842537b9f82177bd8a5649c4ecd159e78a7fb3`) and its blurb beside it (SHA-256
-  `69ee68fa3e22724fa4834ac59888df93d14f07f844743972bcdb4dd7c7a43ba9`). H-2 v27 (RAT-111) is history.
+- **For the reviewer: H-2 v29** (RAT-116, entry 576): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v29_20261201.md`
+  (SHA-256 `71fc22f0caee6b226a120340ec61254eb6c209bca95e397be9081031a165993d`) and its blurb beside it (SHA-256
+  `3903a9cb0be890b45b3026ab7d81dfe7b486f1b2868375e0e6b06b6fcf174d94`); its section 0A says how the shared
+  document works. H-2 v28 (RAT-115) is history.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
 
-- A ChatGPT chat under H-2 v28. It reads each commit from GitHub and runs nothing; its reviews are static. It may
+- A new ChatGPT chat under H-2 v29 (from 1 December 2026, evening; the previous one reached its length limit after
+  its turn 21). It reads each commit from GitHub and runs nothing; its reviews are static. It may
   commit its own replies to `exchange/` and its H-2 files to `doc/HANDOVER/` (entries 50, 56); fetch before reading
-  or numbering anything; never edit its files. **Open findings: none** (its last: the tidy's FINAL PASS, entry 542;
-  the rulebook's corrections RB-C01 to RB-C03 made, entry 545; H-1 v30 recommended, entry 550).
+  or numbering anything; never edit its files. **Open: its recheck of the E_58/E_59 specification v0.2** (turn 23;
+  its W-C01 to W-C05 of turn 21 were all taken in, entry 575).
 
 ## Mode H state
 
@@ -113,4 +116,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 576; RAT-116.
+Next: EX_334 (Claude's); entry 577; RAT-117.
