@@ -12602,3 +12602,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Still to come:** P5's Run_Research result (pending); the owner's verified full-tree backup; then P6 (Claude's list
   of leftover paths, the owner deletes); P7. The reviewer's final look at the corrections, for information.
 - Next numbers: EX_334 (Claude's); entry 546; RAT-110.
+
+## 546. 1 December 2026, 13:05 - OWNER: P5's research job in DEV after the pull: PASS on every check
+
+- **The owner (12:49, pasted):** `Run_Research.bat --no-update` in DEV, 12:38 to 12:48, after his pull of the tidy.
+  Both games: results through the same draws as before; **0 forecasts, 0 scores, 0 series files written; no
+  `REBUILD` line**; prevailing OV-1 lines and scores the same as recorded before (Powerball 0.983267352796, Oz Lotto
+  0.997794221022; reference line 40 not reached); a backup made (`DEV_20261201_124608_after_job.zip`). "The job
+  finished." **P5 PASS.** The job also wrote the reports with phase 3 in DEV for the first time (DEV holds phase 3's
+  code since his pull at 12:27): 13,023 and 5,194 report files, the whole job about 10 minutes; phase 3 is not
+  installed in QA or PROD.
+- **His top level after the pull** (`dir`): tracked, as expected, `.claude`, `.vscode`, `a_p_r_i_r_DEV`,
+  `CLAUDE_CODE_WORKING_FOLDER_TREE`, `doc`, `exchange`, `results`, the root files; **untracked leftovers** (P6):
+  `.venv\`, `ENVIRONMENT.ini`, `GAIS\`, `records\`, `source_data\`, `src\`, `tests\`, `transitory_data\`, the
+  untracked part of `review\` (four tracked files stay in it, T-C01), and `private_results_checks\` (ignored by
+  `.gitignore`; its nature to be confirmed with the owner before it is listed).
+- **Still to come:** his verified full-tree backup; then P6 from Claude's list of full paths (with the owner's word on
+  `private_results_checks\` and `records\`); P7. Phase 3's install in QA and PROD is unaffected.
+- Next numbers: EX_334 (Claude's); entry 547; RAT-110.
