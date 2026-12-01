@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 21:55 Australia/Adelaide (entry 572: H-1 v31 and H-2 v28 in force).
+**Last updated:** 1 December 2026, 21:55 Australia/Adelaide (entry 573: E_58 chosen next).
 
 ## For the owner: NOW
 
@@ -45,8 +45,8 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`), built (`87795a7`, 33 tests, suite 731 OK), the
   reviewer's FINAL PASS (entry 568); the manual and README updated (`71b8460`). **Not yet pulled or run on the
   owner's PC.** The pilot-wave mathematics: both AIs' notes, the comparison and Claude's reply; Claude leans to the
-  E_58 and E_59 pair for the second method. **The owner chose a fresh blind round (entry 571):** both round 2 digests
-  are committed; the reviewer reveals first, then Claude. Claude's sealed text is in this chat's workspace only.
+  E_58 and E_59 pair for the second method. **The selection after E_45 (entry 573): E_58 next, E_59 presumptive after
+  it,** by RAT-112 (a one-sided recovery the owner approved). Waiting on his yes and the GO for E_58's specification.
 - **Handovers in force:** H-1 v31 (RAT-114) and H-2 v28 (RAT-115) (entries 571, 572).
 - **Next of Claude's:** P6's paths from the owner's listings; the steps of his PC session tonight (H-1 v31 section 8,
   item 0); the selection round by his choice.
@@ -109,4 +109,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 573; RAT-116.
+Next: EX_334 (Claude's); entry 574; RAT-116.
