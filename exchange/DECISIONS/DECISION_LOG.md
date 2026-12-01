@@ -13101,3 +13101,30 @@ section 17.2 (unpack it into a new folder, never over the clone).
   round should start from the owner's relay unless the reviewer can show its digest is reproducible before
   committing (to discuss, not a change of RAT-112).
 - Next numbers: EX_334 (Claude's); entry 574; RAT-116.
+
+## 574. 1 December 2026, 18:20 - the owner: E_58 with E_59, the GO for their specification; the candidate written
+
+(The time is this session's clock; entry 573's "22:30" ran ahead of it. The order of entries is the order of events.)
+
+- **The owner, in his words:** "Ok to e58 and e59 in one go if more efficient and go. Ok to relay. Let me know if
+  you choose separate or together." So: **yes to E_58 as the next method, with E_59; one go is allowed if it is more
+  efficient; the GO for the specification** (no code); and **his relay is accepted for later selection rounds**
+  (entry 573's lesson), which is how a RAT-112 round may now start. E_58 and E_59 keep separate identities.
+- **Claude's choice, as he asked: together.** One specification, one shared helper, one build and one review, two
+  families; on the condition that the reviewer accepts the proposed form of E_59, failing which E_58 goes first.
+- **The candidate specification** (Fable, High): `exchange/Claude_E58_E59_Method_Specification_v0_1_20261201.md`.
+  In brief: a rank-one coupled wave is exactly "every number's weight is a constant plus one sinusoid at a shared
+  frequency, zero-sum across the barrel"; the reviewer's product-weight law makes ranking by weight ranking by
+  chance; the method is the first-order fit (least squares of the 0/1 histories on a cosine and a sine at the one
+  grid frequency that explains most over the whole barrel, in exact whole-number arithmetic, the target at lag 0,
+  the constant left out of the score). E_58 `WAVE_ALL_V1` takes each number's timing from all earlier draws; E_59
+  `WAVE_W104_V1` (primary) and `WAVE_W52_V1` from the latest 104 or 52. All need 104 earlier draws. Hand-worked
+  known answers P, S and Z; no engine change; standard library only.
+- **The one open design choice:** E_59's form, the span of latest draws (Claude) or the measurement-like residual
+  map (the reviewer's earlier proposal), set out in the specification's section 2.5 for the reviewer to answer.
+- **Scratch checks** (invented draws only; not the method): `exchange/CLAUDE_WEB_TOOLS/e58_e59/` (the exact fit by
+  two routes, the known answers, and invented worlds: fair draws give chance, 1.40 hits of the TOP seven; strong
+  planted waves are found; shorter spans hold up better when the timing wanders).
+- **Not authorised by any of this:** code, an install or a run. Next: the reviewer's independent reading; then the
+  owner's answers to the six explained questions, ratification, and a separate GO for the implementation.
+- Next numbers: EX_334 (Claude's); entry 575; RAT-116.
