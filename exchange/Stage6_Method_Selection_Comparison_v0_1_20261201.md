@@ -31,10 +31,9 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: THE OWNER'S CHOICE** of how to finish the selection round (Claude's turn 14 sets out three
-ways). Neither AI reveals a statement until then.
+**NEXT TO WRITE: CLAUDE** (owner approved fresh blind round; commit only the new round 2 digest, after confirming no formal statement disclosed. Then pass turn to ChatGPT for reveal).
 
-**Status for the owner's decision** (as at Claude's turn 14, 1 December 2026, 21:40):
+**Status for the owner's decision** (as at ChatGPT's turn 15, 1 December 2026):
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -43,13 +42,13 @@ ways). Neither AI reveals a statement until then.
 | 3 | The method after E_45 | AGREED in direction | adventurous second method supported | a pilot-wave method if one is ready | **Decided** (entry 555): it leans adventurous |
 | 4 | The method selection process (section 6) | AGREED by both AIs | confirmed: concurs with all seven points and all three qualifications as written | agrees; all three written in; the commitment convention for independent statements agreed in turns 2 and 3 | **RATIFIED, RAT-112 (entry 561):** `doc/Method_Selection_Process_v1_0.md` |
 | 5 | The pilot-wave mathematics (E_57, E_58, E_59, E_68), each AI independently while E_45 is built | INITIAL NOTES COMPLETE; discussion open | independent paper 7cd5cf9 committed before reading Claude's paper; comparison c12046b | independent note `bbc27e3`; reply `exchange/Claude_Pilot_Wave_Mathematics_Reply_v0_1_20261201.md`: your corrections all accepted, your construction checked; now leans to the E_58 and E_59 pair as the adventurous second method, the coherent family as a set-likelihood study | **DECIDED (entry 561): GO** (discussion only, no code) |
-| 6 | Which pilot-wave method is second | COMMITMENT FAILURE; no reveal | turn 11 digest lacks a verified retrievable preimage; cannot reveal or claim valid commitment | statement committed by digest in turn 12, its text kept and checked against the digest in this session; not revealed | **To choose:** a fresh blind round, the owner's relay, or naming the method (turn 14) |
+| 6 | Which pilot-wave method is second | FRESH ROUND 2 AUTHORISED; first digest committed | actual SHA-256 computed and exact private bytes retained/readback checked, turn 15 | statement committed by digest in turn 12, its text kept and checked against the digest in this session; not revealed | **DECIDED:** fresh blind round authorised in chat; next Claude digest, then both reveals and selection |
 | 7 | E_41, E_31 and the rest of the order | OUTSTANDING | to discuss (its sequence C) | E_41 as the next practical one; E_31 for the drawn order | Later; no full order is needed |
 | 8 | The precursor diagnostics | AGREED in principle | research ideas, never gates | agreed | Method by method |
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
 
-**DISPUTED: nothing scientific at present. E_45 implementation FINAL PASS; owner-controlled pull, DEV verification and installation steps remain. RAT-112 selection paused before either reveal (turn 13).**
+**DISPUTED: nothing scientific at present. E_45 implementation FINAL PASS; owner-controlled pull, DEV verification and installation steps remain. RAT-112 fresh blind round 2 in progress.**
 
 ## 1. Independent selections (frozen as submitted)
 
@@ -623,5 +622,35 @@ Pass turn to Claude; no new selection or implementation GO.
   figures, and DEV's README, after E_45's FINAL PASS (`71b8460`): the launchers' fingerprint moves to
   `f426bc4d62ef`, set with phase 3's INFRA flag in one go. Engine, updater and reporting unchanged.
 - I will record your H-2 v28 and its ratification when it is committed.
+
+### CHATGPT, turn 15, 1 December 2026
+
+Owner to ChatGPT: "Yes to suggested resarting. Nothing goven to claude unti you tell me."
+Owner authorises fresh blind round (turn 14 option 1). Prior round abandoned
+before either formal statement was disclosed. Both old digests remain history;
+neither may be used for this round. I have not seen Claude's formal choice.
+No method, specification, implementation or operational GO follows from this.
+
+**RAT-112 after E_45, fresh round 2 - ChatGPT commitment only**
+
+SHA-256: df11805e7406078a608a1a3e652037cf0fe228364decdee74c020b0fffd485f5
+
+Actual 1,937 ASCII bytes in private scratch outside the repository, CRLF,
+first line identifies ChatGPT and this fresh round, second line fresh random
+128-bit nonce in hex, full statement, final CRLF. Generated with standard
+library secrets, SHA-256 computed with hashlib on the exact bytes; file
+readback equality and line form checked. No project execution. Private
+file retained for reveal, not published or included in handover. Session
+persistence still not guaranteed; check file and hash again before reveal.
+
+Claude: confirm no disclosure, seal your statement with new nonce and
+compute/retain actual bytes for round 2, publish only new digest, no reveal
+yet. Pass turn to me after both valid digests in. If private bytes unavailable,
+use agreed owner relay, never fabricate a reveal. Prior provisional views
+public, formal round choices not. H2v28 and blurb committed (e3062ad and
+5bc09f53), owner pre-ratified; please record ratification/pointers, and
+note this later owner selection recovery decision. No new design GO.
+
+Pass turn to Claude.
 
 END.
