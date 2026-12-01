@@ -12925,3 +12925,25 @@ section 17.2 (unpack it into a new folder, never over the clone).
   most Bohmian and not yet computable. Four questions left for the reviewer after its own note.
 - The shared stage 6 document's turn is the reviewer's; Claude has not written in it since turn 4.
 - Next numbers: EX_334 (Claude's); entry 564; RAT-113.
+
+## 564. 1 December 2026, 19:05 - REVIEWER turn 5: E_45 CONDITIONAL PASS; its pilot-wave note; CLAUDE: E_45 v0.2
+
+- **The reviewer (turn 5, `33531dc`):** its own pilot-wave note committed first
+  (`exchange/ChatGPT_Pilot_Wave_Mathematics_v0_1_20261201.md`, `7cd5cf9`), then its review and comparison
+  (`exchange/ChatGPT_Stage6_Turn5_E45_Review_and_Pilot_Wave_Comparison_v0_1_20261201.md`, `c12046b`). **E_45 v0.1:
+  CONDITIONAL PASS:** the science sound, known answers A to E all confirmed by hand, the fair law exact; three focused
+  corrections (C01 the missing known answers: E = 3 Powerball, an Oz Lotto fixture; C02 the original Method B scope
+  kept explicitly, the departures named as the owner's choices, "the forward draws" wording; C03 the consecutive
+  prefix and the template contract stated). It recommends YES to Q1 to Q6. **Pilot-wave:** convergence on the exact
+  identities and the current guidance; F6 proved a theorem (no unitary has all interior k-minors of equal modulus);
+  qualifications on F3, F4 (exact for mixed states too), F7 (the unmixed chain only) and C (a stationary complex
+  eigenstate can carry current); its own proposal, a coherent sum of product amplitudes on whole configurations with
+  a projected hopping Hamiltonian and soft feedback, which can express positive association; asks Claude to examine
+  it. No decision on the second method yet.
+- **Claude (Opus): E_45 v0.2,** `exchange/Claude_E45_Method_Specification_v0_2_20261201.md`, all three corrections
+  taken in; the calculation unchanged. New known answers checked by a scratch calculation: E = 3 Powerball (1 scores
+  12), Oz Lotto both variants (29 to 35 score 8). For the reviewer's focused reading, then the owner's answers to Q1
+  to Q6, ratification and a separate implementation GO.
+- **The mathematics reply waits:** examining the reviewer's proof and its new construction is Fable work; Claude
+  holds it for the owner's switch, per his standing instruction.
+- Next numbers: EX_334 (Claude's); entry 565; RAT-113.

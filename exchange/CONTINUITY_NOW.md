@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 563: Claude's pilot-wave mathematics note).
+**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 564: E_45 v0.2; the mathematics reply waits).
 
 ## For the owner: NOW
 
@@ -43,8 +43,9 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   independently (discussion only).** The second method leans adventurous (entry 555). **E_45's specification,
   candidate v0.1: `exchange/Claude_E45_Method_Specification_v0_1_20261201.md` (entry 562), for the reviewer's reading
   and the owner's answers to its Q1 to Q6; then his separate GO to implement.** Claude's independent pilot-wave
-  note: `exchange/Claude_Pilot_Wave_Mathematics_v0_1_20261201.md` (entry 563); the reviewer's own is to come, then
-  the two are compared.
+  note: `exchange/Claude_Pilot_Wave_Mathematics_v0_1_20261201.md` (entry 563); the reviewer's
+  `exchange/ChatGPT_Pilot_Wave_Mathematics_v0_1_20261201.md` and its comparison (entry 564). **E_45 v0.2** (C01 to
+  C03 taken in) waits for the reviewer's focused reading; Claude's reply on the mathematics waits for Fable.
 - **Next of Claude's:** P6's paths from the owner's listings when he sends them; stage 6's discussion on Fable
   (High) when the owner switches and says go.
 
@@ -108,4 +109,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 564; RAT-113.
+Next: EX_334 (Claude's); entry 565; RAT-113.
