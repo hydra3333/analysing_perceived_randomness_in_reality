@@ -52,7 +52,8 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `DBB_PILOT_WAVE_W104_V1`, `DBB_PILOT_WAVE_W52_V1`. **Built: `0a99c00` (entry 580;** 31 tests; suite 762 OK; about 5
   minutes added to the first DEV run); **the reviewer's implementation FINAL PASS (turn 26, entry 582).** Next: the owner's PC steps.
 - **Handovers in force:** H-1 v31 (RAT-114, entry 572) and H-2 v29 (RAT-116, entry 576: a new reviewer chat, its
-  handover written by Claude at the owner's request).
+  handover written by Claude at the owner's request). **Candidates H-1 v32 and H-2 v30** in
+  `exchange/HANDOVER_2026_12_02/` (entry 583), for the reviewer's reading and the owner's ratification.
 - **Next of Claude's:** the handover refresh (H-1 v32, H-2 v30); the owner's pull, DEV run
   (`Run_Research.bat --no-update`), `Make_Installable.bat` of the three variants with `INFRA`, install to PROD and
   copy to QA, each on his go; then a handover refresh (H-1 and H-2).
@@ -117,4 +118,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 583; RAT-118.
+Next: EX_334 (Claude's); entry 584; RAT-118.

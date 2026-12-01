@@ -1,0 +1,2300 @@
+# H-2 v30 - ChatGPT independent reviewer handover
+
+Date: 2 December 2026 (morning)
+Project: hydra3333/analysing_perceived_randomness_in_reality
+Status: CANDIDATE, written by the Claude web chat at the owner's request ("bring the docs up to date"; the
+reviewer's turn 26: "Refresh handovers as requested"), for the reviewer's reading and the owner's ratification.
+It is H-2 v29 (RAT-116) with these parts alone changed: this header; section 0 items 3 and 4; section 0A's
+"Where we are exactly"; a new section 6L (entries 577-583); section 7 rewritten for entry 583, v29's section 7
+kept as 7C. Everything else is v29's text, unchanged. The reviewer may amend it or write its own v30 instead;
+Claude records the outcome.
+Supersedes H-2 v29 (RAT-116, entry 576) once ratified. H-1 v32 is the primary's candidate beside it.
+Evidence cutoff: main 3fe42fd plus the commit adding this file, entry 583; check newer entries.
+
+CURRENT, IN ONE PARAGRAPH: E_45 and reporting phase 3 are installed in DEV, PROD and QA (entry 578); the tidy is
+complete (P6, entry 578) and the post-tidy full-project backup made with its USB copies verified (entry 581). E_58
+and E_59, the coupled latent-wave field (de Broglie-Bohm pilot-wave inspired), are specified (RAT-117, entry 579,
+with the owner's names `DBB_PILOT_WAVE_ALL_V1`, `DBB_PILOT_WAVE_W104_V1`, `DBB_PILOT_WAVE_W52_V1`), built
+(0a99c00, entry 580) and passed by you (turn 26, entry 582); they wait for the owner's pull, DEV run and install,
+each on his go. The shared document's turn line names the owner. Open findings: none. Claude primary
+designer/coder, ChatGPT independent reviewer; no automatic role change. PASS is not GO.
+Owner: "Our objective is scientific research, not perfecting supporting software."
+
+## 0. Takeover and reading order
+
+Read current main first, verify ratifications and later entries. This handover preserves
+the evidence in H-2 v27 and updates the live reading route, boundaries and next work.
+Previous editions are unchanged. Historical paths removed in the tidy can be read
+from tag before_tidy_20261201, via ARCHIVE_INDEX.md; do not restore or execute the
+retired first system. Older handovers and former administrative designs are not authority.
+
+Read in order:
+1. This document, current HEAD and latest installed handovers.
+2. exchange/Claude_The_Simple_Scheme_v0_2_20261126.md (entry 344); the owner's
+   reframing in exchange/Claude_Comment_On_The_Owners_Reframing_Back_To_The_Research_v0_1_20261126.md.
+3. exchange/DECISIONS/DECISION_LOG.md from entry 330 through latest; particularly
+   550-583 (entries 577-583 are new since v29),
+   then all newer entries and shared discussion turns. Read exchange/CONTINUITY_NOW.md
+   in full, doc/ROADMAP.md RAT-77, exchange/OWNER_REMINDERS.md.
+4. Latest ratified H-1: v31 RAT-114 entry 572, doc/HANDOVER/Claude_Primary_Handover_H1_v31.md;
+   H-1 v32 candidate in exchange/HANDOVER_2026_12_02/ (entry 583), beside this one. Verify ratification.
+   The archived continuity is history, not another NOW.
+5. doc/CODING_PRACTICES_v0_1.md (RAT-40) and doc/FILE_FORM_STANDARD_v0_2.md
+   (RAT-49), binding as amended by the simple scheme. Before actual new scientific
+   methods both AIs reread RAT-40 and discuss minimal changes. Do not infer that
+   stage 6 coding-practices discussion has happened from template acceptance.
+6. a_p_r_i_r_DEV/README.md and OPERATIONS_MANUAL.md, master in DEV; doc/OPERATIONS_MANUAL.md
+   pointer. Sections 0-10 and A-B for operations, C-D for research origins/inventory.
+   Manual edition 3, RAT-84 plus RAT-90/97/98 and RAT-107 phase 3 words.
+   QA/PROD have phase 2 at cutoff, DEV has phase 3. Read actual relevant code.
+7. Reporting: RAT-74 doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md;
+   RAT-80 doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md;
+   RAT-92 doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md with
+   RAT-95 doc/Predictive_Randomness_Reporting_Phase_2_Amendment_A1_v0_2.md;
+   RAT-105 doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md.
+   R3 v0.5 section 17 governs measure definitions as amended. Phase 1 and 2
+   implementation pointers and evidence are 6A-6H; phase 3 in 6I.1.
+8. Accepted method template: a_p_r_i_r_DEV/method_template/README.md,
+   METHOD_SPECIFICATION_TEMPLATE.md, RAT-101 v0.3 design and ledger there,
+   implementation 71aa954/ffb92b7, entry 525 RAT-102. See 6H.2-6H.3.
+   Old doc/METHOD_TEMPLATE removed under RAT-108; do not use it for new work.
+9. RAT-108 tidy: exchange/Claude_Tree_Tidy_Inventory_And_Procedure_v0_3_20261201.md,
+   exchange/Claude_Tree_Tidy_Removal_List_P1_v0_3_20261201.txt, ARCHIVE_INDEX.md,
+   exchange/Claude_Tree_Tidy_P6_Leftovers_v0_1_20261201.md, entries 538-549.
+   Runner CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md v0.9 RAT-109, root settings
+   and synchronised setup template. P6 and local backup still pending.
+10. Current stage 6/7: exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md,
+    section 0 turn/status and latest section 7 turns (19 to 22 especially); doc/Method_Selection_Process_v1_0.md
+    (RAT-112); doc/Predictive_Randomness_E45_Method_Specification_v0_2.md (RAT-113);
+    exchange/Claude_E58_E59_Method_Specification_v0_2_20261201.md (the candidate now under your recheck),
+    its v0.1, and the scratch files in exchange/CLAUDE_WEB_TOOLS/e58_e59/ (invented draws only).
+    Read 6J for mathematics, implementation review, selection issue and current next work.
+    Current priorities draft, R1/R2/R3 and owner reminders as needed; separate roles
+    proposal doc/ChatGPT_Proposed_Collaborative_New_Method_Workflow_v0_1_20261130.md
+    (ed238116), five AI-roles papers and later decisions. No automatic role change.
+
+First reply: actual current position, outstanding items, what is authorised, next
+recommendation and uncertainties. Read only until owner accepts takeover or
+specifically authorises work. No automatic tests, edits or commits.
+
+## 0A. How we work now (read this before your first turn)
+
+The owner wants to relay as little as possible. Since entry 558 the AIs negotiate in **shared discussion documents
+on GitHub**, taking turns; he nudges and decides. The live one is
+`exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md`. It has carried the method selection, the
+pilot-wave mathematics, the E_45 specification and review, and now the E_58/E_59 specification review.
+
+**Its layout.** Sections 1-5: the previous reviewer's original comparison (history; do not change). Section 0:
+the seven rules, the **NEXT TO WRITE** line, and the **status table** (the owner's page: rows 1-11, columns
+Matter, Status, ChatGPT, Claude, For the owner; plus a one-line DISPUTED summary under it). Section 6: the agreed
+process. Section 7: the discussion log, only ever added to; each turn is a heading
+`### CHATGPT, turn N, <date>` (or CLAUDE) and ends with a line `END.`; the file ends with the last turn's `END.`.
+
+**When the owner says "your turn" (or pastes Claude's block):**
+1. Fetch current main. Read the NEXT TO WRITE line. If it does not name you, say so and do nothing.
+2. Read the turns since your last one, and every file they name (specifications, scratch files, commits).
+3. Do the work asked (a review, a recheck, a reply). Big work goes in its own file in `exchange/` (name it
+   `ChatGPT_<subject>_v0_1_<yyyymmdd>.md`) or directly in the turn if it is short; your last reviews were written
+   in the turn itself (turn 21 is the model: a verdict line, numbered findings W-C01..., recommendations on the
+   owner's questions, "Pass turn to Claude.").
+4. Edit the shared document: append your turn at the end of section 7; set the NEXT TO WRITE line to the next
+   writer and what is asked of them; update **your own** column of the status table (and its Status word, and
+   the DISPUTED line if it changes); never rewrite Claude's words or column.
+5. Commit that file by name (and any new file of yours), fetch-first and conditional on the blob you read; never
+   force. If refused, fetch, re-read, re-apply.
+6. Give the owner a short paste-ready line for Claude ("CHATGPT -> CLAUDE: your turn, turn N, <commit>, <verdict>")
+   only if he will need to nudge Claude; keep your chat reply short (entry 560: completed, status, next, any GO).
+
+**Neither AI is woken by a commit;** the owner nudges. **Only one AI writes per turn.** The decision log, the
+continuity page, the roadmap and handovers are Claude's to update (it records your verdicts and the owner's
+decisions as numbered entries). Shared-document authority covers discussion only: never code, data, installs or
+runs. Before asking the owner for any YES, both AIs explain each decision in plain words (question, why it
+matters, options, recommendation); never bare question numbers.
+
+**Where we are exactly (entry 583):** the NEXT TO WRITE line names THE OWNER: his PC steps for E_58 and E_59
+(pull, DEV run, flags with INFRA, install to PROD, copy to QA), each on his go. Status table row 11. Nothing is
+asked of you until he or Claude nudges you: likely next, your reading of H-1 v32 and this v30, then, when he
+chooses, the next method round (RAT-112 with his relay), his report review (stage 1.5), or the roles and
+coding-practice discussions.
+
+**Selection rounds after E_58/E_59** (RAT-112, `doc/Method_Selection_Process_v1_0.md`): the owner accepted his
+relay (entry 574): each AI gives him its independent choice and he relays; no hash commitments are needed now
+(they failed twice in the previous reviewer chat; entries 569, 573).
+
+## 1. Mandate and ownership
+
+The research asks whether Australian Powerball and Oz Lotto draws contain patterns missed by ordinary
+statistics. It is speculative exploratory work; a carefully measured null is a useful result.
+The science must be right; administration small. Formal investigation, if warranted, is a separate
+follow-on project using then-future draws, not an infrastructure deliverable of this project.
+
+Owner (GitHub hydra3333) alone decides, ratifies and authorises. Never publish his personal name.
+Claude web chat is primary designer/coder. ChatGPT is the independent reviewer, not the default
+installer or second administrative designer. Explicit owner-approved exception for the template ONLY:
+ChatGPT designs, Claude independently examines design, owner ratifies, Claude implements/tests on GO,
+ChatGPT independently reviews implementation, owner accepts. Both may contribute scientific ideas;
+no AI is final independent reviewer of its own implementation. Future scientific method roles remain
+separate owner decisions.
+Claude Code on the owner's PC is a local runner under its own rulebook and explicit task-specific GO.
+
+Reviewer independence remains: access exact relevant source; question assumptions; use proportionate
+independent mathematical oracles/offline tests when justified and authorised; raise material findings
+even outside a narrow diff; distinguish alternatives from defects; disclose uncertainty and not-tested
+scope; decline unsafe work. H-2 v9 chapters 1-3 preserve historical R-1..R-11 formulations; their former
+routine hash-table, exhaustive reproduction, HIGH review ceremony and package requirements are NOT
+mandatory under the new scheme. Independence is retained, bureaucracy is not. Owner decides any conflict.
+For behaviour-preserving changes compare detailed before/after computations. Intentional scientific
+corrections and new methods need independent mathematics and suitable tests, not forced equality.
+
+The reviewer's permitted writes are its own review/discussion papers and requested EX messages in
+exchange/, its own handover/blurb candidates or owner-authorised installed editions, and the specifically
+authorised template design papers in a_p_r_i_r_DEV/method_template/ and collaborative workflow proposal.
+Entry 558 additionally authorises both AIs to edit shared discussion documents in coordinated turns;
+fetch latest, conditional file SHA update, preserve each other's words, append attributed turns. Never edit
+Claude's other papers, H-1, the decision log, continuity page, register, code, tests or data without
+separate explicit owner authority. The new direct-code-commit permission in the living subtree is Claude's,
+not a general reviewer code-writing permission. Do not alter the frozen top level.
+The completed tracked tidy does not authorise further deletion. P6 only by owner after verified full-tree backup.
+Reporting design/acceptance is not a code/run/install GO. Manual is a primary operational deliverable;
+phase 3 words RAT-107 in DEV; verify installed copies. Update after relevant changes, no unrelated reopening.
+
+## 2. Safety and operational boundaries
+
+- Only the owner's approved updater contacts Lotterywest-GOV (www.lotterywest.wa.gov.au, HTTPS).
+  Neither AI chat nor the local runner contacts any lottery website, searches for draw results, or
+  executes the updater. Read supplied or repository draw data if needed; never write accepted results
+  or research outputs. Chat-derived observations are suggestive, not reviewed scientific results.
+- Strict method-facing N-1, separate games, TOP/WORST from the same model for each target.
+- No process termination; no PC date/time/time-zone changes. A STOP is a STOP. No work on the
+  owner's PC, installation, run, backup, restore, migration or deletion without his explicit GO.
+  A design agreement, review PASS or commit is never a GO.
+- The first system is retired under RAT-108. Do not bring it back or run it, from history or untracked leftovers.
+  Retain original results/ and sealed Mode H records byte for byte. Tag before_tidy_20261201 preserves tracked history.
+  The old switches and orphan marker are historical only; no revival.
+- No writes to transitory_data/ or GAIS/. No Git-based operational gate. PROD is protected against
+  side effects of DEV/QA work. Entry 365 permits Copy_From_PROD exactly one transient source write:
+  records/TREE.lock, created and removed by the command. No other PROD writes by that command.
+- Runner rulebook CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md v0.9, RAT-109 entry 545, governs.
+  DEV Python full path -I -B, interpreter only; no activation/pip/install/upgrade, no DEV writes or real-tree programs.
+  Scratch-only writes in D:\DELETE_ME for named tasks on owner GO; scratch cwd/TMP/TEMP/outputs, operational
+  scratch trees own environments. Real updater forbidden everywhere; invented-page tests only in authorised suite.
+  Read-only copying from DEV only as task names. T031 exception ended. Settings deny Edit(/a_p_r_i_r_DEV/**);
+  setup template synchronised. Permissions are second fence, not a filesystem sandbox. No real-tree commands by runner.
+
+## 3. Scientific rules that remain
+
+Read the scientific portions of doc/Predictive_Randomness_System_Specification_v0_6.md, sections
+1.2, 3.4, 6, 8, 9, 10, and the underlying R1/R2/R3 and method/readout contracts it references as
+needed. Section 9 and related reporting wording are amended by RAT-74 A1 v0.5 (see 6A).
+Its obsolete administrative provisions and the old deployment design v0.12 are superseded
+by simple scheme v0.2 sections 2 and 11. Later decisions control. Do not resurrect Mode H rules.
+
+For target T, train/compute only from permitted earlier draws, including all method-facing metadata,
+seeds, cache keys and tie order. Test suffix isolation when scientifically relevant. Preserve
+permitted-view digest: it participates in deterministic tie ordering. Keep deterministic seeds where
+applicable; the current methods are deterministic. TOP and WORST are produced by the same model,
+with valid outputs; score against the proper game/outcome; no pooling. Preserve ranking measures,
+divisions, minimum history, draw-order views and OV-1 numerical arithmetic.
+
+Whether historical outcomes were previously known to designers is NOT an eligibility concern.
+Try reasonably not to let such knowledge influence design, but do not disqualify an idea or create
+an unseen-results check. Full historical walk-forward and normal scoring/ranking are legitimate.
+The latest accepted results and actual local starting draws are used; no new holdout or formal
+evidence-preservation regime is required. A potential follow-on investigation is separate.
+
+Both OV-1 series are exploratory: all available scored history; and one combined series per game
+with each method contributing after its recorded establishment draw, no earlier than its first target,
+and strictly before retirement. Establishment numbers are local bookkeeping, not proof of what
+designers knew or eligibility to run. Retain OV-1 arithmetic (six lambda components, threshold 40,
+the conditional fair-draw/nonanticipation mathematics); 40 is an investigative reference, not a
+certified false-positive guarantee for this exploratory selection. No automatic formal claim or
+trigger. No new hashing of results or backups for proof. Existing updater ledger comparison retained
+by owner entry 335. Corrected historical draws require corrected scores at T and affected later forecasts.
+
+## 4. Simple scheme in force
+
+Three independent trees, one shape, one local job and one updater, no implicit PROD copy:
+DEV = E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+QA = T:\a_p_r_i_r_QA; PROD = G:\a_p_r_i_r_PROD; backups T:\a_p_r_i_r_backups\{DEV,QA,PROD}.
+DEV has deploy/ and tests/; each tree has its own .venv, settings, software, accepted results and research.
+The top-level first system was retired at RAT-108. Frozen top level now includes .claude/, .vscode/,
+root files and original results/ (owner-specific changes only). History under before_tidy_20261201.
+QA can equal or be ahead of PROD. QA is not a gate. See 6I.2.
+
+Settings: identical form, role line differs; role sections specify tree_root and backup_root.
+Local root comes from launcher, not current directory or configured path; role suffix and actual
+real absolute Windows path must agree. Validate both ends of copies; create only absent/empty tree.
+No duplicate/nested tree roots; no backup root equal to or inside ANY tree. Never copy settings
+between trees. One records/TREE.lock per tree; lock all participating existing trees, including sources and --show.
+Who_Uses is the read-only exception. Child job uses its own Python, --no-update and --under-lock key;
+parent waits without killing child and keeps lock until child ends. Windows Ctrl+C may reach the child itself.
+Manual stale-lock removal only
+when owner has ensured no relevant job runs. No elaborate process inspection or recovery machinery.
+
+I_AM_INSTALLABLE identifies marked software; stale mark reported, no deployment of unmarked bytes.
+INFRA flag holds engine, updater and root-file (launcher) fingerprints; updater/root-file-only changes do not
+trigger scientific rebuilding. ROOT_FILES includes OPERATIONS_MANUAL.md (entry 402, commit 5812b70);
+Create_Tree, Install and Copy_From_PROD software carry it; backup/restore preserve the installed edition.
+The one master is DEV's root OPERATIONS_MANUAL.md, with a pointer in doc/. Do not edit tree copies.
+A manual change requires Make_Installable INFRA and ordinary install, not an engine rebuild. Shared helper changes must include all affected destination methods,
+including readable declarations of refused methods; otherwise hold back and report.
+I_AM_RETIRED has game-specific retirement boundaries and reason. IN_PLACE_SINCE is per game plus
+method fingerprint, local establishment bookkeeping. Entry 352: all THREE files tracked in DEV Git.
+Exclude flags and caches from fingerprints. Compare producer fingerprints to software: a difference
+means replace/rebuild, not refuse (research/producer fingerprints, not invalid settings/results).
+Method change rebuilds that method; engine change or --rebuild-all invalidates
+all derived results in both games, even if --game works only one; the other fills on its next job. Recompute incomplete/outdated records. Retirement keeps earlier results, rebuilds
+up to but excluding retirement draw; forecasts AND scores from retirement draw onward removed
+(entry 353 amends RAT-61 choice 3). Restore/rebuild not a formal evidence operation.
+
+Run_Research: local updater unless --no-update (default window current month plus five prior; wider standalone
+--months-back 0..60 if no overlap; do not bypass overlap checks), rebuild stale data, fill/catch up, forecast next draw,
+score, both OV-1 series, science identity, separate reporting part, job log, backup.
+--rebuild <method>, --rebuild-all. RAT-74 phase 1 is now installed in all three trees; league
+replaced. Run_Reports.bat is standalone read-only science reporting, under the existing lock.
+Commands: Run_Results_Updater, Backup in every tree; DEV Make_Installable, Who_Uses, Create_Tree,
+Install (including --show), Retire, Copy_From_PROD, Restore. Create_Tree copies flagged infrastructure,
+flagged non-retired methods and accepted results, checks copy and writes settings last. Install preserves
+local flags; existing retired methods may be replaced but never added. Retire computes each tree's next
+local draw, backs up all affected trees first, writes flags; no job until next ordinary run. No typed
+confirmation. Copy_From_PROD software/data/both QA or data DEV; both saves an intermediate rebuild.
+Software copy includes retirement and establishment flags (not installable); no flags copied by
+Install/Create_Tree. Data copy checks both PROD games with existing reader and nonempty source before
+replacement; accepted-results preflight applies to data/both, not software alone. Only temporary source lock in PROD.
+Install/Copy invoke destination's own no-update job; no-op Install makes no backup and runs no job.
+If software/copy succeeds but job fails, correct cause and run destination job --no-update, not a no-op Install.
+If replacement fails partway, follow its recovery message; partial files possible. Do not blindly retry STOPs.
+Backup before replacement or retirement, after jobs and on demand: ZIP level 9, omit .venv, lock and
+caches, never overwrite. Directory-listing errors fail backup. Failure stops replacement; after job it
+warns twice, notes failure in log, returns 1; results stand. Log line precedes backup. Restore checks ZIP
+and settings, unpacks fresh before renaming old tree aside, then renames fresh into place; rebuild venv.
+Never deletes old tree; unreadable settings require manual rename-aside. No mixing. Do not demand
+additional backup hashes, readback proofs or recovery kits.
+
+## 5. Review and coding standards
+
+Review where science is: actual method mathematics, N-1, numerical behaviour, scoring, OV-1, correct
+rebuild and meaningful equivalence. Admin scripts: one proportionate reading for whether they can
+destroy something not reproducible, or silently invalidate results. Raise concrete consequences with
+simplest remedy. No speculative edge-case programmes, routine mutation campaigns for admin code,
+hash tables, package overlays or repeated correction/recheck rounds. A named Git commit identifies
+the bytes. Verify relevant claims, distinguish inspected vs author-tested vs independently executed.
+No testing of real PC or real scientific data by the reviewer without proper authority. Do not claim
+a run from a static reading. No demand to repeat unaffected tests solely for completeness.
+
+Binding coding practices doc/CODING_PRACTICES_v0_1.md: each Python file header explains purpose,
+design reference, imports and callers; constants documented near top; meaningful names; function
+comments explain inputs, return example, refusals; clear errors say what/where/why/remedy; deterministic
+behaviour, shared tasks implemented once; no swallowed failures; purposeful named tests and planted
+faults in proportion to risk. Each code commit and accompanying paper says "coding practices met"
+or explains exceptions. Reviewer checks these by eye in ordinary review, not a new approval gate.
+Under the new scheme: cite scheme for administration, "held/not current" becomes rebuild reporting,
+installed software may change. Review standards together before new methods; no preemptive rewrite.
+
+File form doc/FILE_FORM_STANDARD_v0_2.md as amended by scheme: all living text CRLF and ASCII,
+including JSONL (old LF hash-chain exception gone); explicit write endings, Git converts nothing.
+Intentional LF bytes in synthetic fixtures are test inputs, not a change to the living-file standard.
+a_p_r_i_r_DEV/deploy/file_form.py is checker. Historical bytes remain in Git. Decision log and
+continuity page converted to CRLF in entry 548; historical continuity preserved unchanged.
+Cloud shell helpers outside living Windows system.
+Python 3.15 only. Do not apply old file-form migration procedure to new work.
+
+Owner expressly reiterated before S2 (after S1 review): be very diligent in successive reviews;
+check rules, coding practices, minimum software administrative overhead, every recent consensus,
+and any other material scientific issue. Owner's later sufficient-correctness direction (29 Nov,
+entry 455): infrequent support tools must be fit for purpose, not fancy or perfect; do not
+withhold PASS for optional refinements. Read actual implementation, not just Claude's account or
+handover. Independent maths and numerical checks where needed; do not turn these into an admin
+framework. Minimum admin is a governing principle. Use existing mechanisms and simple remedies;
+no redundant validation, speculative safeguards, repeated tests or review cycles without material
+reason. Do not reopen settled choices merely for preference. Do not weaken scientific correctness.
+Entry 467 H-1 v24 records practical lessons: test owner-facing summary lines where material;
+check commands given to the owner as carefully as code (CMD expansion in timing example).
+Keep tests proportionate, no blanket retrospective test campaign.
+Standing owner direction (entry 531 and subsequent proposals): every proposal and implementation review
+briefly assesses impact on relevant boilerplate/templates, including interfaces, assumptions, examples,
+documentation, diagnostics and tests. State NONE, modification recommended or required, with reason and
+proportionate action. No speculative extension. Runner setup settings template was a real finding (RB-C03).
+Owner working preference: plain English, question/why/recommendation/options, disclose uncertainty,
+short milestone process note. Every response says what owner should do next. Discuss before EX;
+issue numbered EX only when asked. Paste-ready short relay block when useful. Fresh fetch before
+review or write, do not race owner pull-to-push interval; only named paths, no overwrite of history.
+No routine hash table; normal exact readback for own publication is enough. Shared EX numbering
+highest existing + 1, currently EX_334 next (EX_333 last), subject to fresh fetch. Owner record of
+decision is authoritative; do not silently change choices. Claude's Fable (High) model rule is
+Claude's; do not claim to select Claude's model or change user's model setting.
+
+## 6. Historical establishment baseline (entry 407, 28 November 2026)
+
+Old design A/B/C accepted (EX_321/327/333) but never installed; set aside entry 330. Simple scheme agreed
+344, direct Claude code commits to a_p_r_i_r_DEV approved 342. H-1 v17r1 RAT-64, H-2 v11 RAT-65.
+Steps 1-4 complete. Work order 365 items 1-6 and the DEV wording-fix rebuild complete.
+Item 7: QA and PROD established (400, 402). Manual edition 2 ratified and deployed (406-407).
+Frozen top level retained pending tidy. No outstanding findings on the installed system.
+At entry 407 the revised tidy candidate was next; entries 410-421 put reporting work first.
+See sections 6A-6C for current position. No tidy ratification or GO yet.
+
+Step 1: 4985468177213245ddd8c86c9e01579143417bba, living subtree copied.
+Step 2: aedda2e; accepted/invented results SAME; 161 tests. RAT-61 choices with later amendments.
+Corrections 57ca865 (354), owner approvals 356: global engine rebuild deletes absent-method results too,
+obsolete reports removed, malformed IN_PLACE_SINCE repaired before reading status, retirement forecast
+and score at boundary removed. Full exploratory OV-1 comparison added. Ordinary absent-method results
+remain outside global rebuild and excluded from reports. All three flags tracked in DEV (352).
+Updater excluded from engine fingerprint (356). No formal recheck requested.
+
+Step 3: d4f01e0 (357), simplified local updater, original validation/ledger comparison retained,
+Mode H removed. Reviewer accepted overall. Corrections 2ebbb11 (359): website Stop suppresses further
+fetches in that job, both games continue on accepted local results if reader accepts; other failures
+do not suppress other game's fetch; failure warning does not assert no results added; final URL
+rechecked immediately before parse. Updater comparison SAME; 192 tests. Common entry and single lock
+carried to 4a and addressed. Exact intended HTTPS host/accepted final URL checks are not a network
+firewall against browser subrequests. No AI/local-runner real site contact.
+
+Step 4a: 3effdbe (361), 213 tests, updater and engine comparisons SAME; accepted choices 362.
+Reviewer reading: backup os.walk must raise listing errors, Make_Installable reads under lock,
+Who_Uses read-only exception. All corrected e452f32 (363), 215 tests. No recheck requested.
+
+Step 4b: 42bb082 (364), 270 tests, 15 planted faults caught, Linux child-process install test passed.
+End-of-step-4 accepted-results comparison SAME: PB 15,118 forecasts and 15,078 scores, Oz 6,598 and
+6,558, 40 methods each game; both OV-1 series line by line; 901 and 475 report files byte for byte.
+Reviewer concurred with design and choices, four findings confirmed and corrected 068c93f (365):
+F01 launcher installation-only fingerprint; F02 shared helper checks readable refused declarations;
+F03 source preflight for both games and nonempty enumeration before removal; F04 Popen wait in steps
+without kill on Ctrl+C, keep lock until child ends. Windows console Ctrl+C can reach child itself;
+no command ends another process. README clarifies damaged-tree manual rename-aside and PROD lock.
+277 tests, all four re-planted faults caught, no repeat full comparison requested. Owner approved
+choices, source lock and reversed seeding work order at 17:33 (365).
+
+Report wording: 168b896 and refinements 56cc3ec (366), accepted. RETIRED/method replace old wording.
+Both OV-1 series exploratory, reference line 40, no error bound claimed. "Score (numerical lower
+bound)", forecasts use permitted earlier-draw view, choices may depend on observed results, each
+draw at most once; safeguards do not establish independence of method choices. 280 reported cloud
+tests; reports-only comparison SAME (controlled experiment; never manually set operational fingerprint).
+Above implementation evidence was author-reported cloud Linux; reviewer inspected named commits.
+
+Handovers RAT-64/65 and rulebook v0.8 RAT-66 installed (367,370). T029-T031 tasks reviewed; corrections
+4180ac2 (369). Scratch TMP/TEMP/PIP_CACHE_DIR and T031 interpreter exception agreed (366).
+T029 STOPs: backslash deny patterns and escaped variants did not refuse; settings r2 installed (375)
+adds four backslash-independent project-path patterns (*T:*a_p_r_i_r*, lower case and G: analogues).
+Avoid bare *T:* (trailing :* syntax). All seven harmless probes refused; no broader protection claim.
+Next STOP: inherited VIRTUAL_ENV; command-local subshell unset only, 7bfc772 (376-377); inherited
+PATH may remain; scripts verify destination. Next STOP: test fixture CRLF/LF mismatch, 165d19f;
+two fixture changes only, actual diff read. Reproduced by author with CRLF simulation; corrected
+suite passed normally and simulated. Failed run: 276 passed, 1 failed, 3 skipped (379).
+
+T029 PASS a0662da (380): 280 run, 277 passed, 3 expected skips (frozen reference absent), zero errors
+or failures, exit 0; scratch own Python 3.15.2, 39 requirements; seven probes refused, temp empty,
+no deviations. T030 PASS 607834e (382): all 31 steps, ten minutes, three scratch trees with invented
+results and own venvs. Create_Tree QA/PROD, Install --show and actual child job under lock (no lock
+left), stale flag, Backup, Retire all three and PROD job, Copy_From_PROD both (QA job zero forecasts
+and scores), Restore (Windows rename aside, 563 files restored), three planted refusals, Who_Uses.
+Reviewer accepts both, no repeats. Simulated Ctrl+C tests do not prove real console interruption
+cannot reach the child.
+
+DEV first fill (383): owner --no-update, 49 minutes, backup DEV_20261127_215052_after_job.zip.
+PB through 1591: 15,118 forecasts, 15,078 scores; Oz through 1708: 6,598 / 6,558; 40 methods each.
+40 IN_PLACE_SINCE files committed 62872f8, matching method fingerprints and both establishment draws
+(1591/1708), zero form faults across 229 tracked DEV files.
+
+T031 PASS 22ea440 (384): real DEV first fill copied by reading, fingerprint matched, frozen engine
+filled in scratch, establishment aligned only in scratch, both rerun with real DEV Python 3.15.2,
+numpy 2.5.5, --no-update. No REBUILD in new scratch tree. Twelve SAME lines and RESULT: SAME.
+PB: 40 methods, 15,118 forecasts, 15,078 scores, second OV-1 41 lines (1551-1591), all-draws 447,
+901 reports (2,710 declared wording replacements). Oz: 40, 6,598, 6,558, second OV-1 41 lines
+(1668-1708), all-draws 234, 475 reports (1,432 replacements). Total 21,716 forecasts, 21,636 scores,
+763 OV-1 lines, 1,376 reports matched with agreed normalisations. Reversed seeding saved a repeat
+DEV computation; artificial alignment never written back. Owner accepted 385; reviewer accepted
+reported evidence, not independently repeated. Equivalence of tested computations, not validation
+of speculative hypotheses. Accepted runner deviations: unchanged background commands finish before
+advancing; file tool for authorised report when guards refuse command text.
+
+First real fetch by owner alone (386), 28 Nov 08:05: each game 24 overlapping matched, 2 added,
+0 warnings, grabs kept, old masters backed up. PB now 1593, Oz 1710. Owner inspected files.
+Normal DEV job 08:13-08:17 (387): both 26 matched, 0 added, 0 warnings, 80 forecasts and 80 scores
+each, 2 series and 12 report files each, no REBUILD. Backup DEV_20261128_081745_after_job.zip.
+Prevailing OV-1 PB 1592-1593, 0.983267352796; Oz 1709-1710, 0.997794221022; below reference 40.
+These are real DEV establishment cohorts, not T031's 41-line aligned cohorts.
+
+Owner noticed "worked through draw 1594 of 1593" (387). Reviewer independently read run_game and
+complete_draw: next target included, scoring restricted to <= latest actual, wording defect only.
+Owner chose immediate fix (388), before QA/PROD. Commit 8fce853: complete diff read (PASS,389);
+one file, two lines, "processed target draw {draw} (results on file through {last_draw})".
+No control-flow or scientific changes; 280 author-reported cloud tests pass. Engine fingerprint
+changes, updater and method fingerprints unchanged. Normal rebuild mechanism, no exemptions,
+no comparison campaign. DEV rebuild --no-update agreed (389), but owner ran ordinary job (393):
+28 Nov 08:28-09:17, 49 min, updater 26 matched/0 added/0 warnings in each game, unchanged data.
+One REBUILD, all 80 stored method results deleted and rebuilt; PB 15,198 forecasts / 15,158 scores
+through 1593, Oz 6,678 / 6,638 through 1710; next targets 1594/1711. Corrected progress displayed.
+Prevailing OV-1 unchanged to last digit (PB 1592-1593, 0.983267352796; Oz 1709-1710, 0.997794221022).
+904/478 report files; DEV_20261128_091700_after_job.zip. All past forecasts now recomputed after
+outcomes were on file, bookkeeping only. Owner git status clean (394); all 40 establishment flags
+unchanged. Reviewer accepts reported outcome. No repeat rebuild or comparison needed.
+H-2 v12 installed 436f05e9 (blurb e3b14c7a), RAT-67 entry 390; H-1 v18 RAT-68 entry 392.
+At 5498e5a, 41 I_AM_INSTALLABLE flags (INFRA and 40 variants) committed. QA CREATED (396):
+Create_Tree QA copied 157 software and 12 accepted-results files, settings last; own .venv
+Python 3.15.2, numpy 2.5.5, 39 direct requirements. Owner chose an ordinary fetching first job.
+QA first fill (399), 10:31-11:19, 48 min: PB 15,198 forecasts / 15,158 scores, Oz 6,678 / 6,638,
+904/478 report files; accepted results through 1593/1710. Prevailing OV-1 starts 1594/1711,
+no line yet (local establishment; C01). PB fetch 26 overlap matched, added 0, warnings 0.
+Oz STOP: expected at least 26 headings, saw 0 after 15 seconds, not a block/challenge page.
+No accepted Oz results changed; no more fetching in job; existing results used, warning repeated,
+exit 1. Backup QA_20261128_111906_after_job.zip. Reviewer accepted science and safe failure
+handling on reported evidence. One owner-authorised standalone retry at 11:22 (400): both games
+26 matched, added 0, warnings 0. Record as transient fetch failure of UNKNOWN cause, not a proven
+website fault. QA established. Do not repeat fill, change timeout, or add automatic retries.
+For similar genuinely transient failure only, one standalone retry after pause; if new draws accepted,
+run --no-update for catch-up, if unchanged and job complete nothing further; recurrence means stop
+fetching and investigate. Other STOPs are not automatically retryable.
+
+PROD CREATED and ESTABLISHED (402): owner Create_Tree PROD, settings written 11:25; own .venv from
+plain CMD (Python 3.15.2, all 39 direct and 87 installed versions matched QA, Claude compared).
+Ordinary first Run_Research job 11:31-12:19, both games 26 matched, 0 added, 0 warnings. No recurrence.
+Same totals, reports, input endpoints and local prevailing start as QA. Backup
+PROD_20261128_121921_after_job.zip; clean finish. Reviewer accepts reported evidence.
+Work order item 7 complete. Routine: owner runs Run_Research.bat in PROD after each draw.
+Do not repeat setup, first fills or comparison. No AI or runner contacts the lottery site.
+
+Manual: owner requested how-to and full command reference (401); v0.1 independent review OM-C01-C16,
+E01/E02 (exchange/ChatGPT_Operations_Manual_v0_1_Review_20261128.md), v0.2 focused check PASS subject
+to R01-R05 (403-404); all corrected. RAT-70 edition 1 installed cc9977d; reviewer PASS on
+5812b70: only ROOT_FILES in deploy/tree_parts.py and two tests changed; tests cover manual install,
+edit, INFRA flag staleness, unchanged engine fingerprint/no REBUILD, new tree and PROD software copy.
+282 tests reported PASS, pyflakes clean, file form 0 faults; reviewer read diff, did not run tests.
+5e0e308 doc/ pointer and DEV README updated. No further implementation corrections requested.
+
+Owner expanded research inventory and directed temporary numbers and NL-means LAST (405).
+Reviewer draft 81b0280:
+exchange/ChatGPT_Operations_Manual_Expanded_Research_Appendices_DRAFT_20261128.md.
+RAT-71 (406) ratified edition 2; installed 2fc0899 at a_p_r_i_r_DEV/OPERATIONS_MANUAL.md.
+1,685 lines, CRLF/ASCII, file form 0 faults. Claude verified word sequence identical to draft
+apart from edition/status; sections 0-10, A/B byte-identical to edition 1. Appendix C expanded,
+D preserves R1 section 4.7 and Methods A/B substantive proposals; historical material is not a
+new operational obligation. Master is ratified, do not reopen it merely for review ceremony.
+
+MANUAL DEPLOYED (407): owner Make_Installable INFRA, flag commit 16d2071; engine 75c7e6195c53...
+unchanged, updater 69f204cea1c2..., root-file fingerprint 732181fc0cc3.... QA and PROD installs
+each one infrastructure file, zero methods, backup before and after, --no-update job zero new
+forecasts/scores/series/report files in both games, no REBUILD, clean Install finished. Backups:
+QA_20261128_132158_before_install.zip, QA_20261128_132455_after_job.zip,
+PROD_20261128_132504_before_install.zip, PROD_20261128_132809_after_job.zip.
+At entry 407 all three trees held edition 2; now edition 3, see 6C. Minor observed wording "only the updater
+or the launchers differ": broaden to root files when next changing deploy/, not a separate change.
+No outstanding installed-system findings. Evidence: reviewer static inspection, accepted
+author/runner/owner reports; not independent runtime execution.
+
+## 6A. Reporting discussion and RAT-74: consensus record (entries 408-421)
+
+RAT-72 H-1 v19 and RAT-73 H-2 v14 installed/agreed at entry 409. H-1 v20 candidate
+now names the ratified design, entry 421; 387 lines, SHA-256
+465cbd02da6084479d8e0178b8554dd5d5769d0dd35b59b6875286b0ce64328e.
+RAT-75 ratified H-1 v20 at entry 422; RAT-76 ratified H-2 v15 at entry 424.
+See section 6B for subsequent milestones; read current main before reviewing or writing.
+
+Entry 410: owner's original ranking requirements not yet built in living system. Current league
+orders TOP main hits alone. Owner wants all readouts, both barrels, all agreed measures and
+clear legends. Reporting now precedes tidy. Entries 411-415: Claude proposal v0.1; reviewer
+discussion v0.1 and v0.3 (46c54c6); Claude v0.2 and v0.4 (390361b); substantive consensus
+entry 414; Claude final design v0.2 add50b6 and separate A1 candidate e7a600d.
+Owner preferred one governing document. Reviewer merged both and focused corrections in
+exchange/ChatGPT_Reporting_Design_And_Specification_Amendment_A1_CANDIDATE_v0_3_20261128.md
+(3372e4b). Claude agreed all but initial migration scope, then owner decisions clarified it.
+v0.4 9bf5ab8 (417); v0.5 30ec387 (419) settles endpoint-relative retirement, staleness,
+coverage and workbook retention. Reviewer retrieved and compared v0.5 with v0.4, changes
+only declared sections, PASS. Owner "I ratify it" 20:06, entry 421. Installed governing file:
+doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md
+at b50d220, 777 lines ASCII/CRLF, SHA-256
+c0f6b1edc52512fb7d9d8e1d395346ab2723bffa2dde6a4d591795440d400f48.
+Claude reports title/status only changed from candidate. Earlier candidates remain history,
+not alternative authority. At entry 421 no implementation yet; see 6B for code plan and S1.
+No reviewer independent runtime execution of reporting suite; owner proof, MEASURE and deployment completed (6C).
+
+Core ratified design (read full A1 for precise definitions; this is a recovery index):
+- Game-specific DRAW NUMBER only scientific time axis (MRD-12). Dates/times only
+  operational/provenance, never windows, chart axes, recurrence, staleness. No pooled games.
+- Separate src/reporting/ and reporting fingerprint, excluded from engine fingerprint;
+  all printing moves there, no real forecast/score/OV-1 recomputation on report-only path.
+  Research job computes science and both series then invokes reporting under same lock.
+  Report-only validates installed engine/method producer fingerprints, accepted results,
+  flags, stored science and series metadata via read-only checks. Refusal names what to fix;
+  no automatic rebuild, no updater; no stale report represented as current. Writes only
+  reports area (lock as existing scheme). Foreign uninstalled lists ignored, not corrupt
+  installed inputs. Missing versus legitimate empty series distinct.
+- TOP and WORST separate equally ranked tracks, same model for each target. Method-level
+  MR5/MR10 and probability measures, and MR11 pair, not duplicated as two track tests.
+  OWN_SET cumulative through endpoint T, first/last draw, n, gaps, LOW_N under 30, before/
+  after-result-on-file, status. Current methods evaluated retrospectively over their
+  available history, not a reconstruction of historical installation cohorts.
+  Fixed-grid tag derived from expected targets/minimum history; outcome-dependent failures,
+  missing expected scores, retirement at/before T or unverified selection flagged, figures
+  still shown. No old administrative or holdout machinery. All results exploratory.
+- Phase 1: MR0, MR1.RAW/Z, MR1-T, all MR4 exact/cumulative divisions, band 2-3 and any
+  prize; MR7 MAIN and PB rate/raw excess/Z; MR17.SUM and EQ Powerball only. 16 default text
+  sorts PB, 11 Oz; all measures/sorts computed even disabled. MR4.X.1/C.1 aliases, count
+  distinct tests once. 23 tests per PB track, 16 Oz before directions; count actual
+  applicable units dynamically. Both inclusive tails and separate sigmas, signed Z =
+  max(0,isf(P_up))-max(0,isf(P_lo)); unrounded keys, true competition ties, undefined
+  unranked. MR0 lexicographic then MR1 bits/draw; Z sorts raw excess secondary as A6.
+  No p-value for MR1-T or descriptive order; MR0 side reference not whole-vector p-value.
+  Zero wins need not yield neutral signed Z. Numerical log tails, no cancellation.
+- MR1 exact in principle, down/up grid brackets BOTH observed and null scores: upper
+  tail bounded by P(L >= u_obs), P(U >= l_obs); lower by P(U <= l_obs), P(L <= u_obs).
+  Monotone signed Z bounds, show one Z when same two decimals else interval; finite
+  midpoint including zero, finite endpoint if one infinite, no invented key if both
+  unbounded. Overlaps incl nonadjacent tagged order not resolved; no false ties;
+  demonstrable true ties allowed. Validate numerical bounds independently, benchmark,
+  labelled R3 N1 fallback with uncertainty if impractical. C01 tightening and C02 numeric
+  qualification in section 6B control the S2 implementation; benchmark is author evidence.
+- MR17 SUM=M+B, main variance 392/425, PB .0475; main about 95.1 percent of variance.
+  EQ=(M-1.4n)/sqrt(n*392/425)+(B-n/20)/sqrt(n*.0475), equal null variance contributions.
+  k=sqrt(6272/323) irrational; exact integer boundary and inclusive conditional tail
+  sum over b, P(B=b)*P(M>=m_obs+ceil((b_obs-b)*k)); lower analogous. Raw E distinct
+  from signed tail Z. Fair fixed-grid reference, not proof of prediction.
+- Yardsticks ideal independent median maximum illustrative, Bonferroni 0.05 scoped
+  one/both ends and all implemented distinct applicable tests independent of switches;
+  reference only, not guaranteed exploratory error bound or discovery. Dependence note.
+- Text reading view fixed core including hits per draw/excess, last ten, prize counts,
+  coverage, provenance, OV-1 start, tags; criterion details and enabled ranks; intro
+  and full legend/worked example. Full rectangular CSV/XLSX all implemented applicable
+  values and ranks incl off sorts. Phase 1 Rankings, Legends, Fair reference workbook.
+  No Excel dependency at runtime except XlsxWriter package. Later charts native draw axes,
+  detail pivot-ready, deterministic observations, no averaging ranks/p-values/sigmas.
+- REPORT_SETTINGS.ini local per tree, distributed REPORT_SETTINGS.example.ini,
+  absent defaults, unknown/invalid refuses. Install/copy never replace local settings;
+  backup/restore keeps them. Switches sorts/formats only, not science or yardstick counts.
+- Run_Reports.bat LAST / DRAW n / ALL [--workbooks], --game POWERBALL|OZLOTTO|BOTH
+  as A2; no calendar alignment. Mixed-game and invalid/no-score endpoints in code plan.
+  LAST initial migration removes old league files, makes latest only; then each newly
+  scored draw, incl catch-up. ALL explicit recalculation every scored endpoint;
+  once ALL establishes full text/CSV coverage maintain it, incl historical new scored
+  endpoints; pending failures retry. Latest workbook rolling; explicit DRAW n and
+  ALL --workbooks requests kept current; prior rolling latest removed unless requested.
+  ALL without workbooks does not create every historical workbook. Owner deletion of
+  reports folder resets LAST, does not touch science. No unsolicited delete.
+- Actual staleness by endpoint T: engine/reporting/settings/tree changes; changed
+  forecast/score/OV-1 line at/before T; relevant method added/removed/changed; retirement
+  from R<=T. Later retirement/new draw/only later method targets do not invalidate
+  earlier reports. Endpoint-relative status, cohort and tags. Conservative regeneration
+  of MORE than stale is permitted if simplest and measured cost acceptable, never less.
+  No elaborate dependency-tracking needed if cost fine. Copied PROD reports reconciled
+  under destination settings/tree identity. Inventory survives rebuild/interruption;
+  ENGINE CEASES deleting reports folder; reporting alone manages it. Invalid/disabled
+  outputs removed, stale removed then remade; pending retained; locked Excel file left
+  untouched and NOT CURRENT in made_times.csv with incomplete status. Refusal/currency
+  honest even across interruptions; scientific results stand after report failure.
+- Store prevailing OV-1 blocked reason and explicit no-block state bound to series/
+  input identity. GameRecords.cutoff always None under simple scheme: do NOT persist
+  or revive old cutoff/barrier. Preserve same-input old next-draw and OV-1 output before
+  intended legend changes. New ranking CSV rectangular, provenance via columns/side metadata.
+- One engine relocation change causes ordinary full scientific rebuild; prove each
+  forecast scientific content/digest, scores, both OV-1 series, identities/targets/
+  establishment equal, explicitly normalize only provenance/envelopes. Same-input moved
+  printouts match; XLSX semantic equality not ZIP metadata science. Back up first.
+  Rebuild loses active before-result-on-file status of older forecasts; acknowledged
+  (entry 412), not a new preservation system. If mismatch, STOP equivalence and
+  distinguish environment effects; old-code controlled rebuild only with separate GO.
+  Subsequent reporting-only installs no scientific rebuild, unless later measure needs
+  additional stored science (table separately). Existing infrastructure flag/install/
+  copy/restore/verification accommodate separate reporting identity, no new install/copy/restore tool.
+  Read-only compare_science_with_backup.py accepted in code-plan review; see 6B.
+- Phase 2 promptly: MR16 (all events, exact intervals, threshold/power; dedup only
+  identical events) and MR5 first; MR10/BOTTOM, MR11; workbook detail/highlights/charts.
+  Phase 3 MR2,3,8,9,12,13,15 and native-probability MR6/14. R3 retained, no fake
+  probabilities; approximate/unscheduled simulation caveats labelled. In-sample,
+  other N1 uses, common set/start draw, Oz supplementary diagnostic deferred.
+- MEASURE in DEV after ordinary job: LAST, ALL, ALL --workbooks separately; each game
+  and MR1 included, measure actual time. Owner removes DEV reports folders and runs ALL
+  without historical workbooks after third timing unless chooses to keep them; this is
+  explicit owner action, not automatic deletion. If cost acceptable, ALL once each tree
+  establishes intended coverage; otherwise agree finer rule before ALL. Route A
+  DEV->QA->PROD or B DEV->PROD->copy both QA chosen by owner after DEV proof.
+  RAT-77 as sequenced by entry 469: full stage 1.5 now; phases 2 and 3 afterwards,
+  subject to genuine missing inputs, then focused review of additions/changes, backups/tidy.
+
+Dependencies: owner d16fa7b added XlsxWriter to living
+a_p_r_i_r_DEV/install_upgrade_dependencies_into_venv.bat (single APP_PACKAGES list),
+renewed INFRA flag; scientific engine 75c7e6195c53... and updater 69f204cea1c2...
+unchanged, root fingerprint changed to 550edc165b44.... Owner ran installer in all
+three environments (entry 413). Per-user Python separate VERIFY passed 40 direct,
+XlsxWriter 3.3.4. Owner assumes core versions unchanged as installations <1 day old.
+Entry 414 records reviewer PyPI release-history support (NumPy 2.5.5, SciPy 1.18.1,
+pandas 3.1.1, threadpoolctl 3.8.0, BLAKE3 1.0.11 all predate installs), not proof
+of every installed environment; Claude/owner agree no further investigation unless
+phase 1 equivalence differs. Actual versions in job logs; do not initiate package
+upgrades. No code or scientific records modified by reviewer in reporting discussion.
+
+## 6B. Reporting implementation foundations (entries 422-431; historical S1 record)
+
+RAT-75 H-1 v20 installed 149aa18, entry 422. RAT-76 H-2 v15 installed by reviewer
+9432053 (handover), 51d4d69 (blurb); entry 424 records ratification. RAT-77 ROADMAP.md
+installed f2d346f, entry 427; reviewer independently read and PASS in full. Claude maintains
+status; both handovers refer to roadmap. Stage 1.5 owner review all latest reports and all
+workbook tabs, selected historical endpoints and interesting TOP/WORST performances; both AIs
+help independently verify observations. No new administration or approval framework.
+
+Code plan v0.1 (f21b657, entry 425): reviewer accepted five slices, one rebuild per tree,
+MR1 grid 0.0001 bit in principle, conservative regeneration subject to MEASURE, permanent
+read-only comparison tool. Five focused findings C01-C05. Claude v0.2 (304d6e1, entry 426)
+accepted all; reviewer read actual v0.2, PASS for S1 on owner GO, three implementation
+qualifications in entry 428. No further plan edition requested. Rehearsal of two extra
+49-minute rebuilds dropped. The design governs the plan, subsequent decisions govern both.
+
+Authoritative plan: exchange/Claude_Reporting_Code_Plan_v0_2_20261128.md. Five slices:
+S1 move all existing saved printing; engine change once for installation, same bytes.
+S2 laws, measures, sort registry and cumulative track table; no change to printouts.
+S3 rankings TXT/CSV, settings, inventory, command modes, failures, timings; replaces league.
+S4 workbook Rankings, Legends, Fair reference, RAT-80 Numbers worksheet; held-open handling.
+S5 manual, README, report README; correct Oz Lotto chance figure. All five reviewed before
+owner runs DEV (intermediate pull occurred, see 6C). Do not add work simply for administrative completeness.
+
+AT S1 COMPLETION (historical): installed DEV/QA/PROD still pre-S1, normal PROD use continues.
+Repo DEV S1 implemented (8da4330, 875e6eb), not then deployed or pulled/run. Engine fingerprint
+7010d3cec419..., reporting then ad7a6365636e..., updater unchanged 69f204cea1c2....
+INFRA flag stale by design. See 6C for present state. Only one
+normal engine rebuild per tree after all five slices, assuming no separately approved
+scientific change. No S2 engine change; do not alter shared engine files for convenience.
+
+S1 GO entry 428, implementation 8da4330 entry 429. Actual diff reviewed:
+- research/reports.py -> reporting/printouts.py, unchanged output. prevailing_status_line
+  moved to ov1_ledger.py. Job computes both series, writes science identity, then calls reporter
+  under existing lock. Fault in reporting leaves science standing and job not clean.
+- New research/science_identity.py, reporting/report_inputs.py and report_job.py; reports
+  command reuses research_command.py tree/Python checks; Run_Reports.bat. Engine excludes
+  reporting from fingerprint, deploy carries it and new launcher; no new deployment mechanism.
+  Engine no longer deletes reports folder. Existing science code unchanged. Accepted all
+  declared departures from original plan including new engine file and shared command.
+- SCIENCE_IDENTITY.json per game, plain atomic file, not chain: accepted results version,
+  last draw and full SHA-256 incl Oz supplementary numbers; engine fingerprint; installed
+  method identity/fingerprint/first target/first counted draw/retirement draw and reason/
+  last target/last scored; list and series byte size and SHA-256; foreign lists; explicit
+  prevailing_blocked string or null. Written at end of scientific pass, not reporter.
+  Removed as game begins scientific work; if interrupted no publication. Report loader
+  uses read-only results_on_file, status_of, load_variant_state, reads series; no open_game.
+  Missing or stale identities refuse, no rescoring or repairing. Full accepted-results
+  identity resolves supplementary-only changes that forecast view digest misses.
+- S1-C01 modest identity validation and missing vs legitimate header-only series fixed.
+  S1-C02 valid partial method histories kept after a completed scientific pass, identity
+  records their endpoints, job not clean; do not blanket exclude partial results.
+  S1-C03 per-game failure isolation and truthful incomplete exit addressed in S1,
+  with NOT CURRENT/pending completion in S3/S4. Corrections 875e6eb, entry 430.
+- Reviewer FINAL PASS entry 431, no further S1 correction/review round or new admin
+  validation requested. Author evidence: 298 tests pass (282 baseline + 16), eleven
+  planted faults caught (7+4), pyflakes clean, 0 file-form faults. Permanent test
+  BEFORE_S1 compares 94 files, both games, three invented methods, two jobs and retirement;
+  same bytes aside from tree path, baseline from 7b30d26. Retain in S2; deliberate output
+  changes in S3 change test appropriately. Reviewer inspected actual diffs/test logic,
+  did not independently execute tests or benchmark. Real scientific equivalence later PASS (6C).
+
+The detailed S2/S3 acceptance requirements and outcomes are consolidated in section 6C.
+The original MR1 prototype (a685fd2) is historical reference, not the living implementation.
+Retain independent mathematical review, exact known-answer oracles and proportionate tests
+where scientifically justified; no repeat of settled S2 work absent a material change.
+
+Permanent DEV-only read-only deploy/compare_science_with_backup.py
+implemented and FINAL PASS at 0c0f959 (see 6C); scientific proof helper, not install/copy/restore utility. Compare every
+forecast scientific content AND digest, score content, both OV-1 lines, method identities,
+first targets, establishment and retirement; missing/unexpected/changed records separate,
+exit 0 SAME, 1 DIFFERENT, 2 could not compare; explicitly state normalization of envelopes.
+No scientific changes excused as envelope. No change to science, tree, or backup.
+Use also for later behaviour-preserving engine changes; intentional scientific changes
+need mathematical tests, not forced equality.
+
+The phase 1 owner execution sequence is COMPLETE, not a live instruction: DEV backup, pull,
+flag INFRA, one --no-update rebuild, proof, MEASURE, coverage decision, then route B.
+RAT-77/entry 428 required proof AND measurements before QA/PROD; this order was observed.
+See 6C for actual evidence. No reopening or repeat. Stage 1.5 now, then phase 2/3
+reporting only, on owner's GO, then focused review. Entry 469 and section 6D control.
+No owner PC operations on a review PASS.
+
+## 6C. Reporting position and evidence (entries 432-472)
+
+Authority and deployment:
+- RAT-79 H-2 v16 installed (b7fa49f handover, 9100a19 blurb), entry 432.
+  RAT-78 H-1 v21r1 installed caf05e4, entry 433; new Claude takeover/GO for S2 entry 434.
+  RAT-81 H-1 v22 installed 2ae0a9b, entry 444. H-2 v17 RAT-82 entry 445.
+  H-2 v18 RAT-83 entry 448 (551d7c0/4b5e144); H-2 v19 RAT-85 entry 455
+  (8407e88/bf1940f); H-1 v23 RAT-86 entry 456. H-1 v24 RAT-87 entry 467;
+  H-2 v20 RAT-88 entry 468 (5a86bed/016597e); H-1 v24 two H-2 pointers corrected
+  by Claude at owner's word, no other change. H-2 v21 candidate superseded by v22,
+  advance-ratified in reviewer chat; actual RAT to be recorded by Claude.
+- S1 FINAL PASS 875e6eb (431); S2 FINAL PASS a7c096b (439); S3 FINAL PASS 28b0b26 (443).
+  S4 b007c88/45d40c0 FINAL PASS entry 448. S5 d434ef9/e5f92a4 FINAL PASS entry 451.
+  Manual edition 3 RAT-84 and proof tool GO entry 452; proof 18f8495/0c0f959
+  FINAL PASS entry 455; manual addition ratified, no reviewer code changes.
+- Owner DEV GO entry 457; route B selected 458; proof SAME entry 459; MEASURE 460;
+  coverage decision 461; summary correction e9be34c entry 462 FINAL PASS 463;
+  DEV final reports 464; PROD install 465; QA copy 466. All done.
+- All three trees now engine 7010d3cec419..., updater 69f204cea1c2...,
+  reporting cccbfe58b8e0..., manual edition 3, same accepted results through
+  PB 1593 / Oz 1710, 40 variants and 80 tracks/game, 449/236 scored endpoints.
+  All text/CSV endpoints and latest workbook. No phase 1 execution hold remains.
+  Normal owner PROD jobs continue. No new phase 2/3 implementation GO assumed.
+  Entry 467 (6b81d09) updates H-1 v24, README, manual edition note and backup size,
+  continuity and installed handovers. Documentation only; no result fingerprint
+  change. Master manual/README newer than installed copies by these small edits;
+  carry them on next ordinary install, no extra installation or rebuild.
+- Owner's accidental earlier pull into DEV without execution was accounted for by
+  comparing stored pre-rebuild science, not source bytes. No reset or undo occurred.
+- Owner's separate backup batch discussion: NTFS compression inheritance tested on
+  dummy files with /IT /COPY:DAT /DCOPY:DAT /MT:1; repeat Robocopy RC0, not proof
+  of literal zero transferred bytes. Outside project code; no PC action authority.
+
+S2 accepted implementation (9413a82 original; a7c096b corrections; entries 434-439):
+- reporting/fair_laws.py, measures.py, track_table.py and law/measure tests. Actual
+  original and corrective diffs independently reviewed; S2-C01 through C04 CLOSED.
+  386 tests, 55/55 planted faults caught, pyflakes and file-form clean (author evidence).
+  BEFORE_S1 94-file digest unchanged at S2. No independent full suite run.
+- C01: MR1 direct inclusive upper/lower tail recurrences for each directed grid
+  (RarityTails), not query-dependent lump/partial sums. Same request bit-identical alone,
+  latest/all. Grid 0.0001 bit. Multinomial own-profile mass exact integer combinations
+  and powers then divide once; add to both lower bounds only when l_obs < u_obs.
+  Outward allowance for n only: 4*(n*(D+2)+1)*2^-53; complementary tails checked.
+  No false ties from rounding or request-dependent outward bounds. Preserve.
+- C02: MR1.RAW exact Fraction of wins/n before float; MR17.EQ raw exact signed square
+  excess^2/variance, with sign, for true equality; display E via sqrt. Competition
+  ties only demonstrable equality; distinct equal provisional keys stable identity
+  order; overlap all nonexact pairs; neither finite end unranked. Keep unrounded keys.
+- C03: inside declared grid INSUFFICIENT_HISTORY is missing, selection unverified.
+  Before grid not expected. Partial valid history retained; no-score not ranked.
+- C04: conservative log threshold 1e-290*(1+1e-6), retain actual bound, nominal
+  text display qualified. MR7/4 exact discrete law, stable log binomial tails and
+  ndtri_exp; MR17.SUM independent main/PB convolution; MR17.EQ integer boundary
+  with sqrt(6272/323) handled exactly, equality inclusive. No arbitrary precision claim.
+  Signed Z bounds, positive excess >= +x; negative deficit <= -x. Both tails inclusive.
+  Author tests include exact profiles, extreme SUM/EQ, equal rate/E ties and request
+  invariance. Numerical changes only on material correctness grounds.
+- Author timings 449-draw histories: corrected laws ~24s latest, ~30s all; not
+  independent measurement. No performance optimisation before DEV MEASURE.
+
+S3 accepted implementation (638f0df original; 28b0b26 corrections; entries 440-443):
+- New report_settings.py, inventory.py, ranking_reports.py, settings example and
+  tests; report_job.py and printouts.py changed; deploy/tree_parts.py carries example;
+  compare_with_frozen.py explicitly no longer compares obsolete league/README.
+  No engine change. Architecture independently checked: engine invokes reporter after
+  science identity; independent Run_Reports only reads accepted science, writes reports.
+  Owner explicitly asks reviewer to keep checking this boundary in S4/S5.
+- REPORT_SETTINGS.ini local, never overwritten by install/copy, backed up; absent uses
+  defaults. [formats] text/csv/workbook; [text_sorts] exact identifiers on/off, unknown/
+  duplicate/invalid/default-section entries refused. Example 322+ lines: plain-English
+  multi-line comments immediately above EVERY setting, blank lines, meaning, order,
+  qualification, games, default. Registry-derived descriptions, no duplicated catalogue.
+  MR4.ANY alias C.9 PB and C.7 Oz. 16/11 default text sorts. Switches outputs only;
+  every implemented applicable measure calculated when building a full ranking table.
+- One atomic REPORT_INVENTORY.json per game. Binds tree, reporting/engine fingerprints,
+  method roster/identity/fingerprint/first target/establishment/retirement/status, foreign
+  and held lists, accepted results prefix, forecast/score list lengths and SHA-256,
+  text sort digest, held endpoints, reported_to, complete, workbooks_asked, pending.
+  Earlier bytes changed/removed, method/status or tree changes => all stale (accepted
+  conservative regen). Earliest appended target F => tables/text from F, workbook
+  from F-1 for forecast or F for score. Text sorts change only text. No need for finer
+  currency machinery before MEASURE. OV-1 series not in ranking inventory because
+  ranking columns use method establishment status, not series lines; OV-1 and next
+  printouts made each run. First migration removes league, starts latest.
+- Seven S3 readings accepted: refusal writes nothing and explicitly says existing
+  reports cannot be certified current; LAST includes latest and catch-up endpoints;
+  DRAW n asks its workbook without moving reported_to; earlier result byte changes
+  invalidate all; OV-1 exclusion above; workbook bookkeeping in S3, files implemented S4; two
+  updater tests use ranking formats off because extreme invented prizes (~1200 bits)
+  cause ~5min MR1 walk unrelated to updater tests. No numerical accuracy reduction.
+- Corrective C01: reciprocal "1 track in N" from log; kept bound and log in CSV, not
+  nominal; correct signed Z direction and bounded example. C02: CSV foreign/held lists,
+  cutoff qualifications shared with preamble; owner accepted one companion explainer
+  per game entry 442, rank_<GAME>_csv_columns.txt under reports, whenever csv enabled,
+  removed when csv off. Not per endpoint; no prose rows. fixed_columns, TAIL_PARTS,
+  RANK_PARTS, csv_header and registry definitions shared with Excel Legends in S4.
+  C03 alias/default correction. C04 format notes and shared law/table failure names
+  game/endpoints/formats/fault, leaves pending, still makes independent printouts;
+  incomplete exit. Accepted limit: automatic research job does not print informational
+  notes because engine call has no say; failures are reported in both paths. Do NOT
+  edit engine merely for informational notes. Standalone prints both.
+- Complete corrective diff and tests independently inspected; FINAL PASS 443.
+  Author evidence 442 tests (431 before), 15/15 corrective planted faults (32/32
+  original S3), unchanged 20 moved printouts, pyflakes clean, 287 tracked files form
+  clean. No independent full run. Author benchmark 80 invented PB tracks, 449 endpoints:
+  latest laws 25s; ALL laws 32s, tables 12s, text 37s, CSV 10s, 451 MB text. No actual
+  DEV MEASURE yet. All C01-C04 closed, no further S3 work.
+
+RAT-80 binding Numbers worksheets (830cda1 entry 438; full v0.4 governs):
+- One game-specific sheet in its existing per-endpoint workbook: "Powerball Numbers"
+  or "OZLOTTO Numbers". Two bold header rows; row 1 merged/wrapped current draw T
+  and next T+1 heading over identities; Actual T, Forecast T, Won, Next T+1 groups.
+  Row 2 short wrapped headings. Order: blank, unambiguous method/variant identity,
+  declaration title, TOP/WORST, blank, 7 actual mains + PB or 3 supps, blank,
+  7 current forecasts + PB if applicable, blank, Division, blank, 7 next forecasts
+  + PB if applicable, blank, Current status, Next status. No predicted Oz supps.
+- Actual from accepted raw results in recorded drawn order (not sorted scoring
+  outcome), supps source order. Repeat actual every row. Current/next forecasts from
+  stored TargetFacts.sets in stored best-first TOP/worst-first WORST order; this is
+  ranking order, not physical draw sequence. Division from stored score: numeric
+  0 no prize, blank unavailable. Declaration title, provenance facts.result_on_file.
+- All Rankings tracks including retired plus variants first targeting T+1; stable
+  identity order TOP immediately WORST; blanks unavailable, explicit status for each
+  target (before/after on file, too little history, method failure, unscored,
+  retirement, first target, not made yet). No dates. Actual T and next forecasts T+1
+  never used to alter stored scientific computation.
+- Fixed light green on current forecast main matches and PB match (separate barrel),
+  light blue on Oz supp matches; membership, not positional; both TOP/WORST; no
+  highlight actual or next cells against later outcomes. Numeric cells, group shading,
+  blank separators, freeze two headings and identities, practical widths/wrapped
+  titles, key below rows and in Legends. No formulas or conditional formatting.
+- Inventory T+1 dependency (already S3): added forecast F makes workbook T>=F-1 stale;
+  changed/removed earlier lines conservatively invalidate all. Score at T+1 alone
+  does not stale T workbook. Text/CSV endpoint T unaffected by purely T+1 data.
+  Use existing inventory; no new cache, setting, command, dependency or engine edit.
+
+S4 accepted implementation (b007c88 original; 45d40c0 corrections; entries 445-447):
+- New reporting/workbook.py and tests/test_research_reporting_workbook.py, xlsx_read.py
+  (standard ZIP/XML reader, no Excel or additional dependency). Changed ranking_reports,
+  report_job, printouts, DEV-only deploy/file_form.py (.xlsx binary) and tests.
+  Actual implementation and relevant tests inspected; complete corrective diff inspected.
+  No engine file; engine fingerprint 7010d3cec419 unchanged; updater 69f204cea1c2;
+  reporting b0f3ed1d4a14. No independent execution or Windows Excel testing.
+- One common typed row builder ranking_reports.table_values, csv_cell and workbook
+  cell_value serializers; numeric cells numeric, strings explicitly strings, no formulas.
+  Rankings moves line/readout first, freezes them and heading, Excel table filters;
+  other columns in CSV order. Legend uses fixed_columns/TAIL_PARTS/RANK_PARTS/registry,
+  examples for every sort, tags, TOP/WORST, retrospective warning and Numbers key.
+  Fair reference gives division probabilities, odds, bits, expectations, tails, Z,
+  conditional yardsticks; C02 adds rule_lines/qualification_words from existing
+  evaluation.divisions constants, classification_cells and division, not duplicate
+  prize rules. Test compares with independent hand-written expected qualification words
+  for both games. RAT-80 Numbers implementation accepted in full: source raw draw
+  order, stored forecasts and stored division, status/provenance, both readouts, fixed
+  highlighting, no cross-barrel or next-result highlight, layout and key. See RAT-80
+  summary above; no scientific recomputation.
+- Underflow correction accepted: chance_and_log uses sys.float_info.min as common
+  NORMAL number threshold, because Excel does not support subnormal range; not an
+  arbitrary mathematical bound or binary64 underflow threshold. Positive exact tail
+  below this: None / "-" in CSV and Rankings with finite logarithm retained; genuine
+  zero bound: 0.0 / -inf; unknown lower end of BOUND: "-" / "-". Explanation in
+  shared definitions. No change to laws, sigmas, Z, ranks, actual 1e-290 bound.
+  Author comparison to S3: 55/55 text reports byte-identical, CSV differs only in
+  affected positive underflow cells. Both tails tested; preserve.
+- Workbook retention: latest plus requested DRAW n and ALL --workbooks; ALL alone
+  adds no requests, retains previous requests; old latest removed unless asked.
+  Disabled workbook request explicitly explained, request retained. Existing
+  Staleness and inventory pending/coverage, T+1 threshold consumed in same transaction
+  (score T+1 alone not stale T workbook). No new inventory machinery.
+- Stale files removed first, then made. PermissionError on held-open workbook
+  retains old bytes, names game/draw/workbook/cause, marks NOT CURRENT in made_times.csv,
+  draw pending, incomplete; other outputs/games continue. Obsolete locked workbook
+  retried for removal. Missing XlsxWriter explicitly named, remedy in diagnostics;
+  other formats continue. C03 now catches other OSError from write_bytes, reports
+  cause and returns failure, pending retry; temporary removed on write/replace
+  OSError. Test plants full-disk failure at os.replace for workbook only; no partial
+  workbook, text/CSV/printouts made, incomplete, retry succeeds. Do not claim actual
+  Windows Excel lock test or recovery from complete disk failure; author mocks.
+  Existing per-game generic failure/refusal still applies. format_notes workbook
+  line complete; automatic research job informational-note limitation accepted.
+- C01 removes erroneous "only" statement about manual sort vs rank: XLSX serialization
+  16 significant digits, Excel about 15; secondary keys, MR0 lexicographic keys and
+  prize rarity, brackets/provisional keys, derived criteria and exact ties explain
+  differences. Rank columns authoritative for computed order; no rank code change.
+- All seven readings accepted: identity columns first; precision as C01; empty
+  Numbers cells versus "-" in Rankings; whole draw remade on held-open retry;
+  write only when bytes differ subject to A10 stale-first removal; .xlsx binary in
+  checker, RAT-49 text unchanged (may name in tidy, not a new approval step);
+  fixed practical number/title widths and content-sized identity columns, wrapped
+  status/title. Fixed creation metadata, no scientific date axis. Actual visual
+  readability and Windows Excel behaviour to owner review, not claimed tested.
+- S4 conditional pass then FINAL PASS after corrective diff; C01-C03 CLOSED; no
+  further correction or redesign. All seven readings remain accepted, RAT-80 PASS.
+  Author evidence 467 tests at original, 39/39 planted; 469 after corrections,
+  7/7 corrective planted faults, pyflakes clean, 290 tracked files form clean.
+  80 invented tracks per workbook ~0.3s/0.25 MB; no real MEASURE yet. Do not optimise.
+
+S5 accepted implementation (d434ef9 original; e5f92a4 corrections; entries 449-451):
+- Master a_p_r_i_r_DEV/OPERATIONS_MANUAL.md edition 3, tree README, generated reports
+  README; .gitignore local REPORT_SETTINGS.ini, dev_tools.py header. No engine change.
+  Section 2 and related sections updated, no obsolete league instructions as live.
+- C01 exact theoretical laws evaluated numerically; MR1 brackets, convolved extreme
+  bounds, common numeric range with retained log; MR0 side reference not p-value,
+  MR1-T no Z; correct MR4 Oz C.7 = ANY, X.7 both games, 8/9 PB only. Oz main
+  expectation 49/47 = 1.043 (not 49/45). C02 before-result provenance caveat restored,
+  rebuild makes historical records retrospective without changing forecast content.
+- C03 Numbers key and stored actual/forecast order, colors and no cross-barrel or
+  next-draw highlighting, division zero vs unavailable. C04 expected missing files,
+  workbook off request retained, ALL cost not measured, exit1 incomplete, inventory
+  read for coverage/currency not scientific figures; foreign/held and rank qualifiers.
+  All four CLOSED, FINAL PASS. Author 469 tests, pyflakes/file form clean.
+- RAT-84 manual ed3 ratified entry 452, proof addition approved in advance if PASS.
+
+Proof tool accepted (18f8495 original; 0c0f959 correction; entries 453-454):
+- DEV-only deploy/compare_science_with_backup.py, tests/test_research_compare_science.py.
+  Reuses enter_tree and existing backup find/check; requires idle tree, refuses if
+  TREE.lock exists, no lock/write, direct ZIP reads; owner invokes manually. Never
+  add to routine jobs, install gates, new BAT, schedule, cache or admin process.
+  Intended for infrequent behaviour-preserving engine changes, Python/scientific
+  dependency changes, profiling/acceleration changes, or a specific discrepancy;
+  not for ordinary jobs, reporting-only changes, new methods or intentional changes.
+- Compare accepted results master bytes both games, each forecast/score list including
+  foreign, both OV-1 series, headers and all records keyed by strictly ascending
+  target/draw, types and values exact canonical JSON. Report missing/unexpected/
+  changed separately with counts and first 20 examples; no need for exhaustive
+  diagnostics. No report comparison; SCIENCE_IDENTITY and INFRASTRUCTURE metadata
+  excluded, print engine fingerprint from stored INFRASTRUCTURE. Not a general
+  integrity checker or mathematical oracle; compare existing valid completed histories.
+- C01 method roster from VARIANT.json/method.py and IN_PLACE_SINCE/I_AM_RETIRED
+  bytes exact, including missing/unexpected and changes beyond latest draw.
+  C02 order/duplicates refused, exact JSON types (true != 1, int != float);
+  refuse science with missing master on both sides. C03 MADE_LATER requires
+  target <= last accepted draw, audit counts nonnegative integers and totals.
+  C04 manual corrected incl. environment, routes, TIME and MEASURE cleanup.
+- Five permitted normalisations only, printed with use counts:
+  TIME on forecast/score envelope time (both present);
+  COMPUTED_IN may change to this DEV role/root;
+  RESULTS_FILE old version/hash in current game's version ledger to current
+  version/hash (exact permitted_view_digest, forecast content/digest and score
+  content still required);
+  MADE_LATER forecast false->true only for target on file now;
+  AUDIT_SPLIT both OV-1 series audit only, counts integer >=0, totals unchanged,
+  after not decreasing, role counts only grow for current DEV. No other changes
+  forgiven; envelope.detail exact. Never silently normalize scientific differences.
+- Added informational environment from last JOB_LOG line recording Python/packages
+  in both, differences printed, no impact on verdict: ACCEPTED. Retain whole output.
+  This is recorded job environment, not an independent fresh environment inspection.
+- Exit 0 SAME, 1 DIFFERENT, 2 NOT COMPARED; no installation on 1 or 2.
+  All four C01-C04 CLOSED. Author evidence 526 tests, 57 focused, 40/40 planted
+  faults, pyflakes/file form clean (292 tracked files). Independent full original
+  code/tests and corrective diff inspected, no independent execution. FINAL PASS.
+  Owner asks sufficient functional correctness, not fancy/perfection; both agree
+  objective scientific research not perfecting supporting software. No more tool
+  work; manual advance ratification condition met. No new framework or extra tests.
+
+Completed phase 1 owner evidence (entries 457-466; no repeat):
+- Entry 457 (9807b05) owner DEV GO. Entry 458 route B DEV->PROD->QA after DEV proof
+  and MEASURE, owner executes. Old QA/PROD results preserved for ordinary replacement,
+  not manually deleted. DEV backup T:\a_p_r_i_r_backups\DEV\DEV_20261129_200124_on_demand.zip.
+  Pull 37dc57a..9807b05; INFRA flag commit 28d040d. DEV --no-update job 20:06-20:59
+  (53 min), both games rebuilt, 80 stored method results deleted/recreated.
+  PB 15198 forecasts/15158 scores; Oz 6678/6638; prevailing OV-1 PB
+  0.983267352796 (1592-1593), Oz 0.997794221022 (1709-1710). LAST 19/14 report
+  files; after-job backup DEV_20261129_205932_after_job.zip; job finished.
+- Entry 459 e412977: proof against PRE-run ZIP, RESULT: SAME exit 0. Old engine
+  75c7e6195c53... -> 7010d3cec419...; methods 40/40, IN_PLACE_SINCE and I_AM_RETIRED
+  identical. Accepted masters byte-identical version 5, PB through 1593/Oz 1710.
+  PB forecasts 15198, scores 15158, prevailing 2, exploratory 449 (30807 lines);
+  Oz 6678, 6638, 2, 236 (13554 lines). Total 44361 scientific record lines,
+  excluding headers/method metadata. This corrects the reviewer's earlier arithmetic
+  summary of 44363; the original per-kind counts and verdict are unchanged.
+  Each list missing 0, unexpected 0, changed 0. TIME only on every forecast/score;
+  no COMPUTED_IN, RESULTS_FILE, MADE_LATER or AUDIT_SPLIT needed. Recorded Python
+  3.15.2, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.1 same; only XlsxWriter absent
+  ->3.3.4 (owner 28 Nov install, reporting only). A12 proof PASS, reviewer
+  checked decision record/relayed owner evidence, not independent PC execution.
+  No further proof/rebuild needed. Keep baseline backup/evidence.
+- Entry 460 actual MEASURE in DEV, both games: LAST nothing stale under 1 second
+  reported (individual reading counters 0.9/0.4s; approximate, not precise wall
+  measurement); ALL 21:06-21:09 about 3 min, PB ~134s / 455 MB / 7644 files,
+  Oz ~34s / 124 MB / 2843 files; both 579 MB / 10487 files. ALL --workbooks
+  21:17-21:22 about 5 min, PB ~239s / 548 MB / 8092 files, Oz ~66s / 153 MB /
+  3078 files, both 701 MB / 11170 files. PB workbook ~0.25s/0.21 MB, Oz
+  ~0.14s/0.12 MB. Original tables/CSV counter collided, so count it once in
+  summed timing; wall clock independently recorded. CMD echo %time% on one
+  compound line expands once, not valid elapsed time; use actual START/END.
+  Owner accepts costs; no optimisation/default-sort reduction.
+- Entry 461 owner chooses every draw's text/CSV and latest workbook in ALL THREE
+  trees. Historical workbook on demand DRAW n --game GAME; retained request.
+  DEV experimental all-workbook folders deleted while idle (both reports only).
+  Do not repeat deletion in routine operations. ALL keeps all covered current.
+- Summary fix e9be34c (462), record b33de80; FINAL PASS 463 (7361f02).
+  report_job.py TABLE_ROWS_SECONDS distinct from inventory.TABLES CSV timer;
+  OTHER_FILES_WRITTEN only printouts plus CSV companion (README/made_times
+  bookkeeping not counted); existing research job total unchanged. Manual measured
+  times, retention/route B updated, no scientific/report figure changed; engine
+  and updater unchanged, reporting cccbfe58b8e0. Author 529 tests (3 new), 3/3
+  planted faults detected, pyflakes/file form clean 292 tracked files. Reviewer
+  inspected complete diff, relevant code and copy implementation. No repeat proof.
+- Entry 464 DEV pull 28d040d..7361f02; flag INFRA commit 010b802; Run_Reports ALL
+  21:38-21:41: PB 7634 ranking files/449 draws, Oz 2833/236, 7 other each.
+  Actual table/CSV timers PB 17.4/15.2s, Oz 4.9/4.8s; totals ~162/39s,
+  run variation normal, ~3 min both. Summary corrected on owner's PC.
+- Entry 465 PROD Install --show then Install PROD: 19 infrastructure files
+  added/replaced, 1 removed, 0 methods; backup PROD_20261129_214412_before_install.zip;
+  own job 21:44-22:39 (55 min), engine rebuild both games, same forecast/score
+  counts; prevailing start PB 1594/Oz 1711, no lines yet (local establishment
+  intentional); LAST 19/14 report files; PROD_20261129_223856_after_job.zip;
+  install finished.
+- Entry 466 PROD ALL 22:40-22:43, PB 7634/449, Oz 2833/236 ranking files,
+  18/13 removed/remade, current. QA Copy_From_PROD both from DEV: pre-copy backup
+  QA_20261129_224343_before_copy_from_PROD.zip, software copied, 14 accepted
+  results files and 10654 computed result files. QA job 22:45-22:53 NO rebuild,
+  0 forecasts, 0 scores, 0 series files written; reports remade QA's own
+  (7640/2839 report files); job and copy finished. QA now inherits PROD
+  establishment and retirement, no prevailing lines yet, not DEV's cohort.
+  Both engines and reporting fingerprints same; no STOP. Reviewer read entry
+  466 and accepted completed route B, no extra proof/rehearsal/corrections.
+- Owner on-demand backups afterwards: DEV 116984962 bytes, PROD 115977535,
+  QA 115949767; about 116 MB/tree vs 14-17 MB before, ~100 MB compressed reports.
+  T: 3.1 TB free. No automatic deletion, new retention scheme or management
+  machinery; owner removes old backups as needed. Fresh verified full project
+  and tree backups still required before tidy, after reporting/owner review.
+
+NEXT (only new work on owner's GO):
+- Practical owner review stage 1.5 IN HAND, entry 469. See 6D. Latest both games' reports and
+  every workbook tab; selected historic endpoints and interesting TOP/WORST
+  performances. Independently verify observations against stored data and exact
+  definitions, distinguish exploratory retrospective rankings from predictive
+  claims; no lottery site or real updater. Do not manufacture formal findings.
+- After stage 1.5, phases 2 and 3 promptly per RAT-74 A13/R3, not a new system or redesign.
+  Phase 2 MR16 first (all specified R3 events, intervals, detectable-rate and
+  power examples, distinct tests/aliases), MR5 whole ranking, then MR10,
+  MR10.BOTTOM, paired MR11; long-form draw-detail/pivot-ready data, fixed
+  observations criteria both directions (not forced five), Excel charts,
+  draw number only scientific axis. Phase 3 MR2/3/8/9/12/13/15; MR6/14 only
+  where own probabilities supplied. Preserve native probability/capability
+  distinctions, calibrated reference and uncertainty; do not invent N1
+  replacement or silently omit required reference. If stored science genuinely
+  insufficient, table only that issue. No engine changes for convenience,
+  scientific rebuild or equivalence repeat for reporting-only changes. Existing
+  deployment and report regeneration mechanisms; no additional admin gate.
+  Actual code plan and independent mathematical review in proportion to risk,
+  owner GO; manual/README and handovers current at milestones.
+- After phases 2/3, focused review of their additions and consequential changes;
+  no repeat full stage 1.5. Complete before stage 2 backups and stage 3 tidy.
+  Do not treat phase 1 completion as authority for deletion or new methods.
+  See 7 and 7A; retain deferred research and coding/roles discussions.
+
+## 6D. Live stage 1.5 owner review and independent starting-sort advice
+
+Authority: entry 469 (930e613) records the owner's agreement with reviewer:
+- Full stage 1.5 of phase 1 NOW, with both AIs; not a time-limited half-hour check.
+  Observations inform phases 2 and 3, which follow on owner's GO, then focused
+  review of additions and consequential changes only. No new admin framework.
+- Owner subsequently says he starts with Claude leading what to examine unless
+  reviewer objects; reviewer agrees. Claude guides report reading; ChatGPT adds
+  independent scientific interpretation/verification, not another routine gate.
+  Owner's curiosity directs exploration. No need to duplicate Claude's walkthrough.
+- Review latest PROD reports and all tabs of both workbooks, selected historical
+  reports and interesting TOP/WORST. Use actual supplied records when interpreting;
+  never invent actual values or look up lottery results. All retrospective and
+  exploratory; no claim of predictive skill from striking rank alone.
+- Phase 3 remains the agreed scientific programme, not quietly discarded because
+  it is harder. Table genuine missing inputs or mathematical limitations only;
+  simulation work outside established scope needs separate design/owner decision.
+
+Stage 1.5 discussion (30 Nov; entries 470-472 and contemporaneous AI exchange):
+Owner finds Rankings sheet's 517 columns difficult to navigate (80 tracks per
+game, rank column per sort). Requested three design-based starting sorts per AI
+and per game. Claude's picks withheld until ChatGPT answered; reviewer read only
+REPORT_SETTINGS.example.ini and RAT-74 definitions at 29bc417, NOT actual rankings
+or Claude's choices. No code review requested. Keep this independent choice fixed
+as recorded; do not retroactively tune it in light of real performance.
+
+Reviewer choices, in preference order:
+  POWERBALL: 1 MR7.MAIN.Z; 2 MR1.Z; 3 MR7.PB.Z.
+  OZ LOTTO:  1 MR7.MAIN.Z; 2 MR1.Z; 3 MR4.ANY.Z.
+Reasoning:
+- Best means sensitivity to potentially genuine predictive departures first,
+  meaningful prize performance second, not actual monetary return or a
+  universally optimal test. No universally most powerful statistic for all
+  alternatives. Z measures historical unusualness accounting for n, not
+  necessarily effect size or future predictive advantage. Inspect n and rates too.
+- MR7.MAIN.Z uses every main match including non-prize draws, useful for weak
+  sustained changes in match counts. Same first for both games.
+- MR1.Z weights all prize divisions by fair-draw bits of surprise; calibrated
+  (bounded where necessary) tail, accommodates unequal n; not dollar winnings.
+- MR7.PB.Z isolates the second barrel, avoiding dilution by main performance.
+- MR4.ANY.Z directly addresses repeated entry into prize-winning territory.
+- MR17.EQ.Z closest alternative for Powerball: equal variance contribution
+  of both barrels, useful joint view, but single-barrel effects can be diluted.
+  MR17.SUM.Z about 95% main variance, substantially redundant with MAIN.Z
+  for navigation. Neither rejected as a research measure.
+- MR0 lexicographic rare win can dominate, side reference not overall p-value;
+  MR1-T owner preference 90/7/3, rare events/no significance reference;
+  rare top-division C.1 etc low sensitivity to weak effects at modest n;
+  exact division X.d can fall when wins move to higher prizes;
+  RATE extreme in short histories, RAW accumulated total favours opportunity
+  for longer histories. All retain legitimate secondary uses.
+- Examine both positive and negative tails; no conflation of WORST track
+  identity with bottom rank. Interpret signed Z, MR1 brackets/provisional tags,
+  n/coverage/selection/retirement, yardstick/multiplicity, correlation and
+  retrospective design. A large retrospective Z is not prospective validation.
+
+Independent choice comparison, subsequent Claude relay:
+- Claude's initial Powerball: MR7.MAIN.Z, MR17.EQ.Z, MR1.Z; initial Oz Lotto:
+  MR7.MAIN.Z, MR4.ANY.Z, MR1.Z. Five of six selections overlapped (not all
+  positions). Claude then agreed to the reviewer's exact three and ordering
+  in both games, on design grounds, not real results. Preserve initial answers
+  and distinguish independent choices from final consensus.
+- EQ sum of standardised MAIN and PB totals gives useful whole-ticket view,
+  but separate barrel scores contain the underlying information; one-barrel
+  effects can be diluted in EQ. Under fair draws fixed n, underlying standardised
+  totals are independent and unit variance, so correlation of either with E
+  is 1/sqrt(2); not necessarily exactly true of discrete signed-Z transformations.
+  No correlation number necessary in Legends. PB hits coarse at probability
+  1/20 per draw; limited resolution and ties, still important separate view.
+- Claude's illustrative sensitivity calculation (Fisher noncentral hypergeometric
+  tilt, 450 draws, +10% main hit rate gives roughly main Z +3.1 vs any-prize
+  Z +0.5) is alternative-specific, author-supplied illustration, NOT independent
+  verification or general power claim; MR16 later supplies proper power context.
+
+Final navigation consensus (entry 470 and proposal 471-472):
+- Three bright orange shades, strongest first, for agreed rank columns:
+  PB MR7.MAIN.Z, MR1.Z, MR7.PB.Z; Oz MR7.MAIN.Z, MR1.Z, MR4.ANY.Z.
+- Pink PB MR17.EQ.Z additional whole-ticket view (both liked it), not a
+  disagreement colour. Yellow MR1-T whole group, other groups alternating pale
+  shades. Former pink disagreement and orange-red overlap scheme superseded.
+- Legends: "AGREED SORTS - preferred for detecting potential predictive
+  advantages"; "independent initial choices followed by agreement through
+  discussion". Navigation, not statistical selection or evidence of superiority,
+  no claim of universally most powerful sorts or high-ranked tracks having edge.
+  All measures retained, no change to yardsticks, multiplicity or computations.
+- Blue "most interesting this draw": owner's proposal to find sorts whose
+  top-ranked tracks agree most. NOT designed, no implementation authority,
+  phase 2 scientific question (Claude Fable). Fixed stated rule with fair-draw
+  reference, ability to highlight nothing at all. Rank agreement alone is not
+  additional evidence; related statistics mechanically agree. Reference must
+  preserve dependencies between measures AND tracks (shared outcomes and
+  correlated forecasts), and account for applicable search over groups,
+  endpoints or cutoffs. Details to be agreed later; no premature simulation
+  or administrative framework. Distinguish data-dependent blue from fixed colours.
+
+## 6E. Immediate presentation slice (GO 471, consensus 472)
+
+Owner observations entry 470; GO entry 471 main 3d0be72: one small reporting-only
+slice NOW, before phase 2. Reviewer agreed in preceding chat, recorded entry
+472 (4ba1df8). Claude Opus implements, then independent reviewer reads actual
+code and focused evidence. No code at this cutoff. No new phase 2/3 GO.
+The owner corrected opening order before reviewer agreement; entry 472 supersedes
+entry 471's proposed MR7.MAIN.Z secondary key. Scope items 1-6 and 8 only.
+
+1. FAIR REFERENCE formats: chance per draw '0.000E+00'; one in '#,##0.00';
+   bits of surprise '0.00'; fair expectations '0.000'. Rankings all probability
+   columns (P_up/P_lo, bounds, MR0 side reference) scientific notation
+   '0.000E+00'; logs '0.000', sigmas/Z '0.00', counts whole. Use shared
+   column kind, full stored numeric values unchanged; preserve unavailable
+   markers, underflow/bounds and numeric vs string distinction.
+2. NUMBERS: pale gold fill for nonzero Won / Division, distinct from green
+   main/PB membership match and blue Oz supplementary match. Zero/blank
+   not highlighted. Existing Numbers definition RAT-80 unchanged.
+3. RANKINGS grouping: identity/core first, then each measure in registry
+   order with value, tails, Z, then its sorts' rank and tags. Shared column
+   definitions drive CSV and workbook; CSV column order intentionally changes,
+   companion text follows. CSV row order stays method order for across-draw
+   comparisons. Check existing consumers (if any) for positional dependencies;
+   no compatibility layer, parallel definitions or schema machinery.
+   Whole group fills including headers, MR1-T yellow, others alternating pale.
+4. LEGENDS: every column heading by its own name in sheet order, about 500
+   entries now, not merely patterns. Label sections "the measure", "the sort",
+   "worked example". Generate from shared definitions where practical, avoid
+   duplicate manually maintained scientific descriptions.
+5. RANKINGS opening order: MR1-T rank ALONE, ties in method order. Deterministic
+   stable opening order, no secondary MR7.MAIN.Z or other sort. Owner wants
+   single sort he can reproduce by clicking. Do not guarantee Excel's interactive
+   tie-order behaviour. Current owner observation all MR1-T tied rank 1, so
+   initial method order; future top-division wins can change opening view.
+   CSV remains method order; no changes to any rank/tie calculation.
+6. LEGENDS rank explanation near top: actual track count (80 currently, not
+   permanent maximum), rank 1 best for criterion, competition ranks and gaps
+   e.g. 76,76,76,79, unavailable ranks. Explain opening order, sorting and
+   "A descriptive order. It selects nothing."
+8. AGREED rank columns orange shades as 6D, PB EQ pink, override group shades
+   on those columns only. Legends exact label/rationale above, MR1-T owner
+   preference, coarse PB; no claim of superior power. Colours illustration,
+   implementation shades left to Claude.
+
+Excluded 7 blue highlights (phase 2 design). All calculations, values, ranks,
+ties, tags, scientific data and engine unchanged. CSV changes only column order
+and companion description, not row identity/values. Reporting fingerprint
+changes; normal report regeneration in each tree (~3 min measured baseline).
+No scientific rebuild, repeat proof, performance campaign, new admin machinery.
+
+Review expected: actual complete diff and relevant shared definitions, workbook,
+CSV and Legends generators; proportionate tests for formats by kind, grouping
+and header alignment, every heading in Legends, deterministic opening order
+(including nontrivial MR1-T ties), correct fills including nonzero Division,
+preservation of numeric values/markers and per-track values/ranks/tags; planted
+faults where meaningful. Check existing consumers for fixed positions. No
+new dependencies, code beyond reporting/tests/docs unless justified. Existing
+tests/reuse rather than duplicate framework. No need for repeat science proof.
+Owner GO covers code of slice, not arbitrary PC operations/installation; reviewer
+PASS is not GO. After pass, owner decides ordinary deployment and continues
+stage 1.5; then phases 2/3 on GO as entry 469.
+
+## 6F. Historical phase 2 position and presentation consensus through entry 497
+
+Retained historical record; prospective status wording superseded by 6G.
+
+Completed phase 1 presentation (entries 473-481):
+- H-2 v22 RAT-89 entry 473. Presentation 8333f83/e05743e FINAL PASS, entry 474:
+  observed whole count headings, all zero-prize MR1-T ties at rank 1, unranked last,
+  Excel available precision (~15 digits), shared definitions and exact internal sort keys.
+- Fair reference fixed-point correction 203f3e1 FINAL PASS (entry 477). Twelve decimals for
+  probabilities, one-in #,##0.00, bits 0.00; Rankings tails retain scientific notation.
+  No change in science. Owner visually happy; equality of Forecast and Next predictions
+  often reflects stable method selections, not a data fault.
+- Presentation installed DEV/PROD, QA copied from PROD; H-1 v25 RAT-91, entry 480.
+  Installed engine 7010d3cec419, updater 69f204cea1c2, reporting ba1594fe6bde.
+  Master manual edition 3, RAT-90 presentation wording (entry 476).
+- Stage 1.5 phase 1 review done for now, owner GO phase 2 entry 481.
+  DEV prevailing OV-1 starts earlier than QA/PROD; local establishment difference intentional.
+  Focused review of phases 2/3 additions later, not a repeat of the whole stage.
+
+Phase 2 ratified design:
+- RAT-92 entry 488, 6f6067e: doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md.
+  Candidate v0.1 c285d8c, v0.2 5d17177, v0.3 83af9a9; entry 487 bfc9377.
+  Reviewer agreed v0.2 with four clarifications incorporated into v0.3, owner agreed all ledger rows.
+  P2-D01..D08 closed. Ratified design remains binding unless amended by owner after consensus.
+- MR16: exact binomial events, 14 PB/11 Oz; M2/M3/M4 new tests; ANYDIV, division exact
+  (D1 via MR4.C.1), PB aliases counted once. Inclusive tails and signed Z, CP95% constant-rate
+  reference interval, k_3 least k reaching three sigma, k_3/n, ratio and powers 1.5p/2p,
+  unattainable threshold label; no scores undefined, k=0 lower 0, k=n upper 1.
+- MR5 mid-rank per-draw mean, fair 18/24/10.5, lower better, conditional variance;
+  approximate uncalibrated Z, zero variance undefined. MR5.FROZEN stored complete permutation
+  exact rank-sum law on grid fixed independently of outcomes; inclusive far tails and log/bound
+  practice, not exact machine arithmetic. Ties broken before target; added arbitrary order noise
+  for tied scores. Preserve mid-rank MR5. MR10 and MR10.BOTTOM gain 1/log2(1+r), mirrored ranks
+  for bottom, per-draw conditional expectation and variance; descriptive gain above luck per draw,
+  approximate Z, no variance undefined. MR11 paired TOP-WORST on same scored draws, exact
+  conditional sign test; no pairs undefined, all tied Z=0 ranked; mean D descriptive.
+  TOP/WORST disjoint, from same model. No extra total-D test. Both barrels assessed separately.
+  Direction-correct keys per section 2.6, true ties competition ranks. No N1 simulation now;
+  approximate not calibrated; numerical simulation illustrations are not general error bounds.
+  Do not treat earlier chat arithmetic as independently executed verification: no independent
+  simulation run or successful numeric execution record established in the v0.1 design review.
+- After both scientific slices: 26/19 distinct tests per track, 10/5 per method;
+  at 80 tracks/40 methods 2480/1720 tests, game both-ends yardsticks about 4.26/4.18.
+  Count actual scope, including approximate tests, but no calibrated claim from approximate Z.
+  Bonferroni valid for valid local tests under dependence, not retrospective selection/repeated
+  monitoring or joint agreement. MR1 conservative bracket crossing only, not provisional key.
+  Typical-first reference for ideal independent tests only.
+- Original RAT-92 presentation (superseded upon ratification of amendment A1): track-table tan pointers up to five distinct
+  category/track/end observations, furthest absolute Z; blue up to five crossing/agreeing sorts,
+  none if no qualifying track. Blue requires grid as declared, valid exact or conservative
+  game-yardstick crossing and same track/sign first/last 5 in another category. Boundary-straddling
+  tied group does not stand in first/last k. No definite sign from unresolved bracket. Selection
+  unverified descriptive only, cannot supply calibrated crossing. Agreement not calibrated.
+  Worth inspecting includes descriptive first/last 5/10/15 counts, rare prizes, method extremes
+  and separate exact/bracket/approximate crossings. Agreed orange/pink rank colours retained;
+  tan/blue heading and tags on agreed sorts; blue overrides tan. At a glance is first sheet,
+  every track, same MR1-T opening order, shared values only; no MR1-T Z, retain MR1 brackets.
+  Charts 4 PB/3 Oz, highest/lowest observed signed Z, retrospective selection, no cause;
+  running excess at each track's own scored draws, no unsupported confidence bands.
+  These original presentation requirements remain binding until A1 is owner-ratified;
+  consensus is recorded below. Do not implement superseded features once A1 is ratified.
+
+P2-S1 FINAL PASS (entry 491, 0569efb1f12c6ca7917e57001983ab9db138e6d6):
+- Implementation 06f7cab5a6c40b7b443e74fb00fe2c563226e802, entry 489, 243245e.
+  TrackRow main_hit_counts, exact hypergeometric tails for M2/M3/M4 reused through binomial
+  law, score snapshot counts, registry and Z sorts, M3 default text. Hit rates CSV, companion,
+  workbook sheet/Legends/Fair reference. Shared CSV/workbook values, inventory integration.
+  Actual 26/19 tests per track and 17/12 default text sorts at S1. Author 556 tests and
+  30 planted faults caught, pyflakes clean, 294 files file-form clean. Reviewer static PASS
+  for mathematics, two corrections.
+- Corrective e99d8143b95a43e2fd55a61b82aaef8036ae5775, entry 490 e9014b1:
+  C01 lower-bound ranks by lower CP bound then signed Z, equal keys share rank irrespective of
+  k/n. Zero D1 in 40/90 draws ties; no-prize Z distinguishes. C02 PROBABILITY display
+  twelve decimals for fair_rate, interval ends, powers; current MR16 positive rare values
+  visible; no stored/CSV change. Author 558 tests, 5/5 focused faults, pyflakes/form clean.
+  Reviewer read full corrective diff, FINAL PASS, both closed, no more work requested.
+  Independent static inspection, not independent suite execution or Excel visual examination.
+  Engine/updater unchanged; source reporting af3f07a99bff, QA/PROD not installed with phase 2.
+- P2-S2 begun on Opus (entry 491), MR5/FROZEN/MR10/BOTTOM/MR11, Methods sheet and CSV,
+  text sorts, Legends; method table has 40 rows per game (not 80 TOP/WORST tracks).
+  Owner asked value-for-money and interpretation: reviewer strongly supports this scientific
+  slice; full rank positions can distinguish methods with identical TOP hit counts. MR11
+  paired readouts provide direct comparison. Existing stored scores/rankings suffice.
+  P2-S3 draw-detail sheets proceed as agreed; separate track and method rows, blocks of
+  50 anchored at draw-number multiples of 50; no pivots built, no dates.
+- P2-S4 Worth inspecting, tan, blue, At a glance; P2-S5 charts; P2-S6 manual/READMEs.
+  Optional DEV workbook look; ALL and timing/size measurement once at end, then QA/PROD
+  installed once by owner authority. No new engine change, science rebuild, dependencies,
+  redundant proof or administrative machinery. Review focused on new slices and consequences.
+  S4/S5 sequence may be revised only by consensus and recorded owner decision.
+
+P2-S2 FINAL PASS (entry 496, 2f7e1ee):
+- Implementation 73b5de16fc7567192ef4f108d67297697a5661a6, entry 492. Read-only MethodHistory
+  reads forecast lists, compares recorded digests and score references, checks scored count and
+  retirement boundary against TOP; no digest recomputation claimed. Per-method cumulative
+  figures, separate barrels, exact frozen rank-sum and sign test, approximate MR5/MR10/BOTTOM.
+  Method CSV, companion, text sorts (7 PB/5 Oz default), Methods worksheet and Fair reference.
+  17/9 method sorts; 10/5 tests per method, 26/19 per track. Source reporting af6659fb8f7d.
+  Author 582 tests pass, 29 planted faults caught. Reviewer mathematical/static review:
+  CONDITIONAL PASS, four focused findings, no engine change.
+- Correction f46ff1f41c8f2388ba55baedc9dfe1e8f660049e (entry 495, 9d2af49):
+  C01 use provisional_z, shared measures.placings_of, both tail/log/Z bounds in CSV/Methods,
+  bounded text and shared tail_luck; overlapping bounds unresolved, true ties by same request.
+  Known-answer extreme frozen ranks at 10/50 draws, both ends below reporting limit tested.
+  C02 flat rankings have identical gain and expectation, zero variance/excess exactly; all
+  actual barrel sizes and mixed histories covered. C03 actual approximate-test count shared
+  across relevant reports and Fair reference (240 PB/120 Oz at 40 methods). C04 MR11 text
+  reports show TOP wins, WORST wins, ties. Non-increasing score order checked; digest wording
+  clarified as recorded comparisons only. Author 589 tests pass, 14/14 focused planted faults,
+  pyflakes/file-form clean. Reporting 65c9bae230ef; engine, updater and launcher unchanged.
+  Reviewer inspected corrective diff and tests, FINAL PASS all four closed; no independent
+  suite execution, no further correction or broad retest requested. No QA/PROD install GO.
+- P2-S3 in hand on Opus: two Draw detail sheets, blocks of 50 by draw number, running excess
+  as agreed below. Independent focused review of actual implementation when submitted.
+
+Three-way consensus, entry 496 (2f7e1ee), on proposals from entry 493:
+- Claude reply 03c02cc, exchange/Claude_Reply_To_The_Three_Proposals_Phase_2_Simplification_v0_1_20261130.md.
+  Owner YES D1-D5 entry 495 including knowingly D4 across all three sheets; reviewer YES
+  all five entry 496 with scientific clarifications. ROADMAP updated.
+- D1 one fixed rule: conservative absolute Z >=2 pale tan, >=2.5 tan, >=3 deep tan and bold.
+  Both signs same colours; undefined never shaded; approximate LOW_N (<30) italic but unshaded.
+  D2 blue/bold only for exact or valid conservative bound/bracket entirely beyond game's
+  both-ends yardstick in one direction, grid as declared. Never approximate, selection
+  unverified, undefined, or provisional-key-only crossing. No second-category requirement.
+  D3 approximate figures italic. D4 same shared rule on Methods, Rankings and At a glance.
+  Existing orange/pink rank colours retained; no MR1-T Z; At a glance first sheet, fixed
+  columns, same opening order, two counts of distinct track tests >=+2 and <=-2.
+- S4-C01 observed counts beside illustrative standard-normal reference using actual defined
+  eligible figures (exclude approximate LOW_N); not calibrated expectations for actual
+  dependent discrete/approximate/selection-unverified statistics; no new simulation.
+  S4-C02 blue includes exact-law conservative bounds (including MR5.FROZEN) and MR1 brackets,
+  whole interval beyond line, grid as declared; use unrounded values.
+  S4-C03 count each observation once, not lower/upper cells, aliases, sorts or repeated
+  presentation. Conservative end nearest zero; interval straddles zero has no direction.
+  At a glance counts and summary concern full track table. Words specific to measure,
+  particularly positive MR10.BOTTOM inverse placement and MR11 paired wins.
+- D5 postpone P2-S5 charts; add running main/PB hit excess to track Draw detail separately,
+  each track's own scored draws in draw-number order, no manufactured rows at gaps.
+  Expectation per scored draw PB main 7/5, PB barrel 1/20, Oz main 49/47.
+- P2-S4 simplified workbook only, shared shading and under-table key, counts, up to ten
+  bold/blue observations, measure-specific meanings; no new report files/settings/inventory.
+  Postponed on ROADMAP as optional: Worth inspecting sheet/text, five pointers, original
+  two-condition blue, first/last 5/10/15 counts, charts/chart data, replay agreement reference
+  (amendment A1 section 5). No prototype or extra administration. P2-S6 manual/READMEs,
+  optional DEV visual look, ALL and MEASURE once at end; QA/PROD installs once on owner GO.
+- Amendment A1 6f02c3a, exchange/Claude_Reporting_Phase_2_Amendment_A1_v0_1_20261130.md,
+  for ratification at entry 497; reviewer read full paper and accepts faithful substantive
+  consensus. Minor editorial correction recommended before ratification: section 6C must not
+  imply positive Z always favours preferred numbers or negative least favoured. Use:
+  "The direction of a shaded figure depends on the measure concerned. If the relationship
+  were genuine, it might reveal predictive or inverse-predictive information. Read the
+  figure according to its measure's definition." Section 2.5 already gives correct directions.
+  No new design round. Owner ratification and installed amendment must be verified.
+- Stage 9 optional after stage 8, evaluation of the evaluators, full enquiry retained:
+  synthetic fair and planted-effect studies first, sensitivity and false positives, genuine
+  forward predictive/inverse-predictive usefulness, agreement/combinations and leakage-free
+  walk-forward. No design/code/admin now, not a commitment to implement.
+- H-1 v26 RAT-94 entry 497 in force. H-2 v24 ratified in advance, Claude records RAT.
+  The times of entries 495/496 were corrected by Claude in entry 497; use actual record.
+
+## 6G. Historical position at H-2 v25: phase 2 review and template v0.2 design
+
+Retained from H-2 v25 for traceability. Installation and template-pending statements
+are superseded by 6H and 7. Do not revive the superseded v0.2 staging/child design.
+
+### 6G.1 Reporting closeout
+
+RAT-95 A1 v0.2 installed at entry 498 with section 6C measure-specific wording corrected.
+RAT-96 H-2 v24 ratified. Original elaborate P2-S4 features and P2-S5 charts are optional,
+postponed, not outstanding required work. A1 remains governing alongside RAT-92.
+All four substantive P2 slices and P2-S6 FINAL PASS:
+- P2-S3 862c1c64fd43a1ec229964f98a2bd9f4f0bcd96b (entry 499), FINAL PASS entry 500.
+  Both Draw detail sheets: each track/method's own scored draws, report endpoint and
+  retirement scope, blocks of 50 anchored on draw number, running main/PB excess separately,
+  no fabricated gap rows. MethodHistory shares per-draw observations with cumulative measures.
+  No new scientific measures; author 600 tests, 17 planted faults. Independent static review.
+  Nonblocking notes incorporated: XY scatter numeric draw axis; never average list placing,
+  not per-draw mean ranks used for MR5/MR5.FROZEN.
+- P2-S4 f3aacec (501), correction 637dfa380e69642f673a3d64044f4decc2955c92 (502),
+  FINAL PASS entry 503. C01 blue illustration count = eligible_count * erfc(yardstick/sqrt(2)),
+  unrounded yardstick, None guard, four decimal display; ideal references explicitly
+  not calibrated for discrete, approximate, selection-unverified dependent figures.
+  C02 At a glance text written after autofit, wrapped merged explanation and row height.
+  Author 614 tests, 6/6 focused faults. Both closed by actual diff inspection; no independent
+  suite or Excel execution. Earlier independent-reproduction assertion for original
+  autofit widths was not substantiated; author reproduced it, do not repeat that assertion.
+- P2-S6 f856938 (503), corrections 68746f3 (504), 78b976e (505), 7dc375f (507).
+  C01 distinct statistical figures not cells, unrounded comparisons, up to ten bold/blue
+  observations, whole track table scope. C02 settings example and READMEs three CSVs,
+  nine sheets, track/method distinction; Hit rates not shaded. C03 measured times/sizes
+  updated throughout manual, estimates labelled. Operator quick reference table accepted.
+  Owner relies on OPERATIONS_MANUAL.md: primary deliverable, usable independently of AIs.
+- Headline initial implementation 9ddd9ad, manual 7dc375f, FINAL PASS entry 508,
+  RAT-97 entry 509. Author 625 tests, 25/25 faults. Revised owner choice after actual DEV look:
+  entry 510, implementation e062a88f7dcf3750828317e486be205235b22f4d and manual
+  078bf92e0c39a17868f6c86de44488ed9262a384, entry 511. FINAL PASS recorded entry 513,
+  RAT-98 entry 512. Author 626 tests, 26/26 planted faults (one initially missed stale
+  colour word, additional test caught replant). Reviewer examined actual diffs, no
+  independent suite execution. No further corrections, tests or redesign requested.
+
+Final presentation: At a glance and Rankings only, Z_low/Z_high and headings PB
+MR17.EQ dark red #AA2200, MR7.MAIN dark blue #005B94; Oz MR7.MAIN dark red. Exact
+owner-preferred codes from visual comparison (intermediate reply gave different codes,
+superseded). No added bold; existing fills, shading, rank colours, values unchanged.
+At a glance headline columns together immediately before MR0.W1, EQ low/high then MAIN
+low/high for PB, MAIN low/high for Oz; no duplicate, rank order stays; Rankings CSV order.
+Explanations under both tables; colour key beneath At a glance, Legends/manual updated.
+Red text does not mean adverse; blue text cross-check, blue FILL rare statistical alarm.
+1 in 22 beyond +/-2, 1 in 370 beyond +/-3, ~3.6 of 80 ideal normal references only.
+TOP positive with WORST negative particularly interesting potential pattern, not a necessary
+condition; reverse potential inverse. MR17.EQ equal contribution to fair-draw variance,
+main-only advantage MAY appear weaker. No ranking-based automatic selection.
+Contrast improved; practical compromise on deep tan/blue fills, not blanket WCAG conformance.
+No further discretionary reporting work unless owner requests.
+
+DEV measurement entry 505 at 78b976e, before headline revisions: owner Run_Reports.bat
+15:25-15:29 successful regeneration of stale full set; PB 449 scored draws, 12,124 ranking
+files, 192s; Oz 236, 4,721 files, 53s. Counts 449*27+1 and 236*20+1. Full folders
+745065051 and 221190358 bytes (710+210 MiB displayed MB), 12136+4733=16869 files.
+Latest PB workbook 3324714 bytes (~3.2 MiB), PB 5.1s/Oz 2.0s; no-op 1.3s/0.5s zero
+files. ALL --workbooks ~45min and ~1.4GB extra PB, backup ~180MB estimates only.
+At a glance 23/2080 shaded, 2 tan, no bold/blue vs ~94.6 normal illustration; not inference.
+Engine 7010d3cec419, updater 69f204cea1c2 unchanged; reporting 1182cb62c466,
+launcher 31cc7c7aa4ee. INFRA b648dc5. Entry 513 directs Install.bat PROD then
+Copy_From_PROD.bat both QA, owner GO. Owner reports these in progress; confirm actual
+completion, counts, no REBUILD, backups and current installed fingerprints from newer
+entries. H-1 v27 candidate at 6e265f2. No repeat proof, measurement or installation
+from handover alone.
+
+### 6G.2 Stage 5 design work and owner decisions
+
+Template-only role arrangement explicitly agreed in reviewer chat: ChatGPT designs,
+Claude independently examines, both resolve findings, owner ratifies, Claude implements
+and tests on GO, ChatGPT independently reviews implementation, owner accepts. Separate
+scientific-method roles remain for stage 6. Owner eager to reach research. Do not let
+supporting software dominate. ROADMAP at 6e265f2 brings template before phase 3; later
+decisions control. No implementation yet.
+
+All design documents in a_p_r_i_r_DEV/method_template/:
+- Method_Template_Investigation_And_Proposed_Direction_v0_1_20261130.md
+  (79c2752, corrected E18 IDs db153e1; blob 140ef5064c871cc269a2a509c229deddf353b60a).
+- Interim_Proposal_Findings_20261130.md (11f43d9; blob 359c3123a8430f1814aa757c2ba1851eeceac6e0).
+  Reconstructed from prior summary, not guaranteed verbatim.
+- Earlier detailed design v0.1 c49fbad and ledger v0.1 98a465c retained.
+- CURRENT Method_Template_Detailed_Design_v0_2_DRAFT_20261130.md,
+  00b7f2ee9418d5ab1aa8434e808fb7a03554ee4a, blob d1958a31fe12b088535db05cfc0eb9a86f7c0c56.
+- CURRENT Method_Template_Design_Decisions_Risks_And_Questions_v0_2_20261130.md,
+  6f1ccfdbfdb2410bddb7ce288f7e33d44f88cf, blob ae78a2f9f0b048e593835a151e64ba178b86acf0.
+  Ledger reread at entry 513: Q1-Q4 agreed, step 10 complete, step 11 open.
+  O01-O14, V01-V11 and risk register are design aids, not new governance.
+  Ask Claude to examine full design, answer open technical questions, address risks,
+  suggest simpler equivalents, distinguish material issues from optional refinements.
+  Aim for rapid consensus, formal owner ratification and separate implementation GO.
+
+Investigation pinned entry 499 265eefaa6aa9faebc148edb95e43df5ed492eee2: all 40
+method.py and VARIANT.json, 39 common wrappers and E_1 legacy adapter; 11 modern
+family cores' infrastructure-facing portions, not exhaustive mathematical audit.
+All 40 deterministic UNORDERED_SET, date-free; 31 score-only, nine score plus
+ProbabilityVector (E_6/E_7/E_8). Living code authoritative; old doc/METHOD_TEMPLATE/
+retained through tidy, legacy guide only. Actual sequence: discovery/declaration/helper
+closure/fingerprint; task; permitted earlier prefix/digest; compute; central readout
+ranking/ties/TOP/WORST; method-facing record; verify; accepted forecast; scoring/report.
+Short history empty output, MethodFailed, readout/verify refusal, unexpected exception
+are different paths. Probabilities transient into verify; vector/provenance not separately
+persisted; diagnostic None, seed None, dates disabled. Readout checks finite floats and
+shape; method verifies probability semantics. No native joint/order-only ranking.
+Check precise alternate view names and technical assumptions against current code.
+
+Agreed Q1-Q4 and directions:
+- Prove ACTUAL copyable boilerplate, not a separately coded dummy likely to diverge.
+  One demo family, two tiny variants LAST2 count scores, LAST3 scores and empirical
+  inclusion count/3, independently check both games/barrels, fixed settings, different
+  minimum history, meaningful earlier-prefix positive control and target/later suffix
+  isolation. Proposed float scores in LAST3 exercise supported type; technical detail.
+  Exact rational marginal sums 7 for MAIN/1 PB before conversion; check finite values,
+  provenance, expected vector, malformed/refusal cases and non-persistence.
+- Sibling DEV method_template outside src discovery/runtime/import/fingerprint/install
+  scope (verify). Inert .py.txt/.json.txt manual copies into staging outside src,
+  no generator, no links, no new engine runtime control. Proposed E_990 test identity
+  check unused; not allocated in living catalogue. I_AM_INSTALLABLE is deployment
+  eligibility NOT execution lock. KEEP/ADAPT/REMOVE AND REPLACE, TEMPLATE_DEMO_ONLY
+  markers, literal scan of actual staged source/declarations/helpers and demo identities;
+  absence of markers not proof of scientific replacement. Candidate own science oracle.
+- Shared diagnostic cases for actual template proof, adapted method interface check,
+  thin permanent regression. Proposed fresh temporary tree and isolated -I -B Python
+  child with actual copied infra, existing synthetic fixture helpers and five invented
+  rows per game; no live data/settings/updater/backup. Trust reviewed code, not OS
+  sandbox. Test-only delegated observers, no live hooks. Actual integrated job if
+  feasible, reports not falsely ignored; use smallest equivalent safe proof.
+  Demonstrate expected successes, insufficient history and meaningful refusals;
+  N-1, determinism, one TOP/WORST ranking, real interface sequence, no demo discovery.
+  Reuse fixtures, no duplicate framework, no extra engine validation campaign.
+- Owner explicit RAT-40 emphasis EVERY function incl private/test/callback: purpose,
+  parameter/return type/shape/meaning with concrete examples, refusal/exception and
+  side-effect/no-return examples, adaptation names. Fixed compute(task,view) and
+  verify(task,view,forecast,diagnostic); family/variant IDs/imports/settings/helper
+  paths adapt; internal qualified helper names may stay, rename references if changed;
+  E_002 folder vs E_2 method_id. JSON cannot have comments, adjacent guidance.
+  No comment linter/new runtime gate. Both AIs reread doc/CODING_PRACTICES_v0_1.md.
+- Include both currently used output forms. Document unused extensions, do not
+  implement speculatively. Prove actual extension in real method first, then back-
+  implement template only if easy/useful. No retrofit of existing variants.
+- Current proposal deliverables README, METHOD_SPECIFICATION_TEMPLATE.md, inert
+  family payload (two variants), diagnose.py, diagnostic_cases.py, thin unittest
+  entry under tests. All names/layout are proposed, Claude may simplify with proof.
+  No actual boilerplate or tests written/run by ChatGPT. No engine/updater/data changes.
+  Stage 5 proof not a new scientific method or automatic permission to install anything.
+
+For Claude: use consolidated owner/ChatGPT blurb agreed in chat: independent design
+examination, technical correctness, risks, remaining questions, simpler alternatives,
+least overhead. No implementation GO until consensus and ratification.
+The owner explicitly wants to finish templates and return to research. Preserve
+method template diversion before phase 3 per current roadmap. No unrequested expansion.
+
+## 6H. Historical position at entry 525: reporting phase 2 and method template complete
+
+### 6H.1 Reporting installation and current backups
+
+All phase 2 independent reviews FINAL PASS as in 6G.1. RAT-97 manual, RAT-98
+final headline colour/layout revision. Entry 514: owner from DEV Install.bat PROD
+--show then actual Install.bat PROD. 15 infrastructure files added/replaced, zero
+removed, zero methods. Engine fingerprint unchanged; no new forecasts, scores or
+series. Own PROD job 19:52-20:01 no-update, PB through 1593, Oz through 1710,
+40 variants each, reports 12127/4724, prevailing OV-1 starts 1594/1711, no line yet.
+Before-install PROD_20261130_195043_before_install.zip; after-job
+PROD_20261130_195932_after_job.zip. Clean completion; no REBUILD or STOP.
+Entry 519 (ab355b0): owner from DEV Copy_From_PROD.bat both QA, backed up
+QA_20261130_200252_before_copy_from_PROD.zip, src/launchers and 14 accepted
+results files and 17036 computed results files copied from PROD. QA own job
+20:04-20:14 no-update, same draws/40 variants, zero forecast/score/series
+writes, reports 12130/4727; extra three/game are tree-naming printouts regenerated
+as QA's. Prevailing OV-1 1594/1711 retained. After-job
+QA_20261130_201153_after_job.zip. Clean completion, no REBUILD/STOP.
+Reporting phase 2 COMPLETE and installed all three trees.
+Author reports current engine 7010d3cec419, updater 69f204cea1c2,
+reporting 1182cb62c466, launchers 88fd605a4612 unchanged across template
+implementation/correction (entries 522/523); current values supersede older
+launcher values in 6G. No independent fingerprint execution by reviewer.
+
+Owner made new on-demand backups after reporting installation (entry 519):
+T:\a_p_r_i_r_backups\DEV\DEV_20261130_201441_on_demand.zip
+  190401588 bytes.
+T:\a_p_r_i_r_backups\PROD\PROD_20261130_201703_on_demand.zip
+  189085034 bytes.
+T:\a_p_r_i_r_backups\QA\QA_20261130_201744_on_demand.zip
+  189024834 bytes.
+About 189 MB each (180-182 MiB). Owner's second listing shows only these
+three archives; 21 earlier backups removed by owner housekeeping, not system.
+All earlier named tree backup paths in this handover are historical, NOT
+assumed retrievable (including old DEV proof baseline). Prior evidence
+remains in decision log. Reviewer accepted owner output, did not open archives.
+Check actual availability before relying on any. Fresh verified backups still
+required immediately before and after tidy. Whole-repository backup separate.
+Do not interpret this record as permission to delete any backup.
+Manual measured backup size and template guidance wait for next ordinary
+install (D6/D19); no manual-only fingerprint change/install.
+
+### 6H.2 Stage 5 method template: RAT-101 design, RAT-102 acceptance
+
+Owner direction 516; H-1 v27 RAT-99; H-2 v25 RAT-100.
+Claude independent design examination:
+exchange/Claude_Method_Template_Design_Examination_v0_1_20261130.md
+bb4cf4b, blob e33ad43d4f651a7b3920b68fd12b399dd76af28f (entry 517).
+Examined living code at 8135d1d, independently recomputed known answers,
+ran 4.9s uncommitted toy probe using existing in-process fixtures. Evidence
+for simpler fixture architecture, not actual template proof. Owner answers
+O1-O3 entry 518 db10e3a, designer ledger response and Claude concurrence
+entry 519 ab355b0. All S1-S4, K1-K5, D1-D8, C1-C3, V01-V11, O1-O3, G1-G2
+resolved. Both AIs reread doc/CODING_PRACTICES_v0_1.md during this design:
+Claude examination section 1 explicitly records it; ChatGPT reread actual
+document for response to examination, v0.3 section 1.1 records both. Roadmap
+entry 525 says not recorded as done; clarify this evidence to Claude.
+Both should reread again before first new scientific method, per reminder
+299; no further template work required just to record this.
+
+Current design papers in a_p_r_i_r_DEV/method_template/:
+Method_Template_Detailed_Design_v0_3_CANDIDATE_20261130.md
+  commit 98b5047f0d1cd40ef742749e78915e9261434316
+  blob 6b72c6cea8f6441c8c44886673bd579ac426b8b3
+Method_Template_Design_Decisions_Risks_And_Questions_v0_3_20261130.md
+  commit 324714ba5e19c2de2257283b9cfd1b34c031bcd9
+  blob 965f8aba1f93d4da440c61cbe4c434e246826090
+Both ASCII CRLF, read back, earlier documents preserved. Claude short
+confirmation entry 520 (295f0ed), blobs recomputed equal; RAT-101 entry 521.
+Entry 520 implementation readings: named variant below-minimum legal
+target response reported not judged; its own spec/test judges; minimum 1
+has no legal below-minimum permitted_view. Declared minimum schedules,
+not universal empty-output obligation. Mutate score to genuinely different
+finite value of same type so refusal is verify's, not readout's.
+
+Ratified decisions supersede 6G.2:
+- Stage 5 only role arrangement: ChatGPT design, Claude independent design
+  examination, consensus, owner ratifies, Claude implements/tests on GO,
+  ChatGPT independent implementation review, owner acceptance. Completed.
+  This does not carry over to phase 3 or stage 7 without new owner direction.
+- Prove seven actual inert .txt payload files; E_990 reserved template/test,
+  two variants LAST2 integer counts, LAST3 float counts and optional
+  probabilities count/3. Independent by-draw/by-label routes; known answers
+  section 2 correct, D1 earlier positive control MAIN 15->19 (not 16), PB 3->9.
+  Five invented rows/game; no live results. Both game profiles separate.
+- Existing research_fixtures make_tree/run_job in-process, owned temp trees,
+  actual engine calls, no real updater or backup; no copied infrastructure,
+  child process, link/digest/timeout machinery. Not OS sandbox.
+  Forget/restore family and declared outside-helper top packages incl
+  exceptional exit; origin checks before and after direct calls. Test-only
+  delegates observe actual compute/readout/verify, restore wrapper.
+- Direct new-method development in DEV src/methods working copy, no staging,
+  no generator. Manually copy payload dropping final .txt; adapt assigned
+  folder vs unpadded method ID, variants, settings, declarations, dependencies,
+  comments and both independent mathematical routes. Marker guard in suite
+  scans src source and paths, excludes caches. No runtime gate.
+  Complete adaptations and commit code/tests for other AI review; owner pulls
+  only after acceptance. I_AM_INSTALLABLE governs install, NOT DEV execution.
+  Owner entry 519: no "only this method" execution option, use existing
+  --rebuild <family>/<variant> and diagnostic where appropriate.
+- Full truthful RAT-40 function documentation, parameters/returns/examples,
+  refusal, KEEP/ADAPT/REMOVE AND REPLACE; narrow D8 exception self-explanatory
+  rule-named test methods, comments where purpose/fault not obvious.
+  Actual living callers, no obsolete first-system words.
+- Template test is copyable pattern for scientific method's own tests;
+  adapt known answers/fixtures, generic cases to specification; not
+  proved vs inapplicable distinguished. No PASS from absence of test.
+  Do not force generic both-game, unordered/date-free, deterministic,
+  label-scored assumptions on scientifically justified different method.
+- Optional probability vector/provenance transient to verify, not separately
+  persisted. Other extensions documented, not built until actual method
+  needs one; back-implement if easy/useful. No existing-method retrofit.
+
+### 6H.3 Implementation, independent review and actual acceptance
+
+Initial implementation 71aa95443b801ef8f87e977c17f54c2ed6d04ffa (entry 522,
+7410397): 12 new files in DEV, none elsewhere. Seven inert payload files:
+method_template/payload/E_990/{__init__,core_v1,variants}.py.txt;
+DEMO_LAST2_V1 and DEMO_LAST3_V1 each method.py.txt, VARIANT.json.txt.
+README.md, METHOD_SPECIFICATION_TEMPLATE.md, diagnostic_cases.py,
+diagnose.py in method_template; tests/test_research_method_template.py.
+The latter contains independent demo fixtures/known answers in marked block,
+TheGenericCases KEEP and template-only classes clearly distinguished.
+Shared Subject/KnownAnswers, imports_from/check_origins, Watched and
+watching_readout; actual sequence and both-game integrated job. 13 diagnostic
+cases (9 generic). Permanent marker test. Named interface check copies
+declared source/helpers read-only, enough invented rows for declared
+minimum; actual accepted forecast required; repeat, suffix invariance,
+verify refuses altered valid score; below-minimum reported if legal.
+INTERFACE CHECK is not scientific proof. No forecast -> NOT PROVED;
+other view -> NOT CHECKED. Two command forms only.
+Author cloud Linux Python 3.15: 42 tests added, suite 668, 13/13 template,
+three named variants PASS, 14 payload faults caught, 27/30 proof-code
+mutations. pyflakes and file form clean. No runtime changes.
+ChatGPT read actual implementation files and relevant living interfaces,
+CONDITIONAL PASS, seven findings. Corrective ffb92b777ba5f49bc3c00cbce9997983b1c51962
+(entry 523, 93f8dfc): only payload core, diagnostic_cases, README and
+regression test changed. Focused static recheck FINAL PASS entry 524:
+- MT-S01 _config(task,view) in compute and verify: identity, game, variant,
+  target, kind, no dates or at/after-target draws; wrong-task cases pair
+  consistent wrong-task views to avoid masking missing task check.
+- MT-S02 forget/restore top package of declared outside helpers, post-call
+  origins including caught exceptions, shared-helper prior import test,
+  late outside helper refusal. Nonblocking limitation: existing run_job's
+  ImportPath may forget E_990 before post-job origin check; direct observed
+  calls and dedicated helper tests establish proof, no extra machinery.
+- MT-C01 finite same-type genuinely different altered score; large float
+  fallback -score, backstop; tests ordinary/large/max floats and int.
+- MT-C02 compute ValueError propagates, job no line/passes method over;
+  verify ValueError METHOD_FAILED; provenance transient.
+- MT-C03 path names scanned, counts of five core and one settings BEGIN/END
+  blocks, JSON title/description sentinel; planted lost boundary/title.
+- MT-C04 common-interface assumptions and adaptation instructions, NOT
+  CHECKED for unsupported view; retain failing applicable rule.
+- MT-C05 documentation and explicit science replacement boundaries.
+
+Author corrected cloud evidence: 50 template tests, full suite 676 PASS;
+template 13/13; named interface PASS on all 40 living variants; proof-code
+mutations 37/41 caught. Four uncaught accepted: three engine-side guards
+or redundant checks (short-history status, clean job end, fingerprint
+scope) and changed_score backstop unreachable with correct implementation.
+No request for perfect mutation score or repeat engine regression.
+pyflakes (renamed payload) and file form clean. D8 exception accepted,
+long JSON descriptions as living declarations. Reviewer static review,
+not independent execution. No further corrections requested.
+
+Entry 524 (090a793): owner's Windows proof after pull at ffb92b7, DEV Python
+3.15.2, actual commands below, template 13/13 PASS and E_009 named INTERFACE
+CHECK PASS, temp cleanup, no live writes. Full Windows suite not reported;
+do not claim 676 Windows tests. Owner proof satisfies agreed acceptance.
+Entry 525 (91d2d55): RAT-102 owner "accepted." Stage 5 COMPLETE.
+No INFRA/rebuild/install; no engine/updater/reporting/deploy/existing
+method changes. Accepted template in DEV and DEV backups only.
+Manual guidance and measured backup size at next ordinary install.
+Use README and scientific specification outline for future methods.
+
+For reference, DEV commands (owner/developer, not AI PC actions):
+    .venv\Scripts\python.exe -I -B method_template\diagnose.py template
+    .venv\Scripts\python.exe -I -B method_template\diagnose.py E_009/EXP_DECAY_5_6_V1
+Ordinary existing suite discovers test_research_*.py. No new launcher.
+Template acceptance is not GO for a real method, nor proof of any living
+method's science. Maintain it as small research aid; no repeat proof
+without cause.
+
+## 6I. Live position at entry 549 (1 December 2026): reporting phase 3 and tidy
+
+### 6I.1 Reporting phase 3: RAT-105 design, RAT-107 acceptance
+
+Entries 528-532: owner and both AIs reconsidered value of reporting additions. Claude's v0.1
+amendment eb4eeba, reviewed with seven qualifications, v0.2 ef285ab, P3-5 owner YES.
+RAT-105 installed doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md (entry 532).
+Only MR12 MAIN and MR8 built. MR2 (including descriptive lines), MR3, MR9, MR13, MR15,
+MR12 PB, MR6/14 deferred; definitions remain R3. MR12 PB duplicates MR7.PB; MR13
+orders as MR7 for equal n; MR6/14 need native probabilities persisted and engine rebuild,
+not now (nine of forty variants return vectors). Later reporting additions must detect
+scientifically different relationships, read existing evidence substantially differently,
+or reduce effort finding interesting results; weigh overlap, multiple tests, computation
+and readability. No reopening phases 1/2 or optional P2-S5.
+
+MR12: u=-log2 P0(M>=m), total over scored draws; zero for no hit. Outcome masses
+P0(M=m) distinct from cumulative weight chances. Exact fair law numerically bracketed
+using generalised MR1 machinery (fair_laws.answer_bit_totals, answer_information).
+Own profile multinomial of masses, inclusive tails, outward allowance, request independence.
+MR1 retains 10,000 steps/bit; MR12 1,000. Width 0.05 Z target, not universal guarantee:
+report honest wider bounds, no clipping/interpolation/silent grid change. MR12 expected
+bits/draw PB 0.91175620595, Oz 0.87915096790; SD 1.13867640721, 1.14397398706.
+R3 normal approximation not built; fallback only by three-way agreement if measured cost
+unwelcome. Approximation at +3 can flatter (about +2.87 exact-law Z at n450 PB).
+Cloud benchmark widest Z width .0334 PB600, .0285 PB450, .0231 Oz400, .0173 Oz236;
+PB600 walk 15.9s/37MB, Oz400 7.0s/25MB; actual cost depends on profiles and history.
+One shared walk per game per reporting run, not one per historical endpoint.
+
+MR8: h=3, longest run of >=3 main hits in consecutive scored draw numbers, separate
+TOP/WORST, gaps reset; earliest equally longest run displayed. Actual scored stretches
+condition the reference; independent fair draws assumed, gaps taken as given. Direct
+positive-sum P_up=P(R>=r) and P_lo=P(R<=r), not complements; R=0 P_up=1.
+RunTables uses absorbed/unabsorbed states; combination across stretches preserves
+previous absorbed mass. Expected longest run sum of survival tails, omitted terms
+bounded by n*p^r < 1e-17 threshold, shared by identical stretch structure. Negative Z
+means unusually short longest run, not by itself inverse skill. MR8 is sensitive to
+both success count and order, not a test of clustering conditional on observed count.
+Independent reviewer calculations (different recurrence; no real draws):
+PB p=.124829727624; n450 P(R>=3,4,5,6)=.535809704713,.090726731560,
+.011766618707,.001472953791; mean 2.638229565507.
+Oz p=.056623089871; P(R>=2,3,4)=.745537309620,.073908640967,.004326165031;
+mean 1.824031685063. MR12 moments also independently recalculated and agree.
+
+P3-S1 d5bb551, P3-S2 ca9c50f, P3-S3 14772ee, entries 534-536, reviewer
+FINAL PASS all three, owner RAT-107 entry 537. Author evidence Linux Python 3.15.0b4:
+706 suite pass (676 baseline, +15 each measure); 20/20 MR12 and 22/22 MR8 planted faults
+caught (two MR8 initially missed, strengthened and caught; indentation false catch replanted).
+MR1 139 answers bit-identical, 4 float.hex pinned; MR12 exact listing short histories both
+games 988 profiles across n1-4, grids, masses/weights swapped faults, request independence.
+MR8 exact enumeration seven stretch structures both games, both tails and mean,
+gap, edge, earliest tie, R0, separate TOP/WORST, CSV/legend tests. Reviewer inspected
+actual source/test assertions and independently recomputed reference maths; no independent
+full-suite execution. Template impact none; regression passes. Manual/README accepted,
+template guidance and phase 2 measured ~189MB backup included. No further correction.
+MR12.Z and MR8.Z text files ON by default, usual settings. Track tests 28 PB, 21 Oz;
+method tests 10/5; 80 tracks plus 40 methods -> 2640/1880 game tests, yardsticks ~4.28/4.20.
+Sorts 38/27, default track text 19/14 plus 7/5 method sorts. Existing BRACKET conservative
+shading/sort rules, count each test once; At a glance counts include new tests, fixed
+headline columns unchanged. Methods, Draw detail, Fair reference, numbers sheets unchanged.
+
+Owner entry 537 temporary absence direction: normal author tests and independent review;
+may ratify on review evidence without owner PC test. Never call omitted tests passed;
+flag material Windows uncertainties. No operational GO implied, no waiver of backup.
+Owner has since returned to PC for P5; do not assume continuing waiver beyond actual direction.
+
+Phase 3 in DEV after pull at 12:27, P5 job 12:38-12:48 (entry 546). Owner evidence:
+13,023 PB and 5,194 Oz reports, about 10 min full job. Zero forecasts, scores, series
+written; no REBUILD. This is actual Windows operation, not full Windows suite nor
+isolated incremental LAST/ALL memory/time benchmark. Cloud estimates ~9s PB450 and
+~2.5s Oz236 law, MR8 <0.1s. Owner look in Excel and actual added time/memory measurement
+as appropriate remain outstanding; no claim measured local incremental cost.
+Engine 7010d3cec419, updater 69f204cea1c2 unchanged; reporting a421106cd98c;
+launchers 363c7a1be0da after final rewrap entry 536 (14772ee message 9383c7738751 stale),
+post-tidy launcher 9cedd771e333 per entry 549 H-1/continuity.
+QA/PROD still phase 2: reporting 1182cb62c466, launchers 88fd605a4612 as last reported.
+No INFRA mark for phase 3 yet. Owner: Make_Installable.bat INFRA in DEV, commit flag,
+Install.bat PROD --show then Install.bat PROD, Copy_From_PROD.bat both QA.
+No scientific rebuild expected from reporting/launcher-only changes. Verify actual state.
+
+### 6I.2 Tidy RAT-108 and P2/P3/P4 independent FINAL PASS
+
+The historical v0.1 proposal and consolidated agreement cbda280 informed v0.2 ffb8526
+(entry 538). T-C01 preserve useful science, T-C02 no additional removal without owner
+explicit path approval, T-C03 current handovers/register, T-C04 distinguish git show
+reading from checkout restoration. v0.3 2481006 entry 539 incorporates all four.
+Owner Q1 remove obsolete doc/METHOD_TEMPLATE (11 files), Q2 no more. Five retention
+exceptions (4 scripts and associated README):
+review/W1_Install_v1/tools/reference_wave1_examples.py
+review/W2_Install_v1/tools/reference_wave2.py
+review/Claude_Review_Methods_Kit_v2/scripts/07_statistical_toys.py
+review/Claude_Review_Methods_Kit_v2/README_How_Claude_Checked_v2.md
+exchange/CLAUDE_WEB_TOOLS/mhupb/slice2/ov1_bruteforce_evidence.py
+Last script historical import evaluation.ov1_numeric; author says equivalent kernel
+in living src/research/ov1_numeric.py apart from CRLF. Do not run retired code or
+restore old system to execute it; historical reference only. Reviewer examined four
+scripts and found no byte-identical retained copies at v0.2. v0.3 correction report
+accepted; actual v0.3 removal list independently verified after execution.
+RAT-108 entry 540; final list 2613 = 2607 - 5 + 11, no other differences per Claude.
+Generator exchange/CLAUDE_WEB_TOOLS/tidy2/make_p1_v0_3.py. Owner brought GitHub part
+forward before phase 3 QA/PROD install and full-tree backup, explicit entry 541 variation.
+This is not a waiver of P6 backup or owner local authority.
+
+P2 Claude tag push 403 STOP, not retried; owner pushed annotated before_tidy_20261201,
+tag object 7f25b5c25ec569e934575b0a12a1fcd1ae80ec4a, peeled 36daa67a3e13ebcede377bd96382b5f97b8c20da.
+Reviewer independently fetched tag object and confirmed commit. History intact, no rewrite.
+P1 author reran exact inventory at tag and P3, no differences. P3 2cd6e3e:
+removed deploy/compare_with_frozen.py, deploy/compare_updater_with_frozen.py,
+tests/test_research_compare.py (6 tests); removed TheSameAsTheFrozenUpdater (2)
+from test_research_updater.py. New tests/updater_fixtures.py eight definitions
+NEW_FILE, TODAY, HELD, load, invented_draw, page_text, InventedPages, make_tree.
+Reviewer independently checked all eight definition texts equal and NEW_FILE still
+resolves DEV updater; 27 -> 25 updater tests, no-real-browser safeguard retained.
+README three passages and forecast test header changed; updater src comment stays
+until next substantive updater change. 7 changed paths exactly (3 removed, 1 added,
+3 changed). 698 author Linux tests pass, no full Windows suite since phase 3.
+P4 969c05d removed exactly 2613 ratified paths, added ARCHIVE_INDEX.md, changed
+root README and two paths only in .vscode/settings.json (DEV Python and CMD activation).
+Reviewer compared complete nontruncated Git trees (not 300-file commit display),
+tag 5241 blobs, P3 5239, P4 2627, f294042 2627. No extra or missing removals.
+DEV/src tree afff40a274c16b05c3c5e2a6ce2726a672e32eb1,
+results tree 897fb2d6b82f89032bfd7870e8953fa21ec25666,
+method_template tree 24ce18b0fd845f3ee76a762586bb14e0b9fe4b2c,
+runner tree 5bfe379393b1f3c10c20ca18504a59ac336a9588 all unchanged at tag/P3/P4/f294042.
+Reviewer FINAL PASS entry 542, no corrective work. Runner later changed only by RAT-109.
+P4 archive index read git show; restoration requires separate owner approval. No
+history rewrite, no broad git clean, no resurrection of frozen system. Rollback
+owner-only relevant reverts in reverse order and restore untracked from verified backup.
+
+P5 owner ran DEV Backup.bat before pull, git status clean; no full-tree backup then.
+Owner P5 PASS entry 546: zero forecasts/scores/series, no REBUILD, unchanged
+prevailing OV-1 PB .983267352796, Oz .997794221022, threshold40 not reached;
+DEV_20261201_124608_after_job.zip. These are owner logs, not independent PC execution.
+Phase 3 report generation in same job. Last accepted draws PB1593/Oz1710,
+40 variants/game, as recorded; PROD/QA routine unchanged. Do not infer current
+draws or backup availability without owner evidence.
+P6 NOT done. Entry 547 list ece4054, owner approved private_results_checks and
+records at root only, not DEV. Owner sends dir /s /b review and git status --ignored --short
+before exact remaining paths. Full-tree backup verified external copies incl specific
+untracked data required before ANY P6 deletion; DEV Backup.bat excludes .venv etc,
+not a substitute. Verify source completeness and representative retrieval separate
+safe place. Four tracked review files must remain; never delete review whole.
+Protect DEV, its .venv/data/records/results, original results/, QA/PROD/backups,
+runner files; no whole D:\DELETE_ME deletion. Follow exact full paths and owner
+separate GO. Stage 4 clean post-tidy verified backup after P6. Prior backup
+filenames in 6H historical; 28 Nov full-tree archive retained if still available,
+not a fresh P6 backup.
+
+### 6I.3 Runner rulebook RAT-109; template impact
+
+Candidate db1718a (entry 542-544), reviewer conditional PASS RB-C01 stale orphan
+marker in section 2A.6, RB-C02 name Run_Reports.bat explicitly in 7(b), RB-C03
+old reusable root_files/.claude/settings.json missing numerous live protections.
+Owner specifically approved single new deny Edit(/a_p_r_i_r_DEV/**) entry 544.
+Candidate r1 ratified RAT-109 and installed on GitHub d97443f entry 545:
+all three findings closed FINAL PASS. Rulebook v0.9 retired first-system rules,
+no restore/extract/copy/run old files, read history only within task permissions.
+Runner borrows DEV Python as interpreter only by full path -I -B; no activation,
+pip, installation/upgrades, changes to environment or real-tree commands. Scratch
+operational trees own environments, TMP/TEMP/cwd/output contained. No real updater
+even scratch, no process termination/time changes, no QA/PROD access. Real data
+copy/read only within prior named scratch authority. Root CLAUDE.md unchanged.
+Installed .claude/settings.json gains one owner-approved deny only; runner reusable
+settings synchronised, setup README corrected. Reviewer read actual diff, no new
+runner task or Windows permission probe claimed. Permission rules second fence,
+not arbitrary Python sandbox. New tasks must use new interpreter path/flags;
+historical tasks remain historical. No need to repeat tests merely for tidiness.
+Scientific template unaffected. Runner setup template modification required and done.
+No remaining RB findings. Fresh runner session before next authorised task.
+
+### 6I.4 P7 records and handovers
+
+Entry 548 da813bd: continuity compacted, old version preserved as
+exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_547_20261201.md.
+Reviewer independently confirmed archived Git blob 404f04139e4dc8dfd3419b9a8609ed3bfee6a15c
+equals pre-cut CONTINUITY_NOW at ece4054, exact content match. Author SHA-256
+82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60.
+Decision log and new continuity CRLF; author reports diff ignoring CR-at-EOL only
+entry 548 added (not independently rerun). Read full new continuity. Its obligations
+table captures major outstanding work; no claim every historical line audited.
+H-1 v30 candidate entry 549 ec13553, in exchange/HANDOVER_2026_12_01/.
+Reviewer compared with H-1 v29: sections 3,4,10 unchanged; other specified sections
+changed. Current state and boundaries consistent on focused reading. Minor pointers
+to update at joint ratification: continuity NOW says H-1 v30 candidate entry 548
+(actual 549), bottom next entry 549 stale (550 at cutoff); refresh numbers from
+actual latest log. H-1's H-2 pointer must follow ratified successor. The phrase
+reviewer runs nothing means no project suite/PC execution here, not no independent
+numerical calculations. H-2 v27 candidate only, no new RAT reserved; Claude records
+owner decision and updates continuity/register/H-1 pointers as appropriate.
+No reviewer edits to H-1, log, continuity, register, code or settings.
+
+## 6J. Current scientific work (entries 550-569, 1 December 2026)
+
+### 6J.1 Workflow and decisions
+
+Prior P7 handovers RAT-110 H1v30 and RAT-111 H2v27 entry 550. Prior
+candidate wording superseded; continuity page can lag latest decisions.
+Owner away from PC until tonight; do not assume entry 537 waiver ended
+or omitted Windows tests passed. Operational tasks 6I remain pending.
+Stage 6 independent picks: ChatGPT E59,E45,E48,E62,E52 curiosity order;
+Claude E57,E31,E61,E41,E45 (3e10770 entry 551). Both E45 first practical;
+owner E68 interest and adventurous second method entry555. Shared document
+exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md (0686a5d).
+Five qualifications agreed: evolving projection distinct from original E58;
+joint law/marginal ranks distinct; E27 separate; legal normalized E41 joint
+likelihood; optional scientific precursors never gates. No catalogue exclusion.
+
+Entry 558: shared discussion documents, one writer/turn, section 0 NEXT TO
+WRITE and status table, section 7 attributed append-only log, fetch latest
+and conditional blob-SHA update, no force or rewriting other's words/columns.
+Owner can nudge "your turn" only; no AI awakened by Git commits.
+Entry 560: brief milestone update by either AI, no duplication, completed/
+status/next/GO. Owner expressly asks to know each decision before saying YES:
+explain choices in plain language, not unexplained Q numbers. Sole owner
+ratifier. Shared-doc authority excludes code and operations.
+
+Entry 561 aba7205: E45 specification GO, RAT-112 method-selection process
+(doc/Method_Selection_Process_v1_0.md), independent pilot-wave maths GO.
+RAT-112 at each final pass: owner can name next method outright; open pool
+and NL-means last; independent first/second/all acceptable with conditions
+and <=5 lines reasons incl effort/template. Tiny forward scores not steering,
+genuine discoveries may. Same first settles; an acceptable first beats
+unaccepted; if both acceptable owner interest then readiness then effort.
+Readiness/effort only tie-breakers, not adventure veto. Unchosen provisional
+next; unresolved each three-line case, owner decides. Practical then adventurous.
+Commit-reveal convention: actual SHA256 of retained ASCII CRLF bytes, first
+line AI and round, second fresh private >=128-bit hex nonce, statement,
+final CRLF. Publish digest only, reveal after both, verify. No guessed
+digest or invented preimage. See 6J.4 actual procedural failure.
+
+### 6J.2 E45 specification and implementation
+
+Original Method B section 4 doc/GASI_thought_experiments/Proposal_Methods_A_and_B_FROM_GAIS_v0.1.md.
+Candidate v0.1 e0ee1e1 entry562, review c12046b conditional PASS C01 complete
+both games/variants/barrels known answers; C02 retain original deferred scope
+and distinguish departures; C03 consecutive prefix/contract. v0.2 9158cb8
+entry564 all closed, FINAL PASS 3d8e548 turn7. Owner explicitly YES Q1-Q6,
+RAT-113 entry565, doc/Predictive_Randomness_E45_Method_Specification_v0_2.md
+blob59b261ab121a63f8f5bfaa2a4a98a303eb5ef8c7; scientific text same as passed
+candidate, Q heading changed to record YES. GO Claude implements/tests and
+ChatGPT reviews; owner pulls after PASS.
+Q1 doubling weights exact; Q2 PB equality not numeric closeness; Q3 all
+ties included unit boundary weight, not fractional; Q4 E2 primary, E3
+secondary; Q5 52 earlier draws; Q6 ANALOG_E2_K3_V1, ANALOG_E3_K4_V1.
+E27 one draw separate, E46 S-map separate, E4 and numeric PB/exp weighting/
+fractional ties deferred, B2 ordinal orders3-5 matched simulation/ties/nesting
+and scalar S1/S2 skill/horizon diagnostics separate. Nothing rejected.
+
+Per game/barrel last E draws, library s=E..T-1, O(s)=sum same-lag intersection
+counts, theta kth largest (k=E+1), select all O>=theta, weight 2^(O-theta).
+Each label's score sum of selected successor weights containing it, exact int,
+full domain, no probability. Adjacent overlapping windows permitted, no
+future target. Reader consecutive prefix; same frozen rank TOP/WORST.
+Fair conditional hits hypergeometric/PB Bernoulli regardless ties.
+Historical exploratory scoring and future confirmation separate.
+
+Implementation 87795a7e3afb11dae0f2f71080f1ea4c27542bbe entry567: 7 new family
+files a_p_r_i_r_DEV/src/methods/E_045 and tests/test_research_method_E_045.py.
+Core d7d801ccd044519b8fa0c53a81543a3a4acacc5a; tests
+883d4dd4b49baccaf3624b3d0f9da75cf3a61216. Reviewed all 8 files, RAT-113 and RAT-40.
+First route sets/sort/position votes; second masks/descending counts/label
+votes. T>=52 ensures >=49 positions so threshold search terminates.
+Template identity/task/view/date/target checks, separate barrels, int exact
+verify, no probability/diagnostic, typed short history, deterministic.
+All 9 generic tests, both named diagnostics, A-D and H, relabel and complete
+label tests, both-game fixtures. Known answers PB block fixture at target
+52 E2/E3 C 10/9, target53 D 10/10; PB1 then2 each12; altered earlier draw
+offset7 one vote 21->22; Oz six-block fixture 29..35 each8, all others zero.
+Author 17 planted-fault tests, 33 new tests, Linux Python3.15 suite731 OK
+(698+33,370s), both named interface PASS, pyflakes/form clean. Reviewer
+static, no actual suite/PC execution or independent rerun of author's
+fault tests. FINAL PASS 41039b3 turn11, entry568 2f6a1f5.
+No outstanding science/code findings, no template change: successful
+first real use. No engine/updater/reporting/launcher changes in code commit,
+no existing variant rebuild or premature install flags.
+Git now 13 families 42 variants/game; PROD last recorded 12/40.
+Manual Appendix C and counts, DEV README updated by Claude at owner word
+71b8460 (entry569 turn14); launcher fingerprint f426bc4d62ef to be set
+with phase3 INFRA flag in one go; engine/updater/reporting unchanged per
+Claude. This docs-only change NOT independently reviewed here yet.
+Owner pull, DEV verification, install flags and separate owner installation
+authority remain. No actual Windows or new live forecasts verified.
+Last local accepted PB1593/Oz1710 as previously recorded, not assume current.
+
+### 6J.3 Independent pilot-wave mathematics
+
+Owner GO discussion only, no code/real history/new identity. Claude's
+exchange/Claude_Pilot_Wave_Mathematics_v0_1_20261201.md bbc27e3
+blob66985c0adf45769292c715eb9fe4b3fa653de69c.
+ChatGPT own exchange/ChatGPT_Pilot_Wave_Mathematics_v0_1_20261201.md
+7cd5cf9ca586a312cd72270d6fb52a7da7afdd2d blob409693eb90d21714f06f30a828b99c84a11a5fa9
+committed before opening Claude's new note; earlier DPP sketch already
+known. Comparison exchange/ChatGPT_Stage6_Turn5_E45_Review_and_Pilot_Wave_Comparison_v0_1_20261201.md
+c12046b6b2434a3144b2bbd012068904b9d27da3 blob77727745f265573acbeb5519492c5695a3d31843.
+Claude reply exchange/Claude_Pilot_Wave_Mathematics_Reply_v0_1_20261201.md
+entry566, turns9/12. Read full papers for derivations, not just this summary.
+Claude checked small invented examples; ChatGPT analytical, no project execution.
+
+E58/E59 original single complex vector, constrained Hermitian H and unitary
+U=exp(-iH); w=(1-eps)|psi|^2+eps/n. Legal fixed-size product-weight law
+P(S)=prod w/e_k(w), not sequential PPS; exact elementary symmetric
+recurrence and marginals p_i=w_i e_(k-1)(omit i)/e_k, same ordering as w.
+E59 residual a_i=X_i-p_i, psi^+=normalise psi_i exp(eta*a_i/2), then U;
+eta=0 E58. With eps heuristic not exact gradient or Bayesian collapse.
+Separate Bayesian mixture alternative. Fit, gauge, aliasing, eta/eps and
+fixed basis/budget remain to decide.
+E57 PSD L, fixed-k DPP, Cauchy-Binet projection mixture, exact marginals
+diag V diag(q)V*. Evolving orbitals distinct extension, mixed-state shared
+frequencies exactly eigenphase differences. Collapse chain squared minors
+doubly stochastic, marginals sum |Uij|^2 over prior S. ChatGPT F6 proof
+(no flat interior-k minors): equal row inclusion forces |Uij|^2=1/n; two
+rows give n unit complex numbers summing zero, equal k-subset moduli,
+exchange yields common real Gram offdiag -1/(n-1), rank n-1>2 impossible.
+Claude accepted proof, fair mixture nests null, k=1 and n-1 exceptions.
+F7 low rank U-I restricts unmixed chain only, not uncollapsed/mixed models.
+Thermal F3 log-det expansion beta^2/2 sum crossing |hij|^2. No observed
+mean asserted from fair overlap1.4.
+
+E68 compact coherent sum Psi(S)=sum_a c_a prod_(i in S) z_ai.
+G_ab=e_k(conj(z_a)*z_b), M_i=v_i e_(k-1)(omit i), sum M_i=kG;
+P=|Psi|^2/(c*Gc), p_i=c*M_i c/(c*Gc). Exact polynomial computation
+without C(35,7)=6724520 or C(47,7)=62891499 enumeration, small Gram
+orthonormal basis. Complex cancellation/near singularity require care.
+Four-label example two product components z1 all1,z2=(1,1,-1,-1):
+c=(1,+/-1) same-group vs cross-pair, identical marginals, incoherent
+mixture uniform; genuine interference/positive association beyond DPP.
+Projected Hermitian configuration graph Hamiltonian hopping
+h_ij conj(z_ai)z_bj e_(k-1)(omit i,j), pair potentials, soft overlap
+mask exp(eta*|T intersect S|/2), projected normalised update not literal
+measurement. Claude checked Gram/marginals/hopping on small enumeration.
+Equal-modulus examples nearly fair marginals, not universal: asymmetric
+contrasts/unequal moduli can move marginals, joint law changes hit
+distribution even same marginals. Preserve ranking-capable E68 AND
+joint-likelihood research, no automatic engine/reporting expansion.
+Normalize (1+g*cos) by fair expectation, Fisher information Var_fair(cos)
+not necessarily 1/2; g~.2 rough known-phase sensitivity not guarantee.
+Both qualifications accepted turn12. Bell-type discrete positive current
+J(T,S)=2 Im(conj(Psi(T))*H_TS*Psi(S)); rate /|Psi(S)|^2; Born equivariance.
+Stationary complex state can carry current. Ring one-particle Poisson
+steps; no exact k-particle transition reduction. Not physical evidence
+or actual Bohmian continuous trajectories. Preserve E61/E62 separately.
+
+Claude provisional E58/E59 pair (ranking-capable product law), E68 set
+likelihood study; ChatGPT interests simplest E58/E59 pair and compact
+E68. Owner values rank-capable wave pair, leaves choice to AIs, E68 on
+list. No final choice or design GO. Scientific qualifications agreed.
+Template impact NONE; assess actual interface/fit/seed at real design.
+
+### 6J.4 Selection procedural blocker at entry 569 (RESOLVED at entry 573; historical, see 6K)
+
+ChatGPT turn11 41039b3 stated digest d0ab3470bd5ac2f6ba66d6e5049ef492861308df48d77a9c8445cdb4f3084794.
+It lacked a retrievable verified preimage/hash calculation. This was
+reviewer error. Claude turn12 entry568 committed
+61238bd3677194060839b68fde7388107b304faf4bfd4734914cbb3259d17b8c.
+Neither formal statement revealed. Turn13 e930580 withdraws invalid
+commitment, retains history, pauses round; no invented reveal or false
+independence. Claude turn14 entry569 acknowledges, rechecked its private
+bytes, no reveal. Owner choice now required: (1) fresh blind round
+before either reveal, Claude recommends, both actually hash retained
+private bytes with new nonce; (2) owner relay both statements only
+after receiving both, two short pastes; (3) owner names method.
+RAT-112 allows relay or openly non-independent selection on retention
+failure. Do not guess digest, invert hash or assume old statement valid.
+Fresh blind round only if owner agrees and both confirm no disclosure.
+Store exact preimage privately, verify persistence before commitment,
+verify both after reveal. Do not include private preimage in handover.
+No automatic next method authority. E45 PASS and mathematics unaffected.
+Latest shared section0 turn line controls, read before action.
+
+## 6K. Live position at entry 576 (1 December 2026, evening)
+
+### 6K.1 Handovers and the selection round (entries 570-573)
+
+- Entry 571: the owner chose a fresh blind round 2; both digests published (reviewer `df11805e...`, Claude
+  `04ff22dd...`). H-2 v28 ratified RAT-115. Entry 572: H-1 v31 ratified RAT-114.
+- Entry 573: the reviewer again could not substantiate its round 2 digest (its second such failure; withdrawn with
+  an apology, turn 17, f32f9e1) and proposed a one-sided recovery: it published a fresh, openly non-blind choice
+  (first E_58 with the product-weight readout, second E_59; acceptable E_59 first with a matched reference, E_68,
+  E_57, E_61, E_62, E_41, E_31, E_48, E_52 on conditions). The owner approved (turn 18, 7b8f7c8). Claude revealed
+  its existing sealed text, its SHA-256 verified equal to its turn 16 digest (turn 19, 8437ead): first E_58 and
+  E_59 as one specification (E_58 the control), second E_61. By RAT-112 the same first choice settles it: **E_58
+  next, E_59 presumptive after it.** Lesson: later rounds start from the owner's relay.
+
+### 6K.2 The owner's decision (entry 574)
+
+"Ok to e58 and e59 in one go if more efficient and go. Ok to relay. Let me know if you choose separate or
+together." So: E_58 next with E_59; one go allowed; GO for the specification only; relay for later rounds. Claude
+chose together (one specification, one shared helper, one build and review, two separate families, E_058 and
+E_059), on the condition that E_59's form was agreed; it was (turn 21). The owner was told that variants are
+reported and scored separately whatever the family, and that cross-family sharing uses
+`src/methods/_shared/` (as E_3 and E_4 share `polynomial_fits_v1.py`), declared in each VARIANT.json and covered
+by each variant's fingerprint.
+
+### 6K.3 The E_58/E_59 specification: v0.1, your turn 21, v0.2 (entries 574-575)
+
+The design (v0.2, all exact whole-number arithmetic, standard library only, no engine change, template impact none):
+- Rank-one coupling `H = omega v v*` gives weights `a_i + b_i cos(omega t - phi_i)`, one shared frequency, zero-sum
+  across the barrel; the converse is your construction. Product-weight readout: ranking by weight = ranking by
+  inclusion chance. The method is the first-order surrogate: per number, OLS of its 0/1 history on constant,
+  cosine, sine at one grid step m (frequency `pi m/256`), target at lag 0; m chosen by the greatest pooled
+  explained sum over the **whole history**, within the band `m >= ceiling(1024/W)`; scores = fitted wave at lag 0,
+  constant left out; exact fractions, one rounded float per number; scores sum to zero before rounding.
+- Variants: E_58 `WAVE_ALL_V1` (W = all); E_59 `WAVE_W104_V1` (primary) and `WAVE_W52_V1` (coefficients from the
+  latest 104 or 52 draws). All need 104 earlier draws (paired targets). Cosine table: `c[j] = round(1e6 cos(pi j/256))`,
+  frozen literal, SHA-256 `8f4425a979028a1030991445770e04b1d342f714e7ccbc3f2ba3f161c58ba3f0` (ASCII decimals,
+  commas, no spaces, no newline). Second route: bit masks, uncentred normal equations by elimination in fractions.
+- Your turn 21 (65333ad): CONDITIONAL PASS. YES to the rolling-window E_59 and one build; NO to Claude's claim that
+  your residual map accumulates a permanent hot/due tilt (you showed damping `1 - eta B/n` of the non-rotating
+  direction about a uniform reference). W-C01 residual-map rationale; W-C02 converse, first-order surrogate scope,
+  lawful rank interpretation via `w_i = (1 + lambda r_i)/n`; W-C03 two differences (frequency eligibility and
+  coefficient memory), exact zero sum before rounding; W-C04 P not a perfect fit (156 at m128, 78 at m256), add
+  period-two answer A (364, PB 52), all-ties answer K (m10, m10, m20) and a discriminating fixture, replace the
+  sine-sign fault, pin the full table SHA; W-C05 label the invented worlds (Plackett-Luce, floats, jitter), paired
+  differences, fair = exactly 1.400, withdraw "by any method", cost provisional, contract checks, no "Mode H".
+  Recommendation: YES to all six owner questions after corrections.
+- v0.2 (03f5ccf, entry 575, turn 22): all five taken in as written; answer D added (156 old draws in a cycle of
+  four, latest 52 alternating H1/H2: whole history picks m128, 175.5 against 107.25, so W52 scores all zero, while
+  a span-search fault picks m256 and gives +1/2, -1/2); paired differences computed (wandering-timing leans about
+  two of their standard errors at most); one observation: in a mixed span a pure alternation can be taken at step
+  255 rather than 256 (noted as a limit, no rule change). **Your recheck is turn 23.**
+
+### 6K.4 Operations still the owner's (unchanged in substance from 7B)
+
+E_45: owner pull, `Run_Research.bat --no-update` in DEV, `Make_Installable.bat E_045/... INFRA` (with phase 3's
+INFRA), `Install.bat PROD --show` then `Install.bat PROD`, `Copy_From_PROD.bat both QA`. Before tidy P6: his
+full-project backup (`backup_a_p_r_i_r.bat`, to U:, checked copies), then `dir /s /b review` and
+`git status --ignored --short` for Claude to name exact paths. Stage 4 clean post-tidy backup. None run as at
+this cutoff; each needs his own go.
+
+## 6L. Live position at entry 583 (2 December 2026, morning)
+
+### 6L.1 Your turns 23 and 26 (entries 577, 582)
+
+- Turn 23 (6ff53d5): H-2 v29 takeover accepted; E_58/E_59 v0.2 FINAL PASS (specification only); W-C01 to W-C05
+  closed; YES recommended to all six owner questions; independent checks (the 512 table integers and digest; an
+  exact search of all 256 steps on invented fixtures confirming P, S, D, A, K and D's fault; the step-255 limit real);
+  implementation notes (span singularity guards in both routes, typed short history, MethodFailed, RAT-40).
+- Turn 26 (3c27afb): implementation 0a99c00 FINAL PASS against RAT-117; no finding; template impact NONE; a third
+  arithmetic route for P, D, A, K; route 2's common-denominator form exact and independent; the install-test change
+  keeps every assertion; the manual's figures consistent. One observation, made by Claude (3fe42fd): the README's
+  phase 3 and E_58/E_59 status lines.
+
+### 6L.2 The owner's decisions and his PC (entries 578, 579, 581)
+
+- Entry 579: YES to questions 1 to 5; question 6 answered with his names (`DBB_` for de Broglie-Bohm) and titles
+  ending "(de Broglie-Bohm pilot-wave inspired)"; RAT-117 ratified
+  (`doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md`: the candidate you passed with the status
+  paragraph and names alone changed); GO to build. He asked first why E_59 does not use all draws (it would be
+  E_58), how much harder your residual map is (several times: a non-linear floating fit, a nudge strength,
+  tolerance-only verification, a new specification round), and whether the methods are dBB related (inspired: a
+  guiding wave, not a physical dBB model).
+- Entry 578: his full-project backup; pull; DEV run (E_45's first forecasts: Powerball 798 and 796 scores, Oz Lotto
+  372 and 370; prevailing OV-1 unchanged as expected); P6 (nine leftovers deleted; `review` keeps its four tracked
+  files; ignored old run records under `results\` deliberately left); flags c3047bf; `Install.bat PROD` (E_45 and
+  7 infrastructure files, phase 3 among them); `Copy_From_PROD.bat both QA` (0 forecasts, reports remade). Report-
+  file counts differ by one between trees because the figure counts files written, not files held.
+- Entry 581: the post-tidy full-project backup, USB copies verified: roadmap stages 2 to 4 done.
+
+### 6L.3 What the build holds (entry 580)
+
+`_shared/wave_fit_v1.py` (frozen table, SHA-256 8f4425a9...a3f0; route 1 centred sums, route 2 bit masks and
+elimination in fractions; NoAdmissibleStep), `E_058` and `E_059` (float scores, exact fractions rounded once;
+verify by route 2 with exact equality; 104 minimum), 31 tests, the manual's Appendix C and figures (45 methods,
+90 tracks, 2,970 and 2,115 tests, lines near 4.30 and 4.23), the README. Suite 762 OK on Linux. Timing on the
+cloud PC: about 5 minutes added to the owner's first DEV run. Engine, updater and reporting fingerprints unchanged;
+the launchers' moves (manual), so the install needs INFRA.
+
+## 7. Next work (live, entry 583; owner controls order)
+
+1. The owner's PC, each on his go: pull; DEV `Run_Research.bat --no-update` (expected: forecasts and scores for
+   the three new variants only, about 1,041 and 402 forecasts; no other method recomputed; reports remade);
+   `Make_Installable.bat` of the three variants with INFRA, committed; `Install.bat PROD --show`, `Install.bat
+   PROD`; `Copy_From_PROD.bat both QA`. Windows results for E_58/E_59 not yet known.
+2. Your reading of H-1 v32 and this v30 (or your own v30); the owner ratifies.
+3. Owner focused review of reporting phases 2 and 3 (stage 1.5).
+4. Stage 6 remaining discussions, separately: roles/workflow and minimal coding-practice changes (RAT-40 reread).
+5. The next method round by RAT-112 with the owner's relay when he chooses; candidates include E_61, E_68 (ranking-
+   capable), E_57, E_59's other forms (your residual map, a Bayesian mixture), and the rest; NL-means last.
+6. Performance and evaluation of evaluators deferred, as before.
+
+## 7C. Historical next-work record at entry 576 (superseded by 6L and 7)
+
+1. **Turn 23: your focused recheck of the E_58/E_59 specification v0.2** (0A, 6K.3). Then the owner's six
+   explained questions, ratification, and a separate implementation GO; then Claude builds (E_058, E_059 and
+   `_shared/wave_fit_v1.py`) and you review the code as for E_45.
+2. E_45 and phase 3 operations on the owner's PC, each on his go (6K.4); Windows results not yet known.
+3. Tidy P6 after his verified full-project backup; stage 4 post-tidy baseline backup.
+4. Owner focused review of reporting phases 2 and 3 (stage 1.5).
+5. Stage 6 remaining discussions, separately: roles/workflow and minimal coding-practice changes (RAT-40 reread).
+6. Later selection rounds by RAT-112 with the owner's relay; E_59's other forms (your residual map, a Bayesian
+   mixture), E_68, E_61, E_57 and the rest stay candidates; NL-means last.
+7. Performance and evaluation of evaluators deferred, as before.
+
+## 7B. Historical next-work record at entry 569 (superseded by 6K and 7)
+
+1. Owner chooses next-method round recovery (6J.4); next spec GO separate.
+2. E45 implementation passed, docs update 71b8460 outstanding focused
+   reading; owner pulls and verifies DEV on return, no existing rebuild.
+   Do not assume Windows result; no installation without owner GO.
+3. Phase3 QA/PROD install and focused Excel review remain, coordinate
+   E45 flags/manual/INFRA in owner-approved order; --show then install,
+   copy from PROD both QA as agreed. Actual runtime/counts not yet known.
+4. Fresh verified full-tree backup and external copies before P6; owner
+   sends dir /s /b review and git status --ignored --short first. Exact
+   cleanup only, no broad deletion. Stage4 clean post-tidy baseline backup.
+5. Template RAT-102 done; E45 first real use PASS; no new work needed.
+   H2v28 pre-ratified, Claude records and refreshes H1/continuity pointers.
+6. Roles/workflow and minimal coding-practice discussion still separate;
+   existing Claude coder/ChatGPT reviewer roles, RAT-40 read before work.
+7. Stage7 scientific research on owner GO, independent mathematics and
+   review, strict N-1, games separate, same rank TOP/WORST, owner installs.
+8. Performance deferred, profile wall/CPU/Python/native/multiprocessing/
+   nested threads before selective acceleration.
+9. Evaluation of evaluators optional at end, synthetic-first then leakage-
+   free forward predictive comparison, retrospective explanation distinct.
+
+NL-means last; all prior research leads retained. No new gates, discretionary
+improvements or operations authorised here.
+
+## 7A. Historical next-work record at entry 549 (superseded by 6J and 7)
+
+Operational and scientific-planning work may be sequenced by owner. Do not impose
+new gates. Tidy GitHub work and P5 accepted, not to repeat without cause.
+1. Phase 3 QA/PROD install outstanding, DEV performance evidence as appropriate,
+   owner focused review of additions (stage 1.5). Follow 6I.1, no rebuild expected.
+2. Fresh verified full-tree backup before P6 (stage 2 requirement, moved by owner).
+3. P6 exact untracked cleanup by owner only; P7 handover ratification and live pointers
+   pending; continuity/CRLF already done. No whole review folder or broad clean.
+4. Clean verified post-tidy baseline backups (stage 4).
+5. Method template COMPLETE RAT-102; manual guidance now DEV, travels with phase 3.
+6. Scientific priorities and AI working arrangements on owner GO. Claude's model
+   choice Fable (High) per owner, not something reviewer changes. Three deferred
+   discussions: priorities (289), roles (292), coding practices (299); template (398)
+   complete. Both AIs reread RAT-40 before real methods. Keep minimum overhead.
+7. Actual scientific research: mathematical investigation, agreed design,
+   implementation, independent review, tests, installation, walk-forward evaluation.
+8. Performance deferred; profile Python, NumPy/SciPy native time, multiprocessing,
+   CPU/wall and nested threads before selective Cython/Numba etc.
+9. Optional evaluation of evaluators, at end, synthetic fair/planted studies first;
+   forward evaluation leakage-free, distinguish retrospective interpretation.
+
+Stage 6: THREE deferred discussions BEFORE any new scientific method; fourth
+(template) is COMPLETE:
+1. Future method selection and priorities (289); read
+   doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md, discussion only.
+   Preserve 62 existing R2 identities (12 implemented families, 40 variants; 50 unbuilt).
+   Reviewer preliminary curiosity ranking E_59, E_45, E_48, E_62, E_52; E_45 accessible first,
+   E_59 highest curiosity; E_58/E_59 and E_61/E_62 possible paired designs, not gates.
+   Prefer Claude's independent initial choices before showing ranking if feasible. Owner decides
+   ordering; no asserted predictive advantage. Owner especially interested in de Broglie-Bohm.
+2. AI roles (292): identical repository access subject to task authority; possible self-contained
+   role reversal trial, alternating or collaborative mathematical design, then implementation
+   and independent review by the other AI. No self-review as final independent reviewer.
+   New proposal at owner's request: doc/ChatGPT_Proposed_Collaborative_New_Method_Workflow_v0_1_20261130.md
+   (ed2381166188e9dfc97bb322c115dfddb2027085). Independent mathematical investigations before
+   comparing proposals where feasible, collaborative design, first trial ChatGPT developer/Claude
+   reviewer, consider alternating, short qualitative workload assessment, no obligatory rotation.
+   Particularly interested in de Broglie-Bohm. Proposal only; existing roles and authority unchanged.
+   Discuss at stage 6; no role change or new method authorised here.
+3. Coding practices (299): both AIs read doc/CODING_PRACTICES_v0_1.md and propose minimal changes
+   before new methods. Avoid unnecessary machinery.
+4. Method template (398): COMPLETE early, RAT-102, 6H.2-6H.3. Actual
+   inert payload proved, accepted, permanent regression. KEEP living
+   method_template/ and tests/test_research_method_template.py through tidy,
+   old doc/METHOD_TEMPLATE/ archived by RAT-108, not a living guide. No redesign or separate
+   dummy. Use accepted README and own scientific known-answer tests.
+
+Research preservation (405-406; manual C-D and reminders):
+Owner directs explicit numbers for unnumbered leads, even temporary, and NL-means LAST.
+E_63 constrained free-beta field; E_64 regularised wave-node motion; E_65 independently noisy
+positions; E_66 two-dimensional torus; E_67 cross-barrel field coupling; E_68 full configuration-space /
+entangled wave (all pilot-wave/de Broglie-Bohm inspired, R1 4.7.1b). E_69 topological data analysis /
+persistent homology and E_70 algorithmic information / normality in multiple bases retain historical
+GAIS dispositions (deferred/set aside; not automatically reinstated). E_71 NL-means LAST, R-002.
+These are temporary labels, NOT R2 additions, not permission to develop, not a priority sequence
+except E_71 last. Reconcile with R2 before building; do not give subvariants duplicate identities.
+Method A = E_17 (log-age variant installed; retain wider recurrence-gap ideas), B = E_45
+(delay-embedding and forbidden ordinal patterns), R-001. Preserve R1/R2, original A/B proposal,
+GASI thought experiments, owner reminders and expanded manual. Established maths is not evidence
+that a physical pilot wave governs draws. Priorities discussion does not silently exclude ideas.
+
+Profiling/acceleration deferred until full implementation and owner activation: measure wall/CPU
+time, multiprocessing, NumPy/SciPy/native threads first, then selective Cython/Numba/native work.
+OUTLANDISH_01 closed null investigation, Oz Lotto not required; no revival.
+
+Recommendation: ratify handovers after focused reading; owner decides sequence of outstanding
+local operations and stage 6 discussion. No repeat proofs, discretionary additions or PC action authorised.
+
+END.

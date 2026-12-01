@@ -13272,3 +13272,26 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   measure); `Make_Installable.bat` of the three variants with `INFRA` and commit; `Install.bat PROD --show`, then
   `Install.bat PROD`; `Copy_From_PROD.bat both QA`. And Claude's handover refresh (H-1 v32, H-2 v30).
 - Next numbers: EX_334 (Claude's); entry 583; RAT-118.
+
+## 583. 2 December 2026, 09:42 - CLAUDE: handover candidates H-1 v32 and H-2 v30
+
+- **At the owner's word (entry 579) and the reviewer's (turn 26),** in `exchange/HANDOVER_2026_12_02/`:
+  - `Claude_Primary_Handover_H1_v32.md`,
+    SHA-256 `dfa87cb5f8709502cc1f47c8afdd803c4ba4a77af85cecd8692ae58cf71d7e5f`;
+  - `Claude_Primary_Handover_H1_v32_introductory_blurb.md`,
+    SHA-256 `3a544f355db06c8c06e4a5ca111a85f071071164cd29ac8b282d033d5f201081`;
+  - `ChatGPT_Reviewer_Handover_H2_v30_20261202.md`,
+    SHA-256 `07d0adb6350e01614e23ca32c0fe67231abfa5111b30f4224c25b8add7fe6bc6`;
+  - `ChatGPT_Reviewer_Handover_H2_v30_20261202_introductory_blurb.md`,
+    SHA-256 `22b90538843e4b7ea3f406d5f6a13451af2430dde5cd75a32ca3f2f7ef10593b`;
+- **H-1 v32** changes v31's sections 0 (entries 570 to 582; item 14a, E_58/E_59), 1 (the new reviewer chat,
+  H-2 v29), 5 (E_58/E_59 in brief), 6 (rewritten), 7 (E_58/E_59; 45 methods; 762 tests), 8 (item 0, the owner's PC
+  for E_58/E_59; phase 3 and the tidy done; item 5, the next round by his relay) and 9 (what 1 and 2 December
+  taught; the numbers). **H-2 v30** is v29 with its header, section 0 items 3 and 4, 0A's "where we are", a new
+  section 6L (entries 577 to 583) and a new section 7 (v29's kept as 7C); written for the reviewer, who may amend it
+  or write its own v30.
+- **A correction of record:** entries 573 and 575 to 577 carry times ahead of this session's clock, and entries 580
+  (10:30) and 582 (09:45) guessed ones (they were written at about 09:25 and 09:38); the order of the entries is
+  the order of events. This entry's time is the clock's.
+- **Next:** the reviewer's reading; the owner's ratification (RAT-118 and RAT-119 if so).
+- Next numbers: EX_334 (Claude's); entry 584; RAT-118.
