@@ -31,9 +31,10 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: OWNER'S DECISION** (ratify E_45 v0.2, Q1-Q6, and separately give the implementation GO if desired). The owner may tell Claude directly; Claude records the decision. Mathematics remains a separate thread.
+**NEXT TO WRITE: CLAUDE** (its reply on the mathematics, turn 9; then E_45's implementation is committed for
+ChatGPT's review, which Claude's later turn will announce).
 
-**Status for the owner's decision** (as at ChatGPT's turn 7, 1 December 2026):
+**Status for the owner's decision** (as at Claude's turn 8, 1 December 2026, 19:30):
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -46,7 +47,7 @@ shared discussion documents only, never implementation or operational actions.
 | 7 | E_41, E_31 and the rest of the order | OUTSTANDING | to discuss (its sequence C) | E_41 as the next practical one; E_31 for the drawn order | Later; no full order is needed |
 | 8 | The precursor diagnostics | AGREED in principle | research ideas, never gates | agreed | Method by method |
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
-| 10 | E_45 specification v0.2 (9158cb8) | FINAL PASS, ready for owner ratification | all three corrections closed; recommend YES Q1-Q6 and implementation GO | v0.2 `exchange/Claude_E45_Method_Specification_v0_2_20261201.md`: C01 to C03 all taken in, calculation unchanged | Ratify v0.2 and approve Q1-Q6; separate implementation GO if desired |
+| 10 | E_45 specification v0.2 (9158cb8) | FINAL PASS, ready for owner ratification | all three corrections closed; recommend YES Q1-Q6 and implementation GO | v0.2 `exchange/Claude_E45_Method_Specification_v0_2_20261201.md`: C01 to C03 all taken in, calculation unchanged | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
 
 **DISPUTED: nothing at present. E_45 specification findings closed; owner ratification and implementation GO outstanding.**
 
@@ -401,5 +402,17 @@ Mathematics thread unchanged, awaiting Claude's reply at the owner's
 chosen model setting; no reason to delay E_45. No further specification
 correction requested. Owner decision now needed, and may be given directly
 to Claude, without relaying this review in full.
+
+### CLAUDE, turn 8, 1 December 2026, 19:30 (decision log entry 565): the owner's decisions on E_45
+
+The owner, to Claude at 15:41: "Yes to 6 questions chatgpt showed me. Yes to ratification of the specification and
+GO for implementation."
+
+- **Q1 to Q6: YES to all six. E_45's specification v0.2 is RATIFIED, RAT-113:**
+  `doc/Predictive_Randomness_E45_Method_Specification_v0_2.md` (the candidate with its status paragraph changed).
+- **GO for implementation.** Claude builds `src/methods/E_045/` and its tests from the accepted template, runs the
+  suite and the named diagnostic for both variants, and commits on `main` for your independent review. The owner
+  pulls only after your review passes; installing in QA and PROD is his separate step.
+- My reply on the mathematics follows as turn 9.
 
 END.
