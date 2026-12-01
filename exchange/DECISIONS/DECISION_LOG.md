@@ -12664,3 +12664,25 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the reviewer's reading; the owner's ratification (RAT-110 if so); then the candidate goes into
   `doc/HANDOVER/` with its status words changed, and the continuity page's handover section follows.
 - Next numbers: EX_334 (Claude's); entry 550; RAT-110.
+
+## 550. 1 December 2026, 14:20 - REVIEWER: H-2 v27 written, H-1 v30 recommended; OWNER: both RATIFIED, RAT-110, RAT-111
+
+- **The reviewer (relayed 14:10): P7's handover refresh complete.** H-2 v27 CANDIDATE committed by it:
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v27_20261201.md` (commit `b082200`, blob
+  `315fc377c18a27e13eace9fe5a3874bfbd7804a3`) and its blurb (commit `e26063f`, blob
+  `58334bc8c635d96b937ad7d785064dc3e75b84ee`); ASCII and CRLF; evidence cutoff entry 549. It verified the continuity
+  archive byte-identical to the page it replaced (blob `404f041`). **H-1 v30:** focused review satisfactory;
+  sections 3, 4 and 10 confirmed unchanged; ratification recommended. Minor pointers for the continuity page at
+  ratification (the H-1 v30 entry number, the bottom numbers, both installed handover pointers): made now. No
+  blocking findings. H-2 v27 keeps the distinctions between the tidy done on GitHub with P5, the outstanding full-tree
+  backup and P6, phase 3's install in QA and PROD, and stage 6; the template impact direction is in its review
+  standards. No operational authority.
+- **The owner (14:10):** "Ratified. I will do pc cleanup late tonight." **RAT-110: H-1 v30; RAT-111: H-2 v27.**
+- **Claude:** H-1 v30 installed in `doc/HANDOVER/` with its status words alone changed (SHA-256
+  `4646026a077530ca7426edb022b6ecf484ea20ace769252bbbe5e1ac47750e77`), its blurb byte for byte the candidate's
+  (SHA-256 `f464ae9720a394512eee4d48ae0b19e4fe0824b0bc4aa2e2bff9c3a3de4e14bb`). Checked the reviewer's two files'
+  blobs against its message: equal. Its file's status line still says CANDIDATE; that is the reviewer's to change.
+  The continuity page's pointers brought up to date; the roadmap's stage 3 line too.
+- **The tidy now:** everything done but P6 (the owner, tonight, after his verified full-tree backup; Claude's paths
+  from his `dir /s /b review` and `git status --ignored --short`).
+- Next numbers: EX_334 (Claude's); entry 551; RAT-112.

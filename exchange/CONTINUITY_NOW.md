@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 14:05 Australia/Adelaide (entry 549: H-1 v30 candidate).
+**Last updated:** 1 December 2026, 14:20 Australia/Adelaide (entry 550: H-1 v30 and H-2 v27 ratified).
 
 ## For the owner: NOW
 
@@ -20,7 +20,8 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `.vscode`'s two paths); the reviewer's FINAL PASS (entry 542); the owner's pull and P5's research job in DEV, PASS
   (entry 546). **Outstanding:** his full-tree backup run and its external copies verified; then P6, his deletion of
   the leftovers from `exchange/Claude_Tree_Tidy_P6_Leftovers_v0_1_20261201.md` (he sends `dir /s /b review` and
-  `git status --ignored --short` first); P7's handover refresh (H-1 v30 candidate, entry 548; H-2 is the reviewer's).
+  `git status --ignored --short` first); P7's handover refresh is done (H-1 v30, RAT-110; H-2 v27, RAT-111; entry 550). The owner plans
+  the PC clean-up late tonight.
 - **The runner's rulebook v0.9 and its settings: RATIFIED, RAT-109, and installed (entry 545).** The runner's Python
   is DEV's, `-I -B`, an interpreter only; the settings deny editing `a_p_r_i_r_DEV` (the owner's authority, entry
   544); the setup template is the installed file byte for byte.
@@ -35,8 +36,7 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 - **The owner's temporary process direction (entry 537):** while he is away from his PC the usual development and
   review continue and he may ratify on the reviewer's findings; omitted owner tests are never represented as passed;
   material Windows uncertainty is reported; it authorises no operational action.
-- **Next of Claude's:** H-1 v30 (candidate, entry 549) waits for the reviewer's reading and the owner's
-  ratification; then stage 6 on Fable
+- **Next of Claude's:** P6's paths from the owner's listings when he sends them; then stage 6 on Fable
   (High) when the owner switches and says go.
 
 ## Live obligations and ideas (none dropped)
@@ -63,22 +63,24 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v29** (RAT-106, entry 533): `doc/HANDOVER/Claude_Primary_Handover_H1_v29.md`, SHA-256
-  `78d20c2714a0f30f1e2dcda60bb58d731df0e33cc7aab08dd63e328d60590c74`; blurb
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v29_introductory_blurb.md`; then the decision log from entry 526.
-  **H-1 v30 is a candidate** (entry 549), in `exchange/HANDOVER_2026_12_01/`.
-- **For the reviewer: H-2 v26** (RAT-104, entry 527): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v26_20261130.md`,
-  SHA-256 `68b6f523b4c2d82ac5172ba12d68a37afe4dba7099efcc32eb44b3ea38841845`; blurb
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v26_20261130_introductory_blurb.md`; then the decision log from entry
-  525. Its refresh after the tidy is the reviewer's own.
+- **For Claude: H-1 v30** (RAT-110, entry 550): `doc/HANDOVER/Claude_Primary_Handover_H1_v30.md`, SHA-256
+  `4646026a077530ca7426edb022b6ecf484ea20ace769252bbbe5e1ac47750e77`; blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v30_introductory_blurb.md` (SHA-256
+  `f464ae9720a394512eee4d48ae0b19e4fe0824b0bc4aa2e2bff9c3a3de4e14bb`); then the decision log from entry 533. H-1 v29
+  (RAT-106) is history.
+- **For the reviewer: H-2 v27** (RAT-111, entry 550): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v27_20261201.md`
+  (blob `315fc377c18a27e13eace9fe5a3874bfbd7804a3`, commit `b082200`); blurb
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v27_20261201_introductory_blurb.md` (blob
+  `58334bc8c635d96b937ad7d785064dc3e75b84ee`, commit `e26063f`); evidence cutoff entry 549. H-2 v26 (RAT-104) is
+  history. The file's own status line says CANDIDATE; it is the reviewer's to change.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
 
-- A ChatGPT chat under H-2 v26. It reads each commit from GitHub and runs nothing; its reviews are static. It may
+- A ChatGPT chat under H-2 v27. It reads each commit from GitHub and runs nothing; its reviews are static. It may
   commit its own replies to `exchange/` and its H-2 files to `doc/HANDOVER/` (entries 50, 56); fetch before reading
   or numbering anything; never edit its files. **Open findings: none** (its last: the tidy's FINAL PASS, entry 542;
-  the rulebook's corrections RB-C01 to RB-C03 made, entry 545).
+  the rulebook's corrections RB-C01 to RB-C03 made, entry 545; H-1 v30 recommended, entry 550).
 
 ## Mode H state
 
@@ -94,4 +96,4 @@ independent "how the process went" note from each AI. Reviewer rights unchanged.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 549; RAT-110.
+Next: EX_334 (Claude's); entry 551; RAT-112.
