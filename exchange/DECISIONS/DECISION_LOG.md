@@ -12712,3 +12712,23 @@ section 17.2 (unpack it into a new folder, never over the clone).
   does not check it.
 - **Next:** the reviewer's comparison table; the discussion between the three; the owner's decision of the order.
 - Next numbers: EX_334 (Claude's); entry 552; RAT-112.
+
+## 552. 1 December 2026, 15:20 - OWNER: the two AIs to settle on one next method, or each name one; CLAUDE: a process
+
+- **The owner (14:27 and 14:34):** asked for a short clarification of E_45 (given: his Method B, forecasting from the
+  past situations most like the present; E_27 its one-draw case). Then: "can you two gently negotiate and settle on
+  one ? If you cannot, which is an ok perspective, you each choose a top one and i decide based purely on
+  unscientific intuition." Claude to prepare a blurb for the reviewer proposing a workable process.
+- **Claude's proposed process (Fable), built to settle in one relay where it can:** the choice is only of order,
+  nothing is excluded, so either may concede freely. Each AI states (1) its first choice for next, (2) its second,
+  (3) every method it could accept as next, with any condition. Then, mechanically: the same first choice settles
+  it; else a first choice that the other can accept wins over one the other cannot; if each can accept the other's,
+  the one that can start soonest (no engine change, no design step owed first) goes first, then the lower effort;
+  **the one not chosen goes second, unless the owner says otherwise.** If neither can accept the other's, or the
+  rule leaves a tie, each names its one with a three-line case and the owner decides. At most one further exchange
+  for a question of fact.
+- **Claude's own statement under it:** first E_45; second E_41; could accept as next any of E_41, E_22, E_60 at
+  once, and E_57, E_31 or E_61 on condition that the one thing each needs designed first is accepted as part of the
+  work (set-to-ranking; the proof for the drawn-order view; seeds and a budget).
+- Nothing decided; no implementation authorised.
+- Next numbers: EX_334 (Claude's); entry 553; RAT-112.

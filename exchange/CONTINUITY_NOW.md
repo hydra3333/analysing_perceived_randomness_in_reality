@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 15:05 Australia/Adelaide (entry 551: stage 6, Claude's five methods).
+**Last updated:** 1 December 2026, 15:05 Australia/Adelaide (entry 552: stage 6, the process to settle on one next method).
 
 ## For the owner: NOW
 
@@ -38,8 +38,9 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   material Windows uncertainty is reported; it authorises no operational action.
 - **Stage 6 begun (entry 551):** each AI's independent top five methods; Claude's is
   `exchange/Claude_Stage6_Independent_Method_Selection_v0_1_20261201.md` (E_57, E_31, E_61, E_41, E_45; first in
-  practice E_45). Waiting on the reviewer's comparison table, then the discussion and the owner's order. No
-  implementation authorised.
+  practice E_45). The owner asked the two AIs to settle on one next method, or each name one for him to choose
+  (entry 552: Claude's process; its first E_45, second E_41). Waiting on the reviewer's reply. No implementation
+  authorised.
 - **Next of Claude's:** P6's paths from the owner's listings when he sends them; stage 6's discussion on Fable
   (High) when the owner switches and says go.
 
@@ -100,4 +101,4 @@ independent "how the process went" note from each AI. Reviewer rights unchanged.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 552; RAT-112.
+Next: EX_334 (Claude's); entry 553; RAT-112.
