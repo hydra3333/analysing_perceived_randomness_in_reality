@@ -12752,3 +12752,26 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Next:** the owner's decision. If E_45: its method specification (the template's
   `METHOD_SPECIFICATION_TEMPLATE.md`), agreed by both AIs before any code. Nothing authorised.
 - Next numbers: EX_334 (Claude's); entry 554; RAT-112.
+
+## 554. 1 December 2026, 15:50 - OWNER: a process for choosing the method after E_45; CLAUDE: a proposal
+
+- **The owner (14:38):** "another blurb outlining a process for choosing the next one after this one is implemented."
+- **Claude's proposal (Fable), for the reviewer's view and the owner's decision; repeated after each method:**
+  1. **When:** at the reviewer's final pass of the method in hand, so the next choice is ready as it is installed.
+  2. **Pool:** the methods of both stage 6 lists and those close behind, plus anything any of the three adds. Nothing
+     is excluded, no full order of the catalogue is made, NL-means stays last.
+  3. **The owner first:** he may say beforehand what he is most interested in (now: de Broglie-Bohm ideas, E_68
+     among them), or name the method outright, which ends the process.
+  4. **Independent statements, one relay:** each AI, before seeing the other's, gives its first choice, its second,
+     every method it could accept with any condition, and at most five lines of reasons, including what building the
+     last method taught about effort and the template. **How the last method has scored on real history so far does
+     not steer the choice** (too few forward draws; choosing by early results chases noise).
+  5. **Settling:** the same first choice settles it; else a first choice the other can accept beats one it cannot;
+     if each can accept the other's, in this order: the owner's stated interest, then whichever can start soonest
+     (no design step or engine change owed), then the lower effort. The one not chosen is the presumptive next.
+  6. **No agreement:** each names its one with a three-line case; the owner decides, by intuition if he likes.
+  7. **Balance:** E_45 was the practical choice, so Claude suggests the second lean to the adventurous side, a
+     pilot-wave method, if one is ready. To make one ready, the mathematics of E_57, E_58, E_59 and E_68 is examined
+     by both AIs independently while E_45 is built (discussion only, no code).
+- Nothing decided or authorised.
+- Next numbers: EX_334 (Claude's); entry 555; RAT-112.
