@@ -90,8 +90,8 @@ score). For the three models and for E_57 itself:
 linear statistics; what is special about them (interference, avoidance, guidance) lives at second order or in
 exact structure. With 450 draws the first order is all that could be seen unless an effect is large: on invented
 histories the pooled periodogram finds a shared swing of +/-0.045 around 0.20, and +/-0.036 only half the time.
-So the honest order of work inside this family is: first-order footprints first, because they are cheap and each is the best
-first test of its model; the full models where a footprint shows, or where the owner wants the model for its own
+So the honest order of work inside this family is: first-order footprints first, because they are cheap and each
+is the best first test of its model; the full models where a footprint shows, or where the owner wants the model for its own
 sake. As agreed, a footprint that shows nothing is information, never a veto.
 
 ## 5. The real obstacle: a small family with a meaning
