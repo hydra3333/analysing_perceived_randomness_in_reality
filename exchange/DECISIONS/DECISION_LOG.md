@@ -12803,3 +12803,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Waiting on the owner:** his approval of E_45 as next and the go for its specification; his go for the
   mathematics write-up; his word on entry 554's items 1 to 6.
 - Next numbers: EX_334 (Claude's); entry 557; RAT-112.
+
+## 557. 1 December 2026, 16:15 - REVIEWER: concurs with the selection process, two qualifications; for ratification
+
+- **The reviewer (relayed 14:41):** concurs with all seven points of entry 554's process, with two qualifications:
+  genuine scientific discoveries may inform later priorities, notwithstanding the caution about too few forward
+  results; and the presumptive next method stays provisional. It strongly supports independent investigation of the
+  E_57, E_58, E_59 and E_68 mathematics during E_45's development, with a view to an adventurous second method. It
+  recommends the owner ratify this lightweight process and that it be recorded in the shared comparison document.
+  Template impact: none. No new work authorised.
+- **Claude agrees with both qualifications** (the caution was about early forward scores, not about a properly
+  evidenced finding) and with its earlier one (entry 556). **The process as agreed, with all three written in:**
+  `exchange/Claude_Stage6_Consensus_Record_v0_2_20261201.md` section 1 (v0.1 stays beside it). The comparison
+  document is the reviewer's file and Claude has not edited it.
+- **Asked of the owner:** ratification of the process (RAT-112 if so); his approval of E_45 and the go for its
+  specification; his go for the mathematics write-up.
+- Next numbers: EX_334 (Claude's); entry 558; RAT-112.
