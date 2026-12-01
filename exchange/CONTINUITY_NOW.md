@@ -47,11 +47,10 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `exchange/ChatGPT_Pilot_Wave_Mathematics_v0_1_20261201.md` and its comparison (entry 564). **E_45's specification
   v0.2 is RATIFIED, RAT-113** (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`; reviewer FINAL PASS; Q1
   to Q6 YES), **with the GO for implementation (entry 565):** Claude builds `src/methods/E_045/` and its tests and
-  commits for the reviewer; the owner pulls only after the review passes. **Built `87795a7` (entry 567): 33 tests, suite 731 OK; in the
-  reviewer's hands.** The pilot-wave
-  mathematics: both notes, the reviewer's comparison and Claude's reply
-  (`exchange/Claude_Pilot_Wave_Mathematics_Reply_v0_1_20261201.md`, entry 566); Claude leans to the E_58 and E_59 pair
-  as the adventurous second method; no decision before E_45's final pass (RAT-112).
+  commits for the reviewer; the owner pulls only after the review passes. **Built `87795a7` (entry 567): 33 tests,
+  suite 731 OK; in the reviewer's hands.** The pilot-wave mathematics: both notes, the reviewer's comparison and
+  Claude's reply (`exchange/Claude_Pilot_Wave_Mathematics_Reply_v0_1_20261201.md`, entry 566); Claude leans to the
+  E_58 and E_59 pair as the adventurous second method; no decision before E_45's final pass (RAT-112).
 - **Next of Claude's:** P6's paths from the owner's listings when he sends them; stage 6's discussion on Fable
   (High) when the owner switches and says go.
 
