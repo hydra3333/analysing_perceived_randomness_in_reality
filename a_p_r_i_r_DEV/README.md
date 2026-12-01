@@ -12,7 +12,7 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
 - **Step 2 (done): the engine simplified.** Nothing is sealed, chained or refused because it differs: the
   research job makes again whatever is out of date. The science is the frozen engine's: the reader and the
   permitted view, the readout and its tie order, one target's forecast, scoring, the divisions and the OV-1
-  arithmetic are the same programs (`deploy\compare_with_frozen.py code` lists every file by how it differs).
+  arithmetic are the same programs (shown by the comparison with the frozen engine, below).
 - **Step 3 (done): the results updater in this tree** (`src\updater\results_updater.py`,
   `Run_Results_Updater.bat`): the first system's reviewed updater with every Mode H state taken out and nothing
   else changed. The research job runs it at its start unless `--no-update`.
@@ -205,9 +205,11 @@ draws to this tree's `source_data` only. It keeps what it fetched (`source_data\
 it never runs while a research job does. **Only the project owner ever runs it against the real site;** every
 test reads invented pages.
 
-It is not part of the engine's fingerprint: a change to the updater makes no research again.
-`deploy\compare_updater_with_frozen.py` shows that it is the reviewed updater with its Mode H states out:
-definition by definition, and by running both on the same invented pages.
+It is not part of the engine's fingerprint: a change to the updater makes no research again. That it is the
+reviewed updater with its Mode H states out was shown definition by definition, and by running both on the same
+invented pages (decision log entry 357: SAME). The tool that showed it, `deploy\compare_updater_with_frozen.py`,
+was retired at the tidy of 1 December 2026 (RAT-108); it can be read from the tag `before_tidy_20261201`. Its
+helpers for the updater's tests are in `tests\updater_fixtures.py`.
 
 ## Tests
 
@@ -218,21 +220,14 @@ In this folder, with this tree's Python:
 
 Everything runs on invented draws and toy methods.
 
-## The comparison with the frozen engine (`deploy\compare_with_frozen.py`)
+## The comparison with the frozen engine (made, and passed)
 
-It runs each engine in its own Python process and compares what the two trees then hold: every forecast, every
-score, both OV-1 series line by line, and the next-draw and OV-1 print-outs byte for byte. (The ranking reports
-replaced the frozen engine's league table on purpose, and only this engine makes them. The frozen engine stores no
-file of its series over all draws; the tool has the frozen engine's own code make it from the frozen tree's stored
-lists.)
-The reports' wording was changed on purpose afterwards ("retired", "method", the second series exploratory with
-no error bound claimed, nothing set aside): before the byte comparison the frozen engine's report files are given
-the new wording by the tool's declared list `WORDING_CHANGES`, and nothing else is forgiven.
-
-- `invented <new folder>`: the whole comparison on invented results with the real methods (two trees are made in
-  the folder; about as long as two first fills).
-- `run <tree> --game BOTH --no-update`, `trees <frozen tree> <new tree>`, `align <frozen tree> <new tree>` and
-  `code <frozen tree> <new tree>`: the same steps one at a time, for a comparison on the accepted results.
+This engine was compared with the frozen engine by `deploy\compare_with_frozen.py`, each run in its own Python
+process: every forecast, every score, both OV-1 series line by line, and the next-draw and OV-1 print-outs byte for
+byte (the reports' wording changed on purpose by a declared list, nothing else forgiven). It said SAME on invented
+results (decision log entry 348) and on the owner's PC in equivalent environments (TASK_T031, entry 384). The tool
+and its tests were retired at the tidy of 1 December 2026 (RAT-108), with the frozen engine it compared with; both
+can be read from the tag `before_tidy_20261201`.
 
 ## Not kept in Git
 

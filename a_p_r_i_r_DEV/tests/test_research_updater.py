@@ -16,17 +16,15 @@ from pathlib import Path
 from unittest import mock
 
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
-if str(TREE_OF_THIS_FILE / 'deploy') not in sys.path:
-    sys.path.insert(0, str(TREE_OF_THIS_FILE / 'deploy'))
 
-import compare_updater_with_frozen as compare               # noqa: E402  (after the path line above)
-import research_command                                     # noqa: E402
-import research_fixtures as fx                              # noqa: E402
-from research import code_identity, research_job, tree_lock  # noqa: E402
+import research_command
+import research_fixtures as fx
+import updater_fixtures as ufx
+from research import code_identity, research_job, tree_lock
 
 # The updater under test, loaded from its file with its real fetcher replaced by one that refuses.
-updater = compare.load(compare.NEW_FILE, 'updater_under_test')
-TODAY, HELD = compare.TODAY, compare.HELD
+updater = ufx.load(ufx.NEW_FILE, 'updater_under_test')
+TODAY, HELD = ufx.TODAY, ufx.HELD
 # The last draw dated on or before TODAY in each game, by the weekly rule: what an update on TODAY brings a tree to
 # (Powerball 1600, Oz Lotto 1718).
 LATEST = {game: max(n for n in range(era.first_draw, era.first_draw + 600) if updater.derived_date(game, n) <= TODAY)
@@ -37,7 +35,7 @@ def update(tree: Path, games=('POWERBALL', 'OZLOTTO'), months_back: int = 5, pla
     """Run the updater's update in a tree on invented pages. Returns the exit code; a refusal is raised."""
     with contextlib.redirect_stdout(io.StringIO()):
         return updater.cmd_update(tree, list(games), months_back, 'chrome', pause,
-                                  fetcher_factory=lambda: compare.InventedPages(updater, plant), today=TODAY)
+                                  fetcher_factory=lambda: ufx.InventedPages(updater, plant), today=TODAY)
 
 
 class WithATree(unittest.TestCase):
@@ -47,7 +45,7 @@ class WithATree(unittest.TestCase):
         """Make the tree: both games' results files and ledgers, written by the updater's own functions."""
         self._temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self._temporary.cleanup)
-        self.tree = compare.make_tree(updater, Path(self._temporary.name).resolve(), HELD, frozen=False)
+        self.tree = ufx.make_tree(updater, Path(self._temporary.name).resolve(), HELD, frozen=False)
 
     def held(self, game: str) -> tuple:
         """(the results file's bytes, the ledger's lines) of a game in the tree."""
@@ -88,10 +86,10 @@ class TheRules(unittest.TestCase):
 
     def test_a_draw_of_any_date_is_an_ordinary_draw_there_is_no_quarantine(self):
         for game, number in (('POWERBALL', 1577), ('OZLOTTO', 1694), ('POWERBALL', 1700)):
-            main, secondary = compare.invented_draw(game, number)
+            main, secondary = ufx.invented_draw(game, number)
             draw = updater.Draw(game, number, updater.derived_date(game, number).isoformat(), tuple(main), tuple(secondary))
             self.assertEqual(updater.validate_draw(draw), [], (game, number))
-        source = compare.NEW_FILE.read_text(encoding='ascii')
+        source = ufx.NEW_FILE.read_text(encoding='ascii')
         code = source[source.index('from __future__'):]
         for word in ('quarantine', 'holdout', 'MODE_H', 'freeze', 'ACTIVE_SESSION', 'results/real', '"results"'):
             self.assertNotIn(word.lower(), code.lower(), f'the updater\'s code still names {word}')
@@ -118,7 +116,7 @@ class TheRules(unittest.TestCase):
     def test_a_page_that_is_somewhere_else_once_it_has_loaded_is_refused_before_anything_is_parsed(self):
         # The real fetcher's own fetch, driven by a stand-in for the browser: its __init__, which starts the
         # browser, is never run, so nothing is started and nothing is requested.
-        spec = importlib.util.spec_from_file_location('updater_with_its_fetcher', compare.NEW_FILE)
+        spec = importlib.util.spec_from_file_location('updater_with_its_fetcher', ufx.NEW_FILE)
         real = importlib.util.module_from_spec(spec)
         sys.modules[spec.name] = real
         spec.loader.exec_module(real)
@@ -126,7 +124,7 @@ class TheRules(unittest.TestCase):
 
         class Body:
             """The page's body: the text of an invented results page."""
-            text = compare.page_text(real, 'POWERBALL', a, b)
+            text = ufx.page_text(real, 'POWERBALL', a, b)
 
         class Browser:
             """A stand-in for the browser: it loads nothing, and says where it is each time it is asked."""
@@ -176,7 +174,7 @@ class AnUpdate(WithATree):
             self.assertEqual((draws[-1].number, last['action'], int(last['added_first']), int(last['added_last'])),
                              (LATEST[game], 'UPDATE', HELD[game] + 1, LATEST[game]), game)
             self.assertEqual((last['version'], last['tool_version'], last['tool_sha256']),
-                             ('2', '0.3', updater.sha(compare.NEW_FILE.read_bytes())))
+                             ('2', '0.3', updater.sha(ufx.NEW_FILE.read_bytes())))
             self.assertEqual(data.count(b'\r\n'), data.count(b'\n'), 'the results file is CRLF')
             backups = [path for path in store.backups.iterdir() if path.name.startswith(game + '_')]
             grabs = [path for path in store.grabs.iterdir() if path.name.startswith(game + '_')]
@@ -189,7 +187,7 @@ class AnUpdate(WithATree):
                          'the updater writes in its own tree\'s source_data and nowhere else')
 
     def test_with_nothing_new_the_results_file_is_untouched_and_the_ledger_says_no_change(self):
-        compare.make_tree(updater, self.tree / 'current', LATEST, frozen=False)
+        ufx.make_tree(updater, self.tree / 'current', LATEST, frozen=False)
         before = updater.Store(self.tree / 'current', 'POWERBALL').master.read_bytes()
         self.assertEqual(update(self.tree / 'current', games=('POWERBALL',)), 0)
         store = updater.Store(self.tree / 'current', 'POWERBALL')
@@ -214,7 +212,7 @@ class AnUpdate(WithATree):
             self.assertFalse((self.tree / 'source_data' / '.results_master.lock').exists(), plant)
 
     def test_a_tree_whose_results_end_before_the_window_is_refused_and_a_wider_window_is_the_way(self):
-        behind = compare.make_tree(updater, self.tree / 'behind', {'POWERBALL': 1500, 'OZLOTTO': 1650}, frozen=False)
+        behind = ufx.make_tree(updater, self.tree / 'behind', {'POWERBALL': 1500, 'OZLOTTO': 1650}, frozen=False)
         with self.assertRaisesRegex(updater.Refused, 'does not overlap the master .gap risk.; widen --months-back'):
             update(behind, games=('POWERBALL',))
         self.assertEqual(update(behind, games=('POWERBALL',), months_back=30), 0)
@@ -323,7 +321,7 @@ class TheJobFetchesFirst(fx.JobCase):
         holds one toy method that begins late, so that a job has little to fill."""
         tree = self.tree(variants=())
         shutil.rmtree(tree / 'source_data')
-        compare.make_tree(updater, tree, HELD, frozen=False)
+        ufx.make_tree(updater, tree, HELD, frozen=False)
         self.add_variant(tree, 'TOY_A_V1', minimum=440)
         return tree
 
@@ -383,7 +381,7 @@ class TheJobFetchesFirst(fx.JobCase):
         """As tree_of_both, with a toy method that works both games."""
         tree = self.tree(variants=())
         shutil.rmtree(tree / 'source_data')
-        compare.make_tree(updater, tree, HELD, frozen=False)
+        ufx.make_tree(updater, tree, HELD, frozen=False)
         self.add_variant(tree, 'TOY_A_V1', games=('POWERBALL', 'OZLOTTO'), minimum=220)
         # These tests are of the updater and the job, not of the reports. On the updater's invented pages the toy
         # method's TOP wins Division 1 sixteen times and Division 2 twenty-nine times in 227 Powerball draws, as no
@@ -449,43 +447,6 @@ class TheJobFetchesFirst(fx.JobCase):
         (tree / 'src' / 'research' / 'updater' / 'x.py').write_text('# engine code in a folder of that name\n',
                                                                     encoding='ascii')
         self.assertNotEqual(code_identity.infrastructure_fingerprint(tree), before, 'only src/updater is left out')
-
-
-@unittest.skipUnless(compare.FROZEN_FILE.is_file(), 'the first system\'s updater is kept in the repository only')
-class TheSameAsTheFrozenUpdater(unittest.TestCase):
-    """deploy/compare_updater_with_frozen.py: the new updater is the reviewed one with its Mode H states out."""
-
-    def test_definition_by_definition_and_on_the_same_invented_pages_they_are_the_same(self):
-        said = []
-        self.assertTrue(compare.compare_definitions(compare.FROZEN_FILE, compare.NEW_FILE, say=said.append), said)
-        frozen = compare.load(compare.FROZEN_FILE, 'frozen_updater_under_test')
-        self.assertTrue(compare.compare_behaviour(frozen, updater, say=said.append), said)
-        self.assertEqual(len([line for line in said if line.startswith('SAME')]), 12, said)
-
-    def test_a_changed_statement_in_the_new_updater_is_found_both_ways(self):
-        source = compare.NEW_FILE.read_text(encoding='ascii')
-        for old, new, in_which in (
-                ('if any(y.number != x.number + 1 for x, y in zip(grab, grab[1:])):',
-                 'if any(y.number != x.number + 2 for x, y in zip(grab, grab[1:])):', 'update_game'),
-                ('if len(d.main) != 7 or len(set(d.main)) != 7', 'if len(d.main) != 7', 'validate_draw')):
-            self.assertEqual(source.count(old), 1, old)
-            with tempfile.TemporaryDirectory() as folder:
-                changed_file = Path(folder) / 'results_updater.py'
-                changed_file.write_text(source.replace(old, new), encoding='ascii')
-                said = []
-                compare.compare_definitions(compare.FROZEN_FILE, changed_file, say=said.append)
-                frozen = compare.load(compare.FROZEN_FILE, 'frozen_updater_under_test')
-                changed = compare.load(changed_file, 'changed_updater_under_test')
-                self.assertFalse(compare.compare_behaviour(frozen, changed, say=said.append), in_which)
-            self.assertTrue(any(line.startswith('DIFFERENT') and ':' in line for line in said), said)
-        # A change inside a definition that is not on the declared list is found by the first part alone.
-        with tempfile.TemporaryDirectory() as folder:
-            changed_file = Path(folder) / 'results_updater.py'
-            changed_file.write_text(source.replace('return hashlib.sha256(data).hexdigest()',
-                                                   'return hashlib.sha256(data + b"").hexdigest()'), encoding='ascii')
-            said = []
-            self.assertFalse(compare.compare_definitions(compare.FROZEN_FILE, changed_file, say=said.append))
-            self.assertTrue(any('are changed:' in line and ' sha,' in line for line in said), said)
 
 
 if __name__ == '__main__':

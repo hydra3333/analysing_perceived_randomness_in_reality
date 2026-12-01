@@ -1,9 +1,8 @@
 """Tests of the engine's forecasting code: the reader and the permitted view, the readout, one target's content.
 
-Each test is named for the rule it proves and plants the fault that rule must catch. (The three comparisons with
-the old system's code stay with the frozen engine at the top level of the repository, where they pass; here the
-reader, the readout and the forecast engine are that engine's, and deploy/compare_with_frozen.py compares what the
-two engines compute.)
+Each test is named for the rule it proves and plants the fault that rule must catch. (The reader, the readout and the
+forecast engine are the frozen engine's; the comparison of what the two engines compute passed, and was retired
+with the frozen engine at the tidy of 1 December 2026.)
 (Specification v0.6 sections 5.3, 5.4 and 6, kept by the simple scheme v0.2 section 2.)
 """
 import math
