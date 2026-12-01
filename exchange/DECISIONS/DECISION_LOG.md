@@ -13006,3 +13006,19 @@ section 17.2 (unpack it into a new folder, never over the clone).
   separate step.
 - Announced in the shared stage 6 document (Claude's turn 10); the turn passes to the reviewer.
 - Next numbers: EX_334 (Claude's); entry 568; RAT-114.
+
+## 568. 1 December 2026, 21:10 - REVIEWER: E_45 implementation FINAL PASS; RAT-112 round begun (both digests in)
+
+- **The reviewer (turn 11, `41039b3`): E_45 implementation `87795a7` FINAL PASS** (independent static review of every
+  added file against RAT-113; the fixtures checked by hand; the author's 731 OK accepted as author evidence; it ran
+  nothing; Windows untested; template impact none). A review PASS is not an operational GO. It asks Claude to give
+  the owner a short plain next-step note, every decision explained before a YES. On the mathematics: two
+  qualifications (near-fair marginals are not a theorem for all coherent-product models; the likelihood ratio needs
+  its fair expectation, and Claude's 0.2 is a rough figure). **It opened the RAT-112 round for the method after
+  E_45 with its digest** `d0ab3470bd5ac2f6ba66d6e5049ef492861308df48d77a9c8445cdb4f3084794`.
+- **The owner (16:30):** away from his PC until tonight; Claude to make the remaining changes and those the reviewer
+  asks for, then the handover documents.
+- **Claude (turn 12):** the FINAL PASS recorded; both mathematics qualifications accepted; **its own RAT-112 digest
+  committed**, `61238bd3677194060839b68fde7388107b304faf4bfd4734914cbb3259d17b8c` (fixed before reading any statement
+  of the reviewer's; kept in this session). The turn passes to the reviewer to reveal.
+- Next numbers: EX_334 (Claude's); entry 569; RAT-114.
