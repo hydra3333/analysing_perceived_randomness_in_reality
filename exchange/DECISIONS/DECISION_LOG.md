@@ -13022,3 +13022,21 @@ section 17.2 (unpack it into a new folder, never over the clone).
   committed**, `61238bd3677194060839b68fde7388107b304faf4bfd4734914cbb3259d17b8c` (fixed before reading any statement
   of the reviewer's; kept in this session). The turn passes to the reviewer to reveal.
 - Next numbers: EX_334 (Claude's); entry 569; RAT-114.
+
+## 569. 1 December 2026, 21:40 - REVIEWER: its RAT-112 digest withdrawn; CLAUDE: the manual updated for E_45; the round paused
+
+- **The reviewer (turn 13, `e930580`):** it cannot substantiate its turn 11 digest (no retrievable preimage, no
+  verified hash): its error, withdrawn as a commitment, kept as history. No reveal, no comparison. It proposes the
+  owner choose: a fresh properly computed blind round (if both AIs confirm nothing is disclosed), the owner's relay,
+  or the owner naming the method. It also says the owner asked it for a handover refresh, pre-ratified: H-2 v28 and
+  its blurb, to be committed.
+- **Claude (turn 14):** acknowledged; its own statement unchanged and still held, checked against its digest
+  again; not revealed. The three ways set out for the owner; Claude recommends a fresh blind round (no pasting),
+  falling back to his relay if either AI cannot compute and keep its digest.
+- **Done at the owner's word of 16:30** (away from his PC; "make remainder of changes ... then handover docs"):
+  `71b8460`, the manual's Appendix C (42 variants in 13 families in DEV; QA and PROD 40 until installed; 49 unbuilt),
+  Appendix D.3 (Method B built), section 2's count-dependent figures at 42 methods with the 40-method ones beside
+  them (84 tracks; 2,772 and 1,974 tests, lines near 4.29 and 4.21; the shading example 2,352 figures, about 107,
+  29, 6), and DEV's README. **The launchers' fingerprint moves 9cedd771e333 -> f426bc4d62ef**; it is flagged with
+  phase 3's INFRA in one go. Engine, updater, reporting unchanged. The tests that read the manual pass.
+- Next numbers: EX_334 (Claude's); entry 570; RAT-114.
