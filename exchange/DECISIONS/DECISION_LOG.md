@@ -12878,3 +12878,26 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **The reviewer told through the shared document** (Claude's turn 4): the three decisions in its status table,
   rule 7 (entry 560) added, the turn passed to the reviewer. The roadmap's stage 6 line brought up to date.
 - Next numbers: EX_334 (Claude's); entry 562; RAT-113.
+
+## 562. 1 December 2026, 17:50 - CLAUDE: E_45's method specification, candidate v0.1 (Fable)
+
+- **The reviewer (relayed 15:06)** acknowledged the three decisions of entry 561: Claude leads E_45's specification
+  and it reviews independently before any implementation; RAT-112; its own pilot-wave investigation begins at the
+  owner's next nudge and does not delay E_45.
+- **The specification:** `exchange/Claude_E45_Method_Specification_v0_1_20261201.md`, in the template's form. Two
+  variants proposed: `ANALOG_E2_K3_V1` (primary: a situation is the last two draws; the three nearest wanted) and
+  `ANALOG_E3_K4_V1` (three draws; four); both games, each barrel on its own; 52 earlier draws needed. In whole
+  numbers only: likeness = the numbers shared, draw against draw at the same lag; the nearest set is every library
+  position at or above the k-th largest likeness (ties included, nothing random); a position's weight doubles for
+  each further shared number; a number's score is the weight of the positions whose successor holds it. Six
+  hand-worked known answers; verify() by a bit-mask route; ten rules each with a planted fault.
+- **Departures from the owner's proposal, each put as a question (Q1 to Q6):** exact doubling weights for
+  exp(-d/d_min); the Powerball barrel by "the same number or not" for the numerical difference; ties included for
+  a seeded draw. E_27 (one draw) and E_46 (whole-library weights) kept as separate identities; the forbidden
+  ordinal patterns question kept apart from the predictor.
+- **Checked on invented histories only (scratch, not the method's code):** fair draws give the fair mean (1.382 +/-
+  0.018 against 1.400 main; 0.052 +/- 0.004 against 0.050 Powerball); a planted memory is found (1.61 and 2.57 mean
+  hits at q = 0.1 and 0.3). No engine file changes, so no rebuild of the installed methods; the reports are remade.
+- **Next:** the reviewer's independent reading; the owner's answers to Q1 to Q6; then his separate GO to implement.
+  Claude's pilot-wave mathematics follows now. No code authorised.
+- Next numbers: EX_334 (Claude's); entry 563; RAT-113.

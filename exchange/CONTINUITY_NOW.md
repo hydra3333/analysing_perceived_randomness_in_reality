@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 561: E_45 approved; RAT-112; the mathematics GO).
+**Last updated:** 1 December 2026, 16:35 Australia/Adelaide (entry 562: E_45's specification, candidate v0.1).
 
 ## For the owner: NOW
 
@@ -40,7 +40,9 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   document `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md` (rules, turn line, status table).
   **The owner decided (entry 561): E_45 is the next method, GO for its specification (no code yet); the selection
   process RATIFIED, RAT-112 (`doc/Method_Selection_Process_v1_0.md`); GO for the pilot-wave mathematics, each AI
-  independently (discussion only).** The second method leans adventurous (entry 555).
+  independently (discussion only).** The second method leans adventurous (entry 555). **E_45's specification,
+  candidate v0.1: `exchange/Claude_E45_Method_Specification_v0_1_20261201.md` (entry 562), for the reviewer's reading
+  and the owner's answers to its Q1 to Q6; then his separate GO to implement.**
 - **Next of Claude's:** P6's paths from the owner's listings when he sends them; stage 6's discussion on Fable
   (High) when the owner switches and says go.
 
@@ -104,4 +106,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 562; RAT-113.
+Next: EX_334 (Claude's); entry 563; RAT-113.
