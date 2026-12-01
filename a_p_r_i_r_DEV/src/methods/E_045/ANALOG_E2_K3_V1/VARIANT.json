@@ -1,0 +1,23 @@
+{
+  "family": "E_045",
+  "variant": "ANALOG_E2_K3_V1",
+  "title": "E_45 - Delay-Embedded Nearest-Analogue Forecast",
+  "description": "Variant ANALOG_E2_K3_V1: a situation is the last 2 earlier draws and the 3 nearest past situations are wanted (all ties at the boundary included); its fixed settings are the ANALOG_E2_K3_V1 line of E_045/variants.py; the calculation is E_045/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_045/__init__.py",
+    "E_045/core_v1.py",
+    "E_045/variants.py"
+  ]
+}
