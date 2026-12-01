@@ -13174,3 +13174,31 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **Claude (turn 24):** recorded; the six questions put to the owner in plain words. Ratification (RAT-117 if so)
   and a separate implementation GO are his.
 - Next numbers: EX_334 (Claude's); entry 578; RAT-117.
+
+## 578. 2 December 2026, 08:50 - OWNER'S PC: tidy P6 done; E_45 and phase 3 installed in DEV, PROD and QA
+
+The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his own go, outputs pasted:
+- **His full-project backup** completed (confirmed by him) before any deletion.
+- **`git pull`** to `8575847`; **DEV `Run_Research.bat --no-update`** (22:17-22:28): E_45's first forecasts,
+  Powerball 798 forecasts and 796 scores (two variants, targets 1196-1594), Oz Lotto 372 and 370; no other method
+  recomputed; prevailing OV-1 unchanged (0.983267352796, 0.997794221022: E_45 counts from the next draw), the
+  exploratory series rewritten (1 series file each); 13,026 and 5,194+3 report files; backup made.
+- **Tidy P6:** from his `dir /s /b review` and `git status --ignored --short`, Claude named the nine leftovers
+  (`.venv`, `ENVIRONMENT.ini`, `GAIS`, `private_results_checks`, `records` (empty), `source_data`, `src`, `tests`,
+  `transitory_data`); `review` holds only its four tracked files, so nothing in it was deleted. He deleted the nine;
+  `git status --ignored --short` then showed only DEV's own ignored files and the old run records under `results\`
+  (left alone deliberately). **The tidy RAT-108 is complete except stage 4's post-tidy backup.**
+- **Flags:** `Make_Installable.bat E_045/ANALOG_E2_K3_V1 E_045/ANALOG_E3_K4_V1 INFRA` (fingerprints `ae258f553eee`,
+  `0e28079163dd`; engine `7010d3cec419`, updater `69f204cea1c2`, launchers `f426bc4d62ef`), committed by him with
+  E_45's two `IN_PLACE_SINCE` files as `c3047bf`.
+- **`Install.bat PROD --show`, then `Install.bat PROD`** (22:36-22:50): 7 infrastructure files and E_45's two
+  variants; engine fingerprint unchanged, so nothing else recomputed; PROD's job made the same E_45 counts as DEV
+  (798/796, 372/370); prevailing OV-1 "starts at draw 1594 / 1711; no line yet"; backups before and after.
+- **`Copy_From_PROD.bat both QA`** (08:32-08:46): QA backed up; QA's software and data now PROD's (14 accepted, 18,414
+  computed files); QA's job wrote 0 forecasts and 0 scores and remade its reports; backups before and after.
+- **Report-file counts differ by one between the trees** (DEV 13,026/5,197, PROD 13,027/5,198, QA 13,028/5,199):
+  the figure counts the report files a job wrote because their bytes changed (`printouts.py`), not the files held,
+  so it differs between trees and jobs. Not a fault.
+- **Now in all three trees:** 42 variants a game (E_45 added), reporting phase 3 (RAT-107). **Left for him:** stage
+  4, his full-project backup now (trees idle) with checked copies; his focused review of phases 2 and 3 (stage 1.5).
+- Next numbers: EX_334 (Claude's); entry 579; RAT-117.

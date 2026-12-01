@@ -18,18 +18,15 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `before_tidy_20261201` (`36daa67`); P3 `2cd6e3e` (DEV's two comparison tools and their 8 tests retired; 698
   tests); P4 `969c05d` (the 2,613 ratified paths of the frozen top level; `ARCHIVE_INDEX.md`; the root `README.md`;
   `.vscode`'s two paths); the reviewer's FINAL PASS (entry 542); the owner's pull and P5's research job in DEV, PASS
-  (entry 546). **Outstanding:** his full-tree backup run and its external copies verified; then P6, his deletion of
-  the leftovers from `exchange/Claude_Tree_Tidy_P6_Leftovers_v0_1_20261201.md` (he sends `dir /s /b review` and
-  `git status --ignored --short` first). P7's handover refresh is done (H-1 v30, RAT-110; H-2 v27, RAT-111;
-  entry 550). The owner plans the PC clean-up late tonight.
+  (entry 546). **P6 done (entry 578):** after his full-project backup he deleted the nine leftovers; `review` keeps
+  its four tracked files; the ignored run records under `results\` were left alone. P7 done (entry 550). **Left:**
+  stage 4, his post-tidy full-project backup with checked copies.
 - **The runner's rulebook v0.9 and its settings: RATIFIED, RAT-109, and installed (entry 545).** The runner's Python
   is DEV's, `-I -B`, an interpreter only; the settings deny editing `a_p_r_i_r_DEV` (the owner's authority, entry
   544); the setup template is the installed file byte for byte.
 - **Phase 3 of the reporting part (MR12 main barrel, MR8): ACCEPTED, RAT-107 (entry 537).** In DEV since the owner's
-  pull: its reports were made there by P5's job (13,023 and 5,194 files; the job about 10 minutes). **Not yet in QA
-  or PROD.** Outstanding, on his go: his look in Excel (the DEV measurement is largely done by entry 546), the
-  INFRA flag (`Make_Installable.bat INFRA` in DEV, committed), `Install.bat PROD --show` then `Install.bat PROD`,
-  `Copy_From_PROD.bat both QA`. Fingerprints then: engine `7010d3cec419` and updater `69f204cea1c2` unchanged;
+  pull. **Installed in PROD and copied to QA with E_45 on 1-2 December (entry 578; flags `c3047bf`).** Outstanding:
+  his look in Excel (stage 1.5). Fingerprints then: engine `7010d3cec419` and updater `69f204cea1c2` unchanged;
   reporting `a421106cd98c`; launchers `f426bc4d62ef` (the manual changed for E_45, entry 569; one INFRA flag for both).
 - **E_45 to install with it:** `Make_Installable.bat E_045/ANALOG_E2_K3_V1 E_045/ANALOG_E3_K4_V1` in DEV after the
   DEV run and his look; then the same installs carry it to PROD and QA.
@@ -43,18 +40,19 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   selection process is RATIFIED, RAT-112 (`doc/Method_Selection_Process_v1_0.md`); the second method leans
   adventurous (entry 555). **E_45, the first new method:** specified (RAT-113,
   `doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`), built (`87795a7`, 33 tests, suite 731 OK), the
-  reviewer's FINAL PASS (entry 568); the manual and README updated (`71b8460`). **Not yet pulled or run on the
-  owner's PC.** The pilot-wave mathematics: both AIs' notes, the comparison and Claude's reply; Claude leans to the
+  reviewer's FINAL PASS (entry 568); the manual and README updated (`71b8460`). **Run in DEV, installed in PROD,
+  copied to QA (entry 578): 42 variants a game in all three trees.** The pilot-wave mathematics: both AIs' notes, the comparison and Claude's reply; Claude leans to the
   E_58 and E_59 pair for the second method. **The selection after E_45 (entry 573): E_58 next, E_59 presumptive after
   it,** by RAT-112 (a one-sided recovery the owner approved). **The owner (entry 574): yes, E_58 with E_59, in one go
   if more efficient; GO for the specification; relay accepted for later rounds.** v0.1 had the
   reviewer's CONDITIONAL PASS (turn 21; the rolling-window E_59 and one build agreed); **v0.2,
   `exchange/Claude_E58_E59_Method_Specification_v0_2_20261201.md`, takes in all five corrections** (turn 22, entry
-  575) and awaits its recheck. Then six explained questions for the owner. No code yet.
+  575); **the new reviewer's FINAL PASS (turn 23, entry 577).** With the owner: six explained questions (both AIs
+  recommend YES), ratification (RAT-117 if so) and a separate GO to build. No code yet.
 - **Handovers in force:** H-1 v31 (RAT-114, entry 572) and H-2 v29 (RAT-116, entry 576: a new reviewer chat, its
   handover written by Claude at the owner's request).
-- **Next of Claude's:** P6's paths from the owner's listings; the steps of his PC session tonight (H-1 v31 section 8,
-  item 0); the selection round by his choice.
+- **Next of Claude's:** on the owner's answers, ratification and GO: build E_58 and E_59 (`E_058`, `E_059`,
+  `_shared/wave_fit_v1.py`) for the reviewer; time both routes before asking him to run anything.
 
 ## Live obligations and ideas (none dropped)
 
