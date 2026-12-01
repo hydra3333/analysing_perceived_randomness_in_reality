@@ -12631,3 +12631,20 @@ section 17.2 (unpack it into a new folder, never over the clone).
   review`); C, anything else from his read-only `git status --ignored --short`, never DEV's own ignored data.
   **Not authorised by itself:** after his verified full-tree backup only, by hand.
 - Next numbers: EX_334 (Claude's); entry 548; RAT-110.
+
+## 548. 1 December 2026, 13:40 - OWNER: what can move while he is out; CLAUDE: P7 begun (the page cut down; CRLF)
+
+- **The owner (12:52 and 12:53):** "ok what can be progressed while I am out, perhaps in parallel with this ?"; then
+  "do handover updates now please after p7". Claude: P7 now on Opus (documents only); stage 6 needs Fable (High), so
+  not in parallel in this chat, and better after the handover refresh.
+- **The continuity page cut down** (the tidy's P7): kept whole first, unchanged, in
+  `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_547_20261201.md` (SHA-256
+  `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`, 2,136 lines); the new page (96 lines) holds the
+  NOW block, a table of every live obligation and idea with where each is kept (the roadmap, the owner's reminders,
+  the deferred measures and options, the discussion owed before the engine next changes, the updater's comment), the
+  handovers in force, the reviewer's status, Mode H's state, the working approach and the numbers.
+- **The decision log and the continuity page converted to CRLF** (the simple scheme's step 7): line endings only,
+  proved by `git diff --ignore-cr-at-eol` showing nothing for the log; 12,633 lines before this entry. From here
+  entries are appended in CRLF.
+- **Next:** H-1 v30's candidate (P7's handover refresh), at the owner's word; H-2's refresh is the reviewer's.
+- Next numbers: EX_334 (Claude's); entry 549; RAT-110.
