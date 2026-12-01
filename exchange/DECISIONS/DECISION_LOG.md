@@ -13313,3 +13313,29 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **In force now:** H-1 v32 (RAT-118) and H-2 v30 (RAT-119). H-1 v31 (RAT-114) and H-2 v29 (RAT-116) are history. A
   new Claude chat starts from H-1 v32's blurb; a new reviewer chat from H-2 v30's.
 - Next numbers: EX_334 (Claude's); entry 585; RAT-120.
+
+## 585. 2 December 2026, 10:25 - OWNER: a temporary process, a block of three methods; the AIs agree E_61, E_41, E_22
+
+- **The owner (10:17, to both AIs):** away from his PC today, on his phone; goals unchanged. He can decide and say
+  "your turn". He proposes that the two AIs choose by consensus **a block of three methods** to design, review,
+  build and review together, keeping him briefly informed; his gentle lean: one really speculative, one with some
+  potential for discovery (a null is a valid result), one comparatively easy; a family may be one of the three; he
+  does not mind who sees whose list first; if no consensus, the options by type come to him. Each AI tells him
+  which model to switch to before work that needs it.
+- **The reviewer (turn 28, `3a2331d`):** YES; proposes E_61 Guided-Particle Circulation (speculative), E_41
+  Context-Tree and Compression Prediction (discovery), E_22 Lagged Event-Trigger Matrices (easy); a workflow A to E
+  (one GO for three specifications; reviews in one turn where feasible, a finding on one not holding the others;
+  one phone-size decision message; separate commits; no PC work or infrastructure change without the owner);
+  nominates Claude to advise the owner.
+- **Claude (turn 29, Fable):** agreed, all three and the workflow, with three notes. (1) E_61 is tractable: its
+  flow keeps the wave's mass between particles, so every particle advances by one shared closed-form amount (a
+  drift plus one sinusoid) and no solver or 35-dimensional search is needed; checked numerically
+  (`exchange/CLAUDE_WEB_TOOLS/e61/scratch_e61_mass_coordinate.py`). Its single-mode case is a constrained cousin of
+  E_58, said plainly, so two variants are proposed: the rigid rotation as control and the three-mode field as the
+  method; fallback E_68. (2) E_22's plain lag-1 sum equals a linear-weight E_27, so it is designed around directed
+  pair rates, centred, shrunk, with more than one lag. (3) E_41 by counts, exact, one pooled tree a barrel.
+- **Also this morning:** the owner pulled and ran DEV's job with E_58 and E_59 (10:04 onward): Powerball 1,041
+  forecasts and 1,038 scores as expected, prevailing OV-1 unchanged; Oz Lotto was still running when he left. The
+  flags, the commit and the installs wait until he is home (the commands are with him).
+- **Asked of the owner:** one GO for the three specifications. No code, run or install is authorised.
+- Next numbers: EX_334 (Claude's); entry 586; RAT-120.

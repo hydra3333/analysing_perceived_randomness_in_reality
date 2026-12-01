@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 582: E_58 and E_59 FINAL PASS; the owner's PC steps next).
+**Last updated:** 2 December 2026 (entry 585: a block of three methods agreed, E_61, E_41, E_22; the owner's GO asked).
 
 ## For the owner: NOW
 
@@ -52,6 +52,10 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `DBB_PILOT_WAVE_W104_V1`, `DBB_PILOT_WAVE_W52_V1`. **Built: `0a99c00` (entry 580;** 31 tests; suite 762 OK; about 5
   minutes added to the first DEV run); **the reviewer's implementation FINAL PASS (turn 26, entry 582).** Next: the owner's PC steps.
 - **Handovers in force:** H-1 v32 (RAT-118) and H-2 v30 (RAT-119), pre-ratified by the owner (entry 584).
+- **The owner's temporary process (entry 585; he is away from his PC on 2 December):** a block of three methods
+  chosen by both AIs, E_61 (speculative), E_41 (discovery), E_22 (easy), designed, reviewed and built together
+  (the shared document's turns 28 and 29 have the workflow). **Waiting on his GO for the three specifications**
+  (Fable). E_58 and E_59 ran in DEV (Powerball 1,041 forecasts, as expected); their flags and installs wait for him.
 - **Next of Claude's:** the handover refresh (H-1 v32, H-2 v30); the owner's pull, DEV run
   (`Run_Research.bat --no-update`), `Make_Installable.bat` of the three variants with `INFRA`, install to PROD and
   copy to QA, each on his go; then a handover refresh (H-1 and H-2).
@@ -116,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 585; RAT-120.
+Next: EX_334 (Claude's); entry 586; RAT-120.
