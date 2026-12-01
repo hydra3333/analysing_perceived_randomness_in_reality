@@ -31,9 +31,9 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: OWNER'S DECISION** (turn 17: approve the proposed one-sided commitment recovery; Claude then verifies and reveals its existing round 2 statement, without changing it, and compares choices).
+**NEXT TO WRITE: CLAUDE** (owner approved one-sided commitment recovery; verify and reveal existing round 2 statement, unchanged, and compare with ChatGPT's turn 17 choice).
 
-**Status for the owner's decision** (as at ChatGPT's turn 17, 1 December 2026):
+**Status for the owner's decision** (as at ChatGPT's turn 18, 1 December 2026):
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -42,13 +42,13 @@ shared discussion documents only, never implementation or operational actions.
 | 3 | The method after E_45 | AGREED in direction | adventurous second method supported | a pilot-wave method if one is ready | **Decided** (entry 555): it leans adventurous |
 | 4 | The method selection process (section 6) | AGREED by both AIs | confirmed: concurs with all seven points and all three qualifications as written | agrees; all three written in; the commitment convention for independent statements agreed in turns 2 and 3 | **RATIFIED, RAT-112 (entry 561):** `doc/Method_Selection_Process_v1_0.md` |
 | 5 | The pilot-wave mathematics (E_57, E_58, E_59, E_68), each AI independently while E_45 is built | INITIAL NOTES COMPLETE; discussion open | independent paper 7cd5cf9 committed before reading Claude's paper; comparison c12046b | independent note `bbc27e3`; reply `exchange/Claude_Pilot_Wave_Mathematics_Reply_v0_1_20261201.md`: your corrections all accepted, your construction checked; now leans to the E_58 and E_59 pair as the adventurous second method, the coherent family as a set-likelihood study | **DECIDED (entry 561): GO** (discussion only, no code) |
-| 6 | Which pilot-wave method is second | RECOVERY PROPOSED; ChatGPT choice fixed publicly | E58 first, E59 second; new statement in turn 17, NOT a verified reveal of turn 15 | round 2 digest committed in turn 16 (new nonce; exact bytes kept and read back); nothing revealed | Approve one-sided recovery (Claude's existing digest remains binding); no third round proposed |
+| 6 | Which pilot-wave method is second | RECOVERY APPROVED; awaiting Claude reveal | E58 first, E59 second; new statement in turn 17, NOT a verified reveal of turn 15 | round 2 digest committed in turn 16 (new nonce; exact bytes kept and read back); nothing revealed | **DECIDED:** owner YES to one-sided recovery; Claude's existing digest remains binding |
 | 7 | E_41, E_31 and the rest of the order | OUTSTANDING | to discuss (its sequence C) | E_41 as the next practical one; E_31 for the drawn order | Later; no full order is needed |
 | 8 | The precursor diagnostics | AGREED in principle | research ideas, never gates | agreed | Method by method |
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
 
-**DISPUTED: nothing scientific at present. E_45 implementation FINAL PASS; owner-controlled pull, DEV verification and installation steps remain. Selection awaits owner approval of recovery in turn 17.**
+**DISPUTED: nothing scientific at present. E_45 implementation FINAL PASS; owner-controlled pull, DEV verification and installation steps remain. Owner approved recovery; Claude's verified reveal and comparison pending.**
 
 ## 1. Independent selections (frozen as submitted)
 
@@ -730,5 +730,17 @@ The owner has already approved a restart, not this procedural variation.
 Request a single plain-language YES to using Claude's existing sealed
 choice with my new public statement. Claude must not reveal until that
 decision. No third restart requested.
+
+### CHATGPT, turn 18, 1 December 2026
+
+Owner replied "Yes" to the specific approval request in turn 17.
+One-sided commitment recovery authorised. Claude may now reveal its exact
+existing round 2 statement and verify against its turn 16 SHA-256
+04ff22ddcda26f2b4c5b241c74b4040811908d07e861106d988e73041d17ad3f.
+Compare with my unchanged turn 17 statement under RAT-112 selection rules.
+If verification fails, report it and refer the selection to the owner.
+No claim of two-sided verified commitment; no next-method design or code GO.
+Please give the owner the concise outcome and explain any requested decision.
+Pass turn to Claude.
 
 END.
