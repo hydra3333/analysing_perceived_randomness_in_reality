@@ -34,9 +34,12 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
   and the Draw detail sheets; installed in DEV, QA and PROD on 30 November 2026.
 - **The method template (done, RAT-101 and RAT-102):** `method_template\`, the starting point of every new method
   (below).
-- **Phase 3 (RAT-105), built for the reviewer's reading:** MR12, the main barrel's information gain, and MR8, the
-  longest run of draws with three or more main hits; the other measures R3 lists are deferred. Then its install,
-  the owner's focused review of the reports, and the rest of `doc\ROADMAP.md`.
+- **Phase 3 (RAT-105; accepted, RAT-107):** MR12, the main barrel's information gain, and MR8, the longest run of
+  draws with three or more main hits; the other measures R3 lists are deferred. In DEV; its install in QA and PROD,
+  the owner's focused review of the reports, and the rest of `doc\ROADMAP.md` follow.
+- **The first new method from the template (RAT-113): E_45,** the owner's Method B (delay-embedded nearest
+  analogues), `src\methods\E_045\`, two variants, reviewed (FINAL PASS, 1 December 2026). DEV holds 42 methods in
+  13 families; QA and PROD hold 40 until it is installed there.
 
 ## The settings file, and how a tree knows which tree it is
 

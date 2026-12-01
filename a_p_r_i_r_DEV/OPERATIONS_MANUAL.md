@@ -134,7 +134,8 @@ progress lines are left out):
     RESEARCH JOB - END - 2026-11-28 12:19 - the PROD tree at G:\a_p_r_i_r_PROD
     The job finished.
 
-After an ordinary draw the counts are small instead: with one new draw, 40 scores and 40 forecasts for that game.
+After an ordinary draw the counts are small instead: with one new draw, one score and one forecast a method for
+that game (42 of each once E_45 is installed; 40 before).
 
 Check three things:
 
@@ -219,13 +220,14 @@ reports: the ranking reports replace the league table.
 
 **Tracks.** A track is one method's TOP ticket or its WORST ticket. For every draw each method ranks all the
 numbers; its TOP seven are the ones it ranks most likely, its WORST seven the least likely, both from the same
-ranking, with one Powerball each in Powerball. So 40 methods give 80 tracks a game. Each track is scored over its
+ranking, with one Powerball each in Powerball. So 42 methods give 84 tracks a game (40 and 80 in a tree without
+E_45). Each track is scored over its
 own scored draws up to the draw the report runs to. If a method were useful, its TOP would do better than luck and
 its WORST worse. The reports leave out the stored lists of a method not installed in the tree and of an installed
 method that is held; every report names them on its line `Foreign lists ignored:`.
 
 **Methods.** Some measures belong to a method's whole ranking, or to its TOP and WORST together, not to one
-ticket (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11). They make up the **method table**: one row a method, 40 a game,
+ticket (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11). They make up the **method table**: one row a method, 42 a game,
 so that a method is never counted twice. Each method is measured over its own scored draws, read again from its
 stored forecast list (read only, each line checked against the records).
 
@@ -286,13 +288,13 @@ are not error bounds. **Never average sigmas, ranks or chances across tracks or 
 list; the per-draw mean ranks of the Draw detail sheet are another thing: their mean over a method's draws is its
 MR5).
 
-**What the game's yardstick counts.** Every test of the game, the tracks' and the methods': 28 a track and 10 a
-method in Powerball, 21 and 5 in Oz Lotto, for every track and method with a scored draw (phase 3 added MR12 and
-MR8, each one test whichever tail is read). With all forty methods that is 2,640 and 1,880 tests, and a line near
-4.28 and 4.20. Of the methods' tests, 6 a method in Powerball and 3 in Oz Lotto have **approximate** figures (MR5,
-MR10, MR10.BOTTOM): normal figures, not calibrated, marked "(approx.)" in the text and in italics in the workbook.
-They are counted, but a line crossed by one of them is a description, not a crossing; every report says how many
-there are.
+**What the game's yardstick counts.** Every test of the game, the tracks' and the methods': 28 a track and 10 a method
+in Powerball, 21 and 5 in Oz Lotto, for every track and method with a scored draw (phase 3 added MR12 and MR8, each
+one test whichever tail is read). With all 42 methods that is 2,772 and 1,974 tests, and a line near 4.29 and 4.21
+(with 40: 2,640 and 1,880, near 4.28 and 4.20). Of the methods' tests, 6 a method in Powerball and 3 in Oz Lotto have
+**approximate** figures (MR5, MR10, MR10.BOTTOM): normal figures, not calibrated, marked "(approx.)" in the text and
+in italics in the workbook. They are counted, but a line crossed by one of them is a description, not a crossing;
+every report says how many there are.
 
 **What the chances are.** They come from each measure's exact law under fair draws, evaluated numerically (in
 ordinary 64-bit arithmetic). Four kinds of figure are not one plain number: MR1's and MR12's chances and Z are a
@@ -375,7 +377,7 @@ exact figures. Use the rank columns; the Legends sheet says why.
   contributes equally to the fair-draw variance of `MR17.EQ`, so a main-only advantage may appear weaker there than
   in `MR7.MAIN.Z`: that is why the dark blue cross-check stands beside it. These words stand under both tables in
   the same colours; the key to every colour of the sheet stands under At a glance; the Legends say both.
-- **A rank** is a track's place among all the tracks of the game (80 at present: 40 methods, each with a TOP and
+- **A rank** is a track's place among all the tracks of the game (84 at present: 42 methods, each with a TOP and
   a WORST). Tracks share a rank only when their ranking keys are exactly equal (the figure the sort orders by, and
   any second key it has), and then take up the places after it:
   76, 76, 76, 79. A missing number is such a place, not a missing track. `-` means the sort is undefined for the
@@ -394,8 +396,8 @@ Under each shaded table are a few plain lines: the key; how many figures could b
 beside what that many ideal independent figures would give "for scale" (an illustration, not a calibrated
 expectation: these figures depend on one another, and no chance is put on a count); each bold or blue figure,
 strongest first, in its measure's own words (which way it points); and what a shade might mean. **Even if every
-method were pure luck, some figures would be shaded**: with 80 tracks and 28 tests each (2,240 figures), about 102
-shaded figures, 28 of them tan or stronger and 6 bold, are what ideal independent figures would give on the
+method were pure luck, some figures would be shaded**: with 84 tracks and 28 tests each (2,352 figures), about 107
+shaded figures, 29 of them tan or stronger and 6 bold, are what ideal independent figures would give on the
 Powerball Rankings sheet. A figure is counted once, though its two Z cells (the lower and upper bound) both take its
 shade. The marks are compared with the unrounded figure, not the one shown to two decimals (a Z shown as 2.00 may
 be just under 2 and unshaded). Under the table, up to ten bold or blue figures are listed in words, strongest first,
@@ -935,7 +937,7 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `src\research\` | the engine: reading results, the permitted view, forecasting, scoring, OV-1, the job | yes |
 | `src\reporting\` | the reporting part: the ranking reports, the workbooks, the next-draw and OV-1 print-outs | yes |
 | `src\updater\` | the results updater | yes |
-| `src\methods\` | the 40 methods in 12 families, `_shared\` helpers, `_common\` (the methods' shared code) | yes |
+| `src\methods\` | the 42 methods in 13 families (40 in 12 before E_45), `_shared\` helpers, `_common\` (the methods' shared code) | yes |
 | `src\I_AM_INSTALLABLE` | the infrastructure's flag | yes |
 | `source_data\` | the accepted results: `<GAME>_results_master.csv`, its ledger, `grabs\`, `backups\` | no |
 | `results\research\<GAME>\` | each method's `forecasts.jsonl` and `scores.jsonl` (under `variants\`), the OV-1 series, `reports\` | no |
@@ -1155,7 +1157,8 @@ All on invented draws; no test lets the real updater run.
 
 ## Appendix C. Methods list
 
-**Implemented: 40 variants in 12 families,** the same in DEV, QA and PROD. "Needs" is the number of earlier
+**Implemented: 42 variants in 13 families** in DEV from 1 December 2026 (E_45 added, RAT-113); QA and PROD hold
+the first 40 until E_45 is installed there. "Needs" is the number of earlier
 draws a variant needs before it forecasts (the same for both games). All use the draws as unordered sets. The
 lines are short reminders; each family's design note in `doc\` defines it exactly.
 
@@ -1213,13 +1216,17 @@ lines are short reminders; each family's design note in `doc\` defines it exactl
 | `E_019/PERIODIC_T2_V1` | a cycle of 2 draws | 104 |
 | `E_019/PERIODIC_T3_V1` | a cycle of 3 draws | 104 |
 | `E_019/PERIODIC_T4_V1` | a cycle of 4 draws | 104 |
+| **E_45 Delay-Embedded Nearest-Analogue Forecast** | the owner's Method B: the numbers that followed the past situations most like the latest draws | |
+| `E_045/ANALOG_E2_K3_V1` | a situation is the last 2 draws; the 3 nearest past situations (ties included) vote for their successors' numbers, a vote doubling for each further number shared | 52 |
+| `E_045/ANALOG_E3_K4_V1` | as above, with the last 3 draws and the 4 nearest | 52 |
 
 The family designs: E_1 and E_6 in their own design notes, E_2 and E_17 to E_19 in the wave 2 design, E_3 and E_4
-in the polynomial-fit design, E_7 to E_10 in the wave 1 design (all in `doc\`).
+in the polynomial-fit design, E_7 to E_10 in the wave 1 design, E_45 in its specification
+(`doc\Predictive_Randomness_E45_Method_Specification_v0_2.md`, RAT-113) (all in `doc\`).
 
 **Catalogued, not built.** The R2 method catalogue
 (`doc\Predictive_Randomness_Experimental_Method_Specifications_R2_v0_5.md`, section 7) keeps 62 identities.
-These 50 are not built; the catalogue holds each one's profile. Which come next is for the discussion on method
+These 49 are not built; the catalogue holds each one's profile. Which come next is for the discussion on method
 priorities (decision log entries 289 and 398), not for this manual.
 
 | Group | Families |
@@ -1229,7 +1236,7 @@ priorities (decision log entries 289 and 398), not for this manual.
 | Recurrence and event process | E_20 Self-Exciting or Self-Inhibiting Occurrence; E_21 Cross-Number Recurrence Synchrony; E_22 Lagged Event-Trigger Matrices |
 | Within-draw, set structure and drawn order | E_23 Pair Co-Occurrence Propensities; E_24 Higher-Order Triplet Interactions; E_25 Graph-Based Number Association; E_26 Draw-Level Geometry and Summary States; E_27 Nearest Neighbour of Historical Draw Sets; E_28 Markov Transitions of Draw Summaries; E_29 Physical Draw Position Preferences; E_30 Draw-Order Transition Signatures; E_31 Plackett-Luce Sequential Selection; E_32 Permutation/Ordinal Structure of Draw Order |
 | Spectral, curve fitting and long memory | E_33 Fourier and Harmonic Occurrence Forecasts; E_34 Wavelet-Localized Cycles; E_35 Singular Spectrum Analysis; E_36 Gaussian-Process Next-Step Curves; E_37 Spline and Local-Polynomial Extrapolation; E_38 Empirical Mode Decomposition; E_39 Detrended Fluctuation and Long-Memory Features; E_40 Nonlinear Phase and Periodicity Maps |
-| Information theory and nonlinear dynamics | E_41 Context-Tree and Compression Prediction; E_42 Conditional Mutual Information Features; E_43 Transfer-Entropy Directional Signals; E_44 Recurrence-Plot Analogue Prediction; E_45 Delay-Embedded Nearest-Analogue Forecast; E_46 Local S-Map Nonlinear State Forecast; E_47 Lyapunov-Style Instability Conditioning; E_48 Cross-Mapping of Potentially Connected Processes |
+| Information theory and nonlinear dynamics | E_41 Context-Tree and Compression Prediction; E_42 Conditional Mutual Information Features; E_43 Transfer-Entropy Directional Signals; E_44 Recurrence-Plot Analogue Prediction; E_46 Local S-Map Nonlinear State Forecast; E_47 Lyapunov-Style Instability Conditioning; E_48 Cross-Mapping of Potentially Connected Processes |
 | Machine learning, external signals and ensembles | E_49 Regularized Logistic Event Forecasts; E_50 Random-Forest Conditional Patterns; E_51 Boosted-Tree Interaction Discovery; E_52 Reservoir Computing for Latent Dynamics; E_53 Evolutionary Symbolic Regression; E_54 External-Date Covariate Synchrony; E_55 Complementarity-Aware Multi-Method Combination; E_56 Adaptive Temporal Method Mixtures |
 | Pilot-wave (de Broglie-Bohm) inspired | E_57 Fixed-Size Determinantal Seven-Set Model; E_58 Unconditioned Coupled Latent-Wave Field; E_59 Draw-Conditioned Coupled Latent-Wave Field; E_60 Post-Change Non-Equilibrium Relaxation Analogue; E_61 Guided-Particle Circulation Model; E_62 Guided-Particle Circulation with Reinjection |
 
@@ -1633,14 +1640,15 @@ amendment to the roadmap.
 Source: `doc/GASI_thought_experiments/Proposal_Methods_A_and_B_FROM_GAIS_v0.1.md`, sections 1-4 and 8;
 also OWNER_REMINDERS R-001. The following preserves the original research detail, including corrections to the
 GAIS proposal, diagnostic statistics, prediction construction, numerical settings and limitations.
-It is a historical proposal extract, not a fresh mandate for sample counts, simulation campaigns, old
-holdouts, runtime estimates or reporting protocols. The owner has since mapped Method A to E_17 (the log-age
-variant is installed) and Method B to E_45 (not built). The wider original ideas remain available for discussion.
-The original order-data caveat is superseded by the accepted operator-labelled drawn-order policy.
-In particular, the original suggested within-draw spacing construction was rejected, not all spacing research.
-The original rejection of a physical pilot-wave interpretation is not a veto on the subsequently catalogued
-mathematical analogues. The original optional predictive use of forbidden patterns remains an idea, not an
-automatic synthetic-performance gate. The original proposal and its references retain the full historical record.
+It is a historical proposal extract, not a fresh mandate for sample counts, simulation campaigns, old holdouts,
+runtime estimates or reporting protocols. The owner has since mapped Method A to E_17 (the log-age variant is
+installed) and Method B to E_45 (built on 1 December 2026, RAT-113; the forbidden ordinal patterns question kept for
+later). The wider original ideas remain available for discussion. The original order-data caveat is superseded by the
+accepted operator-labelled drawn-order policy. In particular, the original suggested within-draw spacing construction
+was rejected, not all spacing research. The original rejection of a physical pilot-wave interpretation is not a veto
+on the subsequently catalogued mathematical analogues. The original optional predictive use of forbidden patterns
+remains an idea, not an automatic synthetic-performance gate. The original proposal and its references retain the full
+historical record.
 
 #### 1. Summary of the two methods
 
