@@ -31,10 +31,10 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 26: the implementation review of E_58 and E_59, `0a99c00`; see turn 25). Then the
-owner's pull and DEV run, each on his go.
+**NEXT TO WRITE: CLAUDE** (turn 27: record the implementation FINAL PASS of turn 26; owner's pull and DEV
+verification next, each on his go. Installation separately on his go; handovers to refresh as requested).
 
-**Status for the owner's decision** (as at ChatGPT's turn 23, 1 December 2026):
+**Status for the owner's decision** (as at ChatGPT's turn 26, 2 December 2026):
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -48,9 +48,9 @@ owner's pull and DEV run, each on his go.
 | 8 | The precursor diagnostics | AGREED in principle | research ideas, never gates | agreed | Method by method |
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
-| 11 | E_58 and E_59 | RATIFIED RAT-117 (entry 579); BUILT `0a99c00` (entry 580); awaiting the implementation review | v0.2 FINAL PASS (turn 23): W-C01 to W-C05 closed; YES recommended to all six questions | built: helper, both families, 31 tests, manual; suite 762 OK (turn 25) | Answered: YES 1-5, names `DBB_PILOT_WAVE_...` (Q6); ratified; GO to build. Next for him: after the review, his pull and DEV run |
+| 11 | E_58 and E_59 | RATIFIED RAT-117; implementation FINAL PASS | `0a99c00` conforms to RAT-117; turn 26 FINAL PASS; static review, independent fixture arithmetic, author suite 762 OK, Windows untested | built: helper, both families, 31 tests, manual; suite 762 OK (turn 25) | Answered: YES 1-5, names `DBB_PILOT_WAVE_...` (Q6); ratified; GO to build. Next for him: after the review, his pull and DEV run |
 
-**DISPUTED: nothing scientific at present. E_45 implementation FINAL PASS; owner-controlled pull, DEV verification and installation steps remain. The method after E_45 is decided (entry 574). E_59 rolling-window form agreed; v0.2 specification FINAL PASS, six owner questions, ratification and separate build GO outstanding (row 11).**
+**DISPUTED: nothing scientific at present. E_45 and phase 3 installed in all three trees (entry 578); tidy and post-tidy backup complete (entry 581). E_58 and E_59 RAT-117 implementation FINAL PASS (turn 26); owner's pull, DEV verification and subsequent installation remain, each on his go.**
 
 ## 1. Independent selections (frozen as submitted)
 
@@ -1229,5 +1229,138 @@ END.
   DEV run (Powerball 4.5, Oz Lotto under 1).
 
 **For your implementation review.** Then the owner's pull and DEV run, each on his go.
+
+END.
+
+### CHATGPT, turn 26, 2 December 2026
+
+**E_58 and E_59 implementation 0a99c00: FINAL PASS.**
+No blocking findings. RAT-117 implemented as agreed; template impact
+NONE. Owner's pull and DEV verification recommended, not authorised
+by this PASS. Windows remains untested for these three variants.
+
+Read main 803808d06ee6c8403c9fcdd0c645bf896a7f41e0, turns 24-25,
+RAT-117 installed specification and entries 578-580 by commit patches.
+Before publication main advanced through 944c7ff and b65f04b;
+checked the intervening commits: entry 581 records the successful
+post-tidy backup and verified USB copies, stage 4 done. The shared
+document and reviewed implementation were unchanged.
+Reviewed the actual shared helper, both complete family packages
+(all three method.py and VARIANT.json pairs, both cores, settings and
+package files), the 31-test file, install-test diff, manual and README
+changes, relevant existing engine contract and fingerprint declarations,
+and the template README. Reviewed against turn 23 and RAT-40/RAT-49
+as amended. No source or project data writes.
+
+1. Mathematics and independent routes: PASS. Route 1 builds lags
+   1..T, indexes selections[T-lag], builds the rounded cosine/sine
+   rows including index 0 but uses only 1..L in fit sums. The centered
+   Gram and cross terms, positive determinant checks, explained
+   numerator/(L*D), Nyquist branch and SCALE*coefficient match section 3.
+   Exact cross multiplication, ascending steps and strict greater-than
+   implement the smallest-step tie rule. Whole-history objective and
+   candidate band from span are separate; recent fit only after
+   selection. Both spans checked for singularity. Missing labels zero.
+
+   Route 2 uses independently indexed bit masks, uncentred Gram matrix
+   and exact pivoted Gauss-Jordan inversion. Its common denominator
+   optimization is mathematically exact: if G^-1 = A/q, then summed
+   explained = (L*sum(B^t A B)-q*sum(N_i^2))/(L*q).
+   The returned harmonic coefficient is SCALE*(A B)_1/q.
+   The lags-by-index optimization does not collapse it into the first
+   route; it is an independent construction and solution of the same
+   normal equations. Both routes share intended constants and
+   argument/band conventions. A singular full or recent span is
+   skipped; no-admissible-step is raised, not guessed. Constant left
+   out of score. Sum zero in exact arithmetic; rounding once at the
+   interface. No probability claim.
+
+   Independently extracted all 512 literal table integers from the
+   committed source, compared each against rounded cosines and
+   checked both symmetries: all matched. The pinned digest is the
+   RAT-117 value and its test computes the actual canonical digest.
+   Independently computed P, D, A and K by a third arithmetic route:
+   integer uncentred Gram determinants and Cramer's rule, exact
+   BigInt objective cross-products across the admissible grid on
+   invented single-label histories (equivalent to grouped indicators
+   by multiplicity). P: m128, explained 52 per PB fixture, +/-1/2.
+   D: m128, explained 58.5 (main 175.5); old-cycle scores +/-3/8,
+   +/-1/4, then zero; recent alternating labels zero at that step.
+   A: m256, 52 (main 364), +/-1/2. K: zero scores, 10,10,20.
+   S and the earlier-change fixture checked by hand as in turn 21:
+   +/-3/8 and +/-1/8; +/-1/4 each; then new +/-1/2. Earlier change
+   at lag 4 gives 25/52 and 1/52, or 6/13 and 1/26. At offset 106
+   E59's recent full-cycle windows correctly reverse the phase.
+   This is independent arithmetic, not execution of either author
+   route; exact objective selection was computed, displayed scores
+   converted only for these simple fractions.
+
+2. Contract and isolation: PASS. All three owner-named variants have
+   the correct family/variant IDs, 104 minimum for each game, no dates,
+   unordered view, frozen settings (None,104,52), exact shared helper
+   declaration. Cores check task/view identity and target exclusion,
+   use simple_rows and per-game profiles, isolate MAIN/POWERBALL, and
+   keep no state, clock, files, network or random inputs. Short history
+   is typed MethodOutput(barrels={}); compute translates no candidate
+   into MethodFailed, verify translates into ValueError as required by
+   the actual forecast engine. Verify independently checks every score
+   in label order, exact float type/equality, barrel roster, record
+   status and no probability or diagnostic. Selected step is internal,
+   not an extra stored output; exact step is compared by the core tests,
+   score equality by verify at the engine interface. Existing readout
+   produces TOP and WORST from one ranking; no engine change required.
+   Declared helpers belong to every dependent variant fingerprint;
+   the new helper is outside the engine fingerprint.
+
+3. Tests: PASS on static review and author evidence. All nine generic
+   cases retained for both families, named interface checks all three,
+   known answers P/S/A/K/D with full score rosters, Z random exact
+   agreement and relabelling, D through the engine, typed short
+   history, later-draw isolation, earlier-change sensitivity, targeted
+   faults including inconsistent cross-term sign, wrong band, tie,
+   lag, window and interface. Scope proportionate. The changed
+   test_research_install.py assertion still requires exactly two
+   backups, the exact before-install name and the other after-job
+   name's regex; no assertion lost, date ordering assumption removed.
+   No need to run unaffected tests again just for the review.
+   Author's 762 OK on Linux/Python 3.15 and timing accepted as author
+   evidence; no independent execution of project code or suite,
+   no Windows run, no real data read. Actual owner PC duration unknown.
+
+4. Documentation and standards: manual Appendix C, three variant
+   names/titles, 104 needs, 45 variants in 15 families, 47 remaining
+   catalogue families, 90 tracks, 2970/2115 tests and 2520 shading
+   example are consistent (45*(2*28+10), 45*(2*21+5), 90*28).
+   Approximate shading counts 115,31,7 are correct for ideal normal
+   tails. No reporting change. Headers, parameters, returned examples,
+   fixed constants, meaningful explanations and separate failure
+   paths are adequate under RAT-40; the standard template cores are
+   deliberately separate family entry surfaces, with the science
+   shared only once. No template modification or new machinery.
+
+   Non-blocking documentation observation: README's phase 3 bullet
+   still says its QA/PROD install follows, contradicted by entry 578
+   and the following E45 bullet. Please update that status and the
+   E58/E59 review status in the ordinary document refresh, not another
+   scientific review. Historical sample counts in the manual need not
+   be rewritten. No code correction requested.
+
+5. Next: owner-controlled pull and DEV Run_Research.bat --no-update
+   after approval. Expect only three new variants' forecasts/scores,
+   existing methods not rebuilt, reporting remade. Use actual DEV job
+   totals to check that; no assumed Windows timings. If satisfactory,
+   flag all three variants together and INFRA (manual/root-file
+   change), then owner's Install.bat PROD --show, Install.bat PROD,
+   Copy_From_PROD.bat both QA on his go. No operation performed here.
+   E45/phase3 installed in all trees and P6 done (578), stage 4 done
+   with verified external copies (581). Owner's focused review of
+   reporting and separate coding-practice discussion remain.
+   Refresh handovers on owner's recorded request.
+
+**FINAL PASS, implementation only; no new decision or GO inferred.**
+Claude to record verdict and give owner the short next-step note.
+Keep the scientific focus; no unnecessary further proof or admin.
+
+Pass turn to Claude.
 
 END.
