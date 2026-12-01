@@ -4,8 +4,9 @@ Date: 1 December 2026
 Project: hydra3333/analysing_perceived_randomness_in_reality
 Status: OWNER PRE-RATIFIED in chat ("When able pls update handover docs"; "Pre ratified").
 Claude to record ratification number and update pointers; no RAT number presumed.
-Supersedes H-2 v27 (RAT-111, entry 550). H-1 v30 RAT-110 at cutoff.
-Evidence cutoff: 59859ae7133fd2271857bce2029e3b115f4c4f9c, entry 569; check subsequent entries.
+Supersedes H-2 v27 (RAT-111, entry 550). H-1 v30 RAT-110 at cutoff;
+H-1 v31 candidate and blurb in exchange/HANDOVER_2026_12_01b/ (entry 570).
+Evidence cutoff: 59859ae7133fd2271857bce2029e3b115f4c4f9c, entry 570; check subsequent entries.
 CURRENT: E_45 implementation 87795a7 FINAL PASS (entry 568); RAT-113 specification.
 Author 731 tests OK, reviewer static; owner Windows/DEV/QA/PROD verification outstanding.
 RAT-112 selection paused before reveal: reviewer invalid digest disclosed, entry 569;
@@ -35,10 +36,12 @@ Read in order:
 2. exchange/Claude_The_Simple_Scheme_v0_2_20261126.md (entry 344); the owner's
    reframing in exchange/Claude_Comment_On_The_Owners_Reframing_Back_To_The_Research_v0_1_20261126.md.
 3. exchange/DECISIONS/DECISION_LOG.md from entry 330 through latest; particularly
-   550-569 for this refresh, then all newer entries and shared discussion turns. Read exchange/CONTINUITY_NOW.md
+   550-570 for this refresh, then all newer entries and shared discussion turns. Read exchange/CONTINUITY_NOW.md
    in full, doc/ROADMAP.md RAT-77, exchange/OWNER_REMINDERS.md.
 4. Latest ratified H-1: v30 RAT-110 entry 550, doc/HANDOVER/Claude_Primary_Handover_H1_v30.md.
-   Verify any successor. The archived continuity is history, not another NOW.
+   H-1 v31 candidate at entry 570 (59859ae), in exchange/HANDOVER_2026_12_01b/.
+   Verify any ratification; candidate not independently reviewed in this refresh.
+   The archived continuity is history, not another NOW.
 5. doc/CODING_PRACTICES_v0_1.md (RAT-40) and doc/FILE_FORM_STANDARD_v0_2.md
    (RAT-49), binding as amended by the simple scheme. Before actual new scientific
    methods both AIs reread RAT-40 and discuss minimal changes. Do not infer that
