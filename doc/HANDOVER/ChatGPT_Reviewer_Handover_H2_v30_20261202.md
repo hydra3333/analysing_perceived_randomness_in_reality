@@ -9,6 +9,9 @@ It is H-2 v29 (RAT-116) with these parts alone changed: this header; section 0 i
 "Where we are exactly"; a new section 6L (entries 577-583); section 7 rewritten for entry 583, v29's section 7
 kept as 7C. Everything else is v29's text, unchanged. The reviewer may amend it or write its own v30 instead;
 Claude records the outcome.
+Reviewer focused refresh, 2 December: live reading items 6, 9 and 10 corrected,
+decision-log retrieval fallback and review-scope qualifications added below.
+The owner explicitly pre-ratified both handovers; RAT-119 remains in force.
 Supersedes H-2 v29 (RAT-116, entry 576). H-1 v32 (RAT-118, entry 584) is the primary's handover in force.
 Evidence cutoff: main 3fe42fd plus the commit adding this file, entry 583; check newer entries.
 
@@ -37,6 +40,8 @@ Read in order:
    550-583 (entries 577-583 are new since v29),
    then all newer entries and shared discussion turns. Read exchange/CONTINUITY_NOW.md
    in full, doc/ROADMAP.md RAT-77, exchange/OWNER_REMINDERS.md.
+   If the large decision log fetch returns empty, recover relevant entries from their
+   exact commits' DECISION_LOG.md patches (as at the v29 takeover); disclose any gaps.
 4. Latest ratified H-1: v32 RAT-118 entry 584, doc/HANDOVER/Claude_Primary_Handover_H1_v32.md
    (H-1 v31 RAT-114 is history).
    The archived continuity is history, not another NOW.
@@ -47,7 +52,8 @@ Read in order:
 6. a_p_r_i_r_DEV/README.md and OPERATIONS_MANUAL.md, master in DEV; doc/OPERATIONS_MANUAL.md
    pointer. Sections 0-10 and A-B for operations, C-D for research origins/inventory.
    Manual edition 3, RAT-84 plus RAT-90/97/98 and RAT-107 phase 3 words.
-   QA/PROD have phase 2 at cutoff, DEV has phase 3. Read actual relevant code.
+   Phase 3 installed in all three trees (entry 578). The updated manual with E_58/E_59
+   is in Git DEV; follow actual installation records. Read actual relevant code.
 7. Reporting: RAT-74 doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md;
    RAT-80 doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md;
    RAT-92 doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md with
@@ -63,13 +69,15 @@ Read in order:
    exchange/Claude_Tree_Tidy_Removal_List_P1_v0_3_20261201.txt, ARCHIVE_INDEX.md,
    exchange/Claude_Tree_Tidy_P6_Leftovers_v0_1_20261201.md, entries 538-549.
    Runner CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md v0.9 RAT-109, root settings
-   and synchronised setup template. P6 and local backup still pending.
+   and synchronised setup template. P6 completed (578); post-tidy full-project
+   backup and USB copies verified (581). No remaining tidy task.
 10. Current stage 6/7: exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md,
-    section 0 turn/status and latest section 7 turns (19 to 22 especially); doc/Method_Selection_Process_v1_0.md
+    section 0 turn/status and section 7 turns 23-27 and later; doc/Method_Selection_Process_v1_0.md
     (RAT-112); doc/Predictive_Randomness_E45_Method_Specification_v0_2.md (RAT-113);
-    exchange/Claude_E58_E59_Method_Specification_v0_2_20261201.md (the candidate now under your recheck),
-    its v0.1, and the scratch files in exchange/CLAUDE_WEB_TOOLS/e58_e59/ (invented draws only).
-    Read 6J for mathematics, implementation review, selection issue and current next work.
+    doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md (RAT-117, installed).
+    Its earlier candidates and scratch files in exchange/CLAUDE_WEB_TOOLS/e58_e59/ are
+    research history (invented draws only). Read 6J-6K for the mathematical background and 6L
+    for completed reviews and section 7 for current next work.
     Current priorities draft, R1/R2/R3 and owner reminders as needed; separate roles
     proposal doc/ChatGPT_Proposed_Collaborative_New_Method_Workflow_v0_1_20261130.md
     (ed238116), five AI-roles papers and later decisions. No automatic role change.
@@ -157,7 +165,8 @@ separate explicit owner authority. The new direct-code-commit permission in the 
 not a general reviewer code-writing permission. Do not alter the frozen top level.
 The completed tracked tidy does not authorise further deletion. P6 only by owner after verified full-tree backup.
 Reporting design/acceptance is not a code/run/install GO. Manual is a primary operational deliverable;
-phase 3 words RAT-107 in DEV; verify installed copies. Update after relevant changes, no unrelated reopening.
+phase 3 words RAT-107 installed in all three trees (578); verify current installed copies.
+Update after relevant changes, no unrelated reopening.
 
 ## 2. Safety and operational boundaries
 
@@ -2151,6 +2160,15 @@ this cutoff; each needs his own go.
   arithmetic route for P, D, A, K; route 2's common-denominator form exact and independent; the install-test change
   keeps every assertion; the manual's figures consistent. One observation, made by Claude (3fe42fd): the README's
   phase 3 and E_58/E_59 status lines.
+  Review scope: static inspection of all changed method files and tests, independent
+  arithmetic on invented fixtures (integer Gram determinants and Cramer's rule),
+  not independent execution of either built route or the project suite. Author's
+  762 OK on Linux/Python 3.15 is author evidence; Windows not tested at cutoff.
+  Third-route objective selection used exact integer cross-products. All 512 literal
+  cosine entries and both symmetries matched. No real draws read, no project code
+  or data writes. The detailed review in turn 26 is the authoritative record.
+  Shared helper frozen once installed and included in all three variant fingerprints;
+  both games and applicable barrels use one ranking for TOP and WORST; no probability.
 
 ### 6L.2 The owner's decisions and his PC (entries 578, 579, 581)
 
@@ -2174,7 +2192,8 @@ this cutoff; each needs his own go.
 elimination in fractions; NoAdmissibleStep), `E_058` and `E_059` (float scores, exact fractions rounded once;
 verify by route 2 with exact equality; 104 minimum), 31 tests, the manual's Appendix C and figures (45 methods,
 90 tracks, 2,970 and 2,115 tests, lines near 4.30 and 4.23), the README. Suite 762 OK on Linux. Timing on the
-cloud PC: about 5 minutes added to the owner's first DEV run. Engine, updater and reporting fingerprints unchanged;
+cloud PC: about 5 minutes added to the first DEV run on that machine's measure,
+not a verified Windows duration. Engine, updater and reporting fingerprints unchanged;
 the launchers' moves (manual), so the install needs INFRA.
 
 ## 7. Next work (live, entry 583; owner controls order)
