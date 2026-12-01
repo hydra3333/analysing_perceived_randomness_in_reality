@@ -12775,3 +12775,12 @@ section 17.2 (unpack it into a new folder, never over the clone).
      by both AIs independently while E_45 is built (discussion only, no code).
 - Nothing decided or authorised.
 - Next numbers: EX_334 (Claude's); entry 555; RAT-112.
+
+## 555. 1 December 2026, 15:55 - OWNER: yes, the second method leans adventurous
+
+- **The owner (14:40):** "Yes to The second method should lean adventurous." Item 7 of entry 554's proposal is his
+  decision: after the practical first method, the second is to lean to the adventurous side, a pilot-wave method if
+  one is ready. The rest of the proposed process (items 1 to 6) waits for the reviewer's view and his word.
+- **Not yet decided by him in words:** E_45 as the first method (both AIs recommend it, entry 553), and a go for its
+  specification or for the pilot-wave mathematics write-up. Nothing authorised.
+- Next numbers: EX_334 (Claude's); entry 556; RAT-112.
