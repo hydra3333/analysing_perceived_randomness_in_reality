@@ -13202,3 +13202,19 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **Now in all three trees:** 42 variants a game (E_45 added), reporting phase 3 (RAT-107). **Left for him:** stage
   4, his full-project backup now (trees idle) with checked copies; his focused review of phases 2 and 3 (stage 1.5).
 - Next numbers: EX_334 (Claude's); entry 579; RAT-117.
+
+## 579. 2 December 2026, 09:00 - OWNER: E_58/E_59 answers; RAT-117 RATIFIED; GO to build
+
+- **The owner, after asking why E_59 does not use all draws (it would then be E_58), how much harder the residual
+  map (b) is (several times: a non-linear floating-point fit, a nudge strength, tolerance-only verification, a new
+  specification round) and whether the methods are de Broglie-Bohm related (inspired: a guiding wave, not a physical
+  dBB model):** "yes 1 to 5"; question 6 answered by his wish to have de Broglie-Bohm in the name.
+- **Names (Q6):** variants `DBB_PILOT_WAVE_ALL_V1` (E_58), `DBB_PILOT_WAVE_W104_V1` and `DBB_PILOT_WAVE_W52_V1`
+  (E_59); folders `E_058`, `E_059`; each family's title ends "(de Broglie-Bohm pilot-wave inspired)".
+- **"ratified go": RAT-117,** installed as `doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md` (SHA-256 `96019852044bccd8f18d8bf1b8ce5b827fb97070569688faf7c6809c4b30ae76`): the candidate v0.2 (`03f5ccf`, the reviewer's
+  FINAL PASS, turn 23) with only its status paragraph and the three variant names changed (some lines rewrapped).
+  **And the GO to implement it:** Claude builds `_shared/wave_fit_v1.py`, `E_058` and `E_059` with their tests and
+  the manual's method list, for the reviewer's implementation review. No install or run on his PC is authorised.
+- The owner also asked that the documents be brought up to date (the continuity page, the roadmap, the manual with
+  the build, and a handover refresh once the build is reviewed).
+- Next numbers: EX_334 (Claude's); entry 580; RAT-118.
