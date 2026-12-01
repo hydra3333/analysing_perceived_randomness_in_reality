@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 December 2026, 14:20 Australia/Adelaide (entry 550: H-1 v30 and H-2 v27 ratified).
+**Last updated:** 1 December 2026, 15:05 Australia/Adelaide (entry 551: stage 6, Claude's five methods).
 
 ## For the owner: NOW
 
@@ -36,7 +36,11 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 - **The owner's temporary process direction (entry 537):** while he is away from his PC the usual development and
   review continue and he may ratify on the reviewer's findings; omitted owner tests are never represented as passed;
   material Windows uncertainty is reported; it authorises no operational action.
-- **Next of Claude's:** P6's paths from the owner's listings when he sends them; then stage 6 on Fable
+- **Stage 6 begun (entry 551):** each AI's independent top five methods; Claude's is
+  `exchange/Claude_Stage6_Independent_Method_Selection_v0_1_20261201.md` (E_57, E_31, E_61, E_41, E_45; first in
+  practice E_45). Waiting on the reviewer's comparison table, then the discussion and the owner's order. No
+  implementation authorised.
+- **Next of Claude's:** P6's paths from the owner's listings when he sends them; stage 6's discussion on Fable
   (High) when the owner switches and says go.
 
 ## Live obligations and ideas (none dropped)
@@ -96,4 +100,4 @@ independent "how the process went" note from each AI. Reviewer rights unchanged.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 551; RAT-112.
+Next: EX_334 (Claude's); entry 552; RAT-112.

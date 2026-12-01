@@ -12686,3 +12686,29 @@ section 17.2 (unpack it into a new folder, never over the clone).
 - **The tidy now:** everything done but P6 (the owner, tonight, after his verified full-tree backup; Claude's paths
   from his `dir /s /b review` and `git status --ignored --short`).
 - Next numbers: EX_334 (Claude's); entry 551; RAT-112.
+
+## 551. 1 December 2026, 15:05 - OWNER: stage 6, independent method selection; CLAUDE: its five (Fable)
+
+- **The owner (14:19):** roadmap stage 6: each AI independently nominates its top five methods from the outstanding
+  catalogue (provisional leads included) by scientific interest and potential for unexpected discovery, mindful of
+  the unconventional remit and his interest in de Broglie-Bohm ideas; for each the rationale, speculative predictive
+  potential, effort and any mathematical precursor; and which it would develop first in practice. The reviewer has
+  made its selections; Claude is not to consult its earlier priorities proposal first. The reviewer then prepares a
+  shared comparison table in `exchange/`. No method excluded; NL-means last; the owner decides the order after the
+  discussion; **no implementation authorised.** He switched the model to Fable (High) for it.
+- **Claude's selection (Fable):** `exchange/Claude_Stage6_Independent_Method_Selection_v0_1_20261201.md`. Made from
+  R2 v0.5 section 7, the manual's Appendices C and D and entry 405 only; the future-priorities draft, the reviewer's
+  workflow paper and its selections not opened. Its ground: all 40 built variants score one number from its own
+  history; never examined are a draw's structure as a set, the drawn order, coupling between numbers across draws,
+  and unnamed finite patterns. **In order:** (1) E_57, the determinantal seven-set model, as the equilibrium law of
+  an antisymmetric wave of seven particles on the 35 labels, which leads to E_58, E_59 and E_68 with a legal set law
+  built in; (2) E_31 with E_29 and E_30, the drawn order; (3) E_61, the guided-particle circulation, its rigid
+  rotation case first testable by a pooled periodogram; (4) E_41, context-tree weighting, with an exact
+  anytime-valid likelihood ratio; (5) E_45, the owner's Method B, E_27 its one-draw case. Close behind: E_22, E_60,
+  E_62. **First in practice: E_45** (fits the template unchanged; no engine change), then E_41.
+- **Checked by tool, on invented data only:** the determinantal identities on a toy case (3 on 8 sites); the pooled
+  periodogram's power at 450 draws (a shared swing of +/-0.045 around 0.20 found 97 times in 100 at the 1 per cent
+  level, +/-0.036 about half the time). The engine's reader already has the drawn-order view; the template's proof
+  does not check it.
+- **Next:** the reviewer's comparison table; the discussion between the three; the owner's decision of the order.
+- Next numbers: EX_334 (Claude's); entry 552; RAT-112.
