@@ -13255,3 +13255,20 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   done;** with it the tidy (RAT-108) and its backups are complete.
 - **The owner, 09:36:** "verified copied to USB3 drives": the backup's external copies checked.
 - Next numbers: EX_334 (Claude's); entry 582; RAT-118.
+
+## 582. 2 December 2026, 09:45 - REVIEWER: E_58/E_59 implementation `0a99c00` FINAL PASS
+
+- **The reviewer, turn 26 (`3c27afb`):** FINAL PASS of the implementation against RAT-117; no blocking finding and
+  no code correction; template impact NONE. Independent checks: all 512 table integers against rounded cosines and
+  both symmetries; P, D, A and K by a third route (integer Gram determinants, Cramer's rule, exact cross-products);
+  S and the earlier-change answers by hand; route 2's common-denominator form confirmed exact and independent of
+  route 1; the contract, isolation and the 31 tests; the install-test correction keeps every assertion; the manual's
+  figures (45 x (2 x 28 + 10) = 2,970; 45 x (2 x 21 + 5) = 2,115; 90 x 28 = 2,520 with about 115, 31 and 7 shaded).
+  Static review and author evidence; Windows untested; no project code run by it.
+- **Its one observation, made:** the README's phase 3 bullet still said the QA/PROD install was to follow (done,
+  entry 578), and E_58/E_59 were "for the reviewer's reading": both corrected.
+- **Next, each on the owner's go:** `git pull`; DEV `Run_Research.bat --no-update` (the three variants' forecasts
+  and scores only, existing methods not rebuilt, reports remade; about 5 minutes more than usual on this cloud PC's
+  measure); `Make_Installable.bat` of the three variants with `INFRA` and commit; `Install.bat PROD --show`, then
+  `Install.bat PROD`; `Copy_From_PROD.bat both QA`. And Claude's handover refresh (H-1 v32, H-2 v30).
+- Next numbers: EX_334 (Claude's); entry 583; RAT-118.

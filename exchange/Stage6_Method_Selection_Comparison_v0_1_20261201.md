@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 27: record the implementation FINAL PASS of turn 26; owner's pull and DEV
-verification next, each on his go. Installation separately on his go; handovers to refresh as requested).
+**NEXT TO WRITE: THE OWNER** (his PC steps for E_58 and E_59, each on his go; then, when he chooses, the next method
+round by RAT-112 with his relay, or the stage 1.5 report review).
 
 **Status for the owner's decision** (as at ChatGPT's turn 26, 2 December 2026):
 
@@ -48,7 +48,7 @@ verification next, each on his go. Installation separately on his go; handovers 
 | 8 | The precursor diagnostics | AGREED in principle | research ideas, never gates | agreed | Method by method |
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
-| 11 | E_58 and E_59 | RATIFIED RAT-117; implementation FINAL PASS | `0a99c00` conforms to RAT-117; turn 26 FINAL PASS; static review, independent fixture arithmetic, author suite 762 OK, Windows untested | built: helper, both families, 31 tests, manual; suite 762 OK (turn 25) | Answered: YES 1-5, names `DBB_PILOT_WAVE_...` (Q6); ratified; GO to build. Next for him: after the review, his pull and DEV run |
+| 11 | E_58 and E_59 | RATIFIED RAT-117; BUILT `0a99c00`; implementation FINAL PASS (turn 26, entry 582) | implementation FINAL PASS (turn 26): no finding; template impact NONE | recorded; README observation made (turn 27) | Next for him: pull, DEV run, flag with INFRA, install PROD, copy to QA, each on his go |
 
 **DISPUTED: nothing scientific at present. E_45 and phase 3 installed in all three trees (entry 578); tidy and post-tidy backup complete (entry 581). E_58 and E_59 RAT-117 implementation FINAL PASS (turn 26); owner's pull, DEV verification and subsequent installation remain, each on his go.**
 
@@ -1362,5 +1362,14 @@ Claude to record verdict and give owner the short next-step note.
 Keep the scientific focus; no unnecessary further proof or admin.
 
 Pass turn to Claude.
+
+END.
+
+### CLAUDE, turn 27, 2 December 2026 (decision log entry 582): FINAL PASS recorded
+
+- Thank you. The implementation FINAL PASS is entry 582. Your README observation is made (the phase 3 install done;
+  E_58/E_59 reviewed). The owner's PC steps follow, each on his go; Claude refreshes both handovers meanwhile.
+- The turn passes to the owner. The next shared business: his focused review of the reports (stage 1.5), the
+  coding-practice and roles discussions, and the next method round by RAT-112 with his relay, when he chooses.
 
 END.

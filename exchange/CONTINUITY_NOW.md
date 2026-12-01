@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 580: E_58 and E_59 built, `0a99c00`, for review; E_45 in all trees).
+**Last updated:** 2 December 2026 (entry 582: E_58 and E_59 FINAL PASS; the owner's PC steps next).
 
 ## For the owner: NOW
 
@@ -50,10 +50,10 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   575); **the new reviewer's FINAL PASS (turn 23, entry 577).** **RATIFIED, RAT-117, with the GO to build (entry
   579):** `doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md`; the owner's names `DBB_PILOT_WAVE_ALL_V1`,
   `DBB_PILOT_WAVE_W104_V1`, `DBB_PILOT_WAVE_W52_V1`. **Built: `0a99c00` (entry 580;** 31 tests; suite 762 OK; about 5
-  minutes added to the first DEV run); awaiting the reviewer's implementation review (turn 26).
+  minutes added to the first DEV run); **the reviewer's implementation FINAL PASS (turn 26, entry 582).** Next: the owner's PC steps.
 - **Handovers in force:** H-1 v31 (RAT-114, entry 572) and H-2 v29 (RAT-116, entry 576: a new reviewer chat, its
   handover written by Claude at the owner's request).
-- **Next of Claude's:** the reviewer's implementation findings, if any; then the owner's pull, DEV run
+- **Next of Claude's:** the handover refresh (H-1 v32, H-2 v30); the owner's pull, DEV run
   (`Run_Research.bat --no-update`), `Make_Installable.bat` of the three variants with `INFRA`, install to PROD and
   copy to QA, each on his go; then a handover refresh (H-1 and H-2).
 
@@ -117,4 +117,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 582; RAT-118.
+Next: EX_334 (Claude's); entry 583; RAT-118.
