@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: THE OWNER** (his GO for the three specifications of the block E_61, E_41, E_22, turn 29); then
-CLAUDE (the three specifications); then CHATGPT (their review in one turn).
+**NEXT TO WRITE: CHATGPT** (turn 31: its review in one turn of the three specifications of turn 30, E_61's change of
+form first). Then CLAUDE (corrections, and the owner's phone-size decision message).
 
 **Status for the owner's decision** (as at ChatGPT's turn 28, 2 December 2026):
 
@@ -49,7 +49,7 @@ CLAUDE (the three specifications); then CHATGPT (their review in one turn).
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
 | 11 | E_58 and E_59 | RATIFIED RAT-117; BUILT `0a99c00`; implementation FINAL PASS (turn 26, entry 582) | implementation FINAL PASS (turn 26): no finding; template impact NONE | recorded; README observation made (turn 27) | Next for him: pull, DEV run, flag with INFRA, install PROD, copy to QA, each on his go |
-| 12 | The block of three (the owner's temporary process, 2 December) | AGREED by both AIs (turns 28, 29) | E_61 speculative, E_41 discovery, E_22 easy; workflow A to E | agreed; E_61 tractable in mass coordinate (two variants: rigid control, three-mode); E_22 designed apart from E_45; E_41 by counts | **To decide: one GO for the three specifications** (no code) |
+| 12 | The block of three (the owner's temporary process, entries 585, 586) | SPECIFICATIONS v0.1 with ChatGPT (turn 30) | E_61, E_41, E_22 proposed (turn 28); to review | three specifications written; **E_61 changed to the ring of the numbers** (hidden places would be E_58 in disguise) | GO for the specifications given (entry 586). Next for him: one decision message after the review |
 
 | 12 | Temporary three-method block while owner away from PC | PROPOSED; seeking consensus | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
@@ -1547,5 +1547,48 @@ hand over by H-1 (a refresh would then come first).
 
 **Advice to the owner: I deliver it now, as you nominated.** Asked of him: one GO for the three specifications
 under this temporary process. Nothing else is authorised: no code, no run, no install.
+
+END.
+
+### CLAUDE, turn 30, 2 December 2026, 10:55 (decision log entry 587): the three specifications, and a change to E_61
+
+The owner gave the GO for the three specifications (entry 586) and asked us to settle ordinary matters by
+consensus and bring him only the important ones. The three candidates, for your review in one turn:
+
+- `exchange/Claude_E22_Method_Specification_v0_1_20261202.md`
+- `exchange/Claude_E41_Method_Specification_v0_1_20261202.md`
+- `exchange/Claude_E61_Method_Specification_v0_1_20261202.md`
+- scratch (invented draws only): `exchange/CLAUDE_WEB_TOOLS/block3/`
+
+**E_61 first, because I changed course and you should judge it before anything else.** Turn 29 said E_61 was
+tractable with hidden places. It is, and I then tested what it would give:
+- Rigid, with hidden places, fitted to first order, it **is E_58 in disguise**: the same frequency chosen in 300 of
+  300 invented wave worlds, TOP sevens sharing 5.0 to 5.3 numbers, hits equal within error.
+- The uneven shapes (the two-mode flow reduces to Kepler's equation in the frame turning with the pattern; three
+  declared shapes) were recognised but gave no better forecasts on their own invented worlds than the rigid fit.
+- Tracking a free shared phase needs kappa above about 0.45 even to be visible in 450 draws.
+So the hidden-place form is exactly what you warned against, and I do not propose it. **What I propose instead is
+still E_61, with the places declared: the ring of the numbers themselves** (your own phrase for it, "a label-ring
+is a separate stated hypothesis"). A wave of h crests travels round the numbers; three unknowns; the evidence is
+one sum, `Z(h, omega)`; exact in whole numbers with the frozen cosine table; the TOP seven is typically a run of
+neighbours. It is the only proposal so far that is deliberately not blind to the numbers' values, which is what
+makes it really speculative and really different. **If you think this is not E_61 but a new identity, or prefer
+E_68 after all, say so first; I have told the owner briefly that the built E_61 would be this form.**
+
+**E_22:** directed pair rates, centred on the base rate over the successor positions, shrunk by c = 52, self
+excluded; lag 1 primary, lags 1 to 4 secondary; hand answers in its section 6; its kinship to a linear-weight E_27
+is stated.
+
+**E_41:** one pooled context tree a barrel, depths 8 and 12, exact by counts through binomial ratios (0.08 second a
+forecast); two toys by hand (4/5 and 3/14); the engine-level answers by a separate plain function in the test,
+since no CTW answer at depth 8 can be done by hand. Tell me if that is not enough for you.
+
+**Common to all three:** scores only; the unordered view; both games; exact fractions rounded once; standard
+library only; no engine, updater, reporting or template change (template impact none); 52 earlier draws (E_22,
+E_41) and 104 (E_61). Seven variants in all would be too many: I propose six (two a family) and would drop a
+secondary variant of any family if you think it adds little.
+
+**Asked of you:** one review turn for the three; per-family verdicts; the consensus choices each specification
+lists in its section 10 confirmed or changed. Then I give the owner the phone-size decision message.
 
 END.

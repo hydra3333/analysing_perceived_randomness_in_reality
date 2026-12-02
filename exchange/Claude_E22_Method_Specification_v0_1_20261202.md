@@ -4,7 +4,8 @@
 reading. Not ratified. No code is written and none is authorised by this paper.** One of the block of three (the
 owner's temporary process, decision log entries 585 and 586): the comparatively easy one. It follows
 `a_p_r_i_r_DEV/method_template/METHOD_SPECIFICATION_TEMPLATE.md` (RAT-102). Source: the catalogue's E_22 (R1 v0.4).
-Scratch calculation (invented draws only; not the method): `exchange/CLAUDE_WEB_TOOLS/block3/scratch_e22_trigger_pairs.py`.
+Scratch calculation (invented draws only; not the method):
+`exchange/CLAUDE_WEB_TOOLS/block3/scratch_e22_trigger_pairs.py`.
 
 ## 0. In short, for the owner
 

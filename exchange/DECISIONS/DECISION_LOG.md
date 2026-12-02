@@ -13353,3 +13353,25 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   leans (one speculative, one with potential, one easy; simple before elaborate) guide the rest.
 - **Not changed:** he alone ratifies and authorises; nothing runs on his PC; no code before his GO to build.
 - Next numbers: EX_334 (Claude's); entry 587; RAT-120.
+
+## 587. 2 December 2026, 10:55 - CLAUDE: the three specifications v0.1 (E_22, E_41, E_61); E_61's form changed
+
+- **Written on Fable, for the reviewer's one-turn review (turn 30):**
+  `exchange/Claude_E22_Method_Specification_v0_1_20261202.md`,
+  `exchange/Claude_E41_Method_Specification_v0_1_20261202.md`,
+  `exchange/Claude_E61_Method_Specification_v0_1_20261202.md`; scratch in `exchange/CLAUDE_WEB_TOOLS/block3/`.
+- **E_22:** for each ordered pair "i, then j at lag l", the follow count less the base rate's share, shrunk by
+  c = 52, summed over the numbers drawn l draws before the target; self excluded; `TRIGGER_LAG1_C52_V1` (primary)
+  and `TRIGGER_LAGS4_C52_V1`; 52 earlier draws; hand answers (1435/1581; 39/272; and others).
+- **E_41:** context-tree weighting, one tree a barrel pooled over its numbers, depths 8 (`CTW_D8_V1`, primary) and
+  12 (`CTW_D12_V1`), exact by counts; hand toys 4/5 and 3/14; a planted pattern found on invented draws.
+- **E_61, a change of course, said plainly:** with hidden places the model's ranking content is E_58's (a rigid fit
+  chose the same frequency as E_58 in 300 of 300 invented wave worlds, with TOP sevens sharing 5 of 7); the uneven
+  shapes gave no better forecasts; a free shared phase is below detection. So the hidden-place form is recorded,
+  not built. **Proposed instead, still E_61: the ring of the numbers themselves,** a travelling wave of 1 (or up to
+  3) crests round the numbers, three unknowns, exact in whole numbers with the frozen cosine table;
+  `DBB_LABEL_RING_K1_V1` (primary) and `DBB_LABEL_RING_K3_V1`; 104 earlier draws; hand answers Q and O. It is not
+  blind to the numbers' values, on purpose. The reviewer is asked to judge this first.
+- **An environment restart** happened while writing (10:5x); nothing was lost (work was committed, `bf32f10`).
+- Not authorised: code, a run or an install. Next: the reviewer's turn 31.
+- Next numbers: EX_334 (Claude's); entry 588; RAT-120.

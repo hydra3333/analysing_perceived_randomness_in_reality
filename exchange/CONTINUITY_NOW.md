@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 585: a block of three methods agreed, E_61, E_41, E_22; the owner's GO asked).
+**Last updated:** 2 December 2026 (entry 587: the three specifications, E_22, E_41, E_61, with the reviewer).
 
 ## For the owner: NOW
 
@@ -55,7 +55,8 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 - **The owner's temporary process (entry 585; he is away from his PC on 2 December):** a block of three methods
   chosen by both AIs, E_61 (speculative), E_41 (discovery), E_22 (easy), designed, reviewed and built together
   (the shared document's turns 28 and 29 have the workflow). **His GO given (entry 586), with the AIs settling ordinary
-  matters by consensus and bringing him only the important ones;** Claude is writing the three specifications (Fable). E_58 and E_59 ran in DEV (Powerball 1,041 forecasts, as expected); their flags and installs wait for him.
+  matters by consensus and bringing him only the important ones;** **the three specifications v0.1 are with the reviewer (turn 30,
+  entry 587); E_61 is proposed on the ring of the numbers, since with hidden places it would be E_58 in disguise.** E_58 and E_59 ran in DEV (Powerball 1,041 forecasts, as expected); their flags and installs wait for him.
 - **Next of Claude's:** the handover refresh (H-1 v32, H-2 v30); the owner's pull, DEV run
   (`Run_Research.bat --no-update`), `Make_Installable.bat` of the three variants with `INFRA`, install to PROD and
   copy to QA, each on his go; then a handover refresh (H-1 and H-2).
@@ -120,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 587; RAT-120.
+Next: EX_334 (Claude's); entry 588; RAT-120.
