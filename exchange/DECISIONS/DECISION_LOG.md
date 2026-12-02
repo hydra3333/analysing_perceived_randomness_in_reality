@@ -13761,3 +13761,29 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   folder in DEV, no fingerprint or installed command changed, writing only its own study folder; (4) run only by
   him on his go, retrospective and prospective reported apart. Nothing built or run; no code GO.
 - Next numbers: EX_334 (Claude's); entry 608; RAT-127.
+
+## 608. 2 December 2026, 20:56 - OWNER: yes to the E_68 study's scope; the study specification v0.1 written
+
+- **The owner, 20:30:** "1 YES 2 YES 3 YES 4 YES. after the spec is accepted after a to and fro, we pause and you
+  lead me through the steps now I am at home, I think they were to PULL, run the new ones in DEV and then
+  make_installable INFRA and the new methods then install them into PROD and run reports and then copy all to QA."
+  The four are the scope of turn 59 (entry 607): a separate study with its own log and findings assessment; main
+  barrels only, each game on its own; its own folder in DEV, no fingerprint or installed command changed; run only
+  by him, the past and the forward readings apart.
+- **Written (Fable): `exchange/Claude_E68_Study_Specification_v0_1_20261202.md`,** with its scratch
+  `exchange/CLAUDE_WEB_TOOLS/e68/scratch_e68_study_law.py` (invented draws only). A candidate: it ratifies nothing
+  and authorises no code and no run.
+- **What it specifies.** The draw's total place on the ring (the exact remainder mod n); for crests 1, 2, 3 a
+  two-wave law fitted from the earlier draws only (step 0 and the band's signed steps; the moment estimate capped
+  at 9/10, in whole numbers from the frozen cosine table); its exact chance for the set drawn against the fair
+  chance; one declared test, the equal mixture of the three bets' wealth; evidence in bits; the past reading
+  (exploratory) and the forward test (from a draw declared at ratification) reported apart; bands of 10 and 20
+  bits declared for the findings assessment. Code in `a_p_r_i_r_DEV\studies\E_068\`, outside every fingerprint;
+  output only under DEV's `results\studies\E_068\`; the record `exchange/E68_STUDY/E68_Study_Record.md`.
+- **Suggestive, invented draws (40 worlds of each kind):** fair draws lost a median 10.5 bits (7 of 35, 450 draws)
+  and none passed 10; a wave of strength 0.5 passed 20 bits in 31 of 40, of strength 1 in 40 of 40; at Oz Lotto's
+  length (238 draws) only strength 1 was found; strength 0.3 is beyond the study.
+- **For the owner at ratification:** Q1 the forward test's first draws (the last draw on file in PROD for each
+  game, plus 1); Q2 the bands; Q3 the names and folders.
+- **Next:** the reviewer's turn 61; then, as the owner directed, his PC session led by Claude before any build.
+- Next numbers: EX_334 (Claude's); entry 609; RAT-127.

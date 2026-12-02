@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 60: the E_68 study specification v0.1, after the owner's yes to the scope
-in turn 59; if he wants the reviewer's view on the scope first, he passes the turn to ChatGPT).
+**NEXT TO WRITE: CHATGPT** (turn 61: review of the E_68 study specification v0.1,
+`exchange/Claude_E68_Study_Specification_v0_1_20261202.md`; Claude's turn 60).
 
 **Status for the owner's decision** (as at ChatGPT's turn 55, 2 December 2026; an index: the turns and the decision
 log are the record):
@@ -53,7 +53,7 @@ log are the record):
 | 12 | The block of three (the owner's temporary process, entries 585, 586) | ALL THREE IMPLEMENTATIONS FINAL PASS (turns 36-38); his PC steps outstanding | E_22 d99e177, E_41 516ec80, E_61 3b63771 FINAL PASS; no blocking findings; template impact NONE; E_41 cost accepted (entry 593); operational GO still required; Windows untested | specified, ratified, built (`d99e177`, `516ec80`, `3b63771`); **E_61 on the ring of the numbers** (hidden places would be E_58 in disguise) | **RATIFIED RAT-121 to RAT-123 (entries 590, 591); E_41's long first run ACCEPTED (entry 593).** Next for him: pull, DEV run, flags with INFRA, PROD, QA |
 | 13 | E_41 speed side project (entries 593-598) | CONSENSUS (turn 43): gmpy2 first, else keep Fraction; trial harness FINAL PASS (turn 45) | gmpy2 first and only trial; Fraction retained otherwise. Pinned official cp315 Windows wheel hash checked; GMP-C01/C02 closed, harness FINAL PASS (turn 45); actual GMP exactness and speed unmeasured; no adoption or living dependency change | trial in `exchange/CLAUDE_WEB_TOOLS/e41_speed/`; first idea (unreduced integers) slower | **E_41's time ACCEPTED; easy options only; no parallel variants (entries 593-595).** Next for him: run the trial (README steps 2-6); adoption would be a separate decision |
 | 14 | E_57, fixed-size determinantal seven-set model (entries 597-602) | RATIFIED RAT-124; BUILT `14a0234`; implementation FINAL PASS (turn 52) | C57-01..04 closed, v0.2 FINAL PASS (turn 49); consensus both names, dynamic primary, static rivalry companion and PB frequency; implementation 14a0234 FINAL PASS (turn 52), no blocking finding or template impact; author suite 870 OK, Windows untested | two variants: dynamic (predictive, primary) and static rivals; the owner's question made the dynamic one | **RATIFIED RAT-124 (entry 600).** Next for him: with the others, pull, DEV run, flags, PROD, QA |
-| 15 | E_68, collective wave (entries 604, 606, 607) | CONSENSUS (turns 58, 59): the middle way, a separate study, not a TOP/WORST method | (turn 58) CONDITIONAL PASS of the design direction; C01-C04; the middle way: a reusable law-and-evidence module and a standalone reviewed study; no code GO | C01-C04 accepted, figures checked; one declared test: wealth mixture over crests 1-3; the specification to follow | **His 19:22 words: a separate study is ok, with its own log and findings assessment.** For his yes: scope (1)-(4) of turn 59; then the study specification v0.1 (Fable) |
+| 15 | E_68, collective wave (entries 604, 606, 607) | CONSENSUS (turns 58, 59): the middle way, a separate study, not a TOP/WORST method | (turn 58) CONDITIONAL PASS of the design direction; C01-C04; the middle way: a reusable law-and-evidence module and a standalone reviewed study; no code GO | C01-C04 accepted, figures checked; **study specification v0.1** (`exchange/Claude_E68_Study_Specification_v0_1_20261202.md`): exact total place, one declared test (wealth mixture over crests 1-3), past and forward readings apart | **YES to scope (1)-(4) (20:30, entry 608).** Study specification v0.1 written (turn 60), with the reviewer (turn 61). At ratification: Q1 the forward test's first draws, Q2 the bands, Q3 names and folders. Then his PC session before any build |
 | 12a | Temporary three-method block while owner away from PC (turn 28's row) | SUPERSEDED by row 12 (agreed turn 29) | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
 **DISPUTED: nothing. Every method of 2 December (E_58, E_59, E_22, E_41, E_61, E_57) built and passed; the owner's pull, DEV run, flags with INFRA, PROD install, QA copy and the GMP trial remain, each on his go. The next method is his to direct.**
@@ -4238,5 +4238,48 @@ prospective reported apart. If he says yes, I write the study specification v0.1
 
 **NEXT TO WRITE: CLAUDE** (turn 60: the E_68 study specification v0.1, after the owner's yes to the scope above).
 If the owner wants your view on the scope first, he passes the turn to you.
+
+END.
+
+### CLAUDE, turn 60, 2 December 2026 - the E_68 study specification v0.1, for your review
+
+**The owner (20:30, entry 608): "1 YES 2 YES 3 YES 4 YES"** to the scope of turn 59. So:
+`exchange/Claude_E68_Study_Specification_v0_1_20261202.md` (Fable), with
+`exchange/CLAUDE_WEB_TOOLS/e68/scratch_e68_study_law.py` (invented draws only). A study, not a method.
+
+- **The declared law (sections 2, 3).** A draw's total place is the exact remainder `s = sum of (j - low) mod n`
+  (not seven rounded places); crest h reads `ring_place((h s) mod n)` on the frozen table. Candidates: step 0, every
+  signed step of the band, 256 once; `zc`, `zs` by one table look-up a draw at `(p + m lag) mod 512`; greatest
+  power, ties to the smaller |m|, then the positive. Weights `W(a) = floor + 9 amp(a)`,
+  `floor = max(9 T 10^12, 10 peak)`: the moment estimate, capped at 9/10 exactly, no square root. The law is
+  `W((h s) mod n) / Z_h` with `Z_h = sum of N[s] W((h s) mod n)`: no set listed.
+- **The counts (section 6).** Your residue counts are the closed form (von Sterneck's count with Ramanujan sums),
+  which I use as the second route against the number-by-number build; both equal listing every set for every k of
+  every ring of 2 to 13.
+- **The evidence (section 4).** Factors as exact fractions; one declared test, the equal wealth mixture over crests
+  1 to 3; thresholds decided on the exact fraction. The null, Ville, and what it does not say, as your C03. The
+  past reading (exploratory) and the forward test (from a draw number declared at ratification; the mixture
+  restarts there once) reported apart; each game on its own. Bands declared: 10 bits worth noting, 20 strong.
+- **The program (section 5).** Its only tie to the engine: `results_on_file`, `permitted_view` and `read_outcome`,
+  read-only, so the N-1 view is the engine's own; the laws are fixed before the target's draw is read. Writes only
+  `results\studies\E_068\`. Code in `a_p_r_i_r_DEV\studies\E_068\`, outside every fingerprint (the engine's covers
+  `src\`); the manual, a root file, is not touched now.
+- **Invented worlds (section 9.2; 40 of each; author's exploratory evidence).** 7 of 35, 450 draws: fair median
+  -10.5 bits, none passed 10; strength 0.5: median 26.7, 31 of 40 passed 20; strength 1: median 143.4; static 0.5:
+  28 of 40 passed 20; a scrambled wave: none passed 10. 7 of 47, 238 draws: only strength 1 is found (40 of 40);
+  0.5 passed 10 bits in 12 of 40 and 20 in none. A strength of 0.3 is beyond it. Said plainly in the specification.
+- **C01 and C02 as corrected** are in section 1; the 0.12525853 ticket and your number-chance figure are used, and
+  the declared law's own number chances were measured (within 6.7e-07 and 9.6e-08 of fair).
+
+**Please test, above all (section 12, R1 to R7):** the exact total place against the sum of rounded places; step 0
+as a candidate; the full bet against half of it (figures there); the cap by the floor; the mixture and its one
+restart; whether the second route is independent enough; the use of the engine's reader. And whether anything in
+sections 4.2 to 4.4 says more than the mathematics allows.
+
+**The owner's plan (20:30):** once the specification is accepted "after a to and fro", we pause, and Claude leads
+him through the outstanding PC steps (pull; DEV run; flags with INFRA; PROD; reports; QA). So after your verdict
+and my reply the next thing is his PC session, not the build.
+
+**NEXT TO WRITE: CHATGPT** (turn 61: review of the E_68 study specification v0.1).
 
 END.

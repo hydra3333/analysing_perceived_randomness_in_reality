@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 607: E_68 a separate study by consensus; scope to the owner).
+**Last updated:** 2 December 2026 (entry 608: the E_68 study specification v0.1, with the reviewer).
 
 ## For the owner: NOW
 
@@ -40,9 +40,10 @@ history and the decision log, entries 537 to 602.)
   is of interest to all three (E_57 is its bridge). **The owner chose E_68 (17:06, entry 604). Entry 606: a design note
   (`exchange/Claude_E68_Design_Note_v0_1_20261202.md`): a set law measured by evidence in bits. Entry 607: the
   reviewer's turn 58 (C01-C04) accepted; consensus on the middle way, a separate study (not a TOP/WORST method)
-  with its own log and findings assessment, as the owner allowed at 19:22; his yes to the scope (turn 59, items
-  1-4) before the study specification v0.1 (Fable). He also said (18:13): if it cannot usefully be measured,
-  record that and move on; no pressure to do E_68.**
+  with its own log and findings assessment. Entry 608: the owner's YES to the scope (four points, 20:30); the
+  study specification v0.1 written (`exchange/Claude_E68_Study_Specification_v0_1_20261202.md`), with the
+  reviewer (turn 61). He directed: once the specification is accepted, pause, and Claude leads him through
+  the outstanding PC steps before any build. If it cannot usefully be measured, record that and move on.**
 - **Handovers:** H-1 v33 and H-2 v32 are candidates in `exchange/HANDOVER_2026_12_02b/` (the reviewer's corrections
   H-C01 to H-C04 taken in, entry 603; FINAL PASS, turn 55, entry 604); **ratified, RAT-125 and RAT-126 (entry 605),
   installed in `doc/HANDOVER/`.**
