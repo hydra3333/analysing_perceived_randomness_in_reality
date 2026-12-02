@@ -1,0 +1,23 @@
+{
+  "family": "E_057",
+  "variant": "DPP_BALANCE_DYNAMIC_V1",
+  "title": "E_57 - Fixed-Size Determinantal Seven-Set Model (fermion-style; de Broglie-Bohm pilot-wave inspired)",
+  "description": "Variant DPP_BALANCE_DYNAMIC_V1: the hidden attribute the draws keep steady, then the diagonal-plus-rank-one determinantal law tilted against the latest draw's lean on it; each number scored by its exact chance of inclusion; the primary variant, declared in advance; a one-ball barrel by frequency; its fixed settings are the DPP_BALANCE_DYNAMIC_V1 line of E_057/variants.py; the calculation is E_057/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_057/__init__.py",
+    "E_057/core_v1.py",
+    "E_057/variants.py"
+  ]
+}

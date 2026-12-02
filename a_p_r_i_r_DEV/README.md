@@ -46,8 +46,12 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
   three variants, reviewed (FINAL PASS, 2 December 2026).
 - **A block of three (RAT-121 to RAT-123): E_22** (lagged event-trigger matrices), **E_41** (context-tree
   weighting) and **E_61** (guided-particle circulation on the ring of the numbers, de Broglie-Bohm pilot-wave
-  inspired), `src\methods\E_022\`, `E_041\` and `E_061\`, two variants each (2 December 2026), for the reviewer's
-  reading. DEV holds 51 methods in 18 families; QA and PROD hold 42 until the later ones are installed there.
+  inspired), `src\methods\E_022\`, `E_041\` and `E_061\`, two variants each, reviewed (FINAL PASS, 2 December
+  2026).
+- **E_57 (RAT-124),** the fixed-size determinantal seven-set model (fermion-style; de Broglie-Bohm pilot-wave
+  inspired), `src\methods\E_057\`, two variants: a dynamic, predictive one and a static test of rival groups
+  (2 December 2026), for the reviewer's reading. DEV holds 53 methods in 19 families; QA and PROD hold 42 until
+  the later ones are installed there.
 
 ## The settings file, and how a tree knows which tree it is
 

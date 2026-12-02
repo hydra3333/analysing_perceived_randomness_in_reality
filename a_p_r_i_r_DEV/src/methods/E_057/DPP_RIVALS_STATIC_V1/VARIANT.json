@@ -1,0 +1,23 @@
+{
+  "family": "E_057",
+  "variant": "DPP_RIVALS_STATIC_V1",
+  "title": "E_57 - Fixed-Size Determinantal Seven-Set Model (fermion-style; de Broglie-Bohm pilot-wave inspired)",
+  "description": "Variant DPP_RIVALS_STATIC_V1: the hidden attribute the draws keep steady; each number scored by its place on it (two groups of rivals at the two ends); a one-ball barrel by frequency; its fixed settings are the DPP_RIVALS_STATIC_V1 line of E_057/variants.py; the calculation is E_057/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_057/__init__.py",
+    "E_057/core_v1.py",
+    "E_057/variants.py"
+  ]
+}

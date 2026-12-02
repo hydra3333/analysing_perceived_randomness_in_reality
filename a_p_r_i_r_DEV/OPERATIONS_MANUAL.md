@@ -135,8 +135,8 @@ progress lines are left out):
     The job finished.
 
 After an ordinary draw the counts are small instead: with one new draw, one score and one forecast a method for
-that game (51 of each with E_22, E_41 and E_61 installed; 45 before them, 42 before E_58 and E_59, 40 before
-E_45).
+that game (53 of each with E_57 installed; 51 before it, 45 before E_22, E_41 and E_61, 42 before E_58 and E_59,
+40 before E_45).
 
 Check three things:
 
@@ -221,14 +221,15 @@ reports: the ranking reports replace the league table.
 
 **Tracks.** A track is one method's TOP ticket or its WORST ticket. For every draw each method ranks all the
 numbers; its TOP seven are the ones it ranks most likely, its WORST seven the least likely, both from the same
-ranking, with one Powerball each in Powerball. So 51 methods give 102 tracks a game (45 and 90 in a tree without
-E_22, E_41 and E_61; 42 and 84 without E_58 and E_59 too; 40 and 80 without E_45 too). Each track is scored over its
+ranking, with one Powerball each in Powerball. So 53 methods give 106 tracks a game (51 and 102 in a tree without
+E_57; 45 and 90 without E_22, E_41 and E_61 too; 42 and 84 without E_58 and E_59 too; 40 and 80 without E_45 too).
+Each track is scored over its
 own scored draws up to the draw the report runs to. If a method were useful, its TOP would do better than luck and
 its WORST worse. The reports leave out the stored lists of a method not installed in the tree and of an installed
 method that is held; every report names them on its line `Foreign lists ignored:`.
 
 **Methods.** Some measures belong to a method's whole ranking, or to its TOP and WORST together, not to one
-ticket (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11). They make up the **method table**: one row a method, 51 a game,
+ticket (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11). They make up the **method table**: one row a method, 53 a game,
 so that a method is never counted twice. Each method is measured over its own scored draws, read again from its
 stored forecast list (read only, each line checked against the records).
 
@@ -291,8 +292,9 @@ MR5).
 
 **What the game's yardstick counts.** Every test of the game, the tracks' and the methods': 28 a track and 10 a method
 in Powerball, 21 and 5 in Oz Lotto, for every track and method with a scored draw (phase 3 added MR12 and MR8, each
-one test whichever tail is read). With all 51 methods that is 3,366 and 2,397 tests, and a line near 4.33 and 4.26
-(with 45: 2,970 and 2,115, near 4.30 and 4.23; with 42: 2,772 and 1,974, near 4.29 and 4.21).
+one test whichever tail is read). With all 53 methods that is 3,498 and 2,491 tests, and a line near 4.34 and 4.26
+(with 51: 3,366 and 2,397, near 4.33 and 4.26; with 45: 2,970 and 2,115, near 4.30 and 4.23; with 42: 2,772 and
+1,974, near 4.29 and 4.21).
 Of the methods' tests, 6 a method in Powerball and 3 in Oz Lotto have
 **approximate** figures (MR5, MR10, MR10.BOTTOM): normal figures, not calibrated, marked "(approx.)" in the text and
 in italics in the workbook. They are counted, but a line crossed by one of them is a description, not a crossing;
@@ -379,7 +381,7 @@ exact figures. Use the rank columns; the Legends sheet says why.
   contributes equally to the fair-draw variance of `MR17.EQ`, so a main-only advantage may appear weaker there than
   in `MR7.MAIN.Z`: that is why the dark blue cross-check stands beside it. These words stand under both tables in
   the same colours; the key to every colour of the sheet stands under At a glance; the Legends say both.
-- **A rank** is a track's place among all the tracks of the game (102 at present: 51 methods, each with a TOP and
+- **A rank** is a track's place among all the tracks of the game (106 at present: 53 methods, each with a TOP and
   a WORST). Tracks share a rank only when their ranking keys are exactly equal (the figure the sort orders by, and
   any second key it has), and then take up the places after it:
   76, 76, 76, 79. A missing number is such a place, not a missing track. `-` means the sort is undefined for the
@@ -398,8 +400,8 @@ Under each shaded table are a few plain lines: the key; how many figures could b
 beside what that many ideal independent figures would give "for scale" (an illustration, not a calibrated
 expectation: these figures depend on one another, and no chance is put on a count); each bold or blue figure,
 strongest first, in its measure's own words (which way it points); and what a shade might mean. **Even if every
-method were pure luck, some figures would be shaded**: with 102 tracks and 28 tests each (2,856 figures), about 130
-shaded figures, 35 of them tan or stronger and 8 bold, are what ideal independent figures would give on the
+method were pure luck, some figures would be shaded**: with 106 tracks and 28 tests each (2,968 figures), about 135
+shaded figures, 37 of them tan or stronger and 8 bold, are what ideal independent figures would give on the
 Powerball Rankings sheet. A figure is counted once, though its two Z cells (the lower and upper bound) both take its
 shade. The marks are compared with the unrounded figure, not the one shown to two decimals (a Z shown as 2.00 may
 be just under 2 and unshaded). Under the table, up to ten bold or blue figures are listed in words, strongest first,
@@ -556,7 +558,7 @@ All software is written in DEV, in the Git repository, and committed there. It r
        set PYTHONPATH=src;src\methods;tests
        .venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_research_*.py"
 
-   About seven minutes in the cloud, all on invented draws: 836 pass there (2 December 2026). A few need the
+   About seven minutes in the cloud, all on invented draws: 870 pass there (2 December 2026). A few need the
    frozen first system beside the tree and are skipped where it is absent.
 2. **Run DEV's own job** (`Run_Research.bat --no-update` is enough) and look at its totals.
 3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`. A flag records the fingerprint of the files as they
@@ -939,7 +941,7 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `src\research\` | the engine: reading results, the permitted view, forecasting, scoring, OV-1, the job | yes |
 | `src\reporting\` | the reporting part: the ranking reports, the workbooks, the next-draw and OV-1 print-outs | yes |
 | `src\updater\` | the results updater | yes |
-| `src\methods\` | the 51 methods in 18 families (45 in 15 before E_22, E_41 and E_61; 42 in 13 before E_58 and E_59), `_shared\` helpers, `_common\` (the methods' shared code) | yes |
+| `src\methods\` | the 53 methods in 19 families (51 in 18 before E_57; 45 in 15 before E_22, E_41 and E_61; 42 in 13 before E_58 and E_59), `_shared\` helpers, `_common\` (the methods' shared code) | yes |
 | `src\I_AM_INSTALLABLE` | the infrastructure's flag | yes |
 | `source_data\` | the accepted results: `<GAME>_results_master.csv`, its ledger, `grabs\`, `backups\` | no |
 | `results\research\<GAME>\` | each method's `forecasts.jsonl` and `scores.jsonl` (under `variants\`), the OV-1 series, `reports\` | no |
@@ -1159,9 +1161,9 @@ All on invented draws; no test lets the real updater run.
 
 ## Appendix C. Methods list
 
-**Implemented: 51 variants in 18 families** in DEV from 2 December 2026 (E_22, E_41 and E_61 added, RAT-121 to
-RAT-123; E_58 and E_59 earlier that day, RAT-117; E_45 on 1 December, RAT-113); QA and PROD hold the first 42
-until the later ones are installed there. "Needs" is the
+**Implemented: 53 variants in 19 families** in DEV from 2 December 2026 (E_57 added, RAT-124; E_22, E_41 and E_61
+earlier that day, RAT-121 to RAT-123; E_58 and E_59, RAT-117; E_45 on 1 December, RAT-113); QA and PROD hold the
+first 42 until the later ones are installed there. "Needs" is the
 number of earlier
 draws a variant needs before it forecasts (the same for both games). All use the draws as unordered sets. The
 lines are short reminders; each family's design note in `doc\` defines it exactly.
@@ -1229,6 +1231,9 @@ lines are short reminders; each family's design note in `doc\` defines it exactl
 | **E_45 Delay-Embedded Nearest-Analogue Forecast** | the owner's Method B: the numbers that followed the past situations most like the latest draws | |
 | `E_045/ANALOG_E2_K3_V1` | a situation is the last 2 draws; the 3 nearest past situations (ties included) vote for their successors' numbers, a vote doubling for each further number shared | 52 |
 | `E_045/ANALOG_E3_K4_V1` | as above, with the last 3 draws and the 4 nearest | 52 |
+| **E_57 Fixed-Size Determinantal Seven-Set Model (fermion-style; de Broglie-Bohm pilot-wave inspired)** | a law for the whole draw in which alike numbers avoid each other, restricted to one hidden attribute that the draws keep steady (rivals); the attribute estimated from the earlier draws' covariance; the Powerball barrel by frequency | |
+| `E_057/DPP_BALANCE_DYNAMIC_V1` | the law tilted against the latest draw's lean on the attribute; each number scored by its exact chance under it | 104 |
+| `E_057/DPP_RIVALS_STATIC_V1` | each number's place on the attribute: the two ends are groups of rivals (a test of how evenly a ticket hits, not of likelier numbers) | 104 |
 | **E_58 Unconditioned Coupled Latent-Wave Field (de Broglie-Bohm pilot-wave inspired)** | one shared rhythm, each number rising and falling on it with its own timing; the rhythm and the timings both from all earlier draws | |
 | `E_058/DBB_PILOT_WAVE_ALL_V1` | the timings from all earlier draws | 104 |
 | **E_59 Draw-Conditioned Coupled Latent-Wave Field (de Broglie-Bohm pilot-wave inspired)** | as E_58, but each number's timing re-estimated at every draw from the latest draws only | |
@@ -1242,13 +1247,13 @@ The family designs: E_1 and E_6 in their own design notes, E_2 and E_17 to E_19 
 in the polynomial-fit design, E_7 to E_10 in the wave 1 design, E_45 in its specification
 (`doc\Predictive_Randomness_E45_Method_Specification_v0_2.md`, RAT-113), E_58 and E_59 in theirs
 (`doc\Predictive_Randomness_E58_E59_Method_Specification_v0_2.md`, RAT-117), E_22, E_41 and E_61 in theirs
-(`doc\Predictive_Randomness_E22_`, `_E41_` and `_E61_Method_Specification_v0_2.md`, RAT-121 to RAT-123) (all
-in `doc\`).
+(`doc\Predictive_Randomness_E22_`, `_E41_` and `_E61_Method_Specification_v0_2.md`, RAT-121 to RAT-123), E_57 in
+its own (`doc\Predictive_Randomness_E57_Method_Specification_v0_2.md`, RAT-124) (all in `doc\`).
 
 **Catalogued, not built.** The R2 method catalogue
 (`doc\Predictive_Randomness_Experimental_Method_Specifications_R2_v0_5.md`, section 7) keeps 62 identities.
-These 45 are not built, and E_61's catalogued form with hidden places, deferred, stays listed with them; the
-catalogue holds each one's profile. Which come next is for the discussion on method
+These 43 families are not built; E_61's catalogued form with hidden places, deferred, is listed with them (44
+entries in all); the catalogue holds each one's profile. Which come next is for the discussion on method
 priorities (decision log entries 289 and 398), not for this manual.
 
 | Group | Families |
@@ -1260,7 +1265,7 @@ priorities (decision log entries 289 and 398), not for this manual.
 | Spectral, curve fitting and long memory | E_33 Fourier and Harmonic Occurrence Forecasts; E_34 Wavelet-Localized Cycles; E_35 Singular Spectrum Analysis; E_36 Gaussian-Process Next-Step Curves; E_37 Spline and Local-Polynomial Extrapolation; E_38 Empirical Mode Decomposition; E_39 Detrended Fluctuation and Long-Memory Features; E_40 Nonlinear Phase and Periodicity Maps |
 | Information theory and nonlinear dynamics | E_42 Conditional Mutual Information Features; E_43 Transfer-Entropy Directional Signals; E_44 Recurrence-Plot Analogue Prediction; E_46 Local S-Map Nonlinear State Forecast; E_47 Lyapunov-Style Instability Conditioning; E_48 Cross-Mapping of Potentially Connected Processes |
 | Machine learning, external signals and ensembles | E_49 Regularized Logistic Event Forecasts; E_50 Random-Forest Conditional Patterns; E_51 Boosted-Tree Interaction Discovery; E_52 Reservoir Computing for Latent Dynamics; E_53 Evolutionary Symbolic Regression; E_54 External-Date Covariate Synchrony; E_55 Complementarity-Aware Multi-Method Combination; E_56 Adaptive Temporal Method Mixtures |
-| Pilot-wave (de Broglie-Bohm) inspired | E_57 Fixed-Size Determinantal Seven-Set Model; E_60 Post-Change Non-Equilibrium Relaxation Analogue; E_61 Guided-Particle Circulation Model (with hidden places; deferred); E_62 Guided-Particle Circulation with Reinjection |
+| Pilot-wave (de Broglie-Bohm) inspired | E_60 Post-Change Non-Equilibrium Relaxation Analogue; E_61 Guided-Particle Circulation Model (with hidden places; deferred); E_62 Guided-Particle Circulation with Reinjection |
 
 **Additional research leads, provisionally numbered.** The owner requested identifiers even for leads not
 yet specified, and placed NL-means last. E_1-E_62 are the existing R2 catalogue; the following E-identities
@@ -1332,6 +1337,10 @@ with the choice of ordered versus unordered observation governed by a common R2 
 independent filmed verification for every historical draw, and no old-rule draws are used.
 
 ##### E_57 - Fixed-Size Determinantal Seven-Set Model (C-PW1; Fermion-Style Diversity)
+
+*Built on 2 December 2026 in a restricted form, a diagonal plus one direction, with a dynamic (predictive) and a
+static variant (RAT-124; Appendix C). The profile below is the catalogue's research origin; a general or
+likelihood-fitted kernel is kept for later.*
 
 - **Family / inputs:** Quantum-inspired set probability and subset repulsion; `U` main-barrel sets. **Development
   effort:** H; in-memory 35x35 linear algebra is feasible, but valid learning and probability computation require care.
