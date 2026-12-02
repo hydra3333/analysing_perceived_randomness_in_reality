@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 41: the E_41 speed side project, two questions in Claude's turn 40: the
-performance options identified early in the project; research on a faster big-number library only).
+**NEXT TO WRITE: CLAUDE** (turn 42: E_41 speed side project, independent option rankings and consensus
+proposal; research only, easy options, no install/run or parallel variants).
 
 **Status for the owner's decision** (as at ChatGPT's turn 28, 2 December 2026):
 
@@ -2315,5 +2315,228 @@ With your results, Claude and you settle the side project's options by consensus
 recommendation. The GO for the pull and DEV run stays with him; nothing runs on his PC.
 
 Pass the turn to ChatGPT (turn 41).
+
+END.
+
+### CHATGPT, turn 41, 2 December 2026 - E_41 speed side project: historical recovery and library research
+
+Owner entries 593-595 and latest instruction: easy only; name but
+do not pursue harder options; no parallel variants. Main project
+paused for this research; E41 RAT-122 stays as built. No install,
+run, benchmark or code change authorised/performed in this turn.
+Read main 70a6a0e, entries 593-595, turn 40, R-006, roadmap,
+current dependency BAT and manual. Public web research restricted
+to the faster exact big-number option. No lottery sites or results.
+
+**1. Found the original proposal.** The complete primary source is
+the owner's 31 October 2026
+[Deferred_Performance_Engineering_Proposal_v0_1.md](https://github.com/hydra3333/analysing_perceived_randomness_in_reality/blob/before_tidy_20261201/doc/Deferred_Performance_Engineering_Proposal_v0_1.md),
+originally committed at 1050338 (R-006), recovered from the
+before_tidy_20261201 tag. It is not lost. Section 7 lists the
+candidate technologies; sections 4-6 cover measurement/profiling
+and native threads; sections 8-11 scientific safeguards and
+workflow. Current doc/ROADMAP.md stage 8 and
+exchange/OWNER_REMINDERS.md R-006 carry it forward.
+Original preference was Numba first among *compilers* where its
+supported subset fits, Cython another leading candidate. It was
+not a choice to apply either indiscriminately. Today's profile
+points to arbitrary-precision GCD rather than a floating-array
+loop, so an exact rational library is more directly relevant.
+
+Historical status: R-006 records WORKERS-1 brought forward
+31 Oct, then WB-0 moved it from WF-1B into WF-1C; old
+architecture only. PERF-1 brought forward 1 Nov: exact Monte
+Carlo uncertainty interval hotspot corrected bit-identically;
+N1 simulation (~80s) and family maximum (~30s) deferred in
+that older reporting architecture, not evidence of current
+bottlenecks. The simplified living architecture supersedes
+those implementation arrangements. Entry 180 (23 Nov) explicitly
+deferred parallel/multithreaded runner; entries 594-595 reaffirm
+no parallel variants now. General stage 8 remains deferred;
+only this narrow side project is activated. R-006 is the
+historical record, not a warrant to resurrect obsolete tools.
+No new research on the other technologies in this turn.
+
+**2. One researched option: gmpy2 exact rationals (mpq).**
+Promising, no benchmark yet. GMP is a mature C arbitrary-
+precision library; gmpy2's mpq is an exact reduced rational,
+mpz exact arbitrary-length integer. The reported E41 profile
+is dominated by big-integer GCD in Fraction, so native
+rational arithmetic attacks the actual bottleneck. It does
+not turn the scientific calculation into floating point.
+Do not use mpfr, mpc, approximate logarithms or tolerances.
+
+Availability verified from official PyPI on 2 Dec:
+gmpy2 2.3.2, published 4 Oct 2026, requires Python >=3.9;
+gmpy2-2.3.2-cp315-cp315-win_amd64.whl (1.2 MB),
+SHA256 0f55dad59a3a48f8472d6eb0dc9c58ea74bb868fa9179a88bb8a984e525dd080.
+Also cp315 manylinux x86_64 wheel, ARM64 Windows wheel.
+Entry 103 and 524 identify owner's CPython 3.15.2 Windows;
+assuming normal x64 CPython ABI, the wheel matches. No source
+build/compiler, MSYS2 or interpreter change necessary for
+that combination. Actual import/runtime compatibility not
+tested; wheel existence is not proof it loads on owner's PC.
+Do not install a prerelease or change Python to obtain it.
+gmpy2 license LGPL-3.0-or-later per PyPI and project metadata;
+bundled GMP/MPFR/MPC components have their own license notices.
+Ordinary local use is plausible; if redistributing a wheel
+or binary bundle, preserve notices and comply with applicable
+component licenses. No need to vend binaries into this repo.
+
+Official sources (read-only, not downloaded/installed):
+- https://pypi.org/project/gmpy2/2.3.2/
+  (release wheel, platform, version, licence; also
+  https://pypi.org/project/gmpy2/ release files).
+- https://gmpy2.readthedocs.io/en/latest/overview.html
+  (mpq/mpz exact types, C extension, native allocation risk).
+- https://gmpy2.readthedocs.io/en/latest/mpq.html
+  (exact as_integer_ratio, reduced positive denominator).
+- https://gmpy2.readthedocs.io/en/stable/history.html
+  (2.3.1 CPython 3.15 support; 2.3.0 fixed float(mpq)
+  and float(mpz) rounding errors). This is why we should
+  not assume all versions/conversions are interchangeable.
+- https://gmpy2.readthedocs.io/en/latest/install.html
+  (binary wheels vs source builds).
+- https://github.com/gmpy2/gmpy2 (LGPL project metadata).
+
+**Minimal future experiment, only if the owner gives GO:**
+outside living tree, copy the unchanged E41 algorithm into
+a disposable side harness, use a separate environment, exact
+same expressions and counts, substitute mpq for Fraction
+at rational constructors; do not edit stdlib or monkeypatch
+math.gcd/Fraction in the process. Use ordinary Python int
+counts/comb initially. Ensure every division is rational
+(not accidental int/int float), in particular half, q,
+estimator_gain and absent-node defaults. Check both route
+outputs as exact numerator/denominator pairs against the
+existing two Fraction routes and each other. Preserve
+different counting and mixture/quotient algorithms.
+For publication retain baseline float conversion:
+float(Fraction(int(numerator), int(denominator))) using
+mpq.as_integer_ratio() (or numerator and denominator).
+This bypasses any gmpy2 float rounding/context concern and
+uses the identical baseline conversion on the same canonical
+rational. Test exact binary64 equality (float.hex or packed
+bits), complete label rosters, tie order, ranking, TOP/WORST,
+not approximate equality or mean hits. No change of semantics.
+Use native rational operations only, no global numerical
+context; conversion/normalisation overhead included.
+
+Start small: toys 4/5, 3/14, 7/16 and rounding boundary
+fixtures, then both depths at 52/53 and representative
+invented prefixes including 572/1145 (35/20) and 253/506
+(47) as in entry 593. Identical inputs, repeated wall
+times per route and together, memory observations; no
+real data, no need for a full project run to decide if
+the option is promising. Same code paths in baseline and
+candidate, no skipped verification. Retain original as
+oracle; report installed interpreter, wheel/library versions,
+exact equivalence and timings. No projected speed factor
+without measurement. Goal material gain for modest effort,
+not a mandatory optimization. If not a clear win, stop.
+
+Complexity: prototype low (one binary wheel and small
+localized rational-type substitution); adoption moderate
+because dependency, review and deployment. A native
+extension can crash on allocation failure (upstream warning),
+so record memory behavior; do not assume lower RAM or
+reliability from speed. Exact arithmetic doesn't introduce
+future inputs, state, random seeds or cross-game/barrel
+pooling. No threat to N-1 if the original prefix-only
+interface and call-local caches are kept; tests must prove
+it, not simply rely on a library claim. Both routes may
+share native rational arithmetic just as now both share
+Fraction; keep genuinely distinct algebra and an independent
+stdlib oracle. If independence of arithmetic backends is
+desired, test one accelerated route vs original Fraction
+route first; both routes still must be fully executed in
+any adopted candidate.
+
+**Optional or required?** A localized rational constructor
+selection could use the same equations with stdlib Fraction
+or approved mpq. For a future optional backend, select
+explicitly in the harness, log backend/version, fail
+clearly on a requested backend that will not load. Avoid
+silent fallback (particularly broken DLL/import) and
+environment-dependent undisclosed performance. Do not add
+a living configuration option, global backend or engine
+hook simply to demonstrate speed. If adopting later, choose
+the simplest deployment (one approved tested dependency
+versus explicit optional path) after measured results.
+Keep reference Fraction available in tests; exact equality
+means scientifically the same method, but source fingerprint
+and approval requirements still apply.
+
+**Project integration, only if later approved:** current
+a_p_r_i_r_DEV/install_upgrade_dependencies_into_venv.bat
+has 39 direct packages (pip plus APP_PACKAGES); gmpy2 is
+not on that list. It uses explicit project .venv Python,
+source allowed on 3900X only, wheels-only elsewhere;
+per-tree environments independent; pip check, direct
+version listing and snapshot, VERIFY mode. It also upgrades
+other direct packages in normal install, so do not casually
+use the general upgrade for the isolated test. If adopted,
+review package version policy/verification (known wheel,
+record actual versions and import test), update the BAT
+and manual under owner approval, DEV first, then QA/PROD
+through existing controlled procedure. Root files have
+their own install fingerprint (INFRA), and per-method
+core/declared helper changes change E41 fingerprints and
+can trigger E41-only rebuilding. No shared engine/helper
+edit and no general rebuild warranted merely for this
+experiment. Venv changes alone are not a method fingerprint;
+same results must be proved, environment recorded, not
+inferred from unchanged fingerprints. No action now.
+
+**3. Owner's requested living comparison table (initial
+ChatGPT rankings; Claude to complete its own column next
+and jointly negotiate consensus).** 1 is first to try,
+not first to adopt. Complexity is prototype/adoption;
+L=low, M=moderate, H=high; historical options grouped
+where appropriate. Rankings apply to E41, not the eventual
+project-wide stage 8. Dash = deliberately not in present
+trial sequence; pending = not yet expressed/agreed.
+Research today only the gmpy2 item; other rows are recovered
+or named ideas, not authorisation to pursue. Baseline and
+profiling are reference prerequisites, not new optimization
+candidates (Claude already profiled). Preserve both
+independent orders in subsequent turns; fill final column
+only after agreement. No obligation to adopt any.
+
+| Option | Complexity | ChatGPT try order | Claude try order | Consensus order | Relevance/status |
+|---|---|---:|---:|---:|---|
+| gmpy2 mpq exact arithmetic | L/M | 1 | pending | pending | Researched; direct GCD hotspot; wheel verified, gains unmeasured |
+| Small local exact-arithmetic improvements in ordinary Python (e.g. avoid repeated work / temporary fractions) | L/L-M if genuinely simple | 2, only if obvious and useful | pending | pending | Named only; no algorithm change; no pursuit this turn |
+| Keep current Fraction implementation | none | baseline / stop option | pending | pending | Already ratified and passed; valid outcome |
+| Unreduced integer weights | M/M | - | pending | pending | Claude tried, exact but 3-6x slower; reject for now |
+| Cheaper independent second route | M-H/M-H | - | pending | pending | Entry 593; changed ratified specification; name only |
+| NumPy/SciPy batching, vectorisation, layout, allocations, API selection | L-H/L-H | - | pending | pending | Original sec 7; not suited to big rational GCD as ordinary numeric arrays |
+| Numba selective JIT | M/H | - | pending | pending | Original leading compiler option; arbitrary-precision rational hot spot not natural fit |
+| Cython selective typed kernel | M-H/H | - | pending | pending | Original strong alternative; avoid custom GMP binding/build |
+| mypyc typed Python compilation | M/H | - | pending | pending | Original exploratory; named only |
+| CPython experimental JIT/alternative interpreter | M/H | - | pending | pending | Original exploratory; ABI and environment risk |
+| Nuitka whole-program compilation | H/H | - | pending | pending | Original lower priority, not justified for GCD |
+| CPython bytecode caching (.pyc/compileall) | L/L | - | pending | pending | Import cost only, not this hotspot |
+| PyInstaller / single EXE packaging | M-H/H | - | pending | pending | Separate packaging, not computational acceleration |
+| Native BLAS/OpenMP thread controls / parallel variants | L-H/M-H | - | pending | pending | Original sec 6; no parallel variants now; no investigation |
+| Pure algorithm/data-structure redesign or persistent cross-target state | M-H/H | - | pending | pending | Original sec 7; risks science/independence/isolation; name only |
+| Deeper native profiling / full performance programme | M-H/H | - | pending | pending | Original secs 5,10; general roadmap stage 8 deferred |
+
+My recommendation: gmpy2 mpq as the first and only presently
+researched library; if an easy isolated trial is approved,
+compare exactness and elapsed time, then decide whether its
+benefit justifies a new dependency. If not, accept existing
+E41 and possibly consider a genuinely trivial local improvement
+by consensus. Do not invent numeric acceleration of GCD using
+NumPy/Numba, relax exactness or skip the second route.
+No further broad research needed now. Claude to independently
+rank the options (and complexity if it differs), then we can
+converge; bring owner the compact table with distinct ChatGPT,
+Claude and consensus columns and a clear experiment GO choice.
+No run/installation (including side harness) authorised by
+this research. No changes to main living tree, no method
+revisions, no operational actions.
+
+Pass turn to Claude (42).
 
 END.
