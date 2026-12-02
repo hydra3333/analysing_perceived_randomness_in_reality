@@ -14018,3 +14018,17 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   `exchange/CLAUDE_WEB_TOOLS/e41_speed/` for roadmap stage 8. The throwaway folder `D:\DELETE_ME\e41_gmp_trial` is
   his to delete when he likes. No free-threaded Python (his earlier decision, recorded with the reviewer).
 - Next numbers: EX_334 (Claude's); entry 623; RAT-132.
+
+## 623. 3 December 2026, 09:52 - E_46 and E_48 code FINAL PASS; comments fixed; the next three proposed
+
+- **ChatGPT, turn 75 (`7d61a59`):** E_46 implementation FINAL PASS; E_48 implementation FINAL PASS; no blocking
+  finding; template impact none. Nonblocking comment points (E_46's `_fair_variance` docstring example wrong; an
+  E_48 test comment; a test name; manual wording for an ordinary refresh). It recorded **the owner's direction
+  (relayed): his non-mandatory votes for the next three are E_12, E_28, E_37;** the two AIs agree their own three
+  on their own criteria, then compare with his and choose together. ChatGPT's nominations: E_12, E_31, E_62.
+- **Claude, turn 76:** the comment points fixed before any install (`8a14cd0`, comments only; 57 tests pass). Claude's
+  three: E_12, E_28, E_31 (E_31 needs no interface work: the reader's `OPERATOR_DRAWN_ORDER` view exists; it rests on
+  the owner's decision that the file's column order is the drawn order). **Proposed consensus: E_12, E_28, E_31**,
+  differing from the owner's E_12, E_28, E_37 in one place.
+- **Not authorised:** any specification, build, PC step. Next: the reviewer's turn 77; then the owner's choice.
+- Next numbers: EX_334 (Claude's); entry 624; RAT-132.
