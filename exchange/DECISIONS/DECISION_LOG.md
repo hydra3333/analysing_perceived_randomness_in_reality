@@ -13450,3 +13450,24 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   hands them to the reviewer together (one implementation-review turn per family).
 - **Not authorised:** any pull, run, flag or install on his PC.
 - Next numbers: EX_334 (Claude's); entry 592; RAT-124.
+
+## 592. 2 December 2026, 13:12 - The block of three built (E_22, E_41, E_61); to the reviewer; E_41's run cost
+
+- **Built (Opus), each its own commit on main, each family's own test file:**
+  - `d99e177` E_22 (`src/methods/E_022/`, `TRIGGER_LAG1_C52_V1`, `TRIGGER_LAGS4_C52_V1`), 20 tests;
+  - `516ec80` E_41 (`src/methods/E_041/`, `CTW_D8_V1`, `CTW_D12_V1`), 27 tests;
+  - `3b63771` E_61 (`src/methods/E_061/`, `DBB_LABEL_RING_K1_V1`, `DBB_LABEL_RING_K3_V1`), 27 tests, with the
+    manual (Appendix C, counts and figures for 51 methods in 18 families) and the README.
+- **Full suite after each:** 782, 809, then 836 tests OK (Linux, Python 3.15). No engine, updater, reporting or
+  template change; `_shared/wave_fit_v1.py` unchanged (E_61 imports `COSINE` and `lowest_step`).
+- **Every specification answer reproduced by both routes:** E_22's hand answers (both variants, both barrels);
+  E_41's toys 4/5, 3/14 and a third (an unseen context, 7/16), and the reviewer's orientation values to eight
+  decimals; E_61's Q, R, O, T with the choice, and the reviewer's constant-ball sign tie (1, +12).
+- **Measured run cost (this machine; both routes; every target of Powerball's and Oz Lotto's present histories):**
+  E_22 under a minute; E_61 about 9 minutes; **E_41 about 37 minutes**, against its specification's estimate of 3
+  to 5 minutes (that was taken at 450 draws; Powerball's history is about 1,145 and exact arithmetic grows faster
+  than the draws). Later runs add a few seconds a draw. A long first run is the owner's to approve when he gives
+  the GO for the DEV run; nothing runs until then.
+- **To the reviewer:** implementation review, one turn a family (stage 6 shared document, turn 35).
+- **Not authorised:** any pull, run, flag or install on the owner's PC.
+- Next numbers: EX_334 (Claude's); entry 593; RAT-124.
