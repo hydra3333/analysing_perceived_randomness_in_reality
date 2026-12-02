@@ -13890,3 +13890,21 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
 - **Claude, turn 67:** H-2 v33 (`dad2877`) and its blurb (`024a7d0`) read against the record: no correction. H-1 v34
   (`61f0385`) passed to the reviewer for a focused readback; then both to the owner for ratification.
 - Next numbers: EX_334 (Claude's); entry 614; RAT-128.
+
+## 614. 2 December 2026, 23:37 - OWNER: both handovers ratified, RAT-128 (H-1 v34) and RAT-129 (H-2 v33)
+
+- **The owner, 23:37:** "both handovers ratified".
+- **RAT-128:** `doc/HANDOVER/Claude_Primary_Handover_H1_v34.md`, SHA-256
+  `13187d89b3d27ad28d5c4b069f4dad06a4ec1686d38c430b2d18bb3786a8a54a`;
+  blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v34_introductory_blurb.md`,
+  SHA-256 `80b0d5ba719253276b87808d71463ec3e57307b407069352266ba3fb3344dc98`.
+- **RAT-129:** `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v33_20261202.md`, SHA-256
+  `a90ceb54b634b4f58ef0636cb1d2caa567c0ff638d1a70491f98cdca3d1d13f8`;
+  blurb `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v33_20261202_introductory_blurb.md`,
+  SHA-256 `bf3abe22d1c2234e0eaf20cd8e1ee13c76c0cb876e868a111c0b72db899a88ef`.
+- Each is its candidate in `exchange/HANDOVER_2026_12_02c/` (H-1 v34 `61f0385`; H-2 v33 `dad2877`, blurb `024a7d0`)
+  with only its status words changed (and, in H-2 v33, its pointers to H-1 v34 as ratified), as at entry 605. H-1
+  v33 (RAT-125) and H-2 v32 (RAT-126) are history. The owner ratified before the reviewer's readback of H-1 v34
+  (turn 68); any finding it makes goes to the next refresh.
+- **Still for the owner:** the GMP side project's closure (entry 613); the E_68 study build's GO (RAT-127).
+- Next numbers: EX_334 (Claude's); entry 615; RAT-130.
