@@ -13616,3 +13616,18 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   agree; the reviewer's law of three reproduced (25/37, 49/74, 49/74). Suggestive, invented draws: a hidden half that
   takes turns gives TOP 1.53 and WORST 1.21 mean hits; fair draws chance. A compound hypothesis, said so.
 - Next numbers: EX_334 (Claude's); entry 600; RAT-124.
+
+## 600. 2 December 2026, 16:03 - OWNER: E_57 ratified, RAT-124, with the GO to build
+
+- **The reviewer, turn 49 (`6384889`):** E_57 v0.2 FINAL PASS; C57-01 to C57-04 closed; every section 10 choice
+  agreed (`DPP_BALANCE_DYNAMIC_V1` primary, `DPP_RIVALS_STATIC_V1` secondary, the title, frequency for the Powerball
+  barrel, 104 earlier draws, the constants). Independent exact answers given for the build (toy B's dynamic chances;
+  a five-number chance fixture at three leans; an eleven-draw lopsided fixture where seven and eight steps differ,
+  with the newest draw swapped to reverse the lean). Claude checked all of them against its scratch: equal.
+  Two wording points for an ordinary refresh (section 2.5's two meanings of A; the no-memory world's marginals).
+- **The owner (16:03):** "Your turn; if you are ok with it, then ratified and go." Claude is: so ratified.
+- **RAT-124:** `doc/Predictive_Randomness_E57_Method_Specification_v0_2.md`,
+  SHA-256 `cd415e0e1d9f04a4b8263fdff4771c0e66fc5661fbc420e1ca55bd87da97033a`;
+  its candidate v0.2 with only the status sentence changed. **GO to build** (Opus), family `E_057`.
+- **Not authorised:** any pull, run, flag or install on the owner's PC.
+- Next numbers: EX_334 (Claude's); entry 601; RAT-125.
