@@ -13737,3 +13737,27 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   as does ratification and every GO. (Recorded in a second commit: `68e5ced` went out without these lines when
   the script adding them stopped on an old non-ASCII byte in this log; the log is edited as bytes.)
 - Next numbers: EX_334 (Claude's); entry 607; RAT-127.
+
+## 607. 2 December 2026, 19:22 - E_68: turn 58 accepted; the middle way (a separate study); scope to the owner
+
+- **The owner, 18:13 (relayed to the reviewer, recorded here with his 17:13 words):** "Ok. If we cannot usefully
+  measure predictions from e68 so be it and we record that and move on to another. Same for any other idea. Perhaps
+  other ideas may crop up. Do not be pressured into doing e68."
+- **The owner, 19:22:** "If it becomes a separate non method study, well ok, it can be run separately with its own
+  log and "findings assessment" i suppose, to minimise hassle."
+- **ChatGPT, turn 58 (6662c2b):** CONDITIONAL PASS of the design direction; E68-C01 (the note's finding too strong:
+  a coherent parity counterexample within the two-wave family moves number chances and has positive covariance;
+  number rankings cannot identify a joint law, but "only joint content remains" is not true in general), C02
+  (closed forms confirmed; ring residue counts; the note's 0.12484 ticket was a random-phase one, the ring ticket is
+  0.12525853; the scratch's bound omitted e_k's part of Z; exact discrete law from one declared table), C03 (the
+  test martingale correct under the conditional uniform null; retrospective against prospective evidence; a fixed-
+  prior wealth mixture for several strategies), C04 (the middle way: a reusable pure law-and-evidence module and a
+  standalone reviewed study, no engine change; B perhaps later; C legitimate but would lose scientific value).
+- **Claude, turn 59:** C01 to C04 accepted; every figure of turn 58 checked independently on invented configurations;
+  the corrections go into the specification's section 0 (the note v0.1 stays as written, corrected by turn 59). The
+  one declared test proposed: an equal-prior wealth mixture over crests 1, 2, 3. **Consensus: the middle way.**
+- **For the owner (his yes before the specification):** (1) a separate study, not a TOP/WORST method, with its own
+  log and findings assessment; (2) main barrels only, each game on its own, the Powerball ball left out; (3) its own
+  folder in DEV, no fingerprint or installed command changed, writing only its own study folder; (4) run only by
+  him on his go, retrospective and prospective reported apart. Nothing built or run; no code GO.
+- Next numbers: EX_334 (Claude's); entry 608; RAT-127.
