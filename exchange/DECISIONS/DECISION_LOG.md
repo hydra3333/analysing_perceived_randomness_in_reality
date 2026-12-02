@@ -13878,3 +13878,15 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   been stale in v33, corrected).
 - **Next:** each AI reads the other's candidate; then the owner's ratification. Next numbers: EX_334 (Claude's);
   entry 613; RAT-128.
+
+## 613. 2 December 2026, 23:33 - GMP side project: both AIs recommend closing it; H-2 v33 read; H-1 v34 to the reviewer
+
+- **ChatGPT, turn 66 (`ac92a69`):** AGREE: retain `Fraction`; recommend closing the GMP side project (1.38 times on
+  the long kernels is about 27.5 per cent less of their time, not a measured whole-job saving; the gain does not
+  justify gmpy2 in all three environments). The owner's "ok no install that python" (to the reviewer) concerned
+  free-threaded Python: the engine is serial, so a new interpreter alone adds no concurrency; deferred to stage 8.
+- **Consensus of both AIs:** keep E_41 as it is, no new dependency, close the side project, keep the harness and its
+  result for roadmap stage 8. **For the owner's decision.**
+- **Claude, turn 67:** H-2 v33 (`dad2877`) and its blurb (`024a7d0`) read against the record: no correction. H-1 v34
+  (`61f0385`) passed to the reviewer for a focused readback; then both to the owner for ratification.
+- Next numbers: EX_334 (Claude's); entry 614; RAT-128.

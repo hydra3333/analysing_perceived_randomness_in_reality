@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 612: H-1 v34 and H-2 v33 candidates).
+**Last updated:** 2 December 2026 (entry 613: GMP consensus; H-1 v34 with the reviewer).
 
 ## For the owner: NOW
 
@@ -24,8 +24,8 @@ history and the decision log, entries 537 to 602.)
   fingerprints engine `7010d3cec419`, updater `69f204cea1c2`, reporting `a421106cd98c`, launchers
   `2d0caad804da` everywhere; results through Powerball 1593 and Oz Lotto 1711 in all three trees. DEV's suite
   870 OK on Windows (881.5 s). PROD's prevailing OV-1 began at Oz Lotto 1711 (0.991323955282).
-- **The E_41 GMP trial (entry 611):** SAME everywhere; GMP 1.38 times as fast. Claude recommends not adopting
-  (keep `Fraction`) and closing the side project; with the reviewer (turn 66), then the owner's decision. The
+- **The E_41 GMP trial (entry 611):** SAME everywhere; GMP 1.38 times as fast. **Both AIs recommend not adopting
+  (keep `Fraction`) and closing the side project (entry 613); the owner's decision.** No free-threaded Python. The
   throwaway folder `D:\DELETE_ME\e41_gmp_trial` is his to delete.
 - **Next:** the E_68 study build, on the owner's separate GO (RAT-127; forward test from Powerball 1594 and Oz
   Lotto 1712); then a handover refresh.
