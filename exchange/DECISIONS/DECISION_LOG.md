@@ -13565,3 +13565,28 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **Waiting for the owner at home, each on his go:** the DEV run and the installs (E_58, E_59 and the block of three),
   the GMP trial (README steps 2 to 6), his own tests.
 - Next numbers: EX_334 (Claude's); entry 598; RAT-124.
+
+## 598. 2 December 2026, 15:26 - GMP trial FINAL PASS; E_57 agreed as the next method; its specification v0.1 written
+
+- **The reviewer, turn 45 (`f78ef5a`):** the GMP trial FINAL PASS (GMP-C01 and GMP-C02 closed; for the isolated trial
+  only); the owner may run it when he chooses (README steps 2 to 6). **E_57 agreed as the next method,** with points
+  for its specification: keep the catalogue's identity; a restricted positive-semidefinite family; a repeatable fit;
+  the ranking as the central choice, said honestly; a declared rule for the one-ball barrel; small exact fixtures.
+- **The owner's go for the process:** his 14:48 direction (entry 597: choose by consensus "and then undertake the
+  process on that"), and he switched Claude to Fable (15:07, "Your turn"). Claude read these as the GO to write the
+  specification; ratification, the build and every PC step stay his.
+- **Written (Fable): `exchange/Claude_E57_Method_Specification_v0_1_20261202.md`, CANDIDATE v0.1.**
+  The law kept as catalogued, `P(S) = det(L[S,S]) / Z`. Built in a restricted form: **a diagonal plus one direction,**
+  whose law is exact in fractions, `(product of d) * (1 + sum of w)`, and says that a hidden attribute's total in a
+  draw is held steadier than chance (numbers on one side are rivals). The attribute is estimated from the exact
+  covariance of the earlier draws by eight exact inverse-iteration steps from the most opposed pair; the score is a
+  number's place on it; TOP and WORST are two groups of rivals. **The forecast is about the evenness of a ticket's
+  hits, not about likelier numbers:** MR16's three-or-more rates and MR12 can show it, measures of average hits
+  cannot. The one-ball barrel is ranked by frequency (all the law says of one ball). One variant proposed,
+  `DPP_BALANCE_R1_S8_V1`, 104 earlier draws. Two whole-number routes and a plain form agree; two hand-worked toys
+  (two rivals: 1 and -2/3; too symmetric: all 0); cost about 0.1 to 0.25 second a forecast (provisional).
+- **Found on the way (suggestive, invented draws):** five strict rivals are found (the TOP ticket's hit variance 0.33
+  against 0.92 fair); a balanced half partly; the smooth law at its limit not at all, at 450 draws.
+- **For the owner at ratification (after review):** the restricted form and what it forecasts; the Powerball rule;
+  the name and title. Scratch: `exchange/CLAUDE_WEB_TOOLS/e57/scratch_e57_balance.py`.
+- Next numbers: EX_334 (Claude's); entry 599; RAT-124.

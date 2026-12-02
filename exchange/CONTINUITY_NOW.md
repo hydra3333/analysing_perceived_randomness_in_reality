@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 597: GMP trial corrected; main project resumes, E_57 proposed).
+**Last updated:** 2 December 2026 (entry 598: GMP trial passed; E_57 specification v0.1 with the reviewer).
 
 ## For the owner: NOW
 
@@ -72,7 +72,9 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   finds the early performance options and researches a faster big-number library only; then the main project
   pauses while both AIs explore the side project by consensus. No parallel runner for now.** Entry 596:
   the GMP trial (`exchange/CLAUDE_WEB_TOOLS/e41_speed/`) prepared, corrected (entry 597), in recheck (turn 45);
-  then the owner's run, on his go. **Entry 597: main project resumes; Claude proposes E_57 next (turn 44).**
+  then the owner's run, on his go. **Entry 598: the GMP trial FINAL PASS (ready for the owner, README steps 2 to
+  6); E_57 agreed; its specification v0.1 (`exchange/Claude_E57_Method_Specification_v0_1_20261202.md`, the
+  diagonal-plus-rank-one "balance" form) with the reviewer (turn 47).**
 - **Next of Claude's:** the handover refresh (H-1 v32, H-2 v30); the owner's pull, DEV run
   (`Run_Research.bat --no-update`), `Make_Installable.bat` of the three variants with `INFRA`, install to PROD and
   copy to QA, each on his go; then a handover refresh (H-1 and H-2).
@@ -137,4 +139,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 598; RAT-124.
+Next: EX_334 (Claude's); entry 599; RAT-124.
