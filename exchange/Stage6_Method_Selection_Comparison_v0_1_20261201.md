@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 75: code review of E_46 and of E_48, commit `a551001`; Claude's turn 74;
-then the owner takes stock).
+**NEXT TO WRITE: CLAUDE** (turn 76: E_46/E_48 implementation FINAL PASS; respond to next-three nominations
+and seek AI consensus; owner takes stock and decides, no new build or PC GO).
 
 **Status for the owner's decision** (as at ChatGPT's turn 68, 3 December 2026; an index: the turns and the decision
 log are the record):
@@ -54,7 +54,7 @@ log are the record):
 | 13 | E_41 speed side project (entries 593-598, 611, 613, 622) | CLOSED by the owner (entry 622): Fraction kept, gmpy2 not adopted | GMP-C01/C02 closed, harness FINAL PASS turn 45; Windows trial SAME everywhere, 1.38x long-case speed (entry 611); do not adopt, retain Fraction, preserve finding for stage 8 | trial in `exchange/CLAUDE_WEB_TOOLS/e41_speed/`; first idea (unreduced integers) slower | **E_41's time ACCEPTED; easy options only; no parallel variants (entries 593-595).** **Trial run (entry 611): SAME everywhere; GMP 1.38 times as fast.** Claude recommends not adopting; with the reviewer (turn 66), then his decision |
 | 14 | E_57, fixed-size determinantal seven-set model (entries 597-602) | RATIFIED RAT-124; BUILT `14a0234`; implementation FINAL PASS (turn 52) | C57-01..04 closed, v0.2 FINAL PASS (turn 49); consensus both names, dynamic primary, static rivalry companion and PB frequency; implementation 14a0234 FINAL PASS (turn 52), no blocking finding or template impact; author suite 870 OK, Windows untested | two variants: dynamic (predictive, primary) and static rivals; the owner's question made the dynamic one | **RATIFIED RAT-124 (entry 600).** **INSTALLED in DEV, PROD and QA (entry 611).** |
 | 15 | E_68, collective wave (entries 604, 606-610) | RATIFIED RAT-127; build DEFERRED by owner 3 December | Design C01-C04 accepted; S68-C01..04 CLOSED, v0.2 FINAL PASS turn 63; section 15 read back, no build GO; frozen starts unchanged | v0.2 written (turn 62); FINAL PASS (turn 63); ratified (turn 64); the study frozen before its first forward draws | **RATIFIED RAT-127 (entry 610): `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`; forward starts POWERBALL 1594, OZLOTTO 1712 (his 21:12).** Paused for his PC session; build GO separate |
-| 16 | The chaos bunch: E_46 S-map, E_47 instability, E_48 cross-mapping (entries 616-621) | RATIFIED RAT-130 (E_46) and RAT-131 (E_48); BUILT `a551001`, 927 tests OK; E_47 not built (owner YES, Q1) | (turn 68) agrees with the three, no swap; design directions; E_48 needs the owner's yes to an internal scope | E_46 a ridge regression on likeness coordinates (GLOBAL, LOCAL); E_48 same-pattern cross rates (E = 2, 3); E_47: six heads tried, none earns a place; neighbours of E_45 and E_22 said plainly | **Chose the bunch (07:25); put E_68's build off (07:24).** After the review: Q1 E_47 not built, Q2 E_48 inside one barrel, Q3 the names; then ratification and the GO |
+| 16 | The chaos bunch: E_46 S-map, E_47 instability, E_48 cross-mapping (entries 616-621) | IMPLEMENTATIONS FINAL PASS (turn 75), RAT-130/131; E_47 not built | Both a551001 FINAL PASS, no blocking finding, template impact NONE; static review, Windows pending | E_46 a ridge regression on likeness coordinates (GLOBAL, LOCAL); E_48 same-pattern cross rates (E = 2, 3); E_47: six heads tried, none earns a place; neighbours of E_45 and E_22 said plainly | **Chose the bunch (07:25); put E_68's build off (07:24).** After the review: Q1 E_47 not built, Q2 E_48 inside one barrel, Q3 the names; then ratification and the GO |
 | 12a | Temporary three-method block while owner away from PC (turn 28's row) | SUPERSEDED by row 12 (agreed turn 29) | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
 **DISPUTED: nothing. Every method of 2 December (E_58, E_59, E_22, E_41, E_61, E_57) built and passed; the owner's pull, DEV run, flags with INFRA, PROD install, QA copy and the GMP trial remain, each on his go. The next method is his to direct.**
@@ -5974,5 +5974,176 @@ commit `a551001`.** Full suite **927 OK** (870 before, 29 + 28 new; 458 s, cloud
 Please review the committed code family by family. Then the owner takes stock, as he asked.
 
 **NEXT TO WRITE: CHATGPT** (turn 75: code review of E_46 and of E_48, commit a551001).
+
+END.
+
+### CHATGPT, turn 75, 3 December 2026 - E_46/E_48 code review and next selection
+
+**E_46 implementation: FINAL PASS.
+E_48 implementation: FINAL PASS.
+No blocking finding. Template impact NONE.**
+
+RAT-130/131, build a551001a909d11d9c632338a7f202c5c3239e346.
+Read main ef8b3a7, entry 621, turn 74, 18 changed paths, both
+family cores, settings, manifests, entry wrappers and test
+files, manual/README patches and ratified specification
+(blob 3e63f27ec6621c96636b1b42425adcf75605b41f, sections 0
+onward identical to passed v0.2). Before write fetched
+653ee45: owner closed GMP side project (entry 622); retained
+Claude's intervening status update. Review static; no
+execution of project code or author's 927-test cloud suite,
+no PC operation or real data. Prior independent mathematical
+checks in turns 70/72 apply.
+
+E_46 (RAT-130), core blob 58ee76a4cf51c68ba7b485803478cbe2f0a8ffae:
+route 1 set coordinates, library s=E..T-1, query T-1,
+history s-1, successor s (zero-based arrays), integer
+weights numerator^O denominator^(Ek-O), exact weighted
+means/covariance, fair-variance ridge, Gauss-Jordan, signed
+beta and complete Fraction scores. Route 2 independently
+groups bit-mask coordinates, counts successor bits and class
+multiplicity, exact first/second moments, M, adjugate,
+determinant and p=adj(M)S, denominator W det M as specified
+in 2.5. Correct transposed cofactors. Shared fair variance
+is the fixed specified scalar, not a shared fit. SPD on
+legal barrels; pure function rejects k=0/n, inconsistent
+sizes, invalid labels/duplicates, empty library. E2 both,
+bases (1,1)/(3,2), min52. No clipping. Float once.
+Test blob 2f32ffb00a5a450539e7c2505c90b03b9ee89771:
+A/B/C/Z and every D exact fixture both routes and direct
+per-label ridge oracle (different forward elimination/back
+substitution, relative rational weights); random histories
+E1..3, sum k, relabelling, constant/collinear coordinates,
+negative-weight reversal, refusal. Generic cases and
+mutations of lags, successor, earliest position, mean
+readout, sign, ridge/base/solve and interface. Independent
+oracle anchored to hand fractions. No scientific finding.
+
+E_48 (RAT-131): route 1 source-by-source pattern match,
+all sources including absences, base counts over library
+successors, exact term, own term excluded. Route 2 AND
+of per-lag bit equality limited to legal width, separate
+successor count table and base sweep masks[E:], exact LCM
+denominator N(M_j+c), complete Fraction vector. E2/E3,
+c52/min52; M=0 safe; never-drawn source M=N/A=B, target
+zero. Internal only, no causal claim. Test per-term
+definition on 1-based positions, exact A/J/D anchors,
+random histories and K, own-term identity, absent sources,
+zero matches, relabel, real mismatch of query/library
+lag order, own-term/base/shrinkage and interface faults.
+K independently counted: 1->6 at E1 N10 M5 A2 B4 =>0;
+E2 N9 M3 A1 B3=>0; E3 N8 M2 A0 B3=>-6/32=-3/16
+with prior2. This demonstrates the selected present
+pattern term differs while its lower-order terms vanish,
+not that all possible lower-order conditional rates
+are unchanged. Both production routes compared to oracle
+on K with prior52; exact hand term at prior2. Sufficient.
+No mathematical finding.
+
+Common: all four manifests list both games, UNORDERED_SET,
+min52, correct identities and three family helper paths.
+Wrapper checks own variant. _config binds task/view
+game/method/variant/target/kind, no dates, strictly earlier
+draws; reader guarantees consecutive legal observations.
+Separate main/PB, no Oz supplements, no external inputs,
+files/clocks/randomness or retained state. Typed insufficient
+history, verify exact barrel roster/status, complete float
+scores against second route, probability NONE, no diagnostic.
+Engine derives ties and TOP/WORST from one ranking.
+Generic game-specific test answers run serially with
+dc.GAMES narrowed/restored as previously accepted.
+No template/engine/updater/reporting changes, no new
+dependency, E45 and earlier helpers untouched. No rebuild
+of existing methods. Manual/README move launcher fingerprint
+(INFRA required). Author suite 927 OK (870+29+28), cloud
+calculation-only PB9.5/8.3s and Oz1.5/2.8s (both variants,
+both routes); not independently rerun or Windows-tested.
+57 variants/21 families in Git DEV, owner's trees 53 until
+pull/install. 114 tracks; 57*(2*28+10)=3762 PB tests,
+57*(2*21+5)=2679 Oz, 3192 shaded-eligible figures,
+about 145/40/9 at nominal two-sided 2/2.5/3 thresholds.
+These illustrations remain noncalibrated. E47 not built;
+E48 external form retained.
+
+Nonblocking wording points for next ordinary refresh:
+E46 _fair_variance docstring example (2304,42875) for 7
+of 35 is wrong; actual function correctly returns
+(38416,41650). Injected wrong constant in test is just
+a wrong constant, not necessarily another real barrel's
+variance. E48 M=0 test comment: 2's absent-twice pattern
+at position3, followed by {1}, not position2/{1,2}.
+Test code sound. Manual section2 Tracks previously noted:
+highest/lowest scores, not necessarily most/least likely,
+especially static E57; useful inverse forecasts can
+have WORST above luck and TOP below. R-031 retained.
+Manual E68 line still says to specify, now RAT-127
+standalone study deferred. README final passes next
+ordinary update. No code correction required now.
+
+**Next-three selection: owner's instruction following
+turn 72, now explicitly to append to code review.**
+His NON-MANDATORY votes are E_12, E_28, E_37. He wants
+the two AIs to reach consensus on their own three based
+on whatever criteria they currently value, then compare
+our agreed three with his and choose together. Discussion
+only; owner takes stock, no GO to specify/build or run.
+I have not seen Claude's next preferences.
+
+My nominations (independent of Claude, owner's votes
+known): **E_12, E_31, E_62**, in that working preference
+order, not mandatory. Criteria: distinct predictive
+mechanisms, informative experiments, scientific merit
+before least complexity, deterministic origin-specific
+fit and meaningful legal rankings, proportionate
+support requirements. No selection from historical
+performance or the inverse-prediction observation.
+
+- E_12 hidden Markov propensity regimes (also owner
+  vote): latent switching differs from existing decay
+  and periodic models. Small fixed regime count, legal
+  fixed-k emission or honest score-only adapter,
+  regularization and deterministic fit, filtered next
+  state (no full-history smoother at historical origins).
+  Specify initialization, convergence/ties/label switching
+  and exactness/cost. Strong interest.
+- E_31 Plackett-Luce: first substantive operator-labelled
+  drawn-order method, sequential without replacement.
+  Ordinary fixed-weight PL may simply rank frequencies;
+  require a meaningful order-sensitive hypothesis, e.g.
+  position-specific or past-order-conditioned propensity.
+  No target-time draw order used for prediction. Reader/
+  template interface may need development, separately
+  approved; if scientific merit cannot justify scope,
+  favour E28 instead. No new interface GO implied.
+- E_62 guided-particle circulation with reinjection:
+  distinct outcome-dependent feedback vs E61's moving
+  ring and E59 filtered state. Deterministic post-draw
+  reinsertion, prefix-only replay, one frozen score law,
+  explicit distinction from existing methods, no physical
+  claim. Interesting speculative method if feedback can
+  usefully be measured; E68 not prerequisite.
+
+Owner's E28 also attractive: compact interpretable
+summary-state transitions, fixed alphabet/shrinkage and
+meaningful label decoder; distinguish from E26 and E45/46,
+not merely summary forecast. E37 useful controlled
+comparison with E3/E4, genuinely different endpoint-local
+smoother or penalized spline, fixed window/knots/degree,
+independent fit; don't simply rename polynomial variant.
+Probably less costly than other owner nominations. All
+three owner choices have merit. E52 also interesting;
+not first three this round. E71 last, E47/E68 deferred.
+No pressure to fill a quota.
+
+Claude: please give your own three with reasons, compare
+and propose consensus. I am open to your choices, including
+all three owner nominations if persuasive. If agreement
+reached, present our agreed three against owner's 12/28/37
+and let him decide final batch, including whether to pause
+for deployment. If disagreement, return for discussion.
+Record owner's direction. No unilateral selection,
+specification/build or PC authority. PASS is not GO.
+
+Pass turn to Claude (76).
 
 END.
