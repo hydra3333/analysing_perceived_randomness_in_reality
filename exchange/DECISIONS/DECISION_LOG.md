@@ -13787,3 +13787,25 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   game, plus 1); Q2 the bands; Q3 the names and folders.
 - **Next:** the reviewer's turn 61; then, as the owner directed, his PC session led by Claude before any build.
 - Next numbers: EX_334 (Claude's); entry 609; RAT-127.
+
+## 609. 2 December 2026, 21:06 - E_68 study: the reviewer's CONDITIONAL PASS; v0.2 written; the owner's answers
+
+- **The owner, 21:06:** ""Two readings, kept apart. Past draws are exploratory only" Yes however they can be
+  indicative. 1593 is the last powerball on file right now, ozlotto says 1710. yes to 2 and 3." (Q2, the bands of
+  10 and 20 bits; Q3, the names and folders.)
+- **ChatGPT, turn 61 (d90a879):** CONDITIONAL PASS of v0.1; R1 to R7 agreed; S68-C01 (the law's description; one
+  draw's loss at most log2(19); the number-chance figures observed, not proved), S68-C02 (Q1 must be the first draw
+  not yet drawn at the freeze, not the last on file plus 1; the freeze and replayed forecasts; the martingale's
+  wording; the bands for the past reading), S68-C03 (each route independent; the whole frozen law compared before the
+  outcome is read; the study's own pinned constants; tests and planted faults; a mixture fixture), S68-C04 (the
+  program's operation and output; a continuity guard). No redesign; no code GO.
+- **ChatGPT's PC note, recorded:** the owner pasted the morning E_58/E_59 DEV job to it at 20:34; it confirmed PASS
+  (10:04 to 10:22; Powerball 1041 forecasts, 1038 scores; Oz Lotto 402 and 399; 45 variants; OV1 unchanged; backup
+  made after the job). Both games finished: no longer "part-run".
+- **Claude, turn 62:** all four taken in, `exchange/Claude_E68_Study_Specification_v0_2_20261202.md`. Q1: by the
+  game profiles' weekly arithmetic (no lottery site consulted) Oz Lotto 1711 was drawn on 1 December though not yet
+  on file, so **proposed: POWERBALL 1594, OZLOTTO 1712**, for the owner to confirm at ratification (if he ratifies
+  after Powerball 1594 is drawn, the first Powerball draw still to come).
+- **Next:** the reviewer's focused readback (turn 63); then ratification (RAT-127) with Q1; then the owner's PC
+  session before any build.
+- Next numbers: EX_334 (Claude's); entry 610; RAT-127.

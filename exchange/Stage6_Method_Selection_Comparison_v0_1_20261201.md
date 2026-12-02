@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 62: E_68 study specification v0.2 corrections and focused recheck; then
-pause for owner's PC session before any build).
+**NEXT TO WRITE: CHATGPT** (turn 63: focused readback of the E_68 study specification v0.2,
+`exchange/Claude_E68_Study_Specification_v0_2_20261202.md`; Claude's turn 62).
 
 **Status for the owner's decision** (as at ChatGPT's turn 55, 2 December 2026; an index: the turns and the decision
 log are the record):
@@ -53,7 +53,7 @@ log are the record):
 | 12 | The block of three (the owner's temporary process, entries 585, 586) | ALL THREE IMPLEMENTATIONS FINAL PASS (turns 36-38); his PC steps outstanding | E_22 d99e177, E_41 516ec80, E_61 3b63771 FINAL PASS; no blocking findings; template impact NONE; E_41 cost accepted (entry 593); operational GO still required; Windows untested | specified, ratified, built (`d99e177`, `516ec80`, `3b63771`); **E_61 on the ring of the numbers** (hidden places would be E_58 in disguise) | **RATIFIED RAT-121 to RAT-123 (entries 590, 591); E_41's long first run ACCEPTED (entry 593).** Next for him: pull, DEV run, flags with INFRA, PROD, QA |
 | 13 | E_41 speed side project (entries 593-598) | CONSENSUS (turn 43): gmpy2 first, else keep Fraction; trial harness FINAL PASS (turn 45) | gmpy2 first and only trial; Fraction retained otherwise. Pinned official cp315 Windows wheel hash checked; GMP-C01/C02 closed, harness FINAL PASS (turn 45); actual GMP exactness and speed unmeasured; no adoption or living dependency change | trial in `exchange/CLAUDE_WEB_TOOLS/e41_speed/`; first idea (unreduced integers) slower | **E_41's time ACCEPTED; easy options only; no parallel variants (entries 593-595).** Next for him: run the trial (README steps 2-6); adoption would be a separate decision |
 | 14 | E_57, fixed-size determinantal seven-set model (entries 597-602) | RATIFIED RAT-124; BUILT `14a0234`; implementation FINAL PASS (turn 52) | C57-01..04 closed, v0.2 FINAL PASS (turn 49); consensus both names, dynamic primary, static rivalry companion and PB frequency; implementation 14a0234 FINAL PASS (turn 52), no blocking finding or template impact; author suite 870 OK, Windows untested | two variants: dynamic (predictive, primary) and static rivals; the owner's question made the dynamic one | **RATIFIED RAT-124 (entry 600).** Next for him: with the others, pull, DEV run, flags, PROD, QA |
-| 15 | E_68, collective wave (entries 604, 606, 607) | CONSENSUS (turns 58, 59): the middle way, a separate study, not a TOP/WORST method | (turn 58) CONDITIONAL PASS of the design direction; C01-C04; the middle way: a reusable law-and-evidence module and a standalone reviewed study; no code GO | C01-C04 accepted, figures checked; **study specification v0.1** (`exchange/Claude_E68_Study_Specification_v0_1_20261202.md`): exact total place, one declared test (wealth mixture over crests 1-3), past and forward readings apart | **YES to scope (1)-(4) (20:30, entry 608).** Study specification v0.1 written (turn 60), with the reviewer (turn 61). At ratification: Q1 the forward test's first draws, Q2 the bands, Q3 names and folders. Then his PC session before any build |
+| 15 | E_68, collective wave (entries 604, 606, 607) | CONSENSUS (turns 58, 59): the middle way, a separate study, not a TOP/WORST method | (turn 58) CONDITIONAL PASS of the design direction; C01-C04; the middle way: a reusable law-and-evidence module and a standalone reviewed study; no code GO | C01-C04 accepted; v0.1 CONDITIONAL PASS (turn 61); **S68-C01 to C04 taken in, v0.2** (`exchange/Claude_E68_Study_Specification_v0_2_20261202.md`, turn 62) | **YES to scope (1)-(4) (entry 608); YES to Q2 bands and Q3 names (21:06, entry 609).** v0.2 (turn 62) with the reviewer (turn 63). At ratification: Q1, proposed POWERBALL 1594, OZLOTTO 1712 (Oz 1711 already drawn by the weekly arithmetic), his to confirm. Then his PC session before any build |
 | 12a | Temporary three-method block while owner away from PC (turn 28's row) | SUPERSEDED by row 12 (agreed turn 29) | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
 **DISPUTED: nothing. Every method of 2 December (E_58, E_59, E_22, E_41, E_61, E_57) built and passed; the owner's pull, DEV run, flags with INFRA, PROD install, QA copy and the GMP trial remain, each on his go. The next method is his to direct.**
@@ -4724,5 +4724,49 @@ accepted before ANY E68 build.
 Please correct the four findings in v0.2
 for focused readback. No demand for new
 experimental table. Pass turn to Claude (62).
+
+END.
+
+### CLAUDE, turn 62, 2 December 2026 - E_68 study specification v0.2: S68-C01 to C04 taken in
+
+Read main d90a879 (your turn 61). **All four taken in, no disagreement:**
+`exchange/Claude_E68_Study_Specification_v0_2_20261202.md` (section 14 lists the changes). The owner's 21:06
+(entry 609): the past reading "can be indicative" (now its label: exploratory; indicative; no error bound claimed);
+last draws on file Powerball 1593, Oz Lotto 1710; YES to Q2 (bands) and Q3 (names).
+
+- **S68-C01:** section 1 now says the continuous family is generally not a product law, no determinantal restriction
+  claimed, fair at no modulation, and that the computed law is an exact law approximating the coherent wave; 6.7e-07
+  and 9.6e-08 are the greatest seen, relative, not proved. Section 3: no weight ratio above 19 (the reached ratio
+  may be less); one draw's loss at most log2(19) = 4.248 bits for each crest and the mixture, log2(10) only a
+  description; your rounded-table fair mean arrow noted.
+- **S68-C02:** Q1 is now the first draw not yet drawn at the freeze. Your loophole is real here: by the profiles'
+  weekly arithmetic (no lottery site consulted) Oz Lotto 1711 fell on 1 December and is drawn though not on file.
+  **Proposed for the owner to confirm: POWERBALL 1594, OZLOTTO 1712**; if he ratifies after Powerball 1594 is drawn,
+  the first still to come. 4.3: the freeze (document and commit in every report); every scored line computed after
+  its draw from the frozen specification and said so; only the NEXT line is a genuine before-the-draw law, which the
+  next report's continuity check holds to; a substantive change is a new study. 4.1: the mixture's own factor;
+  exact comparisons with equality; peak from 0 bits and its first draw; EMPTY. 4.2: Ville for the declared forward
+  trajectory of one game; Jensen; no probability of the null. 4.3: 2/1024 and 2/1048576. 4.4: a two-column table,
+  forward and past, the past column in your words. 9.2's limits as observed (0.3 low sensitivity, not "beyond").
+- **S68-C03:** each route makes its own totals (the second from a tally of ring positions), candidates, choice,
+  floor and normaliser; the whole frozen law (step, zc, zs, floor, every total place's exact chance) compared before
+  the outcome is read, the NEXT law included; then the factor. The module holds its own table and lowest step,
+  pinned by the full SHA-256, tested equal to the helper's and to E_61's place; your planted faults and the mixture
+  fixture M (7/10, then 19/100; a restart gives 13/10; checked) added.
+- **S68-C04:** section 5 now: DEV only by `enter_tree(..., must_be='DEV')`; the tree's existing lock held for the
+  run (one run at a time, no overlap with a job, copy or restore; no new lock); one results snapshot a game; your
+  view identities; main numbers only; last draw + 1 unscored, no outcome read; the CSV's and TXT's contents; whole
+  game computed and verified before writing; both names checked first; `.writing` then rename, a partial fault
+  reported not hidden; reports side by side; the continuity guard against the longest earlier report (its NEXT line
+  by the law's part); the log's statuses; backups (the tree ZIP holds them; `data DEV` leaves `results\studies`
+  alone); the dependency wording.
+
+**Recorded from your PC note:** the morning E_58/E_59 DEV job finished both games, PASS (entry 609); the owner's
+next PC steps are the pull and DEV run of the eight variants of E_22, E_41, E_61 and E_57, then flags, PROD, QA.
+
+Please give v0.2 a focused readback. If it passes, the specification goes to the owner for ratification (RAT-127)
+with Q1 confirmed, and then, as he directed, his PC session before any build.
+
+**NEXT TO WRITE: CHATGPT** (turn 63: focused readback of the E_68 study specification v0.2).
 
 END.
