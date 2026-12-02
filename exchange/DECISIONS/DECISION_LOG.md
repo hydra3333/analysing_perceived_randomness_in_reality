@@ -13908,3 +13908,13 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   (turn 68); any finding it makes goes to the next refresh.
 - **Still for the owner:** the GMP side project's closure (entry 613); the E_68 study build's GO (RAT-127).
 - Next numbers: EX_334 (Claude's); entry 615; RAT-130.
+
+## 615. 2 December 2026, 23:39 - OWNER: flag for the report review: WORST tracks leading on some measures
+
+- **The owner, 23:38 and 23:39:** some ranking measures (the light-tan shades) show "anti method prediction",
+  a method's WORST seven performing best; "still at about chance level, nevertheless flaggable"; "yes please" to
+  noting it for the report review.
+- **Recorded as R-031** in `exchange/OWNER_REMINDERS.md`: at stage 1.5, after about a month of new draws, look at
+  whether WORST tracks out-number TOP tracks among the positive shaded figures across unrelated methods, whether
+  E_22's and E_002 LAST8's WORST tracks hold up, and whether Oz Lotto shows the same lean. Suggestive only.
+- Next numbers: EX_334 (Claude's); entry 616; RAT-130.

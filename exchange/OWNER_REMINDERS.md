@@ -31,6 +31,7 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
 | R-026 | DONE | Mode H ran and was sealed in both games |
 | R-028 | DONE | its status word is corrected |
 | R-030 | NEW, OPEN | the build of the new system: what Claude raises, and when |
+| R-031 | OPEN (2 December 2026) | for the report review: do the WORST tracks lean ahead? (the owner's flag) |
 
 ## R-001  The owner's two further methods, and the add-a-method process
 
@@ -848,3 +849,20 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
   reviewer recommending its ratification, and the READMEs). Next: the proof tool, then the DEV steps. The owner
   pulled once by accident and ran nothing: no action is needed, and nothing is to be started in DEV. The
   storage of ALL (about 451 MB of text a game on invented tracks) is a question for his MEASURE.
+
+## R-031  For the report review (stage 1.5): do the WORST tracks lean ahead?
+
+Raised by the owner, 2 December 2026, 23:38, looking at PROD's workbook with 53 methods: on some measures (the
+light-tan shades of MR1.Z and MR7.PB.Z) the best showings are "anti method prediction", a method's WORST seven
+doing best (E_22 `TRIGGER_LAG1_C52_V1` WORST first on MR1 and the Powerball ball; E_002 `RECUR_MEAN_LAST8_V1` WORST
+and E_018 `MIX4_W104_C10_V1` WORST near the top of MR17.EQ). In his words: still at about chance level, but
+flaggable. Claude's reading at the time (suggestive only): half the tracks are WORST sevens, so a WORST leader is a
+coin toss under chance, and Z near 2 among about a hundred tracks is ordinary.
+
+When: at the owner's report review, after about a month of new draws (from Powerball 1594 and Oz Lotto 1712).
+What to look at then, each game on its own:
+- whether WORST tracks out-number TOP tracks among the positive shaded figures, across unrelated methods, and
+  whether that lean holds on the new draws (a lean across many methods would interest more than one leader);
+- whether E_22's and E_002 LAST8's WORST tracks hold up on the new draws, or fall back as luck does;
+- whether Oz Lotto shows the same lean.
+Status: OPEN (to be raised at the review). Decision log entry 615.
