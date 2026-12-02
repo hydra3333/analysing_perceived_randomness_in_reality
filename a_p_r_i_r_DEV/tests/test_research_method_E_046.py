@@ -403,7 +403,7 @@ class PlantedFaultsInTheCalculationAreCaught(unittest.TestCase):
         self.caught(('    return [rows[r][order] for r in range(order)]',
                      '    return [rows[r][order] * Fraction(9, 10) for r in range(order)]'))
 
-    def test_the_ridge_of_another_barrel_is_caught(self):
+    def test_a_wrong_ridge_constant_is_caught(self):
         self.caught(('    return size * size * (width - size) ** 2, width * width * (width - 1)',
                      '    return 2304, 42875'))
 

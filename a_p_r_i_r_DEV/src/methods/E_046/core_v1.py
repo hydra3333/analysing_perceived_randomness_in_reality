@@ -134,7 +134,7 @@ def _check_arguments(selections, low, high, situation_draws, weight_base):
 
 def _fair_variance(size, width):
     """v = k^2 (n - k)^2 / (n^2 (n - 1)), the variance of the overlap of a fixed draw with a fair draw, as the pair
-    (numerator, denominator) of whole numbers, for example (2304, 42875) for 7 of 35."""
+    (numerator, denominator) of whole numbers, for example (38416, 41650) for 7 of 35."""
     return size * size * (width - size) ** 2, width * width * (width - 1)
 
 

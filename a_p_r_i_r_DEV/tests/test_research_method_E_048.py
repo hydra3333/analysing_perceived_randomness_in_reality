@@ -294,7 +294,7 @@ class TheCalculation(unittest.TestCase):
 
     def test_a_pattern_never_seen_adds_nought(self):
         # The present pattern of 1 (drawn twice running) never came before: M = 0, so 1 adds nothing to any number;
-        # 2's present pattern (absent twice) was seen once, at position 2, followed by {1, 2}.
+        # 2's present pattern (absent twice) was seen once, at position 3, followed by {1}.
         draws = [[2], [3], [1], [1]]
         for route in ROUTES:
             self.assertEqual(route(draws, 1, 3, 2, 1), by_definition(draws, 1, 3, 2, 1), route.__name__)
