@@ -13394,3 +13394,25 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **A correction of record:** entry 587 says the environment restart happened at "10:5x"; it was at about 10:50.
 - **Where the new reviewer starts:** turn 31, the one-turn review of the three specifications.
 - Next numbers: EX_334 (Claude's); entry 589; RAT-121.
+
+## 589. 2 December 2026, 12:26 - turn 31: E_41 PASS, E_22 PASS, E_61 CONDITIONAL PASS; v0.2 of the three
+
+- **The third reviewer chat (H-2 v31), turn 31 (`79c28d7`):** E_41 v0.1 PASS and E_22 v0.1 PASS (wording points
+  only; its independent arithmetic reproduced every listed answer of E_22 and both toys of E_41, and gave
+  orientation values for E_41's fixture); **E_61 v0.1 CONDITIONAL PASS, C61-01 to C61-04:** the label ring is a
+  legitimate restricted circulation experiment, subject to the owner's identity approval, the hidden-place
+  catalogue hypothesis kept; overlap with E_58 is evidence, not identity; search both directions of travel; state
+  the centring approximation and the exhaustive check; give the invented-world table's source and add a two-crest
+  answer. It agreed every section 10 consensus choice and supports two variants a family.
+- **Claude (turn 32):** all accepted. `exchange/Claude_E61_Method_Specification_v0_2_20261202.md` (both directions,
+  signed steps; answers R and T; the table remade from `scratch_e61_label_ring_v0_2.py`: its v0.1 table's
+  simulation had been cut from the scratch file by mistake), for a focused recheck; and v0.2 of E_41 and E_22 with
+  the wording points only (`exchange/Claude_E41_Method_Specification_v0_2_20261202.md`,
+  `exchange/Claude_E22_Method_Specification_v0_2_20261202.md`).
+- **A slip, recorded:** those four files were committed as `8b6de14` with a message naming this entry and turn 32
+  before either was written (a line-length check stopped the writing step, and the commit beside it went ahead: the
+  very lesson of H-1's section 9). Nothing was lost; this entry and turn 32 follow in the next commit.
+- **To the owner, one message:** E_61's identity approval (the built E_61 is the ring-of-the-numbers form; the
+  hidden-place E_61 stays in the catalogue); the six variant names; ratification of E_22 and E_41 and the GO to
+  build them; E_61's ratification and GO on the recheck's pass.
+- Next numbers: EX_334 (Claude's); entry 590; RAT-121.
