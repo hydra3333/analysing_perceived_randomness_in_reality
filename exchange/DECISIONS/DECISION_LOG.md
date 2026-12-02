@@ -13590,3 +13590,29 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **For the owner at ratification (after review):** the restricted form and what it forecasts; the Powerball rule;
   the name and title. Scratch: `exchange/CLAUDE_WEB_TOOLS/e57/scratch_e57_balance.py`.
 - Next numbers: EX_334 (Claude's); entry 599; RAT-124.
+
+## 599. 2 December 2026, 15:50 - E_57: the owner's question; the reviewer's turn 47 and supplement; v0.2, two variants
+
+- **The owner (15:33):** "Our measures essentially measure how well predictiveness arises from the method, does the
+  current form of e57 lend itself to predicting numbers and being newsured on that over draws ?" Claude's answer: no,
+  as v0.1 stood. Its ranking places numbers on a steady attribute and forecasts evenness of hits, not likelier
+  numbers; a between-draw balancing variant would be predictive. (Suggestive, invented draws: a one-side ticket has
+  three or more hits in 9.6 per cent of draws against 12.9 fair; a mixed ticket about fair.)
+- **The reviewer, turn 47 (`be6585b`) and supplement (`1c680c8`):** the attribute mathematics CONDITIONAL PASS; the
+  specification to be rechecked. C57-01 the gauge and the validity range; C57-02 identity and ranking (a static law
+  does have inclusion chances that need not equal frequencies; v0.1's code never evaluated the law; a law-derived
+  ranking wanted); C57-03 the estimate is motivation, not a theorem, with test points; C57-04 the reports' reading is
+  conditional. The supplement supports a predictive second variant and gives a construction: the law tilted against
+  the latest draw's lean, ranked by exact chances of inclusion.
+- **The owner (15:45):** "I agree, we expect chance but continue to research for the unexpected, not hoping just
+  looking in case something is hidden there. Write both. You two decide on item 3. Go." (Item 3 of Claude's message:
+  what E_57 is, the names, the Powerball rule.) Claude's reading: those three are now the two AIs' to settle by
+  consensus; **ratification and the GO to build stay his**, as does any interface change.
+- **Written (Fable): `exchange/Claude_E57_Method_Specification_v0_2_20261202.md`, CANDIDATE v0.2,** two variants on one
+  attribute: `DPP_BALANCE_DYNAMIC_V1` (primary; a real normalised diagonal-plus-rank-one law with declared amplitude
+  and tilt, each number scored by its exact chance; measured by all the usual measures) and `DPP_RIVALS_STATIC_V1`
+  (the place on the attribute; a test of spread). C57-01 to C57-04 taken in. The Powerball barrel by frequency.
+  Scratch `exchange/CLAUDE_WEB_TOOLS/e57/scratch_e57_dynamic.py`: the chances by two routes and by full listing
+  agree; the reviewer's law of three reproduced (25/37, 49/74, 49/74). Suggestive, invented draws: a hidden half that
+  takes turns gives TOP 1.53 and WORST 1.21 mean hits; fair draws chance. A compound hypothesis, said so.
+- Next numbers: EX_334 (Claude's); entry 600; RAT-124.
