@@ -1,0 +1,23 @@
+{
+  "family": "E_041",
+  "variant": "CTW_D12_V1",
+  "title": "E_41 - Context-Tree and Compression Prediction",
+  "description": "Variant CTW_D12_V1: one context tree a barrel, pooled over its numbers, of depth 12 (each number's last 12 draws); its fixed settings are the CTW_D12_V1 line of E_041/variants.py; the calculation is E_041/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_041/__init__.py",
+    "E_041/core_v1.py",
+    "E_041/variants.py"
+  ]
+}
