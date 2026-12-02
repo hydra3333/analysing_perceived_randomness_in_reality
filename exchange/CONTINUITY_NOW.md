@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 593: the block of three passed; the owner's run GO awaited).
+**Last updated:** 2 December 2026 (entry 594: E_41 speed side project to the reviewer; then the priority).
 
 ## For the owner: NOW
 
@@ -68,7 +68,9 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   v0.2 FINAL PASS (turn 33); RAT-123 in effect (entry 591).** Built (entry 592): E_22 `d99e177`, E_41
   `516ec80`, E_61 `3b63771`; suite 836 OK; all three FINAL PASS (turns 36 to 38, entry 593). The owner accepts
   E_41's first run of about 37 minutes; its speed is a side project (`exchange/CLAUDE_WEB_TOOLS/e41_speed/`).
-  With him: the GO for the pull and DEV run, then flags, INFRA, PROD and QA.
+  With him: the GO for the pull and DEV run, then flags, INFRA, PROD and QA. **Entry 594: the reviewer (turn 41)
+  finds the early performance options and researches a faster big-number library only; then the main project
+  pauses while both AIs explore the side project by consensus. No parallel runner for now.**
 - **Next of Claude's:** the handover refresh (H-1 v32, H-2 v30); the owner's pull, DEV run
   (`Run_Research.bat --no-update`), `Make_Installable.bat` of the three variants with `INFRA`, install to PROD and
   copy to QA, each on his go; then a handover refresh (H-1 and H-2).
@@ -133,4 +135,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 594; RAT-124.
+Next: EX_334 (Claude's); entry 595; RAT-124.

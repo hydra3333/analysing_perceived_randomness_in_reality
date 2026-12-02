@@ -13498,3 +13498,18 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   line-length check stopped the record writing, and a `;` in the command let the commit run anyway); the records
   follow in the next commit. From now the write, the checks and the commit are separate commands.
 - Next numbers: EX_334 (Claude's); entry 594; RAT-124.
+
+## 594. 2 December 2026, 13:31 - OWNER: the speed side project to the reviewer; then the main project pauses for it
+
+- **The owner (13:31):** "Can you let chatgpt about the side project in shared docs and ask them to try to find the
+  performance options identified early in the project and to research only A faster big-number library. With
+  those results i think we then pause main project to then concesus explore the side project options as out
+  priority ... for now, no to the multithreading variants option."
+- **So:** the reviewer (stage 6 shared document, turn 41) is asked for two things only: (1) the performance options
+  identified early in the project, found in the records; (2) research on one option, a faster big-number library
+  for E_41's exact arithmetic. **Running variants side by side (parallel or multi-threaded): no, for now** (as
+  entry 180). With those results the main project pauses, and both AIs explore the side project's options by
+  consensus, as the priority.
+- **Unchanged:** E_41 as built and ratified; no new dependency, no install and no run without the owner's GO. The
+  GO for the pull and DEV run is still his to give, whenever he chooses.
+- Next numbers: EX_334 (Claude's); entry 595; RAT-124.
