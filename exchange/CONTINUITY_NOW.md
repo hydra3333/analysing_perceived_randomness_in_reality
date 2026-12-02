@@ -41,22 +41,25 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   adventurous (entry 555). **E_45, the first new method:** specified (RAT-113,
   `doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`), built (`87795a7`, 33 tests, suite 731 OK), the
   reviewer's FINAL PASS (entry 568); the manual and README updated (`71b8460`). **Run in DEV, installed in PROD,
-  copied to QA (entry 578): 42 variants a game in all three trees.** The pilot-wave mathematics: both AIs' notes, the comparison and Claude's reply; Claude leans to the
-  E_58 and E_59 pair for the second method. **The selection after E_45 (entry 573): E_58 next, E_59 presumptive after
-  it,** by RAT-112 (a one-sided recovery the owner approved). **The owner (entry 574): yes, E_58 with E_59, in one go
-  if more efficient; GO for the specification; relay accepted for later rounds.** v0.1 had the
-  reviewer's CONDITIONAL PASS (turn 21; the rolling-window E_59 and one build agreed); **v0.2,
-  `exchange/Claude_E58_E59_Method_Specification_v0_2_20261201.md`, takes in all five corrections** (turn 22, entry
-  575); **the new reviewer's FINAL PASS (turn 23, entry 577).** **RATIFIED, RAT-117, with the GO to build (entry
-  579):** `doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md`; the owner's names `DBB_PILOT_WAVE_ALL_V1`,
-  `DBB_PILOT_WAVE_W104_V1`, `DBB_PILOT_WAVE_W52_V1`. **Built: `0a99c00` (entry 580;** 31 tests; suite 762 OK; about 5
-  minutes added to the first DEV run); **the reviewer's implementation FINAL PASS (turn 26, entry 582).** Next: the owner's PC steps.
+  copied to QA (entry 578): 42 variants a game in all three trees.** The pilot-wave mathematics: both AIs' notes,
+  the comparison and Claude's reply; Claude leans to the E_58 and E_59 pair for the second method. **The selection
+  after E_45 (entry 573): E_58 next, E_59 presumptive after it,** by RAT-112 (a one-sided recovery the owner
+  approved). **The owner (entry 574): yes, E_58 with E_59, in one go if more efficient; GO for the specification;
+  relay accepted for later rounds.** v0.1 had the reviewer's CONDITIONAL PASS (turn 21; the rolling-window E_59 and
+  one build agreed); **v0.2, `exchange/Claude_E58_E59_Method_Specification_v0_2_20261201.md`, takes in all five
+  corrections** (turn 22, entry 575); **the new reviewer's FINAL PASS (turn 23, entry 577).** **RATIFIED, RAT-117,
+  with the GO to build (entry 579):** `doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md`; the owner's
+  names `DBB_PILOT_WAVE_ALL_V1`, `DBB_PILOT_WAVE_W104_V1`, `DBB_PILOT_WAVE_W52_V1`. **Built: `0a99c00` (entry 580;**
+  31 tests; suite 762 OK; about 5 minutes added to the first DEV run); **the reviewer's implementation FINAL PASS
+  (turn 26, entry 582).** Next: the owner's PC steps.
 - **Handovers in force:** H-1 v32 (RAT-118, entry 584) and H-2 v31 (RAT-120, entry 588: a third reviewer chat).
 - **The owner's temporary process (entry 585; he is away from his PC on 2 December):** a block of three methods
-  chosen by both AIs, E_61 (speculative), E_41 (discovery), E_22 (easy), designed, reviewed and built together
-  (the shared document's turns 28 and 29 have the workflow). **His GO given (entry 586), with the AIs settling ordinary
-  matters by consensus and bringing him only the important ones;** **the three specifications v0.1 are with the reviewer (turn 30,
-  entry 587); E_61 is proposed on the ring of the numbers, since with hidden places it would be E_58 in disguise.** E_58 and E_59 ran in DEV (Powerball 1,041 forecasts, as expected); their flags and installs wait for him.
+  chosen by both AIs, E_61 (speculative), E_41 (discovery), E_22 (easy), designed, reviewed and built together (the
+  shared document's turns 28 and 29 have the workflow). **His GO given (entry 586), with the AIs settling ordinary
+  matters by consensus and bringing him only the important ones;** **the three specifications v0.1 are with the
+  reviewer (turn 30, entry 587); E_61 is proposed on the ring of the numbers, since with hidden places it would be
+  E_58 in disguise.** E_58 and E_59 ran in DEV (Powerball 1,041 forecasts, as expected); their flags and installs
+  wait for him.
 - **Next of Claude's:** the handover refresh (H-1 v32, H-2 v30); the owner's pull, DEV run
   (`Run_Research.bat --no-update`), `Make_Installable.bat` of the three variants with `INFRA`, install to PROD and
   copy to QA, each on his go; then a handover refresh (H-1 and H-2).
@@ -99,10 +102,10 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 ## Reviewer status
 
 - A new ChatGPT chat (from 1 December 2026, evening; the previous one reached its length limit after its turn 21),
-  then a third from 2 December midday (the second ended as turn 31 was due), under H-2 v31 (RAT-120). It reads each commit from GitHub and runs nothing; its reviews are static. It may
-  commit its own replies to `exchange/` and its H-2 files to `doc/HANDOVER/` (entries 50, 56); fetch before reading
-  or numbering anything; never edit its files. **Open: turn 31,** its one-turn review of the three
-  specifications (entry 587). Open findings: none.
+  then a third from 2 December midday (the second ended as turn 31 was due), under H-2 v31 (RAT-120). It reads each
+  commit from GitHub and runs nothing; its reviews are static. It may commit its own replies to `exchange/` and its
+  H-2 files to `doc/HANDOVER/` (entries 50, 56); fetch before reading or numbering anything; never edit its files.
+  **Open: turn 31,** its one-turn review of the three specifications (entry 587). Open findings: none.
 
 ## Mode H state
 
