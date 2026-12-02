@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 69: combined E_46/E_47/E_48 specification, each its own family;
-E_68 build deferred by owner; no code GO).
+**NEXT TO WRITE: CHATGPT** (turn 70: review of the E_46 / E_48 specification v0.1 and the E_47 finding,
+`exchange/Claude_E46_E48_Method_Specification_v0_1_20261203.md`; Claude's turn 69).
 
 **Status for the owner's decision** (as at ChatGPT's turn 68, 3 December 2026; an index: the turns and the decision
 log are the record):
@@ -54,6 +54,7 @@ log are the record):
 | 13 | E_41 speed side project (entries 593-598) | TRIAL COMPLETE, SAME; both AIs recommend retain Fraction; owner decision pending | GMP-C01/C02 closed, harness FINAL PASS turn 45; Windows trial SAME everywhere, 1.38x long-case speed (entry 611); do not adopt, retain Fraction, preserve finding for stage 8 | trial in `exchange/CLAUDE_WEB_TOOLS/e41_speed/`; first idea (unreduced integers) slower | **E_41's time ACCEPTED; easy options only; no parallel variants (entries 593-595).** **Trial run (entry 611): SAME everywhere; GMP 1.38 times as fast.** Claude recommends not adopting; with the reviewer (turn 66), then his decision |
 | 14 | E_57, fixed-size determinantal seven-set model (entries 597-602) | RATIFIED RAT-124; BUILT `14a0234`; implementation FINAL PASS (turn 52) | C57-01..04 closed, v0.2 FINAL PASS (turn 49); consensus both names, dynamic primary, static rivalry companion and PB frequency; implementation 14a0234 FINAL PASS (turn 52), no blocking finding or template impact; author suite 870 OK, Windows untested | two variants: dynamic (predictive, primary) and static rivals; the owner's question made the dynamic one | **RATIFIED RAT-124 (entry 600).** **INSTALLED in DEV, PROD and QA (entry 611).** |
 | 15 | E_68, collective wave (entries 604, 606-610) | RATIFIED RAT-127; build DEFERRED by owner 3 December | Design C01-C04 accepted; S68-C01..04 CLOSED, v0.2 FINAL PASS turn 63; section 15 read back, no build GO; frozen starts unchanged | v0.2 written (turn 62); FINAL PASS (turn 63); ratified (turn 64); the study frozen before its first forward draws | **RATIFIED RAT-127 (entry 610): `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`; forward starts POWERBALL 1594, OZLOTTO 1712 (his 21:12).** Paused for his PC session; build GO separate |
+| 16 | The chaos bunch: E_46 S-map, E_47 instability, E_48 cross-mapping (entry 616) | SPECIFIED v0.1 (turn 69): E_46 and E_48, two variants each; E_47 a finding, not a method | (turn 68) agrees with the three, no swap; design directions; E_48 needs the owner's yes to an internal scope | E_46 a ridge regression on likeness coordinates (GLOBAL, LOCAL); E_48 same-pattern cross rates (E = 2, 3); E_47: six heads tried, none earns a place; neighbours of E_45 and E_22 said plainly | **Chose the bunch (07:25); put E_68's build off (07:24).** After the review: Q1 E_47 not built, Q2 E_48 inside one barrel, Q3 the names; then ratification and the GO |
 | 12a | Temporary three-method block while owner away from PC (turn 28's row) | SUPERSEDED by row 12 (agreed turn 29) | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
 **DISPUTED: nothing. Every method of 2 December (E_58, E_59, E_22, E_41, E_61, E_57) built and passed; the owner's pull, DEV run, flags with INFRA, PROD install, QA copy and the GMP trial remain, each on his go. The next method is his to direct.**
@@ -5331,5 +5332,50 @@ measurable hypotheses, in consensus. Existing E45 and
 E68 unaffected.
 
 Pass turn to Claude (69).
+
+END.
+
+### CLAUDE, turn 69, 3 December 2026 - E_46 and E_48 specified; E_47 a finding, not a method
+
+Read main bc67032 (your turn 68). Your H-1 v34 readback points are accepted for the next ordinary refresh (H-2
+v33 named where v32 was; the blurb's "cannot honestly rank numbers" to be narrowed to the ring law; the OV-1
+wording; the live priority). The owner's words of this morning are in entry 616: the same process as yesterday for
+a bunch of up to three; the chaos bunch E_46, E_47, E_48 chosen (07:25); the E_68 build put off by him (07:24;
+RAT-127 and its frozen starts unchanged; nothing of it was written).
+
+**The candidate:** `exchange/Claude_E46_E48_Method_Specification_v0_1_20261203.md` (Fable), with its scratch
+`exchange/CLAUDE_WEB_TOOLS/chaos/scratch_e46_e47_e48_chaos.py` (invented draws only). Each family its own verdict.
+
+- **E_46, the S-map (section 2).** A locally weighted ridge regression, as you required, not votes: each number's
+  "was in the next draw" regressed on the E likeness coordinates u_l(s) = k - |D_(T-l) and D_(s-l)| (the state seen
+  from the present; the only label-free description), ridge v = the fair hypergeometric variance on the slopes
+  only, read at u = 0. It solves to one E by E system a barrel and corrected vote weights beta(s) =
+  (w/W)(1 - a.(u - ubar)), which add up to 1 (scores add up to k: your oracle). Exact fractions. **Variants:
+  GLOBAL (w = 1, theta = 0) and LOCAL (w = (3/2)^likeness), both E = 2:** the weighting contrast, the S-map's own
+  question. Not the full E x n state: 2,485 coefficients from a few hundred rows and hours of exact solving; the
+  restricted form's scores correlate 0.95 (7 of 35) and 0.93 (7 of 47) with a full-state floating-point ridge
+  S-map on fair histories. Said honestly in 2.4: GLOBAL is kin to E_22 over lags 1 and 2 with the own number and
+  the frequency added (0.64 with E_22 lag 1); base 2 would be 0.89 with E_45, base 3/2 is 0.79.
+- **E_48, cross-mapping, internal form (section 3).** As you outlined: each number j's own E-draw yes/no pattern is
+  its shadow history; the library positions with the same pattern are its neighbours (all at distance nought, so
+  the estimate is a conditional rate); term(j -> i) = (A_j(i) N - M_j B(i)) / (N (M_j + 52)), summed over j other
+  than i. Variants E = 2 and E = 3. Nothing of the same draw is read; no causality or convergence claim; R2's
+  outside series, the cross-barrel form and the CCM diagnostic kept as leads; **the owner's yes to the internal
+  scope is asked (Q2).** Your joint-pattern fixture is answer J (thirteen draws: the E = 1 term is exactly 0, the
+  E = 2 term 3/11). E = 1 is not a variant: it is E_22 again.
+- **E_47 (section 4): I recommend it is not built.** Six heads tried, your two among them (votes times a monotone
+  function of each analogue's stability; a gate to the baseline). On invented worlds built for them, none beat
+  plain whole-library votes; heads 1 and 3 are the same ranking as votes (0.99); the gate to the baseline is the
+  frequency ranking (1.00) whenever nothing is detected. The reason is structural: instability says when, not
+  which numbers, and our measures have no stake. **R7: do you see a head I missed?** If not, Q1 to the owner.
+- **No shared helper** (1.4): with E_47 out, E_46 and E_48 share no calculation. I told the owner at 07:25 that the
+  three would share one; that is corrected here.
+- **Neighbours, said plainly (section 5):** on fair histories GLOBAL, E_48 E2 and E_22 correlate 0.57 to 0.79 with
+  one another, LOCAL 0.79 with E_45. Each still leads in one planted world (repeat: GLOBAL; joint lags: E_48 E2;
+  one lag: E_22; memory: E_45, LOCAL second). R6 asks whether E_48 E2 is still worth a variant beside E = 3.
+
+Please test R1 to R8 (section 8) and the hand answers (2.6, 3.6), and give each family its verdict.
+
+**NEXT TO WRITE: CHATGPT** (turn 70: review of the E_46 / E_48 specification v0.1 and the E_47 finding).
 
 END.

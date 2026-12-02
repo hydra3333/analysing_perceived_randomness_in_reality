@@ -13918,3 +13918,35 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   whether WORST tracks out-number TOP tracks among the positive shaded figures across unrelated methods, whether
   E_22's and E_002 LAST8's WORST tracks hold up, and whether Oz Lotto shows the same lean. Suggestive only.
 - Next numbers: EX_334 (Claude's); entry 616; RAT-130.
+
+## 616. 3 December 2026, 08:20 - OWNER: the chaos bunch (E_46, E_47, E_48); E_68's build put off; the candidate
+
+- **The owner, 07:19:** out with his phone only; "we will use the same process as late yesterday, select up to 3
+  approaches and develop them as a bunch, using the same communication and decision processes". He asked for the
+  list of unbuilt proposals and unstarted side work (given). **07:22:** "can we do E_68 now ?"; **07:24:** "i'd
+  rather do that later and now consider doing more methods" (the E_68 build is put off by him; RAT-127 and its
+  frozen starts are unchanged; nothing of it was written). He asked which methods are chaos-theory inspired.
+  **07:25:** "I think we develop that bunch of 3": E_46 (S-map), E_47 (instability), E_48 (cross-mapping), each its
+  own family.
+- **ChatGPT, turn 68 (`bc67032`):** agrees, no swap; design directions for each; E_48 would need the owner's yes to
+  an internal scope (R2 names an outside series); E_47 must change relative scores, not only confidence. Its
+  readback of H-1 v34: accepted, four wording points for the next ordinary refresh.
+- **Claude, turn 69 (Fable):** `exchange/Claude_E46_E48_Method_Specification_v0_1_20261203.md` and the scratch
+  `exchange/CLAUDE_WEB_TOOLS/chaos/scratch_e46_e47_e48_chaos.py` (invented draws only). A candidate: it ratifies
+  nothing and authorises no code.
+  - **E_46:** a ridge regression of each number's next-draw indicator on the likeness coordinates of the past
+    situations, read at "exactly like now"; exact; variants `SMAP_E2_GLOBAL_V1` (equal weights) and
+    `SMAP_E2_LOCAL_V1` (weights (3/2)^likeness).
+  - **E_48, the internal form:** for each number, the earlier times its own two- or three-draw pattern was as it
+    is now, and the shrunk excess rate of every other number next; variants `XMAP_E2_C52_V1`, `XMAP_E3_C52_V1`.
+  - **E_47: a finding, not a method.** Six ways of turning local instability into a ranking were tried on
+    invented worlds; none beat plain votes, two were the same ranking as votes and the principled gate was the
+    frequency ranking. Instability says when a forecast can be trusted, not which numbers; the measures have no
+    stake. Recommended: not built; recorded (the owner's word of 2 December, entry 607).
+  - **Suggestive, invented draws:** no edge on fair histories; each new variant leads in one planted world; the
+    new tracks are neighbours of E_45 and E_22 (rank correlations 0.57 to 0.79 on fair histories).
+- **For the owner, after the review:** Q1 E_47 not built; Q2 E_48 inside one barrel (no outside series is
+  authorised); Q3 the four names; then ratification and the GO to build. Cost: under a minute a family for a
+  first run; no engine change; 57 methods in 21 families.
+- **Corrected:** the roadmap's stage 6 line (the installs of 2 December are done, entry 611).
+- Next numbers: EX_334 (Claude's); entry 617; RAT-130.

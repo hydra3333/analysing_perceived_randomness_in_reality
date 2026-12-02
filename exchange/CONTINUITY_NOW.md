@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 614: H-1 v34 and H-2 v33 ratified, RAT-128 and RAT-129).
+**Last updated:** 3 December 2026 (entry 616: the chaos bunch specified; E_68's build put off).
 
 ## For the owner: NOW
 
@@ -27,8 +27,13 @@ history and the decision log, entries 537 to 602.)
 - **The E_41 GMP trial (entry 611):** SAME everywhere; GMP 1.38 times as fast. **Both AIs recommend not adopting
   (keep `Fraction`) and closing the side project (entry 613); the owner's decision.** No free-threaded Python. The
   throwaway folder `D:\DELETE_ME\e41_gmp_trial` is his to delete.
-- **Next:** the E_68 study build, on the owner's separate GO (RAT-127; forward test from Powerball 1594 and Oz
-  Lotto 1712); then a handover refresh.
+- **Now (3 December, entry 616): the chaos bunch.** The owner chose E_46, E_47 and E_48 (07:25) and put the E_68
+  study's build off (07:24; RAT-127 and its frozen starts, Powerball 1594 and Oz Lotto 1712, unchanged; its GO
+  still his). Candidate `exchange/Claude_E46_E48_Method_Specification_v0_1_20261203.md`: E_46 (S-map; GLOBAL and
+  LOCAL) and E_48 (cross-mapping inside one barrel; E = 2 and 3); **E_47 a finding, not a method** (no way of
+  ranking numbers by instability earned a place). With the reviewer (turn 70). Then for the owner: Q1 E_47 not
+  built, Q2 E_48's internal scope, Q3 the names; ratification; the GO to build. He is on his phone: short
+  messages, as on 2 December.
 - **The temporary process (entries 585, 586)** held through 2 December: the two AIs settle ordinary design matters by
   consensus; important ones (engine, updater, reporting, template, project rules, a new dependency or long run,
   disagreement, ratification, every GO) go to him; phone-size messages. It ends when he says so.
