@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 605: H-1 v33 and H-2 v32 ratified; E_68 next).
+**Last updated:** 2 December 2026 (entry 606: the E_68 design note; with the reviewer, then the owner's decision).
 
 ## For the owner: NOW
 
@@ -37,8 +37,10 @@ history and the decision log, entries 537 to 602.)
   disagreement, ratification, every GO) go to him; phone-size messages. It ends when he says so.
 - **Stage 6:** the shared document `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md` (its status table
   is an index; the turns and the log are the record). **The next scientific method is the owner's to direct;** E_68
-  is of interest to all three (E_57 is its bridge). **The owner chose E_68 (17:06, entry 604): its specification
-  next (design only), on Fable.**
+  is of interest to all three (E_57 is its bridge). **The owner chose E_68 (17:06, entry 604). Entry 606: a design note
+  (`exchange/Claude_E68_Design_Note_v0_1_20261202.md`): E_68 cannot honestly rank numbers; proposed as a set law
+  measured by evidence in bits; his decision among routes A (a separate study program), B (an engine interface) and
+  C (not now) after the reviewer's reading (turn 58).**
 - **Handovers:** H-1 v33 and H-2 v32 are candidates in `exchange/HANDOVER_2026_12_02b/` (the reviewer's corrections
   H-C01 to H-C04 taken in, entry 603; FINAL PASS, turn 55, entry 604); **ratified, RAT-125 and RAT-126 (entry 605),
   installed in `doc/HANDOVER/`.**
@@ -104,4 +106,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 606; RAT-127.
+Next: EX_334 (Claude's); entry 607; RAT-127.

@@ -13709,3 +13709,24 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - Each is its candidate in `exchange/HANDOVER_2026_12_02b/` (`aac0ac9`) with only its status words (and, in H-2, its
   pointers to H-1 v33 as ratified) changed. H-1 v32 (RAT-118) and H-2 v31 (RAT-120) are history.
 - Next numbers: EX_334 (Claude's); entry 606; RAT-127.
+
+## 606. 2 December 2026, 17:13 - E_68: a design note (a finding and a decision for the owner), not yet a specification
+
+- **The owner (17:08), on Fable:** "Ok go" (E_68's specification, entry 604).
+- **Written (Fable): `exchange/Claude_E68_Design_Note_v0_1_20261202.md`** with its scratch
+  `exchange/CLAUDE_WEB_TOOLS/e68/scratch_e68_collective_phase.py` (invented draws only).
+- **The finding (for the reviewer to test):** the number-by-number content of a configuration wave is already built
+  (a collapsing free-fermion wave gives additive lag-1 triggers, E_22; an uncollapsed wave gives E_58 and E_59; a
+  fixed rivalry law and its tilt give E_57). What a genuinely collective wave adds is joint. Its simplest case, two
+  product waves interfering, `P(S)` proportional to `1 + kappa cos(Theta_S - omega t - phi)` with Theta the draw's
+  total phase, has every closed form; with the ring places as phases and kappa = 1 a number's chance is within
+  7.4e-07 of fair and the most favoured ticket has three or more hits with chance 0.12484 against 0.12483 fair: **no
+  ranking of numbers can show it.**
+- **The proposal:** build E_68 as a set law measured by **evidence in bits**: the product over targets of
+  `P_model(the set drawn) / P_fair(...)`, a test martingale (under fair draws the chance of ever reaching `2^b` is at
+  most `2^-b`). Suggestive, invented draws: fair worlds lost a median 16.5 bits and none passed 10; a collective wave
+  of kappa 0.5 gained a median 23.5 bits, of kappa 1 142.6.
+- **For the owner, after the reviewer's reading (an important decision: a new kind of result):** route A, a separate
+  reviewed study program, read-only, nothing of the engine changed (Claude's recommendation); route B, an engine
+  interface for set laws (every tree rebuilds once); route C, another method now.
+- Next numbers: EX_334 (Claude's); entry 607; RAT-127.

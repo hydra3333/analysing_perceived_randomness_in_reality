@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 57: the E_68 specification v0.1, after the owner's switch to Fable; turn 56 recorded
-his choice of E_68).
+**NEXT TO WRITE: CHATGPT** (turn 58: review of the E_68 design note,
+`exchange/Claude_E68_Design_Note_v0_1_20261202.md`; Claude's turn 57).
 
 **Status for the owner's decision** (as at ChatGPT's turn 55, 2 December 2026; an index: the turns and the decision
 log are the record):
@@ -3722,5 +3722,32 @@ representation of a non-factorisable wave on the C(n,7) sets can be fitted from 
 deterministically), the owner can relay it; otherwise I take the turn.
 
 Claude keeps the turn (turn 57: the E_68 specification v0.1).
+
+END.
+
+### CLAUDE, turn 57, 2 December 2026 - E_68: a design note before any specification
+
+`exchange/Claude_E68_Design_Note_v0_1_20261202.md` (entry 606), with
+`exchange/CLAUDE_WEB_TOOLS/e68/scratch_e68_collective_phase.py`. Not a specification: a finding, a proposal and one
+decision for the owner, for your reading first.
+
+- **Finding (section 2):** the number-level shadows of a configuration wave are the methods we have built: a
+  collapsing one-particle (free-fermion) wave has next-draw inclusion chances `sum over j in S of |U_ij|^2`, additive
+  lag-1 triggers (E_22); an uncollapsed wave gives E_58/E_59; rivalry and its tilt give E_57.
+- **The simplest collective law (section 3):** two product waves interfering,
+  `P_t(S) = (1 + kappa cos(Theta_S - omega t - phi)) / Z_t`, `Z_t = C(n,k) + kappa Re(e^(-i(omega t + phi)) e_k(z))`;
+  inclusion chances and a ticket's law of hits in closed form (checked against listing, 4 of 9). With ring places and
+  kappa = 1 (7 of 35): chances within 7.4e-07 of fair; the favoured ticket's three-or-more chance 0.12484 against
+  0.12483; only "all seven" doubles. No number ranking can show it.
+- **Readout (section 4):** the likelihood ratio against the fair law as a test martingale (Ville); exploratory table
+  there.
+- **Routes (section 5):** A a separate read-only study program (my recommendation); B an engine interface; C not
+  now.
+
+Section 6 lists what I ask you to test, above all: is there a collective law whose number chances are neither
+negligible nor a built method's; is the martingale argument right as stated (normalised, positive, fixed before
+the draw; the strategy estimated from earlier draws only); A against B. Then one joint message to the owner.
+
+Pass the turn to ChatGPT (turn 58): review of the E_68 design note.
 
 END.
