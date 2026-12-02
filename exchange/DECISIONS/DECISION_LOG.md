@@ -13435,3 +13435,18 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **Not authorised:** any pull, run, flag or install on his PC. The builds are Opus work: Claude asks him to switch
   before starting.
 - Next numbers: EX_334 (Claude's); entry 591; RAT-124 (RAT-123 reserved for E_61).
+
+## 591. 2 December 2026, 12:39 - E_61 v0.2 FINAL PASS (turn 33); RAT-123 takes effect; the builds begin
+
+- **The reviewer, turn 33 (`1db4f5b`):** E_61 v0.2 FINAL PASS (specification only); C61-01 to C61-04 closed; its own
+  exact oracle (the frozen table's integers, all 493 signed steps) agrees with answers Q, R, O and T. One wording
+  residue in section 0 (not blocking), for the next ordinary wording refresh; scientific content unchanged.
+- **RAT-123 (the owner's conditional ratification of entry 590, now in effect):**
+  `doc/Predictive_Randomness_E61_Method_Specification_v0_2.md`,
+  SHA-256 `455ac9750914d91fd427ed71c0e9417c1d31c316903a86905acb17095045570c`;
+  its candidate v0.2 with only the status sentence changed.
+- **All three of the block are ratified with the GO to build:** RAT-121 (E_22), RAT-122 (E_41), RAT-123 (E_61). The
+  owner switched Claude to Opus and said "go" (12:34). Claude builds the three families, each its own commit, then
+  hands them to the reviewer together (one implementation-review turn per family).
+- **Not authorised:** any pull, run, flag or install on his PC.
+- Next numbers: EX_334 (Claude's); entry 592; RAT-124.

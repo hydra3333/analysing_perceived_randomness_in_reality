@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 590: E_22 and E_41 ratified, GO to build; E_61 on its recheck's pass).
+**Last updated:** 2 December 2026 (entry 591: all three of the block ratified, GO to build; building).
 
 ## For the owner: NOW
 
@@ -65,7 +65,7 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   `Claude_E22_Method_Specification_v0_2_20261202.md`);
   E_61 v0.2 (both directions of travel) awaits a focused recheck (turn 33). **The owner (entry 590): yes to
   E_61's form and the six names; E_22 (RAT-121) and E_41 (RAT-122) ratified, in `doc/`, with the GO to build; E_61
-  ratified with its GO when the recheck passes (RAT-123 reserved).** The builds are Opus work.
+  v0.2 FINAL PASS (turn 33); RAT-123 in effect (entry 591).** Building on Opus (from 12:34).
 - **Next of Claude's:** the handover refresh (H-1 v32, H-2 v30); the owner's pull, DEV run
   (`Run_Research.bat --no-update`), `Make_Installable.bat` of the three variants with `INFRA`, install to PROD and
   copy to QA, each on his go; then a handover refresh (H-1 and H-2).
@@ -130,4 +130,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 591; RAT-124 (RAT-123 reserved for E_61).
+Next: EX_334 (Claude's); entry 592; RAT-124.
