@@ -1,0 +1,23 @@
+{
+  "family": "E_048",
+  "variant": "XMAP_E3_C52_V1",
+  "title": "E_48 - Cross-Mapping of Potentially Connected Processes (the internal form; cross-mapping-inspired)",
+  "description": "Variant XMAP_E3_C52_V1: each other number's own pattern over the last 3 earlier draws (absences included); the excess rate of each number after the earlier times that pattern was the same, shrunk by 52 pretend occasions, summed over the other numbers; no outside series, other barrel or other game; its fixed settings are the XMAP_E3_C52_V1 line of E_048/variants.py; the calculation is E_048/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_048/__init__.py",
+    "E_048/core_v1.py",
+    "E_048/variants.py"
+  ]
+}

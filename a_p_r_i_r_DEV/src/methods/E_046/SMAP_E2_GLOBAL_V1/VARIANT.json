@@ -1,0 +1,23 @@
+{
+  "family": "E_046",
+  "variant": "SMAP_E2_GLOBAL_V1",
+  "title": "E_46 - Local S-Map Nonlinear State Forecast (a restricted likeness-coordinate S-map-inspired regression)",
+  "description": "Variant SMAP_E2_GLOBAL_V1: situations of the last 2 earlier draws; every library position weighted equally (theta = 0: an all-library fit rebuilt about each present situation); ridge v, the fair variance of a coordinate, on the slopes only; its fixed settings are the SMAP_E2_GLOBAL_V1 line of E_046/variants.py; the calculation is E_046/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_046/__init__.py",
+    "E_046/core_v1.py",
+    "E_046/variants.py"
+  ]
+}

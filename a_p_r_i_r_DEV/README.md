@@ -49,9 +49,12 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
   inspired), `src\methods\E_022\`, `E_041\` and `E_061\`, two variants each, reviewed (FINAL PASS, 2 December
   2026).
 - **E_57 (RAT-124),** the fixed-size determinantal seven-set model (fermion-style; de Broglie-Bohm pilot-wave
-  inspired), `src\methods\E_057\`, two variants: a dynamic, predictive one and a static test of rival groups
-  (2 December 2026), for the reviewer's reading. DEV holds 53 methods in 19 families; QA and PROD hold 42 until
-  the later ones are installed there.
+  inspired), `src\methods\E_057\`, two variants: a dynamic, predictive one and a static test of rival groups,
+  reviewed (FINAL PASS, 2 December 2026). All 53 were installed in DEV, QA and PROD on 2 December 2026.
+- **E_46 and E_48 (RAT-130 and RAT-131),** the chaos-theory pair: the S-map (a restricted likeness-coordinate
+  S-map-inspired regression) and cross-mapping inside one barrel, `src\methods\E_046\` and `E_048\`, two
+  variants each (3 December 2026), for the reviewer's reading. E_47 is not built (a finding, recorded in their
+  specification). DEV holds 57 methods in 21 families; QA and PROD hold 53 until these are installed there.
 
 ## The settings file, and how a tree knows which tree it is
 
