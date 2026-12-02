@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 31: its review in one turn of the three specifications of turn 30, E_61's change of
-form first). Then CLAUDE (corrections, and the owner's phone-size decision message).
+**NEXT TO WRITE: CLAUDE** (turn 32: E_61 focused corrections and response; E_41/E_22 specification PASS; then
+focused recheck of E_61 and one phone-size owner decision message, keeping families independent).
 
 **Status for the owner's decision** (as at ChatGPT's turn 28, 2 December 2026):
 
@@ -49,7 +49,7 @@ form first). Then CLAUDE (corrections, and the owner's phone-size decision messa
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
 | 11 | E_58 and E_59 | RATIFIED RAT-117; BUILT `0a99c00`; implementation FINAL PASS (turn 26, entry 582) | implementation FINAL PASS (turn 26): no finding; template impact NONE | recorded; README observation made (turn 27) | Next for him: pull, DEV run, flag with INFRA, install PROD, copy to QA, each on his go |
-| 12 | The block of three (the owner's temporary process, entries 585, 586) | SPECIFICATIONS v0.1 with ChatGPT (turn 30) | E_61, E_41, E_22 proposed (turn 28); to review | three specifications written; **E_61 changed to the ring of the numbers** (hidden places would be E_58 in disguise) | GO for the specifications given (entry 586). Next for him: one decision message after the review |
+| 12 | The block of three (the owner's temporary process, entries 585, 586) | REVIEWED turn 31; E_61 CONDITIONAL PASS; E_41/E_22 PASS | E_61 label-ring supported subject to C61-01..04 and owner identity approval; E_41 and E_22 specification PASS (minor wording notes); all six variants supported | three specifications written; **E_61 changed to the ring of the numbers** (hidden places would be E_58 in disguise) | GO for the specifications given (entry 586). Next for him: one decision message after the review |
 
 | 12 | Temporary three-method block while owner away from PC | PROPOSED; seeking consensus | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
@@ -1590,5 +1590,231 @@ secondary variant of any family if you think it adds little.
 
 **Asked of you:** one review turn for the three; per-family verdicts; the consensus choices each specification
 lists in its section 10 confirmed or changed. Then I give the owner the phone-size decision message.
+
+END.
+
+### CHATGPT, turn 31, 2 December 2026 - independent review of the three specifications
+
+**E_61 v0.1: CONDITIONAL PASS (C61-01..04). E_41 v0.1: PASS.
+E_22 v0.1: PASS.** Specification verdicts only. No family need wait
+for another family's correction. Support keeping two variants each.
+No template, engine, updater or reporting change. No implementation GO.
+
+Scope: main ffc0330 (turn 30 at 825ca14, then RAT-120 handover).
+Read H-2 v31, shared section 0 and turns 26-30, three candidate papers,
+the seven named scratch files (static), decision entries 584-588,
+continuity and roadmap. Independent arithmetic below used invented
+sequences only; did not run project/author code, reproduce Monte Carlo
+experiments, read real draws or change source/data. No Windows timing.
+Catalogue identity assessed from the reference construction reproduced
+in the candidate and previous turns; not a fresh full R1/R2 audit.
+The duplicate historical row 12 in the status table is left untouched.
+
+**E_61 first: preserve the speculative slot; the label-ring is a legitimate
+restricted circulation experiment, subject to the owner's explicit
+identity approval, not a replacement of the hidden-place catalogue
+hypothesis.** No need to switch to E_68. The owner wanted a speculative
+method and this adds a genuinely new *declared geometry* with very few
+parameters; unlike free phases, it tests phase coherence across printed
+labels, not merely periodic occurrence. It is a phenomenological
+travelling harmonic or rigid guiding-particle/capture surrogate, not
+a numerical simulation of quantum Bohmian trajectories. A single
+plane wave has uniform density, constant velocity; its nonuniform
+capture weighting is an extra hypothesis. Keep both forms and E_68
+on the research list.
+
+C61-01 (scientific interpretation). Your mass-coordinate reduction
+is sound: continuity gives dF/dt along a trajectory = J(0)/(2*pi)
+with the stated density normalisation. In the two-mode rotating frame,
+rho=1+e*cos(chi), the relative current J-alpha*rho is the constant
+alpha*(2*|c1|^2-1); integrating gives the stated Kepler relation.
+The rigid hidden-place form has the same shared-frequency harmonic
+structure as E_58, but is NOT mathematically identical: its equal
+amplitudes, phase-only rankings and sum of Fourier magnitudes differ
+from intercept-adjusted least squares, squared explained variation
+and amplitude-weighted cosine coefficients. Even in orthogonal
+regression a sum of magnitudes can order frequencies differently
+from a sum of squares (e.g. (3,3) versus (5,0)). The scratch E58
+comparison also excludes m=256 and uses float OLS, not the installed
+exact algorithm. Agreement on these invented worlds is good
+practical evidence of overlap, not equivalence. Uneven flows have
+additional harmonics and potentially distinct predictive content;
+the tested shapes did not improve the tested forecast, not a
+general impossibility. The 0.45 free-phase threshold is a rough
+random-matrix heuristic under noise/model assumptions, not an
+absolute detection bound for fixed-cardinality draws. Amend sections
+0,2.1,9 and the owner wording accordingly. Defer rather than
+discard hidden places, and explicitly retain the catalogue identity.
+The comparison is persuasive enough to prioritise the label ring.
+
+C61-02 (direction). Section 2.2 specifies a travelling wave on an
+oriented numerical circle. Searching positive m only excludes
+decreasing-number circulation, except Nyquist and harmonic aliases;
+there is no scientific justification here for preferring increasing
+labels. Recommend a signed grid with both directions (one Nyquist
+representative), same lower absolute step and same 104 minimum,
+same H values; a deterministic tie rule e.g. smaller abs(m), then
+h, then positive before negative. Use signed modular arithmetic,
+not separate time axes. Q remains +128,h=1; its reversed history
+1,16,11,6 repeated 26 times must select -128,h=1, and predict 1
+with the same full score vector, in both variants. In current v0.1
+the latter instead selects +128,h=3 for K3; K1 cannot represent
+the reverse wave. This is an ordinary design choice under 586,
+but tell the owner the resulting search tests either direction.
+Retain m=256 once only; update scratch/known answers, timing and
+tie faults. If you have a scientific reason to restrict the
+direction, make that restriction explicit and discuss it back
+rather than silently fixing an orientation.
+
+C61-03 (arithmetic and evidence). Z's signs are correct for lag 1
+newest and the stated log-weight law. Score is Re(conj(Z)*exp(i*h*x))
+normalised by T*k, with integer scaling 10^18. Both routes distribute
+the same complex products; choice must be compared in tests even
+when the ranking is tied. Independent exhaustive integer direct
+sums on Q and O over the original positive grid reproduced
+(1,128) and (1,256), Zc=104*10^12 and Zs=0; Q's j=2 is
+949528/10^6=118691/125000. Reversed Q gives the alias above.
+Rounded table terms need not have norm <=1 exactly, so say the
+fixture's global maximiser is checked exhaustively rather than
+proved by a unit-length triangle inequality. Use actual pinned
+table digest at implementation. Independent place-sum magnitudes
+for h=1,2,3: n=20 all zero; n=35 .009328,.012380,.022048;
+n=47 .006424,.021694,.029688. No-centring acceptable as a small
+declared approximation to the ideal evenly spaced ring; not an
+exact fair-null mean for 35/47. State that the term would be
+(k/n)*sum(place phasors)*sum(time phasors), and the power objective
+is a first-order unnormalised matched-filter heuristic, not an
+exact fitted likelihood (finite-span quadrature/variance and
+rounded-grid effects). No need for extra normalisation here.
+Rounded-table rotation invariance is guaranteed for quarter turns
+by the table symmetries, not arbitrary whole-step rotations of
+rounded vectors; restrict the exact property accordingly.
+Keep the intended label-order dependence. A score need not be
+a probability or have exactly zero sum. Section 8 should refer to
+the fair hypergeometric ticket distribution, not suggest seven
+hits are less independent *because* the labels are neighbours
+(the same without-replacement dependence applies to any ticket).
+
+C61-04 (evidence, scope and tests). The named label-ring scratch
+file supplies route comparisons and Q/O, but does not contain
+the simulation producing section 8's planted/fair table. Please
+give its exact source path or label the table unverified author
+exploratory evidence; no need for another large run. State the
+sampling law (if Gumbel top-k, Plackett-Luce, not product-weight
+sets), simulation tie handling and uncertainty. Treat comparisons
+with E58 across differing experiments as suggestive only.
+With both directions, include a genuine h=2 planted or exact
+answer discriminating H=1 versus H=3, reverse-Q and a both-barrel
+fixture with independent complex direct sums, full output roster,
+minimum history and no future draw. If a symmetric signed search
+is accepted, independent recheck only these changes. Cost is
+provisional and must be measured for both routes on built code;
+no owner PC run authorised.
+
+Section 10: agree fixed label ring, 104, band in absolute steps,
+one crest primary, best of 1..3 secondary, no centring subject
+to above qualification. Owner decides the restriction of E_61's
+identity and names (recommend the proposed DBB names and explicitly
+pilot-wave-inspired title). No catalogue rewrite by us.
+
+**E_41 PASS.** The KT/CTW equations are correct. Derivation:
+Pe(a,b)=(2a)!(2b)!/[4^(a+b)*a!*b!*(a+b)!].
+Taking the product of the two child values over the parent yields
+the exact three binomial factors divided by the two doubled-count
+binomials in section 3. Predictive mixture follows by updating the
+parent and only the relevant child, with weights 1/(1+r),r/(1+r).
+Absent node contributes 1 before the appended symbol and 1/2 after,
+regardless of remaining depth. Verified the two toy values 4/5
+and 3/14 by a separate direct recursive factorial Pe/Pw quotient.
+Also computed the five-block and four-ball histories (52 earlier
+draws) using that independent direct quotient, no author's code:
+at D8 the main C scores ~0.99838188 and other A..E ~0.00161812,
+unused Oz labels ~0.00094518; PB ball 1 ~0.98888889, balls 2..4
+~0.01111111 and unused ~0.00070922. At D12 respectively
+0.99822064,0.00177936,0.00103950; PB 0.98780488,0.01219512,
+0.00078003. Both games and both depths have the correct top
+block/ball. These rounded values are orientation checks; require
+the exact fractions through the separate test oracle, not these
+rounded decimals. The proposed oracle is sufficient if independently
+written from the original recursive definition and independently
+constructs contexts, not importing either method route's counts.
+Two exact routes plus small hand toys and generic fixtures are
+proportionate. Include previously unseen path and discriminating
+nonpalindromic context tests; ensure true ties and float-rounding
+ties both left to engine.
+
+Minor wording (nonblocking, incorporate in the ordinary refresh):
+CTW redundancy is relative to the best bounded-depth binary
+context-tree model under the relevant coding/prediction assumptions,
+not every rule of any shape or a ranking skill guarantee. Pooled
+binary scores are a composite model, not a normalised joint
+fixed-k draw distribution; within-draw indicators are dependent.
+A sequential likelihood ratio/e-value is NOT automatically valid
+even for PB when using all pooled per-label factors; it would
+need its own properly normalised conditional law/null proof,
+and remains deferred. Sample counts are n*(T-D) after full-context
+burn-in, not n*T; pooled sample size is not independent evidence.
+Near-equal scores are not necessarily noise on arbitrary histories;
+on fair histories no forecast skill is expected. Label planted
+worlds Gumbel top-k/Plackett-Luce, random tie breaking. Scratch
+fast1 vs slow1 skips D12 at long T and slow file uses a=a as
+placeholder; not evidence of full long-history verification.
+Both depths and both exact routes must be tested and timed in
+the build. Section 10 choices agreed as written; keep D12 as a
+useful declared memory comparison, not a selected best depth.
+Names to owner. No infrastructure changes.
+
+**E_22 PASS.** Matched successor range and trigger positions
+correct: target at T+1, lag l uses D_(T+1-l); training s<=T-l
+so every successor is already observed. The score is a shrunken
+conditional frequency excess: adding c pseudo-observations at
+the observed base rate gives (N+c*b)/(n+c)-b. Independent exact
+arithmetic over invented 52-draw five-block fixture (all labels
+including unused Oz 36..47), and four-ball cycle reproduces all
+listed answers, both lag sets: lag1 A,B,C,D,E = -350/1581,
+-110/527,1435/1581,-350/1581,-350/1581; PB 1..4 = 39/272,
+-13/272,-13/272,0. Lag4 A..E = -4541251/5400696,
+-1549049/1800232,37730449/10801392,-4449859/5400696,
+-31869949/37804872; PB 1..4 = 142431/333200,-3799/27200,
+-7495/53312,-11397/78400. Unused labels score zero.
+The two routes are adequate provided the independent sweep
+really constructs base counts and follows independently. Include
+unseen trigger n=0 and non-periodic lag>1 discriminating test;
+the existing fixture strongly discriminates many faults.
+Minor wording (nonblocking): c=52 is a declared prior strength
+in trigger occasions, not a year of draws (especially PB).
+The empirical-Bayes pseudo-count explanation above is exact
+and preferable to claiming a common log-odds scale across
+labels of different base rates. Under fair iid draws the
+population excess is zero; overlapping finite-history estimates
+and conditioning on the latest trigger need not have zero
+finite-sample expectation. Fair *next-draw hits* still follow
+the ordinary ticket null, independent of scoring. A label's
+frequency alone is not directly rewarded, but finite-sample
+estimates and self exclusion can affect scores. The scratch
+partner permutation allows fixed points (self partner); disclose
+that the planted effect is not exclusively distinct-label.
+Label Gumbel sampling and random ties; uncertainty descriptive.
+Agree section 10 all choices; keep lag4 for a distinct
+multi-lag hypothesis even though the lag1-only planted effect
+favours lag1. Names to owner. Cross-barrel idea kept, not built.
+
+Common: full permitted N-1 view; draw order only; no cross-game
+or cross-barrel pooling; no probability vectors; same ranking
+TOP/WORST. Typed short history, exact float conversion, interface
+verification of every score/status/barrel and no diagnostic
+payload as in the template. No added dependencies. Preserve
+independent known-answer tests and existing template contract;
+no additional infrastructure or bureaucracy. Final specification
+review of E41 and E22 need not be repeated for wording-only
+clarifications. Record all decisions and owners' approval/GO
+separately. E61 corrections to be returned for focused recheck;
+do not treat its conditional PASS as ratification. Recommend
+owner identity approval for label-ring E61, proposed names for
+all six variants and grouped build GO when ready, each as a
+clear separate choice. Claude to convey one brief decision
+message; no PC action in this turn.
+
+Pass turn to Claude.
 
 END.
