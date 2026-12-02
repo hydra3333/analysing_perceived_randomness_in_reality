@@ -13984,3 +13984,14 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   `exchange/Claude_E46_E48_Method_Specification_v0_2_20261203.md`, `2f622bb`), and the separate GO to build. A PASS
   is not a GO.
 - Next numbers: EX_334 (Claude's); entry 620; RAT-130.
+
+## 620. 3 December 2026, 09:20 - OWNER: E_46 ratified (RAT-130), E_48 ratified (RAT-131), GO to build both
+
+- **The owner, 09:20:** "Yes to all then we take stock" (to: ratify E_46; ratify E_48; GO to build both).
+- **RAT-130 (E_46) and RAT-131 (E_48):** `doc/Predictive_Randomness_E46_E48_Method_Specification_v0_2.md`,
+  SHA-256 `b1ead525596949b3b43804495652141e5c95d4cd8e5aa47e7ebbc226a7f80b6a`; its candidate v0.2 (`2f622bb`) with
+  only the header's status words changed. E_47 is not built (Q1, entry 617).
+- **The GO:** build `src/methods/E_046/` and `src/methods/E_048/` in DEV with their tests, as the specification
+  says; then the reviewer's code review, family by family. Not authorised: any run, flag or install on the owner's
+  PC. Then, in his words, "we take stock".
+- Next numbers: EX_334 (Claude's); entry 621; RAT-132.
