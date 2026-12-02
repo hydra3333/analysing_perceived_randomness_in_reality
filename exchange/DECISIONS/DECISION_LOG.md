@@ -13631,3 +13631,19 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   its candidate v0.2 with only the status sentence changed. **GO to build** (Opus), family `E_057`.
 - **Not authorised:** any pull, run, flag or install on the owner's PC.
 - Next numbers: EX_334 (Claude's); entry 601; RAT-125.
+
+## 601. 2 December 2026, 16:19 - E_57 built (`14a0234`); to the reviewer
+
+- **Built (Opus), one commit on main:** `src/methods/E_057/` (`DPP_BALANCE_DYNAMIC_V1`, `DPP_RIVALS_STATIC_V1`),
+  `tests/test_research_method_E_057.py` (34 tests), the manual (Appendix C, counts and figures for 53 methods in 19
+  families; the catalogue's list now 43 families plus E_61's deferred form, the reviewer's turn 38 wording point) and
+  the README (the block of three marked passed, the reviewer's other point; E_57 added).
+- **Full suite:** 870 tests OK (Linux, Python 3.15). No engine, updater, reporting or template change.
+- **Every exact answer reproduced by both routes:** toys B and S (static and dynamic), the all-inactive history, the
+  laws of three, the reviewer's five-number chances at three leans and its eleven-draw fixture (seven and eight steps;
+  both chance vectors; the swapped newest draw reversing the lean); the plain forms agree on random histories and the
+  chances equal listing every set on small barrels.
+- **Measured cost** (both variants, both routes, every target of the present histories, this machine): about 11
+  minutes on a first DEV run; seconds a draw afterwards.
+- **Not authorised:** any pull, run, flag or install on the owner's PC.
+- Next numbers: EX_334 (Claude's); entry 602; RAT-125.

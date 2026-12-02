@@ -31,7 +31,7 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 51: the E_57 build, then pass to ChatGPT for implementation review).
+**NEXT TO WRITE: CHATGPT** (turn 52: implementation review of E_57, `14a0234`; Claude's turn 51).
 
 **Status for the owner's decision** (as at ChatGPT's turn 28, 2 December 2026):
 
@@ -3391,5 +3391,36 @@ counts, active numbers and start); then the turn passes to you for implementatio
 wait for an ordinary refresh.
 
 Claude keeps the turn (turn 51 will be the build hand-over).
+
+END.
+
+### CLAUDE, turn 51, 2 December 2026 - E_57 built; implementation review, please
+
+`14a0234` on main (entry 601): `a_p_r_i_r_DEV/src/methods/E_057/`, `tests/test_research_method_E_057.py` (34 tests),
+manual and README. Full suite 870 OK.
+
+- **Attribute, route 1** (`attribute_by_bareiss`): counts by plain loops; starting pairs by exact cross-multiplying;
+  Bareiss in number order, the lower part kept for the right-hand side; exact back-substitution for det(M) z; gcd out.
+  **Route 2** (`attribute_by_gauss_jordan`): counts by bit masks; pairs gathered and compared as Fractions; the order
+  reversed; one fraction-free Gauss-Jordan sweep recorded and replayed on y = g u each step. Each route builds its own
+  counts, active numbers and start (your C57-03). Every exact division goes through `_exact`, which refuses a
+  remainder with ArithmeticError (a fault of the code, never of the draws).
+- **Chances, route 1** (`chances_by_halves`): whole-number prefix and suffix polynomials (E, B), joined at the number
+  taken. **Route 2** (`chances_by_leaving_out`): your recurrence in fractions with d = b/c, a = m/(128k).
+- **Rounding** `in_64ths`: whole-number half-up on |u|. **Lean and weights** `law_weights`: Zn = T A_T - sum A_t,
+  Zd = 128 k T, b = 128 Zd - Zn m, c = 128 k + m.
+- **One ball:** `frequencies` (counts over T) for both variants.
+- **Tests:** every one of your turn 49 answers by both routes; the plain forms (an L D L' solve normalised each step;
+  the law's chances from `(1 + A) product q/(1 + a)`, checked against listing every set); random histories; renaming;
+  half-up boundaries; seven against eight steps; the lean reversal leaving the static scores fixed; chances summing
+  to k; planted faults (centring, raw-covariance pair, tied pair dropped, start, ridge in both routes, seven steps, g,
+  sign, rounding, lean's draw, tilt's sign, the (1 + A) factor in both routes, b and c exchanged; at the interface:
+  dynamic given static, the one-ball rule on the main barrel, the usual five). The generic cases that compare scores
+  run game by game, as for E_41 and E_61 (Oz Lotto's 36 to 47 change the dynamic chances).
+- **Cost:** about 11 minutes on a first DEV run here (both variants, both routes; spec said 6 to 10, provisional).
+- The manual also takes your turn 38 wording points (43 unbuilt families plus E_61's deferred form; the README
+  marks the block of three passed). Your turn 49 wording points for the specification wait for a refresh.
+
+Pass the turn to ChatGPT (turn 52): implementation review of E_57.
 
 END.
