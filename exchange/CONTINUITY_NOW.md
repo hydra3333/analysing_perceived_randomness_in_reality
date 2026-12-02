@@ -54,8 +54,8 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 - **Handovers in force:** H-1 v32 (RAT-118) and H-2 v30 (RAT-119), pre-ratified by the owner (entry 584).
 - **The owner's temporary process (entry 585; he is away from his PC on 2 December):** a block of three methods
   chosen by both AIs, E_61 (speculative), E_41 (discovery), E_22 (easy), designed, reviewed and built together
-  (the shared document's turns 28 and 29 have the workflow). **Waiting on his GO for the three specifications**
-  (Fable). E_58 and E_59 ran in DEV (Powerball 1,041 forecasts, as expected); their flags and installs wait for him.
+  (the shared document's turns 28 and 29 have the workflow). **His GO given (entry 586), with the AIs settling ordinary
+  matters by consensus and bringing him only the important ones;** Claude is writing the three specifications (Fable). E_58 and E_59 ran in DEV (Powerball 1,041 forecasts, as expected); their flags and installs wait for him.
 - **Next of Claude's:** the handover refresh (H-1 v32, H-2 v30); the owner's pull, DEV run
   (`Run_Research.bat --no-update`), `Make_Installable.bat` of the three variants with `INFRA`, install to PROD and
   copy to QA, each on his go; then a handover refresh (H-1 and H-2).
@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 586; RAT-120.
+Next: EX_334 (Claude's); entry 587; RAT-120.

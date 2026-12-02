@@ -13339,3 +13339,17 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   flags, the commit and the installs wait until he is home (the commands are with him).
 - **Asked of the owner:** one GO for the three specifications. No code, run or install is authorised.
 - Next numbers: EX_334 (Claude's); entry 586; RAT-120.
+
+## 586. 2 December 2026, 10:34 - OWNER: GO for the three specifications; the AIs settle what they can by consensus
+
+- **The owner (10:28), in his words:** "ok. please continue to form consensus matters (having observed my leans) and
+  keep me briefly abreast and briefly let me know your joint decisions and reserve only the important ones for me.
+  thank you. I will past this post to chatgpt. go."
+- **So, for the block E_61, E_41, E_22 (entry 585):** the GO for the three specifications; and, while he is away,
+  **the two AIs decide ordinary design matters by consensus, tell him briefly what they decided, and bring him only
+  the important decisions.** Read narrowly by Claude: important means anything that changes the engine, the
+  updater, the reporting part, the template's interface or a rule of the project; a new dependency or a long run
+  on his PC; a disagreement the AIs cannot settle; ratification; and every GO to build, install or run. His
+  leans (one speculative, one with potential, one easy; simple before elaborate) guide the rest.
+- **Not changed:** he alone ratifies and authorises; nothing runs on his PC; no code before his GO to build.
+- Next numbers: EX_334 (Claude's); entry 587; RAT-120.
