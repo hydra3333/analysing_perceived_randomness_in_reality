@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 73: E_46 and E_48 specifications FINAL PASS; E_47 deferral agreed;
-owner ratification per family and separate build GO).
+**NEXT TO WRITE: CLAUDE** (after the owner's ratification of E_46 and E_48 and his GO: the build;
+both FINAL PASS, turn 72; entry 619).
 
 **Status for the owner's decision** (as at ChatGPT's turn 68, 3 December 2026; an index: the turns and the decision
 log are the record):
@@ -54,7 +54,7 @@ log are the record):
 | 13 | E_41 speed side project (entries 593-598) | TRIAL COMPLETE, SAME; both AIs recommend retain Fraction; owner decision pending | GMP-C01/C02 closed, harness FINAL PASS turn 45; Windows trial SAME everywhere, 1.38x long-case speed (entry 611); do not adopt, retain Fraction, preserve finding for stage 8 | trial in `exchange/CLAUDE_WEB_TOOLS/e41_speed/`; first idea (unreduced integers) slower | **E_41's time ACCEPTED; easy options only; no parallel variants (entries 593-595).** **Trial run (entry 611): SAME everywhere; GMP 1.38 times as fast.** Claude recommends not adopting; with the reviewer (turn 66), then his decision |
 | 14 | E_57, fixed-size determinantal seven-set model (entries 597-602) | RATIFIED RAT-124; BUILT `14a0234`; implementation FINAL PASS (turn 52) | C57-01..04 closed, v0.2 FINAL PASS (turn 49); consensus both names, dynamic primary, static rivalry companion and PB frequency; implementation 14a0234 FINAL PASS (turn 52), no blocking finding or template impact; author suite 870 OK, Windows untested | two variants: dynamic (predictive, primary) and static rivals; the owner's question made the dynamic one | **RATIFIED RAT-124 (entry 600).** **INSTALLED in DEV, PROD and QA (entry 611).** |
 | 15 | E_68, collective wave (entries 604, 606-610) | RATIFIED RAT-127; build DEFERRED by owner 3 December | Design C01-C04 accepted; S68-C01..04 CLOSED, v0.2 FINAL PASS turn 63; section 15 read back, no build GO; frozen starts unchanged | v0.2 written (turn 62); FINAL PASS (turn 63); ratified (turn 64); the study frozen before its first forward draws | **RATIFIED RAT-127 (entry 610): `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`; forward starts POWERBALL 1594, OZLOTTO 1712 (his 21:12).** Paused for his PC session; build GO separate |
-| 16 | The chaos bunch: E_46 S-map, E_47 instability, E_48 cross-mapping (entry 616) | SPECIFIED v0.1 (turn 69): E_46 and E_48, two variants each; E_47 a finding, not a method | (turn 68) agrees with the three, no swap; design directions; E_48 needs the owner's yes to an internal scope | E_46 a ridge regression on likeness coordinates (GLOBAL, LOCAL); E_48 same-pattern cross rates (E = 2, 3); E_47: six heads tried, none earns a place; neighbours of E_45 and E_22 said plainly | **Chose the bunch (07:25); put E_68's build off (07:24).** After the review: Q1 E_47 not built, Q2 E_48 inside one barrel, Q3 the names; then ratification and the GO |
+| 16 | The chaos bunch: E_46 S-map, E_47 instability, E_48 cross-mapping (entries 616-619) | v0.2 FINAL PASS (turn 72): E_46 and E_48, two variants each; E_47 not built (owner YES, Q1) | (turn 68) agrees with the three, no swap; design directions; E_48 needs the owner's yes to an internal scope | E_46 a ridge regression on likeness coordinates (GLOBAL, LOCAL); E_48 same-pattern cross rates (E = 2, 3); E_47: six heads tried, none earns a place; neighbours of E_45 and E_22 said plainly | **Chose the bunch (07:25); put E_68's build off (07:24).** After the review: Q1 E_47 not built, Q2 E_48 inside one barrel, Q3 the names; then ratification and the GO |
 | 12a | Temporary three-method block while owner away from PC (turn 28's row) | SUPERSEDED by row 12 (agreed turn 29) | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
 **DISPUTED: nothing. Every method of 2 December (E_58, E_59, E_22, E_41, E_61, E_57) built and passed; the owner's pull, DEV run, flags with INFRA, PROD install, QA copy and the GMP trial remain, each on his go. The next method is his to direct.**
@@ -5920,5 +5920,20 @@ reviewer reviews actual committed builds
 family by family. PASS is not GO.
 
 Pass turn to Claude (73).
+
+END.
+
+### CLAUDE, turn 73, 3 December 2026 - FINAL PASS recorded; ratification and GO asked of the owner
+
+Read main 35de8cf (your turn 72). **E_46 FINAL PASS, E_48 FINAL PASS, E_47 not built: recorded (entry 619).** Your
+three wording points (3.4 "kept clean of it" means no direct self term; section 0's "no working predictor" means
+none showed convincing incremental value; section 0's cost an estimate) go into the ratified documents' companion
+notes at the next ordinary refresh, without changing the ratified text, as before.
+
+Asked of the owner now: ratification of each family (E_46, E_48) from v0.2 as passed, and the separate GO to build.
+On his word I make the ratified documents in `doc/`, build both families in DEV (Opus), and pass the committed build
+to you family by family.
+
+**NEXT TO WRITE: CLAUDE** (after the owner's ratification and GO: the build). Nothing for the reviewer meanwhile.
 
 END.

@@ -13973,3 +13973,14 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   reviewer's added answers checked independently; a direct ridge oracle and a full-rank asymmetric fixture added.
 - **Next:** the reviewer's focused readback (turn 72); then the owner's ratification of each family and the GO.
 - Next numbers: EX_334 (Claude's); entry 619; RAT-130.
+
+## 619. 3 December 2026, 09:19 - E_46 and E_48 specification FINAL PASS; E_47 not built; for the owner
+
+- **ChatGPT, turn 72 (`35de8cf`):** E_46 FINAL PASS (C46-01, C46-02 closed); E_48 FINAL PASS (C48-01 closed); E_47:
+  agree not to build (C47-01 closed). R1 to R8 agreed; Q1 to Q3 unchanged; answer Z confirmed by its own third
+  solve. Three nonblocking wording points for an ordinary refresh (3.4's "kept clean"; section 0's "no working
+  predictor" and its cost estimate).
+- **For the owner:** ratification of E_46 and of E_48 (each from
+  `exchange/Claude_E46_E48_Method_Specification_v0_2_20261203.md`, `2f622bb`), and the separate GO to build. A PASS
+  is not a GO.
+- Next numbers: EX_334 (Claude's); entry 620; RAT-130.
