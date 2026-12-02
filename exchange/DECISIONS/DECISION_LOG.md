@@ -13864,3 +13864,17 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   folder is his to delete.
 - **Next:** the E_68 study build, on the owner's separate GO; then a handover refresh. Next numbers: EX_334
   (Claude's); entry 612; RAT-128.
+
+## 612. 2 December 2026, 23:30 - OWNER: refresh both handovers; H-1 v34 and H-2 v33 candidates
+
+- **The owner, 23:30 (to Claude):** "please update your handover docs, i will ask chatgpt to do the same."
+- **ChatGPT (`dad2877`):** its candidate `exchange/HANDOVER_2026_12_02c/ChatGPT_Reviewer_Handover_H2_v33_20261202.md`
+  (H-2 v32 with its pointers refreshed, a new section 6O and section 7). It records the reviewer's agreement with
+  closing the GMP side project (keep `Fraction`, no new dependency) and **the owner's decision not to install
+  free-threaded Python** (the engine is serial; a parallel engine stays a roadmap stage 8 option).
+- **Claude:** `exchange/HANDOVER_2026_12_02c/Claude_Primary_Handover_H1_v34.md` and its introductory blurb (H-1 v33
+  with its header and sections 0, 4, 6, 7, 8 and 9 brought up to date: the E_68 study ratified and its build on
+  the owner's GO; the PC session of entry 611; the GMP result; the evening's lessons; the numbers line, which had
+  been stale in v33, corrected).
+- **Next:** each AI reads the other's candidate; then the owner's ratification. Next numbers: EX_334 (Claude's);
+  entry 613; RAT-128.

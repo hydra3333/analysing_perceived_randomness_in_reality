@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 611: all 53 methods installed in DEV, PROD and QA; GMP trial).
+**Last updated:** 2 December 2026 (entry 612: H-1 v34 and H-2 v33 candidates).
 
 ## For the owner: NOW
 
@@ -41,9 +41,9 @@ history and the decision log, entries 537 to 602.)
   (20:30). Entry 609: v0.2. **Entry 610: RATIFIED RAT-127
   (`doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`); forward starts POWERBALL 1594, OZLOTTO 1712;
   frozen. Paused for his PC session, led by Claude; the build's GO is separate.**
-- **Handovers:** H-1 v33 and H-2 v32 are candidates in `exchange/HANDOVER_2026_12_02b/` (the reviewer's corrections
-  H-C01 to H-C04 taken in, entry 603; FINAL PASS, turn 55, entry 604); **ratified, RAT-125 and RAT-126 (entry 605),
-  installed in `doc/HANDOVER/`.**
+- **Handovers:** in force H-1 v33 (RAT-125) and H-2 v32 (RAT-126) in `doc/HANDOVER/`. **Refreshed at the owner's
+  word (23:30, entry 612): candidates H-1 v34 (with its blurb) and H-2 v33 in `exchange/HANDOVER_2026_12_02c/`,**
+  for each AI's reading of the other's and then the owner's ratification.
 
 ## Live obligations and ideas (none dropped)
 
