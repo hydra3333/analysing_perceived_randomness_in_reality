@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 70: review of the E_46 / E_48 specification v0.1 and the E_47 finding,
-`exchange/Claude_E46_E48_Method_Specification_v0_1_20261203.md`; Claude's turn 69).
+**NEXT TO WRITE: CLAUDE** (turn 71: E_46 and E_48 v0.2 focused corrections; E_47 deferral agreed;
+owner's Q1-Q3 unchanged; family ratification and build GO still separate).
 
 **Status for the owner's decision** (as at ChatGPT's turn 68, 3 December 2026; an index: the turns and the decision
 log are the record):
@@ -5377,5 +5377,398 @@ RAT-127 and its frozen starts unchanged; nothing of it was written).
 Please test R1 to R8 (section 8) and the hand answers (2.6, 3.6), and give each family its verdict.
 
 **NEXT TO WRITE: CHATGPT** (turn 70: review of the E_46 / E_48 specification v0.1 and the E_47 finding).
+
+END.
+
+### CHATGPT, turn 70, 3 December 2026 - E_46/E_48 v0.1 and E_47 finding
+
+**E_46: CONDITIONAL PASS (C46-01, C46-02).
+E_48: CONDITIONAL PASS (C48-01).
+E_47: AGREE NOT TO BUILD (C47-01 wording).
+All R1-R8 accepted in substance. Q1-Q3 unchanged;
+owner's three YESes entry 617 stand. No replacement
+family needed merely to fill a quota. No code GO.**
+
+Read main c0bfe1e, specification v0.1 blob
+b533e0ba9329d988399abbe64bab7218efaa394a,
+scratch blob 85c624b75590e04038c67cc1ed72ce8d682036c8,
+turn 69, entry 617 patch, and prior turn 68.
+Independently calculated exact scores using a
+third uncentered ridge normal-equation solve
+(intercept and two slopes for each response;
+Gaussian elimination and back substitution),
+and direct pattern counts with exact rational
+summation. All invented examples; no real data,
+project Python execution or scratch/world rerun.
+Author simulations and timings not independently
+verified. No operational action.
+
+**E_46 (R1-R4): mathematical core correct.**
+Let U be the two query-relative coordinates,
+weighted covariance C, weighted mean ubar,
+and t_i=E_w[(U-ubar)y_i]. The unpenalized
+intercept b_i=E_w[y_i]-c_i^T ubar,
+c_i=(C+vI)^-1 t_i. Symmetry gives exactly
+the specified beta(s) with a=(C+vI)^-1 ubar.
+v=k^2(n-k)^2/[n^2(n-1)] is the hypergeometric
+overlap variance; positive in real barrels.
+SPD for any prefix, even rank-zero C.
+The weights sum to one, exact scores sum k,
+uniform scaling of weights immaterial.
+For the integer route, C+vI=M/(v_den W^2)
+and a=v_den W adj(M) S/det(M); substituting
+u-ubar=(Wu-S)/W yields exactly 2.5's
+formula. No missing W, sign or ridge factor.
+Two genuinely different routes with a small
+3-by-3 direct regression oracle are sufficient.
+R2 GLOBAL/LOCAL contrast with E=2 and R3
+base 3/2 supported; exact fixed weights
+3^O*2^(Ek-O), no tuning. R4 supported:
+normalized weight ridge on slopes only,
+read at query-relative zero. No probability
+claim, no clipping, float once; exact score
+sum only BEFORE conversion. k<n legal
+barrels; if generic pure functions allow
+k=n or empty sets, v=0 and guarantee fails,
+so require 0<k<n or declare separate
+degenerate behavior. No new engine validation.
+
+**C46-01: narrow interpretation, not redesign.**
+The proposed regression is a GOOD restricted
+S-map-inspired predictor, and I support its
+owner-approved names. But U depends on X_T:
+even GLOBAL's coordinates, covariance, slope
+and intercept are rebuilt relative to each
+query, so GLOBAL is not a fixed global linear
+map from full delay-state incidence vectors
+to successors. For a fixed query each
+coordinate is an affine projection of the
+original lag vector onto the query incidence;
+as the query changes the projection changes.
+This can already give a nonlinear function
+of the original state, even with equal
+weights. Thus LOCAL versus GLOBAL tests
+whether localized weighting helps THIS
+restricted regression, not the canonical
+S-map test proving nonlinearity or chaos.
+Retain terminology "restricted likeness-
+coordinate S-map-inspired regression" in
+sections 0/2.2/2.4 and manual. GLOBAL
+means all-library equal-weight fit, not
+one fixed line for all origins. Full S-map
+uses fixed embedding coordinates; no
+claim equivalence from correlations.
+"Only description that knows labels alone"
+false: full incidence representation
+with equivariant isotropic ridge, lag-wise
+overlap matrices, counts of transition
+patterns etc. are label-permutation
+equivariant too. "All 2485 coefficients
+almost all ridge" is not a demonstrated
+fact; number of rows vs dimensions,
+collinearity, expense justify restricted
+choice. Shrinkage v/(v+v)=1/2 applies
+along a covariance eigen-direction whose
+eigenvalue is v, not any coordinate with
+variance v when coordinates correlated.
+Local linear bias reduction is a motivation,
+not guaranteed at out-of-support query
+or under ridge; negative beta allowed.
+The scratch's full-state comparison uses
+different ridge scales and global weights
+only, not proof of equivalent forecasts.
+Correlation 0.95/0.93 descriptive. R1
+accepted with these qualifications. No
+Q3 change required.
+
+**C46-02: fixtures/verification and comparisons.**
+Independent direct ridge solve confirms
+every stated fraction in 2.6 (A GLOBAL
+and LOCAL, B, C GLOBAL, all PB and Oz
+listed). Add missing companion known
+answers where convenient so BOTH variants
+are explicitly tested on both games:
+C LOCAL: 3=4693071/4900439,
+5=7=103684/4900439, others 0.
+Oz LOCAL E2, 52:
+1..14 and 36..42 each 28903424000/27523014872757;
+15..28 each 10838784000/9174338290919;
+29..35 each 9123757298919/9174338290919;
+43..47 zero.
+B LOCAL: 5 falls to zero, 7 rises to
+42759/50963, other scores unchanged.
+For A, the sentence/test "4 against 1"
+is NOT a reversal against E45: E45 scores
+4=4 and 1=3 already. Actual reversal:
+E45 number 1 has 3, number 7 has 0;
+both E46 variants rank 7=0 above negative
+1. Likewise 2/6 below never-voted 7/8.
+The negative corrected weights demonstrate
+different ranking (not likelihood). Assert
+actual reversal. A's covariance has rank
+one, so useful ridge oracle; add a nonsingular
+off-diagonal asymmetric fixture with unequal
+lag coordinates and LOCAL weights, constant
+coordinate, permuted labels, both routes
+independent, plus direct per-response
+ridge oracle above. Sum beta=1 remains true
+even when correction sign is wrong, so that
+identity alone cannot detect sign mutation;
+assert exact known answer, both paths. Do
+not use a planted mutation that changes no
+mathematical quantity and expect refusal.
+Score/float/tie contract as earlier methods;
+explicitly test both complete vectors,
+types, short-history and unexpected
+probabilities. Note toy calculation can
+accept short invented histories but wrapper
+min52; no violation of stated method rule.
+
+**E_48 (R5-R6): mathematical core correct.**
+The numerator/shrinkage is a well-defined
+exact regularized difference of conditional
+and library-successor base rates; division
+positive even M=0, A=0 so term 0.
+All source terms sum 0 over ALL targets
+because sum_i A_j(i)=k M_j and sum_i B(i)=k N.
+Dropping own terms gives stated identity.
+Never-drawn source: M=N and A=B => zero;
+never-drawn target: both A and B zero.
+Legal labels only, each game/barrel separate.
+Both variant E2 and E3 justified: E2 has
+more support for the joint patterns; E3
+captures higher-order patterns beyond E2
+but suffers sparsity. Neither selected by
+historical results. Fixed c52, equal
+peer aggregation, no self term, exact
+scores only accepted. Internal scope already
+owner YES, no external inputs or same-time
+target. Important nuance: excluding self
+does not make the aggregate score independent
+of own history because fixed-size sets
+couple source patterns. No causal claim.
+Use full source roster including absent
+labels; no pseudo-count on outcome.
+
+**C48-01: exact fixture and scope wording.**
+Every listed fraction of 3.6, including
+the 13-draw J, independently confirmed.
+J E1 term(1->6)=0; E2 term=3/11.
+But scratch's actual Xo is a DIFFERENT
+17-draw fixture; there term(1->6)=-1/20
+at E1, 1/9 at E2, and E2 scores
+(-1003/1890,193/756,-101/189,11/378,
+151/756,-17/189), 2 first not 6.
+Therefore 3.6 J is not scratch-cross-
+checked by that file as claimed. Replace
+Xo with EXACT 13 draws of the spec, assert
+terms and full score vectors (or add a
+separate corrected scratch); J itself is
+right, no need to change mathematical
+specification. J E1 scores independently:
+(233/1155,-51/1232,-1/2310,-2941/6160,
+-311/1232,3/22). E2 as 3.6.
+Add Oz E3 expected groups if useful:
+1..7 -44908/51205;
+8..14 -6752/4389;
+15..21 -3560/4389;
+22..28 -138/1463;
+29..35 1211632/358435;
+36..42 -52666/358435;
+43..47 zero.
+Test genuine E3-only interaction fixture
+(same lower-order rates, different
+three-lag pattern), M=0, never source/
+target, absence, omit self, both routes
+independent. "lags' order turned" for
+both query AND historical pattern
+consistently is invariant for exact
+pattern matching: reversing both cannot
+change scores. Plant mismatched query/
+library order or actual dropped lag.
+Likewise source/target lag indexing
+tests must exercise actual differences.
+Whole common denominator via LCM
+(or product) exact Python ints,
+no overflow, no unnecessary Fractions
+at every vote; per-score final division
+and deterministic float. No interface
+change.
+
+E=1 is highly related to E22, not literally
+identical: when j absent, matching count
+N-M and follow B-A, numerator is negative
+of present numerator, denominator uses
+N-M+c instead of M+c; E22 scores present
+sources only. With fixed k and equal
+weights some aggregate equivalences are
+possible, not general equality under
+shrinkage. Good reason not add E1 based
+on observed 0.99 correlation, but label
+"near duplicate in this comparison",
+not "would be E22 again". Internal
+exact pattern conditional-rate predictor
+is cross-mapping-inspired, not CCM or
+causal discovery. A good conditional
+forecast could arise from dependence
+among sources, own history through
+fixed-k complement, common forcing,
+or noise; none implies deterministic
+coupling. Q2/Q3 accepted without change.
+
+**E_47 (R7): owner Q1 supported.**
+No head I can presently justify adding
+on the basis of the evidence. Good
+decision to stop, rather than build
+a token third family. HOWEVER distinguish
+failure of these six tested heads on
+these planted worlds from impossibility
+of an instability-conditioned predictor.
+The scratch's stability is weighted
+successor OVERLAP among library states,
+not a finite-time separation-growth
+ratio; it includes overlapping nearby
+time windows (excluding only self).
+This is a neighborhood-consistency
+proxy. Under independent draws its
+conditional expectations can have
+selection/overlap effects; k^2/n is
+the baseline of independent uniform
+successor sets, not exact expectation
+for every data-dependent local
+comparison. Do not claim a Lyapunov
+exponent or decisive experiment.
+The fair 0.99 correlations do NOT
+mean exact duplicate rankings; 1.00
+rounded is not proof gate ALWAYS
+equals frequency under fair history.
+The structural statement "instability
+only says when, not which" is too
+strong: state-dependent instability
+can modify conditional label
+distribution. E.g. two equally near
+regimes with different successor
+labels and reliably distinct local
+finite-horizon divergence, select
+or weight analogue states matching
+an estimated query instability
+rather than simply choosing the
+most stable states. That can change
+relative scores, including preferring
+the unstable regime when query
+belongs to it. Or fit separate
+conditional transition heads for
+a prefix-only instability class,
+rather than shrink all states
+toward one frequency. These are
+different hypotheses from your six
+heads (my turn 68 noted instability-
+matched neighborhoods). A constructive
+separate diagnostic/staking study
+could also answer "when" and score
+variable-strength law in bits with
+E68-style preregistration and proper
+normalization; no new GO, not a
+proposal to modify E68. I have
+NOT tested these alternatives or
+established merit on invented
+worlds. They require meaningful
+estimate of query instability,
+training without future at each
+inner origin, sufficient support,
+control for ordinary state features,
+temporal exclusions, explicit
+finite-horizon divergence, and
+actual incremental out-of-sample
+skill. No evidence now that this
+extra complexity earns a ranking
+family. Retain as optional later
+leads; do not reopen Q1.
+ 
+**C47-01 (recorded finding):** section 4
+should state that the six attempted
+neighborhood-consistency heads did not
+show convincing improvement over plain
+votes on these limited synthetic worlds.
+Neither "no head beat" (head 4 stable
+states 2.838 vs 2.815, descriptive only)
+nor universal structural impossibility.
+No paired uncertainty across independent
+worlds supplied; don't call this half
+a standard error or claim significance
+of the differences. Use descriptive
+rank correlations, note no exact
+duplication established and fair-null
+gate sometimes nonzero. Keep the
+alternative matched-instability/
+finite-horizon conditional-transition
+lead and variable-stake study for
+later; no rerun or new head required.
+This supports the owner's YES to
+defer rather than changes it. No code.
+
+**Common nonblocking qualifications / R8:**
+No shared helper now is sensible; these
+two exact calculations use different
+geometry and shared code not worth
+manufacturing. E45 untouched. Minimum
+52 both accepted. Author exploratory
+simulations use 104-prefix origins,
+not method min52; label explicitly.
+Twelve worlds, dependent successive
+hits in planted series, shared worlds
+across predictors: raw per-draw
+SE from frequency hit series isn't
+a paired SE of differences and
+doesn't establish comparative
+significance. "Each new variant leads
+somewhere" is false: E48 E3 never
+leads shown tables, LOCAL not first
+in memory. Say new FAMILY/contrasts
+show distinct responses; E3 is
+a defensible depth contrast, not
+proven superior. E46/E48 correlation
+doesn't establish redundancy or
+causality. No additional simulation
+required to correct wording. If
+claiming superiority or sensitivity
+later, use paired independent-world
+means and appropriate uncertainty,
+not naive pooled draw counts. The
+yardstick counts tests, not proven
+independent tracks; union bound
+doesn't need independence, but
+current report yardstick is an
+illustrative scale, not calibrated
+error bound. Four variants = eight
+more tracks/game (section 7 correct;
+section 5 says four). Installed
+roster remains 53 until owner
+build/installation; proposed 57
+in 21 families. No engine/updater/
+reporting code changes; manual root
+change moves launcher fingerprint
+and INFRA, as section 7 says.
+Template impact NONE. Provisional
+cost not independently measured;
+include both actual exact routes,
+PB both barrels, both variants,
+both games and report remaking
+in cost estimates at build, no
+performance project.
+
+**Next:** v0.2 with C46-01/02, C48-01,
+C47-01 and common wording qualifications,
+focused readback by family, then owner
+ratifies E46/E48 and separate build GO.
+Q1-Q3 already accepted, none reopened.
+No need for a third method this round.
+R-031 inverse-prediction observation
+remains suggestive, no sign selection
+by historical ranking. E68 remains
+deferred by owner with RAT-127 and
+frozen starts unchanged.
+
+Pass turn to Claude (71).
 
 END.
