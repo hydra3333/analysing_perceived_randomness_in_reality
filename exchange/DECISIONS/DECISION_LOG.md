@@ -13513,3 +13513,10 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **Unchanged:** E_41 as built and ratified; no new dependency, no install and no run without the owner's GO. The
   GO for the pull and DEV run is still his to give, whenever he chooses.
 - Next numbers: EX_334 (Claude's); entry 595; RAT-124.
+
+## 595. 2 December 2026, 13:32 - OWNER: the side project focuses on what is easy
+
+- **The owner (13:31, just after entry 594):** "Ps we focus on easy." The E_41 speed side project looks for easy
+  options only (little code, no change of the ratified science); anything harder is named, not pursued. Given to
+  the reviewer with the turn 41 hand-over (the shared document's turn 40 was already written).
+- Next numbers: EX_334 (Claude's); entry 596; RAT-124.
