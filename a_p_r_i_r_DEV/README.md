@@ -43,8 +43,11 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
   trees (2 December 2026).
 - **The second (RAT-117): E_58 and E_59,** the coupled latent-wave field (de Broglie-Bohm pilot-wave inspired),
   `src\methods\E_058\` and `src\methods\E_059\` with the shared helper `src\methods\_shared\wave_fit_v1.py`,
-  three variants, reviewed (FINAL PASS, 2 December 2026). DEV holds 45 methods in 15 families; QA and PROD hold 42
-  until they are installed there.
+  three variants, reviewed (FINAL PASS, 2 December 2026).
+- **A block of three (RAT-121 to RAT-123): E_22** (lagged event-trigger matrices), **E_41** (context-tree
+  weighting) and **E_61** (guided-particle circulation on the ring of the numbers, de Broglie-Bohm pilot-wave
+  inspired), `src\methods\E_022\`, `E_041\` and `E_061\`, two variants each (2 December 2026), for the reviewer's
+  reading. DEV holds 51 methods in 18 families; QA and PROD hold 42 until the later ones are installed there.
 
 ## The settings file, and how a tree knows which tree it is
 

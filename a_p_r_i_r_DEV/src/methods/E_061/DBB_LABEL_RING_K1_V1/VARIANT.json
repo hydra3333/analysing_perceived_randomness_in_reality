@@ -1,0 +1,24 @@
+{
+  "family": "E_061",
+  "variant": "DBB_LABEL_RING_K1_V1",
+  "title": "E_61 - Guided-Particle Circulation on the ring of the numbers (de Broglie-Bohm pilot-wave inspired)",
+  "description": "Variant DBB_LABEL_RING_K1_V1: a wave with one crest travelling round the ring of the numbers, in either direction; the primary variant, declared in advance; its fixed settings are the DBB_LABEL_RING_K1_V1 line of E_061/variants.py; the calculation is E_061/core_v1.py with _shared/wave_fit_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_061/__init__.py",
+    "E_061/core_v1.py",
+    "E_061/variants.py",
+    "_shared/wave_fit_v1.py"
+  ]
+}
