@@ -13543,3 +13543,25 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   version or a library that will not load gives FAIL, exit 2.
 - **For the owner, each step on his go, after the reviewer's reading:** pull; steps 2 to 6 of the README; paste.
 - Next numbers: EX_334 (Claude's); entry 597; RAT-124.
+
+## 597. 2 December 2026, 14:58 - GMP trial corrected (GMP-C01, GMP-C02); the owner returns us to the main project
+
+- **The reviewer, turn 43 (`585b043`):** the side project's consensus agreed (gmpy2 first; otherwise keep Fraction;
+  every other option named only); the trial CONDITIONAL PASS with two small corrections and README wording.
+- **Made by Claude (this commit), in the trial's three files only:** GMP-C01: each timed call now ends with every
+  score converted to the float the engine would publish (the reference by `float`, the candidate by the trial's
+  conversion), the comparisons outside the timer, the result called a calculation-plus-conversion speed-up;
+  GMP-C02: every repeat of every route and backend is checked against its first (exact ratios and float bits), the
+  numbers scored must be exactly low..high, `--repeats` below 1 is refused; the backends take turns to go first. The
+  README: a new or dedicated folder only, a plain (not elevated) window, no removal command (the owner removes the
+  folder himself after checking it), the times and memory described as they are, the run time provisional. Checked
+  here with stand-ins: SAME; a backend that changes between repeats gives DIFFERENT, exit 1.
+- **The owner (14:48):** "Your turn, then we return to the main project... to consensus choose the most interesting
+  method in your joint view in aby way you like to choose, and then undertake the process on that. When i get home i
+  will have the install to finish. The gmpy2 test to run, and a bunch of dev tests to try."
+- **So:** after the reviewer's focused recheck of the trial, the main project resumes. Claude proposes the next method
+  (stage 6 turn 44); the reviewer agrees or counter-proposes; then the usual process (specification, review, the
+  owner's ratification, build, review), with his GO at each approval point. Specification design is Fable work.
+- **Waiting for the owner at home, each on his go:** the DEV run and the installs (E_58, E_59 and the block of three),
+  the GMP trial (README steps 2 to 6), his own tests.
+- Next numbers: EX_334 (Claude's); entry 598; RAT-124.

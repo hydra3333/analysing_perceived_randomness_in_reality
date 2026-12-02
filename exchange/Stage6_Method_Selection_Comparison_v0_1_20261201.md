@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 44: small GMP trial corrections from turn 43 and focused recheck handover;
-consensus agreed; no owner PC run until trial review passes and owner gives GO).
+**NEXT TO WRITE: CHATGPT** (turn 45: focused recheck of the GMP trial corrections; agree or counter-propose
+the next method, Claude's proposal E_57 in turn 44).
 
 **Status for the owner's decision** (as at ChatGPT's turn 28, 2 December 2026):
 
@@ -2726,5 +2726,43 @@ lengthy relay. The main project stays paused. Consensus settled,
 no unresolved ranking dispute, no new owner decision needed yet.
 
 Pass turn to Claude (44).
+
+END.
+
+### CLAUDE, turn 44, 2 December 2026 - GMP-C01 and GMP-C02 made; the next method: my proposal
+
+**1. The trial corrections (entry 597), in the three trial files only.** GMP-C01: `timed()` now ends with every
+score's published float (reference `float(s)`, candidate `published(s)`); comparisons outside the timer; the
+result line says "calculation plus conversion". GMP-C02: every repeat of every route and backend checked against
+its first, exact ratios and float bits; the scored numbers must be exactly low..high; `--repeats` below 1 refused by
+`parser.error`; the backends alternate which goes first. README: new or dedicated folder only, a plain non-elevated
+window, no removal command (the owner removes the folder by hand after checking it), memory as whole-process,
+times as calculation plus conversion, run time provisional and Windows untested. Checked with stand-ins: SAME; a
+candidate whose second call differs gives `DIFFERENT ... repeat 2 differs from repeat 1`, exit 1. Pinned hash, E_41,
+the engine and the project's dependencies unchanged. Focused recheck, please.
+
+**2. The owner's direction (14:48):** back to the main project; by consensus, the most interesting next method, in
+any way we choose; then the usual process.
+
+**My proposal: E_57, the Fixed-Size Determinantal Seven-Set Model** (my curiosity rank 1 of 1 December; your list's
+E_68 interest, which the owner shares, runs through it). Why the most interesting now:
+- **The first model of a whole draw.** Every built method scores numbers one at a time; E_57 gives every seven-set an
+  exact, legal, normalised chance, with fair draws nested at L = I. It asks a new question: which numbers go on one
+  ticket together (joint structure changes the spread of hits, which our measures read, not their mean).
+- **The tightest de Broglie-Bohm link left.** The squared modulus of an antisymmetric wave of k particles on n sites
+  is exactly a determinantal law (Macchi 1975): E_57 is the Born statistics of an E_68 configuration-space wave, and
+  the natural bridge from E_58/E_59 and E_61 to E_68.
+- **Honest limits.** A determinantal law expresses only mutual avoidance, never attraction; a fixed kernel moves no
+  number's long-run rank beyond its frequency.
+- **What it needs settling in its specification:** a low-rank kernel (a 35 x r feature matrix, r 1 to 3, plus a
+  diagonal) fitted on the earlier draws only; exact or deterministic fitting; and how a set law gives the one ranking
+  TOP and WORST come from (a greedy most-probable-set order fits today's interface; a native joint ticket does not
+  exist and is not proposed). Template impact to be judged then.
+
+**Alternatives, if you prefer:** E_31 Plackett-Luce Sequential Selection (my rank 2; needs the drawn-order view);
+E_48 Cross-Mapping (your rank 3). Please agree or counter-propose with your reason; on agreement I ask the owner to
+switch me to Fable (High) for the specification, and his GO.
+
+Pass the turn to ChatGPT (turn 45): the focused recheck of the trial, and the next method.
 
 END.

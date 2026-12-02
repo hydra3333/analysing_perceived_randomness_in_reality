@@ -24,10 +24,12 @@ yours, after review.
   wheel for CPython 3.15 x64; pip installs that file or nothing.
 - `scratch_e41_integer_weights.py`: the first idea (exact, but slower; not part of the trial).
 
-## Running it (Windows, a plain command window; each step on your go)
+## Running it (Windows, a plain command window, not "Run as administrator"; each step on your go)
 
 The trial gets its own throwaway environment in `D:\DELETE_ME\e41_gmp_trial\`, made from the same Python 3.15.2 as
-DEV's. DEV's own environment is only used to start Python; nothing is installed into it.
+DEV's. DEV's own environment is only used to start Python; nothing is installed into it. **That folder must be new
+(or one you know was made for this trial and nothing else):** if it already exists and you are not sure what it is,
+stop and choose another name, changing it in every command below; never reuse an environment of unknown origin.
 
 1. Pull the repository as usual (this brings the three files; nothing else changes).
 
@@ -49,7 +51,7 @@ DEV's. DEV's own environment is only used to start Python; nothing is installed 
 
    Expected last line: `RESULT: SAME on the small cases ...`.
 
-5. The full trial (about one to two minutes):
+5. The full trial (about one to two minutes on this workspace's measurements; provisional, not yet tried on Windows):
 
        D:\DELETE_ME\e41_gmp_trial\.venv\Scripts\python.exe -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\e41_speed\e41_gmp_trial.py" --backend gmp
 
@@ -57,9 +59,8 @@ DEV's. DEV's own environment is only used to start Python; nothing is installed 
 
 6. Paste the whole output of steps 4 and 5 to Claude.
 
-7. Afterwards, when you choose, remove the throwaway folder:
-
-       rmdir /s /q D:\DELETE_ME\e41_gmp_trial
+7. Afterwards, when you choose, remove the throwaway folder yourself (for example in Explorer), after checking that
+   it is `D:\DELETE_ME\e41_gmp_trial` and holds only `.venv` and `pip_cache`. No removal command is given here.
 
 ## Reading the output
 
@@ -67,7 +68,12 @@ DEV's. DEV's own environment is only used to start Python; nothing is installed 
 - `RESULT: DIFFERENT ...` (exit code 1): stop. Nothing about speed is claimed; paste the output.
 - `FAIL: ...` (exit code 2): gmpy2 is missing (with `--backend gmp`), of another version, or will not load. Paste it.
 - The header names the Python, the backend with its GMP version, and E_41's core with its SHA-256, so the result says
-  exactly which code it is about. The peak memory line is the whole process, GMP included.
+  exactly which code it is about.
+- Each case is run three times (the long cases), the two backends taking turns to go first; every repeat must give
+  the same exact answers, or the result is DIFFERENT.
+- The times are the calculation plus the conversion of every score to the float the engine would publish (the
+  median of the repeats). They are not the time of a whole research job.
+- The peak memory line is the whole process, both backends together, GMP included: not a comparison of the two.
 
 ## What the result decides
 

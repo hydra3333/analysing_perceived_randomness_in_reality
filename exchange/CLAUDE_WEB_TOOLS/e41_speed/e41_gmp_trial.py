@@ -130,11 +130,18 @@ def long_cases():
     return cases
 
 
-def timed(function, *arguments):
-    """(result, seconds) of one call."""
+def timed(function, convert, *arguments):
+    """One timed call that ends with every score converted to the float the engine would publish (the reviewer's
+    GMP-C01): the reference as the engine does it, float(score); the candidate by published(), the conversion it
+    would need.
+
+    function: a route of a core copy.  convert: float or published.  arguments: the route's arguments.
+    Returns (scores, {number: published float}, seconds); the comparisons are made outside the timed part.
+    """
     start = time.perf_counter()
-    result = function(*arguments)
-    return result, time.perf_counter() - start
+    scores = function(*arguments)
+    floats = {number: convert(score) for number, score in scores.items()}
+    return scores, floats, time.perf_counter() - start
 
 
 def peak_memory_megabytes():
@@ -197,6 +204,8 @@ def main():
     parser.add_argument('--quick', action='store_true', help='the toys and the fixture only')
     parser.add_argument('--repeats', type=int, default=3, help='timed runs of each long case (default 3)')
     options = parser.parse_args()
+    if options.repeats < 1:
+        parser.error('--repeats must be 1 or more')
 
     mpq, backend = choose_backend(options.backend)
     print('E_41 GMP trial (invented draws only; nothing is written)')
@@ -213,24 +222,40 @@ def main():
     long_names = {case[0] for case in long_cases()}
     for name, draws, low, high, depth in cases:
         repeats = options.repeats if name in long_names else 1
+        backends = [('reference', reference, float)] + ([('gmp', candidate, published)] if candidate else [])
+        roster = list(range(low, high + 1))
         line = []
-        results = {}
-        for label, module in (('reference', reference), ('gmp', candidate)):
-            if module is None:
-                continue
+        results, floats, times = {}, {}, {}
+        for repeat in range(repeats):
+            # The backends' order alternates from one repeat to the next, to balance the timings.
+            for label, module, convert in (backends if repeat % 2 == 0 else backends[::-1]):
+                for route in ROUTES:
+                    scores, published_floats, seconds = timed(getattr(module, route), convert, draws, low, high,
+                                                              depth)
+                    times.setdefault((label, route), []).append(seconds)
+                    wanted_type = Fraction if label == 'reference' else type(mpq(1, 2))
+                    problem = None
+                    if sorted(scores) != roster:
+                        problem = f'the numbers scored are not exactly {low}..{high}'
+                    elif any(type(score) is not wanted_type for score in scores.values()):
+                        problem = f'a score is not a {wanted_type.__name__}'
+                    elif (label, route) in results and (
+                            {n: exact_ratio(s) for n, s in scores.items()}
+                            != {n: exact_ratio(s) for n, s in results[label, route].items()}
+                            or {n: f.hex() for n, f in published_floats.items()}
+                            != {n: f.hex() for n, f in floats[label, route].items()}):
+                        problem = f'repeat {repeat + 1} differs from repeat 1'           # the reviewer's GMP-C02
+                    if problem:
+                        print(f'DIFFERENT: {name} depth {depth} {label} {route}: {problem}')
+                        differences += 1
+                    if (label, route) not in results:
+                        results[label, route], floats[label, route] = scores, published_floats
+        for label, _, _ in backends:
             for route in ROUTES:
-                times = []
-                for _ in range(repeats):
-                    scores, seconds = timed(getattr(module, route), draws, low, high, depth)
-                    times.append(seconds)
-                results[label, route] = scores
-                totals[label, route] += statistics.median(times) if name in long_names else 0.0
-                wanted_type = Fraction if label == 'reference' else type(mpq(1, 2))
-                if any(type(score) is not wanted_type for score in scores.values()):
-                    print(f'DIFFERENT: {name} depth {depth} {label} {route}: a score is not a {wanted_type.__name__}')
-                    differences += 1
+                middle = statistics.median(times[label, route])
                 if name in long_names:
-                    line.append(f'{label} route {ROUTES.index(route) + 1} {statistics.median(times):.3f}s')
+                    totals[label, route] += middle
+                    line.append(f'{label} route {ROUTES.index(route) + 1} {middle:.3f}s')
         # The two routes of the reference must agree (they did when E_41 was reviewed).
         same_routes = ({n: exact_ratio(s) for n, s in results['reference', ROUTES[0]].items()}
                        == {n: exact_ratio(s) for n, s in results['reference', ROUTES[1]].items()})
@@ -243,15 +268,17 @@ def main():
         if candidate is not None:
             for index, route in enumerate(ROUTES, start=1):
                 ref, gmp = results['reference', route], results['gmp', route]
-                same = (sorted(ref) == sorted(gmp)
+                same = (sorted(ref) == sorted(gmp) == roster
                         and all(exact_ratio(ref[n]) == exact_ratio(gmp[n]) for n in ref)
-                        and all(published(ref[n]).hex() == published(gmp[n]).hex() for n in ref)
+                        and all(floats['reference', route][n].hex() == floats['gmp', route][n].hex() for n in ref)
+                        and all(floats['reference', route][n].hex() == published(ref[n]).hex() for n in ref)
                         and ranking(ref) == ranking(gmp))
                 line.append(f'route {index} GMP ' + ('SAME' if same else 'DIFFERENT'))
                 differences += not same
         print(f'  {name}, depth {depth}: ' + '; '.join(line))
 
-    print(f'  peak memory {peak_memory_megabytes() or 0:.0f} MB (0: not read on this system)')
+    print(f'  peak memory {peak_memory_megabytes() or 0:.0f} MB: the whole process, both backends together, not a '
+          f'comparison (0: not read on this system)')
     if differences:
         print(f'RESULT: DIFFERENT in {differences} comparison(s). Stop: no speed claim; paste this output to Claude.')
         return 1
@@ -264,12 +291,15 @@ def main():
         return 0
     reference_time = totals['reference', ROUTES[0]] + totals['reference', ROUTES[1]]
     gmp_time = totals['gmp', ROUTES[0]] + totals['gmp', ROUTES[1]]
+    print('  The times are the calculation and the conversion of every score to its published float (median of the '
+          'repeats); not a whole research job.')
     for index, route in enumerate(ROUTES, start=1):
         print(f'  long cases, route {index}: Fraction {totals["reference", route]:.2f}s, '
               f'GMP {totals["gmp", route]:.2f}s, '
               f'{totals["reference", route] / totals["gmp", route]:.2f} times as fast')
-    print(f'RESULT: SAME everywhere (exact ratios, published floats, rankings, both routes). Long cases, both routes: '
-          f'Fraction {reference_time:.2f}s, GMP {gmp_time:.2f}s: GMP {reference_time / gmp_time:.2f} times as fast.')
+    print(f'RESULT: SAME everywhere (every repeat; exact ratios, published floats, rankings, both routes). Long cases, '
+          f'calculation plus conversion, both routes: Fraction {reference_time:.2f}s, GMP {gmp_time:.2f}s: GMP '
+          f'{reference_time / gmp_time:.2f} times as fast.')
     return 0
 
 
