@@ -13680,3 +13680,32 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **Next:** the reviewer's focused readback (turn 55); then the owner's ratification of both handovers; then, when he
   is home, Claude leads him through the PC steps.
 - Next numbers: EX_334 (Claude's); entry 604; RAT-125.
+
+## 604. 2 December 2026, 17:07 - Handovers FINAL PASS; OWNER: E_68 next, start now
+
+- **The reviewer, turn 55 (`a0917a4`):** H-1 v33 and H-2 v32 FINAL PASS; H-C01 to H-C04 closed; ratification by the
+  owner recommended; its columns of status rows 13 and 14 filled and its row 12 cost note corrected.
+- **The owner (17:06):** "This turn process seems to be working well ? Your turn. The if we can do E_68 Lets start
+  that now." Claude's reading: **E_68 is chosen by the owner as the next method, with the GO for its specification
+  (design only; no code).** Specification design is Fable work: Claude asks him to switch first. The handovers wait
+  for his ratification.
+- **E_68, as catalogued (manual, Appendix D, entry 405):** a full configuration-space (entangled) wave, a provisional
+  identity; its dimensionality and identifiability problems are stated there; no physical entanglement of balls is
+  asserted. Both AIs and the owner named it an interest; E_57's set law is its natural bridge (a moving law on
+  configurations).
+- Next numbers: EX_334 (Claude's); entry 605; RAT-125.
+
+## 605. 2 December 2026, 17:07 - OWNER: the handovers ratified, RAT-125 (H-1 v33) and RAT-126 (H-2 v32)
+
+- **The owner (17:06):** "Handovers ratified".
+- **RAT-125:** `doc/HANDOVER/Claude_Primary_Handover_H1_v33.md`, SHA-256
+  `baf9b0884488cf5b922a81a2a0dd07757cf34bc51224f6cbbcac32c1f3058c56`;
+  blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v33_introductory_blurb.md`,
+  SHA-256 `11d4754c21be5f6669717e3b9a8ce36d7ba0599f7722a774f7d649acde146830`.
+- **RAT-126:** `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v32_20261202.md`, SHA-256
+  `299b811243941e9330e5706302aff13fad8eb038c0c99f7ae8844160ad588332`;
+  blurb `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v32_20261202_introductory_blurb.md`,
+  SHA-256 `e8ccf6ae1103fde2673425a95d1490a27beef8448f753c63b45adabc656d6433`.
+- Each is its candidate in `exchange/HANDOVER_2026_12_02b/` (`aac0ac9`) with only its status words (and, in H-2, its
+  pointers to H-1 v33 as ratified) changed. H-1 v32 (RAT-118) and H-2 v31 (RAT-120) are history.
+- Next numbers: EX_334 (Claude's); entry 606; RAT-127.

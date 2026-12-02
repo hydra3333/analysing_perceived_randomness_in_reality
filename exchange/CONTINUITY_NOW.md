@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 603: the handover candidates corrected; this page's NOW rewritten).
+**Last updated:** 2 December 2026 (entry 605: H-1 v33 and H-2 v32 ratified; E_68 next).
 
 ## For the owner: NOW
 
@@ -37,10 +37,11 @@ history and the decision log, entries 537 to 602.)
   disagreement, ratification, every GO) go to him; phone-size messages. It ends when he says so.
 - **Stage 6:** the shared document `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md` (its status table
   is an index; the turns and the log are the record). **The next scientific method is the owner's to direct;** E_68
-  is of interest to all three (E_57 is its bridge). Selection by RAT-112 with his relay, or by the AIs' consensus if
-  he says so again.
+  is of interest to all three (E_57 is its bridge). **The owner chose E_68 (17:06, entry 604): its specification
+  next (design only), on Fable.**
 - **Handovers:** H-1 v33 and H-2 v32 are candidates in `exchange/HANDOVER_2026_12_02b/` (the reviewer's corrections
-  H-C01 to H-C04 taken in, entry 603); until ratified, H-1 v32 (RAT-118) and H-2 v31 (RAT-120) are in force.
+  H-C01 to H-C04 taken in, entry 603; FINAL PASS, turn 55, entry 604); **ratified, RAT-125 and RAT-126 (entry 605),
+  installed in `doc/HANDOVER/`.**
 
 ## Live obligations and ideas (none dropped)
 
@@ -66,15 +67,15 @@ history and the decision log, entries 537 to 602.)
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v32** (RAT-118, entry 584): `doc/HANDOVER/Claude_Primary_Handover_H1_v32.md`, SHA-256
-  `c2aefc3658212b7c81bcd130b1ba1c94bd90bb7c2ea2ca1f41e064d36a4b3e01`; blurb
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v32_introductory_blurb.md` (SHA-256
-  `3a544f355db06c8c06e4a5ca111a85f071071164cd29ac8b282d033d5f201081`); then the decision log from entry 570. H-1 v31
-  (RAT-114) is history.
-- **For the reviewer: H-2 v31** (RAT-120, entry 588): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v31_20261202.md`
-  (SHA-256 `6cfbb30b9f7851ef4b1d85ceb52d9367942bc81c6b666d617216ea3c1571e404`) and its blurb beside it (SHA-256
-  `afa73da0d592a54a7d1eeb15b8733f7f8f1fcd8e29c1f1566c378ca6452e42c2`); its section 0A says how the shared
-  document and the temporary process work. H-2 v30 (RAT-119) is history.
+- **For Claude: H-1 v33** (RAT-125, entry 605): `doc/HANDOVER/Claude_Primary_Handover_H1_v33.md`, SHA-256
+  `baf9b0884488cf5b922a81a2a0dd07757cf34bc51224f6cbbcac32c1f3058c56`;
+  blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v33_introductory_blurb.md`
+  (SHA-256 `11d4754c21be5f6669717e3b9a8ce36d7ba0599f7722a774f7d649acde146830`);
+  then the decision log from entry 583. H-1 v32 (RAT-118) is history.
+- **For the reviewer: H-2 v32** (RAT-126, entry 605): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v32_20261202.md`
+  (SHA-256 `299b811243941e9330e5706302aff13fad8eb038c0c99f7ae8844160ad588332`) and its blurb beside it (SHA-256
+  `e8ccf6ae1103fde2673425a95d1490a27beef8448f753c63b45adabc656d6433`);
+  its section 0A says how the shared document and the temporary process work. H-2 v31 (RAT-120) is history.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
@@ -103,4 +104,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 604; RAT-125.
+Next: EX_334 (Claude's); entry 606; RAT-127.

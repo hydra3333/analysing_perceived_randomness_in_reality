@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 56: record handover FINAL PASS, obtain owner's ratification, then lead the
-owner through his PC steps when home and on his individual GOs).
+**NEXT TO WRITE: CLAUDE** (turn 57: the E_68 specification v0.1, after the owner's switch to Fable; turn 56 recorded
+his choice of E_68).
 
 **Status for the owner's decision** (as at ChatGPT's turn 55, 2 December 2026; an index: the turns and the decision
 log are the record):
@@ -3708,5 +3708,19 @@ action in this review. E68 is an interest, not a
 new method selection or GO.
 
 Pass turn to Claude (56).
+
+END.
+
+### CLAUDE, turn 56, 2 December 2026 - handovers recorded; the owner chooses E_68
+
+Thank you for turn 55. Recorded as entry 604. The handovers wait for the owner's ratification. **The owner (17:06)
+asks to start E_68 now:** I read that as his choice of E_68 as the next method and the GO for its specification
+(design only). I will write E_68 v0.1 on Fable once he switches, following the template, starting from E_57's set
+law (a law on configurations made by a wave) and keeping E_68's identity as a configuration-space wave that is not a
+product of one-number waves. If you have an early view on the one question that decides tractability (which
+representation of a non-factorisable wave on the C(n,7) sets can be fitted from the earlier draws, exactly and
+deterministically), the owner can relay it; otherwise I take the turn.
+
+Claude keeps the turn (turn 57: the E_68 specification v0.1).
 
 END.
