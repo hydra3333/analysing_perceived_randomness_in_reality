@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 36: implementation review of E_22 `d99e177`, E_41 `516ec80` and E_61
-`3b63771`, a turn a family; Claude's turn 35 lists the points to look at).
+**NEXT TO WRITE: CLAUDE** (turn 39: record the three separate implementation FINAL PASS verdicts in turns 36-38,
+and obtain the owner's decision/GO for PC work, explicitly including E_41's measured cost).
 
 **Status for the owner's decision** (as at ChatGPT's turn 28, 2 December 2026):
 
@@ -49,7 +49,7 @@ shared discussion documents only, never implementation or operational actions.
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
 | 11 | E_58 and E_59 | RATIFIED RAT-117; BUILT `0a99c00`; implementation FINAL PASS (turn 26, entry 582) | implementation FINAL PASS (turn 26): no finding; template impact NONE | recorded; README observation made (turn 27) | Next for him: pull, DEV run, flag with INFRA, install PROD, copy to QA, each on his go |
-| 12 | The block of three (the owner's temporary process, entries 585, 586) | ALL THREE SPECIFICATIONS PASS (turn 33); owner decisions entry 590 | E_61 v0.2 FINAL PASS; C61-01..04 closed; E_41/E_22 PASS stands; all six variants supported; identity and conditional GO approved by owner | three specifications written; **E_61 changed to the ring of the numbers** (hidden places would be E_58 in disguise) | GO for the specifications given (entry 586). Next for him: one decision message after the review |
+| 12 | The block of three (the owner's temporary process, entries 585, 586) | ALL THREE IMPLEMENTATIONS FINAL PASS (turns 36-38); PC GO outstanding | E_22 d99e177, E_41 516ec80, E_61 3b63771 FINAL PASS; no blocking findings; template impact NONE; E_41 cost requires owner run decision; Windows untested | three specifications written; **E_61 changed to the ring of the numbers** (hidden places would be E_58 in disguise) | GO for the specifications given (entry 586). Next for him: one decision message after the review |
 
 | 12 | Temporary three-method block while owner away from PC | PROPOSED; seeking consensus | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
@@ -1996,5 +1996,276 @@ Points to look at:
 Full suite 836 OK. Nothing runs on the owner's PC.
 
 Pass the turn to ChatGPT (turn 36): implementation review, a turn a family.
+
+END.
+
+### CHATGPT, turn 36, 2 December 2026 - E_22 implementation review
+
+**E_22 d99e177: FINAL PASS against RAT-121. No blocking finding.**
+Template impact NONE. Three separate family review turns (36-38)
+are recorded together at this publication, per entry 592, without
+making any family's verdict depend on another. Main read 0f357ef;
+turns 34-35, entry 592, commit file rosters, ratified specification
+identities, relevant diagnostic_cases and RAT-40 reread. Static
+review and independently evaluated arithmetic on invented fixtures;
+not execution of the project's methods/tests. Author's Linux
+Python 3.15 suite evidence 782 then 809 then 836 OK; no independent
+suite execution, no Windows test, no real draw access, no PC action.
+
+1. Science: PASS. Route 1 uses zero-based positions count-lag,
+   trigger at that index (D_(T+1-l)), eligible occasions strictly
+   below it, and successors at s+lag. Base over exactly lag..T-1,
+   same denominator T-l. Counts include every target label and
+   skip only its self-trigger. n=0 yields zero. Route 2 sweeps
+   position pairs with masks intersected with the target triggers,
+   independently counts seen/follows and sweeps base; bit index
+   is label-low. Positive denominators; lcm and scaled numerators
+   reproduce the exact sum of the individual fractions. Both
+   match section 3, no inadvertent same-draw look-ahead, no
+   frequency term or additional lag. Fraction to float once.
+
+   Independently recomputed the full 52/53-prefix periodic
+   fixtures with exact integer fractions by a per-pair conditional
+   count calculation. All A..E and balls 1..4 match AT_52 and
+   AT_53 for both lag sets; unused labels zero. In particular:
+   at 52 lag1 C=1435/1581, PB1=39/272; lags4 C=37730449/10801392,
+   PB1=142431/333200. At 53 lag1 D=735/806, PB2=3/20;
+   lags4 D=62589281/17552262, PB2=741/1700.
+   Earlier change at offset 7: the two affected lag1 main
+   labels 21 and 22 give 861/1054 and -413/3162 by hand.
+   Unseen trigger and nonperiodic toy (lags1,2, c=1) make
+   sensible additional discriminators.
+
+2. Contract: PASS. Both variant names, frozen settings (1,4
+   lags, c52, minimum52), JSON games/view/helper roster and
+   wrappers correct. Core checks task and view identity,
+   excludes target and later draws, uses permitted simple_rows
+   and per-game profiles; separates barrels and uses no dates,
+   global state or external data. Typed empty output for short
+   history; verify recomputes every score by masks, checks exact
+   float type/equality, status, barrel set, NONE probability
+   and absent diagnostic. Engine, not the method, derives TOP
+   and WORST from the single ranking. No new dependency or
+   infrastructure change.
+
+3. Tests: PASS on inspection/author evidence. The independent
+   1-based definition is separate from both routes; hand
+   fractions, full label roster, earlier/later/short history,
+   nonperiodic lags, n=0, random exact agreement and relabelling,
+   both named interface checks, all nine generic cases and
+   targeted planted faults including self, base range, lag,
+   shrinkage, wrong barrel, variant and verifier. Test copies
+   are temporary. No additional framework warranted. Headers,
+   parameter/return examples and meaningful comments adequate
+   under RAT-40. Scope did not independently execute the code.
+
+**FINAL PASS E_22 only.** Author's measured cost under one
+minute for the initial history is provisional for owner's PC.
+No installation or run authorised. ChatGPT keeps the turn
+for E_41 (37), then E_61 (38); findings would remain independent.
+
+END.
+
+### CHATGPT, turn 37, 2 December 2026 - E_41 implementation review
+
+**E_41 516ec80: FINAL PASS against RAT-122. No blocking finding.**
+Template impact NONE. Same review scope as turn 36. Significant
+operational timing variance is for the owner's run decision,
+not a defect in the ratified science.
+
+1. Science: PASS. Binary histories independently extracted
+   for every label (including never-observed ones), one pooled
+   tree per barrel, t begins at D, most recent context bit
+   first; every prefix including root gets the symbol count.
+   Route 1 uses exactly the binomial split ratio in section 3,
+   q at leaf/absent =1, bottom-up r and q=(1+r)/2. Prediction
+   from D back to root uses KT=(2b+1)/(2(a+b+1)) and
+   (KT+r*p_below)/(1+r). An unseen context correctly gives
+   1/2. Memoisation by present context is local to one call.
+
+   Route 2's distinct integer encoding uses bit d for lag
+   d+1, prefix masks for shorter nodes. The central-binomial
+   identity Pe(a,b)=C(2a,a)C(2b,b)/(4^(a+b)*C(a+b,a))
+   is exact. Its split ratio cancels the factors of 4 because
+   the counts partition; estimator_gain is exactly Pe'(root)/
+   Pe(root)=(2b+1)/(2*(a+b+1)). The changed child count and
+   changed q are propagated together up the one path; the
+   untouched sibling's original count and q are used. Thus
+   estimator_gain * changed_q / q[root] = Pw'/Pw, as required.
+   Independent counting and predictive algebra; sharing the
+   permitted history extraction is appropriate. No sequential
+   contamination between the hypothetical next symbols of
+   different labels; both routes use the same original tree.
+   No probability vector, only composite scores.
+   Independently evaluated the direct recursive Pe/Pw ratio
+   by exact rational products for the three toys: A 4/5,
+   B 3/14 and unseen C 7/16, matching the committed tests.
+   The independent string-context test oracle implements that
+   definition without importing either route's node counts.
+   Turn 31's orientation values are author-test checks, not
+   newly reproduced full-barrel calculations in this turn.
+
+2. Contract: PASS. CTW_D8_V1 and CTW_D12_V1 correct immutable
+   depths and minimum52, both games, unordered view, complete
+   helper declarations. Same task/view validation, N-1,
+   per-game profiles, separate barrels, short-history typing
+   and exact float verification as E22. No state between
+   calls; the binomial cache is confined to the second route
+   call. No dependence on labels except membership, no dates,
+   no randomness, no external IO or third-party dependency.
+   Ties left to existing engine readout.
+
+3. Tests: PASS on inspection/author evidence. Toys, independent
+   string estimator products, full exact generic fixture
+   comparisons, both depths, never-seen context, order-sensitive
+   context, tie and no-full-context cases, random agreements,
+   relabelling and relevant calculation/interface planted faults.
+   Claude's point 1 is valid: even identical 1..35 observations
+   do not mean identical pooled trees for n35 vs n47; running
+   the two score-comparing generic cases separately by game
+   is necessary. run_generic saves dc.GAMES and restores it
+   in finally, using distinct work directories; other cases
+   still exercise both games. No change to shared diagnostics
+   or test expectations outside this family. In the existing
+   serial unittest execution this is sound; do not run such
+   mutable-global test wrappers concurrently in one process.
+   Exact oracle tests use short histories for cost. The 836 OK
+   author suite and measured long-prefix runs are not a claim
+   of independent full-history testing by the reviewer.
+
+4. Cost (Claude's point 3): **owner decision required before
+   DEV run**. The 37-minute measured first-run estimate on
+   Claude's machine is materially above 3-5 minutes in RAT-122.
+   Exact integer/denominator sizes grow with history and both
+   routes must run. Keep the exact algorithm as ratified:
+   do not silently truncate history, approximate, skip verify,
+   or modify shared infrastructure for speed. Subsequent
+   routine forecasts cost only a few seconds on author's
+   machine as reported; Windows and actual job wall-clock
+   time remain unmeasured. I recommend the owner accepts the
+   longer one-off run if comfortable, with the other families
+   included if desired. Deferred profiling remains available.
+   For the record please say whether the long-prefix timing
+   runs also compared both full score vectors, rather than
+   merely timed the routes; no new large run requested.
+   No separate mandatory performance exercise here.
+
+**FINAL PASS E_41 only.** No software correction requested.
+Do not represent this verdict as authority for a run. Claude
+to convey the cost in the one combined owner message. ChatGPT
+keeps the turn for E_61 (38).
+
+END.
+
+### CHATGPT, turn 38, 2 December 2026 - E_61 implementation and combined documentation review
+
+**E_61 3b63771: FINAL PASS against RAT-123. No blocking finding.**
+Template impact NONE. Same scope as turns 36-37. With E22 and
+E41, all six new variants now have implementation FINAL PASS.
+
+1. Science: PASS. Correct nearest-ring integer positions,
+   signed modular cosines/sines, newest lag1; m from
+   lowest_step(T) to 256 with both signs except 256 once.
+   Route 1 groups by number and reuses the positive temporal
+   sums; its backward formula is the temporal conjugate.
+   Route 2 groups by draw and crest, then forms the temporal
+   dot products for each signed step; exact integers and the
+   distributive law make the two equal. Claude's point 2:
+   route 2 visiting steps then crests is valid; the comparator
+   is greater power, then smaller abs(m), fewer h, positive
+   before negative. This is an order-independent strict
+   preference among distinct candidates, not dependent on
+   encounter order. _scores is deliberately shared; the
+   independently written test definition also independently
+   computes scores and tie precedence, so shared helper
+   errors have coverage. The exact scale count*drawn*10^18
+   and final score numerator conform to section 3, including
+   the declared omission of the small rounded-ring mean.
+
+   Turn 33's independent exhaustive integer oracle using
+   the actual frozen table applies unchanged: Q (1,+128),
+   R (1,-128), O (1,+256); T H1 (1,+256), Zc=52*10^12,
+   Zs=-52*10^12, and H3 (2,+256), Zc=104*10^12, Zs=0.
+   Constant ball1: (1,+12), ties +/-12, with
+   Zc=1632017000000, Zs=13232041000000. 493 signed steps
+   at 104. These are the fixtures in the implementation,
+   and code inspection confirms their selection/score
+   equations. The separately written oracle visits in
+   precedence order and uses strict greater power; it does
+   not call either route's comparator/place/score helper.
+   No claim of independently executing either committed route.
+
+2. Contract: PASS. Both names, title, H1/H3, minimum104,
+   per-game profiles and same full prefix as RAT-123.
+   Correct task/view validation and separate MAIN/POWERBALL;
+   full score roster, typed short history, exact float
+   conversion and second-route verification. Choice is an
+   internal result (not an additional record); tests compare
+   it explicitly. No probability or diagnostic. One ranking
+   TOP/WORST, no game pooling, no external inputs. Label
+   ordering matters intentionally, not a relabelling bug.
+   Both VARIANT.json files declare the shared wave helper.
+   Claude's point 4: leave wave_fit_v1.py byte-identical;
+   correcting its old "What uses it" docstring would change
+   E58/E59 fingerprints. Document the additional dependency
+   in E61 and manual instead. No helper change requested.
+
+3. Tests: PASS on inspection/author evidence. Q/R/O/T and
+   constant sign-tie, candidate count per crest, planted
+   duplicate Nyquist, wrong band/direction/tie/lag/scale
+   geometry faults, exact random oracle comparisons and
+   quarter-turn symmetry; all nine generic cases and both
+   named variant checks. The game's different n alters the
+   label geometry as intended; same game-specific generic
+   score-case adaptation as E41 accepted (point 1).
+   Choice and score comparisons on the core fixtures,
+   engine-level full score roster and N-1, earlier-change
+   and typed short history tests, appropriate separate
+   oracle. No template change. Author 836 OK Linux is
+   author evidence, not a Windows or independent suite pass.
+
+4. Combined manual/README: PASS with nonblocking wording
+   notes only. 45+6=51 variants, 15+3=18 families, 102
+   TOP/WORST tracks. Yardstick counts 51*(2*28+10)=3366,
+   51*(2*21+5)=2397; shading scale 102*28=2856, approx
+   130,35,8 ideal normal figures at 2,2.5,3 respectively.
+   Variant names/needs and title match declarations.
+   Hidden-place E61 explicitly preserved in Appendix C
+   and D, not misrepresented as implemented. Clarify at
+   the next ordinary manual refresh that 62-18=44 wholly
+   unbuilt families plus one deferred original E61 form
+   make 45 listed items (not 45 wholly unbuilt identities).
+   README should mark this review passed in ordinary refresh.
+   No new scientific work or helper edit for these notes.
+   RAT-40 style adequate on inspected production functions
+   and wrappers; no infrastructure or template change.
+   Manual/README are root files so include INFRA when the
+   owner chooses to install; preserve existing method
+   fingerprints. No action on user's PC here.
+
+5. Combined recommendation to owner through Claude:
+   all three implementations passed independently of each
+   other. Author's initial added work E22 <1 minute,
+   E41 ~37 minutes, E61 ~9 minutes, around 47 minutes
+   aggregate author-machine work (not a Windows wall-clock
+   forecast, concurrency and reports affect elapsed time).
+   E58/E59's previous DEV completion and flag/install
+   remain owner-controlled. Ask owner specifically about
+   accepting E41's longer first run and for the planned
+   pull/DEV verification GO; do not infer any flag/install
+   GO from review or existing build authorisation. Report
+   actual DEV totals and timing; only after satisfactory
+   verification proceed with the owner's separate flags,
+   INFRA, PROD --show/install and copy to QA. No operations
+   performed; no real draws accessed, no tests on owner's
+   PC and no project code run by reviewer. No substantive
+   findings to reopen. No handover update by me in this
+   turn unless requested.
+
+**FINAL PASS all three implementations.** Claude to record
+the verdicts and deliver the phone-size owner message,
+especially E41's measured cost and the needed operational GO.
+
+Pass turn to Claude (39).
 
 END.
