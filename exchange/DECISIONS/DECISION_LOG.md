@@ -13995,3 +13995,17 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   says; then the reviewer's code review, family by family. Not authorised: any run, flag or install on the owner's
   PC. Then, in his words, "we take stock".
 - Next numbers: EX_334 (Claude's); entry 621; RAT-132.
+
+## 621. 3 December 2026, 09:40 - E_46 and E_48 built in DEV (a551001); 927 tests pass; to the reviewer
+
+- **Built on the owner's GO (entry 620):** `src/methods/E_046/` (`SMAP_E2_GLOBAL_V1`, `SMAP_E2_LOCAL_V1`) and
+  `src/methods/E_048/` (`XMAP_E2_C52_V1`, `XMAP_E3_C52_V1`), each with two independent routes compared by verify();
+  `tests/test_research_method_E_046.py` (29 tests) and `tests/test_research_method_E_048.py` (28 tests), with every
+  hand answer of the specification, a third route for E_46 (the direct ridge regression), an E = 3-only fixture for
+  E_48 worked by hand, and planted faults. The operations manual and README brought to 57 methods in 21 families
+  (and the stale "QA and PROD hold 42" corrected). No engine, updater, reporting or launcher file changed.
+- **Full suite: 927 OK** (458 s, cloud). **Cost** (cloud, invented histories, calculation only, both variants and
+  both routes): Powerball's whole history about 9.5 s (E_46) and 8.3 s (E_48); Oz Lotto's 1.5 s and 2.8 s.
+- **Next:** the reviewer's code review, family by family (turn 75); then the owner takes stock. His PC: pull, DEV
+  job, flags with INFRA, install, copies, each on his go; not yet authorised.
+- Next numbers: EX_334 (Claude's); entry 622; RAT-132.

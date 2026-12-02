@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 620: E_46 and E_48 ratified; GO to build).
+**Last updated:** 3 December 2026 (entry 621: E_46 and E_48 built, a551001; with the reviewer).
 
 ## For the owner: NOW
 
@@ -32,7 +32,8 @@ history and the decision log, entries 537 to 602.)
   still his). Candidate `exchange/Claude_E46_E48_Method_Specification_v0_1_20261203.md`: E_46 (S-map; GLOBAL and
   LOCAL) and E_48 (cross-mapping inside one barrel; E = 2 and 3); **E_47 a finding, not a method** (no way of
   ranking numbers by instability earned a place). v0.1 CONDITIONAL PASS (turn 70); **v0.2 FINAL PASS (turn
-  72); RATIFIED, E_46 RAT-130 and E_48 RAT-131, with the GO to build (entry 620).** **The owner said YES to Q1 to Q3
+  72); RATIFIED, E_46 RAT-130 and E_48 RAT-131, with the GO to build (entry 620); BUILT
+  `a551001`, 927 tests OK (entry 621); code review with the reviewer (turn 75).** **The owner said YES to Q1 to Q3
   (09:00, entry 617):** E_47 not built; E_48 inside one barrel; the four names. Then ratification and the GO to
   build. He is on his phone: short messages, as on 2 December.
 - **The temporary process (entries 585, 586)** held through 2 December: the two AIs settle ordinary design matters by
