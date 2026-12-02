@@ -13416,3 +13416,22 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   hidden-place E_61 stays in the catalogue); the six variant names; ratification of E_22 and E_41 and the GO to
   build them; E_61's ratification and GO on the recheck's pass.
 - Next numbers: EX_334 (Claude's); entry 590; RAT-121.
+
+## 590. 2 December 2026, 12:30 - OWNER: E_61's form approved; six names; RAT-121 (E_22), RAT-122 (E_41); GO to build
+
+- **The owner (12:30), to Claude's four questions:** "1. Yes, great work. 2. Yes. 3 yes 4 yes."
+- **1. E_61's identity:** the E_61 built now is the ring-of-the-numbers form; the catalogue's hidden-place E_61 stays
+  on the list, not rewritten.
+- **2. The names:** `TRIGGER_LAG1_C52_V1`, `TRIGGER_LAGS4_C52_V1` (E_22); `CTW_D8_V1`, `CTW_D12_V1` (E_41);
+  `DBB_LABEL_RING_K1_V1`, `DBB_LABEL_RING_K3_V1` (E_61).
+- **3. E_22 and E_41 ratified, with the GO to build both:**
+  - **RAT-121:** `doc/Predictive_Randomness_E22_Method_Specification_v0_2.md`,
+    SHA-256 `99c0073c201ba9ddcbb3c9b78a1ef508e06a6efc8d2aff7e4f89986ce8348c31`;
+  - **RAT-122:** `doc/Predictive_Randomness_E41_Method_Specification_v0_2.md`,
+    SHA-256 `af22357b8be05767e50fadec03f432dfeefafe9a9982fad00638873ff4b9e53c`;
+  each its candidate v0.2 with only the status sentence changed.
+- **4. E_61: ratified, with the GO to build, to take effect when the reviewer's focused recheck of v0.2 passes**
+  (RAT-123 is kept for it; if the recheck asks for a change of substance, it comes back to him).
+- **Not authorised:** any pull, run, flag or install on his PC. The builds are Opus work: Claude asks him to switch
+  before starting.
+- Next numbers: EX_334 (Claude's); entry 591; RAT-124 (RAT-123 reserved for E_61).
