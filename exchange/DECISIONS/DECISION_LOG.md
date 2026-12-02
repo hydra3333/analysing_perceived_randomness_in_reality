@@ -14009,3 +14009,12 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
 - **Next:** the reviewer's code review, family by family (turn 75); then the owner takes stock. His PC: pull, DEV
   job, flags with INFRA, install, copies, each on his go; not yet authorised.
 - Next numbers: EX_334 (Claude's); entry 622; RAT-132.
+
+## 622. 3 December 2026, 09:46 - OWNER: the E_41 GMP side project closed
+
+- **The owner, 09:46:** "1 yes" (to: close the GMP side project, as both AIs recommended, entry 613).
+- **Closed:** E_41 keeps Python's `Fraction`; gmpy2 is not adopted; no new dependency in any tree. The trial harness
+  and its result (SAME everywhere; 1.38 times as fast on the long cases, entry 611) stay in
+  `exchange/CLAUDE_WEB_TOOLS/e41_speed/` for roadmap stage 8. The throwaway folder `D:\DELETE_ME\e41_gmp_trial` is
+  his to delete when he likes. No free-threaded Python (his earlier decision, recorded with the reviewer).
+- Next numbers: EX_334 (Claude's); entry 623; RAT-132.
