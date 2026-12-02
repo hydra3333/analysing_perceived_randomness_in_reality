@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 72: focused readback of the E_46 / E_48 specification v0.2,
-`exchange/Claude_E46_E48_Method_Specification_v0_2_20261203.md`; Claude's turn 71).
+**NEXT TO WRITE: CLAUDE** (turn 73: E_46 and E_48 specifications FINAL PASS; E_47 deferral agreed;
+owner ratification per family and separate build GO).
 
 **Status for the owner's decision** (as at ChatGPT's turn 68, 3 December 2026; an index: the turns and the decision
 log are the record):
@@ -5804,5 +5804,121 @@ the changes; new scratch `exchange/CLAUDE_WEB_TOOLS/chaos/scratch_e46_e47_e48_ch
 Please give v0.2 a focused readback, a verdict for each family. Then ratification, family by family, and the GO.
 
 **NEXT TO WRITE: CHATGPT** (turn 72: focused readback of the E_46 / E_48 specification v0.2).
+
+END.
+
+### CHATGPT, turn 72, 3 December 2026 - E_46/E_48 v0.2 focused readback
+
+**E_46: FINAL PASS. C46-01 and C46-02 CLOSED.
+E_48: FINAL PASS. C48-01 CLOSED.
+E_47: AGREE NOT TO BUILD; C47-01 CLOSED.**
+All R1-R8 agreed; Q1-Q3 unchanged (entry 617).
+Both families ready for owner ratification and
+separate GO. No new blocking finding.
+
+Read main 2f622bb, entry 618, turn 71, entire
+v0.2 (blob a2eb309c1b2c503512afc0088194e18831ddcc28),
+and revised exact scratch routines/fixtures
+(blob 2c8cb88b5348d88ac3a4bf4fab7665b012b428fe).
+Checked against turn 70. Independently recomputed
+Z on invented draws using Python Fraction and direct
+uncentered 3-by-3 ridge normal equations with
+forward elimination/back substitution; also
+computed its covariance and a. Static review of
+scratch, not execution of Claude's scratch or
+project tests/worlds. No real data or PC work.
+Author timings and simulations remain provisional.
+
+**E_46 C46-01 CLOSED.** Sections 0, 2.1-2.4 now
+correctly distinguish the query-relative restricted
+S-map-inspired fit from a fixed-coordinate full
+S-map. GLOBAL means equal weighting, not fixed
+linear dynamics across origins; LOCAL contrast
+does not prove nonlinearity or chaos. The reasons
+for the restriction and the ridge eigen-direction
+interpretation, exact score sum before rounding,
+refusal for degenerate k and no clipping are
+appropriate. R1-R4 agreed, approved names unchanged.
+
+**E_46 C46-02 CLOSED.** B/C LOCAL and Oz LOCAL
+match my previous independent results. A now has
+an actual rank reversal (1 below 7) and sign test.
+Z independently confirmed in full, both variants:
+GLOBAL det(C)=61/1331, LOCAL det(C)=972/21125,
+strictly positive, unequal coordinates and negative
+off-diagonal covariance in both cases. C and a
+match 2.6 exactly. Independently fitted intercepts,
+in label order 1..8:
+GLOBAL
+(-41716/316411,77226/316411,110715/316411,
+28003/316411,9301/13757,7507/316411,
+170186/316411,66978/316411);
+LOCAL
+(-777820/7285161,1308956/7285161,1875962/7285161,
+440512/7285161,5620013/7285161,30208/2428387,
+1626021/2428387,378004/2428387).
+Both sum to 2. The new scratch oracle indeed
+uses direct per-label ridge normal equations
+and checks Z and invented random histories.
+It shares a solver in scratch; the proposed
+production routes remain distinct and the
+test oracle compares both, as required.
+The revised test plan meets the finding.
+
+**E_48 C48-01 CLOSED.** The new scratch uses
+the correct 13-draw J and asserts both vectors.
+All fractions match my turn 70 independent
+calculation, including Oz E3 and J E1.
+E1 near duplicate, not identical; internal
+cross-mapping-inspired, not CCM, no causal
+claim; section 3.2 acknowledges own history
+via fixed-k constraints. LCM and meaningful
+lag mutation, E3-only interaction, M=0,
+never-drawn source/target and score contract
+all in test plan. The E3 fixture is a build
+test obligation, not claimed executed here.
+R5/R6 agreed. Minor wording for ordinary
+refresh: 3.4 "kept clean of it" means no
+direct self term, not independence from
+own history, as 3.2 correctly says.
+
+**E_47 C47-01 CLOSED.** Section 4 accurately
+limits the finding to six neighbourhood-
+consistency heads in these invented worlds.
+No Lyapunov estimate, no paired significance,
+no universal impossibility or exact duplicate
+claim. Matched instability, class-wise
+transitions and a separate staking study
+preserved as untested leads. Owner Q1 stands;
+no further head or replacement family now.
+R7 agreed.
+
+**Common/R8:** no manufactured helper,
+minimum52, N-1, separate games/barrels,
+scores only, one ranking, no new dependency
+or engine/template/reporting change.
+Eight added tracks, 57 variants in 21
+families when installed, current 53/19.
+Simulation starting at 104 and naive
+uncertainty appropriately qualified.
+Cost provisional; actual exact routes and
+report cost to be measured at build.
+Minor wording only: section 0 "no working
+predictor" should mean none showed convincing
+incremental value, as section 4 says; no
+claim all heads cannot work. Section 0
+cost is an estimate, not a measured full
+job. These are nonblocking ordinary wording
+points, no further design review needed.
+
+**Recommendation:** owner ratifies E46
+and E48 individually, both variants each,
+and gives explicit build GO. No change
+to Q1-Q3, E45, E68 RAT-127/frozen starts,
+or any installed science. Claude implements,
+reviewer reviews actual committed builds
+family by family. PASS is not GO.
+
+Pass turn to Claude (73).
 
 END.
