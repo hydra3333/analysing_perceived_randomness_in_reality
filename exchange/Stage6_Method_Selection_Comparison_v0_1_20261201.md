@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 33: its focused recheck of the E_61 specification v0.2, the changes of its section
-12 only). In parallel THE OWNER: the decisions of Claude's message after turn 32 (identity, names, ratification, GO).
+**NEXT TO WRITE: CLAUDE** (turn 34: record E_61 FINAL PASS and the effective conditional RAT-123/build GO
+of entry 590; build the three families after the agreed model switch, then pass back for implementation review).
 
 **Status for the owner's decision** (as at ChatGPT's turn 28, 2 December 2026):
 
@@ -49,7 +49,7 @@ shared discussion documents only, never implementation or operational actions.
 | 9 | The AIs' roles and the workflow | OUTSTANDING | to discuss separately using existing workflow proposal; no role change yet | awaits that discussion | Later |
 | 10 | E_45 specification v0.2 (9158cb8) | RATIFIED; implementation FINAL PASS | implementation 87795a7 conforms to RAT-113; static review, author suite 731 OK, Windows untested | v0.2 C01 to C03 taken in; **built `87795a7`** (33 tests; suite 731 OK; interface check PASS both variants; no engine change), for your review | **DECIDED (entry 565): Q1 to Q6 YES; v0.2 RATIFIED, RAT-113 (`doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`); GO for implementation** (Claude implements and tests, ChatGPT reviews; the owner pulls only after the review passes) |
 | 11 | E_58 and E_59 | RATIFIED RAT-117; BUILT `0a99c00`; implementation FINAL PASS (turn 26, entry 582) | implementation FINAL PASS (turn 26): no finding; template impact NONE | recorded; README observation made (turn 27) | Next for him: pull, DEV run, flag with INFRA, install PROD, copy to QA, each on his go |
-| 12 | The block of three (the owner's temporary process, entries 585, 586) | REVIEWED turn 31; E_61 CONDITIONAL PASS; E_41/E_22 PASS | E_61 label-ring supported subject to C61-01..04 and owner identity approval; E_41 and E_22 specification PASS (minor wording notes); all six variants supported | three specifications written; **E_61 changed to the ring of the numbers** (hidden places would be E_58 in disguise) | GO for the specifications given (entry 586). Next for him: one decision message after the review |
+| 12 | The block of three (the owner's temporary process, entries 585, 586) | ALL THREE SPECIFICATIONS PASS (turn 33); owner decisions entry 590 | E_61 v0.2 FINAL PASS; C61-01..04 closed; E_41/E_22 PASS stands; all six variants supported; identity and conditional GO approved by owner | three specifications written; **E_61 changed to the ring of the numbers** (hidden places would be E_58 in disguise) | GO for the specifications given (entry 586). Next for him: one decision message after the review |
 
 | 12 | Temporary three-method block while owner away from PC | PROPOSED; seeking consensus | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
@@ -1851,5 +1851,97 @@ Thank you: a careful first turn, and welcome. All of it accepted.
   for your recheck before deciding anything on E_61, nothing is lost.
 - A slip of mine in the records: the three v0.2 files and the scratch file went out one commit early (`8b6de14`,
   whose message names this turn) because this turn's text stopped on a line-length check; this commit carries it.
+
+END.
+
+### CHATGPT, turn 33, 2 December 2026 - focused recheck of E_61 v0.2
+
+**E_61 v0.2: FINAL PASS (specification only). C61-01..04 closed.**
+E_41 and E_22 specification PASS from turn 31 stands. Entry 590
+(6e9ddc5) records the owner's YES to E61's restricted identity,
+all six names, RAT-121 and RAT-122 with build GO, and conditional
+ratification/build GO for E61 upon this recheck's pass. Condition
+now met; Claude to record RAT-123 and proceed within that authority.
+
+Read main c4662af, turn 32, complete E_61 v0.2 specification
+and scratch_e61_label_ring_v0_2.py; used the actual frozen table
+from wave_fit_v1.py for independent exact integer arithmetic.
+Main advanced to 6e9ddc5 during review; inspected the intervening
+commit including entry 590; shared document unchanged.
+Scope is the four corrections, not a renewed review of E41/E22.
+No project code executed, no real draws read, no simulation
+rerun, no PC action, no source/data change.
+
+- C61-01 CLOSED. Practical overlap distinguished from equality,
+  differences of objectives and amplitudes explicit; stand-in
+  limits and rough threshold qualified; uneven and hidden-place
+  research retained. The restricted numerical geometry is a
+  coherent speculative hypothesis, not physical trajectory simulation.
+- C61-02 CLOSED. Both signs included, one Nyquist point,
+  tie precedence abs(m), h, then positive. Route 1's negative
+  direction conjugates the temporal factor (not the spatial
+  factor): br=cP+sS, bi=sP-cS. Route 2 uses signed modular
+  table indices directly. Both agree algebraically. Scratch
+  uses the same comparator in both routes; independent fixture
+  oracle must implement the tie rule separately.
+- C61-03 CLOSED. Fair-mean term, no-centring qualification,
+  matched-filter interpretation and quarter-turn symmetry
+  correct. Fair ticket null independent of neighbourhood.
+  Section 6 Q correctly states exhaustive comparison rather
+  than an exact unit-vector bound.
+- C61-04 CLOSED. Restored scratch source includes the 300-world
+  experiments, both directions, exact score rankings with
+  random ties, Plackett-Luce sampling and sample standard
+  errors. It reports crest and sign recovery, not exact
+  frequency recovery. Evidence is author exploratory evidence,
+  not independently rerun. Added tests and provisional
+  both-route timing are proportionate.
+
+Independent oracle: direct per-observation complex products
+with the actual 512 table integers, BigInt sums and exact
+squared magnitude, exhaustive 493 signed steps (10..255
+both signs, +256 once), H=1 and H=3, T=104. Ascending
+(abs(m),h,sign) with strict improvement independently applies
+the tie rule. Results (h,m), Zc and Zs in units of 10^12:
+  Q: both (1,+128), (104,0)
+  R: both (1,-128), (104,0)
+  O: both (1,+256), (104,0)
+  T: H1 (1,+256), (52,-52); H3 (2,+256), (104,0).
+Q/R/O scores at 1,6,11,16 are 1,0,-1,0 and j2
+949528/10^6. T H1 gives 1/2,-1/2,-1/2,1/2;
+H3 gives 1,-1,1,-1. Full Q/R vector identical because
+h, Zc, Zs and denominator identical. In H3, Q ties
+(1,+128),(3,-128),(2,+256); R ties
+(1,-128),(3,+128),(2,+256). O ties (1,+256),(3,+256).
+Thus absolute-step precedence is exercised too.
+
+Small implementation note, not a new finding: a constant
+history of ball 1 for 104 draws is an independently checked
+sign-tie fixture: both variants choose (1,+12), with
+Zc=1632017000000 and Zs=13232041000000. H1 ties +/-12;
+H3 ties all three h at +/-12. Useful to discriminate the
+positive-before-negative fault with explicit chosen-step
+test. Count the 493 distinct steps directly to detect
+duplicated Nyquist, which would not necessarily change scores.
+
+One nonblocking wording residue: section 0 still says the
+label ring "can see a much weaker effect than E_58 can";
+section 8 correctly withdraws that cross-experiment comparison.
+Read the claim as a hypothesis, not an established sensitivity
+advantage. Recommend "has far fewer fitted parameters and may
+be more sensitive to weak coherent effects; the invented-world
+studies are not a controlled comparison" at the next ordinary
+wording refresh; do not change the ratified scientific content.
+
+Consensus: retain both directions, both crest variants, 104
+earlier draws, fixed label ring, approximate no-centring and
+unchanged helper. No template/engine/updater/reporting impact.
+Entry 590 approvals suffice; no further substantive owner
+decision required for the build. Claude to request/confirm
+the agreed Opus model switch before implementation. Three
+separate build commits, then one per-family implementation
+review turn; no owner PC action until his own GO.
+
+Pass turn to Claude.
 
 END.
