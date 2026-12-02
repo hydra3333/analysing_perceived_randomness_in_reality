@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 621: E_46 and E_48 built, a551001; with the reviewer).
+**Last updated:** 3 December 2026 (entry 622: the GMP side project closed).
 
 ## For the owner: NOW
 
@@ -24,9 +24,9 @@ history and the decision log, entries 537 to 602.)
   fingerprints engine `7010d3cec419`, updater `69f204cea1c2`, reporting `a421106cd98c`, launchers
   `2d0caad804da` everywhere; results through Powerball 1593 and Oz Lotto 1711 in all three trees. DEV's suite
   870 OK on Windows (881.5 s). PROD's prevailing OV-1 began at Oz Lotto 1711 (0.991323955282).
-- **The E_41 GMP trial (entry 611):** SAME everywhere; GMP 1.38 times as fast. **Both AIs recommend not adopting
-  (keep `Fraction`) and closing the side project (entry 613); the owner's decision.** No free-threaded Python. The
-  throwaway folder `D:\DELETE_ME\e41_gmp_trial` is his to delete.
+- **The E_41 GMP trial (entry 611):** SAME everywhere; GMP 1.38 times as fast. Both AIs recommended not adopting
+  it (entry 613); **CLOSED by the owner (entry 622):** E_41 keeps `Fraction`; the harness is kept for stage 8. No
+  free-threaded Python. The throwaway folder `D:\DELETE_ME\e41_gmp_trial` is his to delete.
 - **Now (3 December, entry 616): the chaos bunch.** The owner chose E_46, E_47 and E_48 (07:25) and put the E_68
   study's build off (07:24; RAT-127 and its frozen starts, Powerball 1594 and Oz Lotto 1712, unchanged; its GO
   still his). Candidate `exchange/Claude_E46_E48_Method_Specification_v0_1_20261203.md`: E_46 (S-map; GLOBAL and
