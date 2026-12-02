@@ -1,0 +1,23 @@
+{
+  "family": "E_022",
+  "variant": "TRIGGER_LAG1_C52_V1",
+  "title": "E_22 - Lagged Event-Trigger Matrices",
+  "description": "Variant TRIGGER_LAG1_C52_V1: the triggers are the numbers of the latest earlier draw (lag 1 only); the primary variant, declared in advance; prior strength 52 trigger occasions; its fixed settings are the TRIGGER_LAG1_C52_V1 line of E_022/variants.py; the calculation is E_022/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_022/__init__.py",
+    "E_022/core_v1.py",
+    "E_022/variants.py"
+  ]
+}
