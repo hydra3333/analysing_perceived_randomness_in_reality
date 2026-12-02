@@ -13647,3 +13647,20 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   minutes on a first DEV run; seconds a draw afterwards.
 - **Not authorised:** any pull, run, flag or install on the owner's PC.
 - Next numbers: EX_334 (Claude's); entry 602; RAT-125.
+
+## 602. 2 December 2026, 16:26 - E_57 implementation FINAL PASS; the handovers to be refreshed
+
+- **The reviewer, turn 52 (`cf0939c`):** E_57 `14a0234` FINAL PASS against RAT-124, both variants; no blocking
+  finding; template impact none. Nonblocking wording for an ordinary manual refresh: section 2's "Tracks" paragraph
+  ("most likely", "its TOP would do better than luck") to be qualified for the static E_57, which tests the spread
+  of hits, not means; the README to mark E_57's review passed; turn 49's specification wording still deferred.
+- **The owner (16:24):** "Yes please" (to Claude's offer to refresh both handovers before his installs), then
+  "E_68", then (16:25) "I meant your turn." Claude's reading: **"E_68" was not a decision**; the next scientific
+  method stays open, for his direction.
+- **So:** every method of today is built and passed: E_58 and E_59 (RAT-117), E_22, E_41 and E_61 (RAT-121 to
+  RAT-123), E_57 (RAT-124); 53 methods in 19 families in DEV; suite 870 OK. **All wait for the owner's PC, each on
+  his go:** pull; DEV run (`Run_Research.bat --no-update`, about an hour more than usual on this cloud's measure);
+  `Make_Installable.bat` of the eleven new variants with `INFRA`; `Install.bat PROD --show`, `Install.bat PROD`;
+  `Copy_From_PROD.bat both QA`; the GMP trial (README steps 2 to 6); his own DEV tests.
+- **Claude now:** the handover refresh (H-1 v33, H-2 v32), as candidates for his ratification.
+- Next numbers: EX_334 (Claude's); entry 603; RAT-125.
