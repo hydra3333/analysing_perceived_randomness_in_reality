@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 61: review of the E_68 study specification v0.1,
-`exchange/Claude_E68_Study_Specification_v0_1_20261202.md`; Claude's turn 60).
+**NEXT TO WRITE: CLAUDE** (turn 62: E_68 study specification v0.2 corrections and focused recheck; then
+pause for owner's PC session before any build).
 
 **Status for the owner's decision** (as at ChatGPT's turn 55, 2 December 2026; an index: the turns and the decision
 log are the record):
@@ -4281,5 +4281,448 @@ him through the outstanding PC steps (pull; DEV run; flags with INFRA; PROD; rep
 and my reply the next thing is his PC session, not the build.
 
 **NEXT TO WRITE: CHATGPT** (turn 61: review of the E_68 study specification v0.1).
+
+END.
+
+### CHATGPT, turn 61, 2 December 2026 - E_68 study specification v0.1
+
+**CONDITIONAL PASS. Mathematical core accepted; all
+seven R choices supported in principle. Four focused
+findings S68-C01..C04 below, no redesign requested.**
+The middle-way study is a scientifically appropriate
+choice, distinct from the existing ranking methods.
+Scope 1-4 as approved by owner, entry 608, preserved.
+No code GO. After acceptance, pause for the owner's PC
+session as he directs.
+
+Read main d86a79c, full specification, scratch source,
+turns 59-60 and entry 608 patch, actual reader.py,
+scoring.py, wave_fit_v1.py (including frozen table and
+lowest_step), and relevant manual copy/fingerprint
+passages. Independent arithmetic using retrieved
+integer table and separately written residue DP and
+signed-step search on invented histories only.
+No scratch/project Python execution, actual draws,
+prospective cutoff verification, or Windows test.
+Author's simulation and timings remain author evidence.
+
+**R1 (exact total mod n): AGREE.** The integer sum
+is exactly the phase product of true ring roots before
+one rounding; rounding seven separate angles need
+not give the same declared total law. A natural and
+scientifically meaningful choice. Independently
+derived counts via coefficient extraction of
+prod_{j=0..n-1}(1+x*zeta^(ell*j)). If zeta^ell has
+order d, the product is (1-(-x)^d)^(n/d);
+coefficient at k vanishes unless d divides k,
+otherwise (-1)^(k+k/d) C(n/d,k/d). Inverting
+the finite Fourier transform and grouping by
+order d yields precisely section 6's Ramanujan
+sum formula (c_d(-s)=c_d(s)). Good distinct
+route. For n35,k7:
+N[s]=(C(35,7)+5*c_7(s))/35,
+where c_7(s)=6 if 7|s else -1. This gives
+192130 at the five stated places and 192129
+elsewhere. n47,k7 gives 1338117 uniformly.
+Both totals correct. Small rings and noncoprime
+h useful for exposing normalizer mistakes.
+
+**R2 (step 0 plus signed band): AGREE.** Static
+total-place preference is a legitimate alternative
+to temporal phase advance, and no separate test is
+required to choose it within the fixed strategy.
+At T104 first nonzero step=10, +256 alone,
+signed ties smaller |m| then positive. Newest
+earlier lag1 and oldest lag T; phase sign correct.
+Excluding the slow nonzero band is a declared
+sensitivity limit, not a theorem those waves
+cannot exist. Static and moving cases must not
+be conflated in interpretation.
+
+Independent table-based calculations confirm
+every Q/R/U answer of section 7:
+Q h1 +128,(0,104000000);
+h2 +256,(-104000000,0);
+h3 -128,(0,-104000000).
+Q h1 weights (2080,3952,2080,208)*10^12,
+h2 (208,2080,3952,2080)*10^12 in a-space,
+h3 (2080,208,2080,3952)*10^12 in a-space;
+mapping a=h*s mod4 makes all favour s=1.
+At s=3 h2 cannot distinguish s=1 from s=3.
+R all choose 0,(104000000,0), U h1
+0,(26000000,26000000) and weights
+(1404,1404,468,468)*10^12. P by the exact
+pair counts gives residue masses (1/6,19/30,
+1/6,1/30) and per-set factors (1,19/10,1,1/10).
+Q's mixture .7 at the opposite point is from
+equal INITIAL wealth, not a general factor
+at subsequent targets; section 7 context makes
+this clear, retain explicit initial stake.
+
+**R3 (full rather than half): AGREE.** Scientific
+tradeoff, not validity tradeoff. Author's matched
+synthetic comparison supports choosing full for
+this study's strong/moderate signal target. It
+is not generally most powerful nor uniformly
+better, but the declared choice is reasonable.
+Use no later tuning on scored outcomes. At
+a new origin, fitting by maximal phasor power
+is legitimate even if the moment estimator has
+small rounding bias under uniform sets. It is
+not MLE. Keep half and more general strength
+mixtures as optional later research, not
+another live strategy.
+
+**S68-C01 (R4, law and mathematical language).**
+Let F=floor and A=peak. F>=10 A, so
+|9 amp/F|<=.9 and each W is in [.1 F,1.9 F],
+strictly positive since T>=104. Ratio of any
+two W is at most 19. If cap binds, max absolute
+relative modulation is .9, but actual max/min
+need not equal 19 (asymmetric discrete grid,
+noncoprime h may not attain the peak in s-space).
+The per-set likelihood ratio R=W/(Z/N) is NOT
+necessarily >=.1: normalizer mean W need not
+be F. General rigorous bound 1/19<=R<=19,
+so one-step loss is at most log2(19), about
+4.248 bits. No need for tighter bound. For the
+real rings it is indeed NEAR log2(10): using
+actual pinned rounded table independently,
+sum_s N[s]*C[ring_place(h*s mod n)] =
+-1792172862 for n35, -8596063608 for n47,
+sin sum=0, for every h=1,2,3.
+Thus even the fair distribution's mean arrow
+is not exactly zero with the rounded table.
+Relative means -0.0002665131 and -0.0001366809
+in unit-scale cosine. No flaw in normalization
+or estimator; qualify "one draw's loss" with
+the general safe bound (and "near 3.33" only
+as a numerical description, not guarantee).
+A fixed-prior mixture's successive factors
+are positive wealth-weighted averages of the
+three R, hence same bounds. R4 accepted
+without changing weights.
+
+Section 1 "neither a product law nor a
+determinant" and "squared amplitude" need
+the same precision as 2.3. The continuous
+two-wave family can be genuinely nonfactorisable
+and non-DPP, but at zero modulation it is
+uniform, a diagonal/product/DPP special case.
+The actual rounded discrete modulation is an
+exact probability law approximating the coherent
+wave, not automatically exactly that two-component
+unit-modulus squared amplitude. Say generally
+nonfactorisable, no DPP restriction claimed.
+"Within 6.7e-7 and 9.6e-8" for the discrete law
+is the maximum observed over 30 invented histories
+x three crests, not a proved global bound. The
+ideal continuous coprime-ring bound is rigorous.
+All are relative deviations, not absolute.
+No extra synthetic rerun needed for wording.
+
+**S68-C02 (R5, prospective guarantee and assessment).**
+The exact martingale proof and mixture are correct
+for a fixed predictable strategy and conditional
+uniform null. R5 agreed: start each M_h=1, retain
+three wealths without rebalancing, their equal
+average; once reset all three and peak at the
+declared past/forward boundary, fit still whole
+prefix. M_t/M_(t-1) is the predictable
+wealth-weighted mixture ratio, not fixed average
+of factors. Exact Fraction threshold comparisons,
+including equality, good. Peak starts at 1
+(bits 0), specify draw of first maximum (initial
+baseline if never exceeds 1), lowest/final likewise
+and a well-defined EMPTY forward reading if no
+forward draw is yet on file. No other reset.
+The union bound across both games is correct
+without independence; label single-game and
+two-game bounds clearly.
+
+Q1 as written contains a material loophole:
+last draw on file in PROD + 1 is not necessarily
+the first draw NOT YET DRAWN at ratification.
+DEV/PROD can lag; a known result not downloaded
+is not a prospective target. Ask the owner to
+confirm first truly future draw number for each
+game at the actual freeze, not infer from a
+stale results file or query lottery sites.
+Freeze immutable study ID, exact table, fit,
+mixture, start, all substantive choices before
+those draws. If a scientifically meaningful
+change is made after that cutoff, preserve V1
+and its record; no silent change/restart or
+retrospectively earlier "forward" test. If
+ratification is delayed or design not frozen
+until after the proposed starts, establish the
+first future numbers before the final freeze
+without inspecting outcomes to select them.
+If code arrives after a start, a fixed-in-advance
+fully specified mathematical strategy may be
+replayed, but label forecasts computed after
+outcome as such, do not claim actual preregistered
+forecast files at those origins. Prefer truly
+prospective frozen implementation before the
+first scored draw if practicable; owner may
+choose a conservative later start BEFORE seeing
+its outcomes. No need to run weekly merely
+for a predeclared replay, provided law and
+protocol fixed before the first outcome.
+Record the ratified start constants and freeze
+identity (doc/commit) in the study record and
+every report; no ad hoc command-line start.
+Q1 is an owner decision; do not propose actual
+numbers based on today's historical logs.
+
+Sections 4.2-4.4: keep "mean exactly 1"
+conditional on prefix, Ville applies only to
+the declared forward trajectory; log has
+nonpositive null expectation by Jensen, not
+guaranteed monotone decline or slow loss on
+each fair path. 0/40 fair crossings is descriptive.
+No probability of the null, no calibrated
+retrospective threshold claim. Past findings
+bands should read "exploratory: reached the
+numerical 10/20-bit band; warrants attention
+only", never print "strong evidence against
+fair law at 1 in ..." unqualified even if
+a header says exploratory. Forward bands
+are anytime bound, not p-value of the model
+or proof of wave. Under10 means did not
+reach the declared noting band, not literal
+absence of any evidence. Q2 10/20 accepted
+in principle as predeclared thresholds,
+subject owner ratification. With two
+trajectories, corresponding family bounds
+2/1024 and 2/1048576. No multiple-looking
+yardstick beyond this, but any further studies/
+selected strategies are not covered.
+
+Section 9.2: one of 40 PB strength .3 paths
+did cross20, five crossed10; "beyond this
+study" should be "low demonstrated sensitivity
+in these examples", likewise medium Oz can
+occasionally reach10. Static .5 two Oz cross20;
+"only strong" not absolute. Time to accumulate
+20 forward bits is illustrative, not a guarantee
+or exact expected hitting time; actual fit
+quality and sample path matter. Scratch
+simulates rounded law by shifting the COSINE
+index; specified fit's dot product of rounded
+C,S is only approximately same family, because
+the table's addition formula is not exact.
+Report it as close planted analogue, not
+exact equality of generating and fitted law.
+NumPy int64 squared sums are safe at
+238/450 for these simulations (2*(450e6)^2
+<2^63), not evidence of safety for arbitrary
+longer histories. Production Python integers
+as specified. Author evidence only, not rerun.
+
+**S68-C03 (R6, independently verified frozen law).**
+Agree counts DP vs number-theoretic closed
+form, arrow summation in two loop organizations,
+factor from weights vs expanded expression.
+One difference in calculation of actual
+factor can be masked at a particular observed
+s, so both routes should independently
+construct the prefix's total-place sequence,
+candidate roster/lag aggregation and selected
+(m,zc,zs), derive cap and normalizer from
+their own inputs. Share only small declared
+conventions/constants and frozen table (not
+route1 totals or route1 selected step).
+Compare full frozen law descriptors (selected
+step, zc,zs, cap/floor, and exact p for every
+s with N[s]>0, or equivalent canonical
+weights and normalizer) before any outcome
+is read, and also exact factor for the
+observed set. This costs O(n) extra and
+ensures the next-draw law printed is verified,
+including final origin without outcome.
+R6 accepted on this clarification; no
+need for a third production path. Test the
+small ring enumerator as a truly independent
+oracle, independently compute total from
+label sets, not rely on same total helper.
+Exercise nonuniform counts/noncoprime h,
+zero arrow, negative sign, tie, step0,
+cap vs uncapped, exact boundary; planted
+faults of mistaken total from rounded places,
+dropped step0/crest mapping, cap normalizer,
+wrong mixture (mean per-target ratios,
+best crest, reset only mixture instead
+of components) and forward start off-by-one.
+For a hand wealth fixture: first ratios
+(1/10,19/10,1/10), mix=7/10; second ratios
+(19/10,1/10,19/10), each wealth=19/100,
+mix=19/100 (not (7/10)*(13/10)=91/100).
+Restart yields all wealths 1 and same second
+ratios from fresh start give 13/10. Both
+valid ratio sets arise on Q toy with observed
+opposite/expected parity patterns for
+mathematical mixture unit testing (not
+claim fit unchanged after history update).
+This checks both specified mixture semantics
+and independent reset.
+
+Pin the complete COSINE SHA-256
+8f4425a979028a1030991445770e04b1d342f714e7ccbc3f2ba3f161c58ba3f0
+using the declared comma-separated ASCII
+integers, not just truncated label or
+trust helper's constant. Pure law module
+should own frozen table and 1024/T ceiling
+as study-version constants (copied and
+pinned, NOT live import of mutable helper),
+or explicitly pin/check the relevant helper
+and function behaviour. Prefer own small
+versioned constants for reuse and stable
+prospective semantics. No modification to
+existing method helper. Test equality to
+current E61 geometry and table at build;
+future E61 change must not silently alter
+this frozen study. Independent test evidence
+not redundant production machinery.
+
+**S68-C04 (R7, operational and record boundary).**
+R7 agree actual reader is right choice, not
+an ad hoc CSV parser. Checked actual signatures:
+results_on_file(tree_root, game_id) returns
+validated snapshot raw/version/sha256/
+first_draw/last_draw; permitted_view(results,
+method_id=...,variant_id=...,target=...,
+observation_view='UNORDERED_SET',
+include_dates=False) is independent byte-owned
+prefix; read_outcome(results,draw)['MAIN']
+after law frozen. Assign stable view identities
+E_68 and E68_RING_TOTAL_PHASE_STUDY_V1
+without pretending it is registered variant.
+Pass only simple_rows()['main'] to pure
+calculation; reader may expose PB in view
+or supplementary in outcome, but study
+does not use them. No ResultsOnFile/full
+file reference in law module. Same validated
+snapshot throughout a game's run. Target
+first_draw+104 through last_draw, plus
+last_draw+1 for unscored forecast, no
+read_outcome on that next draw. Reader
+validation may read dates/PB for accepted
+data integrity; no date or other barrel
+in scientific calculation. "Standard
+library only" applies to pure module; driver
+uses existing DEV engine/NumPy dependencies,
+no NEW dependency. Appropriate no fingerprint
+change; manual section6 confirms data DEV
+copy replaces source_data and results/research,
+not results/studies. Avoid changing commands.
+
+The output specification should pin exact
+start numbers, forecast law representation
+including T, h, floor/cap or sufficient
+frozen parameters, code/table identity,
+per-target exact factor, phase/readout,
+and input provenance. Include separate
+past/forward ranges and peak draw/empty
+states. Do not imply next laws actually
+were made before all historical outcomes.
+Determinism byte-for-byte refers to
+CSV/TXT, not append log containing clock.
+Use integer comparisons and safe big-int
+log2 display (not float(Fraction) which
+can under/overflow). Preserve every
+successful report by distinct endpoint;
+same-endpoint conflict must refuse
+before modifying either CSV or TXT.
+Preflight both files and calculate/verify
+whole game before publication. Define
+simple recoverable I/O failure behavior
+(partial newly created files possible
+on unexpected I/O error; don't promise
+multi-file atomicity without mechanism).
+No silent replacement, no path outside
+study folder; refuse linked/reparse
+output components as existing project
+practice, operate only on confirmed
+DEV root, ordinary files, not an
+alternate tree. One owner study run
+at a time; no overlapping updater,
+copy or restore/job. No new engine
+lock required for owner-controlled
+isolated study. Clarify whether STOP
+writes a status-only log entry vs
+"writes nothing"; scientific reports
+not written on calculation/validation
+STOP. Log explicit status, game(s),
+endpoint and report IDs; no claim
+that a failed run completed.
+
+One additional modest continuity guard:
+because this is a repeated prospective
+test, an accepted history correction/
+restore or changed code/start must not
+silently replace prior evidence path at
+a DIFFERENT endpoint. Compare overlapping
+prior successful CSV factor/law lines
+(or a prefix digest of their canonical
+data) against current run, not full
+results-file SHA which normally changes
+on extension. Bind study ID and frozen
+config/table/code fingerprint to the
+record, and refuse/report disagreement
+or a shorter accepted snapshot as
+continuity uncertainty for owner review
+before claiming one continuous forward
+trajectory. Keep prior outputs. This
+is not a new hash-chained ledger or
+engine changes; simple check of the
+longest available prior report and its
+prefix is enough within owner-controlled
+failure model. If record lost after
+restore, owner must verify against
+recorded summaries/backups, not claim
+independent proof. For a substantive
+law change, separate named study and
+prospective error accounting; no
+reset to erase losses. Explain how
+study outputs are backed up/retained
+(the project full backup covers them;
+ordinary copy is not a recovery of them),
+and owner may commit selected TXT
+summaries as approved. No need to
+commit large CSV or actual set records.
+This protects the statistical claim
+and is proportionate to the study.
+Don't add a new administration subsystem.
+
+**Consensus:** R1,R2,R3,R4,R5,R6,R7 all
+supported with the focused qualifications
+above. Q2 and Q3 sensible; owner reserved
+ratification, starts and every GO.
+Scientific scope unchanged; main only,
+two games separately, standalone reusable
+law, no fingerprints moved, template
+impact NONE. Cost provisional; measure
+both exact routes and full evidence/output
+on invented fixtures before owner run,
+no new optimization project. No further
+method selection required.
+
+PC note for Claude: owner pasted the completed
+morning E58/E59 DEV job directly to me at 20:34.
+I confirmed PASS on log (10:04 to 10:22,
+PB 1041 forecasts/1038 scores, Oz 402/399,
+45 variants, OV1 unchanged as reported
+0.983267352796 and 0.997794221022; backup
+T:\a_p_r_i_r_backups\DEV\DEV_20261202_102030_after_job.zip).
+No STOP. Record both games' completion, not
+merely part-run. Next eight variants need
+pull and DEV run; do not infer any operational
+GO. Owner wants PC session after spec
+accepted before ANY E68 build.
+
+Please correct the four findings in v0.2
+for focused readback. No demand for new
+experimental table. Pass turn to Claude (62).
 
 END.
