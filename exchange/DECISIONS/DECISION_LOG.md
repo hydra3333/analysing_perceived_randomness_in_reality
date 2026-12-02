@@ -13471,3 +13471,30 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **To the reviewer:** implementation review, one turn a family (stage 6 shared document, turn 35).
 - **Not authorised:** any pull, run, flag or install on the owner's PC.
 - Next numbers: EX_334 (Claude's); entry 593; RAT-124.
+
+## 593. 2 December 2026, 13:24 - Implementations FINAL PASS; owner accepts E_41's run time; speed side project
+
+- **The reviewer, turns 36 to 38 (`3a8e7ff`):** E_22 `d99e177`, E_41 `516ec80` and E_61 `3b63771` each FINAL PASS,
+  independently; template impact none; no software correction. Nonblocking wording for the next ordinary refresh:
+  Appendix C's 45 listed items are 44 wholly unbuilt families and E_61's deferred hidden-place form; the README to
+  say the review passed. Keep `_shared/wave_fit_v1.py` byte-identical.
+- **The reviewer's question (turn 37): did the long-history timings compare both routes' whole score vectors?**
+  The E_61 timings did. For E_41 and E_22 Claude has now compared them separately: equal exact score vectors by both
+  routes at 572 and 1,145 invented draws (main barrel of 35, Powerball barrel of 20) and 253 and 506 (Oz Lotto
+  main of 47), every variant.
+- **The owner (13:22):** "I accept the extra time. We may need to consider optimisation options, perhaps amongst
+  those we considered early in the project. Implement as is, and perhaps separately consider what is easily
+  possible for it as a side project outside the main tree."
+- **So:** E_41 stays as built and ratified. A side project outside the living tree looks at speed, in
+  `exchange/CLAUDE_WEB_TOOLS/e41_speed/`. First idea measured (`scratch_e41_integer_weights.py`): whole numbers
+  over a known power of two and factorial, no fraction ever reduced. Exact (it agrees with route 1), but 3 to 6
+  times slower, since unreduced numbers grow far faster than reduced ones. Ideas left, each needing the owner:
+  the research job running variants side by side (he deferred a parallel runner on 23 November, entry 180, "unless
+  the timings from his PC call for it"); a faster big-number library (a new dependency); a cheaper second route
+  (a change of the ratified specification, for review).
+- **Still with the owner:** the GO for the pull and the DEV run (`Run_Research.bat --no-update`); then, separately,
+  the flags with INFRA, the PROD install and the copy to QA (E_58 and E_59 still waiting there too).
+- **A slip, recorded:** commit `eef91c6` went out with this entry's message but held only the scratch file (a
+  line-length check stopped the record writing, and a `;` in the command let the commit run anyway); the records
+  follow in the next commit. From now the write, the checks and the commit are separate commands.
+- Next numbers: EX_334 (Claude's); entry 594; RAT-124.
