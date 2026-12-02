@@ -1,0 +1,5 @@
+# E_41 speed side project: the one package of the GMP trial, pinned to its version and the SHA-256 of its
+# official Windows wheel for CPython 3.15 (x64), as the reviewer read it from PyPI on 2 December
+# 2026 (ChatGPT turn 41). pip refuses any other file, so a wrong figure here can only stop the install.
+# Use only with: --only-binary=:all: --require-hashes --no-deps (see README_E41_GMP_TRIAL.md).
+gmpy2==2.3.2 --hash=sha256:0f55dad59a3a48f8472d6eb0dc9c58ea74bb868fa9179a88bb8a984e525dd080

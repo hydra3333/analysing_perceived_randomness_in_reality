@@ -13520,3 +13520,26 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   options only (little code, no change of the ratified science); anything harder is named, not pursued. Given to
   the reviewer with the turn 41 hand-over (the shared document's turn 40 was already written).
 - Next numbers: EX_334 (Claude's); entry 596; RAT-124.
+
+## 596. 2 December 2026, 14:39 - E_41 speed: the reviewer's research (turn 41); the GMP trial prepared for review
+
+- **The reviewer, turn 41 (`9396852`):** the early performance options are the owner's 31 October
+  `Deferred_Performance_Engineering_Proposal_v0_1.md` (R-006; roadmap stage 8, deferred), recovered from the tag
+  `before_tidy_20261201`; for E_41's hotspot (big-number gcd) its compiler options (Numba first, Cython) do not
+  fit. gmpy2 2.3.2 (4 October 2026) has an official CPython 3.15 Windows x64 wheel; LGPL-3.0-or-later; a controlled
+  trial recommended. A table of the options with ChatGPT's try order; Claude's and the consensus columns to follow.
+- **The reviewer's supplement (`d363760`), at the owner's request:** he wants to try gmpy2 when home if both AIs
+  think it trustworthy, and asked for everything to come with a pull. Taken as the GO to prepare an isolated trial,
+  not to install or run anything, nor to adopt it.
+- **Prepared by Claude (this commit), in `exchange/CLAUDE_WEB_TOOLS/e41_speed/`:** `e41_gmp_trial.py` (runs E_41's
+  living core text twice in one process, the reference and a copy whose names `Fraction` and `HALF` are bound to
+  `gmpy2.mpq`; compares exact ratios, published floats bit for bit and rankings, both routes, on toys, the tests'
+  fixture and invented histories of entry 593's lengths; times them; auto, gmp and fraction modes; fails loudly on a
+  broken or other-version gmpy2; writes nothing); `requirements_e41_gmp_trial_win_cp315.txt` (gmpy2==2.3.2 with the
+  reviewer's wheel hash); `README_E41_GMP_TRIAL.md` (a throwaway environment in `D:\DELETE_ME\e41_gmp_trial\`,
+  made from DEV's Python without changing DEV; install with `--only-binary=:all: --require-hashes --no-deps`; the
+  quick and full runs; removal). Checked here without gmpy2 (it may not be installed in this workspace): auto mode
+  falls back plainly; a stand-in backend gives SAME; a planted wrong backend gives DIFFERENT, exit 1; another
+  version or a library that will not load gives FAIL, exit 2.
+- **For the owner, each step on his go, after the reviewer's reading:** pull; steps 2 to 6 of the README; paste.
+- Next numbers: EX_334 (Claude's); entry 597; RAT-124.
