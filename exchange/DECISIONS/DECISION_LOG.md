@@ -13950,3 +13950,13 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   first run; no engine change; 57 methods in 21 families.
 - **Corrected:** the roadmap's stage 6 line (the installs of 2 December are done, entry 611).
 - Next numbers: EX_334 (Claude's); entry 617; RAT-130.
+
+## 617. 3 December 2026, 09:00 - OWNER: YES to Q1 to Q3 of the E_46 / E_48 specification
+
+- **The owner, 09:00:** "Yes to 1 2 3." Q1: E_47 is not built as a ranking method; the finding of the
+  specification's section 4 is recorded. Q2: E_48 in its internal form (the numbers of one barrel as the connected
+  processes; no outside series, other barrel or other game). Q3: the names `SMAP_E2_GLOBAL_V1`,
+  `SMAP_E2_LOCAL_V1`, `XMAP_E2_C52_V1`, `XMAP_E3_C52_V1`.
+- Given before the reviewer's turn 70: if its review changes any of the three, the change comes back to him.
+  Not yet authorised: ratification of either family and the GO to build.
+- Next numbers: EX_334 (Claude's); entry 618; RAT-130.
