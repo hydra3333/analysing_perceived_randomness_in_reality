@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 623: E_46/E_48 code FINAL PASS; next three proposed).
+**Last updated:** 3 December 2026 (entry 624: the owner chose E_12, E_28, E_31; specification in hand).
 
 ## For the owner: NOW
 
@@ -32,8 +32,10 @@ history and the decision log, entries 537 to 602.)
   its GO still his). **E_46 (RAT-130) and E_48 (RAT-131) ratified, built (`a551001`, comments `8a14cd0`), 927
   tests OK, code FINAL PASS (turn 75, entry 623);** E_47 not built (a finding; his YES, entry 617). Their install
   on his PC waits for his go (pull, DEV job, flags with INFRA, PROD, copies). The GMP side project is closed
-  (entry 622). **Next three:** his non-mandatory votes E_12, E_28, E_37; the AIs' proposal E_12, E_28, E_31
-  (Claude, turn 76; with the reviewer); then his choice. He is on his phone: short messages.
+  (entry 622). **Next three DECIDED by the owner (09:58, entry 624): E_12, E_28, E_31** (both AIs' nomination;
+  E_37 and E_62 kept for later), with his go to start the usual process: Claude writes one specification
+  (turn 79), the reviewer reviews, then his ratification and separate GO to build. He is on his phone: short
+  messages.
 - **The temporary process (entries 585, 586)** held through 2 December: the two AIs settle ordinary design matters by
   consensus; important ones (engine, updater, reporting, template, project rules, a new dependency or long run,
   disagreement, ratification, every GO) go to him; phone-size messages. It ends when he says so.

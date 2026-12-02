@@ -14032,3 +14032,22 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   differing from the owner's E_12, E_28, E_37 in one place.
 - **Not authorised:** any specification, build, PC step. Next: the reviewer's turn 77; then the owner's choice.
 - Next numbers: EX_334 (Claude's); entry 624; RAT-132.
+
+## 624. 3 December 2026, 10:05 - OWNER: the next three are E_12, E_28 and E_31; GO to start the usual process
+
+- **ChatGPT, turn 77 (`269a489`):** the comment diff `8a14cd0` confirmed (both implementation FINAL PASS verdicts
+  stand); **AGREE to the consensus E_12, E_28, E_31** (its E_62 nomination replaced by E_28 for this round). Design
+  considerations, not approvals: E_31 needs its own ordered fixtures, order sensitivity, N-1 and two routes, and a
+  meaningful order-sensitive effect (not constant Plackett-Luce weights, not labels ranked by average position);
+  E_28 is new as a summary-transition hypothesis (E_61 already uses the label ring); E_12's fit deterministic,
+  regularised and qualified if floating-point or iterative.
+- **The owner, 09:58:** "I agree with the joint AI nominations of E_12, E_28 and E_31 for the next batch. Please
+  record the decision. E_37 and E_62 remain available for later selection. We will continue with our agreed
+  collaborative process. This is selection approval, not yet specification or build GO." And, in his own words:
+  "unless you object also a go to start our usual process."
+- **Recorded:** the batch is **E_12, E_28, E_31**. E_37 and E_62 stay available for a later round. Claude does not
+  object: **the usual process starts** (as for the chaos bunch, entries 616 to 621): the mathematics and a
+  specification from Claude, the reviewer's review, then the owner's ratification of each family and his separate GO
+  to build. Not authorised: any code in DEV, any run, flag or install on his PC. E_46 and E_48's install still
+  waits for his go; the E_68 study's build still deferred.
+- Next numbers: EX_334 (Claude's); entry 625; RAT-132.
