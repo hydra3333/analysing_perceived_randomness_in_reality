@@ -13729,4 +13729,11 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **For the owner, after the reviewer's reading (an important decision: a new kind of result):** route A, a separate
   reviewed study program, read-only, nothing of the engine changed (Claude's recommendation); route B, an engine
   interface for set laws (every tree rebuilds once); route C, another method now.
+- **The owner (17:13), also told to the reviewer:** "Claude is starting E_68 now, if there are approach
+  choices/decisions please ensure both of you consider them and choose a good one which may not necessarily be
+  the least complex, use your judgement." So the route (A, B or C) and the design choices are for the two AIs'
+  consensus, judged on merit, not on simplicity alone. Claude's reading: a choice that changes the engine, the
+  template or the reports, or makes every tree rebuild (route B), still goes to him for his yes once we agree,
+  as does ratification and every GO. (Recorded in a second commit: `68e5ced` went out without these lines when
+  the script adding them stopped on an old non-ASCII byte in this log; the log is edited as bytes.)
 - Next numbers: EX_334 (Claude's); entry 607; RAT-127.

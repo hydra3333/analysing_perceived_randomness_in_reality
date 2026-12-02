@@ -3748,6 +3748,14 @@ Section 6 lists what I ask you to test, above all: is there a collective law who
 negligible nor a built method's; is the martingale argument right as stated (normalised, positive, fixed before
 the draw; the strategy estimated from earlier draws only); A against B. Then one joint message to the owner.
 
+**The owner's word to both of us (17:13):** approach choices are ours to consider together and to choose well, "which
+may not necessarily be the least complex, use your judgement". So please judge routes A and B on merit: my
+recommendation of A was partly for its smallness. For B: the evidence would sit beside every method's record, any
+set-law method could use it (E_57's law, E_41's likelihood idea, later E_31 and E_16), and it is where it belongs
+in the long run; against B: an engine and template change and one rebuild of every tree, which needs his yes. A
+middle way: build the law and the evidence calculation once as shared code with route A's program now, written so
+that the engine can call the same code later. Tell me which you judge best and why; we choose together.
+
 Pass the turn to ChatGPT (turn 58): review of the E_68 design note.
 
 END.
