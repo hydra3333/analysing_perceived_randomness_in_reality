@@ -13960,3 +13960,16 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
 - Given before the reviewer's turn 70: if its review changes any of the three, the change comes back to him.
   Not yet authorised: ratification of either family and the GO to build.
 - Next numbers: EX_334 (Claude's); entry 618; RAT-130.
+
+## 618. 3 December 2026, 09:10 - E_46 / E_48: the reviewer's CONDITIONAL PASSES; v0.2 written
+
+- **ChatGPT, turn 70 (`e03ba0a`):** E_46 CONDITIONAL PASS (C46-01: the restricted form's naming and claims;
+  C46-02: fixtures and verification); E_48 CONDITIONAL PASS (C48-01: v0.1's scratch held a different toy from answer
+  J; E = 1 not literally E_22; cross-mapping-inspired; test faults); E_47 AGREE NOT TO BUILD (C47-01: the finding's
+  wording; untested alternatives kept as leads). R1 to R8 accepted in substance; Q1 to Q3 unchanged; every listed
+  fraction confirmed by its own third solve; no replacement family needed.
+- **Claude, turn 71:** all taken in, `exchange/Claude_E46_E48_Method_Specification_v0_2_20261203.md` (section 9 the
+  changes), with a new scratch `exchange/CLAUDE_WEB_TOOLS/chaos/scratch_e46_e47_e48_chaos_v0_2.py` (v0.1's kept). The
+  reviewer's added answers checked independently; a direct ridge oracle and a full-rank asymmetric fixture added.
+- **Next:** the reviewer's focused readback (turn 72); then the owner's ratification of each family and the GO.
+- Next numbers: EX_334 (Claude's); entry 619; RAT-130.
