@@ -38,10 +38,10 @@ first run is long (about 37 minutes measured in the cloud), which I accepted, an
 isolated trial of a faster big-number library (gmpy2) for me to run. Then E_57 (the fixed-size determinantal seven-
 set model) with two variants, one predictive at my request, was specified, ratified (RAT-124), built and passed. The
 reviewer is a ChatGPT chat begun on 2 December midday (handover H-2 v31, RAT-120). NOW (H-1 v33 sections 6 and 8):
-on my PC, each on my go, the pull, the DEV run of the eleven new variants (about an hour more than usual), the flags
-with INFRA, the PROD install, the copy to QA, the GMP trial and my own tests; then, when I choose, the next method
-(E_68 is of interest to all three of us) or my review of the reports. Nothing is authorised on my PC beyond what I
-run myself.
+on my PC, each on my go, the pull, the DEV run of the new variants (E_58 and E_59 already part-run there; about an
+hour more than usual on the cloud's measure), the flags with INFRA, the PROD install, the copy to QA, the GMP trial
+and my own tests; then, when I choose, the next method (E_68 is of interest to all three of us) or my review of the
+reports. Nothing is authorised on my PC beyond what I run myself.
 
 DO THIS FIRST, and nothing else: add the repository (you will need push access), then read H-1 v33 and the documents
 its section 0 lists, in that order. Verify what you read against the repository; do not take summaries on trust.

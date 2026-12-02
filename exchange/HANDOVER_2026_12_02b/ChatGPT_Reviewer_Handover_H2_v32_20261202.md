@@ -13,13 +13,15 @@ Evidence cutoff: main 7f4d97f plus the commit adding this file, entry 602; check
 
 CURRENT, IN ONE PARAGRAPH: every method of 2 December is built and has your FINAL PASS: E_58 and E_59 (RAT-117), the
 block of three E_22, E_41 and E_61 (RAT-121 to RAT-123; your turns 36 to 38), and E_57 (RAT-124; two variants, the
-dynamic one predictive; your turn 52). 53 methods in 19 families in DEV; suite 870 OK. None is yet on the owner's
-PC: his pull, DEV run (about an hour more than usual), flags with INFRA, PROD install and QA copy wait for him, each
-on his go. E_41's long first run (about 37 minutes measured) is accepted by him; its speed side project prepared an
-isolated GMP trial you passed (turn 45), his to run. The shared document's NEXT TO WRITE names Claude (turn 54); the
-next scientific method is the owner's to direct (E_68 is of interest to all three). Open findings: none. Claude
-primary designer/coder, ChatGPT independent reviewer; no automatic role change. PASS is not GO. No code, install or
-run is authorised. Owner: "Our objective is scientific research, not perfecting supporting software."
+dynamic one predictive; your turn 52). 53 methods in 19 families in GitHub's DEV; suite 870 OK. PROD and QA hold 42.
+E_58 and E_59 are pulled into the owner's local DEV and part-run (Powerball done; Oz Lotto to check); the other
+eight wait for his pull and first DEV run (about an hour more than usual on the cloud's measure, provisional); then
+the flags with INFRA, PROD install and QA copy, each on his go. E_41's long first run (about 37 minutes measured) is
+accepted by him; its speed side project prepared an isolated GMP trial whose harness you passed (turn 45; exactness
+and speed unmeasured until he runs it). The next scientific method is the owner's to direct (E_68 is of interest to
+all three). Open findings: none. Claude primary designer/coder, ChatGPT independent reviewer; no automatic role
+change. PASS is not GO. No code, install or run is authorised. Owner: "Our objective is scientific research, not
+perfecting supporting software."
 
 ## 0. Takeover and reading order
 
@@ -49,8 +51,8 @@ Read in order:
 6. a_p_r_i_r_DEV/README.md and OPERATIONS_MANUAL.md, master in DEV; doc/OPERATIONS_MANUAL.md
    pointer. Sections 0-10 and A-B for operations, C-D for research origins/inventory.
    Manual edition 3, RAT-84 plus RAT-90/97/98 and RAT-107 phase 3 words.
-   Phase 3 installed in all three trees (entry 578). The updated manual with E_58/E_59
-   is in Git DEV; follow actual installation records. Read actual relevant code.
+   Phase 3 installed in all three trees (entry 578). The updated manual (53 methods, with E_58,
+   E_59, E_22, E_41, E_61, E_57) is in Git DEV; follow actual installation records. Read actual relevant code.
 7. Reporting: RAT-74 doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md;
    RAT-80 doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md;
    RAT-92 doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md with
@@ -69,8 +71,8 @@ Read in order:
    and synchronised setup template. P6 completed (578); post-tidy full-project
    backup and USB copies verified (581). No remaining tidy task.
 10. Current stage 6/7: exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md,
-    section 0 turn/status and section 7 turns 26-30 and later (28-30 are the block of three);
-    the three candidate specifications of turn 30 and their scratch files (0A below names them);
+    section 0 turn/status and section 7 turns 28 onward, through the latest (28-38 the block of three,
+    40-45 the E_41 speed side project, 44-53 E_57); the table is an index, the turns and the log the record;
     doc/Method_Selection_Process_v1_0.md
     (RAT-112); doc/Predictive_Randomness_E45_Method_Specification_v0_2.md (RAT-113);
     doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md (RAT-117, ratified);
@@ -79,7 +81,7 @@ Read in order:
     E_41's speed side project exchange/CLAUDE_WEB_TOOLS/e41_speed/ (your turns 41 to 45).
     Its earlier candidates and scratch files in exchange/CLAUDE_WEB_TOOLS/e58_e59/ are
     research history (invented draws only). Read 6J-6K for the mathematical background and 6L
-    for completed reviews and section 7 for current next work.
+    and 6L-6N for completed reviews, and section 7 for current next work.
     Current priorities draft, R1/R2/R3 and owner reminders as needed; separate roles
     proposal doc/ChatGPT_Proposed_Collaborative_New_Method_Workflow_v0_1_20261130.md
     (ed238116), five AI-roles papers and later decisions. No automatic role change.
@@ -93,10 +95,11 @@ specifically authorises work. No automatic tests, edits or commits.
 The owner wants to relay as little as possible. Since entry 558 the AIs negotiate in **shared discussion documents
 on GitHub**, taking turns; he nudges and decides. The live one is
 `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md`. It has carried the method selection, the
-pilot-wave mathematics, the E_45 specification and review, and now the E_58/E_59 specification review.
+pilot-wave mathematics, the E_45, E_58/E_59, block-of-three and E_57 specifications and reviews, and the E_41
+speed side project.
 
 **Its layout.** Sections 1-5: the previous reviewer's original comparison (history; do not change). Section 0:
-the seven rules, the **NEXT TO WRITE** line, and the **status table** (the owner's page: rows 1-11, columns
+the seven rules, the **NEXT TO WRITE** line, and the **status table** (the owner's page: rows 1-14, columns
 Matter, Status, ChatGPT, Claude, For the owner; plus a one-line DISPUTED summary under it). Section 6: the agreed
 process. Section 7: the discussion log, only ever added to; each turn is a heading
 `### CHATGPT, turn N, <date>` (or CLAUDE) and ends with a line `END.`; the file ends with the last turn's `END.`.
@@ -143,7 +146,7 @@ away from his PC with only his phone: a small screen, hard to read long text or 
 - **Models.** Each AI tells him which model to select before a phase that needs it, and does not start that phase
   until he has had the chance. The previous reviewer chat proposed, for itself, GPT-6.2 with High thinking for
   mathematical, specification and code reviews (Extra High if needed for E_61), the current model for short
-  coordination; say in your first reply what you recommend for turn 31.
+  coordination; say in your first reply what you recommend for reviews.
 - **Not changed:** he alone ratifies and authorises; no PC work, flags, installs or infrastructure change on his
   behalf; no selection by sealed digests; RAT-112 is not amended.
 
@@ -2318,8 +2321,9 @@ think it adds little.
 
 ## 7. Next work (live, entry 602; owner controls order)
 
-1. The owner's PC when he is home, each on his go: `git pull`; DEV `Run_Research.bat --no-update` (the eleven new
-   variants' first forecasts; about an hour more than usual on the cloud's measure); `Make_Installable.bat ALL
+1. The owner's PC when he is home, each on his go: `git pull`; DEV `Run_Research.bat --no-update` (the first
+   forecasts of the eight new variants, and whatever of E_58/E_59's morning run remains; about an hour more than
+   usual on the cloud's measure, provisional); `Make_Installable.bat ALL
    INFRA` and its commit; `Install.bat PROD --show`, `Install.bat PROD`; `Copy_From_PROD.bat both QA`; the GMP trial
    (README steps 2 to 6); his own DEV tests. Your part: read his pasted outputs if he asks; any STOP is a STOP.
 2. The next scientific method, at his direction (E_68 is of interest to all three; E_57 is its bridge); the

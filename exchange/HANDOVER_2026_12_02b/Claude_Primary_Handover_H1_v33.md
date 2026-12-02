@@ -114,7 +114,7 @@ Read, in this order, and check what you read against the repository:
 15. **The method template, ACCEPTED (RAT-102; section 8, item 2):** `a_p_r_i_r_DEV/method_template/README.md`
     first; then the design and ledger v0.3 there (RAT-101); Claude's examination,
     `exchange/Claude_Method_Template_Design_Examination_v0_1_20261130.md`; and the messages of `71aa954` and
-    `ffb92b7`. Use it for the first new method of stage 7.
+    `ffb92b7`. Every new method since E_45 has been made from it.
 
 ## 1. The project and the roles
 
@@ -423,10 +423,13 @@ The operations manual says how it is used; the scheme and the README say how it 
 
 ## 6. Where things stand (2 December 2026, evening)
 
-- **The day's methods, all built and passed, none yet on the owner's PC:**
+- **The day's methods, all built and passed; in GitHub's DEV (53 methods), not yet flagged or installed (PROD and
+  QA hold 42).** E_58 and E_59 are already pulled into the owner's local DEV and part-run; the other eight wait for
+  his pull and first DEV run:
   - **E_58 and E_59** (RAT-117; `0a99c00`): the owner's first DEV run of them began at 10:04 (Powerball finished:
     1,041 forecasts, 1,038 scores, prevailing OV-1 unchanged at 0.983267352796; Oz Lotto still running when he left,
-    402 and 399 expected). Not yet flagged or installed.
+    402 and 399 expected; check that the morning job finished before the next one, and let the job's own currency
+    handling make whatever remains). Not yet flagged or installed.
   - **The block of three (the owner's temporary process, entries 585, 586):** E_22 Lagged Event-Trigger Matrices
     (`TRIGGER_LAG1_C52_V1`, `TRIGGER_LAGS4_C52_V1`; 52 draws), E_41 Context-Tree and Compression Prediction
     (`CTW_D8_V1`, `CTW_D12_V1`; 52), E_61 Guided-Particle Circulation **on the ring of the numbers**
@@ -443,7 +446,8 @@ The operations manual says how it is used; the scheme and the README say how it 
 - **E_41's run time:** about 37 minutes on a first run here (exact fractions of tens of thousands of digits), not the
   3 to 5 of its specification. **The owner accepted it** (entry 593) and asked for a side project outside the tree,
   easy options only, no parallel variants (entries 594, 595): by consensus, gmpy2's exact rationals first, else keep
-  Fraction (turn 43). The trial is ready and passed (turn 45): `exchange/CLAUDE_WEB_TOOLS/e41_speed/` (README steps
+  Fraction (turn 43). The trial harness is ready and passed review
+  (turn 45; GMP's exactness and speed still unmeasured): `exchange/CLAUDE_WEB_TOOLS/e41_speed/` (README steps
   2 to 6; a throwaway environment in `D:\DELETE_ME\e41_gmp_trial\`; nothing of DEV changes). Adoption would be a
   separate decision.
 - **Fingerprints:** engine `7010d3cec419`, updater `69f204cea1c2`, reporting `a421106cd98c` everywhere (unchanged);
@@ -709,7 +713,9 @@ template's relation to the manual (398; done in phase 3's words).
   mixture) as later variants; the reviewer's earlier ranking also named E_48, E_62 and E_52, and Claude's E_31 and
   E_41. Each needs a deterministic fit per origin to keep the template's interface; seeds are not built.
 - **Settled mathematics both AIs accept:** a law on seven-sets is the law of some wave, so the content is the wave
-  family, its evolution and what a draw does; a fixed-size determinantal law is a mixed state; no unitary gives a
+  family, its evolution and what a draw does;
+  a general fixed-size L-ensemble can be written as a mixture of projection laws (a rank-k projection is one
+  Slater determinant); no unitary gives a
   fair collapse chain for interior k (the reviewer's proof); mixed-state inclusion chances move exactly at the
   eigenphase differences; near-fair marginals of the equal-modulus coherent family are an example, not a theorem.
 - **E_45's leftovers, kept for later:** the forbidden ordinal patterns diagnostic (B2), the scalar skill curves (B1),

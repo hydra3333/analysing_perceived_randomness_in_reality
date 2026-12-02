@@ -13664,3 +13664,19 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
   `Copy_From_PROD.bat both QA`; the GMP trial (README steps 2 to 6); his own DEV tests.
 - **Claude now:** the handover refresh (H-1 v33, H-2 v32), as candidates for his ratification.
 - Next numbers: EX_334 (Claude's); entry 603; RAT-125.
+
+## 603. 2 December 2026, 17:01 - The reviewer's check of the handover candidates; corrections made; status refreshed
+
+- **The reviewer (`e57a7d4`, `exchange/ChatGPT_Handover_H1_v33_H2_v32_Review_20261202.md`), at the owner's request:**
+  CONDITIONAL PASS of H-1 v33 and H-2 v32, small continuity corrections only: H-C01 the PC position (GitHub's 53
+  against the installed 42; E_58 and E_59 already part-run locally); H-C02 H-2's live reading pointers; H-C03 the
+  continuity page's stale lines and the shared status table; H-C04 three wording points. Sections otherwise checked
+  unchanged from their predecessors.
+- **The owner (16:59):** "Ok, I am not home yet so when i get home i will ask you to lead me through doing the
+  accumulated pc things. Your turn."
+- **Made by Claude:** all four in the candidates (`exchange/HANDOVER_2026_12_02b/`); `exchange/CONTINUITY_NOW.md`'s NOW
+  section rewritten for the day (its earlier bullets in Git and this log); the shared document's status table
+  refreshed (rows 13 and 14 added; the duplicated row 12 kept as 12a, SUPERSEDED) and turn 54.
+- **Next:** the reviewer's focused readback (turn 55); then the owner's ratification of both handovers; then, when he
+  is home, Claude leads him through the PC steps.
+- Next numbers: EX_334 (Claude's); entry 604; RAT-125.
