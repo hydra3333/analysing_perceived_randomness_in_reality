@@ -13375,3 +13375,22 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **An environment restart** happened while writing (10:5x); nothing was lost (work was committed, `bf32f10`).
 - Not authorised: code, a run or an install. Next: the reviewer's turn 31.
 - Next numbers: EX_334 (Claude's); entry 588; RAT-120.
+
+## 588. 2 December 2026, 11:51 - OWNER: the reviewer chat ended again; H-2 v31 by Claude, pre-ratified, RAT-120
+
+- **The owner (11:50):** the reviewer chat reached its length limit "as it was about to consider its new turn";
+  nothing of turn 31 was committed. He asked Claude to make the reviewer's handover and blurb fully up to date,
+  knowing "this latest process and the one it is based on", pre-ratified, to induct a new reviewer chat that
+  continues where the old one was about to start.
+- **H-2 v31, RAT-120:** `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v31_20261202.md`
+  (SHA-256 `6cfbb30b9f7851ef4b1d85ceb52d9367942bc81c6b666d617216ea3c1571e404`) and its blurb
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v31_20261202_introductory_blurb.md`
+  (SHA-256 `afa73da0d592a54a7d1eeb15b8733f7f8f1fcd8e29c1f1566c378ca6452e42c2`).
+  It is H-2 v30 (the reviewer's own refresh `b015a6f` kept) with a new header, section 0 items 3 and 10, section
+  0A's new part "The temporary process" (entries 585 and 586 in full: the block of three, consensus first,
+  phone-size messages, models) and "Where we are exactly" (turn 31, E_61 first), a new section 6M (entries 584 to
+  588, with each specification's formulas and hand answers for its independent check) and a new section 7 (v30's
+  kept as 7D). H-2 v30 (RAT-119) is history. H-1 v32 (RAT-118) stays in force for Claude.
+- **A correction of record:** entry 587 says the environment restart happened at "10:5x"; it was at about 10:50.
+- **Where the new reviewer starts:** turn 31, the one-turn review of the three specifications.
+- Next numbers: EX_334 (Claude's); entry 589; RAT-121.
