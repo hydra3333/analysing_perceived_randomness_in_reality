@@ -13827,3 +13827,40 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **Not authorised:** the build (its GO is separate; the owner pauses E_68 for his PC session first); any pull,
   run, flag or install on the owner's PC.
 - Next numbers: EX_334 (Claude's); entry 611; RAT-128.
+
+## 611. 2 December 2026, 23:26 - OWNER'S PC: all 53 methods installed in DEV, PROD and QA; the GMP trial measured
+
+The owner ran each step himself on his go, led by Claude; every output pasted and checked against what was expected.
+
+- **Pull** (21:19): fast-forward `b015a6f9..f8132462`, 83 files (the four families, their tests, the documents).
+- **DEV test suite** (his own DEV tests): 870 tests OK in 881.5 s on Windows, none skipped; the first Windows run of
+  the tests of E_22, E_41, E_57 and E_61.
+- **DEV `Run_Research.bat --no-update`** (21:38 to 22:02, 24 minutes): Powerball 2984 forecasts and 2976 scores, Oz
+  Lotto 1280 and 1272, exactly as predicted for the eight new variants; OV-1 unchanged (0.983267352796,
+  0.997794221022); no warning; backup `DEV_20261202_215934_after_job.zip`.
+- **`Make_Installable.bat ALL INFRA`:** 11 flagged (E_22 x2, E_41 x2, E_57 x2, E_58, E_59 x2, E_61 x2), 42 already
+  flagged and unchanged; INFRA flagged (engine `7010d3cec419` and updater `69f204cea1c2` unchanged; launchers
+  `2d0caad804da`, the manual having changed). **Committed and pushed by the owner, `a0a10b09`:** the INFRA flag
+  and 11 `I_AM_INSTALLABLE` and 11 `IN_PLACE_SINCE` files (23 files).
+- **`Install.bat PROD --show`, then `Install.bat PROD`** (22:13 to 22:47): 1 infrastructure file (the manual) and 11
+  methods; backups before and after; PROD's job Powerball 4025 forecasts and 4014 scores, Oz Lotto 1682 and 1671,
+  as predicted. PROD's prevailing OV-1 starts at Powerball 1594 and Oz Lotto 1711 (its methods' establishment draws
+  are those of its creation on 28 November and later).
+- **PROD `Run_Research.bat`** (22:50 to 22:55; the owner's own updater): Powerball 22 overlapping draws matched, none
+  added; **Oz Lotto 1711 added**; 53 forecasts and 53 scores; PROD's first prevailing OV-1 line, Oz Lotto 1711,
+  0.991323955282.
+- **`Copy_From_PROD.bat data DEV`** (22:55 to 23:10): 17 accepted and 18482 computed files; DEV's job wrote no
+  forecast or score, only its reports; DEV's prevailing OV-1 (its own establishment draws) Oz Lotto 0.989162791723
+  through 1711.
+- **`Copy_From_PROD.bat both QA`** (23:10 to 23:24): QA's software and data are PROD's; its figures equal PROD's.
+- **In production now: 53 methods a game in all three trees;** fingerprints engine `7010d3cec419`, updater
+  `69f204cea1c2`, launchers `2d0caad804da`; results through Powerball 1593 and Oz Lotto 1711.
+- **The E_41 GMP trial** (README steps 2 to 5, in `D:\DELETE_ME\e41_gmp_trial\`, run alongside): gmpy2 2.3.2 (GMP
+  6.3.0) installed from the pinned wheel only; E_41's committed core (SHA-256 `43f958ac...`); **RESULT: SAME
+  everywhere** (exact ratios, published floats and rankings, both routes, every repeat); **GMP 1.38 times as fast**
+  on the long cases (route 1 1.28, route 2 1.43). Claude's recommendation: **do not adopt;** keep `Fraction` (the
+  gain, a few minutes once per tree after an E_41 change, does not justify a new dependency in every tree), and
+  close the side project with this finding. For the reviewer's view and then the owner's decision. The throwaway
+  folder is his to delete.
+- **Next:** the E_68 study build, on the owner's separate GO; then a handover refresh. Next numbers: EX_334
+  (Claude's); entry 612; RAT-128.

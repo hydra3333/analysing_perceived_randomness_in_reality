@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 610: the E_68 study ratified, RAT-127; paused for the PC session).
+**Last updated:** 2 December 2026 (entry 611: all 53 methods installed in DEV, PROD and QA; GMP trial).
 
 ## For the owner: NOW
 
@@ -18,21 +18,17 @@ idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 history and the decision log, entries 537 to 602.)
 
 - **Done and installed in all three trees:** the tidy (RAT-108; P6 done, entry 578) and both backups of stages 2 and
-  4 (entry 581); the runner's rulebook v0.9 (RAT-109); reporting phase 3 (RAT-107) and E_45 (RAT-113), flagged
-  `c3047bf`, in DEV, PROD and QA (entry 578). **In production: 42 methods a game;** fingerprints engine
-  `7010d3cec419`, updater `69f204cea1c2`, reporting `a421106cd98c` everywhere; launchers `f426bc4d62ef` in PROD and
-  QA (DEV's moved by the manual's words: the next install needs `INFRA`).
-- **Built and passed on 2 December, in GitHub's DEV (53 methods in 19 families; suite 870 OK), not yet flagged or
-  installed:** E_58 and E_59 (RAT-117, `0a99c00`; already pulled into his local DEV and run there, both games
-  finished, PASS, entry 609); the block of three E_22, E_41, E_61 (RAT-121 to RAT-123; `d99e177`, `516ec80`,
-  `3b63771`); E_57 (RAT-124, `14a0234`; dynamic and static variants). E_41's long first run (about 37 minutes here)
-  accepted by him (entry 593).
-- **The owner's PC next, each on his go** (H-1 v33 section 8 item 0): `git pull`; DEV `Run_Research.bat
-  --no-update` for the eight new variants (about an hour more than usual on the cloud's measure,
-  provisional); `Make_Installable.bat ALL INFRA`
-  and its commit; `Install.bat PROD --show`, `Install.bat PROD`; `Copy_From_PROD.bat both QA`; the E_41 GMP trial
-  (`exchange/CLAUDE_WEB_TOOLS/e41_speed/README_E41_GMP_TRIAL.md`, steps 2 to 6; harness passed, turn 45; exactness
-  and speed unmeasured); his own DEV tests. He asked Claude to lead him through them when he is home.
+  4 (entry 581); the runner's rulebook v0.9 (RAT-109); reporting phase 3 (RAT-107); E_45 (RAT-113, entry 578);
+  **and, on 2 December (the owner's PC session, entry 611), E_58, E_59 (RAT-117), E_22, E_41, E_61 (RAT-121 to
+  RAT-123) and E_57 (RAT-124), flagged `a0a10b09`. In production: 53 methods a game in 19 families;**
+  fingerprints engine `7010d3cec419`, updater `69f204cea1c2`, reporting `a421106cd98c`, launchers
+  `2d0caad804da` everywhere; results through Powerball 1593 and Oz Lotto 1711 in all three trees. DEV's suite
+  870 OK on Windows (881.5 s). PROD's prevailing OV-1 began at Oz Lotto 1711 (0.991323955282).
+- **The E_41 GMP trial (entry 611):** SAME everywhere; GMP 1.38 times as fast. Claude recommends not adopting
+  (keep `Fraction`) and closing the side project; with the reviewer (turn 66), then the owner's decision. The
+  throwaway folder `D:\DELETE_ME\e41_gmp_trial` is his to delete.
+- **Next:** the E_68 study build, on the owner's separate GO (RAT-127; forward test from Powerball 1594 and Oz
+  Lotto 1712); then a handover refresh.
 - **The temporary process (entries 585, 586)** held through 2 December: the two AIs settle ordinary design matters by
   consensus; important ones (engine, updater, reporting, template, project rules, a new dependency or long run,
   disagreement, ratification, every GO) go to him; phone-size messages. It ends when he says so.
