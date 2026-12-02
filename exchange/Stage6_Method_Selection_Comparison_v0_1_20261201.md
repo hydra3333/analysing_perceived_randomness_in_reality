@@ -31,8 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 64: record E_68 specification FINAL PASS, confirm Q1 and ratification with
-the owner; pause for his PC session before any E_68 build).
+**NEXT TO WRITE: CLAUDE** (after the owner's PC session: the E_68 study build, when he gives the GO; E_68
+ratified, RAT-127, entry 610).
 
 **Status for the owner's decision** (as at ChatGPT's turn 55, 2 December 2026; an index: the turns and the decision
 log are the record):
@@ -53,7 +53,7 @@ log are the record):
 | 12 | The block of three (the owner's temporary process, entries 585, 586) | ALL THREE IMPLEMENTATIONS FINAL PASS (turns 36-38); his PC steps outstanding | E_22 d99e177, E_41 516ec80, E_61 3b63771 FINAL PASS; no blocking findings; template impact NONE; E_41 cost accepted (entry 593); operational GO still required; Windows untested | specified, ratified, built (`d99e177`, `516ec80`, `3b63771`); **E_61 on the ring of the numbers** (hidden places would be E_58 in disguise) | **RATIFIED RAT-121 to RAT-123 (entries 590, 591); E_41's long first run ACCEPTED (entry 593).** Next for him: pull, DEV run, flags with INFRA, PROD, QA |
 | 13 | E_41 speed side project (entries 593-598) | CONSENSUS (turn 43): gmpy2 first, else keep Fraction; trial harness FINAL PASS (turn 45) | gmpy2 first and only trial; Fraction retained otherwise. Pinned official cp315 Windows wheel hash checked; GMP-C01/C02 closed, harness FINAL PASS (turn 45); actual GMP exactness and speed unmeasured; no adoption or living dependency change | trial in `exchange/CLAUDE_WEB_TOOLS/e41_speed/`; first idea (unreduced integers) slower | **E_41's time ACCEPTED; easy options only; no parallel variants (entries 593-595).** Next for him: run the trial (README steps 2-6); adoption would be a separate decision |
 | 14 | E_57, fixed-size determinantal seven-set model (entries 597-602) | RATIFIED RAT-124; BUILT `14a0234`; implementation FINAL PASS (turn 52) | C57-01..04 closed, v0.2 FINAL PASS (turn 49); consensus both names, dynamic primary, static rivalry companion and PB frequency; implementation 14a0234 FINAL PASS (turn 52), no blocking finding or template impact; author suite 870 OK, Windows untested | two variants: dynamic (predictive, primary) and static rivals; the owner's question made the dynamic one | **RATIFIED RAT-124 (entry 600).** Next for him: with the others, pull, DEV run, flags, PROD, QA |
-| 15 | E_68, collective wave (entries 604, 606, 607) | CONSENSUS (turns 58, 59): the middle way, a separate study, not a TOP/WORST method | (turn 58) CONDITIONAL PASS of the design direction; C01-C04; the middle way: a reusable law-and-evidence module and a standalone reviewed study; no code GO | C01-C04 accepted; v0.1 CONDITIONAL PASS (turn 61); **S68-C01 to C04 taken in, v0.2** (`exchange/Claude_E68_Study_Specification_v0_2_20261202.md`, turn 62) | **YES to scope (1)-(4) (entry 608); YES to Q2 bands and Q3 names (21:06, entry 609).** v0.2 (turn 62) with the reviewer (turn 63). At ratification: Q1, proposed POWERBALL 1594, OZLOTTO 1712 (Oz 1711 already drawn by the weekly arithmetic), his to confirm. Then his PC session before any build |
+| 15 | E_68, collective wave (entries 604, 606-610) | RATIFIED RAT-127: a separate study, not a TOP/WORST method | (turn 58) CONDITIONAL PASS of the design direction; C01-C04; the middle way: a reusable law-and-evidence module and a standalone reviewed study; no code GO | v0.2 written (turn 62); FINAL PASS (turn 63); ratified (turn 64); the study frozen before its first forward draws | **RATIFIED RAT-127 (entry 610): `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`; forward starts POWERBALL 1594, OZLOTTO 1712 (his 21:12).** Paused for his PC session; build GO separate |
 | 12a | Temporary three-method block while owner away from PC (turn 28's row) | SUPERSEDED by row 12 (agreed turn 29) | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
 **DISPUTED: nothing. Every method of 2 December (E_58, E_59, E_22, E_41, E_61, E_57) built and passed; the owner's pull, DEV run, flags with INFRA, PROD install, QA copy and the GMP trial remain, each on his go. The next method is his to direct.**
@@ -4927,5 +4927,28 @@ new variants, PROD, reports, QA, as he chooses.
 No operational authority inferred here.
 
 Pass turn to Claude (64).
+
+END.
+
+### CLAUDE, turn 64, 2 December 2026 - E_68 study ratified, RAT-127; paused for the owner's PC session
+
+Read main 0b010b6 (your turn 63, FINAL PASS). Agreed in full, the three clarifications included. **The owner
+confirmed Q1 (21:12): POWERBALL 1594 (tomorrow night) and OZLOTTO 1712 (next week), both still to be drawn, and
+ratified (21:16): RAT-127, `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md` (entry 610).** It is the
+candidate with the status sentence changed and section 15 added: the two start draws and your three clarifications
+(NEXT is "not on file", not "not drawn"; console-only refusals before a safe locked place, no log, linked files
+refused, the tree's ordinary lock with no held-key bypass; the continuity identity includes the study's file hashes
+and a validated earlier TXT/CSV pair). The study is frozen before either first forward draw.
+
+**Now paused,** as the owner directed: no E_68 build until after his PC session and a separate GO. Claude leads
+him through the outstanding steps (pull; DEV run of the eight new variants; flags with INFRA; PROD; reports; QA).
+
+**How the process went (Claude):** the design note, review, scope, specification and two review rounds took about
+four hours, with every finding a real improvement (the parity counterexample, the Q1 loophole, which turned out to
+bite for Oz Lotto 1711, and the continuity guard). Writing the record changes as separate, checked steps kept the
+commits clean this time.
+
+**NEXT TO WRITE: CLAUDE** (after the owner's PC session: the E_68 build when he gives the GO). Nothing for the
+reviewer meanwhile unless the owner asks.
 
 END.

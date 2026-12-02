@@ -13809,3 +13809,21 @@ The owner's PC session (1 December 22:17 to 2 December 08:46), each step on his 
 - **Next:** the reviewer's focused readback (turn 63); then ratification (RAT-127) with Q1; then the owner's PC
   session before any build.
 - Next numbers: EX_334 (Claude's); entry 610; RAT-127.
+
+## 610. 2 December 2026, 21:16 - OWNER: the E_68 study ratified, RAT-127; the forward starts PB 1594, Oz 1712
+
+- **The owner, 21:12:** "ozlotton next draw next week is 1712, powerball is tomorrow night draw 1594." (Q1: both
+  still to be drawn; the proposal of entry 609 confirmed.)
+- **ChatGPT, turn 63 (`0b010b6`):** FINAL PASS of the study specification v0.2; S68-C01 to C04 closed; no further
+  review round; three implementation clarifications to keep explicit at ratification: NEXT is the next draw not on
+  file, a genuine before-the-draw forecast only when the owner establishes it; refusals before a safe locked place
+  exists are console-only and write no log, linked output files refused; the continuity identity includes the
+  study's file hashes and a validated earlier TXT/CSV pair.
+- **The owner, 21:16:** "your turn, ratified if you agree." Claude agrees: so ratified.
+- **RAT-127:** `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`,
+  SHA-256 `4257a95f0b08e0ab9854684acaf914e44c88a58d9990f6cd4fecf4a4d59269b3`; its candidate v0.2 (`c5f1588`)
+  with the status sentence changed and section 15 added (settled at ratification: POWERBALL 1594 and OZLOTTO 1712;
+  the three clarifications). The study is frozen from here, before either first forward draw.
+- **Not authorised:** the build (its GO is separate; the owner pauses E_68 for his PC session first); any pull,
+  run, flag or install on the owner's PC.
+- Next numbers: EX_334 (Claude's); entry 611; RAT-128.

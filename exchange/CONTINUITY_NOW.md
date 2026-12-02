@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 December 2026 (entry 609: E_68 study v0.2, with the reviewer; E_58/E_59 run PASS).
+**Last updated:** 2 December 2026 (entry 610: the E_68 study ratified, RAT-127; paused for the PC session).
 
 ## For the owner: NOW
 
@@ -42,10 +42,9 @@ history and the decision log, entries 537 to 602.)
   (`exchange/Claude_E68_Design_Note_v0_1_20261202.md`): a set law measured by evidence in bits. Entry 607: the
   reviewer's turn 58 (C01-C04) accepted; consensus on the middle way, a separate study (not a TOP/WORST method)
   with its own log and findings assessment. Entry 608: the owner's YES to the scope
-  (20:30). Entry 609: v0.1 CONDITIONAL PASS (turn 61); v0.2 written
-  (`exchange/Claude_E68_Study_Specification_v0_2_20261202.md`), with the reviewer (turn 63); the owner's YES to
-  the bands and names; Q1 proposed POWERBALL 1594, OZLOTTO 1712, his to confirm at ratification (RAT-127). Then
-  his PC session, led by Claude, before any build.**
+  (20:30). Entry 609: v0.2. **Entry 610: RATIFIED RAT-127
+  (`doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`); forward starts POWERBALL 1594, OZLOTTO 1712;
+  frozen. Paused for his PC session, led by Claude; the build's GO is separate.**
 - **Handovers:** H-1 v33 and H-2 v32 are candidates in `exchange/HANDOVER_2026_12_02b/` (the reviewer's corrections
   H-C01 to H-C04 taken in, entry 603; FINAL PASS, turn 55, entry 604); **ratified, RAT-125 and RAT-126 (entry 605),
   installed in `doc/HANDOVER/`.**
