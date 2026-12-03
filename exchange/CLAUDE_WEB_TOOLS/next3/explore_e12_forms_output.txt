@@ -1,0 +1,410 @@
+seed 11, 60 worlds
+2 0.9 0.3 960
+   freq         1345 960
+   win4         1421 960
+   win8         1400 960
+   sym L2 m1    1487 960
+   sym L2 m3    1541 960
+   sym L2 m5    1549 960
+   sym L4 m1    1527 960
+   sym L4 m3    1523 960
+   sym L4 m5    1521 960
+   sym L8 m1    1467 960
+   sym L8 m3    1523 960
+   sym L8 m5    1519 960
+   sym L16 m1   1435 960
+   sym L16 m3   1374 960
+   sym L16 m5   1394 960
+   svd L2 j0    1501 960
+   svd L2 j1    1576 960
+   svd L2 j2    1573 960
+   svd L4 j0    1484 960
+   svd L4 j1    1537 960
+   svd L4 j2    1550 960
+   svd L8 j0    1464 960
+   svd L8 j1    1520 960
+   svd L8 j2    1513 960
+   svd L16 j0   1427 960
+   svd L16 j1   1439 960
+   svd L16 j2   1404 960
+   oracle       1699 960
+2 0.97 0.2 960
+   freq         1361 960
+   win4         1392 960
+   win8         1381 960
+   sym L2 m1    1413 960
+   sym L2 m3    1414 960
+   sym L2 m5    1463 960
+   sym L4 m1    1407 960
+   sym L4 m3    1497 960
+   sym L4 m5    1504 960
+   sym L8 m1    1456 960
+   sym L8 m3    1469 960
+   sym L8 m5    1470 960
+   sym L16 m1   1437 960
+   sym L16 m3   1417 960
+   sym L16 m5   1442 960
+   svd L2 j0    1378 960
+   svd L2 j1    1394 960
+   svd L2 j2    1381 960
+   svd L4 j0    1419 960
+   svd L4 j1    1436 960
+   svd L4 j2    1420 960
+   svd L8 j0    1430 960
+   svd L8 j1    1457 960
+   svd L8 j2    1468 960
+   svd L16 j0   1392 960
+   svd L16 j1   1438 960
+   svd L16 j2   1438 960
+   oracle       1567 960
+2 0.1 0.3 960
+   freq         1355 960
+   win4         1318 960
+   win8         1359 960
+   sym L2 m1    1301 960
+   sym L2 m3    1277 960
+   sym L2 m5    1283 960
+   sym L4 m1    1351 960
+   sym L4 m3    1370 960
+   sym L4 m5    1398 960
+   sym L8 m1    1378 960
+   sym L8 m3    1378 960
+   sym L8 m5    1364 960
+   sym L16 m1   1391 960
+   sym L16 m3   1428 960
+   sym L16 m5   1410 960
+   svd L2 j0    1294 960
+   svd L2 j1    1297 960
+   svd L2 j2    1332 960
+   svd L4 j0    1345 960
+   svd L4 j1    1342 960
+   svd L4 j2    1355 960
+   svd L8 j0    1367 960
+   svd L8 j1    1341 960
+   svd L8 j2    1337 960
+   svd L16 j0   1376 960
+   svd L16 j1   1394 960
+   svd L16 j2   1404 960
+   oracle       1709 960
+3 0.9 0.3 960
+   freq         1585 960
+   win4         1447 960
+   win8         1482 960
+   sym L2 m1    1436 960
+   sym L2 m3    1434 960
+   sym L2 m5    1454 960
+   sym L4 m1    1482 960
+   sym L4 m3    1488 960
+   sym L4 m5    1489 960
+   sym L8 m1    1500 960
+   sym L8 m3    1523 960
+   sym L8 m5    1510 960
+   sym L16 m1   1507 960
+   sym L16 m3   1529 960
+   sym L16 m5   1536 960
+   svd L2 j0    1401 960
+   svd L2 j1    1439 960
+   svd L2 j2    1458 960
+   svd L4 j0    1418 960
+   svd L4 j1    1451 960
+   svd L4 j2    1501 960
+   svd L8 j0    1487 960
+   svd L8 j1    1529 960
+   svd L8 j2    1465 960
+   svd L16 j0   1529 960
+   svd L16 j1   1519 960
+   svd L16 j2   1513 960
+   oracle       1700 960
+3cyc 0.9 0.3 960
+   freq         1589 960
+   win4         1485 960
+   win8         1474 960
+   sym L2 m1    1472 960
+   sym L2 m3    1487 960
+   sym L2 m5    1463 960
+   sym L4 m1    1536 960
+   sym L4 m3    1528 960
+   sym L4 m5    1525 960
+   sym L8 m1    1519 960
+   sym L8 m3    1537 960
+   sym L8 m5    1568 960
+   sym L16 m1   1570 960
+   sym L16 m3   1578 960
+   sym L16 m5   1570 960
+   svd L2 j0    1432 960
+   svd L2 j1    1461 960
+   svd L2 j2    1448 960
+   svd L4 j0    1464 960
+   svd L4 j1    1522 960
+   svd L4 j2    1514 960
+   svd L8 j0    1529 960
+   svd L8 j1    1545 960
+   svd L8 j2    1560 960
+   svd L16 j0   1560 960
+   svd L16 j1   1578 960
+   svd L16 j2   1576 960
+   oracle       1753 960
+3cyc 0.5 0.3 960
+   freq         1566 960
+   win4         1391 960
+   win8         1381 960
+   sym L2 m1    1439 960
+   sym L2 m3    1430 960
+   sym L2 m5    1469 960
+   sym L4 m1    1467 960
+   sym L4 m3    1509 960
+   sym L4 m5    1503 960
+   sym L8 m1    1433 960
+   sym L8 m3    1530 960
+   sym L8 m5    1539 960
+   sym L16 m1   1516 960
+   sym L16 m3   1579 960
+   sym L16 m5   1584 960
+   svd L2 j0    1428 960
+   svd L2 j1    1445 960
+   svd L2 j2    1466 960
+   svd L4 j0    1454 960
+   svd L4 j1    1496 960
+   svd L4 j2    1476 960
+   svd L8 j0    1427 960
+   svd L8 j1    1496 960
+   svd L8 j2    1498 960
+   svd L16 j0   1494 960
+   svd L16 j1   1560 960
+   svd L16 j2   1562 960
+   oracle       1713 960
+null 1 0 960
+   freq         1347 960
+   win4         1318 960
+   win8         1364 960
+   sym L2 m1    1377 960
+   sym L2 m3    1402 960
+   sym L2 m5    1375 960
+   sym L4 m1    1366 960
+   sym L4 m3    1364 960
+   sym L4 m5    1363 960
+   sym L8 m1    1399 960
+   sym L8 m3    1375 960
+   sym L8 m5    1371 960
+   sym L16 m1   1319 960
+   sym L16 m3   1311 960
+   sym L16 m5   1358 960
+   svd L2 j0    1371 960
+   svd L2 j1    1371 960
+   svd L2 j2    1382 960
+   svd L4 j0    1360 960
+   svd L4 j1    1377 960
+   svd L4 j2    1362 960
+   svd L8 j0    1355 960
+   svd L8 j1    1377 960
+   svd L8 j2    1398 960
+   svd L16 j0   1316 960
+   svd L16 j1   1341 960
+   svd L16 j2   1331 960
+   oracle       1357 960
+
+seed 12, 60 worlds
+2 0.9 0.3 960
+   freq         1353 960
+   win4         1418 960
+   win8         1391 960
+   sym L2 m1    1496 960
+   sym L2 m3    1496 960
+   sym L2 m5    1487 960
+   sym L4 m1    1507 960
+   sym L4 m3    1532 960
+   sym L4 m5    1520 960
+   sym L8 m1    1418 960
+   sym L8 m3    1437 960
+   sym L8 m5    1438 960
+   sym L16 m1   1446 960
+   sym L16 m3   1431 960
+   sym L16 m5   1433 960
+   svd L2 j0    1424 960
+   svd L2 j1    1477 960
+   svd L2 j2    1490 960
+   svd L4 j0    1480 960
+   svd L4 j1    1522 960
+   svd L4 j2    1524 960
+   svd L8 j0    1442 960
+   svd L8 j1    1447 960
+   svd L8 j2    1459 960
+   svd L16 j0   1424 960
+   svd L16 j1   1436 960
+   svd L16 j2   1424 960
+   oracle       1731 960
+2 0.97 0.2 960
+   freq         1337 960
+   win4         1383 960
+   win8         1424 960
+   sym L2 m1    1404 960
+   sym L2 m3    1457 960
+   sym L2 m5    1468 960
+   sym L4 m1    1470 960
+   sym L4 m3    1461 960
+   sym L4 m5    1454 960
+   sym L8 m1    1468 960
+   sym L8 m3    1504 960
+   sym L8 m5    1474 960
+   sym L16 m1   1482 960
+   sym L16 m3   1473 960
+   sym L16 m5   1449 960
+   svd L2 j0    1367 960
+   svd L2 j1    1417 960
+   svd L2 j2    1448 960
+   svd L4 j0    1391 960
+   svd L4 j1    1434 960
+   svd L4 j2    1456 960
+   svd L8 j0    1457 960
+   svd L8 j1    1499 960
+   svd L8 j2    1527 960
+   svd L16 j0   1473 960
+   svd L16 j1   1474 960
+   svd L16 j2   1489 960
+   oracle       1631 960
+2 0.1 0.3 960
+   freq         1320 960
+   win4         1291 960
+   win8         1329 960
+   sym L2 m1    1332 960
+   sym L2 m3    1325 960
+   sym L2 m5    1348 960
+   sym L4 m1    1340 960
+   sym L4 m3    1341 960
+   sym L4 m5    1324 960
+   sym L8 m1    1318 960
+   sym L8 m3    1326 960
+   sym L8 m5    1303 960
+   sym L16 m1   1346 960
+   sym L16 m3   1327 960
+   sym L16 m5   1325 960
+   svd L2 j0    1357 960
+   svd L2 j1    1345 960
+   svd L2 j2    1366 960
+   svd L4 j0    1308 960
+   svd L4 j1    1349 960
+   svd L4 j2    1334 960
+   svd L8 j0    1349 960
+   svd L8 j1    1347 960
+   svd L8 j2    1348 960
+   svd L16 j0   1350 960
+   svd L16 j1   1342 960
+   svd L16 j2   1351 960
+   oracle       1716 960
+3 0.9 0.3 960
+   freq         1636 960
+   win4         1449 960
+   win8         1503 960
+   sym L2 m1    1467 960
+   sym L2 m3    1517 960
+   sym L2 m5    1512 960
+   sym L4 m1    1546 960
+   sym L4 m3    1537 960
+   sym L4 m5    1479 960
+   sym L8 m1    1533 960
+   sym L8 m3    1569 960
+   sym L8 m5    1555 960
+   sym L16 m1   1589 960
+   sym L16 m3   1579 960
+   sym L16 m5   1584 960
+   svd L2 j0    1442 960
+   svd L2 j1    1427 960
+   svd L2 j2    1428 960
+   svd L4 j0    1486 960
+   svd L4 j1    1487 960
+   svd L4 j2    1473 960
+   svd L8 j0    1475 960
+   svd L8 j1    1514 960
+   svd L8 j2    1517 960
+   svd L16 j0   1545 960
+   svd L16 j1   1589 960
+   svd L16 j2   1575 960
+   oracle       1665 960
+3cyc 0.9 0.3 960
+   freq         1593 960
+   win4         1496 960
+   win8         1502 960
+   sym L2 m1    1445 960
+   sym L2 m3    1479 960
+   sym L2 m5    1485 960
+   sym L4 m1    1548 960
+   sym L4 m3    1553 960
+   sym L4 m5    1560 960
+   sym L8 m1    1562 960
+   sym L8 m3    1565 960
+   sym L8 m5    1554 960
+   sym L16 m1   1584 960
+   sym L16 m3   1558 960
+   sym L16 m5   1550 960
+   svd L2 j0    1441 960
+   svd L2 j1    1478 960
+   svd L2 j2    1496 960
+   svd L4 j0    1517 960
+   svd L4 j1    1547 960
+   svd L4 j2    1543 960
+   svd L8 j0    1537 960
+   svd L8 j1    1567 960
+   svd L8 j2    1547 960
+   svd L16 j0   1528 960
+   svd L16 j1   1537 960
+   svd L16 j2   1549 960
+   oracle       1767 960
+3cyc 0.5 0.3 960
+   freq         1616 960
+   win4         1406 960
+   win8         1440 960
+   sym L2 m1    1421 960
+   sym L2 m3    1462 960
+   sym L2 m5    1448 960
+   sym L4 m1    1503 960
+   sym L4 m3    1496 960
+   sym L4 m5    1482 960
+   sym L8 m1    1531 960
+   sym L8 m3    1561 960
+   sym L8 m5    1555 960
+   sym L16 m1   1582 960
+   sym L16 m3   1580 960
+   sym L16 m5   1587 960
+   svd L2 j0    1431 960
+   svd L2 j1    1444 960
+   svd L2 j2    1464 960
+   svd L4 j0    1457 960
+   svd L4 j1    1469 960
+   svd L4 j2    1476 960
+   svd L8 j0    1503 960
+   svd L8 j1    1513 960
+   svd L8 j2    1525 960
+   svd L16 j0   1477 960
+   svd L16 j1   1522 960
+   svd L16 j2   1541 960
+   oracle       1691 960
+null 1 0 960
+   freq         1288 960
+   win4         1288 960
+   win8         1304 960
+   sym L2 m1    1352 960
+   sym L2 m3    1332 960
+   sym L2 m5    1325 960
+   sym L4 m1    1313 960
+   sym L4 m3    1329 960
+   sym L4 m5    1312 960
+   sym L8 m1    1309 960
+   sym L8 m3    1271 960
+   sym L8 m5    1309 960
+   sym L16 m1   1299 960
+   sym L16 m3   1287 960
+   sym L16 m5   1332 960
+   svd L2 j0    1316 960
+   svd L2 j1    1297 960
+   svd L2 j2    1287 960
+   svd L4 j0    1342 960
+   svd L4 j1    1319 960
+   svd L4 j2    1334 960
+   svd L8 j0    1304 960
+   svd L8 j1    1300 960
+   svd L8 j2    1276 960
+   svd L16 j0   1333 960
+   svd L16 j1   1337 960
+   svd L16 j2   1347 960
+   oracle       1324 960
+

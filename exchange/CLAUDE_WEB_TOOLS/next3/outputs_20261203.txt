@@ -1,0 +1,116 @@
+Outputs of the scratch and exploratory tools of this folder, as run on 3 December 2026 for the specification
+of E_12, E_28 and E_31 (v0.1). Invented draws only. Not results of the project.
+
+====================================================================================================
+python scratch_e12_e28_e31.py worlds 200
+====================================================================================================
+7 of 35, 450 draws; forecasts at every tenth target from the 260th draw (from the 140th when fewer than 300 draws)
+worlds a case: 200  forecasts a cell: 4000  chance 1.400, naive standard error about 0.015
+world                       E_12 W1      E_12 W8 (W8 power 1)     E_28 SUM    E_28 EDGE     E_28 ODD    E_31 PREV    E_31 LAST    frequency        hot 8
+fair                          1.400        1.391        1.389        1.411        1.402        1.399        1.387        1.424        1.419        1.401
+seesaw 0.9 0.3                1.545        1.571        1.520        1.445        1.401        1.370        1.453        1.385        1.426        1.500
+seesaw 0.97 0.2               1.452        1.517        1.502        1.405        1.414        1.365        1.402        1.380        1.424        1.468
+seesaw 0.1 0.3                1.554        1.388        1.377        1.402        1.361        1.385        1.373        1.425        1.409        1.405
+seesaw 0.9 0.1                1.396        1.405        1.402        1.420        1.426        1.395        1.419        1.399        1.392        1.424
+static 0.2                    1.441        1.433        1.442        1.392        1.381        1.409        1.398        1.403        1.677        1.504
+tilt 0.9 0.5                  1.548        1.556        1.519        1.649        1.411        1.390        1.411        1.379        1.425        1.475
+parity 0.9 0.3                1.528        1.569        1.531        1.400        1.390        1.566        1.457        1.403        1.427        1.477
+edge 0.9 0.5                  1.580        1.588        1.542        1.455        1.665        1.392        1.448        1.413        1.441        1.519
+prev 0.5                      1.379        1.397        1.375        1.418        1.403        1.388        1.579        1.493        1.411        1.372
+last 0.5                      1.455        1.453        1.448        1.406        1.407        1.396        1.647        2.099        1.414        1.516
+repeat 0.5                    1.506        1.439        1.402        1.433        1.412        1.442        1.520        1.392        1.403        1.544
+
+====================================================================================================
+python scratch_e12_e28_e31.py worlds 200 0 12 47 7 238
+====================================================================================================
+7 of 47, 238 draws; forecasts at every tenth target from the 260th draw (from the 140th when fewer than 300 draws)
+worlds a case: 200  forecasts a cell: 2000  chance 1.043, naive standard error about 0.02
+world                       E_12 W1      E_12 W8 (W8 power 1)     E_28 SUM    E_28 EDGE     E_28 ODD    E_31 PREV    E_31 LAST    frequency        hot 8
+fair                          1.034        1.046        1.046        1.050        1.055        1.030        1.069        1.038        1.049        1.042
+seesaw 0.9 0.3                1.139        1.151        1.123        1.033        1.087        1.009        1.090        1.046        1.079        1.110
+seesaw 0.97 0.2               1.087        1.084        1.058        1.058        1.054        1.044        1.042        1.008        1.069        1.091
+seesaw 0.1 0.3                1.105        1.025        1.039        1.028        1.026        1.048        1.018        1.042        1.024        1.013
+seesaw 0.9 0.1                1.044        1.038        1.025        1.032        1.032        1.036        1.099        1.019        1.043        1.059
+static 0.2                    1.092        1.077        1.035        1.067        1.059        1.026        1.063        1.022        1.236        1.133
+tilt 0.9 0.5                  1.139        1.129        1.114        1.286        1.055        1.050        1.084        1.027        1.065        1.117
+parity 0.9 0.3                1.142        1.107        1.135        1.089        1.075        1.184        1.104        1.062        1.038        1.115
+edge 0.9 0.5                  1.081        1.132        1.123        1.020        1.286        1.022        1.065        1.041        1.017        1.079
+prev 0.5                      1.065        1.044        1.033        0.974        1.010        1.036        1.174        1.101        1.026        1.004
+last 0.5                      1.057        1.036        1.032        1.048        1.081        1.016        1.212        1.577        1.083        1.125
+repeat 0.5                    1.085        1.032        1.038        1.020        1.042        1.069        1.206        1.044        1.026        1.111
+
+====================================================================================================
+python scratch_e12_e28_e31.py worlds 200 0 12 20 1 450
+====================================================================================================
+1 of 20, 450 draws; forecasts at every tenth target from the 260th draw (from the 140th when fewer than 300 draws)
+worlds a case: 200  forecasts a cell: 4000  chance 0.050, naive standard error about 0.003
+world                       E_12 W1      E_12 W8 (W8 power 1)     E_28 SUM    E_28 EDGE     E_28 ODD    E_31 PREV    E_31 LAST    frequency        hot 8
+fair                          0.058        0.049        0.047        0.053        0.050        0.049        0.055        0.044        0.044        0.053
+seesaw 0.9 0.3                0.051        0.051        0.050        0.054        0.050        0.051        0.050        0.050        0.050        0.052
+seesaw 0.97 0.2               0.052        0.056        0.053        0.051        0.052        0.050        0.044        0.050        0.051        0.057
+seesaw 0.1 0.3                0.047        0.048        0.051        0.050        0.046        0.054        0.046        0.051        0.049        0.057
+seesaw 0.9 0.1                0.048        0.050        0.046        0.048        0.050        0.048        0.050        0.044        0.056        0.045
+static 0.2                    0.056        0.057        0.056        0.051        0.048        0.052        0.056        0.046        0.055        0.055
+tilt 0.9 0.5                  0.054        0.049        0.048        0.053        0.046        0.046        0.048        0.051        0.053        0.046
+parity 0.9 0.3                0.045        0.046        0.050        0.051        0.051        0.053        0.051        0.046        0.051        0.054
+edge 0.9 0.5                  0.053        0.058        0.052        0.049        0.052        0.047        0.051        0.048        0.054        0.057
+prev 0.5                      0.051        0.044        0.045        0.051        0.048        0.052        0.049        0.048        0.046        0.052
+last 0.5                      0.045        0.050        0.051        0.053        0.050        0.055        0.053        0.056        0.050        0.049
+repeat 0.5                    0.051        0.055        0.055        0.049        0.057        0.045        0.044        0.051        0.048        0.054
+
+====================================================================================================
+python scratch_e12_e28_e31.py tried 200
+====================================================================================================
+edge 0.9 0.5: 4000 forecasts; E_28 EDGE TOP 1.680; spread (tried) TOP 1.510; E_12 W1 TOP 1.540; E_12 W8 TOP 1.607
+repeat 0.5: 4000 forecasts; E_31 PREV TOP 1.559 WORST 1.579; E_31 LAST TOP 1.411 WORST 1.376
+static 0.2: 4000 forecasts; E_12 W1 TOP 1.437 WORST 1.405; E_12 W8 TOP 1.421 WORST 1.434
+prev 0.5: 4000 forecasts; E_31 PREV TOP 1.555 WORST 1.250
+
+====================================================================================================
+python explore_neighbours.py 40
+====================================================================================================
+histories: 40  (fair, seven of 35, 300 draws)
+                  E_12 W1     E_12 W8    E_28 SUM   E_28 EDGE    E_28 ODD   E_31 PREV   E_31 LAST   frequency       hot 8  E_22 lag 1     E_45 E2 E_46 GLOBAL     E_48 E2
+E_12 W1                          0.04        0.03        0.03        0.02       -0.04        0.02       -0.01       -0.04        0.56        0.16        0.41        0.33
+E_12 W8                                      0.05       -0.02        0.01       -0.01       -0.00        0.02        0.15       -0.03       -0.01        0.02        0.01
+E_28 SUM                                                 0.04       -0.00       -0.00        0.01       -0.06       -0.03       -0.01       -0.05       -0.05       -0.04
+E_28 EDGE                                                            0.00        0.02        0.03       -0.02        0.01        0.02       -0.04        0.02        0.01
+E_28 ODD                                                                         0.03        0.02        0.04       -0.03       -0.00        0.01        0.00       -0.00
+E_31 PREV                                                                                    0.15        0.05        0.00       -0.07       -0.02       -0.02       -0.02
+E_31 LAST                                                                                               -0.01        0.01        0.01       -0.02        0.01        0.01
+
+====================================================================================================
+python explore_e12_library.py 60
+====================================================================================================
+fair 1200 forecasts; W1 all=1.368 W1 clean=1.390 W8 all=1.377 W8 clean=1.389 W4 clean=1.395 hot 8=1.391 ; W8 all with hot 8=0.39 W8 clean with hot 8=0.18 W1 all with the last draw=-0.02 W1 clean with the last draw=-0.00
+seesaw 0.9 0.3 1200 forecasts; W1 all=1.515 W1 clean=1.487 W8 all=1.538 W8 clean=1.553 W4 clean=1.577 hot 8=1.453 ; W8 all with hot 8=0.35 W8 clean with hot 8=0.25 W1 all with the last draw=0.13 W1 clean with the last draw=0.12
+seesaw 0.97 0.2 1200 forecasts; W1 all=1.409 W1 clean=1.407 W8 all=1.521 W8 clean=1.515 W4 clean=1.507 hot 8=1.494 ; W8 all with hot 8=0.36 W8 clean with hot 8=0.23 W1 all with the last draw=0.03 W1 clean with the last draw=0.03
+seesaw 0.1 0.3 1200 forecasts; W1 all=1.551 W1 clean=1.553 W8 all=1.366 W8 clean=1.358 W4 clean=1.367 hot 8=1.375 ; W8 all with hot 8=0.38 W8 clean with hot 8=0.16 W1 all with the last draw=-0.16 W1 clean with the last draw=-0.15
+static 0.2 1200 forecasts; W1 all=1.448 W1 clean=1.470 W8 all=1.451 W8 clean=1.458 W4 clean=1.456 hot 8=1.472 ; W8 all with hot 8=0.38 W8 clean with hot 8=0.16 W1 all with the last draw=0.01 W1 clean with the last draw=0.01
+
+====================================================================================================
+python explore_e12_baum_welch.py 31 60   (run before the library rule of section 2.4 was settled: its two E_12 columns are superseded by the next block; every other column is as a run of the final script gives)
+====================================================================================================
+sticky see-saw 0.9, 0.3 960 E_12 W1=1464 E_12 W8=1432 BW random=1513 BW spectral=1516 hot 8=1471 frequency=1351 knows the regime=1704
+very sticky 0.97, 0.2 960 E_12 W1=1414 E_12 W8=1433 BW random=1431 BW spectral=1400 hot 8=1432 frequency=1402 knows the regime=1534
+flip-flop 0.1, 0.3 960 E_12 W1=1521 E_12 W8=1359 BW random=1423 BW spectral=1512 hot 8=1365 frequency=1358 knows the regime=1682
+fair 960 E_12 W1=1375 E_12 W8=1344 BW random=1312 BW spectral=1322 hot 8=1383 frequency=1249 knows the regime=1357
+
+====================================================================================================
+python explore_e12_baum_welch.py 31 60 nofit   (the final script; the fitted columns left out as noughts; same worlds and tie draws)
+====================================================================================================
+sticky see-saw 0.9, 0.3 960 E_12 W1=1454 E_12 W8=1430 BW random=1312 BW spectral=1360 hot 8=1471 frequency=1351 knows the regime=1704
+very sticky 0.97, 0.2 960 E_12 W1=1402 E_12 W8=1437 BW random=1393 BW spectral=1313 hot 8=1432 frequency=1402 knows the regime=1534
+flip-flop 0.1, 0.3 960 E_12 W1=1540 E_12 W8=1341 BW random=1310 BW spectral=1343 hot 8=1365 frequency=1358 knows the regime=1682
+fair 960 E_12 W1=1364 E_12 W8=1342 BW random=1340 BW spectral=1321 hot 8=1383 frequency=1249 knows the regime=1357
+
+====================================================================================================
+python explore_e12_baum_welch.py 32 60 first
+====================================================================================================
+sticky see-saw 0.9, 0.3 960 E_12 W1=1533 E_12 W8=1555 BW random=1602 BW spectral=1597 hot 8=1441 frequency=1397 knows the regime=1692
+
+====================================================================================================
+python explore_e12_baum_welch.py 33 60 first
+====================================================================================================
+sticky see-saw 0.9, 0.3 960 E_12 W1=1475 E_12 W8=1465 BW random=1511 BW spectral=1508 hot 8=1421 frequency=1408 knows the regime=1726
+
