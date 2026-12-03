@@ -14161,3 +14161,18 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
 - **Next:** the reviewer's code review, family by family. The owner's PC: E_46, E_48 and these three wait for his go
   (pull, DEV job, flags with INFRA, PROD, copies).
 - Next numbers: EX_334 (Claude's); entry 630; RAT-135.
+
+## 630. 3 December 2026, 12:47 - H-1 v35 written (handover refresh); for the owner's ratification
+
+- **The owner, 12:45:** "Thankyou pls update your handover dcs etc now."
+- **Written:** `exchange/HANDOVER_2026_12_03/Claude_Primary_Handover_H1_v35.md` (SHA-256
+  `0a28567a2b55d15d059d7245465b1a42e226a237c7fac4e2fa4b881df3157313`) and its introductory blurb (SHA-256
+  `442ddb5e7c035847738d23900b77672b756686ff03ea7696882e773edc4c0d3c`). Since H-1 v34: entries 612 to 629 (the chaos
+  pair, the next three, GMP closed, the parked runner proposal); E_12, E_28, E_31 with the reviewer for code review.
+  It takes in the reviewer's turn-68 points on H-1 v34 (H-2 v33 named as in force; the E_68 wording narrowed to "its
+  V1 ring law hardly moves single numbers"; "the same results" distinguished from the prevailing OV-1; the live
+  priority; the changed-sections list).
+- **The continuity page's "Installed handovers"** corrected: it still named H-1 v33 and H-2 v32; H-1 v34 (RAT-128)
+  and H-2 v33 (RAT-129) have been in force since entry 614.
+- **For the owner:** ratify H-1 v35 (the reviewer's readback if he wants one), and ask the reviewer to refresh H-2.
+- Next numbers: EX_334 (Claude's); entry 631; RAT-135.

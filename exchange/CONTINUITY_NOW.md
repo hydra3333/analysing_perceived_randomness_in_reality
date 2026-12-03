@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 629: E_12, E_28, E_31 built, 1017 tests OK; code review next).
+**Last updated:** 3 December 2026 (entry 630: H-1 v35 candidate written; E_12, E_28, E_31 in code review).
 
 ## For the owner: NOW
 
@@ -86,15 +86,16 @@ history and the decision log, entries 537 to 602.)
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v33** (RAT-125, entry 605): `doc/HANDOVER/Claude_Primary_Handover_H1_v33.md`, SHA-256
-  `baf9b0884488cf5b922a81a2a0dd07757cf34bc51224f6cbbcac32c1f3058c56`;
-  blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v33_introductory_blurb.md`
-  (SHA-256 `11d4754c21be5f6669717e3b9a8ce36d7ba0599f7722a774f7d649acde146830`);
-  then the decision log from entry 583. H-1 v32 (RAT-118) is history.
-- **For the reviewer: H-2 v32** (RAT-126, entry 605): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v32_20261202.md`
-  (SHA-256 `299b811243941e9330e5706302aff13fad8eb038c0c99f7ae8844160ad588332`) and its blurb beside it (SHA-256
-  `e8ccf6ae1103fde2673425a95d1490a27beef8448f753c63b45adabc656d6433`);
-  its section 0A says how the shared document and the temporary process work. H-2 v31 (RAT-120) is history.
+- **For Claude: H-1 v34** (RAT-128, entry 614): `doc/HANDOVER/Claude_Primary_Handover_H1_v34.md`, SHA-256
+  `13187d89b3d27ad28d5c4b069f4dad06a4ec1686d38c430b2d18bb3786a8a54a`;
+  blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v34_introductory_blurb.md`
+  (SHA-256 `80b0d5ba719253276b87808d71463ec3e57307b407069352266ba3fb3344dc98`);
+  then the decision log from entry 612. **Its successor H-1 v35 is a candidate** (entry 630,
+  `exchange/HANDOVER_2026_12_03/`), for the owner's ratification. H-1 v33 (RAT-125) is history.
+- **For the reviewer: H-2 v33** (RAT-129, entry 614): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v33_20261202.md`
+  (SHA-256 `a90ceb54b634b4f58ef0636cb1d2caa567c0ff638d1a70491f98cdca3d1d13f8`) and its blurb beside it (SHA-256
+  `bf3abe22d1c2234e0eaf20cd8e1ee13c76c0cb876e868a111c0b72db899a88ef`);
+  its section 0A says how the shared document and the temporary process work. H-2 v32 (RAT-126) is history.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
