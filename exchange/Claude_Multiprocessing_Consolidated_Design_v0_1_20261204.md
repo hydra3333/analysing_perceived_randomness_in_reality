@@ -17,9 +17,9 @@ DONE unless a fault is found.
 | 0 | Summary, scope, what is expected | DONE |
 | 1 | The shared mechanism (workers, tasks, snapshot, order of writing) | DONE |
 | 2 | Part A: the methods' calculation | DONE |
-| 3 | Part B: the OV-1 series | TO DO |
-| 4 | Part C: the reports' fair laws (D2 REOPENED by a measurement: see 4.1) | TO DO |
-| 5 | Part D: remaking the reports of many draws | TO DO |
+| 3 | Part B: the OV-1 series | DONE |
+| 4 | Part C: the reports' fair laws (D2 REOPENED by a measurement: see 4.1) | DONE |
+| 5 | Part D: remaking the reports of many draws | DONE |
 | 6 | Failure, stopping, progress; the hard-rule amendment (D1) | TO DO |
 | 7 | Settings, fingerprints, the one rebuild, the original records | TO DO |
 | 8 | Proof: equality, faults, Windows qualification; build order | TO DO |
@@ -35,7 +35,7 @@ DONE unless a fault is found.
   now.
 - **Part B, OV-1:** each draw's exact factor table is calculated by a worker; the parent keeps the running sums.
 - **Part C, fair laws:** the independent law walks run on the workers. **The stored cache of decision D2 measures at
-  about 425 MB, more than a whole PROD backup; section 4.1 puts that to the owner before anything is built.**
+  about 430 MB a tree, more than a whole PROD backup; section 4.1 puts that to the owner before anything is built.**
 - **Part D, reports of many draws** (after an install or a copy): each draw's files are made by a worker into staging
   names; the parent publishes.
 - **No change to any figure.** Same forecasts, scores, series and report figures at 1, 2 or more workers; proved by
@@ -115,6 +115,110 @@ writing, as now.
 **2.6 Adaptive methods later.** A method whose forecast needs its own earlier stored lines is outside this design:
 today's interface gives a method only the permitted view, and that stays. Such a method would need its own reviewed
 interface (the reviewer, turns 2 and 4 of the earlier comparison).
+
+## 3. Part B: the OV-1 series
+
+**3.1 What costs the time.** `research_job.make_series` builds both series from nothing in every job
+(`ov1_ledger.exploratory_series`, `prevailing_series`). For each draw, `draw_line` gathers the cohort and its weights
+(cheap), calls the kernel's `factor_table(weights)` (the exact table: nearly all of the 128 s measured), then adds the
+six log factors to the running sums and forms the lower bound and the crossing (cheap).
+
+**3.2 The split.** `draw_line` is divided into three steps with the same arithmetic and the same order:
+
+1. **Parent, in draw order:** the cohort, the members, the weights, X from the weights and from the score lines, the
+   audit; every check that raises `Blocked` or the X disagreement happens here, as now. A series stops at its first
+   blocked draw exactly as now, because nothing later is asked for.
+2. **Worker:** `factor_table(weights)` and, from it, the variance and the six log factors at X (or "the factor is
+   exactly 1"). The reply is those few whole numbers, not the table. A kernel refusal comes back as a described
+   failure and is raised by the parent at that draw, in order.
+3. **Parent, in draw order:** the running sums, `mixture_lower`, `crossing`, the Z text and the line. Fixed-point
+   integers throughout, as now.
+
+Step 2 is submitted up to `lookahead_draws x 8` draws ahead. Within one job the parent asks once for a weight vector
+it has already asked for (a dictionary keyed by the weights and X); nothing is stored between jobs: **no OV-1 cache**
+(agreed, turn 3).
+
+**3.3 Identical bytes.** A series line holds no time, so each series file must be byte-identical to a serial run's.
+That is the test.
+
+## 4. Part C: the reports' fair laws
+
+**4.1 A measurement that reopens decision D2 (for the owner).** On 4 December the owner chose the stored cache (entry
+657) on Claude's figures: the laws take about 63 s of a reporting run, the cache would save nearly all, parallel walks
+only about 12 s. Designing it, Claude measured what the cache must hold (cloud, the invented tree of entry 651; the
+reviewer's CACHE-01 and CACHE-02):
+
+| Law (both roundings, both tails: four float64 arrays) | Array length | One stored state |
+|---|---|---|
+| Powerball rarity (MR1) | 1,481,453 | 47.4 MB |
+| Powerball information (MR12) | 447,089 | 14.3 MB |
+| Oz Lotto rarity (MR1) | 532,590 | 17.0 MB |
+| Oz Lotto information (MR12) | 225,275 | 7.2 MB |
+
+- A reporting run asks for five different history lengths n a game (tracks began at different draws). To save "nearly
+  all", a state must be stored at each: **about 430 MB a tree, growing with every draw**, against a whole PROD backup
+  of 290 MB today. Float tails compress poorly. With backups as they are, every backup would more than double and take
+  longer: the reviewer's CACHE-02 test ("a cache which saves 60 s in arithmetic but adds comparable backup time is no
+  gain") fails.
+- One stored state a game (86 MB) would save only about half the walk (the walk from the shortest history to the
+  longest remains).
+- **Claude's "about 12 s" for the parallel route was wrong.** It treated the rarity walk as one indivisible
+  calculation. It is two independent laws (the weights rounded down, and up), and so is the information walk: eight
+  independent walks over the two games, the largest about 17 s of the 49 s the walks take. On two workers the walks
+  take about half the time; no file, no metadata, no recovery procedure, no backup growth.
+- The other 12 to 14 s of the "laws" figure is not law walking at all: it is the track table through each draw, the
+  methods' histories and the gathering of requests (`report_job.make_rankings`). No cache of laws would touch it.
+
+**So Claude now recommends C1 below, and that the cache (C2) is not built now.** This changes D2, so it is the owner's
+decision (section 9, O1); nothing else in this design depends on it.
+
+**4.2 C1: the walks in parallel (recommended).** `fair_laws.answer` sorts the requests by law and walks each law
+upward in n. The rarity and information laws each hold two `RarityTails` (rounded down, rounded up) that never read
+one another. C1 makes each (law, rounding) walk one task: the worker builds the same object with the same length,
+advances it through the same n, and returns the tails read at the requested (n, place) points, as exact float64
+values. The parent assembles `Tails` exactly as `answer_bit_totals` does today. The same class, the same operations in
+the same order, the same array length: the figures are bit-identical (the property the code already documents: a
+figure depends only on the game, the grid, n and its own total). The small laws (binomial, totals, runs, places: under
+2 s together) stay in the parent.
+
+**4.3 C2: the stored cache (specified in outline only; not recommended now).** If the owner still wants it, at the
+measured price: a folder of the tree's own beside `src\`; binary arrays with an embedded header (game, law, rounding,
+grid, n, length, dtype, a SHA-256 of the data, and a computed identity over the whole dependency closure:
+`fair_laws.py`, `evaluation/divisions.py`, the game profiles, the grids, NumPy's version, the format number); another
+identity is "missing" (calculate, store, LARGE WARNING); a file claiming the active identity that fails any check is a
+STOP; no automatic deletion. On CACHE-01: a stored state is usable only for requests whose array length is at most its
+own (a longer one cannot be had by extending: places beyond the end were never calculated); a wider request re-walks
+from nothing at the new length, says so, and stores the wider state. Its real cost and gain would have to be shown by
+a prototype before any ratification.
+
+## 5. Part D: remaking the reports of many draws
+
+**5.1 Where the time goes** (run R: every draw, 316 s): laws 89 s (4.2 applies), table rows 37 s, text 97 s, CSV 82 s,
+workbooks 10 s. In `make_rankings`, one shared calculation (the track table's snapshots, the methods' histories, the
+requests, `fair_laws.answer`) is followed by a loop over the draws, each making its own table
+(`ranking_reports.make_table`, `method_table.make_table`) and its own files. The loop is about 220 s of the 316 s and
+each draw is independent.
+
+**5.2 The split.**
+
+1. **Parent:** the plan, the inventory written as "pending", the removals, and the shared calculation (with C1 for the
+   laws), all as now.
+2. **Workers, one task a draw:** the worker has loaded the game's records itself, read-only (as `Run_Reports.bat`
+   does; the parent gives it the science identity it must find, and it refuses otherwise), and is given the draw, the
+   formats to make and the answers that draw's requests need. It makes the tables and renders each file to a staging
+   name in the reports folder, `<final name>.writing.<task number>`, and returns the names, sizes and digests, or the
+   failure in today's words.
+3. **Parent, in draw order:** renames each staged file to its final name (the existing replace-by-rename of the report
+   writer), counts it, records failures exactly as now, and keeps the inventory, `made_times.csv` and the README,
+   which only the parent touches. Workbooks keep today's handling of a file Excel holds open (the parent's rename is
+   what fails, and is reported as now).
+
+**5.3 Leftovers.** A stopped run can leave `.writing.*` files. Nothing ever reads one: at the start of a reporting run
+the parent deletes every such file in the folders it is about to make (they are its own staging, never a report), and
+a draw whose files were not published is still "pending" in the inventory, as now.
+
+**5.4 Small runs.** A run that makes one draw's reports (a draw night) gains from 4.2 only; it uses the same code with
+one task.
 
 
 **(Checkpoint: the parts marked TO DO are not yet written.)**
