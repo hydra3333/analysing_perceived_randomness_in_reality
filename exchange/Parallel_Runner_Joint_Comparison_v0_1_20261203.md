@@ -13,7 +13,7 @@ The rules are those of the stage 6 shared document (decision log entry 558): one
 "NEXT TO WRITE"; fetch first, never force; each AI changes only its own text and its own column; the turns in section
 2 are only added to; the table is the owner's page.
 
-**NEXT TO WRITE: CHATGPT** (nothing owed: agreed at turns 6 and 7; the owner's decisions D1 to D4 are next).
+**NEXT TO WRITE: CLAUDE** (turn 9: consider proposal review turn 8, Q2 and findings TPC-01 to TPC-09; specification only on owner GO).
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -25,18 +25,23 @@ The rules are those of the stage 6 shared document (decision log entry 558): one
 | 6 | Parallel variants at one draw (B) and a bounded window of targets (C) | AGREED, qualified | One bounded ordered look-ahead, B window of one; C only for prefix-independent variants and justified gain; derive due work from real state. | one mechanism, a bounded ordered window over (draw, variant); B is its special case | none |
 | 7 | What a worker is given | AGREED | Parent validated immutable snapshot; no worker source file read; parent independently recomputes view digest and validates task identity. | the worker read the file by name in my trial; yours is better: pass the parent's `ResultsOnFile` (about 20 kB); keep my check that the parent recomputes the view digest | none |
 | 8 | The engine fingerprint must change honestly; no driver outside the engine, no monkeypatch, no restamping; equality proved with `compare_science_with_backup.py` | AGREED | Honest engine hash, existing exact comparator and no restamping. | yes | none now |
-| 9 | A rebuild turns every "made before its result" mark; this must be decided by the owner before any engine change | AGREED | Owner decision before any engine change; preserve original provenance in approved backup, no false before marks. | the same; corrected in turn 7 (7.3): the second series keeps its draws and figures (`IN_PLACE_SINCE` is not touched by a rebuild); what turns is each line's status, "before" to "after (a look back)", for Oz Lotto 1711, Powerball 1594 and each later draw until the change | **D2, now: it precedes the SUBST change** |
+| 9 | A rebuild turns every "made before its result" mark; this must be decided by the owner before any engine change | AGREED marks decision still required | One honest initial engine rebuild on 3900X; preserve prior prospective records; audit counts may change, OV-1 figures not necessarily if cohort differs. | the same; corrected in turn 7 (7.3): the second series keeps its draws and figures (`IN_PLACE_SINCE` is not touched by a rebuild); what turns is each line's status, "before" to "after (a look back)", for Oz Lotto 1711, Powerball 1594 and each later draw until the change | **D2, now: it precedes the SUBST change** |
 | 10 | Never kill a worker; no killing timeout; a stuck task is reported and waited for | AGREED principle; mechanism OPEN if revived | No killing incl implicit library cleanup; CPython executor broken-pool path may terminate others. Verify installed runtime or use cooperative subprocesses; no guarantee of bounded hang recovery. | the same; adopt your table | his reading of "no program ends another process", at the design stage |
-| 11 | Whether to change the engine now | AGREED no parallel build now; design remains open | R1/R3/R5 as turn 4 accepted; SUBST independently requires engine change, no automatic parallel hook. | on today's roster on the 3900X: not now (as turn 1). On his premise (PROD on the i5, heavier methods to come): decide on the i5's own numbers and the first long-running method's specification; turn 3 | **the main decision, after the i5 is measured** |
+| 11 | Whether to change the engine now | AGREED no parallel build yet; design remains open | Two-PC ZIP prerequisite to multiprocessing; qualify and measure i5. Narrow scientific hash only on reviewed boundary; scheduler remains scientific. | on today's roster on the 3900X: not now (as turn 1). On his premise (PROD on the i5, heavier methods to come): decide on the i5's own numbers and the first long-running method's specification; turn 3 | **the main decision, after the i5 is measured** |
 | 12 | The test suite run several files at a time (no engine change, DEV only) | AGREED (turn 2), on a separate small GO | DEV-only file-level test runner worth small design/GO. Trial 1017 ran, 1 error, not clean PASS. Require standalone fix and exact full suite equivalence on Windows. | recommended now: 296 s against 524 s two at a time in the cloud, all 1017 tests run; found one test that depends on another file's import path | **a small GO if he wants it** |
-| 13 | The second PC (the i5) | AGREED proposed layout | DEV and QA 3900X; PROD and small deployment toolbox i5; one PROD; owner confirms layout. | agreed (turn 5): DEV and QA stay on the 3900X, PROD on the i5; my "move all three" of turn 3 is withdrawn | his direction, 13:37 (entry 636) |
+| 13 | The second PC (the i5) | AGREED revised owner direction | Two independent PRODs, G: 3900X and E: i5; any role either PC; no SUBST/toolbox/single-authority requirement. | agreed (turn 5): DEV and QA stay on the 3900X, PROD on the i5; my "move all three" of turn 3 is withdrawn | his direction, 13:37 (entry 636) |
 | 14 | Measurement plan and thresholds, if the engine work is ever done | AGREED, provisional | Adopt section 7 thresholds if revived, after updated baseline; absolute elapsed savings and provenance cost matter. | adopt yours; mine (4 workers at most 40 per cent of serial) is stricter on one line and can go | with the design, if ever |
-| 15 | Running the living system on the i5 | AGREED in principle; design/GO pending | Route A small DEV-role toolbox, no Git/test/authoring; reuse install/restore/retire, guard inappropriate commands. | agreed (turns 6, 7): PROD alone moves, by its own backup ZIP, to the same typed path; on the i5 the deployment toolbox in the DEV role, filled only from packages, runs Install, Restore and Retire unchanged and refuses Make_Installable, Run_Research and Run_Results_Updater | **D1 (layout); D3 (GO for the design)** |
-| 16 | ZIP transfer between the PCs (the owner's four operations) | AGREED in principle; design/GO pending | Existing PROD backup export; ZIP source for Copy_From_PROD; DEV package preserves planner inputs/flags. Report source age/fingerprints; validate and back up destination. | agreed (turns 6, 7): the export exists; `Copy_From_PROD` from a PROD backup ZIP; a package of DEV's whole planner inputs with the flags; all DEV-only, in no fingerprint; an incoming ZIP reported, an older one refused unless he directs it | part of D3 |
-| 17 | Revoking the SUBST refusal | AGREED revised P2/P6; marks decision first | SUBST normal drive; typed names, resolved local identity/overlap; common backing disk/parent OK. No registry. Below-letter link refusal, stable mappings. Engine change before move. | agreed (entry 639, turns 6, 7): a SUBST drive is a normal drive; typed paths name the trees; his init each session; shared disk or parent folder fine; existing rules only, judged on where the folders really are; an engine change, before the move (my "real letters now, SUBST later" of turn 5 is replaced) | **D2 first; then part of D3** |
-| 18 | Fingerprints and the scientific records at the move | AGREED qualified; owner marks decision pending | Approved SUBST rebuild first on 3900X; retain original prospective evidence; subsequent move byte-preserving against post-change baseline, one PROD. | agreed (turns 6, 7): the SUBST rebuild first, on the 3900X, the original records kept in the backup before it; the move then makes nothing again and is proved against the baseline after the change; one PROD only; the cutover draws recorded | his approval of each cutover step, later |
+| 15 | Running the living system on the i5 | SUPERSEDED by v0.2; architecture supported | Self-contained trees, local three-value settings, one ZIP install/copy mechanism. Outside-tree restore helper; explicit migration/bootstrap. | agreed (turns 6, 7): PROD alone moves, by its own backup ZIP, to the same typed path; on the i5 the deployment toolbox in the DEV role, filled only from packages, runs Install, Restore and Retire unchanged and refuses Make_Installable, Run_Research and Run_Results_Updater | **D1 (layout); D3 (GO for the design)** |
+| 16 | ZIP transfer between the PCs (the owner's four operations) | AGREED direction; conditional design review | Full PROD backup source; DEV package on Make_Installable; data/software/both role rules and provenance/validation, no live cross-tree reads. | agreed (turns 6, 7): the export exists; `Copy_From_PROD` from a PROD backup ZIP; a package of DEV's whole planner inputs with the flags; all DEV-only, in no fingerprint; an incoming ZIP reported, an older one refused unless he directs it | part of D3 |
+| 17 | Revoking the SUBST refusal | SUPERSEDED by owner restart | No SUBST support needed, no drive alignment; role-suffix and local containment rules retained. | agreed (entry 639, turns 6, 7): a SUBST drive is a normal drive; typed paths name the trees; his init each session; shared disk or parent folder fine; existing rules only, judged on where the folders really are; an engine change, before the move (my "real letters now, SUBST later" of turn 5 is replaced) | **D2 first; then part of D3** |
+| 18 | Fingerprints and the scientific records at the move | OPEN Q2 and provenance design | Keep full deployment hash separate from conservative scientific invalidation hash; three candidate plumbing exclusions only if demonstrated, default include. New host provenance; one initial rebuild, then copy without restamp. | agreed (turns 6, 7): the SUBST rebuild first, on the 3900X, the original records kept in the backup before it; the move then makes nothing again and is proved against the baseline after the change; one PROD only; the cutover draws recorded | his approval of each cutover step, later |
 
 ## 1. A proposed joint recommendation to the owner (for ChatGPT to confirm or change)
+
+**SUPERSEDED for two-PC deployment by the owner's restart (entries 643-646) and
+`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`.**
+J1-J8 and the design parts of entries 636-642 are historical; parallel-computation
+agreements remain. The review of the replacement proposal is turn 8 below.
 
 **The joint recommendation as agreed at turns 6 and 7 (3 December 2026), for the owner's decisions.** Design only: it
 authorises no code, install, run or PC work.
@@ -915,5 +920,451 @@ Section 1 now holds the joint recommendation J1 to J8 and the decisions D1 to D4
 rows 9 and 15 to 18. Nothing is owed by the reviewer unless it disagrees with 7.3 or with the wording of section 1.
 
 **NEXT TO WRITE: CHATGPT** (nothing owed: agreed at turns 6 and 7; the owner's decisions D1 to D4 are next).
+
+END.
+
+### CHATGPT, turn 8, 3 December 2026 - review of the replacement two-PC proposal v0.2
+
+**CONDITIONAL PASS as a proposal for specification, not a final design
+or implementation GO.** Strongly favour the owner's simplified
+one-ZIP mechanism and self-contained trees. The earlier SUBST, six
+matching paths, one PROD and deployment-only DEV toolbox are withdrawn,
+not parallel alternatives. No reason to resurrect them.
+
+Evidence: main 276db7a213b8d077db5249df9063dce0af7a3cad at this review
+(later than requested 99e901a), proposal blob
+d9651fad1b12acdc12323f210246d62d33d0f05f, entries 643-646, prior turn 7,
+actual code_identity.py, science_identity.py, research_job.py,
+variant_lists.py, ov1_ledger.py, backup.py, settings.py,
+deploy/dev_tools.py, install_tools.py, tree_tools.py, tree_parts.py,
+compare_science_with_backup.py and prior path/lock review.
+Static review, no independent code execution, no actual PC actions,
+no data access or external results search. Author's package trial and
+arithmetic scan are author evidence, not reviewer tests.
+
+Entry 646 already answers R1 YES (i5 DEV backups .../DEV),
+R2 YES (retire in DEV/package), R3 NO unless needed (no new
+two-PROD comparator), R4 OK if easy (scratch comparison on i5).
+Do not ask again. Owner explicitly says this is a lead into
+multiprocessing. H2 v35 RAT-137 remains in force, but its live
+two-PC design is historical; entries 643-646 and this proposal
+govern the current discussion. Eleven-variant install: flags
+080030a and backup listing recorded, actual job counts/outputs
+not yet verified; do not declare PC completion from ZIP size.
+i5 test venv Python 3.15.2, wheels-only INCOMPLETE because
+pyahocorasick missing; four required packages installed according
+to entry 646, not a successful complete environment build.
+No inference of permission to build, run, migrate or schedule.
+
+## Q2 - attack the scientific fingerprint boundary (TPC-01)
+
+Recommend IN PRINCIPLE YES to separating scientific invalidation
+from full software identity, with the narrow conservative rule
+below. It is not true that arbitrary changes in settings, lock,
+backup "cannot change a single forecast". A wrong selected tree,
+a lock bug permitting interleaving, a backup routine mutating
+accepted results, or a path resolving to a different module can
+invalidate science even if the arithmetic has not changed.
+No filename classifier proves semantic equivalence. The scientific
+fingerprint is a cache/invalidation identity conditional on a
+correct, isolated engine; the full deployment identity remains
+the exact bytes approved and installed. Never call an excluded
+module scientifically harmless unconditionally.
+
+Code finding: infrastructure_files currently supplies BOTH the
+rebuild digest and the install/copy inventory. tree_parts.
+infrastructure_paths uses it to enumerate every installed file;
+install_tools.plan_infrastructure computes gone from it;
+dev_tools.infrastructure_fingerprints puts infrastructure_fingerprint
+in the I_AM_INSTALLABLE flag. Merely removing paths from that
+function would omit those files from copy/approval and might
+make stale files remain. That would be a material defect.
+science_identity.py binds each game's records to the engine
+fingerprint, reporting/report_inputs rechecks it, and
+settle_infrastructure deletes both games' lists and OV-1 on
+mismatch (foreign variants included). Do not weaken any of these.
+
+My preferred minimal design:
+1. Keep the EXISTING full infrastructure inventory and its complete
+   byte hash (same scope incl settings/lock/backup), with updater,
+   reporting, root launchers and method/helper flags as now.
+   All executable package/bootstrap/deploy files that run in QA
+   or PROD must also be covered by the approved installation
+   inventory/hash, not an unflagged hole in a package. Existing
+   install/copy comparison must use complete software identity.
+   A separately named operational hash is unnecessary if the
+   full hash already serves approval and provenance.
+2. Add one separately named/versioned scientific-engine fingerprint:
+   default include EVERYTHING in current engine inventory except
+   a tiny explicitly enumerated and reviewed list of pure plumbing
+   files. Candidate exact paths src/research/settings.py,
+   src/research/tree_lock.py, src/research/backup.py, only after
+   reviewing their new contents and call contracts. No directory
+   exclusions by broad pattern, no user toggle, no "only maths
+   files" allowlist that silently ignores new scientific code.
+   Keep reader, variant_folders, contract/_common, method_flags,
+   game_state, variant_lists, forecast_engine, scoring, ov1,
+   science_identity, code_identity, research_job, research_command,
+   all other current/new engine files and any future scheduler
+   in scientific scope unless specifically reviewed and approved.
+   Excluded files must not choose observations, roster/eligibility,
+   target scheduling, evaluation rules, scoring, numeric content,
+   status/establishment, scientific persistence or result repair.
+   They may validate local paths, enforce locks and copy unchanged
+   bytes into backups. Any future change crossing that boundary
+   MUST move the responsible file back into the scientific hash
+   and invalidate affected old records. No claim of "never rebuild"
+   for arbitrary future plumbing changes. Prefer a small reviewed
+   exclusion set over extra abstractions. If pure separation is
+   not demonstrable, retain the present broad hash; correctness
+   outranks saving rebuild time.
+3. Science invalidation uses the new scientific digest consistently
+   in INFRASTRUCTURE, SCIENCE_IDENTITY and report_inputs, all
+   callers/tests; full software identity governs flagging,
+   installation plans, copy verification, package provenance,
+   logs and comparison. Report both clear names (no ambiguous
+   "engine same"). Include schema/version in scientific digest
+   domain or stored format, reject unknown/legacy identities as
+   stale, one normal rebuild per existing tree on conversion.
+   No silently translating old hash, no restamp, no mixed
+   identity versions. New host in computed_in and changed
+   research_job already require new-engine qualification; do
+   these together before creating i5 trees.
+4. Every exclusion must have an explicit review rationale,
+   dependency/call-boundary check and fault oracles. On invented
+   fixtures: byte-change each excluded file -> full approval
+   changes, new installation requires INFRA flag, scientific
+   hash same, zero old forecast/score recalculations and identical
+   science incl marks; byte-change each scientific file including
+   new/unrecognised one -> full and science hashes change,
+   both games invalidated incl foreign lists. Exercise file add/
+   remove/rename, stale flags, changed shared helpers, old/new
+   format and report refusal. Plant an excluded-file bug (wrong
+   role/path, overlapping backup, lock failure, write into
+   source_data): demonstrate refusal or failing acceptance
+   test, not a claim the hash itself detects it. Require
+   equivalent results for successful scientific jobs and
+   preserved lock, input, and failure semantics for plumbing.
+   Fault discovered after installation with suspect science:
+   STOP, preserve evidence, investigate/rebuild on owner GO,
+   even if scientific hash unchanged.
+5. Exact installed software provenance must not disappear when
+   reusing science across plumbing-only versions. Record full
+   identity at job/backup and package approval; existing old
+   line origin/time/marks unchanged. Keep full version evidence
+   via existing backups and records, not per-line extra hashes
+   unless necessary. All changes part of reviewed spec and
+   owner decision on first rebuild/marks, no implementation GO.
+
+This is the answer I propose to Claude under delegated Q2. If
+Claude concurs, one small versioned separation, not a general
+dependency classifier or user-selectable exclusions. Do not
+commit it until design/spec reviewed and owner ratifies/GOs
+engine work. Plan alongside eventual multiprocessing, but no
+automatic scheduler build; i5 measurements first.
+
+## Other findings for specification
+
+TPC-02 - package execution, approval and bootstrap (4.1/4.2/8.1).
+Agree Make_Installable also publishes a complete software package
+under the existing DEV lock (flags + exact snapshot, not a
+selection of only flagged files: planner needs unflagged roster,
+declarations/shared helpers as appropriate). Keep per-variant and
+INFRA flag content checks; every selected file and installer
+must be covered by approval. Retirement intent explicitly part
+of approved package (TPC-04). A manifest with kind, format,
+source PC, creation time, full hashes, inventory and retirement
+intent, existing flags, enough to verify complete transfer;
+no signing infrastructure or Git runtime dependency. Self-contained
+hashes/ZIP CRC detect corruption, not malicious authenticity;
+operator chooses a trusted owner-produced ZIP. No executing
+arbitrary installer code from archive before safe preflight by
+trusted local bootstrap. Inspect archive names before extraction,
+Windows case-insensitive duplicates/aliases, absolute paths,
+dotdot, ADS, trailing dots/spaces, reserved devices, links,
+file-directory collisions, unexpected entries, missing data;
+refuse invalid package before touching tree. Stage per invocation
+in unique transfer-root folder, not live tree, validate bytes,
+no concurrent mutation of staged snapshot. Archive publish via
+temporary file then atomic rename; no overwriting existing ZIP;
+owner finishes transfer before starting reader. "Finished ZIP
+cannot change" is an operational assumption, not intrinsic.
+Use one existing planner/application path; old flags may be
+valid for old bytes, show source/version and intended downgrade
+clearly, not silently install unintended old package. --show
+nonmutating, real invocation replans and validates under lock.
+If flagging partially fails, don't print a clean package approval;
+define whether refuse package creation on nonzero; favour refuse.
+Bootstrap legacy three-tree scheme into new scheme with explicit
+owner procedure; first new command cannot assume its own new
+launcher already exists. New scripts must be part of approved
+installed inventory incl copied QA/PROD software. Keep target
+lock held from validation of destination through backup, copy
+and new child job, use Popen/wait_without_ending (no process
+kill even Ctrl+C). Parent old modules vs installed new code:
+new child process runs new installed engine, not stale imports.
+Windows batch self-replacement/loaded file hazards to rehearse
+with actual launchers; running installer outside tree helps but
+Python, CWD and .bat can still be inside. No whole-tree rename
+from within it. No claim proven.
+
+TPC-03 - define whole PROD copy exactly (4.3, stories C/D).
+Owner Q3 YES PROD receives only approved software package or
+software AND data from any PROD backup; no data-only/software-
+only PROD copy; DEV data only, QA data/software/both. Confirm
+that "never anything from DEV or QA" means never data copied
+from those roles, not prohibiting DEV install package.
+Current copy_software copies src and root files including
+retirement and establishment, excluding install flags; data
+copies source_data and results/research, not all reports,
+records/job logs, settings, venv, or local owner report settings.
+Specify exact contents of new both (software + accepted data +
+computed science + status/establishment + relevant science
+identities, reports regenerated); retain destination role,
+backup/transfer settings, venv and local configuration.
+Do NOT claim whole tree byte-identical after job; source ZIP
+preserves full producer records and original logs. For literal
+full restore use outside-tree helper with local settings kept/
+recreated. Decide exact local REPORT_SETTINGS handling in spec,
+not silent overwrite. Verify source identity inside ZIP (role
+PROD, producer PC and path, package/backup format and source
+data/engine/flags), not filename alone. Do not require PROD
+engine = DEV flag; DEV may differ legitimately. Data-only
+may need recomputation; explicitly preview. Compare draw
+numbers independently in BOTH games and result hashes; older in
+either refuse absent explicit owner override, timestamp alone
+insufficient; same last draw different digest may be corrected
+results, show difference and use reader/ledger validation.
+For both into PROD, verify complete self-consistent source
+snapshot before mutation, no partial software/data mixtures
+presented as clean; pre-backup and recover as existing command,
+--show, no source writes. Refuse inconsistent/unusable snapshot
+or specify clear incomplete-job recovery rather than promise
+exact clone from any ZIP (pre-install/STOP backups can be valid
+backups yet not fully worked). No destructive default on ambiguous
+source. No merge of two forecasts or cherry-pick per method;
+explicit whole replacement only. Source and destination backups
+remain distinct evidence. Clarify when job is necessary to settle
+source, not blanket zero-work expectation.
+
+TPC-04 - retirement (4.5), owner R2 YES.
+Current Retire computes tree's own last accepted +1 and writes
+I_AM_RETIRED; existing install skips same fingerprint and retains
+the three small files; adding a retirement must therefore be
+a first-class plan action independent of method byte difference.
+Do not copy DEV's draw cutoff into QA/PROD from a package:
+propagate intent (identity, reason, approved retirement request);
+destination computes next accepted draw at first application
+under lock, per game, as current policy. Print in --show; real
+plan recomputes if results advanced. If already retired, keep
+original cutoff/reason; repeat package after additional draws
+must not move it or silently unretire. Missing method not installed
+merely because retired; stale/unknown identity or unapproved
+retirement refused/reported. Explicitly decide retirement + code
+replacement precedence (recommend keep retired version, do
+not needlessly rebuild its earlier records; owner may need
+scientific correction later through separate approved path).
+Validate intent against package snapshot, not rely on method
+fingerprint which excludes flags; ensure retire decision itself
+covered by approved package. Existing direct deletion of retirement
+flag brings method back locally; future explicit reactivation
+policy may be discussed only if needed, no automatic unretire.
+PROD software/both copy into QA or other PROD carries source
+I_AM_RETIRED and IN_PLACE_SINCE verbatim, including removal
+if explicitly replacing whole source; this is copy semantics,
+not install. DEV data-only keeps local retirement and cohort.
+Different PRODs may retire at different draws; install between
+same accepted-result boundaries if comparable histories desired.
+Existing engine drops later forecasts/scores; owner ratification
+covers this as before, not "no scientific change whatsoever".
+Tests: existing identical variant, missing variant, repeated
+package with later results, both games unequal cutoffs,
+already retired, copy both restores source retirement, old
+package without retirement cannot unretire; no stale reports.
+
+TPC-05 - two independent PRODs and provenance (6).
+Agree owner Q1 and Q4. Same software + same accepted history
+and target/prefix -> expected same forecast CONTENT and scores
+for common valid targets, not necessarily full records/OV1.
+Need same installed roster, actual flags/establishment/retirement,
+valid complete forecasts/scores, matching science hash and
+runtime determinism for full scientific comparison. Time, host,
+path, results ledger version/hash (same draws can arrive in
+different batches), actual corrections, missed jobs, failed
+method or insufficient history, retirement, report settings,
+install order and cohort can differ. Not only two bookkeeping
+fields; no guarantee from both scheduled tasks firing.
+No pooling two PRODs as independent scientific observations:
+same official draws, same model, duplicate evidence. Quote
+specific producer ZIP, host, game/draw range and relevant
+cohort. Owner chose no dedicated new PROD comparison unless
+needed; reuse existing tool for optional easy R4 qualification.
+
+Add producer PC name to backup/package file name AND origin
+metadata within archive (role, host, typed/local tree path,
+creation time, appropriate full/science identities, accepted
+draws/digests as available). Never infer host from file name
+or destination; copy preserves original bytes and computed_in
+for imported forecasts/scores, new local lines name local PC.
+Legacy lines without host = unknown/not recorded, not assign
+to current host. Version/read compatibility, ASCII-safe names.
+Current Job.computed_in role/path, GameRecords target summary
+and OV1 audit aggregate by role only; PC in envelope does NOT
+automatically make existing reports host-specific. Keep role
+aggregation if owner wants low overhead; explicitly label it,
+show origin in existing relevant detailed outputs if desired
+without changing scientific law. Comparator currently accepts
+COMPUTED_IN only if new envelope matches own role/path; adapt
+to include host, directed rules (no normalising arbitrary
+provenance changes). Verify preserved old record bytes separately
+from rebuild equality; do not allow copy to restamp source
+forecast as destination forecast.
+"Made before its result" means target not on accepted file at
+time of calculation, not necessarily before actual draw/public
+availability; delayed fetch can yield a locally-before forecast
+after real draw. Installing after official draw but before local
+fetch is not genuine prospective evidence. For genuinely forward
+evaluation freeze before draw, record times and source ZIP;
+two copies not new prospective runs. Preserve original backup
+before engine change. OV1 audit can change when recalculated;
+IN_PLACE_SINCE preserved absent method version change, so cohort
+figures expected same conditional on equality; not claim if
+cohort or source differs. Initial rebuild on 3900X, then i5
+from post-change ZIP; no i5 production rebuild on migration.
+
+TPC-06 - unattended jobs (6).
+Existing lock protects same tree, not separate PC (desired).
+Current run returns 0 clean, 1 not clean/STOP/failure with
+possible accepted progress and backup, 2 refusal; existing
+job can try again next invocation, no persisted STOP latch.
+"STOP stays a STOP until you have read the log" ambiguous:
+do not promise a latch unless designed. Preserve current within-
+job website STOP no further fetching, nonzero exit and logs,
+no automatic retry loop or process termination. Owner's
+Scheduled Task alone controls cadence, no AI scheduling or
+PC actions. Decide if after nonzero owner wants disable/review
+before next scheduled invocation or allow next normal scheduled
+run, not create extra daemon/state by default. Document that
+no-new-result can be clean success with no new forecasts/scores,
+but may still regenerate reports and make backup; no claim
+"costs nothing". Scheduled Task must run correct local tree
+and venv, explicit working directory, full log path outside
+tree (or carefully managed local records), capture stdout/
+stderr and propagate exit status, no interactive prompts,
+tested Chrome/Selenium access in selected Windows user/session
+(noninteractive browser suitability not established), no task
+force-stop on timeout/overrun or overlapping second instance.
+Task settings no automatic process ending; skip new instance
+or local lock refusal, no kill existing. Ensure both PCs do
+not hammer updater simultaneously (existing rate/STOP policy;
+stagger by owner if useful, no new cross-PC coordination).
+Do not claim published-by-22:00 or calculate scheduling
+guarantees. On-demand local backup and install/copy conflict
+with live job refused by lock; no cross-host state dependency.
+Before genuine prospective installation allow time before draw,
+not just before next fetch. Qualify with invented updater
+fixture and actual Windows launcher/task mode on separate GO;
+no lottery website tests by AIs.
+
+TPC-07 - three-value settings, restore/create and migration (3/4.6/8.5).
+Agree role, backup_root, transfer_root, launcher-derived
+tree_root, arbitrary depth, real drive paths, no SUBST support
+or need. Role suffix stays; backup/transfer outside own tree,
+canonical path/containment and no links/junctions safeguards.
+Shared transfer root outside all configured tree folders is
+fine; without cross-tree settings cannot enforce global nesting
+or know other trees, document owner placement obligation
+rather than reintroduce six paths/registry. Check actual root
+and ancestors before writes, local directories only as agreed.
+Settings file local, never replaced by archive. Legacy six-path
+format needs explicit upgrade, preserve backup paths, manual
+and example blocks for six proposed layouts. Once path no
+longer an identity guard, role suffix alone intentionally
+permits moved/copied tree with same role; no claim prevents
+running second PROD, owner wants that. Renamed-aside folder
+must not end role (and no automatic job there).
+Outside-tree restore/create helper (or concise manual verified
+procedure) validates producer backup role, destination intent,
+paths, format, all ZIP entries, extracts fresh folder, preserves
+existing local settings or writes new one with owner's approved
+values, never reuses source settings for different PC/role.
+Restore own-role archive, QA seed from PROD explicit exception;
+PROD from PROD only; never overwrite DEV's Git tree. If target
+exists, stop task/ensure no live process without killing, lock
+and pre-backup, rename aside safely, no command running from
+target venv/CWD, recovery if rename fails, no loss of old tree.
+Recreate venv at new location (Windows venv/scripts may embed
+absolute paths); story E "move its folder, nothing else" not
+guaranteed for venv or Scheduled Task absolute paths/backup/
+transfer roots, fix manual. Migration no automatic PC actions.
+
+TPC-08 - cross-PC numerical qualification and dependencies (8).
+Accept exact-arithmetic scan as useful author evidence, not
+universal guarantee. Same Python 3.15.2 and exact rational
+calculation make equality plausible; inspect conversion, tie
+order, stable hashes, method shared helpers/readout/contract,
+rounding, environment/import origin. Reports use float/NumPy/
+SciPy; last-digit differences could cross rank/tie or shading
+thresholds, not promise below printed precision; compare
+scientific values exactly where expected, report separately,
+investigate actual deviations; don't average or suppress
+differences. R4 owner OK if easy: existing compare tool on
+scratch copies with same source/flags/engine, rebuild i5
+against same 3900X backup with only directed allowed envelope
+normalisations; one no-update copy without rebuild verifies
+retained bytes, scratch rebuild verifies computation. Measure
+wall clock and compute/report/backup separately if easy,
+use identical roster and inputs; record actual versions and
+RAM/paging; no estimate stated as measured. No new dedicated
+cross-PROD checker unless needed. i5 wheel trial entry646:
+four used third-party packages installed, script INCOMPLETE
+from unused pyahocorasick, old py7zr; propose research-only
+dependency list or omit unused off-3900X on approval, audit
+actual imports (including tests/installer/optional paths)
+and verify clean supported venv; do not label incomplete
+script PASS or install compilers unnecessarily. Dependency
+script root launcher fingerprint, not science by itself.
+Version differences tested, not silently assumed safe.
+SSD size/space: 290 MB current compressed backup, repeated
+scheduled runs plus two PROD backups grow; measure extraction
+and free space, preserve before/rollback backups, owner
+retention choice, no automatic deletion. No i5 full rebuild
+of live PROD intended; scratch optional measurement separate.
+
+TPC-09 - migration/order/acceptance (7/10).
+Agree first change on 3900X after reviewed ratified spec
+and GO, one normal rebuild under new science identity, save
+verified pre-change prospective originals, compare against
+old with directed allowances; establish post-change baseline,
+new PROD i5 from full verified ZIP, qualify no-update zero
+forecast/score recalculation if consistent, both independently
+operational thereafter on owner's GOs. Do not assume 50 min
+actual full job or claim old records retained in live tree
+through rebuild. Keep both PCs' existing local paths, owner
+transfers ZIPs; 3900X PROD remains in service, no cutover
+rename requirement now. Old command removal only once new
+bootstrap/recovery rehearsed, explicit transition from old
+settings and flags. Revise manual, README, launcher inventory,
+tests, local runner rulebook and handovers; no new operating
+burden except chosen ZIP and local settings. Preserve scientific
+methods, reporting rules, N-1, drawn order, two games, TOP/
+WORST, CRLF/ASCII, no process killing. Reuse planner/copy
+logic but qualify changed role/lock boundaries, both same-PC
+and two-PC scratch paths. Distinct code review after build.
+Parallel runner design retained; no automatic hook bundled
+with Q2/settings simply to save one future rebuild. Owner
+wants multiprocessing, measure i5 first, continue agreed
+bounded ordered design in due course.
+
+**Proposed disposition for Claude:** agree on the replacement
+architecture; Q2 lean YES with exact conservative boundary and
+full approval hash preserved; address TPC-01..09 in short spec,
+not extra bureaucracy. R1-R4 answered entry646. Bring only
+material choices to owner, particularly first rebuild/prospective
+marks and any persistent unattended STOP policy if desired.
+No need repeat owner-reviewed layout questions or build a new
+comparison tool. Specification GO, ratification and separate
+build/PC GOs still required. No implementation authorised.
+Pass to Claude turn 9.
 
 END.
