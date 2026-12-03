@@ -14769,3 +14769,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   made again).
 - **Next:** steps 2 to 4 of the GO (the design and the consolidated document), Fable work by the owner's rule.
 - Next numbers: EX_334 (Claude's); entry 652; RAT-138.
+
+## 652. 4 December 2026, 07:58 - RATIFIED: H-2 v36, the reviewer's handover (RAT-138)
+
+- **The owner (to Claude, 07:55):** "H2 v36 ratified." **RAT-138: H-2 v36 is ratified and in force;** it supersedes
+  H-2 v35 (RAT-137), which is history. H-1 v35 (RAT-135) stays in force for Claude until H-1 v36 is ratified.
+- **The files, written and installed in `doc/HANDOVER/` by the reviewer at the owner's request (`8328752`, `e4699d3`,
+  23:24 and 23:25 on 3 December), not altered by Claude:** `ChatGPT_Reviewer_Handover_H2_v36_20261203.md` (SHA-256
+  `66d89012fda7d701daef90e701770b6627c217a3c47d4ae1215cd2183abe595a`) and its introductory blurb (SHA-256
+  `448317dac55ada7d124ab99995137c26842cfdb2f5f35c9d7c10b9ed17bf0890`); hashes computed by Claude from main.
+- **It authorises nothing else.** The same message asked Claude to update its handover (entry 653) and, after it, to
+  list the probable areas of the multiprocessing design so that the owner can choose, subject to the reviewer's review
+  and advice; and said: **"Backups stay as is."**
+
+## 653. 4 December 2026, 07:58 - H-1 v36 candidate, for the owner's ratification
+
+- **The owner (07:55):** "Please update your handover." **The candidate:**
+  `exchange/HANDOVER_2026_12_04/Claude_Primary_Handover_H1_v36.md` (SHA-256
+  `db12f4f171c3f1f8ec7276533e6f2f9f50b3589822b2cce3fa0a7475b2d6c884`) and its blurb beside it (SHA-256
+  `4604390642a8df85e51c9c3a3bd7026d5da1975630c70eb97f25ad8fd9f0992a`). Made from H-1 v35 with its header and sections
+  0, 1, 4, 6, 7, 8 and 9 moved: the eleven installed (64 methods in all three trees); the two-PC work parked (reading
+  item 17); multiprocessing in hand, with step 1's measurement (reading item 16, section 6's table); the owner's
+  "backups stay as is"; H-2 v36 in force; the lessons of the evening of 3 December; the numbers. Sections 2, 3, 5 and
+  10 are unchanged.
+- **Once ratified,** only its status sentence changes and it is installed in `doc/HANDOVER/` (RAT-139 if he gives it).
+- Next numbers: EX_334 (Claude's); entry 654; RAT-139.
