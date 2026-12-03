@@ -7,6 +7,7 @@ specification can be made again. It reads no results file and uses nothing but P
     python scratch_e12_e28_e31.py constants    the summary bands of each real barrel, and the Plackett-Luce split
     python scratch_e12_e28_e31.py worlds 200   section 5's tables (invented worlds; see scratch_worlds.py)
     python scratch_e12_e28_e31.py tried 200    three side questions (the spread; TOP and WORST together)
+    python scratch_e12_e28_e31.py routes       the second routes of E_12 and E_28, checked and timed (v0.2)
 
 Arithmetic is exact (whole numbers and fractions) everywhere except the invented worlds' random draws.
 """
@@ -389,6 +390,117 @@ def constants():
               + f' by exit position; an absence {-float(steps[-1]):.4f}')
 
 
+# ------------------------------------------------------------------------------------------------------------
+# the second routes of E_12 and E_28 as specified (sections 2.5 and 3.5), timed with nothing kept between calls
+# ------------------------------------------------------------------------------------------------------------
+def e28_table_by_splits(low, high, k, kind, edges):
+    """Route 2: for each number i, k-sets holding i in each band, from prefix tables (numbers below i) and suffix
+    tables (numbers above i) joined with cumulative sums by band. Returns {band: (total, {number: count})}."""
+    numbers = list(range(low, high + 1))
+    w = {i: weight_of(i, kind, low, high) for i in numbers}
+    top = sum(sorted(w.values())[-k:])
+    def grow(table, weight):
+        new = [row[:] for row in table]
+        for j in range(k, 0, -1):
+            row, below = new[j], table[j - 1]
+            for t in range(weight, top + 1):
+                row[t] += below[t - weight]
+        return new
+    empty = [[1] + [0] * top] + [[0] * (top + 1) for _ in range(k)]
+    prefix = [empty]
+    for i in numbers:
+        prefix.append(grow(prefix[-1], w[i]))
+    suffix = [empty]
+    for i in reversed(numbers):
+        suffix.append(grow(suffix[-1], w[i]))
+    suffix.reverse()                      # suffix[p]: numbers at index p .. end
+    bounds = [(-1, edges[0]), (edges[0], edges[1]), (edges[1], top)]     # band c: edge_c < value <= edge_(c+1)
+    counts = {c: {} for c in range(3)}
+    for p, i in enumerate(numbers):
+        left, right = prefix[p], suffix[p + 1]
+        cum = [[0] * (top + 2) for _ in range(k)]
+        for j in range(k):
+            run = 0
+            for t in range(top + 1):
+                run += right[j][t]
+                cum[j][t + 1] = run          # cum[j][x] = right[j][0 .. x - 1]
+        def upto(j, x):
+            return cum[j][max(0, min(x, top + 1))] if x > 0 else 0
+        for c, (a, b) in enumerate(bounds):
+            total = 0
+            for j in range(k):
+                for t in range(top + 1):
+                    lv = left[j][t]
+                    if lv:
+                        rest = w[i] + t
+                        total += lv * (upto(k - 1 - j, b - rest + 1) - upto(k - 1 - j, a - rest + 1))
+            counts[c][i] = total
+    return {c: (sum(v.values()) // k, v) for c, v in counts.items() if sum(v.values())}
+
+
+def e12_dense(draws, low, high, window, power):
+    n = high - low + 1; T = len(draws)
+    often = [0] * n
+    for d in draws:
+        for x in d: often[x - low] += 1
+    y = [[T * (x + low in set(d)) - often[x] for x in range(n)] for d in draws]
+    def ev(s): return [sum(y[s - l][i] for l in range(1, window + 1)) for i in range(n)]
+    A = [[0] * n for _ in range(n)]
+    for s in range(window, T - window):
+        g, yy = ev(s), y[s]
+        for i in range(n):
+            gi = g[i]
+            if gi:
+                row = A[i]
+                for j in range(n): row[j] += gi * yy[j]
+    M = [[A[i][j] + A[j][i] for j in range(n)] for i in range(n)]
+    MM = [[sum(M[i][l] * M[l][j] for l in range(n)) for j in range(n)] for i in range(n)]
+    g = ev(T)
+    v = [sum(M[i][j] * g[j] for j in range(n)) for i in range(n)]
+    return [sum(MM[i][j] * v[j] for j in range(n)) for i in range(n)]
+
+
+def routes():
+    """Both routes agree; each timed afresh (no table kept between calls), as the specification's cost line says."""
+    import random
+    import time
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scratch_worlds as sw
+    for low, high, k in ((1, 6, 2), (1, 8, 3), (2, 9, 4), (1, 35, 7), (1, 47, 7), (1, 20, 1)):
+        for kind in KINDS:
+            table = fair_table(low, high, k, kind)
+            edges = cuts(table)
+            one = {c: (total, {i: int(chance * total) for i, chance in g.items()})
+                   for c, (total, g) in decoder(table, edges, low, high, k).items()}
+            assert one == e28_table_by_splits(low, high, k, kind, edges), (low, high, k, kind)
+    print('E_28: the two routes agree on six barrels, three summaries each')
+
+    def timed(f, reps=3):
+        start = time.perf_counter()
+        for _ in range(reps):
+            f()
+        return (time.perf_counter() - start) / reps * 1000
+    for low, high, k in ((1, 35, 7), (1, 47, 7), (1, 20, 1)):
+        cells = []
+        for kind in KINDS:
+            def first():
+                table = fair_table(low, high, k, kind)
+                return decoder(table, cuts(table), low, high, k)
+
+            def second():
+                return e28_table_by_splits(low, high, k, kind, cuts(fair_table(low, high, k, kind)))
+            cells.append(f'{kind} {timed(first):.0f} and {timed(second):.0f} ms')
+        print(f'E_28 tables, {k} of {high} (route 1 and route 2, each from nothing): ' + '; '.join(cells))
+    rng = random.Random(4)
+    for n, k, count in ((35, 7, 450), (47, 7, 240), (20, 1, 450)):
+        sw.N, sw.K = n, k
+        draws = [sorted(sw.race([1.0] * n, rng)) for _ in range(count)]
+        for window in (1, 8):
+            assert e12_dense(draws, 1, n, window, 3) == e12_fast(draws, 1, n, window, 3)
+            print(f'E_12, {k} of {n}, {count} draws, W {window}: route 1 {timed(lambda: e12_fast(draws, 1, n, window, 3)):.0f} ms, '
+                  f'route 2 {timed(lambda: e12_dense(draws, 1, n, window, 3)):.0f} ms (the two agree)')
+
+
 if __name__ == '__main__':
     command = sys.argv[1] if len(sys.argv) > 1 else 'answers'
     if command == 'answers':
@@ -401,6 +513,8 @@ if __name__ == '__main__':
         numbers = [int(word) for word in sys.argv[2:]]
         scratch_worlds.main(numbers[0] if numbers else 40, numbers[1] if len(numbers) > 1 else 0,
                             numbers[2] if len(numbers) > 2 else None, tuple(numbers[3:6]) if len(numbers) > 5 else None)
+    elif command == 'routes':
+        routes()
     elif command == 'tried':
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import scratch_worlds
