@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 630: H-1 v35 candidate written; E_12, E_28, E_31 in code review).
+**Last updated:** 3 December 2026 (entry 631: H-1 v35 ratified; E_12/E_28/E_31 code FINAL PASS; runner proposal opened).
 
 ## For the owner: NOW
 
@@ -86,12 +86,12 @@ history and the decision log, entries 537 to 602.)
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v34** (RAT-128, entry 614): `doc/HANDOVER/Claude_Primary_Handover_H1_v34.md`, SHA-256
-  `13187d89b3d27ad28d5c4b069f4dad06a4ec1686d38c430b2d18bb3786a8a54a`;
-  blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v34_introductory_blurb.md`
-  (SHA-256 `80b0d5ba719253276b87808d71463ec3e57307b407069352266ba3fb3344dc98`);
-  then the decision log from entry 612. **Its successor H-1 v35 is a candidate** (entry 630,
-  `exchange/HANDOVER_2026_12_03/`), for the owner's ratification. H-1 v33 (RAT-125) is history.
+- **For Claude: H-1 v35** (RAT-135, entry 631): `doc/HANDOVER/Claude_Primary_Handover_H1_v35.md`, SHA-256
+  `e6f07a09665fa9bc27d7c29d319ea2cd78937f431b856c856adb7ee34a576fb1`;
+  blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v35_introductory_blurb.md`
+  (SHA-256 `442ddb5e7c035847738d23900b77672b756686ff03ea7696882e773edc4c0d3c`);
+  then the decision log from entry 630. Erratum (entry 631): its "seven new variants" to install are eleven in five
+  families. H-1 v34 (RAT-128) is history.
 - **For the reviewer: H-2 v33** (RAT-129, entry 614): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v33_20261202.md`
   (SHA-256 `a90ceb54b634b4f58ef0636cb1d2caa567c0ff638d1a70491f98cdca3d1d13f8`) and its blurb beside it (SHA-256
   `bf3abe22d1c2234e0eaf20cd8e1ee13c76c0cb876e868a111c0b72db899a88ef`);

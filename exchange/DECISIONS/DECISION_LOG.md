@@ -14176,3 +14176,28 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   and H-2 v33 (RAT-129) have been in force since entry 614.
 - **For the owner:** ratify H-1 v35 (the reviewer's readback if he wants one), and ask the reviewer to refresh H-2.
 - Next numbers: EX_334 (Claude's); entry 631; RAT-135.
+
+## 631. 3 December 2026, 12:58 - OWNER: H-1 v35 ratified (RAT-135); E_12, E_28, E_31 code FINAL PASS; manual words
+
+- **The owner, 12:54:** "Ratified." (H-1 v35 and its blurb.) **RAT-135:**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v35.md` (SHA-256
+  `e6f07a09665fa9bc27d7c29d319ea2cd78937f431b856c856adb7ee34a576fb1`), its candidate (`09a382a`) with only the status
+  sentence changed; the blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v35_introductory_blurb.md` (SHA-256
+  `442ddb5e7c035847738d23900b77672b756686ff03ea7696882e773edc4c0d3c`) byte for byte. H-1 v34 (RAT-128) is history. The
+  reviewer is refreshing H-2 (the owner, 12:54).
+- **An erratum to H-1 v35 (not a silent edit; for its next refresh):** sections 6 and 8 and the blurb say "the seven
+  new variants" to install; the owner's trees lack **eleven variants in five families** (E_46 and E_48, two each;
+  E_12, E_28 and E_31, seven): 64 methods in 24 families in DEV against 53 in 19 in the trees (the reviewer, turn 85).
+- **ChatGPT, turn 85 (`4e54c5b`):** E_12, E_28 and E_31 implementation FINAL PASS each, no blocker; template impact
+  none; Windows and the owner's PC steps outstanding. Nonblocking: an as-built note to the specification's section 4.7
+  (two generic cases replaced, the refusal case and the case of the engine's calls; the named check scoped in the
+  family's test; the ordinary `diagnose.py` stays NOT CHECKED; the explicit order-status refusal), for its next
+  refresh; the manual's method-table count; the E_31 and E_12 rows' words; E_31's ball-by-ball verify may grow with
+  the square of T (to watch).
+- **Manual words corrected in DEV before any install** (`8a3c780`): the method table "64 a game"; E_12's row (the last
+  W left out of the pairs it learns from, every earlier draw in the rates); E_31's row (a repeat lifts ORDER_PREV_V1's
+  TOP and WORST alike; no cause isolated). Documentation only.
+- **The parked runner proposal:** the owner opened it (12:54: "It is time to open the pending proposal"); the reviewer
+  is updating it now (12:55). Claude waits for its update before starting the independent initial view of the
+  proposal's section 7, step 1.
+- Next numbers: EX_334 (Claude's); entry 632; RAT-136.
