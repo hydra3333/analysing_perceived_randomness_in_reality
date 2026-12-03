@@ -10,8 +10,8 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 636: the owner's direction, DEV on the 3900X, PROD on the i5, ZIP transfer;
-Claude's turn 5).
+**Last updated:** 3 December 2026 (entry 637: the owner intends SUBST on the i5, with an init each session; so the
+SUBST refusal is revoked before the move, an engine change, his marks decision first).
 
 ## For the owner: NOW
 
@@ -50,7 +50,9 @@ history and the decision log, entries 537 to 602.)
   flagged software; on the i5 a small deployment folder in the DEV role, filled only from packages, runs Install,
   Restore and Retire unchanged; all new code DEV-only, in no fingerprint, nothing made again, marks kept; SUBST with
   the next engine change (`settings.py` is an engine file); the cutover its own procedure. The reviewer's turn 6 next,
-  then his decisions.
+  then his decisions. **Entry 637: he intends SUBST on the i5 (an init each session), and a backup must not trust
+  the drive letter alone; so the refusal is revoked before the move (engine change; marks decision first), which
+  replaces "real drive letters now" in turn 5.**
 - **The parallel-runner investigation (entry 633):** both independent views are in and the comparison is open,
   `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (the reviewer's turn 2 next). Claude's measured
   view: feasible and safe, but not worth an engine change now (a draw is seconds, an install minutes; only the

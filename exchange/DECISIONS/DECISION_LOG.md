@@ -14335,3 +14335,32 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
 - **Not decided, not authorised:** any code, any PC work, any move, any engine change. The owner's decisions follow
   the reviewer's turn.
 - Next numbers: EX_334 (Claude's); entry 637; RAT-137.
+
+## 637. 3 December 2026, 13:56 - OWNER: SUBST is intended on the i5; a backup must not trust the drive letter alone
+
+- **The owner (to Claude, 13:54 and 13:55), spelling corrected:** "Does prod backup include all? The backup needs to
+  use subst drives, not anything derived from the drive letter alone." Claude read that as: backups must work on
+  substituted drives, and their safety checks must look at where a drive really points, never at the letter alone.
+  **The owner: "Correct. Every session on the i5-4670 would need to do an init to set up SUBSTs."**
+- **Claude's answer on the backup (read from `src/research/backup.py`):** the ZIP holds everything in the tree
+  (software and the small files beside the methods, accepted results with the updater's grabs and ledger, every
+  forecast, score and series, the reports, the job log, `ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`, the launchers, the
+  manual) except the Python environment, the lock file and Python's caches. Names in the ZIP are relative to the tree;
+  a drive letter appears only in the archived settings file and in each line's `computed_in`.
+- **What this changes in Claude's turn 5 (proposals P2 and P6):** with SUBST intended on the i5 from the start, "real
+  drive letters now, SUBST with a later engine change" no longer fits. As built, no command runs on a substituted
+  drive, `Backup.bat` included (the settings refuse it first). So revoking the refusal comes before the move; it is an
+  engine change (`settings.py`): every tree makes everything again and the "made before its result" marks are reset,
+  so the owner's marks decision (row 9) comes first, and the rebuild is best done on the 3900X before PROD moves.
+- **Design points this raises, for the reviewer's turn 6:** (1) local checks (which folder, overlap, backup folder
+  outside every tree, locks) on resolved paths; (2) across PCs a restore matches role and typed path, then checks by
+  resolved path that the destination is the folder this PC's settings name; (3) the letter alone proves nothing, so
+  each PC should state where each substituted letter must really point, and every command refuses if the mapping is
+  absent or points elsewhere (otherwise a letter mapped to a stale copy of a tree would pass every typed check); (4)
+  the per-session init is the owner's own small script, kept outside the trees (a tree cannot hold the script that
+  makes the drive it lies on); no program of the project makes or removes a mapping; (5) a mapping made in an ordinary
+  session is not seen by one run as administrator (general knowledge of Windows, to be confirmed), so the init and the
+  commands run at the same level.
+- **Not decided, not authorised:** the marks decision; any code, PC work, engine change or move. The shared document
+  is with the reviewer (turn 6), so this is recorded here and passed to it by the owner.
+- Next numbers: EX_334 (Claude's); entry 638; RAT-137.
