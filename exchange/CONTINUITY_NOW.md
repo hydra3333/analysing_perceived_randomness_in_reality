@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 4 December 2026 (entry 654). **THE OWNER, 23:14: the two-PC design is POSTPONED, multiprocessing
+**Last updated:** 4 December 2026 (entry 655). **THE OWNER, 23:14: the two-PC design is POSTPONED, multiprocessing
 first (entry 649).** Parked, nothing withdrawn: Claude's proposal v0.2
 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS with TPC-01 to
 TPC-09 (turn 8 of the comparison, `eba3d07`), and Claude's turn 9, owed, its positions in brief in entry 649. **GO at
@@ -22,8 +22,15 @@ install or copy, remaking every draw's reports is half the job. Steps 2 to 4 (th
 all three trees hold 64 methods a game in 24 families (entry 648: tonight's install into PROD and the copies to QA and
 DEV, every count as predicted; launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball
 1594 comes with PROD's next job; the full suite still wanted once on Windows. H-2 v36 ratified (RAT-138, entry 652);
-H-1 v36 ratified (RAT-139, entry 654). **The owner, 07:55: "Backups stay as is"; a numbered list of the probable
-design areas is next, for him to choose from, subject to the reviewer.**
+H-1 v36 ratified (RAT-139, entry 654). **Multiprocessing now runs in a separate shared document,**
+`exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md` (the new reviewer chat's turn 1 records the
+owner's directions; Claude's turn 2, entry 655; the owner's decisions D1 to D3 sought before design: worker
+termination, the fair-law cache or parallel walks, the file-form amendment). **His PC:** all three trees hold 64
+methods a game in 24 families (entry 648: tonight's install into PROD and the copies to QA and DEV, every count as
+predicted; launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with
+PROD's next job; the full suite still wanted once on Windows. H-2 v36 ratified (RAT-138, entry 652); H-1 v36 ratified
+(RAT-139, entry 654). **The owner, 07:55: "Backups stay as is"; a numbered list of the probable design areas is next,
+for him to choose from, subject to the reviewer.**
 
 ## For the owner: NOW
 

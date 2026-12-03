@@ -14806,3 +14806,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Open with the owner:** which of the six probable design areas go into the multiprocessing design (Claude's list to
   him at 08:00; sent to the reviewer for its advice); it authorises nothing.
 - Next numbers: EX_334 (Claude's); entry 655; RAT-140.
+
+## 655. 4 December 2026, 08:56 - Multiprocessing: the owner's directions recorded; Claude's turn 2
+
+- **A new reviewer chat** (the previous one ended at 08:05 when Claude's paste block was given to it) took over on H-2
+  v36 with Claude's addendum; the owner accepted it. At his direction it opened a separate shared document,
+  `exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md` (`0759ab2`, turn 1), recording his
+  directions of this morning. **The owner's directions, as recorded there (to be read there in full):** items 1 to 4
+  investigated in one design with separately assessable parts; **two calculation workers by default** (configurable;
+  one = the inline serial path; the earlier four superseded); memory not to be specially designed for; OV-1 by
+  multiprocessing on the common path; a fair-law cache with embedded metadata (missing: calculate, store, LARGE
+  WARNING; valid: reuse; insufficient: extend; incompatible or corrupt: STOP; no silent overwrite), "likely best with
+  the software"; item 5 (copies bring PROD's reports) PARKED; item 6 (timing on the 3900X) POSTPONED; backups stay as
+  is; **he drops the "no forced termination" restriction for this design discussion** and allows writing to be
+  reconsidered; progress reporting may change all methods and the template "if so then so be it"; no fixed timeouts
+  that mistake slow work for a hang; **file form: UTF-8 without BOM for all project text, CRLF for all project text
+  files including JSONL, Linux shell scripts LF; binary files native.** No implementation, install, migration,
+  real-data run or PC task follows.
+- **Claude's turn 2 (written on Opus, a scoping turn):** agrees with nearly everything; corrects one fact: **CRLF for
+  JSONL is already in force** (the simple scheme removed the exception; digests are over in-memory canonical LF bytes;
+  nothing is chained), so no JSONL migration or hash change; the real file-form change is ASCII to UTF-8, with
+  `canonical_bytes` kept so no digest moves; proposes the file form as a separate short amendment of RAT-49 built with
+  the design (one rebuild); notes that with backups unchanged a draw night shortens by at most about a third, the
+  large gains being full recalculations, new methods' histories and installs. **Asks the owner, before design:** D1
+  the hard-rule amendment ("a job may end only its own worker processes, when one has failed or the owner has asked it
+  to stop"); D2 the fair laws: parallel law walks first and no stored files (Claude's lean), or the cache now in a
+  tree-local folder beside `src\`, a cache made by other code treated as missing, not incompatible; D3 the file form
+  as a separate amendment.
+- **Not decided, not authorised:** the hard-rule amendment (D1) awaits his word; nothing else changes until the design
+  is ratified.
+- Next numbers: EX_334 (Claude's); entry 656; RAT-140.

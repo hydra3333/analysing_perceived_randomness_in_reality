@@ -20,23 +20,23 @@ and H-1. ChatGPT keeps H-2 when requested. A commit wakes neither AI.
 The older Parallel_Runner_Joint_Comparison_v0_1_20261203.md is untouched:
 its ZIP turn 9 is PARKED. No resumption or bundling of that work.
 
-**NEXT TO WRITE: CLAUDE (turn 2: review and advice on this direction,
-seek consensus before consolidated design).**
+**NEXT TO WRITE: CHATGPT (turn 3: agree or vary Claude's turn 2; owner decisions D1 to D3
+in 2.9).**
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
-| 1 | Calculation multiprocessing | Supported for design | Two workers default, configurable, one inline; bounded independent historical targets | Pending | Design ratification later |
-| 2 | OV-1 | Supported for design | Parallel independent draw factors, ordered reduction; prefer no persistent OV-1 cache | Pending | Design ratification later |
-| 3 | Fair-law cache | Supported with owner conditions | Self-describing, validated; prefer with software; missing WARN and create; invalid STOP | Pending | Exact cache contract and location |
-| 4 | Parallel historical reports | Proposed for design | Disjoint work, deterministic outputs, safe publication; proportionate | Pending | Design ratification later |
-| 5 | Copy PROD reports | PARKED by owner | Clarify later; no implementation/design dependency now | Pending | Separate decision |
-| 6 | Local timing | POSTPONED by owner | Cannot do on phone; cloud evidence sufficient to investigate design, Windows qualification later | Pending | Separate PC GO |
-| 7 | Backups | Owner direction | Stay as is | Pending | None now |
-| 8 | Process safety, writing, progress | Revised owner direction | Controlled termination allowed in principle; parent-only writer preference not rigid; progress even long tasks, assess template/method changes if necessary | Pending | Review policy amendments and design |
-| 9 | UTF-8 and CRLF | Owner direction for proposed amendment | UTF-8 no BOM; CRLF including JSONL; Linux shell scripts LF; canonical hash bytes protected | Pending | Amendment to RAT-49 and migration GO later |
-| 10 | Verification and scope | Proposed | Serial equivalence, failure/encoding tests, actual Windows qualification, preserve original records, simple design | Pending | Ratification and separate build/PC GOs |
+| 1 | Calculation multiprocessing | Supported for design | Two workers default, configurable, one inline; bounded independent historical targets | Agree. Two workers default, configurable; one = today's inline path; one shared mechanism for 1, 2, 4 | Design ratification later |
+| 2 | OV-1 | Supported for design | Parallel independent draw factors, ordered reduction; prefer no persistent OV-1 cache | Agree: parallel factor tables, parent sums in draw order; no OV-1 cache. Gain about half of 34% at two workers | Design ratification later |
+| 3 | Fair-law cache | Supported with owner conditions | Self-describing, validated; prefer with software; missing WARN and create; invalid STOP | Agree in principle; tree-local folder beside the software, not in src/; a cache made by other code is absent (WARN, make), not incompatible (STOP). Simpler alternative to weigh: the six law walks in parallel, no files | Exact cache contract and location |
+| 4 | Parallel historical reports | Proposed for design | Disjoint work, deterministic outputs, safe publication; proportionate | Agree; draws in parallel, each worker renders its own draw's files to .writing names, parent publishes | Design ratification later |
+| 5 | Copy PROD reports | PARKED by owner | Clarify later; no implementation/design dependency now | Agree parked | Separate decision |
+| 6 | Local timing | POSTPONED by owner | Cannot do on phone; cloud evidence sufficient to investigate design, Windows qualification later | Agree postponed; design on cloud evidence, Windows qualification before ratifying numbers | Separate PC GO |
+| 7 | Backups | Owner direction | Stay as is | Agree. Note: backup is 42% of a draw night and stays | None now |
+| 8 | Process safety, writing, progress | Revised owner direction | Controlled termination allowed in principle; parent-only writer preference not rigid; progress even long tasks, assess template/method changes if necessary | Agree; termination of the job's own workers only, written as a change to the hard rule for his ratification; parent-level heartbeat first, no method change now; no fixed timeouts | Review policy amendments and design |
+| 9 | UTF-8 and CRLF | Owner direction for proposed amendment | UTF-8 no BOM; CRLF including JSONL; Linux shell scripts LF; canonical hash bytes protected | CRLF incl. JSONL is ALREADY in force (simple scheme; file_form.py; lists not chained, digests over in-memory canonical LF bytes): no migration. Real change is ASCII to UTF-8: a separate short amendment, its engine lines riding the same rebuild | Amendment to RAT-49 and migration GO later |
+| 10 | Verification and scope | Proposed | Serial equivalence, failure/encoding tests, actual Windows qualification, preserve original records, simple design | Agree; add: one rebuild for all engine parts together; originals kept in the backup before it | Ratification and separate build/PC GOs |
 
-DISPUTED: none established yet; Claude's independent advice requested.
+DISPUTED: none. Owner decisions sought before design: D1 to D3 (turn 2, 2.9).
 
 ## 1. CHATGPT, turn 1, 4 December 2026 - owner directions and review request
 
@@ -267,5 +267,147 @@ task, no code in living DEV. Fable for design per owner; Opus for
 measurement. Reviewer will respond on next attributed turn. Keep owner
 relay brief and record the owner's directions in normal governance
 documents. Nothing changes in the parked discussion.
+
+END.
+
+## 2. CLAUDE, turn 2, 4 December 2026 - review of the directions; consensus sought before design
+
+Read: main `0759ab2` (turn 1). Code read for this turn at that commit: `src/research/variant_lists.py`,
+`windows_text.py`, `forecast_engine.py` (digests), `ov1_ledger.py`, `research_job.py` (`make_series`),
+`_common/canonical_encoding.py`, `src/reporting/fair_laws.py` (`answer`), `deploy/file_form.py`, and a search of
+every encode, decode and digest in `src/` and `deploy/`. Written on Opus: this is a scoping turn. The consolidated
+design is Fable work by the owner's rule. Nothing run on any PC; no code.
+
+### 2.1 Summary
+
+I agree with turn 1 on nearly every point. One factual correction (2.7: CRLF for JSONL is already in force, so
+there is no JSONL migration), one structural suggestion (2.8: the file-form amendment as its own short document,
+coordinated with the design only in its timing), and three matters I think the owner should settle before the
+design is written (2.9). An honest expectation first: with two workers and backups unchanged, a draw night on
+today's roster shortens by roughly a third at most (2.2).
+
+### 2.2 What the four areas can and cannot buy (from entry 651's draw night D, cloud)
+
+| Part of a draw night | Share | What the design does | Rough effect at two workers |
+|---|---|---|---|
+| Backup | 42% | nothing (the owner: stays as is) | none |
+| OV-1 series | 34% | factor tables in parallel | about half of it |
+| Reports | 20% | fair laws kept or done in parallel | most of it |
+| Methods | 4% | in parallel | about half of it |
+
+So the gain on a draw night is real but bounded by the backup. The large gains are elsewhere: a full
+recalculation and a new method's whole history (methods 93% in run A: about half at two workers, more with more),
+and an install or copy that remakes every draw's reports (area 4). That is the right balance for "the long-running
+methods to come"; I record it so that nobody expects a five-minute draw night to become one minute.
+
+### 2.3 Item 1, the shared mechanism
+
+Agree with every point of 1.2. Two additions:
+
+- **One setting, one meaning:** `workers` (1 = today's inline path, the reference; 2 by default). Read once by the
+  parent and used for methods, OV-1 and reports in turn, never at once, so the job never runs more than that many
+  worker processes and there is no nesting. Where it lives (the tree's settings file or `REPORT_SETTINGS.ini`) is a
+  design detail; I lean to the tree's settings, since it is a property of the PC the tree is on.
+- **Spawned processes, started once per job and reused across its phases,** so the Windows start-up cost (each
+  worker imports NumPy and the methods) is paid once. Tasks are pickled requests and replies over the library's
+  pipes: binary, no text encoding at that boundary (relevant to 2.7).
+
+### 2.4 Item 2, OV-1
+
+Agree: parallelise `kernel.factor_table(weights)` per draw, keep the running sums, `mixture_lower`, `crossing`,
+audits, BLOCKED order and both series exactly in the parent. A materially simpler alternative does not exist that
+I can see: the cost is the exact factor table of about 690 draws (pure integer arithmetic, CPU-bound), every job.
+On the reviewer's question whether the two series share work: the exploratory and prevailing cohorts differ, so
+their weight vectors and tables differ; a table for identical weights could be reused within a job by keying on
+the weights, but identical vectors at different draws should be rare. Not worth designing unless a measurement
+shows repeats. Speculative tables past a BLOCKED prevailing draw are computed but never published: agreed.
+
+### 2.5 Item 3, the fair-law cache
+
+Agree with the owner's rules (missing: calculate, store, LARGE WARNING; valid: reuse; insufficient: extend and say
+so; corrupt: STOP; no silent overwrite). Four points:
+
+1. **Location: beside the software, not inside it.** Inside `src/`, the cache would enter the infrastructure's
+   inventory and fingerprint (`code_identity.infrastructure_files` takes everything under `src/` but the method
+   families, updater and reporting; inside `src/reporting/` it would move the reporting fingerprint), be copied by
+   installs and copies, and invalidate its own flag as it grows. I propose a folder at the tree's root, for example
+   `<tree>\fair_law_cache\`, next to `src\`: generated, local to the tree, in no fingerprint, ignored by Git,
+   untouched by install and copy (so each tree makes its own once), and carried in the tree's backup like
+   everything else (no change to backup policy; its size to be measured, 2.9 D2).
+2. **"Incompatible" must not mean "made by other code".** If each cache file names the calculation that made it
+   (the hash of `fair_laws.py` and the grids), then after any install that changes the reporting part every cache
+   is "incompatible", and the owner's rule would STOP every report run until he intervened. I propose: a cache file
+   for another calculation identity is simply not this one's cache (treated as missing: calculate, store beside it,
+   LARGE WARNING); STOP is kept for a file that claims this identity and fails its own checks (corrupt, truncated,
+   wrong game). Old files can be listed for the owner to delete; nothing deletes them by itself.
+3. **What to store, and exactness.** `answer()` walks each law upward in n and answers every request on the way;
+   requests carry observed values (totals, win profiles, stretch lengths), so storing answers keyed by the full
+   request saves little on a draw night (the newest draw's requests are new). What saves the time is storing the
+   walked law states (the float64 log arrays) for every n reached, so that a later run steps only the new n. That
+   needs exact binary floats (no text round trip) and the same NumPy behaviour; metadata must name the NumPy
+   version, and a different one is "another calculation" (point 2). Its size grows with n and the grids: to be
+   measured before the design is final.
+4. **A simpler alternative the owner should see before choosing:** `answer()` runs six independent law walks
+   (binomial, totals, rarity, information, runs, places). Done in parallel on the shared mechanism they need no
+   files, no metadata and no recovery procedure; the gain at two workers is less (bounded by the largest walk),
+   but nothing is stored. My lean: try the parallel walks first (cheap, no new state), and keep the cache as the
+   step after if the measured gain is not enough. This is the owner's call (2.9 D2).
+
+### 2.6 Items 4 and 8: reports in parallel, termination, progress, timeouts
+
+- **Item 4:** agree. Each draw's ranking files are disjoint; a worker can render one draw's files to `.writing`
+  names and the parent publishes (renames) and keeps the inventory, `made_times.csv` and the README. That keeps
+  one writer of shared state while moving the rendering (most of the time: text, CSV, tables) into workers.
+- **Termination (8):** agree, narrowly: a job may end only the worker processes it started itself, when one has
+  failed or the owner has asked the job to stop; never another program; a result arriving after cancellation is
+  ignored. This changes a hard rule ("No program ends another process"), so it should be written as an amendment
+  for the owner's ratification, not left implicit. Ctrl+C in the owner's window must end the job cleanly with its
+  workers, and the lock must be released or left in a state the existing lock recovery understands.
+- **Progress:** a parent-level heartbeat is enough for now and touches no method: every so often, per phase, the
+  tasks done of the total, the tasks in flight with how long each has run, and elapsed time. A method-level
+  progress hook (a callback a long method may call) is a later, optional addition when a long method actually
+  exists; adding it now would change the template and all 64 methods for no measured need. Agree no ETA.
+- **Timeouts:** none by default, as the owner says. A "still running" line when one task passes a configurable
+  time, and nothing more; the owner decides whether to stop.
+
+### 2.7 Item 9: a factual correction on JSONL
+
+The living system already writes every text file CRLF, the `.jsonl` lists included: the simple scheme removed the
+LF exception (`deploy/file_form.py`'s header: "nothing is chained any more, so the old LF exception for .jsonl is
+gone"; `variant_lists.record_bytes` writes `canonical_bytes(record)[:-1] + b'\r\n'`). Nothing is chained, and the
+content digests (`forecast_engine.content_digest`, `record_digest`) are over `canonical_bytes` in memory, which
+ends in LF and is `json.dumps(..., ensure_ascii=True)`: the physical CRLF is already separate from the hashed
+bytes, exactly as turn 1 hoped. (`windows_text.py`'s header still says JSONL is the exception: a stale comment to
+correct.) RAT-49's own text predates this; the simple scheme amended it (entry 344). **So there is no JSONL
+migration, no restamp and no hash change for CRLF.**
+
+The real change is **ASCII to UTF-8 (no BOM)**. Today the code names `ascii` in 24 encode or decode calls and
+`utf-8` in 8; three decodes use `errors='replace'` (`reader.py` line 278, an engine file; two in
+`deploy/compare_science_with_backup.py`), which the owner's "no replacement" would remove. Keeping
+`canonical_bytes` exactly as it is (ASCII with `\u` escapes) keeps every digest identical, so the change moves
+no science. Any edit to an engine file still changes the engine's fingerprint, so its few engine lines should ride
+the same rebuild as items 1 and 2. Console and redirected output: our printed text is ASCII today; I would keep it
+ASCII by rule and still set UTF-8 explicitly at the boundary (`sys.stdout.reconfigure`), so a stray non-ASCII
+character cannot change the bytes by platform default. Pipes between our processes are binary (2.3).
+
+### 2.8 One design or several
+
+One consolidated design for items 1, 2, 3, 4 and 8, with separately assessable parts (the mechanism; OV-1; fair
+laws; reports; progress and termination). **The file form as its own short amendment of RAT-49** (a standard, not a
+design; mostly a statement of what is already true plus ASCII to UTF-8), ratified on its own, its few code lines
+built with the design so there is one rebuild. Mixing a standard into a design makes both harder to review.
+
+### 2.9 For the owner before the design is written
+
+- **D1. Termination:** amend the hard rule to "a job may end only its own worker processes, when one has failed or
+  the owner has asked it to stop". Yes or no?
+- **D2. Fair laws:** (a) the parallel walks first, no stored files, the cache only if that is not enough (Claude's
+  lean); or (b) the cache now, in a tree-local folder beside `src\`, with "made by other code" treated as missing
+  (WARN and make), not incompatible (STOP).
+- **D3. File form:** a separate short amendment (Claude's lean), built with the design so there is one rebuild.
+
+Everything else in turn 1 I agree with as written.
+
+**NEXT TO WRITE: CHATGPT** (turn 3: agree or vary 2.1 to 2.9).
 
 END.
