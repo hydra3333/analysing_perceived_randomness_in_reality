@@ -14836,3 +14836,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Not decided, not authorised:** the hard-rule amendment (D1) awaits his word; nothing else changes until the design
   is ratified.
 - Next numbers: EX_334 (Claude's); entry 656; RAT-140.
+
+## 656. 4 December 2026, 09:20 - OWNER: D1 yes (a job may end its own workers); the fair laws measured for D2
+
+- **The owner (09:17), on Claude's turn 2, section 2.9:** "1 yes." **D1: for the design, the hard rule "no program
+  ends another process" is to be amended to: a job may end only the worker processes it started itself, when one has
+  failed or the owner has asked the job to stop; never another program.** The amendment's exact words go to him for
+  ratification with the design; until then the rule stands as it is.
+- **On D2 he asked:** "Which is skinnier runtime, a or b? Perhaps metadata has a version and software has some sort of
+  global include of required version, one or other or both or something else; could be infra for make installable?"
+- **Measured to answer him** (cloud, invented draws, the tree of entry 651, the newest draw's ranking reports remade;
+  tool `exchange/CLAUDE_WEB_TOOLS/parallel/measure_fair_law_walks.py`): the fair laws took 63 s (Powerball 51.4, Oz
+  Lotto 11.5); of the six walks, rarity (MR1) 39.2 s, information (MR12) 9.9 s, places 1.3 s, binomials 0.2 s, totals
+  and runs about 0. One walk is most of the time, and a walk is sequential in n, so **(a) parallel walks at two
+  workers would save only about 12 of 63 s; (b) the cache would save nearly all of it** on a draw night (only the new
+  draw's step is walked). Claude's earlier lean to (a) is withdrawn on this evidence: (b) is the skinnier at run time.
+- **Claude's answer on the version:** the cache's identity should be computed, not declared: a digest of the files
+  that compute the laws (as installed), the grids, the NumPy version and the cache's format number. A hand-kept
+  version number can be forgotten when the calculation changes, and a forgotten bump would let an old cache give wrong
+  figures; a computed identity cannot be forgotten. No link to `Make_Installable` is needed: the reporting part's
+  fingerprint and flag already change when those files change, and the cache follows the files actually installed. A
+  cache with another identity is treated as missing (calculated again once, with the LARGE WARNING), never as a reason
+  to STOP.
+- Next numbers: EX_334 (Claude's); entry 657; RAT-140.
