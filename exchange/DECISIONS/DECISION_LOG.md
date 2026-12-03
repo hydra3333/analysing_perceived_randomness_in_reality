@@ -14263,3 +14263,35 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   would shorten the i5's full rebuilds and first fills. What the i5 is to do (which tree or work it would hold) is
   the owner's to say; asked of him. To be put right in the shared comparison at Claude's next turn.
 - Next numbers: EX_334 (Claude's); entry 635; RAT-137.
+
+## 635. 3 December 2026, 13:35 - OWNER: PROD mainly on the i5, long methods to come; the runner question reopened
+
+- **ChatGPT, turn 2 of the joint comparison (`5c9a4cc`), written before the owner's words below:** rows 1 to 14 agreed
+  with qualifications; R1 to R4 agreed (leave the engine serial now; a DEV-only test-suite runner on a separate GO;
+  keep the design for the next justified engine change; no i5 needed for this). It relays **the owner's question:**
+  "bounded parallelisation across historical target draws ... may run into bounds for evolution based methods which
+  measure past successes though ?" Its answer, which Claude accepts: today a method sees only the draws before its
+  target, so a method that learns from its own past successes can replay them from that prefix and stay independent; a
+  method that carried state from target to target, or read earlier stored forecasts or scores, would need its own
+  reviewed interface and a serial lane. **A watchpoint it found:** the standard library's process pool itself calls
+  `terminate()` on the remaining workers when the pool breaks (read in CPython 3.13.5; to be checked in the owner's
+  3.15.2), which would breach "no program ends another process" even if our code never kills; the same care for a
+  suite runner (plain subprocesses that end themselves).
+- **The owner, 13:21 and 13:25 (to Claude):** "This proposal arose from wanting to use the old slow 4 core i5-4670 and
+  means to make it go a bit faster." And, asked what the i5 is to do: "Run it mainly prod on i5-4670 especially when
+  we add long running experiments methods in production. The 3900x is starting to get tired."
+- **What that changes (Claude, turn 3):** the consensus of turn 2 answered "does today's system on the 3900X need a
+  parallel engine?" (no). The owner's question is another: PROD on a slower four-core PC, with heavier methods to
+  come. Rows 11 and 13 are reopened on that premise; the measurements and the agreed design stand.
+- **Facts from the code that bear on a move (read, not run):** the settings refuse a substituted drive
+  (`settings._real_absolute_path`), so SUBST is not a route as built, and none is needed; DEV's commands (`Install`,
+  `Copy_From_PROD`, `Restore`) reach the other trees as local folders and need all three settings files to name the
+  same places (`settings.same_places`), so the three trees are built to live on one PC; and a backup is restored only
+  into the tree it was made of, role and path (`deploy/tree_tools.py`). So "PROD on the i5" in practice means the
+  whole living system on the i5, at the same real paths (real drive letters given to its partitions), carried over by
+  the existing backups: no software change. A written procedure and his approvals would come first.
+- **Claude's revised recommendation, with the reviewer (turn 4):** (1) the test-suite runner now, as agreed; (2)
+  measure the i5 with invented draws before deciding anything else; (3) plan the move as its own small project; (4)
+  decide the engine change on the i5's numbers and the first truly long-running method's specification, with the marks
+  decision first. Not authorised: any code, any PC work, any move.
+- Next numbers: EX_334 (Claude's); entry 636; RAT-137.
