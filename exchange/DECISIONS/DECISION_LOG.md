@@ -14875,3 +14875,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **With D1 (entry 656), the three decisions sought before design are made.** The reviewer's turn 3 is next; then, on
   consensus, the consolidated design (Fable by the owner's rule). No implementation GO.
 - Next numbers: EX_334 (Claude's); entry 658; RAT-140.
+
+## 658. 4 December 2026, 09:38 - Multiprocessing: the design and the file-form amendment, candidates; no cache now
+
+- **The owner (09:29):** the reviewer's turn 3 (`641b35d`) gave consensus; "Proceed with the consolidated design and
+  separate standards amendment for independent review. No implementation GO"; and, because Claude might run out of
+  allowance, to write it in checkpoints that the reviewer could finish. Written on Fable in four pushed checkpoints
+  (`ae62d94`, `f58b994`, `44f839c`, `c148bef`); complete.
+- **The design:** `exchange/Claude_Multiprocessing_Consolidated_Design_v0_1_20261204.md` (SHA-256
+  `33f6f5f81350115e88514d3b0afd5f50c5b41c895c980fb321e8b78fc097d2cf`). One pool of spawned worker processes (two by
+  default; one = today's path), used in turn for the methods (a look-ahead of 8 draws; the parent checks each reply
+  and writes every line in today's order), the OV-1 series (the factor table in a worker; the parent's running sums;
+  no cache), the fair laws and the remaking of many draws' reports (a worker renders one draw to staging names; the
+  parent publishes). Failure and stopping; the hard-rule amendment's proposed words (its section 6.4); progress lines
+  with no timeout and no change to methods or the template; one optional setting, `workers`; the fingerprints (engine
+  once: one rebuild a tree; the reporting part); the proof; the build order. Estimates only: a draw night 381 s to
+  about 285 s, an install or copy 626 s to about 410 s, a full calculation 3,304 s to about 1,750 s, at two workers in
+  the cloud, backups unchanged.
+- **D2 changed by the owner on a measurement.** Claude measured what the fair-law cache must hold: about 430 MB a tree
+  (five history lengths a game; one state 61.7 MB for Powerball, 24.2 MB for Oz Lotto), growing with each draw, more
+  than a whole PROD backup and compressing poorly. And Claude's figure of entry 656, "parallel walks save about 12 s",
+  was wrong: the rarity and information walks are each two independent laws, eight walks in all, so two workers save
+  about half of the 49 s. Told this at 09:33 and asked "drop the cache for the present and do the law calculations on
+  the workers. Yes or no?", **the owner (09:36): "Yes".** The cache of entry 657 is not built; it stays in the design
+  in outline only.
+- **The amendment:** `exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_1_20261204.md` (SHA-256
+  `07164672581bc06c5a06c795b8ceeba58efa44c0cd317028c1ff255e2dd5b8b1`): UTF-8 without a byte-order mark; CRLF restated
+  as already in force; strict decoding; the canonical encoding untouched (no digest changes); its few code lines to be
+  built with the design.
+- **For the owner's ratification later, after the reviewer's review:** the design; the hard-rule amendment's words;
+  the file-form amendment. **Nothing is authorised: no code, install, run or PC work.**
+- Next numbers: EX_334 (Claude's); entry 659; RAT-140.

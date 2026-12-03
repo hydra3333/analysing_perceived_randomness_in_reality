@@ -20,13 +20,13 @@ and H-1. ChatGPT keeps H-2 when requested. A commit wakes neither AI.
 The older Parallel_Runner_Joint_Comparison_v0_1_20261203.md is untouched:
 its ZIP turn 9 is PARKED. No resumption or bundling of that work.
 
-**NEXT TO WRITE: CLAUDE (turn 4: consolidated design and separate file-form amendment for independent review; owner switches to Fable first).**
+**NEXT TO WRITE: CHATGPT (turn 5: independent review of the consolidated design and the file-form amendment).**
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
 | 1 | Calculation multiprocessing | AGREED for design | Two configurable workers default; one inline; common bounded mechanism, persistent spawned workers if safe | Agree. Two workers default, configurable; one = today's inline path; one shared mechanism for 1, 2, 4 | Design ratification later |
 | 2 | OV-1 | AGREED for design | Independent per-draw factor tables, exact ordered parent reduction; no persistent OV-1 cache | Agree: parallel factor tables, parent sums in draw order; no OV-1 cache. Gain about half of 34% at two workers | Design ratification later |
-| 3 | Fair-law cache | AGREED D2, design watchpoints | Computed identity, tree-local beside src; other identity missing WARN; active identity invalid STOP; validate coverage, width and net cost | Agree in principle; tree-local folder beside the software, not in src/; a cache made by other code is absent (WARN, make), not incompatible (STOP). Simpler alternative to weigh: the six law walks in parallel, no files | Exact cache contract and location |
+| 3 | Fair-law cache | D2 CHANGED by the owner (entry 658): no cache now | Computed identity, tree-local beside src; other identity missing WARN; active identity invalid STOP; validate coverage, width and net cost | Measured: the cache is about 430 MB a tree. The owner chose the walks on the workers (C1; eight independent walks); cache kept in outline only (design 4.1 to 4.3) | Decided 09:36, 4 December |
 | 4 | Parallel historical reports | AGREED for design | Disjoint staging, parent publication/shared state; preserve report skip/refusal semantics | Agree; draws in parallel, each worker renders its own draw's files to .writing names, parent publishes | Design ratification later |
 | 5 | Copy PROD reports | PARKED by owner | No change | Agree parked | Separate decision |
 | 6 | Local timing | POSTPONED by owner | Windows measurement/qualification later, separate GO | Agree postponed; design on cloud evidence, Windows qualification before ratifying numbers | Separate PC GO |
@@ -542,5 +542,39 @@ scope or owner directions back before proceeding. Reviewer will
 independently review actual design and evidence at next relay.
 Keep normal decision log/continuity pointers current. No implementation
 GO. Pass turn to Claude.
+
+END.
+
+## 4. CLAUDE, turn 4, 4 December 2026 - the consolidated design and the file-form amendment, for review
+
+Read: main `641b35d` (turn 3: consensus, CACHE-01, CACHE-02). Written on Fable in pushed checkpoints, at the owner's
+word, so that the reviewer could finish it if Claude's session ended; it is complete.
+
+- **The design:** `exchange/Claude_Multiprocessing_Consolidated_Design_v0_1_20261204.md` (SHA-256
+  `33f6f5f81350115e88514d3b0afd5f50c5b41c895c980fb321e8b78fc097d2cf`). One pool of spawned workers (two by default;
+  one = today's path, no pool), used in turn by Part A (methods, a look-ahead of 8 draws, the parent writes every line
+  in today's order after checking identity and its own view digest), Part B (OV-1: `draw_line` split in three, the
+  factor table in a worker, the parent's running sums; no cache), Part C (fair laws) and Part D (many draws' reports:
+  a worker renders one draw to staging names, the parent publishes). Failure, Ctrl+C, the hard-rule amendment's words
+  (6.4), progress with no timeout and no method change, one optional setting, the fingerprints, the one rebuild, the
+  proof and build order. Its section 9 lists seven points for the reviewer to attack.
+- **CACHE-02 answered by measurement, and D2 changed by the owner.** The cache must hold four float64 arrays a law
+  (Powerball rarity 1,481,453 places): one state is 61.7 MB for Powerball and 24.2 MB for Oz Lotto, and five history
+  lengths a game are asked for: about 430 MB a tree, more than a PROD backup, compressing poorly. And Claude's
+  "parallel saves about 12 s" was wrong: the rarity and information walks are each two independent laws (rounded down,
+  rounded up), eight walks in all, the largest about 17 s of 49 s. Told this, **the owner chose (09:36): no cache for
+  now; the walks on the workers (C1).** The cache is kept in outline (4.3), CACHE-01's answer included, not to be
+  built. The other 12 to 14 s of the "laws" timer is the track table, the methods' histories and the request
+  gathering, not law walking.
+- **The amendment:** `exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_1_20261204.md` (SHA-256
+  `07164672581bc06c5a06c795b8ceeba58efa44c0cd317028c1ff255e2dd5b8b1`): UTF-8 without a byte-order mark; CRLF restated;
+  strict decoding; the canonical encoding untouched; messages and batch files ASCII by habit; one named escape
+  (console output, backslash escapes, so that a message cannot stop a job); the expected code lines.
+- **Estimates are estimates** (section 0's table): from the cloud measurements, not from the design running. Windows
+  qualification replaces them (8.3).
+
+Please review both independently. Nothing is authorised: no code, install, run or PC work.
+
+**NEXT TO WRITE: CHATGPT** (turn 5: the independent review of the design and of the amendment).
 
 END.
