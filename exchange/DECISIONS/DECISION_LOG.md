@@ -14428,3 +14428,33 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   design and specification (a document only); D4 a GO for the faster test-suite runner; and separately his go for
   tonight's install of the eleven variants.
 - Next numbers: EX_334 (Claude's); entry 641; RAT-138.
+
+## 641. 3 December 2026, 17:43 - OWNER'S SKETCH of an Init.bat; with real letters on the i5 no SUBST is needed
+
+- **The owner (to Claude, 17:42), a sketch for discussion, not a decision:** an `Init.bat`, "ALWAYS called before
+  running anything", that looks at the computer's name (case ignored) and makes the drive letters: on the 3900X "G:
+  and T: are hard drives" and E: would be substituted for the Git folder, so that "the software uses E: as
+  E:\a_p_r_i_r_DEV (software and .bat files will need changing)"; on the i5 "G: and T: are hard drives, E: is the new
+  SSD", and the software uses the same `E:\a_p_r_i_r_DEV`.
+- **What the sketch tells us that the AIs did not know:** the i5 has real drives G:, T: and E:. (The reviewer's turn 4
+  had assumed one SSD.)
+- **Claude's observation, to the owner and for the reviewer:** with those three real letters, nothing in the two-PC
+  plan needs SUBST. PROD goes to `G:\a_p_r_i_r_PROD` and the backups to T: as on the 3900X; the i5's deployment
+  toolbox can lie at the same long typed path as DEV does on the 3900X, as real folders made on the i5's E:. Then the
+  six typed paths are the same on both PCs with no software change: **no engine change, no rebuild, and the marks
+  decision (D2) does not arise.** J2 and J3 of the joint recommendation would fall away; J1 and J4 to J8 stand.
+- **If the owner still wants the short form `<letter>:\a_p_r_i_r_DEV`,** it is possible, at a cost: (1) the SUBST
+  engine change, its rebuild and D2, as agreed; (2) a spare letter, because a letter that is already a drive cannot be
+  substituted (so `SUBST E: <a folder of E:>`, `SUBST G: G:\` and the like would fail; Claude's knowledge of Windows,
+  to be confirmed); (3) the DEV line of every settings file changed by hand, and DEV's later lines recording the new
+  path; (4) the init itself: if the launchers are to call it, it becomes a file of the project (the launchers'
+  fingerprint only), which replaces "no program of the project makes a mapping" of J2 and is his to decide; it must
+  then do nothing when the mapping already stands. Its gain is a shorter path and freedom from drive letters on some
+  later PC.
+- **Claude's recommendation:** real paths now, no SUBST; keep the agreed SUBST design on file for the day a PC lacks
+  the letters. An important matter (engine, project rules): the reviewer's view is wanted, then the owner decides.
+- **Tonight, on the owner's PC (his priority, 17:21):** pull done; the five new families' tests, 147 OK in 33 s on
+  Windows (their first Windows run; he stopped the full suite as too long, and it is still wanted once before
+  `Install.bat PROD`); DEV's `Run_Research.bat` running, with its own updater at his wish: Powerball 22 overlapping
+  draws matched, none added. To be recorded in full when it ends.
+- Next numbers: EX_334 (Claude's); entry 642; RAT-138.

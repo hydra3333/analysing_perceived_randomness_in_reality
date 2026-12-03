@@ -10,7 +10,8 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 640: two PCs, the AIs agree; the owner's decisions D1 to D4 next. Entry 639:
+**Last updated:** 3 December 2026 (entry 641: the i5 has real drives G:, T: and E:, so the plan may need no SUBST and
+no engine change; the owner to choose. Entry 640: two PCs, the AIs agree; decisions D1 to D4 next. Entry 639:
 a SUBST drive is treated as a normal drive. Entry 638: H-2 v35 ratified, RAT-137).
 
 ## For the owner: NOW
@@ -42,6 +43,10 @@ history and the decision log, entries 537 to 602.)
   drawn-order view; it works in the engine (interface check, job, digest). DEV on GitHub: 64 methods in 24
   families; his trees 53 in 19. **Code FINAL PASS for all three (turn 85, entry 631): eleven variants in five
   families (E_46, E_48, E_12, E_28, E_31) await his install, on his go.** He is on his phone.
+- **Entry 641 (17:42): the owner's sketch of an Init.bat shows the i5 has real drives G:, T: and E:.** Then nothing
+  needs SUBST: the i5's toolbox can lie at DEV's long typed path as real folders; no engine change, no rebuild,
+  D2 does not arise (J2 and J3 fall away). The short form `<letter>:\a_p_r_i_r_DEV` remains possible at the cost
+  of the SUBST engine change. Claude recommends real paths; the reviewer's view, then his decision.
 - **Two PCs: the AIs agree (turns 6 and 7, entry 640); the owner's decisions D1 to D4 are next.** The joint
   recommendation is section 1 of `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (J1 to J8): the 3900X
   keeps DEV and QA; the i5 holds PROD, its backups and a small deployment toolbox (filled only from packages; Install,
