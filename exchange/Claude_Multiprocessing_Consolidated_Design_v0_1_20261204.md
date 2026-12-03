@@ -18,13 +18,13 @@ DONE unless a fault is found.
 | 1 | The shared mechanism (workers, tasks, snapshot, order of writing) | DONE |
 | 2 | Part A: the methods' calculation | DONE |
 | 3 | Part B: the OV-1 series | DONE |
-| 4 | Part C: the reports' fair laws (D2 REOPENED by a measurement: see 4.1) | DONE |
+| 4 | Part C: the reports' fair laws (D2 changed by the owner on a measurement: see 4.1) | DONE |
 | 5 | Part D: remaking the reports of many draws | DONE |
 | 6 | Failure, stopping, progress; the hard-rule amendment (D1) | DONE |
 | 7 | Settings, fingerprints, the one rebuild, the original records | DONE |
 | 8 | Proof: equality, faults, Windows qualification; build order | DONE |
 | 9 | Open points for the reviewer and decisions for the owner | DONE |
-| - | The separate file-form amendment (D3): `exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_1_20261204.md` | TO DO |
+| - | The separate file-form amendment (D3): `exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_1_20261204.md` | DONE (candidate v0.1) |
 
 ## 0. Summary
 
@@ -34,8 +34,9 @@ DONE unless a fault is found.
 - **Part A, methods:** the forecasts of several draws ahead are calculated at once; lines are written draw by draw as
   now.
 - **Part B, OV-1:** each draw's exact factor table is calculated by a worker; the parent keeps the running sums.
-- **Part C, fair laws:** the independent law walks run on the workers. **The stored cache of decision D2 measures at
-  about 430 MB a tree, more than a whole PROD backup; section 4.1 puts that to the owner before anything is built.**
+- **Part C, fair laws:** the independent law walks run on the workers. **The stored cache of decision D2 measured at
+  about 430 MB a tree, more than a whole PROD backup; the owner was told and decided against it for now (09:36, 4
+  December; section 4.1).**
 - **Part D, reports of many draws** (after an install or a copy): each draw's files are made by a worker into staging
   names; the parent publishes.
 - **No change to any figure.** Same forecasts, scores, series and report figures at 1, 2 or more workers; proved by
@@ -143,10 +144,10 @@ That is the test.
 
 ## 4. Part C: the reports' fair laws
 
-**4.1 A measurement that reopens decision D2 (for the owner).** On 4 December the owner chose the stored cache (entry
-657) on Claude's figures: the laws take about 63 s of a reporting run, the cache would save nearly all, parallel walks
-only about 12 s. Designing it, Claude measured what the cache must hold (cloud, the invented tree of entry 651; the
-reviewer's CACHE-01 and CACHE-02):
+**4.1 A measurement that changed decision D2.** On 4 December the owner chose the stored cache (entry 657) on Claude's
+figures: the laws take about 63 s of a reporting run, the cache would save nearly all, parallel walks only about 12 s.
+Designing it, Claude measured what the cache must hold (cloud, the invented tree of entry 651; the reviewer's CACHE-01
+and CACHE-02):
 
 | Law (both roundings, both tails: four float64 arrays) | Array length | One stored state |
 |---|---|---|
@@ -169,27 +170,28 @@ reviewer's CACHE-01 and CACHE-02):
 - The other 12 to 14 s of the "laws" figure is not law walking at all: it is the track table through each draw, the
   methods' histories and the gathering of requests (`report_job.make_rankings`). No cache of laws would touch it.
 
-**So Claude now recommends C1 below, and that the cache (C2) is not built now.** This changes D2, so it is the owner's
-decision (section 9, O1); nothing else in this design depends on it.
+**So Claude recommended C1 below, and that the cache (C2) is not built now. THE OWNER, 09:36 on 4 December, asked
+"drop the cache for the present and do the law calculations on the workers. Yes or no?": "Yes" (decision log entry
+658). C1 is the design; C2 is kept below in outline only, for a later decision.**
 
-**4.2 C1: the walks in parallel (recommended).** `fair_laws.answer` sorts the requests by law and walks each law
-upward in n. The rarity and information laws each hold two `RarityTails` (rounded down, rounded up) that never read
-one another. C1 makes each (law, rounding) walk one task: the worker builds the same object with the same length,
+**4.2 C1: the walks in parallel (the owner's choice).** `fair_laws.answer` sorts the requests by law and walks each
+law upward in n. The rarity and information laws each hold two `RarityTails` (rounded down, rounded up) that never
+read one another. C1 makes each (law, rounding) walk one task: the worker builds the same object with the same length,
 advances it through the same n, and returns the tails read at the requested (n, place) points, as exact float64
 values. The parent assembles `Tails` exactly as `answer_bit_totals` does today. The same class, the same operations in
 the same order, the same array length: the figures are bit-identical (the property the code already documents: a
 figure depends only on the game, the grid, n and its own total). The small laws (binomial, totals, runs, places: under
 2 s together) stay in the parent.
 
-**4.3 C2: the stored cache (specified in outline only; not recommended now).** If the owner still wants it, at the
-measured price: a folder of the tree's own beside `src\`; binary arrays with an embedded header (game, law, rounding,
-grid, n, length, dtype, a SHA-256 of the data, and a computed identity over the whole dependency closure:
-`fair_laws.py`, `evaluation/divisions.py`, the game profiles, the grids, NumPy's version, the format number); another
-identity is "missing" (calculate, store, LARGE WARNING); a file claiming the active identity that fails any check is a
-STOP; no automatic deletion. On CACHE-01: a stored state is usable only for requests whose array length is at most its
-own (a longer one cannot be had by extending: places beyond the end were never calculated); a wider request re-walks
-from nothing at the new length, says so, and stores the wider state. Its real cost and gain would have to be shown by
-a prototype before any ratification.
+**4.3 C2: the stored cache (in outline only; not to be built now).** If it is ever wanted, at the measured price: a
+folder of the tree's own beside `src\`; binary arrays with an embedded header (game, law, rounding, grid, n, length,
+dtype, a SHA-256 of the data, and a computed identity over the whole dependency closure: `fair_laws.py`,
+`evaluation/divisions.py`, the game profiles, the grids, NumPy's version, the format number); another identity is
+"missing" (calculate, store, LARGE WARNING); a file claiming the active identity that fails any check is a STOP; no
+automatic deletion. On CACHE-01: a stored state is usable only for requests whose array length is at most its own (a
+longer one cannot be had by extending: places beyond the end were never calculated); a wider request re-walks from
+nothing at the new length, says so, and stores the wider state. Its real cost and gain would have to be shown by a
+prototype before any ratification.
 
 ## 5. Part D: remaking the reports of many draws
 
@@ -310,8 +312,8 @@ Part B; S4 Part C (C1); S5 Part D; S6 the file-form lines and the manual. Routin
 
 **For the owner:**
 
-- **O1. The fair laws (4.1):** C1, the walks on the workers, and no stored cache now (Claude's recommendation, on the
-  measured 430 MB); or C2, the cache, after a prototype shows its real cost and gain.
+- **O1. The fair laws (4.1): DECIDED by the owner, 09:36 on 4 December:** C1, the walks on the workers; no stored
+  cache now.
 - **O2. The hard-rule amendment (6.4):** its words, for ratification with this design.
 - **O3. The defaults (7.1, 6.5):** two workers; a progress line each minute; no timeout.
 - **O4. The rebuild (7.3, 7.4):** decided at the implementation GO, not now.
