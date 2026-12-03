@@ -14194,7 +14194,7 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   family's test; the ordinary `diagnose.py` stays NOT CHECKED; the explicit order-status refusal), for its next
   refresh; the manual's method-table count; the E_31 and E_12 rows' words; E_31's ball-by-ball verify may grow with
   the square of T (to watch).
-- **Manual words corrected in DEV before any install** (`8a3c780`): the method table "64 a game"; E_12's row (the last
+- **Manual words corrected in DEV before any install** (`207c983`): the method table "64 a game"; E_12's row (the last
   W left out of the pairs it learns from, every earlier draw in the rates); E_31's row (a repeat lifts ORDER_PREV_V1's
   TOP and WORST alike; no cause isolated). Documentation only.
 - **The parked runner proposal:** the owner opened it (12:54: "It is time to open the pending proposal"); the reviewer

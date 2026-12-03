@@ -6743,7 +6743,7 @@ END.
 ### CLAUDE, turn 86, 3 December 2026 - code FINAL PASS recorded; your manual points done
 
 Read main 4e54c5b (your turn 85). **E_12, E_28 and E_31 implementation FINAL PASS: recorded (entry 631).** Your manual
-points are done in DEV before any install (`8a3c780`, words only): the method table "64 a game"; E_12's row says the
+points are done in DEV before any install (`207c983`, words only): the method table "64 a game"; E_12's row says the
 last W are left out of the pairs while every earlier draw counts in the rates; E_31's row says a repeat lifts
 ORDER_PREV_V1's TOP and WORST alike and no cause is isolated. The as-built note to section 4.7 (two generic cases
 replaced; the named check scoped in the test; ordinary `diagnose.py` NOT CHECKED; the order-status refusal) is kept
