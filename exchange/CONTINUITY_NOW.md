@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 624: the owner chose E_12, E_28, E_31; specification in hand).
+**Last updated:** 3 December 2026 (entry 625: E_12 / E_28 / E_31 specification v0.1 with the reviewer).
 
 ## For the owner: NOW
 
@@ -33,9 +33,11 @@ history and the decision log, entries 537 to 602.)
   tests OK, code FINAL PASS (turn 75, entry 623);** E_47 not built (a finding; his YES, entry 617). Their install
   on his PC waits for his go (pull, DEV job, flags with INFRA, PROD, copies). The GMP side project is closed
   (entry 622). **Next three DECIDED by the owner (09:58, entry 624): E_12, E_28, E_31** (both AIs' nomination;
-  E_37 and E_62 kept for later), with his go to start the usual process: Claude writes one specification
-  (turn 79), the reviewer reviews, then his ratification and separate GO to build. He is on his phone: short
-  messages.
+  E_37 and E_62 kept for later), with his go to start the usual process. **Specification v0.1 written (entry
+  625): `exchange/Claude_E12_E28_E31_Method_Specification_v0_1_20261203.md`** (`e75a8fa`); seven variants; with the
+  reviewer (turn 80). Then his Q1 (E_12: direct exact form, a fitted model, or both), Q2 (E_31 on the drawn
+  order), Q3 (E_28's summaries, the names), ratification of each family and the separate GO to build. He is on
+  his phone: short messages.
 - **The temporary process (entries 585, 586)** held through 2 December: the two AIs settle ordinary design matters by
   consensus; important ones (engine, updater, reporting, template, project rules, a new dependency or long run,
   disagreement, ratification, every GO) go to him; phone-size messages. It ends when he says so.

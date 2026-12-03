@@ -14051,3 +14051,34 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   to build. Not authorised: any code in DEV, any run, flag or install on his PC. E_46 and E_48's install still
   waits for his go; the E_68 study's build still deferred.
 - Next numbers: EX_334 (Claude's); entry 625; RAT-132.
+
+## 625. 3 December 2026, 11:40 - E_12 / E_28 / E_31: specification v0.1 written; to the reviewer
+
+- **Written (Claude, on Fable; the usual process, entry 624):**
+  `exchange/Claude_E12_E28_E31_Method_Specification_v0_1_20261203.md` (`e75a8fa`; SHA-256
+  `1379063525fa8d4988a6096fc57103ece51ff41dd84a2a2c18c714a3432408cc`): one specification for the three families,
+  seven variants. Scratch and exploratory tools, with their outputs, in
+  `exchange/CLAUDE_WEB_TOOLS/next3/` (invented draws only; the cloud copy holds no results file).
+- **E_12** (`REGIME_W1_P3_V1`, `REGIME_W8_P3_V1`): hidden regimes in a direct, exact form: the link between which
+  numbers were above their own rate in the last W draws and in the next draw, applied three times to the present
+  evidence; no fitted model. **Said plainly in it:** on strong, persisting planted regimes a Baum-Welch fit did
+  somewhat better (1.61 against 1.55 hits; chance 1.40; a forecaster who knew the regime 1.78), level on fainter
+  ones, behind on alternating ones; Claude recommends the direct form now, the fit kept as a named later step; it is
+  put to the owner as Q1.
+- **E_28** (`SUMMARY_SUM_B3_V1`, `SUMMARY_EDGE_B3_V1`, `SUMMARY_ODD_B3_V1`): each draw in one of three bands of a
+  summary (level, distance from the middle, odd count), the bands by the fair law; the next band's excess chance
+  after the present band, decoded exactly to number scores. The spread (highest minus lowest) tried and replaced
+  by EDGE.
+- **E_31** (`ORDER_PREV_V1`, `ORDER_LAST_V1`): the first use of the drawn-order view (R2's I-09, the owner's
+  assumption). **A finding:** the constant-strength Plackett-Luce model is frequency in disguise (the order carries
+  0.42 per cent of its information for seven of 35), so it is not built; the family scores exit positions carried
+  to the next draw, the order only. It says nothing about a one-ball barrel.
+- **No engine, template, reporting or launcher change; no dependency.** E_31's tests carry their own versions of the
+  two view-bound generic checks; the engine's handling of the drawn-order view is proved at the build, or it is a
+  STOP for the owner. Seven variants: 64 methods in 24 families when installed.
+- **For the owner after the review:** Q1 (E_12's direct form, or the fit, or both), Q2 (E_31 on the drawn order),
+  Q3 (E_28's summaries and the seven names); then ratification of each family and the separate GO. Not authorised:
+  any code in DEV, any PC step.
+- **Seen, not acted on:** the reviewer's parked proposal on parallel research execution (`1c2f206`); it waits for
+  the owner's word.
+- Next numbers: EX_334 (Claude's); entry 626; RAT-132.
