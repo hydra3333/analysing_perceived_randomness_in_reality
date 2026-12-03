@@ -14794,3 +14794,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   10 are unchanged.
 - **Once ratified,** only its status sentence changes and it is installed in `doc/HANDOVER/` (RAT-139 if he gives it).
 - Next numbers: EX_334 (Claude's); entry 654; RAT-139.
+
+## 654. 4 December 2026, 08:03 - RATIFIED: H-1 v36, Claude's handover (RAT-139)
+
+- **The owner (08:03), on the H-1 v36 candidate of entry 653:** "Ratified". **RAT-139: H-1 v36 is ratified and in
+  force;** it supersedes H-1 v35 (RAT-135), which is history.
+- **Installed:** `doc/HANDOVER/Claude_Primary_Handover_H1_v36.md` (SHA-256
+  `a6d6eca069ee6447ab61f91571b5acec7ada5c98edac6d86f6996972e3dc47bb`; only its status sentence differs from the
+  candidate) and its blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v36_introductory_blurb.md` (SHA-256
+  `4604390642a8df85e51c9c3a3bd7026d5da1975630c70eb97f25ad8fd9f0992a`, the candidate's bytes).
+- **Open with the owner:** which of the six probable design areas go into the multiprocessing design (Claude's list to
+  him at 08:00; sent to the reviewer for its advice); it authorises nothing.
+- Next numbers: EX_334 (Claude's); entry 655; RAT-140.
