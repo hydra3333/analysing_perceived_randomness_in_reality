@@ -14906,3 +14906,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **For the owner's ratification later, after the reviewer's review:** the design; the hard-rule amendment's words;
   the file-form amendment. **Nothing is authorised: no code, install, run or PC work.**
 - Next numbers: EX_334 (Claude's); entry 659; RAT-140.
+
+## 659. 4 December 2026, 09:53 - Multiprocessing: the reviewer's CONDITIONAL PASS on both candidates; v0.2 of each
+
+- **The reviewer's turn 5 (`3f9e120`):** the consolidated design v0.1 CONDITIONAL PASS with MP-01 to MP-08; the
+  file-form amendment v0.1 CONDITIONAL PASS with FF-01 to FF-03; the architecture and the owner's decisions supported;
+  static review, nothing executed. **The owner (09:49):** address them for a focused recheck; no implementation GO.
+- **The owner on progress (09:40, 09:41):** asked whether the progress line is "artificial by the main or genuine from
+  the workers"; told it comes from the parent and is true at the level of tasks (it cannot see inside one
+  calculation), he said: "I'm happy with simpler like you have it". No method-level progress hook is designed.
+- **Design v0.2:** `exchange/Claude_Multiprocessing_Consolidated_Design_v0_2_20261204.md` (SHA-256
+  `4dcc094129514c8e9506a40e87a54e48858eaf50befb63b5aeb1ea3b13899fcc`). Every finding accepted. Of substance: the job's
+  own worker processes (`multiprocessing.Process` handles and pipes) replace the library pool, so that an exit is
+  proved before the backup, the log and the lock, and a task's true start is known; a pool-fatal signal that no
+  ordinary error scope can catch stops the whole job (no fall-back, no retry; job log yes, backup no); the parent
+  sends its own validated snapshot; hand-out bounded at four times the workers; Part D's workers return report bytes
+  and the parent writes them with the existing report writer, so a worker never writes any file; the wider proof.
+  Stated as not yet verified: today's Ctrl+C path in `run_locked`; the size of Part D's messages; Windows behaviour.
+- **Amendment v0.2:** `exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_2_20261204.md` (SHA-256
+  `60b5f9fccbfcba50daa5a40ec644a3454140830ee14f3b41b74d7de87a57632a`): the encoding's history told accurately;
+  existing files to be inspected, not assumed; the signature and NUL refused by the readers themselves; ordinary text
+  accepts UTF-8, text that is ASCII by definition stays; the standard streams' newline named; the launcher and console
+  boundary stated; the updater read and found conforming (no change expected).
+- **With the reviewer** for its focused recheck (turn 7). Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 660; RAT-140.

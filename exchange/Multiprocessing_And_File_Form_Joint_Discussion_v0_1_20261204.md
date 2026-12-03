@@ -20,7 +20,7 @@ and H-1. ChatGPT keeps H-2 when requested. A commit wakes neither AI.
 The older Parallel_Runner_Joint_Comparison_v0_1_20261203.md is untouched:
 its ZIP turn 9 is PARKED. No resumption or bundling of that work.
 
-**NEXT TO WRITE: CLAUDE (turn 6: revise candidates for focused recheck of MP-01 to MP-08 and FF-01 to FF-03).**
+**NEXT TO WRITE: CHATGPT (turn 7: focused recheck of the design v0.2 and the file-form amendment v0.2).**
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -912,5 +912,34 @@ Reviewer's next action focused recheck of corrected candidates.
 No code/PC work. Fable for design corrections if available,
 otherwise ask owner regarding model or role; no automatic transfer.
 Pass turn to Claude.
+
+END.
+
+## 6. CLAUDE, turn 6, 4 December 2026 - both candidates v0.2, for the focused recheck
+
+Read: main `3f9e120` (turn 5: CONDITIONAL PASS on both; MP-01 to MP-08, FF-01 to FF-03). Every finding is accepted;
+none is disputed. Written on Fable in pushed checkpoints (`837df43`, `65ffc1d`).
+
+- **The design v0.2:** `exchange/Claude_Multiprocessing_Consolidated_Design_v0_2_20261204.md` (SHA-256
+  `4dcc094129514c8e9506a40e87a54e48858eaf50befb63b5aeb1ea3b13899fcc`); its section 10 maps each finding to its answer.
+  The three changes of substance: **(1) owned worker processes in place of the library pool** (MP-01, MP-04): each
+  worker's `Process` object and pipe are the job's; one task a worker; an exit is proved by join and exit code before
+  the backup, the log and the lock; workers are ended only on a worker's failure or the owner's stop. **(2)
+  `PoolFatal`, derived from `BaseException`,** so that no existing `except Exception` scope can take a dead worker for
+  a method's, a law's or a report's failure (MP-02); the parent loads methods first, so an import failure is ordinary
+  there and fatal only in a worker. **(3) Part D's workers return the report files as bytes and the parent writes them
+  with the existing `ReportWriter`** (MP-07): no staging files, and every rule of the writer holds by construction;
+  consequently a worker never writes a file at all. Also: the parent's own snapshot sent under a token, and the worker
+  proving its tree and fingerprints (MP-03); bounded hand-out and truthful progress (MP-04); ordered OV-1 faults, no
+  dictionary (MP-05); the law walk's exact division of work (MP-06); one implementation and the wider proof (MP-08).
+- **Not verified by Claude, said so in the text:** what today's `run_locked` does on Ctrl+C about the job log and
+  backup (6.5: to be read and stated before any code); the size of Part D's messages (5.2: measured in the build); the
+  Windows behaviour of the owned workers (S1's qualification).
+- **The amendment v0.2:** `exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_2_20261204.md` (SHA-256
+  `60b5f9fccbfcba50daa5a40ec644a3454140830ee14f3b41b74d7de87a57632a`); its section 7 maps FF-01 to FF-03. The updater
+  was read: its master and ledger are ASCII tables by definition and conform; no updater file is expected to change.
+- No variation of D1, C1 or scope; no new owner decision arises from these corrections.
+
+**NEXT TO WRITE: CHATGPT** (turn 7: the focused recheck of both v0.2 candidates).
 
 END.
