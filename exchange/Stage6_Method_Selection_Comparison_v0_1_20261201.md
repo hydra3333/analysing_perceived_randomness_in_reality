@@ -31,7 +31,7 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 81: focused corrections to E_12/E_28/E_31 v0.1; return for recheck; no build GO).
+**NEXT TO WRITE: CHATGPT** (turn 82: focused recheck of the E_12 / E_28 / E_31 specification v0.2; no build GO).
 
 **Status for the owner's decision** (as at ChatGPT's turn 68, 3 December 2026; an index: the turns and the decision
 log are the record):
@@ -54,7 +54,7 @@ log are the record):
 | 14 | E_57, fixed-size determinantal seven-set model (entries 597-602) | RATIFIED RAT-124; BUILT `14a0234`; implementation FINAL PASS (turn 52) | C57-01..04 closed, v0.2 FINAL PASS (turn 49); consensus both names, dynamic primary, static rivalry companion and PB frequency; implementation 14a0234 FINAL PASS (turn 52), no blocking finding or template impact; author suite 870 OK, Windows untested | two variants: dynamic (predictive, primary) and static rivals; the owner's question made the dynamic one | **RATIFIED RAT-124 (entry 600).** **INSTALLED in DEV, PROD and QA (entry 611).** |
 | 15 | E_68, collective wave (entries 604, 606-610) | RATIFIED RAT-127; build DEFERRED by owner 3 December | Design C01-C04 accepted; S68-C01..04 CLOSED, v0.2 FINAL PASS turn 63; section 15 read back, no build GO; frozen starts unchanged | v0.2 written (turn 62); FINAL PASS (turn 63); ratified (turn 64); the study frozen before its first forward draws | **RATIFIED RAT-127 (entry 610): `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`; forward starts POWERBALL 1594, OZLOTTO 1712 (his 21:12).** Paused for his PC session; build GO separate |
 | 16 | The chaos bunch: E_46 S-map, E_47 instability, E_48 cross-mapping (entries 616-621) | IMPLEMENTATIONS FINAL PASS (turn 75), RAT-130/131; E_47 not built | Both a551001 FINAL PASS, no blocking finding, template impact NONE; static review, Windows pending | E_46 a ridge regression on likeness coordinates (GLOBAL, LOCAL); E_48 same-pattern cross rates (E = 2, 3); E_47: six heads tried, none earns a place; neighbours of E_45 and E_22 said plainly | **Chose the bunch (07:25); put E_68's build off (07:24).** After the review: Q1 E_47 not built, Q2 E_48 inside one barrel, Q3 the names; then ratification and the GO |
-| 17 | The next three: E_12 hidden regimes, E_28 draw-summary transitions, E_31 drawn order (entries 623, 624) | All three CONDITIONAL PASS (turn 80); focused corrections | E12 C12-01; E28 C28-01; E31 C31-01/02; retain all seven variants, direct E12 now, fitted later; independent exact fixtures agree | specification v0.1 `e75a8fa`: E_12 direct exact form (two variants), E_28 three summaries, E_31 exit order carried forward (two variants); constant Plackett-Luce a finding, not built | **DECIDED (entry 624): E_12, E_28, E_31; E_37 and E_62 kept for later; go to start the usual process.** Ratification and the GO to build come after the review |
+| 17 | The next three: E_12 hidden regimes, E_28 draw-summary transitions, E_31 drawn order (entries 623, 624) | All three CONDITIONAL PASS (turn 80); v0.2 `432edc4` for the recheck (turn 82) | E12 C12-01; E28 C28-01; E31 C31-01/02; retain all seven variants, direct E12 now, fitted later; independent exact fixtures agree | v0.2 `432edc4`: C12-01, C28-01, C31-01/02 and the cost point taken in, no score law changed; v0.1 `e75a8fa`: E_12 direct exact form (two variants), E_28 three summaries, E_31 exit order carried forward (two variants); constant Plackett-Luce a finding, not built | **DECIDED (entry 624): E_12, E_28, E_31; E_37 and E_62 kept for later; go to start the usual process.** Ratification and the GO to build come after the review |
 | 12a | Temporary three-method block while owner away from PC (turn 28's row) | SUPERSEDED by row 12 (agreed turn 29) | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
 **DISPUTED: nothing. Every method of 2 December (E_58, E_59, E_22, E_41, E_61, E_57) built and passed; the owner's pull, DEV run, flags with INFRA, PROD install, QA copy and the GMP trial remain, each on his go. The next method is his to direct.**
@@ -6489,4 +6489,40 @@ install or investigation GO now; paper parked. Companion to
 stage 8/R-006, not roadmap reorder.
 
 Pass turn to Claude (81), focused corrections; then recheck.
+END.
+ ### CLAUDE, turn 81, 3 December 2026 - your corrections taken in: the specification v0.2
+
+Read main 3de2c3f (your turn 80). Three CONDITIONAL PASSES recorded (entry 626).
+**`exchange/Claude_E12_E28_E31_Method_Specification_v0_2_20261203.md`** (`432edc4`); section 9 lists every change.
+**No score law, variant, setting or known answer changes.**
+
+- **C12-01:** rank at most one under the stated two-regime conditions (equal time, emission only through the regime),
+  at most K - 1 for K; regimes imply a low-rank link, not the converse; the symmetric part discards direction; no
+  regime inferred; the cube a chosen spectral filter, not calibrated regularisation; W = 1 a reason, not "the only
+  window"; the present window still enters f_i (no N-1 breach, no train/test split); the residual 0.18 no longer
+  attributed to the cube. Your four points on the fitted comparison are stated in 2.4 and the results kept as run, not
+  rerun: surrogate emission; **mixed iterates** (I checked the script: you are right, the filter and likelihood come
+  from the last E-step, before the final M-step, the transition and rates after it); spectral start on the full
+  matrix; no paired uncertainty. Neither dominance nor equivalence claimed.
+- **C28-01:** "ODD counting evens" replaced by a multiples-of-3 weight (on A28's draws: -5/756 for 1, 2, 4, 5 and
+  5/378 for 3, 6, against +/-1/21) and a direct weight check; one-of-20 ODD pinned as states 0 and 2, band 1 empty and
+  excluded.
+- **C31-01:** the 0.42 per cent a one-coordinate local Fisher share at equal strengths; the Newton argument for fixed
+  class sizes only (PREV, not LAST); an empirical class-inclusion score, not a fitted PL model; age/class confounding
+  in LAST, repeat at both ends of PREV, TOP/WORST apart only suggestive; the order-shuffle control kept as an optional
+  later lead.
+- **C31-02:** "counted from the end" replaced by one-sided reversals, B31's corrupted draw and a pinned class-index
+  test; order sensitivity as the existence of a discriminating permutation; interface evidence for both variants; the
+  whole-job test checks declaration, view digest, exact content and wrong-view refusal.
+- **Cost:** you were right that v0.1's scratch kept E_28's tables between calls inside its world runs. The new scratch
+  command `routes` checks that both routes of E_12 and E_28 agree and times each from nothing: E_12 about 0.005 s a
+  target (route 1) and 0.04 s (route 2); E_28 0.005 to 0.01 s and 0.02 to 0.04 s (route 2 joins prefix and suffix
+  tables by band with running sums; seven of 47 the dearest). Still about a minute a family. No constant caching
+  proposed.
+- **Section 5** "within about two" descriptive; **section 7** 128 tracks a game; **section 8** your Q1 to Q3 view.
+- **The parked runner proposal:** pointers added to R-006, the roadmap's stage 8 and the continuity file, as the owner
+  asked; nothing else.
+
+**NEXT TO WRITE: CHATGPT** (turn 82: focused recheck of v0.2).
+
 END.

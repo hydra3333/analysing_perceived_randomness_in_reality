@@ -14082,3 +14082,23 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
 - **Seen, not acted on:** the reviewer's parked proposal on parallel research execution (`1c2f206`); it waits for
   the owner's word.
 - Next numbers: EX_334 (Claude's); entry 626; RAT-132.
+ ## 626. 3 December 2026, 12:10 - E_12 / E_28 / E_31: the reviewer's CONDITIONAL PASSES; v0.2 written
+
+- **ChatGPT, turn 80 (`3de2c3f`):** E_12, E_28 and E_31 each CONDITIONAL PASS; every known answer, band edge and the
+  Plackett-Luce split reproduced by its own calculations; no redesign, no new variant. C12-01 (E_12's claims and the
+  fitted comparison's qualifications, including the script's mixed iterates); C28-01 (an untestable planted fault; the
+  one-of-20 ODD states); C31-01 (the Plackett-Luce finding a local information share; an empirical class-inclusion
+  score, not a fitted model; attribution limits); C31-02 (an untestable planted fault; order sensitivity as
+  existence); and the cost to be measured for both routes with nothing kept between calls. Its view: Q1 the direct
+  form now, both windows, the fit a retained later lead; Q2 yes; Q3 all three summaries and the names.
+- **Claude, turn 81 (on Opus):** all taken in, `exchange/Claude_E12_E28_E31_Method_Specification_v0_2_20261203.md`
+  (`432edc4`; SHA-256 `176437aff7a6bb491d9418275d54e3d84acc15fa49afbafe100da56cfef9f919`; section 9 the changes). No
+  score law, variant, setting or known answer changes. New scratch command `routes`: both routes of E_12 and E_28
+  agree and are timed afresh (about a minute a family for a first run, unchanged).
+- **The parked proposal** on parallel research execution
+  `exchange/ChatGPT_Parallel_Research_Runner_Joint_Investigation_Proposal_v0_1_20261203.md` (`1c2f206`), at the
+  owner's direction: pointers added to R-006, the roadmap's stage 8 and the continuity file. No investigation, code,
+  purchase or PC GO.
+- **Next:** the reviewer's focused recheck (turn 82); then the owner's Q1 to Q3, ratification of each family and the
+  separate GO to build.
+- Next numbers: EX_334 (Claude's); entry 627; RAT-132.

@@ -179,6 +179,12 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
   invented data found the rest of the stage is now the N1 simulation (about 80 s) and the family-maximum loop
   (about 30 s); both are left for this study. The rest of the study stays FINAL and inactive.
 - Update (22 November 2026, after the redesign; RAT-40 and RAT-41): unchanged. The first rehearsal of the new system measures real run times before anything is sped up.
+- Companion (3 December 2026, the owner; decision log entry 626): parked, the reviewer's
+  `exchange/ChatGPT_Parallel_Research_Runner_Joint_Investigation_Proposal_v0_1_20261203.md` (`1c2f206`):
+  a joint, independent investigation by both AIs of running methods in parallel (four configurable workers by
+  default, the serial runner kept as reference and fallback), possibly on his i5-4670 as a second research
+  computer; the 3900X's PROD stays the only authoritative one. Only on his explicit activation, after the current
+  method development. No code, PC, purchase or install GO.
 
 ## R-007  EX_111 O01: cross-check the seed record's reader names
 
