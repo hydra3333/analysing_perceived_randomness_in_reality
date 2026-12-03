@@ -229,7 +229,7 @@ out the stored lists of a method not installed in the tree and of an installed m
 them on its line `Foreign lists ignored:`.
 
 **Methods.** Some measures belong to a method's whole ranking, or to its TOP and WORST together, not to one
-ticket (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11). They make up the **method table**: one row a method, 57 a game,
+ticket (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11). They make up the **method table**: one row a method, 64 a game,
 so that a method is never counted twice. Each method is measured over its own scored draws, read again from its
 stored forecast list (read only, each line checked against the records).
 
@@ -1211,7 +1211,7 @@ defines it exactly.
 | `E_010/CONTRAST_S13_L104_V1` | 13 draws against 104 | 104 |
 | `E_010/CONTRAST_S26_L208_V1` | 26 draws against 208 | 208 |
 | `E_010/CONTRAST_S52_FULL_V1` | 52 draws against all earlier draws | 104 |
-| **E_12 Hidden Markov Propensity Regimes (the spectral form; regime-inspired, no fitted model)** | the link between which numbers were above their own rate in the latest draws and which were above it in the next draw, learnt from every earlier draw and sharpened toward its strongest shared directions ("see-saws"); a number scores by how far the present evidence points to its side | |
+| **E_12 Hidden Markov Propensity Regimes (the spectral form; regime-inspired, no fitted model)** | the link between which numbers were above their own rate in the latest draws and which were above it in the next draw, learnt from the earlier draws (the last W left out of the pairs it learns from, though every earlier draw counts in each number's own rate) and sharpened toward its strongest shared directions ("see-saws"); a number scores by how far the present evidence points to its side | |
 | `E_012/REGIME_W1_P3_V1` | the present evidence the last draw (it also sees regimes that alternate) | 52 |
 | `E_012/REGIME_W8_P3_V1` | the present evidence the last 8 draws (longer stretches) | 52 |
 | **E_17 Discrete Recurrence Hazard Curves** | the chance of reappearing, by how long a number has been absent | |
@@ -1233,7 +1233,7 @@ defines it exactly.
 | `E_028/SUMMARY_SUM_B3_V1` | the summary the total of the numbers (low, middle or high) | 52 |
 | `E_028/SUMMARY_EDGE_B3_V1` | the summary how far the numbers lie from the middle of the range | 52 |
 | `E_028/SUMMARY_ODD_B3_V1` | the summary how many numbers are odd | 52 |
-| **E_31 Plackett-Luce Sequential Selection (the order carried forward)** | the first method on the drawn order: does the position a ball came out in say anything about the next draw? Each exit position's rate of being drawn next, as its excess over all the classified balls together (the order only, not a plain repeat); silent on the Powerball (one ball, no order) | |
+| **E_31 Plackett-Luce Sequential Selection (the order carried forward)** | the first method on the drawn order: does the position a ball came out in say anything about the next draw? Each exit position's rate of being drawn next, as its excess over all the classified balls together, so that a plain repeat of the last draw's balls does not by itself make the ranking (though in ORDER_PREV_V1 a repeat lifts its TOP and its WORST alike; no cause is isolated); silent on the Powerball (one ball, no order) | |
 | `E_031/ORDER_PREV_V1` | the exit positions of the previous draw (the other balls score nought) | 52 |
 | `E_031/ORDER_LAST_V1` | each ball's exit position at its latest appearance, however long ago | 52 |
 | **E_41 Context-Tree and Compression Prediction** | every pattern of a number's own recent drawn/not-drawn history, short against long weighed by how well each has predicted (context-tree weighting, one tree a barrel pooled over its numbers) | |
