@@ -10,7 +10,9 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 643: THE OWNER RESTARTED THE TWO-PC QUESTION at 17:58: two PRODs (the
+**Last updated:** 3 December 2026 (entry 644: Claude's draft proposal for the owner's review, two PCs, two PRODs, one
+ZIP mechanism: `exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_For_Owner_Review_v0_1_20261203.md`; the install
+of the eleven into PROD under way on his PC. Entry 643: THE OWNER RESTARTED THE TWO-PC QUESTION at 17:58: two PRODs (the
 3900X's kept as a backup, the i5's for the normal runs), one ZIP mechanism for every install and copy, settings by
 tree; in discussion, nothing agreed, nothing to the reviewer yet; J1 to J8 and the SUBST lines below are out of
 date. Entry 642: DEV holds 64 methods on the owner's PC, its job as predicted; the

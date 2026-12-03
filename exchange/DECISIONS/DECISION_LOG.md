@@ -14525,3 +14525,29 @@ The owner ran each step himself on his own go (17:21: "the priority is to instal
   ZIP, or both run routinely).
 - **Tonight:** the install into the 3900X's PROD waits on his go (entry 642).
 - Next numbers: EX_334 (Claude's); entry 644; RAT-138.
+
+## 644. 3 December 2026, 18:32 - Two PCs: Claude's draft proposal for the owner's review; the PROD install under way
+
+- **The owner (18:24 to 18:28):** "I like A too" (the clean version: a settings file of the tree's own, one
+  recalculation); a transfer folder for each PC, `a_p_r_i_r_XFER`, "similar to what we do for per-PC backups", with
+  Claude's details agreed ("yes to your details proposed"); and: "Could you make the proposal human readable with
+  examples since I'd like to review it before we involve chatgpt. I would like to try to catch anything I had
+  mis-stated or made unclear." Earlier (18:12): "I think our strict prior design backed us into a corner a bit."
+- **The draft, for the owner only, not yet for the reviewer:**
+  `exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_For_Owner_Review_v0_1_20261203.md`. Two PRODs (the i5's for the
+  normal runs, the 3900X's kept as a backup); one rule, trees exchange ZIPs and never read each other's folders;
+  `Make_Installable.bat` also makes a package; `Install_From_Zip.bat` in the tree being installed;
+  `Copy_From_PROD_Zip.bat` in the tree being filled, from either PROD's backup ZIP; a three-line settings file (role,
+  backup folder, transfer folder), so that a tree can lie anywhere; five worked stories; the cost (the settings reader
+  is an engine file: one recalculation in each tree, the status of a few lines); what Claude is not sure of; eight
+  questions (Q1 how the two PRODs relate; Q2 narrowing the engine's fingerprint; Q3 the rule change that a PROD may
+  receive the whole of another PROD's backup; Q4 the PC's name in backup names and lines; Q5 to Q8). **It authorises
+  nothing.** Claude noted to him that the engine's fingerprint covers 29 files, some of which (the settings reader,
+  the lock, the backup code) cannot change a forecast.
+- **Tonight on his PC:** `Make_Installable.bat ALL INFRA` run and the flags committed and pushed by the owner
+  (`080030a`, 23 files: the INFRA flag, 11 `I_AM_INSTALLABLE`, 11 `IN_PLACE_SINCE`; all 64 methods and the
+  infrastructure validly flagged, checked from Git by Claude). `Install.bat PROD --show`: 1 infrastructure file, the
+  engine's fingerprint the same, 11 methods to add, as expected. `Install.bat PROD` started on his go; expected
+  Powerball 4389 forecasts and 4378 scores, Oz Lotto 2057 and 2046. Then, in his words, PROD's `Run_Research.bat`,
+  `Copy_From_PROD.bat both QA` and `Copy_From_PROD.bat data DEV`. To be recorded when he pastes the outputs.
+- Next numbers: EX_334 (Claude's); entry 645; RAT-138.
