@@ -14201,3 +14201,24 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   is updating it now (12:55). Claude waits for its update before starting the independent initial view of the
   proposal's section 7, step 1.
 - Next numbers: EX_334 (Claude's); entry 632; RAT-136.
+
+## 632. 3 December 2026, 13:05 - OWNER: H-2 v34 ratified (RAT-136); H-1 v35 corrected openly; runner step 1 started
+
+- **The owner, 13:02:** "H2 ratified." **RAT-136:** `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v34_20261203.md`
+  (SHA-256 `db6681c35ce9999faf5451c1c997058145ff0bd94aadb7aee7d28bffd45d6924`) and its blurb beside it (SHA-256
+  `7833e8e36d4d26bd63e0984ae630fb3e1585467b0ebc5b5deb419f842edc41e4`): the reviewer's candidates (`8048af1`,
+  `8da6a00`) installed by Claude with only their status words and their pointers to H-1 v35 changed. H-2 v33
+  (RAT-129) is history.
+- **H-1 v35 (RAT-135) corrected openly,** as told to the owner before he answered (13:00) and as the reviewer asked:
+  the erratum of entry 631 and the live position put right in the installed files, with a dated note in the header
+  naming the sections changed: eleven variants (five families) await his install, not seven; the code review of
+  E_12, E_28 and E_31 has passed; H-2 v34 is in force; the runner proposal is open. Now SHA-256
+  `ef1c262d9af1a7d7d792711c4b2e38d520ab98256639d19a7454d338a5f39bcc`, blurb
+  `e6d31aebbf757a306d07fb44fcd9e307c4666c547eee905a6b491ce95693414f`. The candidates in
+  `exchange/HANDOVER_2026_12_03/` are left as ratified.
+- **The parallel-runner proposal, step 1 (the owner, 13:00: "Go on your thinking about the proposal, you need to give
+  something to chatgpt to start now too"):** each AI writes its independent view before reading the other's:
+  `exchange/Claude_Parallel_Runner_Independent_View_v0_1_20261203.md` and
+  `exchange/ChatGPT_Parallel_Runner_Independent_View_v0_1_20261203.md`; then the comparison. On Fable (the owner
+  switched the model, 13:00). No code in DEV, no PC work.
+- Next numbers: EX_334 (Claude's); entry 633; RAT-137.

@@ -29,10 +29,10 @@ done: the chaos-theory pair E_46 and E_48 (E_47 not built: a finding) and then E
 exact form), E_28 (draw-summary transitions) and E_31 (the first method on the drawn order), all specified,
 reviewed, ratified (RAT-130 to RAT-134) and built in DEV: 64 methods in 24 families there. A small side project on a
 faster big-number library was closed (not worth a new dependency). The reviewer is a ChatGPT chat begun on 2
-December midday (its handover H-2 v33, RAT-129). NOW (H-1 v35 sections 6 and 8): the reviewer's code review of E_12,
-E_28 and E_31; then the install of the seven new variants on my PC, on my go, step by step; the E_68 build waits for
-my separate GO; a reviewer's proposal for parallel runs is parked until I activate it. Nothing is authorised on my
-PC beyond what I run myself.
+December midday (its handover H-2 v34, RAT-136). NOW (H-1 v35 sections 6 and 8): every review has passed; the
+install of the eleven new variants (five families) on my PC, on my go, step by step; the E_68 build waits for my
+separate GO; I have opened the reviewer's proposal for parallel runs at its first step only (each AI's independent
+view; no code, no PC work). Nothing is authorised on my PC beyond what I run myself.
 
 DO THIS FIRST, and nothing else: add the repository (you will need push access), then read H-1 v35 and the documents
 its section 0 lists, in that order. Verify what you read against the repository; do not take summaries on trust.

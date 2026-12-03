@@ -8,7 +8,10 @@ and E_31 were chosen, specified, ratified (RAT-132 to RAT-134) and built, E_31 t
 GMP side project was closed; the reviewer's parallel-runner proposal was parked. It replaces H-1 v34 (RAT-128).
 **Status: RATIFIED by the owner, RAT-135 (decision log entry 631): "Ratified."** Its
 candidate is in `exchange/HANDOVER_2026_12_03/` (`09a382a`); only this status sentence differs. It also takes in the
-reviewer's turn-68 wording points on H-1 v34.
+reviewer's turn-68 wording points on H-1 v34. **Corrected at 13:05 the same day, openly and with the owner told first
+(decision log entries 631 and 632):** the variants awaiting his install are eleven, not seven; the code review of E_12,
+E_28 and E_31 has passed (turn 85); the reviewer's handover in force is H-2 v34 (RAT-136); the runner proposal is open.
+The lines changed are in section 1, section 6, section 8 item 0 and item 5, and section 9's numbers.
 
 ## 0. What this is, and what to read
 
@@ -152,10 +155,10 @@ expected outcome is a carefully measured null. It is speculative research, and t
   anything committed.** He relays between the two AI chats.
 - **The Claude web chat (you):** the primary designer and coder.
 - **The ChatGPT chat:** the independent reviewer. **The reviewer chat in post since 2 December midday** took over
-  under H-2 v31 (RAT-120); its handover in force is **H-2 v33**
-  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v33_20261202.md` and its blurb beside it; RAT-129, entry 614), with a
+  under H-2 v31 (RAT-120); its handover in force is **H-2 v34**
+  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v34_20261203.md` and its blurb beside it; RAT-136, entry 632), with a
   section 0A on how the shared document works. It reviewed the block of three, E_57, the E_68 study, E_46/E_48 and
-  E_12/E_28/E_31; the owner asks it to refresh its own handover with this one. **For the method
+  E_12/E_28/E_31, and refreshed its own handover with this one. **For the method
   template alone** (entry 516) the roles were turned round: ChatGPT designed, Claude examined, both resolved, Claude
   built; for E_45 and for E_58/E_59 the usual roles held (Claude specified and built, the reviewer reviewed); the
   roles for later methods are still a separate discussion (stage 6). On 2 and 3 December the owner's temporary
@@ -486,18 +489,18 @@ The operations manual says how it is used; the scheme and the README say how it 
   trees give the same forecasts and scores on the same results; the prevailing OV-1 series differs by design (it counts
   each method from the draw after its establishment in that tree: PROD and QA from Powerball 1594 and Oz Lotto 1711,
   first line 0.991323955282; DEV's has run longer).
-- **In DEV on GitHub: 64 methods in 24 families** (`main`), seven more than the trees: **E_46 and E_48** (the
+- **In DEV on GitHub: 64 methods in 24 families** (`main`), eleven more than the trees: **E_46 and E_48** (the
   chaos-theory pair; RAT-130, RAT-131; built `a551001`, comments `8a14cd0`, code FINAL PASS, turn 75, entry 623) and
-  **E_12, E_28 and E_31** (RAT-132 to RAT-134; built `01fd20f`, entry 629; **with the reviewer for code review, turn
-  85**). E_47 is not built (a finding, the owner's YES, entry 617). DEV's suite: **1017 OK in the cloud** (524 s); not
-  yet run on Windows. The manual and README say 64 in 24 (so the launchers' fingerprint has moved: the install needs
+  **E_12, E_28 and E_31** (RAT-132 to RAT-134; built `01fd20f`, entry 629; **code FINAL PASS, turn 85, entry 631**).
+  E_47 is not built (a finding, the owner's YES, entry 617). DEV's suite: **1017 OK in the cloud** (524 s); not yet
+  run on Windows. The manual and README say 64 in 24 (so the launchers' fingerprint has moved: the install needs
   INFRA).
 - **E_31 is the first variant on the drawn-order view** (`OPERATOR_DRAWN_ORDER`, on the owner's standing assumption that
   the published sequence is the drawn order, R2 I-09). It works in the engine (the interface check with its scope set to
   that view, a whole job, the digest bound to the order). The template's files are unchanged; three of its generic cases
   are bound to the unordered view and E_31's test file carries its own versions (the specification named two; the third
   is the case of the engine's calls; told to the reviewer, turn 84).
-- **The owner's install of the seven, on his go** (section 8, item 0): after the reviewer's code review. Expected
+- **The owner's install of the eleven, on his go** (section 8, item 0); every review has passed. Expected
   first-run costs (cloud, calculation only, both routes): E_46 9.5 s and 1.5 s, E_48 8.3 s and 2.8 s (Powerball and Oz
   Lotto); E_12 28 s and 11 s, E_28 20 s and 17 s, E_31 11 s and 2 s. The counts for each step are to be written down
   before he runs it, as on 2 December.
@@ -511,22 +514,24 @@ The operations manual says how it is used; the scheme and the README say how it 
   the engine, the template, a new dependency or a long run, any disagreement) go to him; messages phone-size. His
   standing words: choose on merit, not least complexity; if an idea cannot usefully be measured, record that and move
   on; "we expect chance but continue to research for the unexpected".
-- **Parked by the owner (entry 626):** the reviewer's proposal for parallel research execution,
+- **Parked by the owner (entry 626) and OPENED by him at 12:54 (entry 631), step 1 only (independent views; no code,
+  no PC work):** the reviewer's proposal for parallel research execution,
   `exchange/ChatGPT_Parallel_Research_Runner_Joint_Investigation_Proposal_v0_1_20261203.md` (`1c2f206`): his i5-4670 as
   a second research computer, four configurable workers by default, the serial runner kept; both AIs investigate
-  independently, only on his explicit activation after the current method development (pointers in R-006, the roadmap's
-  stage 8 and the continuity page).
+  independently (pointers in R-006, the roadmap's stage 8 and the continuity page). Claude's view:
+  `exchange/Claude_Parallel_Runner_Independent_View_v0_1_20261203.md`; the reviewer's beside it; then a comparison.
 - **Reminder R-031 (entry 615):** at the report review, look whether the WORST tracks lean ahead (the owner's flag on 2
   December: E_22 `TRIGGER_LAG1_C52_V1` WORST near Z 2.1 to 2.2); suggestive only; keep both TOP and WORST; select
   nothing by shading.
-- **The reviewer:** the ChatGPT chat begun on 2 December midday, now under **H-2 v33**
-  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v33_20261202.md`, RAT-129, entry 614). **Open findings:** none blocking.
-  **The shared document's turn line names ChatGPT** (turn 85: the code review of E_12, E_28 and E_31).
+- **The reviewer:** the ChatGPT chat begun on 2 December midday, now under **H-2 v34**
+  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v34_20261203.md`, RAT-136, entry 632). **Open findings:** none blocking.
+  **The shared stage 6 document's turn line names ChatGPT,** with nothing owed there until the next methods round.
 - **Wording points kept for an ordinary refresh:** the manual's section 2 "Tracks" words (TOP and WORST are the highest
   and lowest scores, not "most likely"; the static E_57); the manual's catalogue line for E_68 (now a study); E_57's
   specification sections 2.5 and 8; E_61's section 0; the E_46/E_48 specification's section 3.4 "kept clean", section
-  0's "no working predictor" and its cost words; whether E_31's specification should say three view-bound cases, not two
-  (the reviewer's judgement, turn 85).
+  0's "no working predictor" and its cost words; an as-built note to the E_31 specification's section 4.7 (two
+  generic cases replaced, the refusal case and the case of the engine's calls; the named check scoped in the family's
+  test; the order-status refusal), as the reviewer asked (turn 85).
 - **Authorised on the owner's PC:** nothing beyond what he runs himself.
 
 | Entry | What |
@@ -546,6 +551,7 @@ The operations manual says how it is used; the scheme and the README say how it 
 | 627 | v0.2 FINAL PASS x3 |
 | 628 | his YES to Q1 to Q3; RAT-132 to RAT-134; GO to build |
 | 629 | E_12, E_28, E_31 built (`01fd20f`), 1017 tests; to the reviewer |
+| 630 to 632 | H-1 v35 (RAT-135) and H-2 v34 (RAT-136) ratified; E_12, E_28, E_31 code FINAL PASS; the manual's words; the runner proposal opened |
 
 ## 7. Where everything is
 
@@ -621,11 +627,11 @@ end of the project).
 
 **0. Next, each needing the owner's word:**
 
-- **(a) The reviewer's code review of E_12, E_28 and E_31** (turn 85; `01fd20f`). Take its findings in as for E_46
-  and E_48 (entry 623): fix what is asked before any install, rerun the family tests, record.
-- **(b) The install of the seven new variants on his PC, on his go,** after the review passes. Lead him step by step
+- **(a) DONE: the reviewer's code review of E_12, E_28 and E_31** (turn 85, FINAL PASS each; its manual points made
+  in `207c983`, entry 631). **Now open: the parallel-runner investigation, step 1** (section 6).
+- **(b) The install of the eleven new variants (five families) on his PC, on his go.** Lead him step by step
   with the expected counts written down before each step, in the order of 2 December (section 8's DONE paragraph):
-  `git pull`; DEV's suite on Windows; DEV's `Run_Research.bat --no-update` (the seven new variants catch up: a few
+  `git pull`; DEV's suite on Windows; DEV's `Run_Research.bat --no-update` (the eleven new variants catch up: a few
   minutes); `Make_Installable.bat ALL INFRA` (the manual changed, so INFRA) and the commit of the flags;
   `Install.bat PROD --show`, then `Install.bat PROD`; PROD's `Run_Research.bat` (it fetches any new draw, Powerball
   1594 among them); then `Copy_From_PROD.bat both QA` and `Copy_From_PROD.bat data DEV`, **one after the other**
@@ -804,7 +810,7 @@ stage 5's template work, done early. What a later chat must know:
 November and the AI-roles papers in `doc/`); minimal coding-practice improvements (299; still to discuss); the
 template's relation to the manual (398; done in phase 3's words).
 
-- **Now:** the code review of E_12, E_28, E_31, then their install with E_46 and E_48 on his go (item 0). Then, when
+- **Now:** the install of E_12, E_28, E_31, E_46 and E_48 on his go, and the runner investigation (item 0). Then, when
   the owner chooses: E_68's build, or the next methods (on 2 and 3 December he let the two AIs choose by consensus and
   compared their choice with his own votes; otherwise RAT-112 **with his relay**, entry 574: each AI gives him its
   independent choice and he relays; no sealed digests, which failed twice in the reviewer's environment); stage 1.5,
@@ -1020,8 +1026,8 @@ template's relation to the manual (398; done in phase 3's words).
     627's script put it back. Check the end bytes after every append.
   - **The owner on his phone:** short messages; one paste block a turn; a single "Yes to 1 2 3 4 5" settles a round when
     each item was explained first.
-- **Numbers at this writing:** next EX is EX_334 (Claude's); next decision log entry 630; the next free RAT is
-  RAT-135 (RAT-132 to RAT-134 E_12, E_28, E_31; RAT-130, RAT-131 E_46, E_48; RAT-129 H-2 v33; RAT-128 H-1 v34). The
+- **Numbers at this writing:** next EX is EX_334 (Claude's); next decision log entry 633; the next free RAT is RAT-137
+  (RAT-136 H-2 v34; RAT-135 this handover; RAT-132 to RAT-134 E_12, E_28, E_31; RAT-130, RAT-131 E_46, E_48). The
   decision log's last line is the authority.
 
 ## 10. Taking over

@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 631: H-1 v35 ratified; E_12/E_28/E_31 code FINAL PASS; runner proposal opened).
+**Last updated:** 3 December 2026 (entry 632: H-2 v34 ratified; eleven variants await install; runner step 1).
 
 ## For the owner: NOW
 
@@ -39,8 +39,10 @@ history and the decision log, entries 537 to 602.)
   seven variants; FINAL PASS (turn 82); **his YES to Q1-Q3, RAT-132 to RAT-134 (entry 628); BUILT `01fd20f`,
   1017 tests OK (entry 629); with the reviewer for code review (turn 85).** E_31 is the first variant on the
   drawn-order view; it works in the engine (interface check, job, digest). DEV on GitHub: 64 methods in 24
-  families; his trees 53 in 19. Install of E_46, E_48 and these waits for his go. He is on his phone.
-- **Parked (the owner, 3 December; entry 626):** a joint investigation of parallel research execution,
+  families; his trees 53 in 19. **Code FINAL PASS for all three (turn 85, entry 631): eleven variants in five
+  families (E_46, E_48, E_12, E_28, E_31) await his install, on his go.** He is on his phone.
+- **OPENED by the owner at 12:54 (entries 631, 632), step 1 only (independent views; no code, no PC work);
+  parked earlier that day (entry 626):** a joint investigation of parallel research execution,
   `exchange/ChatGPT_Parallel_Research_Runner_Joint_Investigation_Proposal_v0_1_20261203.md` (`1c2f206`): his
   i5-4670 (16 GB) with a Patriot P220 512 GB SSD as a second research computer, SUBST drive letters, the 3900X's
   PROD still the only authoritative one; four configurable workers by default; the serial runner kept as
@@ -86,16 +88,16 @@ history and the decision log, entries 537 to 602.)
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v35** (RAT-135, entry 631): `doc/HANDOVER/Claude_Primary_Handover_H1_v35.md`, SHA-256
-  `e6f07a09665fa9bc27d7c29d319ea2cd78937f431b856c856adb7ee34a576fb1`;
+- **For Claude: H-1 v35** (RAT-135, entry 631; corrected openly, entry 632):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v35.md`, SHA-256
+  `ef1c262d9af1a7d7d792711c4b2e38d520ab98256639d19a7454d338a5f39bcc`;
   blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v35_introductory_blurb.md`
-  (SHA-256 `442ddb5e7c035847738d23900b77672b756686ff03ea7696882e773edc4c0d3c`);
-  then the decision log from entry 630. Erratum (entry 631): its "seven new variants" to install are eleven in five
-  families. H-1 v34 (RAT-128) is history.
-- **For the reviewer: H-2 v33** (RAT-129, entry 614): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v33_20261202.md`
-  (SHA-256 `a90ceb54b634b4f58ef0636cb1d2caa567c0ff638d1a70491f98cdca3d1d13f8`) and its blurb beside it (SHA-256
-  `bf3abe22d1c2234e0eaf20cd8e1ee13c76c0cb876e868a111c0b72db899a88ef`);
-  its section 0A says how the shared document and the temporary process work. H-2 v32 (RAT-126) is history.
+  (SHA-256 `e6d31aebbf757a306d07fb44fcd9e307c4666c547eee905a6b491ce95693414f`);
+  then the decision log from entry 630. H-1 v34 (RAT-128) is history.
+- **For the reviewer: H-2 v34** (RAT-136, entry 632): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v34_20261203.md`
+  (SHA-256 `db6681c35ce9999faf5451c1c997058145ff0bd94aadb7aee7d28bffd45d6924`) and its blurb beside it (SHA-256
+  `7833e8e36d4d26bd63e0984ae630fb3e1585467b0ebc5b5deb419f842edc41e4`);
+  its section 0A says how the shared document and the temporary process work. H-2 v33 (RAT-129) is history.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
