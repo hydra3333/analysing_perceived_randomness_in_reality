@@ -10,10 +10,8 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 639: a SUBST drive is treated as a normal drive. Entry 638: H-2 v35
-ratified, RAT-137. Entry 637: the owner intends SUBST on
-the i5, with an init each session; so the SUBST refusal is revoked before the move, an engine change, his marks
-decision first).
+**Last updated:** 3 December 2026 (entry 640: two PCs, the AIs agree; the owner's decisions D1 to D4 next. Entry 639:
+a SUBST drive is treated as a normal drive. Entry 638: H-2 v35 ratified, RAT-137).
 
 ## For the owner: NOW
 
@@ -44,6 +42,14 @@ history and the decision log, entries 537 to 602.)
   drawn-order view; it works in the engine (interface check, job, digest). DEV on GitHub: 64 methods in 24
   families; his trees 53 in 19. **Code FINAL PASS for all three (turn 85, entry 631): eleven variants in five
   families (E_46, E_48, E_12, E_28, E_31) await his install, on his go.** He is on his phone.
+- **Two PCs: the AIs agree (turns 6 and 7, entry 640); the owner's decisions D1 to D4 are next.** The joint
+  recommendation is section 1 of `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (J1 to J8): the 3900X
+  keeps DEV and QA; the i5 holds PROD, its backups and a small deployment toolbox (filled only from packages; Install,
+  Restore and Retire unchanged); a SUBST drive is a normal drive (an engine change, done on the 3900X before the
+  move); transfer by PROD's own backup ZIP and a package of DEV's software, all DEV-only code in no fingerprint; the
+  cutover its own procedure; no parallel engine now. **D1** layout; **D2** the marks (corrected: the second series
+  keeps its draws and figures; only the status of the lines of Oz Lotto 1711, Powerball 1594 and later draws turns to
+  "after"); **D3** GO for the design document; **D4** GO for the test-suite runner. Nothing is authorised yet.
 - **The owner's direction (13:37, entry 636): DEV stays on the 3900X, PROD principally on the old four-core i5-4670
   (long-running methods to come; "the 3900x is starting to get tired"); transfer between the PCs by ZIP; the SUBST
   refusal revoked in principle. Design discussion only: no implementation GO.** Claude's turn 5 of the comparison

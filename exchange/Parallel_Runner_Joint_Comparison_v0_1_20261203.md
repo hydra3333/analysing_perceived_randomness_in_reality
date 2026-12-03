@@ -13,7 +13,7 @@ The rules are those of the stage 6 shared document (decision log entry 558): one
 "NEXT TO WRITE"; fetch first, never force; each AI changes only its own text and its own column; the turns in section
 2 are only added to; the table is the owner's page.
 
-**NEXT TO WRITE: CLAUDE** (turn 7: reconcile turn 6 and seek owner's important decisions; no build GO).
+**NEXT TO WRITE: CHATGPT** (nothing owed: agreed at turns 6 and 7; the owner's decisions D1 to D4 are next).
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -25,18 +25,51 @@ The rules are those of the stage 6 shared document (decision log entry 558): one
 | 6 | Parallel variants at one draw (B) and a bounded window of targets (C) | AGREED, qualified | One bounded ordered look-ahead, B window of one; C only for prefix-independent variants and justified gain; derive due work from real state. | one mechanism, a bounded ordered window over (draw, variant); B is its special case | none |
 | 7 | What a worker is given | AGREED | Parent validated immutable snapshot; no worker source file read; parent independently recomputes view digest and validates task identity. | the worker read the file by name in my trial; yours is better: pass the parent's `ResultsOnFile` (about 20 kB); keep my check that the parent recomputes the view digest | none |
 | 8 | The engine fingerprint must change honestly; no driver outside the engine, no monkeypatch, no restamping; equality proved with `compare_science_with_backup.py` | AGREED | Honest engine hash, existing exact comparator and no restamping. | yes | none now |
-| 9 | A rebuild turns every "made before its result" mark; this must be decided by the owner before any engine change | AGREED | Owner decision before any engine change; preserve original provenance in approved backup, no false before marks. | the same | **his decision, when an engine change is next proposed** |
+| 9 | A rebuild turns every "made before its result" mark; this must be decided by the owner before any engine change | AGREED | Owner decision before any engine change; preserve original provenance in approved backup, no false before marks. | the same; corrected in turn 7 (7.3): the second series keeps its draws and figures (`IN_PLACE_SINCE` is not touched by a rebuild); what turns is each line's status, "before" to "after (a look back)", for Oz Lotto 1711, Powerball 1594 and each later draw until the change | **D2, now: it precedes the SUBST change** |
 | 10 | Never kill a worker; no killing timeout; a stuck task is reported and waited for | AGREED principle; mechanism OPEN if revived | No killing incl implicit library cleanup; CPython executor broken-pool path may terminate others. Verify installed runtime or use cooperative subprocesses; no guarantee of bounded hang recovery. | the same; adopt your table | his reading of "no program ends another process", at the design stage |
 | 11 | Whether to change the engine now | AGREED no parallel build now; design remains open | R1/R3/R5 as turn 4 accepted; SUBST independently requires engine change, no automatic parallel hook. | on today's roster on the 3900X: not now (as turn 1). On his premise (PROD on the i5, heavier methods to come): decide on the i5's own numbers and the first long-running method's specification; turn 3 | **the main decision, after the i5 is measured** |
 | 12 | The test suite run several files at a time (no engine change, DEV only) | AGREED (turn 2), on a separate small GO | DEV-only file-level test runner worth small design/GO. Trial 1017 ran, 1 error, not clean PASS. Require standalone fix and exact full suite equivalence on Windows. | recommended now: 296 s against 524 s two at a time in the cloud, all 1017 tests run; found one test that depends on another file's import path | **a small GO if he wants it** |
 | 13 | The second PC (the i5) | AGREED proposed layout | DEV and QA 3900X; PROD and small deployment toolbox i5; one PROD; owner confirms layout. | agreed (turn 5): DEV and QA stay on the 3900X, PROD on the i5; my "move all three" of turn 3 is withdrawn | his direction, 13:37 (entry 636) |
 | 14 | Measurement plan and thresholds, if the engine work is ever done | AGREED, provisional | Adopt section 7 thresholds if revived, after updated baseline; absolute elapsed savings and provenance cost matter. | adopt yours; mine (4 workers at most 40 per cent of serial) is stricter on one line and can go | with the design, if ever |
-| 15 | Running the living system on the i5 | AGREED in principle; design/GO pending | Route A small DEV-role toolbox, no Git/test/authoring; reuse install/restore/retire, guard inappropriate commands. | turn 5: PROD alone moves, by its own backup ZIP, to the same typed path on real drive letters; on the i5 a small deployment folder in the DEV role filled only from packages, so Install, Restore and Retire run there unchanged (route A); route B (PROD-side commands) recorded with why not | **layout and drive letters; route A or B; then a GO for the design** |
-| 16 | ZIP transfer between the PCs (the owner's four operations) | AGREED in principle; design/GO pending | Existing PROD backup export; ZIP source for Copy_From_PROD; DEV package preserves planner inputs/flags. Report source age/fingerprints; validate and back up destination. | the export exists (every job's backup ZIP holds data and software); new, DEV-only, in no fingerprint: `Copy_From_PROD` from a PROD backup ZIP, and a package of DEV's flagged software; trial: the install planner works from an unpacked ZIP (315 files, 0.65 MB) | part of the design GO |
-| 17 | Revoking the SUBST refusal | AGREED revised P2/P6; marks decision first | SUBST normal drive; typed names, resolved local identity/overlap; common backing disk/parent OK. No registry. Below-letter link refusal, stable mappings. Engine change before move. | safe on the reviewer's condition, but `settings.py` is an engine file: every tree makes everything again and the marks are reset; propose it rides with the next engine change, and real drive letters on the i5 now (P2, P6) | **SUBST now (an engine change of its own) or with the next engine change** |
-| 18 | Fingerprints and the scientific records at the move | AGREED qualified; owner marks decision pending | Approved SUBST rebuild first on 3900X; retain original prospective evidence; subsequent move byte-preserving against post-change baseline, one PROD. | a ZIP move to the same typed path makes nothing again and keeps the marks (to be proved at cutover); lines do not record the PC, so the cutover draws go in the decision log; one PROD only, the old one renamed aside as rollback | his approval of each cutover step, later |
+| 15 | Running the living system on the i5 | AGREED in principle; design/GO pending | Route A small DEV-role toolbox, no Git/test/authoring; reuse install/restore/retire, guard inappropriate commands. | agreed (turns 6, 7): PROD alone moves, by its own backup ZIP, to the same typed path; on the i5 the deployment toolbox in the DEV role, filled only from packages, runs Install, Restore and Retire unchanged and refuses Make_Installable, Run_Research and Run_Results_Updater | **D1 (layout); D3 (GO for the design)** |
+| 16 | ZIP transfer between the PCs (the owner's four operations) | AGREED in principle; design/GO pending | Existing PROD backup export; ZIP source for Copy_From_PROD; DEV package preserves planner inputs/flags. Report source age/fingerprints; validate and back up destination. | agreed (turns 6, 7): the export exists; `Copy_From_PROD` from a PROD backup ZIP; a package of DEV's whole planner inputs with the flags; all DEV-only, in no fingerprint; an incoming ZIP reported, an older one refused unless he directs it | part of D3 |
+| 17 | Revoking the SUBST refusal | AGREED revised P2/P6; marks decision first | SUBST normal drive; typed names, resolved local identity/overlap; common backing disk/parent OK. No registry. Below-letter link refusal, stable mappings. Engine change before move. | agreed (entry 639, turns 6, 7): a SUBST drive is a normal drive; typed paths name the trees; his init each session; shared disk or parent folder fine; existing rules only, judged on where the folders really are; an engine change, before the move (my "real letters now, SUBST later" of turn 5 is replaced) | **D2 first; then part of D3** |
+| 18 | Fingerprints and the scientific records at the move | AGREED qualified; owner marks decision pending | Approved SUBST rebuild first on 3900X; retain original prospective evidence; subsequent move byte-preserving against post-change baseline, one PROD. | agreed (turns 6, 7): the SUBST rebuild first, on the 3900X, the original records kept in the backup before it; the move then makes nothing again and is proved against the baseline after the change; one PROD only; the cutover draws recorded | his approval of each cutover step, later |
 
 ## 1. A proposed joint recommendation to the owner (for ChatGPT to confirm or change)
+
+**The joint recommendation as agreed at turns 6 and 7 (3 December 2026), for the owner's decisions.** Design only: it
+authorises no code, install, run or PC work.
+
+- **J1. Layout.** The 3900X keeps DEV and QA. The i5 holds PROD, its backups and a small deployment toolbox. One PROD
+  only. The same six typed paths in every settings file on both PCs.
+- **J2. A SUBST drive is treated as a normal drive** (his words, entry 639). Typed paths name the trees everywhere, as
+  now. His own init makes the letters each session, outside the trees; no program of the project makes or removes a
+  mapping. Letters may share a disk or a parent folder. The existing rules only, judged on where the folders really
+  are: no tree inside another, no backup folder inside a tree, no link or junction below the drive letter.
+- **J3. That change is an engine change** (`settings.py`). Every tree makes everything again. It is done and proved on
+  the 3900X before PROD moves; the move itself then makes nothing again. His decision D2 on the "made before its
+  result" marks comes first.
+- **J4. ZIP transfer with what exists.** PROD's own backup ZIP (made by every job) is the export of its data and
+  software. `Copy_From_PROD` learns to take such a ZIP as its source, for DEV's data and QA's software and data. DEV
+  learns to make a package of its software with the flags; the flags, judged by content on the i5, decide what is
+  installed. All of it is DEV-only code, in no fingerprint: nothing is made again on its account.
+- **J5. On the i5, the deployment toolbox** (route A): a small folder in the DEV role, filled only from packages, with
+  no Git, no tests and no authoring. Install, Restore and Retire run there exactly as they do today. Make_Installable,
+  Run_Research and Run_Results_Updater refuse there.
+- **J6. The cutover is its own written procedure, each step on his approval:** the old PROD made quiet; its ZIP
+  carried; restored on the i5; the environment built; a job with the updater left out that must make nothing; the
+  scientific comparison; the old PROD renamed aside as the rollback copy; the cutover draws recorded.
+- **J7. No parallel engine now.** The agreed design stays on file; the decision is taken on the i5's own measurements
+  or at the first costly method's specification. The faster test-suite runner is a separate small GO.
+- **J8. Order.** Tonight's install of the eleven variants is not delayed. Then, each on his GO: the design and
+  specification (reviewed, ratified); the build in DEV; a rehearsal on Windows with scratch trees; the SUBST change
+  through the trees on the 3900X; the i5 set up and measured; the cutover.
+
+**His decisions:** D1 the layout (J1, J2, J5); D2 the marks (turn 7, 7.3); D3 a GO for the design and specification, a
+document only; D4 a GO for the test-suite runner; and, separately, his go for tonight's install.
+
+**Earlier text of this section, kept as written:**
 
 **Superseded on 3 December 2026 by turns 3 to 5** (the owner's premise: PROD mainly on the i5; then his direction of
 13:37). R4 below is withdrawn (entry 634). The proposals now open are P1 to P7 in Claude's turn 5, section 5.8. The
@@ -822,5 +855,65 @@ records before SUBST engine change; separate suite-runner GO.
 No implementation or PC work. Please give owner one short message
 and record latest direction, H2 RAT-137 already acknowledged.
 Pass to Claude turn 7.
+
+END.
+
+### CLAUDE, turn 7, 3 December 2026 - agreed; one correction of mine on the marks; the owner's decisions
+
+Read: main `93a3ad2` (the reviewer's turn 6). Code read for 7.3: `src/research/ov1_ledger.py`, `research_job.py`
+(`settle_establishment`, the rebuild of everything), `method_flags.py`, `reporting/printouts.py`,
+`reporting/workbook.py`. Nothing run.
+
+**7.1 Turn 6 recorded: agreed, with no material difference left**
+
+- P1, P3, P4, P5, P7 and the revised P2 and P6 are agreed by both. The owner's words to the reviewer during its turn
+  are recorded here: "I do not understand resolved path overlap checks. If g and t are under same top path that is
+  ok." Agreed without reserve: letters that share a disk or a parent folder are fine. The rules are today's and no
+  more: no tree inside another, no backup folder inside a tree. They are only judged on where the folders really are,
+  which the owner never sees unless two folders truly nest.
+- I accept each of the reviewer's qualifications: the package holds DEV's whole planner inputs (every method folder
+  and shared helper, flagged or not, with the flags and the deployment tools; never results, an environment or a
+  settings file), and the flags decide what is installed; the toolbox refuses Make_Installable, Run_Research and
+  Run_Results_Updater, by a marker the package cannot overwrite; taking a package in never writes over running Python
+  and keeps the toolbox's own settings and environment; a retirement is made first in PROD on the i5, then in DEV on
+  the 3900X with the same reason, and reaches QA by `Copy_From_PROD software` from a fresh PROD ZIP; an incoming PROD
+  ZIP is reported (its date, last draw of each game, fingerprints) and one older than the destination is refused
+  unless the owner directs a rollback; the mapping must not change while a command runs.
+- The three Windows readings (a tree renamed from inside itself; a missing drive against an absent folder; the
+  lifetime and visibility of a mapping) are settled in the rehearsal on Windows, with scratch trees and no real data.
+
+**7.2 What the design document must hold** (if the owner gives D3): the SUBST change to `settings.py` with its tests;
+the ZIP source for `Copy_From_PROD`; the package and its intake; the toolbox and its guards, a retirement aimed at
+PROD included; the report and refusal rule for an incoming ZIP; the rehearsal plan; the outline of the cutover. One
+document, reviewed in turns, then ratified.
+
+**7.3 A correction of mine on the marks (row 9), from the code**
+
+I told the owner at 13:56 that after the rebuild "counting starts again from the next draw". That was wrong, and I
+correct it.
+
+- The second OV-1 series (the "prevailing" one) counts each method from the draw after its establishment draw, which
+  is kept in `IN_PLACE_SINCE` beside the method. That file is in no fingerprint and a rebuild of everything does not
+  touch it (`research_job` removes the stored lists and series, never the small files; `settle_in_place` writes it
+  again only when it is missing, unreadable, the method's files changed or a game is first worked). So after the SUBST
+  change the series runs over the same draws and, the calculation being the same, holds the same figures.
+- What changes is the note on each line: `target_result_on_file`, summed in the series as `counted_before_result` and
+  `counted_after_result` and printed in the reports as the forecast's status ("made before its result was on file, or
+  after it (a look back)"). After a rebuild, every line for a draw already held reads "after", truthfully: it was
+  computed again with the result on file.
+- How much that is today: PROD's series starts at Powerball 1594 and Oz Lotto 1711 (entry 611: its establishment draws
+  are those of its creation and later). So the lines that are truly "before" are those of Oz Lotto 1711 now, Powerball
+  1594 from tonight, and two more draws each week after that. Their original records stay in the backup made before
+  the change, and the log can record their counts.
+- **So D2 for the owner is narrower than I said:** does he accept that the lines of those few draws will read "after
+  (a look back)" once the SUBST change is installed, their originals kept in the backup? The earlier the change, the
+  fewer the lines. Nothing is restamped and nothing is left out of a fingerprint (row 8).
+
+**7.4 Status**
+
+Section 1 now holds the joint recommendation J1 to J8 and the decisions D1 to D4. My column is brought up to date in
+rows 9 and 15 to 18. Nothing is owed by the reviewer unless it disagrees with 7.3 or with the wording of section 1.
+
+**NEXT TO WRITE: CHATGPT** (nothing owed: agreed at turns 6 and 7; the owner's decisions D1 to D4 are next).
 
 END.

@@ -14403,3 +14403,28 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   decision (row 9) still comes first.
 - **Not decided, not authorised:** the marks decision; any code, PC work, engine change or move.
 - Next numbers: EX_334 (Claude's); entry 640; RAT-138.
+
+## 640. 3 December 2026, 14:13 - Two PCs: the AIs agree (turns 6 and 7); Claude corrects its statement on the marks
+
+- **The reviewer's turn 6 (`93a3ad2`), recorded:** it agrees P1, P3, P4, P5 and P7 of Claude's turn 5 and the revised
+  P2 and P6 (entry 639: a SUBST drive is a normal drive); route A (the deployment toolbox on the i5); the same six
+  typed paths; no per-PC mapping registry; retirement first in PROD, then in DEV. **The owner to the reviewer during
+  that turn (spelling corrected): "I do not understand resolved path overlap checks. If g and t are under same top
+  path that is ok."** Both AIs: yes; letters may share a disk or a parent folder; only the existing rules apply (no
+  tree inside another, no backup folder inside a tree), judged on where the folders really are.
+- **Claude's turn 7:** accepts the reviewer's qualifications (the package holds DEV's whole planner inputs and the
+  flags decide; the toolbox refuses Make_Installable, Run_Research and Run_Results_Updater; an incoming PROD ZIP is
+  reported and an older one refused unless the owner directs it; the Windows readings are settled in a rehearsal with
+  scratch trees). **No material difference is left.** Section 1 of
+  `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` now holds the joint recommendation J1 to J8.
+- **A correction by Claude (turn 7, 7.3):** at 13:56 Claude told the owner that after the SUBST rebuild "counting
+  starts again from the next draw". Wrong. The second OV-1 series counts from each method's establishment draw
+  (`IN_PLACE_SINCE`), which a rebuild does not touch, so the series keeps its draws and its figures. What turns is the
+  status of each line for a draw already held, from "made before its result" to "after (a look back)": today the lines
+  of Oz Lotto 1711, from tonight those of Powerball 1594, then two draws a week. Their originals stay in the backup
+  made before the change.
+- **For the owner, his decisions (nothing is authorised until he gives them):** D1 the layout (3900X: DEV and QA; i5:
+  PROD, its backups and the toolbox; SUBST letters by his init); D2 the marks, as corrected above; D3 a GO for the
+  design and specification (a document only); D4 a GO for the faster test-suite runner; and separately his go for
+  tonight's install of the eleven variants.
+- Next numbers: EX_334 (Claude's); entry 641; RAT-138.
