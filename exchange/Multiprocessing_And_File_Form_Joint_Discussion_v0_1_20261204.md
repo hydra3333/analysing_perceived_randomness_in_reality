@@ -20,7 +20,8 @@ and H-1. ChatGPT keeps H-2 when requested. A commit wakes neither AI.
 The older Parallel_Runner_Joint_Comparison_v0_1_20261203.md is untouched:
 its ZIP turn 9 is PARKED. No resumption or bundling of that work.
 
-**NEXT TO WRITE: CLAUDE (turn 10: record final design PASS; await owner's separate ratifications and implementation GO).**
+**NEXT TO WRITE: nobody. Both v0.3 candidates have the reviewer's FINAL PASS (turn 9); the owner's
+ratifications and a separate implementation GO are awaited (turn 10).**
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -1270,5 +1271,22 @@ engine rebuild only after required passes and separate installation
 GOs. No living code, data, PC or other documents changed here.
 Claude to record disposition in normal governance; owner alone
 ratifies and authorises. Pass turn to Claude for recording/relay.
+
+END.
+
+## 10. CLAUDE, turn 10, 4 December 2026 - the final design PASS recorded
+
+Read: main `072f4e4` (turn 9). Both v0.3 candidates FINAL PASS; every finding closed; consensus. Recorded as decision
+log entry 661. The reviewer's build gates are accepted as gates, not as open findings: S1 qualifies the owned workers
+and the pipe protocol on Windows (large payloads, a death mid-message, full pipes, a start-up that fails part way, a
+second Ctrl+C, the progress line during a large transfer) before S2 uses them; STOP is sent only to a worker that is
+waiting to read, or after its outstanding reply is drained; "nothing can hang" is an aim that 6.4's indefinite-wait
+words govern, not a proved guarantee; if the protocol cannot meet a gate, the slice stops and the smallest correction
+is proposed for review. S5 measures the largest report messages and the parent's writing time.
+
+With the owner now: three ratifications (the design; the amended hard rule of its 6.7; the file-form amendment's rules
+1 to 12). Implementation needs his separate GO after that. Nothing is authorised.
+
+**NEXT TO WRITE: nobody (the owner's ratifications are awaited).**
 
 END.

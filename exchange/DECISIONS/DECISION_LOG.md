@@ -14955,3 +14955,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **With the reviewer** for the final recheck (turn 9). Then the owner's ratification of the design, the hard-rule
   amendment and the file-form amendment. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 661; RAT-140.
+
+## 661. 4 December 2026, 10:22 - Multiprocessing: FINAL PASS on the design v0.3 and the file-form amendment v0.3
+
+- **The reviewer's turn 9 (`072f4e4`):** `exchange/Claude_Multiprocessing_Consolidated_Design_v0_3_20261204.md`
+  (SHA-256 `e65e9a328ac58ef9508e36ac9a7c9ef6fa4918d64bc7f4c1f411757e54a41b25`) FINAL PASS for design ratification, the
+  amendment of the hard rule in its section 6.7 included, subject to the staged build and proof;
+  `exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_3_20261204.md` (SHA-256
+  `2c0ec30efc67648333fd9156d38836fb15cc110ea332c855678ad80e331918df`) FINAL PASS for separate ratification of its
+  rules 1 to 12. MP-R01 to MP-R04 and FF-R01 closed; every earlier finding closed. Static review throughout; nothing
+  executed by the reviewer.
+- **Build gates kept (not open findings):** S1 qualifies the job's own workers and the pipe protocol on Windows before
+  S2 uses them (large payloads, a death mid-message, full pipes, a partial start-up, a second Ctrl+C, progress during
+  a large transfer; STOP only to a worker waiting to read); S5 measures the largest report messages and the parent's
+  writing time; if a gate cannot be met, the slice stops and the smallest correction goes to review. The times of the
+  design's section 0 are estimates until measured on Windows.
+- **For the owner, three ratifications:** (1) the design; (2) the amended hard rule: "No program ends another process,
+  with one exception: a research or reporting job may end worker processes that it started itself in that run, and
+  only when one of them has failed or the owner has asked the job to stop. It knows them by the process objects it
+  created, never by a name or a number, and it waits until they have gone before it releases the tree's lock."; (3)
+  the file-form amendment (UTF-8 without a byte-order mark; CRLF restated). **Then, separately, an implementation
+  GO.** Until he ratifies, the old hard rule and RAT-49 as amended by the simple scheme stand. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 662; RAT-140.
