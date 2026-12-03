@@ -14380,3 +14380,26 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   shared document and this log. H-1 v35 likewise predates the two-PC question; `exchange/CONTINUITY_NOW.md` carries
   it. An H-1 v36 is due once the owner's decisions on the two-PC design are made.
 - Next numbers: EX_334 (Claude's); entry 639; RAT-138.
+
+## 639. 3 December 2026, 13:58 - OWNER: a SUBST drive is treated as a normal drive; Claude's extra check withdrawn
+
+- **The owner (to Claude, 13:58), spelling corrected:** "Subst drives need to be treated as normal drives or it all
+  becomes cumbersome unnecessarily."
+- **Claude agrees, and withdraws design point (3) of entry 637** (each PC stating where each substituted letter must
+  really point, checked by every command). A real drive letter can be given to the wrong disk too, and the project
+  never guarded against that; the owner's init script is the statement of the mapping. Point (2) is simplified with
+  it: a restore matches role and typed path, as `tree_tools.check_backup` does today, with no further check.
+- **The simple rule Claude proposes instead, for the reviewer's turn 6:** a substituted drive is a drive. The typed
+  path names a tree everywhere, exactly as now (settings, messages, backups, `computed_in`); `check_backup` and the
+  backup itself do not change. Below the drive letter nothing may be a link or a junction, as now. The only use of
+  resolved paths is inside the programs, where it costs the owner nothing: "this folder is the tree its file says" is
+  compared resolved with resolved, and the overlap rules (no tree inside another; no backup folder inside a tree) are
+  judged on where the folders really are, because two substituted letters can point into one another. That is the
+  reviewer's condition in its lightest form. Nothing looks behind the letter beyond that.
+- **Where the change lies (read):** `settings._real_absolute_path`, the overlap loops of `settings_from_text` and the
+  folder comparison in `read_settings`; `tree_lock.check_real_folder` and `dev_command`'s environment check already
+  compare resolved with resolved. A small change, but `settings.py` is an engine file: the engine's fingerprint
+  changes, every tree makes everything again and the "made before its result" marks are reset. The owner's marks
+  decision (row 9) still comes first.
+- **Not decided, not authorised:** the marks decision; any code, PC work, engine change or move.
+- Next numbers: EX_334 (Claude's); entry 640; RAT-138.

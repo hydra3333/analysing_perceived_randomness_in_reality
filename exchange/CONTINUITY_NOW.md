@@ -10,7 +10,8 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 638: H-2 v35 ratified, RAT-137. Entry 637: the owner intends SUBST on
+**Last updated:** 3 December 2026 (entry 639: a SUBST drive is treated as a normal drive. Entry 638: H-2 v35
+ratified, RAT-137. Entry 637: the owner intends SUBST on
 the i5, with an init each session; so the SUBST refusal is revoked before the move, an engine change, his marks
 decision first).
 
@@ -53,7 +54,9 @@ history and the decision log, entries 537 to 602.)
   the next engine change (`settings.py` is an engine file); the cutover its own procedure. The reviewer's turn 6 next,
   then his decisions. **Entry 637: he intends SUBST on the i5 (an init each session), and a backup must not trust
   the drive letter alone; so the refusal is revoked before the move (engine change; marks decision first), which
-  replaces "real drive letters now" in turn 5.**
+  replaces "real drive letters now" in turn 5.** **Entry 639: a SUBST drive is treated as a normal drive (his
+  words); typed paths name the trees as now, the backup and its check unchanged; resolved paths only inside the
+  programs, for "is this the folder" and overlap. Still an engine change.**
 - **The parallel-runner investigation (entry 633):** both independent views are in and the comparison is open,
   `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (the reviewer's turn 2 next). Claude's measured
   view: feasible and safe, but not worth an engine change now (a draw is seconds, an install minutes; only the
