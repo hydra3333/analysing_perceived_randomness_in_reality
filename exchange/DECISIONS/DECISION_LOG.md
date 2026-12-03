@@ -14551,3 +14551,42 @@ The owner ran each step himself on his own go (17:21: "the priority is to instal
   Powerball 4389 forecasts and 4378 scores, Oz Lotto 2057 and 2046. Then, in his words, PROD's `Run_Research.bat`,
   `Copy_From_PROD.bat both QA` and `Copy_From_PROD.bat data DEV`. To be recorded when he pastes the outputs.
 - Next numbers: EX_334 (Claude's); entry 645; RAT-138.
+
+## 645. 3 December 2026, 20:47 - Two PCs: the owner's review of the draft; proposal v0.2 carries his corrections
+
+- **The owner reviewed v0.1 at 20:43 ("good work").** Confirmed in his words "Correct": drive letters stop mattering;
+  a settings file of three lines; a tree is wherever its folder is; trees exchange ZIPs; the copy's source is a full
+  PROD backup ZIP made by `Run_Research.bat` or by `Backup.bat`; he carries the ZIPs himself; sections 4.1, 4.2 and
+  4.6.
+- **His corrections:** a tree may lie at any depth (as DEV does inside the Git folder; "a silly example
+  R:\i4670_stuff\a_p_r_i_r_PROD"); the 3900X holds the three trees and "the i5 will contain an alternate PROD and
+  possibly a QA and possibly even a DEV"; "If one PC breaks then DEV and QA will be created on the other" (DEV by Git
+  on the i5, QA afresh); he may set up a Scheduled Task on the Windows 10 i5 to run `Run_Research.bat` with a log,
+  "perhaps every Thursday night at 22:00", and perhaps the same on the 3900X; every tree has backups (QA's too);
+  example settings files with comments for each tree on each PC; the i5's QA at `G:\a_p_r_i_r_QA` and DEV at
+  `G:\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`, backups and transfer on its T:.
+- **His answers:** Q1 the two PRODs "could be either, I'd assume a scheduled task on both to fetch and run for every
+  draw ... they do not interact"; Q2 the narrowing of the engine's fingerprint "put it to the reviewer, you and the
+  reviewer decide"; Q3 yes, "software and data both, if copying from one prod to another or from any PROD backup"; Q4
+  yes, "let's make it very clear what the origin is"; Q5 the 3900X's PROD installs as the i5's does, or is copied to
+  from a PROD ZIP; Q6 the transfer folder alongside the backups folder; Q7 a PROD backup ZIP is about 290 MB (his
+  listing); Q8 otherwise good.
+- **His questions, answered in v0.2:** retirement (4.5: made in DEV and carried by the package, each tree writing its
+  own draws; a copy of PROD's software still carries PROD's retirements to a QA); what "installing into a tree from
+  inside it" and "a tree cannot rename its own folder" mean and when they arise (8.1, 8.5); the dependency script's
+  wheels-only rule off the 3900X (8.2); whether results could differ between the PCs or between Windows 10 and 11
+  (8.4).
+- **A scan of the code for 8.4 (Claude, today):** no method imports NumPy or SciPy; the only `math` functions any
+  method imports are `comb`, `gcd` and `lcm`; each method computes exactly and converts to a decimal at the end; the
+  engine's scoring and OV-1 arithmetic use `comb` and `isqrt`. So forecasts, scores and series should be the same on
+  any PC. The reporting part uses logarithms, exponentials and NumPy, where a last digit could differ. A once-only
+  test on the i5 (recalculate in a scratch copy, compare with the comparison tool) would settle it and measure the i5.
+- **The proposal, v0.2:** `exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md` (v0.1 kept beside it).
+  Four small points open with the owner (R1 to R4). **It authorises nothing, and has not gone to the reviewer: that
+  waits on the owner's word.**
+- **Tonight on his PC, read from his listing of PROD's backup folder (the commands' outputs not yet seen by Claude):**
+  `PROD_20261203_181729_before_install.zip`, then `PROD_20261203_183503_after_job.zip` (the install of the eleven and
+  its job, 290,096,878 bytes), `PROD_20261203_184540_after_job.zip` (PROD's own job; 1,403 bytes more, so no new draw
+  then) and `PROD_20261203_200452_on_demand.zip` (the same size). To be checked against the expected counts and
+  recorded when he pastes the outputs.
+- Next numbers: EX_334 (Claude's); entry 646; RAT-138.
