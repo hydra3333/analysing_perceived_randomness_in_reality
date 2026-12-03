@@ -14222,3 +14222,32 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   `exchange/ChatGPT_Parallel_Runner_Independent_View_v0_1_20261203.md`; then the comparison. On Fable (the owner
   switched the model, 13:00). No code in DEV, no PC work.
 - Next numbers: EX_334 (Claude's); entry 633; RAT-137.
+
+## 633. 3 December 2026, 13:25 - Parallel runner: both independent views in; the comparison opened
+
+- **Step 1 done by both AIs, each before reading the other's:** the reviewer's
+  `exchange/ChatGPT_Parallel_Runner_Independent_View_v0_1_20261203.md` (`a3c6caa`, a static reading) and Claude's
+  `exchange/Claude_Parallel_Runner_Independent_View_v0_1_20261203.md` (`a3f4b5b`, on Fable; the engine read and
+  measured in the cloud on invented draws: `exchange/CLAUDE_WEB_TOOLS/parallel/`).
+- **Claude's measurements (64 variants; cloud; invented draws):** one new draw is 8.3 s (Powerball) and 5.9 s (Oz
+  Lotto) of calculation; the eleven new variants' whole walk-forward about 2.3 minutes; a heavy single variant 2 to
+  4 minutes; everything again about 52 minutes (an hour with the reports). A spawned pool of two gave contents
+  identical to serial on all 128 tasks of one draw, 1.75 times as fast. The test suite split by file, two at a
+  time: 296 s against 524 s, all 1017 tests run; one test found that leans on another file's import path
+  (`test_research_reporting_reports.py`, `tree_parts`).
+- **A correction of entry 592 (Claude's own figure):** "E_41 about 37 minutes" was wrong. E_41's code is unchanged
+  since `516ec80`; at the real history lengths it is about 4 minutes for both variants and both games (its D12 over
+  every Powerball target: 1.95 minutes, measured). That entry took Powerball's history as "about 1,145" draws, the
+  number of its first draw, not its length (450). The owner's acceptance of a long E_41 run (entry 593) and the GMP
+  side project (closed, entry 622) rested partly on that figure; his own 24-minute job for eleven variants (entry
+  611) agrees with today's.
+- **Step 2 opened:** the shared document `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (Claude's turn
+  1). Agreed independently: the task is `compute_target`; tasks are independent; the parent alone writes, in order;
+  processes by `spawn`; one worker is the inline path; no general scheduler, no threads; the engine fingerprint
+  changes honestly; the "made before its result" marks are the owner's decision first; no worker is ever killed.
+  **Open:** whether to change the engine now (the reviewer: a candidate, subject to benchmarks; Claude: not now, on
+  cost against use). **Claude's proposed joint recommendation:** leave the engine serial; if a quick gain is
+  wanted, run the test suite several files at a time (no engine change); keep the agreed design for the day the
+  engine next changes; the i5 is not needed. With the reviewer (its turn 2); then the owner.
+- Not authorised: any code in DEV, any PC work.
+- Next numbers: EX_334 (Claude's); entry 634; RAT-137.

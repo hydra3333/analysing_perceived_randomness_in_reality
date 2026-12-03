@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 632: H-2 v34 ratified; eleven variants await install; runner step 1).
+**Last updated:** 3 December 2026 (entry 633: parallel runner, both views in; comparison with the reviewer).
 
 ## For the owner: NOW
 
@@ -41,6 +41,12 @@ history and the decision log, entries 537 to 602.)
   drawn-order view; it works in the engine (interface check, job, digest). DEV on GitHub: 64 methods in 24
   families; his trees 53 in 19. **Code FINAL PASS for all three (turn 85, entry 631): eleven variants in five
   families (E_46, E_48, E_12, E_28, E_31) await his install, on his go.** He is on his phone.
+- **The parallel-runner investigation (entry 633):** both independent views are in and the comparison is open,
+  `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (the reviewer's turn 2 next). Claude's measured
+  view: feasible and safe, but not worth an engine change now (a draw is seconds, an install minutes; only the
+  full rebuild is an hour, and the change itself costs a rebuild a tree and the "made before" marks); a test
+  suite run several files at a time is the quick gain. The owner's decision follows the reviewer's turn.
+  Entry 592's "E_41 about 37 minutes" was wrong (about 4).
 - **OPENED by the owner at 12:54 (entries 631, 632), step 1 only (independent views; no code, no PC work);
   parked earlier that day (entry 626):** a joint investigation of parallel research execution,
   `exchange/ChatGPT_Parallel_Research_Runner_Joint_Investigation_Proposal_v0_1_20261203.md` (`1c2f206`): his
