@@ -1,0 +1,524 @@
+Where does a research job's time go? Measured by the Claude web chat, 3 to 4 December 2026, 01:01 (Adelaide time).
+Multiprocessing design investigation, step 1 (owner GO, decision log entry 650). NOT a result of the project.
+
+Tool: exchange/CLAUDE_WEB_TOOLS/parallel/measure_job_time.py (main 0edd4cd's software; the engine's own job, its
+functions wrapped by timers, nothing in them changed). Cloud machine: 2 cores (the job uses one), Python 3.15.0b4,
+Linux. Invented draws (the test fixtures' generator) to Powerball 1593 and Oz Lotto 1711, as many draws as the
+owner's trees hold; all 64 methods; the updater left out; the real backup at the end; default report settings.
+Absolute seconds are this machine's, not the 3900X's or the i5's; the shares are what matter.
+
+| Job (cloud, one core, 64 methods, invented draws) | Total | Methods' calculation | OV-1 series | Reports | Backup |
+|---|---|---|---|---|---|
+| A: everything made from nothing (reports: newest draw only) | 3,304 s (55 min) | 3,083 s (93%) | 131 s | 78 s | 5 s |
+| B: again at once, nothing new (newest draw only) | 146 s | 0 | 137 s (94%) | 0 | 5 s |
+| C: one new draw (newest draw only) | 241 s | 14 s | 143 s | 76 s | 5 s |
+| R: Run_Reports ALL (every draw's reports; coverage then complete) | 319 s | - | - | 316 s | - |
+| D: one new draw, every draw's reports held (as in the owner's trees) | 381 s | 14 s (4%) | 128 s (34%) | 76 s (20%) | 161 s (42%) |
+| M: a family added, every draw's reports held (as at an install) | 626 s | see note | 132 s (21%) | 321 s (51%) | 169 s (27%) |
+The reports of runs R and M, by the reporting part's own counters (both games): fair laws about 89 s, table rows
+about 38 s, text about 97 s, CSV about 83 s, workbooks about 10 s. In C and D (newest draw only) the fair laws are
+about 64 s of the reports' 76 s: a fixed cost of every job that makes any report.
+
+Backup: with the newest draw's reports only, the ZIP is 28 MB and takes 5 s; with every draw's reports held (about
+18,300 report files, 1.6 GB) it is 291 MB and takes 161 to 169 s (deflate, level 9). The owner's PROD ZIP is 290 MB.
+
+Run R wrote 13,051 and 5,237 report files; the owner's QA and DEV jobs after a copy wrote 13,028 and 5,223 (entry
+648): his trees hold every draw's reports, so their jobs are like D and M, not like B and C.
+
+Note on M: the family was added by copying E_045 under the name E_945; its module refuses any family but its own,
+so its forecasts failed (exit 1, as the engine should) and M measures an install whose new method calculated
+nothing. Its reports (every draw remade, because the methods held changed), OV-1 series and backup stand as
+measured; the cost of a new method's calculation is A's, about 48 s a variant on average over both games.
+
+The raw output of every run follows.
+
+{"python": "3.15.0b4", "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39", "cpus": 2, "last draws": {"POWERBALL": 1593, "OZLOTTO": 1711}}
+{
+ "run": "A: first job, everything made",
+ "exit": 0,
+ "total seconds": 3303.6,
+ "phases (seconds; calls)": {
+  "forecasts: whole step (calculation + checks + writing)": [
+   3082.6,
+   688
+  ],
+  "OV-1 series (both)": [
+   130.6,
+   2
+  ],
+  "reporting part (whole)": [
+   77.7,
+   0
+  ],
+  "scores: whole step": [
+   7.2,
+   686
+  ],
+  "backup ZIP": [
+   5.3,
+   1
+  ],
+  "science identity": [
+   0.1,
+   2
+  ],
+  "read the game (results, lists, states)": [
+   0.0,
+   2
+  ],
+  "job log": [
+   0.0,
+   1
+  ],
+  "settle the engine fingerprint": [
+   0.0,
+   1
+  ]
+ },
+ "reporting part counters": {
+  "POWERBALL": {
+   "seconds laws": 54.5,
+   "seconds table rows": 0.1,
+   "report files": 39,
+   "ranking files": 30,
+   "seconds tables": 0.1,
+   "seconds text": 0.2,
+   "seconds workbooks": 9.3,
+   "ranking draws": 1,
+   "other report files": 9,
+   "reports removed": 0,
+   "seconds print-outs": 0.0
+  },
+  "OZLOTTO": {
+   "seconds laws": 10.1,
+   "seconds table rows": 0.0,
+   "report files": 32,
+   "ranking files": 23,
+   "seconds tables": 0.1,
+   "seconds text": 0.1,
+   "seconds workbooks": 3.0,
+   "ranking draws": 1,
+   "other report files": 9,
+   "reports removed": 0,
+   "seconds print-outs": 0.0
+  }
+ },
+ "files after the job (count, bytes)": {
+  "reports": [
+   77,
+   13605479
+  ],
+  "results/research": [
+   340,
+   105274695
+  ]
+ },
+ "newest backup bytes": 28399930,
+ "endings": [
+  "POWERBALL: finished. Results on file through draw 1593; written: 24410 forecasts, 24346 scores, 2 series files, 39 report files. prevailing OV-1: starts at draw 1594; no line yet",
+  "OZLOTTO: finished. Results on file through draw 1711; written: 10842 forecasts, 10778 scores, 2 series files, 32 report files. prevailing OV-1: starts at draw 1712; no line yet",
+  "POWERBALL: finished. Results on file through draw 1593; written: 24410 forecasts, 24346 scores, 2 series files, 39 report files. prevailing OV-1: starts at draw 1594; no line yet",
+  "OZLOTTO: finished. Results on file through draw 1711; written: 10842 forecasts, 10778 scores, 2 series files, 32 report files. prevailing OV-1: starts at draw 1712; no line yet"
+ ]
+}
+{
+ "run": "B: again at once, nothing new",
+ "exit": 0,
+ "total seconds": 145.6,
+ "phases (seconds; calls)": {
+  "OV-1 series (both)": [
+   136.8,
+   2
+  ],
+  "backup ZIP": [
+   4.8,
+   1
+  ],
+  "read the game (results, lists, states)": [
+   3.7,
+   2
+  ],
+  "science identity": [
+   0.1,
+   2
+  ],
+  "reporting part (whole)": [
+   0.1,
+   0
+  ],
+  "scores: whole step": [
+   0.0,
+   686
+  ],
+  "job log": [
+   0.0,
+   1
+  ],
+  "forecasts: whole step (calculation + checks + writing)": [
+   0.0,
+   688
+  ],
+  "settle the engine fingerprint": [
+   0.0,
+   1
+  ]
+ },
+ "reporting part counters": {
+  "POWERBALL": {
+   "ranking draws": 0,
+   "report files": 0,
+   "other report files": 0,
+   "reports removed": 0,
+   "seconds print-outs": 0.1
+  },
+  "OZLOTTO": {
+   "ranking draws": 0,
+   "report files": 0,
+   "other report files": 0,
+   "reports removed": 0,
+   "seconds print-outs": 0.0
+  }
+ },
+ "files after the job (count, bytes)": {
+  "reports": [
+   77,
+   13605479
+  ],
+  "results/research": [
+   340,
+   105274695
+  ]
+ },
+ "newest backup bytes": 28399930,
+ "endings": [
+  "POWERBALL: finished. Results on file through draw 1593; written: 0 forecasts, 0 scores, 0 series files, 0 report files. prevailing OV-1: starts at draw 1594; no line yet",
+  "OZLOTTO: finished. Results on file through draw 1711; written: 0 forecasts, 0 scores, 0 series files, 0 report files. prevailing OV-1: starts at draw 1712; no line yet",
+  "POWERBALL: finished. Results on file through draw 1593; written: 0 forecasts, 0 scores, 0 series files, 0 report files. prevailing OV-1: starts at draw 1594; no line yet",
+  "OZLOTTO: finished. Results on file through draw 1711; written: 0 forecasts, 0 scores, 0 series files, 0 report files. prevailing OV-1: starts at draw 1712; no line yet"
+ ]
+}
+{
+ "run": "C: one new draw in each game",
+ "exit": 0,
+ "total seconds": 240.9,
+ "phases (seconds; calls)": {
+  "OV-1 series (both)": [
+   142.5,
+   2
+  ],
+  "reporting part (whole)": [
+   75.9,
+   0
+  ],
+  "forecasts: whole step (calculation + checks + writing)": [
+   14.4,
+   690
+  ],
+  "backup ZIP": [
+   5.1,
+   1
+  ],
+  "read the game (results, lists, states)": [
+   2.8,
+   2
+  ],
+  "science identity": [
+   0.1,
+   2
+  ],
+  "scores: whole step": [
+   0.0,
+   688
+  ],
+  "job log": [
+   0.0,
+   1
+  ],
+  "settle the engine fingerprint": [
+   0.0,
+   1
+  ]
+ },
+ "reporting part counters": {
+  "POWERBALL": {
+   "ranking files removed": 1,
+   "seconds laws": 54.9,
+   "seconds table rows": 0.1,
+   "report files": 38,
+   "ranking files": 30,
+   "seconds tables": 0.2,
+   "seconds text": 0.2,
+   "seconds workbooks": 7.2,
+   "ranking draws": 1,
+   "other report files": 8,
+   "reports removed": 0,
+   "seconds print-outs": 0.0
+  },
+  "OZLOTTO": {
+   "ranking files removed": 1,
+   "seconds laws": 9.6,
+   "seconds table rows": 0.0,
+   "report files": 31,
+   "ranking files": 23,
+   "seconds tables": 0.1,
+   "seconds text": 0.1,
+   "seconds workbooks": 3.2,
+   "ranking draws": 1,
+   "other report files": 8,
+   "reports removed": 0,
+   "seconds print-outs": 0.0
+  }
+ },
+ "files after the job (count, bytes)": {
+  "reports": [
+   132,
+   19176892
+  ],
+  "results/research": [
+   395,
+   111182754
+  ]
+ },
+ "newest backup bytes": 28399930,
+ "endings": [
+  "POWERBALL: finished. Results on file through draw 1594; written: 64 forecasts, 64 scores, 2 series files, 38 report files. prevailing OV-1: lines for draws 1594 to 1594; score (numerical lower bound) 0.998922980536; reference line 40: not reached",
+  "OZLOTTO: finished. Results on file through draw 1712; written: 64 forecasts, 64 scores, 2 series files, 31 report files. prevailing OV-1: lines for draws 1712 to 1712; score (numerical lower bound) 0.992177609036; reference line 40: not reached",
+  "POWERBALL: finished. Results on file through draw 1594; written: 64 forecasts, 64 scores, 2 series files, 38 report files. prevailing OV-1: lines for draws 1594 to 1594; score (numerical lower bound) 0.998922980536; reference line 40: not reached",
+  "OZLOTTO: finished. Results on file through draw 1712; written: 64 forecasts, 64 scores, 2 series files, 31 report files. prevailing OV-1: lines for draws 1712 to 1712; score (numerical lower bound) 0.992177609036; reference line 40: not reached"
+ ]
+}
+{"python": "3.15.0b4", "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39", "cpus": 2, "last draws": {"POWERBALL": 1593, "OZLOTTO": 1711}}
+{
+ "run": "R: Run_Reports ALL (every draw; coverage complete)",
+ "exit": 0,
+ "total seconds": 318.8,
+ "phases (seconds; calls)": {
+  "reporting part (whole)": [
+   316.2,
+   0
+  ]
+ },
+ "reporting part counters": {
+  "POWERBALL": {
+   "ranking files removed": 59,
+   "seconds laws": 73.3,
+   "seconds table rows": 30.0,
+   "report files": 13051,
+   "ranking files": 13051,
+   "seconds tables": 62.0,
+   "seconds text": 77.4,
+   "seconds workbooks": 7.9,
+   "ranking draws": 450,
+   "other report files": 0,
+   "reports removed": 0,
+   "seconds print-outs": 0.1
+  },
+  "OZLOTTO": {
+   "ranking files removed": 45,
+   "seconds laws": 15.8,
+   "seconds table rows": 7.2,
+   "report files": 5237,
+   "ranking files": 5237,
+   "seconds tables": 19.7,
+   "seconds text": 19.4,
+   "seconds workbooks": 2.4,
+   "ranking draws": 238,
+   "other report files": 0,
+   "reports removed": 0,
+   "seconds print-outs": 0.3
+  }
+ },
+ "files after (count, bytes)": {
+  "reports": [
+   18316,
+   1633241415
+  ]
+ },
+ "said": [
+  "POWERBALL: seconds: reading 1.9, laws 73.3, tables 30.0, text 77.4, CSV 62.0, workbooks 7.9, print-outs 0.1",
+  "OZLOTTO: seconds: reading 0.7, laws 15.8, tables 7.2, text 19.4, CSV 19.7, workbooks 2.4, print-outs 0.3",
+  "REPORTS - END - 2026-12-01 20:10 - every report asked for is made and current."
+ ]
+}
+{
+ "run": "D: one more new draw, every draw's reports held",
+ "exit": 0,
+ "total seconds": 381.1,
+ "phases (seconds; calls)": {
+  "backup ZIP": [
+   160.7,
+   1
+  ],
+  "OV-1 series (both)": [
+   128.2,
+   2
+  ],
+  "reporting part (whole)": [
+   75.5,
+   0
+  ],
+  "forecasts: whole step (calculation + checks + writing)": [
+   13.9,
+   692
+  ],
+  "read the game (results, lists, states)": [
+   2.6,
+   2
+  ],
+  "science identity": [
+   0.1,
+   2
+  ],
+  "scores: whole step": [
+   0.0,
+   690
+  ],
+  "job log": [
+   0.0,
+   1
+  ],
+  "settle the engine fingerprint": [
+   0.0,
+   1
+  ]
+ },
+ "reporting part counters": {
+  "POWERBALL": {
+   "ranking files removed": 1,
+   "seconds laws": 55.0,
+   "seconds table rows": 0.1,
+   "report files": 40,
+   "ranking files": 30,
+   "seconds tables": 0.1,
+   "seconds text": 0.2,
+   "seconds workbooks": 7.5,
+   "ranking draws": 1,
+   "other report files": 10,
+   "reports removed": 0,
+   "seconds print-outs": 0.1
+  },
+  "OZLOTTO": {
+   "ranking files removed": 1,
+   "seconds laws": 9.3,
+   "seconds table rows": 0.0,
+   "report files": 33,
+   "ranking files": 23,
+   "seconds tables": 0.1,
+   "seconds text": 0.1,
+   "seconds workbooks": 2.6,
+   "ranking draws": 1,
+   "other report files": 10,
+   "reports removed": 0,
+   "seconds print-outs": 0.1
+  }
+ },
+ "files after the job (count, bytes)": {
+  "reports": [
+   18371,
+   1638769145
+  ],
+  "results/research": [
+   18634,
+   1731111491
+  ]
+ },
+ "newest backup bytes": 28399930,
+ "endings": [
+  "POWERBALL: finished. Results on file through draw 1595; written: 64 forecasts, 64 scores, 2 series files, 40 report files. prevailing OV-1: lines for draws 1594 to 1595; score (numerical lower bound) 1.016989921205; reference line 40: not reached",
+  "OZLOTTO: finished. Results on file through draw 1713; written: 64 forecasts, 64 scores, 2 series files, 33 report files. prevailing OV-1: lines for draws 1712 to 1713; score (numerical lower bound) 0.987706329360; reference line 40: not reached",
+  "POWERBALL: finished. Results on file through draw 1595; written: 64 forecasts, 64 scores, 2 series files, 40 report files. prevailing OV-1: lines for draws 1594 to 1595; score (numerical lower bound) 1.016989921205; reference line 40: not reached",
+  "OZLOTTO: finished. Results on file through draw 1713; written: 64 forecasts, 64 scores, 2 series files, 33 report files. prevailing OV-1: lines for draws 1712 to 1713; score (numerical lower bound) 0.987706329360; reference line 40: not reached"
+ ]
+}
+{
+ "run": "M: one family (E_045 copied as E_945) added, every draw's reports held",
+ "exit": 1,
+ "total seconds": 625.7,
+ "phases (seconds; calls)": {
+  "reporting part (whole)": [
+   321.4,
+   0
+  ],
+  "backup ZIP": [
+   169.0,
+   1
+  ],
+  "OV-1 series (both)": [
+   132.0,
+   2
+  ],
+  "read the game (results, lists, states)": [
+   3.2,
+   2
+  ],
+  "science identity": [
+   0.1,
+   2
+  ],
+  "forecasts: whole step (calculation + checks + writing)": [
+   0.0,
+   692
+  ],
+  "scores: whole step": [
+   0.0,
+   690
+  ],
+  "job log": [
+   0.0,
+   1
+  ],
+  "settle the engine fingerprint": [
+   0.0,
+   1
+  ]
+ },
+ "reporting part counters": {
+  "POWERBALL": {
+   "ranking files removed": 13080,
+   "seconds laws": 75.7,
+   "seconds table rows": 30.6,
+   "report files": 13082,
+   "ranking files": 13080,
+   "seconds tables": 63.0,
+   "seconds text": 74.3,
+   "seconds workbooks": 7.0,
+   "ranking draws": 451,
+   "other report files": 2,
+   "reports removed": 0,
+   "seconds print-outs": 0.1
+  },
+  "OZLOTTO": {
+   "ranking files removed": 5259,
+   "seconds laws": 13.4,
+   "seconds table rows": 8.4,
+   "report files": 5261,
+   "ranking files": 5259,
+   "seconds tables": 19.9,
+   "seconds text": 20.0,
+   "seconds workbooks": 4.0,
+   "ranking draws": 239,
+   "other report files": 2,
+   "reports removed": 0,
+   "seconds print-outs": 0.1
+  }
+ },
+ "files after the job (count, bytes)": {
+  "reports": [
+   18371,
+   1729502465
+  ],
+  "results/research": [
+   18634,
+   1821846159
+  ]
+ },
+ "newest backup bytes": 28399930,
+ "endings": [
+  "WARNING: POWERBALL: E_945/ANALOG_E2_K3_V1: its forecast for draw 1196 failed and no line was written (ValueError: this module computes E_45 only; the task is for 'E_945'. The method ID is the family folder without its zero padding (folder E_945 is method E_45).). It is passed over for the rest of this job; the next job tries again.",
+  "WARNING: POWERBALL: E_945/ANALOG_E3_K4_V1: its forecast for draw 1196 failed and no line was written (ValueError: this module computes E_45 only; the task is for 'E_945'. The method ID is the family folder without its zero padding (folder E_945 is method E_45).). It is passed over for the rest of this job; the next job tries again.",
+  "POWERBALL: finished with 2 methods failed. Results on file through draw 1595; written: 0 forecasts, 0 scores, 0 series files, 13082 report files. prevailing OV-1: lines for draws 1594 to 1595; score (numerical lower bound) 1.016989921205; reference line 40: not reached",
+  "WARNING: OZLOTTO: E_945/ANALOG_E2_K3_V1: its forecast for draw 1526 failed and no line was written (ValueError: this module computes E_45 only; the task is for 'E_945'. The method ID is the family folder without its zero padding (folder E_945 is method E_45).). It is passed over for the rest of this job; the next job tries again.",
+  "WARNING: OZLOTTO: E_945/ANALOG_E3_K4_V1: its forecast for draw 1526 failed and no line was written (ValueError: this module computes E_45 only; the task is for 'E_945'. The method ID is the family folder without its zero padding (folder E_945 is method E_45).). It is passed over for the rest of this job; the next job tries again.",
+  "OZLOTTO: finished with 2 methods failed. Results on file through draw 1713; written: 0 forecasts, 0 scores, 0 series files, 5261 report files. prevailing OV-1: lines for draws 1712 to 1713; score (numerical lower bound) 0.987706329360; reference line 40: not reached"
+ ]
+}

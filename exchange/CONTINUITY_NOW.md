@@ -10,16 +10,18 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 650). **THE OWNER, 23:14: the two-PC design is POSTPONED, multiprocessing
+**Last updated:** 4 December 2026 (entry 651). **THE OWNER, 23:14: the two-PC design is POSTPONED, multiprocessing
 first (entry 649).** Parked, nothing withdrawn: Claude's proposal v0.2
 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS with TPC-01 to
 TPC-09 (turn 8 of the comparison, `eba3d07`), and Claude's turn 9, owed, its positions in brief in entry 649. **GO at
 23:19 for the multiprocessing design investigation, not implementation (entry 650):** where a job's time goes; the
 four-worker design, historical targets included; whether reporting can share it; one consolidated design for the
-reviewer. **His PC:** all three trees hold 64 methods a game in 24 families (entry 648: tonight's install into PROD
-and the copies to QA and DEV, every count as predicted; launchers `fed386e4b980`); results through Powerball 1593 and
-Oz Lotto 1711; Powerball 1594 comes with PROD's next job; the full suite still wanted once on Windows. H-2 v35
-ratified (RAT-137, entry 638).
+reviewer. **Step 1 measured (entry 651):** a draw night's time is the backup, the two OV-1 series and the reports'
+fair laws, not the methods (4%); the methods are 93% only of a full calculation or an install's walk-forward; after an
+install or copy, remaking every draw's reports is half the job. Steps 2 to 4 (the design) are Fable work. **His PC:**
+all three trees hold 64 methods a game in 24 families (entry 648: tonight's install into PROD and the copies to QA and
+DEV, every count as predicted; launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball
+1594 comes with PROD's next job; the full suite still wanted once on Windows. H-2 v35 ratified (RAT-137, entry 638).
 
 ## For the owner: NOW
 

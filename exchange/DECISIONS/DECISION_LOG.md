@@ -14738,3 +14738,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Model:** the session switched to Opus at 23:19. By the owner's standing rule the design (items 2 to 4) is Fable
   work; Claude asks him to switch before writing it. Item 1, measuring, needs no Fable.
 - Next numbers: EX_334 (Claude's); entry 651; RAT-138.
+
+## 651. 4 December 2026, 01:01 - Multiprocessing investigation, step 1: where a research job's time goes (measured)
+
+- **Done on Opus, in the cloud, invented draws only, nothing on the owner's PC and nothing in `a_p_r_i_r_DEV/`
+  changed.** Tool `exchange/CLAUDE_WEB_TOOLS/parallel/measure_job_time.py`; output
+  `exchange/CLAUDE_WEB_TOOLS/parallel/measure_job_time_output_20261204.txt`. All 64 methods, as many draws as the
+  owner's trees hold, the engine's own job with its functions timed.
+| Job (cloud, one core, 64 methods, invented draws) | Total | Methods' calculation | OV-1 series | Reports | Backup |
+|---|---|---|---|---|---|
+| A: everything made from nothing (reports: newest draw only) | 3,304 s (55 min) | 3,083 s (93%) | 131 s | 78 s | 5 s |
+| B: again at once, nothing new (newest draw only) | 146 s | 0 | 137 s (94%) | 0 | 5 s |
+| C: one new draw (newest draw only) | 241 s | 14 s | 143 s | 76 s | 5 s |
+| R: Run_Reports ALL (every draw's reports; coverage then complete) | 319 s | - | - | 316 s | - |
+| D: one new draw, every draw's reports held (as in the owner's trees) | 381 s | 14 s (4%) | 128 s (34%) | 76 s (20%) | 161 s (42%) |
+| M: a family added, every draw's reports held (as at an install) | 626 s | see note | 132 s (21%) | 321 s (51%) | 169 s (27%) |
+- **The owner's trees hold every draw's reports** (run R wrote 13,051 and 5,237 report files; his copies wrote 13,028
+  and 5,223), so his jobs are like D and M. Absolute seconds are the cloud's; the shares are what matter. Owner's PC
+  for comparison (entry 648): QA's and DEV's jobs after a copy, about 12 minutes; PROD's install job, 16.
+- **What it means (Claude's reading, for the design):** (1) the methods' calculation is 93% of a job only when
+  everything, or a new method's whole history, is calculated (A, and an install); there the four-worker design pays.
+  (2) On a draw night it is about 4% (D): the time is the backup (42%, a level-9 ZIP of 1.6 GB of which the reports
+  are nine tenths), the two OV-1 series (34%, every draw's exact factor table worked out again from nothing in every
+  job, the exploratory series in full) and the reports (20%, nearly all the fair laws, worked out again in every job).
+  (3) After an install or a copy (M), remaking every draw's reports is half the job (321 s), each draw independent of
+  the others. So parallel method calculation alone will hardly shorten a draw night; the OV-1 series, the fair laws,
+  the backup and the remaking of every draw's reports are each candidates (to parallelise, to keep from one job to the
+  next, or to leave out of the backup), and they differ in what they touch: the OV-1 series and the backup are engine
+  files (one recalculation a tree), the reports are the reporting part (its fingerprint only; no forecast or score
+  made again).
+- **Next:** steps 2 to 4 of the GO (the design and the consolidated document), Fable work by the owner's rule.
+- Next numbers: EX_334 (Claude's); entry 652; RAT-138.
