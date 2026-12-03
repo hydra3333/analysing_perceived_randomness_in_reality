@@ -14859,3 +14859,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   cache with another identity is treated as missing (calculated again once, with the LARGE WARNING), never as a reason
   to STOP.
 - Next numbers: EX_334 (Claude's); entry 657; RAT-140.
+
+## 657. 4 December 2026, 09:21 - OWNER: D2 the fair-law cache; D3 the file form as a separate amendment
+
+- **The owner (09:21): "Confirmed"**, in answer to Claude's "Still needed: (b) confirmed, and 3 (the file form as a
+  separate short amendment)?" Taken as both; Claude has told him so, for him to correct if he meant only one.
+- **D2: the fair-law cache (b)** goes into the design: a folder of the tree's own beside `src\`, not inside it; its
+  identity computed (a digest of the installed files that compute the laws, the grids, the NumPy version and the
+  cache's format number); a cache of another identity treated as missing (calculated again once, with the LARGE
+  WARNING); STOP only for a file that claims this identity and fails its own checks; the owner's other rules (valid:
+  reuse; insufficient: extend and say so; no silent overwrite). Its size is to be measured in the design.
+- **D3: the file form** is a separate short amendment of RAT-49 (UTF-8 without BOM; CRLF for all project text, JSONL
+  included, as already in force; Linux shell scripts LF; binary native), ratified on its own, its few code lines built
+  with the multiprocessing design so that the trees recalculate once.
+- **With D1 (entry 656), the three decisions sought before design are made.** The reviewer's turn 3 is next; then, on
+  consensus, the consolidated design (Fable by the owner's rule). No implementation GO.
+- Next numbers: EX_334 (Claude's); entry 658; RAT-140.
