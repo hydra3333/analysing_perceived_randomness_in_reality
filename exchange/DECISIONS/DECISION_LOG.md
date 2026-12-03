@@ -14251,3 +14251,15 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   engine next changes; the i5 is not needed. With the reviewer (its turn 2); then the owner.
 - Not authorised: any code in DEV, any PC work.
 - Next numbers: EX_334 (Claude's); entry 634; RAT-137.
+
+## 634. 3 December 2026, 13:24 - OWNER: why the runner proposal arose (the old four-core i5)
+
+- **The owner, 13:21:** "This proposal arose from wanting to use the old slow 4 core i5-4670 and means to make it go
+  a bit faster." (He passed Claude's turn 1 to the reviewer.)
+- **What it changes in Claude's view (entry 633):** the measurements stand, but R4 as worded ("the i5 is not needed")
+  answered the wrong question and is withdrawn. The question is what would make the i5 useful and quicker, not
+  whether the 3900X needs help. Nothing in the engine stops a tree running on the i5 today; on four slow cores the
+  test suite split by file gains most (it scales with cores and needs no engine change), and a parallel engine
+  would shorten the i5's full rebuilds and first fills. What the i5 is to do (which tree or work it would hold) is
+  the owner's to say; asked of him. To be put right in the shared comparison at Claude's next turn.
+- Next numbers: EX_334 (Claude's); entry 635; RAT-137.
