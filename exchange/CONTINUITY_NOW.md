@@ -10,8 +10,9 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 637: the owner intends SUBST on the i5, with an init each session; so the
-SUBST refusal is revoked before the move, an engine change, his marks decision first).
+**Last updated:** 3 December 2026 (entry 638: H-2 v35 ratified, RAT-137. Entry 637: the owner intends SUBST on
+the i5, with an init each session; so the SUBST refusal is revoked before the move, an engine change, his marks
+decision first).
 
 ## For the owner: NOW
 
@@ -112,10 +113,12 @@ history and the decision log, entries 537 to 602.)
   blurb `doc/HANDOVER/Claude_Primary_Handover_H1_v35_introductory_blurb.md`
   (SHA-256 `e6d31aebbf757a306d07fb44fcd9e307c4666c547eee905a6b491ce95693414f`);
   then the decision log from entry 630. H-1 v34 (RAT-128) is history.
-- **For the reviewer: H-2 v34** (RAT-136, entry 632): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v34_20261203.md`
-  (SHA-256 `db6681c35ce9999faf5451c1c997058145ff0bd94aadb7aee7d28bffd45d6924`) and its blurb beside it (SHA-256
-  `7833e8e36d4d26bd63e0984ae630fb3e1585467b0ebc5b5deb419f842edc41e4`);
-  its section 0A says how the shared document and the temporary process work. H-2 v33 (RAT-129) is history.
+- **For the reviewer: H-2 v35** (RAT-137, entry 638):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v35_20261203.md`
+  (SHA-256 `bffe3ded974f636d7a6d1f7e6959c71e3271a6b2fdc7cf4657c6a1ca990b4823`) and its blurb beside it (SHA-256
+  `f81ac97b4761a877ef2a0d68d332147564d56b269d44fc9c71a74c5c19b253f2`);
+  its section 0A says how the shared document and the temporary process work; entries 636 and 637 postdate
+  it. H-2 v34 (RAT-136) is history.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status

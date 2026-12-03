@@ -14364,3 +14364,19 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
 - **Not decided, not authorised:** the marks decision; any code, PC work, engine change or move. The shared document
   is with the reviewer (turn 6), so this is recorded here and passed to it by the owner.
 - Next numbers: EX_334 (Claude's); entry 638; RAT-137.
+
+## 638. 3 December 2026, 13:57 - RATIFIED: H-2 v35, the reviewer's handover (RAT-137)
+
+- **The owner (to Claude, 13:56):** "Yes all handovers are ratified." **RAT-137: H-2 v35 is ratified and in force;**
+  it supersedes H-2 v34 (RAT-136), which is history. H-1 v35 (RAT-135) stays in force for Claude.
+- **The files, written and installed in `doc/HANDOVER/` by the reviewer at the owner's request (`70a88ba`, `5e2ccb9`),
+  not altered by Claude:** `ChatGPT_Reviewer_Handover_H2_v35_20261203.md` (SHA-256
+  `bffe3ded974f636d7a6d1f7e6959c71e3271a6b2fdc7cf4657c6a1ca990b4823`) and
+  `ChatGPT_Reviewer_Handover_H2_v35_20261203_introductory_blurb.md` (SHA-256
+  `f81ac97b4761a877ef2a0d68d332147564d56b269d44fc9c71a74c5c19b253f2`); hashes computed by Claude from main at
+  `3f7de1d`.
+- **It authorises nothing else:** no design, build, install, run or PC work (its own blurb says so).
+- **Note:** H-2 v35 was written before Claude's turn 5 and before entries 636 and 637; a reader takes those from the
+  shared document and this log. H-1 v35 likewise predates the two-PC question; `exchange/CONTINUITY_NOW.md` carries
+  it. An H-1 v36 is due once the owner's decisions on the two-PC design are made.
+- Next numbers: EX_334 (Claude's); entry 639; RAT-138.
