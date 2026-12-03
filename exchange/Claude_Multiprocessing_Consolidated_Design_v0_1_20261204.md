@@ -20,10 +20,10 @@ DONE unless a fault is found.
 | 3 | Part B: the OV-1 series | DONE |
 | 4 | Part C: the reports' fair laws (D2 REOPENED by a measurement: see 4.1) | DONE |
 | 5 | Part D: remaking the reports of many draws | DONE |
-| 6 | Failure, stopping, progress; the hard-rule amendment (D1) | TO DO |
-| 7 | Settings, fingerprints, the one rebuild, the original records | TO DO |
-| 8 | Proof: equality, faults, Windows qualification; build order | TO DO |
-| 9 | Open points for the reviewer and decisions for the owner | TO DO |
+| 6 | Failure, stopping, progress; the hard-rule amendment (D1) | DONE |
+| 7 | Settings, fingerprints, the one rebuild, the original records | DONE |
+| 8 | Proof: equality, faults, Windows qualification; build order | DONE |
+| 9 | Open points for the reviewer and decisions for the owner | DONE |
 | - | The separate file-form amendment (D3): `exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_1_20261204.md` | TO DO |
 
 ## 0. Summary
@@ -220,7 +220,113 @@ a draw whose files were not published is still "pending" in the inventory, as no
 **5.4 Small runs.** A run that makes one draw's reports (a draw night) gains from 4.2 only; it uses the same code with
 one task.
 
+## 6. Failure, stopping and progress
 
-**(Checkpoint: the parts marked TO DO are not yet written.)**
+**6.1 A method's failure** is what it is today (2.4): a declared failure is a NO_FORECAST line; any other exception
+passes the variant over for the rest of the job in that game. The worker stays alive and goes on.
+
+**6.2 An infrastructure failure** is anything else: a worker that dies or cannot start, a reply that fails the
+parent's checks (2.3), a results digest that differs (1.4), a broken pipe. The parent stops handing out work, writes
+nothing more, ends the pool, and the job ends as a STOP that names the phase and the tasks in flight. Every line
+already written is complete and stays; the next job carries on from there, as after any stop today. There is no
+automatic fall-back to one worker: a STOP is a STOP, and the owner may set `workers = 1` himself.
+
+**6.3 The owner stops a job (Ctrl+C).** Workers ignore the interrupt; only the parent acts on it: it stops handing out
+work, ends its workers, waits until every one has gone, releases the lock and ends "stopped by the owner". A
+calculation in flight is abandoned, never written.
+
+**6.4 Ending workers: the amendment of a hard rule, for the owner's ratification (D1, entry 656).**
+
+- Now: "No program ends another process."
+- Proposed: "No program ends another process, with one exception: a research or reporting job may end worker processes
+  that it started itself in that run, and only when one of them has failed or the owner has asked the job to stop. It
+  knows them by the process objects it created, never by a name or a number, and it waits until they have gone before
+  it releases the tree's lock."
+
+Until he ratifies it the old rule stands. In code this is the pool's own shutdown and `terminate_workers()` (as far as
+Claude knows, new in Python 3.14; to be confirmed in the build), nothing else. The rule's other homes change with it:
+H-1 and H-2 section 2 and their blurbs, and the coding practices where they repeat it. The local runner's rulebook is
+about the runner's own conduct and does not change.
+
+**6.5 Progress.** The parent's lines stay as they are (a line every 25 draws, the endings). Added, from the parent
+only: once a minute while a phase runs, one line: the game and phase, tasks done of the total, how many are in flight
+with the oldest's name and how long it has run, and the time elapsed. No estimate of the time left. A task that has
+run for fifteen minutes gets one line saying so and that Ctrl+C stops the job safely; nothing is ever ended for being
+slow. **No timeout.** Methods, the template and the method interface are not changed: a method-level progress hook is
+left until a long-running method exists and shows the need (the owner allows it; consensus, turn 3).
+
+## 7. Settings, fingerprints and the one rebuild
+
+**7.1 One setting.** `workers` in the tree's own settings file, optional: absent means 2, so no existing tree needs an
+edit. Whole numbers from 1 to the PC's processor count are accepted; anything else is refused when the tree is
+entered. The look-ahead (8 draws), the progress interval (60 s) and the long-task line (15 minutes) are constants of
+the code, changed only by a later decision.
+
+**7.2 What changes, by fingerprint.**
+
+| Part | Files (expected) | Consequence |
+|---|---|---|
+| The engine | `src/research/settings.py`, a new `src/research/work_pool.py`, `research_job.py`, `ov1_ledger.py`, and the file-form lines (`reader.py`, `windows_text.py`) | the engine's fingerprint changes once: every tree makes everything again, once |
+| The reporting part | `src/reporting/report_job.py`, `fair_laws.py` | the reporting fingerprint changes: reports are remade; no forecast or score is made again on its account |
+| The launchers | `OPERATIONS_MANUAL.md` (workers, progress lines, stopping a job) | installing only |
+| Methods, the template, the updater | none | unchanged |
+
+**7.3 The one rebuild.** All slices are reviewed and passed before the owner pulls, so each tree recalculates once (as
+for the reporting part's five slices). The rebuild itself runs on the workers. Order as usual: DEV, with the proof
+tool against the backup made before it (every forecast and score SAME); PROD by install; QA by copy.
+
+**7.4 The original records.** After the rebuild every forecast for a draw already on file truthfully reads "after (a
+look back)". The second OV-1 series keeps its draws and its figures (each method's `IN_PLACE_SINCE` is not touched).
+The lines that are truly "made before" today are those from Powerball 1594 and Oz Lotto 1711 on in PROD: the backup
+made before the rebuild keeps them, and the decision log records their count. Nothing is restamped. The sooner the
+rebuild, the fewer such lines.
+
+**7.5 The parked two-PC work** is not part of this. Its settings change would be another engine change later; it is
+not bundled here merely to save a rebuild (the reviewer), and a rebuild on workers costs about half of today's.
+
+## 8. Proof
+
+**8.1 Equality (the main oracle).** On invented draws, the same job at `workers` 1, 2 and 4 gives: every forecast and
+score line equal in content and digest, in the same order in the same files; both OV-1 series files byte-identical;
+every report file byte-identical (with the fixtures' fixed clock); the same warnings, counts and endings. And `workers
+= 1` equals the software before the change, by the existing proof tool.
+
+**8.2 Planted faults, each with the outcome a serial run would give or a clean STOP:** a reply with a wrong identity;
+a wrong view digest; a results file that differs from the parent's; a method raising in a worker (passed over, its
+later replies dropped, the same lines as serial); a method that ends its process (STOP; the rerun completes and equals
+serial); a blocked draw in the prevailing series with later tables already calculated (never published); a kernel
+refusal raised at its own draw; staging leftovers from a stopped run; a workbook Excel holds open; a method that
+cannot be imported in the worker; an invalid `workers` value.
+
+**8.3 On Windows (the owner's PC, each step on his separate GO; scratch trees by the local runner first):** the
+workers' start-up cost; the three jobs of section 0 timed at 1, 2 and 4 workers (the postponed item 6 is done here);
+Ctrl+C in each phase leaves no process and no lock; the progress lines; the full suite. The estimates of section 0 are
+replaced by these measurements before anyone relies on them.
+
+**8.4 Build order, one reviewed commit each:** S1 the mechanism and the setting, used by nothing yet; S2 Part A; S3
+Part B; S4 Part C (C1); S5 Part D; S6 the file-form lines and the manual. Routine coding once this design is ratified.
+
+## 9. Open points
+
+**For the owner:**
+
+- **O1. The fair laws (4.1):** C1, the walks on the workers, and no stored cache now (Claude's recommendation, on the
+  measured 430 MB); or C2, the cache, after a prototype shows its real cost and gain.
+- **O2. The hard-rule amendment (6.4):** its words, for ratification with this design.
+- **O3. The defaults (7.1, 6.5):** two workers; a progress line each minute; no timeout.
+- **O4. The rebuild (7.3, 7.4):** decided at the implementation GO, not now.
+
+**For the reviewer, to attack:**
+
+1. The library pool against processes managed by hand: is `ProcessPoolExecutor` with `terminate_workers()` the
+   simplest thing that meets 6.2 to 6.4 on Windows?
+2. 1.4: each worker reads the results file itself and proves it by digest, against being sent the bytes.
+3. 2.2: a look-ahead in draws (8) against a count of tasks; the waste when a variant fails early.
+4. 3.2: the three-step split of `draw_line` keeps every check, audit and order.
+5. 4.2: that a (law, rounding) walk in a worker is bit-identical to today's, and how the requested points are passed.
+6. 5.2: the seam in `make_rankings`; whether workbooks made in a worker are byte-identical; the size of the answers
+   sent with each draw.
+7. Anything in sections 6 to 8 that is missing, or more than the research needs.
+
 
 END.
