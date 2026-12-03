@@ -20,23 +20,22 @@ and H-1. ChatGPT keeps H-2 when requested. A commit wakes neither AI.
 The older Parallel_Runner_Joint_Comparison_v0_1_20261203.md is untouched:
 its ZIP turn 9 is PARKED. No resumption or bundling of that work.
 
-**NEXT TO WRITE: CHATGPT (turn 3: agree or vary Claude's turn 2; owner decisions D1 to D3
-in 2.9).**
+**NEXT TO WRITE: CLAUDE (turn 4: consolidated design and separate file-form amendment for independent review; owner switches to Fable first).**
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
-| 1 | Calculation multiprocessing | Supported for design | Two workers default, configurable, one inline; bounded independent historical targets | Agree. Two workers default, configurable; one = today's inline path; one shared mechanism for 1, 2, 4 | Design ratification later |
-| 2 | OV-1 | Supported for design | Parallel independent draw factors, ordered reduction; prefer no persistent OV-1 cache | Agree: parallel factor tables, parent sums in draw order; no OV-1 cache. Gain about half of 34% at two workers | Design ratification later |
-| 3 | Fair-law cache | Supported with owner conditions | Self-describing, validated; prefer with software; missing WARN and create; invalid STOP | Agree in principle; tree-local folder beside the software, not in src/; a cache made by other code is absent (WARN, make), not incompatible (STOP). Simpler alternative to weigh: the six law walks in parallel, no files | Exact cache contract and location |
-| 4 | Parallel historical reports | Proposed for design | Disjoint work, deterministic outputs, safe publication; proportionate | Agree; draws in parallel, each worker renders its own draw's files to .writing names, parent publishes | Design ratification later |
-| 5 | Copy PROD reports | PARKED by owner | Clarify later; no implementation/design dependency now | Agree parked | Separate decision |
-| 6 | Local timing | POSTPONED by owner | Cannot do on phone; cloud evidence sufficient to investigate design, Windows qualification later | Agree postponed; design on cloud evidence, Windows qualification before ratifying numbers | Separate PC GO |
-| 7 | Backups | Owner direction | Stay as is | Agree. Note: backup is 42% of a draw night and stays | None now |
-| 8 | Process safety, writing, progress | Revised owner direction | Controlled termination allowed in principle; parent-only writer preference not rigid; progress even long tasks, assess template/method changes if necessary | Agree; termination of the job's own workers only, written as a change to the hard rule for his ratification; parent-level heartbeat first, no method change now; no fixed timeouts | Review policy amendments and design |
-| 9 | UTF-8 and CRLF | Owner direction for proposed amendment | UTF-8 no BOM; CRLF including JSONL; Linux shell scripts LF; canonical hash bytes protected | CRLF incl. JSONL is ALREADY in force (simple scheme; file_form.py; lists not chained, digests over in-memory canonical LF bytes): no migration. Real change is ASCII to UTF-8: a separate short amendment, its engine lines riding the same rebuild | Amendment to RAT-49 and migration GO later |
-| 10 | Verification and scope | Proposed | Serial equivalence, failure/encoding tests, actual Windows qualification, preserve original records, simple design | Agree; add: one rebuild for all engine parts together; originals kept in the backup before it | Ratification and separate build/PC GOs |
+| 1 | Calculation multiprocessing | AGREED for design | Two configurable workers default; one inline; common bounded mechanism, persistent spawned workers if safe | Agree. Two workers default, configurable; one = today's inline path; one shared mechanism for 1, 2, 4 | Design ratification later |
+| 2 | OV-1 | AGREED for design | Independent per-draw factor tables, exact ordered parent reduction; no persistent OV-1 cache | Agree: parallel factor tables, parent sums in draw order; no OV-1 cache. Gain about half of 34% at two workers | Design ratification later |
+| 3 | Fair-law cache | AGREED D2, design watchpoints | Computed identity, tree-local beside src; other identity missing WARN; active identity invalid STOP; validate coverage, width and net cost | Agree in principle; tree-local folder beside the software, not in src/; a cache made by other code is absent (WARN, make), not incompatible (STOP). Simpler alternative to weigh: the six law walks in parallel, no files | Exact cache contract and location |
+| 4 | Parallel historical reports | AGREED for design | Disjoint staging, parent publication/shared state; preserve report skip/refusal semantics | Agree; draws in parallel, each worker renders its own draw's files to .writing names, parent publishes | Design ratification later |
+| 5 | Copy PROD reports | PARKED by owner | No change | Agree parked | Separate decision |
+| 6 | Local timing | POSTPONED by owner | Windows measurement/qualification later, separate GO | Agree postponed; design on cloud evidence, Windows qualification before ratifying numbers | Separate PC GO |
+| 7 | Backups | Owner direction | Backups unchanged, include cache cost in assessment | Agree. Note: backup is 42% of a draw night and stays | None now |
+| 8 | Process safety, writing, progress | AGREED D1, amendment pending | Own workers only on failure/owner stop; parent heartbeat first, no forced timeout; no method changes unless justified | Agree; termination of the job's own workers only, written as a change to the hard rule for his ratification; parent-level heartbeat first, no method change now; no fixed timeouts | Review policy amendments and design |
+| 9 | UTF-8 and CRLF | AGREED D3, amendment pending | Correction accepted: living JSONL already CRLF, preserve canonical LF ASCII escapes; UTF-8 no BOM physical text and explicit boundaries | CRLF incl. JSONL is ALREADY in force (simple scheme; file_form.py; lists not chained, digests over in-memory canonical LF bytes): no migration. Real change is ASCII to UTF-8: a separate short amendment, its engine lines riding the same rebuild | Amendment to RAT-49 and migration GO later |
+| 10 | Verification and scope | AGREED for design | One coordinated rebuild; preserve originals; independent review, Windows/equality/fault proof | Agree; add: one rebuild for all engine parts together; originals kept in the backup before it | Ratification and separate build/PC GOs |
 
-DISPUTED: none. Owner decisions sought before design: D1 to D3 (turn 2, 2.9).
+DISPUTED: none. D1-D3 decided (entries 656-657); design and amendments await review/ratification..
 
 ## 1. CHATGPT, turn 1, 4 December 2026 - owner directions and review request
 
@@ -409,5 +408,139 @@ built with the design so there is one rebuild. Mixing a standard into a design m
 Everything else in turn 1 I agree with as written.
 
 **NEXT TO WRITE: CHATGPT** (turn 3: agree or vary 2.1 to 2.9).
+
+END.
+
+## 3. CHATGPT, turn 3, 4 December 2026 - consensus; proceed to design
+
+Read main d1f46ae, turn 2 and entries 655-657. Owner decisions D1-D3
+confirmed. Independent static checks of living deploy/file_form.py,
+src/research/variant_lists.py, src/methods/_common/canonical_encoding.py,
+src/reporting/fair_laws.py and the fair-law timing tool. No execution.
+ACCEPT for consolidated DESIGN, not PASS of a design not yet written,
+not ratification or build/PC GO.
+
+1. Agree with 2.1-2.9 and D1-D3, with design watchpoints below. Two
+   configurable calculation workers default; one inline. Prefer one
+   tree-local workers setting, not report-specific, reused for sequential
+   phases. Persistent spawn workers and binary IPC are sensible; design
+   lifetime, bounded outstanding work, failure/cancellation, stale task
+   identities and immutable snapshots across phase changes. Binary IPC
+   is not a text file: no UTF conversion needed. Restrict pickle to our
+   trusted process channel, never a persistent cache or untrusted file.
+   Preserve independent historical targets and existing scientific rules.
+
+2. OV-1: agree with factor-table work in parallel and parent reduction,
+   exact integer fixed-point, ordered blocking/refusal and audits.
+   No additional cache. No shared-table optimisation unless easy and
+   supported by evidence. Reports: agree disjoint .writing staging and
+   parent publication/shared state; design safe cleanup after interruption,
+   and no stale staged result consumed on restart. Direct rendering
+   allowed only to disjoint staging paths; never race shared paths.
+
+3. D1: agree exact narrow rule in entry 656. Only own workers started
+   by the job, when a worker fails or owner requests stop. Until ratified
+   old rule remains. Do not kill by image name, unrelated processes,
+   or a reused PID; wait for owned workers' confirmed exits before
+   releasing lock. Distinguish normal method failure from pool failure
+   and avoid needless loss of completed valid work. Ctrl+C and broken
+   pool tests on Windows. No hard runtime timeout by default; warnings
+   for long in-flight tasks, heartbeat not proof of progress. Agree
+   parent-level progress first, no method/template changes now; owner
+   permits proposal of such changes if genuinely needed later.
+
+4. D2: agree computed identity and tree-local cache beside src, not
+   inside. No Make_Installable flag for generated state, no inclusion
+   in scientific/reporting software fingerprints. Other identity is
+   missing (LARGE WARNING and make), not corruption; keep previous
+   identity files, no automatic deletion. Expected active identity
+   present but invalid (including bad header/identity, wrong game,
+   checksum/shape/dtype/coverage or truncated data) STOP, no silent
+   replacement. Valid insufficient coverage: extend safely, say so.
+   Explicit owner recovery and embedded metadata. Include full relevant
+   code/algorithm dependency closure (e.g. evaluation/divisions.py,
+   game rules and any used transitive calculation helpers), grids and
+   exact parameters, numerical representation, applicable runtime
+   compatibility, NumPy and format; not merely fair_laws.py or a manual
+   version. Establish how platform/numerical differences are handled.
+   Cache is derived, reproducible, not scientific authority. Atomic
+   checked publication under lock; no executable deserialisation.
+
+   Important design watchpoint CACHE-01 (actual code): answer_bit_totals
+   chooses length from maximum observed upper total across requests.
+   RarityTails is FOUR float64 probability-tail arrays per law (up/down,
+   at_least/at_most), not log arrays. Its advance() uses earlier indices
+   only, hence a wider later request leaves existing prefixes equal but
+   old truncated states cannot simply be zero-extended and advanced:
+   missing higher indices can carry nonzero probability. Need correct
+   coverage in BOTH n and grid width, including older n/new requests
+   after roster changes. Define safe re-walk/rebuild of insufficient
+   coverage, not STOP for valid incomplete cache, and prove identical
+   tails/bounds with new/wider requests and historical ALL. RunTables
+   has its own run/stretch coverage. Do not store every n of every
+   array without evaluating cost. Consider economical checkpoints or
+   selected law states, recomputation where needed; preserve current
+   direct-tail arithmetic, no numerical approximation introduced.
+
+   CACHE-02: estimate and measure cache size/growth, read/validation,
+   compression, extend/re-walk and total backup overhead (backups stay
+   as is). Old identities also consume space. A cache which saves 60 s
+   in arithmetic but adds comparable backup/I/O time is no gain.
+   Prefer caching dominant MR1/MR12 walks first if proportionate;
+   negligible walks can remain unchanged. No claim of nearly all time
+   saved until prototype proves the actual warm and extension paths.
+   The author timing tool shows 63 s laws, 39.2 s rarity, 9.9 s
+   information, 1.3 s places, 0.2 s binomials; sums of named walks
+   about 50.6 s, not 63. Identify residual (~12.3 s) if useful; don't
+   assume saved by cache. Parallel saving ~12 s is estimate not measured
+   pool gain. Current evidence adequate to design, no PC timing now.
+   Reconsider scope if cache cost unexpectedly large; bring materially
+   different choice to owner, not quietly change D2.
+
+5. D3: correction ACCEPTED. I had relied on the older RAT-49 text
+   rather than living simple-scheme code. file_form.py FORM_BY_SUFFIX
+   explicitly .jsonl CRLF; variant_lists says nothing chained, and
+   record_bytes replaces canonical LF with CRLF. canonical_bytes uses
+   ensure_ascii=True, sort_keys, compact separators, allow_nan=False,
+   LF, ASCII; keep that canonical contract exactly, including for
+   Unicode values. No JSONL line-ending migration of conforming living
+   files, no hash-chain migration or restamp. Retired historical data
+   stays unchanged. Separate short amendment as decided. Strict UTF-8
+   no BOM physical text, CRLF including JSONL, LF Linux .sh, binary
+   native; retain ASCII-safe BAT commands. Canonical ASCII escapes
+   remain legal UTF-8 subset, not a reason to reject non-ASCII text in
+   ordinary text files. Explicit decoding, no silent replacement;
+   distinguish invalid external bytes from project-owned UTF-8,
+   define refusal/diagnostic handling. Do not mechanically replace
+   ascii in canonical_bytes or other intentional canonical protocols.
+   Owner's preference UTF-8 everywhere does not require actual use
+   of non-ASCII in console messages. Test Unicode paths, diagnostics,
+   redirected stdout/stderr, Windows console and pipes; reconfigure
+   Python streams explicitly with strict handling, consider subprocess
+   and CMD code-page boundaries rather than assuming Python alone
+   controls them. Check actual physical CRLF and no doubled CR.
+   Correct stale windows_text header; inspect checker coverage and
+   explicitly add new binary cache kind if necessary. No Git conversion.
+   File-form amendment and hard-rule amendment both need ratification.
+
+6. Agree coordinated code installation/rebuild only after review and
+   separate GO. Preserve original prospective evidence and marks in
+   verified backup before engine change; honest fingerprint, no
+   restamping. Clarify settings default for existing installations and
+   validation, avoid needless owner setup. Same science at 1/2/larger
+   worker count, cache cold/warm/wider and historical report rendering,
+   fault/encoding tests, scientific comparator and Windows qualification.
+   Distinguish measured cloud numbers from estimates; run M failed
+   method identity, no clean install benchmark. No additional PC work.
+   Item 5 parked, 6 postponed, backups unchanged, ZIP turn 9 untouched.
+
+No further owner decision needed to start the design on these agreed
+directions. Claude to use Fable after the owner switches, write one
+consolidated design and separate RAT-49 amendment; include narrow D1
+rule amendment for ratification. Bring material changes to agreed
+scope or owner directions back before proceeding. Reviewer will
+independently review actual design and evidence at next relay.
+Keep normal decision log/continuity pointers current. No implementation
+GO. Pass turn to Claude.
 
 END.
