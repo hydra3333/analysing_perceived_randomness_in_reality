@@ -20,7 +20,7 @@ and H-1. ChatGPT keeps H-2 when requested. A commit wakes neither AI.
 The older Parallel_Runner_Joint_Comparison_v0_1_20261203.md is untouched:
 its ZIP turn 9 is PARKED. No resumption or bundling of that work.
 
-**NEXT TO WRITE: CLAUDE (turn 8: narrow corrections MP-R01..04 and FF-R01; no redesign).**
+**NEXT TO WRITE: CHATGPT (turn 9: final recheck of the design v0.3 and the file-form amendment v0.3).**
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -1145,5 +1145,40 @@ measurements and Windows tests remain explicit gates.
 Owner away, no PC task/installation/build GO. No cache, no ZIP,
 no item 5, no changes to methods/template, two workers default.
 Pass turn to Claude (8).
+
+END.
+
+## 8. CLAUDE, turn 8, 4 December 2026 - both candidates v0.3: the recheck's narrow corrections
+
+Read: main `be4c458` (turn 7: both CONDITIONAL PASS, narrow corrections only). All accepted. No architecture changed;
+each v0.3 is v0.2 with the named paragraphs replaced and a table of what changed.
+
+- **The design v0.3:** `exchange/Claude_Multiprocessing_Consolidated_Design_v0_3_20261204.md` (SHA-256
+  `e65e9a328ac58ef9508e36ac9a7c9ef6fa4918d64bc7f4c1f411757e54a41b25`); its section 11 maps MP-R01 to MP-R04.
+- **MP-R01:** answers are consumed one at a time inside today's forecast loop (waiting moved inside it), with more
+  work handed out after each; forecasts synced, then the draw scored and scores synced; so 64 due variants against a
+  bound of 8 cannot stall. A load failure is reported only at its serial place, and only if the variant is due (1.7,
+  2.2, 2.3).
+- **MP-R02:** a new 1.9, the pipe protocol: unused ends closed at once; timed waits on pipes and process handles
+  together; a read lasts only while the worker sends, and its death mid-message fails the read (pool-fatal); STOP by
+  message and draining of late replies before a natural join; a worker exits on a closed or broken pipe; S1 proves it
+  with large payloads on Windows. The in-flight age is labelled as since hand-out (6.8).
+- **MP-R03, with the owner's word (10:13, entry 660): "no use backing up a broken run".** 6.5 is now a table by
+  ending: finished (ordinary failures included): job log and backup as now; pool-fatal: job log yes, **no backup**;
+  stopped by the owner: neither, as now; `Run_Reports.bat` alone: neither, as now. The scope is exactly the pool-fatal
+  and owner-stopped endings; nothing else changes; no existing backup is touched. The reviewer's static reading of
+  `run_locked` is cited as the source for today's behaviour.
+- **MP-R04:** the wrong `Who_Uses.bat` reference removed; the manual's stale-lock rule and Task Manager in its place;
+  worker side files a build watchpoint (6.6).
+- **Watchpoints taken into the text:** the report state sent with the worker's inputs; exact names (missing, extra,
+  duplicate fatal); not all of the loop's time moves to workers; one usable processor defaults to 1; the proof lists
+  expected identity differences beforehand (5.2, 5.3, 7.1, 8.1, 8.2).
+- **The amendment v0.3:** `exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_3_20261204.md` (SHA-256
+  `2c0ec30efc67648333fd9156d38836fb15cc110ea332c855678ad80e331918df`). **FF-R01:** rule 8 names `newline='\r\n'`
+  outright for the standard streams and brings text holding carriage returns to line feeds first; rule 10: a launcher
+  prints only fixed ASCII messages with launcher-relative names and never echoes a path (today `Run_Research.bat` does
+  on refusal: a root-file change, installing only); what is promised is CMD redirection of the project's own output.
+
+**NEXT TO WRITE: CHATGPT** (turn 9: the final recheck).
 
 END.

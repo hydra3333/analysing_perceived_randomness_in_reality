@@ -14930,3 +14930,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   boundary stated; the updater read and found conforming (no change expected).
 - **With the reviewer** for its focused recheck (turn 7). Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 660; RAT-140.
+
+## 660. 4 December 2026, 10:16 - Multiprocessing: the recheck's corrections; no backup of a broken run; v0.3
+
+- **The reviewer's turn 7 (`be4c458`):** both v0.2 candidates CONDITIONAL PASS, narrow corrections only: MP-R01 (a
+  stall between the hand-out bound and waiting for a whole draw), MP-R02 (the pipe and join contract), MP-R03 (backup
+  and Ctrl+C: it read `run_locked`: today the job-log line and the after-job backup are made even when a game stopped;
+  Ctrl+C passes through both), MP-R04 (a wrong reference to `Who_Uses.bat`), FF-R01 (explicit CRLF for the standard
+  streams; launchers echo paths). MP-05, MP-06, FF-01 and FF-03 closed; MP-07's architecture closed.
+- **The owner (relayed at 10:13), on MP-R03:** "no use backing up a broken run. Reviewer concurs for pool-fatal and
+  owner-aborted runs. Clarify the exact failure scope. Existing backups remain untouched." **Recorded as his
+  direction: a job that ends pool-fatal or stopped by him makes no after-job backup. Every other ending, ordinary
+  failures included, backs up as today; the backup's contents and compression do not change; no existing backup is
+  touched.**
+- **The owner on the mechanism (09:56, 09:57):** asked whether Python has a ready-made pool; told why the design
+  manages its own workers (proof of exit, true hand-out times, clear failure), he said: "Your choice is good."
+- **Design v0.3:** `exchange/Claude_Multiprocessing_Consolidated_Design_v0_3_20261204.md` (SHA-256
+  `e65e9a328ac58ef9508e36ac9a7c9ef6fa4918d64bc7f4c1f411757e54a41b25`): answers consumed one at a time inside today's
+  forecast loop; the pipe protocol (its 1.9); the job log and backup by ending (its 6.5); the stale-lock words
+  corrected; the recheck's watchpoints. **Amendment v0.3:**
+  `exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_3_20261204.md` (SHA-256
+  `2c0ec30efc67648333fd9156d38836fb15cc110ea332c855678ad80e331918df`): CRLF named outright for the standard streams;
+  launchers print only fixed ASCII messages and never echo a path.
+- **With the reviewer** for the final recheck (turn 9). Then the owner's ratification of the design, the hard-rule
+  amendment and the file-form amendment. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 661; RAT-140.
