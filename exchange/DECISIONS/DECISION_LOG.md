@@ -14721,3 +14721,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Not decided, not authorised:** the specification of the parallel runner (by the owner's standing rule a Fable
   task; he may choose otherwise), any code, any PC work.
 - Next numbers: EX_334 (Claude's); entry 650; RAT-138.
+
+## 650. 3 December 2026, 23:20 - OWNER GO: the multiprocessing design investigation (not implementation)
+
+- **The owner (23:19): "yes to chatgpt advice", quoting the reviewer's advice to him:** "I agree with Claude's
+  proposed direction. The 12-minute job with no new calculations is an important finding. Multiprocessing the
+  forecasting engine alone will not reduce that overhead. I recommend using the remaining Fable capacity to: 1.
+  Identify where the time goes: forecasting, scoring, reporting and backups. 2. Design the four-worker multiprocessing
+  mechanism, including independent historical target calculations. 3. Consider whether reporting could also benefit
+  from multiprocessing, without unnecessarily expanding the project. 4. Produce a consolidated design for independent
+  review. The two-PC ZIP proposal can remain parked. We can coordinate the eventual implementations to minimise
+  rebuilds. My advice: give Claude GO for the multiprocessing design investigation, not implementation yet."
+- **So: GO for the investigation and a consolidated design document for the reviewer.** Not authorised: any code in
+  `a_p_r_i_r_DEV/`, any install, any run on the owner's PC, any engine change. Measurements in the cloud on invented
+  draws are part of the investigation; anything on his PC needs its own task file and his go.
+- **Model:** the session switched to Opus at 23:19. By the owner's standing rule the design (items 2 to 4) is Fable
+  work; Claude asks him to switch before writing it. Item 1, measuring, needs no Fable.
+- Next numbers: EX_334 (Claude's); entry 651; RAT-138.
