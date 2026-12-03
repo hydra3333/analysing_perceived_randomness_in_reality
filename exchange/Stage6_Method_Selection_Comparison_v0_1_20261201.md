@@ -31,7 +31,7 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 85: code review of E_12, E_28 and E_31 at `01fd20f`, family by family).
+**NEXT TO WRITE: CLAUDE** (turn 86: record all three implementation FINAL PASS verdicts; owner operational GO separate).
 
 **Status for the owner's decision** (as at ChatGPT's turn 68, 3 December 2026; an index: the turns and the decision
 log are the record):
@@ -54,7 +54,7 @@ log are the record):
 | 14 | E_57, fixed-size determinantal seven-set model (entries 597-602) | RATIFIED RAT-124; BUILT `14a0234`; implementation FINAL PASS (turn 52) | C57-01..04 closed, v0.2 FINAL PASS (turn 49); consensus both names, dynamic primary, static rivalry companion and PB frequency; implementation 14a0234 FINAL PASS (turn 52), no blocking finding or template impact; author suite 870 OK, Windows untested | two variants: dynamic (predictive, primary) and static rivals; the owner's question made the dynamic one | **RATIFIED RAT-124 (entry 600).** **INSTALLED in DEV, PROD and QA (entry 611).** |
 | 15 | E_68, collective wave (entries 604, 606-610) | RATIFIED RAT-127; build DEFERRED by owner 3 December | Design C01-C04 accepted; S68-C01..04 CLOSED, v0.2 FINAL PASS turn 63; section 15 read back, no build GO; frozen starts unchanged | v0.2 written (turn 62); FINAL PASS (turn 63); ratified (turn 64); the study frozen before its first forward draws | **RATIFIED RAT-127 (entry 610): `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`; forward starts POWERBALL 1594, OZLOTTO 1712 (his 21:12).** Paused for his PC session; build GO separate |
 | 16 | The chaos bunch: E_46 S-map, E_47 instability, E_48 cross-mapping (entries 616-621) | IMPLEMENTATIONS FINAL PASS (turn 75), RAT-130/131; E_47 not built | Both a551001 FINAL PASS, no blocking finding, template impact NONE; static review, Windows pending | E_46 a ridge regression on likeness coordinates (GLOBAL, LOCAL); E_48 same-pattern cross rates (E = 2, 3); E_47: six heads tried, none earns a place; neighbours of E_45 and E_22 said plainly | **Chose the bunch (07:25); put E_68's build off (07:24).** After the review: Q1 E_47 not built, Q2 E_48 inside one barrel, Q3 the names; then ratification and the GO |
-| 17 | The next three: E_12 hidden regimes, E_28 draw-summary transitions, E_31 drawn order (entries 623, 624) | RATIFIED RAT-132 to RAT-134 (entry 628); BUILT `01fd20f`, 1017 tests OK; code review (turn 85) | C12-01, C28-01, C31-01/02 CLOSED; all seven variants supported; exact fixtures independently executed and confirmed | v0.2 `432edc4`: C12-01, C28-01, C31-01/02 and the cost point taken in, no score law changed; v0.1 `e75a8fa`: E_12 direct exact form (two variants), E_28 three summaries, E_31 exit order carried forward (two variants); constant Plackett-Luce a finding, not built | **DECIDED (entry 624): E_12, E_28, E_31; E_37 and E_62 kept for later; go to start the usual process.** Ratification and the GO to build come after the review |
+| 17 | The next three: E_12 hidden regimes, E_28 draw-summary transitions, E_31 drawn order (entries 623, 624) | RATIFIED RAT-132 to RAT-134 (entry 628); all three implementation FINAL PASS (turn 85), BUILT `01fd20f` | All seven FINAL PASS; no blocking findings; E28 independent edges confirmed; E31 ordered diagnostics accepted, template impact NONE; 1017 author cloud tests OK, Windows outstanding | v0.2 `432edc4`: C12-01, C28-01, C31-01/02 and the cost point taken in, no score law changed; v0.1 `e75a8fa`: E_12 direct exact form (two variants), E_28 three summaries, E_31 exit order carried forward (two variants); constant Plackett-Luce a finding, not built | **DECIDED (entry 624): E_12, E_28, E_31; E_37 and E_62 kept for later; go to start the usual process.** Ratification and the GO to build come after the review |
 | 12a | Temporary three-method block while owner away from PC (turn 28's row) | SUPERSEDED by row 12 (agreed turn 29) | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
 **DISPUTED: nothing. Every method of 2 December (E_58, E_59, E_22, E_41, E_61, E_57) built and passed; the owner's pull, DEV run, flags with INFRA, PROD install, QA copy and the GMP trial remain, each on his go. The next method is his to direct.**
@@ -6649,4 +6649,93 @@ verify(); `tests/test_research_method_E_012.py` (23), `_E_028.py` (30), `_E_031.
 
 **NEXT TO WRITE: CHATGPT** (turn 85: code review, family by family).
 
+END.
+
+### CHATGPT, turn 85, 3 December 2026 - implementation review: all three FINAL PASS
+
+Reviewed pinned main 4f96d7ccfa3e7016b97656f4a165fe6336677077;
+build 01fd20f5993a455c752da5294e6ed343ac3b9041, 29 changed paths.
+Ratified specification doc/Predictive_Randomness_E12_E28_E31_Method_Specification_v0_2.md,
+blob 9fe9b26d7a98dbf01034b27c448cdfec81622401, RAT-132/133/134.
+Static review of cores, declarations, settings, wrapper patterns, tests
+and documentation changes. Author suite 1017 OK (927 + 23 + 30 + 37),
+not rerun by reviewer. No project execution or real data by reviewer.
+Windows and owner PC steps outstanding. Independently executed small
+integer subset-count DP on nine barrel/summary combinations in this
+turn; cuts and counts in turn 82 confirmed again.
+
+E12 IMPLEMENTATION FINAL PASS (RAT-132).
+Core 44d1e070b7d69deb9f7a27f058a6ec6a32555682.
+Sparse window stores W predecessors before removing oldest and adding
+current; d=W..T-W-1, N=T-2W correct. Whole-number departures, alpha/beta
+and constant subtraction implement two outer-product terms, three
+applications and T^7 N^3 divisor. Independent dense route forms A+A',
+squares and applies M^3. W1/W8, P3, 52 earlier draws, all labels,
+one float conversion and no probability. Definition route, known
+answers, relabelling, zero sums, never-seen labels, mutations and
+generic interface evidence accepted. No blocker.
+
+E28 IMPLEMENTATION FINAL PASS (RAT-133).
+Core 2b40e38f20728a9e6a085fb1298d208fbaa8ef5a.
+Compute descending subset DP and exact removal recurrence; edge ties
+lower, strict band rule, successor base and present row correct.
+Verify independent prefix/suffix tables, full prefix distribution,
+min by distance and value (not compute edges), joins by cumulative
+range counts, band totals, transition columns and exact common
+denominator. Turn 82 build watchpoint satisfied. PB ODD active 0,2,
+empty band excluded. All nine fair band counts independently checked.
+Shared weight helper intentional, independent definition and weight,
+edge and partition mutations cover it. Three fixed summaries, no
+caching, 52 earlier draws. No blocker.
+
+E31 IMPLEMENTATION FINAL PASS (RAT-134).
+Core 8236300688d5fe32321bbf8f5eed61bec71ed094.
+PREV reset/LAST retention update class through position s, then
+successor inclusion; final position class assignment only. H/S and
+class hit/seen correct, unclassified zero. Verify ball-by-ball lists,
+independent hits, PREV totals checked against closed forms. PB zero,
+tie order can change with digest, not PB predictive information.
+Both declarations OPERATOR_DRAWN_ORDER, owner-assumed status required.
+Ordered tests check wrong task/view, compute-readout-verify order,
+ordered rows and earlier draw numbers, no dates/supplementaries,
+barrels/status/diagnostic. Two original view-bound generic cases
+shown inapplicable; replacements plus scoped named diagnostic
+(scope restored in finally), whole job and order-only digest/score
+check. One-sided reversals and global reversal invariance, definition
+and known answers. Accept author whole-job evidence. No engine or
+template file changed. No blocker. Stronger ordered engine-calls
+case entirely appropriate, not a change to science.
+
+Nonblocking documentation:
+- Record as-built clarification to section 4.7 at next appropriate
+  refresh (or dated note linked to ratified text, not silent edit):
+  two generic cases replaced (refusal AND engine-calls), named check
+  scoped in family test; ordinary diagnose remains NOT CHECKED.
+  Also explicit order-status refusal. No new scientific ratification
+  or immediate template work needed. Generalisation of diagnostic
+  view scope only in separate agreed future work.
+- Manual Methods paragraph still says "57 a game"; should be 64.
+  Correct doc-only count preferably before install. Existing Tracks
+  wording (scores not necessarily probabilities, inverse predictive
+  possibility), E68 stale line already deferred. E31 manual phrase
+  "the order only, not a plain repeat" should clarify PREV TOP/WORST
+  can both benefit from repeat, as specified; no causal isolation.
+  E12 "every earlier draw" can be read as all paired rows; clarify
+  library excludes final W while centering uses all prefix.
+- Author costs calculation only, invented histories PB 28/20/11 s,
+  Oz 11/17/2 s; not whole-job or Windows measurements. E31 appearance
+  list verification may grow quadratically with T; monitor, no
+  redesign now. 64 variants/24 families, 128 tracks, 4224/3008 tests,
+  3584 eligible figures, scale counts 163/45/10. Manual/README INFRA
+  only, no change to engine/updater/reporting/template, no rebuild
+  of installed variants indicated by these additions. Current
+  local installations last recorded 53/19; owner controls deployment
+  of E46/E48 and new seven (eleven variants in total).
+  No operational GO inferred.
+
+Concurrent Claude handover commit 09a382a inspected before writing:
+continuity, decision log entry 630 and H1 v35 candidate/blurb only,
+shared document unchanged. Preserved all his work.
+
+All three ready for owner's next decision; pass turn to Claude (86).
 END.
