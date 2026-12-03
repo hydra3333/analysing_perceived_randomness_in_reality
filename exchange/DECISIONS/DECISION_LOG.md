@@ -14681,3 +14681,43 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - The report-file figure counts files whose bytes changed (entry 13200's note in this log's own words: "not the files
   held"); two more a game after a copy than after PROD's own job is of the kind seen before.
 - Next numbers: EX_334 (Claude's); entry 649; RAT-138.
+
+## 649. 3 December 2026, 23:15 - OWNER: the two-PC design is postponed; multiprocessing first. Claude's turn 9 parked
+
+- **The owner (23:14):** "can we postpone this and do multiprocessing first since there is not much fable left." **So:
+  Claude's turn 9 (its answer to the reviewer's turn 8, `eba3d07`) is postponed, and the two-PC ZIP specification with
+  it. Nothing of it is withdrawn.** The proposal v0.2 and the reviewer's CONDITIONAL PASS with findings TPC-01 to
+  TPC-09 stand as they are, waiting. The shared document still says NEXT TO WRITE: CLAUDE (turn 9); Claude has not
+  written in it.
+- **Claude's positions on turn 8, in brief, so that the reading is not lost (to be written out in turn 9 when it is
+  taken up):** (1) Q2 / TPC-01: agreed, YES on the reviewer's conservative boundary: the full inventory and its hash
+  stay for approval, installing and copying (its code finding checked: `infrastructure_files` feeds both
+  `tree_parts.infrastructure_paths` and `install_tools.plan_infrastructure`); a separately named, versioned scientific
+  fingerprint that includes everything by default and leaves out only an enumerated list (candidates `settings.py`,
+  `tree_lock.py`, `backup.py`), each with its rationale and fault tests; Claude's "cannot change a single forecast"
+  was too strong and is withdrawn. (2) TPC-02: agreed, and Claude would go one step further: nothing from an archive
+  is ever executed; the installing and copying code is the tree's own installed and approved code, a part of its own
+  with its own fingerprint as the updater and the reporting part are; v0.2's "the installing program travels in the
+  package" is withdrawn. (3) TPC-03, 04, 07, 08, 09: agreed as written. Claude's overstatements corrected: v0.2
+  section 6 ("the only things that can come to differ"), story E ("move its folder, nothing else": the Python
+  environment is rebuilt after a move), 8.4 ("far below what the reports print"), and "about 50 minutes" as if
+  measured. (4) TPC-05: agreed, including that two PRODs are never pooled as independent evidence and that "made
+  before its result" means before the result was on file in that tree. Tonight's eleven forecasts for Powerball 1594
+  were made in PROD between 18:21 and 18:37 local time (entry 648). (5) TPC-06: Claude would propose to the owner a
+  small latch for unattended runs only: a job that ends in a STOP leaves a marker, and the scheduled form refuses to
+  start until he has cleared it, so that a Scheduled Task never tries a stopped updater again by itself. His choice.
+  (6) The reviewer's note that the parallel runner is not to be bundled with the settings change merely to save a
+  rebuild: agreed.
+- **Multiprocessing first: what that means (Claude to the owner).** The two pieces of work do not depend on each
+  other: the parallel runner can be specified, built and used on the 3900X with today's three trees; only putting a
+  PROD on the i5 needs the ZIP work. The design agreed in turns 1 to 4 of the comparison is on file (work handed out
+  in ordered windows; the parent passes its own snapshot of the results and alone writes, in draw order; a worker is
+  never ended; the serial path kept as the reference; the same bytes as the serial run). It is an engine change: one
+  recalculation in each tree and the status of the few "made before" lines (the owner's decision, row 9). **Evidence
+  to weigh first (entry 648):** tonight a job that calculated nothing took about twelve minutes writing reports and
+  its backup, so on today's roster most of a job's time is not method calculation; what the parallel runner speeds up
+  is the walk-forward of new methods at an install, a full recalculation, and the long-running methods to come. A
+  timing of where a job's time goes can be had cheaply from the local runner on a scratch copy, with no Fable.
+- **Not decided, not authorised:** the specification of the parallel runner (by the owner's standing rule a Fable
+  task; he may choose otherwise), any code, any PC work.
+- Next numbers: EX_334 (Claude's); entry 650; RAT-138.
