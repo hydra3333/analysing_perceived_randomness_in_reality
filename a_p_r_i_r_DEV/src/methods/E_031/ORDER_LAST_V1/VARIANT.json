@@ -1,0 +1,23 @@
+{
+  "family": "E_031",
+  "variant": "ORDER_LAST_V1",
+  "title": "E_31 - Plackett-Luce Sequential Selection (the order carried forward)",
+  "description": "Variant ORDER_LAST_V1: a ball's class its exit position at its latest appearance, however long ago; its fixed settings are the ORDER_LAST_V1 line of E_031/variants.py; the calculation is E_031/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "OPERATOR_DRAWN_ORDER",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_031/__init__.py",
+    "E_031/core_v1.py",
+    "E_031/variants.py"
+  ]
+}

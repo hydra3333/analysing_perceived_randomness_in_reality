@@ -53,8 +53,13 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
   reviewed (FINAL PASS, 2 December 2026). All 53 were installed in DEV, QA and PROD on 2 December 2026.
 - **E_46 and E_48 (RAT-130 and RAT-131),** the chaos-theory pair: the S-map (a restricted likeness-coordinate
   S-map-inspired regression) and cross-mapping inside one barrel, `src\methods\E_046\` and `E_048\`, two
-  variants each (3 December 2026), for the reviewer's reading. E_47 is not built (a finding, recorded in their
-  specification). DEV holds 57 methods in 21 families; QA and PROD hold 53 until these are installed there.
+  variants each, reviewed (FINAL PASS, 3 December 2026). E_47 is not built (a finding, recorded in their
+  specification).
+- **E_12, E_28 and E_31 (RAT-132 to RAT-134):** hidden regimes in a direct, exact spectral form (no fitted model),
+  Markov transitions of three draw summaries, and the first method on the drawn order (the exit order carried to
+  the next draw, on the owner's assumption that the published sequence is the drawn order), `src\methods\E_012\`,
+  `E_028\` and `E_031\`, seven variants (3 December 2026), for the reviewer's reading. DEV holds 64 methods in 24
+  families; QA and PROD hold 53 until the later ones are installed there.
 
 ## The settings file, and how a tree knows which tree it is
 

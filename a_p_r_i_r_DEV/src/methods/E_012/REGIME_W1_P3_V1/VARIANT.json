@@ -1,0 +1,23 @@
+{
+  "family": "E_012",
+  "variant": "REGIME_W1_P3_V1",
+  "title": "E_12 - Hidden Markov Propensity Regimes (the spectral form; regime-inspired)",
+  "description": "Variant REGIME_W1_P3_V1: the present evidence the last draw; the link matrix applied three times; its fixed settings are the REGIME_W1_P3_V1 line of E_012/variants.py; the calculation is E_012/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_012/__init__.py",
+    "E_012/core_v1.py",
+    "E_012/variants.py"
+  ]
+}
