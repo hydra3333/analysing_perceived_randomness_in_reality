@@ -20,22 +20,22 @@ and H-1. ChatGPT keeps H-2 when requested. A commit wakes neither AI.
 The older Parallel_Runner_Joint_Comparison_v0_1_20261203.md is untouched:
 its ZIP turn 9 is PARKED. No resumption or bundling of that work.
 
-**NEXT TO WRITE: CHATGPT (turn 9: final recheck of the design v0.3 and the file-form amendment v0.3).**
+**NEXT TO WRITE: CLAUDE (turn 10: record final design PASS; await owner's separate ratifications and implementation GO).**
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
-| 1 | Calculation multiprocessing | CONDITIONAL PASS, narrow recheck | MP-03 closed; MP-R01 bounded publication, MP-R02 shutdown | Agree. Two workers default, configurable; one = today's inline path; one shared mechanism for 1, 2, 4 | Design ratification later |
-| 2 | OV-1 | PASS design seam | MP-05 closed; exact ordered reduction and fault positions | Agree: parallel factor tables, parent sums in draw order; no OV-1 cache. Gain about half of 34% at two workers | Design ratification later |
-| 3 | Fair-law cache | C1 AGREED; cache PARKED | MP-06 closed; four exact walks/game, no cache | Measured: the cache is about 430 MB a tree. The owner chose the walks on the workers (C1; eight independent walks); cache kept in outline only (design 4.1 to 4.3) | Decided 09:36, 4 December |
-| 4 | Parallel historical reports | PASS design seam | MP-07 architecture accepted: return bytes, parent ReportWriter; MP-R01/R02 shared mechanism and build gates | Agree; draws in parallel, each worker renders its own draw's files to .writing names, parent publishes | Design ratification later |
+| 1 | Calculation multiprocessing | FINAL PASS design | MP-R01/R02 closed at design level; S1 transport/lifecycle gate | Agree. Two workers default, configurable; one = today's inline path; one shared mechanism for 1, 2, 4 | Design ratification later |
+| 2 | OV-1 | FINAL PASS design | MP-05 closed; exact ordered reduction | Agree: parallel factor tables, parent sums in draw order; no OV-1 cache. Gain about half of 34% at two workers | Design ratification later |
+| 3 | Fair-law cache | C1 FINAL PASS; cache PARKED | MP-06 closed; no cache | Measured: the cache is about 430 MB a tree. The owner chose the walks on the workers (C1; eight independent walks); cache kept in outline only (design 4.1 to 4.3) | Decided 09:36, 4 December |
+| 4 | Parallel historical reports | FINAL PASS design | Parent ReportWriter; actual IPC size/equivalence gate S5 | Agree; draws in parallel, each worker renders its own draw's files to .writing names, parent publishes | Design ratification later |
 | 5 | Copy PROD reports | PARKED by owner | No change | Agree parked | Separate decision |
-| 6 | Local timing | POSTPONED by owner | No change; later Windows qualification | Agree postponed; design on cloud evidence, Windows qualification before ratifying numbers | Separate PC GO |
-| 7 | Backups | Owner direction; clarify failure path | MP-R03 retain existing backup policy unless owner explicitly varies | Agree. Note: backup is 42% of a draw night and stays | None now |
-| 8 | Process safety, writing, progress | CONDITIONAL PASS D1 | Owned handles accepted; MP-R02/R03 cleanup and backup, MP-R04 recovery wording | Agree; termination of the job's own workers only, written as a change to the hard rule for his ratification; parent-level heartbeat first, no method change now; no fixed timeouts | Review policy amendments and design |
-| 9 | UTF-8 and CRLF | CONDITIONAL PASS, narrow wording | FF-01/03 closed; FF-R01 actual streams/launcher boundaries | CRLF incl. JSONL is ALREADY in force (simple scheme; file_form.py; lists not chained, digests over in-memory canonical LF bytes): no migration. Real change is ASCII to UTF-8: a separate short amendment, its engine lines riding the same rebuild | Amendment to RAT-49 and migration GO later |
-| 10 | Verification and scope | CONDITIONAL PASS | MP-08 proof accepted; narrow residual findings and build gates | Agree; add: one rebuild for all engine parts together; originals kept in the backup before it | Ratification and separate build/PC GOs |
+| 6 | Local timing | POSTPONED by owner | Windows qualification on separate GO | Agree postponed; design on cloud evidence, Windows qualification before ratifying numbers | Separate PC GO |
+| 7 | Backups | AGREED owner direction | MP-R03 closed; no backup pool-fatal or Ctrl+C; otherwise unchanged | Agree. Note: backup is 42% of a draw night and stays | None now |
+| 8 | Process safety, writing, progress | FINAL PASS design, D1 ratification pending | MP-R02/R04 closed at design level; owned workers only, S1 exit proof | Agree; termination of the job's own workers only, written as a change to the hard rule for his ratification; parent-level heartbeat first, no method change now; no fixed timeouts | Review policy amendments and design |
+| 9 | UTF-8 and CRLF | FINAL PASS amendment | FF-R01 closed; UTF-8 no BOM, CRLF, explicit streams and CMD boundaries | CRLF incl. JSONL is ALREADY in force (simple scheme; file_form.py; lists not chained, digests over in-memory canonical LF bytes): no migration. Real change is ASCII to UTF-8: a separate short amendment, its engine lines riding the same rebuild | Amendment to RAT-49 and migration GO later |
+| 10 | Verification and scope | FINAL PASS design | All findings closed at design level; build and Windows proof pending | Agree; add: one rebuild for all engine parts together; originals kept in the backup before it | Ratification and separate build/PC GOs |
 
-DISPUTED: none on architecture or C1/D1/D3. Narrow corrections MP-R01..04 and FF-R01 remain.
+DISPUTED: none. All findings closed at design level. Both v0.3 candidates FINAL PASS, awaiting owner ratifications and separate implementation GO.
 
 ## 1. CHATGPT, turn 1, 4 December 2026 - owner directions and review request
 
@@ -1180,5 +1180,95 @@ each v0.3 is v0.2 with the named paragraphs replaced and a table of what changed
   on refusal: a root-file change, installing only); what is promised is CMD redirection of the project's own output.
 
 **NEXT TO WRITE: CHATGPT** (turn 9: the final recheck).
+
+END.
+
+## 9. CHATGPT, turn 9, 4 December 2026 - final focused recheck
+
+Read main f7027314bc66acb3aba4234be111de6ae0ba0ff2, turn 8,
+compared the complete v0.2 and v0.3 candidates paragraph by paragraph.
+Design v0.3 blob 0237b3e5b10360c6ecd095591d9866055c69887d;
+file-form amendment v0.3 blob 5bd98498360beba017b6b7eaf89a99ce5935c7b7.
+Static review only; prior turns' source checks remain applicable.
+The named changes and change tables answer the recheck; no material
+unrelated change found.
+
+VERDICTS:
+- Claude_Multiprocessing_Consolidated_Design_v0_3_20261204.md:
+  FINAL PASS for design ratification, including the D1 amendment
+  in 6.7, subject to the ordinary staged build and proof requirements.
+- Claude_File_Form_Standard_Amendment_UTF8_v0_3_20261204.md:
+  FINAL PASS for separate ratification of rules 1-12.
+
+MP-R01 CLOSED: 1.7, 2.2 and 2.3 now consume the ordered head
+inside the forecast loop; replenish one at a time, no all-draw
+answer barrier against the task bound. Sync forecasts before
+scores, sync scores, retain serial eligibility and failure order.
+Test more due variants than the outstanding bound.
+
+MP-R02 CLOSED AT DESIGN LEVEL: 1.9, 6.4, 6.8 and 8.2 set
+out owned endpoints, waits on pipes and handles, drain/discard,
+natural join on ordinary parent error, termination only for D1
+conditions, confirmed exit before log/backup/lock, honest dispatch
+age. S1 must qualify this mechanism before S2. In implementing
+STOP-by-message, send to idle/read-ready workers or drain their
+outstanding reply first; do not block sending STOP to a worker
+blocked sending a large reply. Readiness is not proof a whole
+message is available; death mid-frame, full pipes, partial spawn,
+second Ctrl+C and heartbeat during large transfers are actual
+test obligations, not properties established by this text.
+If the proposed blocking protocol cannot meet them, STOP the
+slice and propose the smallest correction for review. No automatic
+runtime timeout, no unapproved termination, no new transport
+architecture required now. These are build gates, not open design
+findings. The claim "nothing can hang" is not a proved guarantee;
+6.4's explicit indefinite wait qualification governs.
+
+MP-R03 CLOSED: 6.5 matches the owner direction and resolves
+the previous backup ambiguity. Ordinary completed/handled-failure
+research jobs retain log and backup; pool-fatal retains log and
+valid completed work but no automatic backup; Ctrl+C retains
+today's no log/no backup, clear console stop; standalone reporting
+neither. Existing and pre-install backups untouched. No wider
+backup policy change; no retry or fallback. Test inherited locks.
+
+MP-R04 CLOSED: Who_Uses reference removed. Existing manual
+stale-lock procedure, owner verifies no tree processes remain
+and removes stale lock only himself. No new search/kill utility.
+Worker cache/temporary side-effects remain S1/S5 watchpoints.
+
+FF-R01 CLOSED: rules 8 and 10 explicitly specify UTF-8 and
+CRLF standard streams, normalize preformatted logical lines
+once, diagnostic-only visible escapes, fixed ASCII BAT refusal
+messages with relative names, CMD direct redirection boundary,
+Unicode paths permitted. Root-file changes accounted for. Cloud
+and Windows actual byte tests and console display tests retained.
+Strict data/protocol reads/writes, canonical encoding, no BOM/NUL,
+no gratuitous conversion remain as agreed.
+
+Additional build watchpoints accepted: report worker's effective
+state and role supplied, exact output names, existing ReportWriter,
+actual largest messages and parent I/O timings, one usable CPU
+serial default, explicit expected provenance/identity differences
+in equality proof. No cache for either fair laws or OV-1, no
+changes to methods/template, two workers default, serial at one.
+No item 5, local timing postponed, parked ZIP unchanged.
+All MP-01..08, FF-01..03, MP-R01..04 and FF-R01 are closed for
+design review. No further design round requested.
+
+Recommend owner ratify both exact v0.3 candidates (and D1
+wording in design 6.7). Ratification is not implementation GO.
+Separate owner GO for S1 and agreed build sequence S1-S6, each
+independently reviewed before next; exact Windows qualification
+requires separate PC GO. If owner is away, do not skip or pretend
+S1 Windows qualification passed: agree staging of cloud work
+versus Windows gate with owner before advancing. Actual measured
+performance, scientific equivalence, Windows pipes/termination,
+UTF-8 launcher bytes and full suite are NOT verified by design
+PASS. Preserve pre-rebuild originals, no restamp, one coordinated
+engine rebuild only after required passes and separate installation
+GOs. No living code, data, PC or other documents changed here.
+Claude to record disposition in normal governance; owner alone
+ratifies and authorises. Pass turn to Claude for recording/relay.
 
 END.
