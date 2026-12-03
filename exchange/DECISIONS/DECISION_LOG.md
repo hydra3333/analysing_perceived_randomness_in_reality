@@ -14295,3 +14295,43 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   decide the engine change on the i5's numbers and the first truly long-running method's specification, with the marks
   decision first. Not authorised: any code, any PC work, any move.
 - Next numbers: EX_334 (Claude's); entry 636; RAT-137.
+
+## 636. 3 December 2026, 13:49 - OWNER DIRECTION: DEV on the 3900X, PROD on the i5, transfer by ZIP; Claude's turn 5
+
+- **The owner's direction (to Claude, 13:37), for joint consideration; design discussion only, no implementation GO:**
+  "1. DEV remains on the 3900X, with PROD principally on the i5-4670. 2. I favour ZIP-based transfer between machines:
+  Export PROD data to ZIP. Import PROD data from ZIP. Import PROD software from ZIP. Install approved DEV software
+  from ZIP. Reuse existing infrastructure wherever practical and retain existing local commands. 3. I agree in
+  principle to revoking the SUBST prohibition. ChatGPT concurs, provided actual resolved paths are used for identity,
+  overlap, locking and safety checks. Symlinks and junctions remain prohibited. 4. Please jointly investigate these
+  requirements, including fingerprint/rebuild implications, preservation of existing scientific records and minimum
+  administrative overhead. Consider whether ZIP-based installation removes the need for a deployment-only DEV checkout
+  on the i5."
+- **The reviewer's turn 4 (`d8dfd63`), recorded:** row 15's code reading confirmed (the realpath refusal of a
+  substituted drive; `same_places` and local child execution; a backup tied to role and path, not to a PC); no
+  whole-system move (DEV stays on the 3900X); it proposed a deployment-only DEV-role clone on the i5; R1 to R5 agreed
+  or varied as it sets out. Claude accepts turn 4; its "move all three trees" of turn 3 is withdrawn.
+- **Claude's turn 5** (`exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md`; rows 13 and 15 updated, rows 16
+  to 18 new; section 1 marked superseded). **Findings from the code:** a tree's backup ZIP already is the export, made
+  by every job, and holds PROD's data and software; the working parts of Install and of Copy_From_PROD take plain
+  folders (trial: the install planner works from DEV's software unpacked from a ZIP, 315 files, 0.65 MB;
+  `exchange/CLAUDE_WEB_TOOLS/parallel/trial_install_from_unpacked_zip.py` and its output); flags are judged by
+  content, so they survive a ZIP and catch an altered file; Install, Restore and Retire are DEV's commands, run from
+  outside the tree they change; `settings.py` is an engine file, so revoking the SUBST refusal changes the engine's
+  fingerprint (every tree makes everything again; the "made before" marks are reset); `deploy/` and DEV's launchers
+  are in no fingerprint; each line records the role and the typed tree path where it was computed, never the PC.
+- **Claude's proposals P1 to P7, for the reviewer's turn 6:** DEV and QA on the 3900X, PROD on the i5 with its
+  backups, the same six typed paths on both PCs; real drive letters on the i5 now; the transfer by PROD's own backup
+  ZIP (into DEV and QA by `Copy_From_PROD` given a ZIP) and by a package of DEV's flagged software, all new code
+  DEV-only and in no fingerprint; on the i5 a small deployment folder in the DEV role filled only from packages (no
+  Git, no tests, no flagging there), so that Install, Restore and Retire run unchanged; the cutover as its own written
+  procedure on his approvals, proved by a job that makes nothing again and by the comparison tool, the old PROD
+  renamed aside, the cutover draws recorded; SUBST revoked with the next engine change made for another reason, the
+  marks decision first; nothing delays tonight's install.
+- **Seen on main while this was written (`70a88ba`, `5e2ccb9`, 13:43):** the reviewer published H-2 v35 and its blurb
+  in `doc/HANDOVER/`, saying the owner pre-ratified it in the reviewer chat and that Claude records its RAT number and
+  pointers. The owner has not yet said so to Claude; Claude records the ratification (RAT-137) and moves the pointers
+  on his word. Until then the continuity note still names H-2 v34.
+- **Not decided, not authorised:** any code, any PC work, any move, any engine change. The owner's decisions follow
+  the reviewer's turn.
+- Next numbers: EX_334 (Claude's); entry 637; RAT-137.

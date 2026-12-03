@@ -10,7 +10,8 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 635: the owner wants PROD mainly on the i5; runner question reopened).
+**Last updated:** 3 December 2026 (entry 636: the owner's direction, DEV on the 3900X, PROD on the i5, ZIP transfer;
+Claude's turn 5).
 
 ## For the owner: NOW
 
@@ -41,12 +42,15 @@ history and the decision log, entries 537 to 602.)
   drawn-order view; it works in the engine (interface check, job, digest). DEV on GitHub: 64 methods in 24
   families; his trees 53 in 19. **Code FINAL PASS for all three (turn 85, entry 631): eleven variants in five
   families (E_46, E_48, E_12, E_28, E_31) await his install, on his go.** He is on his phone.
-- **The owner's aim (13:25, entry 635): run PROD mainly on the old four-core i5-4670, long-running methods to
-  come; "the 3900x is starting to get tired".** Both AIs had agreed "no engine change on today's system" (turn 2
-  of the comparison); on his premise rows 11 and 13 are reopened (Claude's turn 3; the reviewer's turn 4 next).
-  As built the three trees live on one PC at real paths (no SUBST; a backup restores only into its own path):
-  the simplest route is the whole living system on the i5 at the same real drive letters, by the existing
-  backups, as a small project of its own on his approvals. Measure the i5 first.
+- **The owner's direction (13:37, entry 636): DEV stays on the 3900X, PROD principally on the old four-core i5-4670
+  (long-running methods to come; "the 3900x is starting to get tired"); transfer between the PCs by ZIP; the SUBST
+  refusal revoked in principle. Design discussion only: no implementation GO.** Claude's turn 5 of the comparison
+  proposes (P1 to P7): DEV and QA on the 3900X, PROD and its backups on the i5 at the same typed paths (real drive
+  letters now); PROD's own backup ZIP is the export and `Copy_From_PROD` learns to take it; DEV makes a package of its
+  flagged software; on the i5 a small deployment folder in the DEV role, filled only from packages, runs Install,
+  Restore and Retire unchanged; all new code DEV-only, in no fingerprint, nothing made again, marks kept; SUBST with
+  the next engine change (`settings.py` is an engine file); the cutover its own procedure. The reviewer's turn 6 next,
+  then his decisions.
 - **The parallel-runner investigation (entry 633):** both independent views are in and the comparison is open,
   `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (the reviewer's turn 2 next). Claude's measured
   view: feasible and safe, but not worth an engine change now (a draw is seconds, an install minutes; only the

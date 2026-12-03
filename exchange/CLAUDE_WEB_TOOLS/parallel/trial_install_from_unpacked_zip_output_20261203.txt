@@ -1,0 +1,15 @@
+Trial of 3 December 2026 (cloud; Python 3.15; main d8dfd63, software unchanged at 5e2ccb9; software files only, no draws).
+Command: python -I -B trial_install_from_unpacked_zip.py <a_p_r_i_r_DEV> <empty work folder>
+
+package: 315 files, 651224 bytes; 64 methods, 0 refused
+unpacked folder has a settings file: False
+infrastructure flag state in the unpacked folder: flagged, but its flag is older than its files
+engine fingerprint equal to DEV: True
+flagged methods in the package: 53
+A. identical destination -> anything to install: False ; passed over (not flagged): 11
+B. one method removed, one launcher changed -> [('add', 'E_001/FULL_HISTORY_RAW_COUNTS_V1')] [] engine differs: False
+C. after applying the plan -> anything still to install: False
+
+Notes: the infrastructure's flag is out of date in DEV at this commit (the manual changed; Make_Installable INFRA
+is part of the pending install), so the changed launcher in case B was rightly not planned. The eleven variants
+passed over are those not yet flagged (E_46, E_48, E_12, E_28, E_31).
