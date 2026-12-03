@@ -14118,3 +14118,18 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   family from `exchange/Claude_E12_E28_E31_Method_Specification_v0_2_20261203.md` (`432edc4`) and the separate GO to
   build. A PASS is not a GO.
 - Next numbers: EX_334 (Claude's); entry 628; RAT-132.
+
+## 628. 3 December 2026, 12:15 - OWNER: YES to Q1-Q3; E_12 RAT-132, E_28 RAT-133, E_31 RAT-134; GO to build
+
+- **The owner, 12:15:** "Yes to 1 2 3 4 5 . Go" (to: Q1 E_12's direct exact form now, both windows, the fitted model a
+  later lead; Q2 E_31 on the drawn order under I-09, both variants; Q3 E_28's three summaries and the seven names;
+  ratify the three families; GO to build them).
+- **RAT-132 (E_12), RAT-133 (E_28), RAT-134 (E_31):**
+  `doc/Predictive_Randomness_E12_E28_E31_Method_Specification_v0_2.md`, SHA-256
+  `4a3cad39908e0c913860643f5e1af7f3c7a0abecf21595b403299642b80037cb`; its candidate v0.2 (`432edc4`) with only the
+  header's status words changed.
+- **The GO:** build `src/methods/E_012/`, `src/methods/E_028/` and `src/methods/E_031/` in DEV with their tests, as the
+  specification says (with the reviewer's build scope point of entry 627: E_28's second route finds its own band
+  edges); then the reviewer's code review, family by family. If the engine refuses the drawn-order view anywhere,
+  that is a STOP for the owner. Not authorised: any run, flag or install on the owner's PC.
+- Next numbers: EX_334 (Claude's); entry 629; RAT-135.
