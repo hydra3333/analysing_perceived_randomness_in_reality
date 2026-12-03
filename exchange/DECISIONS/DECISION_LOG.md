@@ -14496,3 +14496,32 @@ The owner ran each step himself on his own go (17:21: "the priority is to instal
 - **Not decided, not authorised:** the mapping (his decision, after the reviewer's view); any code, move or engine
   change.
 - Next numbers: EX_334 (Claude's); entry 643; RAT-138.
+
+## 643. 3 December 2026, 18:12 - OWNER RESTARTS the two-PC question: two PRODs, one ZIP mechanism; in discussion
+
+**Nothing here is agreed or authorised. It is recorded so that nothing is lost; the design parts of entries 636 to 642
+  and section 1 of the shared comparison (J1 to J8) are out of date and will be corrected in one go when the owner and
+  Claude have settled an approach. At his word (17:52) nothing goes to the reviewer until then.**
+
+- **The owner (17:58), spelling corrected:** "Let's start over, I rushed it all. 3900X is the main PC for development,
+  usually it runs production stuff. We have implemented DEV QA PROD on 3900X. In this system the normal PROD run will
+  take a long time to run so I would like to offload that to the i5-4670, which has different drive mappings since T:
+  and G: are already there and E: will be a new SSD to be installed for PROD. Intentionally as a backup I would like
+  to leave PROD on 3900X as well on G:; I can install/import (the planned from-zip) into either PROD and run
+  separately if need be. The copy-from-prod will likely need to be from a PROD zip, in this case usually the i5's but
+  it could be from the 3900X."
+- **The owner (18:01):** perhaps there should be "only ever one mechanism for installs (into QA and into PRODs) and
+  copy-froms". **(18:11), thinking aloud:** what does make-installable do with two targets, when the i5 may die and
+  the 3900X's PROD must still be installable; something like `Install_from_zip.bat <a zip>` for the i5's PROD, the
+  3900X's PROD and QA alike; "I wonder if we could be independent of drive letters, maybe just checking the tree name
+  it is in, so we could move the folders around, although that would not work for doing auto and manual backups but
+  there must be a way? It keeps looking like a per-PC/per-ENV ini?"; the same for a copy from a PROD zip.
+- **Claude's reading so far (to him, not agreed):** two PRODs replace "one PROD only"; no SUBST is needed; one rule,
+  "trees never read each other's folders, they exchange ZIPs" (software by a package ZIP made in DEV, data by a PROD
+  backup ZIP), gives one mechanism for QA and both PRODs, makes QA's install a rehearsal of PROD's, and lets a tree
+  know only its own role and its own backup folder, so that it can lie anywhere. The settings reader is an engine
+  file: a simpler per-tree settings file costs one rebuild and the few "before" marks; an interim form without it
+  exists. Open between them: how the two PRODs relate (one the reference at a time, the other brought level from its
+  ZIP, or both run routinely).
+- **Tonight:** the install into the 3900X's PROD waits on his go (entry 642).
+- Next numbers: EX_334 (Claude's); entry 644; RAT-138.
