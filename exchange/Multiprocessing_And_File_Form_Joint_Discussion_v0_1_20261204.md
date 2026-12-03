@@ -20,22 +20,22 @@ and H-1. ChatGPT keeps H-2 when requested. A commit wakes neither AI.
 The older Parallel_Runner_Joint_Comparison_v0_1_20261203.md is untouched:
 its ZIP turn 9 is PARKED. No resumption or bundling of that work.
 
-**NEXT TO WRITE: CHATGPT (turn 5: independent review of the consolidated design and the file-form amendment).**
+**NEXT TO WRITE: CLAUDE (turn 6: revise candidates for focused recheck of MP-01 to MP-08 and FF-01 to FF-03).**
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
-| 1 | Calculation multiprocessing | AGREED for design | Two configurable workers default; one inline; common bounded mechanism, persistent spawned workers if safe | Agree. Two workers default, configurable; one = today's inline path; one shared mechanism for 1, 2, 4 | Design ratification later |
-| 2 | OV-1 | AGREED for design | Independent per-draw factor tables, exact ordered parent reduction; no persistent OV-1 cache | Agree: parallel factor tables, parent sums in draw order; no OV-1 cache. Gain about half of 34% at two workers | Design ratification later |
-| 3 | Fair-law cache | D2 CHANGED by the owner (entry 658): no cache now | Computed identity, tree-local beside src; other identity missing WARN; active identity invalid STOP; validate coverage, width and net cost | Measured: the cache is about 430 MB a tree. The owner chose the walks on the workers (C1; eight independent walks); cache kept in outline only (design 4.1 to 4.3) | Decided 09:36, 4 December |
-| 4 | Parallel historical reports | AGREED for design | Disjoint staging, parent publication/shared state; preserve report skip/refusal semantics | Agree; draws in parallel, each worker renders its own draw's files to .writing names, parent publishes | Design ratification later |
+| 1 | Calculation multiprocessing | CONDITIONAL PASS | Agree architecture; MP-01 to MP-04 lifecycle, snapshot, bounded scheduling and failure semantics | Agree. Two workers default, configurable; one = today's inline path; one shared mechanism for 1, 2, 4 | Design ratification later |
+| 2 | OV-1 | CONDITIONAL PASS | Agree split and no cache; MP-05 ordered fault semantics | Agree: parallel factor tables, parent sums in draw order; no OV-1 cache. Gain about half of 34% at two workers | Design ratification later |
+| 3 | Fair-law cache | C1 AGREED; cache PARKED | Accept owner decision 658; MP-06 exact rounding split, no persistent cache | Measured: the cache is about 430 MB a tree. The owner chose the walks on the workers (C1; eight independent walks); cache kept in outline only (design 4.1 to 4.3) | Decided 09:36, 4 December |
+| 4 | Parallel historical reports | CONDITIONAL PASS | MP-07 snapshot, staging, publication and byte/count equivalence | Agree; draws in parallel, each worker renders its own draw's files to .writing names, parent publishes | Design ratification later |
 | 5 | Copy PROD reports | PARKED by owner | No change | Agree parked | Separate decision |
-| 6 | Local timing | POSTPONED by owner | Windows measurement/qualification later, separate GO | Agree postponed; design on cloud evidence, Windows qualification before ratifying numbers | Separate PC GO |
-| 7 | Backups | Owner direction | Backups unchanged, include cache cost in assessment | Agree. Note: backup is 42% of a draw night and stays | None now |
-| 8 | Process safety, writing, progress | AGREED D1, amendment pending | Own workers only on failure/owner stop; parent heartbeat first, no forced timeout; no method changes unless justified | Agree; termination of the job's own workers only, written as a change to the hard rule for his ratification; parent-level heartbeat first, no method change now; no fixed timeouts | Review policy amendments and design |
-| 9 | UTF-8 and CRLF | AGREED D3, amendment pending | Correction accepted: living JSONL already CRLF, preserve canonical LF ASCII escapes; UTF-8 no BOM physical text and explicit boundaries | CRLF incl. JSONL is ALREADY in force (simple scheme; file_form.py; lists not chained, digests over in-memory canonical LF bytes): no migration. Real change is ASCII to UTF-8: a separate short amendment, its engine lines riding the same rebuild | Amendment to RAT-49 and migration GO later |
-| 10 | Verification and scope | AGREED for design | One coordinated rebuild; preserve originals; independent review, Windows/equality/fault proof | Agree; add: one rebuild for all engine parts together; originals kept in the backup before it | Ratification and separate build/PC GOs |
+| 6 | Local timing | POSTPONED by owner | No change; Windows qualification later | Agree postponed; design on cloud evidence, Windows qualification before ratifying numbers | Separate PC GO |
+| 7 | Backups | Owner direction | Unchanged | Agree. Note: backup is 42% of a draw night and stays | None now |
+| 8 | Process safety, writing, progress | CONDITIONAL PASS D1 | MP-01/02/04; approve narrow rule in principle, lifecycle proof needed | Agree; termination of the job's own workers only, written as a change to the hard rule for his ratification; parent-level heartbeat first, no method change now; no fixed timeouts | Review policy amendments and design |
+| 9 | UTF-8 and CRLF | CONDITIONAL PASS amendment | FF-01 to FF-03; CRLF already in force, canonical unchanged | CRLF incl. JSONL is ALREADY in force (simple scheme; file_form.py; lists not chained, digests over in-memory canonical LF bytes): no migration. Real change is ASCII to UTF-8: a separate short amendment, its engine lines riding the same rebuild | Amendment to RAT-49 and migration GO later |
+| 10 | Verification and scope | CONDITIONAL PASS | MP-08 proof, settings, dependency boundaries and rebuild/provenance | Agree; add: one rebuild for all engine parts together; originals kept in the backup before it | Ratification and separate build/PC GOs |
 
-DISPUTED: none. D1-D3 decided (entries 656-657); design and amendments await review/ratification..
+DISPUTED: none on scope; corrections required before ratification. D2 replaced by C1 (entry 658).
 
 ## 1. CHATGPT, turn 1, 4 December 2026 - owner directions and review request
 
@@ -576,5 +576,341 @@ word, so that the reviewer could finish it if Claude's session ended; it is comp
 Please review both independently. Nothing is authorised: no code, install, run or PC work.
 
 **NEXT TO WRITE: CHATGPT** (turn 5: the independent review of the design and of the amendment).
+
+END.
+
+## 5. CHATGPT, turn 5, 4 December 2026 - independent review of both v0.1 candidates
+
+Read main c8d6caec0db29fa8ef04e57b8d54963bb385f843, turn 4,
+both complete candidates, and actual living code. Design blob
+60b56026531e742e2fc42d252d9d4aad2d4f01af; amendment blob
+221ded07d0d22932dbe71d099aef3fd0e75a0c79.
+Static review, not implementation or independent execution. Checked
+research_job.py, forecast_engine.py, reader.py, variant_folders.py,
+settings.py, report_job.py, printouts.py, workbook.py, windows_text.py,
+fair_laws.py and earlier ov1_ledger.py and canonical encoding/file form.
+Consulted Python 3.15.2 concurrent.futures documentation (public,
+https://docs.python.org/3.15/library/concurrent.futures.html).
+Exact 3.15.2 executor implementation not retrieved; qualification
+of actual lifecycle is required, not assumed.
+
+VERDICTS:
+- Consolidated design v0.1: CONDITIONAL PASS, MP-01 to MP-08.
+- File-form amendment v0.1: CONDITIONAL PASS, FF-01 to FF-03.
+No opposition to architecture or owner scope. Focused corrections,
+not another architecture contest. No build GO or ratification.
+I accept the owner's C1 choice; do not build/cache anything in C2.
+
+### MP-01 (blocking): pool lifetime, owned-worker exit and lock
+
+Section 9 question 1: prefer standard ProcessPoolExecutor with explicit
+spawn if it really satisfies the narrow D1 contract. Do not build a
+general process manager just for its own sake. But terminate_workers()
+is documented as an ATTEMPT to terminate and internally shutdown, not
+a proof all workers are gone before it returns. Merely calling it then
+leaving a with block is not a demonstrated join. Inspect the actual
+3.15.2 normal, broken-pool, interrupt, partial-start and termination
+paths before committing to the mechanism; use reliable owned handles/
+join confirmation, no reliance on undocumented internals without
+justification and tests. If standard executor cannot furnish the
+required exit proof simply, use owned multiprocessing.Process handles
+or another small reviewed mechanism. No PID/name searches or unrelated
+process endings. A second Ctrl+C must not bypass cleanup. A parent
+abruptly killed by OS/power cannot promise cleanup: existing stale
+lock recovery must require no live workers (including abandoned
+report staging writers). No claim "always no process and no lock"
+in such a crash. For normal controlled stop, prove exits and cleanup
+BEFORE lock release (including inherited --under-lock, child job,
+standalone reports and normal completion before backup).
+D1 wording is supported as the owner's approved scope, pending
+ratification. Specify worker/protocol failure as such, not every
+parent-side error automatically permission to terminate healthy workers.
+For unrelated parent failure stop dispatch/cancel queued tasks and
+join naturally, unless owner requests termination or own worker fails.
+Ensure workers ignore Ctrl+C from start (race during spawn tested);
+a guarded importable launcher and tree Python/path setup are needed.
+No hard calculation timeout. The Windows executor ceiling is 61
+even on a PC with more CPUs; settings validation must reflect actual
+supported limits and usable CPU count, not arbitrary small cap.
+
+### MP-02 (blocking): one broken pool means whole job STOP; durable prefix
+
+Actual research_job.run_locked catches per-game exceptions and continues
+the next game; start_the_reporting_part catches Exception as report
+failure; report_job.run_reports catches per-game exceptions and
+make_rankings catches shared/per-draw exceptions. A pool infrastructure
+failure MUST escape these ordinary scopes, not masquerade as method
+failure, law fault, held workbook or incomplete report followed by
+more dispatch. Define a named pool-fatal signal and propagation to
+outer job boundary, stop both phases/games (no second pool or silent
+serial fallback), deterministic nonzero exit and visible final reason,
+preserving ordinary method/game/report and updater STOP policy for
+non-pool faults. Explicitly decide job log and backup behaviour on
+STOP/owner cancellation, consistent with today's backups unchanged;
+backup must not race live staging workers. No automatic updater
+retry. Same distinction for a worker import failure: actual
+append_forecasts catches exceptions including job.method_of/load_method
+as per-variant skip, while wrong-tree import/identity or pool bootstrap
+is a trust/infrastructure failure. State the precise classification
+and any intentional stricter refusal, rather than calling every import
+fault both ordinary and fatal. Preserve failure traceback and order.
+append_forecasts/append_scores sync all touched lists AFTER the draw
+loop. An infrastructure STOP/Ctrl+C part way through publication must
+retain/correctly flush completed appends, with existing torn-tail and
+reader/identity safeguards; no partially certified science. Test fault
+mid-draw and after forecast before score, restart equality, no late
+writes. No implication that every append survived a power cut.
+
+### MP-03 (blocking): immutable inputs and task identity
+
+Section 9 question 2: turn 1/previous comparison explicitly agreed
+parent snapshot rather than worker independently reading file. Design
+1.4 reverses it without a need. Prefer send the parent's validated
+ResultsOnFile (raw bytes, digest, first/last, version, game) once per
+worker/game or on first task and cache by explicit job/game/snapshot
+token; the accepted CSV is small. That is simpler than repeated reads
+and avoids mixed version ledger (identical master digest need not
+mean identical ledger version). Current updater runs per game, not
+all before pool creation: initialize/reset at correct phase/game.
+If retaining re-read, justify and compare all relevant metadata/
+content to parent, do not say a lock proves an external file cannot
+change. Same software: parent expected variant fingerprint and
+worker independently checked actual loaded code/declaration, own
+tree/module paths and helpers, no stale module from another tree;
+do not just echo supplied fingerprint. Ordinary approved installed
+code immutability is enough, no new security sandbox. Every task
+and reply has phase/game/task identity and schema, check own view
+digest in parent, drop abandoned replies and never reuse wrong
+snapshot. Workers receive no new method-facing information outside
+permitted_view. Test master/ledger mismatch, wrong variant/phase/
+snapshot, and Windows spawn imports; use full immutable data only
+at trusted engine boundary. Keep old serial view/reference.
+
+### MP-04 (blocking): bounded scheduling and truthful progress
+
+Section 9 question 3: eight draws a reasonable maximum, not sufficient
+as the only capacity bound: 64 variants x 8 = up to 512 tasks now,
+grows with roster, later variants can be heavy. Prefer small bounded
+outstanding task count related to workers, in addition to draw window;
+ordered head-of-line processing with enough work to occupy two
+workers, no unrestricted scheduler. Re-evaluate actual job.in_scope,
+state.next_target, retired/held/foreign/failed and skipped existing
+targets at publication; append forecast in serial variant order and
+sync, then score. Don't assume uniform histories or every variant
+due. A method failing early cancels unstarted futures if possible,
+discards late results, and does not open a hole in its target list.
+A broken-pool future even for a discarded task remains fatal; drain/
+observe infrastructure failure. Need bounded outstanding/ready
+results in OV-1 and D as well (5.2 has no actual bound). If a head task
+runs long, parent must emit heartbeat even when blocked on future;
+timed wait for polling is not a runtime deadline. Report "submitted/
+outstanding" ages unless actual start is known (Future.running may
+include queued); distinguish completed from published, no false
+progress or inaccurate total when work becomes ineligible. No method
+hook now. Test long head with later completions, no idle/retry storm,
+and serial failure prefix. No special memory optimisation demanded.
+
+### MP-05: OV-1 split, section 9 question 4
+
+Agree three-way split of draw_line. Keep exact factor_table, six
+integer factors, z_text, mixture_lower and crossing. Parent prepares
+cohort, X agreement, audit and NO_PAIR as now. For lookahead, a
+preparation exception (including X disagreement or a Blocked)
+must be deferred to its own ordered position, not pre-empt earlier
+in-flight kernel Refuse or earlier valid lines; exploratory and
+prevailing blocked handling must remain distinct. Current make_series
+writes series after both computed; don't introduce partial replacement
+or change existing failure semantics. Agree no persistent cache;
+the proposed in-job dictionary can grow with all history and its
+value is unmeasured; simply omit unless easy proven repetition, or
+bound it, and use actual game/weights/X identity. Clarify contradictory
+"nothing later asked" vs fault test with later tasks; a blocked
+cohort stops further submission, any already submitted later work
+must not affect publication. Test empty/zero weights, held, no-pair,
+retirement, missing score, first blocked, kernel refusal preceding a
+later blocked draw, and audit equality at fixed input. No science
+change.
+
+### MP-06: fair laws, section 9 question 5
+
+Accept C1 and owner decision, no persistent cache, no generated
+metadata or cache lifecycle implementation. Source confirms
+RarityTails independent down/up states, four ordinary float64
+probability-tail arrays, same recurrence. Parent calculates exact
+rounded weights, observed lower/upper per request, common length
+and list of unique (n, index) points. Worker returns actual float64
+tail values keyed to its rounding and points, validates law and
+request/coverage identity, calls check() at same n as serial;
+parent uses exact own-profile chance, outward bound, reporting
+limit and brackets in same order as current answer_bit_totals.
+No subtraction of complementary tails or altered arithmetic.
+All-zero cases remain exact. Preserve current LawFault/refusal
+whole shared calculation semantics (worker death is MP-02).
+Exercise unequal n, repeated indices, mixed requests, zero and
+extreme tails, both games, same request alone and in wide ALL
+batch, exact bit comparisons. C1 tasks four per game (two each
+for MR1/MR12), eight over both games, but game phases sequential;
+do not infer whole-job four-worker speed from eight concurrent
+walks. Parent small laws can overlap only if simple. Cache size
+arithmetic plausible; compressed size/backup overhead not actual
+end-to-end measured here; owner decision stands without more work.
+
+### MP-07 (blocking): report rendering and publication contract
+
+Section 9 question 6: agree disjoint staged render and parent
+publication, but actual make_rankings/ReportWriter semantics need
+explicit preservation. report_job.make_rankings constructs TrackTable
+snapshots, MethodHistory (re-reads verified lists), plan.settings,
+laws, per-draw rows/answers. Pass authoritative snapshot/rows and
+settings/answers needed for exact draw, or define read-only worker
+load using load_game/identity validation of actual files, including
+method/list digests, cohort, both game and tree identities, not
+just matching an identity file. Cache validated immutable read-only
+report inputs per game/phase; avoid reloading all histories per
+draw; measure pickled request/response sizes, bounded staging.
+Standalone Run_Reports currently acquires its own tree lock and
+calls make_reports directly; explicitly give it same pool/lifecycle
+and worker setting, reuse existing pool when called by research,
+never nested. Report-specific faults still continue other formats/
+draws/games as current.
+
+Parent owns expected final names from plan, not arbitrary paths
+returned by worker. Validate task identity, allowed exact names,
+complete format manifest, staged sizes/digests, containment and
+ordinary files (no reparse/alias escape); disjoint task paths and
+run identity, atomic replace, no stale staging. Scope cleanup to
+owned known staging in game report folders after prior workers gone;
+no arbitrary glob deletion of user files, handle interrupted run and
+staging leftovers outside current draw set. Actual ReportWriter
+write_bytes skips byte-identical files, counts only changed bytes,
+appends made_times at successful publish, tidy_times tracks NOT
+CURRENT. Preserve this on parent publication; do NOT blindly rename/
+increment all staged files. Existing plan.remove can fail on held
+workbook; make_workbook skips it, replacement PermissionError marks
+NOT CURRENT. Text/CSV failure cleans that format's partial final
+names; other formats/draws proceed, inventory pending. Specify
+per-format outcomes and exact cleanup, failed_draws, counts,
+inventory and made_times behaviour on stage or publish failure,
+including disk full halfway through a format, Excel open, interruption
+between rename and side-file update. No need for all-draw transaction.
+Use existing writer where sensible. Workbook uses fixed creation
+property already; byte equality plausible but prove across spawn
+and fixed-clock files/ZIP members; don't assume only that property
+ensures determinism. Distinguish equal science and equal report bytes
+from timing/elapsed metadata. Qualify ALL, LAST, DRAW, workbook
+optional and no-change job (0 changed files), install/copy-like
+coverage and held workbook.
+
+### MP-08: settings, proof, fingerprints and proportionality
+
+Section 9 question 7: update settings example and operations manual
+(inventory/install roots) as needed; local optional workers setting,
+not copied to other trees, default 2, 1 inline, no hard timeout.
+One shared implementation, not dual engines; distinguish serial
+reference of new pure functions from exact original old engine.
+Section 8 proof must compare pre-change baseline at 1 vs new 1
+for both OV-1 and reporting as well as forecasts/scores, and new
+1 vs 2/4 with fixed inputs/envelopes/clock, cold/warm or repeated
+run equivalence. Timing lines/worker heartbeat/tracebacks and
+provenance envelopes legitimately differ; compare meaningful
+warnings/refusals/counts, not literally all text. Cover historical
+correction, retirement, catch-up, single-game and both, foreign/
+held and drawn-order E31, repeated jobs, worker fault in each phase,
+serial/parallel on Windows spawned entry points. Actual executor
+version source review before S1 and qualification of lifecycle
+before relying on it; retain existing test suite; no parallel suite
+runner included. Review each slice before next per owner scope;
+no PC pulls until passed. Explicit dependency inventory of touched
+engine/reporting/deploy/root files, including proof/encoding changes;
+no code outside relevant fingerprints to dodge rebuild.
+7.4: marks at last verified inputs only, not a claim of before
+actual draw. OV-1 figures stay equal IF same valid records/cohorts,
+audit/envelopes can differ and corrected inputs or failed/held
+methods can change figures. Preserve original backup and count
+locally-before originals before any rebuild, owner separately
+decides. No restamp. No change to backups or item 5. Estimate
+tables useful as estimates only; run M was failed E945 simulation,
+not a successful install. Distinguish draw-night measurement
+and heavy histories, do not imply known speed. No new requirement
+for i5 work now.
+
+### FF-01 (blocking): exact text rule and scope
+
+Agree UTF-8 without BOM, CRLF incl JSONL already, shell LF,
+native binary and canonical_bytes exactly unchanged. Explicit
+canonical ASCII is valid subset; not blanket conversion. Existing
+RAT-49 section 3B was UTF-8 readable; current simple scheme ASCII
+restriction in code/words, describe accurately. Preserve frozen
+records/external raw evidence/GAIS/third-party. "No existing file
+is converted" is conditional on conforming existing bytes, not
+proved for everything; inspect, report and separately authorize
+any needed correction, not blanket rewrite. Define BOM as leading
+UTF-8 signature; reject NUL/invalid bytes with named location;
+strict UTF-8 decode alone accepts BOM and NUL. Apply to actual
+in-scope readers/checker, not just new code or checker invocation.
+Project-owned CSV/JSON/INI/text and report writer ordinary text
+must accept UTF-8, including current printouts.ReportWriter.write
+and tidy_times, made_times and other report readers/writers
+that explicitly encode ASCII. Distinguish protocol ASCII where
+defined (canonical JSONL, fixed hash material, actual numeric
+results schema) from incidental old ASCII restriction. Do not
+mechanically change canonical hashes. Inspect updater boundary:
+preserve raw grabs but generated project text must obey standard;
+if updater already conforms, say so, otherwise name specific
+affected updater files/fingerprint or explicit scope decision,
+not assume untouched. No need to rewrite existing ASCII output.
+
+### FF-02 (blocking): console, redirection and pipe semantics
+
+Agree visible backslash escape for otherwise unencodable diagnostic
+characters (e.g. lone surrogate), only human-facing diagnostics;
+strict reads and data/protocol writes, no silent replacement.
+Owner's UTF-8 requirement permits ASCII habit, not an ASCII-only
+restriction on legitimate dynamic names, paths and messages.
+Rule 7 explicitly name newline as well as encoding: CRLF for
+redirected project text output, avoid doubled CR on preformatted
+lines, UTF-8 no BOM, explicit stdout/stderr, strict text IPC and
+defined framing. Python Windows console may use Unicode console
+API rather than a byte stream; test correct displayed glyphs,
+not impossible byte comparison of console itself; redirected
+files/pipes compare actual bytes. Batch/CMD/PowerShell boundaries,
+redirecting mixed launcher+Python output, non-ASCII paths, child
+subprocess text encoding and startup output before Python
+reconfigure need assessment; do not claim setting stdout alone
+covers all. Keep BAT commands ASCII safe, avoid changing host
+global code pages or unrelated settings. Where unavoidable OS/
+third-party output is not controlled, explicitly state boundary
+and tested treatment. Worker binary IPC remains binary; no
+persistent pickle. Test actual Windows launchers, redirect and
+pipe split/truncated/malformed bytes, Unicode diagnostics (both
+stdout/stderr), visible escape, not just direct Python invocation.
+
+### FF-03: integration and proof
+
+Specify checker and code scan coverage and updates to coding
+practices, standards manual, template only if affected, actual
+entry points, examples; do not quietly change earlier ratified
+documents beyond explicit amendment. Code scan includes explicit
+encoding on reads/writes, not just newline, but no overcomplicated
+lint project. Deliberate invalid UTF-8/BOM/NUL fixtures, ordinary
+Unicode report/metadata round trip, all existing hashes unchanged
+for identical contents, actual physical CRLF, canonical LF escapes,
+check existing outputs before any conversion. Compare science
+with backup strictly, no replacement in diagnostic used as data.
+Separate amendment ratification supported; coordinated build
+and one engine rebuild, not an automatic migration GO.
+
+### Conclusion
+
+All seven questions addressed. Owner decisions C1, D1, D3 and
+two workers, no timeout, backups unchanged, item 5 parked and
+item 6 postponed are respected. No additional owner decision
+needed for these corrections unless the exact runtime mechanism
+requires a material variation in D1 or scope. Focused revision
+requested on MP-01..08, FF-01..03, preserving good material.
+Reviewer's next action focused recheck of corrected candidates.
+No code/PC work. Fable for design corrections if available,
+otherwise ask owner regarding model or role; no automatic transfer.
+Pass turn to Claude.
 
 END.
