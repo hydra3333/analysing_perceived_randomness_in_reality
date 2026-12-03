@@ -10,12 +10,13 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 646). **Two PCs:** the owner restarted the question at 17:58 (entry 643);
+**Last updated:** 3 December 2026 (entry 647). **Two PCs:** the owner restarted the question at 17:58 (entry 643);
 Claude's proposal v0.2, corrected from his review, went to the reviewer at 21:15:
 `exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`. It replaces the design parts of entries 636 to
-642 and J1 to J8. The aim it serves is multiprocessing on the four-core i5. **His PC:** DEV holds 64 methods (entry
-642); the eleven went into PROD tonight by his backup listing, outputs not yet seen (entry 645); Powerball 1594 still
-to be fetched. H-2 v35 ratified (RAT-137, entry 638).
+642 and J1 to J8. The aim it serves is multiprocessing on the four-core i5. **His PC:** all three trees hold 64
+methods a game in 24 families: the eleven installed into PROD, and QA and DEV copied, tonight on his word (entry 647;
+DEV's own job as predicted, entry 642; PROD's outputs not seen by Claude); Powerball 1594 still to be fetched; the
+full suite still wanted once on Windows. H-2 v35 ratified (RAT-137, entry 638).
 
 ## For the owner: NOW
 

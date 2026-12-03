@@ -14625,3 +14625,22 @@ The owner ran each step himself on his own go (17:21: "the priority is to instal
 - **Still to come from the owner's PC:** the outputs of tonight's `Install.bat PROD` and of PROD's `Run_Research.bat`
   (entry 645 has only his backup listing); Powerball 1594 into PROD once published; then the two copies.
 - Next numbers: EX_334 (Claude's); entry 647; RAT-138.
+
+## 647. 3 December 2026, 21:18 - OWNER'S PC: the eleven variants installed into PROD, and QA and DEV copied, by his word
+
+- **The owner (21:18):** "I closed the cmd windows. I observed the install and the run_research and copy_from_prod to
+  QA and to DEV all worked." So, on his word: `Install.bat PROD` (the eleven variants of E_12, E_28, E_31, E_46 and
+  E_48, and the manual), PROD's own `Run_Research.bat`, `Copy_From_PROD.bat both QA` and `Copy_From_PROD.bat data DEV`
+  were run by him this evening and ended well. **All three trees then hold 64 methods a game in 24 families.**
+- **What Claude has and has not checked.** Checked beforehand and seen: the flags (`080030a`, all 64 methods and the
+  infrastructure validly flagged) and `Install.bat PROD --show` (1 infrastructure file, the engine's fingerprint the
+  same, 11 methods to add). Seen afterwards only in his listing of PROD's backup folder (entry 645): a backup before
+  the install at 18:17, one after its job at 18:35, one after PROD's own job at 18:45 that is 1,403 bytes larger.
+  **Not seen: the commands' own outputs, so the counts Claude wrote beforehand (Powerball 4389 forecasts and 4378
+  scores, Oz Lotto 2057 and 2046) are not confirmed by Claude for PROD;** DEV's own job gave exactly those counts at
+  17:46 (entry 642). Each tree's `records\JOB_LOG.jsonl` holds every job's counts, should a check be wanted.
+- **Powerball 1594:** by the sizes in that listing it had not been fetched into PROD by 20:04. PROD's next
+  `Run_Research.bat` fetches it once it is published; the two copies then bring it to QA and DEV.
+- **The full test suite** (1017 tests) has not been run on Windows since the five families were added: the 147 tests
+  of the five new families passed there (entry 642), and all 1017 passed in the cloud. Still wanted once.
+- Next numbers: EX_334 (Claude's); entry 648; RAT-138.
