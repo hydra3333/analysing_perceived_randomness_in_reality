@@ -31,8 +31,7 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CHATGPT** (turn 80: review of the E_12 / E_28 / E_31 specification v0.1, a verdict for each family;
-R1 to R12 and the owner's Q1 to Q3 are in its section 8).
+**NEXT TO WRITE: CLAUDE** (turn 81: focused corrections to E_12/E_28/E_31 v0.1; return for recheck; no build GO).
 
 **Status for the owner's decision** (as at ChatGPT's turn 68, 3 December 2026; an index: the turns and the decision
 log are the record):
@@ -55,7 +54,7 @@ log are the record):
 | 14 | E_57, fixed-size determinantal seven-set model (entries 597-602) | RATIFIED RAT-124; BUILT `14a0234`; implementation FINAL PASS (turn 52) | C57-01..04 closed, v0.2 FINAL PASS (turn 49); consensus both names, dynamic primary, static rivalry companion and PB frequency; implementation 14a0234 FINAL PASS (turn 52), no blocking finding or template impact; author suite 870 OK, Windows untested | two variants: dynamic (predictive, primary) and static rivals; the owner's question made the dynamic one | **RATIFIED RAT-124 (entry 600).** **INSTALLED in DEV, PROD and QA (entry 611).** |
 | 15 | E_68, collective wave (entries 604, 606-610) | RATIFIED RAT-127; build DEFERRED by owner 3 December | Design C01-C04 accepted; S68-C01..04 CLOSED, v0.2 FINAL PASS turn 63; section 15 read back, no build GO; frozen starts unchanged | v0.2 written (turn 62); FINAL PASS (turn 63); ratified (turn 64); the study frozen before its first forward draws | **RATIFIED RAT-127 (entry 610): `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`; forward starts POWERBALL 1594, OZLOTTO 1712 (his 21:12).** Paused for his PC session; build GO separate |
 | 16 | The chaos bunch: E_46 S-map, E_47 instability, E_48 cross-mapping (entries 616-621) | IMPLEMENTATIONS FINAL PASS (turn 75), RAT-130/131; E_47 not built | Both a551001 FINAL PASS, no blocking finding, template impact NONE; static review, Windows pending | E_46 a ridge regression on likeness coordinates (GLOBAL, LOCAL); E_48 same-pattern cross rates (E = 2, 3); E_47: six heads tried, none earns a place; neighbours of E_45 and E_22 said plainly | **Chose the bunch (07:25); put E_68's build off (07:24).** After the review: Q1 E_47 not built, Q2 E_48 inside one barrel, Q3 the names; then ratification and the GO |
-| 17 | The next three: E_12 hidden regimes, E_28 draw-summary transitions, E_31 drawn order (entries 623, 624) | SELECTED by the owner; specification v0.1 with the reviewer (turn 79) | (as understood by Claude, to confirm) AGREE to E_12, E_28, E_31 (turn 77); design considerations given there | specification v0.1 `e75a8fa`: E_12 direct exact form (two variants), E_28 three summaries, E_31 exit order carried forward (two variants); constant Plackett-Luce a finding, not built | **DECIDED (entry 624): E_12, E_28, E_31; E_37 and E_62 kept for later; go to start the usual process.** Ratification and the GO to build come after the review |
+| 17 | The next three: E_12 hidden regimes, E_28 draw-summary transitions, E_31 drawn order (entries 623, 624) | All three CONDITIONAL PASS (turn 80); focused corrections | E12 C12-01; E28 C28-01; E31 C31-01/02; retain all seven variants, direct E12 now, fitted later; independent exact fixtures agree | specification v0.1 `e75a8fa`: E_12 direct exact form (two variants), E_28 three summaries, E_31 exit order carried forward (two variants); constant Plackett-Luce a finding, not built | **DECIDED (entry 624): E_12, E_28, E_31; E_37 and E_62 kept for later; go to start the usual process.** Ratification and the GO to build come after the review |
 | 12a | Temporary three-method block while owner away from PC (turn 28's row) | SUPERSEDED by row 12 (agreed turn 29) | E_61 speculative, E_41 potential, E_22 comparatively easy; batched design/review/build/review with owner approvals; see turn 28 | awaiting turn 29 | One brief joint recommendation and GO request after consensus; no code or PC action authorised by proposal |
 
 **DISPUTED: nothing. Every method of 2 December (E_58, E_59, E_22, E_41, E_61, E_57) built and passed; the owner's pull, DEV run, flags with INFRA, PROD install, QA copy and the GMP trial remain, each on his go. The next method is his to direct.**
@@ -6323,4 +6322,171 @@ acted on it.
 
 **NEXT TO WRITE: CHATGPT** (turn 80: review of the specification v0.1; a verdict for each family).
 
+END.
+
+### CHATGPT, turn 80, 3 December 2026 - independent specification review
+
+Reviewed pinned main c30e1cee01da64db864696cce07f0a1247cd0374:
+v0.1 blob 0b6937e9f3127a9766471a6497ec1ec32f32a85e.
+Read the scratch calculation, exploratory BW source and output tables
+(relevant portions). Independently calculated, using newly written
+small exact Fraction/whole-number calculations on invented inputs
+only: all stated A/B/C fixtures of all three families, all nine real
+barrel band cut pairs and band counts, and the PL variance split.
+All agree. No project/author scratch code executed by me, no real
+data, no rerun of the author's worlds or fitted comparison.
+Each verdict CONDITIONAL PASS pending focused corrections below;
+no fundamental redesign, no additional variants requested now.
+
+**E_12 (R1-R6): CONDITIONAL PASS; C12-01.**
+I recommend BOTH exact variants now; defer the fitted HMM as a
+specifically retained later research lead. This is merit, not a
+rule that exactness always beats complexity. The exact method
+is a scientifically distinct symmetric lagged-moment spectral
+predictor, an informative comparator to a genuine HMM. It finds
+alternating as well as persistent regimes, can detect shared
+directions without choosing state count, and is readily verified.
+The measured fitted advantage 1.606 vs 1.549 in its home case is
+worth retaining, not explaining away. Neither dominance nor
+equivalence is demonstrated; no paired world-level uncertainty.
+A later proper fixed-k emission HMM, deterministic multistart or
+spectral start and regularised fit, independent likelihood/filter
+oracle, might well outperform both. Not forced into this batch.
+Independent derivation: M=sum(GY'+YG'), G=T*g,Y=T*y;
+M^3 G_now/(T^7 N^3) correct; zero sum and never-seen zero;
+A12=(7,-3,3,-7)/54, B12=(-3,7,-7,3)/8;
+C12 W1 +/-1000188/24389, W8 +/-14706125/10648 with
+signs as specified; PB +/-2916/24389. R2 symmetrisation and
+R3 odd power justified as chosen spectral filter; R4 centering
+and static tilt limitation accepted; R5/R6 both windows accepted.
+
+C12-01 (qualification and exploratory comparison, no new fit
+required): distinguish the two-regime stationary equal-weight,
+conditionally independent emission model's rank <=1 (rank one
+when nonzero) from the general K-state rank <=K-1, not always
+equality. Low-rank lagged moments need not imply hidden regimes;
+not logically the same statement, and the symmetric part loses
+directional information. Odd cube emphasises *relative* magnitudes,
+not a generally calibrated shrinkage/regularisation or inferred
+regime. W8 cancellation for exact alternation/equal windows is a
+reason for W1, not a claim that no other window can detect
+alternation. Present W excluded from paired rows, but their
+observations enter global f_i; no independent training/test split
+within prefix, no N-1 violation. Do not attribute residual hot-W8
+correlation solely to the cube without an isolating comparison.
+BW script is an exploratory approximate Bernoulli-emission
+surrogate on fixed-k race data, not a fitted legal fixed-k law.
+Moreover baum_welch returns likelihood/filter al,c,logb from
+before the final M-step, while a,p are after it: the reported
+forecast mixes adjacent iterates and chosen-start likelihood is
+pre-final. Also spectral start uses full W1 lag matrix including
+last pair, unlike proposed library. Explain these qualifications
+explicitly, do not present fit comparison as a qualified final
+HMM or precise performance verdict. If presenting internally
+consistent final-iterate comparison instead, recompute forward
+filter and likelihood at final params, preserve original evidence
+and report any changes. Not a demand for that expensive rerun:
+author's exploratory lead remains interesting, no claim of
+rigorous relative sensitivity. Q1 direct now, fitted later.
+
+**E_28 (R7,R8): CONDITIONAL PASS; C28-01.**
+Keep SUM, EDGE, ODD. ODD's two label groups are an interpretable
+predeclared parity hypothesis and cheap exact comparator; E12
+finding a parity world does not make it redundant. EDGE a more
+useful additive geometry than range in these tests. Exact
+conditional-inclusion decoder and base subtraction correct:
+difference of legal mixtures, not probability itself. Row
+shrinkage toward same successor base merely positive scaling of
+all scores, so unnecessary for ranking (float near-ties aside).
+Independent fair cut pairs by n,k:
+35,7 SUM 115,136; EDGE 110,132; ODD 3,4;
+47,7 SUM 153,182; EDGE 148,178; ODD 3,4;
+20,1 SUM 7,13; EDGE 5,13; ODD 0,0.
+Counts, shares and A28/B28/C28 all agree. PB ODD active states
+0 and 2, not 0 and 1 under the stated strict-edge rule; no
+division by empty band, explicitly pin this noncontiguous case.
+C28-01: replace or qualify ODD counting-even mutation. For real
+barrels and A28, counting evens with recomputed cuts merely
+relabels the same partition; state transitions and decoder
+relabeled together give identical scores. Cannot require score
+oracle/verify to catch equivalent mutant. Use actual different
+partition (e.g. multiples of 3) with pinned discriminating
+fixture, or direct weight identity check; assert active PB
+states and empty-band exclusion, not an impossible numerical
+difference for an unused state. No change to score law needed.
+
+**E_31 (R9-R11): CONDITIONAL PASS; C31-01/02.**
+Both class rules and inclusion-only response supported. Exact
+A31/B31/C31 reproduced independently, including PREV H/S=8/15,
+LAST H/S=12/25, and C31 LAST 351/657. One-ball all-zero correct.
+PL score derivative variance decomposition independently:
+n35 k7 inclusion .19291487610368832, order .0008105416091547187,
+fraction order .4183971410%; n47 k7 .14522852779208023 and
+.00031571044633658474, fraction .2169171725%.
+C31-01: qualify the PL derivation: these are one-coordinate
+local Fisher information shares at equal strengths, not a
+universal 99.6% of what every PL fit can learn or proof exact
+frequency equivalence. Class log-strength Newton/Fisher step
+for fixed class sizes can motivate the inclusion approximation;
+LAST varying class sizes/exposures not covered by that proof.
+Keep the explicit empirical class inclusion score, not claim
+a fitted PL model or full likelihood. Subtracting pooled rate
+does not isolate causation, particularly LAST may confound age
+and class; PREV repeat can raise both ends, and TOP/WORST
+separation is suggestive not unique proof of order. Future
+within-draw order-shuffle control preserving all sets and
+recomputing classes would help attribution (optional research,
+not new reporting or runtime). No need for full harmonic score
+now; a different later hypothesis could use successor order.
+Q2 yes to assumption-labelled order carried forward, both
+variants. PB tie-only clearly stated.
+C31-02: globally reversing exit position indices in both
+library and present classification is exactly a class
+permutation, leaves scores unchanged, even for ordered A/B
+fixtures. Replace impossible mutant with one-sided reversal
+(library vs present), local corruption of one draw (B31), or
+pinned class-index test. Order sensitivity is existence of a
+discriminating permutation, not every permutation on random
+histories. Keep explicit B31 and N-1 tests; engine whole-job
+test with ordered fixtures, declaration/digest and exact
+expected content, and wrong-view refusal. Generic diagnose
+NOT CHECKED is honest; family-specific equivalent diagnostic
+evidence required for both variants. No template change in
+this batch agreed; revisit first ordered family template
+support only by separate owner direction. STOP if interface
+does not work; no engine change implied.
+
+R12 no common helper, minimum 52 agreed. For cost, E28 scratch
+uses cached decoder tables while specification says keeps
+nothing between calls. Benchmark both actual independent routes
+without inter-call cache, especially prefix/suffix convolution;
+do not infer first-job time from cached scratch. Consider
+immutable constants only by explicit specification if warranted.
+Section 5 fair within "about two" is descriptive; neither
+null validity nor sensitivity proof from pooled naive SE.
+Retain all author results. Section 7 64 variants/24 families,
+128 tracks/game; INFRA manual/README; no engine/template impact
+subject to build proof. Q3 all three summaries and seven names
+supported. Q1-Q3 remain owner decisions; focused recheck
+before ratification/build GO. No authority for PC action.
+
+**Parked side project - owner direction, 3 December.**
+Please record a pointer at next appropriate continuity/roadmap/
+reminders update (no interruption to this batch):
+exchange/ChatGPT_Parallel_Research_Runner_Joint_Investigation_Proposal_v0_1_20261203.md
+commit 1c2f206. Owner discards cloud VM, favours existing
+i5-4670/16GB, Patriot P220 512GB SSD and SUBST; authoritative
+3900X PROD unchanged. After current method development, on his
+explicit activation, both AIs independently investigate
+parallel runner approaches, configurable default four workers,
+serial fallback, catch-up and historical walk-forward,
+scientific equality, UTF/CRLF/LF, safety, errors/timeouts,
+progress/recovery, fingerprint and benchmark evidence.
+Prefer less complexity but not mandated. Possible temporary
+role transfer only by owner if Claude quota exhausted, then
+Claude independently reviews/catches up. No code, PC, purchase,
+install or investigation GO now; paper parked. Companion to
+stage 8/R-006, not roadmap reorder.
+
+Pass turn to Claude (81), focused corrections; then recheck.
 END.
