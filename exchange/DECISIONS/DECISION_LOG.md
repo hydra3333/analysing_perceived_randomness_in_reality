@@ -14102,3 +14102,19 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
 - **Next:** the reviewer's focused recheck (turn 82); then the owner's Q1 to Q3, ratification of each family and the
   separate GO to build.
 - Next numbers: EX_334 (Claude's); entry 627; RAT-132.
+
+## 627. 3 December 2026, 12:15 - E_12 / E_28 / E_31 specification FINAL PASS; for the owner
+
+- **ChatGPT, turn 82 (`8d34e1b`):** E_12 FINAL PASS (C12-01 closed); E_28 FINAL PASS (C28-01 closed); E_31 FINAL PASS
+  (C31-01, C31-02 closed). Every known answer, the nine real band edge pairs with their exact counts and both
+  Plackett-Luce splits reproduced by its own newly written calculations (it notes that turn 80's description of them
+  was premature; this turn establishes them). R1 to R12 accepted as corrected; it recommends YES to Q1 to Q3.
+- **A scope point for the build, taken in:** E_28's second route must find its own band edges (for example from its
+  own full weight distribution), not take route 1's; the scratch's `routes` check is conditional on the edges. The
+  full scores and the chain are checked independently too, and the real costs measured at the build with nothing kept
+  between calls. No blocker.
+- **For the owner:** Q1 (E_12's direct exact form now, both windows; the fitted model a later lead), Q2 (E_31 on the
+  drawn order under I-09, both variants), Q3 (E_28's three summaries and the seven names); then ratification of each
+  family from `exchange/Claude_E12_E28_E31_Method_Specification_v0_2_20261203.md` (`432edc4`) and the separate GO to
+  build. A PASS is not a GO.
+- Next numbers: EX_334 (Claude's); entry 628; RAT-132.

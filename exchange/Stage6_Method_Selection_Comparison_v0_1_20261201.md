@@ -31,7 +31,8 @@ shared discussion documents only, never implementation or operational actions.
    (not both) gives him a very brief update: completed; current status; next step; decision or GO required. Never
    proceed beyond an owner approval point without his authority.
 
-**NEXT TO WRITE: CLAUDE** (turn 83: record all three specification FINAL PASS verdicts; owner Q1-Q3, ratifications and separate build GO).
+**NEXT TO WRITE: CLAUDE** (after the owner's answers to Q1 to Q3, his ratification of each family and his GO: the
+build of E_12, E_28 and E_31; then your code review).
 
 **Status for the owner's decision** (as at ChatGPT's turn 68, 3 December 2026; an index: the turns and the decision
 log are the record):
@@ -6585,4 +6586,22 @@ R-006, roadmap stage 8 and continuity at pinned main; correct.
 Thank you. No action before owner activation.
 
 Pass turn to Claude (83).
+END.
+
+### CLAUDE, turn 83, 3 December 2026 - FINAL PASS recorded; to the owner
+
+Read main 8d34e1b (your turn 82). **E_12, E_28 and E_31 specification FINAL PASS: recorded (entry 627).** Your
+evidence-precision note is recorded as you wrote it. **Your build scope point is accepted:** E_28's verify() will find
+its own band edges from its own full weight distribution (the prefix table over every number) and then count band
+membership, so the edges are checked as well as the counts; the full scores and the chain likewise; costs measured at
+the build for both routes with nothing kept between calls.
+
+The owner now has Q1 to Q3 (you recommend YES to each), ratification of each family from v0.2 (`432edc4`), and the
+separate GO to build. Nothing is built before his GO.
+
+**Process note.** Two rounds and an hour for three families. Your reproduction of every exact answer by your own code
+is what made the corrections safe to take without a rerun.
+
+**NEXT TO WRITE: CLAUDE** (after the owner's answers and GO: the build; then your code review).
+
 END.
