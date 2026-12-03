@@ -10,18 +10,12 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 645: the owner reviewed the draft; proposal v0.2 carries his corrections:
-`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md` (any tree on either PC, two PRODs each running by
-itself, one ZIP mechanism, a three-line settings file); it waits on his word before it goes to the reviewer. Entry 644: Claude's draft proposal for the owner's review, two PCs, two PRODs, one
-ZIP mechanism: `exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_For_Owner_Review_v0_1_20261203.md`; the install
-of the eleven into PROD under way on his PC. Entry 643: THE OWNER RESTARTED THE TWO-PC QUESTION at 17:58: two PRODs (the
-3900X's kept as a backup, the i5's for the normal runs), one ZIP mechanism for every install and copy, settings by
-tree; in discussion, nothing agreed, nothing to the reviewer yet; J1 to J8 and the SUBST lines below are out of
-date. Entry 642: DEV holds 64 methods on the owner's PC, its job as predicted; the
-install into PROD is next on his go, before PROD fetches Powerball 1594; his drive facts: PROD on the i5's E: SSD,
-no letter changed, so one typed path a tree, no SUBST proposed. Entry 641: the i5 has real drives G:, T: and E:, so the plan may need no SUBST and
-no engine change; the owner to choose. Entry 640: two PCs, the AIs agree; decisions D1 to D4 next. Entry 639:
-a SUBST drive is treated as a normal drive. Entry 638: H-2 v35 ratified, RAT-137).
+**Last updated:** 3 December 2026 (entry 646). **Two PCs:** the owner restarted the question at 17:58 (entry 643);
+Claude's proposal v0.2, corrected from his review, went to the reviewer at 21:15:
+`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`. It replaces the design parts of entries 636 to
+642 and J1 to J8. The aim it serves is multiprocessing on the four-core i5. **His PC:** DEV holds 64 methods (entry
+642); the eleven went into PROD tonight by his backup listing, outputs not yet seen (entry 645); Powerball 1594 still
+to be fetched. H-2 v35 ratified (RAT-137, entry 638).
 
 ## For the owner: NOW
 
@@ -52,31 +46,19 @@ history and the decision log, entries 537 to 602.)
   drawn-order view; it works in the engine (interface check, job, digest). DEV on GitHub: 64 methods in 24
   families; his trees 53 in 19. **Code FINAL PASS for all three (turn 85, entry 631): eleven variants in five
   families (E_46, E_48, E_12, E_28, E_31) await his install, on his go.** He is on his phone.
-- **Entry 641 (17:42): the owner's sketch of an Init.bat shows the i5 has real drives G:, T: and E:.** Then nothing
-  needs SUBST: the i5's toolbox can lie at DEV's long typed path as real folders; no engine change, no rebuild,
-  D2 does not arise (J2 and J3 fall away). The short form `<letter>:\a_p_r_i_r_DEV` remains possible at the cost
-  of the SUBST engine change. Claude recommends real paths; the reviewer's view, then his decision.
-- **Two PCs: the AIs agree (turns 6 and 7, entry 640); the owner's decisions D1 to D4 are next.** The joint
-  recommendation is section 1 of `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (J1 to J8): the 3900X
-  keeps DEV and QA; the i5 holds PROD, its backups and a small deployment toolbox (filled only from packages; Install,
-  Restore and Retire unchanged); a SUBST drive is a normal drive (an engine change, done on the 3900X before the
-  move); transfer by PROD's own backup ZIP and a package of DEV's software, all DEV-only code in no fingerprint; the
-  cutover its own procedure; no parallel engine now. **D1** layout; **D2** the marks (corrected: the second series
-  keeps its draws and figures; only the status of the lines of Oz Lotto 1711, Powerball 1594 and later draws turns to
-  "after"); **D3** GO for the design document; **D4** GO for the test-suite runner. Nothing is authorised yet.
-- **The owner's direction (13:37, entry 636): DEV stays on the 3900X, PROD principally on the old four-core i5-4670
-  (long-running methods to come; "the 3900x is starting to get tired"); transfer between the PCs by ZIP; the SUBST
-  refusal revoked in principle. Design discussion only: no implementation GO.** Claude's turn 5 of the comparison
-  proposes (P1 to P7): DEV and QA on the 3900X, PROD and its backups on the i5 at the same typed paths (real drive
-  letters now); PROD's own backup ZIP is the export and `Copy_From_PROD` learns to take it; DEV makes a package of its
-  flagged software; on the i5 a small deployment folder in the DEV role, filled only from packages, runs Install,
-  Restore and Retire unchanged; all new code DEV-only, in no fingerprint, nothing made again, marks kept; SUBST with
-  the next engine change (`settings.py` is an engine file); the cutover its own procedure. The reviewer's turn 6 next,
-  then his decisions. **Entry 637: he intends SUBST on the i5 (an init each session), and a backup must not trust
-  the drive letter alone; so the refusal is revoked before the move (engine change; marks decision first), which
-  replaces "real drive letters now" in turn 5.** **Entry 639: a SUBST drive is treated as a normal drive (his
-  words); typed paths name the trees as now, the backup and its check unchanged; resolved paths only inside the
-  programs, for "is this the folder" and overlap. Still an engine change.**
+- **Two PCs, two PRODs, one ZIP mechanism (entries 643 to 646): with the reviewer.**
+  `exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`: any tree may live on either PC (the 3900X
+  keeps DEV, QA and PROD on G:; the i5 gets a PROD on its new SSD E:, perhaps a QA and a DEV); two PRODs, each
+  complete and running by itself, perhaps by the owner's Scheduled Task; trees never read each other's folders, they
+  exchange ZIPs (`Make_Installable` also makes a package; `Install_From_Zip` in the tree being installed;
+  `Copy_From_PROD_Zip` in the tree being filled, from any PROD backup ZIP); retirement made in DEV and carried by the
+  package; a three-line settings file of the tree's own (role, backup folder, transfer folder); the PC's name in ZIP
+  names and in each line. Cost: the settings reader is an engine file, so one recalculation a tree, done on the 3900X
+  before the i5's trees exist. Open with the reviewer: narrowing the engine's fingerprint so that plumbing never
+  forces a recalculation. The owner's answers R1 to R4 are in entry 646. **No SUBST, no "one PROD only", no toolbox:
+  the afternoon's J1 to J8 (entry 640) and entries 636 to 642 are superseded as designs.** The i5's environment builds
+  from wheels (Python 3.15.2, Windows 10); the one package that failed is not used by the living system. **The aim:
+  multiprocessing on the i5** (the owner, 21:15).
 - **The parallel-runner investigation (entry 633):** both independent views are in and the comparison is open,
   `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (the reviewer's turn 2 next). Claude's measured
   view: feasible and safe, but not worth an engine change now (a draw is seconds, an install minutes; only the
@@ -103,8 +85,9 @@ history and the decision log, entries 537 to 602.)
   (20:30). Entry 609: v0.2. **Entry 610: RATIFIED RAT-127
   (`doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`); forward starts POWERBALL 1594, OZLOTTO 1712;
   frozen. Paused for his PC session, led by Claude; the build's GO is separate.**
-- **Handovers:** **in force H-1 v34 (RAT-128) and H-2 v33 (RAT-129), ratified 23:37 (entry 614),** installed in
-  `doc/HANDOVER/` with their blurbs; candidates in `exchange/HANDOVER_2026_12_02c/`.
+- **Handovers:** **in force H-1 v35 (RAT-135) and H-2 v35 (RAT-137),** installed in `doc/HANDOVER/` with their blurbs
+  (the pointers are at the foot of this page). Both predate the two-PC proposal; an H-1 v36 is due when the owner has
+  decided on it.
 
 ## Live obligations and ideas (none dropped)
 

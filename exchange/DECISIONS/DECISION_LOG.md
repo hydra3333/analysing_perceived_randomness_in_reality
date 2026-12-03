@@ -14590,3 +14590,38 @@ The owner ran each step himself on his own go (17:21: "the priority is to instal
   then) and `PROD_20261203_200452_on_demand.zip` (the same size). To be checked against the expected counts and
   recorded when he pastes the outputs.
 - Next numbers: EX_334 (Claude's); entry 646; RAT-138.
+
+## 646. 3 December 2026, 21:16 - Two PCs: proposal v0.2 goes to the reviewer; the i5's environment tried; the aim
+
+- **The owner (21:15):** "r1 yes. r2 yes same as before. r3 not unless you need it. r4 ok if easy." So, of the four
+  points v0.2 left open: a DEV on the i5 keeps its backups in `T:\a_p_r_i_r_backups\DEV`; a retirement is made in DEV
+  and carried by the package; the check that two PROD ZIPs agree is not built unless it proves needed; the once-only
+  test on the i5 (recalculate in a scratch copy and compare) is done if it is easy. **"Sending blurb now": the owner
+  has passed v0.2 to the reviewer.**
+- **"Remember this is all a lead into the multiprocessing initiative."** Recorded as the aim that orders this work:
+  the ZIP mechanism and the settings change are what let a PROD run on the four-core i5; running the engine's work on
+  several cores there is what it is for. Claude's note for the specification: the engine changes should be planned
+  together (the settings change and any narrowing of the fingerprint now, the parallel runner after the i5 is
+  measured), so that the trees are not made to recalculate more often than they must; the test of R4 doubles as the
+  i5's first measurement.
+- **Superseded, in one statement:** the design parts of entries 636 to 642 (SUBST, the same six typed paths on both
+  PCs, one PROD only, the deployment toolbox in the DEV role, relocating PROD by a changed path) and section 1, J1 to
+  J8, of `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` are replaced by
+  `exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`. Those entries stand as the record of how the
+  question moved. Claude's correction on the marks (entry 640, turn 7, 7.3) stands. That shared document is the
+  reviewer's to write next, so Claude has not edited it; the parallel-engine parts of it (rows 1 to 12: no engine
+  change on today's evidence, the ordered-window design on file, never ending a worker) stand.
+- **The i5's Python environment, tried by the owner himself ("as a test only"), output pasted:** computer `I4670`,
+  Windows 10.0.19045, in a test folder `G:\a_p_r_i_r_PROD` (no settings file, so not a tree). `create_venv.bat`:
+  Python 3.15.2, done. `install_upgrade_dependencies_into_venv.bat`: policy `WHEELS_ONLY`, as the script says for any
+  PC not named 3900X; every package installed from a ready-made wheel but one, `pyahocorasick` (no wheel for Python
+  3.15), so the script ended `INCOMPLETE`; `py7zr` fell back to a very old version (0.11.3) for the same kind of
+  reason. **Claude's reading, checked against the code:** the living system imports four packages from outside Python
+  (`numpy`, `scipy`, `selenium`, `xlsxwriter`), and all four installed (numpy 2.5.5, scipy 1.18.1, selenium 4.54.0,
+  xlsxwriter 3.3.5); nothing in `src/`, `deploy/` or `tests/` uses `pyahocorasick`, `py7zr` or `pandas`. So the i5 can
+  run the living system as the script stands, with the script reporting a failure each time; a shorter list for
+  research trees, or leaving that one package out off the 3900X, would make it end cleanly (a root file: the
+  launchers' fingerprint only). The versions are the i5's own of the day and need not be the 3900X's.
+- **Still to come from the owner's PC:** the outputs of tonight's `Install.bat PROD` and of PROD's `Run_Research.bat`
+  (entry 645 has only his backup listing); Powerball 1594 into PROD once published; then the two copies.
+- Next numbers: EX_334 (Claude's); entry 647; RAT-138.
