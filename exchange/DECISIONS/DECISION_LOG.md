@@ -14458,3 +14458,41 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   `Install.bat PROD`); DEV's `Run_Research.bat` running, with its own updater at his wish: Powerball 22 overlapping
   draws matched, none added. To be recorded in full when it ends.
 - Next numbers: EX_334 (Claude's); entry 642; RAT-138.
+
+## 642. 3 December 2026, 17:52 - OWNER'S PC: DEV holds 64 methods, its job as predicted; his drive facts for the i5
+
+The owner ran each step himself on his own go (17:21: "the priority is to install the developed methods into dev and
+  run_research"); outputs pasted and checked against what Claude wrote beforehand.
+
+- **Pull:** done. **Tests:** he stopped the full suite as too long; the five new families' test files by themselves,
+  `Ran 147 tests in 33.364s`, `OK` (their first run on Windows). The full suite on Windows is still wanted once before
+  `Install.bat PROD`.
+- **DEV `Run_Research.bat`, with DEV's own updater at his wish** (17:26 to 17:46, 20 minutes): updater Powerball 22
+  overlapping draws matched, 0 added; Oz Lotto 22 matched, 0 added; 64 methods in the tree. **Powerball 4389 forecasts
+  and 4378 scores; Oz Lotto 2057 and 2046: exactly as predicted** (eleven new variants, each needing 52 earlier draws:
+  targets 1196 to 1594 and 1526 to 1712). No `REBUILD:` line, no warning. Prevailing OV-1 unchanged, as predicted:
+  Powerball 0.983267352796 (lines for draws 1592 to 1593), Oz Lotto 0.989162791723 (1709 to 1711). 13026 and 5221
+  report files. Backup `DEV_20261203_174336_after_job.zip`.
+- **Next on his go:** the full suite once; `Make_Installable.bat ALL INFRA` (expected: 11 flagged, 53 already flagged
+  and unchanged; INFRA flagged, engine `7010d3cec419`, updater `69f204cea1c2` and reporting `a421106cd98c` unchanged,
+  launchers `fed386e4b980`, the manual having changed) and the commit of the flags (the INFRA flag, 11
+  `I_AM_INSTALLABLE`, 11 `IN_PLACE_SINCE`: 23 files); `Install.bat PROD --show`, `Install.bat PROD`; PROD's own
+  `Run_Research.bat`; the two copies. **Order matters for the records:** `Install.bat PROD` before PROD fetches
+  Powerball 1594, so that the eleven's forecasts for it are made with its result not on file.
+- **The owner's drive facts (17:46 to 17:51), which replace parts of entry 641:** E:, T: and G: are in use on both PCs
+  and are not to be re-lettered. "E: on 3900X is flogged and running out of space hence we put prod on G: on 3900X. On
+  the i5 the new SSD is on E: where prod should go." He asked for a different mapping, perhaps computer-specific paths
+  in the settings file.
+- **Claude's proposal to him, no SUBST and no engine change:** each tree lives on one PC, so one typed path for each
+  tree is enough, named alike in every settings file on both PCs: DEV unchanged (the i5's toolbox as the same real
+  folders on its E:); QA unchanged; **PROD at `E:\a_p_r_i_r_PROD` on the i5's SSD**; backups unchanged on each PC's
+  T:. Read from the code: a tree's path is only written into each line (`computed_in`) and never compared, so a
+  changed PROD path makes nothing again (to be proved in the rehearsal). Computer-specific paths in the settings file
+  would be an engine change (`settings.py`) and are not needed.
+- **Corrected by his space fact:** Claude's first idea of moving PROD's folder to E: on the 3900X before the backup is
+  dropped (no room there). Instead the design gives Restore, in `deploy/` (DEV-only, in no fingerprint), the ability
+  to take a PROD backup made at another typed path with all its checks, writing the settings file from the toolbox's
+  own; the same serves a return to G: on the 3900X if the i5 fails.
+- **Not decided, not authorised:** the mapping (his decision, after the reviewer's view); any code, move or engine
+  change.
+- Next numbers: EX_334 (Claude's); entry 643; RAT-138.
