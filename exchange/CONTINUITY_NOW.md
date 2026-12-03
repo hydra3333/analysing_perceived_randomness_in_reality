@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 627: E_12 / E_28 / E_31 specification FINAL PASS; for the owner).
+**Last updated:** 3 December 2026 (entry 629: E_12, E_28, E_31 built, 1017 tests OK; code review next).
 
 ## For the owner: NOW
 
@@ -36,9 +36,10 @@ history and the decision log, entries 537 to 602.)
   E_37 and E_62 kept for later), with his go to start the usual process. **Specification v0.2 (entry 626;
   v0.1 three CONDITIONAL PASSES, turn 80):
   `exchange/Claude_E12_E28_E31_Method_Specification_v0_2_20261203.md`** (`432edc4`);
-  seven variants; **FINAL PASS for all three (turn 82, entry 627).** Now his Q1 (E_12: direct exact form, a fitted model, or both), Q2 (E_31 on the drawn
-  order), Q3 (E_28's summaries, the names), ratification of each family and the separate GO to build. He is on
-  his phone: short messages.
+  seven variants; FINAL PASS (turn 82); **his YES to Q1-Q3, RAT-132 to RAT-134 (entry 628); BUILT `01fd20f`,
+  1017 tests OK (entry 629); with the reviewer for code review (turn 85).** E_31 is the first variant on the
+  drawn-order view; it works in the engine (interface check, job, digest). DEV on GitHub: 64 methods in 24
+  families; his trees 53 in 19. Install of E_46, E_48 and these waits for his go. He is on his phone.
 - **Parked (the owner, 3 December; entry 626):** a joint investigation of parallel research execution,
   `exchange/ChatGPT_Parallel_Research_Runner_Joint_Investigation_Proposal_v0_1_20261203.md` (`1c2f206`): his
   i5-4670 (16 GB) with a Patriot P220 512 GB SSD as a second research computer, SUBST drive letters, the 3900X's

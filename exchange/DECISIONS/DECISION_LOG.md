@@ -14133,3 +14133,31 @@ The owner ran each step himself on his go, led by Claude; every output pasted an
   edges); then the reviewer's code review, family by family. If the engine refuses the drawn-order view anywhere,
   that is a STOP for the owner. Not authorised: any run, flag or install on the owner's PC.
 - Next numbers: EX_334 (Claude's); entry 629; RAT-135.
+
+## 629. 3 December 2026, 12:45 - E_12, E_28 and E_31 built in DEV (01fd20f); 1017 tests pass; to the reviewer
+
+- **Built on the owner's GO (entry 628):** `src/methods/E_012/` (`REGIME_W1_P3_V1`, `REGIME_W8_P3_V1`),
+  `src/methods/E_028/` (`SUMMARY_SUM_B3_V1`, `SUMMARY_EDGE_B3_V1`, `SUMMARY_ODD_B3_V1`) and `src/methods/E_031/`
+  (`ORDER_PREV_V1`, `ORDER_LAST_V1`, the first variants declaring `OPERATOR_DRAWN_ORDER`), each family with two
+  independent routes compared by verify() and a test file: `tests/test_research_method_E_012.py` (23 tests, with a
+  third route from the definition), `_E_028.py` (30, with an own count of k-sets and the band table of the real
+  barrels as the reviewer counted it), `_E_031.py` (37). Every known answer of the specification by both routes; the
+  reviewer's build point of entry 627 taken in (E_28's second route finds its own band edges). The operations manual
+  and README brought to 64 methods in 24 families (yardsticks: 128 tracks; 4,224 and 3,008 tests, lines near 4.38 and
+  4.31; about 163 shaded figures, 45 tan or stronger, 10 bold, of 3,584).
+- **The drawn-order view works in the engine:** the template's interface check, run with its scope set to that view,
+  PASSES for both E_31 variants in both games; a whole research job on ordered invented draws ends cleanly; an order
+  alone (one earlier draw reversed, its set kept) changes the view digest and the stored scores. No engine, template,
+  reporting or launcher file changed.
+- **A build observation for the reviewer:** the specification (4.7) named two view-bound generic cases; there are
+  three. The template's case of the engine's calls also fixes the task's view to the unordered one. E_31's test file
+  replaces it too (with a stricter check: the view's main numbers in the order written), and a test shows that the
+  template's two cases fail for this family by their design. The template's files are untouched.
+- **E_31 also refuses a view without the reader's order status** (the owner's assumption, I-09); every real view
+  carries it, so the test uses a stand-in for the other case.
+- **Full suite: 1017 OK** (524 s, cloud). **Cost** (cloud, invented histories, calculation only, every variant, both
+  routes, every barrel, every target from 52): Powerball at 450 draws E_12 28 s, E_28 20 s, E_31 11 s; Oz Lotto at 240
+  draws 11 s, 17 s, 2 s.
+- **Next:** the reviewer's code review, family by family. The owner's PC: E_46, E_48 and these three wait for his go
+  (pull, DEV job, flags with INFRA, PROD, copies).
+- Next numbers: EX_334 (Claude's); entry 630; RAT-135.
