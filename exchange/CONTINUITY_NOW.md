@@ -10,19 +10,22 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 3 December 2026 (entry 647). **Two PCs:** the owner restarted the question at 17:58 (entry 643);
+**Last updated:** 3 December 2026 (entry 648). **Two PCs:** the owner restarted the question at 17:58 (entry 643);
 Claude's proposal v0.2, corrected from his review, went to the reviewer at 21:15:
 `exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`. It replaces the design parts of entries 636 to
 642 and J1 to J8. The aim it serves is multiprocessing on the four-core i5. **His PC:** all three trees hold 64
-methods a game in 24 families: the eleven installed into PROD, and QA and DEV copied, tonight on his word (entry 647;
-DEV's own job as predicted, entry 642; PROD's outputs not seen by Claude); Powerball 1594 still to be fetched; the
-full suite still wanted once on Windows. H-2 v35 ratified (RAT-137, entry 638).
+methods a game in 24 families (entry 648: tonight's install into PROD and the copies to QA and DEV, every count as
+predicted; launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with
+PROD's next job; the full suite still wanted once on Windows. H-2 v35 ratified (RAT-137, entry 638).
 
 ## For the owner: NOW
 
 (Rewritten on 2 December 2026 at the handover refresh, entry 603; the earlier bullets of this section are in Git's
 history and the decision log, entries 537 to 602.)
 
+- **3 December evening (entries 642 and 648): E_46, E_48, E_12, E_28 and E_31 installed too. In production: 64 methods
+  a game in 24 families; launchers `fed386e4b980`; the other fingerprints unchanged.** The bullet below is the
+  position after 2 December.
 - **Done and installed in all three trees:** the tidy (RAT-108; P6 done, entry 578) and both backups of stages 2 and
   4 (entry 581); the runner's rulebook v0.9 (RAT-109); reporting phase 3 (RAT-107); E_45 (RAT-113, entry 578);
   **and, on 2 December (the owner's PC session, entry 611), E_58, E_59 (RAT-117), E_22, E_41, E_61 (RAT-121 to

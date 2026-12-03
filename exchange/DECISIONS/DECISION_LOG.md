@@ -14644,3 +14644,40 @@ The owner ran each step himself on his own go (17:21: "the priority is to instal
 - **The full test suite** (1017 tests) has not been run on Windows since the five families were added: the 147 tests
   of the five new families passed there (entry 642), and all 1017 passed in the cloud. Still wanted once.
 - Next numbers: EX_334 (Claude's); entry 648; RAT-138.
+
+## 648. 3 December 2026, 21:20 - OWNER'S PC: tonight's outputs pasted and checked; 64 methods in all three trees
+
+The owner pasted the whole session's output (21:19). It replaces "not confirmed by Claude" in entry 647: every count
+  below was written by Claude beforehand (entries 642, 644) and is now seen.
+
+- **The flags:** `git status --short` 23 lines (the INFRA flag modified; 11 `I_AM_INSTALLABLE` and 11 `IN_PLACE_SINCE`
+  new); committed and pushed by the owner, `080030a6`, 23 files.
+- **`Install.bat PROD --show`, then `Install.bat PROD`:** 1 infrastructure file, the engine's fingerprint the same, 11
+  methods added; backup `PROD_20261203_181729_before_install.zip`; "Installed into the PROD tree: 1 infrastructure
+  files, 11 methods". PROD's job under the lock, updater left out, 18:21 to 18:37: **Powerball 4389 forecasts and 4378
+  scores; Oz Lotto 2057 and 2046: exactly as predicted.** 64 methods in the tree; no `REBUILD:` line, no warning;
+  13026 and 5221 report files. Prevailing OV-1 as predicted: Powerball "starts at draw 1594; no line yet"; Oz Lotto
+  0.991323955282 (its one line, draw 1711). Backup `PROD_20261203_183503_after_job.zip`. "Install finished".
+- **PROD's own `Run_Research.bat`** (18:41 to 18:46): updater Powerball 22 overlapping draws matched, 0 added; Oz
+  Lotto 22 matched, 0 added; 0 forecasts, 0 scores, 0 report files: Powerball 1594 was not yet published. Backup
+  `PROD_20261203_184540_after_job.zip`. So **the eleven's forecasts for Powerball 1594 were made in PROD with its
+  result not on file**, as intended. `Backup.bat` at 20:04: `PROD_20261203_200452_on_demand.zip`.
+- **`Copy_From_PROD.bat both QA`** (20:18 to 20:34): backup of QA first; QA's software now PROD's; 19 files of
+  accepted results and 18526 of computed results now PROD's (17 and 18482 on 2 December: two more grab files kept, and
+  44 more lists, two for each of eleven variants in each game). QA's job: 0 forecasts, 0 scores, 13028 and 5223 report
+  files; prevailing OV-1 as PROD's. Backup `QA_20261203_203153_after_job.zip`.
+- **`Copy_From_PROD.bat data DEV`** (20:43 to 20:59): backup of DEV first; the same 19 and 18526 files. DEV's job: 0
+  forecasts, 0 scores, 1 series file a game, 13028 and 5223 report files; DEV's prevailing OV-1 unchanged (Powerball
+  0.983267352796, lines 1592 to 1593; Oz Lotto 0.989162791723, lines 1709 to 1711). Backup
+  `DEV_20261203_205712_after_job.zip`.
+- **Where things stand:** all three trees hold 64 methods a game in 24 families, results through Powerball 1593 and Oz
+  Lotto 1711; fingerprints engine `7010d3cec419`, updater `69f204cea1c2`, reporting `a421106cd98c`, launchers
+  `fed386e4b980`. Powerball 1594 comes with PROD's next `Run_Research.bat`, then the two copies.
+- **Two observations for the work ahead (facts from this output):** (1) a job that calculated nothing still took about
+  twelve minutes in QA and in DEV, nearly all of it writing some 18,250 report files and then the backup; the
+  install's job, which did calculate, took sixteen. On this evidence the reports, not the methods, are most of a job's
+  time today: to be measured properly before the parallel design is settled. (2) Each copy took about sixteen minutes
+  end to end; the ZIP form will be compared with that.
+- The report-file figure counts files whose bytes changed (entry 13200's note in this log's own words: "not the files
+  held"); two more a game after a copy than after PROD's own job is of the kind seen before.
+- Next numbers: EX_334 (Claude's); entry 649; RAT-138.
