@@ -55,6 +55,14 @@ def fails_in_the_ordinary_way(*arguments):
     return reply
 
 
+def empty_workbook_failure_at_1155(*arguments):
+    """Draw 1155's workbook comes back with no file and an empty failure: not a draw's reply."""
+    reply = real(*arguments)
+    if arguments[1] == 1155 and 'workbooks' in reply['kinds']:
+        reply['kinds']['workbooks'] = dict(reply['kinds']['workbooks'], files=[], failure='')
+    return reply
+
+
 def another_draw(*arguments):
     return dict(real(*arguments), draw=arguments[1] + 1)
 
@@ -183,6 +191,43 @@ class ReportsWithWorkersTests(fx.JobCase):
     def test_a_reply_for_another_draw_stops_the_run(self):
         self.failure_of_the_workers(another_draw, 'not well formed')
 
+    def test_an_empty_workbook_failure_stops_the_run_before_that_draw_is_written_at_one_worker_and_two(self):
+        _, _, files = self.reference()
+        for workers in (1, 2):
+            with self.subTest(workers=workers):
+                tree = self.fresh(workers)
+                with Planted(empty_workbook_failure_at_1155):
+                    code, said = run_reports(tree)
+                self.assertEqual(code, report_job.EXIT_WORKERS_FAILED, said)
+                self.assertFalse((tree / 'results/research' / GAME / 'reports/rankings/d01155').exists(),
+                                 'a file of the draw whose reply failed was written')
+                inventory = json.loads((tree / 'results/research' / GAME / 'reports/REPORT_INVENTORY.json')
+                                       .read_text())
+                self.assertIn(1155, inventory['pending'])
+                self.assertFalse((tree / 'records' / 'TREE.lock').exists())
+                self.assertEqual(run_reports(tree)[0], report_job.EXIT_DONE)
+                self.assertEqual(fx.files_under(tree), files)
+
+    def test_the_ending_is_3_however_its_closing_lines_fail(self):
+        for raised in (OSError('planted: the console is gone'), KeyboardInterrupt()):
+            for line in ("ranking reports' calculation time", 'THE RUN STOPPED'):
+                with self.subTest(raised=type(raised).__name__, line=line):
+                    tree = self.fresh(2)
+                    logged = (tree / research_job.JOB_LOG).read_bytes()      # the research job's, from setUp
+                    said = []
+
+                    def say(words, raised=raised, line=line):
+                        if line in words and not any(line in old for old in said):
+                            said.append(words)
+                            raise raised
+                        said.append(words)
+                    with Planted(dies_in_a_worker):
+                        code, _ = run_reports(tree, say=say)
+                    self.assertEqual(code, report_job.EXIT_WORKERS_FAILED, said)
+                    self.assertTrue(any(line in words for words in said), said)
+                    self.assertFalse((tree / 'records' / 'TREE.lock').exists(), 'the lock was not released')
+                    self.assertEqual((tree / research_job.JOB_LOG).read_bytes(), logged, 'a job-log line was written')
+
     def test_a_worker_that_dies_stops_the_run_and_the_draws_received_are_timed(self):
         said = self.failure_of_the_workers(dies_in_a_worker, 'exit code 7')
         lines = [line for line in said if "ranking reports' calculation time" in line]
@@ -280,6 +325,14 @@ MALFORMED = {
     'a workbook with a failed name': lambda value: value['kinds']['workbooks'].update(failed_name='w'),
     'no workbook and no failure': lambda value: value['kinds']['workbooks'].update(files=[]),
     'an extra key': lambda value: value.update(extra=1),
+    'a key not a text': lambda value: value.update({1: 'x'}),
+    'a key of a kind not a text': lambda value: value['kinds']['text'].update({2: 'x'}),
+    'an empty draw failure': lambda value: value.update(failure='', kinds={}),
+    'an empty text failure': lambda value: value['kinds']['text'].update(files=[('x1', b'data')], failed_name='x2',
+                                                                         failure=''),
+    'an empty workbook failure': lambda value: value['kinds']['workbooks'].update(files=[], failure=''),
+    'a file of no bytes': lambda value: value['kinds']['tables']['files'].__setitem__(1, ('t2', b'')),
+    'a workbook of no bytes': lambda value: value['kinds']['workbooks'].update(files=[('w', b'')]),
 }
 
 

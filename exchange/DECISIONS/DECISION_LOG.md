@@ -15382,3 +15382,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S5_Covering_Note_v0_1_20261204.md`. Next: the reviewer's
   review of S5; then S6.
 - Next numbers: EX_334 (Claude's); entry 687; RAT-147; task T035.
+
+## 687. 4 December 2026, 23:40 - S5 corrected for the focused recheck (S5-C01, S5-C02, the small points)
+
+- **The reviewer (commit `86b5e88`):** S5 CONDITIONAL PASS; the architecture accepted; `work_pool.py` and
+  `ov1_numeric.py` verified unchanged. S5-C01: an empty failure or a file of no bytes was accepted in a draw's reply
+  (an empty workbook failure then ended as an ordinary game failure). S5-C02: Run_Reports.bat's pool-fatal ending
+  could be replaced by a fault or a Ctrl+C while it spoke. Small points for the loop's close, the timing line's
+  words and C05.
+- **Done:** every failure in a reply must be a text that is not empty and every file must have bytes; string keys
+  first; the job branches on `is not None`. The fatal ending speaks best-effort and returns 3 whatever happens. The
+  draws' replies are closed explicitly; the timing line says its parts are not elapsed times with workers. The
+  C05 observations are listed in the note. `work_pool.py` untouched.
+- **Tests:** 13 S5 tests OK (three runs); the new ones fail against `98d9bd5`. Whole DEV suite 1124 OK in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S5_Corrections_v0_1_20261204.md`. Next: the reviewer's
+  focused recheck; S6 after it.
+- Next numbers: EX_334 (Claude's); entry 688; RAT-147; task T035.

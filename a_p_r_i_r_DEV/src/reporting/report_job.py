@@ -396,11 +396,17 @@ def proper_seconds(value) -> bool:
     return type(value) is float and math.isfinite(value) and value >= 0
 
 
+def described(failure) -> bool:
+    """True if a failure in a reply is described: a text that is not empty."""
+    return type(failure) is str and failure != ''
+
+
 def check_draw_reply(reply, draw: int, names_of: dict) -> dict:
-    """Check a draw's reply against what was asked: the task ran; the same draw; proper times; either the draw's
-    failure (a text) and no kinds, or exactly the kinds asked for, each with the files of exactly the names asked
-    for in order (for a kind that failed, those before the name it failed at, which is the next), each name with
-    bytes, and its failure as a text. Returns the reply's value; anything else is a failure of the workers
+    """Check a draw's reply against what was asked: the task ran; string keys; the same draw; proper times;
+    either the draw's failure (a text that is not empty) and no kinds, or exactly the kinds asked for, each with
+    the files of exactly the names asked for in order (for a kind that failed, those before the name it failed
+    at, which is the next), each name with bytes that are not empty (every report has content), and its failure
+    as a text that is not empty. Returns the reply's value; anything else is a failure of the workers
     (PoolFatal).
 
     names_of: {kind: the names of that kind asked for, in order}."""
@@ -409,31 +415,33 @@ def check_draw_reply(reply, draw: int, names_of: dict) -> dict:
         raise PoolFatal(f'the ranking reports of draw {draw} could not be made in a worker ({reply.error_type}: '
                         f'{reply.error_text}).')
     value, bad = reply.value, PoolFatal(f'the reply for the ranking reports of draw {draw} is not well formed.')
-    if (type(value) is not dict or set(value) != {'draw', 'seconds', 'rows_seconds', 'failure', 'kinds'}
+    if (type(value) is not dict or any(type(key) is not str for key in value)
+            or set(value) != {'draw', 'seconds', 'rows_seconds', 'failure', 'kinds'}
             or type(value['draw']) is not int or value['draw'] != draw or not proper_seconds(value['seconds'])
             or not proper_seconds(value['rows_seconds']) or type(value['kinds']) is not dict):
         raise bad
     if value['failure'] is not None:
-        if type(value['failure']) is not str or value['kinds']:
+        if not described(value['failure']) or value['kinds']:
             raise bad
         return value
     if any(type(kind) is not str for kind in value['kinds']) or set(value['kinds']) != set(names_of):
         raise bad
     for kind, part in value['kinds'].items():
         names = names_of[kind]
-        if (type(part) is not dict or set(part) != {'files', 'failed_name', 'failure', 'seconds'}
+        if (type(part) is not dict or any(type(key) is not str for key in part)
+                or set(part) != {'files', 'failed_name', 'failure', 'seconds'}
                 or type(part['files']) is not list or not proper_seconds(part['seconds'])
                 or any(type(item) is not tuple or len(item) != 2 or type(item[0]) is not str
-                       or type(item[1]) is not bytes for item in part['files'])
+                       or type(item[1]) is not bytes or not item[1] for item in part['files'])
                 or [item[0] for item in part['files']] != names[:len(part['files'])]):
             raise bad
         made, failed_name, failure = len(part['files']), part['failed_name'], part['failure']
         if kind == inventory.WORKBOOKS:
-            fine = failed_name is None and ((made == 1 and failure is None) or (made == 0 and type(failure) is str))
+            fine = failed_name is None and ((made == 1 and failure is None) or (made == 0 and described(failure)))
         elif failure is None:
             fine = failed_name is None and made == len(names)
         else:
-            fine = (type(failure) is str and type(failed_name) is str and made < len(names)
+            fine = (described(failure) and type(failed_name) is str and made < len(names)
                     and failed_name == names[made])
         if not fine:
             raise bad
@@ -554,42 +562,48 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
                                                                    in counts.not_current)}
                     for draw, _ in snapshots}
         draw_timing = draw_timing if draw_timing is not None else new_draw_timing()
-        for made in (draw_replies(plan, records, history, snapshots, answers, asked_by_draw, kinds_of, text_sorts,
-                                  method_sorts, workers, draw_timing) if snapshots else ()):
-            draw = made['draw']
-            if made['failure'] is not None:
-                failures.append(made['failure'])
-                failed_draws.add(draw)
-                continue
-            counts[TABLE_ROWS_SECONDS] += made['rows_seconds']
-            for kind in sorted(plan.make[draw]):
-                started = time.perf_counter()
-                part = made['kinds'].get(kind)
-                if part is None:                    # the workbook held open: not asked for
-                    continue
-                if kind == inventory.WORKBOOKS:
-                    failure = part['failure'] or put_workbook(plan.game_id, draw, part['files'][0][1], writer, counts)
-                else:
-                    names, failure = [], part['failure']
-                    try:
-                        for name, data in part['files']:
-                            names.append(name)
-                            counts['report files'] += writer.write_bytes(name, data)
-                    except Exception as fault:      # the output is left absent and named; the draw stays pending
-                        words = 'text' if kind == inventory.TEXT else 'CSV'
-                        failure = f'{plan.game_id} draw {draw}, {words}: {type(fault).__name__}: {fault}'
-                    else:
-                        if failure is not None:
-                            names.append(part['failed_name'])
-                    if failure is None:
-                        counts['ranking files'] += len(names)
-                    else:
-                        for name in names:
-                            remove_file(folder, name)
-                if failure:
-                    failures.append(failure)
+        replies = (draw_replies(plan, records, history, snapshots, answers, asked_by_draw, kinds_of, text_sorts,
+                                method_sorts, workers, draw_timing) if snapshots else None)
+        try:                                    # closed however the loop ends (the run contract of S1)
+            for made in replies or ():
+                draw = made['draw']
+                if made['failure'] is not None:
+                    failures.append(made['failure'])
                     failed_draws.add(draw)
-                counts[f'seconds {kind}'] += part['seconds'] + (time.perf_counter() - started)
+                    continue
+                counts[TABLE_ROWS_SECONDS] += made['rows_seconds']
+                for kind in sorted(plan.make[draw]):
+                    started = time.perf_counter()
+                    part = made['kinds'].get(kind)
+                    if part is None:                # the workbook held open: not asked for
+                        continue
+                    if kind == inventory.WORKBOOKS:
+                        failure = (part['failure'] if part['failure'] is not None
+                                   else put_workbook(plan.game_id, draw, part['files'][0][1], writer, counts))
+                    else:
+                        names, failure = [], part['failure']
+                        try:
+                            for name, data in part['files']:
+                                names.append(name)
+                                counts['report files'] += writer.write_bytes(name, data)
+                        except Exception as fault:  # the output is left absent and named; the draw stays pending
+                            words = 'text' if kind == inventory.TEXT else 'CSV'
+                            failure = f'{plan.game_id} draw {draw}, {words}: {type(fault).__name__}: {fault}'
+                        else:
+                            if failure is not None:
+                                names.append(part['failed_name'])
+                        if failure is None:
+                            counts['ranking files'] += len(names)
+                        else:
+                            for name in names:
+                                remove_file(folder, name)
+                    if failure is not None:
+                        failures.append(failure)
+                        failed_draws.add(draw)
+                    counts[f'seconds {kind}'] += part['seconds'] + (time.perf_counter() - started)
+        finally:
+            if replies is not None:
+                replies.close()
     inventory.write_inventory(folder, plan.finished(failed_draws))
     counts['ranking draws'] += len(plan.make)
     return failures
@@ -671,8 +685,10 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
 def timing_line(game_id: str, counts: ReportCounts, reading: float) -> str:
     """The timings of one game's reports, the MEASURE item's instrument (code plan section 5), for example
     'POWERBALL: seconds: reading 2.1, laws 24.0, tables 0.1, text 0.4, CSV 0.2, workbooks 0.3, print-outs 0.3'.
-    Each figure is its own counter, so the parts add up to the game's time ("tables" is the making of the draws'
-    rows, which every format is written from; "CSV" the writing of the CSVs). Where the laws made fair-law walks
+    Each figure is its own counter ("tables" is the making of the draws' rows, which every format is written
+    from; "CSV" the making and writing of the CSVs). In one process the parts add up to the game's time; with
+    workers they do not: the rows' and each format's making are summed where each draw was made, and the writing
+    is the job's, so they are not elapsed times and need not add up (S5). Where the laws made fair-law walks
     (MR1's and MR12's tails), their time follows the laws', summed where each walk ran: with workers it can be
     more than the laws' own, for example 'laws 24.0 (fair-law walks 41.5, summed where they ran)'."""
     walks = (f' (fair-law walks {counts["seconds fair-law walks"]:.1f}, summed where they ran)'
@@ -769,13 +785,18 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
             except WorkersNotGone:
                 raise                           # the lock is kept (tree_lock): nothing more is done
             except PoolFatal as fatal:
-                if timings:                     # the game being made when they failed (the others were said)
-                    game_id = list(timings)[-1]
-                    say_times(say, game_id, *timings[game_id], quietly=True)
-                say(f'REPORTS - END - {now().astimezone().strftime("%Y-%m-%d %H:%M")} - THE RUN STOPPED: its '
-                    f'worker processes failed: {fatal} No more reports were made; every report already written '
-                    f'stands, and the draws being made stay pending; the workers have ended. Run the same command '
-                    f'again.')
+                # The workers have ended and been seen gone; the ending is EXIT_WORKERS_FAILED whatever happens
+                # while it is said: what is said is let go if it cannot be (a fault, or a Ctrl+C now).
+                try:
+                    if timings:                 # the game being made when they failed (the others were said)
+                        game_id = list(timings)[-1]
+                        say_times(say, game_id, *timings[game_id])
+                    say(f'REPORTS - END - {now().astimezone().strftime("%Y-%m-%d %H:%M")} - THE RUN STOPPED: its '
+                        f'worker processes failed: {fatal} No more reports were made; every report already '
+                        f'written stands, and the draws being made stay pending; the workers have ended. Run the '
+                        f'same command again.')
+                except BaseException:
+                    pass
                 return EXIT_WORKERS_FAILED
     except (SettingsRefused, LaunchRefused) as refusal:
         say(f'REFUSED: {refusal}')
@@ -804,17 +825,12 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
     return EXIT_REFUSED if refused == len(games) else EXIT_INCOMPLETE
 
 
-def say_times(say, game_id: str, walk_timing: dict | None, draw_timing: dict, quietly: bool = False) -> None:
-    """Say the times received in a game: the walks' (when the timing line does not give them) and the draws'.
-    quietly: a line that cannot be said is let go (after the workers failed, the closing line matters more)."""
-    try:
-        for line in ((walk_time_line(game_id, walk_timing) if walk_timing is not None else None),
-                     draw_time_line(game_id, draw_timing)):
-            if line:
-                say(line)
-    except Exception:
-        if not quietly:
-            raise
+def say_times(say, game_id: str, walk_timing: dict | None, draw_timing: dict) -> None:
+    """Say the times received in a game: the walks' (when the timing line does not give them) and the draws'."""
+    for line in ((walk_time_line(game_id, walk_timing) if walk_timing is not None else None),
+                 draw_time_line(game_id, draw_timing)):
+        if line:
+            say(line)
 
 
 def request_of(chosen, say) -> tuple | None:
