@@ -15047,3 +15047,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   answer to him is that the parent can show only what it sees, and a worker could return its own measured time with
   each reply; a small addition to S2, put to the reviewer and to him.
 - Next numbers: EX_334 (Claude's); entry 665; RAT-143 used; next RAT-144.
+
+## 665. 4 December 2026, 13:18 - OWNER: method timing goes into S2; S6 covers every project text reader and writer
+
+- **The owner (13:18):** "I agree the timing goes in S2 (perhaps templates may need updating in there due to that?).
+  Slice 6 I suppose includes everything including scraping and reporting etc checked and fixed if required." He sent
+  the S1 review block to the reviewer.
+- **Timing in S2, subject to the reviewer's advice:** each worker (or the parent at one worker) measures the time of
+  its own call to `compute_target` and returns it with the reply; the parent prints the slowest methods of each game
+  and keeps the totals in the job log; no figure changes. **No method or template change is needed:** the time is
+  measured around the call, outside the method; the template and the 64 methods are untouched, as RAT-140 says.
+- **S6, as RAT-142 section 4 sets out:** every project-controlled text reader and writer, the reporting part and the
+  deploy tools included, is classified and corrected; the launchers' messages; the manual. The updater (the official-
+  results reader the owner calls "scraping") was read for the amendment and its files conform (ASCII tables by
+  definition), so no change is expected there; S6 inspects it again and names any updater file to the owner before
+  touching it (its own fingerprint).
+- Next numbers: EX_334 (Claude's); entry 666; RAT-144.
