@@ -967,6 +967,13 @@ Read the message before anything else; it names any backup made first. Nothing r
   nothing (`.gitattributes`: `* -text`). See `doc\FILE_FORM_STANDARD_v0_2.md` and its UTF-8 amendment
   `doc\FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md` (RAT-142). DEV's checker: `deploy\file_form.py`. The commands'
   own output is UTF-8 with CRLF, as is what `>` and `2>` in a command window catch of it.
+  **Opening the files.** Notepad++ and Windows Notepad read them as UTF-8 (a file of plain ASCII may show "ANSI" in
+  Notepad++'s status bar: it reads the same). If a character ever shows as `Ã©` instead of `é`, choose Encoding,
+  UTF-8 to read it right; when saving by hand, keep "UTF-8", never "UTF-8-BOM" (a file that begins with a
+  byte-order mark is refused, by name). **Excel and a `.csv`:** opened by a double-click, Excel reads a CSV as the
+  old Windows encoding, so a character outside ASCII would show wrongly in Excel alone; the file is right. Today
+  every CSV the system writes is ASCII, so nothing shows; if one ever holds such a character, open it with Data,
+  From Text/CSV, File Origin "65001: Unicode (UTF-8)". The workbooks (`.xlsx`) are not affected.
 - **Coding practices:** `doc\CODING_PRACTICES_v0_1.md`, binding on all code. Every code commit says "coding
   practices met" or lists the exceptions.
 - **The science that never changes:** method-facing N-1 (a method sees only the draws before its target), games
