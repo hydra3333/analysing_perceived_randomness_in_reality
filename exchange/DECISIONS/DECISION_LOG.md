@@ -15294,3 +15294,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S3_Covering_Note_v0_1_20261204.md`, now with its S3a section.
   Next: the reviewer's review of S3 with S3a; then S4.
 - Next numbers: EX_334 (Claude's); entry 682; RAT-146; task T035.
+
+## 682. 4 December 2026, 21:06 - S3 corrected for the focused recheck (S3-C01, S3-C02, timing; C05 kept)
+
+- **The reviewer (commit `ef93549`):** S3/S3a CONDITIONAL PASS; the arithmetic and the architecture accepted by
+  direct comparison with the old code; `work_pool.py` and `ov1_numeric.py` verified unchanged. S3-C01: a refusal
+  was raised before its draw was checked. S3-C02: a factor reply's variance and "exactly 1" were not checked against
+  the weights the job holds. A timing qualification. The owner (20:51): "ok good. thanks good work."
+- **Done:** `factors_reply` checks the draw due first, then accepts "exactly 1" only for weights of zero variance and
+  a table only with the weights' own positive variance (the kernel's cheap exact `variance`; the six factors are not
+  worked out again); anything else is PoolFatal, a true refusal stays ordinary and ordered. The timing counts the
+  tables accepted, and a refused table's time apart; work never used is not counted. Kernel and pool untouched.
+  10 OV-1 worker tests OK (three runs); whole DEV suite 1098 OK.
+- **Covering note:** `exchange/Claude_Multiprocessing_S3_Corrections_v0_1_20261204.md`. Next: the reviewer's
+  focused recheck; S4 after it.
+- Next numbers: EX_334 (Claude's); entry 683; RAT-146; task T035.

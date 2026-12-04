@@ -130,7 +130,8 @@ def draw_line(game_id: str, draw: int, cohort, drawn_main, running_logs) -> dict
     disagree, and the kernel's Refuse if no bound can be established.
     """
     prepared = prepare_line(game_id, draw, cohort, drawn_main)
-    return finish_line(prepared, factors_reply(factors(draw, prepared['weights'], prepared['x'])), running_logs)
+    reply = factors_reply(factors(draw, prepared['weights'], prepared['x']), draw, prepared['weights'])
+    return finish_line(prepared, reply, running_logs)
 
 
 def prepare_line(game_id: str, draw: int, cohort, drawn_main) -> dict:
@@ -193,22 +194,38 @@ def factors(draw: int, weights: list, x: int) -> dict:
             'log_factors': [row[x] for row in table['rows']]}
 
 
-def factors_reply(value) -> dict:
-    """Check a factors reply's shape and return it; raise the kernel's refusal it describes, as a one-process job
-    would have raised it (the same class and text). A reply of any other shape is a failure of the workers."""
+def factors_reply(value, draw: int, weights: list) -> dict:
+    """Check a factors reply against the draw due and its weights, and return it; or raise the kernel's refusal it
+    describes, as a one-process job would have raised it (the same class and text).
+
+    value: the reply.  draw, weights: the draw due and the weights the job prepared for it.
+    The reply must name that draw (checked first, so that a refusal for another draw is never taken for this one's)
+    and give a proper float time. A refusal is raised as it is. "The factor is exactly 1" is accepted only if the
+    weights' variance is zero (the kernel's registered skip), and a variance with six factors only if it is the
+    weights' variance and positive: the kernel's cheap exact variance is worked out here from the weights; the six
+    factors are not worked out again. Anything else is a failure of the workers (PoolFatal).
+    """
     if (type(value) is not dict or any(type(key) is not str for key in value) or type(value.get('draw')) is not int
-            or not proper_seconds(value.get('seconds'))):
-        raise PoolFatal('an OV-1 factor reply is not well formed.')
+            or type(draw) is not int or value['draw'] != draw or not proper_seconds(value.get('seconds'))):
+        raise PoolFatal(f'the OV-1 factor reply for draw {draw} is not well formed or is for another draw.')
     if set(value) == {'draw', 'seconds', 'refused'} and type(value['refused']) is str:
         raise kernel.Refuse(value['refused'])
+    try:
+        expected = kernel.variance(weights)
+    except kernel.Refuse:
+        expected = None                          # weights the kernel refuses: only a refusal agrees with them
     if set(value) == {'draw', 'seconds', 'factor_is_one'} and value['factor_is_one'] is True:
+        if expected is None or expected[0] != 0:
+            raise PoolFatal(f'the OV-1 factor reply for draw {draw} says the factor is exactly 1, but the weights\' '
+                            f'variance is not zero.')
         return value
     variance, logs = value.get('variance'), value.get('log_factors')
     if (set(value) != {'draw', 'seconds', 'variance', 'log_factors'} or type(variance) is not list
-            or len(variance) != 2
-            or type(logs) is not list or len(logs) != len(kernel.LAMBDAS)
+            or len(variance) != 2 or type(logs) is not list or len(logs) != len(kernel.LAMBDAS)
             or any(type(number) is not int for number in variance + logs)):
-        raise PoolFatal(f'the OV-1 factor reply for draw {value["draw"]} is not well formed.')
+        raise PoolFatal(f'the OV-1 factor reply for draw {draw} is not well formed.')
+    if expected is None or expected[0] <= 0 or variance != list(expected):
+        raise PoolFatal(f'the OV-1 factor reply for draw {draw} gives a variance that is not the weights\'.')
     return value
 
 
@@ -218,9 +235,12 @@ def proper_seconds(seconds) -> bool:
 
 
 def new_timing() -> dict:
-    """The time of a series' factor tables, filled by series_lines: draws, seconds summed where they ran, and the
-    longest with its draw, for example {'draws': 433, 'seconds': 41.2, 'longest': 0.31, 'longest_draw': 1502}."""
-    return {'draws': 0, 'seconds': 0.0, 'longest': 0.0, 'longest_draw': None}
+    """The time of a series' factor tables, filled by series_lines: the tables accepted (each finished into a line,
+    in draw order), their seconds summed where they ran, the longest with its draw, and apart the seconds of a
+    table the kernel refused; for example
+        {'draws': 433, 'seconds': 41.2, 'longest': 0.31, 'longest_draw': 1502, 'refused_seconds': 0.0}.
+    Work handed out and never received or used (after a failure or a stop) is not counted."""
+    return {'draws': 0, 'seconds': 0.0, 'longest': 0.0, 'longest_draw': None, 'refused_seconds': 0.0}
 
 
 def finish_line(prepared: dict, reply: dict, running_logs) -> dict:
@@ -273,7 +293,13 @@ def series_lines(game_id: str, draws, cohort_of, outcome_of, workers, phase: str
             if not reply.ok:
                 raise PoolFatal(f'{game_id}: an OV-1 factor table could not be made by a worker ({reply.error_type}: '
                                 f'{reply.error_text}).')
-            checked = factors_reply(reply.value)
+            due = prepared[0]
+            try:
+                checked = factors_reply(reply.value, due['draw'], due['weights'])
+            except kernel.Refuse:
+                if timing is not None:              # the refused table's time, counted apart
+                    timing['refused_seconds'] += reply.value['seconds']
+                raise
             line = finish_line(prepared.popleft(), checked, running)
             if timing is not None:
                 timing['draws'] += 1

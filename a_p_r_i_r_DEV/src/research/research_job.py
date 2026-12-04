@@ -852,13 +852,14 @@ def run_game(job: Job, game_id: str) -> str:
 
 
 def say_ov1_time(job: Job, game_id: str, timing: dict) -> None:
-    """Say how long the OV-1 factor tables took in a game, for each series: measured where each ran (a worker, or
-    the job itself at one worker), summed; not the job's elapsed time. Nothing is said if no table was made."""
-    parts = [f'{which} {figures["draws"]} draws, {figures["seconds"]:.1f} s (longest {figures["longest"]:.2f} s, '
+    """Say how long the OV-1 factor tables took in a game, for each series: the tables accepted (each made into a
+    line), measured where each ran (a worker, or the job itself at one worker), summed; not the job's elapsed time,
+    and not work handed out and never used. Nothing is said if no table was accepted."""
+    parts = [f'{which} {figures["draws"]} tables, {figures["seconds"]:.1f} s (longest {figures["longest"]:.2f} s, '
              f'draw {figures["longest_draw"]})' for which, figures in timing.items() if figures['draws']]
     if parts:
-        job.say(f'{game_id}: the OV-1 factor tables\' calculation time, summed where they ran (not the job\'s '
-                f'elapsed time): ' + '; '.join(parts) + '.')
+        job.say(f'{game_id}: the OV-1 factor tables\' calculation time, for the tables accepted, summed where they '
+                f'ran (not the job\'s elapsed time): ' + '; '.join(parts) + '.')
 
 
 def say_method_time(job: Job, game_id: str) -> None:
@@ -910,9 +911,11 @@ def write_job_log(job: Job, games, started: str, endings: list, how: str) -> Non
             'dropped_seen': {game_id: {'calculations': timing['dropped'][0],
                                        'seconds': round(timing['dropped'][1], 3)}
                              for game_id, timing in job.timings.items()},
-            'ov1_seconds': {game_id: {which: {'draws': figures['draws'], 'seconds': round(figures['seconds'], 3),
+            'ov1_seconds': {game_id: {which: {'tables_accepted': figures['draws'],
+                                              'seconds': round(figures['seconds'], 3),
                                               'longest': round(figures['longest'], 3),
-                                              'longest_draw': figures['longest_draw']}
+                                              'longest_draw': figures['longest_draw'],
+                                              'refused_seconds': round(figures['refused_seconds'], 3)}
                                       for which, figures in timing['ov1'].items()}
                             for game_id, timing in job.timings.items() if 'ov1' in timing},
             **environment_versions()}

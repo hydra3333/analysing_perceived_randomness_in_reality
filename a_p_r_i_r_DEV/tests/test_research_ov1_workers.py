@@ -16,6 +16,7 @@ Which of the project's own modules it uses
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import multiprocessing
 import os
@@ -53,9 +54,17 @@ def member(identity: str, shift: int):
     return state
 
 
-def series(workers, blocked_at: int | None = None) -> tuple:
-    """ov1_ledger.series_lines over DRAWS for two methods; at blocked_at the second has no line for the draw."""
+def series(workers, blocked_at: int | None = None, cancelling: bool = False) -> tuple:
+    """ov1_ledger.series_lines over DRAWS for two methods; at blocked_at the second has no line for the draw. With
+    cancelling, the second's TOP and WORST are the first's swapped, so every weight is zero."""
     first, second = member('E_901/A', 1), member('E_901/B', 3)
+    if cancelling:
+        second = member('E_901/B', 1)
+        for draw, facts in list(second.targets.items()):
+            sets = {'MAIN': {'top': facts.sets['MAIN']['worst'], 'worst': facts.sets['MAIN']['top']}}
+            second.targets[draw] = dataclasses.replace(facts, sets=sets)
+            matches = second.score_contents[draw]['matches']['MAIN']
+            second.score_contents[draw] = {'matches': {'MAIN': {'top': matches['worst'], 'worst': matches['top']}}}
     if blocked_at is not None:
         del second.targets[blocked_at]
     return ov1_ledger.series_lines(GAME, DRAWS, lambda draw: [first, second], drawn, workers, 'OV-1 test')
@@ -118,8 +127,40 @@ def dies_in_a_worker(draw, weights, x):
     return real(draw, weights, x)
 
 
+def refusal_for_another_draw(draw, weights, x):
+    """A planted factors: at draw 1203 a refusal that names draw 1204."""
+    return {'draw': draw + 1, 'seconds': 0.0, 'refused': 'planted'} if draw == 1203 else real(draw, weights, x)
+
+
+def false_factor_one(draw, weights, x):
+    """A planted factors: 'exactly 1' for weights whose variance is not zero."""
+    return {'draw': draw, 'seconds': 0.0, 'factor_is_one': True}
+
+
+def wrong_variance(draw, weights, x):
+    reply = real(draw, weights, x)
+    return dict(reply, variance=[reply['variance'][0] + 1, reply['variance'][1]]) if 'variance' in reply else reply
+
+
+def zero_variance_with_factors(draw, weights, x):
+    reply = real(draw, weights, x)
+    return dict(reply, variance=[0, 1]) if 'variance' in reply else reply
+
+
+def negative_variance(draw, weights, x):
+    reply = real(draw, weights, x)
+    return dict(reply, variance=[-reply['variance'][0], reply['variance'][1]]) if 'variance' in reply else reply
+
+
+def positive_variance_for_cancelling_weights(draw, weights, x):
+    reply = real(draw, weights, x)
+    return {'draw': draw, 'seconds': 0.0, 'variance': [28, 5], 'log_factors': [0] * 6} if reply.get(
+        'factor_is_one') else reply
+
+
 MALFORMED = (not_a_reply, another_draw, float_variance, too_few_factors, a_true_among_the_factors, one_and_more,
-             raises_something_else, no_seconds, whole_number_seconds)
+             raises_something_else, no_seconds, whole_number_seconds, refusal_for_another_draw, false_factor_one,
+             wrong_variance, zero_variance_with_factors, negative_variance)
 
 
 class Planted:
@@ -179,6 +220,24 @@ class SeriesLinesTests(unittest.TestCase):
                     self.run_with(make, blocked_at=1206)
                 self.assertEqual(str(raised.exception), 'planted: no bound')
 
+    def test_cancelling_weights_give_factor_one_lines_the_same_at_every_count(self):
+        reference = series(None, cancelling=True)[0]
+        self.assertTrue(all(line['content']['factor_is_one'] for line in reference))
+        for name, make in self.at_each_count():
+            with self.subTest(workers=name):
+                workers = make()
+                if workers is None:
+                    lines = series(None, cancelling=True)[0]
+                else:
+                    with workers:
+                        lines = series(workers, cancelling=True)[0]
+                self.assertEqual(lines, reference)
+        with Planted(positive_variance_for_cancelling_weights):
+            for name, make in self.at_each_count()[1:]:
+                with self.subTest(planted='positive variance', workers=name), self.assertRaises(PoolFatal):
+                    with make() as workers:
+                        series(workers, cancelling=True)
+
     def test_a_reply_that_is_not_a_factor_reply_is_a_failure_of_the_workers(self):
         for planted in MALFORMED:
             for name, make in self.at_each_count()[1:]:
@@ -210,7 +269,7 @@ class SeriesLinesTests(unittest.TestCase):
         reply = ov1_ledger.factors(1200, [1] + [0] * 34, 0)                # weights that do not sum to zero
         self.assertEqual(set(reply), {'draw', 'seconds', 'refused'})
         with self.assertRaises(kernel.Refuse) as raised:
-            ov1_ledger.factors_reply(reply)
+            ov1_ledger.factors_reply(reply, 1200, [1] + [0] * 34)
         with self.assertRaises(kernel.Refuse) as direct:
             kernel.factor_table([1] + [0] * 34)
         self.assertEqual(str(raised.exception), str(direct.exception))
@@ -248,7 +307,14 @@ class JobSeriesTests(fx.JobCase):
         self.assertIn('exploratory', lines[0])
         logged = json.loads((tree / research_job.JOB_LOG).read_text(encoding='ascii').splitlines()[-1])
         exploratory = logged['ov1_seconds'][GAME]['exploratory']
-        self.assertEqual(exploratory['draws'], len(fx.ledger_lines(tree, which='exploratory')))
+        self.assertEqual(exploratory['tables_accepted'], len(fx.ledger_lines(tree, which='exploratory')))
+        filled = self.filled('timed_prevailing', 2)
+        logged = json.loads((filled / research_job.JOB_LOG).read_text(encoding='ascii').splitlines()[-1])
+        for which in ('prevailing', 'exploratory'):
+            figures = logged['ov1_seconds'][GAME][which]
+            self.assertEqual(figures['tables_accepted'], len(fx.ledger_lines(filled, which=which)), which)
+            self.assertGreater(figures['tables_accepted'], 0, which)
+            self.assertEqual(figures['refused_seconds'], 0.0)
 
     def test_a_worker_that_dies_while_the_series_are_made_stops_the_job_and_leaves_the_files(self):
         tree = self.filled('dies', 2)
