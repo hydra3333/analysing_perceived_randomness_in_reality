@@ -15331,3 +15331,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S4_Covering_Note_v0_1_20261204.md`. Next: the reviewer's
   review of S4; then S5.
 - Next numbers: EX_334 (Claude's); entry 684; RAT-146; task T035.
+
+## 684. 4 December 2026, 22:08 - RATIFIED in advance: H-1 v38, Claude's handover (RAT-146)
+
+- **The owner (21:56):** "I agree to refreshing handover (H-1) after S4 before S5, pre-ratified." Written now, with
+  S4 in review, so that nothing is lost if this chat ends; the review's outcome follows in the entries after this
+  one, which the handover tells a successor to read.
+- **Written:** `doc/HANDOVER/Claude_Primary_Handover_H1_v38.md` (SHA-256
+  `dbaac12110d1e552f1abc81780de0698dda7f995b8402ae9f5d31661a6d8fd87`) and its blurb (SHA-256
+  `9b4a1d2e71a373d871e75ce4787b2cd2ded41f73233fb666b645d8271be356e7`). The copy in `exchange/HANDOVER_2026_12_04/`
+  differs only in its status sentence. Since H-1 v37: S2 complete (entries 678, 679); H-2 v38 (RAT-145); S3 and
+  S3a complete (entries 680 to 682, FINAL PASS `7be9cd8`); every phase on the workers timed (the owner, entry
+  681); S4 built (entry 683). It also corrects section 1, which still named H-2 v36 as the reviewer's handover in
+  force. Changed: the header and sections 0, 1, 5, 6, 7, 8 and 9 (four lessons of S3 and S4; the numbers).
+- **Ratified as RAT-146** by the owner's word in advance. H-1 v37 stays in `doc/HANDOVER/` as history.
+- Next numbers: EX_334 (Claude's); entry 685; RAT-147; task T035.
