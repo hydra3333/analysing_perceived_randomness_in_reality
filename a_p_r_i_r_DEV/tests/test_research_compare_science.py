@@ -567,5 +567,42 @@ class TheRulesThemselves(unittest.TestCase):
             'the backup\'s audit must be whole counts too')
 
 
+# Bytes that are not project text (the UTF-8 amendment, RAT-142), with what the refusal names.
+NOT_TEXT = ((b'\xef\xbb\xbfretired_from_POWERBALL = 1160\r\n', 'signature'),
+            (b'retired_from_POWERBALL = 1160\r\n\x00', 'NUL byte'),
+            (b'reason = caf\xe9\r\n', 'not UTF-8 at byte'))
+
+
+class TextThatIsNotProjectText(ProofCase):
+    """The comparison reads the small files and the job log strictly (S6-C01): never replaced text as data."""
+
+    def test_a_small_file_that_is_not_project_text_is_named_changed_with_its_refusal(self):
+        method_flags.write_retired(fx.method_folder(self.dev, 'E_901', 'TOY_A_V1'), {fx.GAME: 1160}, 'a reason')
+        made = self.back_up()
+        for data, words in NOT_TEXT:
+            with self.subTest(words=words):
+                method_file(self.dev, method_flags.RETIRED_NAME).write_bytes(data)
+                said = self.assert_different(made, 'TOY_A_V1 I_AM_RETIRED: its bytes (')
+                self.assertTrue(any(words in line and 'in the tree' in line for line in said), '\n'.join(said))
+
+    def test_a_job_log_that_is_not_project_text_refuses_the_comparison(self):
+        made = self.back_up()
+        log = self.dev / research_job.JOB_LOG
+        original = log.read_bytes()
+        for data, words in NOT_TEXT:
+            with self.subTest(words=words):
+                log.write_bytes(data + original if data.startswith(b'\xef') else original + data)
+                said = self.assert_refused(made, words)
+                self.assertIn(f'{research_job.JOB_LOG} in the tree', '\n'.join(said))
+
+    def test_a_reason_in_another_language_is_compared_as_text(self):
+        folder = fx.method_folder(self.dev, 'E_901', 'TOY_A_V1')
+        method_flags.write_retired(folder, {fx.GAME: 1160}, 'caf' + chr(0xE9) + ' ' + chr(0x5B9F))
+        made = self.back_up()
+        self.assert_same(made)
+        method_flags.write_retired(folder, {fx.GAME: 1160}, 'caf' + chr(0xE8))
+        self.assert_different(made, 'TOY_A_V1 I_AM_RETIRED: reason')
+
+
 if __name__ == '__main__':
     unittest.main()

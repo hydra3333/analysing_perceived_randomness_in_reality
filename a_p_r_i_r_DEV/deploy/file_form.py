@@ -79,11 +79,12 @@ NEVER_WALKED_FOLDERS = ('__pycache__',)
 REPARSE_POINT_ATTRIBUTE = 0x400
 # The rule in one paragraph, with its exception: the standard requires that the exception is said wherever the
 # rule is summarised (section 3), so every message of the checker ends with this.
-RULE_IN_SHORT = ('Every text file of the project is UTF-8 without a signature and ends its lines CRLF, the .jsonl '
-                 'files included.')
+RULE_IN_SHORT = ('Every text file of the project is UTF-8 without a signature, holds no NUL and ends its lines '
+                 'CRLF, the .jsonl files included; the one exception is a cloud helper\'s .sh script, which ends '
+                 'its lines LF.')
 # What a person does about a file in the wrong form (standard section 10).
-WHAT_TO_DO = ('To correct a file by hand: in VS Code, click LF or CRLF at the bottom right and choose; in Notepad++, '
-              'Edit, EOL Conversion.')
+WHAT_TO_DO = ('To correct a file by hand: in VS Code, click LF or CRLF at the bottom right and choose, and save with '
+              'the encoding UTF-8; in Notepad++, Edit, EOL Conversion, and Encoding, UTF-8 (not UTF-8-BOM).')
 
 # The UTF-8 signature (byte-order mark), which no project text file begins with (RAT-142 rule 1).
 SIGNATURE = b'\xef\xbb\xbf'

@@ -84,6 +84,7 @@ from research.reader import ResultsRefused, results_on_file
 from research.scoring import score_content
 from research.settings import SettingsRefused, TreeSettings
 from research.variant_folders import VariantRefused, find_variants, load_method
+from research.windows_text import say_line
 from research.work_pool import PoolFatal, Task, Workers, WorkersNotGone
 
 # The games, in the order a job for BOTH works them. They are never pooled.
@@ -974,7 +975,7 @@ def write_job_log(job: Job, games, started: str, endings: list, how: str) -> Non
 
 
 def run(tree_root: Path, games, *, no_update: bool = False, rebuild=(), rebuild_all: bool = False, now=None,
-        say=print, checkpoint=no_checkpoint, update=update_with_the_trees_updater,
+        say=say_line, checkpoint=no_checkpoint, update=update_with_the_trees_updater,
         backup=backups.make_backup, under_lock: str | None = None) -> int:
     """Run the research job in a tree.
 

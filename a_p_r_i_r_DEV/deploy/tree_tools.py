@@ -53,7 +53,7 @@ from research import backup as backups
 from research import code_identity, method_flags
 from research.reader import ResultsRefused, results_on_file
 from research.research_job import GAMES
-from research.windows_text import TextRefused, text_of
+from research.windows_text import TextRefused, say_line, text_of
 from research.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, same_folder, settings_from_text
 from research.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER
 from research.variant_folders import find_variants
@@ -82,7 +82,7 @@ def retirement_draws(tree_root: Path) -> dict:
     return draws
 
 
-def retire(settings, identity: str, reason: str, *, moment, say=print, backup=backups.make_backup) -> int:
+def retire(settings, identity: str, reason: str, *, moment, say=say_line, backup=backups.make_backup) -> int:
     """Retire.bat: retire a method in every tree that has it.
 
     settings: DEV's settings.  identity: 'family/variant'.  reason: one line of plain text.
@@ -175,7 +175,7 @@ def check_prod_holds(prod: Path, what: str) -> None:
                                  f'empty). Nothing was changed. Run its research job first.')
 
 
-def copy_from_prod(settings, what: str, role: str, *, moment, say=print, run_job=tree_parts.run_job_of,
+def copy_from_prod(settings, what: str, role: str, *, moment, say=say_line, run_job=tree_parts.run_job_of,
                    backup=backups.make_backup) -> int:
     """Copy_From_PROD.bat: make QA's software, data or both the same as PROD's, or DEV's data; then run the
     destination's own job.
@@ -277,7 +277,7 @@ def check_backup(path: Path, settings, role: str) -> list:
     return names
 
 
-def restore(settings, role: str, name: str, *, moment, say=print, backup=backups.make_backup) -> int:
+def restore(settings, role: str, name: str, *, moment, say=say_line, backup=backups.make_backup) -> int:
     """Restore.bat: put the QA or the PROD tree back from one of its backups.
 
     settings: DEV's settings.  role: 'QA' or 'PROD'.  name: the backup's file name or full path.

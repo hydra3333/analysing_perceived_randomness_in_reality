@@ -28,7 +28,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from research.windows_text import TEXT_ENCODING, TextRefused, text_of
+from research.windows_text import TextRefused, text_bytes, text_of
 
 INSTALLABLE_NAME = 'I_AM_INSTALLABLE'
 RETIRED_NAME = 'I_AM_RETIRED'
@@ -39,8 +39,6 @@ FLAG_NAMES = (INSTALLABLE_NAME, RETIRED_NAME, IN_PLACE_NAME)
 # the two leaves such a file behind, which is harmless and is passed over like the small files themselves.
 STAGED_SUFFIX = '.writing'
 PASSED_OVER_NAMES = FLAG_NAMES + tuple(name + STAGED_SUFFIX for name in FLAG_NAMES)
-# The line ending of every file this project writes.
-LINE_ENDING = '\r\n'
 # How an I_AM_INSTALLABLE flag stands against the files it is for (what installable_state returns).
 NOT_FLAGGED = 'not flagged'
 FLAG_OUT_OF_DATE = 'flagged, but its flag is older than its files'
@@ -118,9 +116,10 @@ def write_flag(path: Path, pairs: dict, first_line: str) -> None:
     The file is written beside itself under another name and then put in place, so that a reader finds the old
     file or the new one and never half of one.
     """
-    text = f'; {first_line}{LINE_ENDING}' + ''.join(f'{key} = {value}{LINE_ENDING}' for key, value in pairs.items())
+    text = f'; {first_line}\n' + ''.join(f'{key} = {value}\n' for key, value in pairs.items())
+    data = text_bytes(text)                 # CRLF, UTF-8; a signature or a NUL refused (RAT-142, S6-C03)
     staged = path.with_name(path.name + STAGED_SUFFIX)
-    staged.write_bytes(text.encode(TEXT_ENCODING))
+    staged.write_bytes(data)
     os.replace(staged, path)
 
 

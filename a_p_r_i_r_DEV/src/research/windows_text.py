@@ -50,9 +50,11 @@ def windows_lines(text: str) -> str:
     return text.replace('\n', LINE_ENDING)
 
 
-# The encoding of every project text, and the signature (byte-order mark) no project text begins with.
+# The encoding of every project text, and the signature (byte-order mark) no project text begins with, as bytes
+# and as the character U+FEFF.
 TEXT_ENCODING = 'utf-8'
 SIGNATURE = b'\xef\xbb\xbf'
+SIGNATURE_CHARACTER = chr(0xFEFF)
 
 
 class TextRefused(ValueError):
@@ -61,7 +63,17 @@ class TextRefused(ValueError):
 
 
 def text_bytes(text: str) -> bytes:
-    """Ordinary project text, built with line feeds, as the bytes of its file: CRLF, UTF-8, no signature."""
+    """Ordinary project text, built with line feeds, as the bytes of its file: CRLF, UTF-8, no signature.
+
+    Refuses (TextRefused) text that begins with U+FEFF (it would be written as a signature) or holds a NUL, which
+    no project text file holds; a lone surrogate cannot be encoded strictly (UnicodeEncodeError). Nothing is
+    replaced or dropped: valid text is written as it is."""
+    if text.startswith(SIGNATURE_CHARACTER):
+        raise TextRefused('a text to be written begins with U+FEFF, which would be written as the UTF-8 signature; '
+                          'no project text file begins with one.')
+    if '\x00' in text:
+        raise TextRefused(f'a text to be written holds a NUL at character {text.index(chr(0)) + 1}; no project text '
+                          f'file holds one.')
     return windows_lines(text).encode(TEXT_ENCODING)
 
 
@@ -91,6 +103,13 @@ def set_up_standard_streams() -> None:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(encoding=TEXT_ENCODING, errors='backslashreplace', newline=LINE_ENDING)
+
+
+def say_line(text) -> None:
+    """The programs' default way to say a line to the owner: print it with any carriage return made a line feed
+    first (line_feeds_only), so that a traceback or a message quoting a file never ends a line with two on a CRLF
+    stream (RAT-142 rule 8). Tests pass a say of their own."""
+    print(line_feeds_only(str(text)))
 
 
 def line_feeds_only(text: str) -> str:

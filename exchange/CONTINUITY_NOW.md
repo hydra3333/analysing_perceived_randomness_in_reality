@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 5 December 2026 (entry 689). **Multiprocessing is being built.** RATIFIED (entry 662): the design
+**Last updated:** 5 December 2026 (entry 690). **Multiprocessing is being built.** RATIFIED (entry 662): the design
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
@@ -37,8 +37,10 @@ endings; timed) built (entry 686; covering note `exchange/Claude_Multiprocessing
 1122 tests OK); CONDITIONAL PASS (`86b5e88`, S5-C01, S5-C02), corrected (entry 687,
 `exchange/Claude_Multiprocessing_S5_Corrections_v0_1_20261204.md`, 1124 tests OK); FINAL PASS (`d6738d5`, entry
 688). **S6 (the UTF-8 file form; the manual's words for the workers) built (entry 689; covering note
-`exchange/Claude_Multiprocessing_S6_Covering_Note_v0_1_20261205.md`; 1137 tests OK); the reviewer's review next;
-then the C05 proof stage and the Windows timings, on the owner's GO.** Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no
+`exchange/Claude_Multiprocessing_S6_Covering_Note_v0_1_20261205.md`; 1137 tests OK); CONDITIONAL PASS (`9109918`),
+corrected (entry 690, `exchange/Claude_Multiprocessing_S6_Corrections_v0_1_20261205.md`); **the owner's choice on
+the updater's NUL guard (recommended: an explicit exception)**; the reviewer's focused recheck; then the C05 proof
+stage and the Windows timings, on the owner's GO.** Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no
 backup of a pool-fatal or owner-stopped run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn
 (entry 649):** the two-PC design, Claude's proposal v0.2
 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS (TPC-01 to

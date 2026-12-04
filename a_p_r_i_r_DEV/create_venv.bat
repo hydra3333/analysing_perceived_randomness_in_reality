@@ -13,7 +13,7 @@ if exist "%VENV%\" goto :existing
 if exist "%VENV%" goto :incomplete
 if defined VIRTUAL_ENV goto :active_env
 
-echo [VENV] Creating "%VENV%"
+echo [VENV] Creating .venv beside this script.
 
 :use_python
 where python >nul 2>&1
@@ -40,20 +40,20 @@ if errorlevel 1 goto :verify_failed
 "%PY%" -m pip --version
 if errorlevel 1 goto :pip_missing
 
-echo [VENV] SUCCESS: "%VENV%"
-echo [VENV] To activate in CMD: call "%ROOT%activate_venv.bat"
-echo [VENV] To install missing project packages: call "%ROOT%install_upgrade_dependencies_into_venv.bat" INSTALL
+echo [VENV] SUCCESS: .venv beside this script.
+echo [VENV] To activate in CMD: call activate_venv.bat, beside this script.
+echo [VENV] To install the project packages: call install_upgrade_dependencies_into_venv.bat INSTALL
 echo [VENV] This script did not install or upgrade packages.
 goto :finish
 
 :incomplete
-echo [VENV] ERROR: "%VENV%" already exists but is not a complete usable venv. >&2
+echo [VENV] ERROR: .venv beside this script already exists but is not a complete usable venv. >&2
 echo [VENV] No files were changed. Inspect it manually; this script never overwrites or deletes it. >&2
 set "RC=2"
 goto :finish
 
 :active_env
-echo [VENV] ERROR: A virtual environment is already active: "%VIRTUAL_ENV%" >&2
+echo [VENV] ERROR: A virtual environment is already active (the VIRTUAL_ENV variable is set). >&2
 echo [VENV] Deactivate it before creating a new project venv. >&2
 set "RC=3"
 goto :finish
@@ -79,7 +79,7 @@ set "RC=7"
 goto :finish
 
 :usage
-echo Usage: %~nx0  ^(no arguments^) >&2
+echo Usage: create_venv.bat  ^(no arguments^) >&2
 set "RC=8"
 
 :finish

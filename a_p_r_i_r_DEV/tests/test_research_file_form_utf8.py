@@ -16,7 +16,10 @@ Which of the project's own modules it uses
     research.windows_text, research.settings, research.method_flags, research.tree_lock, research.variant_lists,
     reporting.printouts, reporting.inventory, reporting.report_settings, deploy/file_form.py, and the fixtures.
 """
+import contextlib
+import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -31,8 +34,9 @@ import file_form                                            # noqa: E402  (after
 import research_fixtures as fx                              # noqa: E402
 from _common.canonical_encoding import canonical_bytes     # noqa: E402
 from reporting import inventory, printouts, report_settings  # noqa: E402
-from research import method_flags, settings, tree_lock, variant_lists  # noqa: E402
-from research.windows_text import SIGNATURE, TextRefused, line_feeds_only, text_bytes, text_of  # noqa: E402
+from research import method_flags, reader, settings, tree_lock, variant_lists  # noqa: E402
+from research.windows_text import (SIGNATURE, TextRefused, line_feeds_only, say_line, text_bytes,  # noqa: E402
+                                   text_of)
 
 GAME = fx.GAME
 # Ordinary text with characters outside ASCII (built from their numbers, so that this file stays ASCII): an
@@ -130,6 +134,61 @@ class TheWriters(unittest.TestCase):
         self.assertEqual(json.loads(line.decode('ascii')), record)
 
 
+class WhatIsWrittenAndRead(unittest.TestCase):
+    """S6-C03: prohibited bytes are refused where text is written, and the results files are checked whole."""
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.root = Path(self.folder.name)
+
+    def test_the_writer_refuses_a_leading_signature_character_and_a_nul_and_writes_valid_text_as_it_is(self):
+        for text, words in ((chr(0xFEFF) + 'x\n', 'U+FEFF'), ('x' + chr(0) + '\n', 'NUL at character 2')):
+            with self.subTest(words), self.assertRaises(TextRefused) as refused:
+                text_bytes(text)
+            self.assertIn(words, str(refused.exception))
+        with self.assertRaises(UnicodeEncodeError):
+            text_bytes('a lone surrogate ' + chr(0xDCFF) + '\n')
+        self.assertEqual(text_bytes(f'x{chr(0xFEFF)}y\n'), f'x{chr(0xFEFF)}y\r\n'.encode('utf-8'))
+        writer = printouts.ReportWriter(self.root, GAME, '2026-12-01 20:10')
+        with self.assertRaises(TextRefused):
+            writer.write('a.txt', 'one' + chr(0) + '\n')
+        self.assertFalse((writer.root / 'a.txt').exists())
+        with self.assertRaises(method_flags.FlagFault):
+            method_flags.write_retired(self.root, {GAME: 1601}, 'a' + chr(0) + 'b')
+
+    def test_a_side_file_that_is_not_project_text_is_refused_before_anything_is_written(self):
+        writer = printouts.ReportWriter(self.root, GAME, '2026-12-01 20:10')
+        writer.root.mkdir(parents=True)
+        times = writer.root / printouts.MADE_TIMES_NAME
+        for data, words in NOT_TEXT.values():
+            with self.subTest(words):
+                times.write_bytes(data)
+                writer = printouts.ReportWriter(self.root, GAME, '2026-12-01 20:10')
+                with self.assertRaises(TextRefused) as refused:
+                    writer.write('a.txt', 'one\n')
+                self.assertIn(words, str(refused.exception))
+                self.assertEqual(times.read_bytes(), data)
+                self.assertFalse((writer.root / 'a.txt').exists())
+
+    def test_the_results_master_and_its_ledger_are_ascii_text_in_every_byte(self):
+        tree = fx.make_tree(self.root / 'results')
+        fx.write_results(tree, GAME, 1160)
+        self.assertEqual(reader.results_on_file(tree, GAME).last_draw, 1160)
+        master, ledger = reader.results_paths(tree, GAME)
+        good_master, good_ledger = master.read_bytes(), ledger.read_bytes()
+        for path, good in ((master, good_master), (ledger, good_ledger)):
+            for bad in (b'\x00', E_ACUTE.encode('utf-8')):
+                with self.subTest(path=path.name, bad=bad):
+                    at = good.rindex(b',') + 1            # in the last row's last field, which no check reads
+                    path.write_bytes(good[:at] + bad + good[at:])
+                    with self.assertRaises(reader.ResultsRefused) as refused:
+                        reader.results_on_file(tree, GAME)
+                    self.assertIn(f'byte {at + 1} is', str(refused.exception))
+                    self.assertIn(path.name, str(refused.exception))
+                    path.write_bytes(good)
+
+
 class TheChecker(unittest.TestCase):
 
     def test_a_signature_is_a_fault_and_is_never_converted(self):
@@ -191,6 +250,16 @@ class TheStandardStreams(unittest.TestCase):
     def test_line_feeds_only_leaves_no_carriage_return(self):
         self.assertEqual(line_feeds_only('a\r\nb\rc\n'), 'a\nb\nc\n')
 
+    def test_the_default_say_gives_the_stream_line_feeds_only(self):
+        caught = io.StringIO()
+        with contextlib.redirect_stdout(caught):
+            say_line('Traceback ...\r\n  a line\r\n')
+        self.assertEqual(caught.getvalue(), 'Traceback ...\n  a line\n\n')
+
+
+# What the environment scripts may echo: values the script itself sets, all ASCII (S6-C02).
+FIXED_VALUES = {'%MODE%', '%INSTALL_POLICY%', '%DIRECT_PACKAGES%', '%%P', '%STAMP%', '%RC%'}
+
 
 class TheLaunchers(unittest.TestCase):
 
@@ -204,6 +273,36 @@ class TheLaunchers(unittest.TestCase):
                 for line in data.decode('ascii').splitlines():
                     if line.lstrip().lower().startswith('echo'):
                         self.assertNotIn('%', line, 'a launcher echoes a path or a variable')
+
+    def test_the_environment_scripts_echo_no_path_and_replace_nothing(self):
+        for name in ('create_venv.bat', 'install_upgrade_dependencies_into_venv.bat', 'activate_venv.bat',
+                     'deactivate_venv.bat'):
+            text = (REPOSITORY_ROOT / name).read_bytes().decode('ascii')
+            with self.subTest(name):
+                self.assertNotIn('replace', text.replace('.replace(chr(10)', ''), 'a decode that replaces')
+                for line in text.splitlines():
+                    if 'echo ' in line.lower():
+                        echoed = line[line.lower().index('echo '):]
+                        self.assertEqual(set(re.findall(r'%%P|%[~\w]+%?', echoed)) - FIXED_VALUES, set(), line)
+
+    def test_the_dependency_comparison_reads_strictly_and_writes_utf8_crlf(self):
+        line = next(line for line in (REPOSITORY_ROOT / 'install_upgrade_dependencies_into_venv.bat')
+                    .read_bytes().decode('ascii').splitlines() if 'ck=lambda' in line)
+        code = line[line.index('-c "') + 4:line.index('" "%BEFORE%"')]
+        with tempfile.TemporaryDirectory() as folder:
+            before, after = Path(folder) / 'before.txt', Path(folder) / 'after.txt'
+            before.write_bytes(b'numpy==2.0\r\npip==24\r\n')
+            after.write_bytes(b'numpy==2.1\r\npip==24\r\n')
+            done = subprocess.run([sys.executable, '-I', '-c', code, str(before), str(after)], capture_output=True,
+                                  timeout=60)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual(done.stdout.split(b'\r\n')[0], b'[DEPS] CHANGED numpy: 2.0 -> 2.1')
+            self.assertNotIn(b'\r\r', done.stdout)
+            for data in (SIGNATURE + b'numpy==2.0\r\n', b'numpy==2.0\r\n\x00', b'numpy==2.\xff\r\n'):
+                before.write_bytes(data)
+                done = subprocess.run([sys.executable, '-I', '-c', code, str(before), str(after)],
+                                      capture_output=True, timeout=60)
+                self.assertNotEqual(done.returncode, 0, data)
 
 
 if __name__ == '__main__':

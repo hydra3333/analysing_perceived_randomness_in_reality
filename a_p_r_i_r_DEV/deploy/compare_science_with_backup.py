@@ -426,25 +426,16 @@ def tree_method_file_names(tree_root: Path) -> list:
                   if path.is_file())
 
 
-def text_of(data: bytes, where: str) -> str:
-    """research.windows_text.text_of, imported where used (the import folders are set by main)."""
-    from research.windows_text import text_of as strict
-    return strict(data, where)
-
-
-class TextRefused(ValueError):
-    """Stands for research.windows_text.TextRefused until it is imported (see text_of)."""
-
-
-def flag_fields(data: bytes) -> dict:
+def flag_fields(data: bytes, where: str) -> dict:
     """{key: value} of a small file's "key = value" lines, only to name what differs between two of them: a
-    comment line stands under 'a comment line', any other line under its own text."""
+    comment line stands under 'a comment line', any other line under its own text.
+
+    where: the file, for the message, for example 'E_901/TOY_A_V1 I_AM_RETIRED in the tree'.
+    Refuses (research.windows_text.TextRefused) bytes that are not project text: strict, so that nothing replaced
+    is ever compared as data (RAT-142); the caller names the file as changed, with the refusal's words."""
+    from research.windows_text import text_of
     found = {}
-    try:
-        text = text_of(data, 'a small file')
-    except TextRefused as refusal:          # strict: nothing replaced is ever compared as data (RAT-142)
-        return {'the file itself': f'not project text: {refusal}'}
-    for line in text.splitlines():
+    for line in text_of(data, where).splitlines():
         key, separator, value = line.partition(' = ')
         if line.lstrip().startswith(';'):
             found['a comment line'] = line
@@ -465,6 +456,7 @@ def compare_methods(backup_names, tree_names, from_backup, from_tree) -> Finding
     that differ.
     """
     from research.method_flags import IN_PLACE_NAME, RETIRED_NAME
+    from research.windows_text import TextRefused
     old, new = method_identities(backup_names), method_identities(tree_names)
     findings = Findings()
     findings.lines = [len(old), len(new)]
@@ -482,7 +474,12 @@ def compare_methods(backup_names, tree_names, from_backup, from_tree) -> Finding
             elif before is None:
                 findings.unexpected.append(f'{identity} {file_name}')
             else:
-                a, b = flag_fields(before), flag_fields(after)
+                try:
+                    a = flag_fields(before, f'{identity} {file_name} in the backup')
+                    b = flag_fields(after, f'{identity} {file_name} in the tree')
+                except TextRefused as refusal:      # the bytes differ; their keys cannot be named
+                    findings.changed.append(f'{identity} {file_name}: its bytes ({refusal})')
+                    continue
                 keys = sorted(key for key in set(a) | set(b) if a.get(key) != b.get(key))
                 findings.changed.append(f'{identity} {file_name}: ' + (', '.join(keys) or 'its bytes'))
     return findings
@@ -498,13 +495,16 @@ def engine_of(data) -> str:
     return found[1].decode('ascii')[:12] + '...' if found else 'none recorded'
 
 
-def environment_of(data) -> dict | None:
+def environment_of(data, where: str = 'the job log') -> dict | None:
     """The Python and package versions the last research job recorded, from a job log's bytes: {'python':
-    '3.15.0', 'packages': {'numpy': '2.5.5', ...}}; None if there is no job log or no line of it records them."""
+    '3.15.0', 'packages': {'numpy': '2.5.5', ...}}; None if there is no job log or no line of it records them.
+    where: which job log, for the message. Refuses (Refused) a job log that is not project text, strictly
+    (RAT-142): nothing replaced is ever read as data."""
+    from research.windows_text import TextRefused, text_of
     found = None
     try:
-        text = text_of(data or b'', 'the job log')
-    except TextRefused as refusal:          # strict: nothing replaced is ever read as data (RAT-142)
+        text = text_of(data or b'', where)
+    except TextRefused as refusal:
         raise Refused(f'{refusal} Report this; nothing was compared.') from None
     for line in text.splitlines():
         try:
@@ -553,13 +553,16 @@ def say_findings(title: str, prefix: str, findings: Findings, say) -> None:
             say(f'  ... and {len(found) - NAMED_AT_MOST} more {word.lower()}')
 
 
-def compare(tree_root: Path, backup_name: str, say=print) -> int:
+def compare(tree_root: Path, backup_name: str, say=None) -> int:
     """Compare the science of the DEV tree at tree_root with that in one of its backups. Writes nothing.
 
-    backup_name: a file name in DEV's backup folder, or a full path.  say: prints one line.
+    backup_name: a file name in DEV's backup folder, or a full path.  say: prints one line (by default
+    research.windows_text.say_line).
     Returns EXIT_SAME, EXIT_DIFFERENT or EXIT_REFUSED.
     """
     from research.research_job import GAMES, JOB_LOG
+    from research.windows_text import say_line
+    say = say or say_line
     from research.settings import SettingsRefused
     from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, LaunchRefused, enter_tree
     import tree_tools
@@ -593,7 +596,8 @@ def compare(tree_root: Path, backup_name: str, say=print) -> int:
             if old_engine == new_engine:
                 say('NOTE: the same engine fingerprint made both. How many forecast and score lines were made again '
                     'since the backup shows below as TIME; where none were, SAME shows only that nothing changed.')
-            say_environments(environment_of(from_backup(JOB_LOG)), environment_of(from_tree(JOB_LOG)), say)
+            say_environments(environment_of(from_backup(JOB_LOG), f'{JOB_LOG} in the backup'),
+                             environment_of(from_tree(JOB_LOG), f'{JOB_LOG} in the tree'), say)
             methods = compare_methods(names, tree_method_file_names(root), from_backup, from_tree)
             say_findings(f'METHODS: {methods.lines[0]} in the backup and {methods.lines[1]} in the tree; the '
                          f'establishment (IN_PLACE_SINCE) and retirement (I_AM_RETIRED) files of the '

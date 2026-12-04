@@ -81,6 +81,7 @@ from reporting.track_table import TrackTable
 from research import code_identity, science_identity
 from research.settings import SettingsRefused
 from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, enter_tree, tree_lock
+from research.windows_text import say_line
 from research.work_pool import PoolFatal, Workers, WorkersNotGone
 
 # The games, in the order a run for BOTH works them. They are never pooled.
@@ -719,7 +720,7 @@ def walk_time_line(game_id: str, walk_timing: dict) -> str | None:
             f'{walk_timing["longest"]:.1f} s).')
 
 
-def run_reports(tree_root: Path, games, request: Request = Request(), *, now=None, say=print) -> int:
+def run_reports(tree_root: Path, games, request: Request = Request(), *, now=None, say=say_line) -> int:
     """Run_Reports.bat: make the reports of each game asked for from its stored science, without a research job.
 
     tree_root: the tree's folder.  games: for example ('POWERBALL', 'OZLOTTO').  request: LAST, DRAW n or ALL.
@@ -858,7 +859,7 @@ def request_of(chosen, say) -> tuple | None:
     return Request(mode=mode, draw=draw, workbooks=chosen.workbooks), games
 
 
-def main(arguments, tree_root: Path, say=print) -> int:
+def main(arguments, tree_root: Path, say=say_line) -> int:
     """The command line of Run_Reports.bat.
 
     arguments: what the owner typed after the command, for example ['DRAW', '1593', '--game', 'POWERBALL'].

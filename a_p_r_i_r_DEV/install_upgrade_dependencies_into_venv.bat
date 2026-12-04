@@ -53,9 +53,9 @@ if /I not "%~1"=="INSTALL" if /I not "%~1"=="INSTALL_UPGRADE" if /I not "%~1"=="
 :dispatch
 echo [DEPS] Mode: %MODE%
 echo [DEPS] Environment: project .venv
-echo [DEPS] Computer: %COMPUTERNAME%
+if /I "%COMPUTERNAME%"=="3900X" (echo [DEPS] Computer: 3900X) else (echo [DEPS] Computer: not 3900X)
 echo [DEPS] Package policy: %INSTALL_POLICY%
-echo [DEPS] Python: "%PY%"
+echo [DEPS] Python: .venv\Scripts\python.exe beside this script
 echo [DEPS] direct packages: %DIRECT_PACKAGES%
 "%PY%" --version
 if errorlevel 1 goto :failure
@@ -99,7 +99,7 @@ for %%P in (%APP_PACKAGES%) do (
 )
 "%PY%" -m pip freeze --all > "%AFTER%"
 if errorlevel 1 goto :failure
-"%PY%" -c "import sys; rd=lambda p: dict(l.strip().split('==',1) for l in open(p,encoding='utf-8',errors='replace') if '==' in l); a=rd(sys.argv[1]); b=rd(sys.argv[2]); ch=[k+': '+a.get(k,'(new)')+' -> '+b[k] for k in sorted(b) if a.get(k)!=b[k]]; [print('[DEPS] CHANGED '+c) for c in ch]; print('[DEPS] No package versions changed.' if not ch else '[DEPS] WARNING: package versions changed. Re-run compatibility checks before research.')" "%BEFORE%" "%AFTER%"
+"%PY%" -c "import sys,pathlib; sys.stdout.reconfigure(encoding='utf-8',newline='\r\n'); ck=lambda d,p: sys.exit('[DEPS] ERROR: '+pathlib.Path(p).name+' begins with a byte-order mark or holds a NUL; it is not compared.') if d.startswith(b'\xef\xbb\xbf') or bytes(1) in d else d; rd=lambda p: dict(l.strip().split('==',1) for l in ck(open(p,'rb').read(),p).decode('utf-8').splitlines() if '==' in l); a=rd(sys.argv[1]); b=rd(sys.argv[2]); ch=[k+': '+a.get(k,'(new)')+' -> '+b[k] for k in sorted(b) if a.get(k)!=b[k]]; [print('[DEPS] CHANGED '+c) for c in ch]; print('[DEPS] No package versions changed.' if not ch else '[DEPS] WARNING: package versions changed. Re-run compatibility checks before research.')" "%BEFORE%" "%AFTER%"
 if errorlevel 1 goto :failure
 :post_install
 set "INCOMPLETE=0"
@@ -119,11 +119,11 @@ echo [DEPS] Installed direct package versions:
 "%PY%" -c "import importlib.metadata as md,sys; r=[(n,next((d.version for d in md.distributions(name=n)),None)) for n in sys.argv[1:]]; [print(n+('=='+v if v else ' NOT INSTALLED')) for n,v in r]; sys.exit(0 if all(v for n,v in r) else 7)" %DIRECT_PACKAGES%
 if errorlevel 1 set "INCOMPLETE=1"
 set "SNAP=%SNAP_DIR%\environment_%STAMP%.txt"
-"%PY%" -c "import sys,hashlib,pathlib; print('Python:',sys.version.replace(chr(10),' ')); print('Interpreter:',sys.executable); print('Installer_SHA256:',hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()); print('Installed packages:')" "%~f0" > "%SNAP%"
+"%PY%" -c "import sys,hashlib,pathlib; sys.stdout.reconfigure(encoding='utf-8',newline='\r\n'); print('Python:',sys.version.replace(chr(10),' ')); print('Interpreter:',sys.executable); print('Installer_SHA256:',hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()); print('Installed packages:')" "%~f0" > "%SNAP%"
 if errorlevel 1 goto :failure
 "%PY%" -m pip freeze --all >> "%SNAP%"
 if errorlevel 1 goto :failure
-echo [DEPS] Generated environment snapshot: "%SNAP%"
+echo [DEPS] Generated environment snapshot: transitory_data\dependency_snapshots\environment_%STAMP%.txt
 if "%INCOMPLETE%"=="1" goto :incomplete
 echo [DEPS] SUCCESS. All direct requirements installed; research compatibility tests remain required.
 goto :finish
@@ -132,18 +132,18 @@ echo [DEPS] INCOMPLETE. One or more of the required packages could not be instal
 if exist "%UNAVAILABLE%" (
     echo [DEPS] Packages whose installation failed:
     type "%UNAVAILABLE%"
-    echo [DEPS] Failure list saved: "%UNAVAILABLE%"
+    echo [DEPS] Failure list saved: transitory_data\dependency_snapshots\unavailable_%STAMP%.txt
 )
 echo [DEPS] Install policy was %INSTALL_POLICY%. Inspect failures and rerun compatibility tests.
 set "RC=1"
 goto :finish
 :missing_python
 echo [DEPS] ERROR: Project .venv python.exe and activate.bat must exist next to this batch file. >&2
-echo [DEPS] Expected Python: "%PY%" >&2
+echo [DEPS] Expected Python: .venv\Scripts\python.exe beside this script >&2
 set "RC=2"
 goto :finish
 :wrong_venv
-echo [DEPS] ERROR: Another venv is active: "%VIRTUAL_ENV%". >&2
+echo [DEPS] ERROR: Another venv is active (not the .venv beside this script). >&2
 set "RC=3"
 goto :finish
 :activation_failed
@@ -155,7 +155,7 @@ echo [DEPS] ERROR: Python sys.prefix does not match project .venv. >&2
 set "RC=5"
 goto :finish
 :usage
-echo Usage: %~nx0 [INSTALL_UPGRADE ^| INSTALL ^| UPGRADE ^| VERIFY] >&2
+echo Usage: install_upgrade_dependencies_into_venv.bat [INSTALL_UPGRADE ^| INSTALL ^| UPGRADE ^| VERIFY] >&2
 set "RC=6"
 goto :finish
 :failure

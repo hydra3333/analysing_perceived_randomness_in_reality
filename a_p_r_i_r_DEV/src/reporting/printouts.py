@@ -119,6 +119,7 @@ class ReportWriter:
         self.root = reports_root(tree_root, game_id)
         self.made = made
         self.written = []
+        self.times_checked = False          # the side file of making times is read once before it is added to
 
     def write(self, name: str, text: str) -> bool:
         """Write one report file unless the file on disk already holds exactly these bytes.
@@ -134,7 +135,13 @@ class ReportWriter:
         """Write one report file from its bytes (a workbook, say) unless the file on disk already holds exactly
         them. Returns True if it was written. If the bytes cannot be written or put in place (Windows refuses
         while Excel holds a workbook open; the disk is full) the OSError passes to the caller, the file on disk
-        stays as it was, and the temporary file is removed."""
+        stays as it was, and the temporary file is removed. The first call refuses (TextRefused) a side file of
+        making times that is not project text, before anything is written."""
+        if not self.times_checked:          # a side file that is not project text is refused before anything is
+            times = self.root / MADE_TIMES_NAME     # written or added to it (RAT-142, S6-C03)
+            if times.is_file():
+                text_of(times.read_bytes(), str(times))
+            self.times_checked = True
         path = self.root / name
         if path.is_file() and path.read_bytes() == data:
             return False

@@ -32,6 +32,7 @@ from pathlib import Path
 from research import code_identity, method_flags
 from research.tree_lock import tree_lock
 from research.variant_folders import find_variants
+from research.windows_text import say_line
 from tree_parts import launcher_fingerprint
 
 # Where a tree keeps its methods, from the tree root; and the two words that stand for "every method" and "the
@@ -54,7 +55,7 @@ def infrastructure_fingerprints(tree_root: Path) -> dict:
             'launcher_fingerprint': launcher_fingerprint(tree_root)}
 
 
-def make_installable(settings, names, moment, say=print) -> int:
+def make_installable(settings, names, moment, say=say_line) -> int:
     """Find the methods and write the I_AM_INSTALLABLE flags that were asked for, all under the tree's lock.
 
     settings: DEV's settings.  names: what the owner typed: method identities ('E_002/RECUR_MEAN_ALL_V1'), and/or
@@ -101,7 +102,7 @@ def make_installable(settings, names, moment, say=print) -> int:
     return EXIT_NOT_ALL if not_all else EXIT_DONE
 
 
-def who_uses(settings, helper: str, say=print) -> int:
+def who_uses(settings, helper: str, say=say_line) -> int:
     """List every method that uses a helper file. It only reads and prints, so it is the one command that takes
     no lock: it changes nothing, and it may be run while another command of the tree is at work.
 

@@ -15434,3 +15434,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S6_Covering_Note_v0_1_20261205.md`. Next: the reviewer's
   review of S6; then the C05 proof stage and the Windows timings, on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 690; RAT-148; task T035.
+
+## 690. 5 December 2026, 09:09 - S6 corrected for the focused recheck (S6-C01 to S6-C04); the updater question
+
+- **The owner (08:46):** asked for a note in the manual on opening the files in Notepad++, Notepad and Excel: added
+  to the candidate words (`20666d4`).
+- **The reviewer (commit `9109918`):** S6 CONDITIONAL PASS; the UTF-8 architecture accepted. C01: the comparison
+  caught a placeholder, not the real refusal. C02: the environment scripts are project text (echoed paths; a
+  replacing decode; a snapshot in the platform's encoding). C03: prohibited bytes at the real boundaries (the
+  writer, the side file, every byte of the results master and ledger). C04: streams and the manual's words. Any
+  updater change is reserved for the owner's explicit approval.
+- **Done:** the comparison names a bad small file changed and refuses a bad job log; the environment scripts print
+  fixed ASCII, read the snapshots strictly and write theirs as UTF-8 CRLF (nothing run, no package or policy
+  changed); `text_bytes` refuses a leading U+FEFF and a NUL, the side file is checked before anything is written,
+  the master and ledger are checked in every byte; one default `say_line` (line feeds only first); the manual and
+  the checker's rule corrected. `work_pool.py`, `ov1_numeric.py` and the updater untouched.
+- **For the owner:** the updater reads its ledger without looking for a NUL; every reader of science now refuses
+  one. (a) a minimal guard in the updater (separate review, fingerprint and GO), or (b) an explicit exception.
+  Recommended (b). Until he chooses, strict reading is not called complete for the updater.
+- **Tests:** 9 more in `test_research_file_form_utf8.py`, 3 in `test_research_compare_science.py`. Whole DEV suite
+  1146: 1145 OK, one timing failure of an unchanged S1 test (both outcomes PoolFatal; 8 of 8 alone), reported.
+- **Covering note:** `exchange/Claude_Multiprocessing_S6_Corrections_v0_1_20261205.md`. Next: the owner's choice on
+  the updater; the reviewer's focused recheck; then C05 on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 691; RAT-148; task T035.

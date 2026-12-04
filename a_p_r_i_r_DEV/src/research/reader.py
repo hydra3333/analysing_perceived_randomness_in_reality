@@ -262,16 +262,29 @@ def results_paths(tree_root: Path, game_id: str) -> tuple:
     return folder / MASTER_NAME.format(game_id=game_id), folder / LEDGER_NAME.format(game_id=game_id)
 
 
+def refuse_unless_ascii_text(raw: bytes, where: str, refusal) -> None:
+    """Refuse (with the exception class `refusal`) bytes of a file that is ASCII by definition (the results master,
+    its ledger) holding a NUL or a byte above 127, naming the file and the byte (RAT-142 rule 5, S6-C03)."""
+    if raw.isascii() and 0 not in raw:      # the usual case, at the speed of a byte scan
+        return
+    for number, byte in enumerate(raw, start=1):
+        if byte == 0 or byte > 127:
+            raise refusal(f'{where}: byte {number} is {byte:#04x}, which the ASCII text of this file never holds. '
+                          f'Restore it from a backup.')
+
+
 def check_results_bytes(raw: bytes, game_id: str, where: str) -> int:
     """Check that results bytes are a whole file for the game and return the last draw number.
 
     raw: the file's bytes.  game_id: the game.  where: the file's name, for messages.
     Returns the last draw on file, for example 1591.
-    Refuses (ResultsRefused) a wrong header, an empty file, a blank line, or draw numbers that do not run upward
-    by one from the game's first draw. Only each row's first field is read here; a row's numbers are checked by
-    the parser when a view or an outcome needs that row.
+    Refuses (ResultsRefused) a file that is not ASCII text (a byte above 127, a NUL: the whole file is checked,
+    RAT-142 rule 5), a wrong header, an empty file, a blank line, or draw numbers that do not run upward by one
+    from the game's first draw. Only each row's first field is read here; a row's numbers are checked by the
+    parser when a view or an outcome needs that row.
     """
     profile = get_profile(game_id)
+    refuse_unless_ascii_text(raw, where, ResultsRefused)
     lines = raw.split(b'\n')
     if lines and lines[-1] == b'':
         lines.pop()
@@ -306,9 +319,10 @@ def results_on_file(tree_root: Path, game_id: str) -> ResultsOnFile:
         raise ResultsRefused(f'{master_path} or its ledger {ledger_path.name}: {error}. Both files must be ordinary '
                              f'files in this tree; restore them from a backup.') from None
     last_draw = check_results_bytes(raw, game_id, str(master_path))
+    refuse_unless_ascii_text(ledger_raw, str(ledger_path), ResultsRefused)
     digest = hashlib.sha256(raw).hexdigest()
     try:
-        rows = list(csv.reader(io.StringIO(ledger_raw.decode('utf-8'), newline=''), strict=True))
+        rows = list(csv.reader(io.StringIO(ledger_raw.decode('ascii'), newline=''), strict=True))
         columns, last_row = tuple(rows[0][:len(LEDGER_FIRST_COLUMNS)]), dict(zip(rows[0], rows[-1]))
         if columns != LEDGER_FIRST_COLUMNS or len(rows) < 2:
             raise ValueError('its columns are not the version ledger\'s, or it has no row')

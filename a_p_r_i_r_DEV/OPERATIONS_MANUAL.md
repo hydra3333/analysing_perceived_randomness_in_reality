@@ -480,7 +480,8 @@ records, replaces these figures. Phase 3 also adds two text reports a draw for e
 **With worker processes** (section 8) the parts of the `seconds:` line are no longer elapsed times and need not add
 up: the laws' fair-law walks and the draws' tables and formats are summed over the processes they ran in, and the
 writing is the command's own. A run of many draws also says the ranking reports' calculation time on a line of its
-own. The figures below were measured in one process, before the workers.
+own. **The figures below are old:** measured in one process, before the workers; the proof stage measures them
+again at 1, 2 and 4 workers.
 
 Of the 192 seconds of Powerball's `ALL`, its `seconds:` line gave reading 1.0, laws 47.0, tables 20.0, text 73.4,
 CSV 45.0, workbooks 5.1 and print-outs 0.4 (Oz Lotto 1.0, 10.2, 5.2, 20.0, 14.7, 2.0 and 0.2). A workbook takes
@@ -879,27 +880,35 @@ makes the reports of more than one draw, each draw's report files. The command i
 the same order as before, so the results are the same at any number of workers.
 
 - **The setting.** `workers = n` in the `[environment]` section of `ENVIRONMENT.ini`, each tree its own. Left out,
-  it is 2 (1 on a PC with one processor); 1 starts no worker process at all; at most the PC's processors and never
-  more than 30. A tree's settings file is changed by hand; nothing else changes it.
+  it is 2 (1 on a PC with one usable processor); 1 starts no worker process at all; at most the processors this
+  Python may use (which Windows can set below the PC's total), and never more than 30. A tree's settings file is
+  changed by hand; nothing else changes it.
 - **Task Manager** shows one `python.exe` for the command and one for each worker. Some may be idle while one works
   on a long task: that is normal.
-- **Progress.** Once a minute while a phase runs, the command says how many tasks are calculated and written, and
-  each task in hand with how long since it was handed out. A total is shown only where it is exact. **Nothing is
-  ever ended for being slow:** there is no time limit.
+- **Progress.** Once a minute while a phase runs, the command says how many tasks are calculated and how many
+  delivered (their answers handed back to the command, in order; delivered is not yet written), and for each task
+  in flight how long since it was handed out (not how long it has been calculating). A total is shown only where
+  it is exact. **Nothing is ever ended for being slow:** there is no time limit.
 - **Times.** Each phase says its calculation time, measured where each task ran and summed, which is not the
   elapsed time: the methods' (the slowest named), the OV-1 factor tables', the fair-law walks' and the ranking
   reports' draws'. The job log keeps them (`method_seconds`, `ov1_seconds`, `fair_law_seconds`,
   `report_seconds`). No time is ever in a forecast, a score, a series line or a report.
 - **If a worker fails** (it dies, cannot start, or sends an answer that fails the checks), the command stops at
   once: it hands out nothing more, ends its workers and waits until they have gone. Everything already written
-  stands; running the same command again continues from there. The job's line in the job log says so, and **no
-  backup is made** of a broken run. Exit code 3.
+  stands; running the same command again continues from there. A research job writes its line in the job log
+  saying so, and **no backup is made** of a broken run. `Run_Reports.bat` writes no job log and makes no backup
+  at any ending, as before. Exit code 3.
 - **Ctrl+C** stops the command: it ends its workers, waits until they have gone, releases the lock and ends
-  "stopped by the owner". No job-log line and no backup. Exit code 4.
+  "stopped by the owner". Pressed while the games are being worked, there is no job-log line and no backup; pressed
+  after that (while the job writes its log line or makes its backup), its last line says which of the two was
+  already done. Exit code 4.
 - **If a worker cannot be proved to have ended**, the command keeps the tree's lock and marks it, says `THE TREE'S
   LOCK IS KEPT`, and ends with exit code 5. Look in Task Manager (the Details view, with the command line column)
   for a `python.exe` of that tree; when none is running, delete `records\TREE.lock` by hand and run the command
-  again. An `Install.bat` or `Copy_From_PROD.bat` whose destination job ends so keeps its lock on that tree too.
+  again. An `Install.bat` or `Copy_From_PROD.bat` whose destination job ends so keeps its own lock on that tree
+  too, says so, and itself ends with exit code 1 (done, but the destination's job did not finish cleanly).
+- **The results do not depend on the number of workers**: the build was made so, and is proved at 1, 2 and 4
+  workers on both games before any tree is rebuilt with it (the proof stage, C05).
 
 ---
 
@@ -966,7 +975,11 @@ Read the message before anything else; it names any backup made first. Nothing r
   that is not UTF-8, begins with a byte-order mark or holds a NUL, naming the file and the byte. Git converts
   nothing (`.gitattributes`: `* -text`). See `doc\FILE_FORM_STANDARD_v0_2.md` and its UTF-8 amendment
   `doc\FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md` (RAT-142). DEV's checker: `deploy\file_form.py`. The commands'
-  own output is UTF-8 with CRLF, as is what `>` and `2>` in a command window catch of it.
+  own output is UTF-8 with CRLF, as is what `>` and `2>` in a command window catch of it; a character that cannot
+  be written (a broken name from Windows) shows as a visible escape such as `\udcff`. The project changes no
+  code page or other setting of the PC; what the console, CMD, PowerShell or another program does to that output
+  is outside what is promised. The launchers and the environment scripts print only fixed ASCII messages, naming
+  files beside themselves; Python prints the real paths.
   **Opening the files.** Notepad++ and Windows Notepad read them as UTF-8 (a file of plain ASCII may show "ANSI" in
   Notepad++'s status bar: it reads the same). If a character ever shows as `Ã©` instead of `é`, choose Encoding,
   UTF-8 to read it right; when saving by hand, keep "UTF-8", never "UTF-8-BOM" (a file that begins with a

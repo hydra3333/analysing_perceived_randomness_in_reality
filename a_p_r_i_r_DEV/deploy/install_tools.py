@@ -51,7 +51,7 @@ from research import code_identity, method_flags
 from research.settings import SETTINGS_FILE_NAME, read_settings, settings_text
 from research.tree_lock import EXIT_LOCK_KEPT
 from research.variant_folders import DECLARATION_NAME, VariantRefused, find_variants
-from research.windows_text import text_of, windows_lines
+from research.windows_text import say_line, text_of, windows_lines
 from tree_parts import (EXIT_DONE, EXIT_NOT_CLEAN, METHODS_FOLDER, SOURCE_DATA, CommandFailed, CommandRefused,
                         copy_file, differing, files_under, infrastructure_paths, method_paths)
 
@@ -255,7 +255,7 @@ def apply_plan(dev: Path, target: Path, plan: Plan) -> None:
             copy_file(dev, target, relative)
 
 
-def install(settings, role: str, *, show: bool, moment, say=print, run_job=tree_parts.run_job_of,
+def install(settings, role: str, *, show: bool, moment, say=say_line, run_job=tree_parts.run_job_of,
             backup=backups.make_backup) -> int:
     """Install.bat: install DEV's flagged software into another tree, then run that tree's own job.
 
@@ -374,7 +374,7 @@ def copy_and_check_new_tree(dev: Path, target: Path, chosen: list) -> tuple:
     return len(software), len(data)
 
 
-def create_tree(settings, role: str, *, moment, say=print) -> int:
+def create_tree(settings, role: str, *, moment, say=say_line) -> int:
     """Create_Tree.bat: make a new QA or PROD tree from DEV's flagged software and accepted results.
 
     settings: DEV's settings.  role: 'QA' or 'PROD'.  moment: the present time on the PC's clock.
