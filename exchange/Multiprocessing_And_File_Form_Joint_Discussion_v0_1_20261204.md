@@ -20,8 +20,8 @@ and H-1. ChatGPT keeps H-2 when requested. A commit wakes neither AI.
 The older Parallel_Runner_Joint_Comparison_v0_1_20261203.md is untouched:
 its ZIP turn 9 is PARKED. No resumption or bundling of that work.
 
-**NEXT TO WRITE: nobody. Both v0.3 candidates have the reviewer's FINAL PASS (turn 9); the owner's
-ratifications and a separate implementation GO are awaited (turn 10).**
+**NEXT TO WRITE: nobody. RATIFIED by the owner (entry 662): the design RAT-140, the amended hard rule
+RAT-141, the file-form amendment RAT-142. Implementation awaits his separate GO.**
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|

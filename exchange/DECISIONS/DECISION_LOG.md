@@ -14977,3 +14977,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the file-form amendment (UTF-8 without a byte-order mark; CRLF restated). **Then, separately, an implementation
   GO.** Until he ratifies, the old hard rule and RAT-49 as amended by the simple scheme stand. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 662; RAT-140.
+
+## 662. 4 December 2026, 12:31 - RATIFIED: multiprocessing design RAT-140, hard rule RAT-141, UTF-8 RAT-142
+
+- **The owner (12:30): "Ratified 1 2 3"**, on Claude's three items of entry 661. **RAT-140:** the multiprocessing
+  design v0.3, installed as `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md` (SHA-256
+  `5bdc66fbe5ec7989fb4af1fefdb4bc7abe9391d8bc5cadc78343208e34578d9c`). **RAT-141:** the hard rule, amended in that
+  design's section 6.7, now reads: "No program ends another process, with one exception: a research or reporting job
+  may end worker processes that it started itself in that run, and only when one of them has failed or the owner has
+  asked the job to stop. It knows them by the process objects it created, never by a name or a number, and it waits
+  until they have gone before it releases the tree's lock." **RAT-142:** the file-form amendment v0.3 (UTF-8 without a
+  byte-order mark; CRLF restated), amending RAT-49 as the simple scheme changed it, installed as
+  `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md` (SHA-256
+  `9bda7e80b072f49151b64115420734dd7d08a9bf0ededea73c4a87c16c5097bc`). Each differs from its candidate (`f702731`, the
+  reviewer's FINAL PASS, turn 9, `072f4e4`) only in its status sentence.
+- **Where the old words of the hard rule still stand:** H-1 v36 and H-2 (the reviewer's own files, not edited by
+  Claude) and their blurbs, and `doc/Predictive_Randomness_System_Specification_v0_6.md`. RAT-141 supersedes them; H-1
+  takes the new words at its next refresh, the reviewer's at its own. The local runner's rulebook is about its own
+  conduct and does not change.
+- **Not authorised:** any implementation. The build (six reviewed slices, S1 first, qualifying the workers on Windows;
+  one recalculation in each tree at the end) needs the owner's separate GO.
+- **Seen on main, not acted on:** the reviewer published H-2 v37 and its blurb at 10:26 (`87d73c6`, `df34c41`) as
+  pre-ratified. The owner's "Ratified 1 2 3" named Claude's three items; Claude records H-2 v37 when he says so.
+- Next numbers: EX_334 (Claude's); entry 663; RAT-143.
