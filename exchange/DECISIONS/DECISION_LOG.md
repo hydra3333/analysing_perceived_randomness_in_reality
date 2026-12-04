@@ -15489,3 +15489,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   line feeds and an unfinished suite line by a slip of mine; put right in CRLF in this entry's commit). Next: the
   reviewer's recheck; then the C05 proof stage on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 693; RAT-149; task T035.
+
+## 693. 5 December 2026, 09:43 - S6 FINAL PASS: all six slices of the multiprocessing build have passed
+
+- **The reviewer (commit `0fa0374`, `exchange/ChatGPT_Multiprocessing_S6_Round2_Recheck_v0_1_20261205.md`):** S6
+  FINAL PASS (static review); C01 to C04 and R01 closed; the S1 test-only adjustment accepted; RAT-148 retained. One
+  limitation noted and accepted, not to be over-claimed: a pip snapshot with a byte-order mark or a NUL is refused
+  by file name without saying which of the two or the byte (the project's own text readers name the byte).
+- **Where the build stands:** S1 to S6 each have a final static pass; S1 is also Windows-qualified. Nothing of it is
+  installed in any tree. **Open, each the owner's:** the ratification of the Operations Manual's candidate words
+  (the worker processes, exit codes 3 to 5, the UTF-8 file form, RAT-148's note), accepted by the reviewer for his
+  ratification; and his GO for C05 (the proof and the Windows timings), which is retained in full.
+- Next: Claude outlines and writes the C05 task (T035); the reviewer reads it; the owner's GO to run it.
+- Next numbers: EX_334 (Claude's); entry 694; RAT-149; task T035.
