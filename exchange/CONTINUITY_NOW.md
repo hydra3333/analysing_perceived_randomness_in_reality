@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 4 December 2026 (entry 678). **Multiprocessing is being built.** RATIFIED (entry 662): the design
+**Last updated:** 4 December 2026 (entry 679). **Multiprocessing is being built.** RATIFIED (entry 662): the design
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
@@ -24,20 +24,15 @@ CONDITIONAL PASS (`31175b9`, S1-R04, a STOP race), corrected (entry 668,
 `exchange/Claude_Multiprocessing_S1_Corrections_v0_3_20261204.md`; 1060 tests OK in the cloud); S1 FINAL PASS
 (`407d6c7`); the lock integration is S2's gate. **The Windows gate PASSED (TASK_T033 and TASK_T034, entries 671 and 672;
 the whole DEV suite also passes on Windows, 1060 tests). S1 is complete (confirmed by the reviewer, `a6fefd5`). **S2
-built (entry 673; the eight-draw window dropped by the owner, entry 674; covering note
-`exchange/Claude_Multiprocessing_S2_Covering_Note_v0_1_20261204.md`; 1075 tests OK in the cloud); CONDITIONAL PASS
-(`d5b3e06`, S2-C01 to S2-C04), corrected (entry 675, `exchange/Claude_Multiprocessing_S2_Corrections_v0_1_20261204.md`,
-1081 tests OK); recheck CONDITIONAL PASS (`f23a03c`, S2-R01 to S2-R03), corrected (entry 676,
-`exchange/Claude_Multiprocessing_S2_Corrections_v0_2_20261204.md`, 1087 tests OK); round-2 recheck CONDITIONAL PASS
-(`600e1b7`, S2-R04 and S2-R05), corrected (entry 678, `exchange/Claude_Multiprocessing_S2_Corrections_v0_3_20261204.md`,
-1088 tests OK); the reviewer's recheck next; then S3.** Decided by the owner on the way: no fair-law cache for now
-(entry 658); parent-level progress lines; no backup of a pool-fatal or owner-stopped run (entry 660); backups otherwise
-as they are. **Parked, nothing withdrawn (entry 649):** the two-PC design, Claude's proposal v0.2
-(`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS (TPC-01 to
-TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game in 24 families (entry 648; launchers
-`fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next job; the full
-suite still wanted once on Windows. Handovers: H-1 v37 (RAT-144, entry 677); H-2 v37 (RAT-143, entry 663). (This
-paragraph replaced a stack of earlier status paragraphs on 4 December; Git keeps them.)
+COMPLETE** (built entry 673, the eight-draw window dropped entry 674, three correction rounds entries 675 to 678, FINAL
+PASS `9e3359e`, entry 679; 1088 tests OK in the cloud; C05 kept). **S3 (OV-1) next.** Decided by the owner on the way:
+no fair-law cache for now (entry 658); parent-level progress lines; no backup of a pool-fatal or owner-stopped run
+(entry 660); backups otherwise as they are. **Parked, nothing withdrawn (entry 649):** the two-PC design, Claude's
+proposal v0.2 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS
+(TPC-01 to TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game in 24 families (entry 648;
+launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next job;
+the whole suite passed on Windows at S1 (entry 672). Handovers: H-1 v37 (RAT-144, entry 677); H-2 v38 (RAT-145, entry
+679). (This paragraph replaced a stack of earlier status paragraphs on 4 December; Git keeps them.)
 
 ## For the owner: NOW
 
@@ -110,7 +105,7 @@ history and the decision log, entries 537 to 602.)
   (20:30). Entry 609: v0.2. **Entry 610: RATIFIED RAT-127
   (`doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`); forward starts POWERBALL 1594, OZLOTTO 1712;
   frozen. Paused for his PC session, led by Claude; the build's GO is separate.**
-- **Handovers:** **in force H-1 v36 (RAT-139) and H-2 v37 (RAT-143),** installed in `doc/HANDOVER/` with their blurbs
+- **Handovers:** **in force H-1 v37 (RAT-144) and H-2 v38 (RAT-145),** installed in `doc/HANDOVER/` with their blurbs
   (the pointers are at the foot of this page).
 
 ## Live obligations and ideas (none dropped)
@@ -137,12 +132,12 @@ history and the decision log, entries 537 to 602.)
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v36** (RAT-139, entry 654): `doc/HANDOVER/Claude_Primary_Handover_H1_v36.md` (SHA-256
-  `a6d6eca069ee6447ab61f91571b5acec7ada5c98edac6d86f6996972e3dc47bb`) and its blurb beside it (SHA-256
-  `4604390642a8df85e51c9c3a3bd7026d5da1975630c70eb97f25ad8fd9f0992a`). H-1 v35 (RAT-135) is history.
-- **For the reviewer: H-2 v37** (RAT-143, entry 663): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v37_20261204.md`
-  (SHA-256 `0f7035afc043f7ad054f36a47b09b4d77b97e0c86fc7ef16adb7b7207dac56ba`) and its blurb beside it (SHA-256
-  `8530e292908a4ca31b821ff73607e6702e918419abbe25175cdfc26e6f6fc3b9`). H-2 v36 (RAT-138) is history.
+- **For Claude: H-1 v37** (RAT-144, entry 677): `doc/HANDOVER/Claude_Primary_Handover_H1_v37.md` (SHA-256
+  `ae1d78cfd16cb6ddc023b3573db385767f267c33542e4e8d2668d459847d2944`) and its blurb beside it (SHA-256
+  `91e18255f6287e265ab7ceb7271a4fe86828086d4dcfe6820369a9cac5349de9`). H-1 v36 (RAT-139) is history.
+- **For the reviewer: H-2 v38** (RAT-145, entry 679): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v38_20261204.md`
+  (SHA-256 `e12f7398b940498d62ee6b62bc74fc4c8e383331bb6e0dc63151f74a231a3c89`) and its blurb beside it (SHA-256
+  `73593234ed3751f5eb533e763a2e0c49dd58c7a56479dd7c99854510ffc1e8c7`). H-2 v37 (RAT-143) is history.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
@@ -171,4 +166,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 679; RAT-145; task T035.
+Next: EX_334 (Claude's); entry 680; RAT-146; task T035.

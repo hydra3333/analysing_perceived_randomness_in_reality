@@ -15251,3 +15251,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S2_Corrections_v0_3_20261204.md`. Next: the reviewer's
   recheck; S3 only after S2 passes.
 - Next numbers: EX_334 (Claude's); entry 679; RAT-145; task T035.
+
+## 679. 4 December 2026, 20:00 - S2 FINAL PASS; RATIFIED in advance: H-2 v38, the reviewer's handover (RAT-145)
+
+- **The reviewer (commit `9e3359e`):** S2 FINAL PASS (static review): every S2 finding closed (C01 to C04, R01 to
+  R05); the eight-draw window's removal (entry 674) accepted; `work_pool.py` verified unchanged again (blob
+  `4da129c2`); C05 retained as later qualification (the proof stage, the Windows checks, the manual). **S2 is
+  complete as built; S3 next.**
+- **H-2 v38** (`275099d`, blurb `c0093e3`): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v38_20261204.md` (SHA-256
+  `e12f7398b940498d62ee6b62bc74fc4c8e383331bb6e0dc63151f74a231a3c89`) and its introductory blurb (SHA-256
+  `73593234ed3751f5eb533e763a2e0c49dd58c7a56479dd7c99854510ffc1e8c7`), written by the reviewer at S2 FINAL PASS
+  under the owner's advance ratification in the reviewer chat ("ok please do it at that point pre-ratified").
+  **Ratified as RAT-145.** It supersedes H-2 v37 (RAT-143), which stays as history.
+- Next numbers: EX_334 (Claude's); entry 680; RAT-146; task T035.
