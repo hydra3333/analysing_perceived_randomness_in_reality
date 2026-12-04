@@ -7,7 +7,9 @@ reads a results file or a tree's data.
 """
 from __future__ import annotations
 
+import hashlib
 import os
+import sys
 import tempfile
 import time
 import unittest
@@ -54,16 +56,95 @@ def pid():
     return os.getpid()
 
 
+def slow_pid(seconds):
+    time.sleep(seconds)
+    return os.getpid()
+
+
+def die_after(seconds):
+    time.sleep(seconds)
+    os._exit(7)
+
+
+def unpicklable():
+    return lambda: None
+
+
+def _hello(pipe):
+    pipe.send(('hello', os.getpid(), work_pool._research_folder()))
+
+
+def worker_bad_hello(pipe):
+    pipe.send(('hello', 'not a number'))
+    pipe.recv()
+
+
+def worker_ends_after_hello(pipe):
+    _hello(pipe)
+
+
+def worker_ends_after_first_reply(pipe):
+    _hello(pipe)
+    message = pipe.recv()
+    pipe.send(('reply', message[1], work_pool._call(message[2])))
+
+
+def worker_wrong_number(pipe):
+    _hello(pipe)
+    message = pipe.recv()
+    pipe.send(('reply', message[1] + 1, work_pool.Reply(True, 1)))
+    pipe.recv()
+
+
+def worker_malformed_reply(pipe):
+    _hello(pipe)
+    pipe.recv()
+    pipe.send(('reply',))
+    pipe.recv()
+
+
+def worker_bad_reply_shape(pipe):
+    _hello(pipe)
+    message = pipe.recv()
+    pipe.send(('reply', message[1], 'not a Reply'))
+    pipe.recv()
+
+
+def worker_wrong_ack(pipe):
+    _hello(pipe)
+    message = pipe.recv()
+    pipe.send(('shared', 'another key'))
+    pipe.recv()
+
+
+def worker_bad_exit_on_stop(pipe):
+    _hello(pipe)
+    while True:
+        message = pipe.recv()
+        if message[0] == 'stop':
+            sys.exit(5)
+        pipe.send(('reply', message[1], work_pool._call(message[2])))
+
+
 def tasks_of(function, values, *extra):
     return [Task(HERE, function, (value,) + extra, f'{function} {value}') for value in values]
 
 
 class WorkersTests(unittest.TestCase):
 
-    def assert_all_gone(self, workers: Workers, processes) -> None:
-        for process in processes:
-            self.assertIsNotNone(process.exitcode, 'a worker is still running')
-        self.assertEqual(workers.workers, [])
+    def assert_all_gone(self, workers: Workers, started: int) -> None:
+        self.assertEqual(workers.workers, [], 'a worker was not proved gone')
+        self.assertEqual(len(workers.ended), started)
+        self.assertTrue(all(code is not None for _, code in workers.ended))
+
+    def fatal(self, target, body) -> tuple:
+        """Run body(workers) inside Workers(2, _target=target); return the PoolFatal raised and the workers."""
+        workers = Workers(2, _target=target)
+        with self.assertRaises(PoolFatal) as raised:
+            with workers:
+                body(workers)
+        self.assert_all_gone(workers, 2)
+        return raised.exception, workers
 
     def test_the_same_answers_in_the_same_order_at_one_and_two_workers(self):
         values = list(range(40))
@@ -80,10 +161,13 @@ class WorkersTests(unittest.TestCase):
             pids = {reply.value for _, reply in workers.run([Task(HERE, 'pid')] * 3, 'pids')}
         self.assertEqual(pids, {os.getpid()})
 
-    def test_two_workers_are_other_processes(self):
+    def test_two_workers_are_two_other_processes_and_both_work(self):
         with Workers(2) as workers:
-            pids = {reply.value for _, reply in workers.run([Task(HERE, 'pid')] * 6, 'pids')}
-        self.assertNotIn(os.getpid(), pids)
+            owned = {worker.process.pid for worker in workers.workers}
+            pids = [reply.value for _, reply in workers.run([Task(HERE, 'slow_pid', (0.3,))] * 4, 'pids')]
+        self.assertEqual(set(pids), owned)
+        self.assertNotIn(os.getpid(), owned)
+        self.assertEqual(len(owned), 2)
 
     def test_an_ordinary_failure_is_described_and_the_worker_goes_on(self):
         for count in (1, 2):
@@ -98,20 +182,125 @@ class WorkersTests(unittest.TestCase):
         size = 40 * 1024 * 1024
         with Workers(2) as workers:
             replies = [reply.value for _, reply in workers.run(tasks_of('big', range(4), size), 'big replies')]
-            self.assertEqual([len(value) for value in replies], [size] * 4)
-            self.assertEqual([value[0] for value in replies], [0, 1, 2, 3])
+            for n, value in enumerate(replies):
+                self.assertEqual(hashlib.sha256(value).digest(), hashlib.sha256(big(n, size)).digest())
             lengths = [reply.value for _, reply in
                        workers.run([Task(HERE, 'length_of', (b'x' * size,))] * 2, 'big arguments')]
         self.assertEqual(lengths, [size, size])
 
     def test_a_worker_that_dies_is_pool_fatal_and_every_worker_is_gone(self):
+        error, _ = self.fatal(None, lambda workers: list(workers.run(
+            [Task(HERE, 'square', (1,)), Task(HERE, 'die'), Task(HERE, 'square', (2,))], 'planted death')))
+        self.assertIn('exit code', str(error))
+
+    def test_an_idle_worker_that_ends_after_a_good_reply_is_pool_fatal(self):
+        def body(workers):
+            list(workers.run([Task(HERE, 'slow_square', (1, 3)), Task(HERE, 'square', (2,)),
+                              Task(HERE, 'square', (3,))], 'idle death'))
+        error, _ = self.fatal(worker_ends_after_first_reply, body)
+        self.assertIn('without being told to stop', str(error))
+
+    def test_a_worker_that_ends_unasked_after_greeting_is_pool_fatal(self):
+        error, _ = self.fatal(worker_ends_after_hello,
+                              lambda workers: list(workers.run(tasks_of('slow_square', range(3), 1), 'idle')))
+        self.assertIn('without being told to stop', str(error))
+
+    def test_a_given_up_task_whose_worker_dies_is_pool_fatal_on_the_next_phase(self):
+        def body(workers):
+            phase = workers.run([Task(HERE, 'square', (0,)), Task(HERE, 'die_after', (0.5,))], 'given up')
+            next(phase)
+            phase.close()
+            list(workers.run(tasks_of('square', range(3)), 'next'))
+        self.fatal(None, body)
+
+    def test_a_worker_with_a_bad_exit_after_stop_is_pool_fatal_at_the_end(self):
+        error, _ = self.fatal(worker_bad_exit_on_stop,
+                              lambda workers: list(workers.run(tasks_of('square', range(4)), 'fine')))
+        self.assertIn('exit code 5', str(error))
+
+    def test_bad_greetings_acknowledgements_and_replies_are_pool_fatal(self):
+        self.fatal(worker_bad_hello, lambda workers: None)
+        for target in (worker_wrong_number, worker_malformed_reply, worker_bad_reply_shape):
+            with self.subTest(target=target.__name__):
+                error, _ = self.fatal(target, lambda workers: list(workers.run(tasks_of('square', range(3)), 'r')))
+                self.assertIn('not the answer to its task', str(error))
+        error, _ = self.fatal(worker_wrong_ack, lambda workers: workers.share('snapshot', 1))
+        self.assertIn('did not acknowledge', str(error))
+
+    def test_an_answer_that_cannot_be_passed_back_is_pool_fatal(self):
+        error, _ = self.fatal(None, lambda workers: list(workers.run([Task(HERE, 'unpicklable')], 'unpicklable')))
+        self.assertIn('not picklable', str(error))
+
+    def test_a_worker_running_other_software_is_pool_fatal(self):
+        original = work_pool._research_folder
+        work_pool._research_folder = lambda: '/somewhere/else/research'
+        try:
+            self.fatal(None, lambda workers: None)
+        finally:
+            work_pool._research_folder = original
+
+    def test_a_start_that_fails_after_the_first_worker_started(self):
+        original, calls = work_pool._start_process, []
+
+        def start(process):
+            calls.append(process)
+            if len(calls) == 2:
+                raise OSError('planted start failure')
+            original(process)
+        work_pool._start_process = start
         workers = Workers(2)
-        with self.assertRaises(PoolFatal):
+        try:
+            with self.assertRaises(PoolFatal) as raised:
+                with workers:
+                    pass
+        finally:
+            work_pool._start_process = original
+        self.assertIn('could not be started', str(raised.exception))
+        self.assertEqual(workers.workers, [])
+        self.assertEqual([index for index, _ in workers.ended], [1])
+
+    def test_the_owners_stop_just_after_a_worker_started(self):
+        original = work_pool._start_process
+
+        def start(process):
+            original(process)
+            raise KeyboardInterrupt
+        work_pool._start_process = start
+        workers = Workers(2)
+        try:
+            with self.assertRaises(KeyboardInterrupt):
+                with workers:
+                    pass
+        finally:
+            work_pool._start_process = original
+        self.assertEqual(workers.workers, [])
+        self.assertEqual([index for index, _ in workers.ended], [1])
+
+    def test_a_failure_to_end_one_worker_by_force_still_ends_both(self):
+        lines = []
+        workers = Workers(2, say=lines.append)
+        with self.assertRaises(KeyboardInterrupt):
             with workers:
-                processes = [worker.process for worker in workers.workers]
-                list(workers.run([Task(HERE, 'square', (1,)), Task(HERE, 'die'), Task(HERE, 'square', (2,))],
-                                 'planted death'))
-        self.assert_all_gone(workers, processes)
+                def refuse():
+                    raise OSError('planted terminate failure')
+                workers.workers[0].process.terminate = refuse
+                raise KeyboardInterrupt
+        self.assert_all_gone(workers, 2)
+        self.assertTrue(any('ending it by force failed' in line for line in lines), lines)
+
+    def test_a_worker_not_proved_gone_keeps_its_handle(self):
+        workers = Workers(2)
+        with self.assertRaises(work_pool.WorkersNotGone):
+            with workers:
+                process = workers.workers[0].process
+                real_join = process.join
+
+                def failing_join(*args):
+                    raise OSError('planted join failure')
+                process.join = failing_join
+        self.assertEqual([worker.process for worker in workers.workers], [process])
+        real_join()
+        self.assertIsNotNone(process.exitcode)
 
     def test_pool_fatal_is_not_caught_by_an_ordinary_scope(self):
         self.assertFalse(issubclass(PoolFatal, Exception))
@@ -133,7 +322,7 @@ class WorkersTests(unittest.TestCase):
             got = [reply.value for _, reply in workers.run(tasks, 'bounded', exact_total=len(tasks))]
         self.assertEqual(got, [value * value for value in values])
         self.assertTrue(any('slow head' in line and 'since handed out' in line for line in lines), lines)
-        self.assertTrue(any(f'of {len(tasks)} written' in line for line in lines), lines)
+        self.assertTrue(any(f'of {len(tasks)} delivered' in line for line in lines), lines)
 
     def test_a_long_task_is_said_once_and_never_ended(self):
         lines = []
@@ -152,6 +341,25 @@ class WorkersTests(unittest.TestCase):
         self.assertEqual(first[1].value, 0)
         self.assertEqual(again, [0, 1, 4, 9, 16])
 
+    def test_repeated_phases_given_up_keep_no_growing_state(self):
+        with Workers(2) as workers:
+            for _ in range(5):
+                phase = workers.run([Task(HERE, 'slow_square', (0, 0.3))] + tasks_of('square', range(30)), 'abandon')
+                next(phase)
+                phase.close()
+                self.assertLessEqual(len(workers.discard), workers.count)
+            again = [reply.value for _, reply in workers.run(tasks_of('square', range(4)), 'after')]
+            self.assertEqual(workers.discard, set())
+        self.assertEqual(again, [0, 1, 4, 9])
+
+    def test_only_one_phase_at_a_time(self):
+        with Workers(2) as workers:
+            first = workers.run(tasks_of('square', range(3)), 'first')
+            next(first)
+            with self.assertRaises(RuntimeError):
+                next(workers.run(tasks_of('square', range(3)), 'second'))
+            first.close()
+
     def test_shared_values_reach_every_worker_and_can_be_dropped(self):
         for count in (1, 2):
             with Workers(count) as workers:
@@ -168,18 +376,40 @@ class WorkersTests(unittest.TestCase):
         workers = Workers(2)
         with self.assertRaises(RuntimeError):
             with workers:
-                processes = [worker.process for worker in workers.workers]
-                for _ in workers.run(tasks_of('square', range(3)), 'parent fault'):
+                for _ in workers.run(tasks_of('slow_square', range(3), 0.5), 'parent fault'):
                     raise RuntimeError('planted parent-side fault')
-        self.assert_all_gone(workers, processes)
-        self.assertEqual([process.exitcode for process in processes], [0, 0])
+        self.assert_all_gone(workers, 2)
+        self.assertEqual(sorted(workers.ended), [(1, 0), (2, 0)])
+
+    def test_the_owners_stop_during_a_natural_end_ends_the_workers_by_force(self):
+        workers = Workers(2)
+        started = time.monotonic()
+        original, calls = work_pool.connection.wait, []
+
+        def wait_then_interrupt(objects, timeout=None):
+            calls.append(1)
+            if len(calls) == 2:
+                raise KeyboardInterrupt
+            return original(objects, timeout=timeout)
+        try:
+            with self.assertRaises(KeyboardInterrupt):
+                with workers:
+                    phase = workers.run([Task(HERE, 'square', (0,)), Task(HERE, 'slow_square', (1, 30))], 'long')
+                    next(phase)
+                    phase.close()
+                    work_pool.connection.wait = wait_then_interrupt
+                    raise RuntimeError('planted parent-side fault; the owner then presses Ctrl+C while it waits')
+        finally:
+            work_pool.connection.wait = original
+        self.assertEqual(len(calls), 2)
+        self.assert_all_gone(workers, 2)
+        self.assertLess(time.monotonic() - started, 25, 'the stop waited for the task instead of ending it')
 
     def test_the_owners_stop_while_a_task_runs(self):
         workers = Workers(2)
         started = time.monotonic()
         with self.assertRaises(KeyboardInterrupt):
             with workers:
-                processes = [worker.process for worker in workers.workers]
                 phase = workers.run(tasks_of('slow_square', range(4), 30), 'stopped')
                 original = work_pool.connection.wait
                 calls = []
@@ -195,7 +425,7 @@ class WorkersTests(unittest.TestCase):
                         pass
                 finally:
                     work_pool.connection.wait = original
-        self.assert_all_gone(workers, processes)
+        self.assert_all_gone(workers, 2)
         self.assertLess(time.monotonic() - started, 25, 'the stop waited for the tasks instead of ending them')
 
     def test_the_number_of_workers_is_checked(self):
@@ -227,8 +457,18 @@ class WorkersSettingTests(unittest.TestCase):
         read = settings.settings_from_text(self.settings_with('workers = 1'), 'ENVIRONMENT.ini')
         self.assertEqual((read.workers, read.worker_count), (1, 1))
 
+    def test_the_default_on_a_pc_with_one_processor_is_one(self):
+        original = work_pool.usable_processors
+        work_pool.usable_processors = lambda: 1
+        try:
+            read = settings.settings_from_text(self.settings_with(''), 'ENVIRONMENT.ini')
+            self.assertEqual(read.worker_count, 1)
+            self.assertNotEqual(work_pool.check_workers(2), '')
+        finally:
+            work_pool.usable_processors = original
+
     def test_other_values_are_refused(self):
-        for value in ('0', '-1', 'two', '1.5', ''):
+        for value in ('0', '-1', 'two', '1.5', '', '9' * 5000):
             with self.subTest(value=value), self.assertRaises(settings.SettingsRefused) as refused:
                 settings.settings_from_text(self.settings_with(f'workers = {value}'), 'ENVIRONMENT.ini')
             self.assertIn('[environment] workers', str(refused.exception))
@@ -247,7 +487,7 @@ class WorkersSettingTests(unittest.TestCase):
             for role in settings.ROLES:
                 place = tree if role == 'DEV' else root / f'x_{role}'
                 lines += [f'[{role}]', f'tree_root = {place}', f'backup_root = {root / ("b_" + role)}']
-            (tree / settings.SETTINGS_FILE_NAME).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+            (tree / settings.SETTINGS_FILE_NAME).write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\r\n')
             with self.assertRaises(settings.SettingsRefused) as refused:
                 settings.read_settings(tree)
             self.assertIn('allows at most', str(refused.exception))

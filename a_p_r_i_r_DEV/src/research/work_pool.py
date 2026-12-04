@@ -14,13 +14,24 @@ Which part of the design it carries out
     objects it created, and it waits until they have gone before anything else happens.
 
 How it works
-    Each worker is a spawned process with one two-way pipe, both kept by the parent (Worker). A worker holds at
-    most one task. The parent waits on every pipe and every process handle together, with a timeout, so that a
-    progress line can be printed while a long task runs; it reads a pipe only when the wait says something is
-    there, and a read lasts only while the worker is sending. A task is sent only to a worker that is waiting to
-    read. A worker ends by itself when its pipe closes, when it is told to stop, or when a write finds the pipe
-    broken. Every failure of the mechanism itself (a worker that dies, cannot start, runs other software, or
-    replies out of turn) is PoolFatal, which no ordinary "except Exception" scope can catch.
+    Each worker is a spawned process with one two-way pipe, owned by the parent from before it is started. A
+    worker is in one state at a time: starting (owes its greeting), idle, busy (holds one task), acking (owes the
+    acknowledgement of a shared value), stopping (told to stop) or gone. Every wait of the parent is on all the
+    pipes and all the process handles at once, with a timeout, so that a progress line can be printed and Ctrl+C
+    seen while a long task runs. A pipe is read only when the wait says something is there; each message is
+    checked against what that worker owes, and anything else is PoolFatal. A worker that ends without having been
+    told to stop, or ends with a non-zero exit code, is PoolFatal, whether it was busy or idle. A task is sent
+    only to an idle worker. The workers are ended by message and waited for, however long a task takes, unless a
+    worker has failed or the owner has pressed Ctrl+C: only then are they ended by force (RAT-141). Every end is
+    proved by join() and an exit code; a worker that cannot be proved gone keeps its handle and is reported
+    (WorkersNotGone), so that no lock is released on its account.
+
+What a reading of this file must not assume (the gates of S1, on Windows, before S2 relies on it)
+    A read lasts as long as the worker takes to send its message; a send to an idle worker lasts as long as it
+    takes to read it. Large messages in both directions, a worker that dies in the middle of a message, a full
+    pipe with the owner stopping, Ctrl+C twice and progress during a long transfer are proved on Windows, not
+    assumed from the tests in the cloud. "In flight" ages are times since a task was handed out, not measured
+    starts. At one worker the parent cannot see inside a task until it returns.
 
 Which of the project's own modules it uses
     none (it imports the package "research" only to report its folder)
@@ -34,6 +45,8 @@ import importlib
 import multiprocessing
 import os
 import signal
+import sys
+import threading
 import time
 import traceback
 from collections import deque
@@ -44,16 +57,29 @@ from typing import Any, Callable, Iterable, Iterator
 
 DEFAULT_WORKERS = 2               # the owner's default (RAT-140, 7.1)
 MOST_WORKERS = 30                 # Windows waits on at most 64 handles at once; each worker has two
-OUTSTANDING_PER_WORKER = 4        # tasks handed out or answered but not yet consumed, per worker (1.7)
+OUTSTANDING_PER_WORKER = 4        # tasks taken but not yet delivered, per worker (1.7)
 WAIT_SECONDS = 1.0                # the longest single wait, so that progress and Ctrl+C are seen promptly
 PROGRESS_SECONDS = 60.0           # a progress line once a minute while a phase runs (6.8)
 LONG_TASK_SECONDS = 15 * 60.0     # one line for a task in flight this long; nothing is ever ended for it
 
+EXIT_PIPE_CLOSED = 2              # a worker's exit codes when it ends of its own accord, other than by "stop"
+EXIT_REPLY_NOT_SENDABLE = 3
+EXIT_UNKNOWN_MESSAGE = 4
+EXIT_MEANINGS = {EXIT_PIPE_CLOSED: 'its pipe closed or broke',
+                 EXIT_REPLY_NOT_SENDABLE: 'its answer could not be passed back (not picklable)',
+                 EXIT_UNKNOWN_MESSAGE: 'it was sent a message it does not know'}
+
 
 class PoolFatal(BaseException):
-    """A failure of the worker mechanism itself: a worker died, could not start, runs other software, or replied
-    out of turn. Derived from BaseException so that no per-variant, per-game, per-draw or reporting scope that
-    catches Exception can take it for an ordinary failure: it stops the whole job (design 6.2)."""
+    """A failure of the worker mechanism itself: a worker died, ended unasked, could not start, runs other
+    software, or sent a message it did not owe. Derived from BaseException so that no per-variant, per-game,
+    per-draw or reporting scope that catches Exception can take it for an ordinary failure: it stops the whole
+    job (design 6.2)."""
+
+
+class WorkersNotGone(PoolFatal):
+    """A worker could not be proved to have ended. Its handle is kept and named; whoever holds a lock for the job
+    must not release it on this account (design 6.4)."""
 
 
 @dataclass(frozen=True)
@@ -81,6 +107,13 @@ class Reply:
     error_type: str = ''
     error_text: str = ''
     error_trace: str = ''
+
+
+def _good_reply(reply) -> bool:
+    """True if a message's third part is a well-formed Reply."""
+    return (isinstance(reply, Reply) and isinstance(reply.ok, bool)
+            and all(isinstance(text, str) for text in (reply.error_type, reply.error_text, reply.error_trace))
+            and (reply.ok or reply.value is None))
 
 
 # ---------------------------------------------------------------------------------------------- the worker side
@@ -113,45 +146,81 @@ def _research_folder() -> str:
 
 
 def _worker_main(pipe) -> None:
-    """A worker's whole life: say who it is, then answer tasks one at a time until told to stop or the pipe
-    closes. It writes no file, prints nothing and starts no process."""
+    """A worker's whole life: greet, then answer one message at a time until told to stop. It writes no file,
+    prints nothing and starts no process. Ending of its own accord, it exits with a code of EXIT_MEANINGS."""
     signal.signal(signal.SIGINT, signal.SIG_IGN)          # the first statement: only the parent acts on Ctrl+C
+    code = 0
     try:
         pipe.send(('hello', os.getpid(), _research_folder()))
         while True:
             message = pipe.recv()
-            kind = message[0]
-            if kind == 'stop':
-                return
-            if kind == 'share':
+            kind = message[0] if isinstance(message, tuple) and message else None
+            if kind == 'stop' and len(message) == 1:
+                break
+            if kind == 'share' and len(message) == 3:
                 _SHARED[message[1]] = message[2]
-                pipe.send(('shared', message[1]))
-            elif kind == 'drop':
+                answer = ('shared', message[1])
+            elif kind == 'drop' and len(message) == 2:
                 _SHARED.pop(message[1], None)
-                pipe.send(('dropped', message[1]))
-            elif kind == 'task':
-                number, task = message[1], message[2]
-                pipe.send(('reply', number, _call(task)))
+                answer = ('dropped', message[1])
+            elif kind == 'task' and len(message) == 3 and isinstance(message[2], Task):
+                answer = ('reply', message[1], _call(message[2]))
             else:
-                return                                    # a message this worker does not know: end quietly
+                code = EXIT_UNKNOWN_MESSAGE
+                break
+            try:
+                pipe.send(answer)
+            except OSError:
+                code = EXIT_PIPE_CLOSED
+                break
+            except Exception:
+                code = EXIT_REPLY_NOT_SENDABLE              # pickled before any byte is written: nothing torn
+                break
     except (EOFError, OSError):
-        return                                            # the pipe closed or broke: write nothing more and end
+        code = EXIT_PIPE_CLOSED
     finally:
         pipe.close()
+    if code:
+        sys.exit(code)
+
+
+def _start_process(process) -> None:
+    """Start one worker process (kept apart so that the tests can plant a start that fails)."""
+    process.start()
+
+
+def _quiet_interrupts():
+    """Ignore Ctrl+C from here on (only in the main thread, where Python allows it); returns what to restore."""
+    if threading.current_thread() is threading.main_thread():
+        return signal.signal(signal.SIGINT, signal.SIG_IGN)
+    return None
+
+
+def _restore_interrupts(previous) -> None:
+    if previous is not None:
+        signal.signal(signal.SIGINT, previous)
 
 
 # ---------------------------------------------------------------------------------------------- the parent side
 
 class Worker:
-    """One worker process and the parent's end of its pipe."""
+    """One worker process, owned from before it is started: its handle, both ends of its pipe until the child's
+    end is closed, its state, and the task or acknowledgement it owes."""
 
-    def __init__(self, index: int, process, pipe):
+    def __init__(self, index: int, process, pipe, child_end):
         self.index = index
         self.process = process
         self.pipe = pipe
-        self.busy = None              # (task number, Task, time handed out) while it holds a task
-        self.waiting_for = None       # 'shared' or 'dropped' while it owes an acknowledgement
+        self.child_end = child_end
+        self.state = 'new'            # new, starting, idle, busy, acking, stopping, gone
+        self.busy = None              # (task number, Task, time handed out) while busy
+        self.ack = None               # ('shared' or 'dropped', key) while acking
         self.long_said = False
+        self.exitcode = None
+
+    @property
+    def started(self) -> bool:
+        return self.process.pid is not None
 
 
 def usable_processors() -> int:
@@ -178,15 +247,19 @@ def check_workers(count: int) -> str:
 
 
 class Workers:
-    """A job's own workers: started on entering the "with" block, gone when it is left.
+    """A job's own workers: started on entering the "with" block, proved gone when it is left.
 
     count: the number of workers; 1 starts none and runs every task in the parent.  say: where progress lines go
     (a function taking one line); None prints nothing.  progress_seconds, long_task_seconds: the progress times.
     Use: with Workers(2, say=print) as workers: for task, reply in workers.run(tasks, 'POWERBALL forecasts'): ...
+    Only one run may be active at a time; a phase that stops early must close its run (closing the generator).
+    ended: after the block, [(worker number, exit code)] of every worker started; a worker never started is not
+    listed.
     """
 
     def __init__(self, count: int, say: Callable[[str], None] | None = None,
-                 progress_seconds: float = PROGRESS_SECONDS, long_task_seconds: float = LONG_TASK_SECONDS):
+                 progress_seconds: float = PROGRESS_SECONDS, long_task_seconds: float = LONG_TASK_SECONDS,
+                 _target: Callable | None = None):
         reason = check_workers(count)
         if reason:
             raise ValueError(f'work_pool: {count} workers: {reason}.')
@@ -194,41 +267,47 @@ class Workers:
         self.say = say or (lambda line: None)
         self.progress_seconds = progress_seconds
         self.long_task_seconds = long_task_seconds
-        self.workers: list[Worker] = []
+        self.target = _target or _worker_main        # the tests plant misbehaving workers here
         self.inline = count == 1
+        self.workers: list[Worker] = []
+        self.ended: list = []
         self.next_number = 0
-        self.discard: set = set()      # task numbers whose replies are to be read and dropped
+        self.discard: set = set()      # numbers of tasks handed out and given up: their replies are dropped
         self.shared_keys: set = set()
-        self.stopping = False
+        self.own_folder = ''
+        self.active = False
 
-    # ------------------------------------------------------------------ starting and ending
+    # ------------------------------------------------------------------ starting
 
     def __enter__(self) -> 'Workers':
         if self.inline:
             return self
         context = multiprocessing.get_context('spawn')
-        own = _research_folder()
         try:
-            for index in range(self.count):
+            self.own_folder = _research_folder()
+            for index in range(1, self.count + 1):
                 parent_end, child_end = context.Pipe(duplex=True)
-                process = context.Process(target=_worker_main, args=(child_end,), name=f'worker {index + 1}',
+                process = context.Process(target=self.target, args=(child_end,), name=f'worker {index}',
                                           daemon=False)
-                try:
-                    process.start()
-                finally:
-                    child_end.close()                     # the parent never keeps the worker's end
-                self.workers.append(Worker(index + 1, process, parent_end))
-            for worker in self.workers:
-                message = self._receive(worker, 'starting')
-                if message[0] != 'hello':
-                    raise PoolFatal(f'worker {worker.index} did not say who it is when it started.')
-                if message[2] != own:
-                    raise PoolFatal(f'worker {worker.index} runs the software in {message[2]}, not this tree\'s '
-                                    f'{own}.')
-        except BaseException:
-            self._end(by_force=True)
+                worker = Worker(index, process, parent_end, child_end)
+                self.workers.append(worker)                 # owned before it is started
+                _start_process(process)
+                worker.state = 'starting'
+                child_end.close()                           # the parent never keeps the worker's end
+                worker.child_end = None
+            self._settle_all('starting the workers')
+        except KeyboardInterrupt:
+            self._force_end()
             raise
+        except PoolFatal:
+            self._force_end()
+            raise
+        except Exception as error:
+            self._force_end()
+            raise PoolFatal(f'the workers could not be started: {type(error).__name__}: {error}') from error
         return self
+
+    # ------------------------------------------------------------------ ending
 
     def __exit__(self, kind, error, trace) -> bool:
         if self.inline:
@@ -236,111 +315,236 @@ class Workers:
                 _SHARED.pop(key, None)
             self.shared_keys.clear()
             return False
-        by_force = kind is not None and (issubclass(kind, PoolFatal) or issubclass(kind, KeyboardInterrupt))
-        self._end(by_force=by_force)
+        if kind is not None and issubclass(kind, (PoolFatal, KeyboardInterrupt)):
+            self._force_end()
+        else:
+            self._end_naturally()
         return False
 
-    def _end(self, by_force: bool) -> None:
-        """End every worker and prove it has gone (design 6.4). By force only on a failure of the mechanism or
-        the owner's stop (RAT-141); otherwise each worker is told to stop and ends by itself, however long its
-        task takes. A second Ctrl+C meanwhile is ignored."""
-        self.stopping = True
-        previous = signal.signal(signal.SIGINT, signal.SIG_IGN)
+    def _end_naturally(self) -> None:
+        """Tell each worker to stop as soon as it is idle, reading and dropping whatever it still sends, and wait
+        for each to end, however long its task takes (design 1.9, 6.4). Ctrl+C here is the owner asking to stop:
+        the workers are then ended by force. A worker that fails here is PoolFatal, also by force."""
         try:
-            if by_force:
+            self.discard.update(worker.busy[0] for worker in self.workers if worker.busy)
+            last_line = time.monotonic()
+            while any(worker.started and worker.state != 'gone' for worker in self.workers):
                 for worker in self.workers:
-                    if worker.process.is_alive():
-                        worker.process.terminate()        # only processes this job started (RAT-141)
-            else:
-                self._stop_naturally()
-            for worker in self.workers:
-                worker.process.join()
-                if worker.process.exitcode is None:      # cannot happen after join(); kept as the proof
-                    raise PoolFatal(f'worker {worker.index} has not ended.')
-                try:
-                    worker.pipe.close()
-                except OSError:
-                    pass
-        finally:
-            signal.signal(signal.SIGINT, previous)
-            self.workers = []
+                    if worker.state == 'idle':
+                        self._send(worker, ('stop',), 'being told to stop')
+                        worker.state = 'stopping'
+                self._poll('ending the workers')
+                if time.monotonic() - last_line >= self.progress_seconds:
+                    last_line = time.monotonic()
+                    waiting = ', '.join(f'worker {w.index} ({self._name(w)})' for w in self.workers if w.busy)
+                    self.say(f'Waiting for the workers to finish before the job ends: {waiting or "ending"}.')
+        except (KeyboardInterrupt, PoolFatal):
+            self._force_end()
+            raise
+        self._release()
 
-    def _stop_naturally(self) -> None:
-        """Tell each worker to stop as soon as it is waiting to read; meanwhile read and drop whatever it sends,
-        so that a worker in the middle of a large reply is never left blocked (design 1.9)."""
-        waiting = {worker.index: worker for worker in self.workers}
+    def _force_end(self) -> None:
+        """End every started worker by force (RAT-141: only on a worker's failure or the owner's stop), close every
+        pipe, and prove each gone by join() and its exit code. Ctrl+C is ignored meanwhile. Every worker is dealt
+        with even if one step fails; a worker that cannot be proved gone keeps its handle (WorkersNotGone)."""
+        previous = _quiet_interrupts()
+        try:
+            for worker in self.workers:
+                if worker.started and worker.state != 'gone':
+                    try:
+                        if worker.process.is_alive():
+                            worker.process.terminate()       # only processes this job started (RAT-141)
+                    except Exception as error:
+                        self.say(f'worker {worker.index}: ending it by force failed ({type(error).__name__}: '
+                                 f'{error}); its pipe is closed so that it ends by itself.')
+            for worker in self.workers:
+                for end in (worker.pipe, worker.child_end):
+                    if end is not None:
+                        try:
+                            end.close()
+                        except OSError:
+                            pass
+            self._release()
+        finally:
+            _restore_interrupts(previous)
+
+    def _release(self) -> None:
+        """Prove every started worker gone by join() and its exit code, close its pipe and process handle, and
+        forget it. A worker not proved gone is kept, and WorkersNotGone is raised after every other is dealt
+        with."""
+        kept = []
+        for worker in self.workers:
+            if not worker.started:
+                for end in (worker.pipe, worker.child_end):
+                    if end is not None:
+                        try:
+                            end.close()
+                        except OSError:
+                            pass
+                continue
+            try:
+                worker.process.join()
+                worker.exitcode = worker.process.exitcode
+            except Exception as error:
+                self.say(f'worker {worker.index}: waiting for it to end failed ({type(error).__name__}: {error}).')
+            if worker.exitcode is None:
+                kept.append(worker)
+                continue
+            worker.state = 'gone'
+            self.ended.append((worker.index, worker.exitcode))
+            try:
+                worker.pipe.close()
+                worker.process.close()
+            except (OSError, ValueError):
+                pass
+        self.workers = kept
+        if kept:
+            raise WorkersNotGone('these workers could not be proved to have ended: '
+                                 + ', '.join(f'worker {w.index} (process {w.process.pid})' for w in kept)
+                                 + '. Check Task Manager before anything else is started in this tree.')
+
+    # ------------------------------------------------------------------ the one wait
+
+    def _poll(self, phase: str) -> list:
+        """Wait (at most WAIT_SECONDS) on every live worker's pipe and process handle; read and check what has
+        come; return [(task number, Reply)] of the replies wanted. Every worker is watched, idle or busy: one
+        that has ended unasked, or with a non-zero code, or that sent what it did not owe, is PoolFatal."""
+        live = [worker for worker in self.workers if worker.started and worker.state != 'gone']
+        if not live:
+            return []
+        objects = [worker.pipe for worker in live if worker.state != 'stopping']
+        objects += [worker.process.sentinel for worker in live]
+        ready = connection.wait(objects, timeout=WAIT_SECONDS)
+        got = []
+        for worker in live:
+            if worker.state != 'stopping' and worker.pipe in ready:
+                got += self._take(worker, self._receive(worker, phase), phase)
+        for worker in live:
+            if not worker.process.is_alive():
+                self._ended(worker, phase)
+        self._note_long_tasks(phase)
+        return got
+
+    def _take(self, worker: Worker, message, phase: str) -> list:
+        """Check one message against what its worker owes, and act on it."""
+        kind = message[0] if isinstance(message, tuple) and message else None
+        if worker.state == 'starting':
+            if not (kind == 'hello' and len(message) == 3 and isinstance(message[1], int)
+                    and isinstance(message[2], str)):
+                raise PoolFatal(f'worker {worker.index} did not greet as a worker does ({phase}).')
+            if message[2] != self.own_folder:
+                raise PoolFatal(f'worker {worker.index} runs the software in {message[2]}, not this tree\'s '
+                                f'{self.own_folder}.')
+            worker.state = 'idle'
+            return []
+        if worker.state == 'acking':
+            if not (len(message) == 2 and (kind, message[1]) == worker.ack):
+                raise PoolFatal(f'worker {worker.index} did not acknowledge "{worker.ack[1]}" as it should '
+                                f'({phase}).')
+            worker.state, worker.ack = 'idle', None
+            return []
+        if worker.state == 'busy':
+            if not (kind == 'reply' and len(message) == 3 and message[1] == worker.busy[0]
+                    and _good_reply(message[2])):
+                raise PoolFatal(f'worker {worker.index} sent something that is not the answer to its task '
+                                f'({phase}: {self._name(worker)}).')
+            number = worker.busy[0]
+            worker.state, worker.busy = 'idle', None
+            if number in self.discard:
+                self.discard.discard(number)
+                return []
+            return [(number, message[2])]
+        raise PoolFatal(f'worker {worker.index} sent a message when none was due ({phase}).')
+
+    def _ended(self, worker: Worker, phase: str) -> None:
+        """A worker's process has ended: as asked (told to stop, exit code 0), or a failure."""
+        code = worker.process.exitcode
+        if worker.state == 'gone':
+            return
+        if worker.state == 'stopping' and code == 0:
+            worker.state = 'gone'
+            return
+        meaning = EXIT_MEANINGS.get(code, 'it ended or was ended from outside')
+        held = f' while it held {self._name(worker)}' if worker.busy else ' while idle'
+        unasked = '' if worker.state == 'stopping' else ' without being told to stop'
+        raise PoolFatal(f'worker {worker.index} ended{unasked}{held} ({phase}); exit code {code}: {meaning}.')
+
+    def _settle_all(self, phase: str) -> None:
+        """Wait until no worker owes a greeting, an acknowledgement or an answer (answers are dropped here)."""
         last_line = time.monotonic()
-        while waiting:
-            for worker in list(waiting.values()):
-                if worker.busy is None and worker.waiting_for is None:
-                    try:
-                        worker.pipe.send(('stop',))
-                    except OSError:
-                        pass                              # it has gone already
-                    del waiting[worker.index]
-            if not waiting:
-                break
-            objects = [w.pipe for w in waiting.values()] + [w.process.sentinel for w in waiting.values()]
-            ready = connection.wait(objects, timeout=WAIT_SECONDS)
-            for worker in list(waiting.values()):
-                if worker.process.sentinel in ready and not worker.process.is_alive() and worker.pipe not in ready:
-                    del waiting[worker.index]             # it ended by itself; join() below proves it
-                elif worker.pipe in ready:
-                    try:
-                        message = worker.pipe.recv()
-                    except (EOFError, OSError):
-                        del waiting[worker.index]
-                        continue
-                    self._settle(worker, message)
+        while any(worker.state in ('starting', 'acking', 'busy') for worker in self.workers):
+            self._poll(phase)
             if time.monotonic() - last_line >= self.progress_seconds:
                 last_line = time.monotonic()
-                busy = ', '.join(f'worker {w.index} ({w.busy[1].label or w.busy[1].function})'
-                                 for w in waiting.values() if w.busy)
-                self.say(f'Waiting for the workers to finish their tasks before the job ends: {busy or "none"}.')
+                self.say(f'{phase}: still waiting for '
+                         + ', '.join(f'worker {w.index} ({w.state})' for w in self.workers
+                                     if w.state in ('starting', 'acking', 'busy')) + '.')
 
-    def _settle(self, worker: Worker, message) -> None:
-        """Mark what a message read during stopping or draining answers; its content is dropped."""
-        if message[0] == 'reply' and worker.busy and message[1] == worker.busy[0]:
-            worker.busy = None
-        elif message[0] in ('shared', 'dropped') and worker.waiting_for == message[0]:
-            worker.waiting_for = None
+    def _note_long_tasks(self, phase: str) -> None:
+        now = time.monotonic()
+        for worker in self.workers:
+            if worker.busy and not worker.long_said and now - worker.busy[2] >= self.long_task_seconds:
+                worker.long_said = True
+                self.say(f'{phase}: {self._name(worker)} has been with worker {worker.index} for '
+                         f'{int((now - worker.busy[2]) // 60)} minutes since it was handed out. It is still '
+                         f'running; nothing is ever stopped for being slow. Ctrl+C stops the job safely.')
+
+    @staticmethod
+    def _name(worker: Worker) -> str:
+        task = worker.busy[1] if worker.busy else None
+        return (task.label or task.function) if task else 'nothing'
+
+    def _send(self, worker: Worker, message, what: str) -> None:
+        try:
+            worker.pipe.send(message)
+        except Exception as error:
+            raise PoolFatal(f'worker {worker.index} could not be sent its message while {what} '
+                            f'({type(error).__name__}: {error}).') from None
+
+    def _receive(self, worker: Worker, phase: str):
+        """Read one message the wait said is there. A pipe that closed or broke means the worker has ended or is
+        ending: wait a few seconds for its exit code (waiting only; nothing is ended here) so that the failure
+        can be told as it was."""
+        try:
+            return worker.pipe.recv()
+        except Exception as error:
+            reason = type(error).__name__
+        try:
+            worker.process.join(timeout=5)
+        except Exception:
+            pass
+        if worker.process.exitcode is not None:
+            self._ended(worker, phase)
+        raise PoolFatal(f'worker {worker.index}: its message could not be read ({phase}: {reason}); it has not '
+                        f'ended.')
 
     # ------------------------------------------------------------------ sharing values with every worker
 
     def share(self, key: str, value: Any) -> None:
         """Give every worker (or, at one worker, the parent) a value under key, for tasks to read with
-        shared(key). Waits for every worker to be free; replaces an earlier value under the same key."""
+        shared(key). Waits for every worker to be free first; replaces an earlier value under the same key."""
+        self._sharing(('share', key, value), ('shared', key))
         self.shared_keys.add(key)
         if self.inline:
             _SHARED[key] = value
-            return
-        self._drain()
-        self._broadcast(('share', key, value), 'shared')
 
     def drop(self, key: str) -> None:
         """Forget the value under key in every worker."""
+        self._sharing(('drop', key), ('dropped', key))
         self.shared_keys.discard(key)
         if self.inline:
             _SHARED.pop(key, None)
+
+    def _sharing(self, message, answer) -> None:
+        if self.inline:
             return
-        self._drain()
-        self._broadcast(('drop', key), 'dropped')
-
-    def _broadcast(self, message, answer: str) -> None:
+        if self.active:
+            raise RuntimeError('work_pool: values cannot be shared while a phase is running.')
+        self._settle_all('finishing tasks given up')
         for worker in self.workers:
-            self._send(worker, message)
-            worker.waiting_for = answer
-        for worker in self.workers:
-            reply = self._receive(worker, f'acknowledging "{message[1]}"')
-            if reply[0] != answer or reply[1] != message[1]:
-                raise PoolFatal(f'worker {worker.index} answered out of turn while values were being shared.')
-            worker.waiting_for = None
-
-    def _drain(self) -> None:
-        """Read and drop the replies of tasks a phase gave up, until every worker is free."""
-        while any(worker.busy for worker in self.workers):
-            busy = [worker for worker in self.workers if worker.busy]
-            self._wait(busy, 'finishing tasks given up')
+            self._send(worker, message, f'sharing "{message[1]}"')
+            worker.state, worker.ack = 'acking', answer
+        self._settle_all(f'sharing "{message[1]}"')
 
     # ------------------------------------------------------------------ the one way to run tasks
 
@@ -348,123 +552,79 @@ class Workers:
             exact_total: int | None = None) -> Iterator[tuple[Task, Reply]]:
         """Yield (task, reply) for each task, strictly in the order of tasks, while later tasks are calculated
         ahead. Tasks are taken from the iterable lazily, at most OUTSTANDING_PER_WORKER x count ahead of the one
-        being consumed, and more are handed out after each one is consumed (design 1.7). Closing the generator
-        early stops the hand-out; replies of tasks already handed out are read and dropped before the next run.
+        delivered, and more are handed out after each one is delivered (design 1.7). Only one run may be active;
+        a phase that stops early closes its generator, and the replies of tasks already handed out are then read
+        and dropped before anything else is sent to those workers.
 
         phase: what progress lines call this phase, for example 'POWERBALL forecasts'.  exact_total: the number
-        of tasks, if it is exact; it is shown in progress lines only then (design 6.8).
+        of tasks, if it is exact; it is shown in progress lines only then (design 6.8). "Delivered" in a progress
+        line means given to the caller, not that the caller wrote anything.
         """
-        if self.inline:
-            for task in tasks:
-                yield task, _call(task)
-            return
-        self._drain()
-        source = iter(tasks)
-        bound = OUTSTANDING_PER_WORKER * self.count
-        queue: deque = deque()                 # [number, task, reply or None], in order
-        answers: dict = {}
-        exhausted = False
-        calculated = written = 0
-        started = last_line = time.monotonic()
+        if self.active:
+            raise RuntimeError('work_pool: a phase is already running; close it before starting another.')
+        self.active = True
         try:
-            while True:
-                while not exhausted and len(queue) < bound:
-                    try:
-                        task = next(source)
-                    except StopIteration:
-                        exhausted = True
-                        break
-                    queue.append([self._number(), task])
-                self._hand_out(queue, answers)
-                if not queue:
-                    return
-                head_number, head_task = queue[0]
-                if head_number in answers:
-                    queue.popleft()
-                    written += 1
-                    yield head_task, answers.pop(head_number)
-                    continue
-                busy = [worker for worker in self.workers if worker.busy]
-                for number, reply in self._wait(busy, phase):
-                    answers[number] = reply
-                    calculated += 1
-                now = time.monotonic()
-                if now - last_line >= self.progress_seconds:
-                    last_line = now
-                    self._progress(phase, calculated, written, exact_total, now - started)
+            if self.inline:
+                for task in tasks:
+                    yield task, _call(task)
+                return
+            self._settle_all('finishing tasks given up')
+            source = iter(tasks)
+            bound = OUTSTANDING_PER_WORKER * self.count
+            queue: deque = deque()             # (number, task), in order
+            answers: dict = {}
+            exhausted = False
+            calculated = delivered = 0
+            started = last_line = time.monotonic()
+            try:
+                while True:
+                    while not exhausted and len(queue) < bound:
+                        try:
+                            task = next(source)
+                        except StopIteration:
+                            exhausted = True
+                            break
+                        self.next_number += 1
+                        queue.append((self.next_number, task))
+                    self._hand_out(queue, answers)
+                    now = time.monotonic()
+                    if now - last_line >= self.progress_seconds:
+                        last_line = now
+                        self._progress(phase, calculated, delivered, exact_total, now - started)
+                    if not queue:
+                        return
+                    head_number, head_task = queue[0]
+                    if head_number in answers:
+                        queue.popleft()
+                        delivered += 1
+                        yield head_task, answers.pop(head_number)
+                        continue
+                    for number, reply in self._poll(phase):
+                        answers[number] = reply
+                        calculated += 1
+            finally:
+                handed = {worker.busy[0] for worker in self.workers if worker.busy}
+                self.discard.update(number for number, _ in queue if number in handed)
         finally:
-            for number, _ in queue:
-                if number not in answers:
-                    self.discard.add(number)
-
-    def _number(self) -> int:
-        self.next_number += 1
-        return self.next_number
+            self.active = False
 
     def _hand_out(self, queue: deque, answers: dict) -> None:
-        """Give the earliest unhanded tasks of the queue to the workers that are free."""
+        """Give the earliest tasks of the queue not yet handed out to the workers that are idle."""
         handed = {worker.busy[0] for worker in self.workers if worker.busy}
-        free = [worker for worker in self.workers if worker.busy is None and worker.waiting_for is None]
+        idle = [worker for worker in self.workers if worker.state == 'idle']
         for number, task in queue:
-            if not free:
+            if not idle:
                 return
             if number in handed or number in answers:
                 continue
-            worker = free.pop(0)
-            self._send(worker, ('task', number, task))
-            worker.busy = (number, task, time.monotonic())
-            worker.long_said = False
+            worker = idle.pop(0)
+            self._send(worker, ('task', number, task), f'being handed {task.label or task.function}')
+            worker.state, worker.busy, worker.long_said = 'busy', (number, task, time.monotonic()), False
 
-    def _wait(self, busy: list, phase: str) -> list:
-        """Wait (at most WAIT_SECONDS) for replies from busy workers; return [(number, Reply)] of those wanted.
-        A worker that dies, or replies out of turn, is PoolFatal."""
-        if not busy:
-            return []
-        objects = [worker.pipe for worker in busy] + [worker.process.sentinel for worker in busy]
-        ready = connection.wait(objects, timeout=WAIT_SECONDS)
-        got = []
-        for worker in busy:
-            if worker.pipe in ready:
-                message = self._receive(worker, phase)
-                if message[0] != 'reply' or message[1] != worker.busy[0]:
-                    raise PoolFatal(f'worker {worker.index} sent an answer that is not for the task it holds '
-                                    f'({phase}).')
-                number = worker.busy[0]
-                worker.busy = None
-                if number in self.discard:
-                    self.discard.discard(number)
-                else:
-                    got.append((number, message[2]))
-            elif worker.process.sentinel in ready:
-                raise PoolFatal(f'worker {worker.index} ended while it held a task ({phase}: '
-                                f'{worker.busy[1].label or worker.busy[1].function}); exit code '
-                                f'{worker.process.exitcode}.')
+    def _progress(self, phase: str, calculated: int, delivered: int, total: int | None, elapsed: float) -> None:
         now = time.monotonic()
-        for worker in busy:
-            if worker.busy and not worker.long_said and now - worker.busy[2] >= self.long_task_seconds:
-                worker.long_said = True
-                self.say(f'{phase}: {worker.busy[1].label or worker.busy[1].function} has been with worker '
-                         f'{worker.index} for {int((now - worker.busy[2]) // 60)} minutes. It is still running; '
-                         f'nothing is ever stopped for being slow. Ctrl+C stops the job safely.')
-        return got
-
-    def _progress(self, phase: str, calculated: int, written: int, total: int | None, elapsed: float) -> None:
-        now = time.monotonic()
-        flight = '; '.join(f'{worker.busy[1].label or worker.busy[1].function} {int(now - worker.busy[2])} s '
-                           f'since handed out' for worker in self.workers if worker.busy)
+        flight = '; '.join(f'{self._name(worker)} {int(now - worker.busy[2])} s since handed out'
+                           for worker in self.workers if worker.busy)
         of = f' of {total}' if total is not None else ''
-        self.say(f'{phase}: {calculated} calculated, {written}{of} written; in flight: {flight or "none"}; '
+        self.say(f'{phase}: {calculated} calculated, {delivered}{of} delivered; in flight: {flight or "none"}; '
                  f'{int(elapsed)} s so far.')
-
-    def _send(self, worker: Worker, message) -> None:
-        try:
-            worker.pipe.send(message)
-        except OSError as error:
-            raise PoolFatal(f'worker {worker.index} could not be given its work ({error}).') from None
-
-    def _receive(self, worker: Worker, what: str):
-        try:
-            return worker.pipe.recv()
-        except (EOFError, OSError) as error:
-            raise PoolFatal(f'worker {worker.index} ended or broke its pipe while {what} '
-                            f'({type(error).__name__}); exit code {worker.process.exitcode}.') from None

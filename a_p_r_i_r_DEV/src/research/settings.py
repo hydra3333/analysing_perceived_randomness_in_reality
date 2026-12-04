@@ -164,7 +164,7 @@ def settings_from_text(text: str, file_path) -> TreeSettings:
     workers = None
     if parser.has_option('environment', 'workers'):
         text_value = parser.get('environment', 'workers').strip()
-        if not (text_value.isascii() and text_value.isdigit()) or int(text_value) < 1:
+        if not (text_value.isascii() and text_value.isdigit()) or len(text_value) > 6 or int(text_value) < 1:
             raise SettingsRefused(f'{file_path} [environment] workers: "{text_value}" is not a whole number of at '
                                   f'least 1. Write a number such as 2, or remove the line to use the default.')
         workers = int(text_value)

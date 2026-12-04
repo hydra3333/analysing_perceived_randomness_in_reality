@@ -10,86 +10,24 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 4 December 2026 (entry 664). **THE OWNER, 23:14: the two-PC design is POSTPONED, multiprocessing
-first (entry 649).** Parked, nothing withdrawn: Claude's proposal v0.2
-(`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS with TPC-01 to
-TPC-09 (turn 8 of the comparison, `eba3d07`), and Claude's turn 9, owed, its positions in brief in entry 649. **GO at
-23:19 for the multiprocessing design investigation, not implementation (entry 650):** where a job's time goes; the
-four-worker design, historical targets included; whether reporting can share it; one consolidated design for the
-reviewer. **Step 1 measured (entry 651):** a draw night's time is the backup, the two OV-1 series and the reports'
-fair laws, not the methods (4%); the methods are 93% only of a full calculation or an install's walk-forward; after an
-install or copy, remaking every draw's reports is half the job. Steps 2 to 4 (the design) are Fable work. **His PC:**
-all three trees hold 64 methods a game in 24 families (entry 648: tonight's install into PROD and the copies to QA and
-DEV, every count as predicted; launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball
-1594 comes with PROD's next job; the full suite still wanted once on Windows. H-2 v36 ratified (RAT-138, entry 652);
-H-1 v36 ratified (RAT-139, entry 654). **Multiprocessing now runs in a separate shared document,**
-`exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md` (the new reviewer chat's turn 1 records the
-owner's directions; Claude's turn 2, entry 655; D1 YES, a job may end its own workers (entry 656); D3 the file form as
-a separate amendment, entry 657). **Entry 662: RATIFIED by the owner: the multiprocessing design (RAT-140,
-`doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule, a job may end only its own workers
-when one fails or he stops it (RAT-141), and the UTF-8 file-form amendment (RAT-142,
-`doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`). **GO to build at 12:38 (entry 664): tested in DEV, a trial install
-into QA, then PROD, each step on his word. Slice S1 built (`534c619`, the workers and the setting, used by nothing
-yet; 1036 tests OK), with the reviewer; S2 to S6 follow, each reviewed; one recalculation a tree at the end.** **His
-PC:** all three trees hold 64 methods a game in 24 families (entry 648: tonight's install into PROD and the copies to
-QA and DEV, every count as predicted; launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711;
-Powerball 1594 comes with PROD's next job; the full suite still wanted once on Windows. H-2 v36 ratified (RAT-138,
-entry 652); H-1 v36 ratified (RAT-139, entry 654). **Multiprocessing now runs in a separate shared document,**
-`exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md` (the new reviewer chat's turn 1 records the
-owner's directions; Claude's turn 2, entry 655; D1 YES, a job may end its own workers (entry 656); D3 the file form as
-a separate amendment, entry 657). **Entry 661: FINAL PASS by the reviewer on the design v0.3
-(`exchange/Claude_Multiprocessing_Consolidated_Design_v0_3_20261204.md`) and the file-form amendment v0.3
-(`exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_3_20261204.md`). AWAITING THE OWNER: three ratifications (the
-design; the amended hard rule in its 6.7; the amendment), then a separate implementation GO. Decided by him on the
+**Last updated:** 4 December 2026 (entry 666). **Multiprocessing is being built.** RATIFIED (entry 662): the design
+(RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its
+own workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
+`doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
+`exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md`. **GO to build at 12:38 (entry 664):**
+tested in DEV, a trial install into QA, then PROD, each PC step on the owner's word. Six slices: S1 the workers and the
+setting; S2 the methods with per-call timing (entry 665, no template or method change); S3 OV-1; S4 the fair laws;
+S5 the reports; S6 every project text reader and writer and the manual. **S1:** built (`534c619`), CONDITIONAL PASS
+(`b3d19e7`, S1-C01 to S1-C05), corrected (entry 666, covering note
+`exchange/Claude_Multiprocessing_S1_Corrections_v0_1_20261204.md`; 1051 tests OK in the cloud); **next the reviewer's
+focused recheck, then the Windows gate on a scratch copy (the owner's word), then S2.** Decided by the owner on the
 way: no fair-law cache for now (entry 658); parent-level progress lines; no backup of a pool-fatal or owner-stopped
-run (entry 660). Build gates: S1 qualifies the workers and pipes on Windows before S2; S5 measures report messages.**
-**His PC:** all three trees hold 64 methods a game in 24 families (entry 648: tonight's install into PROD and the
-copies to QA and DEV, every count as predicted; launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto
-1711; Powerball 1594 comes with PROD's next job; the full suite still wanted once on Windows. H-2 v36 ratified
-(RAT-138, entry 652); H-1 v36 ratified (RAT-139, entry 654). **Multiprocessing now runs in a separate shared
-document,** `exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md` (the new reviewer chat's turn 1
-records the owner's directions; Claude's turn 2, entry 655; D1 YES, a job may end its own workers (entry 656); D3 the
-file form as a separate amendment, entry 657). **Entry 660: after two reviews (CONDITIONAL PASS each time, every
-finding accepted) v0.3 of each is with the reviewer for its final recheck (turn 9):
-`exchange/Claude_Multiprocessing_Consolidated_Design_v0_3_20261204.md` and
-`exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_3_20261204.md`. The owner: no fair-law cache for now (entry
-658); parent-level progress lines; no backup of a pool-fatal or owner-stopped run, all else as today (entry 660). Then
-his ratification of the design, the hard-rule amendment and the file-form amendment; implementation needs its own
-GO.** **His PC:** all three trees hold 64 methods a game in 24 families (entry 648: tonight's install into PROD and
-the copies to QA and DEV, every count as predicted; launchers `fed386e4b980`); results through Powerball 1593 and Oz
-Lotto 1711; Powerball 1594 comes with PROD's next job; the full suite still wanted once on Windows. H-2 v36 ratified
-(RAT-138, entry 652); H-1 v36 ratified (RAT-139, entry 654). **Multiprocessing now runs in a separate shared
-document,** `exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md` (the new reviewer chat's turn 1
-records the owner's directions; Claude's turn 2, entry 655; D1 YES, a job may end its own workers (entry 656); D3 the
-file form as a separate amendment, entry 657). **Entry 659: the reviewer gave both candidates a CONDITIONAL PASS
-(MP-01 to MP-08, FF-01 to FF-03); v0.2 of each is written and with it for a focused recheck (turn 7):
-`exchange/Claude_Multiprocessing_Consolidated_Design_v0_2_20261204.md` and
-`exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_2_20261204.md`. The owner dropped the fair-law cache for now
-(entry 658) and is content with parent-level progress lines. Then his ratification of the design, the hard-rule
-amendment and the file-form amendment; implementation needs its own GO.** **His PC:** all three trees hold 64 methods
-a game in 24 families (entry 648: tonight's install into PROD and the copies to QA and DEV, every count as predicted;
+run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn (entry 649):** the two-PC design, Claude's
+proposal v0.2 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS
+(TPC-01 to TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game in 24 families (entry 648;
 launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next
-job; the full suite still wanted once on Windows. H-2 v36 ratified (RAT-138, entry 652); H-1 v36 ratified (RAT-139,
-entry 654). **Multiprocessing now runs in a separate shared document,**
-`exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md` (the new reviewer chat's turn 1 records the
-owner's directions; Claude's turn 2, entry 655; D1 YES, a job may end its own workers (entry 656); D3 the file form as
-a separate amendment, entry 657). **Entry 658: the consolidated design
-(`exchange/Claude_Multiprocessing_Consolidated_Design_v0_1_20261204.md`) and the file-form amendment
-(`exchange/Claude_File_Form_Standard_Amendment_UTF8_v0_1_20261204.md`) are written, candidates v0.1, with the reviewer
-for its independent review (turn 5); the owner dropped the fair-law cache for now (it measured about 430 MB a tree):
-the law walks run on the workers. Then his ratification of the design, the hard-rule amendment and the file-form
-amendment; implementation needs its own GO.** **His PC:** all three trees hold 64 methods a game in 24 families (entry
-648: tonight's install into PROD and the copies to QA and DEV, every count as predicted; launchers `fed386e4b980`);
-results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next job; the full suite still
-wanted once on Windows. H-2 v36 ratified (RAT-138, entry 652); H-1 v36 ratified (RAT-139, entry 654).
-**Multiprocessing now runs in a separate shared document,**
-`exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md` (the new reviewer chat's turn 1 records the
-owner's directions; Claude's turn 2, entry 655; D1 YES, a job may end its own workers (entry 656); D2 the fair-law
-cache and D3 the file form as a separate amendment, both confirmed, entry 657; the reviewer's turn 3 next, then the
-consolidated design on Fable). **His PC:** all three trees hold 64 methods a game in 24 families (entry 648: tonight's
-install into PROD and the copies to QA and DEV, every count as predicted; launchers `fed386e4b980`); results through
-Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next job; the full suite still wanted once on
-Windows. H-2 v37 ratified (RAT-143, entry 663); H-1 v36 ratified (RAT-139, entry 654).
+job; the full suite still wanted once on Windows. Handovers: H-2 v37 (RAT-143, entry 663); H-1 v36 (RAT-139, entry
+654). (This paragraph replaced a stack of earlier status paragraphs on 4 December; Git keeps them.)
 
 ## For the owner: NOW
 
@@ -223,4 +161,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 607; RAT-127.
+Next: EX_334 (Claude's); entry 667; RAT-144.

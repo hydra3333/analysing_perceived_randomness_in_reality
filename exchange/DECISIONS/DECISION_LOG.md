@@ -15063,3 +15063,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   definition), so no change is expected there; S6 inspects it again and names any updater file to the owner before
   touching it (its own fingerprint).
 - Next numbers: EX_334 (Claude's); entry 666; RAT-144.
+
+## 666. 4 December 2026, 13:40 - S1 corrected for the reviewer's focused recheck (S1-C01 to S1-C05)
+
+- **The reviewer (commit `b3d19e7`):** S1 CONDITIONAL PASS, findings S1-C01 to S1-C05; method timing in S2 supported
+  with qualifications; the Windows qualification gate kept before S2. All accepted by Claude; nothing needed the owner.
+- **Done:** `work_pool.py` rebuilt around one state per worker and one watched, timed wait on every pipe and process
+  handle; workers owned before they start; start and protocol failures PoolFatal; natural end on an unrelated parent
+  error; the first Ctrl+C in a natural end switches to the forced end; every end proved by join and exit code, a
+  worker not proved gone kept and named (WorkersNotGone); every message checked; `discard` bounded; one phase at a
+  time; "delivered" in progress lines. Settings refuse an over-long `workers` value; the guard exception narrowed to
+  the exact path; tests added for every case the review named. 34 pool tests OK (three runs); whole DEV suite
+  1051 tests OK in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S1_Corrections_v0_1_20261204.md`. Next: the reviewer's focused
+  recheck; then the Windows gate (a section 2A task on a scratch copy, with the owner's word; the two Ctrl+C presses
+  are his); S2 only after that.
+- Next numbers: EX_334 (Claude's); entry 667; RAT-144.
