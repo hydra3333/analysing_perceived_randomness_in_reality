@@ -10,6 +10,9 @@ How it is run (TASK_T032.md gives each command in full)
     <DEV's python.exe> -I -B TASK_T032_gate.py pool-tests <scratch software folder> <scratch temporary folder>
     <DEV's python.exe> -I -B TASK_T032_gate.py scenarios  <scratch software folder> <scratch temporary folder>
     <DEV's python.exe> -I -B TASK_T032_gate.py owner      <scratch software folder> <scratch temporary folder>
+    <DEV's python.exe> -I -B TASK_T032_gate.py folder-check <scratch software folder> <scratch temporary folder>
+    folder-check (TASK_T034) checks that an earlier task's scratch folder is still ordinary folders on D: and that its
+    copy of work_pool.py is the committed one; it writes nothing.
     pool-tests runs tests/test_research_work_pool.py three times. scenarios runs G0 to G6 below. owner is typed by
     the owner in his own window, because only he presses Ctrl+C (the runner never does): round 1, Ctrl+C twice
     while two tasks run; round 2, Ctrl+C once while the job waits for a long task to finish.
@@ -302,10 +305,31 @@ def run_owner(temporary: str) -> int:
     return 0 if not checks.failed else 1
 
 
+def folder_check(software: str) -> int:
+    """Check, writing nothing, that every folder from D:\\DELETE_ME down to the software copy is an ordinary folder
+    (no link, junction or substituted drive), and that the copy's work_pool.py is the one committed in this
+    repository's DEV tree."""
+    software = inside_scratch(software)
+    folders = [folder for folder in [software, *software.parents] if len(folder.parts) >= len(SCRATCH_ROOT.parts)]
+    odd = [str(folder) for folder in folders if not folder.is_dir() or folder.is_symlink()
+           or os.path.normcase(os.path.realpath(folder)) != os.path.normcase(str(folder))]
+    print(f'folders checked: {[str(folder) for folder in folders]}')
+    print(f'folders that are missing, links or junctions: {odd}')
+    committed = Path(__file__).resolve().parents[2] / 'a_p_r_i_r_DEV' / 'src' / 'research' / 'work_pool.py'
+    copy = software / 'src' / 'research' / 'work_pool.py'
+    same = copy.is_file() and copy.read_bytes() == committed.read_bytes()
+    print(f'{copy} is the committed {committed}: {same}')
+    ok = not odd and same
+    print('FOLDER CHECK PASS' if ok else 'FOLDER CHECK FAIL')
+    return 0 if ok else 1
+
+
 def main(arguments) -> int:
-    if len(arguments) != 3 or arguments[0] not in ('pool-tests', 'scenarios', 'owner'):
-        print('use: TASK_T032_gate.py pool-tests|scenarios|owner <software folder> <temporary folder>')
+    if len(arguments) != 3 or arguments[0] not in ('pool-tests', 'scenarios', 'owner', 'folder-check'):
+        print('use: TASK_T032_gate.py pool-tests|scenarios|owner|folder-check <software folder> <temporary folder>')
         return 2
+    if arguments[0] == 'folder-check':
+        return folder_check(arguments[1])
     faulthandler.dump_traceback_later(WATCHDOG_SECONDS, exit=True)
     prepare(arguments[1], arguments[2])
     if arguments[0] == 'pool-tests':

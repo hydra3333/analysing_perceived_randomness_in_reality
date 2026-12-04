@@ -15135,3 +15135,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   runner may not delete). Same program, `inbox/TASK_T032_gate.py`. Every command checked against the deny list.
 - **Next:** the runner finishes T032's STOP report; the owner pushes it, pulls, and on his word runs TASK_T033.
 - Next numbers: EX_334 (Claude's); entry 671; RAT-144; task T034.
+
+## 671. 4 December 2026, 16:04 - TASK_T033: the Windows scenarios all PASS; stopped at the owner's step; TASK_T034
+
+- **The report (`170e86b`, REPORT_T033):** Windows 11, Python 3.15.2, 24 processors. Steps 1 to 6 PASS: the pool
+  tests three times (43 each, no failure, about 17 s a round); G0 2 workers start in 0.14 s, 8 in 0.21 s; G1 256 MB
+  each way at 461 MB/s, all equal; G2 death mid-message is PoolFatal with exit code 9, all ended; G3 a stop with a
+  full pipe ends both in 0.11 s; G4 the natural end reads and drops a 512 MB answer, exit codes 0 and 0; G5 longest
+  gap between progress lines 1.4 s; G6 a dead worker's last answer is read on Windows. Step 7 STOP: the owner replied
+  `done` before `ROUND 1 READY` appeared (the instruction did not say to wait; the task file's fault), so
+  `owner_stop.txt` was not there.
+- **Written:** `inbox/TASK_T034.md`, only what is left, on T033's folder: a writing-nothing folder check (a new
+  `folder-check` mode of `inbox/TASK_T032_gate.py`), the owner's rounds with clearer words (wait for READY, reply
+  only after `OWNER CHECKS PASS`), then DEV's whole suite on Windows.
+- **Next:** on the owner's word, TASK_T034; then the reviewer reads REPORT_T033 and REPORT_T034; then S2.
+- Next numbers: EX_334 (Claude's); entry 672; RAT-144; task T035.
