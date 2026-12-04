@@ -15471,3 +15471,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   rebuilt for S6.
 - Next: the reviewer's focused recheck of S6; then the C05 proof stage on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 692; RAT-149; task T035.
+
+## 692. 5 December 2026, 09:37 - S6 corrected for the round-2 recheck (S6-R01; the S1 test's timing)
+
+- **The reviewer (commit `c696f7f`):** S6 focused recheck CONDITIONAL PASS; C01 and C03 closed, C02 and C04
+  otherwise accepted, RAT-148 accepted. S6-R01: the environment scripts' own Python must set both streams (and name
+  a bad snapshot's file and byte); the manual names RAT-148. The S1 test's timing race to be fixed in the test only.
+- **Done** (`e5d0228`): every inline Python of `create_venv.bat` and `install_upgrade_dependencies_into_venv.bat`
+  sets both streams (UTF-8, CRLF; backslashreplace, the snapshot's data strict); the freeze comparison names a bad
+  snapshot's file and byte without a traceback; the manual names RAT-148 and its scope. The S1 test accepts the two
+  correct findings (the exit seen, or a send to a closed pipe), nothing else. No production worker, updater or
+  engine code changed.
+- **Evidence:** before, 1146 tests, 1145 OK and the S1 test's timing failure (entry 690); after, the S1 test 20 of
+  20 alone and 30 of 30 three at once; `test_research_file_form_utf8.py` 21 tests, three runs; **whole DEV suite
+  1148 tests, all OK** in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S6_Corrections_v0_2_20261205.md` (committed in `e5d0228` with
+  line feeds and an unfinished suite line by a slip of mine; put right in CRLF in this entry's commit). Next: the
+  reviewer's recheck; then the C05 proof stage on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 693; RAT-149; task T035.

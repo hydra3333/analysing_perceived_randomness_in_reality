@@ -38,5 +38,5 @@ gone; no production code changed. **Evidence:** the earlier full suite was 1146 
 
 ## Proof
 
-`test_research_file_form_utf8.py` 21 tests, three runs; the S1 test as above. **Whole DEV suite: entry 692.** C05
-retained unchanged.
+`test_research_file_form_utf8.py` 21 tests, three runs; the S1 test as above. **Whole DEV suite: 1148 tests, all
+OK** in the cloud. C05 retained unchanged.
