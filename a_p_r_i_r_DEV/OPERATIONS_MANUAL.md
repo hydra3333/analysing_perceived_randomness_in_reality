@@ -25,8 +25,11 @@ for **phase 3** of the reporting part (RAT-105: MR12 and MR8), section 4's words
 RAT-107 (entry 537),** after the reviewer's FINAL PASS of them; phase 3's times are the cloud's until his
 measurement in DEV. **The words for the worker processes and the UTF-8 file form** (the multiprocessing design,
 RAT-140 to RAT-142, slice S6: section 0's process rule, section 1's exit codes, section 2's note on the `seconds:`
-line, section 8's "Worker processes", section 9's new messages and exit codes 3 to 5, section 10's file form and
-Appendix B's `Run_Reports.bat`) are **a candidate** until the reviewer's pass and the owner's ratification.
+line, section 8's "Worker processes", section 9's new messages and exit codes 3 to 5, section 10's file form with
+its notes on opening the files and on the updater's exception, RAT-148, and Appendix B's `Run_Reports.bat`) are
+**ratified by the owner, RAT-149 (entry 694),** after the reviewer's FINAL PASS of slice S6 (entry 693). They
+describe the build as it passed review; it is installed in no tree until the proof stage (C05) has passed, and its
+timing figures are measured then.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was

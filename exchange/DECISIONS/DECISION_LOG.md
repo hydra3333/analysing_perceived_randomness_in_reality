@@ -15502,3 +15502,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   ratification; and his GO for C05 (the proof and the Windows timings), which is retained in full.
 - Next: Claude outlines and writes the C05 task (T035); the reviewer reads it; the owner's GO to run it.
 - Next numbers: EX_334 (Claude's); entry 694; RAT-149; task T035.
+
+## 694. 5 December 2026, 09:52 - RATIFIED: the Operations Manual's words for the workers and the file form (RAT-149)
+
+- **The owner (09:51):** "manual ratified." **Ratified as RAT-149:** the words of
+  `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` written in slice S6 and its corrections, which the reviewer accepted for his
+  ratification at S6's FINAL PASS (entry 693): section 0's process rule (RAT-141), section 1's exit codes,
+  section 2's note on the `seconds:` line with workers, section 8's "Worker processes" (the setting, progress,
+  times, exit codes 3, 4 and 5 and what to do), section 9's new messages and exit-code table, section 10's file
+  form (RAT-142) with the notes on opening the files in Notepad++, Notepad and Excel and on the updater's exception
+  (RAT-148), and Appendix B's `Run_Reports.bat`.
+- The manual's status paragraph now says so (this entry's commit). SHA-256 of the manual:
+  `7512aeaf5213f8267d267d895442bf88c30f46b3d2b2dfa34b1f245a9af6dc75`.
+  The words describe the build as reviewed; no tree holds it until C05 has passed, and the manual's timing figures
+  are still the old ones until C05 measures them.
+- **Also from the owner this morning (not yet decided, put to the reviewer):** C05's real-data rebuilds reduced to
+  one, the new engine at 4 workers against DEV's stored results, with the original-engine and one-worker rebuilds
+  kept as diagnostics if the comparison is not SAME.
+- Next numbers: EX_334 (Claude's); entry 695; RAT-150; task T035.
