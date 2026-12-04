@@ -95,8 +95,6 @@ PROGRESS_EVERY_DRAWS = 25
 # job's worker processes failed (PoolFatal); the owner stopped the job (Ctrl+C); a worker could not be proved to have
 # ended, and the tree's lock is kept (EXIT_LOCK_KEPT, research/tree_lock.py, which an install or a copy also reads).
 EXIT_FINISHED, EXIT_GAME_STOPPED, EXIT_REFUSED, EXIT_WORKERS_FAILED, EXIT_STOPPED_BY_OWNER = 0, 1, 2, 3, 4
-# Forecasts are calculated at most this many draws ahead of the draw being written (the design's 1.7).
-FORECAST_WINDOW_DRAWS = 8
 # How many of a game's slowest methods are named at the end of its work.
 SLOWEST_SHOWN = 5
 # The stops of one game that are understood: said in one line, with no traceback.
@@ -386,20 +384,20 @@ class ForecastFeed:
     lines get written. What is really written is decided when the answer is used (append_forecasts), from the live
     state; an answer no longer wanted is dropped. The parent loads each method itself when it makes its first task
     (job.method_of); a method it cannot load gets no task, and its failure is reported at its first due draw.
+    How far ahead it calculates is limited only by the workers' own bound (four tasks a worker, research/work_pool.py).
+    The design's window of eight draws was dropped by the owner (entry 674): with that bound it added nothing.
     """
 
     def __init__(self, job: Job, records: GameRecords, lowest: int):
         """job, records: the job and the game.  lowest: the first draw the game's loop works."""
         self.job, self.records = job, records
         results = records.results
-        self.current = lowest
         self.not_loaded = {}                    # identity: (the fault's text, its traceback text)
         self.answers = {}                       # (identity, draw): (task, reply), taken and not yet used
         self.token = f'results {records.game_id} version {results.version} sha256 {results.sha256}'
         self.timing = job.timings.setdefault(records.game_id, {'methods': {}, 'dropped': [0, 0.0]})
         job.workers.share(self.token, results)
-        self.stream = job.workers.run(self._tasks(lowest, results.last_draw + 1), f'{records.game_id} forecasts',
-                                      ahead=self._near)
+        self.stream = job.workers.run(self._tasks(lowest, results.last_draw + 1), f'{records.game_id} forecasts')
 
     def _tasks(self, lowest: int, last: int):
         """Every forecast task of the game, in the order they are used."""
@@ -417,10 +415,6 @@ class ForecastFeed:
                 yield Task('research.forecast_engine', 'forecast_task', (variant, draw, self.token),
                            f'{variant.identity} draw {draw}')
 
-    def _near(self, task: Task) -> bool:
-        """True if a task's draw lies within the window ahead of the draw being written."""
-        return task.args[1] <= self.current + FORECAST_WINDOW_DRAWS
-
     def answer_for(self, state: VariantState, draw: int) -> tuple:
         """The calculation of one method's forecast for one draw, checked (the design's 2.4).
 
@@ -429,7 +423,6 @@ class ForecastFeed:
         files than the parent's, or an answer that is not for this game, method and draw or not from these draws.
         """
         variant, game_id = state.variant, self.records.game_id
-        self.current = draw
         key = (variant.identity, draw)
         while key not in self.answers:
             if variant.identity in self.not_loaded:     # found when its first task was to be made

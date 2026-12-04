@@ -132,19 +132,6 @@ class JobWithWorkersTests(fx.JobCase):
         self.assertNotIn('seconds', (tree / 'results/research').as_posix() + ''.join(
             path.read_text(encoding='ascii') for path in (tree / 'results/research').rglob('*.jsonl')))
 
-    def test_a_window_of_one_draw_writes_the_same(self):
-        tree = self.tree(variants=('TOY_A_V1',), name='window')
-        pristine = self.root / 'pristine_window'
-        shutil.copytree(tree, pristine)
-        reference = self.run_counts(1, pristine, tree)
-        original = research_job.FORECAST_WINDOW_DRAWS
-        research_job.FORECAST_WINDOW_DRAWS = 1
-        try:
-            narrow = self.run_counts(MORE_WORKERS[-1], pristine, tree)
-        finally:
-            research_job.FORECAST_WINDOW_DRAWS = original
-        self.assertEqual([run[2] for run in narrow['runs']], [run[2] for run in reference['runs']])
-
     def test_a_method_the_job_cannot_load_fails_as_it_does_with_one_worker(self):
         results = {}
         for workers in (1, 2):

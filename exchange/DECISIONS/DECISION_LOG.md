@@ -15182,3 +15182,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S2_Covering_Note_v0_1_20261204.md`. Next: the reviewer's
   review of S2; then S3 (OV-1).
 - Next numbers: EX_334 (Claude's); entry 674; RAT-144; task T035.
+
+## 674. 4 December 2026, 17:03 - OWNER: the eight-draw window is dropped (KISS); taken out of S2
+
+- **The owner (16:59), with the reviewer:** "I question whether the eight-draw window provides sufficient additional
+  benefit to justify its complexity. In keeping with KISS, I would ask Claude to reconsider whether it is necessary
+  at all."
+- **Claude's answer: it is not necessary.** The workers' own bound (four tasks a worker) already limits what is
+  calculated ahead to at most 120 tasks at 30 workers, under two draws of 64 methods; work done ahead is lost only
+  when a method fails part way, and then at most that bound; the files written are the same with or without it.
+- **Done:** the window is taken out of RAT-140 section 1.7 as built (the rest of 1.7 stands): `research_job` has no
+  window; `work_pool.py` is back, byte for byte, to the version qualified on Windows (`37ccd52`), so the `ahead`
+  addition is gone too; the window's test is removed; the covering note says so (its item 5). 163 affected tests OK.
+- Next numbers: EX_334 (Claude's); entry 675; RAT-144; task T035.
