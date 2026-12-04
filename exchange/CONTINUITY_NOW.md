@@ -11,23 +11,24 @@ milestones back to 14 November, is kept whole and unchanged in
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
 **Last updated:** 4 December 2026 (entry 667). **Multiprocessing is being built.** RATIFIED (entry 662): the design
-(RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its
-own workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
+(RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
+workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
-`exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md`. **GO to build at 12:38 (entry 664):**
-tested in DEV, a trial install into QA, then PROD, each PC step on the owner's word. Six slices: S1 the workers and the
-setting; S2 the methods with per-call timing (entry 665, no template or method change); S3 OV-1; S4 the fair laws;
-S5 the reports; S6 every project text reader and writer and the manual. **S1:** built (`534c619`), CONDITIONAL PASS
-(`b3d19e7`, S1-C01 to S1-C05), corrected (entry 666); recheck CONDITIONAL PASS (`7811a8a`,
-S1-R01 to S1-R03), corrected (entry 667, `exchange/Claude_Multiprocessing_S1_Corrections_v0_2_20261204.md`;
-1058 tests OK in the cloud; the lock integration is S2's gate); **next the reviewer's static recheck, then the Windows gate on a scratch copy (the owner's word), then S2.** Decided by the owner on the
-way: no fair-law cache for now (entry 658); parent-level progress lines; no backup of a pool-fatal or owner-stopped
-run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn (entry 649):** the two-PC design, Claude's
-proposal v0.2 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS
-(TPC-01 to TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game in 24 families (entry 648;
-launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next
-job; the full suite still wanted once on Windows. Handovers: H-2 v37 (RAT-143, entry 663); H-1 v36 (RAT-139, entry
-654). (This paragraph replaced a stack of earlier status paragraphs on 4 December; Git keeps them.)
+`exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md`. **GO to build at 12:38 (entry 664):** tested
+in DEV, a trial install into QA, then PROD, each PC step on the owner's word. Six slices: S1 the workers and the
+setting; S2 the methods with per-call timing (entry 665, no template or method change); S3 OV-1; S4 the fair laws; S5
+the reports; S6 every project text reader and writer and the manual. **S1:** built (`534c619`), CONDITIONAL PASS
+(`b3d19e7`, S1-C01 to S1-C05), corrected (entry 666); recheck CONDITIONAL PASS (`7811a8a`, S1-R01 to S1-R03), corrected
+(entry 667, `exchange/Claude_Multiprocessing_S1_Corrections_v0_2_20261204.md`; 1058 tests OK in the cloud; the lock
+integration is S2's gate); **next the reviewer's static recheck, then the Windows gate on a scratch copy (the owner's
+word), then S2.** Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines;
+no backup of a pool-fatal or owner-stopped run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn
+(entry 649):** the two-PC design, Claude's proposal v0.2
+(`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS (TPC-01 to
+TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game in 24 families (entry 648; launchers
+`fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next job; the full
+suite still wanted once on Windows. Handovers: H-2 v37 (RAT-143, entry 663); H-1 v36 (RAT-139, entry 654). (This
+paragraph replaced a stack of earlier status paragraphs on 4 December; Git keeps them.)
 
 ## For the owner: NOW
 
