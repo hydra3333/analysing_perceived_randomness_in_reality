@@ -15122,3 +15122,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   helper's suite run: all PASS, 1060 tests). Nothing is removed afterwards (the settings refuse `rm`).
 - **Needed: the owner's GO to run TASK_T032 on his PC.** Then the report, the reviewer's reading, and S2.
 - Next numbers: EX_334 (Claude's); entry 670; RAT-144; next task T033.
+
+## 670. 4 December 2026, 15:55 - TASK_T032 stopped at step 5 (a relative output file refused); TASK_T033 replaces it
+
+- **The owner (15:54) sent the runner's screen:** steps 1 to 4 ran (the scratch folder checked, DEV's software
+  copied); step 5's relative output file `> pool_tests.txt` was refused by the permission settings, which judged it
+  against the main repository's folder (rule `Edit(/*.*)`), not the scratch folder the command had changed to. The
+  runner stopped correctly and wrote nothing in the repository. The fault is the task file's (Claude's): earlier
+  section 2A tasks always named output files by their full paths.
+- **Written:** `inbox/TASK_T033.md`, the same task with every scratch file named by its full path, in its own folder
+  `D:\DELETE_ME\a_p_r_i_r\T033` (T032's folder cannot be reused: the scratch check requires a new folder, and the
+  runner may not delete). Same program, `inbox/TASK_T032_gate.py`. Every command checked against the deny list.
+- **Next:** the runner finishes T032's STOP report; the owner pushes it, pulls, and on his word runs TASK_T033.
+- Next numbers: EX_334 (Claude's); entry 671; RAT-144; task T034.
