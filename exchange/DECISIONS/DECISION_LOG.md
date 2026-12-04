@@ -15398,3 +15398,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S5_Corrections_v0_1_20261204.md`. Next: the reviewer's
   focused recheck; S6 after it.
 - Next numbers: EX_334 (Claude's); entry 688; RAT-147; task T035.
+
+## 688. 4 December 2026, 23:53 - S5 FINAL PASS; RATIFIED in advance: H-2 v39, the reviewer's handover (RAT-147)
+
+- **The reviewer (commit `d6738d5`, `exchange/ChatGPT_Multiprocessing_S5_Focused_Recheck_v0_1_20261204.md`):** S5
+  FINAL PASS (static review); every S5 finding closed; no further correction requested; C05 retained (the real
+  payloads, the wall time and memory among its observations). **S5 is complete as built; S6 next** (on the GO of
+  entry 664).
+- **H-2 v39** (`0a2cbb9`, blurb `7a8dd9c`): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v39_20261204.md` (SHA-256
+  `123caa2ecc2374e1cdc1b95de66b8905921d92c57aaff913b5ad0ec143800489`) and its introductory blurb (SHA-256
+  `91eeda3042ed6b2ac1e102270ba9ac8fde180ef1aaf59a31e91f2c02933fb53f`), written by the reviewer at S5 FINAL PASS
+  under the owner's advance ratification in the reviewer chat ("when finished, please update your handover again.
+  pre-ratified."). **Ratified as RAT-147.** It supersedes H-2 v38 (RAT-145), which stays as history.
+- Next numbers: EX_334 (Claude's); entry 689; RAT-148; task T035.

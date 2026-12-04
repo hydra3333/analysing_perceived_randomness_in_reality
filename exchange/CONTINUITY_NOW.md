@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 4 December 2026 (entry 687). **Multiprocessing is being built.** RATIFIED (entry 662): the design
+**Last updated:** 4 December 2026 (entry 688). **Multiprocessing is being built.** RATIFIED (entry 662): the design
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
@@ -35,14 +35,14 @@ S4-C01, S4-C02), corrected (entry 685, `exchange/Claude_Multiprocessing_S4_Corre
 OK); FINAL PASS (`9fa3392`). **S5 (the ranking reports' draws on the workers; Run_Reports.bat's own workers and
 endings; timed) built (entry 686; covering note `exchange/Claude_Multiprocessing_S5_Covering_Note_v0_1_20261204.md`;
 1122 tests OK); CONDITIONAL PASS (`86b5e88`, S5-C01, S5-C02), corrected (entry 687,
-`exchange/Claude_Multiprocessing_S5_Corrections_v0_1_20261204.md`, 1124 tests OK); the reviewer's focused recheck
-next; then S6.** Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no
+`exchange/Claude_Multiprocessing_S5_Corrections_v0_1_20261204.md`, 1124 tests OK); FINAL PASS (`d6738d5`, entry
+688). **S6 next** (the UTF-8 file form for every project text reader and writer, and the manual).** Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no
 backup of a pool-fatal or owner-stopped run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn
 (entry 649):** the two-PC design, Claude's proposal v0.2
 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS (TPC-01 to
 TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game in 24 families (entry 648; launchers
 `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next job; the whole
-suite passed on Windows at S1 (entry 672). Handovers: H-1 v38 (RAT-146, entry 684); H-2 v38 (RAT-145, entry 679). (This
+suite passed on Windows at S1 (entry 672). Handovers: H-1 v38 (RAT-146, entry 684); H-2 v39 (RAT-147, entry 688). (This
 paragraph replaced a stack of earlier status paragraphs on 4 December; Git keeps them.)
 
 ## For the owner: NOW
@@ -146,9 +146,9 @@ history and the decision log, entries 537 to 602.)
 - **For Claude: H-1 v38** (RAT-146, entry 684): `doc/HANDOVER/Claude_Primary_Handover_H1_v38.md` (SHA-256
   `dbaac12110d1e552f1abc81780de0698dda7f995b8402ae9f5d31661a6d8fd87`) and its blurb beside it (SHA-256
   `9b4a1d2e71a373d871e75ce4787b2cd2ded41f73233fb666b645d8271be356e7`). H-1 v37 (RAT-144) is history.
-- **For the reviewer: H-2 v38** (RAT-145, entry 679): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v38_20261204.md`
-  (SHA-256 `e12f7398b940498d62ee6b62bc74fc4c8e383331bb6e0dc63151f74a231a3c89`) and its blurb beside it (SHA-256
-  `73593234ed3751f5eb533e763a2e0c49dd58c7a56479dd7c99854510ffc1e8c7`). H-2 v37 (RAT-143) is history.
+- **For the reviewer: H-2 v39** (RAT-147, entry 688): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v39_20261204.md`
+  (SHA-256 `123caa2ecc2374e1cdc1b95de66b8905921d92c57aaff913b5ad0ec143800489`) and its blurb beside it (SHA-256
+  `91eeda3042ed6b2ac1e102270ba9ac8fde180ef1aaf59a31e91f2c02933fb53f`). H-2 v38 (RAT-145) is history.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
