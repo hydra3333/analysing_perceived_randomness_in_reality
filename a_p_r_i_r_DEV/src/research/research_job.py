@@ -799,7 +799,7 @@ def start_the_reporting_part(job: Job, records: GameRecords, exploratory: list) 
     game_id, written = records.game_id, job.counts[records.game_id]
     try:
         from reporting import report_job
-        counts = report_job.make_reports(records, exploratory, job.local_time())
+        counts = report_job.make_reports(records, exploratory, job.local_time(), workers=job.workers)
     except Exception as fault:              # a report that fails must not undo or hide the science
         text = f'{type(fault).__name__}: {fault}'
         job.failed.append(f'{game_id}: the reports were not made: {text}')
@@ -807,6 +807,7 @@ def start_the_reporting_part(job: Job, records: GameRecords, exploratory: list) 
                  f'stand. When the cause is put right, run Run_Reports.bat.')
         return
     written['report files'] += counts['report files']
+    say_fair_law_time(job, game_id, counts)
     if counts['reports removed']:
         job.say(f'{game_id}: {counts["reports removed"]} report files that the records no longer give were removed')
 
@@ -849,6 +850,19 @@ def run_game(job: Job, game_id: str) -> str:
     failed = sum(1 for state in records.states if state.failed)
     return (f'{game_id}: finished{f" with {failed} methods failed" if failed else ""}. Results on file through '
             f'draw {last_draw}; written: {summary}. ' + ov1_ledger.prevailing_status_line(records))
+
+
+def say_fair_law_time(job: Job, game_id: str, counts) -> None:
+    """Say how long the reports' fair-law walks (MR1's and MR12's tails, two roundings each) took in a game: the
+    walks received, measured where each ran, summed; not the job's elapsed time. Kept for the job log. Nothing is
+    said if no walk was made (no ranking report was made, or none needed a walk)."""
+    walks = counts['fair-law walks']
+    job.timings.setdefault(game_id, {'methods': {}, 'dropped': [0, 0.0]})['fair_laws'] = {
+        'walks': walks, 'seconds': counts['seconds fair-law walks'], 'longest': counts['seconds longest fair-law walk']}
+    if walks:
+        job.say(f'{game_id}: the fair-law walks\' calculation time, for the walks received, summed where they ran '
+                f'(not the job\'s elapsed time): {walks} walks, {counts["seconds fair-law walks"]:.1f} s (longest '
+                f'{counts["seconds longest fair-law walk"]:.1f} s).')
 
 
 def say_ov1_time(job: Job, game_id: str, timing: dict) -> None:
@@ -918,6 +932,10 @@ def write_job_log(job: Job, games, started: str, endings: list, how: str) -> Non
                                               'refused_seconds': round(figures['refused_seconds'], 3)}
                                       for which, figures in timing['ov1'].items()}
                             for game_id, timing in job.timings.items() if 'ov1' in timing},
+            'fair_law_seconds': {game_id: {'walks': timing['fair_laws']['walks'],
+                                           'seconds': round(timing['fair_laws']['seconds'], 3),
+                                           'longest': round(timing['fair_laws']['longest'], 3)}
+                                 for game_id, timing in job.timings.items() if 'fair_laws' in timing},
             **environment_versions()}
     path = job.settings.tree_root / JOB_LOG
     path.parent.mkdir(parents=True, exist_ok=True)

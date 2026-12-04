@@ -376,12 +376,15 @@ def make_workbook(game_id: str, draw: int, table, writer, counts: ReportCounts, 
     return None
 
 
-def make_rankings(records, settings, request: Request, scored: list, writer, counts: ReportCounts) -> list:
+def make_rankings(records, settings, request: Request, scored: list, writer, counts: ReportCounts,
+                  workers=None) -> list:
     """Make, and remove, a game's ranking reports as the RankingPlan says; keep the inventory.
 
     writer: the game's ReportWriter.  counts: the run's counts, added to ('ranking files', 'ranking files
-    removed', and the seconds of each part) and to whose notes the plan's notes go. Returns the outputs that
-    failed, each in plain words; [] if none.
+    removed', and the seconds of each part) and to whose notes the plan's notes go.  workers: the research job's
+    Workers, or None (everything in this process): the fair-law walks run on them; their time, summed where they
+    ran, is added to counts ('fair-law walks', 'seconds fair-law walks', 'seconds longest fair-law walk').
+    Returns the outputs that failed, each in plain words; [] if none.
     """
     plan = RankingPlan(records, settings, request, scored, code_identity.reporting_fingerprint(records.tree_root))
     counts.notes += plan.notes
@@ -408,7 +411,14 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
             history = method_table.MethodHistory(records)      # each method's forecast list read again, read only
             asked = measures.requests_of(plan.laws, [row for _, rows in snapshots for row in rows])
             asked |= method_table.requests_of(history, plan.laws, [rows for _, rows in snapshots])
-            answers = fair_laws.answer(plan.laws, asked)
+            walk_timing = fair_laws.new_walk_timing()
+            try:
+                answers = fair_laws.answer(plan.laws, asked, workers=workers, timing=walk_timing)
+            finally:
+                counts['fair-law walks'] += walk_timing['walks']
+                counts['seconds fair-law walks'] += walk_timing['seconds']
+                counts['seconds longest fair-law walk'] = max(counts['seconds longest fair-law walk'],
+                                                              walk_timing['longest'])
         except Exception as fault:          # the one calculation every draw of this run shares: none can be made
             snapshots, failed_draws = [], set(plan.make)
             kinds = set().union(*plan.make.values())
@@ -472,14 +482,15 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
     return failures
 
 
-def make_reports(records, exploratory: list, made_at: str, request: Request = Request()) -> ReportCounts:
+def make_reports(records, exploratory: list, made_at: str, request: Request = Request(), workers=None) -> ReportCounts:
     """Make the reports of one game from its records: the ranking reports as asked (LAST by default, as the
     research job asks), and every next-draw and OV-1 print-out and the README again; write each file whose bytes
     differ; delete each report no longer made.
 
     records: the game's GameRecords, with its second OV-1 series (ledger_lines, blocked).
     exploratory: the lines of the exploratory series.  made_at: the local time of making, for the side file,
-    for example '2026-12-01 20:10'.  request: what is asked of the ranking reports.
+    for example '2026-12-01 20:10'.  request: what is asked of the ranking reports.  workers: the research job's
+    Workers, or None (everything in this process; Run_Reports.bat until slice S5).
     Returns the counts, for example {'report files': 3, 'reports removed': 0, 'ranking files': 17, ...}.
     Refuses, having written nothing: ReportSettingsRefused (the settings file); RequestRefused (a DRAW that is
     not a scored draw); InputsRefused (no record of what the stored science was made from). Raises
@@ -505,7 +516,7 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
         counts['league files removed'] = sum(1 for path in league.rglob('*') if path.is_file())
         shutil.rmtree(league)
     counts.notes += format_notes(game_id, settings) + workbook_request_note(game_id, settings, request)
-    failures = make_rankings(records, settings, request, scored, writer, counts)
+    failures = make_rankings(records, settings, request, scored, writer, counts, workers)
     started = time.perf_counter()
     made_before_result = sorted({target for state in records.workable for target, facts in state.targets.items()
                                  if not facts.result_on_file})
@@ -544,8 +555,12 @@ def timing_line(game_id: str, counts: ReportCounts, reading: float) -> str:
     """The timings of one game's reports, the MEASURE item's instrument (code plan section 5), for example
     'POWERBALL: seconds: reading 2.1, laws 24.0, tables 0.1, text 0.4, CSV 0.2, workbooks 0.3, print-outs 0.3'.
     Each figure is its own counter, so the parts add up to the game's time ("tables" is the making of the draws'
-    rows, which every format is written from; "CSV" the writing of the CSVs)."""
-    return (f'{game_id}: seconds: reading {reading:.1f}, laws {counts["seconds laws"]:.1f}, tables '
+    rows, which every format is written from; "CSV" the writing of the CSVs). Where the laws made fair-law walks
+    (MR1's and MR12's tails), their time follows the laws', summed where each walk ran: with workers it can be
+    more than the laws' own, for example 'laws 24.0 (fair-law walks 41.5, summed where they ran)'."""
+    walks = (f' (fair-law walks {counts["seconds fair-law walks"]:.1f}, summed where they ran)'
+             if counts['fair-law walks'] else '')
+    return (f'{game_id}: seconds: reading {reading:.1f}, laws {counts["seconds laws"]:.1f}{walks}, tables '
             f'{counts[TABLE_ROWS_SECONDS]:.1f}, text {counts["seconds " + inventory.TEXT]:.1f}, CSV '
             f'{counts["seconds " + inventory.TABLES]:.1f}, workbooks {counts["seconds " + inventory.WORKBOOKS]:.1f}, '
             f'print-outs {counts["seconds print-outs"]:.1f}')

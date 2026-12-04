@@ -40,6 +40,8 @@ Which part of the design it carries out
 
 Which of the project's own modules it uses
     evaluation.divisions   the exact one-draw chances of each game: main hits, the Powerball, the divisions
+    research.work_pool     Workers, Task, PoolFatal: the four walks of MR1 and MR12 on the job's workers (imported
+                           where used; the multiprocessing design, RAT-140, Part C)
 
 What uses it
     reporting/measures.py, and the tests.
@@ -47,6 +49,7 @@ What uses it
 from __future__ import annotations
 
 import math
+import time
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property
@@ -56,6 +59,8 @@ from scipy.special import ndtri_exp
 
 from evaluation import divisions
 
+# The function a worker runs for one walk of MR1's or MR12's tails. Only the tests change it, to plant a fault.
+WALK_TASK = ('reporting.fair_laws', 'walk')
 # The three kinds of figure (see the header). They are the plain words a report prints beside a figure.
 EXACT, BRACKET, BOUND = 'exact', 'bracket', 'bound'
 # The least tail of a convolved law that is given as a figure. A convolved law is worked in ordinary (64-bit)
@@ -594,7 +599,7 @@ def bracket_tails(up_low: float, up_high: float, lo_low: float, lo_high: float, 
 
 
 def answer_bit_totals(game_id: str, measure: str, requests, chances, weight_chances, nothing: Fraction,
-                      steps_per_bit: int, answers: dict) -> None:
+                      steps_per_bit: int, answers: dict, workers=None, timing: dict | None = None) -> None:
     """Answer every request for the tails of a total of bits, MR1's or MR12's (A5.3, with the reviewer's C01 and
     C02; RAT-105 section 3.2), walking n upward once.
 
@@ -603,7 +608,8 @@ def answer_bit_totals(game_id: str, measure: str, requests, chances, weight_chan
     MASSES (MR1: each division's; MR12: exactly m main hits, m = 1 to 7).  weight_chances: the exact chances its
     weights are made from, -log2 of each (MR1: the same; MR12: AT LEAST m main hits).  nothing: the exact chance
     of the outcome that weighs nothing (no prize; no main hit).  steps_per_bit: the grid.  answers: the dict the
-    answers are put in, {request: Tails}.
+    answers are put in, {request: Tails}.  workers: the job's Workers, or None (everything in this process).
+    timing: None, or a dict from new_walk_timing to which each walk's time is added.
     A track with only the weightless outcome needs no grid: its P_up is 1 and its P_lo the chance of that outcome
     at all n draws, both exact. For the others the tails of the total are worked twice on the grid, with every
     weight rounded down (L) and rounded up (U), and the observed total lies between l_obs and u_obs by the same
@@ -614,7 +620,21 @@ def answer_bit_totals(game_id: str, measure: str, requests, chances, weight_chan
     the rounding that n draws of sums can have gathered: an allowance made from the request's own n alone. So the
     answer to a request is the same, to the last bit, whatever else is asked with it. Refuses (LawFault) a profile
     that cannot be, tails that have lost chance, or a total outside the array.
+    The work is in three steps (the multiprocessing design, RAT-140, Part C): prepare_bit_totals (here), walk (the
+    two roundings' tails, each on a worker or here) and finish_bit_totals (here, in today's order).
     """
+    plan = prepare_bit_totals(game_id, measure, requests, chances, weight_chances, nothing, steps_per_bit, answers)
+    if plan is not None:
+        finish_bit_totals(plan, run_walks(game_id, [plan], workers, timing)[0], answers)
+
+
+def prepare_bit_totals(game_id: str, measure: str, requests, chances, weight_chances, nothing: Fraction,
+                       steps_per_bit: int, answers: dict) -> dict | None:
+    """The first step of answer_bit_totals, in the job: check every request, answer at once those with only the
+    weightless outcome, and work out what each walk needs: the rounded weights, each request's lower and upper
+    place, the arrays' common length, and the (n, place) points each rounding must give. Returns None when no
+    walk is needed, else the plan {'measure': ..., 'by_draws': ..., 'observed': ..., 'length': ..., 'walks':
+    (the walk arguments of the rounding down, and of the rounding up), ...}. Refuses (LawFault) as before."""
     count_of_outcomes = len(chances)
     by_draws = {}
     for request in requests:
@@ -627,7 +647,7 @@ def answer_bit_totals(game_id: str, measure: str, requests, chances, weight_chan
         else:
             answers[request] = exact_tails(0.0, draws * log_of(nothing))
     if not by_draws:
-        return
+        return None
     rounded = [whole_bits_bounds(chance, steps_per_bit) for chance in weight_chances]
     down, up = [pair[0] for pair in rounded], [pair[1] for pair in rounded]
     observed = {request: (sum(weight * count for weight, count in zip(down, request[2])),
@@ -635,43 +655,160 @@ def answer_bit_totals(game_id: str, measure: str, requests, chances, weight_chan
                 for found in by_draws.values() for request in found}
     length = rarity_array_length(upper for _, upper in observed.values())
     floats, nothing_float = [float(chance) for chance in chances], float(nothing)
-    low = RarityTails('down', down, floats, nothing_float, length, measure)
-    high = RarityTails('up', up, floats, nothing_float, length, measure)
-    for draws in range(1, max(by_draws) + 1):
-        low.advance()
-        high.advance()
-        found = by_draws.get(draws)
-        if not found:
+    last, checks = max(by_draws), sorted(by_draws)
+    low_points = sorted({(draws, observed[request][1]) for draws, found in by_draws.items() for request in found
+                         if 0 <= observed[request][1] < length})
+    high_points = sorted({(draws, observed[request][0]) for draws, found in by_draws.items() for request in found
+                          if 0 <= observed[request][0] < length})
+    return {'game_id': game_id, 'measure': measure, 'by_draws': by_draws, 'observed': observed, 'length': length,
+            'chances': chances, 'nothing': nothing, 'count_of_outcomes': count_of_outcomes,
+            'walks': ((measure, 'down', down, floats, nothing_float, length, last, checks, low_points),
+                      (measure, 'up', up, floats, nothing_float, length, last, checks, high_points))}
+
+
+def walk(measure: str, name: str, weights, chances, no_prize: float, length: int, last: int, checks, points) -> dict:
+    """The second step, in a worker (or the job at one worker): one rounding's RarityTails, advanced through
+    n = 1 .. last, checked at each n of `checks` (as today), its two tails read at each (n, place) of `points`.
+
+    Returns {'measure': 'MR1', 'name': 'down', 'seconds': 1.9, 'points': [(n, place, at_least, at_most), ...]},
+    or, if a check fails, the same with the points read before n (the requests of earlier n are answered before
+    the fault is raised, as in one process) and 'fault': the LawFault's text, 'fault_at': n. seconds: the walk's
+    time here (perf_counter); never part of a report. Anything else raised is not caught.
+    """
+    started = time.perf_counter()
+    tails = RarityTails(name, weights, chances, no_prize, length, measure)
+    checking, wanted, values = set(checks), {}, []
+    for draws, place in points:
+        wanted.setdefault(draws, []).append(place)
+    for draws in range(1, last + 1):
+        tails.advance()
+        if draws not in checking:
             continue
-        low.check()
-        high.check()
-        outward = OUTWARD_SAFETY * (draws * (count_of_outcomes + 2) + 1) * ROUNDING_UNIT
-        for request in found:
-            lower, upper = observed[request]
+        try:
+            tails.check()
+        except LawFault as fault:
+            return {'measure': measure, 'name': name, 'seconds': time.perf_counter() - started, 'points': values,
+                    'fault': str(fault), 'fault_at': draws}
+        for place in wanted.get(draws, ()):
+            values.append((draws, place, float(tails.at_least[place]), float(tails.at_most[place])))
+    return {'measure': measure, 'name': name, 'seconds': time.perf_counter() - started, 'points': values}
+
+
+def new_walk_timing() -> dict:
+    """The time of a run's fair-law walks, filled by run_walks: the walks received, their seconds summed where they
+    ran, and the longest with its name, for example {'walks': 4, 'seconds': 52.0, 'longest': 21.3,
+    'longest_walk': 'MR1 up'}. A walk handed out and never received (after a failure or a stop) is not counted."""
+    return {'walks': 0, 'seconds': 0.0, 'longest': 0.0, 'longest_walk': None}
+
+
+def run_walks(game_id: str, plans, workers, timing: dict | None) -> list:
+    """The walks of the plans given (None for a plan that is not there), on the workers, in order; returns, for
+    each plan, (the rounding down's reply, the rounding up's), each checked (walk_reply), or None for a plan that is
+    not there. workers: the job's Workers, or None (everything in this process)."""
+    from research.work_pool import Task, Workers
+    workers = workers if workers is not None else Workers(1)
+    specs = [spec for plan in plans if plan is not None for spec in plan['walks']]
+    replies = []
+    for task, reply in workers.run((Task(*WALK_TASK, spec, f'{spec[0]} {spec[1]}') for spec in specs),
+                                   f'{game_id} fair-law walks', exact_total=len(specs)):
+        checked = walk_reply(reply, task.args)
+        replies.append(checked)
+        if timing is not None:
+            timing['walks'] += 1
+            timing['seconds'] += checked['seconds']
+            if checked['seconds'] > timing['longest'] or timing['longest_walk'] is None:
+                timing['longest'], timing['longest_walk'] = checked['seconds'], f'{task.args[0]} {task.args[1]}'
+    results, at = [], 0
+    for plan in plans:
+        if plan is None:
+            results.append(None)
+            continue
+        results.append((replies[at], replies[at + 1]))
+        at += 2
+    return results
+
+
+def walk_reply(reply, spec) -> dict:
+    """Check a walk's reply against the walk asked for: the task ran; the same measure and rounding; a proper time;
+    either a LawFault described with the n it happened at (one of the n checked) or none; and exactly the points
+    asked for (for a fault, those before its n), each with two floats. Returns the reply's value; anything else is a
+    failure of the workers (PoolFatal)."""
+    from research.work_pool import PoolFatal
+    measure, name, *_, checks, points = spec
+    if not reply.ok:
+        raise PoolFatal(f'a fair-law walk ({measure} {name}) could not run ({reply.error_type}: {reply.error_text}).')
+    value = reply.value
+    seconds = value.get('seconds') if type(value) is dict else None
+    if (type(value) is not dict or any(type(key) is not str for key in value) or value.get('measure') != measure
+            or type(value.get('measure')) is not str or value.get('name') != name or type(value.get('name')) is not str
+            or type(seconds) is not float or not math.isfinite(seconds) or seconds < 0):
+        raise PoolFatal(f'the reply of a fair-law walk ({measure} {name}) is not well formed.')
+    wanted = list(points)
+    if set(value) == {'measure', 'name', 'seconds', 'points', 'fault', 'fault_at'}:
+        if type(value['fault']) is not str or type(value['fault_at']) is not int or value['fault_at'] not in checks:
+            raise PoolFatal(f'the fault reported by a fair-law walk ({measure} {name}) is not well formed.')
+        wanted = [point for point in wanted if point[0] < value['fault_at']]
+    elif set(value) != {'measure', 'name', 'seconds', 'points'}:
+        raise PoolFatal(f'the reply of a fair-law walk ({measure} {name}) is not well formed.')
+    found = value['points']
+    if (type(found) is not list
+            or any(type(item) is not tuple or len(item) != 4 or type(item[0]) is not int or type(item[1]) is not int
+                   or type(item[2]) is not float or type(item[3]) is not float for item in found)
+            or [(item[0], item[1]) for item in found] != wanted):
+        raise PoolFatal(f'the reply of a fair-law walk ({measure} {name}) does not give the points asked for.')
+    return value
+
+
+def finish_bit_totals(plan: dict, walks: tuple, answers: dict) -> None:
+    """The last step, in the job, in today's order: at each n asked about, the rounding down's fault, then the
+    rounding up's, then each request (a total outside the array; the own profile's chance; the outward bounds; the
+    bracket). Refuses (LawFault) as answer_bit_totals did, at the same place."""
+    low, high = walks
+    low_points = {(item[0], item[1]): item[2:] for item in low['points']}
+    high_points = {(item[0], item[1]): item[2:] for item in high['points']}
+    game_id, measure, length = plan['game_id'], plan['measure'], plan['length']
+    for draws in sorted(plan['by_draws']):
+        for result in (low, high):
+            if result.get('fault_at') == draws:
+                raise LawFault(result['fault'])
+        outward = OUTWARD_SAFETY * (draws * (plan['count_of_outcomes'] + 2) + 1) * ROUNDING_UNIT
+        for request in plan['by_draws'][draws]:
+            lower, upper = plan['observed'][request]
             if not 0 <= lower <= upper < length:
                 raise LawFault(f'{game_id}: an {measure} total ({lower}, {upper}) lies outside the array of '
                                f'{length}. Report this.')
-            own = chance_of_counts(draws, request[2], chances, nothing) if lower < upper else 0.0
+            own = chance_of_counts(draws, request[2], plan['chances'], plan['nothing']) if lower < upper else 0.0
+            low_at_least, low_at_most = low_points[(draws, upper)]
+            high_at_least, high_at_most = high_points[(draws, lower)]
             answers[request] = bracket_tails(
-                up_low=(float(low.at_least[upper]) + own) * (1.0 - outward),
-                up_high=min(float(high.at_least[lower]) * (1.0 + outward), 1.0),
-                lo_low=(float(high.at_most[lower]) + own) * (1.0 - outward),
-                lo_high=min(float(low.at_most[upper]) * (1.0 + outward), 1.0), measure=measure)
+                up_low=(low_at_least + own) * (1.0 - outward),
+                up_high=min(high_at_least * (1.0 + outward), 1.0),
+                lo_low=(high_at_most + own) * (1.0 - outward),
+                lo_high=min(low_at_most * (1.0 + outward), 1.0), measure=measure)
 
 
 def answer_rarity(laws: GameLaws, requests, steps_per_bit: int, answers: dict) -> None:
     """Answer every MR1 request (answer_bit_totals, with each division's chance as both its mass and its weight's
     chance, and no prize as the weightless outcome). Refuses (LawFault) as answer_bit_totals does."""
-    answer_bit_totals(laws.game_id, 'MR1', requests, laws.division_chances, laws.division_chances, laws.no_prize,
-                      steps_per_bit, answers)
+    answer_bit_totals(laws.game_id, 'MR1', requests, *rarity_arguments(laws), steps_per_bit, answers)
+
+
+def rarity_arguments(laws: GameLaws) -> tuple:
+    """MR1's outcomes' chances, its weights' chances and its weightless outcome's chance."""
+    return laws.division_chances, laws.division_chances, laws.no_prize
+
+
+def information_arguments(laws: GameLaws) -> tuple:
+    """MR12's outcomes' chances (exactly 1 to 7 main hits), its weights' chances (at least 1 to 7) and its
+    weightless outcome's chance (no main hit)."""
+    return laws.main[1:], laws.main_at_least[1:], laws.main[0]
 
 
 def answer_information(laws: GameLaws, requests, steps_per_bit: int, answers: dict) -> None:
     """Answer every MR12 request (RAT-105 section 3.2): answer_bit_totals with the masses of exactly 1 to 7 main
     hits as the outcomes' chances, the chances of at least 1 to 7 main hits as their weights' chances, and no main
     hit as the weightless outcome. Refuses (LawFault) as answer_bit_totals does."""
-    answer_bit_totals(laws.game_id, 'MR12', requests, laws.main[1:], laws.main_at_least[1:], laws.main[0],
-                      steps_per_bit, answers)
+    answer_bit_totals(laws.game_id, 'MR12', requests, *information_arguments(laws), steps_per_bit, answers)
 
 
 # ---------------------------------------------------------------- answering a run's requests
@@ -874,12 +1011,13 @@ def answer_longest_runs(laws: GameLaws, requests, answers: dict) -> None:
 
 
 def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT,
-           information_steps_per_bit: int = MR12_STEPS_PER_BIT) -> dict:
+           information_steps_per_bit: int = MR12_STEPS_PER_BIT, workers=None, timing: dict | None = None) -> dict:
     """Answer everything a run asks of a game's fair-draw laws, each law walked upward in n once.
 
     laws: the game's chances (laws_of_game).  requests: any number of the request tuples above, for all the
     draws and tracks of the run; a request made twice is answered once.  steps_per_bit: the MR1 grid.
-    information_steps_per_bit: the MR12 grid.
+    information_steps_per_bit: the MR12 grid.  workers: the job's Workers, or None (everything in this process):
+    the four walks of MR1 and MR12 (two roundings each) run on them.  timing: None, or a dict from new_walk_timing.
     Returns {request: Tails}, for example {('MAIN', 291, 420): Tails(...), ...}, and for a request for MR8's mean
     the mean, a float. No law is kept afterwards.
     Refuses (LawFault) a request it does not know or that cannot be, and a law that has lost chance.
@@ -894,8 +1032,23 @@ def answer(laws: GameLaws, requests, steps_per_bit: int = MR1_STEPS_PER_BIT,
     answers = {}
     answer_binomials(laws, sorted_out[BINOMIAL_REQUEST], answers)
     answer_totals(laws, sorted_out[MAIN_REQUEST] + sorted_out[SUM_REQUEST] + sorted_out[EQUAL_SAY_REQUEST], answers)
-    answer_rarity(laws, sorted_out[RARITY_REQUEST], steps_per_bit, answers)
-    answer_information(laws, sorted_out[INFORMATION_REQUEST], information_steps_per_bit, answers)
+    # MR1 and MR12: both prepared, their four walks run together, then each finished in today's order. A fault in
+    # preparing MR12 is kept until MR1 is finished, so that MR1's faults come first, as they did.
+    rarity = prepare_bit_totals(laws.game_id, 'MR1', sorted_out[RARITY_REQUEST], *rarity_arguments(laws),
+                                steps_per_bit, answers)
+    kept = None
+    try:
+        information = prepare_bit_totals(laws.game_id, 'MR12', sorted_out[INFORMATION_REQUEST],
+                                         *information_arguments(laws), information_steps_per_bit, answers)
+    except LawFault as fault:
+        information, kept = None, fault
+    walked = run_walks(laws.game_id, [rarity, information], workers, timing)
+    if rarity is not None:
+        finish_bit_totals(rarity, walked[0], answers)
+    if kept is not None:
+        raise kept
+    if information is not None:
+        finish_bit_totals(information, walked[1], answers)
     answer_longest_runs(laws, sorted_out[LONGEST_RUN_REQUEST] + sorted_out[RUN_LUCK_REQUEST], answers)
     answer_places(laws, sorted_out[PLACES_REQUEST], answers)
     return answers

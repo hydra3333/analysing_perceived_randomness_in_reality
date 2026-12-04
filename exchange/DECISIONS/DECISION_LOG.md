@@ -15309,3 +15309,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S3_Corrections_v0_1_20261204.md`. Next: the reviewer's
   focused recheck; S4 after it.
 - Next numbers: EX_334 (Claude's); entry 683; RAT-146; task T035.
+
+## 683. 4 December 2026, 21:50 - S4 built: the fair laws' walks on the job's workers (Part C), timed
+
+- **The reviewer (commit `7be9cd8`):** S3/S3a FINAL PASS; both findings closed; the timing accepted; C05 kept.
+  "Proceed to S4, including timing as directed by the owner in entry 681."
+- **Built:** MR1's and MR12's tails in three steps, the arithmetic and its order unchanged:
+  `fair_laws.prepare_bit_totals` (the job), `walk` (a worker: one rounding's `RarityTails`, checked at the same n,
+  its tails read at the (n, place) points; a check fault returned with its words, its n and the points before it)
+  and `finish_bit_totals` (the job, today's order). `answer` runs the four walks in one phase and raises every
+  `LawFault` in the one-process order (MR1's before a kept MR12 preparing fault). Replies checked by exact type;
+  anything else PoolFatal. The research job passes its workers to the reports; `Run_Reports.bat` stays in one
+  process until S5. No cache. `work_pool.py` and `ov1_numeric.py` untouched.
+- **Timing (entry 681):** each walk timed where it ran; the job says one line a game ("the fair-law walks'
+  calculation time ... summed where they ran (not the job's elapsed time)") and logs `fair_law_seconds`;
+  Run_Reports' timing line gives the walks' time when there were some. Never in a report.
+- **Tests:** `test_research_fair_law_workers.py` (10, three runs): the same answers to the last bit at no, one and
+  two workers in both games; the order of faults, planted and real; 19 malformed replies PoolFatal; timing; in a job,
+  the line and the log, and a worker's death during the walks (exit 3, no backup) with the next job's files byte for
+  byte a never-stopped job's. Whole DEV suite 1107 tests OK in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S4_Covering_Note_v0_1_20261204.md`. Next: the reviewer's
+  review of S4; then S5.
+- Next numbers: EX_334 (Claude's); entry 684; RAT-146; task T035.
