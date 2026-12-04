@@ -777,9 +777,14 @@ def make_series(job: Job, records: GameRecords) -> list:
     game_id, last_draw = records.game_id, records.results.last_draw
     main_drawn = {draw: records.outcome_of(draw)[MAIN_BARREL]
                   for state in records.states for draw in state.score_contents if draw <= last_draw}
-    exploratory = ov1_ledger.exploratory_series(game_id, records.states, main_drawn, last_draw, job.workers)
+    timing = job.timings.setdefault(game_id, {'methods': {}, 'dropped': [0, 0.0]}).setdefault(
+        'ov1', {'exploratory': ov1_ledger.new_timing(), 'prevailing': ov1_ledger.new_timing()})
+    exploratory = ov1_ledger.exploratory_series(game_id, records.states, main_drawn, last_draw, job.workers,
+                                                timing['exploratory'])
     records.ledger_lines, records.blocked = ov1_ledger.prevailing_series(
-        game_id, records.states, lambda draw: records.outcome_of(draw)[MAIN_BARREL], last_draw, job.workers)
+        game_id, records.states, lambda draw: records.outcome_of(draw)[MAIN_BARREL], last_draw, job.workers,
+        timing['prevailing'])
+    say_ov1_time(job, game_id, timing)
     if records.blocked:
         job.warn(f'{game_id}: the second OV-1 series stops early: {records.blocked}')
     job.counts[game_id]['series files'] += ov1_ledger.write_series(records.tree_root, game_id, records.ledger_lines,
@@ -846,13 +851,23 @@ def run_game(job: Job, game_id: str) -> str:
             f'draw {last_draw}; written: {summary}. ' + ov1_ledger.prevailing_status_line(records))
 
 
+def say_ov1_time(job: Job, game_id: str, timing: dict) -> None:
+    """Say how long the OV-1 factor tables took in a game, for each series: measured where each ran (a worker, or
+    the job itself at one worker), summed; not the job's elapsed time. Nothing is said if no table was made."""
+    parts = [f'{which} {figures["draws"]} draws, {figures["seconds"]:.1f} s (longest {figures["longest"]:.2f} s, '
+             f'draw {figures["longest_draw"]})' for which, figures in timing.items() if figures['draws']]
+    if parts:
+        job.say(f'{game_id}: the OV-1 factor tables\' calculation time, summed where they ran (not the job\'s '
+                f'elapsed time): ' + '; '.join(parts) + '.')
+
+
 def say_method_time(job: Job, game_id: str) -> None:
     """Say how long the methods' calculations took in a game, slowest first: measured where each ran (a worker, or
     the job itself at one worker), summed over the calls. It is not the job's elapsed time, nor the time of the
     processors: with several workers the sum is larger than the time that passed. Nothing is said if nothing was
     calculated."""
     timing = job.timings.get(game_id)
-    if not timing or not timing['methods']:
+    if not timing or not timing.get('methods'):
         return
     figures = timing['methods']
     count = sum(figure[0] for figure in figures.values())
@@ -895,6 +910,11 @@ def write_job_log(job: Job, games, started: str, endings: list, how: str) -> Non
             'dropped_seen': {game_id: {'calculations': timing['dropped'][0],
                                        'seconds': round(timing['dropped'][1], 3)}
                              for game_id, timing in job.timings.items()},
+            'ov1_seconds': {game_id: {which: {'draws': figures['draws'], 'seconds': round(figures['seconds'], 3),
+                                              'longest': round(figures['longest'], 3),
+                                              'longest_draw': figures['longest_draw']}
+                                      for which, figures in timing['ov1'].items()}
+                            for game_id, timing in job.timings.items() if 'ov1' in timing},
             **environment_versions()}
     path = job.settings.tree_root / JOB_LOG
     path.parent.mkdir(parents=True, exist_ok=True)

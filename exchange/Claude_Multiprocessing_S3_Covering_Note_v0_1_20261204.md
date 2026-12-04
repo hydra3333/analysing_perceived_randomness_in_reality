@@ -2,8 +2,8 @@
 
 **From:** the Claude web chat. **For:** the reviewer's review of S3, then the project owner.
 **Design:** `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md` (RAT-140) sections 3.1 to 3.5, and 6.2.
-**Code:** `src/research/ov1_ledger.py`, two lines of `src/research/research_job.py` (`make_series`), and the new
-`tests/test_research_ov1_workers.py`, in the commit that carries this note (decision log entry 680).
+**Code:** `src/research/ov1_ledger.py`, `src/research/research_job.py` (`make_series`, and S3a's timing), and the
+new `tests/test_research_ov1_workers.py`: S3 in commit `4d60b40` (entry 680), S3a in the commit of entry 681.
 **`work_pool.py` untouched** (blob `4da129c2`); the kernel `ov1_numeric.py` untouched.
 
 ## What changed
@@ -62,9 +62,26 @@ S2).
 1. **A kernel exception that is not `Refuse`** used to be an ordinary fault of the game; through the workers it is
    PoolFatal at every count (the design's 3.2 names only "the kernel's refusal described" as a reply). `draw_line`
    called directly still raises it as itself.
-2. **No timing for OV-1** (entry 665 asked for the methods' timing only); the workers' progress lines name the
+2. **OV-1 is timed (S3a, the owner, entry 681):** see the next section. The workers' progress lines also name the
    phase ("POWERBALL OV-1 exploratory", "... prevailing").
 3. **The reply carries only what the line needs** (the variance and six numbers), not the kernel's whole table.
+
+## S3a: OV-1 timing (the owner, 20:22: "yes please do it now as S3a")
+
+The owner widened entry 665's timing from the methods to every phase that runs on the workers (entry 681).
+
+- `factors` times the kernel's `factor_table` call where it runs (`perf_counter`) and returns `seconds` with each
+  of its three replies; `factors_reply` requires it as a finite float of zero or more (an int, a missing one:
+  PoolFatal); `finish_line` ignores it, so no series line changes.
+- `series_lines` adds each draw's time to an optional `timing` dict (`new_timing`: draws, seconds, the longest and
+  its draw); `exploratory_series` and `prevailing_series` pass it through; `make_series` fills one per series.
+- **Said** at the end of each game's series, one line: "POWERBALL: the OV-1 factor tables' calculation time,
+  summed where they ran (not the job's elapsed time): exploratory 433 draws, 41.2 s (longest 0.31 s, draw 1502);
+  prevailing ...". **Logged** in the job log as `ov1_seconds` per game and series. Never in a line or a digest.
+- **Tests:** each draw timed and summed at no, one and two workers, with no time in any line's content; the job
+  says the line once and logs the exploratory draws' count; two more malformed replies (no time; a whole-number
+  time) are PoolFatal. The S2 equality test ignores the new line and log field, as it does the methods' timing.
+- The same will be built into S4 (the fair laws) and S5 (the reports) from the start.
 
 ## Not in S3
 

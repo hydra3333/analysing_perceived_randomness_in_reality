@@ -39,7 +39,8 @@ VARIANTS = ('TOY_A_V1', 'TOY_B_V1', ('TOY_C_V1', {'crash_at': [1150]}), ('TOY_D_
 # Said lines that differ between runs by their nature: timings, progress and the workers' waiting lines.
 VARYING = ("calculation time", " calculated, ", "Waiting for the workers")
 # Job-log fields that differ between runs by their nature.
-LOG_VARYING = ('started', 'ended', 'time_utc', 'method_seconds', 'dropped_seen', 'workers', 'python', 'packages')
+LOG_VARYING = ('started', 'ended', 'time_utc', 'method_seconds', 'dropped_seen', 'ov1_seconds', 'workers', 'python',
+               'packages')
 # Appended to a toy method.py: it ends its own process at a target, but only in a worker.
 DIES_IN_A_WORKER = '''
 import multiprocessing as _multiprocessing
@@ -235,7 +236,7 @@ class JobWithWorkersTests(fx.JobCase):
         fx.with_workers(tree, 2)
         code, said = fx.run_job(tree)
         self.assertEqual(code, 0)
-        timing = [line for line in said if 'calculation time' in line]
+        timing = [line for line in said if "methods' calculation time" in line]
         self.assertEqual(len(timing), 1, said)
         self.assertIn('E_901/TOY_A_V1', timing[0])
         logged = json.loads((tree / research_job.JOB_LOG).read_text(encoding='ascii').splitlines()[-1])
@@ -244,7 +245,8 @@ class JobWithWorkersTests(fx.JobCase):
         self.assertEqual(figures['calculations'], len(fx.list_lines(tree, 'E_901', 'TOY_A_V1')))
         self.assertIn(GAME, logged['dropped_seen'])
         again = fx.run_job(tree)[1]
-        self.assertFalse(any('calculation time' in line for line in again), 'a job with nothing to do said a time')
+        self.assertFalse(any("methods' calculation time" in line for line in again),
+                         'a job with nothing to calculate said a methods\' time')
         self.assertNotIn('seconds', (tree / 'results/research').as_posix() + ''.join(
             path.read_text(encoding='ascii') for path in (tree / 'results/research').rglob('*.jsonl')))
 

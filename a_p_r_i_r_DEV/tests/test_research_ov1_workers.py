@@ -16,6 +16,7 @@ Which of the project's own modules it uses
 """
 from __future__ import annotations
 
+import json
 import multiprocessing
 import os
 import types
@@ -66,7 +67,7 @@ def real(draw, weights, x):
 
 def refuses_at_1203(draw, weights, x):
     """A planted factors: the kernel 'refuses' at draw 1203."""
-    return {'draw': draw, 'refused': 'planted: no bound'} if draw == 1203 else real(draw, weights, x)
+    return {'draw': draw, 'seconds': 0.0, 'refused': 'planted: no bound'} if draw == 1203 else real(draw, weights, x)
 
 
 def not_a_reply(draw, weights, x):
@@ -92,6 +93,16 @@ def a_true_among_the_factors(draw, weights, x):
     return dict(reply, log_factors=[True] + reply['log_factors'][1:]) if 'log_factors' in reply else reply
 
 
+def no_seconds(draw, weights, x):
+    reply = real(draw, weights, x)
+    reply.pop('seconds')
+    return reply
+
+
+def whole_number_seconds(draw, weights, x):
+    return dict(real(draw, weights, x), seconds=1)
+
+
 def one_and_more(draw, weights, x):
     return dict(real(draw, weights, x), factor_is_one=True)
 
@@ -108,7 +119,7 @@ def dies_in_a_worker(draw, weights, x):
 
 
 MALFORMED = (not_a_reply, another_draw, float_variance, too_few_factors, a_true_among_the_factors, one_and_more,
-             raises_something_else)
+             raises_something_else, no_seconds, whole_number_seconds)
 
 
 class Planted:
@@ -175,9 +186,29 @@ class SeriesLinesTests(unittest.TestCase):
                     with self.assertRaises(PoolFatal):
                         self.run_with(make)
 
+    def test_each_draws_table_is_timed_and_the_times_are_summed(self):
+        for name, make in self.at_each_count():
+            with self.subTest(workers=name):
+                timing = ov1_ledger.new_timing()
+                workers = make()
+                if workers is None:
+                    lines, _ = ov1_ledger.series_lines(GAME, DRAWS, lambda draw: [member('E_901/A', 1),
+                                                                                 member('E_901/B', 3)],
+                                                       drawn, None, 'OV-1 test', timing)
+                else:
+                    with workers:
+                        lines, _ = ov1_ledger.series_lines(GAME, DRAWS, lambda draw: [member('E_901/A', 1),
+                                                                                     member('E_901/B', 3)],
+                                                           drawn, workers, 'OV-1 test', timing)
+                self.assertEqual(timing['draws'], len(DRAWS))
+                self.assertGreater(timing['seconds'], 0.0)
+                self.assertIn(timing['longest_draw'], DRAWS)
+                self.assertLessEqual(timing['longest'], timing['seconds'])
+                self.assertNotIn('seconds', repr([line['content'] for line in lines]))
+
     def test_the_kernels_real_refusal_is_described_and_raised_as_itself(self):
         reply = ov1_ledger.factors(1200, [1] + [0] * 34, 0)                # weights that do not sum to zero
-        self.assertEqual(set(reply), {'draw', 'refused'})
+        self.assertEqual(set(reply), {'draw', 'seconds', 'refused'})
         with self.assertRaises(kernel.Refuse) as raised:
             ov1_ledger.factors_reply(reply)
         with self.assertRaises(kernel.Refuse) as direct:
@@ -206,6 +237,18 @@ class JobSeriesTests(fx.JobCase):
                              .read_bytes(),
                              ov1_ledger.ledger_path(one, GAME, getattr(ov1_ledger, f'{which.upper()}_LEDGER'))
                              .read_bytes(), which)
+
+    def test_the_job_says_and_logs_the_ov1_time_of_each_series(self):
+        tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'), name='timed')
+        fx.with_workers(tree, 2)
+        code, said = fx.run_job(tree)
+        self.assertEqual(code, 0)
+        lines = [line for line in said if "OV-1 factor tables' calculation time" in line]
+        self.assertEqual(len(lines), 1, said)
+        self.assertIn('exploratory', lines[0])
+        logged = json.loads((tree / research_job.JOB_LOG).read_text(encoding='ascii').splitlines()[-1])
+        exploratory = logged['ov1_seconds'][GAME]['exploratory']
+        self.assertEqual(exploratory['draws'], len(fx.ledger_lines(tree, which='exploratory')))
 
     def test_a_worker_that_dies_while_the_series_are_made_stops_the_job_and_leaves_the_files(self):
         tree = self.filled('dies', 2)

@@ -15280,3 +15280,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S3_Covering_Note_v0_1_20261204.md`. Next: the reviewer's
   review of S3; then S4 (the fair laws).
 - Next numbers: EX_334 (Claude's); entry 681; RAT-146; task T035.
+
+## 681. 4 December 2026, 20:42 - OWNER: every phase on the workers is timed; S3a, the OV-1 timing, built
+
+- **The owner (20:21, 20:22):** "how hard would it be to add OV-1 no timing line. I was too specific by limiting
+  timing lines by the looks." Then: "yes please do it now as S3a". Entry 665's timing therefore covers every phase
+  that runs on the workers: the methods (S2), OV-1 (S3a), and the fair laws and the reports (S4, S5, from the
+  start), so the Windows timings can show where the time goes phase by phase.
+- **Built (S3a):** `ov1_ledger.factors` times the kernel's table where it runs and returns `seconds`;
+  `factors_reply` requires it as a proper float; `series_lines` sums it per series (`new_timing`); the job says one
+  line per game ("the OV-1 factor tables' calculation time, summed where they ran ...") and logs `ov1_seconds`.
+  Never in a series line: both series files unchanged. `work_pool.py` untouched. Whole DEV suite 1097 tests OK.
+- **Covering note:** `exchange/Claude_Multiprocessing_S3_Covering_Note_v0_1_20261204.md`, now with its S3a section.
+  Next: the reviewer's review of S3 with S3a; then S4.
+- Next numbers: EX_334 (Claude's); entry 682; RAT-146; task T035.

@@ -36,6 +36,8 @@ What uses it
 """
 from __future__ import annotations
 
+import math
+import time
 from collections import deque
 from pathlib import Path
 
@@ -171,36 +173,54 @@ def prepare_line(game_id: str, draw: int, cohort, drawn_main) -> dict:
 
 def factors(draw: int, weights: list, x: int) -> dict:
     """The second step of draw_line, in a worker (or the job at one worker): the kernel's exact factor table for
-    the weights, read at X. Returns a small reply that names its draw:
-        {'draw': 1607, 'factor_is_one': True}                     (the kernel says the factor is exactly 1)
-        {'draw': 1607, 'variance': [28, 5], 'log_factors': [...]}   (six whole numbers in the kernel's fixed point)
-        {'draw': 1607, 'refused': 'table: ...'}                    (the kernel's refusal, described)
+    the weights, read at X. Returns a small reply that names its draw and the seconds the kernel took here
+    (perf_counter; never part of a line):
+        {'draw': 1607, 'seconds': 0.06, 'factor_is_one': True}     (the kernel says the factor is exactly 1)
+        {'draw': 1607, 'seconds': 0.06, 'variance': [28, 5], 'log_factors': [...]}   (six whole numbers in the
+                                                                     kernel's fixed point)
+        {'draw': 1607, 'seconds': 0.06, 'refused': 'table: ...'}   (the kernel's refusal, described)
     Anything else the kernel raises is not caught: the job treats it as a failure of the workers.
     """
+    started = time.perf_counter()
     try:
         table = kernel.factor_table(weights)
     except kernel.Refuse as refusal:
-        return {'draw': draw, 'refused': str(refusal)}
+        return {'draw': draw, 'seconds': time.perf_counter() - started, 'refused': str(refusal)}
+    seconds = time.perf_counter() - started
     if table is None:
-        return {'draw': draw, 'factor_is_one': True}
-    return {'draw': draw, 'variance': list(table['variance']), 'log_factors': [row[x] for row in table['rows']]}
+        return {'draw': draw, 'seconds': seconds, 'factor_is_one': True}
+    return {'draw': draw, 'seconds': seconds, 'variance': list(table['variance']),
+            'log_factors': [row[x] for row in table['rows']]}
 
 
 def factors_reply(value) -> dict:
     """Check a factors reply's shape and return it; raise the kernel's refusal it describes, as a one-process job
     would have raised it (the same class and text). A reply of any other shape is a failure of the workers."""
-    if type(value) is not dict or type(value.get('draw')) is not int:
+    if (type(value) is not dict or any(type(key) is not str for key in value) or type(value.get('draw')) is not int
+            or not proper_seconds(value.get('seconds'))):
         raise PoolFatal('an OV-1 factor reply is not well formed.')
-    if set(value) == {'draw', 'refused'} and type(value['refused']) is str:
+    if set(value) == {'draw', 'seconds', 'refused'} and type(value['refused']) is str:
         raise kernel.Refuse(value['refused'])
-    if set(value) == {'draw', 'factor_is_one'} and value['factor_is_one'] is True:
+    if set(value) == {'draw', 'seconds', 'factor_is_one'} and value['factor_is_one'] is True:
         return value
     variance, logs = value.get('variance'), value.get('log_factors')
-    if (set(value) != {'draw', 'variance', 'log_factors'} or type(variance) is not list or len(variance) != 2
+    if (set(value) != {'draw', 'seconds', 'variance', 'log_factors'} or type(variance) is not list
+            or len(variance) != 2
             or type(logs) is not list or len(logs) != len(kernel.LAMBDAS)
             or any(type(number) is not int for number in variance + logs)):
         raise PoolFatal(f'the OV-1 factor reply for draw {value["draw"]} is not well formed.')
     return value
+
+
+def proper_seconds(seconds) -> bool:
+    """True if a calculation's time is a finite float of zero or more (what factors gives)."""
+    return type(seconds) is float and math.isfinite(seconds) and seconds >= 0
+
+
+def new_timing() -> dict:
+    """The time of a series' factor tables, filled by series_lines: draws, seconds summed where they ran, and the
+    longest with its draw, for example {'draws': 433, 'seconds': 41.2, 'longest': 0.31, 'longest_draw': 1502}."""
+    return {'draws': 0, 'seconds': 0.0, 'longest': 0.0, 'longest_draw': None}
 
 
 def finish_line(prepared: dict, reply: dict, running_logs) -> dict:
@@ -224,11 +244,12 @@ def finish_line(prepared: dict, reply: dict, running_logs) -> dict:
     return {'content': content, 'audit': prepared['audit']}
 
 
-def series_lines(game_id: str, draws, cohort_of, outcome_of, workers, phase: str) -> tuple:
+def series_lines(game_id: str, draws, cohort_of, outcome_of, workers, phase: str, timing: dict | None = None) -> tuple:
     """The lines of one series in draw order, the factor tables made by the workers (the design's 3.2 and 3.3).
 
     draws: the series' draws, in order.  cohort_of, outcome_of: a draw's cohort, and its seven main numbers drawn.
     workers: the job's Workers, or None (one worker: everything here, in this process).  phase: for progress lines.
+    timing: None, or a dict from new_timing to which each draw's factor-table time is added (said by the job).
     Returns (lines, kept): kept is None, or the exception that preparing a draw raised; no draw after it was
     prepared, every draw before it was finished in order (a kernel refusal at an earlier draw is raised first, as in
     a one-process job), and answers already asked for later draws are dropped.
@@ -252,7 +273,13 @@ def series_lines(game_id: str, draws, cohort_of, outcome_of, workers, phase: str
             if not reply.ok:
                 raise PoolFatal(f'{game_id}: an OV-1 factor table could not be made by a worker ({reply.error_type}: '
                                 f'{reply.error_text}).')
-            line = finish_line(prepared.popleft(), factors_reply(reply.value), running)
+            checked = factors_reply(reply.value)
+            line = finish_line(prepared.popleft(), checked, running)
+            if timing is not None:
+                timing['draws'] += 1
+                timing['seconds'] += checked['seconds']
+                if checked['seconds'] > timing['longest'] or timing['longest_draw'] is None:
+                    timing['longest'], timing['longest_draw'] = checked['seconds'], checked['draw']
             running = running_logs_of(line['content'])
             lines.append(line)
     finally:
@@ -267,11 +294,11 @@ def running_logs_of(content: dict | None) -> list:
     return [int(value) for value in content['running_logs']]
 
 
-def exploratory_series(game_id: str, states, outcomes: dict, through: int, workers=None) -> list:
+def exploratory_series(game_id: str, states, outcomes: dict, through: int, workers=None, timing=None) -> list:
     """The exploratory score, draw by draw: the same calculation over every draw that has any scored pair.
 
     states: the game's VariantStates.  outcomes: {draw: the seven main numbers drawn}.  through: the last draw
-    to include.  workers: the job's Workers, or None (everything in this process).
+    to include.  workers: the job's Workers, or None (everything in this process).  timing: as series_lines.
     Returns the list of draw_line results, in draw order, for every draw up to `through` at which at least one
     variant that is not held has a scored forecast. It is a print-out: nothing is stored, and no error bound
     applies to it. A draw that cannot be prepared raises, after the draws before it, as in a one-process job.
@@ -279,18 +306,19 @@ def exploratory_series(game_id: str, states, outcomes: dict, through: int, worke
     scored_draws = sorted({draw for state in states if not state.held for draw in state.score_contents
                            if draw <= through})
     series, kept = series_lines(game_id, scored_draws, lambda draw: exploratory_cohort(states, draw),
-                                lambda draw: outcomes[draw], workers, f'{game_id} OV-1 exploratory')
+                                lambda draw: outcomes[draw], workers, f'{game_id} OV-1 exploratory', timing)
     if kept is not None:
         raise kept
     return series
 
 
-def prevailing_series(game_id: str, states, outcome_of, through: int, workers=None) -> tuple:
+def prevailing_series(game_id: str, states, outcome_of, through: int, workers=None, timing=None) -> tuple:
     """The second series, draw by draw: each method counting from the draw after its establishment draw up to,
     and not including, its retirement draw.
 
     states: the game's VariantStates.  outcome_of: gives the seven main numbers drawn at a draw.
     through: the last draw to include.  workers: the job's Workers, or None (everything in this process).
+    timing: as series_lines.
     Returns (series, blocked): the list of draw_line results for each draw from the series' start, in order;
     and None, or the one line saying at which draw it had to stop and why (see Blocked).
     """
@@ -300,7 +328,7 @@ def prevailing_series(game_id: str, states, outcome_of, through: int, workers=No
     series, kept = series_lines(
         game_id, range(start, through + 1),
         lambda draw: [state for state in prevailing_cohort(states, draw) if state.first_target <= draw],
-        outcome_of, workers, f'{game_id} OV-1 prevailing')
+        outcome_of, workers, f'{game_id} OV-1 prevailing', timing)
     if isinstance(kept, Blocked):
         return series, str(kept)
     if kept is not None:
