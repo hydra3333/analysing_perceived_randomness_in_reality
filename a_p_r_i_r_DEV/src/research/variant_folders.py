@@ -28,6 +28,7 @@ from pathlib import Path
 
 from _common.game_profiles import get_profile
 from research.method_flags import PASSED_OVER_NAMES
+from research.windows_text import text_of
 
 # A family folder is "E_" and three digits (E_002); a variant folder is capitals, digits and underscores.
 FAMILY_FOLDER_PATTERN = re.compile(r'E_\d{3}\Z')
@@ -154,8 +155,8 @@ def read_variant(methods_root: Path, family: str, variant: str) -> Variant:
     if not declaration_path.is_file():
         raise VariantRefused(f'{folder}: no {DECLARATION_NAME}. Every variant folder holds its declaration.')
     try:
-        declaration = json.loads(declaration_path.read_text(encoding='utf-8'))
-    except (ValueError, UnicodeDecodeError) as error:
+        declaration = json.loads(text_of(declaration_path.read_bytes(), str(declaration_path)))
+    except ValueError as error:                     # TextRefused is one
         raise VariantRefused(f'{declaration_path}: not readable JSON ({error}). Correct the file.') from None
     _check_declaration(declaration, family, variant, declaration_path)
     listed = {DECLARATION_NAME, *declaration['files']}

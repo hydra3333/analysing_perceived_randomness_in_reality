@@ -29,6 +29,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from reporting import fair_laws, measures
+from research.windows_text import TEXT_ENCODING, TextRefused, text_of
 
 # The file's name at the tree's root, and the example distributed beside it.
 SETTINGS_NAME = 'REPORT_SETTINGS.ini'
@@ -75,12 +76,12 @@ class ReportSettings:
         """One SHA-256 over every setting as it is in force, so that the reports can note what they were made
         in. For example 'ab12...'."""
         text = json.dumps({'formats': self.formats, 'text_sorts': self.text_sorts}, sort_keys=True)
-        return hashlib.sha256(text.encode('ascii')).hexdigest()
+        return hashlib.sha256(text.encode(TEXT_ENCODING)).hexdigest()
 
     def text_digest(self) -> str:
         """The same over the text sorts alone: a text report holds one rank column for each sort with a text
         file, so a change of them changes every text report and nothing else."""
-        return hashlib.sha256(json.dumps(self.text_sorts, sort_keys=True).encode('ascii')).hexdigest()
+        return hashlib.sha256(json.dumps(self.text_sorts, sort_keys=True).encode(TEXT_ENCODING)).hexdigest()
 
 
 def every_sort() -> dict:
@@ -139,14 +140,15 @@ def settings_from_text(text: str, source: str) -> ReportSettings:
 
 def read_settings(tree_root: Path) -> ReportSettings:
     """A tree's report settings: its REPORT_SETTINGS.ini on top of the defaults, or the defaults if there is no
-    file. Refuses (ReportSettingsRefused) as settings_from_text does, and a file that is not ASCII text."""
+    file. Refuses (ReportSettingsRefused) as settings_from_text does, and a file that is not project text (UTF-8
+    without a signature or a NUL)."""
     path = Path(tree_root) / SETTINGS_NAME
     if not path.is_file():
         return defaults()
     try:
-        text = path.read_bytes().decode('ascii')
-    except UnicodeDecodeError:
-        raise ReportSettingsRefused(f'{path}: not plain ASCII text. Correct it by hand.') from None
+        text = text_of(path.read_bytes(), str(path))
+    except TextRefused as refusal:
+        raise ReportSettingsRefused(f'{refusal} Correct it by hand.') from None
     return settings_from_text(text, str(path))
 
 

@@ -115,4 +115,7 @@ def update_alone(settings, arguments) -> int:
 
 
 if __name__ == '__main__':
+    sys.path[:0] = [str(folder) for folder in IMPORT_FOLDERS]
+    from research.windows_text import set_up_standard_streams
+    set_up_standard_streams()               # UTF-8, CRLF named outright (the UTF-8 amendment, RAT-142, rule 8)
     sys.exit(run_command(sys.argv[1:]))

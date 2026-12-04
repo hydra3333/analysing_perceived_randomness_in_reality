@@ -51,7 +51,7 @@ from research import code_identity, method_flags
 from research.settings import SETTINGS_FILE_NAME, read_settings, settings_text
 from research.tree_lock import EXIT_LOCK_KEPT
 from research.variant_folders import DECLARATION_NAME, VariantRefused, find_variants
-from research.windows_text import windows_lines
+from research.windows_text import text_of, windows_lines
 from tree_parts import (EXIT_DONE, EXIT_NOT_CLEAN, METHODS_FOLDER, SOURCE_DATA, CommandFailed, CommandRefused,
                         copy_file, differing, files_under, infrastructure_paths, method_paths)
 
@@ -131,7 +131,8 @@ def files_of_destination_methods(target: Path, theirs, theirs_refused) -> list:
     methods_root = Path(target) / METHODS_FOLDER
     for identity, _ in theirs_refused:
         try:
-            declared = json.loads((methods_root / identity / DECLARATION_NAME).read_text(encoding='utf-8'))
+            declared = json.loads(text_of((methods_root / identity / DECLARATION_NAME).read_bytes(),
+                                          DECLARATION_NAME))
             helpers = [helper for helper in declared['helpers'] if isinstance(helper, str)]
         except (OSError, ValueError, KeyError, TypeError):
             continue

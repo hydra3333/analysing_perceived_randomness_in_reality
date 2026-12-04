@@ -108,7 +108,7 @@ class Retire(ThreeTrees):
         for identity, reason, why in (('E_901/NO_SUCH_V1', 'not wanted', 'no tree has a method E_901/NO_SUCH_V1'),
                                       ('TOY_B_V1', 'not wanted', 'is not a method\'s name'),
                                       ('E_901/../TOY_B_V1', 'not wanted', 'is not a method\'s name'),
-                                      (B, '   ', 'Give the reason'), (B, 'caf' + chr(233), 'Give the reason')):
+                                      (B, '   ', 'Give the reason'), (B, 'a' + chr(7) + 'b', 'Give the reason')):
             with self.assertRaisesRegex(CommandRefused, why):
                 self.command(tree_tools.retire, identity, reason)
         self.assertEqual(({role: self.snapshot(role) for role in self.places}, self.backups), (before, []))

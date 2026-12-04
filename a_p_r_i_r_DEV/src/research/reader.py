@@ -275,7 +275,7 @@ def check_results_bytes(raw: bytes, game_id: str, where: str) -> int:
     lines = raw.split(b'\n')
     if lines and lines[-1] == b'':
         lines.pop()
-    if not lines or lines[0].rstrip(b'\r').decode('ascii', errors='replace') != ','.join(header_for(game_id)):
+    if not lines or lines[0].rstrip(b'\r') != ','.join(header_for(game_id)).encode('ascii'):
         raise ResultsRefused(f'{where}: the first line is not the {game_id} results header. The file is not the '
                              f'accepted results file; restore it from a backup.')
     if len(lines) < 2:
@@ -284,7 +284,7 @@ def check_results_bytes(raw: bytes, game_id: str, where: str) -> int:
         first_field = line.split(b',', 1)[0]
         if not _DIGIT.fullmatch(first_field) or int(first_field) != profile.first_draw + index:
             raise ResultsRefused(f'{where}: line {index + 2} should be draw {profile.first_draw + index} but begins '
-                                 f'"{first_field[:20].decode("ascii", errors="replace")}". The draws must run '
+                                 f'{first_field[:20]!r}. The draws must run '
                                  f'upward by one; restore the file from a backup.')
     return profile.first_draw + len(lines) - 2
 

@@ -27,7 +27,8 @@ Which of the project's own modules it uses
     research.ov1_numeric    BAR, the kernel's bar, for the print-outs
     research.ov1_ledger     prevailing_status_line: the line on the prevailing series
     research.variant_lists  RESEARCH_FOLDER
-    research.windows_text   windows_lines, LINE_ENDING: every report file is written with each line ending CRLF
+    research.windows_text   text_bytes, text_of, LINE_ENDING, TEXT_ENCODING: every report file is UTF-8 with each
+                            line ending CRLF, and read strictly (RAT-142)
     _common.game_profiles   get_profile: the barrels' sizes
 
 What uses it
@@ -48,7 +49,7 @@ from research import ov1_numeric as kernel
 from research.game_state import GameRecords
 from research.ov1_ledger import prevailing_status_line
 from research.variant_lists import RESEARCH_FOLDER
-from research.windows_text import LINE_ENDING, windows_lines
+from research.windows_text import LINE_ENDING, TEXT_ENCODING, text_bytes, text_of
 
 # The folders and files of specification section 9, under results/research/<GAME>/.
 REPORTS_FOLDER = 'reports'
@@ -102,8 +103,8 @@ def fixed(value: Fraction, places: int = 3) -> str:
 
 def report_bytes(text: str) -> bytes:
     """A report's text as the code built it (ASCII; lines end in LF) as the bytes of its file: the standard's
-    form, each line ending CRLF. Refuses (UnicodeEncodeError) a text that is not ASCII."""
-    return windows_lines(text).encode('ascii')
+    form, each line ending CRLF, in UTF-8 without a signature (the UTF-8 amendment, RAT-142, rule 6)."""
+    return text_bytes(text)
 
 
 class ReportWriter:
@@ -149,7 +150,7 @@ class ReportWriter:
         self.written.append(name)
         # The time is noted at once, at the end of the side file, so that a job that is interrupted has still
         # recorded when it made each file; tidy_times puts the side file in order at the end of the job.
-        with open(self.root / MADE_TIMES_NAME, 'a', encoding='ascii', newline=LINE_ENDING) as stream:
+        with open(self.root / MADE_TIMES_NAME, 'a', encoding=TEXT_ENCODING, newline=LINE_ENDING) as stream:
             stream.write(f'{name},{self.made}\n')
         return True
 
@@ -165,13 +166,13 @@ class ReportWriter:
             return
         not_current = not_current or {}
         times = {}
-        for row in csv.reader(io.StringIO(path.read_text(encoding='ascii'))):
+        for row in csv.reader(io.StringIO(text_of(path.read_bytes(), str(path)))):
             if len(row) in (2, 3) and row[0] != 'file':
                 times[row[0]] = row[1]
         text = 'file,made,status\n' + ''.join(
             f'{name},{when},{("NOT CURRENT: " + not_current[name]) if name in not_current else CURRENT}\n'
             for name, when in sorted(times.items()) if (self.root / name).is_file())
-        data = windows_lines(text).encode('ascii')
+        data = text_bytes(text)
         # Compared as bytes, so that a side file in another form is put right as well as one in another order.
         if path.read_bytes() != data:
             temporary = path.with_name(path.name + '.writing')

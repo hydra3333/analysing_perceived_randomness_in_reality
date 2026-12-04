@@ -15,11 +15,11 @@ if not exist "%TOOL%" goto :missing_tool
 "%PY%" -I -B -u "%TOOL%" install %*
 exit /b %ERRORLEVEL%
 :missing_settings
-echo REFUSED: %ROOT%ENVIRONMENT.ini is missing, so this folder is not a tree. In DEV, copy ENVIRONMENT.example.ini to ENVIRONMENT.ini and check its paths. 1>&2
+echo REFUSED: ENVIRONMENT.ini is missing beside this launcher, so this folder is not a tree. In DEV, copy ENVIRONMENT.example.ini to ENVIRONMENT.ini and check its paths. 1>&2
 exit /b 2
 :missing_venv
-echo REFUSED: this tree's Python was not found at %PY%. Build the tree's .venv first. 1>&2
+echo REFUSED: this tree's Python, .venv\Scripts\python.exe beside this launcher, was not found. Build the tree's .venv first. 1>&2
 exit /b 2
 :missing_tool
-echo REFUSED: %TOOL% is missing. The research system is not installed in this tree. 1>&2
+echo REFUSED: deploy\dev_command.py beside this launcher is missing. The research system is not installed in this tree. 1>&2
 exit /b 2

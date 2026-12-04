@@ -23,7 +23,10 @@ in DEV (dark red and dark blue, entry 510), are **ratified by the owner, RAT-98 
 for **phase 3** of the reporting part (RAT-105: MR12 and MR8), section 4's words on **the method template**
 (RAT-101, RAT-102) and the **measured size of a backup** (entry 519), slice P3-S3, are **ratified by the owner,
 RAT-107 (entry 537),** after the reviewer's FINAL PASS of them; phase 3's times are the cloud's until his
-measurement in DEV.
+measurement in DEV. **The words for the worker processes and the UTF-8 file form** (the multiprocessing design,
+RAT-140 to RAT-142, slice S6: section 0's process rule, section 1's exit codes, section 2's note on the `seconds:`
+line, section 8's "Worker processes", section 9's new messages and exit codes 3 to 5, section 10's file form and
+Appendix B's `Run_Reports.bat`) are **a candidate** until the reviewer's pass and the owner's ratification.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -90,8 +93,11 @@ Nothing is ever copied into PROD except software, by `Install.bat` (and, once, D
 - **One command at a time per tree.** Every command takes the tree's lock, `records\TREE.lock`; a second command
   refuses while it exists (section 9). The exceptions take no lock: `Who_Uses.bat`, which only reads, and the
   environment scripts (`create_venv.bat` and the others), which you run by hand.
-- **No command ever ends another process.** Ctrl+C in a window running an install only prints that the job is
-  still working.
+- **No command ends another process, with one exception** (RAT-141): a research job or `Run_Reports.bat` may end
+  the worker processes it started itself in that run, and only when one of them has failed or you have pressed
+  Ctrl+C. It knows them by the processes it started, never by a name or a number, and waits until they have gone
+  before it releases the tree's lock (section 8, "Worker processes"). Ctrl+C in a window running an install only
+  prints that the job is still working.
 - **Run commands from a plain command window.** `cd /d` to the tree first. Build a `.venv` only from a window with
   no Python environment active.
 
@@ -158,8 +164,8 @@ so you do not have to scroll. The common ones:
 | `THE BACKUP AFTER THIS JOB WAS NOT MADE (...)` | the results stand, but there is no backup of them | Put the cause right (a full disk, the `T:` drive missing), then `Backup.bat`. |
 | `WARNING: <GAME>: THE REPORTS WERE NOT MADE (...)` | some or all of that game's reports were not made; the forecasts, scores and both OV-1 series stand. When the words in brackets begin `ReportsIncomplete`, everything else was made, and the words after `not made:` name what was not (`Is it open in Excel?` for a workbook held open) | Put the cause right (close the workbook in Excel, correct `REPORT_SETTINGS.ini`), then `Run_Reports.bat`. If it fails again, report it. |
 
-The job's exit code is 0 when it finished cleanly and 1 when it finished "not cleanly" or a game stopped. Section 9
-has every message.
+The job's exit code is 0 when it finished cleanly and 1 when it finished "not cleanly" or a game stopped; 3, 4 and 5
+belong to its worker processes (section 8, "Worker processes"). Section 9 has every message.
 
 **A real example (28 November 2026).** QA's first job printed the "did not appear" warning for Oz Lotto. QA's
 results were not affected: they were the same as DEV's. One retry of `Run_Results_Updater.bat` by itself, at
@@ -470,6 +476,11 @@ Lotto 236; decision log entry 505):
 second), so `LAST` takes about 13 seconds for both games and the research job as much more; it shows in the `laws`
 figure of the `seconds:` line. The owner's measurement in DEV after phase 3's install, with the time and memory it
 records, replaces these figures. Phase 3 also adds two text reports a draw for each game.
+
+**With worker processes** (section 8) the parts of the `seconds:` line are no longer elapsed times and need not add
+up: the laws' fair-law walks and the draws' tables and formats are summed over the processes they ran in, and the
+writing is the command's own. A run of many draws also says the ranking reports' calculation time on a line of its
+own. The figures below were measured in one process, before the workers.
 
 Of the 192 seconds of Powerball's `ALL`, its `seconds:` line gave reading 1.0, laws 47.0, tables 20.0, text 73.4,
 CSV 45.0, workbooks 5.1 and print-outs 0.4 (Oz Lotto 1.0, 10.2, 5.2, 20.0, 14.7, 2.0 and 0.2). A workbook takes
@@ -860,6 +871,36 @@ again. Each tree's environment is independent: the same names do not guarantee t
 A backup holds no `.venv`, so a tree restored after the change gets its `.venv` rebuilt with the Python then
 installed, as every restore does (section 7).
 
+### Worker processes (the `workers` setting)
+
+A research job and `Run_Reports.bat` do their heavy calculations in **worker processes** they start themselves,
+after they hold the tree's lock: the methods' forecasts, the OV-1 factor tables, the fair-law walks and, when a run
+makes the reports of more than one draw, each draw's report files. The command itself still writes every file, in
+the same order as before, so the results are the same at any number of workers.
+
+- **The setting.** `workers = n` in the `[environment]` section of `ENVIRONMENT.ini`, each tree its own. Left out,
+  it is 2 (1 on a PC with one processor); 1 starts no worker process at all; at most the PC's processors and never
+  more than 30. A tree's settings file is changed by hand; nothing else changes it.
+- **Task Manager** shows one `python.exe` for the command and one for each worker. Some may be idle while one works
+  on a long task: that is normal.
+- **Progress.** Once a minute while a phase runs, the command says how many tasks are calculated and written, and
+  each task in hand with how long since it was handed out. A total is shown only where it is exact. **Nothing is
+  ever ended for being slow:** there is no time limit.
+- **Times.** Each phase says its calculation time, measured where each task ran and summed, which is not the
+  elapsed time: the methods' (the slowest named), the OV-1 factor tables', the fair-law walks' and the ranking
+  reports' draws'. The job log keeps them (`method_seconds`, `ov1_seconds`, `fair_law_seconds`,
+  `report_seconds`). No time is ever in a forecast, a score, a series line or a report.
+- **If a worker fails** (it dies, cannot start, or sends an answer that fails the checks), the command stops at
+  once: it hands out nothing more, ends its workers and waits until they have gone. Everything already written
+  stands; running the same command again continues from there. The job's line in the job log says so, and **no
+  backup is made** of a broken run. Exit code 3.
+- **Ctrl+C** stops the command: it ends its workers, waits until they have gone, releases the lock and ends
+  "stopped by the owner". No job-log line and no backup. Exit code 4.
+- **If a worker cannot be proved to have ended**, the command keeps the tree's lock and marks it, says `THE TREE'S
+  LOCK IS KEPT`, and ends with exit code 5. Look in Task Manager (the Details view, with the command line column)
+  for a `python.exe` of that tree; when none is running, delete `records\TREE.lock` by hand and run the command
+  again. An `Install.bat` or `Copy_From_PROD.bat` whose destination job ends so keeps its lock on that tree too.
+
 ---
 
 ## 9. Messages
@@ -887,6 +928,11 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `REFUSED: ...` (any other, exit 2) | REFUSED | the folder is not the tree its settings say, a settings file is wrong, the tree's Python is missing, a link instead of a folder, or a command was typed wrongly | read it; it says what to put right; nothing was changed |
 | `... is still working and its lock is kept. Waiting for it to end by itself...` | information | you pressed Ctrl+C during an install or copy; the destination's job carries on | wait for it; on Windows Ctrl+C may also reach that job, which then stops by itself, and the command keeps the lock until it has ended |
 | `A STOP is a STOP: at least one game did not finish; nothing retries by itself.` | STOP | a game could not be worked | read the warnings above |
+| `THE JOB STOPPED: its worker processes failed: ...` (exit 3) | STOP | a worker process died, could not start, or sent an answer that failed the checks; nothing more was handed out; what was written stands; no backup | run the same command again; if it recurs, report it with the words after `failed:` |
+| `REPORTS - END - ... THE RUN STOPPED: its worker processes failed: ...` (`Run_Reports`, exit 3) | STOP | the same for `Run_Reports`; the draws being made stay pending | run it again; if it recurs, report it |
+| `... - END - stopped by the owner (Ctrl+C) ...` (exit 4) | information | you pressed Ctrl+C; the workers have ended and the lock is released | run the same command again to continue |
+| `... THE TREE'S LOCK IS KEPT ...` (exit 5) | STOP | a worker process could not be proved to have ended | section 8, "Worker processes": check Task Manager, then delete `records\TREE.lock` by hand |
+| `<GAME>: ... calculation time, ... summed where they ran (not the job's elapsed time): ...` | information | the time of one phase on the worker processes | nothing; note it if you are measuring |
 | `THE TREE WAS NOT CREATED (...)` | STOP | `Create_Tree` failed part way; normally the folder holds no settings file and is not a tree | follow section 5: delete the folder only after the checks it lists; if in doubt keep it and report |
 | a message in capitals from `Install`, `Retire`, `Copy_From_PROD` or `Restore` (exit 2) | STOP | the command failed, perhaps part way, leaving old and new files mixed | it says what state the tree is in and what to do; the backup it made first is named (section 3, "How an install can end") |
 | `<GAME>: the second OV-1 series stops early: ...` | warning | a method that counts lacks a forecast or score; the series stops there | usually the next job resolves it; report it if it stays |
@@ -902,21 +948,25 @@ Read the message before anything else; it names any backup made first. Nothing r
 
 **Exit codes** (shown by `echo %ERRORLEVEL%` straight after a command):
 
-| Command | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
-| `Run_Research.bat` | finished | finished not cleanly, or a game stopped | refused | - |
-| `Run_Reports.bat` | every report asked for is made and current | incomplete: some output asked for was not made or is not current, or one game was refused while the other was worked | refused: nothing was written | - |
-| `Run_Results_Updater.bat` | done (or nothing new) | a check failed | STOP | refused |
-| `compare_science_with_backup.py` (DEV) | SAME | DIFFERENT | not compared | - |
-| DEV's commands | done | done, but the destination's job did not finish cleanly (`Make_Installable`: not everything flagged; `Who_Uses`: no method uses that helper, not a failure) | refused, or failed part way | - |
+| Command | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| `Run_Research.bat` | finished | finished not cleanly, or a game stopped | refused | its worker processes failed | stopped by the owner (Ctrl+C) | a worker not proved ended: the lock is kept |
+| `Run_Reports.bat` | every report asked for is made and current | incomplete: some output asked for was not made or is not current, or one game was refused while the other was worked | refused: nothing was written | its worker processes failed | stopped by the owner (Ctrl+C) | a worker not proved ended: the lock is kept |
+| `Run_Results_Updater.bat` | done (or nothing new) | a check failed | STOP | refused | - | - |
+| `compare_science_with_backup.py` (DEV) | SAME | DIFFERENT | not compared | - | - | - |
+| DEV's commands | done | done, but the destination's job did not finish cleanly (`Make_Installable`: not everything flagged; `Who_Uses`: no method uses that helper, not a failure) | refused, or failed part way | - | - | - |
 
 ---
 
 ## 10. Standards
 
-- **File form:** every text file of the living system is CRLF and ASCII, the `.jsonl` lists included; Git
-  converts nothing (`.gitattributes`: `* -text`). See `doc\FILE_FORM_STANDARD_v0_2.md`, as the simple scheme
-  changed it. DEV's checker: `deploy\file_form.py`.
+- **File form:** every text file of the living system is UTF-8 without a byte-order mark and ends its lines CRLF,
+  the `.jsonl` lists included; text that is ASCII by definition (the lists' records, the results files) stays
+  ASCII. Reports, settings, a retirement's reason and a tree's path may hold any language. A reader refuses a file
+  that is not UTF-8, begins with a byte-order mark or holds a NUL, naming the file and the byte. Git converts
+  nothing (`.gitattributes`: `* -text`). See `doc\FILE_FORM_STANDARD_v0_2.md` and its UTF-8 amendment
+  `doc\FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md` (RAT-142). DEV's checker: `deploy\file_form.py`. The commands'
+  own output is UTF-8 with CRLF, as is what `>` and `2>` in a command window catch of it.
 - **Coding practices:** `doc\CODING_PRACTICES_v0_1.md`, binding on all code. Every code commit says "coding
   practices met" or lists the exceptions.
 - **The science that never changes:** method-facing N-1 (a method sees only the draws before its target), games
@@ -1028,8 +1078,9 @@ OV-1 line, and fetches nothing. It takes the tree's lock. Section 2 says what th
 
 Every run also makes again whatever reports are stale or missing, the next-draw and OV-1 print-outs and the
 README, and removes ranking files the settings no longer ask for. `REPORT_SETTINGS.ini` chooses the formats and
-the text reports (section 2). Ends `REPORTS - END - ... every report asked for is made and current.` when all is
-done; exit codes: section 9.
+the text reports (section 2). It starts its own worker processes once it holds the lock (section 8, "Worker
+processes"); a run of one draw makes it in its own process. Ends `REPORTS - END - ... every report asked for is
+made and current.` when all is done; exit codes: section 9.
 
 ### Backup.bat (every tree)
 

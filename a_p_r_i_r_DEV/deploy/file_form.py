@@ -79,11 +79,14 @@ NEVER_WALKED_FOLDERS = ('__pycache__',)
 REPARSE_POINT_ATTRIBUTE = 0x400
 # The rule in one paragraph, with its exception: the standard requires that the exception is said wherever the
 # rule is summarised (section 3), so every message of the checker ends with this.
-RULE_IN_SHORT = 'Every text file of the project ends its lines CRLF, the .jsonl files included.'
+RULE_IN_SHORT = ('Every text file of the project is UTF-8 without a signature and ends its lines CRLF, the .jsonl '
+                 'files included.')
 # What a person does about a file in the wrong form (standard section 10).
 WHAT_TO_DO = ('To correct a file by hand: in VS Code, click LF or CRLF at the bottom right and choose; in Notepad++, '
               'Edit, EOL Conversion.')
 
+# The UTF-8 signature (byte-order mark), which no project text file begins with (RAT-142 rule 1).
+SIGNATURE = b'\xef\xbb\xbf'
 # A carriage return that no line feed follows, and a line feed that no carriage return precedes.
 _BARE_CR = re.compile(rb'\r(?!\n)')
 _BARE_LF = re.compile(rb'(?<!\r)\n')
@@ -168,6 +171,9 @@ def faults_in_bytes(data: bytes, form: str) -> list[str]:
     if form not in (CRLF, LF):
         raise FileFormRefused(f'the form {form!r} is not one this check reads; it reads {CRLF} and {LF} files only')
     faults = []
+    if data.startswith(SIGNATURE):
+        faults.append('begins with the UTF-8 signature, bytes EF BB BF (the UTF-8 amendment, RAT-142, rule 1: no '
+                      'project text file holds one)')
     if b'\x00' in data:
         faults.append(f'holds a zero byte, the first at byte {data.index(bytes(1)) + 1} (section 3B: a file of a text '
                       'kind must hold none, and is never passed over as binary)')
@@ -336,7 +342,8 @@ def to_form(data: bytes, form: str) -> bytes:
     return no line feed follows: whether that is a line ending cannot be known, so it is never guessed.
     """
     for fault in faults_in_bytes(data, form):
-        if 'zero byte' in fault or 'UTF-8' in fault or 'no line feed follows' in fault:
+        if ('zero byte' in fault or 'UTF-8' in fault or 'no line feed follows' in fault
+                or 'signature' in fault):
             raise FileFormRefused(f'the content {fault}; nothing was changed')
     if _BARE_CR.search(data):
         raise FileFormRefused('the content holds a carriage return that no line feed follows; whether it ends a '
@@ -434,4 +441,45 @@ def writes_without_a_named_line_ending(python_source: str) -> list[tuple[int, st
                 found.append((node.lineno, f'{name}() in a writing text mode without newline='))
         elif name in _ALWAYS_PLATFORM_NAMES:
             found.append((node.lineno, f'{name}() writes the platform\'s own line ending'))
+    return sorted(found)
+
+
+def _reads_or_writes_text(known: bool, mode: str) -> bool:
+    """Whether a mode opens a file as text (to read or to write); a mode that cannot be read counts as one."""
+    return not known or 'b' not in mode
+
+
+def text_without_a_named_encoding(python_source: str) -> list[tuple[int, str]]:
+    """Read Python source and find each place that reads or writes a text file without naming its encoding (the
+    UTF-8 amendment, RAT-142, rules 3 and 4). Such a read or write uses the platform's own encoding.
+
+    python_source   the text of a .py file
+    Returns a list of (line number, what was found), in the order of the lines, empty when there is none; for
+    example [(41, "open() in mode 'r' without encoding=")].
+    Found: open(), io.open(), os.fdopen() and a path's .open() in a text mode (reading or writing) without
+    encoding=; a path's .read_text() and .write_text() without encoding=; a temporary file opened in a text mode
+    without encoding=. A file opened in binary names no encoding and is not found. Refuses (SyntaxError) source
+    that Python cannot read.
+    """
+    found = []
+    for node in ast.walk(ast.parse(python_source)):
+        if not isinstance(node, ast.Call) or _is_os_open(node):
+            continue
+        name = _called_name(node)
+        if _keyword(node, 'encoding') is not None:
+            continue
+        if name in _OPEN_LIKE_NAMES:
+            is_method_of_a_path = (isinstance(node.func, ast.Attribute) and name == 'open'
+                                   and not (isinstance(node.func.value, ast.Name)
+                                            and node.func.value.id in _MODULES_WITH_AN_OPEN))
+            known, mode = _mode_of(node, 0 if is_method_of_a_path else 1)
+            if _reads_or_writes_text(known, mode):
+                found.append((node.lineno, f'{name}() in mode {mode or "r"!r} without encoding=' if known
+                              else f'{name}() with a mode that is not written out, without encoding='))
+        elif name in ('read_text', 'write_text'):
+            found.append((node.lineno, f'{name}() without encoding='))
+        elif name in _TEMPORARY_FILE_NAMES:
+            known, mode = _mode_of(node, 0)
+            if (known and mode and 'b' not in mode) or not known:
+                found.append((node.lineno, f'{name}() in a text mode without encoding='))
     return sorted(found)

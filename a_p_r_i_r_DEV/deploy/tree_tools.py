@@ -53,6 +53,7 @@ from research import backup as backups
 from research import code_identity, method_flags
 from research.reader import ResultsRefused, results_on_file
 from research.research_job import GAMES
+from research.windows_text import TextRefused, text_of
 from research.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, same_folder, settings_from_text
 from research.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER
 from research.variant_folders import find_variants
@@ -93,7 +94,7 @@ def retire(settings, identity: str, reason: str, *, moment, say=print, backup=ba
     if not IDENTITY_PATTERN.match(identity):
         raise CommandRefused(f'"{identity}" is not a method\'s name. Give it as family/variant and then the reason, '
                              f'for example: Retire.bat E_002/RECUR_MEAN_ALL_V1 superseded by RECUR_MEAN_ALL_V2')
-    if not reason or not reason.isascii() or not reason.isprintable():
+    if not reason or not reason.isprintable():     # any language (the UTF-8 amendment, RAT-142, rule 6)
         raise CommandRefused('Give the reason after the method\'s name, as one line of plain text, for example: '
                              'Retire.bat E_002/RECUR_MEAN_ALL_V1 superseded by RECUR_MEAN_ALL_V2')
     trees = [settings]
@@ -248,8 +249,9 @@ def check_backup(path: Path, settings, role: str) -> list:
         with zipfile.ZipFile(path) as archive:
             names = [info.filename for info in archive.infolist() if not info.is_dir()]
             damaged = archive.testzip()
-            text = archive.read(SETTINGS_FILE_NAME).decode('utf-8') if SETTINGS_FILE_NAME in names else None
-    except (*UNREADABLE_ZIP, UnicodeDecodeError) as fault:
+            text = (text_of(archive.read(SETTINGS_FILE_NAME), SETTINGS_FILE_NAME) if SETTINGS_FILE_NAME in names
+                    else None)
+    except (*UNREADABLE_ZIP, TextRefused) as fault:
         raise CommandRefused(f'{path} cannot be read as a backup ({type(fault).__name__}: {fault}). Nothing was '
                              f'changed. Use another backup.') from None
     if damaged:

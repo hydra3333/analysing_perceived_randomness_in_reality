@@ -42,7 +42,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from research import variant_lists as lists
-from research.windows_text import windows_lines
+from research.windows_text import text_of, windows_lines
 
 # The file's name in a game's reports folder, and the form named inside it.
 INVENTORY_NAME = 'REPORT_INVENTORY.json'
@@ -151,7 +151,7 @@ def read_inventory(reports_folder: Path) -> Inventory | None:
     if not path.is_file():
         return None
     try:
-        document = json.loads(path.read_bytes().decode('ascii'))
+        document = json.loads(text_of(path.read_bytes(), str(path)))
         if type(document) is not dict or document.get('format') != INVENTORY_FORMAT:
             raise ValueError(f'not an inventory of the form {INVENTORY_FORMAT}')
         return Inventory(made_from=document['made_from'], lists=document['lists'], results=document['results'],

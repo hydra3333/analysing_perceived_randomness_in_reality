@@ -43,6 +43,8 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+from research.windows_text import TextRefused, text_of
+
 # The settings file's name, at the root of every tree, and the tracked example it is made from in DEV.
 SETTINGS_FILE_NAME = 'ENVIRONMENT.ini'
 EXAMPLE_FILE_NAME = 'ENVIRONMENT.example.ini'
@@ -204,8 +206,8 @@ def read_settings(tree_folder: Path, must_be: str | None = None) -> TreeSettings
                               f'copy {EXAMPLE_FILE_NAME} to {SETTINGS_FILE_NAME} beside it and check its paths; a QA '
                               f'or PROD tree is made only by Create_Tree.bat.')
     try:
-        text = file_path.read_text(encoding='utf-8')
-    except UnicodeDecodeError as error:
+        text = text_of(file_path.read_bytes(), str(file_path))
+    except TextRefused as error:
         raise SettingsRefused(f'{file_path}: not a readable settings file ({error}). Correct the file by '
                               f'hand.') from None
     read = settings_from_text(text, file_path)

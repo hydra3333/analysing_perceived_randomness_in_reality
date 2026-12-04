@@ -47,7 +47,7 @@ import secrets
 from pathlib import Path
 
 from research.settings import TreeSettings, read_settings
-from research.windows_text import windows_lines
+from research.windows_text import TEXT_ENCODING, TextRefused, text_of, windows_lines
 from research.work_pool import WorkersNotGone
 
 # The tree's folder of records (the lock and the job log), and the lock file in it.
@@ -147,7 +147,7 @@ class FileLock:
                 f'delete that one file by hand and run the command again; nothing ends a process for you.') from None
         os.write(descriptor,
                  windows_lines(f'{self.purpose}; started {self.when}; process {os.getpid()}; key {self.key}\n')
-                 .encode('ascii'))
+                 .encode(TEXT_ENCODING))
         os.close(descriptor)
         return self
 
@@ -178,8 +178,8 @@ class HeldLock:
     def __enter__(self):
         """Check that the lock is there and is the one meant."""
         try:
-            words = self.path.read_text(encoding='ascii').split()
-        except (OSError, UnicodeDecodeError):
+            words = text_of(self.path.read_bytes(), str(self.path)).split()
+        except (OSError, TextRefused):
             words = []
         if not self.key or words[-2:] != ['key', self.key]:
             raise LaunchRefused(

@@ -15411,3 +15411,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   under the owner's advance ratification in the reviewer chat ("when finished, please update your handover again.
   pre-ratified."). **Ratified as RAT-147.** It supersedes H-2 v38 (RAT-145), which stays as history.
 - Next numbers: EX_334 (Claude's); entry 689; RAT-148; task T035.
+
+## 689. 5 December 2026, 00:35 - S6 built: the UTF-8 file form for the project's text, and the manual
+
+- **The owner (23:53 on 4 December):** "we will finish s6 and possible see what you suggest as the next step then
+  I go to bed"; he went to bed with S6 left to build (no PC step in it). The reviewer's S5 FINAL PASS (entry 688)
+  let S6 proceed on the GO of entry 664.
+- **Built (RAT-142):** `windows_text` is the one place for UTF-8 text bytes, a strict reader (a signature, a NUL
+  and invalid UTF-8 refused with the file and the byte) and the standard streams (UTF-8, CRLF named, a visible
+  escape); every use of an encoding classed: ASCII by definition kept (results, lists, the identity, fingerprints,
+  the kernel, the updater: untouched), ordinary text moved to UTF-8 and read strictly (reports, the side file, the
+  inventory, both settings files, declarations, the small files beside a method, the lock); no
+  `errors='replace'` left. The three entry points set their streams. The eleven launchers print only fixed ASCII
+  refusals. The checker refuses a signature and finds text read or written without an encoding (none in the
+  living code; 475 files of DEV conform). A retirement's reason may be in any language. No digest changes for
+  unchanged content. `work_pool.py`, `ov1_numeric.py` and the updater untouched.
+- **The manual:** the worker processes, their endings (exit codes 3, 4, 5) and times, the amended process rule,
+  the UTF-8 file form: candidate words, marked so in its status paragraph, for the reviewer's pass and the owner's
+  ratification.
+- **Tests:** `test_research_file_form_utf8.py` (13); three tests brought to the amended rule for a retirement's
+  reason. Whole DEV suite 1137 OK in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S6_Covering_Note_v0_1_20261205.md`. Next: the reviewer's
+  review of S6; then the C05 proof stage and the Windows timings, on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 690; RAT-148; task T035.

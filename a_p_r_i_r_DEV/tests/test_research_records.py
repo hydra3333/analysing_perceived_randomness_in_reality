@@ -239,7 +239,8 @@ class TheSmallFilesBesideAMethod(unittest.TestCase):
 
     def test_a_retired_file_that_cannot_be_read_is_a_fault_that_names_the_file(self):
         path = self.folder / flags.RETIRED_NAME
-        for damaged, said in ((b'\xff\xfe', 'not plain text'), (b'retired I think\r\n', 'line 1: not "key = value"'),
+        for damaged, said in ((b'\xff\xfe', 'not UTF-8 at byte 1'),
+                              (b'retired I think\r\n', 'line 1: not "key = value"'),
                               (b'retired_from_POWERBALL = soon\r\n', 'must be a draw number')):
             path.write_bytes(damaged)
             with self.assertRaisesRegex(flags.FlagFault, said) as fault:
@@ -247,11 +248,13 @@ class TheSmallFilesBesideAMethod(unittest.TestCase):
                 flags.status_of(self.folder, 'POWERBALL')
             self.assertIn(str(path), str(fault.exception))
 
-    def test_the_reason_of_a_retirement_is_one_line_of_plain_text(self):
-        for reason in ('', '   ', 'two\nlines', 'caf' + chr(233)):
+    def test_the_reason_of_a_retirement_is_one_line_of_printable_text_in_any_language(self):
+        for reason in ('', '   ', 'two\nlines', 'a' + chr(0) + 'b'):
             with self.assertRaises(flags.FlagFault):
                 flags.write_retired(self.folder, {'POWERBALL': 1601}, reason)
         self.assertFalse((self.folder / flags.RETIRED_NAME).exists())
+        flags.write_retired(self.folder, {'POWERBALL': 1601}, 'caf' + chr(233))      # RAT-142 rule 6
+        self.assertEqual(flags.status_of(self.folder, 'POWERBALL').withdrawn_reason, 'caf' + chr(233))
 
     def test_a_small_file_is_put_in_place_whole(self):
         flags.write_retired(self.folder, {'POWERBALL': 1601}, 'a reason')

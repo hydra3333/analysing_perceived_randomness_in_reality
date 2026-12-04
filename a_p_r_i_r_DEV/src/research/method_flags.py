@@ -28,6 +28,8 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+from research.windows_text import TEXT_ENCODING, TextRefused, text_of
+
 INSTALLABLE_NAME = 'I_AM_INSTALLABLE'
 RETIRED_NAME = 'I_AM_RETIRED'
 IN_PLACE_NAME = 'IN_PLACE_SINCE'
@@ -89,14 +91,15 @@ def read_flag(path: Path) -> dict:
     Returns {key: value text} in the file's order, for example {'fingerprint': 'ab12...',
     'in_place_since_POWERBALL': '1591'}; {} if the file does not exist. Blank lines and lines that begin with a
     semicolon are passed over.
-    Refuses (FlagFault) a file that is not plain text, or a line without " = ".
+    Refuses (FlagFault) a file that is not project text (UTF-8 without a signature or a NUL), or a line without
+    " = ".
     """
     if not path.is_file():
         return {}
     try:
-        text = path.read_bytes().decode('ascii')
-    except UnicodeDecodeError:
-        raise FlagFault(f'{path}: not plain text. Correct the file or delete it.') from None
+        text = text_of(path.read_bytes(), str(path))
+    except TextRefused as refusal:
+        raise FlagFault(f'{refusal} Correct the file or delete it.') from None
     found = {}
     for number, line in enumerate(text.splitlines(), start=1):
         if not line.strip() or line.lstrip().startswith(';'):
@@ -117,7 +120,7 @@ def write_flag(path: Path, pairs: dict, first_line: str) -> None:
     """
     text = f'; {first_line}{LINE_ENDING}' + ''.join(f'{key} = {value}{LINE_ENDING}' for key, value in pairs.items())
     staged = path.with_name(path.name + STAGED_SUFFIX)
-    staged.write_bytes(text.encode('ascii'))
+    staged.write_bytes(text.encode(TEXT_ENCODING))
     os.replace(staged, path)
 
 
@@ -244,11 +247,12 @@ def write_retired(folder: Path, retired_from: dict, reason: str) -> None:
     """Write a method's I_AM_RETIRED.
 
     folder: the method's folder.  retired_from: {game: the draw from which it stops}, for example
-    {'POWERBALL': 1601, 'OZLOTTO': 1712}.  reason: one line of plain text.
-    Refuses (FlagFault) a reason that is not one line of plain printable text.
+    {'POWERBALL': 1601, 'OZLOTTO': 1712}.  reason: one line of printable text, in any language (the UTF-8
+    amendment, RAT-142, rule 6: the small files beside a method are ordinary project text).
+    Refuses (FlagFault) a reason that is not one line of printable text.
     """
     reason = reason.strip()
-    if not reason or not reason.isascii() or not reason.isprintable():
+    if not reason or not reason.isprintable():
         raise FlagFault(f'the reason must be one line of plain printable text; found {reason!r}.')
     pairs = {f'retired_from_{game_id}': str(draw) for game_id, draw in retired_from.items()}
     pairs['reason'] = reason

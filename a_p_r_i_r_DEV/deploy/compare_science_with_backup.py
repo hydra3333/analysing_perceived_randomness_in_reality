@@ -426,11 +426,25 @@ def tree_method_file_names(tree_root: Path) -> list:
                   if path.is_file())
 
 
+def text_of(data: bytes, where: str) -> str:
+    """research.windows_text.text_of, imported where used (the import folders are set by main)."""
+    from research.windows_text import text_of as strict
+    return strict(data, where)
+
+
+class TextRefused(ValueError):
+    """Stands for research.windows_text.TextRefused until it is imported (see text_of)."""
+
+
 def flag_fields(data: bytes) -> dict:
     """{key: value} of a small file's "key = value" lines, only to name what differs between two of them: a
     comment line stands under 'a comment line', any other line under its own text."""
     found = {}
-    for line in data.decode('ascii', 'replace').splitlines():
+    try:
+        text = text_of(data, 'a small file')
+    except TextRefused as refusal:          # strict: nothing replaced is ever compared as data (RAT-142)
+        return {'the file itself': f'not project text: {refusal}'}
+    for line in text.splitlines():
         key, separator, value = line.partition(' = ')
         if line.lstrip().startswith(';'):
             found['a comment line'] = line
@@ -488,7 +502,11 @@ def environment_of(data) -> dict | None:
     """The Python and package versions the last research job recorded, from a job log's bytes: {'python':
     '3.15.0', 'packages': {'numpy': '2.5.5', ...}}; None if there is no job log or no line of it records them."""
     found = None
-    for line in (data or b'').decode('ascii', 'replace').splitlines():
+    try:
+        text = text_of(data or b'', 'the job log')
+    except TextRefused as refusal:          # strict: nothing replaced is ever read as data (RAT-142)
+        raise Refused(f'{refusal} Report this; nothing was compared.') from None
+    for line in text.splitlines():
         try:
             record = json.loads(line)
         except json.JSONDecodeError:
@@ -642,4 +660,7 @@ def main(arguments) -> int:
 
 
 if __name__ == '__main__':
+    sys.path[:0] = [str(folder) for folder in IMPORT_FOLDERS]
+    from research.windows_text import set_up_standard_streams
+    set_up_standard_streams()               # UTF-8, CRLF named outright (the UTF-8 amendment, RAT-142, rule 8)
     sys.exit(main(sys.argv[1:]))
