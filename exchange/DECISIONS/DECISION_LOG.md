@@ -15095,3 +15095,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S1_Corrections_v0_2_20261204.md`. Next: the reviewer's static
   recheck; then the Windows gate on a scratch copy of DEV (the owner's word); S2 only after that.
 - Next numbers: EX_334 (Claude's); entry 668; RAT-144.
+
+## 668. 4 December 2026, 15:03 - S1 round 3: the STOP acknowledgement race (S1-R04) and the kind check
+
+- **The reviewer (commit `31175b9`):** round 2 corrections accepted; CONDITIONAL PASS on one small residual, S1-R04
+  (a worker can acknowledge STOP and exit after the wait's snapshot, and be taken for a death), plus a kind check.
+- **Done:** before a worker whose process has ended is judged, the parent reads (checked as always) whatever it sent
+  and is still in the pipe, then judges; exit 0 still only after an acknowledgement. Message kinds must be text. A
+  deterministic stale-snapshot test passes, and fails without the fix. 43 pool tests OK (three runs); whole DEV
+  suite 1060 tests OK in the cloud.
+- **Covering note, with the exact diff:** `exchange/Claude_Multiprocessing_S1_Corrections_v0_3_20261204.md`. Next:
+  the reviewer's recheck of that diff; then the Windows gate on a scratch copy of DEV (the owner's word); no S2 before.
+- Next numbers: EX_334 (Claude's); entry 669; RAT-144.

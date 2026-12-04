@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 4 December 2026 (entry 667). **Multiprocessing is being built.** RATIFIED (entry 662): the design
+**Last updated:** 4 December 2026 (entry 668). **Multiprocessing is being built.** RATIFIED (entry 662): the design
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
@@ -19,16 +19,17 @@ in DEV, a trial install into QA, then PROD, each PC step on the owner's word. Si
 setting; S2 the methods with per-call timing (entry 665, no template or method change); S3 OV-1; S4 the fair laws; S5
 the reports; S6 every project text reader and writer and the manual. **S1:** built (`534c619`), CONDITIONAL PASS
 (`b3d19e7`, S1-C01 to S1-C05), corrected (entry 666); recheck CONDITIONAL PASS (`7811a8a`, S1-R01 to S1-R03), corrected
-(entry 667, `exchange/Claude_Multiprocessing_S1_Corrections_v0_2_20261204.md`; 1058 tests OK in the cloud; the lock
-integration is S2's gate); **next the reviewer's static recheck, then the Windows gate on a scratch copy (the owner's
-word), then S2.** Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines;
-no backup of a pool-fatal or owner-stopped run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn
-(entry 649):** the two-PC design, Claude's proposal v0.2
-(`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS (TPC-01 to
-TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game in 24 families (entry 648; launchers
-`fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next job; the full
-suite still wanted once on Windows. Handovers: H-2 v37 (RAT-143, entry 663); H-1 v36 (RAT-139, entry 654). (This
-paragraph replaced a stack of earlier status paragraphs on 4 December; Git keeps them.)
+(entry 667, `exchange/Claude_Multiprocessing_S1_Corrections_v0_2_20261204.md`; 1058 tests OK); round 2 recheck
+CONDITIONAL PASS (`31175b9`, S1-R04, a STOP race), corrected (entry 668,
+`exchange/Claude_Multiprocessing_S1_Corrections_v0_3_20261204.md`; 1060 tests OK in the cloud); the lock integration is
+S2's gate; **next the reviewer's recheck of that diff, then the Windows gate on a scratch copy (the owner's word), then
+S2.** Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no backup of
+a pool-fatal or owner-stopped run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn (entry 649):**
+the two-PC design, Claude's proposal v0.2 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the
+reviewer's CONDITIONAL PASS (TPC-01 to TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game
+in 24 families (entry 648; launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594
+comes with PROD's next job; the full suite still wanted once on Windows. Handovers: H-2 v37 (RAT-143, entry 663); H-1
+v36 (RAT-139, entry 654). (This paragraph replaced a stack of earlier status paragraphs on 4 December; Git keeps them.)
 
 ## For the owner: NOW
 
@@ -162,4 +163,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 668; RAT-144.
+Next: EX_334 (Claude's); entry 669; RAT-144.

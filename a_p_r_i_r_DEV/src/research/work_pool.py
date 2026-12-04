@@ -125,7 +125,7 @@ def _good_reply(reply) -> bool:
 
 def _is(message, kind: str, arity: int) -> bool:
     """True if message is a tuple of exactly arity parts whose first is kind."""
-    return type(message) is tuple and len(message) == arity and message[0] == kind
+    return type(message) is tuple and len(message) == arity and type(message[0]) is str and message[0] == kind
 
 
 # ---------------------------------------------------------------------------------------------- the worker side
@@ -470,9 +470,26 @@ class Workers:
             if worker.state != 'stopped' and worker.pipe in ready:
                 got += self._take(worker, self._receive(worker, phase), phase)
         for worker in live:
-            if not worker.process.is_alive():
+            if worker.state != 'gone' and not worker.process.is_alive():
+                got += self._last_words(worker, phase)
                 self._ended(worker, phase)
         self._note_long_tasks(phase)
+        return got
+
+    def _last_words(self, worker: Worker, phase: str) -> list:
+        """A worker's process has ended, perhaps after the wait's snapshot: read, checked as always, whatever it
+        sent before it ended and the parent has not read yet (its acknowledgement of a stop, above all), so that a
+        normal stop is never taken for a death. The process has ended, so nothing more can come: this reads only
+        what is already in the pipe, then stops at its end."""
+        got = []
+        while worker.state not in ('stopped', 'gone'):
+            try:
+                pending = worker.pipe.poll(0)
+            except Exception:
+                break                           # nothing more can be read: the exit code decides
+            if not pending:
+                break
+            got += self._take(worker, self._receive(worker, phase), phase)
         return got
 
     def _take(self, worker: Worker, message, phase: str) -> list:

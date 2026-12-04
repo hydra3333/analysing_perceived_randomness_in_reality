@@ -176,6 +176,10 @@ def worker_reply_list(pipe):
     _replies_with(pipe, lambda number: ['reply', number, work_pool.Reply(True, 1)])
 
 
+def worker_reply_kind_not_text(pipe):
+    _replies_with(pipe, lambda number: (b'reply', number, work_pool.Reply(True, 1)))
+
+
 def tasks_of(function, values, *extra):
     return [Task(HERE, function, (value,) + extra, f'{function} {value}') for value in values]
 
@@ -284,6 +288,34 @@ class WorkersTests(unittest.TestCase):
                 self.assertIn('not the answer to its task', str(error))
         error, _ = self.fatal(worker_wrong_ack, lambda workers: workers.share('snapshot', 1))
         self.assertIn('did not acknowledge', str(error))
+
+    def test_a_stop_acknowledged_after_the_waits_snapshot_is_a_normal_stop(self):
+        original = work_pool.connection.wait
+        stale = []
+
+        def stale_snapshot(objects, timeout=None):
+            if not stale:
+                stale.append(1)
+                for sentinel in [item for item in objects if isinstance(item, int)]:
+                    self.assertTrue(original([sentinel], timeout=10), 'a worker did not end on its stop')
+                return []                       # the snapshot was taken before either worker acknowledged and ended
+            return original(objects, timeout=timeout)
+        workers = Workers(2)
+        try:
+            with workers:
+                list(workers.run(tasks_of('square', range(4)), 'before the end'))
+                work_pool.connection.wait = stale_snapshot
+        finally:
+            work_pool.connection.wait = original
+        self.assertEqual(stale, [1])
+        self.assert_all_gone(workers, 2)
+        self.assertEqual(sorted(workers.ended), [(1, 0), (2, 0)])
+
+    def test_a_message_whose_kind_is_not_text_is_pool_fatal(self):
+        self.assertFalse(work_pool._is((['reply'], 1, 2), 'reply', 3))
+        error, _ = self.fatal(worker_reply_kind_not_text,
+                              lambda workers: list(workers.run(tasks_of('square', range(3)), 'r')))
+        self.assertIn('not the answer to its task', str(error))
 
     def test_a_worker_that_ends_on_stop_without_acknowledging_it_is_pool_fatal(self):
         error, _ = self.fatal(worker_stop_without_ack, lambda workers: None)
