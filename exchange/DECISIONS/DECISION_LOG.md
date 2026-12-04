@@ -15457,3 +15457,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S6_Corrections_v0_1_20261205.md`. Next: the owner's choice on
   the updater; the reviewer's focused recheck; then C05 on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 691; RAT-148; task T035.
+
+## 691. 5 December 2026, 09:16 - The owner: option (b), the updater's ledger and NUL (RAT-148)
+
+- **The owner (09:16):** "option (b)". **Ratified as RAT-148: an explicit exception under RAT-142 section 3.** The
+  results updater (`src/updater/results_updater.py`) stays as it is: its ledger reading does not look for a NUL,
+  and no updater change is made for the UTF-8 file form. **The guard is the living system's own reader:** every
+  research job and every `Run_Reports.bat` read the master and its ledger through `reader.results_on_file`, which
+  refuses a NUL or a byte above 127 anywhere in either, naming the file and the byte (entry 690), so a damaged
+  ledger cannot pass into the science or the reports unseen.
+- With this exception the strict-reading part of RAT-142 is complete for the living system, subject to the
+  reviewer's focused recheck of S6 and to C05's Windows gate. The updater keeps its own fingerprint and is not
+  rebuilt for S6.
+- Next: the reviewer's focused recheck of S6; then the C05 proof stage on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 692; RAT-149; task T035.
