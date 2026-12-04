@@ -15000,3 +15000,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Seen on main, not acted on:** the reviewer published H-2 v37 and its blurb at 10:26 (`87d73c6`, `df34c41`) as
   pre-ratified. The owner's "Ratified 1 2 3" named Claude's three items; Claude records H-2 v37 when he says so.
 - Next numbers: EX_334 (Claude's); entry 663; RAT-143.
+
+## 663. 4 December 2026, 12:36 - RATIFIED: H-2 v37, the reviewer's handover (RAT-143)
+
+- **The owner (12:36): "Yes"**, to Claude's question whether H-2 v37, which the reviewer published at 10:26 as
+  pre-ratified, is ratified too. **RAT-143: H-2 v37 is ratified and in force;** it supersedes H-2 v36 (RAT-138), which
+  is history. H-1 v36 (RAT-139) stays in force for Claude.
+- **The files, written and installed in `doc/HANDOVER/` by the reviewer (`87d73c6`, `df34c41`), not altered by
+  Claude:** `ChatGPT_Reviewer_Handover_H2_v37_20261204.md` (SHA-256
+  `0f7035afc043f7ad054f36a47b09b4d77b97e0c86fc7ef16adb7b7207dac56ba`) and its blurb (SHA-256
+  `8530e292908a4ca31b821ff73607e6702e918419abbe25175cdfc26e6f6fc3b9`).
+- **Not taken as an implementation GO** for the multiprocessing build: Claude asks for that separately.
+- Next numbers: EX_334 (Claude's); entry 664; RAT-144.

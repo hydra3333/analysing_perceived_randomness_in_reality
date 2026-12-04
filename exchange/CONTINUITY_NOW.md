@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 4 December 2026 (entry 662). **THE OWNER, 23:14: the two-PC design is POSTPONED, multiprocessing
+**Last updated:** 4 December 2026 (entry 663). **THE OWNER, 23:14: the two-PC design is POSTPONED, multiprocessing
 first (entry 649).** Parked, nothing withdrawn: Claude's proposal v0.2
 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS with TPC-01 to
 TPC-09 (turn 8 of the comparison, `eba3d07`), and Claude's turn 9, owed, its positions in brief in entry 649. **GO at
@@ -88,8 +88,7 @@ cache and D3 the file form as a separate amendment, both confirmed, entry 657; t
 consolidated design on Fable). **His PC:** all three trees hold 64 methods a game in 24 families (entry 648: tonight's
 install into PROD and the copies to QA and DEV, every count as predicted; launchers `fed386e4b980`); results through
 Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next job; the full suite still wanted once on
-Windows. H-2 v36 ratified (RAT-138, entry 652); H-1 v36 ratified (RAT-139, entry 654). **The owner, 07:55: "Backups
-stay as is"; a numbered list of the probable design areas is next, for him to choose from, subject to the reviewer.**
+Windows. H-2 v37 ratified (RAT-143, entry 663); H-1 v36 ratified (RAT-139, entry 654).
 
 ## For the owner: NOW
 
@@ -162,7 +161,7 @@ history and the decision log, entries 537 to 602.)
   (20:30). Entry 609: v0.2. **Entry 610: RATIFIED RAT-127
   (`doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`); forward starts POWERBALL 1594, OZLOTTO 1712;
   frozen. Paused for his PC session, led by Claude; the build's GO is separate.**
-- **Handovers:** **in force H-1 v36 (RAT-139) and H-2 v36 (RAT-138),** installed in `doc/HANDOVER/` with their blurbs
+- **Handovers:** **in force H-1 v36 (RAT-139) and H-2 v37 (RAT-143),** installed in `doc/HANDOVER/` with their blurbs
   (the pointers are at the foot of this page).
 
 ## Live obligations and ideas (none dropped)
@@ -192,9 +191,9 @@ history and the decision log, entries 537 to 602.)
 - **For Claude: H-1 v36** (RAT-139, entry 654): `doc/HANDOVER/Claude_Primary_Handover_H1_v36.md` (SHA-256
   `a6d6eca069ee6447ab61f91571b5acec7ada5c98edac6d86f6996972e3dc47bb`) and its blurb beside it (SHA-256
   `4604390642a8df85e51c9c3a3bd7026d5da1975630c70eb97f25ad8fd9f0992a`). H-1 v35 (RAT-135) is history.
-- **For the reviewer: H-2 v36** (RAT-138, entry 652): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v36_20261203.md`
-  (SHA-256 `66d89012fda7d701daef90e701770b6627c217a3c47d4ae1215cd2183abe595a`) and its blurb beside it (SHA-256
-  `448317dac55ada7d124ab99995137c26842cfdb2f5f35c9d7c10b9ed17bf0890`). H-2 v35 (RAT-137) is history.
+- **For the reviewer: H-2 v37** (RAT-143, entry 663): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v37_20261204.md`
+  (SHA-256 `0f7035afc043f7ad054f36a47b09b4d77b97e0c86fc7ef16adb7b7207dac56ba`) and its blurb beside it (SHA-256
+  `8530e292908a4ca31b821ff73607e6702e918419abbe25175cdfc26e6f6fc3b9`). H-2 v36 (RAT-138) is history.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
