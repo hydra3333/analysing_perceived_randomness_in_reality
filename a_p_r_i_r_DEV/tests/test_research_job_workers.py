@@ -108,8 +108,53 @@ def reply_raised_badly(variant, target, token):
     return dict(_good(variant, target, token), kind='raised', error=None, trace='y')
 
 
+def _content(variant, target, token, change):
+    reply = _good(variant, target, token)
+    if reply.get('kind') == 'answer':
+        reply = dict(reply, content=change(dict(reply['content'])))
+    return reply
+
+
+def reply_without_detail(variant, target, token):
+    reply = _good(variant, target, token)
+    reply.pop('detail', None)
+    return reply
+
+
+def reply_record_without_top(variant, target, token):
+    def change(content):
+        if content.get('status') == 'FORECAST':
+            content['barrels'] = dict(content['barrels'], MAIN={key: value for key, value in
+                                                                content['barrels']['MAIN'].items() if key != 'top'})
+        return content
+    return _content(variant, target, token, change)
+
+
+def reply_no_barrels(variant, target, token):
+    return _content(variant, target, token, lambda content: dict(content, barrels={})
+                    if content.get('status') == 'FORECAST' else content)
+
+
+def reply_bad_digest(variant, target, token):
+    return _content(variant, target, token, lambda content: dict(content, permitted_view_digest='not a digest'))
+
+
+def reply_float_target(variant, target, token):
+    return _content(variant, target, token, lambda content: dict(content, target=float(target)))
+
+
+def reply_whole_number_seconds(variant, target, token):
+    return dict(_good(variant, target, token), seconds=1)
+
+
+def reply_huge_seconds(variant, target, token):
+    return dict(_good(variant, target, token), seconds=10 ** 400)
+
+
 PLANTED_REPLIES = (reply_none, reply_unknown_kind, reply_other_target, reply_other_configuration,
-                   reply_unknown_status, reply_bad_seconds, reply_raised_for_another_snapshot, reply_raised_badly)
+                   reply_unknown_status, reply_bad_seconds, reply_raised_for_another_snapshot, reply_raised_badly,
+                   reply_without_detail, reply_record_without_top, reply_no_barrels, reply_bad_digest,
+                   reply_float_target, reply_whole_number_seconds, reply_huge_seconds)
 
 
 def recorder():
@@ -344,9 +389,6 @@ class LockKeptTests(fx.JobCase):
         self.assertFalse(path.exists())
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 class RepliesCheckedTests(fx.JobCase):
     """S2-C01: a reply that is not what the task should give is a failure of the workers, never of the method."""
@@ -381,23 +423,35 @@ class RepliesCheckedTests(fx.JobCase):
         finally:
             research_job.ForecastFeed.TASK = original
 
-    def test_results_shared_wrongly_stop_the_job(self):
-        tree = self.tree(variants=('TOY_A_V1',))
-        fx.with_workers(tree, 2)
-        original = work_pool.Workers.share
+    def test_results_shared_wrongly_stop_the_job_even_after_a_good_job_in_the_same_process(self):
+        changes = {'another version': lambda value: dataclasses.replace(value, version=value.version + 1),
+                   'another last draw': lambda value: dataclasses.replace(value, last_draw=value.last_draw - 1),
+                   'bytes changed': lambda value: dataclasses.replace(value, raw=value.raw + b'1161,x\n')}
+        for name, change in changes.items():
+            for workers in (1, 2):
+                with self.subTest(change=name, workers=workers):
+                    tree = self.tree(variants=('TOY_A_V1',), name=f'shared_{len(name)}_{workers}')
+                    fx.with_workers(tree, workers)
+                    pristine = self.root / f'pristine_{len(name)}_{workers}'
+                    shutil.copytree(tree, pristine)
+                    self.assertEqual(fx.run_job(tree)[0], 0)            # the same results, checked once already
+                    shutil.rmtree(tree)
+                    shutil.copytree(pristine, tree)
+                    original = work_pool.Workers.share
 
-        def other_results(self, key, value):
-            if isinstance(value, forecast_engine.ResultsOnFile):
-                value = dataclasses.replace(value, version=value.version + 1)
-            original(self, key, value)
-        work_pool.Workers.share = other_results
-        try:
-            backup, calls = recorder()
-            code, said = fx.run_job(tree, backup=backup)
-        finally:
-            work_pool.Workers.share = original
-        self.assertEqual(code, research_job.EXIT_WORKERS_FAILED, said)
-        self.assertTrue(any('SnapshotRefused' in line for line in said), said)
+                    def other_results(self, key, value, change=change):
+                        if isinstance(value, forecast_engine.ResultsOnFile):
+                            value = change(value)
+                        original(self, key, value)
+                    work_pool.Workers.share = other_results
+                    try:
+                        backup, calls = recorder()
+                        code, said = fx.run_job(tree, backup=backup)
+                    finally:
+                        work_pool.Workers.share = original
+                    self.assertEqual(code, research_job.EXIT_WORKERS_FAILED, said)
+                    self.assertTrue(any('SnapshotRefused' in line for line in said), said)
+                    self.assertEqual(fx.list_lines(tree, 'E_901', 'TOY_A_V1'), [])
 
 
 class InterruptedWritingTests(fx.JobCase):
@@ -448,8 +502,9 @@ class InterruptedWritingTests(fx.JobCase):
             if sys.exc_info()[0] is not None:
                 raise OSError('planted: the disk refused')
             original(listed)
-        cases = (('stop', None, research_job.EXIT_STOPPED_BY_OWNER),
-                 ('dies', DIES_IN_A_WORKER.replace('@@AT@@', '1150'), research_job.EXIT_WORKERS_FAILED))
+        # The owner's stop only: whether a worker's death is seen while a list is open in the draw depends on
+        # timing; sync_touched itself treats every stop on its way alike (its own test below covers that).
+        cases = (('stop', None, research_job.EXIT_STOPPED_BY_OWNER),)
         for name, plant, expected in cases:
             with self.subTest(case=name):
                 tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'), name=f'sync_{name}')
@@ -472,6 +527,79 @@ class InterruptedWritingTests(fx.JobCase):
                 self.assertTrue(any('may not be on the disk yet' in line for line in said), said)
 
 
+class StopWhileSyncingTests(fx.JobCase):
+    """S2-R02: a Ctrl+C while the lists are being synced never leaves a list untried."""
+
+    def run_with_sync(self, tree: Path, sync_fault) -> tuple:
+        original, tried = lists.sync_list, []
+
+        def sync(listed):
+            tried.append(listed.path)
+            sync_fault(len(tried))
+            original(listed)
+        lists.sync_list = sync
+        try:
+            backup, calls = recorder()
+            code, said = fx.run_job(tree, backup=backup)
+        finally:
+            lists.sync_list = original
+        return code, said, tried, calls
+
+    def test_the_first_ctrl_c_during_syncing_still_tries_every_list(self):
+        tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'))
+        fx.with_workers(tree, 2)
+
+        def first_call(count):
+            if count == 1:
+                raise KeyboardInterrupt
+        code, said, tried, calls = self.run_with_sync(tree, first_call)
+        self.assertEqual(code, research_job.EXIT_STOPPED_BY_OWNER, said)
+        self.assertEqual(len(tried), 2, 'a list was left untried after the Ctrl+C')
+        self.assertEqual(calls, [])
+
+    def test_a_ctrl_c_while_a_worker_failure_is_on_its_way_changes_nothing(self):
+        tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'))
+        path = fx.method_folder(tree, 'E_901', 'TOY_B_V1') / 'method.py'
+        path.write_text(path.read_text(encoding='ascii') + DIES_IN_A_WORKER.replace('@@AT@@', '1150'),
+                        encoding='ascii')
+        fx.with_workers(tree, 2)
+        def while_stopping(count):
+            if sys.exc_info()[0] is not None:
+                raise KeyboardInterrupt
+        code, said, tried, calls = self.run_with_sync(tree, while_stopping)
+        self.assertEqual(code, research_job.EXIT_WORKERS_FAILED, said)
+        self.assertEqual(calls, [])
+
+    def test_sync_touched_tries_every_list_and_keeps_the_stop_it_was_given(self):
+        class Listed:
+            def __init__(self, name):
+                self.path = Path(name)
+        warned, tried = [], []
+
+        class JobLike:
+            def warn(self, text):
+                warned.append(text)
+        original = lists.sync_list
+
+        def sync(listed):
+            tried.append(listed.path.name)
+            if len(tried) % 3 == 1:
+                raise KeyboardInterrupt
+            if len(tried) % 3 == 2:
+                raise OSError('planted')
+        lists.sync_list = sync
+        try:
+            touched = [Listed('a'), Listed('b'), Listed('c')]
+            research_job.sync_touched(JobLike(), touched, stopping=True)        # a stop on its way: nothing raised
+            self.assertEqual(tried, ['a', 'b', 'c'])
+            with self.assertRaises(KeyboardInterrupt):                         # no stop on its way: kept, then raised
+                research_job.sync_touched(JobLike(), touched, stopping=False)
+            self.assertEqual(tried[3:], ['a', 'b', 'c'])
+            self.assertEqual(len(warned), 2, 'each failed sync is said')
+        finally:
+            lists.sync_list = original
+
+
 class LateStopAndLockTests(fx.JobCase):
 
     def test_a_stop_during_the_backup_says_what_was_done(self):
@@ -483,6 +611,48 @@ class LateStopAndLockTests(fx.JobCase):
         self.assertEqual(code, research_job.EXIT_STOPPED_BY_OWNER)
         self.assertIn('the job log line was written; the backup after the job was begun', said[-1])
         self.assertTrue((tree / research_job.JOB_LOG).exists())
+
+    def test_a_stop_in_the_closing_lines_after_a_failed_backup_says_it_was_not_made(self):
+        tree = self.tree(variants=('TOY_A_V1',))
+
+        def backup(settings, why, moment):
+            raise RuntimeError('planted: the backup folder is full')
+        stopped, said = [], []
+
+        def say(line):
+            said.append(line)
+            if line.startswith('RESEARCH JOB - END') and not stopped:
+                stopped.append(line)
+                raise KeyboardInterrupt
+        with fx.ImportPath(tree):
+            code = research_job.run(tree, (GAME,), no_update=True, now=lambda: fx.FIXED_TIME, say=say, backup=backup,
+                                    update=fx.never_the_real_updater)
+        self.assertEqual(code, research_job.EXIT_STOPPED_BY_OWNER)
+        self.assertIn('the backup after the job was NOT made', said[-1])
+
+    def test_a_stop_in_the_closing_lines_of_a_worker_failure_says_what_was_done(self):
+        tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'))
+        path = fx.method_folder(tree, 'E_901', 'TOY_B_V1') / 'method.py'
+        path.write_text(path.read_text(encoding='ascii') + DIES_IN_A_WORKER.replace('@@AT@@', '1150'),
+                        encoding='ascii')
+        fx.with_workers(tree, 2)
+        stopped, said = [], []
+
+        def say(line):
+            said.append(line)
+            if line.startswith('RESEARCH JOB - END') and not stopped:
+                stopped.append(line)
+                raise KeyboardInterrupt
+        with fx.ImportPath(tree):
+            code = research_job.run(tree, (GAME,), no_update=True, now=lambda: fx.FIXED_TIME, say=say,
+                                    backup=fx.backup_left_out, update=fx.never_the_real_updater)
+        self.assertEqual(code, research_job.EXIT_STOPPED_BY_OWNER)
+        self.assertIn('the worker processes had failed (see above); the job log line was written', said[-1])
+
+    def test_a_lock_that_cannot_be_read_is_kept(self):
+        self.assertFalse(tree_lock.marked_kept(self.root / 'no such lock'))
+        (self.root / 'a folder, not a file').mkdir()
+        self.assertTrue(tree_lock.marked_kept(self.root / 'a folder, not a file'))
 
     def test_an_unproved_end_under_an_installs_lock_keeps_it_even_if_nothing_can_be_said(self):
         tree = self.tree(variants=('TOY_A_V1',))
@@ -509,3 +679,7 @@ class LateStopAndLockTests(fx.JobCase):
         self.assertEqual(code, tree_lock.EXIT_LOCK_KEPT)
         self.assertTrue(path.exists(), 'the install released its lock')
         self.assertIn(tree_lock.KEPT_MARK, path.read_text(encoding='ascii'))
+
+
+if __name__ == '__main__':
+    unittest.main()

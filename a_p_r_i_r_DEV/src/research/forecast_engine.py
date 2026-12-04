@@ -39,7 +39,7 @@ from _common.contract_records import record_digest
 from _common.contract_task import MethodTask, permitted_view_digest
 from _common.game_profiles import get_profile
 from research.method_api import MethodFailed
-from research.reader import ResultsOnFile, permitted_view
+from research.reader import ResultsOnFile, ResultsRefused, check_results_bytes, permitted_view
 from research.readout import ReadoutRefused, method_facing_record, read_out
 from research.variant_folders import Variant, load_method, read_variant
 from research.work_pool import shared
@@ -150,7 +150,8 @@ ANSWER, RAISED, NOT_LOADED = 'answer', 'raised', 'not loaded'
 # The methods this process has loaded for forecast_task, with the fingerprint of the files it found:
 # {(folder, the fingerprint the job expects): (module, fingerprint found)}.
 _LOADED: dict = {}
-# The snapshots this process has checked, by token: each is checked once, not for every target.
+# The snapshots this process has checked, by token. Every share has a token of its own (it ends with a word made
+# for that share), so a snapshot shared again, or another one, is checked again; one check per share, not per target.
 _CHECKED: set = set()
 
 
@@ -159,21 +160,32 @@ class SnapshotRefused(ValueError):
     of a method: the task raises it, and the job stops (PoolFatal)."""
 
 
-def snapshot_token(results: ResultsOnFile) -> str:
-    """The name under which a job shares a game's results with its workers: it names the game, the version and
-    the SHA-256 of the bytes, for example 'results POWERBALL version 3 sha256 9c1f...'."""
-    return f'results {results.game_id} version {results.version} sha256 {results.sha256}'
+def snapshot_token(results: ResultsOnFile, share: str) -> str:
+    """The name under which a job shares a game's results with its workers: it names the game, the version, the
+    draws and the SHA-256 of the bytes, and ends with `share`, a word made for this one share, for example
+    'results POWERBALL version 3 draws 1144-1593 sha256 9c1f... share 5e0a17c2'."""
+    return (f'results {results.game_id} version {results.version} draws {results.first_draw}-{results.last_draw} '
+            f'sha256 {results.sha256} share {share}')
 
 
 def check_snapshot(token: str, results) -> None:
-    """Check once per process that what was shared under a token is the game's results it names: a ResultsOnFile
-    whose game, version and digest the token gives, and whose bytes have that digest. Refuses (SnapshotRefused)."""
+    """Check, once for each share, that what was shared under a token is the game's results it names: a
+    ResultsOnFile whose game, version, draws and digest the token gives, whose bytes have that digest, and whose
+    bytes are a whole results file of the game running from its first draw to that last draw (read from the bytes
+    shared; no file is read). Refuses (SnapshotRefused)."""
     if token in _CHECKED:
         return
-    if not isinstance(results, ResultsOnFile) or snapshot_token(results) != token:
+    if (type(results) is not ResultsOnFile or type(results.raw) is not bytes
+            or snapshot_token(results, token.rsplit(' ', 1)[-1]) != token):
         raise SnapshotRefused(f'what was shared under "{token}" is not those results')
     if hashlib.sha256(results.raw).hexdigest() != results.sha256:
         raise SnapshotRefused(f'the results shared under "{token}" do not have the digest they name')
+    try:
+        last = check_results_bytes(results.raw, results.game_id, 'the results shared')
+    except ResultsRefused as refusal:
+        raise SnapshotRefused(str(refusal)) from None
+    if last != results.last_draw or results.first_draw != get_profile(results.game_id).first_draw:
+        raise SnapshotRefused(f'the results shared under "{token}" do not hold the draws they name')
     _CHECKED.add(token)
 
 

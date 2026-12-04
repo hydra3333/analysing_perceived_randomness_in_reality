@@ -60,6 +60,8 @@ from __future__ import annotations
 import argparse
 import math
 import platform
+import re
+import secrets
 import shutil
 import traceback
 from collections import Counter
@@ -71,6 +73,7 @@ from pathlib import Path
 from research import backup as backups
 from research import code_identity, method_flags, ov1_ledger, science_identity
 from research import variant_lists as lists
+from _common.game_profiles import get_profile
 from research.forecast_engine import (ANSWER, FORECAST, FORECAST_REPLY_SCHEMA, INSUFFICIENT_HISTORY, METHOD_FAILED,
                                       NO_FORECAST, NOT_LOADED, RAISED, content_digest, snapshot_token,
                                       view_digest_for)
@@ -383,6 +386,91 @@ def open_game(job: Job, game_id: str) -> GameRecords:
     return records
 
 
+# A SHA-256 as the lines hold it.
+DIGEST_PATTERN = re.compile('[0-9a-f]{64}')
+# The keys of a TARGET line's content, and of each barrel of a FORECAST (forecast_engine.compute_target).
+TARGET_KEYS = ('game', 'family', 'variant', 'target', 'permitted_view_digest', 'configuration', 'seed', 'status')
+BARREL_KEYS = ('label_low', 'label_high', 'selected_count', 'scores', 'ranking', 'top', 'worst')
+
+
+def proper_seconds(seconds) -> bool:
+    """True if a calculation's time is a finite float of zero or more (what forecast_task gives)."""
+    return type(seconds) is float and math.isfinite(seconds) and seconds >= 0
+
+
+def target_content_fault(content, detail, game_id: str, variant, draw: int) -> str:
+    """'' if a worker's answer has the shape of this method's TARGET-line content for this draw, as
+    forecast_engine.compute_target makes it, else what is wrong. The shape only: the readout in the worker
+    remains the authority on the figures. It is checked before anything is written."""
+    if type(content) is not dict:
+        return 'it is not a record'
+    status = content.get('status')
+    expected = set(TARGET_KEYS) | ({'barrels'} if type(status) is str and status == FORECAST else {'reason'})
+    if set(content) != expected:
+        return f'its fields are {sorted(content)}'
+    if (type(content['game']) is not str or type(content['family']) is not str or type(content['variant']) is not str
+            or type(content['target']) is not int
+            or (content['game'], content['family'], content['variant'], content['target'])
+            != (game_id, variant.family, variant.variant, draw)):
+        return 'it is for another game, method or draw'
+    digest = content['permitted_view_digest']
+    if type(digest) is not str or not DIGEST_PATTERN.fullmatch(digest):
+        return 'its permitted-view digest is not a digest'
+    if type(content['configuration']) is not dict or content['configuration'] != {
+            'variant_fingerprint': variant.fingerprint}:
+        return 'it names another configuration of the method'
+    if content['seed'] is not None:
+        return 'it has a seed'
+    if type(status) is not str:
+        return 'its status is not text'
+    if status == NO_FORECAST:
+        if type(content['reason']) is not str or content['reason'] not in (INSUFFICIENT_HISTORY, METHOD_FAILED):
+            return 'a NO_FORECAST without one of its two reasons'
+        if (detail is None) != (content['reason'] == INSUFFICIENT_HISTORY) or not (
+                detail is None or type(detail) is str):
+            return 'its detail does not go with its reason'
+    elif status == FORECAST:
+        if detail is not None:
+            return 'a FORECAST with a detail'
+        why = barrels_fault(content['barrels'], game_id)
+        if why:
+            return why
+    else:
+        return 'it is neither a FORECAST nor a NO_FORECAST'
+    try:
+        content_digest(content)
+    except Exception as fault:
+        return f'it cannot be written as a line ({type(fault).__name__})'
+    return ''
+
+
+def barrels_fault(barrels, game_id: str) -> str:
+    """'' if a FORECAST's barrels are the game's barrels, each with its fields and lengths, else what is wrong."""
+    profile = get_profile(game_id)
+    if type(barrels) is not dict or set(barrels) != {barrel.barrel_id for barrel in profile.barrels}:
+        return 'its barrels are not the game\'s'
+    for barrel in profile.barrels:
+        record = barrels[barrel.barrel_id]
+        if type(record) is not dict or set(record) != set(BARREL_KEYS):
+            return f'barrel {barrel.barrel_id} has not its fields'
+        numbers = list(range(barrel.low, barrel.high + 1))
+        if any(type(record[key]) is not int for key in ('label_low', 'label_high', 'selected_count')) or (
+                record['label_low'], record['label_high'], record['selected_count']) != (
+                barrel.low, barrel.high, barrel.selected):
+            return f'barrel {barrel.barrel_id} has another range or count'
+        scores, ranking = record['scores'], record['ranking']
+        if (type(scores) is not list or len(scores) != len(numbers)
+                or any(type(score) not in (int, float) for score in scores)):
+            return f'barrel {barrel.barrel_id} has not one score for each number'
+        if (type(ranking) is not list or any(type(number) is not int for number in ranking)
+                or sorted(ranking) != numbers):
+            return f'barrel {barrel.barrel_id} has not a ranking of its numbers'
+        if (record['top'] != ranking[:barrel.selected]
+                or record['worst'] != list(reversed(ranking))[:barrel.selected]):
+            return f'barrel {barrel.barrel_id} has a TOP or WORST that is not its ranking\'s'
+    return ''
+
+
 class ForecastFeed:
     """The forecasts of one game, calculated by the job's workers a little ahead and handed to append_forecasts one
     at a time, in the order a one-process job computes them (the design's 1.7 and 2.3).
@@ -398,7 +486,8 @@ class ForecastFeed:
     The design's 1.6 asks each task and reply to carry the phase, the game, the snapshot token, a task number and
     a schema number: the task number is work_pool's (checked there); the phase is the task's function
     (forecast_task); the reply carries the schema, the method, the target and the token, which names the game, the
-    results' version and their digest (forecast_engine.snapshot_token), and every one is checked here (check_reply).
+    results' version, draws and digest and a word made for this share (forecast_engine.snapshot_token), and every
+    one is checked here (check_reply).
     """
     # The function each task runs. Only the tests change it, to plant a malformed reply.
     TASK = ('research.forecast_engine', 'forecast_task')
@@ -409,7 +498,7 @@ class ForecastFeed:
         results = records.results
         self.not_loaded = {}                    # identity: (the fault's text, its traceback text)
         self.answers = {}                       # (identity, draw): (task, reply), taken and not yet used
-        self.token = snapshot_token(results)
+        self.token = snapshot_token(results, secrets.token_hex(6))      # a word of its own for each share
         self.timing = job.timings.setdefault(records.game_id, {'methods': {}, 'dropped': [0, 0.0]})
         job.workers.share(self.token, results)
         self.stream = job.workers.run(self._tasks(lowest, results.last_draw + 1), f'{records.game_id} forecasts')
@@ -483,27 +572,20 @@ class ForecastFeed:
         if value.get('fingerprint') != variant.fingerprint:
             refuse(f'a worker loaded other files of the method than the job found (fingerprint '
                    f'{value.get("fingerprint")}, not {variant.fingerprint}).')
-        seconds = value.get('seconds')
-        if type(seconds) not in (int, float) or not math.isfinite(seconds) or seconds < 0:
+        if not proper_seconds(value.get('seconds')):
             refuse('the worker\'s reply gives no proper calculation time.')
         if value['kind'] == RAISED:
             if type(value.get('error')) is not str or type(value.get('trace')) is not str:
                 refuse('the worker\'s report of a failed calculation is not well formed.')
             return value
-        content, detail = value.get('content'), value.get('detail')
-        if type(content) is not dict or not (detail is None or type(detail) is str):
+        if 'detail' not in value or 'content' not in value:
             refuse('the worker\'s answer is not well formed.')
-        if (content.get('game'), content.get('family'), content.get('variant'), content.get('target')) != (
-                self.records.game_id, variant.family, variant.variant, draw):
-            refuse('the answer is for another game, method or draw.')
-        if content.get('configuration') != {'variant_fingerprint': variant.fingerprint}:
-            refuse('the answer names another configuration of the method.')
-        status = content.get('status')
-        if not ((status == FORECAST and type(content.get('barrels')) is dict)
-                or (status == NO_FORECAST and content.get('reason') in (INSUFFICIENT_HISTORY, METHOD_FAILED))):
-            refuse('the answer is neither a FORECAST nor a NO_FORECAST with its reason.')
-        if (not self.job.workers.inline and content.get('permitted_view_digest')
-                != view_digest_for(variant, self.records.results, draw)):
+        content, detail = value['content'], value['detail']
+        why = target_content_fault(content, detail, self.records.game_id, variant, draw)
+        if why:
+            refuse(f'the answer is not a TARGET line\'s content for it: {why}.')
+        if (not self.job.workers.inline
+                and content['permitted_view_digest'] != view_digest_for(variant, self.records.results, draw)):
             refuse(f'the answer was not computed from the draws before {draw} on file here.')
         return value
 
@@ -521,9 +603,10 @@ class ForecastFeed:
             self._dropped(self.answers.pop(key)[1])
 
     def _dropped(self, reply) -> None:
-        """Count an answer received and not used (its scientific content is not looked at)."""
+        """Count an answer received and not used (its scientific content is not looked at; a time that is not a
+        proper one is left out)."""
         value = reply.value if reply.ok else None
-        if type(value) is dict and type(value.get('seconds')) in (int, float) and math.isfinite(value['seconds']):
+        if type(value) is dict and proper_seconds(value.get('seconds')):
             self.timing['dropped'][0] += 1
             self.timing['dropped'][1] += value['seconds']
 
@@ -537,23 +620,32 @@ class ForecastFeed:
 
 
 def sync_touched(job: Job, touched: list, stopping: bool) -> None:
-    """Make durable every list a loop appended to, trying every one. If a sync fails: while a stop is already on
-    its way (the owner's Ctrl+C, a failure of the workers, a fault), say so for each list and let the stop go on;
-    otherwise raise the first failure, an ordinary fault of the game, as before."""
-    failures = []
+    """Make durable every list a loop appended to, trying every one, whatever happens on the way.
+
+    stopping: True if a stop is already on its way (the owner's Ctrl+C, a failure of the workers, a fault); it
+    goes on unchanged afterwards: a failing sync is only said, and a further Ctrl+C here is ignored (the design's
+    6.3). With no stop on its way, a Ctrl+C here is kept until every list has been tried and then goes on; if none
+    came, the first failing sync is raised, an ordinary fault of the game, as before. A list whose sync failed is
+    said, never claimed durable.
+    """
+    failures, pressed = [], None
     for listed in touched:
         try:
             lists.sync_list(listed)
+        except KeyboardInterrupt as stop:
+            pressed = pressed or stop
         except Exception as fault:
             failures.append((listed, fault))
-    if failures and not stopping:
+    if failures and not stopping and pressed is None:
         raise failures[0][1]
     for listed, fault in failures:
         try:
             job.warn(f'{listed.path}: its last lines may not be on the disk yet ({type(fault).__name__}: {fault}). '
                      f'The next job reads the file as it is and completes it.')
-        except Exception:
+        except BaseException:
             pass
+    if pressed is not None and not stopping:
+        raise pressed
 
 
 def append_forecasts(job: Job, records: GameRecords, draw: int, feed: ForecastFeed) -> None:
@@ -830,9 +922,10 @@ def run(tree_root: Path, games, *, no_update: bool = False, rebuild=(), rebuild_
         return EXIT_STOPPED_BY_OWNER
 
 
-def back_up_after_the_job(job: Job, started: str) -> None:
+def back_up_after_the_job(job: Job, started: str) -> bool:
     """The job's last step: a backup of the tree, made while the job still holds the lock. If it cannot be made
-    the job says so loudly and notes it in the job log; what the job computed stands (scheme section 7)."""
+    the job says so loudly and notes it in the job log; what the job computed stands (scheme section 7).
+    Returns True if the backup was made."""
     try:
         path = job.backup(job.settings, 'after job', job.now().astimezone())
     except Exception as fault:                  # a backup that fails must not undo or hide the job's work
@@ -842,8 +935,9 @@ def back_up_after_the_job(job: Job, started: str) -> None:
                  f'put right, make one with Backup.bat.')
         with open(job.settings.tree_root / JOB_LOG, 'ab') as stream:
             stream.write(lists.record_bytes({'started': started, 'note': job.failed[-1]}))
-        return
+        return False
     job.say(f'Backup made: {path}')
+    return True
 
 
 def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_all: bool, now, say, checkpoint,
@@ -888,8 +982,10 @@ def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_
         write_job_log(job, games, started, endings, how)        # before the backup, so that the backup holds it
         done = ('the job log line was written; the backup after the job was begun and may not be whole: look in the '
                 'backup folder, and make one with Backup.bat if it is not there.')
-        back_up_after_the_job(job, started)
-        done = 'the job log line and the backup after the job were made; only the closing lines were cut short.'
+        made = back_up_after_the_job(job, started)
+        done = (('the job log line and the backup after the job were made' if made else
+                 'the job log line was written, and the backup after the job was NOT made (see the warning above)')
+                + '; only the closing lines were cut short.')
         say(f'RESEARCH JOB - END - {job.local_time()} - the {settings.role} tree at {settings.tree_root}')
         for ending in endings:
             say(ending)
@@ -914,15 +1010,18 @@ def end_after_worker_failure(job: Job, games, started: str, endings: list, fatal
               f'already written stands; the workers have ended. No backup was made. Running the same command again '
               f'continues from there.')
     endings.append(ending)
+    done = 'the job log line may or may not have been written; no backup was made.'
     try:
         write_job_log(job, games, started, endings, 'stopped: the worker processes failed (pool-fatal)')
+        done = ('the worker processes had failed (see above); the job log line was written; no backup was made; only '
+                'the closing lines were cut short.')
+        job.say(f'RESEARCH JOB - END - {job.local_time()} - the {job.settings.role} tree at {job.settings.tree_root}')
+        for line in endings:
+            job.say(line)
+        for warning in job.warnings:
+            job.say(f'WARNING (said again): {warning}')
     except KeyboardInterrupt:
-        raise StoppedLate('the job log line may or may not have been written; no backup was made.') from None
-    job.say(f'RESEARCH JOB - END - {job.local_time()} - the {job.settings.role} tree at {job.settings.tree_root}')
-    for line in endings:
-        job.say(line)
-    for warning in job.warnings:
-        job.say(f'WARNING (said again): {warning}')
+        raise StoppedLate(done) from None
     return EXIT_WORKERS_FAILED
 
 

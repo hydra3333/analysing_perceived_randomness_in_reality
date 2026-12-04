@@ -15210,3 +15210,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S2_Corrections_v0_1_20261204.md`. Next: the reviewer's focused
   recheck; S3 only after it.
 - Next numbers: EX_334 (Claude's); entry 676; RAT-144; task T035.
+
+## 676. 4 December 2026, 17:55 - S2 round 2 for the recheck (S2-R01 to S2-R03; C05 kept)
+
+- **The reviewer (commit `f23a03c`):** S2 focused recheck CONDITIONAL PASS, S2-R01 to S2-R03; `work_pool.py`
+  verified unchanged again.
+- **Done:** a worker's answer must have the exact shape of its TARGET content (fields, types, the game's barrels and
+  their fields, a digest, a present detail, a proper float time) before anything is written; each share of the
+  results has a token of its own naming the draws, and is checked once for that share (also at one worker and in
+  the same process again); every list is tried when a Ctrl+C lands during syncing, and a stop on its way is never
+  changed; an unreadable lock is kept; the closing lines after a failed backup or a worker failure say truthfully
+  what was done. `work_pool.py` untouched. 25 job-worker tests OK (three runs); whole DEV suite 1087 tests OK.
+- **Covering note:** `exchange/Claude_Multiprocessing_S2_Corrections_v0_2_20261204.md`. Next: the reviewer's
+  recheck; S3 only after it.
+- Next numbers: EX_334 (Claude's); entry 677; RAT-144; task T035.

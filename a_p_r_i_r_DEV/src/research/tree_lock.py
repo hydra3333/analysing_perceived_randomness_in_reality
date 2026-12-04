@@ -206,11 +206,14 @@ class HeldLock:
 
 
 def marked_kept(path: Path) -> bool:
-    """True if a lock file holds KEPT_MARK (a job under it could not prove its workers ended)."""
+    """True if a lock file holds KEPT_MARK (a job under it could not prove its workers ended), or cannot be read:
+    a lock that cannot be read is left in place, to be safe. False if there is no such file."""
     try:
         return KEPT_MARK.encode('ascii') in Path(path).read_bytes()
-    except OSError:
+    except FileNotFoundError:
         return False
+    except OSError:
+        return True
 
 
 def tree_lock(tree_root: Path, purpose: str, when: str, held_key: str | None = None):
