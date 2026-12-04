@@ -35,6 +35,10 @@ def ranking_text(tree: Path, draw: int, sort_identity: str = 'MR7.MAIN.Z') -> st
     return fx.report_text(tree, ranking_reports.text_name(GAME, draw, sort))
 # Words the engine's own files must never hold: it starts no program and opens no connection.
 FORBIDDEN_IMPORTS = ('subprocess', 'socket', 'urllib', 'http', 'requests', 'ftplib', 'smtplib', 'multiprocessing')
+# The one engine file that may import multiprocessing: it starts the job's own worker processes (the
+# multiprocessing design, doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md, RAT-140; the amended hard
+# rule, RAT-141). Every other engine file is still refused it, and none may import subprocess.
+WORKER_FILE = 'work_pool.py'
 FORBIDDEN_CALLS = ('system', 'popen', 'startfile', 'spawnl', 'spawnv', 'execl', 'execv', 'kill')
 
 
@@ -680,6 +684,8 @@ class StartingAndStopping(fx.JobCase):
                 elif isinstance(node, ast.ImportFrom):
                     names = [node.module or '']
                 for name in names:
+                    if path.name == WORKER_FILE and name.split('.')[0] == 'multiprocessing':
+                        continue    # the one file allowed to start the job's own workers (RAT-140, RAT-141)
                     self.assertNotIn(name.split('.')[0], FORBIDDEN_IMPORTS, f'{path.name} imports {name}')
                 if isinstance(node, ast.Attribute):
                     self.assertNotIn(node.attr, FORBIDDEN_CALLS, f'{path.name} uses .{node.attr}')

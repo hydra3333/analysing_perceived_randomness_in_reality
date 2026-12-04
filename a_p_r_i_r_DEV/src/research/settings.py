@@ -2,10 +2,14 @@ r"""A tree's settings file, ENVIRONMENT.ini: reading it, and how a tree knows wh
 
 What this file is for
     Every tree (DEV, QA, PROD) has one small settings file at its root, of the same form in all three: the
-    tree's own role, and for each of the three roles where that tree lies and where its backups go.
+    tree's own role, and for each of the three roles where that tree lies and where its backups go. One line is
+    optional and the tree's own: "workers", how many worker processes its jobs use (the multiprocessing design,
+    doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md, RAT-140, section 7.1). It is never copied between
+    trees and has nothing to do with where trees lie.
 
         [environment]
         role = QA
+        workers = 2                   (optional: the job's worker processes; absent means 2)
         [DEV]
         tree_root = E:\...\a_p_r_i_r_DEV
         backup_root = T:\a_p_r_i_r_backups\DEV
@@ -65,9 +69,18 @@ class TreeSettings:
     """What a tree's settings file says.
 
     role: this tree's own role, 'DEV', 'QA' or 'PROD'.  places: {role: TreePlace} for all three roles.
+    workers: the number the file gives under [environment] workers, or None if it gives none.
     """
     role: str
     places: dict
+    workers: int | None = None
+
+    @property
+    def worker_count(self) -> int:
+        """How many worker processes this tree's jobs use: the file's number, or the default when it has none
+        (two, or one on a PC with a single usable processor)."""
+        from research.work_pool import default_workers
+        return self.workers if self.workers is not None else default_workers()
 
     @property
     def tree_root(self) -> Path:
@@ -125,8 +138,10 @@ def settings_from_text(text: str, file_path) -> TreeSettings:
 
     text: the file's text.  file_path: where it came from, for the messages.
     Returns the TreeSettings. Refuses (SettingsRefused), in this order: a text Python's INI reader rejects; a
-    missing section or key; a role that is not DEV, QA or PROD; a path that is relative or not real; two roles
-    with one tree_root, or one tree inside another; a backup folder that is one of the trees or lies inside one.
+    missing section or key; a role that is not DEV, QA or PROD; a workers value that is not a whole number of at
+    least 1; a path that is relative or not real; two roles with one tree_root, or one tree inside another; a
+    backup folder that is one of the trees or lies inside one. (Whether this PC allows that many workers is
+    checked by read_settings, when a tree is entered: a backup's file may come from another PC.)
     """
     parser = configparser.ConfigParser(interpolation=None, delimiters=('=',), strict=True)
     parser.optionxform = str
@@ -146,6 +161,13 @@ def settings_from_text(text: str, file_path) -> TreeSettings:
     role = value('environment', 'role')
     if role not in ROLES:
         raise SettingsRefused(f'{file_path} [environment] role: "{role}" is not one of {", ".join(ROLES)}.')
+    workers = None
+    if parser.has_option('environment', 'workers'):
+        text_value = parser.get('environment', 'workers').strip()
+        if not (text_value.isascii() and text_value.isdigit()) or int(text_value) < 1:
+            raise SettingsRefused(f'{file_path} [environment] workers: "{text_value}" is not a whole number of at '
+                                  f'least 1. Write a number such as 2, or remove the line to use the default.')
+        workers = int(text_value)
     places = {name: TreePlace(_real_absolute_path(value(name, 'tree_root'), f'{file_path} [{name}] tree_root'),
                               _real_absolute_path(value(name, 'backup_root'), f'{file_path} [{name}] backup_root'))
               for name in ROLES}
@@ -161,7 +183,7 @@ def settings_from_text(text: str, file_path) -> TreeSettings:
                 raise SettingsRefused(f'{file_path} [{name}] backup_root: "{places[name].backup_root}" is the {tree} '
                                       f'tree "{places[tree].tree_root}" or lies inside it. A backup folder lies '
                                       f'outside all three trees.')
-    return TreeSettings(role=role, places=places)
+    return TreeSettings(role=role, places=places, workers=workers)
 
 
 def read_settings(tree_folder: Path, must_be: str | None = None) -> TreeSettings:
@@ -173,7 +195,7 @@ def read_settings(tree_folder: Path, must_be: str | None = None) -> TreeSettings
     Returns the TreeSettings, for example TreeSettings(role='QA', places={'DEV': TreePlace(...), 'QA': ..., ...}).
     Refuses (SettingsRefused), in this order: no file ("not a tree"); whatever settings_from_text refuses (rule
     4); a role that is not the ending of the folder's name, or whose tree_root is not this folder (rule 2); a
-    role other than must_be (rule 3).
+    role other than must_be (rule 3); a workers value this PC does not allow.
     """
     folder = Path(tree_folder)
     file_path = folder / SETTINGS_FILE_NAME
@@ -202,6 +224,12 @@ def read_settings(tree_folder: Path, must_be: str | None = None) -> TreeSettings
     if must_be is not None and role != must_be:
         raise SettingsRefused(f'{file_path} [environment] role: this tree is {role}, but the command means the '
                               f'{must_be} tree. Nothing is done.')
+    if read.workers is not None:
+        from research.work_pool import check_workers
+        reason = check_workers(read.workers)
+        if reason:
+            raise SettingsRefused(f'{file_path} [environment] workers: {read.workers}: {reason}. Write a smaller '
+                                  f'number, or remove the line to use the default.')
     return read
 
 
