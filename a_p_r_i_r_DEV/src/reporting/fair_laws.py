@@ -731,16 +731,18 @@ def run_walks(game_id: str, plans, workers, timing: dict | None) -> list:
 def walk_reply(reply, spec) -> dict:
     """Check a walk's reply against the walk asked for: the task ran; the same measure and rounding; a proper time;
     either a LawFault described with the n it happened at (one of the n checked) or none; and exactly the points
-    asked for (for a fault, those before its n), each with two floats. Returns the reply's value; anything else is a
-    failure of the workers (PoolFatal)."""
+    asked for (for a fault, those before its n), each with two finite float tails from 0 to 1 + TOTAL_TOLERANCE (the
+    rounding allowed a probability; nought, a tail that underflowed, is a tail). Types are checked before values are
+    compared. A tail is never changed here. Returns the reply's value; anything else is a failure of the workers
+    (PoolFatal)."""
     from research.work_pool import PoolFatal
     measure, name, *_, checks, points = spec
     if not reply.ok:
         raise PoolFatal(f'a fair-law walk ({measure} {name}) could not run ({reply.error_type}: {reply.error_text}).')
     value = reply.value
     seconds = value.get('seconds') if type(value) is dict else None
-    if (type(value) is not dict or any(type(key) is not str for key in value) or value.get('measure') != measure
-            or type(value.get('measure')) is not str or value.get('name') != name or type(value.get('name')) is not str
+    if (type(value) is not dict or any(type(key) is not str for key in value) or type(value.get('measure')) is not str
+            or type(value.get('name')) is not str or value['measure'] != measure or value['name'] != name
             or type(seconds) is not float or not math.isfinite(seconds) or seconds < 0):
         raise PoolFatal(f'the reply of a fair-law walk ({measure} {name}) is not well formed.')
     wanted = list(points)
@@ -756,6 +758,8 @@ def walk_reply(reply, spec) -> dict:
                    or type(item[2]) is not float or type(item[3]) is not float for item in found)
             or [(item[0], item[1]) for item in found] != wanted):
         raise PoolFatal(f'the reply of a fair-law walk ({measure} {name}) does not give the points asked for.')
+    if not all(math.isfinite(tail) and 0.0 <= tail <= 1.0 + TOTAL_TOLERANCE for item in found for tail in item[2:]):
+        raise PoolFatal(f'a fair-law walk ({measure} {name}) gave a tail that is not a probability.')
     return value
 
 

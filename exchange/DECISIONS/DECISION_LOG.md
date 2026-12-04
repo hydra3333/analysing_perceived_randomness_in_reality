@@ -15346,3 +15346,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   force. Changed: the header and sections 0, 1, 5, 6, 7, 8 and 9 (four lessons of S3 and S4; the numbers).
 - **Ratified as RAT-146** by the owner's word in advance. H-1 v37 stays in `doc/HANDOVER/` as history.
 - Next numbers: EX_334 (Claude's); entry 685; RAT-147; task T035.
+
+## 685. 4 December 2026, 22:30 - S4 corrected for the focused recheck (S4-C01, S4-C02; C05 kept)
+
+- **The reviewer (commit `3252eef`):** S4 CONDITIONAL PASS; the scientific arithmetic, the no-cache architecture and
+  the timing on clean runs accepted; `work_pool.py` and `ov1_numeric.py` verified unchanged. S4-C01: a returned tail
+  was not checked to be a probability, and the measure's type was compared after its value. S4-C02: the walks' time
+  was lost when the reports ended incomplete or the workers failed.
+- **Done:** `walk_reply` checks the identity's types first, then every returned tail finite and from 0 to
+  1 + `TOTAL_TOLERANCE`, else PoolFatal; no tail changed. The research job keeps the walks' timing dict itself and
+  passes it to the reports: said and logged on an ordinary incomplete ending; kept for the log when the workers fail
+  (the exception unchanged; an owner's stop still writes no log). `work_pool.py` untouched.
+- **Tests:** 13 S4 tests OK (three runs); the new ones fail against `5ad08f3`. Whole DEV suite 1111 OK in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S4_Corrections_v0_1_20261204.md`. Next: the reviewer's
+  focused recheck; S5 after it.
+- Next numbers: EX_334 (Claude's); entry 686; RAT-147; task T035.

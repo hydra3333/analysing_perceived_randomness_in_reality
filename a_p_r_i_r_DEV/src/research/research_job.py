@@ -795,19 +795,32 @@ def make_series(job: Job, records: GameRecords) -> list:
 def start_the_reporting_part(job: Job, records: GameRecords, exploratory: list) -> None:
     """The last step of a game's work: the reporting part makes its reports from the records the job holds. A
     fault in it is said loudly and counted (the job then ends "not cleanly"); the forecasts and scores it was
-    given stand, and Run_Reports.bat makes the reports when the cause is put right."""
+    given stand, and Run_Reports.bat makes the reports when the cause is put right.
+
+    The fair-law walks received are timed in a dict the job keeps (S4-C02): said and logged when the reports are
+    made or fail in the ordinary way; only kept for the job log when the workers fail (the job then stops; an
+    owner's stop writes no log)."""
     game_id, written = records.game_id, job.counts[records.game_id]
+    walk_timing = None
     try:
-        from reporting import report_job
-        counts = report_job.make_reports(records, exploratory, job.local_time(), workers=job.workers)
+        from reporting import fair_laws, report_job
+        walk_timing = fair_laws.new_walk_timing()
+        counts = report_job.make_reports(records, exploratory, job.local_time(), workers=job.workers,
+                                         walk_timing=walk_timing)
     except Exception as fault:              # a report that fails must not undo or hide the science
         text = f'{type(fault).__name__}: {fault}'
         job.failed.append(f'{game_id}: the reports were not made: {text}')
         job.warn(f'{game_id}: THE REPORTS WERE NOT MADE ({text}). The forecasts, scores and both OV-1 series '
                  f'stand. When the cause is put right, run Run_Reports.bat.')
+        if walk_timing is not None:
+            say_fair_law_time(job, game_id, walk_timing)
         return
+    except BaseException:                   # the workers failed or the owner stopped: keep what was received
+        if walk_timing is not None:
+            keep_fair_law_time(job, game_id, walk_timing)
+        raise
     written['report files'] += counts['report files']
-    say_fair_law_time(job, game_id, counts)
+    say_fair_law_time(job, game_id, walk_timing)
     if counts['reports removed']:
         job.say(f'{game_id}: {counts["reports removed"]} report files that the records no longer give were removed')
 
@@ -852,17 +865,21 @@ def run_game(job: Job, game_id: str) -> str:
             f'draw {last_draw}; written: {summary}. ' + ov1_ledger.prevailing_status_line(records))
 
 
-def say_fair_law_time(job: Job, game_id: str, counts) -> None:
+def keep_fair_law_time(job: Job, game_id: str, walk_timing: dict) -> None:
+    """Keep a game's fair-law walk time (fair_laws.new_walk_timing's dict: the walks received) for the job log."""
+    job.timings.setdefault(game_id, {'methods': {}, 'dropped': [0, 0.0]})['fair_laws'] = {
+        'walks': walk_timing['walks'], 'seconds': walk_timing['seconds'], 'longest': walk_timing['longest']}
+
+
+def say_fair_law_time(job: Job, game_id: str, walk_timing: dict) -> None:
     """Say how long the reports' fair-law walks (MR1's and MR12's tails, two roundings each) took in a game: the
     walks received, measured where each ran, summed; not the job's elapsed time. Kept for the job log. Nothing is
-    said if no walk was made (no ranking report was made, or none needed a walk)."""
-    walks = counts['fair-law walks']
-    job.timings.setdefault(game_id, {'methods': {}, 'dropped': [0, 0.0]})['fair_laws'] = {
-        'walks': walks, 'seconds': counts['seconds fair-law walks'], 'longest': counts['seconds longest fair-law walk']}
-    if walks:
+    said if no walk was received (no ranking report was made, or none needed a walk)."""
+    keep_fair_law_time(job, game_id, walk_timing)
+    if walk_timing['walks']:
         job.say(f'{game_id}: the fair-law walks\' calculation time, for the walks received, summed where they ran '
-                f'(not the job\'s elapsed time): {walks} walks, {counts["seconds fair-law walks"]:.1f} s (longest '
-                f'{counts["seconds longest fair-law walk"]:.1f} s).')
+                f'(not the job\'s elapsed time): {walk_timing["walks"]} walks, {walk_timing["seconds"]:.1f} s '
+                f'(longest {walk_timing["longest"]:.1f} s).')
 
 
 def say_ov1_time(job: Job, game_id: str, timing: dict) -> None:

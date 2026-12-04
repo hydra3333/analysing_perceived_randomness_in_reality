@@ -25,11 +25,13 @@ import shutil
 import unittest
 from fractions import Fraction
 
+import numpy
+
 import research_fixtures as fx
 from reporting import fair_laws as fl
 from reporting import report_job
 from research import research_job
-from research.work_pool import PoolFatal, Workers
+from research.work_pool import PoolFatal, Reply, Workers
 
 GAME = fx.GAME
 HERE = 'test_research_fair_law_workers'
@@ -119,6 +121,25 @@ a_fault_without_points = changed(lambda reply, arguments: {
     key: value for key, value in dict(reply, fault='planted', fault_at=4).items() if key != 'points'})
 
 
+a_nan_tail = changed(lambda reply, arguments: first_point(reply, lambda point: point[:2] + (math.nan, point[3])))
+an_infinite_tail = changed(lambda reply, arguments: first_point(reply, lambda point: point[:2] + (math.inf, point[3])))
+a_negative_tail = changed(lambda reply, arguments: first_point(reply, lambda point: point[:3] + (-0.25,)))
+a_tail_above_the_rounding = changed(lambda reply, arguments: first_point(
+    reply, lambda point: point[:2] + (1.0 + 1e-6, point[3])))
+a_measure_as_an_array = changed(lambda reply, arguments: dict(reply, measure=numpy.array([reply['measure']] * 2)))
+a_rounding_as_bytes = changed(lambda reply, arguments: dict(reply, name=reply['name'].encode('ascii')))
+
+
+def mr12_up_faults_at_its_first_check(*arguments):
+    """MR12's rounding up fails at the first n it checks, whatever the requests: an ordinary LawFault."""
+    return with_fault(arguments, arguments[7][0]) if arguments[:2] == ('MR12', 'up') else real(*arguments)
+
+
+def mr1_up_is_not_a_reply(*arguments):
+    """MR1's rounding down (the first walk) is good; MR1's rounding up (the second) is not a walk's reply."""
+    return 'not a reply' if arguments[:2] == ('MR1', 'up') else real(*arguments)
+
+
 def raises_something_else(*arguments):
     raise RuntimeError('planted: not a fault of the laws')
 
@@ -137,7 +158,8 @@ for _name, _value in list(globals().items()):
 MALFORMED = (not_a_dict, other_measure, other_rounding, no_seconds, whole_number_seconds, nan_seconds,
              negative_seconds, a_point_missing, a_point_twice, points_reordered, a_whole_number_tail,
              a_point_as_a_list, another_place, an_extra_key, a_fault_at_an_n_not_checked, a_fault_without_words,
-             a_fault_with_later_points, a_fault_without_points, raises_something_else)
+             a_fault_with_later_points, a_fault_without_points, a_nan_tail, an_infinite_tail, a_negative_tail,
+             a_tail_above_the_rounding, a_measure_as_an_array, a_rounding_as_bytes, raises_something_else)
 
 
 class Planted:
@@ -259,6 +281,16 @@ class WalksTests(unittest.TestCase):
                     with self.assertRaises(PoolFatal):
                         answered(make, laws, requests)
 
+    def test_tails_of_nought_and_up_to_the_rounding_allowed_are_accepted_unchanged(self):
+        spec = ('MR1', 'down', [1, 2], [0.5, 0.45], 0.05, 16, 3, [2, 3], [(2, 1), (3, 1)])
+        edge = 1.0 + fl.TOTAL_TOLERANCE
+        value = {'measure': 'MR1', 'name': 'down', 'seconds': 0.5, 'points': [(2, 1, 0.0, edge), (3, 1, edge, 0.0)]}
+        accepted = fl.walk_reply(Reply(ok=True, value=value), spec)
+        self.assertEqual(accepted['points'], [(2, 1, 0.0, edge), (3, 1, edge, 0.0)])
+        for tail in (-5e-324, math.nextafter(edge, 2.0)):
+            with self.subTest(tail=tail), self.assertRaises(PoolFatal):
+                fl.walk_reply(Reply(ok=True, value=dict(value, points=[(2, 1, tail, 0.5), (3, 1, 0.5, 0.5)])), spec)
+
     def test_each_walk_is_timed_and_the_times_are_summed(self):
         laws = fl.laws_of_game('OZLOTTO')
         requests = requests_of(laws)
@@ -298,6 +330,30 @@ class JobWalksTests(fx.JobCase):
         self.assertEqual(logged['fair_law_seconds'][GAME]['walks'], 4)
         self.assertNotIn('seconds', ''.join(path.read_text(encoding='ascii', errors='replace')
                                             for path in (tree / 'results/research').rglob('*.txt')))
+
+    def test_an_incomplete_report_after_its_walks_still_says_and_logs_their_time(self):
+        tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'), name='incomplete')
+        fx.with_workers(tree, 2)
+        with Planted(mr12_up_faults_at_its_first_check):
+            code, said = fx.run_job(tree)
+        self.assertEqual(code, 1, said)
+        self.assertTrue(any('THE REPORTS WERE NOT MADE' in line and 'planted: MR12 up' in line for line in said), said)
+        lines = [line for line in said if "fair-law walks' calculation time" in line]
+        self.assertEqual(len(lines), 1, said)
+        self.assertIn('4 walks', lines[0])
+        logged = json.loads((tree / research_job.JOB_LOG).read_text(encoding='ascii').splitlines()[-1])
+        self.assertEqual(logged['fair_law_seconds'][GAME]['walks'], 4)
+
+    def test_a_failure_of_the_workers_after_a_good_walk_logs_the_walk_received(self):
+        tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'), name='fatal_prefix')
+        fx.with_workers(tree, 2)
+        with Planted(mr1_up_is_not_a_reply):
+            code, said = fx.run_job(tree)
+        self.assertEqual(code, research_job.EXIT_WORKERS_FAILED, said)
+        logged = json.loads((tree / research_job.JOB_LOG).read_text(encoding='ascii').splitlines()[-1])
+        self.assertEqual(logged['how'], 'stopped: the worker processes failed (pool-fatal)')
+        self.assertEqual(logged['fair_law_seconds'][GAME]['walks'], 1)
+        self.assertFalse(any("fair-law walks' calculation time" in line for line in said), said)
 
     def test_a_worker_that_dies_during_the_walks_stops_the_job_and_the_next_job_makes_the_reports(self):
         tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'), name='dies')

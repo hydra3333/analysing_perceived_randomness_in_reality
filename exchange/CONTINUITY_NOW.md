@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 4 December 2026 (entry 684). **Multiprocessing is being built.** RATIFIED (entry 662): the design
+**Last updated:** 4 December 2026 (entry 685). **Multiprocessing is being built.** RATIFIED (entry 662): the design
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
@@ -30,8 +30,9 @@ PASS `9e3359e`, entry 679; 1088 tests OK in the cloud; C05 kept). **S3 (OV-1) bu
 wants every phase on the workers timed; 1097 tests OK); CONDITIONAL PASS (`ef93549`, S3-C01, S3-C02), corrected (entry
 682, `exchange/Claude_Multiprocessing_S3_Corrections_v0_1_20261204.md`, 1098 tests OK); S3/S3a FINAL PASS (`7be9cd8`).
 **S4 (the fair laws' four walks on the workers, timed) built (entry 683; covering note
-`exchange/Claude_Multiprocessing_S4_Covering_Note_v0_1_20261204.md`; 1107 tests OK); the reviewer's review next;
-then S5.** Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no
+`exchange/Claude_Multiprocessing_S4_Covering_Note_v0_1_20261204.md`; 1107 tests OK); CONDITIONAL PASS (`3252eef`,
+S4-C01, S4-C02), corrected (entry 685, `exchange/Claude_Multiprocessing_S4_Corrections_v0_1_20261204.md`, 1111 tests
+OK); the reviewer's focused recheck next; then S5.** Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no
 backup of a pool-fatal or owner-stopped run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn
 (entry 649):** the two-PC design, Claude's proposal v0.2
 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS (TPC-01 to
