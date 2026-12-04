@@ -54,7 +54,7 @@ from research import code_identity, method_flags
 from research.reader import ResultsRefused, results_on_file
 from research.research_job import GAMES
 from research.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, same_folder, settings_from_text
-from research.tree_lock import LOCK_NAME, RECORDS_FOLDER
+from research.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER
 from research.variant_folders import find_variants
 from tree_parts import (EXIT_DONE, EXIT_NOT_CLEAN, METHODS_FOLDER, RESEARCH_RESULTS, ROOT_FILES, SOURCE_DATA,
                         CommandFailed, CommandRefused, copy_file, replace_folder)
@@ -216,6 +216,11 @@ def copy_from_prod(settings, what: str, role: str, *, moment, say=print, run_job
                 + (f'Or put the tree back as it was: Restore.bat {role} {made.name}' if role != 'DEV'
                    else f'The backup made just before is {made}.')) from None
         code = run_job(theirs, locks[role].key, say)
+        if code == EXIT_LOCK_KEPT:
+            locks[role].keep()
+            say(f'The {role} tree\'s job could not prove that its worker processes ended (see above), so this '
+                f'command keeps its lock on that tree too. When Task Manager shows none of them running, remove '
+                f'{theirs.tree_root / "records" / "TREE.lock"} by hand.')
     if code != 0:
         say(f'The copy was made, but the {role} tree\'s job did not finish cleanly (exit code {code}): see what it '
             f'printed above. When the cause is put right, run Run_Research.bat --no-update in {target}.')

@@ -16,15 +16,23 @@ Which of the project's own modules it uses
     research.reader             permitted_view: the draws before the target
     research.readout            read_out, method_facing_record: ranking, ties, TOP, WORST
     research.method_api         MethodFailed: the method's own declared failure
-    research.variant_folders    Variant: the variant's identity, declaration and fingerprint
+    research.variant_folders    Variant: the variant's identity, declaration and fingerprint; load_method and
+                                read_variant, for forecast_task
+    research.work_pool          shared: the game's results as the job shared them with its workers
     _common.contract_task       MethodTask: the frozen task a method is given; permitted_view_digest
     _common.contract_records    record_digest: SHA-256 of a record's canonical bytes
     _common.game_profiles       get_profile: the game's profile version and era
+
+    forecast_task is the one function a worker runs for a forecast (the multiprocessing design, RAT-140, Part A):
+    in a worker, or in the job itself at one worker, the same function.
 
 What uses it
     research/research_job.py (the fill and the catch-up), and the engine's tests.
 """
 from __future__ import annotations
+
+import time
+import traceback
 
 from _common.contract_records import record_digest
 from _common.contract_task import MethodTask, permitted_view_digest
@@ -32,7 +40,8 @@ from _common.game_profiles import get_profile
 from research.method_api import MethodFailed
 from research.reader import ResultsOnFile, permitted_view
 from research.readout import ReadoutRefused, method_facing_record, read_out
-from research.variant_folders import Variant
+from research.variant_folders import Variant, load_method, read_variant
+from research.work_pool import shared
 
 # The two things a TARGET line can be, and the two typed reasons for NO_FORECAST (specification 5.3).
 FORECAST = 'FORECAST'
@@ -131,3 +140,43 @@ def compute_target(variant: Variant, method, results: ResultsOnFile, target: int
                                                         'ranking', 'top', 'worst')}
                for barrel_id, record in records.items()}
     return dict(content, status=FORECAST, barrels=barrels), None
+
+
+# The methods this process has loaded for forecast_task, with the fingerprint of the files it found:
+# {(folder, the fingerprint the job expects): (module, fingerprint found)}.
+_LOADED: dict = {}
+
+
+def forecast_task(variant: Variant, target: int, token: str) -> dict:
+    """One forecast as a worker computes it (or the job itself, at one worker): load the method once in this
+    process, work out its fingerprint from the files found, and compute the TARGET-line content from the game's
+    results that the job shared under `token`.
+
+    variant: the Variant, as the job found it.  target: the draw to forecast.  token: the name under which the job
+    shared the game's ResultsOnFile with this process (a missing one raises KeyError: the job treats that as a
+    failure of the workers, not of the method).
+    Returns one of
+        {'kind': 'answer', 'content': {...}, 'detail': None or text, 'fingerprint': '...', 'seconds': 0.012}
+        {'kind': 'raised', 'error': 'ValueError: ...', 'trace': 'Traceback ...', 'fingerprint': '...',
+         'seconds': 0.004}                          (the calculation raised: the method's failure, as today)
+        {'kind': 'not loaded', 'error': 'ImportError: ...'}    (this process could not load the method)
+    seconds: the time of the compute_target call alone (compute, readout and verify), measured here with
+    perf_counter; never part of any line, digest or comparison.
+    """
+    results = shared(token)
+    key = (str(variant.folder), variant.fingerprint)
+    if key not in _LOADED:
+        try:
+            found = read_variant(variant.folder.parent.parent, variant.family, variant.variant).fingerprint
+            _LOADED[key] = (load_method(variant), found)
+        except Exception as fault:
+            return {'kind': 'not loaded', 'error': f'{type(fault).__name__}: {fault}'}
+    method, found = _LOADED[key]
+    started = time.perf_counter()
+    try:
+        content, detail = compute_target(variant, method, results, target)
+    except Exception as fault:
+        return {'kind': 'raised', 'error': f'{type(fault).__name__}: {fault}', 'trace': traceback.format_exc(),
+                'fingerprint': found, 'seconds': time.perf_counter() - started}
+    return {'kind': 'answer', 'content': content, 'detail': detail, 'fingerprint': found,
+            'seconds': time.perf_counter() - started}

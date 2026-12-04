@@ -49,6 +49,7 @@ from dev_tools import infrastructure_fingerprints
 from research import backup as backups
 from research import code_identity, method_flags
 from research.settings import SETTINGS_FILE_NAME, read_settings, settings_text
+from research.tree_lock import EXIT_LOCK_KEPT
 from research.variant_folders import DECLARATION_NAME, VariantRefused, find_variants
 from research.windows_text import windows_lines
 from tree_parts import (EXIT_DONE, EXIT_NOT_CLEAN, METHODS_FOLDER, SOURCE_DATA, CommandFailed, CommandRefused,
@@ -295,6 +296,11 @@ def install(settings, role: str, *, show: bool, moment, say=print, run_job=tree_
         say(f'Installed into the {role} tree: {len(plan.infrastructure)} infrastructure files, '
             f'{len(plan.steps)} methods.')
         code = run_job(theirs, locks[role].key, say)
+        if code == EXIT_LOCK_KEPT:
+            locks[role].keep()
+            say(f'The {role} tree\'s job could not prove that its worker processes ended (see above), so this '
+                f'command keeps its lock on that tree too. When Task Manager shows none of them running, remove '
+                f'{theirs.tree_root / "records" / "TREE.lock"} by hand.')
     if code != 0:
         say(f'The software is installed, but the {role} tree\'s job did not finish cleanly (exit code {code}): see '
             f'what it printed above. When the cause is put right, run Run_Research.bat --no-update in {target}.')

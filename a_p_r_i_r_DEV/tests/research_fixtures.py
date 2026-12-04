@@ -156,9 +156,15 @@ def write_results(tree: Path, game_id: str, last_draw: int, version: int = 1, **
     return raw
 
 
-def settings_text(role: str, places: dict) -> str:
-    """The text of a settings file: this tree's role, and {role: (tree folder, backup folder)} for all three."""
-    lines = ['[environment]', f'role = {role}']
+# The job's workers in an invented tree unless a test asks for more: one, the reference path (no worker process is
+# started; the multiprocessing design's 7.3). The multiprocessing tests write 2 and 4 (with_workers).
+WORKERS = 1
+
+
+def settings_text(role: str, places: dict, workers: int | None = WORKERS) -> str:
+    """The text of a settings file: this tree's role, its workers (None: no line), and {role: (tree folder, backup
+    folder)} for all three."""
+    lines = ['[environment]', f'role = {role}'] + ([f'workers = {workers}'] if workers is not None else [])
     for name in ('DEV', 'QA', 'PROD'):
         lines += [f'[{name}]', f'tree_root = {places[name][0]}', f'backup_root = {places[name][1]}']
     return '\n'.join(lines) + '\n'
@@ -197,6 +203,15 @@ def make_tree(root: Path, role: str = 'DEV', places: dict | None = None) -> Path
     (tree / 'src' / ENGINE_FILE).write_text('# an invented file of the engine\n', encoding='ascii')
     (tree / 'ENVIRONMENT.ini').write_text(settings_text(role, places or places_around(tree, role)), encoding='utf-8')
     return tree
+
+
+def with_workers(tree: Path, workers: int) -> None:
+    """Set the number of the job's workers in an invented tree's settings file, for example
+    with_workers(tree, 2)."""
+    path = tree / 'ENVIRONMENT.ini'
+    lines = [line for line in path.read_text(encoding='utf-8').splitlines() if not line.startswith('workers =')]
+    lines.insert(lines.index('[environment]') + 1, f'workers = {workers}')
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
 def add_toy_variant(tree: Path, family: str, variant: str, games=('POWERBALL', 'OZLOTTO'), minimum: int = 3,

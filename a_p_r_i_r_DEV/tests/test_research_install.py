@@ -496,6 +496,17 @@ class ASharedHelper(tf.TreesCase):
         self.job_code = 0
         return self.command(install_tools.install, 'QA', show=False)
 
+    def test_a_job_that_kept_its_lock_leaves_the_installs_lock_on_that_tree(self):
+        dev, qa = self.two_trees()
+        tf.edit(dev / 'src/methods/E_901/TOY_C_V1/method.py', '# changed')
+        self.flag('E_901/TOY_C_V1')
+        self.job_code = tree_lock.EXIT_LOCK_KEPT            # the QA job's workers were not proved to have ended
+        self.assertEqual(self.command(install_tools.install, 'QA', show=False), 1)
+        self.assertTrue(self.lock_of('QA').exists(), 'the install released its lock on QA')
+        self.assertFalse(self.lock_of('DEV').exists())
+        self.assertIn('keeps its lock on that tree too', self.said_text())
+        self.lock_of('QA').unlink()
+
     def test_a_changed_helper_goes_in_only_with_every_method_that_uses_it(self):
         dev, qa = self.two_trees()
         tf.edit(dev / 'src/methods' / self.HELPER, '# changed')

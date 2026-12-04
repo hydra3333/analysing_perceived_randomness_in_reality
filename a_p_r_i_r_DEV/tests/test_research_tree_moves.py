@@ -186,6 +186,16 @@ class CopyFromProd(ThreeTrees):
             self.assertEqual(fx.list_lines(qa, 'E_901', name), fx.list_lines(prod, 'E_901', name))
         self.assertTrue(self.no_lock_is_left())
 
+    def test_a_job_that_kept_its_lock_leaves_the_copys_lock_on_that_tree(self):
+        self.diverged()
+        self.job_code = tree_lock.EXIT_LOCK_KEPT            # the QA job's workers were not proved to have ended
+        self.assertEqual(self.command(tree_tools.copy_from_prod, 'data', 'QA'), 1)
+        self.assertTrue(self.lock_of('QA').exists(), 'the copy released its lock on QA')
+        self.assertFalse(self.lock_of('PROD').exists())
+        self.assertFalse(self.lock_of('DEV').exists())
+        self.assertIn('keeps its lock on that tree too', self.said_text())
+        self.lock_of('QA').unlink()
+
     def test_the_data_copied_is_prods_bytes_and_the_software_is_left_alone(self):
         dev, qa, prod = self.diverged()
         software = fx.files_under(qa, 'src')

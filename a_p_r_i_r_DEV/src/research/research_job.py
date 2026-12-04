@@ -25,16 +25,25 @@ Which part of the scheme it carries out
     exchange/Claude_The_Simple_Scheme_v0_2_20261126.md section 5 (all eight steps), as amended by
     doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md (RAT-74) Part B section 3:
     step 4 no longer deletes the reports, and step 6 ends by starting the reporting part.
+    doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md (RAT-140) Part A (sections 2.1 to 2.7) and sections
+    6.2 to 6.5: the forecasts are calculated by the job's own workers (the tree's `workers` setting) a few draws
+    ahead and written exactly as a one-process job writes them; a failure of the workers themselves (PoolFatal)
+    stops the whole job, with a job-log line and no backup; the owner's Ctrl+C ends it with neither; a worker that
+    could not be proved to have ended keeps the tree's lock. Each forecast's calculation is timed where it runs
+    and the slowest methods are said at the end of each game (never part of a line or a digest).
 
 Which of the project's own modules it uses
     research.settings          the tree's role and paths
-    research.tree_lock         enter_tree: the tree's identity and working folders; the tree's lock
+    research.tree_lock         enter_tree: the tree's identity and working folders; the tree's lock, kept when a
+                               worker of the job could not be proved to have ended
     research.backup            the backup at the end of the job
     research.code_identity     the infrastructure's fingerprint
     research.variant_folders   find_variants, load_method: the methods in the tree
     research.method_flags      the small files beside a method: retired, in place since
     research.game_state        the game's records in memory
-    research.forecast_engine   compute_target: one forecast; view_digest_for: what it was computed from
+    research.forecast_engine   forecast_task: one forecast, in a worker or here; view_digest_for: what it was
+                               computed from
+    research.work_pool         the job's own worker processes (the multiprocessing design, RAT-140, Part A)
     research.scoring           score_content: one score
     research.ov1_ledger        both OV-1 series, and the line on the second one in the job's ending
     research.science_identity  what each game's stored science was made from, written at the end of its work
@@ -61,14 +70,15 @@ from pathlib import Path
 from research import backup as backups
 from research import code_identity, method_flags, ov1_ledger, science_identity
 from research import variant_lists as lists
-from research.forecast_engine import FORECAST, compute_target, content_digest, view_digest_for
+from research.forecast_engine import FORECAST, content_digest, view_digest_for
 from research.game_state import (MAIN_BARREL, GameRecords, VariantState, lists_of_variants_not_installed,
                                  load_variant_state, summarise_target_line)
-from research.tree_lock import LaunchRefused, enter_tree, tree_lock
+from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, enter_tree, tree_lock
 from research.reader import ResultsRefused, results_on_file
 from research.scoring import score_content
 from research.settings import SettingsRefused, TreeSettings
 from research.variant_folders import VariantRefused, find_variants, load_method
+from research.work_pool import PoolFatal, Task, Workers, WorkersNotGone
 
 # The games, in the order a job for BOTH works them. They are never pooled.
 GAMES = ('POWERBALL', 'OZLOTTO')
@@ -81,8 +91,14 @@ JOB_LOG = 'records/JOB_LOG.jsonl'
 WEBSITE_STOPS = ('Stop',)
 # During a long fill the job says how far it has got after every so many draws in which it wrote something.
 PROGRESS_EVERY_DRAWS = 25
-# The job's exit codes: finished; a game stopped or a method failed; the job itself refused before any game.
-EXIT_FINISHED, EXIT_GAME_STOPPED, EXIT_REFUSED = 0, 1, 2
+# The job's exit codes: finished; a game stopped or a method failed; the job itself refused before any game; the
+# job's worker processes failed (PoolFatal); the owner stopped the job (Ctrl+C); a worker could not be proved to have
+# ended, and the tree's lock is kept (EXIT_LOCK_KEPT, research/tree_lock.py, which an install or a copy also reads).
+EXIT_FINISHED, EXIT_GAME_STOPPED, EXIT_REFUSED, EXIT_WORKERS_FAILED, EXIT_STOPPED_BY_OWNER = 0, 1, 2, 3, 4
+# Forecasts are calculated at most this many draws ahead of the draw being written (the design's 1.7).
+FORECAST_WINDOW_DRAWS = 8
+# How many of a game's slowest methods are named at the end of its work.
+SLOWEST_SHOWN = 5
 # The stops of one game that are understood: said in one line, with no traceback.
 GAME_REFUSALS = (ResultsRefused, LaunchRefused)
 
@@ -105,6 +121,9 @@ class Job:
     warnings: every warning said so far, to be said again at the end.  counts: {game: Counter of what was written}.
     rebuilt: what was deleted to be made again, and why, one text each.  failed: each method whose calculation
     failed in this job, and why, one text each.  methods: the imported method programs.
+    workers: the job's Workers (research/work_pool.py), while the games are worked.
+    timings: {game: {'methods': {identity: [forecasts, seconds, longest]}, 'dropped': [count, seconds]}}: the
+    time of each forecast's calculation where it ran, summed; 'dropped' are calculations made ahead and not used.
     """
     settings: TreeSettings
     variants: tuple
@@ -121,6 +140,8 @@ class Job:
     failed: list = field(default_factory=list)
     fetching_stopped: bool = False
     methods: dict = field(default_factory=dict)
+    workers: object = None
+    timings: dict = field(default_factory=dict)
 
     def warn(self, text: str) -> None:
         """Say a warning now and keep it to be said again at the end of the job."""
@@ -356,54 +377,184 @@ def open_game(job: Job, game_id: str) -> GameRecords:
     return records
 
 
-def append_forecasts(job: Job, records: GameRecords, draw: int) -> None:
+class ForecastFeed:
+    """The forecasts of one game, calculated by the job's workers a little ahead and handed to append_forecasts one
+    at a time, in the order a one-process job computes them (the design's 1.7 and 2.3).
+
+    The tasks are made lazily, draw by draw and, within a draw, in the order of job.in_scope: a method is due at a
+    draw when its next target is at or below it and it is not retired there, on the assumption that its earlier
+    lines get written. What is really written is decided when the answer is used (append_forecasts), from the live
+    state; an answer no longer wanted is dropped. The parent loads each method itself when it makes its first task
+    (job.method_of); a method it cannot load gets no task, and its failure is reported at its first due draw.
+    """
+
+    def __init__(self, job: Job, records: GameRecords, lowest: int):
+        """job, records: the job and the game.  lowest: the first draw the game's loop works."""
+        self.job, self.records = job, records
+        results = records.results
+        self.current = lowest
+        self.not_loaded = {}                    # identity: (the fault's text, its traceback text)
+        self.answers = {}                       # (identity, draw): (task, reply), taken and not yet used
+        self.token = f'results {records.game_id} version {results.version} sha256 {results.sha256}'
+        self.timing = job.timings.setdefault(records.game_id, {'methods': {}, 'dropped': [0, 0.0]})
+        job.workers.share(self.token, results)
+        self.stream = job.workers.run(self._tasks(lowest, results.last_draw + 1), f'{records.game_id} forecasts',
+                                      ahead=self._near)
+
+    def _tasks(self, lowest: int, last: int):
+        """Every forecast task of the game, in the order they are used."""
+        for draw in range(lowest, last + 1):
+            for state in self.job.in_scope(self.records):
+                variant = state.variant
+                if (state.next_target > draw or state.status.is_withdrawn_at(draw)
+                        or variant.identity in self.not_loaded):
+                    continue
+                try:
+                    self.job.method_of(variant)
+                except Exception as fault:      # reported at the method's first due draw, as today
+                    self.not_loaded[variant.identity] = (f'{type(fault).__name__}: {fault}', traceback.format_exc())
+                    continue
+                yield Task('research.forecast_engine', 'forecast_task', (variant, draw, self.token),
+                           f'{variant.identity} draw {draw}')
+
+    def _near(self, task: Task) -> bool:
+        """True if a task's draw lies within the window ahead of the draw being written."""
+        return task.args[1] <= self.current + FORECAST_WINDOW_DRAWS
+
+    def answer_for(self, state: VariantState, draw: int) -> tuple:
+        """The calculation of one method's forecast for one draw, checked (the design's 2.4).
+
+        Returns ('answer', content, detail) or ('failed', the fault's text, its traceback text). Raises PoolFatal
+        if the workers failed: a task that could not run, a method the parent loaded that a worker could not, other
+        files than the parent's, or an answer that is not for this game, method and draw or not from these draws.
+        """
+        variant, game_id = state.variant, self.records.game_id
+        self.current = draw
+        key = (variant.identity, draw)
+        while key not in self.answers:
+            if variant.identity in self.not_loaded:     # found when its first task was to be made
+                return ('failed',) + self.not_loaded[variant.identity]
+            try:
+                task, reply = next(self.stream)
+            except StopIteration:
+                if variant.identity in self.not_loaded:
+                    return ('failed',) + self.not_loaded[variant.identity]
+                raise RuntimeError(f'{game_id}: {variant.identity}: no task was made for draw {draw}') from None
+            self.answers[(task.args[0].identity, task.args[1])] = (task, reply)
+        task, reply = self.answers.pop(key)
+        self._drop_unused(draw)
+        where = f'{game_id}: {variant.identity}, draw {draw}'
+        if not reply.ok:
+            raise PoolFatal(f'{where}: the worker could not run its task ({reply.error_type}: {reply.error_text}).')
+        value = reply.value
+        if value.get('kind') == 'not loaded':
+            raise PoolFatal(f'{where}: a worker could not load the method that the job loaded ({value["error"]}).')
+        if value.get('fingerprint') != variant.fingerprint:
+            raise PoolFatal(f'{where}: a worker loaded other files of the method than the job found (fingerprint '
+                            f'{value.get("fingerprint")}, not {variant.fingerprint}).')
+        self._time(variant.identity, value['seconds'])
+        if value['kind'] == 'raised':
+            return 'failed', value['error'], value['trace']
+        content = value['content']
+        if (content.get('game'), content.get('family'), content.get('variant'), content.get('target')) != (
+                game_id, variant.family, variant.variant, draw):
+            raise PoolFatal(f'{where}: the answer is for another game, method or draw.')
+        if (not self.job.workers.inline and content.get('permitted_view_digest')
+                != view_digest_for(variant, self.records.results, draw)):
+            raise PoolFatal(f'{where}: the answer was not computed from the draws before {draw} on file here.')
+        return 'answer', content, value['detail']
+
+    def _time(self, identity: str, seconds: float) -> None:
+        """Add one calculation's time to its method's figures."""
+        figures = self.timing['methods'].setdefault(identity, [0, 0.0, 0.0])
+        figures[0] += 1
+        figures[1] += seconds
+        figures[2] = max(figures[2], seconds)
+
+    def _drop_unused(self, draw: int) -> None:
+        """Drop answers taken but no longer wanted: for a draw already written, or for a method no longer worked."""
+        working = {state.variant.identity for state in self.job.in_scope(self.records)}
+        for key in [key for key in self.answers if key[1] < draw or key[0] not in working]:
+            self._dropped(self.answers.pop(key)[1])
+
+    def _dropped(self, reply) -> None:
+        if reply.ok and isinstance(reply.value, dict) and 'seconds' in reply.value:
+            self.timing['dropped'][0] += 1
+            self.timing['dropped'][1] += reply.value['seconds']
+
+    def close(self) -> None:
+        """End the game's forecasts: give up what was calculated ahead and not used, and forget the results."""
+        self.stream.close()
+        for _, reply in self.answers.values():
+            self._dropped(reply)
+        self.answers.clear()
+        self.job.workers.drop(self.token)
+
+
+def append_forecasts(job: Job, records: GameRecords, draw: int, feed: ForecastFeed) -> None:
     """Write the TARGET line for a draw for every method that is due one.
 
-    A method is due one when the draw is its next target and it is not retired from a draw at or below it. The
-    lines are made durable before this returns. A method whose calculation raises anything but its declared
-    failure writes no line: it is reported, and passed over for the rest of this job in this game.
+    A method is due one when the draw is its next target and it is not retired from a draw at or below it. Its
+    calculation comes from the feed, in this order, one at a time. The lines are made durable before this returns,
+    also when it is interrupted. A method whose calculation raised anything but its declared failure writes no
+    line: it is reported, and passed over for the rest of this job in this game.
     """
     game_id, results, touched = records.game_id, records.results, []
-    for state in job.in_scope(records):
-        if state.next_target != draw or state.status.is_withdrawn_at(draw):
-            continue
-        variant = state.variant
-        try:
-            content, detail = compute_target(variant, job.method_of(variant), results, draw)
-        except Exception as fault:              # a failed calculation is never recorded as a result
-            state.failed = f'{type(fault).__name__}: {fault}'
-            job.failed.append(f'{game_id}: {variant.identity}: its forecast for draw {draw} failed: {state.failed}')
-            job.warn(f'{game_id}: {variant.identity}: its forecast for draw {draw} failed and no line was written '
-                     f'({state.failed}). It is passed over for the rest of this job; the next job tries again.')
-            job.say(traceback.format_exc())
-            continue
-        if state.forecasts is None:
-            path = lists.variant_list_paths(records.tree_root, game_id, variant.family, variant.variant)[0]
-            state.forecasts = lists.create_list(path, lists.make_header(
-                lists.FORECASTS_KIND, game_id, variant.family, variant.variant, variant.fingerprint,
-                state.first_target))
-        lists.cut_torn_tail(state.forecasts)
-        envelope = {'results_version': results.version, 'results_sha256': results.sha256,
-                    'computed_in': job.computed_in(), 'target_result_on_file': draw <= results.last_draw,
-                    'time': job.utc_time()}
-        if detail is not None:
-            envelope['detail'] = detail
-        # The content's digest is kept because a score names the forecast it scored by it. Nothing checks it.
-        line = lists.append_line(state.forecasts, {'line': lists.TARGET_LINE, 'content': content,
-                                                   'content_digest': content_digest(content), 'envelope': envelope})
-        state.targets[draw] = summarise_target_line(line)
-        state.forecasts.lines = []
-        touched.append(state.forecasts)
-        job.counts[game_id]['forecasts'] += 1
-        job.checkpoint('forecast line written')
-    for listed in touched:
-        lists.sync_list(listed)
+    try:
+        for state in job.in_scope(records):
+            if state.next_target != draw or state.status.is_withdrawn_at(draw):
+                continue
+            variant = state.variant
+            outcome = feed.answer_for(state, draw)
+            if outcome[0] == 'failed':              # a failed calculation is never recorded as a result
+                state.failed = outcome[1]
+                job.failed.append(f'{game_id}: {variant.identity}: its forecast for draw {draw} failed: '
+                                  f'{state.failed}')
+                job.warn(f'{game_id}: {variant.identity}: its forecast for draw {draw} failed and no line was '
+                         f'written ({state.failed}). It is passed over for the rest of this job; the next job tries '
+                         f'again.')
+                job.say(outcome[2])
+                continue
+            _, content, detail = outcome
+            if state.forecasts is None:
+                path = lists.variant_list_paths(records.tree_root, game_id, variant.family, variant.variant)[0]
+                state.forecasts = lists.create_list(path, lists.make_header(
+                    lists.FORECASTS_KIND, game_id, variant.family, variant.variant, variant.fingerprint,
+                    state.first_target))
+            lists.cut_torn_tail(state.forecasts)
+            envelope = {'results_version': results.version, 'results_sha256': results.sha256,
+                        'computed_in': job.computed_in(), 'target_result_on_file': draw <= results.last_draw,
+                        'time': job.utc_time()}
+            if detail is not None:
+                envelope['detail'] = detail
+            # The content's digest is kept because a score names the forecast it scored by it. Nothing checks it.
+            line = lists.append_line(state.forecasts, {'line': lists.TARGET_LINE, 'content': content,
+                                                       'content_digest': content_digest(content),
+                                                       'envelope': envelope})
+            state.targets[draw] = summarise_target_line(line)
+            state.forecasts.lines = []
+            touched.append(state.forecasts)
+            job.counts[game_id]['forecasts'] += 1
+            job.checkpoint('forecast line written')
+    finally:
+        for listed in touched:
+            lists.sync_list(listed)
 
 
 def append_scores(job: Job, records: GameRecords, draw: int) -> None:
     """Write the score line for a draw for every method whose FORECAST for it is not scored: never for a method
     retired from a draw at or below it. The lines are made durable before this returns."""
     game_id, results, touched = records.game_id, records.results, []
+    try:
+        _append_scores(job, records, draw, touched)
+    finally:
+        for listed in touched:
+            lists.sync_list(listed)
+
+
+def _append_scores(job: Job, records: GameRecords, draw: int, touched: list) -> None:
+    """The loop of append_scores; the lists it appends to are added to `touched`."""
+    game_id, results = records.game_id, records.results
     for state in job.in_scope(records):
         facts = state.targets.get(draw)
         if (facts is None or facts.status != FORECAST or draw in state.score_contents
@@ -425,14 +576,12 @@ def append_scores(job: Job, records: GameRecords, draw: int) -> None:
         touched.append(state.scores)
         job.counts[game_id]['scores'] += 1
         job.checkpoint('score line written')
-    for listed in touched:
-        lists.sync_list(listed)
 
 
-def complete_draw(job: Job, records: GameRecords, draw: int) -> None:
+def complete_draw(job: Job, records: GameRecords, draw: int, feed: ForecastFeed) -> None:
     """Do everything that is due for one draw: forecast lines, then score lines. Each part is skipped if already
     done. For a draw whose result is not on file only the forecasts are made."""
-    append_forecasts(job, records, draw)
+    append_forecasts(job, records, draw, feed)
     if draw <= records.results.last_draw:
         append_scores(job, records, draw)
 
@@ -487,12 +636,20 @@ def run_game(job: Job, game_id: str) -> str:
     job.say(f'{game_id}: results on file through draw {last_draw}; {len(records.states)} methods in the tree')
     lowest = min((state.first_target for state in records.workable), default=last_draw + 1)
     written, said_at = job.counts[game_id], 0
-    for draw in range(lowest, last_draw + 2):               # every draw on file, and the next draw's forecast
-        complete_draw(job, records, draw)
-        if (draw - lowest + 1) % PROGRESS_EVERY_DRAWS == 0 and written['forecasts'] + written['scores'] > said_at:
-            said_at = written['forecasts'] + written['scores']
-            job.say(f'{game_id}: processed target draw {draw} (results on file through {last_draw}); so far '
-                    f'{written["forecasts"]} forecasts and {written["scores"]} scores written')
+    feed = ForecastFeed(job, records, lowest)
+    try:
+        for draw in range(lowest, last_draw + 2):           # every draw on file, and the next draw's forecast
+            complete_draw(job, records, draw, feed)
+            if (draw - lowest + 1) % PROGRESS_EVERY_DRAWS == 0 and written['forecasts'] + written['scores'] > said_at:
+                said_at = written['forecasts'] + written['scores']
+                job.say(f'{game_id}: processed target draw {draw} (results on file through {last_draw}); so far '
+                        f'{written["forecasts"]} forecasts and {written["scores"]} scores written')
+    except BaseException as ending:
+        if not isinstance(ending, (PoolFatal, KeyboardInterrupt)):
+            feed.close()                    # an ordinary fault: the workers are still the job's to use
+        raise
+    feed.close()
+    say_method_time(job, game_id)
     exploratory = make_series(job, records)
     science_identity.write_identity(records, code_identity.infrastructure_fingerprint(job.settings.tree_root),
                                     records.blocked)
@@ -502,6 +659,26 @@ def run_game(job: Job, game_id: str) -> str:
     failed = sum(1 for state in records.states if state.failed)
     return (f'{game_id}: finished{f" with {failed} methods failed" if failed else ""}. Results on file through '
             f'draw {last_draw}; written: {summary}. ' + ov1_ledger.prevailing_status_line(records))
+
+
+def say_method_time(job: Job, game_id: str) -> None:
+    """Say how long the methods' calculations took in a game, slowest first: measured where each ran (a worker, or
+    the job itself at one worker), summed over the calls. It is not the job's elapsed time, nor the time of the
+    processors: with several workers the sum is larger than the time that passed. Nothing is said if nothing was
+    calculated."""
+    timing = job.timings.get(game_id)
+    if not timing or not timing['methods']:
+        return
+    figures = timing['methods']
+    count = sum(figure[0] for figure in figures.values())
+    total = sum(figure[1] for figure in figures.values())
+    slowest = sorted(figures.items(), key=lambda item: (-item[1][1], item[0]))[:SLOWEST_SHOWN]
+    named = '; '.join(f'{identity} {seconds:.1f} s for {made} (mean {seconds / made:.3f} s, longest {longest:.2f} s)'
+                      for identity, (made, seconds, longest) in slowest)
+    dropped = timing['dropped']
+    job.say(f'{game_id}: the methods\' calculation time, summed over the calls where they ran (not the job\'s '
+            f'elapsed time): {count} forecasts, {total:.1f} s. Slowest: {named}.'
+            + (f' Calculated ahead and not used: {dropped[0]}, {dropped[1]:.1f} s.' if dropped[0] else ''))
 
 
 def environment_versions() -> dict:
@@ -523,6 +700,11 @@ def write_job_log(job: Job, games, started: str, endings: list, how: str) -> Non
             'infrastructure_fingerprint': code_identity.stored_fingerprint(job.settings.tree_root),
             'rebuilt': job.rebuilt, 'failed': job.failed, 'warnings': job.warnings, 'endings': endings,
             'written': {game_id: dict(counts) for game_id, counts in job.counts.items()},
+            'workers': job.settings.worker_count,
+            'method_seconds': {game_id: {identity: {'forecasts': made, 'seconds': round(seconds, 3),
+                                                    'longest': round(longest, 3)}
+                                         for identity, (made, seconds, longest) in sorted(timing['methods'].items())}
+                               for game_id, timing in job.timings.items()},
             **environment_versions()}
     path = job.settings.tree_root / JOB_LOG
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -561,6 +743,16 @@ def run(tree_root: Path, games, *, no_update: bool = False, rebuild=(), rebuild_
         say(f'REFUSED: {refusal}')
         say('RESEARCH JOB - END - refused before any game was worked; nothing was written.')
         return EXIT_REFUSED
+    except WorkersNotGone as unproved:
+        say(f'RESEARCH JOB - END - {unproved} THE TREE\'S LOCK IS KEPT: no job log line, no backup. When Task '
+            f'Manager shows that none of those processes is running, remove the lock file by hand '
+            f'(records\\TREE.lock in the tree) and run the same command again.')
+        return EXIT_LOCK_KEPT
+    except KeyboardInterrupt:
+        say('RESEARCH JOB - END - stopped by the owner (Ctrl+C). Every line already written stands; the job\'s '
+            'worker processes have ended; no job log line and no backup were made. Run the same command again to '
+            'continue from there.')
+        return EXIT_STOPPED_BY_OWNER
 
 
 def back_up_after_the_job(job: Job, started: str) -> None:
@@ -596,18 +788,24 @@ def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_
         job.failed.append(f'{name}: passed over: {why}')
     settle_infrastructure(job, rebuild_all)
     endings, stopped = [], False
-    for game_id in games:
-        try:
-            endings.append(run_game(job, game_id))
-        except GAME_REFUSALS as refusal:
-            stopped = True
-            endings.append(f'{game_id}: STOPPED: {refusal}')
-        except Exception as fault:              # anything else: a fault; no line was written for what failed
-            stopped = True
-            endings.append(f'{game_id}: STOPPED by a fault; no line was written for the step that failed. '
-                           f'{type(fault).__name__}: {fault}. Running the job again tries again.')
-            say(traceback.format_exc())
-        say(endings[-1])
+    try:
+        with Workers(settings.worker_count, say=say) as job.workers:
+            for game_id in games:
+                try:
+                    endings.append(run_game(job, game_id))
+                except GAME_REFUSALS as refusal:
+                    stopped = True
+                    endings.append(f'{game_id}: STOPPED: {refusal}')
+                except Exception as fault:      # anything else: a fault; no line was written for what failed
+                    stopped = True
+                    endings.append(f'{game_id}: STOPPED by a fault; no line was written for the step that failed. '
+                                   f'{type(fault).__name__}: {fault}. Running the job again tries again.')
+                    say(traceback.format_exc())
+                say(endings[-1])
+    except WorkersNotGone:
+        raise                                   # the lock is kept (run, tree_lock): nothing more is done
+    except PoolFatal as fatal:
+        return end_after_worker_failure(job, games, started, endings, fatal)
     how = ('at least one game did not finish' if stopped
            else 'finished, but not cleanly: the updater or a method did not finish' if job.failed else 'finished')
     write_job_log(job, games, started, endings, how)            # before the backup, so that the backup holds it
@@ -624,6 +822,23 @@ def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_
              'the warnings above.'
         if job.failed else 'The job finished.')
     return EXIT_GAME_STOPPED if stopped or job.failed else EXIT_FINISHED
+
+
+def end_after_worker_failure(job: Job, games, started: str, endings: list, fatal: PoolFatal) -> int:
+    """The end of a job whose worker processes failed (the design's 6.2 and 6.5): the workers have ended and been
+    seen gone; what was written stands; the job log gets its line; no backup is made (the owner's word, entry 660:
+    there is no use backing up a broken run)."""
+    ending = (f'THE JOB STOPPED: its worker processes failed: {fatal} No more work was handed out; every line '
+              f'already written stands; the workers have ended. No backup was made. Running the same command again '
+              f'continues from there.')
+    endings.append(ending)
+    write_job_log(job, games, started, endings, 'stopped: the worker processes failed (pool-fatal)')
+    job.say(f'RESEARCH JOB - END - {job.local_time()} - the {job.settings.role} tree at {job.settings.tree_root}')
+    for line in endings:
+        job.say(line)
+    for warning in job.warnings:
+        job.say(f'WARNING (said again): {warning}')
+    return EXIT_WORKERS_FAILED
 
 
 def main(arguments, tree_root: Path) -> int:

@@ -15164,3 +15164,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer confirms the gate; then S2 (the methods on the workers, per-call timing as entry 665, and
   the lock rule of S1-R03: no lock released, no backup and no job marked complete while a worker's end is unproved).
 - Next numbers: EX_334 (Claude's); entry 673; RAT-144; task T035.
+
+## 673. 4 December 2026, 16:58 - S2 built: the forecasts on the job's workers, method timing, the lock rule
+
+- **The reviewer (commit `a6fefd5`):** S1 Windows qualification PASS confirmed, S1 COMPLETE; proceed to S2 with the
+  method timing and the own and inherited lock-retention requirements.
+- **Built:** `forecast_engine.forecast_task` (the one forecast function, in a worker or the job); `research_job`'s
+  `ForecastFeed` (tasks in serial order, 4 x workers ahead within 8 draws, answers used one at a time inside
+  today's `append_forecasts`, every answer checked); endings 3 (pool-fatal: job-log line, no backup), 4 (Ctrl+C) and
+  5 (a worker not proved gone: the lock kept); `tree_lock` keeps a lock on `WorkersNotGone` or `keep()`; Install
+  and Copy_From_PROD keep theirs on that tree when its job ends with 5; `Workers.run` gains `ahead` (the window);
+  timing per game and method, said and logged, in no line or digest. Fixtures run the reference path (one worker)
+  unless a test asks for more.
+- **Tests:** one worker against two (four where the PC allows) byte for byte through a fill, a catch-up and an
+  idle job with ten planted toy methods; every pool-fatal ending; Ctrl+C; an ordinary fault; the locks kept. Whole
+  DEV suite 1075 tests OK in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S2_Covering_Note_v0_1_20261204.md`. Next: the reviewer's
+  review of S2; then S3 (OV-1).
+- Next numbers: EX_334 (Claude's); entry 674; RAT-144; task T035.

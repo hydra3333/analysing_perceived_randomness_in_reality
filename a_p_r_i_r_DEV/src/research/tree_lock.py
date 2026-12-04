@@ -14,6 +14,11 @@ What this file is for
     file holds a key made for it, the installing command gives the key to the job it starts, and the job works
     only if the lock file is there and holds that key (HeldLock). It leaves the lock for its owner to remove.
 
+    A lock is kept, not removed, when a job's worker processes could not be proved to have ended (the
+    multiprocessing design, RAT-140 section 6.4; the reviewer's S1-R03): the job's own lock when WorkersNotGone
+    leaves its block, and an installing command's lock on the tree whose job ended with EXIT_LOCK_KEPT (that
+    command calls keep()). The owner then checks Task Manager and removes the lock by hand, as for a killed command.
+
     It also gives every command its first step, enter_tree: the settings file is read and the folder is checked
     to be the tree the file says (research/settings.py), and the folders a command writes in must be real
     folders inside the tree. A folder that is a link or a junction to somewhere else refuses the command before
@@ -26,6 +31,7 @@ Which part of the scheme it carries out
 Which of the project's own modules it uses
     research.settings          read_settings: the tree's identity
     research.windows_text      windows_lines: the lock file's one line is written with a CRLF ending
+    research.work_pool         WorkersNotGone: a worker not proved to have ended keeps the lock
 
 What uses it
     src/research_command.py, research/research_job.py, the tools of deploy/, and the tests.
@@ -38,6 +44,7 @@ from pathlib import Path
 
 from research.settings import TreeSettings, read_settings
 from research.windows_text import windows_lines
+from research.work_pool import WorkersNotGone
 
 # The tree's folder of records (the lock and the job log), and the lock file in it.
 RECORDS_FOLDER = 'records'
@@ -45,6 +52,9 @@ LOCK_NAME = 'TREE.lock'
 # The folders of a tree that its commands write in (from the tree root, forward slashes). Each must be a real
 # folder of the tree, or not exist yet.
 WORKING_FOLDERS = ('records', 'source_data', 'results', 'results/research')
+# The exit code of a research job that ends with the tree's lock kept, because a worker process of its own could
+# not be proved to have ended. An installing command that started the job keeps its own lock on that tree too.
+EXIT_LOCK_KEPT = 5
 
 
 class LaunchRefused(RuntimeError):
@@ -110,6 +120,12 @@ class FileLock:
         self.purpose = purpose
         self.when = when
         self.key = secrets.token_hex(8)
+        self.kept = False
+
+    def keep(self) -> None:
+        """Leave the lock in place when the block ends: a job this command started could not prove that its worker
+        processes ended."""
+        self.kept = True
 
     def __enter__(self):
         """Take the lock, or refuse if the file exists."""
@@ -129,8 +145,11 @@ class FileLock:
         os.close(descriptor)
         return self
 
-    def __exit__(self, *exc):
-        """Release the lock: remove the file."""
+    def __exit__(self, kind=None, *exc):
+        """Release the lock: remove the file; unless a worker was not proved to have ended (WorkersNotGone leaving
+        the block, or keep()), when the file is left for the owner."""
+        if self.kept or (kind is not None and issubclass(kind, WorkersNotGone)):
+            return False
         try:
             self.path.unlink()
         except FileNotFoundError:
@@ -162,6 +181,9 @@ class HeldLock:
                 f'is not there or is not that command\'s lock. Nothing is done. That option is given only by the '
                 f'commands of DEV that install; start an ordinary job with the launcher alone.')
         return self
+
+    def keep(self) -> None:
+        """Nothing to do: a held lock is always left in place."""
 
     def __exit__(self, *exc):
         """Leave the lock where it is: the command that made it removes it."""

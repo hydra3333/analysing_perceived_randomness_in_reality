@@ -628,8 +628,8 @@ class Workers:
 
     # ------------------------------------------------------------------ the one way to run tasks
 
-    def run(self, tasks: Iterable[Task], phase: str,
-            exact_total: int | None = None) -> Iterator[tuple[Task, Reply]]:
+    def run(self, tasks: Iterable[Task], phase: str, exact_total: int | None = None,
+            ahead: Callable[[Task], bool] | None = None) -> Iterator[tuple[Task, Reply]]:
         """Yield (task, reply) for each task, strictly in the order of tasks, while later tasks are calculated
         ahead. Tasks are taken from the iterable lazily, at most OUTSTANDING_PER_WORKER x count ahead of the one
         delivered, and more are handed out after each one is delivered (design 1.7). Only one run may be active;
@@ -639,6 +639,9 @@ class Workers:
         phase: what progress lines call this phase, for example 'POWERBALL forecasts'.  exact_total: the number
         of tasks, if it is exact; it is shown in progress lines only then (design 6.8). "Delivered" in a progress
         line means given to the caller, not that the caller wrote anything.
+        ahead: None, or a test of whether a task taken from the iterable may be handed out yet (the forecasts' window
+        of draws, design 1.7); tasks are handed out in order, so none after the first that may not is handed out
+        either. The caller keeps the task at the head of the queue always allowed.
         """
         if self.active:
             raise RuntimeError('work_pool: a phase is already running; close it before starting another.')
@@ -666,7 +669,7 @@ class Workers:
                             break
                         self.next_number += 1
                         queue.append((self.next_number, task))
-                    self._hand_out(queue, answers)
+                    self._hand_out(queue, answers, ahead)
                     now = time.monotonic()
                     if now - last_line >= self.progress_seconds:
                         last_line = now
@@ -688,8 +691,9 @@ class Workers:
         finally:
             self.active = False
 
-    def _hand_out(self, queue: deque, answers: dict) -> None:
-        """Give the earliest tasks of the queue not yet handed out to the workers that are idle."""
+    def _hand_out(self, queue: deque, answers: dict, ahead=None) -> None:
+        """Give the earliest tasks of the queue not yet handed out to the workers that are idle, in order, stopping at
+        the first that `ahead` does not allow yet."""
         handed = {worker.busy[0] for worker in self.workers if worker.busy}
         idle = [worker for worker in self.workers if worker.state == 'idle']
         for number, task in queue:
@@ -697,6 +701,8 @@ class Workers:
                 return
             if number in handed or number in answers:
                 continue
+            if ahead is not None and not ahead(task):
+                return
             worker = idle.pop(0)
             self._send(worker, ('task', number, task), f'being handed {task.label or task.function}')
             worker.state, worker.busy, worker.long_said = 'busy', (number, task, time.monotonic()), False
