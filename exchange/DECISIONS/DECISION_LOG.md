@@ -15107,3 +15107,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note, with the exact diff:** `exchange/Claude_Multiprocessing_S1_Corrections_v0_3_20261204.md`. Next:
   the reviewer's recheck of that diff; then the Windows gate on a scratch copy of DEV (the owner's word); no S2 before.
 - Next numbers: EX_334 (Claude's); entry 669; RAT-144.
+
+## 669. 4 December 2026, 15:30 - S1 FINAL PASS; the Windows gate written as TASK_T032
+
+- **The reviewer (commit `407d6c7`):** S1 FINAL PASS for static review, all findings closed; proceed to the Windows
+  qualification with the owner's GO; S2 stays gated on it. **The owner (15:08):** "gate" (write it).
+- **Written:** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T032.md` and its program `inbox/TASK_T032_gate.py`, a
+  section 2A task on a copy of DEV's committed software under `D:\DELETE_ME\a_p_r_i_r\T032`, with DEV's Python as
+  interpreter only (`-I -B`, rulebook v0.9 section 2A item 7(b)): the pool tests three times; scenarios G0 to G6
+  (start time; 256 MB both ways; death mid-message; stop with a full pipe; natural end with a 512 MB answer
+  outstanding; progress during transfers; a dead worker's last answer read on Windows); the owner's own two Ctrl+C
+  rounds in his own window; DEV's whole suite on Windows (the open item of entry 648). About 20 minutes; the owner
+  is needed for about two at step 7. Tried in the cloud first (scenarios, owner rounds simulated, pool tests and the
+  helper's suite run: all PASS, 1060 tests). Nothing is removed afterwards (the settings refuse `rm`).
+- **Needed: the owner's GO to run TASK_T032 on his PC.** Then the report, the reviewer's reading, and S2.
+- Next numbers: EX_334 (Claude's); entry 670; RAT-144; next task T033.
