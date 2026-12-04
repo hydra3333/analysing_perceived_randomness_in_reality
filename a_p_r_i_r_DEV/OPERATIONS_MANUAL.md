@@ -979,7 +979,11 @@ Read the message before anything else; it names any backup made first. Nothing r
   be written (a broken name from Windows) shows as a visible escape such as `\udcff`. The project changes no
   code page or other setting of the PC; what the console, CMD, PowerShell or another program does to that output
   is outside what is promised. The launchers and the environment scripts print only fixed ASCII messages, naming
-  files beside themselves; Python prints the real paths.
+  files beside themselves; Python prints the real paths. **One exception (the owner, RAT-148):** the results
+  updater is left as it is, and its own reading of the ledger does not look for a NUL; the guard is the system's
+  reader, through which every research job and every `Run_Reports.bat` read the results file and its ledger, and
+  which refuses a NUL or any byte outside ASCII anywhere in either, naming the file and the byte. The updater alone
+  would not notice such damage; nothing made from the results can pass it.
   **Opening the files.** Notepad++ and Windows Notepad read them as UTF-8 (a file of plain ASCII may show "ANSI" in
   Notepad++'s status bar: it reads the same). If a character ever shows as `Ã©` instead of `é`, choose Encoding,
   UTF-8 to read it right; when saving by hand, keep "UTF-8", never "UTF-8-BOM" (a file that begins with a

@@ -40,7 +40,7 @@ goto :verify_python
 for %%I in ("%VIRTUAL_ENV%\.") do set "ACTIVE_ENV=%%~fI"
 if /I not "%ACTIVE_ENV%"=="%EXPECTED_ENV%" goto :wrong_venv
 :verify_python
-"%PY%" -c "import sys,pathlib;sys.exit(0 if pathlib.Path(sys.prefix).resolve()==pathlib.Path(sys.argv[1]).resolve() else 12)" "%EXPECTED_ENV%"
+"%PY%" -c "import sys,pathlib; [s.reconfigure(encoding='utf-8',errors='backslashreplace',newline='\r\n') for s in (sys.stdout,sys.stderr)]; sys.exit(0 if pathlib.Path(sys.prefix).resolve()==pathlib.Path(sys.argv[1]).resolve() else 12)" "%EXPECTED_ENV%"
 if errorlevel 1 goto :prefix_failed
 set "MODE=INSTALL_UPGRADE"
 if not "%~2"=="" goto :usage
@@ -99,7 +99,7 @@ for %%P in (%APP_PACKAGES%) do (
 )
 "%PY%" -m pip freeze --all > "%AFTER%"
 if errorlevel 1 goto :failure
-"%PY%" -c "import sys,pathlib; sys.stdout.reconfigure(encoding='utf-8',newline='\r\n'); ck=lambda d,p: sys.exit('[DEPS] ERROR: '+pathlib.Path(p).name+' begins with a byte-order mark or holds a NUL; it is not compared.') if d.startswith(b'\xef\xbb\xbf') or bytes(1) in d else d; rd=lambda p: dict(l.strip().split('==',1) for l in ck(open(p,'rb').read(),p).decode('utf-8').splitlines() if '==' in l); a=rd(sys.argv[1]); b=rd(sys.argv[2]); ch=[k+': '+a.get(k,'(new)')+' -> '+b[k] for k in sorted(b) if a.get(k)!=b[k]]; [print('[DEPS] CHANGED '+c) for c in ch]; print('[DEPS] No package versions changed.' if not ch else '[DEPS] WARNING: package versions changed. Re-run compatibility checks before research.')" "%BEFORE%" "%AFTER%"
+"%PY%" -c "import sys,pathlib,codecs; [s.reconfigure(encoding='utf-8',errors='backslashreplace',newline='\r\n') for s in (sys.stdout,sys.stderr)]; N=['']; codecs.register_error('named',lambda e: sys.exit('[DEPS] ERROR: '+N[0]+' is not UTF-8 at byte '+str(e.start+1)+'; it is not compared.')); ck=lambda d,p: sys.exit('[DEPS] ERROR: '+pathlib.Path(p).name+' begins with a byte-order mark or holds a NUL; it is not compared.') if d.startswith(b'\xef\xbb\xbf') or bytes(1) in d else N.__setitem__(0,pathlib.Path(p).name) or d; rd=lambda p: dict(l.strip().split('==',1) for l in ck(open(p,'rb').read(),p).decode('utf-8','named').splitlines() if '==' in l); a=rd(sys.argv[1]); b=rd(sys.argv[2]); ch=[k+': '+a.get(k,'(new)')+' -> '+b[k] for k in sorted(b) if a.get(k)!=b[k]]; [print('[DEPS] CHANGED '+c) for c in ch]; print('[DEPS] No package versions changed.' if not ch else '[DEPS] WARNING: package versions changed. Re-run compatibility checks before research.')" "%BEFORE%" "%AFTER%"
 if errorlevel 1 goto :failure
 :post_install
 set "INCOMPLETE=0"
@@ -110,16 +110,16 @@ if errorlevel 1 (
     set "INCOMPLETE=1"
 )
 rem Metadata alone is insufficient: old LibCST installs but fails to import on 3.15.
-"%PY%" -c "import libcst; assert libcst.parse_module('x = 1').code == 'x = 1'"
+"%PY%" -c "import sys; [s.reconfigure(encoding='utf-8',errors='backslashreplace',newline='\r\n') for s in (sys.stdout,sys.stderr)]; import libcst; assert libcst.parse_module('x = 1').code == 'x = 1'"
 if errorlevel 1 (
     echo [DEPS] WARNING: LibCST import/parse test FAILED; this environment is incomplete.
     set "INCOMPLETE=1"
 )
 echo [DEPS] Installed direct package versions:
-"%PY%" -c "import importlib.metadata as md,sys; r=[(n,next((d.version for d in md.distributions(name=n)),None)) for n in sys.argv[1:]]; [print(n+('=='+v if v else ' NOT INSTALLED')) for n,v in r]; sys.exit(0 if all(v for n,v in r) else 7)" %DIRECT_PACKAGES%
+"%PY%" -c "import importlib.metadata as md,sys; [s.reconfigure(encoding='utf-8',errors='backslashreplace',newline='\r\n') for s in (sys.stdout,sys.stderr)]; r=[(n,next((d.version for d in md.distributions(name=n)),None)) for n in sys.argv[1:]]; [print(n+('=='+v if v else ' NOT INSTALLED')) for n,v in r]; sys.exit(0 if all(v for n,v in r) else 7)" %DIRECT_PACKAGES%
 if errorlevel 1 set "INCOMPLETE=1"
 set "SNAP=%SNAP_DIR%\environment_%STAMP%.txt"
-"%PY%" -c "import sys,hashlib,pathlib; sys.stdout.reconfigure(encoding='utf-8',newline='\r\n'); print('Python:',sys.version.replace(chr(10),' ')); print('Interpreter:',sys.executable); print('Installer_SHA256:',hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()); print('Installed packages:')" "%~f0" > "%SNAP%"
+"%PY%" -c "import sys,hashlib,pathlib; sys.stdout.reconfigure(encoding='utf-8',errors='strict',newline='\r\n'); sys.stderr.reconfigure(encoding='utf-8',errors='backslashreplace',newline='\r\n'); print('Python:',sys.version.replace(chr(10),' ')); print('Interpreter:',sys.executable); print('Installer_SHA256:',hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()); print('Installed packages:')" "%~f0" > "%SNAP%"
 if errorlevel 1 goto :failure
 "%PY%" -m pip freeze --all >> "%SNAP%"
 if errorlevel 1 goto :failure

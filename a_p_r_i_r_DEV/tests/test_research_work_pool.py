@@ -184,6 +184,12 @@ def tasks_of(function, values, *extra):
     return [Task(HERE, function, (value,) + extra, f'{function} {value}') for value in values]
 
 
+# How a send to a worker whose process has ended fails: a broken or reset pipe (here), or the pipe being closed
+# (Windows: errors 232 and 109).
+CLOSED_PIPE_WORDS = ('BrokenPipeError', 'ConnectionResetError', 'ConnectionAbortedError', 'pipe is being closed',
+                     'pipe has been ended', 'WinError 232', 'WinError 109')
+
+
 class WorkersTests(unittest.TestCase):
 
     def assert_all_gone(self, workers: Workers, started: int) -> None:
@@ -257,7 +263,13 @@ class WorkersTests(unittest.TestCase):
     def test_a_worker_that_ends_unasked_after_greeting_is_pool_fatal(self):
         error, _ = self.fatal(worker_ends_after_hello,
                               lambda workers: list(workers.run(tasks_of('slow_square', range(3), 1), 'idle')))
-        self.assertIn('without being told to stop', str(error))
+        # Two correct findings, by the timing of the run (the reviewer, S6 focused recheck): the worker's exit is
+        # seen first, or the job's next send finds its pipe closed first. Both are PoolFatal; fatal() has already
+        # required that and that every worker is proved gone.
+        words = str(error)
+        self.assertTrue('without being told to stop' in words or (
+            'could not be sent its message' in words
+            and any(closed in words for closed in CLOSED_PIPE_WORDS)), words)
 
     def test_a_given_up_task_whose_worker_dies_is_pool_fatal_on_the_next_phase(self):
         def body(workers):

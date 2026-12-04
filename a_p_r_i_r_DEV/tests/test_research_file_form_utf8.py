@@ -279,7 +279,7 @@ class TheLaunchers(unittest.TestCase):
                      'deactivate_venv.bat'):
             text = (REPOSITORY_ROOT / name).read_bytes().decode('ascii')
             with self.subTest(name):
-                self.assertNotIn('replace', text.replace('.replace(chr(10)', ''), 'a decode that replaces')
+                self.assertIsNone(re.search(r"""['"]replace['"]""", text), 'a decode that replaces')
                 for line in text.splitlines():
                     if 'echo ' in line.lower():
                         echoed = line[line.lower().index('echo '):]
@@ -298,11 +298,42 @@ class TheLaunchers(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertEqual(done.stdout.split(b'\r\n')[0], b'[DEPS] CHANGED numpy: 2.0 -> 2.1')
             self.assertNotIn(b'\r\r', done.stdout)
-            for data in (SIGNATURE + b'numpy==2.0\r\n', b'numpy==2.0\r\n\x00', b'numpy==2.\xff\r\n'):
+            for data, words in ((SIGNATURE + b'numpy==2.0\r\n', b'before.txt begins with a byte-order mark'),
+                                (b'numpy==2.0\r\n\x00', b'before.txt begins with a byte-order mark or holds a NUL'),
+                                (b'numpy==2.\xff\r\n', b'before.txt is not UTF-8 at byte 10')):
                 before.write_bytes(data)
                 done = subprocess.run([sys.executable, '-I', '-c', code, str(before), str(after)],
                                       capture_output=True, timeout=60)
                 self.assertNotEqual(done.returncode, 0, data)
+                self.assertTrue(done.stderr.startswith(b'[DEPS] ERROR: ' + words), done.stderr)
+                self.assertTrue(done.stderr.endswith(b'it is not compared.\r\n'), done.stderr)
+                self.assertNotIn(b'Traceback', done.stderr)
+
+    def test_every_inline_python_of_the_environment_scripts_sets_both_streams(self):
+        for name in ('create_venv.bat', 'install_upgrade_dependencies_into_venv.bat'):
+            for line in (REPOSITORY_ROOT / name).read_bytes().decode('ascii').splitlines():
+                if '" -c "' in line:
+                    with self.subTest(name=name, line=line[:60]):
+                        self.assertIn('sys.stdout', line)
+                        self.assertIn('sys.stderr', line)
+                        self.assertIn("encoding='utf-8'", line)
+                        self.assertIn("newline='" + BACKSLASH + 'r' + BACKSLASH + "n'", line)
+
+    def test_the_scripts_snapshot_and_package_listing_print_utf8_crlf(self):
+        lines = (REPOSITORY_ROOT / 'install_upgrade_dependencies_into_venv.bat').read_bytes().decode('ascii')
+        snapshot = next(line for line in lines.splitlines() if 'Installer_SHA256' in line)
+        listing = next(line for line in lines.splitlines() if 'importlib.metadata' in line)
+        code = snapshot[snapshot.index('-c "') + 4:snapshot.index('" "%~f0"')]
+        done = subprocess.run([sys.executable, '-I', '-c', code, __file__], capture_output=True, timeout=60)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertTrue(done.stdout.startswith(b'Python: '))
+        self.assertTrue(done.stdout.endswith(b'Installed packages:\r\n'))
+        self.assertNotIn(b'\r\r', done.stdout)
+        code = listing[listing.index('-c "') + 4:listing.index('" %DIRECT_PACKAGES%')]
+        done = subprocess.run([sys.executable, '-I', '-c', code, 'pip', 'no-such-package-here'],
+                              capture_output=True, timeout=60)
+        self.assertEqual(done.returncode, 7)
+        self.assertTrue(done.stdout.endswith(b'no-such-package-here NOT INSTALLED\r\n'), done.stdout)
 
 
 if __name__ == '__main__':

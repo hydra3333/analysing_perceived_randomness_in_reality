@@ -33,7 +33,7 @@ goto :finish
 :verify
 if not exist "%PY%" goto :create_failed
 if not exist "%ACTIVATE%" goto :create_failed
-"%PY%" -c "import sys,pathlib;sys.exit(0 if pathlib.Path(sys.prefix).resolve()==pathlib.Path(sys.argv[1]).resolve() else 12)" "%VENV%"
+"%PY%" -c "import sys,pathlib; [s.reconfigure(encoding='utf-8',errors='backslashreplace',newline='\r\n') for s in (sys.stdout,sys.stderr)]; sys.exit(0 if pathlib.Path(sys.prefix).resolve()==pathlib.Path(sys.argv[1]).resolve() else 12)" "%VENV%"
 if errorlevel 1 goto :verify_failed
 "%PY%" --version
 if errorlevel 1 goto :verify_failed
