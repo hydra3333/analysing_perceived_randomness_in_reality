@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 5 December 2026 (entry 694). **Multiprocessing is being built.** RATIFIED (entry 662): the design
+**Last updated:** 5 December 2026 (entry 695). **Multiprocessing is being built.** RATIFIED (entry 662): the design
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
@@ -41,9 +41,13 @@ endings; timed) built (entry 686; covering note `exchange/Claude_Multiprocessing
 corrected (entry 690, `exchange/Claude_Multiprocessing_S6_Corrections_v0_1_20261205.md`); the updater left as it
 is by the owner's explicit exception (RAT-148, entry 691); recheck CONDITIONAL PASS (`c696f7f`), corrected (entry
 692, 1148 tests OK); FINAL PASS (`0fa0374`, entry 693). **All six slices have passed.** The manual's words for the
-workers and the file form are ratified (RAT-149, entry 694). **Open, the owner's: the shape of C05 (he proposes one
-real-data rebuild, the new engine at 4 workers against DEV's stored results; put to the reviewer), then his word
-to write tasks T035 and T036, and his GO to run them.** Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no
+workers and the file form are ratified (RAT-149, entry 694). **C05 decided by the owner (RAT-150, entry 695): one
+real rebuild, the new engine at 4 workers against DEV's stored results, in the scratch folder; diagnostics only on
+a DIFFERENT; `workers = 4` by hand in each tree. TASK_T035 is written
+(`CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T035.md`, its gate, and the covering note
+`exchange/Claude_Multiprocessing_C05_Task_T035_Covering_Note_v0_1_20261205.md`); nothing has run. Open: the
+reviewer's reading; the owner's GO to run T035; then T036 (launchers, his Ctrl+C, Excel).**
+Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no
 backup of a pool-fatal or owner-stopped run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn
 (entry 649):** the two-PC design, Claude's proposal v0.2
 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS (TPC-01 to

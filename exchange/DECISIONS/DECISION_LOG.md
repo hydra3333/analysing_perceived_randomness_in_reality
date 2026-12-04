@@ -15520,3 +15520,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   one, the new engine at 4 workers against DEV's stored results, with the original-engine and one-worker rebuilds
   kept as diagnostics if the comparison is not SAME.
 - Next numbers: EX_334 (Claude's); entry 695; RAT-150; task T035.
+
+## 695. 5 December 2026, 10:20 - DECIDED: C05 is one real rebuild at 4 workers against DEV's stored results (RAT-150); TASK_T035 written
+
+- **The owner's decision (09:58, after his proposal this morning and Claude's advice):** "OK lets do C04 like that
+  now." (he means C05). **Recorded as RAT-150:** C05's real-data part is one whole rebuild by the new engine at 4
+  workers, in a scratch tree under `D:\DELETE_ME\` that starts from the real DEV tree's stored results (made by the
+  engine the trees run now, `7010d3cec419`), compared record by record with `deploy/compare_science_with_backup.py`;
+  then `Run_Reports.bat ALL --workbooks` at 4 workers; the whole suite on Windows; and the timings, memory and message
+  sizes of those runs. `workers = 4` is written by hand into each real tree's `ENVIRONMENT.ini` at its install (the
+  default stays 2). His reasons: the stored results are the original engine's records; 4 is the count he will run;
+  PROD's known job times are his comparison; KISS.
+- **This departs from** the design's section 8.3 (timings at 1, 2 and 4 workers) and from the reviewer's C05
+  (original against new at 1, and new at 1, 2 and 4, on both real games): no rebuild by the original engine and none
+  at 1 or 2 workers unless needed. **Kept as diagnostics:** if the comparison is not `SAME`, that is a STOP, and the
+  original-engine and 1-worker rebuilds are then made in the same scratch folder to find where the difference lies.
+  Equality of 1, 2 and 4 workers and the special cases stay proved on invented results by the suite. The reviewer
+  is asked whether it accepts C05 in this form.
+- **Written (no GO was needed to write; nothing has run):** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T035.md` and
+  its program `TASK_T035_gate.py` (seed with its checks, the reference backup, the watched runs, the science and
+  report comparisons, the sizes), and the covering note
+  `exchange/Claude_Multiprocessing_C05_Task_T035_Covering_Note_v0_1_20261205.md` (the choices for the reviewer: DEV's
+  Python as the interpreter with the jobs' programs called directly; ranking reports judged, print-outs counted;
+  workbook column widths set aside; byte counting only in the measuring run; what TASK_T036 will hold). The gate was
+  rehearsed end to end in the cloud on an invented tree; no file under `a_p_r_i_r_DEV/` changed.
+- **The owner's question while it was written** (twice, the second at 10:11): whether any worker depends on another
+  finishing first. Answered: no; a worker gets all it needs in its message and only replies; every dependency (the
+  phases' order, OV-1's chain, the order of writing) is the job's; a method that kept memory between calls would show
+  as `DIFFERENT` in this very proof.
+- Next: the reviewer reads TASK_T035 and the note; **the owner's separate GO to run it** (about 1.5 to 2.5 hours,
+  unattended); then TASK_T036 (the launchers, his own Ctrl+C, Excel) from its timings. H-1 v38 is behind (S5, S6,
+  RAT-147 to RAT-150): a refresh is proposed to the owner.
+- Next numbers: EX_334 (Claude's); entry 696; RAT-151; task T036.
