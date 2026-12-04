@@ -15195,3 +15195,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   window; `work_pool.py` is back, byte for byte, to the version qualified on Windows (`37ccd52`), so the `ahead`
   addition is gone too; the window's test is removed; the covering note says so (its item 5). 163 affected tests OK.
 - Next numbers: EX_334 (Claude's); entry 675; RAT-144; task T035.
+
+## 675. 4 December 2026, 17:26 - S2 corrected for the focused recheck (S2-C01 to S2-C04; C05 kept)
+
+- **The reviewer (commit `d5b3e06`):** S2 CONDITIONAL PASS; `work_pool.py` independently verified byte-identical to
+  the Windows-qualified `37ccd52`; the owner's dropping of the eight-draw window concurred.
+- **Done:** the worker's reply names its schema, method, target and snapshot, and the snapshot is checked once per
+  process; every reply is checked before use at every worker count (anything malformed is PoolFatal); a list is
+  registered for syncing before its line is written, and a failing sync never replaces a stop on its way; a job
+  under an install's or copy's lock marks the lock file the moment its workers are not proved ended, so the command
+  keeps its lock whatever is said or returned; timing counts "calculations" and drops as a lower bound, logged
+  apart; a stop after the games' work says what was already done. `work_pool.py` untouched. 19 job-worker tests OK;
+  whole DEV suite 1081 tests OK in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S2_Corrections_v0_1_20261204.md`. Next: the reviewer's focused
+  recheck; S3 only after it.
+- Next numbers: EX_334 (Claude's); entry 676; RAT-144; task T035.

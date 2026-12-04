@@ -31,6 +31,7 @@ What uses it
 """
 from __future__ import annotations
 
+import hashlib
 import time
 import traceback
 
@@ -142,41 +143,74 @@ def compute_target(variant: Variant, method, results: ResultsOnFile, target: int
     return dict(content, status=FORECAST, barrels=barrels), None
 
 
+# The schema of forecast_task's reply: the parent refuses any other (the multiprocessing design's 1.6).
+FORECAST_REPLY_SCHEMA = 1
+# The kinds of reply forecast_task gives.
+ANSWER, RAISED, NOT_LOADED = 'answer', 'raised', 'not loaded'
 # The methods this process has loaded for forecast_task, with the fingerprint of the files it found:
 # {(folder, the fingerprint the job expects): (module, fingerprint found)}.
 _LOADED: dict = {}
+# The snapshots this process has checked, by token: each is checked once, not for every target.
+_CHECKED: set = set()
+
+
+class SnapshotRefused(ValueError):
+    """The results shared under a token are not the ones the token names. A failure of the workers' input, never
+    of a method: the task raises it, and the job stops (PoolFatal)."""
+
+
+def snapshot_token(results: ResultsOnFile) -> str:
+    """The name under which a job shares a game's results with its workers: it names the game, the version and
+    the SHA-256 of the bytes, for example 'results POWERBALL version 3 sha256 9c1f...'."""
+    return f'results {results.game_id} version {results.version} sha256 {results.sha256}'
+
+
+def check_snapshot(token: str, results) -> None:
+    """Check once per process that what was shared under a token is the game's results it names: a ResultsOnFile
+    whose game, version and digest the token gives, and whose bytes have that digest. Refuses (SnapshotRefused)."""
+    if token in _CHECKED:
+        return
+    if not isinstance(results, ResultsOnFile) or snapshot_token(results) != token:
+        raise SnapshotRefused(f'what was shared under "{token}" is not those results')
+    if hashlib.sha256(results.raw).hexdigest() != results.sha256:
+        raise SnapshotRefused(f'the results shared under "{token}" do not have the digest they name')
+    _CHECKED.add(token)
 
 
 def forecast_task(variant: Variant, target: int, token: str) -> dict:
-    """One forecast as a worker computes it (or the job itself, at one worker): load the method once in this
-    process, work out its fingerprint from the files found, and compute the TARGET-line content from the game's
-    results that the job shared under `token`.
+    """One forecast as a worker computes it (or the job itself, at one worker): check the game's results shared
+    under `token` (once per process), load the method once in this process, work out its fingerprint from the
+    files found, and compute the TARGET-line content.
 
     variant: the Variant, as the job found it.  target: the draw to forecast.  token: the name under which the job
-    shared the game's ResultsOnFile with this process (a missing one raises KeyError: the job treats that as a
-    failure of the workers, not of the method).
-    Returns one of
-        {'kind': 'answer', 'content': {...}, 'detail': None or text, 'fingerprint': '...', 'seconds': 0.012}
-        {'kind': 'raised', 'error': 'ValueError: ...', 'trace': 'Traceback ...', 'fingerprint': '...',
-         'seconds': 0.004}                          (the calculation raised: the method's failure, as today)
-        {'kind': 'not loaded', 'error': 'ImportError: ...'}    (this process could not load the method)
+    shared the game's ResultsOnFile (snapshot_token). A missing or wrong snapshot raises (KeyError,
+    SnapshotRefused): the job treats that as a failure of the workers, never of the method.
+    Returns a reply that names itself, with one of three kinds:
+        {'schema': 1, 'identity': 'E_002/RECUR_MEAN_ALL_V1', 'target': 1592, 'token': '...', 'kind': 'answer',
+         'content': {...}, 'detail': None or text, 'fingerprint': '...', 'seconds': 0.012}
+        {... 'kind': 'raised', 'error': 'ValueError: ...', 'trace': 'Traceback ...', 'fingerprint': '...',
+         'seconds': 0.004}                     (the calculation raised: the method's failure, as today)
+        {... 'kind': 'not loaded', 'error': 'ImportError: ...'}    (this process could not load the method)
     seconds: the time of the compute_target call alone (compute, readout and verify), measured here with
     perf_counter; never part of any line, digest or comparison.
     """
     results = shared(token)
+    check_snapshot(token, results)
+    reply = {'schema': FORECAST_REPLY_SCHEMA, 'identity': variant.identity, 'target': target, 'token': token}
     key = (str(variant.folder), variant.fingerprint)
     if key not in _LOADED:
         try:
             found = read_variant(variant.folder.parent.parent, variant.family, variant.variant).fingerprint
             _LOADED[key] = (load_method(variant), found)
         except Exception as fault:
-            return {'kind': 'not loaded', 'error': f'{type(fault).__name__}: {fault}'}
+            return dict(reply, kind=NOT_LOADED, error=f'{type(fault).__name__}: {fault}')
     method, found = _LOADED[key]
     started = time.perf_counter()
     try:
         content, detail = compute_target(variant, method, results, target)
     except Exception as fault:
-        return {'kind': 'raised', 'error': f'{type(fault).__name__}: {fault}', 'trace': traceback.format_exc(),
-                'fingerprint': found, 'seconds': time.perf_counter() - started}
-    return {'kind': 'answer', 'content': content, 'detail': detail, 'fingerprint': found,
-            'seconds': time.perf_counter() - started}
+        seconds = time.perf_counter() - started
+        return dict(reply, kind=RAISED, error=f'{type(fault).__name__}: {fault}', trace=traceback.format_exc(),
+                    fingerprint=found, seconds=seconds)
+    return dict(reply, kind=ANSWER, content=content, detail=detail, fingerprint=found,
+                seconds=time.perf_counter() - started)

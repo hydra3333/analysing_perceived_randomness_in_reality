@@ -18,13 +18,16 @@ Which of the project's own modules it uses
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import shutil
+import sys
 import unittest
 from pathlib import Path
 
 import research_fixtures as fx
-from research import research_job, tree_lock, work_pool
+from research import forecast_engine, research_job, tree_lock, work_pool
+from research import variant_lists as lists
 from research_fixtures import GAME, LAST_AFTER_NEW
 
 # The worker counts compared with one: 2 and 4, or as many as this PC allows (a settings file naming more is refused).
@@ -36,7 +39,7 @@ VARIANTS = ('TOY_A_V1', 'TOY_B_V1', ('TOY_C_V1', {'crash_at': [1150]}), ('TOY_D_
 # Said lines that differ between runs by their nature: timings, progress and the workers' waiting lines.
 VARYING = ("calculation time", " calculated, ", "Waiting for the workers")
 # Job-log fields that differ between runs by their nature.
-LOG_VARYING = ('started', 'ended', 'time_utc', 'method_seconds', 'workers', 'python', 'packages')
+LOG_VARYING = ('started', 'ended', 'time_utc', 'method_seconds', 'dropped_seen', 'workers', 'python', 'packages')
 # Appended to a toy method.py: it ends its own process at a target, but only in a worker.
 DIES_IN_A_WORKER = '''
 import multiprocessing as _multiprocessing
@@ -60,6 +63,53 @@ if _multiprocessing.parent_process() is not None:
 NOT_AT_ALL = '''
 raise ImportError('planted: this method cannot be imported')
 '''
+
+
+def _good(variant, target, token):
+    return forecast_engine.forecast_task(variant, target, token)
+
+
+def reply_none(variant, target, token):
+    """A planted task: a reply that is not a forecast reply at all."""
+    return None
+
+
+def reply_unknown_kind(variant, target, token):
+    return dict(_good(variant, target, token), kind='odd')
+
+
+def reply_other_target(variant, target, token):
+    return dict(_good(variant, target, token), target=target + 1)
+
+
+def reply_target_as_true(variant, target, token):
+    return dict(_good(variant, target, token), target=True) if target == 1 else _good(variant, target, token)
+
+
+def reply_other_configuration(variant, target, token):
+    reply = _good(variant, target, token)
+    return dict(reply, content=dict(reply['content'], configuration={'variant_fingerprint': '0' * 64}))
+
+
+def reply_unknown_status(variant, target, token):
+    reply = _good(variant, target, token)
+    return dict(reply, content=dict(reply['content'], status='MAYBE'))
+
+
+def reply_bad_seconds(variant, target, token):
+    return dict(_good(variant, target, token), seconds=float('nan'))
+
+
+def reply_raised_for_another_snapshot(variant, target, token):
+    return dict(_good(variant, target, token), kind='raised', error='ValueError: x', trace='y', token='results X')
+
+
+def reply_raised_badly(variant, target, token):
+    return dict(_good(variant, target, token), kind='raised', error=None, trace='y')
+
+
+PLANTED_REPLIES = (reply_none, reply_unknown_kind, reply_other_target, reply_other_configuration,
+                   reply_unknown_status, reply_bad_seconds, reply_raised_for_another_snapshot, reply_raised_badly)
 
 
 def recorder():
@@ -128,7 +178,10 @@ class JobWithWorkersTests(fx.JobCase):
         logged = json.loads((tree / research_job.JOB_LOG).read_text(encoding='ascii').splitlines()[-1])
         self.assertEqual(logged['workers'], 2)
         figures = logged['method_seconds'][GAME]['E_901/TOY_A_V1']
-        self.assertEqual(figures['forecasts'], len(fx.list_lines(tree, 'E_901', 'TOY_A_V1')))
+        self.assertEqual(figures['calculations'], len(fx.list_lines(tree, 'E_901', 'TOY_A_V1')))
+        self.assertIn(GAME, logged['dropped_seen'])
+        again = fx.run_job(tree)[1]
+        self.assertFalse(any('calculation time' in line for line in again), 'a job with nothing to do said a time')
         self.assertNotIn('seconds', (tree / 'results/research').as_posix() + ''.join(
             path.read_text(encoding='ascii') for path in (tree / 'results/research').rglob('*.jsonl')))
 
@@ -293,3 +346,166 @@ class LockKeptTests(fx.JobCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RepliesCheckedTests(fx.JobCase):
+    """S2-C01: a reply that is not what the task should give is a failure of the workers, never of the method."""
+
+    def run_planted(self, planted, workers: int) -> list:
+        tree = self.tree(variants=('TOY_A_V1', ('TOY_B_V1', {'fail_at': [1149]})), name=f'{planted.__name__}_{workers}')
+        fx.with_workers(tree, workers)
+        original = research_job.ForecastFeed.TASK
+        research_job.ForecastFeed.TASK = (__name__, planted.__name__)
+        try:
+            backup, calls = recorder()
+            code, said = fx.run_job(tree, backup=backup)
+        finally:
+            research_job.ForecastFeed.TASK = original
+        self.assertEqual(code, research_job.EXIT_WORKERS_FAILED, (planted.__name__, said))
+        self.assertEqual(calls, [])
+        self.assertEqual(fx.list_lines(tree, 'E_901', 'TOY_A_V1'), [], 'a line was written from a bad reply')
+        return said
+
+    def test_every_malformed_reply_stops_the_job_at_one_and_at_two_workers(self):
+        for planted in PLANTED_REPLIES:
+            for workers in (1, 2):
+                with self.subTest(planted=planted.__name__, workers=workers):
+                    self.run_planted(planted, workers)
+
+    def test_a_good_planted_task_writes_as_the_real_one(self):
+        tree = self.tree(variants=('TOY_A_V1',), name='good')
+        original = research_job.ForecastFeed.TASK
+        research_job.ForecastFeed.TASK = (__name__, '_good')
+        try:
+            self.assertEqual(fx.run_job(tree)[0], 0)
+        finally:
+            research_job.ForecastFeed.TASK = original
+
+    def test_results_shared_wrongly_stop_the_job(self):
+        tree = self.tree(variants=('TOY_A_V1',))
+        fx.with_workers(tree, 2)
+        original = work_pool.Workers.share
+
+        def other_results(self, key, value):
+            if isinstance(value, forecast_engine.ResultsOnFile):
+                value = dataclasses.replace(value, version=value.version + 1)
+            original(self, key, value)
+        work_pool.Workers.share = other_results
+        try:
+            backup, calls = recorder()
+            code, said = fx.run_job(tree, backup=backup)
+        finally:
+            work_pool.Workers.share = original
+        self.assertEqual(code, research_job.EXIT_WORKERS_FAILED, said)
+        self.assertTrue(any('SnapshotRefused' in line for line in said), said)
+
+
+class InterruptedWritingTests(fx.JobCase):
+    """S2-C02: a stop between a line's bytes and its bookkeeping still syncs that list, and a failing sync never
+    replaces a stop that is on its way."""
+
+    def stop_after_append(self, kind: str, stop):
+        """Patch append_line so that, after the first line of `kind` is appended, `stop` is raised; and sync_list
+        so that it records what it syncs. Returns (the synced paths, a function that undoes both)."""
+        original_append, original_sync, synced, done = lists.append_line, lists.sync_list, [], []
+
+        def append(listed, body):
+            line = original_append(listed, body)
+            if body['line'] == kind and not done:
+                done.append(listed.path)
+                raise stop
+            return line
+
+        def sync(listed):
+            synced.append(listed.path)
+            original_sync(listed)
+        lists.append_line, lists.sync_list = append, sync
+
+        def undo():
+            lists.append_line, lists.sync_list = original_append, original_sync
+        return synced, done, undo
+
+    def test_a_stop_after_a_forecasts_bytes_or_a_scores_bytes_still_syncs_that_list(self):
+        for kind in (lists.TARGET_LINE, lists.SCORE_LINE):
+            for workers in (1, 2):
+                with self.subTest(kind=kind, workers=workers):
+                    tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'), name=f'stop_{kind}_{workers}')
+                    fx.with_workers(tree, workers)
+                    synced, done, undo = self.stop_after_append(kind, KeyboardInterrupt())
+                    try:
+                        code, said = fx.run_job(tree)
+                    finally:
+                        undo()
+                    self.assertEqual(code, research_job.EXIT_STOPPED_BY_OWNER, said)
+                    self.assertIn(done[0], synced, 'the list stopped part way was not synced')
+                    self.assertEqual(fx.run_job(tree)[0], 0, 'the next job completes it')
+
+    def test_a_failing_sync_does_not_replace_the_owners_stop_or_a_worker_failure(self):
+        original = lists.sync_list
+
+        def failing(listed):
+            """The disk refuses a sync only while a stop is on its way (the case to prove); otherwise it syncs."""
+            if sys.exc_info()[0] is not None:
+                raise OSError('planted: the disk refused')
+            original(listed)
+        cases = (('stop', None, research_job.EXIT_STOPPED_BY_OWNER),
+                 ('dies', DIES_IN_A_WORKER.replace('@@AT@@', '1150'), research_job.EXIT_WORKERS_FAILED))
+        for name, plant, expected in cases:
+            with self.subTest(case=name):
+                tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'), name=f'sync_{name}')
+                fx.with_workers(tree, 2)
+                if plant:
+                    path = fx.method_folder(tree, 'E_901', 'TOY_B_V1') / 'method.py'
+                    path.write_text(path.read_text(encoding='ascii') + plant, encoding='ascii')
+
+                def stop(label):
+                    if name == 'stop' and label == 'forecast line written':
+                        raise KeyboardInterrupt
+                backup, calls = recorder()
+                lists.sync_list = failing
+                try:
+                    code, said = fx.run_job(tree, checkpoint=stop, backup=backup)
+                finally:
+                    lists.sync_list = original
+                self.assertEqual(code, expected, said)
+                self.assertEqual(calls, [], 'a backup was made')
+                self.assertTrue(any('may not be on the disk yet' in line for line in said), said)
+
+
+class LateStopAndLockTests(fx.JobCase):
+
+    def test_a_stop_during_the_backup_says_what_was_done(self):
+        tree = self.tree(variants=('TOY_A_V1',))
+
+        def backup(settings, why, moment):
+            raise KeyboardInterrupt
+        code, said = fx.run_job(tree, backup=backup)
+        self.assertEqual(code, research_job.EXIT_STOPPED_BY_OWNER)
+        self.assertIn('the job log line was written; the backup after the job was begun', said[-1])
+        self.assertTrue((tree / research_job.JOB_LOG).exists())
+
+    def test_an_unproved_end_under_an_installs_lock_keeps_it_even_if_nothing_can_be_said(self):
+        tree = self.tree(variants=('TOY_A_V1',))
+        fx.with_workers(tree, 2)
+        original = work_pool.Workers._release
+
+        def unproved(self):
+            original(self)
+            raise work_pool.WorkersNotGone('planted: worker 1 (process 0) could not be proved to have ended.')
+
+        def say(line):
+            if 'LOCK IS KEPT' in line:
+                raise OSError('planted: the output is closed')
+        path = tree / 'records' / 'TREE.lock'
+        work_pool.Workers._release = unproved
+        try:
+            with tree_lock.FileLock(path, 'install', 'now') as held:
+                with fx.ImportPath(tree):
+                    code = research_job.run(tree, (GAME,), no_update=True, now=lambda: fx.FIXED_TIME, say=say,
+                                            backup=fx.backup_left_out, update=fx.never_the_real_updater,
+                                            under_lock=held.key)
+        finally:
+            work_pool.Workers._release = original
+        self.assertEqual(code, tree_lock.EXIT_LOCK_KEPT)
+        self.assertTrue(path.exists(), 'the install released its lock')
+        self.assertIn(tree_lock.KEPT_MARK, path.read_text(encoding='ascii'))

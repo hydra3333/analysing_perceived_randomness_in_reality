@@ -4,8 +4,9 @@ What this file is for
     Only one command may work in a tree at a time: a research job, the results updater started by itself, a
     backup, and (from DEV) an install, a retirement, a copy or a restore. The lock is the file
     records/TREE.lock, made by an exclusive create when a command starts and removed when it ends: while the file
-    exists, every other command in that tree refuses. No program ever ends another process, and none removes
-    another's lock: a lock left by a command that was killed is removed by the owner by hand, once he has seen
+    exists, every other command in that tree refuses. No program ends another process (the one exception, RAT-141:
+    a job may end the worker processes it started itself, when one has failed or the owner stops it), and none
+    removes another's lock: a lock left by a command that was killed is removed by the owner by hand, once he has seen
     that nothing of the tree is running. The one exception is DEV's Who_Uses, which only reads and prints: it
     makes the first step below but takes no lock.
 
@@ -15,9 +16,12 @@ What this file is for
     only if the lock file is there and holds that key (HeldLock). It leaves the lock for its owner to remove.
 
     A lock is kept, not removed, when a job's worker processes could not be proved to have ended (the
-    multiprocessing design, RAT-140 section 6.4; the reviewer's S1-R03): the job's own lock when WorkersNotGone
-    leaves its block, and an installing command's lock on the tree whose job ended with EXIT_LOCK_KEPT (that
-    command calls keep()). The owner then checks Task Manager and removes the lock by hand, as for a killed command.
+    multiprocessing design, RAT-140 section 6.4; the reviewer's S1-R03 and S2-C03): the job's own lock when
+    WorkersNotGone leaves its block; and an installing command's lock on the tree whose job that was. A job working
+    under that command's lock writes a mark into the lock file (KEPT_MARK) before anything else, and the command's
+    lock is then kept whatever the job's exit code turns out to be; the command also keeps it when the job ends
+    with EXIT_LOCK_KEPT (keep()). The owner then checks Task Manager and removes the lock by hand, as for a killed
+    command.
 
     It also gives every command its first step, enter_tree: the settings file is read and the folder is checked
     to be the tree the file says (research/settings.py), and the folders a command writes in must be real
@@ -55,6 +59,8 @@ WORKING_FOLDERS = ('records', 'source_data', 'results', 'results/research')
 # The exit code of a research job that ends with the tree's lock kept, because a worker process of its own could
 # not be proved to have ended. An installing command that started the job keeps its own lock on that tree too.
 EXIT_LOCK_KEPT = 5
+# The mark a job writes into a lock it works under when its workers were not proved to have ended.
+KEPT_MARK = 'KEPT: a worker process of the job working under this lock was not proved to have ended'
 
 
 class LaunchRefused(RuntimeError):
@@ -148,7 +154,7 @@ class FileLock:
     def __exit__(self, kind=None, *exc):
         """Release the lock: remove the file; unless a worker was not proved to have ended (WorkersNotGone leaving
         the block, or keep()), when the file is left for the owner."""
-        if self.kept or (kind is not None and issubclass(kind, WorkersNotGone)):
+        if self.kept or (kind is not None and issubclass(kind, WorkersNotGone)) or marked_kept(self.path):
             return False
         try:
             self.path.unlink()
@@ -185,8 +191,25 @@ class HeldLock:
     def keep(self) -> None:
         """Nothing to do: a held lock is always left in place."""
 
-    def __exit__(self, *exc):
-        """Leave the lock where it is: the command that made it removes it."""
+    def __exit__(self, kind=None, *exc):
+        """Leave the lock where it is: the command that made it removes it; but first, if the job's workers were
+        not proved to have ended, mark the file so that the command keeps it too."""
+        if kind is not None and issubclass(kind, WorkersNotGone):
+            try:
+                with open(self.path, 'ab') as stream:
+                    stream.write(windows_lines(KEPT_MARK + '\n').encode('ascii'))
+                    stream.flush()
+                    os.fsync(stream.fileno())
+            except OSError:
+                pass                            # the exit code (EXIT_LOCK_KEPT) still tells the command
+        return False
+
+
+def marked_kept(path: Path) -> bool:
+    """True if a lock file holds KEPT_MARK (a job under it could not prove its workers ended)."""
+    try:
+        return KEPT_MARK.encode('ascii') in Path(path).read_bytes()
+    except OSError:
         return False
 
 
