@@ -100,6 +100,12 @@ def fixed(value: Fraction, places: int = 3) -> str:
     return ('-' if value < 0 and whole else '') + text
 
 
+def report_bytes(text: str) -> bytes:
+    """A report's text as the code built it (ASCII; lines end in LF) as the bytes of its file: the standard's
+    form, each line ending CRLF. Refuses (UnicodeEncodeError) a text that is not ASCII."""
+    return windows_lines(text).encode('ascii')
+
+
 class ReportWriter:
     """Writes report files of one game, each only if its bytes would change, and remembers what it wrote.
 
@@ -121,7 +127,7 @@ class ReportWriter:
         Returns True if the file was written. The bytes go to a temporary name first and are then renamed, so a
         crash leaves the old file or the new one.
         """
-        return self.write_bytes(name, windows_lines(text).encode('ascii'))
+        return self.write_bytes(name, report_bytes(text))
 
     def write_bytes(self, name: str, data: bytes) -> bool:
         """Write one report file from its bytes (a workbook, say) unless the file on disk already holds exactly

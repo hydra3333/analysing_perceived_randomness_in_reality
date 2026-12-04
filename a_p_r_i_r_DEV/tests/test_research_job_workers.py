@@ -40,7 +40,7 @@ VARIANTS = ('TOY_A_V1', 'TOY_B_V1', ('TOY_C_V1', {'crash_at': [1150]}), ('TOY_D_
 VARYING = ("calculation time", " calculated, ", "Waiting for the workers")
 # Job-log fields that differ between runs by their nature.
 LOG_VARYING = ('started', 'ended', 'time_utc', 'method_seconds', 'dropped_seen', 'ov1_seconds', 'fair_law_seconds',
-               'workers', 'python', 'packages')
+               'report_seconds', 'workers', 'python', 'packages')
 # Appended to a toy method.py: it ends its own process at a target, but only in a worker.
 DIES_IN_A_WORKER = '''
 import multiprocessing as _multiprocessing

@@ -15361,3 +15361,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S4_Corrections_v0_1_20261204.md`. Next: the reviewer's
   focused recheck; S5 after it.
 - Next numbers: EX_334 (Claude's); entry 686; RAT-147; task T035.
+
+## 686. 4 December 2026, 23:04 - S5 built: the ranking reports' draws on the workers (Part D), timed
+
+- **The reviewer (commit `9fa3392`):** S4 FINAL PASS; both findings closed. "Proceed to S5. Reuse the caller-owned
+  timing approach for reporting timings, including incomplete and fatal endings."
+- **Built:** each draw of a ranking run is a task: `report_draws.make_draw` (a worker, or the job) makes the draw's
+  table and the bytes of each file, or its failure in today's words, and writes nothing; the job checks every
+  reply by exact type (`check_draw_reply`, else PoolFatal) and writes with its `ReportWriter` in today's order.
+  Once a game each worker reads the game with `load_game` and must find exactly the science identity the job
+  shares; a draw's task carries only the answers it needs. At one worker, and for a single draw, the job makes it
+  from its own records. `Run_Reports.bat` starts its own workers under its lock, with the research job's endings
+  (3 workers failed, 4 the owner's stop, 5 lock kept); no job log, no backup, as before.
+- **Timing:** a caller-owned dict for the draws, like the walks': the job says and logs `report_seconds` on clean
+  and incomplete endings and keeps it on a failure of the workers; Run_Reports says it on every ending.
+- **Tests:** `test_research_report_workers.py` (11, three runs): ALL --workbooks the same in files and words at
+  one and two workers; ordinary failures in a worker keep their scope; a wrong reply, a worker's death and inputs
+  not the job's each end 3 and the next run completes; Ctrl+C ends 4; lock kept 5; 20 malformed replies; the job's
+  draws timed and kept. Message sizes measured on toy trees. Whole DEV suite 1122 OK in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S5_Covering_Note_v0_1_20261204.md`. Next: the reviewer's
+  review of S5; then S6.
+- Next numbers: EX_334 (Claude's); entry 687; RAT-147; task T035.

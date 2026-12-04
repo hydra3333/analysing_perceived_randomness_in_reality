@@ -48,6 +48,7 @@ Which of the project's own modules it uses
     reporting.measures         the requests of each track
     reporting.printouts        the next-draw and OV-1 print-outs, the README, the writer, made_times.csv
     reporting.ranking_reports  the text and CSV ranking reports
+    reporting.report_draws     a draw's ranking files as bytes, made on the workers (slice S5)
     reporting.report_inputs    load_game: a game's stored science, read and checked
     reporting.report_settings  REPORT_SETTINGS.ini
     reporting.track_table      every track's counts through a draw
@@ -55,6 +56,7 @@ Which of the project's own modules it uses
     research.code_identity     the reporting part's fingerprint
     research.science_identity  what the stored science was made from, as the job wrote it
     research.tree_lock         enter_tree, tree_lock: the tree's identity and its lock
+    research.work_pool         Workers, Task, PoolFatal: Run_Reports.bat's own workers and the draws' tasks
 
 What uses it
     research/research_job.py (at the end of each game), src/research_command.py (Run_Reports.bat), and the tests.
@@ -62,6 +64,7 @@ What uses it
 from __future__ import annotations
 
 import argparse
+import math
 import shutil
 import time
 import traceback
@@ -77,7 +80,8 @@ from reporting.report_settings import ReportSettingsRefused
 from reporting.track_table import TrackTable
 from research import code_identity, science_identity
 from research.settings import SettingsRefused
-from research.tree_lock import LaunchRefused, enter_tree, tree_lock
+from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, enter_tree, tree_lock
+from research.work_pool import PoolFatal, Workers, WorkersNotGone
 
 # The games, in the order a run for BOTH works them. They are never pooled.
 GAMES = ('POWERBALL', 'OZLOTTO')
@@ -101,8 +105,10 @@ HELD_OPEN_WORDS = ('Is it open in Excel? It is left as it is and listed NOT CURR
                    'run Run_Reports.bat again')
 # The exit codes of Run_Reports.bat: every report asked for is made and current; something was made but some
 # output is missing or not current, or one game was refused while another was made; nothing was written (the
-# tree, its lock, the command line, or every game asked for was refused before any report was made).
-EXIT_DONE, EXIT_INCOMPLETE, EXIT_REFUSED = 0, 1, 2
+# tree, its lock, the command line, or every game asked for was refused before any report was made); the run's
+# worker processes failed; the owner stopped it (Ctrl+C); a worker could not be proved to have ended, so the
+# tree's lock is kept (research.tree_lock.EXIT_LOCK_KEPT). The last three are the research job's own (S5).
+EXIT_DONE, EXIT_INCOMPLETE, EXIT_REFUSED, EXIT_WORKERS_FAILED, EXIT_STOPPED_BY_OWNER = 0, 1, 2, 3, 4
 
 
 class ReportCounts(Counter):
@@ -273,6 +279,7 @@ class RankingPlan:
         if identity is None:
             raise InputsRefused(f'{game_id}: there is no record of what its stored science was made from. '
                                 f'Run Run_Research.bat in this tree first.')
+        self.identity = identity              # shared with the workers, which must read exactly this (S5)
         self.now = inventory.new_inventory(records, identity, reporting_fingerprint, settings.text_digest())
         self.notes = []
         try:
@@ -342,28 +349,17 @@ class RankingPlan:
                                    workbooks_asked=before.workbooks_asked, pending=set(failed))
 
 
-def make_workbook(game_id: str, draw: int, table, writer, counts: ReportCounts, methods) -> str | None:
-    """Make one draw's workbook and put it in place. Returns None, or why it was not made, in plain words.
+def put_workbook(game_id: str, draw: int, data: bytes, writer, counts: ReportCounts) -> str | None:
+    """Put one draw's workbook, made as bytes (report_draws.workbook_data), in place. Returns None, or why it was
+    not put in place, in plain words.
 
-    table: the draw's ranking_reports.Table.  writer: the game's ReportWriter.  counts: the run's counts.
-    methods: the draw's method_table.MethodTable.
-    A workbook already found held open when the stale files were removed is not tried again. If Windows will not
-    let the old workbook be replaced, it stays as it is and is noted NOT CURRENT; if XlsxWriter is not in the
-    tree's Python, the workbook cannot be worked out, or the file cannot be written (a full disk, say), the old
-    one (if any) was already removed as stale and nothing is left half written. In every case the caller keeps
-    the draw pending and goes on to the other outputs (the reviewer's S4-C03).
+    writer: the game's ReportWriter.  counts: the run's counts.
+    If Windows will not let the old workbook be replaced, it stays as it is and is noted NOT CURRENT; if the file
+    cannot be written (a full disk, say), the old one (if any) was already removed as stale and nothing is left
+    half written. In every case the caller keeps the draw pending and goes on to the other outputs (the
+    reviewer's S4-C03). A workbook already found held open when the stale files were removed is not asked for.
     """
     name = ranking_reports.workbook_name(game_id, draw)
-    if name in counts.not_current:
-        return None
-    try:
-        data = workbook.workbook_bytes(table, methods)
-    except ImportError as fault:
-        return (f'{game_id} draw {draw}, workbook: the package XlsxWriter is not in this tree\'s Python ({fault}). '
-                f'Run install_upgrade_dependencies_into_venv.bat in this tree, or switch workbook off in '
-                f'{report_settings.SETTINGS_NAME}')
-    except Exception as fault:
-        return f'{game_id} draw {draw}, workbook: {type(fault).__name__}: {fault}'
     try:
         counts['report files'] += writer.write_bytes(name, data)
     except PermissionError as fault:
@@ -376,8 +372,123 @@ def make_workbook(game_id: str, draw: int, table, writer, counts: ReportCounts, 
     return None
 
 
+def make_workbook(game_id: str, draw: int, table, writer, counts: ReportCounts, methods) -> str | None:
+    """Make one draw's workbook and put it in place, in this process: report_draws.workbook_data, then
+    put_workbook (the two halves a run uses on its workers). Returns None, or why it was not made, in plain words.
+    A workbook already found held open in this run is not tried again."""
+    from reporting import report_draws
+    if ranking_reports.workbook_name(game_id, draw) in counts.not_current:
+        return None
+    data, failure = report_draws.workbook_data(game_id, draw, table, methods)
+    return failure if failure is not None else put_workbook(game_id, draw, data, writer, counts)
+
+
+def new_draw_timing() -> dict:
+    """The time of a run's ranking-report draws, filled as each draw's reply is received and checked: the draws
+    received, their seconds summed where they were made, and the longest with its draw, for example {'draws':
+    120, 'seconds': 310.0, 'longest': 3.9, 'longest_draw': 1593}. A draw handed out and never received is not
+    counted; the time the job spends writing is not in it."""
+    return {'draws': 0, 'seconds': 0.0, 'longest': 0.0, 'longest_draw': None}
+
+
+def proper_seconds(value) -> bool:
+    """True if value is a time as a task measures it: a finite float, not below nought."""
+    return type(value) is float and math.isfinite(value) and value >= 0
+
+
+def check_draw_reply(reply, draw: int, names_of: dict) -> dict:
+    """Check a draw's reply against what was asked: the task ran; the same draw; proper times; either the draw's
+    failure (a text) and no kinds, or exactly the kinds asked for, each with the files of exactly the names asked
+    for in order (for a kind that failed, those before the name it failed at, which is the next), each name with
+    bytes, and its failure as a text. Returns the reply's value; anything else is a failure of the workers
+    (PoolFatal).
+
+    names_of: {kind: the names of that kind asked for, in order}."""
+    from research.work_pool import PoolFatal
+    if not reply.ok:
+        raise PoolFatal(f'the ranking reports of draw {draw} could not be made in a worker ({reply.error_type}: '
+                        f'{reply.error_text}).')
+    value, bad = reply.value, PoolFatal(f'the reply for the ranking reports of draw {draw} is not well formed.')
+    if (type(value) is not dict or set(value) != {'draw', 'seconds', 'rows_seconds', 'failure', 'kinds'}
+            or type(value['draw']) is not int or value['draw'] != draw or not proper_seconds(value['seconds'])
+            or not proper_seconds(value['rows_seconds']) or type(value['kinds']) is not dict):
+        raise bad
+    if value['failure'] is not None:
+        if type(value['failure']) is not str or value['kinds']:
+            raise bad
+        return value
+    if any(type(kind) is not str for kind in value['kinds']) or set(value['kinds']) != set(names_of):
+        raise bad
+    for kind, part in value['kinds'].items():
+        names = names_of[kind]
+        if (type(part) is not dict or set(part) != {'files', 'failed_name', 'failure', 'seconds'}
+                or type(part['files']) is not list or not proper_seconds(part['seconds'])
+                or any(type(item) is not tuple or len(item) != 2 or type(item[0]) is not str
+                       or type(item[1]) is not bytes for item in part['files'])
+                or [item[0] for item in part['files']] != names[:len(part['files'])]):
+            raise bad
+        made, failed_name, failure = len(part['files']), part['failed_name'], part['failure']
+        if kind == inventory.WORKBOOKS:
+            fine = failed_name is None and ((made == 1 and failure is None) or (made == 0 and type(failure) is str))
+        elif failure is None:
+            fine = failed_name is None and made == len(names)
+        else:
+            fine = (type(failure) is str and type(failed_name) is str and made < len(names)
+                    and failed_name == names[made])
+        if not fine:
+            raise bad
+    return value
+
+
+def draw_replies(plan, records, history, snapshots: list, answers: dict, asked_by_draw: dict, kinds_of: dict,
+                 text_sorts, method_sorts, workers, draw_timing: dict):
+    """Yield each draw's checked reply (check_draw_reply), in draw order, the draws made on the workers.
+
+    snapshots: [(draw, rows)].  answers: the laws' answers to every request of the run.  asked_by_draw: {draw:
+    its requests}; a worker is sent only the answers its draw needs.  kinds_of: {draw: the kinds asked of it}.
+    workers: the run's Workers, or None. A run of one draw (a draw night), or no workers, makes it in this
+    process from the job's own records and history (5.5); otherwise each worker reads and proves the inputs
+    once (report_draws.inputs_of).  draw_timing: a dict from new_draw_timing, filled as each reply is received.
+    """
+    import secrets
+    from reporting import report_draws
+    from research.work_pool import Task, Workers
+    use = workers if workers is not None and len(snapshots) > 1 else Workers(1)
+    token = report_draws.share_token(plan.game_id, secrets.token_hex(6))
+    if use.inline:
+        report_draws.hold(token, records, history)
+    else:
+        use.share(token, {'tree_root': str(records.tree_root), 'game_id': plan.game_id, 'role': records.role,
+                          'identity': plan.identity})
+    names_of = {draw: {kind: report_draws.kind_names(plan.game_id, draw, kind, text_sorts, method_sorts)
+                       for kind in kinds} for draw, kinds in kinds_of.items()}
+    tasks = (Task(*report_draws.DRAW_TASK,
+                  (token, draw, rows, answers if use.inline else {request: answers[request]
+                                                                  for request in asked_by_draw[draw]},
+                   sorted(kinds_of[draw]), list(text_sorts), list(method_sorts)), f'draw {draw}')
+             for draw, rows in snapshots)
+    running = use.run(tasks, f'{plan.game_id} ranking reports', exact_total=len(snapshots))
+    try:
+        for task, reply in running:
+            draw = task.args[1]
+            value = check_draw_reply(reply, draw, names_of[draw])
+            draw_timing['draws'] += 1
+            draw_timing['seconds'] += value['seconds']
+            if value['seconds'] > draw_timing['longest'] or draw_timing['longest_draw'] is None:
+                draw_timing['longest'], draw_timing['longest_draw'] = value['seconds'], draw
+            yield value
+    finally:
+        running.close()
+        if use.inline:
+            report_draws.forget(token)
+    # Every draw received: the share is dropped. After anything else it is left as it is: it is small, the inputs a
+    # worker read are replaced by the next share's, and nothing is sent to workers that failed or are being stopped.
+    if not use.inline:
+        use.drop(token)
+
+
 def make_rankings(records, settings, request: Request, scored: list, writer, counts: ReportCounts,
-                  workers=None, walk_timing: dict | None = None) -> list:
+                  workers=None, walk_timing: dict | None = None, draw_timing: dict | None = None) -> list:
     """Make, and remove, a game's ranking reports as the RankingPlan says; keep the inventory.
 
     writer: the game's ReportWriter.  counts: the run's counts, added to ('ranking files', 'ranking files
@@ -385,7 +496,9 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
     Workers, or None (everything in this process): the fair-law walks run on them; their time, summed where they
     ran, is put in counts ('fair-law walks', 'seconds fair-law walks', 'seconds longest fair-law walk').
     walk_timing: None, or the caller's dict from fair_laws.new_walk_timing for this game's reports, filled as each
-    walk is received, so that the caller keeps it however the reports end.
+    walk is received, so that the caller keeps it however the reports end.  draw_timing: the same for the draws
+    made (new_draw_timing). The draws are made on the workers (report_draws, slice S5) and written here, in
+    today's order.
     Returns the outputs that failed, each in plain words; [] if none.
     """
     plan = RankingPlan(records, settings, request, scored, code_identity.reporting_fingerprint(records.tree_root))
@@ -407,12 +520,16 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
         counts['ranking files removed'] += 1
     if plan.make:
         started = time.perf_counter()
+        history, answers, asked_by_draw = None, {}, {}
         try:
             table = TrackTable(records)
             snapshots = list(table.snapshots(plan.make))
             history = method_table.MethodHistory(records)      # each method's forecast list read again, read only
-            asked = measures.requests_of(plan.laws, [row for _, rows in snapshots for row in rows])
-            asked |= method_table.requests_of(history, plan.laws, [rows for _, rows in snapshots])
+            for draw, rows in snapshots:        # the same order as one set of all the rows, then of all the tables
+                asked_by_draw[draw] = measures.requests_of(plan.laws, rows)
+            for draw, rows in snapshots:
+                asked_by_draw[draw] |= method_table.requests_of(history, plan.laws, [rows])
+            asked = set().union(*asked_by_draw.values())
             walk_timing = walk_timing if walk_timing is not None else fair_laws.new_walk_timing()
             try:
                 answers = fair_laws.answer(plan.laws, asked, workers=workers, timing=walk_timing)
@@ -431,60 +548,55 @@ def make_rankings(records, settings, request: Request, scored: list, writer, cou
         counts['seconds laws'] += time.perf_counter() - started
         text_sorts = settings.sorts_with_text(plan.laws)
         method_sorts = settings.method_sorts_with_text(plan.laws)
-        for draw, rows in snapshots:
-            started = time.perf_counter()
-            try:
-                made = ranking_reports.make_table(plan.laws, records, draw, rows, answers)
-                methods = method_table.make_table(history, made, answers)
-            except Exception as fault:              # one draw's fault must not keep the others from their reports
-                failures.append(f'{plan.game_id} draw {draw}, every format: {type(fault).__name__}: {fault}')
+        # A workbook found held open when the stale files were removed is not asked for (it stays NOT CURRENT).
+        kinds_of = {draw: {kind for kind in plan.make[draw] if not (kind == inventory.WORKBOOKS and
+                                                                   ranking_reports.workbook_name(plan.game_id, draw)
+                                                                   in counts.not_current)}
+                    for draw, _ in snapshots}
+        draw_timing = draw_timing if draw_timing is not None else new_draw_timing()
+        for made in (draw_replies(plan, records, history, snapshots, answers, asked_by_draw, kinds_of, text_sorts,
+                                  method_sorts, workers, draw_timing) if snapshots else ()):
+            draw = made['draw']
+            if made['failure'] is not None:
+                failures.append(made['failure'])
                 failed_draws.add(draw)
                 continue
-            counts[TABLE_ROWS_SECONDS] += time.perf_counter() - started
+            counts[TABLE_ROWS_SECONDS] += made['rows_seconds']
             for kind in sorted(plan.make[draw]):
                 started = time.perf_counter()
-                names = []
-                if kind == inventory.WORKBOOKS:
-                    failure = make_workbook(plan.game_id, draw, made, writer, counts, methods)
-                    if failure:
-                        failures.append(failure)
-                        failed_draws.add(draw)
-                    counts[f'seconds {kind}'] += time.perf_counter() - started
+                part = made['kinds'].get(kind)
+                if part is None:                    # the workbook held open: not asked for
                     continue
-                try:
-                    if kind == inventory.TEXT:
-                        for sort in text_sorts:
-                            name = ranking_reports.text_name(plan.game_id, draw, sort)
+                if kind == inventory.WORKBOOKS:
+                    failure = part['failure'] or put_workbook(plan.game_id, draw, part['files'][0][1], writer, counts)
+                else:
+                    names, failure = [], part['failure']
+                    try:
+                        for name, data in part['files']:
                             names.append(name)
-                            counts['report files'] += writer.write(name, ranking_reports.text_report(
-                                made, sort, text_sorts))
-                        for sort in method_sorts:
-                            name = ranking_reports.text_name(plan.game_id, draw, sort)
-                            names.append(name)
-                            counts['report files'] += writer.write(name, method_reports.text_report(
-                                methods, sort, method_sorts))
+                            counts['report files'] += writer.write_bytes(name, data)
+                    except Exception as fault:      # the output is left absent and named; the draw stays pending
+                        words = 'text' if kind == inventory.TEXT else 'CSV'
+                        failure = f'{plan.game_id} draw {draw}, {words}: {type(fault).__name__}: {fault}'
                     else:
-                        every = ((ranking_reports.csv_name(plan.game_id, draw), ranking_reports.csv_report, made),
-                                 (hit_rates.file_name(plan.game_id, draw), hit_rates.csv_report, made),
-                                 (method_reports.file_name(plan.game_id, draw), method_reports.csv_report, methods))
-                        for name, content, source in every:
-                            names.append(name)
-                            counts['report files'] += writer.write(name, content(source))
-                    counts['ranking files'] += len(names)
-                except Exception as fault:          # the output is left absent and named; the draw stays pending
-                    for name in names:
-                        remove_file(folder, name)
-                    words = 'text' if kind == inventory.TEXT else 'CSV'
-                    failures.append(f'{plan.game_id} draw {draw}, {words}: {type(fault).__name__}: {fault}')
+                        if failure is not None:
+                            names.append(part['failed_name'])
+                    if failure is None:
+                        counts['ranking files'] += len(names)
+                    else:
+                        for name in names:
+                            remove_file(folder, name)
+                if failure:
+                    failures.append(failure)
                     failed_draws.add(draw)
-                counts[f'seconds {kind}'] += time.perf_counter() - started
+                counts[f'seconds {kind}'] += part['seconds'] + (time.perf_counter() - started)
     inventory.write_inventory(folder, plan.finished(failed_draws))
     counts['ranking draws'] += len(plan.make)
     return failures
 
 
 def make_reports(records, exploratory: list, made_at: str, request: Request = Request(), workers=None,
-                 walk_timing: dict | None = None) -> ReportCounts:
+                 walk_timing: dict | None = None, draw_timing: dict | None = None) -> ReportCounts:
     """Make the reports of one game from its records: the ranking reports as asked (LAST by default, as the
     research job asks), and every next-draw and OV-1 print-out and the README again; write each file whose bytes
     differ; delete each report no longer made.
@@ -492,9 +604,10 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
     records: the game's GameRecords, with its second OV-1 series (ledger_lines, blocked).
     exploratory: the lines of the exploratory series.  made_at: the local time of making, for the side file,
     for example '2026-12-01 20:10'.  request: what is asked of the ranking reports.  workers: the research job's
-    Workers, or None (everything in this process; Run_Reports.bat until slice S5).  walk_timing: None, or a dict
-    from fair_laws.new_walk_timing that the caller keeps: the fair-law walks received are counted in it however
-    the reports end (made, incomplete, or stopped by a failure of the workers).
+    Workers or Run_Reports.bat's own, or None (everything in this process).  walk_timing, draw_timing: None, or
+    dicts from fair_laws.new_walk_timing and new_draw_timing that the caller keeps: the fair-law walks and the
+    ranking draws received are counted in them however the reports end (made, incomplete, or stopped by a
+    failure of the workers or by the owner).
     Returns the counts, for example {'report files': 3, 'reports removed': 0, 'ranking files': 17, ...}.
     Refuses, having written nothing: ReportSettingsRefused (the settings file); RequestRefused (a DRAW that is
     not a scored draw); InputsRefused (no record of what the stored science was made from). Raises
@@ -520,7 +633,7 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
         counts['league files removed'] = sum(1 for path in league.rglob('*') if path.is_file())
         shutil.rmtree(league)
     counts.notes += format_notes(game_id, settings) + workbook_request_note(game_id, settings, request)
-    failures = make_rankings(records, settings, request, scored, writer, counts, workers, walk_timing)
+    failures = make_rankings(records, settings, request, scored, writer, counts, workers, walk_timing, draw_timing)
     started = time.perf_counter()
     made_before_result = sorted({target for state in records.workable for target, facts in state.targets.items()
                                  if not facts.result_on_file})
@@ -570,6 +683,26 @@ def timing_line(game_id: str, counts: ReportCounts, reading: float) -> str:
             f'print-outs {counts["seconds print-outs"]:.1f}')
 
 
+def draw_time_line(game_id: str, draw_timing: dict) -> str | None:
+    """What a run says of its ranking draws' time: the draws received, measured where each was made, summed (not
+    the run's elapsed time); None if no draw was received."""
+    if not draw_timing['draws']:
+        return None
+    return (f'{game_id}: the ranking reports\' calculation time, for the draws received, summed where they were '
+            f'made (not the elapsed time): {draw_timing["draws"]} draws, {draw_timing["seconds"]:.1f} s (longest '
+            f'{draw_timing["longest"]:.1f} s, draw {draw_timing["longest_draw"]}).')
+
+
+def walk_time_line(game_id: str, walk_timing: dict) -> str | None:
+    """What a run says of its fair-law walks' time when its reports did not finish (the timing line gives it
+    otherwise); None if no walk was received."""
+    if not walk_timing['walks']:
+        return None
+    return (f'{game_id}: the fair-law walks\' calculation time, for the walks received, summed where they ran (not '
+            f'the elapsed time): {walk_timing["walks"]} walks, {walk_timing["seconds"]:.1f} s (longest '
+            f'{walk_timing["longest"]:.1f} s).')
+
+
 def run_reports(tree_root: Path, games, request: Request = Request(), *, now=None, say=print) -> int:
     """Run_Reports.bat: make the reports of each game asked for from its stored science, without a research job.
 
@@ -577,58 +710,111 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
     now: the clock (a test passes its own).  say: prints one line.
     Returns EXIT_DONE, EXIT_INCOMPLETE or EXIT_REFUSED (see above). A refused game is named with the reason and
     what to do; a game whose making fails is named with the fault. Either way the other games are still made,
-    and the run does not end as done.
+    and the run does not end as done. Its own worker processes (the tree's `workers` setting; slice S5) are
+    started once the lock is held: EXIT_WORKERS_FAILED if they fail (nothing more is made; what was written
+    stands; the draws being made stay pending), EXIT_STOPPED_BY_OWNER on Ctrl+C, EXIT_LOCK_KEPT if one could
+    not be proved to have ended. The time of the walks and draws received is said however a game ends. No job
+    log and no backup, as before.
     """
     now = now or (lambda: datetime.now(timezone.utc))
     started = now().astimezone().strftime('%Y-%m-%d %H:%M')
+    timings = {}                                # {game: (walk timing, draw timing)}, for the times received
     try:
         settings = enter_tree(Path(tree_root))
         say(f'REPORTS - START - {started} - the {settings.role} tree at {settings.tree_root} - {request.mode}'
             + (f' {request.draw}' if request.mode == DRAW else '') + (' --workbooks' if request.workbooks else ''))
         with tree_lock(settings.tree_root, 'reports', started):
             done, refused, incomplete = 0, 0, 0
-            for game_id in games:
-                reading = time.perf_counter()
-                try:
-                    records, exploratory = load_game(settings.tree_root, game_id)
-                    records.role = settings.role
-                    reading = time.perf_counter() - reading
-                    counts = make_reports(records, exploratory, started, request)
-                except (InputsRefused, ReportSettingsRefused) as refusal:
-                    refused += 1
-                    say(f'{game_id}: REFUSED: {refusal} Its existing reports cannot be certified current; '
-                        f'nothing was written for {game_id}.')
-                    continue
-                except ReportsIncomplete as shortfall:
-                    incomplete += 1
-                    for note in shortfall.counts.notes:
-                        say(note)
-                    say(f'{game_id}: INCOMPLETE: {shortfall}')
-                    continue
-                except Exception as fault:      # one game's fault must not keep the other game from its reports
-                    incomplete += 1
-                    say(f'{game_id}: THE REPORTS WERE NOT MADE ({type(fault).__name__}: {fault}). Its reports on '
-                        f'disk may not be current. When the cause is put right, run Run_Reports.bat again.')
-                    say(traceback.format_exc())
-                    continue
-                done += 1
-                for note in counts.notes:
-                    say(note)
-                say(f'{game_id}: reports made: {counts["ranking files"]} ranking files written for '
-                    f'{counts["ranking draws"]} draws, {counts["ranking files removed"]} removed; '
-                    f'{counts[OTHER_FILES_WRITTEN]} other report files written, {counts["reports removed"]} '
-                    f'removed')
-                say(timing_line(game_id, counts, reading))
+            try:
+                with Workers(settings.worker_count, say=say) as workers:
+                    for game_id in games:
+                        walk_timing, draw_timing = fair_laws.new_walk_timing(), new_draw_timing()
+                        timings[game_id] = (walk_timing, draw_timing)
+                        reading = time.perf_counter()
+                        try:
+                            records, exploratory = load_game(settings.tree_root, game_id)
+                            records.role = settings.role
+                            reading = time.perf_counter() - reading
+                            counts = make_reports(records, exploratory, started, request, workers, walk_timing,
+                                                  draw_timing)
+                        except (InputsRefused, ReportSettingsRefused) as refusal:
+                            refused += 1
+                            say(f'{game_id}: REFUSED: {refusal} Its existing reports cannot be certified current; '
+                                f'nothing was written for {game_id}.')
+                            continue
+                        except ReportsIncomplete as shortfall:
+                            incomplete += 1
+                            for note in shortfall.counts.notes:
+                                say(note)
+                            say(f'{game_id}: INCOMPLETE: {shortfall}')
+                            say(timing_line(game_id, shortfall.counts, reading))
+                            say_times(say, game_id, None, draw_timing)
+                            continue
+                        except Exception as fault:  # one game's fault must not keep the other game from its reports
+                            incomplete += 1
+                            say(f'{game_id}: THE REPORTS WERE NOT MADE ({type(fault).__name__}: {fault}). Its reports '
+                                f'on disk may not be current. When the cause is put right, run Run_Reports.bat again.')
+                            say(traceback.format_exc())
+                            say_times(say, game_id, walk_timing, draw_timing)
+                            continue
+                        done += 1
+                        for note in counts.notes:
+                            say(note)
+                        say(f'{game_id}: reports made: {counts["ranking files"]} ranking files written for '
+                            f'{counts["ranking draws"]} draws, {counts["ranking files removed"]} removed; '
+                            f'{counts[OTHER_FILES_WRITTEN]} other report files written, {counts["reports removed"]} '
+                            f'removed')
+                        say(timing_line(game_id, counts, reading))
+                        say_times(say, game_id, None, draw_timing)
+            except WorkersNotGone:
+                raise                           # the lock is kept (tree_lock): nothing more is done
+            except PoolFatal as fatal:
+                if timings:                     # the game being made when they failed (the others were said)
+                    game_id = list(timings)[-1]
+                    say_times(say, game_id, *timings[game_id], quietly=True)
+                say(f'REPORTS - END - {now().astimezone().strftime("%Y-%m-%d %H:%M")} - THE RUN STOPPED: its '
+                    f'worker processes failed: {fatal} No more reports were made; every report already written '
+                    f'stands, and the draws being made stay pending; the workers have ended. Run the same command '
+                    f'again.')
+                return EXIT_WORKERS_FAILED
     except (SettingsRefused, LaunchRefused) as refusal:
         say(f'REFUSED: {refusal}')
         say('REPORTS - END - refused; nothing was written.')
         return EXIT_REFUSED
+    except WorkersNotGone as unproved:
+        try:                                    # the lock is already kept and marked
+            say(f'REPORTS - END - {unproved} THE TREE\'S LOCK IS KEPT. When Task Manager shows that none of those '
+                f'processes is running, remove the lock file by hand (records\\TREE.lock in the tree) and run the '
+                f'same command again.')
+        except BaseException:
+            pass
+        return EXIT_LOCK_KEPT
+    except KeyboardInterrupt:
+        try:
+            say('REPORTS - END - stopped by the owner (Ctrl+C). Every report already written stands, and the draws '
+                'being made stay pending; the run\'s worker processes have ended. Run the same command again.')
+        except BaseException:
+            pass
+        return EXIT_STOPPED_BY_OWNER
     say(f'REPORTS - END - {now().astimezone().strftime("%Y-%m-%d %H:%M")} - '
         + ('every report asked for is made and current.' if not refused + incomplete
            else f'{refused} of {len(games)} games refused and {incomplete} incomplete; see above.'))
     if not refused + incomplete:
         return EXIT_DONE
     return EXIT_REFUSED if refused == len(games) else EXIT_INCOMPLETE
+
+
+def say_times(say, game_id: str, walk_timing: dict | None, draw_timing: dict, quietly: bool = False) -> None:
+    """Say the times received in a game: the walks' (when the timing line does not give them) and the draws'.
+    quietly: a line that cannot be said is let go (after the workers failed, the closing line matters more)."""
+    try:
+        for line in ((walk_time_line(game_id, walk_timing) if walk_timing is not None else None),
+                     draw_time_line(game_id, draw_timing)):
+            if line:
+                say(line)
+    except Exception:
+        if not quietly:
+            raise
 
 
 def request_of(chosen, say) -> tuple | None:

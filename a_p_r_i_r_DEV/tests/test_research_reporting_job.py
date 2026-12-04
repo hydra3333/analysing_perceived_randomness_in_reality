@@ -330,11 +330,11 @@ class TheScienceIdentity(fx.JobCase):
         fx.run_job(tree, games=GAMES)
         real = report_job.make_reports
 
-        def faulty(records, exploratory, made_at, request=report_job.Request()):
+        def faulty(records, exploratory, made_at, request=report_job.Request(), *rest):
             """Fail for the first game only."""
             if records.game_id == 'POWERBALL':
                 raise OSError('a planted fault while writing')
-            return real(records, exploratory, made_at, request)
+            return real(records, exploratory, made_at, request, *rest)
 
         with mock.patch.object(report_job, 'make_reports', side_effect=faulty):
             code, said = run_reports(tree)
