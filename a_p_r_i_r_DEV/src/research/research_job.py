@@ -393,6 +393,11 @@ TARGET_KEYS = ('game', 'family', 'variant', 'target', 'permitted_view_digest', '
 BARREL_KEYS = ('label_low', 'label_high', 'selected_count', 'scores', 'ranking', 'top', 'worst')
 
 
+def exact(value, kind: type, expected) -> bool:
+    """True if value is exactly of the type kind (no subclass: True is not 1) and equal to expected."""
+    return type(value) is kind and value == expected
+
+
 def proper_seconds(seconds) -> bool:
     """True if a calculation's time is a finite float of zero or more (what forecast_task gives)."""
     return type(seconds) is float and math.isfinite(seconds) and seconds >= 0
@@ -402,12 +407,12 @@ def target_content_fault(content, detail, game_id: str, variant, draw: int) -> s
     """'' if a worker's answer has the shape of this method's TARGET-line content for this draw, as
     forecast_engine.compute_target makes it, else what is wrong. The shape only: the readout in the worker
     remains the authority on the figures. It is checked before anything is written."""
-    if type(content) is not dict:
-        return 'it is not a record'
+    if type(content) is not dict or any(type(key) is not str for key in content):
+        return 'it is not a record of named fields'
     status = content.get('status')
     expected = set(TARGET_KEYS) | ({'barrels'} if type(status) is str and status == FORECAST else {'reason'})
     if set(content) != expected:
-        return f'its fields are {sorted(content)}'
+        return 'its fields are not those of a TARGET line'
     if (type(content['game']) is not str or type(content['family']) is not str or type(content['variant']) is not str
             or type(content['target']) is not int
             or (content['game'], content['family'], content['variant'], content['target'])
@@ -416,8 +421,9 @@ def target_content_fault(content, detail, game_id: str, variant, draw: int) -> s
     digest = content['permitted_view_digest']
     if type(digest) is not str or not DIGEST_PATTERN.fullmatch(digest):
         return 'its permitted-view digest is not a digest'
-    if type(content['configuration']) is not dict or content['configuration'] != {
-            'variant_fingerprint': variant.fingerprint}:
+    configuration = content['configuration']
+    if (type(configuration) is not dict or set(configuration) != {'variant_fingerprint'}
+            or not exact(configuration['variant_fingerprint'], str, variant.fingerprint)):
         return 'it names another configuration of the method'
     if content['seed'] is not None:
         return 'it has a seed'
@@ -447,11 +453,12 @@ def target_content_fault(content, detail, game_id: str, variant, draw: int) -> s
 def barrels_fault(barrels, game_id: str) -> str:
     """'' if a FORECAST's barrels are the game's barrels, each with its fields and lengths, else what is wrong."""
     profile = get_profile(game_id)
-    if type(barrels) is not dict or set(barrels) != {barrel.barrel_id for barrel in profile.barrels}:
+    if (type(barrels) is not dict or any(type(key) is not str for key in barrels)
+            or set(barrels) != {barrel.barrel_id for barrel in profile.barrels}):
         return 'its barrels are not the game\'s'
     for barrel in profile.barrels:
         record = barrels[barrel.barrel_id]
-        if type(record) is not dict or set(record) != set(BARREL_KEYS):
+        if type(record) is not dict or any(type(key) is not str for key in record) or set(record) != set(BARREL_KEYS):
             return f'barrel {barrel.barrel_id} has not its fields'
         numbers = list(range(barrel.low, barrel.high + 1))
         if any(type(record[key]) is not int for key in ('label_low', 'label_high', 'selected_count')) or (
@@ -465,8 +472,10 @@ def barrels_fault(barrels, game_id: str) -> str:
         if (type(ranking) is not list or any(type(number) is not int for number in ranking)
                 or sorted(ranking) != numbers):
             return f'barrel {barrel.barrel_id} has not a ranking of its numbers'
-        if (record['top'] != ranking[:barrel.selected]
-                or record['worst'] != list(reversed(ranking))[:barrel.selected]):
+        top, worst = record['top'], record['worst']
+        if (type(top) is not list or type(worst) is not list
+                or any(type(number) is not int for number in top + worst)
+                or top != ranking[:barrel.selected] or worst != list(reversed(ranking))[:barrel.selected]):
             return f'barrel {barrel.barrel_id} has a TOP or WORST that is not its ranking\'s'
     return ''
 
@@ -561,17 +570,18 @@ class ForecastFeed:
         value = reply.value
         if type(value) is not dict:
             refuse('the worker\'s reply is not a forecast reply.')
-        if value.get('schema') != FORECAST_REPLY_SCHEMA or value.get('kind') not in (ANSWER, RAISED, NOT_LOADED):
-            refuse(f'the worker\'s reply is of an unknown schema or kind ({value.get("schema")!r}, '
-                   f'{value.get("kind")!r}).')
-        if (value.get('identity') != variant.identity or type(value.get('target')) is not int
-                or value['target'] != draw or value.get('token') != self.token):
+        if any(type(key) is not str for key in value):
+            refuse('the worker\'s reply is not a forecast reply.')
+        if not (exact(value.get('schema'), int, FORECAST_REPLY_SCHEMA)
+                and type(value.get('kind')) is str and value['kind'] in (ANSWER, RAISED, NOT_LOADED)):
+            refuse('the worker\'s reply is of an unknown schema or kind.')
+        if not (exact(value.get('identity'), str, variant.identity) and exact(value.get('target'), int, draw)
+                and exact(value.get('token'), str, self.token)):
             refuse('the worker\'s reply is for another method, draw or snapshot.')
         if value['kind'] == NOT_LOADED:
-            refuse(f'a worker could not load the method that the job loaded ({value.get("error")}).')
-        if value.get('fingerprint') != variant.fingerprint:
-            refuse(f'a worker loaded other files of the method than the job found (fingerprint '
-                   f'{value.get("fingerprint")}, not {variant.fingerprint}).')
+            refuse(f'a worker could not load the method that the job loaded ({str(value.get("error"))[:200]}).')
+        if not exact(value.get('fingerprint'), str, variant.fingerprint):
+            refuse(f'a worker loaded other files of the method than the job found (not {variant.fingerprint}).')
         if not proper_seconds(value.get('seconds')):
             refuse('the worker\'s reply gives no proper calculation time.')
         if value['kind'] == RAISED:
@@ -619,33 +629,51 @@ class ForecastFeed:
         self.job.workers.drop(self.token)
 
 
-def sync_touched(job: Job, touched: list, stopping: bool) -> None:
+def whole_job_stop(pending) -> bool:
+    """True if an exception on its way stops the whole job (the owner's Ctrl+C, a failure of the workers,
+    WorkersNotGone, or anything else that is not an ordinary Exception); False for an ordinary fault, which stops
+    only the game, or for nothing."""
+    return pending is not None and not isinstance(pending, Exception)
+
+
+def sync_touched(job: Job, touched: list, pending: BaseException | None) -> None:
     """Make durable every list a loop appended to, trying every one, whatever happens on the way.
 
-    stopping: True if a stop is already on its way (the owner's Ctrl+C, a failure of the workers, a fault); it
-    goes on unchanged afterwards: a failing sync is only said, and a further Ctrl+C here is ignored (the design's
-    6.3). With no stop on its way, a Ctrl+C here is kept until every list has been tried and then goes on; if none
-    came, the first failing sync is raised, an ordinary fault of the game, as before. A list whose sync failed is
-    said, never claimed durable.
+    pending: the exception already on its way out of the loop, or None. Afterwards:
+      - a whole-job stop on its way (whole_job_stop) goes on unchanged: a further Ctrl+C here is ignored (the
+        design's 6.3), and a failing sync is only said;
+      - otherwise, a Ctrl+C here is the owner's first stop: every list is still tried, then it is raised, and it
+        stops the whole job, also when an ordinary fault was on its way;
+      - otherwise the ordinary fault on its way goes on, and failing syncs are only said; with nothing on its way,
+        the first failing sync is raised, an ordinary fault of the game, as before.
+    A list whose sync was cut short by a Ctrl+C is tried once more; a list whose sync failed or was cut short twice
+    is said ("may not be on the disk yet"), never claimed durable.
     """
     failures, pressed = [], None
     for listed in touched:
-        try:
-            lists.sync_list(listed)
-        except KeyboardInterrupt as stop:
-            pressed = pressed or stop
-        except Exception as fault:
-            failures.append((listed, fault))
-    if failures and not stopping and pressed is None:
+        for attempt in (1, 2):
+            try:
+                lists.sync_list(listed)
+                break
+            except KeyboardInterrupt as stop:
+                pressed = pressed or stop
+                if attempt == 2:
+                    failures.append((listed, stop))
+            except Exception as fault:
+                failures.append((listed, fault))
+                break
+    if failures and pending is None and pressed is None:
         raise failures[0][1]
     for listed, fault in failures:
         try:
             job.warn(f'{listed.path}: its last lines may not be on the disk yet ({type(fault).__name__}: {fault}). '
                      f'The next job reads the file as it is and completes it.')
-        except BaseException:
+        except KeyboardInterrupt as stop:
+            pressed = pressed or stop
+        except Exception:
             pass
-    if pressed is not None and not stopping:
-        raise pressed
+    if pressed is not None and not whole_job_stop(pending):
+        raise pressed from pending
 
 
 def append_forecasts(job: Job, records: GameRecords, draw: int, feed: ForecastFeed) -> None:
@@ -694,10 +722,10 @@ def append_forecasts(job: Job, records: GameRecords, draw: int, feed: ForecastFe
             state.forecasts.lines = []
             job.counts[game_id]['forecasts'] += 1
             job.checkpoint('forecast line written')
-    except BaseException:
-        sync_touched(job, touched, stopping=True)
+    except BaseException as pending:
+        sync_touched(job, touched, pending)
         raise
-    sync_touched(job, touched, stopping=False)
+    sync_touched(job, touched, None)
 
 
 def append_scores(job: Job, records: GameRecords, draw: int) -> None:
@@ -728,10 +756,10 @@ def append_scores(job: Job, records: GameRecords, draw: int) -> None:
             state.scores.lines = []
             job.counts[game_id]['scores'] += 1
             job.checkpoint('score line written')
-    except BaseException:
-        sync_touched(job, touched, stopping=True)
+    except BaseException as pending:
+        sync_touched(job, touched, pending)
         raise
-    sync_touched(job, touched, stopping=False)
+    sync_touched(job, touched, None)
 
 
 def complete_draw(job: Job, records: GameRecords, draw: int, feed: ForecastFeed) -> None:

@@ -15238,3 +15238,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   into section 8, and the lessons of 4 December into section 9.
 - **Ratified as RAT-144** by the owner's word in advance. H-1 v36 stays in `doc/HANDOVER/` as history.
 - Next numbers: EX_334 (Claude's); entry 678; RAT-145; task T035.
+
+## 678. 4 December 2026, 19:39 - S2 round 3 for the recheck (S2-R04, S2-R05; C05 kept)
+
+- **The reviewer (commit `600e1b7`):** S2 round-2 recheck CONDITIONAL PASS; R01's main defects and the snapshot
+  corrected, R03 closed; two residuals: S2-R04 (the owner's first Ctrl+C while an ordinary fault's lists are being
+  synced was dropped) and S2-R05 (exact types before comparisons). `work_pool.py` verified unchanged again.
+- **Done:** `sync_touched` is told what is on its way: a whole-job stop goes on unchanged; otherwise a Ctrl+C there
+  is raised after every list is tried and stops the whole job (exit 4, no log line, no backup, no next game); a
+  sync cut short is tried once more, then said. Every field of a reply and of its content is checked by exact type
+  before it is compared. `work_pool.py` untouched. 26 job-worker tests OK (three runs); whole DEV suite 1088 OK.
+- **Covering note:** `exchange/Claude_Multiprocessing_S2_Corrections_v0_3_20261204.md`. Next: the reviewer's
+  recheck; S3 only after S2 passes.
+- Next numbers: EX_334 (Claude's); entry 679; RAT-145; task T035.

@@ -151,10 +151,28 @@ def reply_huge_seconds(variant, target, token):
     return dict(_good(variant, target, token), seconds=10 ** 400)
 
 
+def reply_mixed_keys(variant, target, token):
+    return _content(variant, target, token, lambda content: dict(content, **{}) | {1: 'x'})
+
+
+def reply_float_top(variant, target, token):
+    def change(content):
+        if content.get('status') == 'FORECAST':
+            main = content['barrels']['MAIN']
+            content['barrels'] = dict(content['barrels'], MAIN=dict(main, top=[float(x) for x in main['top']]))
+        return content
+    return _content(variant, target, token, change)
+
+
+def reply_schema_true(variant, target, token):
+    return dict(_good(variant, target, token), schema=True)
+
+
 PLANTED_REPLIES = (reply_none, reply_unknown_kind, reply_other_target, reply_other_configuration,
                    reply_unknown_status, reply_bad_seconds, reply_raised_for_another_snapshot, reply_raised_badly,
                    reply_without_detail, reply_record_without_top, reply_no_barrels, reply_bad_digest,
-                   reply_float_target, reply_whole_number_seconds, reply_huge_seconds)
+                   reply_float_target, reply_whole_number_seconds, reply_huge_seconds, reply_mixed_keys,
+                   reply_float_top, reply_schema_true)
 
 
 def recorder():
@@ -554,7 +572,8 @@ class StopWhileSyncingTests(fx.JobCase):
                 raise KeyboardInterrupt
         code, said, tried, calls = self.run_with_sync(tree, first_call)
         self.assertEqual(code, research_job.EXIT_STOPPED_BY_OWNER, said)
-        self.assertEqual(len(tried), 2, 'a list was left untried after the Ctrl+C')
+        self.assertEqual(len(tried), 3, 'the list cut short is tried once more, then the other')
+        self.assertEqual(len(set(tried)), 2, 'a list was left untried after the Ctrl+C')
         self.assertEqual(calls, [])
 
     def test_a_ctrl_c_while_a_worker_failure_is_on_its_way_changes_nothing(self):
@@ -570,7 +589,9 @@ class StopWhileSyncingTests(fx.JobCase):
         self.assertEqual(code, research_job.EXIT_WORKERS_FAILED, said)
         self.assertEqual(calls, [])
 
-    def test_sync_touched_tries_every_list_and_keeps_the_stop_it_was_given(self):
+    def direct(self, pending, faults: dict) -> tuple:
+        """Call sync_touched on lists a, b and c with `pending` on its way; faults: {call number: exception}.
+        Returns (what was tried, what was warned, what it raised or None)."""
         class Listed:
             def __init__(self, name):
                 self.path = Path(name)
@@ -583,21 +604,75 @@ class StopWhileSyncingTests(fx.JobCase):
 
         def sync(listed):
             tried.append(listed.path.name)
-            if len(tried) % 3 == 1:
-                raise KeyboardInterrupt
-            if len(tried) % 3 == 2:
-                raise OSError('planted')
+            if len(tried) in faults:
+                raise faults[len(tried)]
         lists.sync_list = sync
         try:
-            touched = [Listed('a'), Listed('b'), Listed('c')]
-            research_job.sync_touched(JobLike(), touched, stopping=True)        # a stop on its way: nothing raised
-            self.assertEqual(tried, ['a', 'b', 'c'])
-            with self.assertRaises(KeyboardInterrupt):                         # no stop on its way: kept, then raised
-                research_job.sync_touched(JobLike(), touched, stopping=False)
-            self.assertEqual(tried[3:], ['a', 'b', 'c'])
-            self.assertEqual(len(warned), 2, 'each failed sync is said')
+            research_job.sync_touched(JobLike(), [Listed('a'), Listed('b'), Listed('c')], pending)
+            raised = None
+        except BaseException as error:
+            raised = error
         finally:
             lists.sync_list = original
+        return tried, warned, raised
+
+    def test_sync_touched_against_what_is_on_its_way(self):
+        ctrl_c = KeyboardInterrupt()
+        # The first Ctrl+C during an ordinary fault's syncing: every list tried (a again), then the Ctrl+C.
+        tried, warned, raised = self.direct(RuntimeError('fault'), {1: ctrl_c})
+        self.assertEqual((tried, warned), (['a', 'a', 'b', 'c'], []))
+        self.assertIs(type(raised), KeyboardInterrupt)
+        # The same with nothing on its way.
+        self.assertIs(type(self.direct(None, {2: ctrl_c})[2]), KeyboardInterrupt)
+        # A whole-job stop on its way: a Ctrl+C here changes nothing.
+        for pending in (KeyboardInterrupt(), work_pool.PoolFatal('x'), work_pool.WorkersNotGone('y')):
+            tried, warned, raised = self.direct(pending, {1: ctrl_c, 3: OSError('disk')})
+            self.assertEqual((tried, raised), (['a', 'a', 'b', 'c'], None))
+            self.assertEqual(len(warned), 1)
+        # A sync cut short twice is said, never claimed durable.
+        tried, warned, raised = self.direct(work_pool.PoolFatal('x'), {1: ctrl_c, 2: ctrl_c})
+        self.assertEqual(tried, ['a', 'a', 'b', 'c'])
+        self.assertTrue(warned and 'a: its last lines may not be on the disk yet' in warned[0], warned)
+        # Ordinary sync failures: raised with nothing on its way, only said when a fault is on its way.
+        self.assertIs(type(self.direct(None, {2: OSError('disk')})[2]), OSError)
+        tried, warned, raised = self.direct(RuntimeError('fault'), {2: OSError('disk')})
+        self.assertEqual((raised, len(warned)), (None, 1))
+
+    def test_a_ctrl_c_while_an_ordinary_faults_lists_are_synced_stops_the_whole_job(self):
+        tree = self.tree(variants=('TOY_A_V1', 'TOY_B_V1'))
+        fx.write_results(tree, 'OZLOTTO', fx.get_profile('OZLOTTO').first_draw + 12)
+        for name in ('TOY_A_V1', 'TOY_B_V1'):
+            folder = fx.method_folder(tree, 'E_901', name)
+            declaration = json.loads((folder / 'VARIANT.json').read_text(encoding='ascii'))
+            declaration['games'] = [GAME, 'OZLOTTO']
+            declaration['minimum_earlier_draws'] = {GAME: 3, 'OZLOTTO': 3}
+            (folder / 'VARIANT.json').write_text(json.dumps(declaration, indent=2) + '\n', encoding='ascii')
+        fx.with_workers(tree, 2)
+        original_append, original_sync, events = lists.append_line, lists.sync_list, []
+
+        def append(listed, body):
+            line = original_append(listed, body)
+            if body['line'] == lists.TARGET_LINE and not events:
+                events.append('fault')
+                raise RuntimeError('planted parent-side fault after a line was appended')
+            return line
+
+        def sync(listed):
+            if events == ['fault']:
+                events.append('ctrl+c')
+                raise KeyboardInterrupt
+            original_sync(listed)
+        lists.append_line, lists.sync_list = append, sync
+        try:
+            backup, calls = recorder()
+            code, said = fx.run_job(tree, games=(GAME, 'OZLOTTO'), backup=backup)
+        finally:
+            lists.append_line, lists.sync_list = original_append, original_sync
+        self.assertEqual(events, ['fault', 'ctrl+c'])
+        self.assertEqual(code, research_job.EXIT_STOPPED_BY_OWNER, said)
+        self.assertEqual(calls, [], 'a backup was made')
+        self.assertFalse((tree / research_job.JOB_LOG).exists(), 'a job-log line was written')
+        self.assertEqual(fx.list_lines(tree, 'E_901', 'TOY_A_V1', game_id='OZLOTTO'), [], 'the next game was worked')
 
 
 class LateStopAndLockTests(fx.JobCase):
