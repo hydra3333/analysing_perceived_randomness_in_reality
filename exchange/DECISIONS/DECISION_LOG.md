@@ -15150,3 +15150,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   only after `OWNER CHECKS PASS`), then DEV's whole suite on Windows.
 - **Next:** on the owner's word, TASK_T034; then the reviewer reads REPORT_T033 and REPORT_T034; then S2.
 - Next numbers: EX_334 (Claude's); entry 672; RAT-144; task T035.
+
+## 672. 4 December 2026, 16:30 - TASK_T034 PASS: the S1 Windows gate is complete
+
+- **The report (`9116ec4`, REPORT_T034):** RESULT PASS. The folder check passed; the owner's own Ctrl+C rounds both
+  PASS (round 1: the first press ended both workers at once, the second was counted and not acted on; round 2: a
+  press during the natural end switched to the forced end, the idle worker having stopped with exit 0); DEV's whole
+  suite on Windows 1060 tests, no failure, error or skip (the open item of entry 648, closed). One deviation,
+  recorded: the suite's command ran exactly as written but detached, because the runner cuts off a foreground
+  command after ten minutes; later long tasks will say so.
+- **With REPORT_T033 (entry 671) every item of the S1 Windows gate has passed.** S1 is complete: static FINAL PASS
+  (`407d6c7`) and Windows qualification. The owner keeps or deletes `D:\DELETE_ME\a_p_r_i_r\T032` and `T033`.
+- **Next:** the reviewer confirms the gate; then S2 (the methods on the workers, per-call timing as entry 665, and
+  the lock rule of S1-R03: no lock released, no backup and no job marked complete while a worker's end is unproved).
+- Next numbers: EX_334 (Claude's); entry 673; RAT-144; task T035.
