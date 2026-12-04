@@ -15224,3 +15224,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Covering note:** `exchange/Claude_Multiprocessing_S2_Corrections_v0_2_20261204.md`. Next: the reviewer's
   recheck; S3 only after it.
 - Next numbers: EX_334 (Claude's); entry 677; RAT-144; task T035.
+
+## 677. 4 December 2026, 19:22 - RATIFIED in advance: H-1 v37, Claude's handover (RAT-144)
+
+- **The owner (19:18):** "yes please refresh handover now pre ratified".
+- **Written:** `doc/HANDOVER/Claude_Primary_Handover_H1_v37.md` and its blurb; SHA-256 of the handover:
+  `ae1d78cfd16cb6ddc023b3573db385767f267c33542e4e8d2668d459847d2944`.
+  The copy in `exchange/HANDOVER_2026_12_04/` differs only in its status sentence. Since H-1 v36: the
+  multiprocessing design, the process rule and the UTF-8 file form ratified (RAT-140 to RAT-142); H-2 v37
+  (RAT-143); the GO to build; S1 complete (static FINAL PASS and the Windows gate); S2 built, the eight-draw window
+  dropped, two correction rounds, and the reviewer's round-2 recheck (`600e1b7`: S2-R04, S2-R05 next). It carries
+  RAT-141's words into section 2, the design as built into section 5, the state into section 6, the next steps
+  into section 8, and the lessons of 4 December into section 9.
+- **Ratified as RAT-144** by the owner's word in advance. H-1 v36 stays in `doc/HANDOVER/` as history.
+- Next numbers: EX_334 (Claude's); entry 678; RAT-145; task T035.
