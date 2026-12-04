@@ -15079,3 +15079,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   recheck; then the Windows gate (a section 2A task on a scratch copy, with the owner's word; the two Ctrl+C presses
   are his); S2 only after that.
 - Next numbers: EX_334 (Claude's); entry 667; RAT-144.
+
+## 667. 4 December 2026, 14:26 - S1 round 2 for the static recheck (S1-R01 to S1-R03)
+
+- **The reviewer (commit `7811a8a`):** S1 focused recheck CONDITIONAL PASS, S1-R01 to S1-R03; the state-machine
+  approach accepted; Windows gate still mandatory before S2. All accepted by Claude; nothing needed the owner.
+- **Done:** exact message shapes on both sides (tuples only; greeting pid checked; exact int task numbers; consistent
+  Reply); share and drop refused during a phase at one worker too; a failed wait is PoolFatal; a fault inside the
+  natural end is PoolFatal with every worker proved; a failing output line never interrupts the end; messages are
+  pickled before sending, so an unpicklable task or value is the caller's ordinary error and the end is natural; at
+  startup an OSError is PoolFatal and a program fault ends the started workers naturally; Ctrl+C during a start is
+  noted and acted on once the worker is owned; a worker acknowledges STOP before it exits, so an unasked clean exit
+  cannot pass as a stop. The lock: S1 shows WorkersNotGone reaches an outer lock as itself; the real lock
+  integration is S2's gate. 41 pool tests OK (three runs); whole DEV suite 1058 tests OK in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S1_Corrections_v0_2_20261204.md`. Next: the reviewer's static
+  recheck; then the Windows gate on a scratch copy of DEV (the owner's word); S2 only after that.
+- Next numbers: EX_334 (Claude's); entry 668; RAT-144.

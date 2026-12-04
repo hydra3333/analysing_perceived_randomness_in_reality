@@ -16,11 +16,14 @@ Which part of the design it carries out
 How it works
     Each worker is a spawned process with one two-way pipe, owned by the parent from before it is started. A
     worker is in one state at a time: starting (owes its greeting), idle, busy (holds one task), acking (owes the
-    acknowledgement of a shared value), stopping (told to stop) or gone. Every wait of the parent is on all the
+    acknowledgement of a shared value), stopping (told to stop; owes the acknowledgement that it is stopping),
+    stopped (acknowledged; may now end, with exit code 0) or gone. Every wait of the parent is on all the
     pipes and all the process handles at once, with a timeout, so that a progress line can be printed and Ctrl+C
     seen while a long task runs. A pipe is read only when the wait says something is there; each message is
-    checked against what that worker owes, and anything else is PoolFatal. A worker that ends without having been
-    told to stop, or ends with a non-zero exit code, is PoolFatal, whether it was busy or idle. A task is sent
+    checked against what that worker owes, and anything else is PoolFatal. A worker that ends before it has
+    acknowledged a stop, or ends with a non-zero exit code, is PoolFatal, whether it was busy or idle. A message is
+    pickled before any byte of it is sent: a task or shared value that cannot be pickled is the caller's ordinary
+    error, not a failure of a worker, and the workers then end naturally. A task is sent
     only to an idle worker. The workers are ended by message and waited for, however long a task takes, unless a
     worker has failed or the owner has pressed Ctrl+C: only then are they ended by force (RAT-141). Every end is
     proved by join() and an exit code; a worker that cannot be proved gone keeps its handle and is reported
@@ -52,6 +55,7 @@ import traceback
 from collections import deque
 from dataclasses import dataclass
 from multiprocessing import connection
+from multiprocessing.reduction import ForkingPickler
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator
 
@@ -111,9 +115,17 @@ class Reply:
 
 def _good_reply(reply) -> bool:
     """True if a message's third part is a well-formed Reply."""
-    return (isinstance(reply, Reply) and isinstance(reply.ok, bool)
-            and all(isinstance(text, str) for text in (reply.error_type, reply.error_text, reply.error_trace))
-            and (reply.ok or reply.value is None))
+    if not (isinstance(reply, Reply) and isinstance(reply.ok, bool)
+            and all(isinstance(text, str) for text in (reply.error_type, reply.error_text, reply.error_trace))):
+        return False
+    if reply.ok:
+        return reply.error_type == reply.error_text == reply.error_trace == ''
+    return reply.value is None and reply.error_type != ''
+
+
+def _is(message, kind: str, arity: int) -> bool:
+    """True if message is a tuple of exactly arity parts whose first is kind."""
+    return type(message) is tuple and len(message) == arity and message[0] == kind
 
 
 # ---------------------------------------------------------------------------------------------- the worker side
@@ -154,16 +166,16 @@ def _worker_main(pipe) -> None:
         pipe.send(('hello', os.getpid(), _research_folder()))
         while True:
             message = pipe.recv()
-            kind = message[0] if isinstance(message, tuple) and message else None
-            if kind == 'stop' and len(message) == 1:
+            if _is(message, 'stop', 1):
+                pipe.send(('stopping',))
                 break
-            if kind == 'share' and len(message) == 3:
+            if _is(message, 'share', 3) and type(message[1]) is str:
                 _SHARED[message[1]] = message[2]
                 answer = ('shared', message[1])
-            elif kind == 'drop' and len(message) == 2:
+            elif _is(message, 'drop', 2) and type(message[1]) is str:
                 _SHARED.pop(message[1], None)
                 answer = ('dropped', message[1])
-            elif kind == 'task' and len(message) == 3 and isinstance(message[2], Task):
+            elif _is(message, 'task', 3) and type(message[1]) is int and isinstance(message[2], Task):
                 answer = ('reply', message[1], _call(message[2]))
             else:
                 code = EXIT_UNKNOWN_MESSAGE
@@ -189,6 +201,29 @@ def _start_process(process) -> None:
     process.start()
 
 
+class _DeferredInterrupt:
+    """While a worker is being started and registered, a Ctrl+C is noted, not acted on, so that it cannot land
+    inside the start (before the process has a pid the parent can see); on leaving, a noted Ctrl+C is raised as
+    KeyboardInterrupt. Main thread only, where Python allows a handler."""
+
+    def __enter__(self):
+        self.pressed = False
+        self.previous = None
+        if threading.current_thread() is threading.main_thread():
+            self.previous = signal.signal(signal.SIGINT, self._note)
+        return self
+
+    def _note(self, number, frame) -> None:
+        self.pressed = True
+
+    def __exit__(self, kind, error, trace) -> bool:
+        if self.previous is not None:
+            signal.signal(signal.SIGINT, self.previous)
+        if self.pressed and not (kind is not None and issubclass(kind, KeyboardInterrupt)):
+            raise KeyboardInterrupt        # the owner's stop wins over anything else that happened meanwhile
+        return False
+
+
 def _quiet_interrupts():
     """Ignore Ctrl+C from here on (only in the main thread, where Python allows it); returns what to restore."""
     if threading.current_thread() is threading.main_thread():
@@ -212,7 +247,7 @@ class Worker:
         self.process = process
         self.pipe = pipe
         self.child_end = child_end
-        self.state = 'new'            # new, starting, idle, busy, acking, stopping, gone
+        self.state = 'new'            # new, starting, idle, busy, acking, stopping, stopped, gone
         self.busy = None              # (task number, Task, time handed out) while busy
         self.ack = None               # ('shared' or 'dropped', key) while acking
         self.long_said = False
@@ -264,7 +299,7 @@ class Workers:
         if reason:
             raise ValueError(f'work_pool: {count} workers: {reason}.')
         self.count = count
-        self.say = say or (lambda line: None)
+        self._say = say or (lambda line: None)
         self.progress_seconds = progress_seconds
         self.long_task_seconds = long_task_seconds
         self.target = _target or _worker_main        # the tests plant misbehaving workers here
@@ -276,6 +311,14 @@ class Workers:
         self.shared_keys: set = set()
         self.own_folder = ''
         self.active = False
+
+    def say(self, line: str) -> None:
+        """Give a progress or diagnostic line to the caller's output. A failure to show it (for example a closed
+        output pipe) is ignored: no line is ever allowed to interrupt watching, ending or proving the workers."""
+        try:
+            self._say(line)
+        except Exception:
+            pass
 
     # ------------------------------------------------------------------ starting
 
@@ -291,20 +334,21 @@ class Workers:
                                           daemon=False)
                 worker = Worker(index, process, parent_end, child_end)
                 self.workers.append(worker)                 # owned before it is started
-                _start_process(process)
-                worker.state = 'starting'
-                child_end.close()                           # the parent never keeps the worker's end
-                worker.child_end = None
+                with _DeferredInterrupt():                  # a Ctrl+C here is acted on once it is registered
+                    _start_process(process)
+                    worker.state = 'starting'
+                    child_end.close()                       # the parent never keeps the worker's end
+                    worker.child_end = None
             self._settle_all('starting the workers')
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, PoolFatal):
             self._force_end()
             raise
-        except PoolFatal:
-            self._force_end()
-            raise
-        except Exception as error:
+        except OSError as error:                            # the system could not give a pipe or a process
             self._force_end()
             raise PoolFatal(f'the workers could not be started: {type(error).__name__}: {error}') from error
+        except Exception:                                   # the caller's or the program's own fault: no force
+            self._end_naturally()
+            raise
         return self
 
     # ------------------------------------------------------------------ ending
@@ -341,6 +385,9 @@ class Workers:
         except (KeyboardInterrupt, PoolFatal):
             self._force_end()
             raise
+        except Exception as error:      # only this file's own code runs here: its failure is the mechanism's
+            self._force_end()
+            raise PoolFatal(f'ending the workers failed: {type(error).__name__}: {error}') from error
         self._release()
 
     def _force_end(self) -> None:
@@ -412,12 +459,15 @@ class Workers:
         live = [worker for worker in self.workers if worker.started and worker.state != 'gone']
         if not live:
             return []
-        objects = [worker.pipe for worker in live if worker.state != 'stopping']
-        objects += [worker.process.sentinel for worker in live]
-        ready = connection.wait(objects, timeout=WAIT_SECONDS)
+        try:
+            objects = [worker.pipe for worker in live if worker.state != 'stopped']
+            objects += [worker.process.sentinel for worker in live]
+            ready = connection.wait(objects, timeout=WAIT_SECONDS)
+        except Exception as error:
+            raise PoolFatal(f'waiting on the workers failed ({phase}: {type(error).__name__}: {error}).') from None
         got = []
         for worker in live:
-            if worker.state != 'stopping' and worker.pipe in ready:
+            if worker.state != 'stopped' and worker.pipe in ready:
                 got += self._take(worker, self._receive(worker, phase), phase)
         for worker in live:
             if not worker.process.is_alive():
@@ -427,10 +477,9 @@ class Workers:
 
     def _take(self, worker: Worker, message, phase: str) -> list:
         """Check one message against what its worker owes, and act on it."""
-        kind = message[0] if isinstance(message, tuple) and message else None
         if worker.state == 'starting':
-            if not (kind == 'hello' and len(message) == 3 and isinstance(message[1], int)
-                    and isinstance(message[2], str)):
+            if not (_is(message, 'hello', 3) and type(message[1]) is int and message[1] == worker.process.pid
+                    and type(message[2]) is str):
                 raise PoolFatal(f'worker {worker.index} did not greet as a worker does ({phase}).')
             if message[2] != self.own_folder:
                 raise PoolFatal(f'worker {worker.index} runs the software in {message[2]}, not this tree\'s '
@@ -438,13 +487,13 @@ class Workers:
             worker.state = 'idle'
             return []
         if worker.state == 'acking':
-            if not (len(message) == 2 and (kind, message[1]) == worker.ack):
+            if not (_is(message, worker.ack[0], 2) and type(message[1]) is str and message[1] == worker.ack[1]):
                 raise PoolFatal(f'worker {worker.index} did not acknowledge "{worker.ack[1]}" as it should '
                                 f'({phase}).')
             worker.state, worker.ack = 'idle', None
             return []
         if worker.state == 'busy':
-            if not (kind == 'reply' and len(message) == 3 and message[1] == worker.busy[0]
+            if not (_is(message, 'reply', 3) and type(message[1]) is int and message[1] == worker.busy[0]
                     and _good_reply(message[2])):
                 raise PoolFatal(f'worker {worker.index} sent something that is not the answer to its task '
                                 f'({phase}: {self._name(worker)}).')
@@ -454,6 +503,11 @@ class Workers:
                 self.discard.discard(number)
                 return []
             return [(number, message[2])]
+        if worker.state == 'stopping':
+            if not _is(message, 'stopping', 1):
+                raise PoolFatal(f'worker {worker.index} did not acknowledge its stop ({phase}).')
+            worker.state = 'stopped'
+            return []
         raise PoolFatal(f'worker {worker.index} sent a message when none was due ({phase}).')
 
     def _ended(self, worker: Worker, phase: str) -> None:
@@ -461,12 +515,13 @@ class Workers:
         code = worker.process.exitcode
         if worker.state == 'gone':
             return
-        if worker.state == 'stopping' and code == 0:
+        if worker.state == 'stopped' and code == 0:
             worker.state = 'gone'
             return
         meaning = EXIT_MEANINGS.get(code, 'it ended or was ended from outside')
         held = f' while it held {self._name(worker)}' if worker.busy else ' while idle'
-        unasked = '' if worker.state == 'stopping' else ' without being told to stop'
+        unasked = {'stopped': '', 'stopping': ' before acknowledging its stop'}.get(worker.state,
+                                                                                    ' without being told to stop')
         raise PoolFatal(f'worker {worker.index} ended{unasked}{held} ({phase}); exit code {code}: {meaning}.')
 
     def _settle_all(self, phase: str) -> None:
@@ -494,9 +549,16 @@ class Workers:
         task = worker.busy[1] if worker.busy else None
         return (task.label or task.function) if task else 'nothing'
 
-    def _send(self, worker: Worker, message, what: str) -> None:
+    @staticmethod
+    def _pickled(message):
+        """The bytes of a message, made before any is sent. A value that cannot be pickled raises the ordinary
+        error it raises (the caller's fault, not a worker's): nothing has been sent, no worker's state changes."""
+        return ForkingPickler.dumps(message)
+
+    def _send(self, worker: Worker, message, what: str, data=None) -> None:
+        data = self._pickled(message) if data is None else data
         try:
-            worker.pipe.send(message)
+            worker.pipe.send_bytes(data)
         except Exception as error:
             raise PoolFatal(f'worker {worker.index} could not be sent its message while {what} '
                             f'({type(error).__name__}: {error}).') from None
@@ -536,13 +598,14 @@ class Workers:
             _SHARED.pop(key, None)
 
     def _sharing(self, message, answer) -> None:
-        if self.inline:
-            return
         if self.active:
             raise RuntimeError('work_pool: values cannot be shared while a phase is running.')
+        if self.inline:
+            return
+        data = self._pickled(message)
         self._settle_all('finishing tasks given up')
         for worker in self.workers:
-            self._send(worker, message, f'sharing "{message[1]}"')
+            self._send(worker, message, f'sharing "{message[1]}"', data)
             worker.state, worker.ack = 'acking', answer
         self._settle_all(f'sharing "{message[1]}"')
 

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import signal
 import sys
 import tempfile
 import time
@@ -122,8 +123,57 @@ def worker_bad_exit_on_stop(pipe):
     while True:
         message = pipe.recv()
         if message[0] == 'stop':
+            pipe.send(('stopping',))
             sys.exit(5)
         pipe.send(('reply', message[1], work_pool._call(message[2])))
+
+
+def worker_stop_without_ack(pipe):
+    _hello(pipe)
+    pipe.recv()
+
+
+def _acks_with(pipe, answer):
+    _hello(pipe)
+    pipe.recv()
+    pipe.send(answer)
+    pipe.recv()
+
+
+def worker_ack_none(pipe):
+    _acks_with(pipe, None)
+
+
+def worker_ack_int(pipe):
+    _acks_with(pipe, 7)
+
+
+def worker_ack_list(pipe):
+    _acks_with(pipe, ['shared', 'snapshot'])
+
+
+def worker_hello_wrong_pid(pipe):
+    pipe.send(('hello', os.getpid() + 100000, work_pool._research_folder()))
+    pipe.recv()
+
+
+def _replies_with(pipe, make):
+    _hello(pipe)
+    message = pipe.recv()
+    pipe.send(make(message[1]))
+    pipe.recv()
+
+
+def worker_reply_number_true(pipe):
+    _replies_with(pipe, lambda number: ('reply', True, work_pool.Reply(True, 1)))
+
+
+def worker_reply_inconsistent(pipe):
+    _replies_with(pipe, lambda number: ('reply', number, work_pool.Reply(True, 1, error_type='ValueError')))
+
+
+def worker_reply_list(pipe):
+    _replies_with(pipe, lambda number: ['reply', number, work_pool.Reply(True, 1)])
 
 
 def tasks_of(function, values, *extra):
@@ -219,13 +269,143 @@ class WorkersTests(unittest.TestCase):
         self.assertIn('exit code 5', str(error))
 
     def test_bad_greetings_acknowledgements_and_replies_are_pool_fatal(self):
-        self.fatal(worker_bad_hello, lambda workers: None)
-        for target in (worker_wrong_number, worker_malformed_reply, worker_bad_reply_shape):
+        for target in (worker_bad_hello, worker_hello_wrong_pid):
+            with self.subTest(target=target.__name__):
+                error, _ = self.fatal(target, lambda workers: None)
+                self.assertIn('did not greet', str(error))
+        for target in (worker_ack_none, worker_ack_int, worker_ack_list):
+            with self.subTest(target=target.__name__):
+                error, _ = self.fatal(target, lambda workers: workers.share('snapshot', 1))
+                self.assertIn('did not acknowledge', str(error))
+        for target in (worker_wrong_number, worker_malformed_reply, worker_bad_reply_shape, worker_reply_number_true,
+                       worker_reply_inconsistent, worker_reply_list):
             with self.subTest(target=target.__name__):
                 error, _ = self.fatal(target, lambda workers: list(workers.run(tasks_of('square', range(3)), 'r')))
                 self.assertIn('not the answer to its task', str(error))
         error, _ = self.fatal(worker_wrong_ack, lambda workers: workers.share('snapshot', 1))
         self.assertIn('did not acknowledge', str(error))
+
+    def test_a_worker_that_ends_on_stop_without_acknowledging_it_is_pool_fatal(self):
+        error, _ = self.fatal(worker_stop_without_ack, lambda workers: None)
+        self.assertIn('before acknowledging its stop', str(error))
+
+    def test_a_task_or_value_that_cannot_be_pickled_is_the_callers_error_and_the_end_is_natural(self):
+        for body in (lambda workers: list(workers.run([Task(HERE, 'square', (lambda: 1,))], 'unpicklable task')),
+                     lambda workers: workers.share('snapshot', lambda: 1)):
+            workers = Workers(2)
+            with self.assertRaises(Exception):
+                with workers:
+                    body(workers)
+            self.assert_all_gone(workers, 2)
+            self.assertEqual(sorted(workers.ended), [(1, 0), (2, 0)])
+
+    def test_a_wait_that_fails_is_pool_fatal_during_a_phase_and_during_the_natural_end(self):
+        def broken(objects, timeout=None):
+            raise OSError('planted wait failure')
+        original = work_pool.connection.wait
+        for during_end in (False, True):
+            with self.subTest(during_end=during_end):
+                workers = Workers(2)
+                try:
+                    with self.assertRaises(PoolFatal) as raised:
+                        with workers:
+                            if during_end:
+                                phase = workers.run([Task(HERE, 'square', (0,)), Task(HERE, 'slow_square', (1, 2))],
+                                                    'end')
+                                next(phase)
+                                phase.close()
+                                work_pool.connection.wait = broken
+                                raise RuntimeError('planted parent-side fault')
+                            work_pool.connection.wait = broken
+                            list(workers.run(tasks_of('square', range(3)), 'run'))
+                finally:
+                    work_pool.connection.wait = original
+                self.assertIn('waiting on the workers failed', str(raised.exception))
+                self.assert_all_gone(workers, 2)
+
+    def test_a_failing_output_never_interrupts_the_end(self):
+        def no_output(line):
+            raise OSError('planted closed output')
+        workers = Workers(2, say=no_output, progress_seconds=0.0, long_task_seconds=0.0)
+        with self.assertRaises(RuntimeError):
+            with workers:
+                for _ in workers.run([Task(HERE, 'square', (0,)), Task(HERE, 'slow_square', (1, 1.5))], 'quiet'):
+                    raise RuntimeError('planted parent-side fault')
+        self.assertEqual(sorted(workers.ended), [(1, 0), (2, 0)])
+        workers = Workers(2, say=no_output)
+        with self.assertRaises(KeyboardInterrupt):
+            with workers:
+                def refuse():
+                    raise OSError('planted terminate failure')
+                workers.workers[0].process.terminate = refuse
+                raise KeyboardInterrupt
+        self.assert_all_gone(workers, 2)
+
+    def test_a_program_fault_while_starting_ends_the_started_workers_naturally(self):
+        original, calls = work_pool._start_process, []
+
+        def start(process):
+            calls.append(process)
+            if len(calls) == 2:
+                raise RuntimeError('planted program fault')
+            original(process)
+        work_pool._start_process = start
+        workers = Workers(2)
+        try:
+            with self.assertRaises(RuntimeError):
+                with workers:
+                    pass
+        finally:
+            work_pool._start_process = original
+        self.assertEqual(workers.workers, [])
+        self.assertEqual(workers.ended, [(1, 0)])
+
+    def test_ctrl_c_during_a_start_is_acted_on_once_the_worker_is_registered(self):
+        original = work_pool._start_process
+        for before in (True, False):
+            with self.subTest(pressed_before_the_start_returns=before):
+                def start(process):
+                    if before:
+                        signal.raise_signal(signal.SIGINT)
+                    original(process)
+                    if not before:
+                        signal.raise_signal(signal.SIGINT)
+                work_pool._start_process = start
+                workers = Workers(2)
+                try:
+                    with self.assertRaises(KeyboardInterrupt):
+                        with workers:
+                            pass
+                finally:
+                    work_pool._start_process = original
+                self.assertEqual(workers.workers, [])
+                self.assertEqual([index for index, _ in workers.ended], [1])
+
+    def test_workers_not_gone_reaches_an_outer_lock_as_itself(self):
+        seen = []
+
+        class LockLike:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, kind, error, trace):
+                seen.append(kind)
+                return False
+        workers = Workers(2)
+        with self.assertRaises(work_pool.WorkersNotGone):
+            with LockLike():
+                try:
+                    with workers:
+                        process = workers.workers[0].process
+                        real_join = process.join
+
+                        def failing_join(*args):
+                            raise OSError('planted join failure')
+                        process.join = failing_join
+                except Exception:
+                    self.fail('WorkersNotGone was caught as an ordinary failure')
+        real_join()
+        self.assertEqual(seen, [work_pool.WorkersNotGone])
 
     def test_an_answer_that_cannot_be_passed_back_is_pool_fatal(self):
         error, _ = self.fatal(None, lambda workers: list(workers.run([Task(HERE, 'unpicklable')], 'unpicklable')))
@@ -352,13 +532,20 @@ class WorkersTests(unittest.TestCase):
             self.assertEqual(workers.discard, set())
         self.assertEqual(again, [0, 1, 4, 9])
 
-    def test_only_one_phase_at_a_time(self):
-        with Workers(2) as workers:
-            first = workers.run(tasks_of('square', range(3)), 'first')
-            next(first)
-            with self.assertRaises(RuntimeError):
-                next(workers.run(tasks_of('square', range(3)), 'second'))
-            first.close()
+    def test_only_one_phase_at_a_time_and_nothing_shared_during_one(self):
+        for count in (1, 2):
+            with Workers(count) as workers:
+                workers.share('snapshot', 'before')
+                first = workers.run(tasks_of('square', range(3)), 'first')
+                next(first)
+                with self.assertRaises(RuntimeError):
+                    next(workers.run(tasks_of('square', range(3)), 'second'))
+                for change in (lambda: workers.share('snapshot', 'during'), lambda: workers.drop('snapshot')):
+                    with self.assertRaises(RuntimeError):
+                        change()
+                first.close()
+                got = [reply.value for _, reply in workers.run([Task(HERE, 'read_shared', ('snapshot',))], 'after')]
+            self.assertEqual(got, ['before'])
 
     def test_shared_values_reach_every_worker_and_can_be_dropped(self):
         for count in (1, 2):
