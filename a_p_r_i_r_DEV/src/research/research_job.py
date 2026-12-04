@@ -772,13 +772,14 @@ def complete_draw(job: Job, records: GameRecords, draw: int, feed: ForecastFeed)
 
 def make_series(job: Job, records: GameRecords) -> list:
     """Make both OV-1 series again from the records as they now stand and write them. Returns the exploratory
-    series' lines (the second series is kept in records.ledger_lines, with records.blocked)."""
+    series' lines (the second series is kept in records.ledger_lines, with records.blocked). Each draw's exact
+    factor table is made by the job's workers (ov1_ledger.series_lines; the design's Part B)."""
     game_id, last_draw = records.game_id, records.results.last_draw
     main_drawn = {draw: records.outcome_of(draw)[MAIN_BARREL]
                   for state in records.states for draw in state.score_contents if draw <= last_draw}
-    exploratory = ov1_ledger.exploratory_series(game_id, records.states, main_drawn, last_draw)
+    exploratory = ov1_ledger.exploratory_series(game_id, records.states, main_drawn, last_draw, job.workers)
     records.ledger_lines, records.blocked = ov1_ledger.prevailing_series(
-        game_id, records.states, lambda draw: records.outcome_of(draw)[MAIN_BARREL], last_draw)
+        game_id, records.states, lambda draw: records.outcome_of(draw)[MAIN_BARREL], last_draw, job.workers)
     if records.blocked:
         job.warn(f'{game_id}: the second OV-1 series stops early: {records.blocked}')
     job.counts[game_id]['series files'] += ov1_ledger.write_series(records.tree_root, game_id, records.ledger_lines,

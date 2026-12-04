@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 4 December 2026 (entry 679). **Multiprocessing is being built.** RATIFIED (entry 662): the design
+**Last updated:** 4 December 2026 (entry 680). **Multiprocessing is being built.** RATIFIED (entry 662): the design
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
@@ -25,14 +25,16 @@ CONDITIONAL PASS (`31175b9`, S1-R04, a STOP race), corrected (entry 668,
 (`407d6c7`); the lock integration is S2's gate. **The Windows gate PASSED (TASK_T033 and TASK_T034, entries 671 and 672;
 the whole DEV suite also passes on Windows, 1060 tests). S1 is complete (confirmed by the reviewer, `a6fefd5`). **S2
 COMPLETE** (built entry 673, the eight-draw window dropped entry 674, three correction rounds entries 675 to 678, FINAL
-PASS `9e3359e`, entry 679; 1088 tests OK in the cloud; C05 kept). **S3 (OV-1) next.** Decided by the owner on the way:
-no fair-law cache for now (entry 658); parent-level progress lines; no backup of a pool-fatal or owner-stopped run
-(entry 660); backups otherwise as they are. **Parked, nothing withdrawn (entry 649):** the two-PC design, Claude's
-proposal v0.2 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS
-(TPC-01 to TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game in 24 families (entry 648;
-launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next job;
-the whole suite passed on Windows at S1 (entry 672). Handovers: H-1 v37 (RAT-144, entry 677); H-2 v38 (RAT-145, entry
-679). (This paragraph replaced a stack of earlier status paragraphs on 4 December; Git keeps them.)
+PASS `9e3359e`, entry 679; 1088 tests OK in the cloud; C05 kept). **S3 (OV-1) built (entry 680; covering note
+`exchange/Claude_Multiprocessing_S3_Covering_Note_v0_1_20261204.md`; 1095 tests OK), with the reviewer; then S4.**
+Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no backup of a
+pool-fatal or owner-stopped run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn (entry 649):**
+the two-PC design, Claude's proposal v0.2 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the
+reviewer's CONDITIONAL PASS (TPC-01 to TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game
+in 24 families (entry 648; launchers `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594
+comes with PROD's next job; the whole suite passed on Windows at S1 (entry 672). Handovers: H-1 v37 (RAT-144, entry
+677); H-2 v38 (RAT-145, entry 679). (This paragraph replaced a stack of earlier status paragraphs on 4 December; Git
+keeps them.)
 
 ## For the owner: NOW
 
@@ -166,4 +168,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 680; RAT-146; task T035.
+Next: EX_334 (Claude's); entry 681; RAT-146; task T035.

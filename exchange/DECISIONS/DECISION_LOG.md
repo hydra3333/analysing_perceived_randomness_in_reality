@@ -15264,3 +15264,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   under the owner's advance ratification in the reviewer chat ("ok please do it at that point pre-ratified").
   **Ratified as RAT-145.** It supersedes H-2 v37 (RAT-143), which stays as history.
 - Next numbers: EX_334 (Claude's); entry 680; RAT-146; task T035.
+
+## 680. 4 December 2026, 20:18 - S3 built: the OV-1 series on the job's workers (Part B)
+
+- **Built:** `ov1_ledger.draw_line` in three steps, the arithmetic and its order unchanged: `prepare_line` (the
+  job), `factors` (a worker: the kernel's exact table read at X, or the kernel's refusal described) and
+  `finish_line` (the job, in draw order); `series_lines` makes either series lazily in order on the workers, keeps a
+  draw that cannot be prepared until the draws before it are finished, and raises an earlier kernel refusal first,
+  as itself; replies checked by exact type; no cache. `make_series` passes the job's workers. `work_pool.py` and the
+  kernel untouched.
+- **Tests:** `test_research_ov1_workers.py` (7, three runs): the same lines at no, one and two workers, equal to
+  `draw_line`; the order of faults; seven malformed replies PoolFatal; both series files byte for byte the same at
+  one and two workers in a job; a worker's death while the series are made stops the job and leaves both files as
+  they were. Whole DEV suite 1095 tests OK in the cloud.
+- **Covering note:** `exchange/Claude_Multiprocessing_S3_Covering_Note_v0_1_20261204.md`. Next: the reviewer's
+  review of S3; then S4 (the fair laws).
+- Next numbers: EX_334 (Claude's); entry 681; RAT-146; task T035.

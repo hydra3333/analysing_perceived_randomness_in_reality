@@ -16,12 +16,18 @@ What this file is for
 
 Which part of the scheme it carries out
     exchange/Claude_The_Simple_Scheme_v0_2_20261126.md section 5 step 6;
-    doc/Predictive_Randomness_MHUPB_Design_Supplement_v0_8.md sections 6.1, 6.3 and 6.5 (the mathematics).
+    doc/Predictive_Randomness_MHUPB_Design_Supplement_v0_8.md sections 6.1, 6.3 and 6.5 (the mathematics);
+    doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md (RAT-140) Part B: a draw's line is made in three
+    steps, the arithmetic and its order unchanged: prepare_line (the job: cohort, weights, X, audit), factors (a
+    worker, or the job at one worker: the kernel's exact factor table, read at X) and finish_line (the job, in draw
+    order: the running sums, the bound, the crossing, the Z text). Each series' lines are byte for byte a one-process
+    job's. No cache.
 
 Which of the project's own modules it uses
     research.ov1_numeric    the kernel: factor_table, mixture_lower, crossing, z_text, fixed_text
     research.game_state     MAIN_BARREL; the VariantStates it is given hold each method's summarised lines
     research.variant_lists  the two series are written as plain lists
+    research.work_pool      Workers, Task, PoolFatal: the factor tables on the job's workers
     _common.game_profiles   get_profile: the size of the main barrel
 
 What uses it
@@ -30,12 +36,14 @@ What uses it
 """
 from __future__ import annotations
 
+from collections import deque
 from pathlib import Path
 
 from _common.game_profiles import get_profile
 from research import ov1_numeric as kernel
 from research import variant_lists as lists
 from research.game_state import MAIN_BARREL
+from research.work_pool import PoolFatal, Task, Workers
 
 # The two series of a game, under the tree's research folder.
 PREVAILING_LEDGER = 'ov1/prevailing.jsonl'
@@ -43,6 +51,8 @@ EXPLORATORY_LEDGER = 'ov1/exploratory.jsonl'
 # The two states of a cohort member in a line.
 COUNTED = 'counted'
 NO_PAIR = 'no_pair'
+# The function a worker runs for a draw's factor table. Only the tests change it, to plant a fault.
+FACTORS_TASK = ('research.ov1_ledger', 'factors')
 # What the line on the prevailing series says before any method has an establishment draw.
 NOT_STARTED_TEXT = 'prevailing OV-1: not started; no method has an establishment draw yet'
 
@@ -117,6 +127,16 @@ def draw_line(game_id: str, draw: int, cohort, drawn_main, running_logs) -> dict
     FORECAST for it that is not scored. Raises ValueError if X from the weights and X from the score lines
     disagree, and the kernel's Refuse if no bound can be established.
     """
+    prepared = prepare_line(game_id, draw, cohort, drawn_main)
+    return finish_line(prepared, factors_reply(factors(draw, prepared['weights'], prepared['x'])), running_logs)
+
+
+def prepare_line(game_id: str, draw: int, cohort, drawn_main) -> dict:
+    """The first step of draw_line, in the job: the cohort's members, the weights, X (checked against the score
+    lines) and the audit, for example
+        {'draw': 1607, 'members': [...], 'weights': [1, 0, -2, ...], 'x': -3, 'audit': {...}}.
+    Raises as draw_line does (Blocked; ValueError if the two Xs disagree); the kernel is not called here.
+    """
     barrel = next(b for b in get_profile(game_id).barrels if b.barrel_id == MAIN_BARREL)
     weights = [0] * (barrel.high - barrel.low + 1)
     members, x_from_scores = [], 0
@@ -146,20 +166,98 @@ def draw_line(game_id: str, draw: int, cohort, drawn_main, running_logs) -> dict
     if x != x_from_scores:
         raise ValueError(f'{game_id} draw {draw}: X is {x} from the weights and {x_from_scores} from the score '
                          f'lines. The lists disagree with themselves; nothing is written.')
-    table = kernel.factor_table(weights)
+    return {'draw': draw, 'members': members, 'weights': weights, 'x': x, 'audit': audit}
+
+
+def factors(draw: int, weights: list, x: int) -> dict:
+    """The second step of draw_line, in a worker (or the job at one worker): the kernel's exact factor table for
+    the weights, read at X. Returns a small reply that names its draw:
+        {'draw': 1607, 'factor_is_one': True}                     (the kernel says the factor is exactly 1)
+        {'draw': 1607, 'variance': [28, 5], 'log_factors': [...]}   (six whole numbers in the kernel's fixed point)
+        {'draw': 1607, 'refused': 'table: ...'}                    (the kernel's refusal, described)
+    Anything else the kernel raises is not caught: the job treats it as a failure of the workers.
+    """
+    try:
+        table = kernel.factor_table(weights)
+    except kernel.Refuse as refusal:
+        return {'draw': draw, 'refused': str(refusal)}
     if table is None:
+        return {'draw': draw, 'factor_is_one': True}
+    return {'draw': draw, 'variance': list(table['variance']), 'log_factors': [row[x] for row in table['rows']]}
+
+
+def factors_reply(value) -> dict:
+    """Check a factors reply's shape and return it; raise the kernel's refusal it describes, as a one-process job
+    would have raised it (the same class and text). A reply of any other shape is a failure of the workers."""
+    if type(value) is not dict or type(value.get('draw')) is not int:
+        raise PoolFatal('an OV-1 factor reply is not well formed.')
+    if set(value) == {'draw', 'refused'} and type(value['refused']) is str:
+        raise kernel.Refuse(value['refused'])
+    if set(value) == {'draw', 'factor_is_one'} and value['factor_is_one'] is True:
+        return value
+    variance, logs = value.get('variance'), value.get('log_factors')
+    if (set(value) != {'draw', 'variance', 'log_factors'} or type(variance) is not list or len(variance) != 2
+            or type(logs) is not list or len(logs) != len(kernel.LAMBDAS)
+            or any(type(number) is not int for number in variance + logs)):
+        raise PoolFatal(f'the OV-1 factor reply for draw {value["draw"]} is not well formed.')
+    return value
+
+
+def finish_line(prepared: dict, reply: dict, running_logs) -> dict:
+    """The last step of draw_line, in the job, in draw order: from the prepared draw, its checked factors reply and
+    the running sums before it, the line {'content': ..., 'audit': ...} exactly as draw_line describes it."""
+    if reply['draw'] != prepared['draw']:
+        raise PoolFatal(f'an OV-1 factor reply for draw {reply["draw"]} came where draw {prepared["draw"]} was due.')
+    x = prepared['x']
+    if reply.get('factor_is_one'):
         variance, log_factors, z_text = [0, 1], [0] * len(kernel.LAMBDAS), None
     else:
-        variance = list(table['variance'])
-        log_factors = [row[x] for row in table['rows']]
-        z_text = kernel.z_text(x, *table['variance'])
+        variance, log_factors = reply['variance'], reply['log_factors']
+        z_text = kernel.z_text(x, *variance)
     running = [before + factor for before, factor in zip(running_logs, log_factors)]
-    content = {'draw': draw, 'cohort': members, 'weights': weights, 'variance': variance, 'x': x, 'z': z_text,
-               'factor_is_one': table is None, 'log_factors': [str(value) for value in log_factors],
+    content = {'draw': prepared['draw'], 'cohort': prepared['members'], 'weights': prepared['weights'],
+               'variance': variance, 'x': x, 'z': z_text, 'factor_is_one': bool(reply.get('factor_is_one')),
+               'log_factors': [str(value) for value in log_factors],
                'running_logs': [str(value) for value in running],
                'score_lower_bound': kernel.fixed_text(kernel.mixture_lower(running)),
                'crossed': kernel.crossing(running)}
-    return {'content': content, 'audit': audit}
+    return {'content': content, 'audit': prepared['audit']}
+
+
+def series_lines(game_id: str, draws, cohort_of, outcome_of, workers, phase: str) -> tuple:
+    """The lines of one series in draw order, the factor tables made by the workers (the design's 3.2 and 3.3).
+
+    draws: the series' draws, in order.  cohort_of, outcome_of: a draw's cohort, and its seven main numbers drawn.
+    workers: the job's Workers, or None (one worker: everything here, in this process).  phase: for progress lines.
+    Returns (lines, kept): kept is None, or the exception that preparing a draw raised; no draw after it was
+    prepared, every draw before it was finished in order (a kernel refusal at an earlier draw is raised first, as in
+    a one-process job), and answers already asked for later draws are dropped.
+    """
+    workers = workers if workers is not None else Workers(1)
+    prepared, kept = deque(), [None]
+
+    def tasks():
+        for draw in draws:
+            try:
+                line = prepare_line(game_id, draw, cohort_of(draw), outcome_of(draw))
+            except Exception as fault:
+                kept[0] = fault
+                return
+            prepared.append(line)
+            yield Task(*FACTORS_TASK, (draw, line['weights'], line['x']), f'OV-1 draw {draw}')
+    lines, running = [], [0] * len(kernel.LAMBDAS)
+    stream = workers.run(tasks(), phase)
+    try:
+        for _, reply in stream:
+            if not reply.ok:
+                raise PoolFatal(f'{game_id}: an OV-1 factor table could not be made by a worker ({reply.error_type}: '
+                                f'{reply.error_text}).')
+            line = finish_line(prepared.popleft(), factors_reply(reply.value), running)
+            running = running_logs_of(line['content'])
+            lines.append(line)
+    finally:
+        stream.close()
+    return lines, kept[0]
 
 
 def running_logs_of(content: dict | None) -> list:
@@ -169,46 +267,44 @@ def running_logs_of(content: dict | None) -> list:
     return [int(value) for value in content['running_logs']]
 
 
-def exploratory_series(game_id: str, states, outcomes: dict, through: int) -> list:
+def exploratory_series(game_id: str, states, outcomes: dict, through: int, workers=None) -> list:
     """The exploratory score, draw by draw: the same calculation over every draw that has any scored pair.
 
     states: the game's VariantStates.  outcomes: {draw: the seven main numbers drawn}.  through: the last draw
-    to include.
+    to include.  workers: the job's Workers, or None (everything in this process).
     Returns the list of draw_line results, in draw order, for every draw up to `through` at which at least one
     variant that is not held has a scored forecast. It is a print-out: nothing is stored, and no error bound
-    applies to it.
+    applies to it. A draw that cannot be prepared raises, after the draws before it, as in a one-process job.
     """
-    series, running = [], [0] * len(kernel.LAMBDAS)
     scored_draws = sorted({draw for state in states if not state.held for draw in state.score_contents
                            if draw <= through})
-    for draw in scored_draws:
-        line = draw_line(game_id, draw, exploratory_cohort(states, draw), outcomes[draw], running)
-        running = running_logs_of(line['content'])
-        series.append(line)
+    series, kept = series_lines(game_id, scored_draws, lambda draw: exploratory_cohort(states, draw),
+                                lambda draw: outcomes[draw], workers, f'{game_id} OV-1 exploratory')
+    if kept is not None:
+        raise kept
     return series
 
 
-def prevailing_series(game_id: str, states, outcome_of, through: int) -> tuple:
+def prevailing_series(game_id: str, states, outcome_of, through: int, workers=None) -> tuple:
     """The second series, draw by draw: each method counting from the draw after its establishment draw up to,
     and not including, its retirement draw.
 
     states: the game's VariantStates.  outcome_of: gives the seven main numbers drawn at a draw.
-    through: the last draw to include.
+    through: the last draw to include.  workers: the job's Workers, or None (everything in this process).
     Returns (series, blocked): the list of draw_line results for each draw from the series' start, in order;
     and None, or the one line saying at which draw it had to stop and why (see Blocked).
     """
     start = prevailing_start(states)
-    series, running = [], [0] * len(kernel.LAMBDAS)
     if start is None:
-        return series, None
-    for draw in range(start, through + 1):
-        try:
-            cohort = [state for state in prevailing_cohort(states, draw) if state.first_target <= draw]
-            line = draw_line(game_id, draw, cohort, outcome_of(draw), running)
-        except Blocked as blocked:
-            return series, str(blocked)
-        running = running_logs_of(line['content'])
-        series.append(line)
+        return [], None
+    series, kept = series_lines(
+        game_id, range(start, through + 1),
+        lambda draw: [state for state in prevailing_cohort(states, draw) if state.first_target <= draw],
+        outcome_of, workers, f'{game_id} OV-1 prevailing')
+    if isinstance(kept, Blocked):
+        return series, str(kept)
+    if kept is not None:
+        raise kept
     return series, None
 
 
