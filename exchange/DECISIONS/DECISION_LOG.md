@@ -15012,3 +15012,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `8530e292908a4ca31b821ff73607e6702e918419abbe25175cdfc26e6f6fc3b9`).
 - **Not taken as an implementation GO** for the multiprocessing build: Claude asks for that separately.
 - Next numbers: EX_334 (Claude's); entry 664; RAT-144.
+
+## 664. 4 December 2026, 13:04 - OWNER GO to build the multiprocessing design; slice S1 built (`534c619`)
+
+- **The owner (12:38):** "Ok. We test in dev. Try install in QA although I suspect a normal install may not work and I
+  will need to manually delete some files, then having learned how an install goes then get it into prod." **Taken as
+  the GO to build the ratified design (RAT-140 to RAT-142), with his order for the trees: tested in DEV, a trial
+  install into QA, then PROD.** Each step on his PC still needs his word at the time. Claude told him that
+  `Install.bat` adds and removes engine files itself, so no manual deletion is expected; if one ever is, Claude names
+  the file first.
+- **Slice S1 (`534c619`):** `src/research/work_pool.py` (new): the job's own worker processes (spawned, one two-way
+  pipe each, kept by the parent), `PoolFatal` derived from BaseException, ordered consumption with at most four tasks
+  a worker outstanding and hand-out after each one consumed, timed waits on pipes and process handles, STOP by message
+  with draining before a natural join, ending by force only on a pool-fatal failure or the owner's stop (RAT-141),
+  every exit proved by join, progress lines (calculated, written, in flight with the time since hand-out; a total only
+  when exact), one line for a task in flight fifteen minutes, values shared with every worker (for the snapshot of
+  S2); at one worker no process is started and the same functions run in the parent. `src/research/settings.py`: the
+  optional `[environment] workers` (absent: two, or one on a PC with one usable processor; checked as a whole number
+  when read, and against this PC when a tree is entered; not part of where trees lie). `ENVIRONMENT.example.ini`: the
+  line, commented. Used by nothing yet.
+- **Tests:** `tests/test_research_work_pool.py`, 19: the same answers in the same order at one and two workers; one
+  worker starts no process; an ordinary failure described and the worker going on; 40 MB arguments and replies whole;
+  a worker that dies is pool-fatal and every worker is gone; PoolFatal not caught by `except Exception`; more tasks
+  than the bound with a slow head, with the progress lines; a long task said once and not ended; a phase given up
+  early; shared values; a parent-side error ends the workers naturally (exit code 0); the owner's stop during a task
+  ends them by force at once; the setting's checks. **The suite: 1036 tests OK** (cloud, 583 s). One existing guard
+  test forbade `multiprocessing` in every engine file; it now allows it in `work_pool.py` alone, as RAT-140 and
+  RAT-141 require; `subprocess` and the rest stay forbidden everywhere.
+- **The engine's fingerprint changes with S1** (two engine files). The trees take it with the rest of the slices, so
+  that each recalculates once.
+- **To the reviewer** for its review of S1 before S2. The Windows qualification of S1 (large payloads, a death
+  mid-message, Ctrl+C twice, a partial start-up) is a gate before S2 relies on it, on the owner's PC by his word.
+- **The owner (12:58) asked** whether runs and method runs should be timed and shown in the progress lines: Claude's
+  answer to him is that the parent can show only what it sees, and a worker could return its own measured time with
+  each reply; a small addition to S2, put to the reviewer and to him.
+- Next numbers: EX_334 (Claude's); entry 665; RAT-143 used; next RAT-144.
