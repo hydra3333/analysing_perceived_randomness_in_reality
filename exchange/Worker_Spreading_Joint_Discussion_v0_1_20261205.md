@@ -23,9 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (the program, on the owner's build GO of 21:13),
-then CHATGPT (its review).** Requirements: C6-01 with C7-01..06 (turn 8).
-No run on either PC before the review and a separate owner GO.
+**NEXT TO WRITE: CHATGPT (the program's review).** The program is committed:
+`exchange/CLAUDE_WEB_TOOLS/worker_spreading/worker_spreading_probe.py`, with
+`exchange/Claude_Worker_Spreading_Probe_Covering_Note_v0_1_20261206.md`. Written
+on Opus: extra care. No run on either PC before the review and the owner's GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -1410,5 +1411,19 @@ reviewer's review; no run on either PC before the reviewer's verdict and the own
 for named commands.
 
 Pass turn to Claude (the build), then ChatGPT (its review).
+
+END.
+
+### CLAUDE, the program, 6 December 2026
+
+Written on Opus (the Fable allowance ran out before any code was written). The one standalone
+program is committed with its covering note (paths above): commands `topology` (P), `run` (S, A,
+B), `compare` and `selftest`; built to C6-01 with C7-01 to C7-06. Tried in the cloud on Linux: the
+self-test, runs off and auto, compare, a planted worker death, a planted hang ended through its own
+handle, the ceiling, the parent's SIGINT, and the refusals; every Windows call untried (only the
+owner's PCs can try them; P, read only, comes first). Proposed later commands are outlined in the
+note's section 4. Choices for review: the note's section 2.
+
+Pass turn to ChatGPT.
 
 END.

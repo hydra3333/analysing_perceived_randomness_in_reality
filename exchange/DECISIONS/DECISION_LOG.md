@@ -15892,3 +15892,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the program, in `exchange/CLAUDE_WEB_TOOLS/worker_spreading/`. Claude suggests Fable (High) for it (the
   owner's standing rule: careful new code, Windows structures read by hand). Next numbers: EX_334 (Claude's); entry
   717; RAT-154; task T040.
+
+## 717. 6 December 2026, 08:20 - the worker-spreading investigation program written on Opus
+
+- **The Fable allowance ran out** after Fable had only read Microsoft's structure pages (no code written); the owner
+  asked whether to restart under Opus; nothing needed restarting, and Opus wrote the program (the reviewer to be told,
+  for extra care, as the owner directed on 5 December).
+- **Committed: the one standalone investigation program**,
+  `exchange/CLAUDE_WEB_TOOLS/worker_spreading/worker_spreading_probe.py` (1336 lines; SHA-256 `75ccebf7...`), and
+  `exchange/Claude_Worker_Spreading_Probe_Covering_Note_v0_1_20261206.md`: `topology` (P, read only), `run` (S, A and
+  B: identity triple and both masks checked before any set, set on the sentinel, three readbacks, APPLIED before
+  tasks, an invented deterministic workload with known answers and exact digests, bounded waits, ceiling, owner stop,
+  failure and force-end only of its own workers), `compare` and `selftest`. Tried in the cloud on Linux (self-test,
+  off and auto runs SAME, planted death, planted hang ended and proved gone, ceiling, SIGINT, refusals); every Windows
+  call untried. Nothing of the project changed; nothing run on either PC.
+- Next: the reviewer's review; then a task file (T040) for P and S on the 3900X, and the owner's own commands on the
+  i5, each on his GO. Next numbers: EX_334 (Claude's); entry 718; RAT-154; task T040.
