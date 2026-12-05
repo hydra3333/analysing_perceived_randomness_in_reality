@@ -15670,3 +15670,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   watcher (`TASK_T035_gate.py run`). Claude's earlier advice to end every `python.exe` is withdrawn.
 - Next: the owner's GO to run T037.
 - Next numbers: EX_334 (Claude's); entry 703; RAT-152; task T038.
+
+## 703. 5 December 2026, 16:50 - TASK_T037 PASS: C05's real-data part complete
+
+- **TASK_T037's report (`outbox/REPORT_T037.md`, commit `4b895b0`): PASS, all seven steps.** `Run_Reports ALL
+  --workbooks` at 4 workers finished: exit 0, 1041 s (17.4 minutes), every report made and current (POWERBALL 13470
+  ranking files for 449 draws, OZLOTTO 5451 for 237); `AFTER ALL: PASS` against the manifest of T036's step 4 (outside
+  the reports nothing changed; inside none removed or changed; 684 ranking files added; coverage complete with a
+  workbook for every scored draw; inventories exactly current; 19209 files in the project's form); DEV's whole suite
+  on Windows **1148 tests OK, none skipped**, its worker equality tests at 1 against 2 and 4.
+- **Measured (the reports' run):** worker time summed 3646.7 s for the ranking reports (longest draw 13.4 s) in 1041 s
+  elapsed; working sets at most 3017 MB summed; IPC out 64.1 MB in 702 messages, in 2925.8 MB in 718 messages, the
+  largest reply 8549027 bytes (the sizes' estimate for the largest draw, 8545677 bytes). The rebuild (T035): 2003 s.
+- **Heat, as the owner reported in the chat (not in the runner's report):** with the cooler's fan on high, CCD #0
+  about 80 C (peak 84 C) at 28 per cent use; with an external fan at the case's intake, 71 to 82 C; CCD #1 about 47 C.
+  The four workers sit on CCD #0's six cores (Windows' preferred cores). Spreading them by affinity was discussed and
+  left as a per-PC choice for the owner (never in the project's code or launchers).
+- **C05's real-data part is therefore complete:** the science `SAME` (T035), the reports `SAME` with the 53 moved
+  marks judged exactly (T036), every report again with all workbooks proved to add only coverage, and the suite on
+  Windows (T037). Still to come before C05 can pass: TASK_T038 (the launchers, the owner's Ctrl+C, a workbook held in
+  Excel, the entry-point and inherited-lock proof). Then the installs, each on his word.
+- Next: the reviewer's verdict on T037; then TASK_T038 written. H-1 v39 (candidate, not ratified) to be brought up to
+  date before its ratification.
+- Next numbers: EX_334 (Claude's); entry 704; RAT-152; task T038.
