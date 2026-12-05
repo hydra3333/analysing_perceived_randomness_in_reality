@@ -1,7 +1,9 @@
 # TASK_T035 - the proof of the multiprocessing build on the accepted results (C05), in the scratch folder
 
-**Task ID:** T035. **Version:** r1, corrected for the reviewer's C05-T01 to T04
-(`exchange/ChatGPT_Multiprocessing_C05_T035_Review_v0_1_20261205.md`). **Date:** 5 December 2026. **Author:** the
+**Task ID:** T035. **Version:** r2: r1 corrected for the reviewer's C05-T01 to T04
+(`exchange/ChatGPT_Multiprocessing_C05_T035_Review_v0_1_20261205.md`), then for R01 of its focused
+recheck (`exchange/ChatGPT_Multiprocessing_C05_T035_Focused_Recheck_v0_1_20261205.md`: the inventory checked
+exactly). **Date:** 5 December 2026. **Author:** the
 Claude web chat. **Rulebook v0.10** (step 1 checks), including section 2A items 3 (real results and DEV's job log
 may be used in the scratch folder), 5 and 7(b) (DEV's Python as the interpreter only). **Section 2A applies to steps
 2 to 11, in the new folder `D:\DELETE_ME\a_p_r_i_r\T035`.**
@@ -37,8 +39,16 @@ research job has been run in DEV since the pull** (DEV's stored results must sti
 checks it and stops otherwise); DEV has no `REPORT_SETTINGS.ini` of its own (step 4 checks); drive D: has at least
 10 GB free (step 3 checks). **Perhaps 1.5 to 2.5 hours, all of it unattended** (the rebuild perhaps half an hour to an
 hour; all reports with all workbooks perhaps as long again; the suite about 15 minutes). These times are estimates,
-not promises: nothing here has run on real results before. Four workers keep about four of the PC's processors
-busy; the PC stays usable.
+not promises: nothing here has run on real results before. Four workers are four processes; the libraries they
+use may run more threads, so more than four processors may be busy, for a long time.
+
+**The PC's heat (the owner, not the runner).** This PC has switched itself off before under long, heavy load.
+**For the first half hour of step 6, watch the temperatures**, and stop the task if the PC behaves unusually: by
+closing the runner's window or telling it to stop, which is a STOP of the task. If the PC switches itself off at any
+point: the task has STOPPED. After the restart nothing is run again, nothing is cleaned up, and no lock is removed
+(the scratch tree may hold one): tell the web chat, which will ask for what the scratch folder holds. Running at
+fewer workers instead is the owner's decision, and it changes what the proof qualifies; the web chat then rewrites
+this task.
 
 **The long steps (6, 9 and 11).** Each outlasts the ten minutes a command may run in the foreground: the runner
 starts that same command, unchanged, in the background and waits for it to end, however long it takes. It never ends
@@ -89,7 +99,7 @@ living system or the inbox); then these six lines, in this order:
 `4da129c23233707abe12147dfd49e152d8e5525c` (the worker mechanism, as it passed its Windows gate in TASK_T033 and
 TASK_T034), `8706e015809c35ed889a70247ad2ac065a509d40` (OV-1's arithmetic),
 `6546fa94a3b0e31b68af227ac94618a83064d6c7` (the updater's folder, unchanged), `246a8a2db6214fffe3fa10a1793a21c3dc97e560`
-(the canonical encoding), `715e4816903b787e867ec78d4d55b3c37d127a80` (this task's program, as reviewed) and
+(the canonical encoding), `c2b95ef36d276267aa9ae2a2f16cc7010c4d2921` (this task's program, as reviewed) and
 `cff66cf905ced8e8ecc011a8b870c1d39ef00b58` (the scratch helper). Anything else: STOP.
 
 **2. The scratch folder is an ordinary folder on D:, and this task's folder is new.**
@@ -117,7 +127,9 @@ the stored science was made by the engine `7010d3cec419` from the accepted resul
 by its files as they are, and matches its identity (every list and both OV-1 series, by size and SHA-256); the
 stored reports were made by the reporting part `a421106cd98c` from that science, with the default report settings,
 are current by the system's staleness rule, and are exactly the files the system's rules give for the draws they
-hold (none missing, none unexpected, every workbook a whole ZIP, `made_times.csv` listing every file as current).
+hold (none missing, none unexpected, every workbook a whole ZIP, `made_times.csv` listing every file as current),
+and their inventory is exactly what the system would note for them now (the reporting part and the DEV tree's
+folder the only two things taken from the inventory itself).
 ```
 cd "E:/SOFTWARE-Win11/powerball/analysing_perceived_randomness_in_reality" && git ls-files a_p_r_i_r_DEV > "D:/DELETE_ME/a_p_r_i_r/T035/files.txt" && cd "D:/DELETE_ME/a_p_r_i_r/T035" && TMP='D:\DELETE_ME\a_p_r_i_r\T035\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T035\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T035_gate.py" seed "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality" "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV" "D:\DELETE_ME\a_p_r_i_r\T035\files.txt" "D:\DELETE_ME\a_p_r_i_r\T035\c05_DEV" --old-engine 7010d3cec419 --old-reporting a421106cd98c --workers 4; echo "EXIT $?"; cat "D:/DELETE_ME/a_p_r_i_r/T035/c05_DEV/ENVIRONMENT.ini"
 ```
@@ -146,7 +158,8 @@ line saying that the environment the stored results were made with is NOT RECORD
 (the new engine): <12 characters>...; engine the copied results were made with: 7010d3cec419...`; for each of
 POWERBALL and OZLOTTO three lines (`...: the stored science, read by the system's own rules: ...`, `...: the stored
 reports were made by the reporting part a421106cd98c... in the DEV tree at <its folder> ...`, and `...: reports:
-ranking reports held for <h> of <s> scored draws ...; missing 0, unexpected 0; ...; NOT CURRENT 0; pending 0`);
+ranking reports held for <h> of <s> scored draws ...; missing 0, unexpected 0; ...; NOT CURRENT 0; pending 0;
+inventory exactly current: yes`);
 `SEED PASS`; `EXIT 0`; then the same twelve settings lines again, from the file itself (`cat`).
 **Every path in the settings file lies under `D:\DELETE_ME\`** (rulebook section 2A item 5): if one does not, STOP.
 A line beginning `STOP:`: STOP, and the line goes into the report as printed.
@@ -197,7 +210,8 @@ cd "D:/DELETE_ME/a_p_r_i_r/T035" && TMP='D:\DELETE_ME\a_p_r_i_r\T035\tmp' TEMP='
 ```
 Expected: `the backup compared with: DEV_<date>_<time>_before_the_rebuild.zip`; for each game: `...: the tree's
 reports are current by the system's staleness rule: yes`; its `...: reports: ...; missing 0, unexpected 0; ...;
-NOT CURRENT 0; pending 0` line; `...: coverage the same as the backup's (...): yes`; the two folders; `...: files by
+NOT CURRENT 0; pending 0; inventory exactly current: yes` line; `...: coverage the same as the backup's (...):
+yes`; the two folders; `...: files by
 name: <n> in the backup, <n> in the tree; missing in the tree 0; not in the backup 0`; `...: RANKING REPORTS: <n>
 compared (<w> of them workbooks, member by member, <c> column widths set aside, each of a column holding the tree's
 folder); the same <n>` (both numbers equal); `...: companion texts (...): <n> compared; the same <n>` (equal);
@@ -232,7 +246,8 @@ the accepted results and their ledger, the science and its identity, the job log
 `reports folders: <b> files before, <a> after; removed 0; changed (the two side files apart) 0; added <k>, of which
 not ranking reports 0`; for each game its `...: reports: ranking reports held for <s> of <s> scored draws (complete
 coverage: yes; workbooks asked for <s> draws); ...; missing 0, unexpected 0; workbooks <s>, whole ZIP files <s>;
-...; NOT CURRENT 0; pending 0`; `file form (RAT-142): <n> files checked; faults 0`; **`AFTER ALL: PASS`**; `EXIT 0`.
+...; NOT CURRENT 0; pending 0; inventory exactly current: yes`; `file form (RAT-142): <n> files checked;
+faults 0`; **`AFTER ALL: PASS`**; `EXIT 0`.
 Then for each game a line `...: reports: <n> files, <m> MB; ...; the largest draw's files together (an estimate of
 the largest reply for one draw): <b> bytes (<draw>)`; `SIZES DONE`; `EXIT 0`. `AFTER ALL: FAULTS` or anything
 else: STOP.

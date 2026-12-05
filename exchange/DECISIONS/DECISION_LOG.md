@@ -15575,3 +15575,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's focused recheck of T035 r1; then the owner's separate GO to run it; then TASK_T036. H-1 v38 is
   behind (S5, S6, RAT-147 to RAT-151): its refresh is proposed to the owner.
 - Next numbers: EX_334 (Claude's); entry 697; RAT-152; task T036.
+
+## 697. 5 December 2026, 11:25 - TASK_T035 r2: R01 of the focused recheck closed; ready for the owner's GO
+
+- **The reviewer's focused recheck (11:10,
+  `exchange/ChatGPT_Multiprocessing_C05_T035_Focused_Recheck_v0_1_20261205.md`, commit `51fef04`):** CONDITIONAL PASS
+  with one gate-only correction, R01 (the report inventory checked exactly at the seed, after the rebuild and after
+  ALL, and `reported_to` at the latest scored draw after each run); every other finding accepted; T036's qualified
+  scope accepted; then ready for the owner's GO. Also an operational note: the owner's PC has switched itself off
+  under long load before.
+- **Corrected (TASK_T035 r2, `exchange/Claude_Multiprocessing_C05_T035_Corrections_v0_2_20261205.md`):** one helper
+  compares the noted inventory exactly with the one the system would note now, inside the check every gate runs; five
+  planted stale inventories each fail; the task now asks the owner to watch the temperatures for the first half hour
+  of the rebuild, treats a power-off as a STOP, and no longer promises that the PC stays usable. Gate blob `c2b95ef3`.
+  Nothing under `a_p_r_i_r_DEV/` changed; nothing has run.
+- Next: the owner's separate GO to run T035 (the reviewer said it may follow this correction once checked); then
+  TASK_T036. H-1 v38 is behind (S5, S6, RAT-147 to RAT-151): its refresh is proposed to the owner.
+- Next numbers: EX_334 (Claude's); entry 698; RAT-152; task T036.

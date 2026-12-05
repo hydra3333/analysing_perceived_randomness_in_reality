@@ -255,15 +255,38 @@ def expected_other_files(records, settings) -> set:
     return names
 
 
-def report_state(records, settings, noted, after_all: bool) -> dict:
-    """Check a game's reports folder against its inventory and the system's own rules, and print one line of
-    counts. The ranking files must be exactly those report_job.expected_files gives for the draws held (a
-    workbook for the latest scored draw and for each draw asked for), the other files exactly those
-    expected_other_files gives; nothing pending; the latest scored draw held; complete coverage, if noted, of every
-    scored draw; made_times.csv listing every report file, each current; every workbook a whole ZIP. With
-    after_all, also complete coverage with a workbook for every scored draw.
-    Returns {'rankings': names, 'others': names, 'scored': draws, 'workbooks': names}; raises helper.Refused
-    with every fault found."""
+def inventory_unlike(records, settings, noted, reporting: str, made_in: list) -> list:
+    """What differs between a game's noted inventory and the one the system would note now (reviewer's R01): its
+    made_from (the tree, the reporting part, the engine, every method's identity, the foreign and held lists, the
+    cutoff), its lists (each method's two lists by size and SHA-256), its accepted results (size and SHA-256) and
+    its text sorts, each compared exactly. reporting: the reporting part's fingerprint the reports must have been
+    made by; made_in: [role, folder] of the tree that must have made them.
+    Returns the names of the parts that differ; [] if none."""
+    from reporting import inventory
+    from research import science_identity
+    identity = science_identity.read_identity(records.tree_root, records.game_id)
+    now = inventory.new_inventory(records, identity, reporting, settings.text_digest())
+    now.made_from['tree'] = list(made_in)
+    unlike = [f'made_from: {key}' for key in sorted(set(noted.made_from) | set(now.made_from))
+              if noted.made_from.get(key) != now.made_from.get(key)]
+    for part in ('lists', 'results', 'text_sorts'):
+        if getattr(noted, part) != getattr(now, part):
+            unlike.append(part)
+    return unlike
+
+
+def report_state(records, settings, noted, after_all: bool, reporting: str, made_in: list,
+                 reported_to_latest: bool) -> dict:
+    """Check a game's reports folder against its inventory and the system's own rules, and print one line of counts. The
+    inventory must be exactly what the system would note now (inventory_unlike), made by the reporting part and in
+    the tree given; with reported_to_latest, brought up to the latest scored draw. The ranking files must be exactly
+    those report_job.expected_files gives for the draws held (a workbook for the latest scored draw and for each
+    draw asked for), the other files exactly those expected_other_files gives; nothing pending; the latest scored
+    draw held; complete coverage, if noted, of every scored draw; made_times.csv listing every report file, each
+    current; every workbook a whole ZIP. With after_all, also complete coverage with a workbook for every scored
+    draw.
+    Returns {'rankings': names, 'others': names, 'scored': draws, 'workbooks': names}; raises helper.Refused with every
+    fault found."""
     from reporting import fair_laws, printouts, report_job
     from reporting.track_table import TrackTable
     from research.windows_text import text_of
@@ -274,6 +297,11 @@ def report_state(records, settings, noted, after_all: bool) -> dict:
     held, asked = set(noted.held), set(noted.workbooks_asked)
     latest = scored[-1] if scored else None
     faults = []
+    unlike = inventory_unlike(records, settings, noted, reporting, made_in)
+    if unlike:
+        faults.append('the inventory is not exactly what the system would note now: ' + ', '.join(unlike))
+    if reported_to_latest and noted.reported_to != latest:
+        faults.append('the inventory does not note the reports as brought up to the latest scored draw')
     if noted.pending:
         faults.append(f'{len(noted.pending)} draws pending')
     if not held <= set(scored):
@@ -325,7 +353,8 @@ def report_state(records, settings, noted, after_all: bool) -> dict:
           f'expected {len(rankings)}, on disk {len(ranking_disk)}; other report files expected {len(others)}, on '
           f'disk {len(on_disk - ranking_disk)}; missing {len(missing)}, unexpected {len(unexpected)}; workbooks '
           f'{len(books)}, whole ZIP files {len(books) - len(broken)}; made_times.csv: {len(listed)} files listed, '
-          f'NOT CURRENT {len(not_current)}; pending {len(noted.pending)}')
+          f'NOT CURRENT {len(not_current)}; pending {len(noted.pending)}; inventory exactly current: '
+          f'{"no" if unlike else "yes"}')
     if faults:
         raise helper.Refused(f'{game_id}: the reports are not as the system\'s rules give them: ' + '; '.join(faults))
     return {'rankings': rankings, 'others': others, 'scored': scored, 'workbooks': books}
@@ -420,7 +449,8 @@ def seed(repository: Path, dev: Path, file_list: Path, tree: Path, old_engine: s
         print(f'{game_id}: the stored reports were made by the reporting part {old_reporting}... in the DEV tree at '
               f'{made_by[1]}, from this science, with the default report settings, and are current by the '
               f'system\'s staleness rule')
-        report_state(records, settings, noted, after_all=False)
+        report_state(records, settings, noted, after_all=False, reporting=noted.made_from['reporting'],
+                     made_in=made_by, reported_to_latest=False)
     print('SEED PASS')
     return 0
 
@@ -684,7 +714,8 @@ def compare_reports(tree: Path, backups: Path) -> int:
             print(f'{game_id}: the tree\'s reports are current by the system\'s staleness rule: '
                   f'{"no" if reasons else "yes"}' + (f' ({"; ".join(reasons)})' if reasons else ''))
             different |= bool(reasons)
-            report_state(records, settings, noted, after_all=False)
+            report_state(records, settings, noted, after_all=False, reporting=code_identity.reporting_fingerprint(tree),
+                         made_in=[records.role, str(tree)], reported_to_latest=True)
             old = json.loads(archive.read(top + INVENTORY_NAME))
             same_coverage = (set(old['held']) == noted.held and old['complete'] == noted.complete
                              and set(old['workbooks_asked']) == noted.workbooks_asked)
@@ -758,13 +789,14 @@ def manifest(tree: Path, output: Path) -> int:
 
 
 def check_after_all(tree: Path, kept: Path) -> int:
-    """After `Run_Reports ALL --workbooks`, against the manifest kept after the rebuild: every file outside the
-    reports folders (the software, the method flags, the accepted results and their ledger, the science, its
-    identity, the job log) the same bytes; in the reports folders, every file kept the same bytes but the two side
-    files, none removed, and the files added all ranking reports; then each game's reports whole by the system's
-    rules with a workbook for every scored draw; then every file the system wrote in the tree (its results and
-    records folders) in the project's form (deploy/file_form.py, RAT-142; nothing is rewritten; the accepted
-    results are the real DEV tree's, copied, not written here: RAT-148). Returns 0 PASS, 1 FAULTS."""
+    """After `Run_Reports ALL --workbooks`, against the manifest kept after the rebuild: every file outside the reports
+    folders (the software, the method flags, the accepted results and their ledger, the science, its identity, the
+    job log) the same bytes; in the reports folders, every file kept the same bytes but the two side files, none
+    removed, and the files added all ranking reports; then each game's reports whole by the system's rules with a
+    workbook for every scored draw and its inventory exactly current (R01); then every file the system wrote in the
+    tree (its results and records folders) in the project's form (deploy/file_form.py, RAT-142; nothing is
+    rewritten; the accepted results are the real DEV tree's, copied, not written here: RAT-148).
+    Returns 0 PASS, 1 FAULTS."""
     tree, kept = helper.inside_scratch(tree), helper.inside_scratch(kept)
     tree_imports(tree, with_deploy=True)
     import file_form
@@ -786,10 +818,12 @@ def check_after_all(tree: Path, kept: Path) -> int:
     for name in (changed + removed + altered + not_rankings)[:10]:
         print(f'  {name}')
     faults = bool(changed or removed or altered or not_rankings)
+    from research import code_identity
     for game_id in GAMES:
         records, noted, settings = load_tree_game(tree, game_id)
         try:
-            report_state(records, settings, noted, after_all=True)
+            report_state(records, settings, noted, after_all=True, reporting=code_identity.reporting_fingerprint(tree),
+                         made_in=[records.role, str(tree)], reported_to_latest=True)
         except helper.Refused as refusal:
             print(f'  {refusal}')
             faults = True
