@@ -15942,3 +15942,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Claude's turn 11. Nothing of the project changed; nothing run on either PC.
 - Next: the reviewer's confirmation and review of the P commands; then the owner's GO for P on each PC. Next numbers:
   EX_334 (Claude's); entry 721; RAT-154; task T041.
+
+## 721. 6 December 2026, 09:47 - the i5's Python for P; pyahocorasick on the i5
+
+- **The owner (09:47):** on the i5-4670, P is run with the per-user CPython found on the PATH as `python` (3.15.2,
+  64-bit). The i5 commands now print which `python` the PATH gives and its version and width before P, and stop on
+  the Microsoft Store stub, another version or 32-bit. Nothing installed or activated.
+- **The owner asked whether `pyahocorasick`, which does not install on the i5 (no Python 3.15 wheel; the i5's
+  policy is wheels only), hurts the research.** It does not: it was added for a GAIS test (DEP-1, 6 November) and
+  nothing in the living system imports it (entry 646, the author's import scan; checked again now: no `.py` file of
+  `a_p_r_i_r_DEV` names it). It stays in `install_upgrade_dependencies_into_venv.bat`'s list, so that script reports
+  INCOMPLETE on the i5; whether to take it out of the list is the owner's choice, for later, with the installs.
+- Next numbers: EX_334 (Claude's); entry 722; RAT-154; task T041.

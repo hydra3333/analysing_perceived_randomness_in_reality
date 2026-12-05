@@ -10,10 +10,10 @@ About a second, no load.
 1. **The probe file**, `worker_spreading_probe.py` v0.3, from the repository's
    `exchange/CLAUDE_WEB_TOOLS/worker_spreading/` (after `git pull` on the 3900X, copied by USB stick; or GitHub's
    "Download raw file" on the i5).
-2. **A Python on the i5, 64-bit, 3.10 or later**, used by its full path as an interpreter only: for example the
-   `.venv\Scripts\python.exe` of the tree on that PC. Nothing is installed into it and it is not activated; P does
-   not need NumPy. **Please tell me which path you will use**, and I will put it into the commands below for the
-   reviewer to see before your GO.
+2. **The Python:** the owner's choice (09:47, entry 721) is the i5's **per-user CPython found on the PATH as
+   `python`** (Python 3.15.2, 64-bit, as his dependency script reported it there). Used as an interpreter only, with
+   `-I -B`: nothing is installed into it and it is not activated; P does not need NumPy. The commands below first
+   print which `python` the PATH gives, so that it is checked and recorded.
 3. **A new, empty folder** outside every tree, for example `C:\DELETE_ME_probe_i5`.
 
 ## The commands (in a Command Prompt window; one at a time)
@@ -29,7 +29,14 @@ certutil -hashfile worker_spreading_probe.py SHA256
 Expected, as its hash line: `049d4f4e154089fac0f3587eccbd67aa1c77b64645eea7e6da66642be04dd400` (older Windows may
 print it in pairs with spaces: the same digits). Anything else: stop; the file is not the reviewed one.
 ```
-"<PYTHON>" -I -B worker_spreading_probe.py topology --out topology_i5.json
+where python
+python -I -B -c "import sys, struct; print(sys.executable); print(sys.version); print(struct.calcsize('P') * 8, 'bit')"
+```
+Expected: the first path `where` prints is the per-user Python (ending `\AppData\Local\Programs\Python\Python315\
+python.exe`), and the second command prints that same path, `3.15.2 ...` and `64 bit`. If the first path ends
+`\WindowsApps\python.exe` (the Microsoft Store stub), or the version is not 3.15, or not 64 bit: stop and tell me.
+```
+python -I -B worker_spreading_probe.py topology --out topology_i5.json
 echo EXIT %ERRORLEVEL%
 ```
 Expected: first line `worker_spreading_probe v0.3 (6 December 2026); topology ...`; the layout (four cores, one
