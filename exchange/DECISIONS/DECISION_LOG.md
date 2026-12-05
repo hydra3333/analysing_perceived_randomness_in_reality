@@ -15731,3 +15731,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `D:\DELETE_ME\a_p_r_i_r\T035` only, as written (commit `df3c2d4` or later, the task and gate unchanged). It
   authorises that experiment alone. He watches the temperatures through its step 5 (stop at 90 C, T037-O01).
 - Next numbers: EX_334 (Claude's); entry 707; RAT-154; task T040.
+
+## 707. 5 December 2026, 17:44 - agreed for a later stage: workers spread across the cache groups (`spread = auto|off`)
+
+- **Seen during TASK_T039 (the owner's monitor):** at 8 workers Windows kept the work on CCD #0's six cores (CCD #0
+  peak 88.3 C, CCD #1 about 52 C, processor use up to 56 per cent); the power plan is AMD Ryzen High Performance,
+  every core unparked (`CPMINCORES` 100 per cent), so the packing is Windows' preferred-core and cache-aware
+  placement, not parking. The PC runs a fixed 4 GHz (the reviewer's note), which leaves only the emergency thermal
+  limits.
+- **AGREED with the owner, for a later stage after T038 and the installs (its design to be written then, with
+  Fable):** the job's workers spread across the processor's cache groups. (1) The layout read with the standard
+  library only (`ctypes`, `GetLogicalProcessorInformationEx` on Windows; `os.sched_setaffinity` and `/sys` on Linux):
+  no new dependency. (2) Each worker gets a whole cache group (on the 3900X, 4 groups of 3 cores: 2 per CCD) and
+  workers are dealt to the groups round-robin, so the split is even for any count; inside its group Windows schedules
+  as usual (idle cores, then second threads, then time-slicing). (3) Intel hybrids: performance cores first, then the
+  efficiency-core clusters. (4) No affinity at all with one cache group, over 64 logical processors (processor
+  groups), or on macOS. (5) A setting in `ENVIRONMENT.ini`: `spread = auto` or `spread = off`, **`auto` when absent**;
+  any other value refused. (6) Results cannot change (only placement); it changes the Windows-qualified worker
+  start-up, so it needs the reviewer, a Windows re-qualification like T033 and T034, and a short real run like T039.
+- Next numbers: EX_334 (Claude's); entry 708; RAT-154; task T040.
