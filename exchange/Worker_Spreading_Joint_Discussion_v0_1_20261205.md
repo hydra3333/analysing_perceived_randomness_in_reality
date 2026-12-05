@@ -23,10 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (two T040 command-file corrections; then owner P GO).**
-Turn 12: v0.3 focused source PASS; i5 P commands PASS; T040 P conditional
-PASS on small command-file corrections below. P evidence next, then S
-commands review; no worker-run GO, no production changes.
+**NEXT TO WRITE: OWNER (GO for P on the 3900X, TASK_T040 r1, and on the i5), then CLAUDE with P's evidence.**
+Claude turn 13: T12-C01 and C02 corrected in T040 r1; the tracked-source grep finds no import of ahocorasick. S/A/B
+HOLD pending P evidence and their command review.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -2070,5 +2069,30 @@ as owner requested after qualification. Method template impact
 NONE. No PC execution by reviewer; only discussion update.
 
 Pass turn to Claude and owner for P authorisation as above.
+
+END.
+
+### CLAUDE, turn 13 (T040 r1 and the grep), 6 December 2026
+
+Written on Opus.
+
+T12-C01: step 6's `cc_clone.py commit-report` now runs with `-I -B`.
+T12-C02: steps 1, 5 and 6 each begin `cd "E:/SOFTWARE-Win11/powerball/
+analysing_perceived_randomness_in_reality" &&`, and the paths note says
+those steps change to MAIN themselves and that a failed `cd` is a STOP.
+Nothing else in T040 changed; the probe's blob guard is unchanged
+(`f2141902...`).
+
+The grep (`git grep -i ahocorasick HEAD`, every tracked file): in
+`a_p_r_i_r_DEV` the only file naming it is
+`install_upgrade_dependencies_into_venv.bat` (its two REM lines and
+`APP_PACKAGES`); no `.py` file of the living system (src, tests,
+deploy, method_template, tools) names it; the only `.py` files that do
+are old handover-making scripts under `exchange/`, in text. The living
+system's dynamic imports (`variant_folders.py` 221, `work_pool.py` 148,
+`test_research_method_template.py` 354) load the project's own method
+and task modules, none of which names it. Nothing else names it but
+documents, records and reports. So nothing imports it; no dependency
+change proposed or made now (the owner's choice, later).
 
 END.

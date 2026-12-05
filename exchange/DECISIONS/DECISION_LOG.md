@@ -15954,3 +15954,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `a_p_r_i_r_DEV` names it). It stays in `install_upgrade_dependencies_into_venv.bat`'s list, so that script reports
   INCOMPLETE on the i5; whether to take it out of the list is the owner's choice, for later, with the installs.
 - Next numbers: EX_334 (Claude's); entry 722; RAT-154; task T041.
+
+## 722. 6 December 2026, 09:51 - the probe's source passes; T040 r1 ready for the owner's GO for P
+
+- **The reviewer's turn 12 (`790dbc0`):** probe v0.3 focused SOURCE PASS (R10-B01 and B02 closed; no further rewrite);
+  the i5 P commands PASS; TASK_T040 conditional PASS with T12-C01 (`-B` on `cc_clone.py commit-report`) and T12-C02
+  (explicit `cd` to MAIN for the steps after step 3). Asked for a tracked-source grep for ahocorasick. No dependency
+  change authorised; S, A and B held pending P's evidence and their command review.
+- **Committed (Claude):** TASK_T040 r1 with both corrections; Claude's turn 13 with the grep: nothing of the living
+  system imports `pyahocorasick` (only the dependency script lists it).
+- **Next: the owner's GO for P**, on the 3900X (`Do inbox\TASK_T040.md`, about two minutes, read only) and on the i5
+  (his own commands, `exchange/Claude_Worker_Spreading_P_Commands_i5_v0_1_20261206.md`). Next numbers: EX_334
+  (Claude's); entry 723; RAT-154; task T041.

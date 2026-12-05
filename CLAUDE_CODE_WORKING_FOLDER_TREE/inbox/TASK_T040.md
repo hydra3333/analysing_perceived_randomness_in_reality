@@ -1,6 +1,7 @@
 # TASK_T040 - the worker-spreading probe's topology (P) on this PC: read only
 
-**Task ID:** T040. **Date:** 6 December 2026. **Author:** the Claude web chat (written on Opus). **Rulebook v0.10**
+**Task ID:** T040 (r1: the reviewer's T12-C01 and C02). **Date:** 6 December 2026. **Author:** the Claude web chat
+(written on Opus). **Rulebook v0.10**
 (step 1 checks), including section 2A items 1, 2, 4 and 7(b). **Section 2A applies to steps 2 to 4, in the new folder
 `D:\DELETE_ME\a_p_r_i_r\T040`.**
 
@@ -35,7 +36,8 @@ new Claude Code conversation; nothing of the project is running. **About two min
 | HELPER (read only; the scratch helper) | `E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\REHEARSAL_HELPER.py` |
 | SCRATCH (this task's folder, new) | `D:\DELETE_ME\a_p_r_i_r\T040` |
 
-Run each command in Git Bash exactly as written, starting from MAIN. On anything other than the expected lines and
+Run each command in Git Bash exactly as written. Steps 1, 5 and 6 begin by changing to MAIN themselves (step 3
+leaves the shell in the scratch folder); if that `cd` fails, it is a STOP. On anything other than the expected lines and
 exit code of steps 1 and 2: STOP (rulebook rule 10), leave the scratch folder exactly as it is, and go to step 5 (the
 report). **Step 3's exit code is reported, not judged** (see step 3). Nothing is run again.
 
@@ -47,7 +49,7 @@ report). **Step 3's exit code is reported, not judged** (see step 3). Nothing is
 
 **1. The rulebook in force, the repository's state, and the probe as reviewed.**
 ```
-grep -c "^\*\*Version:\*\* v0.10" CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md
+cd "E:/SOFTWARE-Win11/powerball/analysing_perceived_randomness_in_reality" && grep -c "^\*\*Version:\*\* v0.10" CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md
 git rev-parse HEAD
 git status --short --untracked-files=all -- exchange/CLAUDE_WEB_TOOLS/worker_spreading CLAUDE_CODE_WORKING_FOLDER_TREE/inbox
 git rev-parse HEAD:exchange/CLAUDE_WEB_TOOLS/worker_spreading/worker_spreading_probe.py HEAD:CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/REHEARSAL_HELPER.py
@@ -82,7 +84,7 @@ Expected: the JSON record, `EXIT 0`, then `tmp` and `topology_3900X.json`, `EXIT
 
 **5. Nothing of the repository was changed by this task, and the report.**
 ```
-git status --short --untracked-files=all -- a_p_r_i_r_DEV CLAUDE_CODE_WORKING_FOLDER_TREE doc exchange
+cd "E:/SOFTWARE-Win11/powerball/analysing_perceived_randomness_in_reality" && git status --short --untracked-files=all -- a_p_r_i_r_DEV CLAUDE_CODE_WORKING_FOLDER_TREE doc exchange
 ```
 Expected: no output. Then write `outbox\REPORT_T040.md` in the format of `outbox\README.md`, with: the commit of step
 1; each step's command, exit code and whole output; the JSON record under the heading "Copied out of
@@ -92,6 +94,6 @@ D:\DELETE_ME\a_p_r_i_r\T040\topology_3900X.json"; and what this task created und
 
 **6. Finish.** Commit the report:
 ```
-"E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\tools\cc_clone.py" commit-report --task T040
+cd "E:/SOFTWARE-Win11/powerball/analysing_perceived_randomness_in_reality" && "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\tools\cc_clone.py" commit-report --task T040
 ```
 Then tell the project owner the result line, the report's path, and "please push".
