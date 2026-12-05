@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 6 December 2026 (entries 718 and 719: worker spreading: the reviewer held all PC runs on probe v0.1 (turn 8); v0.2 with offline lifecycle tests (20 of 20) committed on Opus for the reviewer's focused recheck; the owner set A and B at about 3 minutes each; then T040 (P and S on the 3900X) and the owner's own i5 commands, each on his GO; the installs wait for it; H-2 v41 in force, RAT-153; H-1 after the installs).
+**Last updated:** 6 December 2026 (entry 720: worker spreading: the reviewer passed the probe's source for P only (turn 10); probe v0.3 (R10-B01, B02, C01; 24 of 24 offline cases), TASK_T040 (P on the 3900X) and the owner's i5 P commands committed for review; S, A and B on HOLD; A and B about 3 minutes each (entry 719); the installs wait for spreading; H-2 v41 in force, RAT-153; H-1 after the installs).
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is

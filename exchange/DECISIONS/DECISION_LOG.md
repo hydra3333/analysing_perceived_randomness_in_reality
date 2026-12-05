@@ -15928,3 +15928,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   90 C STOP kept. The hard elapsed ceiling is reassessed after S. No further sustained-load tests without a reason.
 - The probe's timing line now suggests the count for 3 minutes; its outer limit of 720 s is unchanged. Next numbers:
   EX_334 (Claude's); entry 720; RAT-154; task T040.
+
+## 720. 6 December 2026, 09:06 - P passes at source; probe v0.3 and the P commands for review
+
+- **The reviewer's turn 10 (`6ec071a`):** P-only SOURCE PASS of probe v0.2; prepare the P commands for review; S, A
+  and B on HOLD until R10-B01 (the ending must survive failed reporting; identity mismatch stays unproved), R10-B02
+  (a short grace and collective force after the owner's STOP; grounds for force; one collective wait) and minor
+  R10-C01 are corrected. The owner's three-minute decision (entry 719) confirmed. No PC run GO.
+- **Committed (Claude, on Opus):** probe v0.3 (SHA-256 `049d4f4e...`, blob `f2141902...`), the offline tests with
+  four new cases (24 of 24), covering note v0.3, `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T040.md` (P on the 3900X,
+  read only, in `D:\DELETE_ME\a_p_r_i_r\T040`), the owner's i5 P commands
+  (`exchange/Claude_Worker_Spreading_P_Commands_i5_v0_1_20261206.md`, his Python's path to be confirmed), and
+  Claude's turn 11. Nothing of the project changed; nothing run on either PC.
+- Next: the reviewer's confirmation and review of the P commands; then the owner's GO for P on each PC. Next numbers:
+  EX_334 (Claude's); entry 721; RAT-154; task T041.

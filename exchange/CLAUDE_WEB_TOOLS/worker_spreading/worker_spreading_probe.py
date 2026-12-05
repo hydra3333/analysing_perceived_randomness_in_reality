@@ -7,7 +7,7 @@ What this file is for
     workers was not measured. Before any change to the project, the owner and both AIs agreed to investigate with
     this one small program (exchange/Worker_Spreading_Joint_Discussion_v0_1_20261205.md: Claude's turn 6 C6-01, the
     reviewer's clarifications C7-01 to C7-06, and the reviewer's findings on v0.1, R8-B01 to B06 and R8-C01 to C05;
-    decision log entries 707 to 718). It:
+    decision log entries 707 to 720). It:
       - reads how the processor is laid out, as Windows reports it, and prints it with the raw bytes;
       - plans, for every worker count, which part of the processor each worker would be allowed to run on;
       - starts worker processes of its own (never the project's), places them as planned (or not, as asked),
@@ -20,7 +20,9 @@ What this file is for
     the project separately, reviewed and qualified again.
 
     WRITTEN ON OPUS (the Fable allowance had run out): by the owner's direction the reviewer reads it with extra care.
-    v0.2 corrects v0.1 for the reviewer's R8-B01 to B06 and R8-C01 to C05.
+    v0.2 corrects v0.1 for the reviewer's R8-B01 to B06 and R8-C01 to C05; v0.3 corrects v0.2 for R10-B01, B02 and
+    C01 (the ending always runs and survives failed reporting; a short grace and collective force after the owner's
+    Ctrl+C; grounds for force recorded; identity faults never counted as proved gone; small guards).
 
 How it is run (always with the PC's approved interpreter, -I -B, from a scratch folder; one command a GO; never
 chained)
@@ -162,19 +164,25 @@ How it works
   6. Time. --ceiling is a hard bound on the whole run from its start, startup included: every wait uses what is
      left of it. No task is given out once less than --task-limit is left, so the tasks in hand finish by the
      ceiling; a worker holding a task longer than --task-limit has failed. When tasks remain at that point the run
-     is INCOMPLETE. Ending the workers afterwards has its own bound (STOP_LIMIT, then END_LIMIT), reported as the
-     time beyond the ceiling if any. Messages are small and the protocol is bounded, but a Windows pipe send or
-     receive is not itself interruptible: a worker that stopped mid-message is the residual risk, met by the
-     bounded waits around every message.
+     is INCOMPLETE. The owner's Ctrl+C and the ceiling are checked before every message sent to a worker. Ending
+     the workers afterwards has its own bound (a grace, then one collective END_LIMIT), reported as the time beyond
+     the ceiling if any. The waits poll every POLL seconds, so a limit can be overrun by up to that much. Messages
+     are small and the protocol is bounded, but a Windows pipe send or receive is not itself interruptible: a
+     worker that stopped mid-message is the residual risk, met by the bounded waits around every message.
 
-  7. Ending. The parent asks each started worker to stop and collects every message still waiting, even from a
-     worker that has already exited. Workers are ended by force (Process.terminate, on the program's own handle)
-     only when a worker failed or the owner stopped the run, only those whose identity was proved, and only after
-     the stop wait. A fault of the program itself (not of a worker) ends them by asking only. Every started worker
-     is dealt with even if one of these steps fails for another. A worker not proved gone makes the run UNPROVED
-     END: the record is written, the line said, and the program leaves at once (os._exit) rather than wait
-     forever for that worker at Python's exit. Nothing is retried, and nothing runs after a STOP until the owner
-     has reviewed it.
+  7. Ending (always, in a finally: a failure to print or report never leaves a worker unattended). The parent
+     asks each started worker to stop (a worker whose start raised after its process was launched counts as
+     started) and collects every message still waiting, even from a worker that has already exited. It waits a
+     grace: STOP_LIMIT (30 s) normally, OWNER_STOP_GRACE (5 s) once the owner has pressed Ctrl+C, before or during
+     the ending. Then every worker still alive whose identity was proved is ended by force (Process.terminate, on
+     the program's own handle) at once, if there are grounds (RAT-141): the owner stopped the run, a worker failed,
+     or the worker itself did not stop within the grace (it has failed). A fault of the program itself (not of a
+     worker) gives no grounds: its workers are asked only, unless the owner then stops it. One collective wait of
+     END_LIMIT (15 s) follows for all the workers so ended. Each forced worker's record says why. A worker whose
+     identity did not match is never forced and is never counted as proved gone: its recorded process may have
+     ended, but that it was the worker is not proved. A worker not proved gone makes the run UNPROVED END: the
+     record is written, the line said, and the program leaves at once (os._exit) rather than wait forever for that
+     worker at Python's exit. Nothing is retried, and nothing runs after a STOP until the owner has reviewed it.
 
 What it must not be assumed to do
     It does not prove that spreading lowers any temperature: the owner reads the temperatures. It does not prove
@@ -209,7 +217,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-PROGRAM_VERSION = 'worker_spreading_probe v0.2 (6 December 2026)'
+PROGRAM_VERSION = 'worker_spreading_probe v0.3 (6 December 2026)'
 
 # The four variables the project sets to 1 before any numerical import (research/__init__.py).
 THREAD_VARIABLES = ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS')
@@ -247,8 +255,9 @@ TASK_LIMIT_MAX = 60.0                 # the longest a task may be allowed
 TASKS_MAX = 50_000                    # the most tasks a run may be given
 START_LIMIT = 60.0                    # a worker's first report after it is started (within the ceiling)
 IMPORT_LIMIT = 120.0                  # a worker's report after its numerical import (within the ceiling)
-STOP_LIMIT = 30.0                     # the workers' last reports and ends after they are asked to stop
-END_LIMIT = 15.0                      # a process's end after it was ended through its handle
+STOP_LIMIT = 30.0                     # the grace for the workers' last reports and ends after they are asked to stop
+OWNER_STOP_GRACE = 5.0                # the grace once the owner has pressed Ctrl+C (tasks take about a second)
+END_LIMIT = 15.0                      # one collective wait for every worker ended through its handle
 POLL = 0.25                           # how long the parent waits at a time, so that it sees Ctrl+C promptly
 
 # The invented work (fixed: changing any of these changes every digest).
@@ -262,8 +271,13 @@ WORK = {'py_steps': PY_STEPS, 'matrix': MATRIX, 'float_rounds': FLOAT_ROUNDS}
 
 
 def say(text: str = '') -> None:
-    """Print one line and flush it at once (the owner and the runner see each line as it happens)."""
-    print(text, flush=True)
+    """Print one line and flush it at once (the owner and the runner see each line as it happens). A failure to
+    print (a closed or broken output) is passed over: the record keeps everything, and no failure of reporting may
+    cut short the ending of the workers."""
+    try:
+        print(text, flush=True)
+    except (OSError, ValueError):
+        pass
 
 
 def bits_of(mask: int) -> list:
@@ -870,6 +884,8 @@ class Worker:
     done: int = 0
     status: str = ''
     forced: bool = False
+    forced_because: str = ''
+    identity_fault: bool = False
 
 
 def message_of(worker: Worker):
@@ -935,10 +951,11 @@ def drain(worker: Worker) -> None:
             worker.report.setdefault('late_results', []).append(body.get('task') if isinstance(body, dict) else None)
 
 
-def end_workers(workers: list, force_allowed: bool) -> list:
-    """End every started worker (see the header, "How it works", 7). force_allowed: whether a worker whose identity
-    was proved, still alive after the stop wait, may be ended through its own handle. Every step is guarded, so
-    that a fault with one worker never leaves another unattended. Returns the indices not proved gone."""
+def end_workers(workers: list, owner: OwnerStop, basis: str) -> list:
+    """End every started worker (see the header, "How it works", 7). basis says why the run is ending: 'owner stop',
+    'worker failure', 'program fault' or 'ordinary' (finished, the ceiling, a placement or known answer not as
+    expected, an identity that did not match). Every step is guarded, so that a fault with one worker never leaves
+    another unattended. Returns the indices not proved gone."""
     started = [worker for worker in workers if worker.started]
     for worker in started:
         try:
@@ -946,8 +963,10 @@ def end_workers(workers: list, force_allowed: bool) -> list:
                 worker.pipe.send(('stop', {}))
         except Exception:                                     # noqa: BLE001  (its pipe may be closed: it is ending)
             pass
-    wait_until = time.monotonic() + STOP_LIMIT
-    while time.monotonic() < wait_until:
+    begun = time.monotonic()
+    while True:
+        grace = OWNER_STOP_GRACE if owner.asked else STOP_LIMIT
+        left = begun + grace - time.monotonic()
         living = []
         for worker in started:
             drain(worker)
@@ -956,24 +975,41 @@ def end_workers(workers: list, force_allowed: bool) -> list:
                     living.append(worker)
             except Exception:                                 # noqa: BLE001
                 living.append(worker)
-        if not living:
+        if not living or left <= 0:
             break
         try:
             multiprocessing.connection.wait([worker.pipe for worker in living]
-                                            + [worker.process.sentinel for worker in living], timeout=POLL)
+                                            + [worker.process.sentinel for worker in living],
+                                            timeout=min(POLL, left))
         except Exception:                                     # noqa: BLE001
-            time.sleep(POLL)
+            time.sleep(min(POLL, left))
+    if owner.asked:
+        basis = 'owner stop'
+    grounds = {'owner stop': 'the owner stopped the run', 'worker failure': 'a worker failed',
+               'ordinary': f'it did not stop within {grace:.0f} s (a failed worker)'}.get(basis)
+    forced = []
     for worker in started:
         drain(worker)
         try:
-            worker.process.join(0.1)
-            if worker.process.is_alive() and force_allowed and worker.identity_proved:
-                say(f'worker {worker.index}: still running after {STOP_LIMIT:.0f} s; ended through its own handle')
-                worker.forced = True
+            if not worker.process.is_alive():
+                continue
+            if grounds and worker.identity_proved:
+                say(f'worker {worker.index}: still running after {grace:.0f} s; ended through its own handle '
+                    f'({grounds})')
+                worker.forced, worker.forced_because = True, grounds
+                forced.append(worker)
                 worker.process.terminate()
-                worker.process.join(END_LIMIT)
+            else:
+                why = 'its identity is not proved' if not worker.identity_proved else 'a fault of this program'
+                say(f'worker {worker.index}: still running after {grace:.0f} s; not ended by force ({why})')
         except Exception as fault:                            # noqa: BLE001  (said; the others are still dealt with)
             say(f'worker {worker.index}: ending it failed ({type(fault).__name__}: {fault})')
+    end = time.monotonic() + END_LIMIT
+    for worker in forced:                                     # one collective wait, not END_LIMIT for each
+        try:
+            worker.process.join(max(0.0, end - time.monotonic()))
+        except Exception:                                     # noqa: BLE001
+            pass
     unproved = []
     for worker in started:
         drain(worker)
@@ -983,10 +1019,23 @@ def end_workers(workers: list, force_allowed: bool) -> list:
             gone = False
         if gone:
             worker.report['exit_code'] = worker.process.exitcode
-        else:
+        if worker.identity_fault:
+            unproved.append(worker.index)
+            say(f'worker {worker.index}: its recorded process (ID {worker.process.pid}) '
+                + ('exited' if gone else 'is still running') + ', but that it was the worker is NOT PROVED')
+        elif not gone:
             unproved.append(worker.index)
             say(f'worker {worker.index}: NOT PROVED GONE (process ID {worker.process.pid})')
     return unproved
+
+
+def end_safely(workers: list, owner: OwnerStop, basis: str) -> list:
+    """end_workers, which must not raise; if it ever did, every started worker is counted not proved gone."""
+    try:
+        return end_workers(workers, owner, basis)
+    except Exception as fault:                                # noqa: BLE001
+        say(f'ENDING FAILED ({type(fault).__name__}: {fault}): no worker is proved gone')
+        return [worker.index for worker in workers if worker.started]
 
 
 def current_mask(windows) -> int | None:
@@ -1005,6 +1054,7 @@ def prove_identity(windows, worker: Worker) -> None:
         same = worker.process.pid == ready.get('pid')
     worker.report['identity'] = record
     if not same:
+        worker.identity_fault = True
         raise IdentityFault(worker.index, f'worker {worker.index}: IDENTITY FAULT: {record}')
     worker.identity_proved = True
 
@@ -1099,6 +1149,10 @@ def final_problems(workers: list, plan: Plan) -> list:
             got = worker.finals[0].get('mask_after_work') if isinstance(worker.finals[0], dict) else None
             problems.append(f'worker {worker.index}: its allowed processors after the work were {mask_words(got)}, '
                             f'not {mask_words(expected)}')
+        elif not (isinstance(worker.finals[0].get('cpu_seconds'), (int, float))
+                  and worker.finals[0]['cpu_seconds'] >= 0
+                  and isinstance(worker.finals[0].get('libraries'), (list, str))):
+            problems.append(f'worker {worker.index}: its final report lacks its CPU time or its libraries')
         if worker.report.get('exit_code') != 0:
             problems.append(f'worker {worker.index} exited with code {worker.report.get("exit_code")}, not 0')
         if worker.forced:
@@ -1152,154 +1206,175 @@ def run(arguments) -> int:
     owner = OwnerStop()
     started_at = time.monotonic()
     deadline = started_at + arguments.ceiling
-    workers, outcome, reasons, force_allowed = [], COMPLETE, [], True
+    workers, outcome, reasons, basis, unproved = [], COMPLETE, [], 'ordinary', []
     digests, task_records, next_task = {}, [], 0
     try:
-        context = multiprocessing.get_context('spawn')
-        for index in range(arguments.workers):
-            owner.check(deadline)
-            near, far = context.Pipe()
-            worker = Worker(index, context.Process(target=worker_main, args=(far, index),
-                                                   name=f'probe-worker-{index}'), near)
-            workers.append(worker)                             # registered before it is started
-            try:
-                worker.process.start()
-                worker.started = True
-            finally:
-                far.close()
-        for worker in workers:
-            worker.report['ready'] = receive(worker, 'ready', START_LIMIT, owner, deadline)
-        for worker in workers:
-            prove_identity(windows, worker)
-        for worker in workers:
-            owner.check(deadline)
-            place(windows, worker, plan.masks[worker.index])
-        for worker in workers:
-            send(worker, 'go', {})
-        for worker in workers:
-            worker.report['applied'] = receive(worker, 'applied', IMPORT_LIMIT, owner, deadline)
-            worker.status = judge_placement(worker, plan.masks[worker.index])
-        say('APPLIED:')
-        for worker in workers:
-            applied, ready = worker.report['applied'], worker.report['ready']
-            say(f'  worker {worker.index} (process {ready.get("pid")}): {worker.status}; planned '
-                f'{mask_words(plan.masks[worker.index])}; observed {mask_words(applied.get("mask_before_import"))} '
-                f'before and {mask_words(applied.get("mask_after_import"))} after importing NumPy '
-                f'{applied.get("numpy")}; libraries {short_libraries(applied.get("libraries"))}')
-            for note in attention(worker):
-                say(f'    ATTENTION: {note}')
-        unverified = [worker.index for worker in workers if not worker.status.startswith(('VERIFIED', 'NOT PLACED'))]
-        if unverified:
-            raise RunFault(f'workers {unverified} are not as planned: no task is given out')
-        say('TASKS: given out now.')
-        while True:
-            owner.check()
-            now = time.monotonic()
-            if now < deadline - arguments.task_limit:
-                for worker in workers:
-                    if worker.task is None and next_task < arguments.tasks:
+        try:
+            context = multiprocessing.get_context('spawn')
+            for index in range(arguments.workers):
+                owner.check(deadline)
+                near, far = context.Pipe()
+                worker = Worker(index, context.Process(target=worker_main, args=(far, index),
+                                                       name=f'probe-worker-{index}'), near)
+                workers.append(worker)                         # registered before it is started
+                try:
+                    worker.process.start()
+                finally:
+                    worker.started = worker.process.pid is not None   # launched, even if start raised afterwards
+                    far.close()
+            for worker in workers:
+                worker.report['ready'] = receive(worker, 'ready', START_LIMIT, owner, deadline)
+            for worker in workers:
+                prove_identity(windows, worker)
+            for worker in workers:
+                owner.check(deadline)
+                place(windows, worker, plan.masks[worker.index])
+            for worker in workers:
+                owner.check(deadline)
+                send(worker, 'go', {})
+            for worker in workers:
+                worker.report['applied'] = receive(worker, 'applied', IMPORT_LIMIT, owner, deadline)
+                worker.status = judge_placement(worker, plan.masks[worker.index])
+            say('APPLIED:')
+            for worker in workers:
+                applied, ready = worker.report['applied'], worker.report['ready']
+                say(f'  worker {worker.index} (process {ready.get("pid")}): {worker.status}; planned '
+                    f'{mask_words(plan.masks[worker.index])}; observed '
+                    f'{mask_words(applied.get("mask_before_import"))} before and '
+                    f'{mask_words(applied.get("mask_after_import"))} after importing NumPy {applied.get("numpy")}; '
+                    f'libraries {short_libraries(applied.get("libraries"))}')
+                for note in attention(worker):
+                    say(f'    ATTENTION: {note}')
+            unverified = [worker.index for worker in workers
+                          if not worker.status.startswith(('VERIFIED', 'NOT PLACED'))]
+            if unverified:
+                raise RunFault(f'workers {unverified} are not as planned: no task is given out')
+            say('TASKS: given out now.')
+            while True:
+                for worker in workers:                         # the owner and the time checked before every send
+                    owner.check()
+                    if worker.task is None and next_task < arguments.tasks \
+                            and time.monotonic() < deadline - arguments.task_limit:
                         send(worker, 'task', {'task': next_task})
                         worker.task, worker.task_since, next_task = next_task, time.monotonic(), next_task + 1
-            busy = [worker for worker in workers if worker.task is not None]
-            if not busy:
-                break
-            for worker in busy:
-                if time.monotonic() - worker.task_since > arguments.task_limit:
-                    raise WorkerFault(f'worker {worker.index} held task {worker.task} longer than '
-                                      f'{arguments.task_limit:.0f} s')
-            ready = multiprocessing.connection.wait([worker.pipe for worker in busy]
-                                                    + [worker.process.sentinel for worker in busy], timeout=POLL)
-            for worker in busy:
-                if worker.pipe in ready:
-                    kind, body = message_of(worker)
-                    if kind != 'result' or body.get('task') != worker.task or not isinstance(body.get('digest'), str):
-                        raise WorkerFault(f'worker {worker.index} sent {kind!r} for task {body.get("task")}, '
-                                          f'expecting the result of task {worker.task}')
-                    body['worker'] = worker.index
-                    task_records.append(body)
-                    digests[body['task']] = body['digest']
-                    worker.task, worker.done = None, worker.done + 1
-                    if body.get('known') is not True:
-                        raise RunFault(f'the known-answer check failed in task {body["task"]}: no more tasks')
-                elif worker.process.sentinel in ready:
-                    worker.process.join(1.0)
-                    raise WorkerFault(f'worker {worker.index} ended (exit code {worker.process.exitcode}) during '
-                                      f'task {worker.task}')
-        if next_task < arguments.tasks:
+                busy = [worker for worker in workers if worker.task is not None]
+                if not busy:
+                    break
+                for worker in busy:
+                    if time.monotonic() - worker.task_since > arguments.task_limit:
+                        raise WorkerFault(f'worker {worker.index} held task {worker.task} longer than '
+                                          f'{arguments.task_limit:.0f} s')
+                ready = multiprocessing.connection.wait([worker.pipe for worker in busy]
+                                                        + [worker.process.sentinel for worker in busy], timeout=POLL)
+                for worker in busy:
+                    if worker.pipe in ready:
+                        kind, body = message_of(worker)
+                        if kind != 'result' or body.get('task') != worker.task \
+                                or not isinstance(body.get('digest'), str):
+                            raise WorkerFault(f'worker {worker.index} sent {kind!r} for task {body.get("task")}, '
+                                              f'expecting the result of task {worker.task}')
+                        body['worker'] = worker.index
+                        task_records.append(body)
+                        digests[body['task']] = body['digest']
+                        worker.task, worker.done = None, worker.done + 1
+                        if body.get('known') is not True:
+                            raise RunFault(f'the known-answer check failed in task {body["task"]}: no more tasks')
+                    elif worker.process.sentinel in ready:
+                        worker.process.join(1.0)
+                        raise WorkerFault(f'worker {worker.index} ended (exit code {worker.process.exitcode}) '
+                                          f'during task {worker.task}')
+            if next_task < arguments.tasks:
+                outcome = INCOMPLETE
+                reasons.append(f'the ceiling of {arguments.ceiling:.0f} s left too little time for another task')
+                say(f'CEILING: no task was given out after {time.monotonic() - started_at:.0f} s '
+                    f'({arguments.tasks - next_task} not given out); the tasks in hand finished.')
+        except OwnerStopped as fault:
+            outcome, basis = STOPPED, 'owner stop'
+            reasons.append(str(fault))
+        except CeilingReached as fault:
             outcome = INCOMPLETE
-            reasons.append(f'the ceiling of {arguments.ceiling:.0f} s left too little time for another task')
-            say(f'CEILING: no task was given out after {time.monotonic() - started_at:.0f} s '
-                f'({arguments.tasks - next_task} not given out); the tasks in hand finished.')
-    except OwnerStopped as fault:
-        outcome = STOPPED
-        reasons.append(str(fault))
-    except CeilingReached as fault:
-        outcome = INCOMPLETE
-        reasons.append(str(fault))
-        say(f'INCOMPLETE: {fault}')
-    except (WorkerFault, RunFault, IdentityFault) as fault:
-        outcome = FAILED
-        reasons.append(str(fault))
-        say(f'FAILED: {fault}')
-    except Exception as fault:                                 # noqa: BLE001  (a fault of this program, not a worker)
-        outcome, force_allowed = FAILED, False
-        where = traceback.extract_tb(fault.__traceback__)[-1]
-        reasons.append(f'a fault of this program: {type(fault).__name__}: {fault} (line {where.lineno}, '
-                       f'{where.name})')
-        record['program_fault'] = traceback.format_exception(fault)
-        say(f'FAILED: {reasons[-1]}; its workers are asked to stop, not ended by force')
-    unproved = end_workers(workers, force_allowed)
-    owner.restore()
-    ended_at = time.monotonic()
-    if outcome in (COMPLETE, INCOMPLETE) and owner.asked:
-        outcome = STOPPED
-        reasons.append('the owner stopped the run while it was ending')
-    forced = [worker.index for worker in workers if worker.forced]
-    if forced and outcome in (COMPLETE, INCOMPLETE):
-        outcome = FAILED
-        reasons.append(f'workers {forced} did not stop within {STOP_LIMIT:.0f} s and were ended by force')
-    complete_set = sorted(digests) == list(range(arguments.tasks))
-    observation = observe(task_records, workers, plan, layout)
-    if outcome == COMPLETE:
-        problems = final_problems(workers, plan)
-        if observation['summary']['outside_mask']:
-            problems.append(f'{observation["summary"]["outside_mask"]} samples lie outside their worker\'s expected '
-                            f'processors')
-        if not complete_set:
-            problems.append('the task set is not complete')
-        if problems:
+            reasons.append(str(fault))
+            say(f'INCOMPLETE: {fault}')
+        except WorkerFault as fault:
+            outcome, basis = FAILED, 'worker failure'
+            reasons.append(str(fault))
+            say(f'FAILED: {fault}')
+        except (RunFault, IdentityFault) as fault:
             outcome = FAILED
-            reasons += problems
-    if unproved:
-        outcome = UNPROVED_END
-        reasons.append(f'workers {unproved} not proved gone')
-    whole = aggregate(digests) if digests else None
-    record.update({'outcome': OUTCOME_WORDS[outcome], 'reasons': reasons, 'final_proof': outcome == COMPLETE,
-                   'elapsed': ended_at - started_at, 'beyond_ceiling': max(0.0, ended_at - deadline),
-                   'tasks_complete': complete_set, 'tasks_given': next_task, 'aggregate': whole,
-                   'digests': {str(task): digest for task, digest in sorted(digests.items())},
-                   'workers': [{'index': w.index, 'started': w.started, 'identity_proved': w.identity_proved,
-                                'status': w.status, 'done': w.done, 'forced': w.forced, 'finals': w.finals,
-                                **w.report} for w in workers],
-                   'tasks': task_records, 'observation': observation['summary']})
-    written = write_record(arguments.out, record)
-    if not written and outcome == COMPLETE:
-        outcome = FAILED
-        reasons.append('the record could not be written')
-    say(f'RESULT: {OUTCOME_WORDS[outcome]}' + (f' ({"; ".join(reasons)})' if reasons else ''))
-    endings = ', '.join(f'worker {w.index} exit {w.report.get("exit_code")}' for w in workers if w.started)
-    say(f'ended: {endings or "no worker was started"}')
-    say(f'tasks given out {next_task}, done {len(digests)} of {arguments.tasks}; aggregate SHA-256 '
-        + (f'{whole}' if outcome == COMPLETE else f'{whole} (not for comparison: the run is not COMPLETE)'))
-    say(f'elapsed {ended_at - started_at:.1f} s (beyond the ceiling {max(0.0, ended_at - deadline):.1f} s)'
-        + timing_words(task_records, arguments.workers))
-    for line in observation['lines']:
-        say(line)
-    if outcome == UNPROVED_END:
-        sys.stdout.flush()
-        sys.stderr.flush()
-        os._exit(UNPROVED_END)                                 # never wait at exit for a worker not proved gone
-    return outcome
+            reasons.append(str(fault))
+            say(f'FAILED: {fault}')
+        except Exception as fault:                             # noqa: BLE001  (a fault of this program, not a worker)
+            outcome, basis = FAILED, 'program fault'
+            where = traceback.extract_tb(fault.__traceback__)[-1]
+            reasons.append(f'a fault of this program: {type(fault).__name__}: {fault} (line {where.lineno}, '
+                           f'{where.name})')
+            record['program_fault'] = traceback.format_exception(fault)
+            say(f'FAILED: {reasons[-1]}; its workers are asked to stop, not ended by force')
+        finally:
+            unproved = end_safely(workers, owner, basis)       # always, whatever failed above
+            owner.restore()
+        ended_at = time.monotonic()
+        if outcome in (COMPLETE, INCOMPLETE) and owner.asked:
+            outcome = STOPPED
+            reasons.append('the owner stopped the run while it was ending')
+        forced = [worker.index for worker in workers if worker.forced]
+        if forced and outcome in (COMPLETE, INCOMPLETE):
+            outcome = FAILED
+            reasons.append(f'workers {forced} did not stop when asked and were ended by force')
+        complete_set = sorted(digests) == list(range(arguments.tasks))
+        observation = observe(task_records, workers, plan, layout, windows is not None)
+        if outcome == COMPLETE:
+            problems = final_problems(workers, plan)
+            if observation['summary']['outside_mask']:
+                problems.append(f'{observation["summary"]["outside_mask"]} samples lie outside their worker\'s '
+                                f'expected processors')
+            if observation['summary']['tasks_without_two_samples']:
+                problems.append(f'{observation["summary"]["tasks_without_two_samples"]} tasks lack their two '
+                                f'samples')
+            if not complete_set:
+                problems.append('the task set is not complete')
+            if problems:
+                outcome = FAILED
+                reasons += problems
+        if unproved:
+            outcome = UNPROVED_END
+            reasons.append(f'workers {unproved} not proved gone')
+        whole = aggregate(digests) if digests else None
+        record.update({'outcome': OUTCOME_WORDS[outcome], 'reasons': reasons, 'final_proof': outcome == COMPLETE,
+                       'ending_basis': basis, 'elapsed': ended_at - started_at,
+                       'beyond_ceiling': max(0.0, ended_at - deadline), 'tasks_complete': complete_set,
+                       'tasks_given': next_task, 'aggregate': whole,
+                       'digests': {str(task): digest for task, digest in sorted(digests.items())},
+                       'workers': [{'index': w.index, 'started': w.started, 'identity_proved': w.identity_proved,
+                                    'identity_fault': w.identity_fault, 'status': w.status, 'done': w.done,
+                                    'forced': w.forced, 'forced_because': w.forced_because, 'finals': w.finals,
+                                    **w.report} for w in workers],
+                       'tasks': task_records, 'observation': observation['summary']})
+        written = write_record(arguments.out, record)
+        if not written and outcome == COMPLETE:
+            outcome = FAILED
+            reasons.append('the record could not be written')
+        say(f'RESULT: {OUTCOME_WORDS[outcome]}' + (f' ({"; ".join(reasons)})' if reasons else ''))
+        endings = ', '.join(f'worker {w.index} exit {w.report.get("exit_code")}' for w in workers if w.started)
+        say(f'ended: {endings or "no worker was started"}')
+        say(f'tasks given out {next_task}, done {len(digests)} of {arguments.tasks}; aggregate SHA-256 '
+            + (f'{whole}' if outcome == COMPLETE else f'{whole} (not for comparison: the run is not COMPLETE)'))
+        say(f'elapsed {ended_at - started_at:.1f} s (beyond the ceiling {max(0.0, ended_at - deadline):.1f} s)'
+            + timing_words(task_records, arguments.workers))
+        for line in observation['lines']:
+            say(line)
+        return outcome
+    except Exception as fault:                                 # noqa: BLE001  (in reporting, after the ending)
+        say(f'RESULT: FAILED (reporting failed after the workers were dealt with: {type(fault).__name__}: {fault})')
+        return FAILED
+    finally:
+        if unproved:
+            try:
+                sys.stdout.flush()
+                sys.stderr.flush()
+            except (OSError, ValueError):
+                pass
+            os._exit(UNPROVED_END)                             # never wait at exit for a worker not proved gone
 
 
 def short_libraries(libraries) -> str:
@@ -1326,21 +1401,25 @@ def timing_words(tasks: list, workers: int) -> str:
             f'minutes at this median (a suggestion: the owner fixes the count)')
 
 
-def observe(tasks: list, workers: list, plan: Plan, layout: Layout | None) -> dict:
+def observe(tasks: list, workers: list, plan: Plan, layout: Layout | None, expect_samples: bool = False) -> dict:
     """What the samples show (see the header, "How it works", 5): samples outside each worker's expected mask
     (group-aware), the logical processors each worker was seen on, and pairs of samples of two workers on one
-    core within 50 ms (an indication only)."""
+    core within 50 ms (an indication only). expect_samples (on Windows): every task must carry its two samples, each
+    a time and a (group, logical processor) pair; a task without them is counted."""
     core_of = {}
     for index, core in enumerate(layout.cores if layout else []):
         for number in bits_of(core):
             core_of[number] = index
     expected = {worker.index: expected_mask(worker, plan) for worker in workers if 'ready' in worker.report}
-    samples, outside, per_worker = [], 0, {}
+    samples, outside, per_worker, short = [], 0, {}, 0
     for task in tasks:
         mask = expected.get(task['worker'])
-        for moment, where in task['samples']:
-            if where is None:
-                continue
+        valid = [(moment, where) for moment, where in task.get('samples') or []
+                 if isinstance(moment, (int, float)) and isinstance(where, (list, tuple)) and len(where) == 2
+                 and all(isinstance(part, int) for part in where)]
+        if expect_samples and len(valid) != 2:
+            short += 1
+        for moment, where in valid:
             group, number = where
             per_worker.setdefault(task['worker'], set()).add((group, number))
             if group != 0 or not isinstance(mask, int) or not mask >> number & 1:
@@ -1365,8 +1444,11 @@ def observe(tasks: list, workers: list, plan: Plan, layout: Layout | None) -> di
             lines.append(f'  worker {worker}: logical processors {sorted(number for _, number in places)}; cores '
                          f'{cores}')
     else:
-        lines.append('SAMPLES: none (not Windows)')
+        lines.append('SAMPLES: none' + ('' if expect_samples else ' (not Windows)'))
+    if short:
+        lines.append(f'SAMPLES: {short} tasks lack their two samples')
     return {'lines': lines, 'summary': {'samples': len(samples), 'outside_mask': outside, 'near_same_core': near,
+                                        'tasks_without_two_samples': short,
                                         'per_worker': {str(k): sorted(v) for k, v in per_worker.items()}}}
 
 
@@ -1406,7 +1488,8 @@ def topology(arguments) -> int:
                                                        'run would refuse') + '):')
     plans = []
     for count in range(1, cap + 1):
-        plan = make_plan(layout, process_mask, count, 'auto', True)
+        plan = (not_placed(count, 'the layout or the masks are not trusted (a run would refuse)') if problems
+                else make_plan(layout, process_mask, count, 'auto', True))
         plans.append({'words': plan.words, 'masks': plan.masks, 'counts': plan.counts, 'die_counts': plan.die_counts})
         say(f'  {plan.words}')
     say(f'  workers {cap + 1}: REFUSED (more than the cap of {cap})')
@@ -1435,14 +1518,18 @@ def load_run(name: str) -> tuple:
     if data.get('outcome') != 'COMPLETE' or data.get('final_proof') is not True \
             or data.get('tasks_complete') is not True:
         return None, f'{name} is not a complete, passed run (outcome {data.get("outcome")})'
-    digests, tasks = data.get('digests'), (data.get('arguments') or {}).get('tasks')
-    if not isinstance(digests, dict) or not isinstance(tasks, int) or sorted(digests, key=lambda k: int(k)) \
-            != [str(task) for task in range(tasks)]:
+    arguments, digests = data.get('arguments'), data.get('digests')
+    tasks = arguments.get('tasks') if isinstance(arguments, dict) else None
+    if not isinstance(tasks, int) or isinstance(tasks, bool) or tasks < 1 or not isinstance(digests, dict) \
+            or set(digests) != {str(task) for task in range(tasks)}:
         return None, f'{name}: its digests are not exactly tasks 0 to {tasks}-1'
-    try:
-        recomputed = aggregate({int(task): digest for task, digest in digests.items()})
-    except (ValueError, TypeError):
-        return None, f'{name}: a digest is not hexadecimal'
+    if not all(isinstance(digest, str) and len(digest) == 64 and set(digest) <= set('0123456789abcdef')
+               for digest in digests.values()):
+        return None, f'{name}: a digest is not 32 bytes in hexadecimal'
+    for key in ('workers', 'spread'):
+        if key not in arguments:
+            return None, f'{name}: its arguments lack {key!r}'
+    recomputed = aggregate({int(task): digest for task, digest in digests.items()})
     if recomputed != data.get('aggregate'):
         return None, f'{name}: its stored aggregate does not match its digests'
     return data, None
@@ -1747,7 +1834,7 @@ def selftest(arguments) -> int:
         """A worker that has ended in this way."""
         worker = Worker(index, None, None, report={'ready': {'mask': inherited}, 'exit_code': exit_code},
                         forced=forced)
-        worker.finals = [{'mask_after_work': final_mask}] * finals
+        worker.finals = [{'mask_after_work': final_mask, 'cpu_seconds': 1.5, 'libraries': []}] * finals
         return worker
     check(not final_problems([finished(plan_mask), finished(other, index=1)], placed), 'final: as planned')
     check(bool(final_problems([finished(plan_mask, finals=0)], placed)), 'final: no final report')
@@ -1756,6 +1843,9 @@ def selftest(arguments) -> int:
     check(bool(final_problems([finished(plan_mask, exit_code=1)], placed)), 'final: a non-zero exit code')
     check(bool(final_problems([finished(plan_mask, exit_code=None)], placed)), 'final: no exit code')
     check(bool(final_problems([finished(plan_mask, forced=True)], placed)), 'final: ended by force')
+    lacking = finished(plan_mask)
+    lacking.finals = [{'mask_after_work': plan_mask}]
+    check(bool(final_problems([lacking], placed)), 'final: a final report without CPU time and libraries')
     check(not final_problems([finished(inherited)], not_placed(2, 'off')), 'final: not placed, inherited kept')
     samples = [{'worker': 0, 'samples': [[1.0, (0, 1)], [1.5, (0, 5)]]},
                {'worker': 1, 'samples': [[1.01, (0, 0)], [1.6, (0, 7)]]}]
@@ -1766,6 +1856,10 @@ def selftest(arguments) -> int:
                                                                      f'{seen["near_same_core"]})')
     check(observe([{'worker': 0, 'samples': [[1.0, (1, 1)]]}], workers, placed, parse_layout(ryzen))['summary']
           ['outside_mask'] == 1, 'observe: a sample in another processor group is outside')
+    check(observe(samples, workers, placed, parse_layout(ryzen), True)['summary']['tasks_without_two_samples'] == 0,
+          'observe: two samples a task, as expected on Windows')
+    check(observe([{'worker': 0, 'samples': [[1.0, (0, 1)], [1.1, None]]}], workers, placed, parse_layout(ryzen),
+                  True)['summary']['tasks_without_two_samples'] == 1, 'observe: a task missing a sample is counted')
     for name, good_name in (('A.json', True), ('run_A-8.json', True), ('..\\x.json', False), ('C:x.json', False),
                             ('sub/x.json', False), ('x.txt', False), ('.json', False), ('x.json:s', False)):
         check(plain_name(name) == good_name, f'--out {name!r}: {"accepted" if good_name else "refused"}')

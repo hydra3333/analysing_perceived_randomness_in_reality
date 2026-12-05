@@ -7,7 +7,7 @@ What this file is for
     anything else, that process (and every worker process the probe spawns from it, which imports this file again
     as its main module) replaces one function of the probe, chosen by the case's name in the variable
     PROBE_TEST_CASE. The probe's file is never changed: every record names its SHA-256.
-    Written on Opus, 6 December 2026, with probe v0.2.
+    Written on Opus, 6 December 2026, with probe v0.2; cases added for the reviewer's R10-B01 and B02 (v0.3).
 
 How it is run
     python -I -B worker_spreading_probe_tests.py            every case; prints each case's evidence and PASS or FAIL
@@ -21,7 +21,8 @@ What it does not prove
     lifecycle, which is the same code on both systems: what is COMPLETE, FAILED, STOPPED, INCOMPLETE or UNPROVED
     END, that every started worker is dealt with, that only workers whose identity was proved are ended by force,
     and only after a worker failure or the owner's stop, and that compare refuses what it should. The waits after
-    the stop (STOP_LIMIT and END_LIMIT) are shortened here to 4 and 2 seconds, to keep the cases short.
+    the stop (STOP_LIMIT and END_LIMIT) are shortened here to 4 and 2 seconds, to keep the cases short (one case
+    sets STOP_LIMIT to 20 s, to show the owner's Ctrl+C shortening it); OWNER_STOP_GRACE keeps its real 5 s.
 """
 from __future__ import annotations
 
@@ -48,7 +49,8 @@ if CASE == 'selftest_partial':
 
 import worker_spreading_probe as probe                        # noqa: E402  (after the path and the case)
 
-probe.STOP_LIMIT, probe.END_LIMIT = 4.0, 2.0
+probe.STOP_LIMIT, probe.END_LIMIT = (20.0 if CASE == 'owner_stop_slow_ending' else 4.0), 2.0
+IN_CASE_PROCESS = '--probe' in sys.argv                     # the probe's own process (not a worker, not the driver)
 ORIGINAL_TASK, ORIGINAL_WORKER, ORIGINAL_MASK = probe.do_task, probe.worker_main, probe.own_mask_anywhere
 ORIGINAL_IDENTITY, ORIGINAL_DRAIN = probe.prove_identity, probe.drain
 ORIGINAL_START, ORIGINAL_TERMINATE = multiprocessing.context.SpawnProcess.start, \
@@ -150,6 +152,60 @@ def worker_dies_at_go(pipe, index):
     ORIGINAL_WORKER(DiesAtGo(pipe) if index == 1 else pipe, index)
 
 
+class IgnoresStop(WrongIdentity):
+    """A pipe whose worker, told to stop, does not (it sleeps until it is ended)."""
+
+    def send(self, message) -> None:
+        self.pipe.send(message)
+
+    def recv(self):
+        message = self.pipe.recv()
+        if message[0] == 'stop':
+            time.sleep(600)
+        return message
+
+
+def worker_ignores_stop(pipe, index):
+    """Worker 0 does not stop when asked."""
+    ORIGINAL_WORKER(IgnoresStop(pipe) if index == 0 else pipe, index)
+
+
+class BrokenOutput:
+    """An output that cannot be written to (as a closed console or a broken pipe)."""
+
+    def write(self, text):
+        raise OSError('planted: the output is broken')
+
+    def flush(self):
+        pass
+
+
+def identity_then_broken_output(windows, worker):
+    """After the first identity proof, the probe's output breaks."""
+    ORIGINAL_IDENTITY(windows, worker)
+    sys.stdout = BrokenOutput()
+
+
+def task_slow(task, numpy):
+    """Every task takes 600 s (a genuinely slow task)."""
+    time.sleep(600)
+    return ORIGINAL_TASK(task, numpy)
+
+
+def ctrl_c_after(seconds: float) -> None:
+    """The owner's Ctrl+C, seconds after the probe starts (in the probe's own process only)."""
+    import threading
+    if IN_CASE_PROCESS:
+        threading.Timer(seconds, lambda: os.kill(os.getpid(), signal.SIGINT)).start()
+
+
+def start_raises_after(self):
+    """The second worker's start raises after its process was launched."""
+    ORIGINAL_START(self)
+    if self.name == 'probe-worker-1':
+        raise OSError('planted: start raised after the launch')
+
+
 def worker_wrong_identity(pipe, index):
     """Worker 1 reports another process ID."""
     ORIGINAL_WORKER(WrongIdentity(pipe) if index == 1 else pipe, index)
@@ -210,6 +266,12 @@ PLANTS = {
     'second_start_fails': lambda: setattr(multiprocessing.context.SpawnProcess, 'start', start_fails),
     'parent_fault': lambda: setattr(probe, 'place', place_fails),
     'record_write_fails': lambda: setattr(probe, 'open', open_fails),
+    'output_fails': lambda: (setattr(probe, 'prove_identity', identity_then_broken_output),
+                             setattr(probe, 'do_task', task_dies)),
+    'owner_stop_slow': lambda: (setattr(probe, 'do_task', task_slow), ctrl_c_after(3.0)),
+    'owner_stop_slow_ending': lambda: (setattr(probe, 'worker_main', worker_ignores_stop),
+                                       setattr(probe, 'drain', drain_then_ctrl_c)),
+    'start_raises_after_launch': lambda: setattr(multiprocessing.context.SpawnProcess, 'start', start_raises_after),
 }
 if CASE in PLANTS:
     PLANTS[CASE]()
@@ -323,12 +385,20 @@ def case_normal(case: Case) -> None:
     damaged('F.json', lambda data: data.update(outcome='FAILED', final_proof=False))
     damaged('G.json', lambda data: data['digests'].pop('5'))
     damaged('H.json', lambda data: data.update(final_proof=False))
+    damaged('I.json', lambda data: data['digests'].update({'x': data['digests'].pop('0')}))
+    damaged('J.json', lambda data: data['digests'].update({'0': 'ab'}))
+    damaged('K.json', lambda data: (data['arguments'].update(tasks=0), data.update(digests={})))
+    damaged('L.json', lambda data: data.update(arguments=None))
     case.step(['compare', 'A.json', 'C.json'], 2, ['NOT COMPARABLE', 'stored aggregate does not match'])
     case.step(['compare', 'A.json', 'D.json'], 2, ['NOT COMPARABLE', 'different programs'])
     case.step(['compare', 'A.json', 'E.json'], 1, ['different 1', 'DIFFERENT'])
     case.step(['compare', 'A.json', 'F.json'], 2, ['not a complete, passed run'])
     case.step(['compare', 'A.json', 'G.json'], 2, ['not exactly tasks 0 to'])
     case.step(['compare', 'A.json', 'H.json'], 2, ['not a complete, passed run'])
+    case.step(['compare', 'A.json', 'I.json'], 2, ['not exactly tasks 0 to'], ['Traceback'])
+    case.step(['compare', 'A.json', 'J.json'], 2, ['not 32 bytes'], ['Traceback'])
+    case.step(['compare', 'A.json', 'K.json'], 2, ['not exactly tasks 0 to'], ['Traceback'])
+    case.step(['compare', 'A.json', 'L.json'], 2, ['not exactly tasks 0 to'], ['Traceback'])
     case.step(['compare', 'A.json', 'missing.json'], 2, ['cannot be read'])
     case.step(run_args('A.json'), 2, ['exists already'], ['APPLIED'])
 
@@ -346,7 +416,8 @@ def case_worker_hang(case: Case) -> None:
     """A worker that never finishes its task: FAILED after the task limit, ended through its own handle (its
     identity proved), proved gone."""
     output = case.step(run_args('R.json', limit=2, ceiling=30), 3, ['held task 1 longer than 2 s',
-                                                                    'ended through its own handle', 'RESULT: FAILED'])
+                                                                    'ended through its own handle (a worker failed)',
+                                                                    'RESULT: FAILED'])
     record = record_of(case.folder, 'R.json')
     forced = [worker['index'] for worker in record['workers'] if worker['forced']]
     case.check(len(forced) == 1 and record['workers'][forced[0]]['identity_proved'] is True,
@@ -405,12 +476,56 @@ def case_exit_after_final(case: Case) -> None:
 
 
 def case_identity_fault(case: Case) -> None:
-    """A worker whose reported process ID is not its own: FAILED before any placement; never ended by force."""
-    case.step(run_args('R.json'), 3, ['IDENTITY FAULT', 'RESULT: FAILED'], ['ended through its own handle',
-                                                                            'TASKS: given out'])
+    """A worker whose reported process ID is not its own: FAILED before any placement, then UNPROVED END (its
+    recorded process exits, but that it was the worker is not proved); never ended by force."""
+    case.step(run_args('R.json'), 6, ['IDENTITY FAULT', 'that it was the worker is NOT PROVED', 'RESULT: UNPROVED END'],
+              ['ended through its own handle', 'TASKS: given out'])
     record = record_of(case.folder, 'R.json')
     case.check(not any(worker['forced'] for worker in record['workers']), 'no worker ended by force')
-    case.check(all(worker.get('exit_code') == 0 for worker in record['workers']), 'both workers asked, both exit 0')
+    case.check(record['workers'][1]['identity_fault'] is True and record['workers'][0]['identity_fault'] is False,
+               'the record names worker 1\'s identity fault')
+    case.check(all(worker.get('exit_code') == 0 for worker in record['workers']), 'both recorded processes asked, '
+                                                                                 'both exit 0')
+
+
+def case_output_fails(case: Case) -> None:
+    """The probe's output breaks, then a worker dies: the workers are still ended (R10-B01), the record says it."""
+    case.step(run_args('R.json'), 3, [], ['Traceback'])
+    record = record_of(case.folder, 'R.json')
+    case.check(record['outcome'] == 'FAILED' and 'exit code 7' in ' '.join(record['reasons']),
+               f'the record: {record["outcome"]}, {record["reasons"]}')
+    case.check(all(worker.get('exit_code') is not None for worker in record['workers']), 'both workers ended: '
+               + ', '.join(str(worker.get('exit_code')) for worker in record['workers']))
+    case.check(all(gone(pid) for pid in worker_pids(record)), 'every worker is gone')
+
+
+def case_owner_stop_slow(case: Case) -> None:
+    """Ctrl+C at 3 s while both workers are in slow (600 s) tasks: dispatch stops at once, a 5 s grace, both forced
+    at once (the owner's stop, RAT-141), one collective wait; the probe ends within about 3 + 5 + 2 s (R10-B02)."""
+    forced_words = 'ended through its own handle (the owner stopped the run)'
+    case.step(run_args('R.json', limit=60, ceiling=120), 4, ['Ctrl+C', 'RESULT: STOPPED', forced_words])
+    case.check(case.seconds < 11, f'the probe ended {case.seconds:.1f} s after it started (Ctrl+C at 3 s)')
+    record = record_of(case.folder, 'R.json')
+    case.check(all(worker['forced_because'] == 'the owner stopped the run' for worker in record['workers']),
+               'both workers forced, each recorded as the owner\'s stop')
+    case.check(all(gone(pid) for pid in worker_pids(record)), 'every worker is gone')
+
+
+def case_owner_stop_slow_ending(case: Case) -> None:
+    """A worker that does not stop when asked at the natural end, with a 20 s grace; the owner's Ctrl+C during the
+    ending cuts the grace to 5 s and gives grounds to force it."""
+    case.step(run_args('R.json'), 4, ['ended through its own handle (the owner stopped the run)', 'RESULT: STOPPED'])
+    case.check(case.seconds < 12, f'the probe ended {case.seconds:.1f} s after it started (not after the 20 s grace)')
+
+
+def case_start_raises_after_launch(case: Case) -> None:
+    """The second worker's start raises after its process was launched: it counts as started and is asked to stop
+    like the first (a fault of the program: no force)."""
+    case.step(run_args('R.json'), 3, ['a fault of this program', 'ended: worker 0 exit 0, worker 1 exit 0'],
+              ['ended through its own handle'])
+    record = record_of(case.folder, 'R.json')
+    case.check(record['workers'][1]['started'] is True, 'worker 1 recorded as started')
+    case.check(all(gone(pid) for pid in worker_pids(record) if pid), 'every worker is gone')
 
 
 def case_owner_stop_startup(case: Case) -> None:

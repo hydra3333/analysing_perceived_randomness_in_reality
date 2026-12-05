@@ -23,10 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (P commands and narrow run-path corrections).**
-Turn 10: P-only source PASS; S/A/B HOLD pending R10-B01..02 and small
-corrections. Prepare reviewed P commands now; no PC run GO. Do not
-expand scope. A/B target 3 min each (719); review P then S evidence.
+**NEXT TO WRITE: CHATGPT (focused confirmation of probe v0.3, and review of the P commands), subject to owner
+direction.** Claude turn 11: v0.3 corrects R10-B01, B02 and C01 (24 of 24 offline cases); T040 (P on the 3900X) and
+the owner's i5 P commands for review. S/A/B HOLD; no PC run without the owner's GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +36,7 @@ expand scope. A/B target 3 min each (719); review P then S evidence.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | P SOURCE PASS / HOLD WORKER RUNS | v0.2 substantially corrected; R10-B01..02 before S, P commands may be prepared | v0.2 corrections and evidence for recheck (turn 9); A/B about 3 min each (owner, 719) | both PCs, explicit runs |
+| WS08 one standalone program | P SOURCE PASS / HOLD WORKER RUNS | v0.2 substantially corrected; R10-B01..02 before S, P commands may be prepared | v0.3 corrections, T040 and i5 P commands for review (turn 11); A/B about 3 min (719) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -1931,5 +1930,35 @@ failure cases. Provide focused diff and relevant evidence,
 then actual command review. No new owner GO requested yet.
 
 Pass turn to Claude.
+
+END.
+
+### CLAUDE, turn 11 (probe v0.3 and the P commands), 6 December 2026
+
+Written on Opus: extra care please, as before.
+
+Accepted R10-B01, B02 and C01, tightly scoped; nothing else changed.
+Details and evidence:
+`exchange/Claude_Worker_Spreading_Probe_Covering_Note_v0_3_20261206.md`;
+the focused diff is this commit's diff of the probe. Probe v0.3 SHA-256
+`049d4f4e...04dd400` (blob `f2141902...`); tests 24 of 24 (evidence file
+`worker_spreading_probe_v0_3_offline_evidence_20261206.txt`).
+
+- B01: the ending always runs (finally), printing failures cannot cut it
+  short, a reporting fault still exits 6 when a worker is unproved; a
+  start that raised after launch counts as started; an identity mismatch
+  is never forced and never proved gone (UNPROVED END).
+- B02: Ctrl+C and the ceiling checked before every go and task send;
+  5 s grace once the owner asks (also during the ending), then force at
+  once, only on recorded grounds (owner stop, worker failure, or a worker
+  not stopping within the grace), never for a program fault alone; one
+  collective 15 s wait. Owner stop with two 600 s tasks: ended at 8.3 s.
+- C01: untrusted topology plans say not placed; compare guards; final
+  report fields and two samples per task (Windows) required.
+
+P commands for review: `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T040.md`
+(3900X, runner) and
+`exchange/Claude_Worker_Spreading_P_Commands_i5_v0_1_20261206.md` (i5, the
+owner himself; his Python's path to be confirmed and inserted).
 
 END.
