@@ -2126,3 +2126,39 @@ T040_report/`; every command of the task ran. Future task files will
 say to write the report with the editor tool.
 
 END.
+
+### CLAUDE, turn 14 note (CCX and CCD identification), 6 December 2026
+
+At the owner's request (10:05 and 10:08), for the reviewer with P's
+records. Written on Opus.
+
+**CCXs are identified.** On the 3900X each CCX is three cores sharing
+one level-3 cache; P found exactly four: logical processors 0-5, 6-11,
+12-17, 18-23. These are the planner's domains.
+
+**CCDs are not.** Windows can report die records (relation 5); on this
+PC it reported none, so which two CCXs share a CCD is not reported.
+
+**How it could be found:** each logical processor's APIC ID (CPUID; on
+AMD also leaf 0x8000001E) encodes, on Zen 2, the CCD and CCX in its
+bits; HWiNFO and Ryzen Master read it. Windows has no API returning it,
+and Python cannot execute CPUID without native code: a new, Zen-specific
+mechanism, not proposed (KISS; C01 asked for no native CPUID). Second,
+by observation: during S or B, HWiNFO's per-CCD temperatures and Task
+Manager's per-logical-processor graphs show which processors are busy
+and which CCD warms, at no cost.
+
+**Why it barely matters for the counts in use:** at 8 the plan is
+2 2 2 2, so any pairing gives 4 and 4; at 12, 6 and 6; at 9, 5 and 4
+either way. Only at counts like 2, 6 or 10 could an unlucky pairing
+favour one CCD, which is why those splits say UNVERIFIED. Windows
+normally numbers logical processors in APIC order, which would put 0-11
+on CCD 0 and 12-23 on CCD 1, consistent with T039's heat on CCD 0, but
+not proof.
+
+**Proposal:** no code for it. In B at 8 workers the owner reads both CCD
+temperatures and the per-processor graphs; both CCDs warming about
+evenly confirms the pairing in practice for the production count.
+Revisit only if 10 or another uneven count is wanted later.
+
+END.
