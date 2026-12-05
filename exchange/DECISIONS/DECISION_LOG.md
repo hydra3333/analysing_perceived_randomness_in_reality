@@ -15657,3 +15657,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   reviewed). The launcher task becomes TASK_T038.
 - Next: the reviewer's quick read of T037 (it reuses reviewed commands only); the owner's GO to run it.
 - Next numbers: EX_334 (Claude's); entry 702; RAT-152; task T038.
+
+## 702. 5 December 2026, 15:43 - T036's reports PASS; T037-O01 adopted in T037's wording
+
+- **The reviewer (15:41, `exchange/ChatGPT_Multiprocessing_C05_T037_Review_v0_1_20261205.md`, commit `a4fc55b`):**
+  T036's reporting equivalence PASS; T037 technical PASS subject to the operational qualification T037-O01 (not
+  unattended; watch through the suite too; stop at 90 C; never end python.exe wholesale or the job itself; end one
+  positively identified worker so that the job ends the rest and releases its lock; check no process is left; the fan
+  setting not assumed enough, the PC running a fixed 4 GHz). C05 overall not yet PASS; no install authorised.
+- **Adopted in T037's wording** (task text only; no program changed): the heat paragraph now says all that, with how
+  to tell a worker (`--multiprocessing-fork` in its command line) from the job (`TASK_T035_gate.py child`) and the
+  watcher (`TASK_T035_gate.py run`). Claude's earlier advice to end every `python.exe` is withdrawn.
+- Next: the owner's GO to run T037.
+- Next numbers: EX_334 (Claude's); entry 703; RAT-152; task T038.

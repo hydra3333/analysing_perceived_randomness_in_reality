@@ -25,13 +25,26 @@ reviewer accepted for "T036", then "T037") becomes TASK_T038.
 
 **Before the owner starts this task (the owner, not the runner):** `git pull --ff-only` has been done and this is a
 new Claude Code conversation; nothing of the project is running; `D:\DELETE_ME\a_p_r_i_r\T035` is as TASK_T036 left
-it. **About 40 to 60 minutes, unattended** (step 4 perhaps 15 to 25 minutes, the suite about 15); estimates.
+it. **About 40 to 60 minutes, and NOT unattended: the owner watches the temperatures throughout steps 4 and 6**
+(step 4 perhaps 15 to 25 minutes, the suite about 15); estimates.
 
-**The PC's heat: the reason for this task.** Have the temperature monitor open before step 4 starts and watch it
-for the whole of step 4. If the processor holds above 95 C, or anything is unusual: tell the runner `STOP`, then end
-the job's `python.exe` processes yourself in Task Manager (the runner never ends a process); that is a STOP of this
-task, as last time. A power-off is a STOP; after it nothing is rerun, cleaned up or unlocked until the web chat has
-looked. Step 6 (the suite) is a lighter, mostly one-process load.
+**The PC's heat: the reason for this task (the reviewer's T037-O01, adopted).** Have the temperature monitor open
+before step 4 starts and watch it through steps 4 and 6 (the suite is a lighter load, but a long one). **Stop at
+90 C**, or earlier if anything is unusual. The fan's high setting is not assumed to be enough (this PC runs a fixed
+4 GHz setting, so the Windows "maximum processor state" control would not lower it).
+**How to stop (the owner only; the runner never ends a process or sends Ctrl+C):**
+1. Tell the runner `STOP`. It records the STOP and starts nothing more.
+2. The command runs in the background, so there is no window to press Ctrl+C in. Instead, as in TASK_T036, end
+   **one worker of this job, positively identified**: in Task Manager, Details, add the column "Command line"; a
+   worker of this job is a `python.exe` whose command line holds `--multiprocessing-fork` and which is using
+   processor time. End that one process only. **Never end the job itself** (its command line holds
+   `TASK_T035_gate.py child`) **nor the watcher** (`TASK_T035_gate.py run`), and never end `python.exe` processes
+   wholesale: the job, left alive, ends its other workers, keeps every report written and releases the tree's lock
+   (exit code 3, `THE RUN STOPPED`), as it did in TASK_T036.
+3. Wait until the job has ended (the runner says its command ended), then check in Task Manager that none of this
+   job's `python.exe` processes is left, and tell the runner whether any is.
+If the hardware is in imminent danger, shut the PC down safely instead. A power-off, by choice or not, is a STOP;
+after any STOP nothing is rerun, cleaned up or unlocked until the web chat has looked.
 
 **The long steps (4 and 6).** Each outlasts the ten minutes a command may run in the foreground: the runner starts
 that same command, unchanged, in the background and waits for it to end. It never ends it, never presses Ctrl+C and
@@ -141,15 +154,15 @@ git status --short --untracked-files=all -- a_p_r_i_r_DEV CLAUDE_CODE_WORKING_FO
 ```
 Expected: no output. Anything: STOP.
 
-**8. The report.** Write `outbox\REPORT_T037.md` in the format of `outbox\README.md`, with: the commit of step 1;
-each step's command, exit code and output as "What goes into the report" says; a short table of the measurements,
-copied from the lines printed and labelled as TASK_T036's step 10 says (step 4's `RUN`, `MEMORY` and two `IPC` lines:
-the measuring run; its `calculation time` lines: worker wall time summed, not elapsed or CPU time; step 5's sizes: an
-estimate of the largest reply for one draw; memory working sets overstate shared pages); any temperature the owner
-tells the runner, under its own heading as the owner's words; and what this task added to
-`D:\DELETE_ME\a_p_r_i_r\T035` (`files_t037.txt`, `run_reports.txt` written over, `s_DEV`, `tmp_suite`, `suite.txt`),
-saying that nothing was removed. In **Observations**, any `WARNING` line and any other warning, as printed. No draw's
-numbers, forecast, score or other figure of a result goes into the report.
+**8. The report.** Write `outbox\REPORT_T037.md` in the format of `outbox\README.md`, with: the commit of step 1; each
+step's command, exit code and output as "What goes into the report" says; a short table of the measurements, copied
+from the lines printed and labelled as TASK_T036's step 10 says (step 4's `RUN`, `MEMORY` and two `IPC` lines: the
+measuring run; its `calculation time` lines: worker wall time summed, not elapsed or CPU time; step 5's sizes: an
+estimate of the largest reply for one draw; memory working sets overstate shared pages); any temperature, and any stop
+and the check that no process of the job was left, that the owner tells the runner, under its own heading as the
+owner's words; and what this task added to `D:\DELETE_ME\a_p_r_i_r\T035` (`files_t037.txt`, `run_reports.txt` written
+over, `s_DEV`, `tmp_suite`, `suite.txt`), saying that nothing was removed. In **Observations**, any `WARNING` line and
+any other warning, as printed. No draw's numbers, forecast, score or other figure of a result goes into the report.
 
 **9. Finish.** Commit the report:
 ```
