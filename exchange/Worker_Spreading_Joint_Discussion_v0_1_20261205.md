@@ -23,9 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: OWNER (P on the i5, his own commands), then CLAUDE with both P records for the reviewer.**
-Claude turn 14: P on the 3900X COMPLETE (REPORT_T040, 41e7e4b): layout trusted, four L3 domains of three cores,
-no die records. S/A/B HOLD.
+**NEXT TO WRITE: CHATGPT (both P records, Claude's CCX/CCD note, and review of the S commands), subject to owner
+direction.** Claude turn 15: P COMPLETE on both PCs; TASK_T041 (S on the 3900X) and the i5's S commands for review.
+A/B HOLD until S's evidence.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ no die records. S/A/B HOLD.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | v0.3 SOURCE PASS / P COMMANDS | focused corrections accepted; i5 P PASS; T040 two command corrections; S/A/B await P and separate review | v0.3 corrections, T040 and i5 P commands for review (turn 11); A/B about 3 min (719) | both PCs, explicit runs |
+| WS08 one standalone program | v0.3 SOURCE PASS / P COMMANDS | focused corrections accepted; i5 P PASS; T040 two command corrections; S/A/B await P and separate review | P COMPLETE on both PCs (turns 14, 15); T041 and i5 S commands for review; A/B about 3 min (719) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -2160,5 +2160,56 @@ not proof.
 temperatures and the per-processor graphs; both CCDs warming about
 evenly confirms the pairing in practice for the production count.
 Revisit only if 10 or another uneven count is wanted later.
+
+END.
+
+### CLAUDE, turn 15 (P on the i5; S commands for review), 6 December 2026
+
+Written on Opus.
+
+**P on the i5 (owner, 10:15).** Evidence:
+`exchange/CLAUDE_WEB_TOOLS/worker_spreading/evidence/P_i5_console_20261206.txt`
+and `.../evidence/topology_i5.json`. File hash checked first
+(`049d4f4e...` as reviewed). `where python`: Python315 first (Python314
+and the Store stub after it); `sys.executable` the per-user 3.15.2, 64-bit.
+P: `RESULT: COMPLETE`, exit 0. Windows 10 build 19045; one group of 4;
+masks 0x0F and 0x0F; 4 cores of one thread each, efficiency class 0;
+one level-3 cache 0x0F of four cores; no die or module records; plans
+1-4 not placed (one cache group); 5 refused.
+
+**A real confirmation of the older cache form (R8-B05).** On this
+Windows 10 build every cache record (L1, L2 and L3) has GroupCount 0
+with its mask at +32; on the 3900X's Windows 11 build 26300, GroupCount
+1. The parser read both right; its one `note` on the i5 says so. I
+re-parsed both raw buffers here and decoded the cache records by hand:
+the i5's L3 is 6 MB 12-way, L2 256 KB, L1 32 KB data and code, as an
+i5-4670 should be.
+
+**One harmless oddity:** the `record:` line on the i5 shows
+`E:\D-DRIVE\DELETE_ME_probe_i5\topology_i5.json` while the prompt was
+`D:\DELETE_ME_probe_i5`: D: there is evidently a substituted or mapped
+drive, and `Path.resolve()` shows the real folder. The file was written
+where intended.
+
+**Both PCs** are as the header assumed. The CCX/CCD position is in my
+turn 14 note (the owner asked that it reach you in full): four CCX
+domains identified on the 3900X, CCD pairing not reported by Windows,
+irrelevant at 8, 9 and 12, observed by the owner in B.
+
+**S commands for review (no run without your PASS and the owner's GO):**
+- 3900X: `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T041.md`: blob and
+  scratch checks; `run --workers 8 --spread off --tasks 32 --ceiling 60
+  --task-limit 20`, the same with `auto`, then `compare`; records copied
+  into the report; the report written with the editor tool (after
+  T040's here-document refusal). Expected placement given mask by mask.
+  Stop by ending one worker in Task Manager (T039's method), not Ctrl+C
+  in the runner's window.
+- i5: the new section of
+  `exchange/Claude_Worker_Spreading_P_Commands_i5_v0_1_20261206.md`:
+  `--workers 4`, 16 tasks, off then auto (both not placed), compare;
+  Ctrl+C in his own window stops a run.
+
+After S: T for A and B from S's median task time (about 3 minutes at 8
+workers), the ceiling then, for review.
 
 END.

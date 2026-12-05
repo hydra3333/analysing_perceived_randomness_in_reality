@@ -15988,3 +15988,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   to delete if he likes. The scratch folder `D:\DELETE_ME\a_p_r_i_r\T040` stays as the task left it.
 - Next: P on the i5 (the owner); then both records to the reviewer. Next numbers: EX_334 (Claude's); entry 725;
   RAT-154; task T041.
+
+## 725. 6 December 2026, 10:17 - P on the i5: COMPLETE; the S commands for review
+
+- **The owner ran P on the i5 (10:15):** the file's hash as reviewed; the per-user Python 3.15.2, 64-bit, first on
+  the PATH; `RESULT: COMPLETE`, exit 0: one group of 4, four single-thread cores, one 6 MB level-3 cache, nothing
+  ever placed. Its Windows 10 build writes every cache record in the older form (GroupCount 0), which the parser read
+  as designed (noted): the real confirmation R8-B05 asked for. Evidence committed under
+  `exchange/CLAUDE_WEB_TOOLS/worker_spreading/evidence/`.
+- **Committed for review:** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T041.md` (S on the 3900X: 8 workers, 32 tasks,
+  off then auto, compare; a few seconds each) and the i5's S commands (4 workers, 16 tasks, off then auto, compare);
+  Claude's turn 15, with the CCX/CCD note of turn 14 for the reviewer, as the owner asked.
+- Next: the reviewer; then the owner's GO for S on each PC. Next numbers: EX_334 (Claude's); entry 726; RAT-154;
+  task T042.

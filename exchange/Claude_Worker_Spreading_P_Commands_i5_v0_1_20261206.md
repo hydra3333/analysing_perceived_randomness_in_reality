@@ -48,3 +48,26 @@ level-3 cache), plans saying "not placed: 1 cache group ...", the raw buffer, `r
 Attach `topology_i5.json` to the Claude web chat, with the window's text copied (or a screenshot if it fits). I commit
 both under `exchange/CLAUDE_WEB_TOOLS/worker_spreading/evidence/` for the reviewer. Then the folder can be deleted
 whenever you like.
+
+## S on the i5 (later: only on the reviewer's PASS and the owner's separate GO)
+
+P on the i5 ran at 10:15 (entry 725): one level-3 cache group of four cores, so nothing is ever placed there. S
+still checks, on this PC, that 4 workers start, are proved, do the same invented work with the same answers whether
+`off` or `auto`, and end cleanly. Each run takes a few seconds at 4 workers. In the same folder, one command at a
+time:
+```
+cd /d D:\DELETE_ME_probe_i5
+certutil -hashfile worker_spreading_probe.py SHA256
+python -I -B worker_spreading_probe.py run --workers 4 --spread off --tasks 16 --ceiling 60 --task-limit 20 --label S_off_i5 --out S_off_i5.json
+echo EXIT %ERRORLEVEL%
+python -I -B worker_spreading_probe.py run --workers 4 --spread auto --tasks 16 --ceiling 60 --task-limit 20 --label S_auto_i5 --out S_auto_i5.json
+echo EXIT %ERRORLEVEL%
+python -I -B worker_spreading_probe.py compare S_off_i5.json S_auto_i5.json
+echo EXIT %ERRORLEVEL%
+```
+Expected: the hash as before; each run `PLAN: workers 4: not placed: ...` (`spread is off`, then `1 cache group with
+processors this program may use`), four workers `NOT PLACED (as planned)` with `0x00000F (0-3)` observed before and
+after importing NumPy, `RESULT: COMPLETE`, every worker `exit 0`, `tasks given out 16, done 16 of 16`, `SAMPLES: 32;
+outside the worker's expected processors 0`, `EXIT 0`; then compare `SAME`, `EXIT 0`. Anything else: stop and tell
+me; do not run it again. To stop a run: Ctrl+C in that window (the probe stops giving out tasks, waits 5 s, ends its
+own workers and reports STOPPED). Send back the window's text and both JSON files.
