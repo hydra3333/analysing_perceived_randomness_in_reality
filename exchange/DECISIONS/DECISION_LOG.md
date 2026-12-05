@@ -15552,3 +15552,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   unattended); then TASK_T036 (the launchers, his own Ctrl+C, Excel) from its timings. H-1 v38 is behind (S5, S6,
   RAT-147 to RAT-150): a refresh is proposed to the owner.
 - Next numbers: EX_334 (Claude's); entry 696; RAT-151; task T036.
+
+## 696. 5 December 2026, 11:00 - RAT-150 accepted by the reviewer; rulebook v0.10 RATIFIED (RAT-151); TASK_T035 corrected (r1)
+
+- **The reviewer (10:42, `exchange/ChatGPT_Multiprocessing_C05_T035_Review_v0_1_20261205.md`, commit `cbce49d`):**
+  RAT-150's reduced real-data qualification ACCEPTED (the stored old-engine records are a valid oracle once their
+  provenance, input identity and completeness are established; a DIFFERENT stops, diagnostics only on the owner's
+  word); TASK_T035 CONDITIONAL PASS with C05-T01 to T04 (a genuine, whole reference; missing and unexpected report
+  output; the other reports and the reports' run proved read-only; discipline and labels); T036's scope qualified (add
+  a Windows entry-point and inherited-lock proof on a small invented tree). PASS, not GO.
+- **RATIFIED as RAT-151 (the owner, 10:48, on Claude's question):** the runner's rulebook v0.10, which adds one named
+  file of the real DEV tree, its job log `records\JOB_LOG.jsonl`, to what a section 2A task may copy by reading
+  (section 2A item 3 and rule 11), never its lock or any other record; nothing else changed. Committed in this entry's
+  commit.
+- **Corrected (no production file changed, no extra rebuild, nothing run):** TASK_T035 r1 and its gate, as
+  `exchange/Claude_Multiprocessing_C05_T035_Corrections_v0_1_20261205.md` says: the seed proves the reference by the
+  system's own load_game, staleness and expected_files rules, compares DEV's method flags and prints the old and new
+  environments; the reports are compared by name and bytes, workbook widths set aside only for the columns holding the
+  tree's folder; a manifest after the rebuild proves that `ALL --workbooks` changed nothing but added coverage, with
+  the file-form check; blobs, free space, usable processors, `-u`, received IPC, and honest labels. Rehearsed in the
+  cloud with both reference coverages and ten planted faults, each caught.
+- Next: the reviewer's focused recheck of T035 r1; then the owner's separate GO to run it; then TASK_T036. H-1 v38 is
+  behind (S5, S6, RAT-147 to RAT-151): its refresh is proposed to the owner.
+- Next numbers: EX_334 (Claude's); entry 697; RAT-152; task T036.

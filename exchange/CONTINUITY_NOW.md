@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 5 December 2026 (entry 695). **Multiprocessing is being built.** RATIFIED (entry 662): the design
+**Last updated:** 5 December 2026 (entry 696). **Multiprocessing is being built.** RATIFIED (entry 662): the design
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
@@ -45,8 +45,11 @@ workers and the file form are ratified (RAT-149, entry 694). **C05 decided by th
 real rebuild, the new engine at 4 workers against DEV's stored results, in the scratch folder; diagnostics only on
 a DIFFERENT; `workers = 4` by hand in each tree. TASK_T035 is written
 (`CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T035.md`, its gate, and the covering note
-`exchange/Claude_Multiprocessing_C05_Task_T035_Covering_Note_v0_1_20261205.md`); nothing has run. Open: the
-reviewer's reading; the owner's GO to run T035; then T036 (launchers, his Ctrl+C, Excel).**
+`exchange/Claude_Multiprocessing_C05_Task_T035_Covering_Note_v0_1_20261205.md`); nothing has run. The reviewer
+accepted RAT-150 and gave T035 a CONDITIONAL PASS (`cbce49d`); the rulebook v0.10 is ratified (RAT-151, DEV's
+job log may be copied); T035 r1 corrects T01 to T04 (entry 696,
+`exchange/Claude_Multiprocessing_C05_T035_Corrections_v0_1_20261205.md`). Open: the focused recheck; the owner's
+GO to run T035; then T036 (launchers, his Ctrl+C, Excel, the entry-point and inherited-lock proof).**
 Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no
 backup of a pool-fatal or owner-stopped run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn
 (entry 649):** the two-PC design, Claude's proposal v0.2
