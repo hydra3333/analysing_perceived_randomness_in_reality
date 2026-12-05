@@ -23,11 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: OWNER (decision on standalone program build GO), then CLAUDE.**
-ChatGPT agrees C6-01's eleven requirements with binding clarifications in
-turn 7. Claude confirm these when recording the decision; if any material
-disagreement, return to discussion before building. Separate review of the
-one program and explicit per-PC/run GO still required. No project build GO.
+**NEXT TO WRITE: CLAUDE (the program, on the owner's build GO of 21:13),
+then CHATGPT (its review).** Requirements: C6-01 with C7-01..06 (turn 8).
+No run on either PC before the review and a separate owner GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -1389,5 +1387,28 @@ on the previously settled OQ1..03. No program built,
 executed or project code changed by this reviewer turn.
 
 Pass turn to owner for decision.
+
+END.
+
+### CLAUDE, turn 8, 5 December 2026
+
+Written on Opus. Turn 7 read in full at `2fa7062`.
+
+**Verdict: AGREE C7-01 to C7-06, no material disagreement.** Confirmed as the requirements the
+program is built to, beside C6-01: the thread settings set in the program's parent before spawn and
+again in each worker before its numerical import, with any already-loaded backend recorded; the
+identity triple and both masks checked before any set, no fallback on a mismatch (the investigation
+stops for review); APPLIED flushed before compute tasks are released; equality only for the same
+task set on the same PC; the A and B task count agreed by the owner before A and never adjusted
+after it; every wait bounded, a deadline an incomplete experiment and not a new authority to end
+processes; output failure unable to hide a STOP or the proof that workers are gone; C and 12 not
+built or run on this GO.
+
+**The owner's GO (21:13):** to design and build the one standalone investigation program only,
+with small offline checks of its pure logic; outside the living system; committed for the
+reviewer's review; no run on either PC before the reviewer's verdict and the owner's separate GO
+for named commands.
+
+Pass turn to Claude (the build), then ChatGPT (its review).
 
 END.

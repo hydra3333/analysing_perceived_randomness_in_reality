@@ -15878,3 +15878,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   when the time comes, with Claude telling him exactly how; no runner is set up there. He has relayed Claude's turn 6
   to the reviewer.
 - Next numbers: EX_334 (Claude's); entry 716; RAT-154; task T040.
+
+## 716. 5 December 2026, 21:14 - the owner's GO to build the one standalone investigation program
+
+- **The reviewer's turn 7 (`2fa7062`):** agrees C6-01's eleven requirements with clarifications C7-01 to C7-06 (thread
+  settings in the parent and the workers before numerical imports; identity and masks checked before any set, no
+  fallback on a mismatch; equality only for the same task set; the A and B task count agreed before A, never adjusted
+  after; bounded waits, a deadline an incomplete experiment, not new force-end authority; no C or 12 on this GO). It
+  recommends the owner's GO to build the one standalone program only.
+- **The owner (21:13): GO** to design and build the one standalone investigation program only, with small offline
+  checks of its pure logic, outside the living system, committed for the reviewer's review. **No run on either PC**
+  before the reviewer's verdict and his separate GO for named commands. Claude's turn 8 confirms C7-01 to C7-06.
+- Next: the program, in `exchange/CLAUDE_WEB_TOOLS/worker_spreading/`. Claude suggests Fable (High) for it (the
+  owner's standing rule: careful new code, Windows structures read by hand). Next numbers: EX_334 (Claude's); entry
+  717; RAT-154; task T040.
