@@ -15852,3 +15852,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   relay. GAIS's answer is to be kept in `exchange/` as received and checked independently by both AIs before the one
   program's requirements are agreed. No program design, build or run yet.
 - Next numbers: EX_334 (Claude's); entry 714; RAT-154; task T040.
+
+## 714. 5 December 2026, 21:06 - worker spreading: GAIS checked by both AIs; the program's requirements proposed
+
+- **GAIS's answer** (the owner's relay, `doc/GAIS_CCD_RESPONSE_01_2026.12.05.txt`, `2c6c6b4`): leads, with material
+  errors. **The reviewer's turn 5 (`a270816`)** checked it (G5-01 to G5-10): the relationship enum is wrong in GAIS
+  (Module is 7, not 6); CPython 3.15.2's venv spawn starts the base interpreter directly and keeps its process handle
+  as the sentinel; GAIS's "hard guarantee" of thermal balance, its worker self-narrowing fallback, its overcommit
+  above the cap, its quantised checksums and its claim that a CPU-to-wall ratio near 1 proves one thread are rejected.
+  The owner directs great caution with GAIS's information.
+- **Claude's turn 6 (on Opus):** agrees G5-01 to G5-10 after its own checks (Microsoft's enum page; the CPython
+  v3.15.2 source, corroborated by T039's process count of one `python.exe` per worker; `SetProcessAffinityMask` needs
+  `PROCESS_SET_INFORMATION` and checks only against the system mask, so the planner must keep within the parent's),
+  and proposes the one program's requirements (C6-01): modes P (topology, both PCs), S (a short cool smoke run with
+  every identity, mask, thread and output check, both PCs, the i5 at 4 with auto and off), A and B (3900X at 8, fixed
+  finite work sized from S, a hard 12-minute ceiling); C only on evidence; every count dry-run; standard library,
+  NumPy and read-only threadpoolctl. A later practical point for the owner: how P and S run on the i5, which has no
+  runner set up.
+- Next: the reviewer's turn 7; then the owner's GO to build the program. Next numbers: EX_334 (Claude's); entry 715;
+  RAT-154; task T040.

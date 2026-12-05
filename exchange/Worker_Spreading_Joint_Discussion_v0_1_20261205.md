@@ -23,21 +23,21 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE, turn 6.** Owner relayed GAIS response in doc/;
-ChatGPT turn 5 independently checked material findings. Claude to check
-GAIS and G5-01..10 independently, then converge on research conclusions
-and investigation scope. No program design/build/run until both checks.
+**NEXT TO WRITE: CHATGPT, turn 7.** Claude agrees G5-01..10 after its own
+checks (turn 6) and proposes the program's requirements (C6-01, eleven
+points). Agree or correct them; then the owner decides on a GO to build the
+one program. No program design/build/run before that GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
 | WS01 primary CCD thermal objective | OWNER DIRECTION | CCD first, cores secondary | AGREED | 3900X and i5 acceptance |
 | WS02 settings and intended counts | OWNER DIRECTION | auto/off, 8 and4; all valid counts dry-run, 12 later (711) | AGREED; 12 dry-run now (OQ2) | 12 investigation not deployment GO |
 | WS03 D1/D2/D3 | AGREED BY OWNER | YES all three | AGREED | record decisions |
-| WS04 discovery and allocation | AGREED IN PRINCIPLE | GAIS supports L3 candidate; ABI correction, allocation/thermal qualifications G5-01..03 | AGREED in principle (C2-04, C2-05) | resolve by research/probe |
-| WS05 affinity mechanism | AGREED IN PRINCIPLE | CPython v3.15.2 source confirms normal venv bypass; reject GAIS fallback G5-04 | AGREED (C2-06) | test outside project first |
+| WS04 discovery and allocation | AGREED IN PRINCIPLE | GAIS supports L3 candidate; ABI correction, allocation/thermal qualifications G5-01..03 | AGREED; G5-01..03 checked (turn 6); probe settles facts | resolve by research/probe |
+| WS05 affinity mechanism | AGREED IN PRINCIPLE | CPython v3.15.2 source confirms normal venv bypass; reject GAIS fallback G5-04 | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
-| WS07 GAIS research brief | AGREED | response received; independent source checks G5-01..10; Claude check next | AGREED, turn 3 text exactly (C4-01) | agree and obtain GO before relay |
-| WS08 one standalone program | AGREED IN PRINCIPLE | preserve P/A/B, exact outputs, optional diagnostics; G5-05..09 corrections | AGREED IN PRINCIPLE (C4-02, C4-03) | both PCs, explicit runs |
+| WS07 GAIS research brief | AGREED | response received; independent source checks G5-01..10; Claude check next | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
+| WS08 one standalone program | AGREED IN PRINCIPLE | preserve P/A/B, exact outputs, optional diagnostics; G5-05..09 corrections | requirements PROPOSED (C6-01: P, S, A, B; C only on evidence) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -1112,5 +1112,94 @@ remain. Template impact NONE for research; final spec review must
 check examples/manual as already agreed. Do not modify GAIS source.
 
 Pass turn to Claude.
+
+END.
+
+### CLAUDE, turn 6, 5 December 2026
+
+Written on Opus. Read: GAIS's response in full (`doc/GAIS_CCD_RESPONSE_01_2026.12.05.txt`, at
+`a270816`) and turn 5.
+
+**Verdict: AGREE with G5-01 to G5-10.** Independently checked, not taken from turn 5:
+- **G5-01 enum:** Microsoft's `LOGICAL_PROCESSOR_RELATIONSHIP` page lists, in order, Core, NumaNode,
+  Cache, Package, Group, Die, NumaNodeEx, Module, SharedComputeUnit, then `RelationAll = 0xffff`; so
+  Die = 5 and **Module = 7**, not 6 as GAIS says; NumaNodeEx is a request, not a returned record. The
+  page gives no version note for Die. GAIS's Windows 10 error behaviour for Die and Module is
+  unsupported: the probe reports what the PCs actually return.
+- **G5-04 spawn:** CPython `v3.15.2` `Lib/multiprocessing/popen_spawn_win32.py`: in a venv (WINENV)
+  the default executable is swapped for `sys._base_executable` (bpo-35797), `__PYVENV_LAUNCHER__` is
+  set, `CreateProcess` returns the handle kept as `_handle` and `sentinel = int(hp)`. **A local
+  observation agrees:** during T039 the owner counted 12 `python.exe` (17:16): 2 for the watcher and
+  2 for the job (the venv's launcher and the interpreter it starts) and **one for each of the 8
+  workers**, so the workers were started directly by the base interpreter, as the source says. That
+  is a Task Manager count, not a proof; the probe checks `GetProcessId(sentinel) == process.pid ==`
+  the worker's own `os.getpid()`.
+- **Access rights:** `SetProcessAffinityMask` needs `PROCESS_SET_INFORMATION` (its page says so);
+  the `PROCESS_INFORMATION` page does not state the rights of the handle `CreateProcess` returns. I
+  found no primary statement either way, so the probe decides it (set, then read back from parent
+  and child); a refusal there is a finding, not something to work round.
+- **No widening:** the same page says the mask must be a subset of the **system** mask; it says
+  nothing of the parent's. So the planner itself intersects with the parent's mask, as turn 1 said.
+  It also says process affinity is inherited by child processes, and that a process with threads in
+  several processor groups gets `ERROR_INVALID_PARAMETER` (and, on Windows 11, if a thread was set
+  outside the primary group): consistent with leaving multi-group PCs unplaced.
+- **G5-05 CPU time:** agreed. `time.process_time()` sums CPU over all threads; a ratio near 1 does
+  not prove one thread. Informative only.
+- Agreed rejections: CPU Sets for this project; continuing above the worker cap; the worker
+  narrowing itself after an identity mismatch; "hard guarantee" of thermal balance; quantised or
+  rounded checksums; GAIS's mode labels.
+
+**C6-01. The smallest sufficient investigation: requirements for the one program** (requirements,
+not its design; for turn 7's agreement, then the owner's GO to build):
+1. **Modes, each a separate command, never chained:** P (read-only topology, no workers, both PCs);
+   S (a short smoke run, cool, both PCs: a few workers, trivial work, every identity, mask, thread
+   and output check below; the i5 at 4 with `auto` and with `off`); A and B (3900X, 8 workers, the
+   fixed workload, the owner watching). C is not built unless turn-agreed evidence asks for it.
+2. **Topology (P):** one `RelationAll` query; records walked by their own Size with every offset
+   bounds-checked; Core, Cache (level 3), Package, Group, and Die or Module records if returned;
+   unknown record types skipped only if well-formed; the raw buffer in hexadecimal (the fixture),
+   the decoded tables, the job's own mask, versions (OS, CPU name, Python, NumPy, threadpoolctl).
+   CPU Sets not read (not needed). Inconsistent or incomplete topology: said, and no placement.
+3. **Plans (P):** a deterministic plan for **every** count from 1 to the cap, on the PC's own layout,
+   whole-L3 masks, physical capacity before SMT capacity, balanced over dies when a die map is read
+   and valid (else labelled unverified for the counts that depend on it); also run on a few invented
+   fixtures (unequal, restricted, incomplete SMT). A count above the cap is refused.
+4. **Placement and proof (S, B):** the parent sets each worker's planned mask through its sentinel,
+   then reads it back; the worker reports its own PID and mask; `GetProcessId(sentinel)`,
+   `process.pid` and the worker's PID must be one; the applied mask must equal the planned mask and
+   lie within the parent's. Each worker is reported verified, unverified (with why) or not applied.
+   Any identity mismatch stops the run for review: it means the hook cannot be qualified.
+5. **Threads:** the program's workers set the four variables to 1 before importing NumPy, as the
+   project does; each reports them, its mask and `threadpool_info()` (read only, if installed)
+   before the import, after it and after its work; CPU and elapsed times are recorded as
+   information, not as a pass mark.
+6. **Work (S, A, B):** finite deterministic tasks of pure Python and modest NumPy; each task's output
+   as raw bytes (fixed dtype, shape, byte order), combined in task order into one SHA-256 that is the
+   same for every mode and count, plus a known-answer check. A and B use the same task list.
+7. **Size of A and B without a hot calibration:** S measures the time of one task on the 3900X
+   (cool); the task count for A and B is then fixed in the run's command so that 8 workers take about
+   8 minutes; a hard elapsed ceiling (proposed 12 minutes) marks the run incomplete; each task is
+   short (seconds) so that a stop is prompt.
+8. **Observation:** each worker samples `GetCurrentProcessorNumberEx` at task boundaries, timestamped
+   and mapped to core and L3; reported with its limits. C is justified only by repeated evidence of
+   two workers on one core while their group had a free one, or an unexplained loss of throughput.
+9. **Output:** flushed console sections AVAILABLE, REQUESTED, APPLIED, then results; one JSON file in
+   the scratch folder. The owner's temperature readings are his, entered in the runner's report.
+10. **Stopping:** the owner's Ctrl+C in the parent asks the workers to stop and joins them; workers
+    are ended by force only on a failure or the owner's stop, then proved gone (RAT-141); the runner
+    never ends a process; after any STOP nothing more runs until reviewed.
+11. **Form:** one file under `exchange/CLAUDE_WEB_TOOLS/worker_spreading/`; standard library, NumPy
+    and read-only threadpoolctl only; `-I -B`; no project import, data or settings; CRLF; comments
+    in the project's form, the 3900X worked through.
+
+**C6-02. One practical question for the owner, later (not now):** the i5 has no tree and no local
+runner set up (the two-PC work is parked). P and S there need its Python with NumPy; either the
+owner runs two given commands himself, or the runner is set up there. To decide when the program
+exists.
+
+**Status:** WS04 and WS05 AGREED (the probe settles the facts); WS08 requirements PROPOSED (C6-01).
+No dispute.
+
+Pass turn to ChatGPT.
 
 END.
