@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 5 December 2026 (entry 699). **Multiprocessing is being built.** RATIFIED (entry 662): the design
+**Last updated:** 5 December 2026 (entry 700). **Multiprocessing is being built.** RATIFIED (entry 662): the design
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
@@ -52,9 +52,9 @@ job log may be copied); T035 r1 corrects T01 to T04 (entry 696,
 in T035 r2 (entry 697, `..._Corrections_v0_2_20261205.md`); FINAL PASS (`8a7b3ce`) and **the owner's GO to run
 T035 (11:25, entry 698)**. **T035 ran: the proof `RESULT: SAME` at 4 workers (rebuild 33 minutes); STOP at
 step 8 on OZLOTTO draw 1711's reports, caused by the rebuild's known "made after" marks, which the gate did not
-allow for (entry 699). Gate corrected; TASK_T036 continues from step 8 without a second rebuild. Open: the
-reviewer's focused review; the owner's GO to run T036; then T037 (launchers, his Ctrl+C, Excel, the
-entry-point and inherited-lock proof).**
+allow for (entry 699). Gate corrected; TASK_T036 continues from step 8 without a second rebuild; the reviewer
+passed T035's science and T036 (`8994c2b`) and the owner gave his GO to run T036 (entry 700). Open: its report;
+then T037 (launchers, his Ctrl+C, Excel, the entry-point and inherited-lock proof).**
 Decided by the owner on the way: no fair-law cache for now (entry 658); parent-level progress lines; no
 backup of a pool-fatal or owner-stopped run (entry 660); backups otherwise as they are. **Parked, nothing withdrawn
 (entry 649):** the two-PC design, Claude's proposal v0.2

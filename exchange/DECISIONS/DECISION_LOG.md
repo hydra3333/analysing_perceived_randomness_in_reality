@@ -15629,3 +15629,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's focused review of the gate's change and T036; then the owner's separate GO to run T036. H-1 v39
   (candidate, not yet ratified) names T036 as the launcher task: corrected at its ratification.
 - Next numbers: EX_334 (Claude's); entry 700; RAT-152; task T037.
+
+## 700. 5 December 2026, 13:46 - T035's science PASS and T036 FINAL PASS; the owner's GO to run T036
+
+- **The reviewer (13:45, `exchange/ChatGPT_Multiprocessing_C05_T036_Review_v0_1_20261205.md`, commit `8994c2b`):**
+  T035's scientific equivalence PASS under RAT-150 (`RESULT: SAME`, both games, 4 workers); TASK_T036 FINAL PASS; the
+  gate's blob (`9b7dfc9d`) verified independently; no further rebuild; T037's scope retained. T036's step 4 must show
+  exactly 53 moved marks, 16 files differing on disk by them, and 2 next-draw print-outs.
+- **The owner (13:45): "go".** His GO to run TASK_T036 on his PC by the local runner, in `D:\DELETE_ME\a_p_r_i_r\T035`
+  only, as written (commit `8994c2b` or later, the task and gate unchanged; step 1 checks the gate's blob). It
+  authorises that task alone. He watches the temperatures early in step 5; a power-off is a STOP.
+- Next: `outbox\REPORT_T036.md`; then TASK_T037 from the measured times.
+- Next numbers: EX_334 (Claude's); entry 701; RAT-152; task T037.
