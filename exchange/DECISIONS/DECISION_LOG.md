@@ -15693,3 +15693,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's verdict on T037; then TASK_T038 written. H-1 v39 (candidate, not ratified) to be brought up to
   date before its ratification.
 - Next numbers: EX_334 (Claude's); entry 704; RAT-152; task T038.
+
+## 704. 5 December 2026, 16:59 - C05's real-data part FINAL PASS; H-1 after the installs; TASK_T039 (8 workers) written
+
+- **The reviewer (16:57, commit `344ff3d`):** T037 FINAL PASS; **C05's real-data qualification FINAL PASS**; the
+  Windows suite 1148 of 1148 PASS; no further real-data rebuild or ALL-workbooks load test required; prepare TASK_T038
+  for review; C05 overall open pending T038.
+- **The owner (16:53): H-1 is to be refreshed after the reviewer's verdict and after the installs are finished**, in
+  one go (the v39 candidate of `390f6f1` waits until then; the decision log and continuity page carry the state).
+- **The owner (16:55, 16:57): an experiment at 8 workers on the 3900X.** He sees no reason the science should differ
+  at 8 if it is SAME at 4. Claude's view: the design makes the results independent of the count (each task carries all
+  it needs; the job combines in a fixed order; the suite proves 1 against 2 and 4), so a difference at 8 alone is
+  unlikely; but C05 qualified 4 (RAT-150), and 8 in a real tree would be his separate decision, best preceded by the
+  suite's equality tests at 8 or a rebuild at 8. **TASK_T039 written** (his word): on T035's scratch tree, a manifest,
+  the settings written in full with `workers = 8`, `ALL --workbooks` measured with him watching the temperatures, the
+  settings written back (`workers = 4`, the same bytes), and `check-after-all` against the manifest: every one of the
+  18,945 report files must be byte for byte what 4 workers made. No program changed.
+- Next: the reviewer's read of T039; the owner's GO to run it; TASK_T038 (the launchers) prepared for review.
+- Next numbers: EX_334 (Claude's); entry 705; RAT-152; task T040.
