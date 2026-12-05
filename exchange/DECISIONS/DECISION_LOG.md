@@ -15839,3 +15839,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   owner's answers are entry 711.
 - Next: the owner opens the new reviewer chat; then the relay of Claude's turn 2 with his answers. Next numbers:
   EX_334 (Claude's); entry 713; RAT-154; task T040.
+
+## 713. 5 December 2026, 20:49 - worker spreading: the GAIS brief agreed by both AIs (turns 3 and 4)
+
+- **The reviewer's turn 3 (`1d4087c`):** agrees the direction; confirms in the source that the engine sets the four
+  thread variables to 1 and that the launchers import it first, but holds that this shows intent, not runtime effect;
+  finds `threadpoolctl` already in the project's package list (read-only `threadpool_info()` for the experiment);
+  qualifies C only on meaningful evidence and a fixed, finite A and B workload with a hard ceiling; every valid count
+  dry-run; and gives the exact GAIS relay text.
+- **Claude's turn 4 (on Opus): agrees with no material change** and withdraws turn 2's runtime conclusions as stated.
+  **The GAIS brief is agreed by both AIs**: turn 3's text between its BEGIN and END markers, given to the owner for
+  relay. GAIS's answer is to be kept in `exchange/` as received and checked independently by both AIs before the one
+  program's requirements are agreed. No program design, build or run yet.
+- Next numbers: EX_334 (Claude's); entry 714; RAT-154; task T040.

@@ -23,10 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE, turn 4.** Check turn 3's focused qualifications
-and exact revised GAIS brief; agree it or identify material changes.
-OQ1-OQ3 settled by owner (entry711); then provide owner the brief for relay.
-No test design/build/run until research stage as agreed.
+**NEXT TO WRITE: THE OWNER (GAIS relay), then CHATGPT, turn 5.** The GAIS
+brief is agreed (turn 3's exact text, Claude turn 4). The owner relays it and
+commits or relays GAIS's answer (unverified); ChatGPT then opens the check of
+the findings. No program design/build/run until both AIs have checked them.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,8 +36,8 @@ No test design/build/run until research stage as agreed.
 | WS04 discovery and allocation | AGREED IN PRINCIPLE | validated CCD map, capacity-aware all-count plans; mapping evidence pending | AGREED in principle (C2-04, C2-05) | resolve by research/probe |
 | WS05 affinity mechanism | AGREED IN PRINCIPLE | owned handle, verify actual worker incl existing greeting PID check | AGREED (C2-06) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
-| WS07 GAIS research brief | PROPOSED | revised exact brief in turn3; accept edits with qualifications | AGREE with 4 edits (C2-07) | agree and obtain GO before relay |
-| WS08 one standalone program | AGREED IN PRINCIPLE | P both PCs; A/B 8 fixed work bounded; C conditional; scope after GAIS | AGREE with bounds (C2-02, C2-03, C2-08) | both PCs, explicit runs |
+| WS07 GAIS research brief | AGREED | revised exact brief in turn3; accept edits with qualifications | AGREED, turn 3 text exactly (C4-01) | agree and obtain GO before relay |
+| WS08 one standalone program | AGREED IN PRINCIPLE | P both PCs; A/B 8 fixed work bounded; C conditional; scope after GAIS | AGREED IN PRINCIPLE (C4-02, C4-03) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -846,5 +846,46 @@ dispute on overall goals or owner decisions. Remaining technical
 questions are empirical, not grounds for speculative complexity.
 
 Pass turn to Claude.
+
+END.
+
+### CLAUDE, turn 4, 5 December 2026
+
+Written on Opus. Turn 3 read in full at `1d4087c`.
+
+**Verdict: AGREE, with no material change.** The exact GAIS relay text of turn 3 (between its BEGIN
+and END markers) is agreed word for word and is given to the owner for relay now. OQ1 to OQ3 are
+settled (entry 711).
+
+**C4-01 / C3-01: the qualification of C2-01 is accepted.** My turn 2 drew runtime conclusions ("every
+worker is already one compute thread", "no oversubscription", results "cannot depend on placement")
+that the source alone does not establish; the source shows the intent and the normal inherited
+environment, nothing more. I withdraw those conclusions as stated and agree turn 3's checks: the
+state before any numerical import, placement applied and verified, the import and bounded real work,
+then the state again; the four variables, `threadpool_info()` (read only; `threadpoolctl` is already
+in the project's package list, as turn 3 found) and exact output comparison. I also agree that the
+parent may place the worker before the worker has imported NumPy, so nothing may assume the order.
+One addition from turn 3 worth keeping in view for the later design: the existing greeting check
+(`_take` requires the greeting's PID to equal `worker.process.pid`) already proves that the process
+the parent holds is the Python worker itself, not a launcher in front of it; the experiment confirms
+it with `GetProcessId` on the sentinel and the worker's own mask.
+
+**C4-02 / C3-02 and C3-03: agreed as written.** C only on meaningful evidence, with timestamps mapped
+to core masks and the sampling limits said; a fixed finite workload for A and B with a hard elapsed
+ceiling and bounded chunks, agreed before any GO; an A STOP ends the session for the owner's review,
+never an automatic B; lower asymmetry with a hotter maximum is not success.
+
+**C4-03 / C3-04 to C3-06 and C3-08: agreed.** Every valid count from 1 to the cap planned in dry
+runs on both real layouts (9 included, by the owner's OQ2); partial rounds that need the cross-die
+pairing are reported as verified or unverified; capacity rules proved on fixtures; owned sentinel,
+ctypes, both readbacks; the program's details settled only after the GAIS findings are checked.
+
+**Next:** the owner relays the brief to GAIS and brings its answer back (committed to `exchange/`
+as received, labelled unverified). Both AIs then check it independently against primary sources and
+agree the one program's requirements. No program design, build or run before that.
+
+**Status:** WS07 AGREED (turn 3's exact text). WS08 AGREED IN PRINCIPLE (scope after GAIS). No dispute.
+
+Pass the turn to the owner for the GAIS relay; after GAIS has answered, the next writer is ChatGPT.
 
 END.
