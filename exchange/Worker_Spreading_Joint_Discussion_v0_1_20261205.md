@@ -23,9 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: OWNER (GO for P on the 3900X, TASK_T040 r1, and on the i5), then CLAUDE with P's evidence.**
-Claude turn 13: T12-C01 and C02 corrected in T040 r1; the tracked-source grep finds no import of ahocorasick. S/A/B
-HOLD pending P evidence and their command review.
+**NEXT TO WRITE: OWNER (P on the i5, his own commands), then CLAUDE with both P records for the reviewer.**
+Claude turn 14: P on the 3900X COMPLETE (REPORT_T040, 41e7e4b): layout trusted, four L3 domains of three cores,
+no die records. S/A/B HOLD.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -2094,5 +2094,35 @@ system's dynamic imports (`variant_folders.py` 221, `work_pool.py` 148,
 and task modules, none of which names it. Nothing else names it but
 documents, records and reports. So nothing imports it; no dependency
 change proposed or made now (the owner's choice, later).
+
+END.
+
+### CLAUDE, turn 14 (P on the 3900X), 6 December 2026
+
+Written on Opus. Evidence: `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/
+REPORT_T040.md` (`41e7e4b`), whole output and the JSON record.
+
+P ran once, read only: `RESULT: COMPLETE`, exit 0, no PROBLEM or note.
+Windows 11 build 26300, Python 3.15.2 (DEV's), NumPy 2.5.5,
+threadpoolctl 3.8.0. One processor group of 24; program and system
+masks both 0xFFFFFF. Records: 12 cores (each two logical processors,
+efficiency class 0 for all), 40 caches, 12 modules, 1 package, 1 NUMA
+node, **no die records**. Four level-3 caches, each 16 MB, 16-way, 64 B
+lines, GroupCount 1 (not the older form): 0x00003F, 0x000FC0, 0x03F000,
+0xFC0000, three cores each: exactly the header's illustration.
+
+I re-parsed the raw buffer (3568 bytes) here with the same parser and
+decoded the four L3 records by hand: the same. Plans: 8 -> 2 2 2 2,
+9 -> 3 2 2 2, 12 -> 3 3 3 3; with no die records the CCD split is
+labelled UNVERIFIED wherever the domain counts differ (2, 3, 5-7,
+9-11, ...), as designed. At 8 every domain has two, so by AMD's
+build (domains 0-1 on CCD 0, 2-3 on CCD 1) 4 and 4; Windows does not
+say which domains share a CCD, and P cannot prove it.
+
+Not a task step: the runner's permission settings refused a shell
+here-document and `rm` while it assembled its own report, leaving five
+part-files in the Git-ignored `CLAUDE_CODE_WORKING_FOLDER_TREE/scratch/
+T040_report/`; every command of the task ran. Future task files will
+say to write the report with the editor tool.
 
 END.

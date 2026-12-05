@@ -15975,3 +15975,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stay held until P's evidence and their command review.
 - Next: the two topology records, then Claude reads them with the reviewer. Next numbers: EX_334 (Claude's); entry
   724; RAT-154; task T041.
+
+## 724. 6 December 2026, 10:03 - P on the 3900X: COMPLETE
+
+- **TASK_T040 r1 ran (09:54, `41e7e4b`):** P read only, `RESULT: COMPLETE`, exit 0. One group of 24 logical
+  processors; 12 cores of one efficiency class; four 16 MB level-3 caches of three cores each (0x00003F, 0x000FC0,
+  0x03F000, 0xFC0000); **Windows reports no die records**, so the CCD split is unverified wherever the four domains'
+  counts differ; at 8 workers every domain has two. Claude re-parsed the raw buffer in the cloud and decoded the L3
+  records by hand: the same.
+- The runner's own report-writing was refused a here-document and `rm` by the permission settings (no task command
+  was); five part-files remain in the Git-ignored `CLAUDE_CODE_WORKING_FOLDER_TREE/scratch/T040_report/`, the owner's
+  to delete if he likes. The scratch folder `D:\DELETE_ME\a_p_r_i_r\T040` stays as the task left it.
+- Next: P on the i5 (the owner); then both records to the reviewer. Next numbers: EX_334 (Claude's); entry 725;
+  RAT-154; task T041.
