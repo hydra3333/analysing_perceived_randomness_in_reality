@@ -15641,3 +15641,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   authorises that task alone. He watches the temperatures early in step 5; a power-off is a STOP.
 - Next: `outbox\REPORT_T036.md`; then TASK_T037 from the measured times.
 - Next numbers: EX_334 (Claude's); entry 701; RAT-152; task T037.
+
+## 701. 5 December 2026, 15:45 - TASK_T036 STOP at step 5 (the owner stopped it: heat); TASK_T037 written
+
+- **TASK_T036's report (`outbox/REPORT_T036.md`, commit `4c45ed3`):** STOP at step 5. Steps 1 to 4 passed: the resume
+  check, and **the corrected comparison of the reports, `REPORTS: SAME`** (OZLOTTO's 53 moved marks, 1 draw remade,
+  judged exactly); the manifest kept. Step 5, `ALL --workbooks` at 4 workers, was stopped after 319 s: the owner saw
+  the processor (a 3900X, the stock Wraith cooler) at about 99 C, told the runner STOP and ended a worker himself; the
+  job caught it as designed (exit 3, `THE RUN STOPPED: its worker processes failed`, every report written kept, the
+  workers ended).
+- **The owner (15:36):** the cooler's fan set to high; he asks to run that loaded step again and watch the
+  temperatures. **TASK_T037 written:** T036's step 5 again, unchanged, then T036's steps 6 to 8 (`check-after-all`
+  against the manifest kept at T036's step 4, which judges the stopped run's files too; sizes; the suite; `git
+  status`), with a check that the scratch tree holds no lock. No program changed (the gate's blob `9b7dfc9d`, as
+  reviewed). The launcher task becomes TASK_T038.
+- Next: the reviewer's quick read of T037 (it reuses reviewed commands only); the owner's GO to run it.
+- Next numbers: EX_334 (Claude's); entry 702; RAT-152; task T038.
