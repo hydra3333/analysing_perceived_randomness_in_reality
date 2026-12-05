@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 5 December 2026 (entry 709: C05's real-data part passed at 4 workers; T039, 8 workers 1.8 times faster on the reports; the owner: the installs wait for the spreading of workers across cache groups, 8 workers on the 3900X and 4 on the i5-4670; its specification `exchange/Claude_Worker_Spreading_Specification_v0_1_20261205.md` is with the reviewer; then the probe T040, the build, the gates, T038, the installs; if Fable runs out Opus continues and the reviewer is told; H-2 v40 in force, RAT-152; Claude's handovers ratified as written, RAT-153; H-1 after the installs).
+**Last updated:** 5 December 2026 (entry 710: worker spreading is in a joint discussion, `exchange/Worker_Spreading_Joint_Discussion_v0_1_20261205.md`, towards one GAIS brief and one standalone investigation program before any design or code; D1 to D3 agreed by the owner; the installs wait for it; 8 workers on the 3900X, 4 on the i5-4670; H-2 v40 in force, RAT-152; Claude's handovers ratified as written, RAT-153; H-1 after the installs).
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is

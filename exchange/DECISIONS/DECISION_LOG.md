@@ -15788,3 +15788,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   speed (at 8 workers each draw took barely longer than at 4).
 - Next: the reviewer's discussion of the specification. Nothing is built or run on its strength.
 - Next numbers: EX_334 (Claude's); entry 710; RAT-154; task T040 (the probe).
+
+## 710. 5 December 2026, 20:15 - worker spreading: joint discussion opened; Claude's turn 2
+
+- **The reviewer opened a joint discussion on the owner's instruction (`29f7951`,
+  `exchange/Worker_Spreading_Joint_Discussion_v0_1_20261205.md`):** a preliminary investigation before any design
+  ratification or code change; the CCD thermal distribution is the primary objective; both PCs must work (3900X at 8,
+  possibly 12 later; the i5-4670 at 4, no placement); the owner prefers one jointly agreed GAIS research brief, then
+  **one** jointly agreed small standalone investigation program, not competing programs. **The owner said YES to D1
+  (Intel hybrids unplaced), D2 (the job's own process unplaced) and D3 (Windows only).** He also asks for flushed
+  start-up output and an operational-log record of the available layout, the requested plan and the applied, verified
+  placement (never in scientific records). No code or PC execution authorised.
+- **Claude's turn 2 (on Opus):** agrees the direction and every correction of turn 1; adds that the engine already
+  fixes NumPy's libraries to one thread in every worker (`research/__init__.py`), which narrows the threading
+  question; proposes candidate C only if B's samples show core sharing; a short like-for-like unplaced run (A) and
+  spread run (B) at 8 on the 3900X; CCD mapping needed only for partial rounds; four edits to the GAIS brief; the
+  program's bounds; and three owner questions (OQ1 A and B back to back, OQ2 12 workers later and dry-run only now,
+  OQ3 relay the brief first).
+- Next: the reviewer's turn 3. Next numbers: EX_334 (Claude's); entry 711; RAT-154; task T040.
