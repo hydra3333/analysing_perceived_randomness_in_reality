@@ -1,0 +1,307 @@
+Instruction to GAIS:
+
+Independently research automatic CCD-aware distribution of sustained
+CPU-intensive Python multiprocessing workloads. The primary aim is
+reducing concentrated thermal load within one AMD Core Complex Die
+(CCD); secondary aim is useful physical-core throughput. Target
+Ryzen 9 3900X Windows11, 8 workers now, 12 possibly later, any
+valid count including uneven counts; Intel Core i5-4670 Windows10,
+4 workers, expected one cache domain and no affinity change.
+64-bit CPython3.15.2, Windows spawn from a venv, NumPy/SciPy,
+no new installed dependency. The 3900X runs fixed4GHz, AMD Ryzen
+High Performance, cores unparked, air cooling. Prefer documented
+APIs and a small solution; no global OS/BIOS/power-plan changes,
+automatic thermal controls, hybrid-CPU or multi-processor-group
+placement. Do not assume our choice of mechanism.
+
+1. Explain the actual 3900X CCD/CCX/L3/core/SMT architecture.
+   How can Windows10/11 reliably map logical processors to actual
+   compute dies? Distinguish Windows processor groups, package,
+   NUMA, die, module and cache records. Specifically assess
+   GetLogicalProcessorInformationEx RelationProcessorDie/Module,
+   RelationCache and GetSystemCpuSetInformation's LastLevelCacheIndex,
+   Group and CoreIndex on Zen2 desktop parts. What is documented
+   about actual CCX-to-CCD pairing on a 3900X, OS/version/ABI
+   availability, variable-length buffers, and whether die records
+   really expose compute dies? If not, distinguish reliable
+   alternatives from mere numbering heuristics. No assumption
+   about the logical processor numbering on either actual PC.
+2. Compare whole-CCD, whole-L3 and physical-core/SMT affinity
+   masks, normal Windows scheduling and CPU Sets where useful.
+   Which simple mechanism meets the aims? Address uneven counts,
+   unequal/restricted groups, incomplete SMT pairs and counts
+   above physical cores but within logical capacity. Can one
+   expect Windows11 to use two distinct physical cores for two
+   single-compute-thread workers allowed all LPs in a three-core
+   group? Is idle-core-before-sibling documented, heuristic or
+   hardware-dependent? Distinguish allowed mask from occupancy.
+3. For CPython Windows spawn from a venv, is Process.sentinel
+   the usable owned handle to the actual Python worker, with
+   required access rights? Consider redirector, actual child
+   identity, startup ordering, setting before work, inheritance,
+   parent/child readback, and avoiding widening a parent's or
+   child's inherited allowed mask. Use no PID reopen or unrelated
+   process action. Identify version-specific uncertainties.
+4. The existing application sets OMP_NUM_THREADS,
+   OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMEXPR_NUM_THREADS
+   to 1 before its numerical imports; spawn normally inherits
+   this environment. What can that establish about actual native
+   threading, and what must be checked? Can a hard process
+   affinity mask constrain existing and later native threads,
+   including if the mask is set before or after the numerical
+   library loads? Can libraries override affinity or thread
+   counts? Assess read-only threadpoolctl.threadpool_info()
+   (already an installed-project dependency), what supported
+   runtime limits tell us, and their limits as evidence of active
+   threads or numerical equality. No new thread-control policy.
+5. Suggest minimal bounded standalone experiments with invented
+   work, no project imports/data. Topology on both PCs, 3900X
+   at8 unplaced vs spread, same finite deterministic work and
+   cooling, roughly8min each with cooldown, i5 at4 no placement;
+   other counts dry-run now, 12 later separately if sought.
+   Assess meaningful duration and what a short campaign can or
+   cannot establish on fixed-clock air-cooled desktop hardware.
+   Verify worker identity and actual masks before/after numerical
+   imports and work, numerical checksums and elapsed time; sample
+   CPU execution only if useful and describe sampling limits.
+   Suggest smallest useful comparator only if evidence warrants.
+   Owner monitors both CCDs and stops at90C or earlier abnormal;
+   no unattended stress, automatic chaining or retry after STOP.
+6. Identify Windows API/ABI pitfalls, safe no-placement fallbacks
+   and concise diagnostic evidence: available topology, requested
+   plan, applied verified state. No code changes to any project,
+   no computer access, no project data or authority to run tests.
+
+Cite primary Microsoft, AMD, Intel, CPython and numerical-library
+sources with exact URLs and versions where possible. Separate
+documented facts, inference and things only the actual hardware
+can settle; identify conflicting evidence and unknowns. Small
+reproducible examples or pseudocode only where useful. Do not
+invent certainty or citations; we will independently verify all
+material findings.
+
+
+Response from GAIS:
+
+## 1. 3900X & i5-4670 Architecture and Windows Topology Mapping
+
+### Hardware Architecture
+* **[Documented] AMD Ryzen 9 3900X (Zen 2 / Matisse, Family 17h Model 71h)**:
+  * Multi-chip module with **1 central I/O Die (cIOD)** (containing the dual-channel DDR4 memory controller) and **2 Core Complex Dies (CCDs)**.
+  * Each Zen 2 CCD contains **2 Core Complexes (CCXs)**; each CCX has up to 4 cores sharing a **16 MiB L3 victim cache** (unlike Zen 3, L3 is **not** shared across CCXs within a CCD).
+  * On the 12-core/24-thread 3900X: **3 active cores per CCX × 2 CCXs per CCD × 2 CCDs = 12 physical cores**. With SMT enabled (2 threads/core), there are **24 logical processors (LPs)**: **6 LPs per CCX (L3 domain)**, **12 LPs per CCD**, and **4 distinct L3 cache domains (64 MiB total L3)**.
+* **[Documented] Intel Core i5-4670 (Haswell)**:
+  * Monolithic 1-die, 1-package CPU with **4 physical cores, no Hyper-Threading (4 LPs)**, sharing **1 unified 6 MiB L3 cache** (1 cache domain).
+
+### Windows Topology Entities (`GetLogicalProcessorInformationEx` & `GetSystemCpuSetInformation`)
+| Windows Record / Field | Meaning & Expected 3900X Value | Expected i5-4670 Value | Reliability for CCD Mapping |
+| :--- | :--- | :--- | :--- |
+| **`RelationGroup`** / `Group` | Windows processor groups (max 64 LPs/group). Both CPUs fit in **1 group (Group 0)**. | 1 group (Group 0). | Guards against multi-group layouts. |
+| **`RelationProcessorPackage`** | Physical socket (**1 package**). | 1 package. | Cannot separate CCDs. |
+| **`RelationNumaNode`** | Memory locality domain. Standard desktop Matisse uses UMA (single cIOD memory controller) → expected **1 NUMA node**. | 1 NUMA node. | Cannot separate CCDs on 3900X. |
+| **`RelationProcessorCore`** | Physical cores and SMT sibling pairs (**12 records** of 2 LPs each). | 4 records of 1 LP each. | **Reliable** for physical-core & SMT mapping. |
+| **`RelationCache` (`Level == 3`)** | L3 sharing groups (**4 records** of 6 LPs each = the 4 CCXs). | 1 record of 4 LPs. | **Reliable** for L3/CCX boundaries; **does not** directly identify which 2 CCXs share a CCD. |
+| **`RelationProcessorDie`** | Shared processor die. Intended to represent dies, **but OS/AGESA reporting varies** (see below). | 1 die, or unsupported/empty on Win 10. | **Potentially direct, but must be verified on target hardware.** |
+| **`RelationProcessorModule`** | Shared L2 cluster/module (added in Windows 11 / Server 2022). | Fails with `ERROR_INVALID_PARAMETER` on Win 10. | Not meant for Zen 2 CCDs (Zen 2 L2 is per-core); check only for diagnostics. |
+| **`GetSystemCpuSetInformation`** | Returns per-LP `Group`, `CoreIndex`, `LastLevelCacheIndex`, `NumaNodeIndex`. **Has no `DieIndex` field.** | `LastLevelCacheIndex` has 1 unique value. | `LastLevelCacheIndex` exposes **4 CCXs** on 3900X, not 2 CCDs. |
+
+### Critical Assessment: Does `RelationProcessorDie` Expose CCDs, and What About CCX-to-CCD Pairing?
+* **[Documented]** `LOGICAL_PROCESSOR_RELATIONSHIP` defines `RelationProcessorDie` (`5`) and `RelationProcessorModule` (`6`), and `GetLogicalProcessorInformationEx` iterates variable-length `SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX` records by advancing `offset += record.Size` (never by `sizeof(struct)`). In `CACHE_RELATIONSHIP`, Microsoft documents checking `GroupCount`: if `GroupCount == 0`, read `GroupMask`; if `GroupCount > 0`, read `GroupMasks[0..GroupCount-1]`. `GetSystemCpuSetInformation` similarly requires advancing by `info.Size` and checking `info.Type == 0` (`CpuSetInformation`).
+* **[Unknown / Verify on Hardware]** Whether Windows 11 on a 3900X (with your specific BIOS/AGESA) actually populates **2** `RelationProcessorDie` records (12 LPs each) or **1** die record (all 24 LPs, or 0 records) depends on how the Windows HAL interprets AMD CPUID (`Fn8000_001E` / `Fn0000_000B`) and ACPI tables on consumer Matisse. Historically on consumer Windows 10/11 builds, `RelationProcessorDie` on multi-CCD Ryzen desktops has not consistently separated CCDs across all OS builds/AGESA versions.
+* **[Documented / Inference]** **CCX-to-CCD pairing**: Neither `RelationCache` (L3) nor `GetSystemCpuSetInformation` (`LastLevelCacheIndex`, `CoreIndex`, `Group`) exposes which two L3 caches belong to the same CCD on Zen 2, because L3 is **per-CCX** and no cache level is shared across CCXs inside a CCD.
+  * **Why heuristics fail**: Never assume LPs `0..11` = CCD 0 and `12..23` = CCD 1, or even/odd LP pairs, or adjacent L3 indices. ACPI MADT LP numbering varies across BIOS/AGESA versions (e.g., all primary threads first vs SMT siblings adjacent).
+  * **Reliable alternatives if `RelationProcessorDie` returns `!= 2` dies**:
+    1. **Pure Win32 L3-domain fallback (`RelationCache` Level 3)**: You get 4 exact 6-LP CCXs. For worker counts divisible by 4 (**4, 8, 12**), spreading evenly across the 4 CCXs **mathematically guarantees** exact balance across the 2 CCDs (1, 2, or 3 workers per CCX = 2, 4, or 6 per CCD), regardless of how CCXs pair! For uneven counts like **2** or **6** without die records, L3-only placement cannot guarantee a 1+1 or 3+3 CCD split (e.g., 2+2+1+1 could land 4 on one CCD and 2 on the other).
+    2. **Direct CPUID inspection (only if uneven-count CCD accuracy is needed when `RelationProcessorDie` fails)**: On AMD Family 17h Model 71h, the hardware APIC ID / `CPUID Fn8000_001E` + `Fn0000_000B` hierarchy encodes CCD and CCX bits per LP. However, Python/Win32 stdlib has no `CPUID` API without native/JIT code (often blocked by W^X/CFG or brittle), so Win32 topology APIs should be primary.
+
+---
+
+## 2. Placement Mechanisms, Scheduling, and Edge Cases
+
+### Comparison of Mechanisms
+| Mechanism | CCD Thermal Balance | Cross-CCX L3 Locality | Resilience to OS Background Noise | Uneven / >Physical Counts | Complexity |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Normal Windows Scheduling** | **No guarantee** (ideal-CPU / cache-warmth heuristics can skew CCDs or migrate). | Uncontrolled. | Full (all 24 LPs). | Automatic. | Zero. |
+| **Whole-CCD Affinity Mask** (12 LPs/group on 3900X) | **Hard guarantee** (if 2 dies known). | Worker can migrate between the 2 CCXs on its CCD. | High (6 physical cores/group). | Easy down to 2 CCDs. | Low (requires die map). |
+| **Whole-L3 (CCX) Affinity Mask** (6 LPs/group on 3900X) | **Hard guarantee** for multiples of 4 (and all counts if paired via die map). | **Hard containment** inside 16 MiB L3. | Good for $\le 8$ workers (3 physical cores/group). | Works cleanly with round-robin by capacity. | **Low** (uses reliable `RelationCache` L3; no-op on i5-4670). |
+| **Physical-Core Mask** (2-LP SMT pair per worker for $N\le 12$) | **Hard guarantee** (if CCDs known; else exact for multiples of 4). | **Hard containment** inside L3. | **Rigid**: if OS/AV hits core $k$, worker cannot use idle sibling core in same CCX. | Complex for $N>12$ or uneven shares. | Medium. |
+| **CPU Sets** (`SetProcessDefaultCpuSets`) | **Soft affinity only** (OS *may* spill outside the set). | Soft. | High. | Requires `CpuSetId` marshaling; Win10+. | Medium-High. |
+
+* **[Inference]** **Which simple mechanism meets the aims?**
+  * **Whole-L3 (CCX) hard affinity (`SetProcessAffinityMask`), ordered across CCDs first (if `RelationProcessorDie` reports 2 dies) and CCXs second**, directly satisfies both aims with minimal complexity:
+    * At **8 workers** on 3900X: 2 workers per CCX = **4 workers per CCD**, zero cross-CCX L3 thrashing, and each worker still has 3 physical cores (6 LPs) of slack to dodge background OS threads.
+    * At **12 workers** on 3900X: 3 workers per CCX = **6 workers per CCD**.
+    * On **i5-4670** (1 L3 domain): `domain_count <= 1` triggers an automatic **no-op** (no affinity change).
+  * Whole-CCD masks are an even simpler alternative if L3 migration proves harmless, and physical-core masks are the natural comparator *only* if sampling shows Windows failing to separate 2 workers across the 3 physical cores of a CCX.
+
+### Windows 11 Scheduling of 2 Workers in a 3-Core (6-LP) Group
+* **Allowed mask vs. Occupancy**:
+  * A process affinity mask (`SetProcessAffinityMask`) defines only the **eligible LPs** (allowed mask). It does **not** reserve cores or prevent two workers from colliding. **Occupancy** is the instantaneous scheduling choice made by the Windows kernel dispatcher at dispatch/wake-up time.
+* **Idle-core-before-sibling**:
+  * **[Documented + Heuristic]** Microsoft documentation on SMT/Hyper-Threading scheduling describes Windows preferring **idle physical cores before busy SMT siblings** ("SMT parking" / spreading across unutilized physical cores).
+  * However, this is a **scheduler heuristic, not a hard API contract**, and is **hardware/state-dependent** (affected by ideal-processor assignment, cache-warmth bias on wake-up, core parking—disabled here—and transient OS/DPC interrupts on the 3rd core).
+  * **[Inference / Verify on Hardware]** On an unparked, fixed-clock Windows 11 3900X, you can *generally expect* two single-compute-thread workers in a 6-LP CCX to occupy two distinct physical cores most of the time, **but** occasional co-scheduling on siblings is possible and only runtime observation can confirm how clean it is on your system.
+
+### Edge Cases
+* **Unequal / Restricted Parent Masks**: Always read `GetProcessAffinityMask(GetCurrentProcess())` first. Intersect every discovered die/L3/core mask with `parent_process_mask & system_mask`. Drop domains whose intersection is `0`.
+* **Incomplete SMT Pairs & Non-SMT Cores**: Intersect each `RelationProcessorCore` mask with the allowed parent mask. Count non-empty intersected cores as **physical-core slots** (`phys_cap`, 1 LP = incomplete/non-SMT, 2 LPs = complete SMT pair) and sum **LP capacity** (`lp_cap`).
+* **Uneven Worker Counts (e.g., 1, 3, 5, 7, 9, 10, 11)**:
+  * Assign workers greedily one-by-one to the domain with the **fewest assigned workers relative to capacity**: pick least-loaded CCD first (if known), then least-loaded L3/CCX within that CCD.
+* **Counts Above Physical Cores Within Logical Capacity ($12 < N \le 24$)**:
+  * Phase 1 places the first $\sum \text{phys\_cap}$ workers (up to 12) so every physical core gets at most 1 worker.
+  * Phase 2 distributes workers $13..N$ round-robin across CCXs/CCDs up to `lp_cap` (24), so only the necessary number of cores double up on SMT. (If $N > \text{lp\_cap}$, continue round-robin across CCXs without failing.)
+
+---
+
+## 3. CPython Windows `spawn` from a `venv` and `Process.sentinel`
+
+### Venv Redirector vs. Actual Child Identity
+* **[Documented]** On Windows, `<venv>\Scripts\python.exe` is a native launcher/redirector executable that spawns the base installation's `python.exe`.
+* **[Documented]** In CPython `multiprocessing` (`popen_spawn_win32.py`), `Popen.__init__` calls `_winapi.CreateProcess(...)`, storing the returned `hProcess` (`PROCESS_ALL_ACCESS` per Microsoft `CreateProcessW` docs) in `self._handle`, exposed via `Process.sentinel` (`int(self._handle)`). CPython's `Popen` finalizer owns that handle and closes it on `close()`/GC—caller code **must not** call `CloseHandle` on `proc.sentinel`.
+* **[Version-Specific Uncertainty — Must Verify on CPython 3.15.2]**:
+  * Historically on Windows `venv`, if `popen_spawn_win32` launches `sys.executable` (`Scripts\python.exe`), `CreateProcess` creates the **venv redirector**, which in turn spawns the **actual `python.exe` grandchild**. In that scenario, `Process.sentinel` is a handle to the **redirector**, *not* the Python worker (`GetProcessId(proc.sentinel) != worker_os_getpid`), and calling `SetProcessAffinityMask(proc.sentinel, ...)` races with the redirector spawning the grandchild and fails to control the worker!
+  * Conversely, if CPython 3.15.2 spawns `sys._base_executable` directly (bypassing the redirector), `GetProcessId(proc.sentinel) == proc.pid == worker_os_getpid`, and `proc.sentinel` **is** a `PROCESS_ALL_ACCESS` handle to the actual worker.
+  * Furthermore, CPython public docs define `Process.sentinel` as a waitable handle for process termination—relying on it being the `hProcess` with `PROCESS_SET_INFORMATION` is an implementation detail that must be checked at runtime.
+
+### Startup Ordering, Inheritance, Readback, and Never Widening Masks
+1. **No PID reopen**: Do not call `OpenProcess` on `worker_os_getpid`.
+2. **Identity check**: Have the worker immediately report `os.getpid()` over a `Pipe`/`Queue` before starting work. Compare against `GetProcessId(proc.sentinel)` in the parent.
+3. **Strict mask narrowing (never widen)**:
+   * Parent reads `parent_mask, sys_mask = GetProcessAffinityMask(GetCurrentProcess())`.
+   * If `GetProcessId(proc.sentinel) == worker_os_getpid`:
+     * Parent reads `child_mask, _ = GetProcessAffinityMask(proc.sentinel)` and computes `applied_mask = desired_mask & parent_mask & child_mask`. (Only set if `applied_mask != 0`.)
+     * Parent calls `SetProcessAffinityMask(proc.sentinel, applied_mask)` **before** releasing a synchronization `Event`/sending the work payload.
+     * Worker wakes up, reads back `GetProcessAffinityMask(GetCurrentProcess())` before numerical imports (and again after imports and after work), and asserts equality with `applied_mask`.
+   * **Fallback if `GetProcessId(proc.sentinel) != worker_os_getpid` (redirector detected)**:
+     * Parent must **not** pretend `SetProcessAffinityMask(proc.sentinel, ...)` set the worker.
+     * Instead, pass `desired_mask & parent_mask` to the worker; the worker computes `self_mask = desired_mask & parent_mask & current_own_mask` and calls `SetProcessAffinityMask(GetCurrentProcess(), self_mask)` (narrowing only, before numerical imports).
+     * **[Documented caveat]**: If the process is inside a Windows Job Object with `JOB_OBJECT_LIMIT_AFFINITY`, `SetProcessAffinityMask` can fail with `ERROR_ACCESS_DENIED`; catch this and fall back cleanly with diagnostics.
+
+---
+
+## 4. Native Threading, Env Vars, Affinity, and `threadpoolctl`
+
+### What `*_NUM_THREADS=1` Establishes vs. What Must Be Checked
+* **[Documented]** With `spawn`, the child inherits `os.environ` at `CreateProcess` time. Setting `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `NUMEXPR_NUM_THREADS=1` before importing `numpy`/`scipy`/`numexpr` instructs those supported runtimes to cap their thread pools at 1 thread upon initialization.
+* **What it does NOT guarantee**:
+  * Other backends (`BLIS_NUM_THREADS`, `TBB_NUM_THREADS`, custom C/C++/Cython `std::thread` or Win32 threads) ignore those 4 variables.
+  * An accidental early import of `numpy`/`scipy` before setting the env vars locks in default thread counts.
+  * **Check required**: Verify `os.environ` inside the worker before imports, check `threadpoolctl.threadpool_info()` after imports/work, and compare `cpu_time` (`GetProcessTimes` / `time.process_time()`) against `wall_time` (`time.perf_counter()`). If `cpu_time >> wall_time`, uncaptured native threads ran.
+
+### Hard Affinity Before vs. After Numerical Library Loads, and Overrides
+* **[Documented]** `SetProcessAffinityMask` constrains **both** all currently existing threads in the process and all threads created later (`SetThreadAffinityMask` cannot set bits outside the process affinity mask).
+* **Before vs. After**:
+  * **Before numerical imports (preferred)**: Libraries that inspect `GetProcessAffinityMask` at DLL init see the constrained mask immediately.
+  * **After numerical imports**: Still traps all existing native worker threads inside the new hard mask—*however*, if a library already spawned $K$ threads before narrowing, those $K$ threads still exist and contend within the smaller mask.
+* **Can libraries override affinity or thread counts?**
+  * In-process native code *could* call `SetProcessAffinityMask` (unless blocked by a Job Object) or `SetThreadAffinityMask` (e.g., `KMP_AFFINITY` pinning within the process mask), or call `omp_set_num_threads` / `openblas_set_num_threads` / `mkl_set_num_threads` to change thread counts. Reading back `GetProcessAffinityMask` and `threadpool_info()` **after** work verifies no override persisted.
+
+### Assessment of Read-Only `threadpoolctl.threadpool_info()`
+* **[Documented]** Inspects loaded DLLs for supported BLAS/OpenMP/TBB runtimes and returns metadata including `internal_api`, `filepath`, `version`, and `num_threads` (the runtime's configured max thread limit).
+* **Limits as evidence of active threads**:
+  1. `num_threads == 1` is a **configured limit**, not a kernel thread count or CPU-time measurement.
+  2. Unrecognized DLLs or non-BLAS/non-OpenMP thread pools (e.g., C++ `std::thread`, Win32 threadpool) are **invisible** to `threadpool_info()`.
+  3. Lazy-loaded SciPy submodules can load additional DLLs during first execution—hence check both *after import* and *after work*.
+* **Limits as evidence of numerical equality**:
+  * `threadpool_info()` provides **zero evidence** of numerical equality. Even with `num_threads=1`, numerical equivalence between unplaced and placed runs must be verified directly via exact output **checksums**.
+
+---
+
+## 5. Minimal Bounded Standalone Experiments (No Project Imports/Data)
+
+### Safety & Execution Rules
+* Owner manually monitors both CCD temperatures (e.g., HWiNFO64 / Ryzen Master) and **stops immediately at 90°C or any abnormal behavior**.
+* **No unattended stress, no automatic chaining, no automatic retry after STOP.** Manual cooldown between runs until both CCDs settle to idle baseline.
+
+### Stage 0: Read-Only Topology & Spawn-Sentinel Probe (Both PCs, <5 seconds)
+Run a tiny standalone script (pure `ctypes` + `multiprocessing.get_context("spawn")`) on both PCs:
+1. Log OS build, `GetProcessAffinityMask`, `GetLogicalProcessorInformationEx` (`Package`, `NumaNode`, `Die`, `Module`, `Cache` L1/L2/L3, `Core`, `Group`), and `GetSystemCpuSetInformation`.
+2. Spawn 1 dummy worker from the venv; verify `GetProcessId(proc.sentinel)` vs `proc.pid` vs worker `os.getpid()`; check `*_NUM_THREADS=1`, mask readbacks, and `threadpool_info()`.
+3. Run dry-run planner prints for counts `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 18, 24` on 3900X and `1..4` on i5-4670 (plus simulated restricted-mask / incomplete-SMT test inputs).
+
+### Stage 1: Bounded ~8-Minute Compute Runs
+* **Invented deterministic work**: Pre-calibrate a finite list of deterministic tasks (e.g., `scipy.linalg.eigh` + `np.linalg.svd` / matrix-multiply loop on deterministic `np.random.default_rng(task_id)` `float64` arrays of e.g. `512×512`) so the total finite task batch completes in **~8 minutes** on 8 workers (3900X). Use the **exact same** task count and seeds for Run A and Run B; return a SHA-256 checksum of quantized/raw output bytes per task.
+* **Run A — 3900X, 8 workers, Unplaced (Baseline)**: Normal OS scheduling, no affinity changes. Log PIDs, sentinel check, masks (before/after import/after work), `threadpool_info()`, `process_time/wall_time` per worker, checksums, total elapsed time, and owner-recorded peak/plateau CCD1 & CCD2 temperatures.
+* **Manual Cooldown**: Wait until both CCDs return to documented idle baseline.
+* **Run B — 3900X, 8 workers, Placed (Whole-L3 balanced across CCDs: 2 workers per CCX = 4 per CCD)**: Identical finite work and cooling. Log identical telemetry and verify masks match the requested plan at all three checkpoints.
+* **Run C — i5-4670 (Win 10), 4 workers, No placement**: Confirms 1 L3 domain detected → placement skipped (`noop`), verifies worker identity, `*_NUM_THREADS=1`, `threadpool_info()`, checksums, and finite work completion.
+* *(12-worker 3900X run deferred to a separate later session if sought.)*
+
+### Smallest Useful Comparator (Only If Evidence Warrants)
+* **Trigger**: Only run a 3rd 8-worker run (after cooldown) if Stage 0/Run B shows a concrete ambiguity:
+  * If CPU sampling shows frequent SMT collisions inside the 3-core CCX groups *or* unexpected throughput loss → compare **1-physical-core (2-LP) masks** vs **Whole-L3 (6-LP) masks**.
+  * Or, if Run B used whole-CCD (12-LP) masks and cross-CCX variance appears → compare **Whole-L3** vs **Whole-CCD**.
+
+### CPU Execution Sampling & Its Limits
+* **Low-overhead sampling**: Have each worker record `GetCurrentProcessorNumberEx()` once per completed task chunk (e.g., every ~5–10 s), alongside cumulative `time.process_time()` vs `time.perf_counter()`.
+* **Limits**: `GetCurrentProcessorNumberEx()` is only an **instantaneous point sample** at Python task boundaries—a thread can migrate mid-BLAS call without appearing in the sample. By contrast, cumulative `cpu_time / wall_time` (~1.00 expected) reliably proves single-threaded execution.
+
+### What a Short (~8-Minute) Campaign Can and Cannot Establish
+* **Can establish**: Exact topology/handle mechanics on your OS+venv; whether affinity sticks end-to-end; direction and approximate magnitude of CCD thermal skew reduction and steady-ish air-cooler plateau differences (helped by **fixed 4.0 GHz** removing Precision Boost clock-drift confounding); and deterministic numerical equality + rough throughput delta.
+* **Cannot establish**: Multi-hour ambient/room thermal equilibrium; rare OS background interference across many repeats; behavior under dynamic boost clocks; or generalization to I/O- or memory-bandwidth-saturated workloads.
+
+---
+
+## 6. Windows API/ABI Pitfalls, Safe Fallbacks, and Diagnostic Format
+
+### Key `ctypes` / Win32 API Pitfalls (64-bit Python)
+1. **64-bit truncation**: Always define `argtypes` and `restype` on every `kernel32` call. Use `ctypes.c_size_t` for `KAFFINITY` / `DWORD_PTR` / `ULONG_PTR` and `wintypes.HANDLE` / `ctypes.c_void_p` for handles—never rely on default `c_int`.
+2. **`GetLastError` isolation**: Use `kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)` and read `ctypes.get_last_error()`, not `ctypes.windll.kernel32`.
+3. **Variable-length buffers & struct alignment**: In `SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX` and `SYSTEM_CPU_SET_INFORMATION`, advance strictly by `record.Size` (check 8-byte union alignment on x64). Handle `CACHE_RELATIONSHIP.GroupCount == 0` (`GroupMask`) vs `> 0` (`GroupMasks`).
+4. **Win10 vs Win11 relationship errors**: `RelationProcessorModule` returns `ERROR_INVALID_PARAMETER` (`87`) on Windows 10; `RelationProcessorDie` may return `ERROR_INVALID_PARAMETER`, `ReturnedLength == 0`, or 1 record. Treat these as non-fatal probe states.
+5. **Do not close `Process.sentinel`**: Owned by `multiprocessing.Popen`.
+
+### Safe No-Placement Fallbacks (Never Abort Workload)
+Leave OS default affinity untouched (log reason) whenever:
+* Non-Windows OS, `ActiveGroupCount > 1`, or LPs outside Group 0.
+* Topology query fails or yields $\le 1$ usable domain (e.g., i5-4670, or `worker_count <= 1`).
+* `GetProcessId(proc.sentinel) != worker_os_getpid` **and** worker self-narrowing fails (`ERROR_ACCESS_DENIED` from a Job Object).
+* `SetProcessAffinityMask` fails or produces an empty mask intersection with the parent's allowed mask.
+
+### Concise Diagnostic Evidence Schema
+```text
+[Topology] os=Win11_build, groups=1, parent_mask=0xFFFFFF, sys_mask=0xFFFFFF,
+           dies=2:[0x000FFF, 0xFFF000] (or status=single_die/unsupported),
+           l3_domains=4:[0x00003F, 0x000FC0, 0x03F000, 0xFC0000], phys_cores=12
+[Plan]     workers=8, mode=ccd+l3 (or l3_only / noop:single_l3_domain),
+           assignments={0: L3[0]/0x00003F, 1: L3[2]/0x03F000, ...}
+[Verified] w0: pid=1234 sentinel_pid=1234 self_pid=1234 set_ok=True
+               masks=(init=0xFFFFFF, pre_import=0x00003F, post_import=0x00003F, post_work=0x00003F)
+               pool=[openblas:1] cpu_wall_ratio=0.99
+```
+
+### Minimal Verification Pseudocode (Sentinel Identity + Narrowing + Readback)
+```python
+# Parent (after proc.start(), before releasing start_event)
+sentinel_pid = kernel32.GetProcessId(wintypes.HANDLE(proc.sentinel))
+worker_pid, child_init_mask = conn.recv()  # worker sends os.getpid() & GetProcessAffinityMask()
+
+safe_mask = desired_mask & parent_proc_mask & child_init_mask
+if safe_mask and sentinel_pid == worker_pid:
+    ok = kernel32.SetProcessAffinityMask(wintypes.HANDLE(proc.sentinel), ctypes.c_size_t(safe_mask))
+    conn.send(("PARENT_SET" if ok else "FALLBACK_NOOP", safe_mask))
+elif safe_mask:
+    # Redirector mismatch: instruct worker to narrow its own GetCurrentProcess() handle
+    conn.send(("CHILD_NARROW", safe_mask))
+else:
+    conn.send(("FALLBACK_NOOP", 0))
+```
+
+---
+
+## Primary Sources & Verification Targets
+* **Microsoft Learn (Win32 APIs)**:
+  * `GetLogicalProcessorInformationEx`: https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlogicalprocessorinformationex
+  * `LOGICAL_PROCESSOR_RELATIONSHIP`: https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-logical_processor_relationship
+  * `SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX` & `CACHE_RELATIONSHIP`: https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-system_logical_processor_information_ex and https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-cache_relationship
+  * `GetSystemCpuSetInformation` & `SYSTEM_CPU_SET_INFORMATION`: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getsystemcpusetinformation and https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-system_cpu_set_information
+  * `CPU Sets` & `Processor Groups`: https://learn.microsoft.com/en-us/windows/win32/procthread/cpu-sets and https://learn.microsoft.com/en-us/windows/win32/procthread/processor-groups
+  * `SetProcessAffinityMask`, `GetProcessAffinityMask`, `CreateProcessW`, `GetProcessId`, `GetCurrentProcessorNumberEx`: `winbase` / `processthreadsapi` under https://learn.microsoft.com/en-us/windows/win32/api/
+  * `JOBOBJECT_BASIC_LIMIT_INFORMATION` & `Process Security and Access Rights`: https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information and https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights
+* **AMD & Intel**:
+  * AMD *Processor Programming Reference (PPR) for AMD Family 17h Model 71h (Matisse)* and *Software Optimization Guide for AMD Family 17h Models 30h and Greater* (Zen 2 CCD/CCX/16 MiB L3 and `CPUID Fn8000_001D`/`Fn8000_001E`).
+  * Intel *64 and IA-32 Architectures Software Developer's Manual* (Vol. 2A, `CPUID` leaves `04H` and `0BH`) and Intel Core i5-4670 specifications (4C/4T, 6 MB shared L3).
+* **CPython & Numerical Libraries**:
+  * CPython `multiprocessing` & `venv` docs: https://docs.python.org/3/library/multiprocessing.html and https://docs.python.org/3/library/venv.html *(verify `popen_spawn_win32.py` venv behavior directly in CPython 3.15.2)*.
+  * `threadpoolctl`: https://github.com/joblib/threadpoolctl (`threadpool_info()`), plus NumPy/SciPy/OpenBLAS/oneMKL/NumExpr documentation for `*_NUM_THREADS`.
+  
