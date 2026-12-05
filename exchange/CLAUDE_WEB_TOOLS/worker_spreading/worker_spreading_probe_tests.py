@@ -1,0 +1,531 @@
+"""Offline tests of worker_spreading_probe.py's lifecycle: failures, stops, the ceiling, ending, and its refusals.
+
+What this file is for
+    The reviewer's R8-B06 asked that the probe carry no fault hook. Its failure paths are proved here instead, OFF
+    the owner's PCs: this file refuses to run on Windows. It runs each case in a separate process of its own (so
+    that a case may end the way the probe ends, os._exit included), in a new temporary folder; before importing
+    anything else, that process (and every worker process the probe spawns from it, which imports this file again
+    as its main module) replaces one function of the probe, chosen by the case's name in the variable
+    PROBE_TEST_CASE. The probe's file is never changed: every record names its SHA-256.
+    Written on Opus, 6 December 2026, with probe v0.2.
+
+How it is run
+    python -I -B worker_spreading_probe_tests.py            every case; prints each case's evidence and PASS or FAIL
+    python -I -B worker_spreading_probe_tests.py NAME ...    the cases named
+    Exit code 0 only if every case passed.
+
+What it does not prove
+    On Linux the probe reads no layout and places nothing (it is not 64-bit Windows), and the workers take no
+    samples: placement, the samples outside a mask and the Windows calls are proved by the probe's selftest (built
+    buffers and readings) and, later, by the topology and smoke runs on the PCs. What it proves is the run's
+    lifecycle, which is the same code on both systems: what is COMPLETE, FAILED, STOPPED, INCOMPLETE or UNPROVED
+    END, that every started worker is dealt with, that only workers whose identity was proved are ended by force,
+    and only after a worker failure or the owner's stop, and that compare refuses what it should. The waits after
+    the stop (STOP_LIMIT and END_LIMIT) are shortened here to 4 and 2 seconds, to keep the cases short.
+"""
+from __future__ import annotations
+
+import json
+import multiprocessing
+import multiprocessing.context
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+if sys.platform == 'win32':
+    print('REFUSED: these tests plant faults; they run off the owner\'s PCs only', flush=True)
+    sys.exit(2)
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))                                 # -I leaves the script's folder off the path
+CASE = os.environ.get('PROBE_TEST_CASE', '')
+if CASE == 'selftest_partial':
+    sys.modules['numpy'] = None                               # import numpy now raises ImportError
+
+import worker_spreading_probe as probe                        # noqa: E402  (after the path and the case)
+
+probe.STOP_LIMIT, probe.END_LIMIT = 4.0, 2.0
+ORIGINAL_TASK, ORIGINAL_WORKER, ORIGINAL_MASK = probe.do_task, probe.worker_main, probe.own_mask_anywhere
+ORIGINAL_IDENTITY, ORIGINAL_DRAIN = probe.prove_identity, probe.drain
+ORIGINAL_START, ORIGINAL_TERMINATE = multiprocessing.context.SpawnProcess.start, \
+    multiprocessing.context.SpawnProcess.terminate
+MASK_CALLS = [0]
+SIGNALLED = [False]
+
+
+def task_dies(task, numpy):
+    """Worker death: task 1 ends its process with exit code 7."""
+    if task == 1:
+        os._exit(7)
+    return ORIGINAL_TASK(task, numpy)
+
+
+def task_hangs(task, numpy):
+    """A hung worker: task 1 never ends (until the worker is ended through its handle)."""
+    if task == 1:
+        time.sleep(600)
+    return ORIGINAL_TASK(task, numpy)
+
+
+def task_slow_zero(task, numpy):
+    """A worker that cannot be ended: task 0 takes 12 s (its end through the handle is made to fail)."""
+    if task == 0:
+        time.sleep(12)
+    return ORIGINAL_TASK(task, numpy)
+
+
+def task_wrong(task, numpy):
+    """A wrong known answer in task 2."""
+    result = ORIGINAL_TASK(task, numpy)
+    if task == 2:
+        result['known'] = False
+    return result
+
+
+def mask_missing_final(windows):
+    """Missing final: at a worker's fourth reading (its final report) it exits with 0, sending nothing."""
+    if multiprocessing.parent_process() is None:              # the probe's own process: unchanged
+        return ORIGINAL_MASK(windows)
+    MASK_CALLS[0] += 1
+    if MASK_CALLS[0] == 4:
+        os._exit(0)
+    return ORIGINAL_MASK(windows)
+
+
+def mask_changed_final(windows):
+    """A changed final mask: a worker's fourth reading reports one processor fewer."""
+    if multiprocessing.parent_process() is None:              # the probe's own process: unchanged
+        return ORIGINAL_MASK(windows)
+    MASK_CALLS[0] += 1
+    mask = ORIGINAL_MASK(windows)
+    return mask & (mask - 1) if MASK_CALLS[0] == 4 else mask
+
+
+def worker_exits_3(pipe, index):
+    """A non-zero exit after a well-formed final report."""
+    ORIGINAL_WORKER(pipe, index)
+    os._exit(3)
+
+
+def worker_slow_start(pipe, index):
+    """A worker whose first report comes after 3 s (beyond a 2 s ceiling)."""
+    time.sleep(3)
+    ORIGINAL_WORKER(pipe, index)
+
+
+class WrongIdentity:
+    """A pipe that reports a process ID not the worker's own in its 'ready' message."""
+
+    def __init__(self, pipe) -> None:
+        self.pipe = pipe
+
+    def send(self, message) -> None:
+        if message[0] == 'ready':
+            message = ('ready', {**message[1], 'pid': message[1]['pid'] + 100000})
+        self.pipe.send(message)
+
+    def recv(self):
+        return self.pipe.recv()
+
+
+class DiesAtGo(WrongIdentity):
+    """A pipe whose worker ends (exit code 9) when it is told to go on."""
+
+    def send(self, message) -> None:
+        self.pipe.send(message)
+
+    def recv(self):
+        message = self.pipe.recv()
+        if message[0] == 'go':
+            os._exit(9)
+        return message
+
+
+def worker_dies_at_go(pipe, index):
+    """Worker 1 ends after its first report, before its numerical import."""
+    ORIGINAL_WORKER(DiesAtGo(pipe) if index == 1 else pipe, index)
+
+
+def worker_wrong_identity(pipe, index):
+    """Worker 1 reports another process ID."""
+    ORIGINAL_WORKER(WrongIdentity(pipe) if index == 1 else pipe, index)
+
+
+def identity_then_ctrl_c(windows, worker):
+    """The owner's Ctrl+C during startup (after the first identity proof)."""
+    ORIGINAL_IDENTITY(windows, worker)
+    os.kill(os.getpid(), signal.SIGINT)
+
+
+def drain_then_ctrl_c(worker):
+    """The owner's Ctrl+C while the workers are being ended."""
+    if not SIGNALLED[0]:
+        SIGNALLED[0] = True
+        os.kill(os.getpid(), signal.SIGINT)
+    ORIGINAL_DRAIN(worker)
+
+
+def start_fails(self):
+    """The second worker cannot be started."""
+    if self.name == 'probe-worker-1':
+        raise OSError('planted: the second worker could not be started')
+    ORIGINAL_START(self)
+
+
+def terminate_fails(self):
+    """Worker 0 cannot be ended through its handle."""
+    if self.name == 'probe-worker-0':
+        raise OSError('planted: ending worker 0 failed')
+    ORIGINAL_TERMINATE(self)
+
+
+def place_fails(windows, worker, plan_mask):
+    """A fault of the program itself (not of a worker)."""
+    raise ZeroDivisionError('planted: a fault of the program itself')
+
+
+def open_fails(*_, **__):
+    """The record cannot be written."""
+    raise PermissionError('planted: the record cannot be written')
+
+
+PLANTS = {
+    'worker_death': lambda: setattr(probe, 'do_task', task_dies),
+    'worker_hang': lambda: setattr(probe, 'do_task', task_hangs),
+    'terminate_fails': lambda: (setattr(probe, 'do_task', task_slow_zero),
+                                setattr(multiprocessing.context.SpawnProcess, 'terminate', terminate_fails)),
+    'known_wrong': lambda: setattr(probe, 'do_task', task_wrong),
+    'missing_final': lambda: setattr(probe, 'own_mask_anywhere', mask_missing_final),
+    'changed_final_mask': lambda: setattr(probe, 'own_mask_anywhere', mask_changed_final),
+    'exit_after_final': lambda: setattr(probe, 'worker_main', worker_exits_3),
+    'ceiling_startup': lambda: setattr(probe, 'worker_main', worker_slow_start),
+    'identity_fault': lambda: setattr(probe, 'worker_main', worker_wrong_identity),
+    'death_at_go': lambda: setattr(probe, 'worker_main', worker_dies_at_go),
+    'owner_stop_startup': lambda: setattr(probe, 'prove_identity', identity_then_ctrl_c),
+    'owner_stop_ending': lambda: setattr(probe, 'drain', drain_then_ctrl_c),
+    'second_start_fails': lambda: setattr(multiprocessing.context.SpawnProcess, 'start', start_fails),
+    'parent_fault': lambda: setattr(probe, 'place', place_fails),
+    'record_write_fails': lambda: setattr(probe, 'open', open_fails),
+}
+if CASE in PLANTS:
+    PLANTS[CASE]()
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# The driver
+# ----------------------------------------------------------------------------------------------------------------
+
+def run_args(out: str, workers: int = 2, tasks: int = 6, ceiling: float = 60, limit: float = 10,
+             spread: str = 'auto') -> list:
+    """A run command's arguments."""
+    return ['run', '--workers', str(workers), '--spread', spread, '--tasks', str(tasks), '--ceiling', str(ceiling),
+            '--task-limit', str(limit), '--out', out, '--label', out[:-5]]
+
+
+def probe_step(folder: Path, case: str, arguments: list) -> tuple:
+    """Run the probe with a case's plant in a new process in folder. Returns (exit code, output, seconds). The
+    seconds are until the probe's own process exited (its output goes to a file beside the folder, so that a worker
+    it left behind, which shares that file, does not hold the wait)."""
+    output = folder.parent / f'{folder.name}_output.txt'
+    with open(output, 'ab') as sink:
+        start = sink.tell()
+        started = time.monotonic()
+        process = subprocess.Popen([sys.executable, '-I', '-B', str(Path(__file__).resolve()), '--probe', *arguments],
+                                   cwd=folder, env={**os.environ, 'PROBE_TEST_CASE': case}, stdout=sink,
+                                   stderr=subprocess.STDOUT)
+        code = process.wait(timeout=180)
+        seconds = time.monotonic() - started
+    with open(output, 'rb') as source:
+        source.seek(start)
+        return code, source.read().decode('utf-8', 'replace'), seconds
+
+
+def record_of(folder: Path, name: str) -> dict:
+    """A record the probe wrote."""
+    return json.loads((folder / name).read_text(encoding='ascii'))
+
+
+def gone(pid: int) -> bool:
+    """Whether a process no longer exists (or is only a zombie). Signal 0 ends nothing: it only asks."""
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return True
+    try:
+        return Path(f'/proc/{pid}/stat').read_text().split()[2] == 'Z'
+    except OSError:
+        return True
+
+
+def worker_pids(record: dict) -> list:
+    """The process IDs the parent recorded for its started workers."""
+    return [worker['identity']['pid_recorded'] for worker in record['workers'] if 'identity' in worker]
+
+
+class Case:
+    """One case: its evidence lines and its checks."""
+
+    def __init__(self, name: str) -> None:
+        self.name, self.failures, self.lines = name, [], []
+        self.folder = Path(tempfile.mkdtemp(prefix=f'probe_{name}_'))
+
+    def step(self, arguments: list, expected: int, contains=(), absent=(), plant: str | None = None) -> str:
+        """Run one probe command and check its exit code and output."""
+        code, output, seconds = probe_step(self.folder, self.name if plant is None else plant, arguments)
+        self.seconds = seconds
+        self.lines.append(f'  $ probe {" ".join(arguments)}  ->  exit {code} ({seconds:.1f} s)')
+        for line in output.splitlines():
+            if line.startswith(('RESULT', 'FAILED', 'INCOMPLETE', 'CEILING', 'REFUSED', 'NOT COMPARABLE', 'SAME',
+                                'DIFFERENT', 'SELFTEST', 'Ctrl+C', 'ended:', 'tasks given', 'worker ', 'RECORD',
+                                'elapsed', 'record:')):
+                self.lines.append('    ' + line)
+        self.check(code == expected, f'exit code {code}, expected {expected}')
+        for text in contains:
+            self.check(text in output, f'the output says {text!r}')
+        for text in absent:
+            self.check(text not in output, f'the output does not say {text!r}')
+        return output
+
+    def check(self, condition: bool, words: str) -> None:
+        """One check."""
+        self.lines.append(f'    {"ok  " if condition else "FAIL"} {words}')
+        if not condition:
+            self.failures.append(words)
+
+
+def case_normal(case: Case) -> None:
+    """Two complete runs (spread auto and off), compare SAME; then compare refuses every damaged or unfit record,
+    and finds a changed digest DIFFERENT; a record is never written over."""
+    case.step(run_args('A.json'), 0, ['RESULT: COMPLETE', 'ended: worker 0 exit 0, worker 1 exit 0'])
+    case.step(run_args('B.json', spread='off'), 0, ['RESULT: COMPLETE'])
+    case.step(['compare', 'A.json', 'B.json'], 0, ['SAME'])
+    first = record_of(case.folder, 'A.json')
+    case.check(first['final_proof'] is True and all(len(worker['finals']) == 1 and worker['exit_code'] == 0
+                                                    for worker in first['workers']),
+               'record A: final proof, one final report and exit 0 per worker')
+    case.check(all(gone(pid) for pid in worker_pids(first)), 'every worker of A is gone')
+
+    def damaged(name: str, change) -> None:
+        data = record_of(case.folder, 'A.json')
+        change(data)
+        (case.folder / name).write_text(json.dumps(data), encoding='ascii')
+
+    def new_digest(data: dict) -> None:
+        data['digests']['3'] = '00' * 32
+        data['aggregate'] = probe.aggregate({int(task): digest for task, digest in data['digests'].items()})
+    damaged('C.json', lambda data: data.update(aggregate='11' * 32))
+    damaged('D.json', lambda data: data.update(program_sha256='22' * 32))
+    damaged('E.json', new_digest)
+    damaged('F.json', lambda data: data.update(outcome='FAILED', final_proof=False))
+    damaged('G.json', lambda data: data['digests'].pop('5'))
+    damaged('H.json', lambda data: data.update(final_proof=False))
+    case.step(['compare', 'A.json', 'C.json'], 2, ['NOT COMPARABLE', 'stored aggregate does not match'])
+    case.step(['compare', 'A.json', 'D.json'], 2, ['NOT COMPARABLE', 'different programs'])
+    case.step(['compare', 'A.json', 'E.json'], 1, ['different 1', 'DIFFERENT'])
+    case.step(['compare', 'A.json', 'F.json'], 2, ['not a complete, passed run'])
+    case.step(['compare', 'A.json', 'G.json'], 2, ['not exactly tasks 0 to'])
+    case.step(['compare', 'A.json', 'H.json'], 2, ['not a complete, passed run'])
+    case.step(['compare', 'A.json', 'missing.json'], 2, ['cannot be read'])
+    case.step(run_args('A.json'), 2, ['exists already'], ['APPLIED'])
+
+
+def case_worker_death(case: Case) -> None:
+    """A worker that dies during a task: FAILED, every worker dealt with."""
+    case.step(run_args('R.json'), 3, ['exit code 7', 'RESULT: FAILED'])
+    record = record_of(case.folder, 'R.json')
+    case.check(record['outcome'] == 'FAILED' and record['final_proof'] is False, 'the record: FAILED, no final '
+                                                                                'proof')
+    case.check(all(gone(pid) for pid in worker_pids(record)), 'every worker is gone')
+
+
+def case_worker_hang(case: Case) -> None:
+    """A worker that never finishes its task: FAILED after the task limit, ended through its own handle (its
+    identity proved), proved gone."""
+    output = case.step(run_args('R.json', limit=2, ceiling=30), 3, ['held task 1 longer than 2 s',
+                                                                    'ended through its own handle', 'RESULT: FAILED'])
+    record = record_of(case.folder, 'R.json')
+    forced = [worker['index'] for worker in record['workers'] if worker['forced']]
+    case.check(len(forced) == 1 and record['workers'][forced[0]]['identity_proved'] is True,
+               f'exactly one worker ended by force ({forced}), one whose identity was proved')
+    case.check(all(gone(pid) for pid in worker_pids(record)), 'every worker is gone')
+    case.check('NOT PROVED GONE' not in output, 'no worker left unproved')
+
+
+def case_terminate_fails(case: Case) -> None:
+    """A worker that cannot be ended: the other is still dealt with; UNPROVED END (6), the record written, and the
+    program leaves at once. The leftover worker ends by itself when its sleep ends (it finds the parent gone)."""
+    case.step(run_args('R.json', limit=2, ceiling=30), 6, ['ending it failed', 'NOT PROVED GONE',
+                                                          'RESULT: UNPROVED END', 'worker 1 exit 0'])
+    case.check(case.seconds < 11, f'the probe left after {case.seconds:.1f} s, before the leftover worker\'s 12 s '
+                                  f'task ended (it did not wait for it)')
+    record = record_of(case.folder, 'R.json')
+    case.check(record['outcome'] == 'UNPROVED END', 'the record says UNPROVED END')
+    leftover = record['workers'][0]['identity']['pid_recorded']
+    case.check(not gone(leftover), f'worker 0 (process {leftover}) was indeed still running when the probe left')
+    waited = time.monotonic()
+    while not gone(leftover) and time.monotonic() - waited < 30:
+        time.sleep(0.5)
+    case.check(gone(leftover), f'worker 0 ended by itself {time.monotonic() - waited:.0f} s later (nothing ended it)')
+
+
+def case_known_wrong(case: Case) -> None:
+    """A wrong known answer: FAILED, and no task is given out after it."""
+    case.step(run_args('R.json', tasks=40), 3, ['known-answer check failed in task 2', 'RESULT: FAILED'])
+    record = record_of(case.folder, 'R.json')
+    case.check(record['tasks_given'] <= 4, f'tasks given out {record["tasks_given"]} of 40 (at most the 3 before '
+                                           f'it and the one in hand)')
+
+
+def case_death_at_go(case: Case) -> None:
+    """A worker that dies between its first report and its import: a worker failure (not a fault of the program),
+    found before any task is given out."""
+    case.step(run_args('R.json'), 3, ['worker 1', 'exit code 9', 'RESULT: FAILED'], ['a fault of this program',
+                                                                                     'TASKS: given out'])
+    record = record_of(case.folder, 'R.json')
+    case.check(all(gone(pid) for pid in worker_pids(record)), 'every worker is gone')
+
+
+def case_missing_final(case: Case) -> None:
+    """A worker that exits 0 without its final report: FAILED."""
+    case.step(run_args('R.json'), 3, ['sent 0 final reports, not 1', 'RESULT: FAILED'])
+
+
+def case_changed_final_mask(case: Case) -> None:
+    """A final report with other allowed processors: FAILED."""
+    case.step(run_args('R.json'), 3, ['its allowed processors after the work were', 'RESULT: FAILED'])
+
+
+def case_exit_after_final(case: Case) -> None:
+    """A non-zero exit after a well-formed final report: FAILED."""
+    case.step(run_args('R.json'), 3, ['exited with code 3, not 0', 'RESULT: FAILED'])
+
+
+def case_identity_fault(case: Case) -> None:
+    """A worker whose reported process ID is not its own: FAILED before any placement; never ended by force."""
+    case.step(run_args('R.json'), 3, ['IDENTITY FAULT', 'RESULT: FAILED'], ['ended through its own handle',
+                                                                            'TASKS: given out'])
+    record = record_of(case.folder, 'R.json')
+    case.check(not any(worker['forced'] for worker in record['workers']), 'no worker ended by force')
+    case.check(all(worker.get('exit_code') == 0 for worker in record['workers']), 'both workers asked, both exit 0')
+
+
+def case_owner_stop_startup(case: Case) -> None:
+    """Ctrl+C during startup: STOPPED; the workers asked to stop; no task given out."""
+    case.step(run_args('R.json'), 4, ['Ctrl+C', 'RESULT: STOPPED'], ['TASKS: given out'])
+    record = record_of(case.folder, 'R.json')
+    case.check(all(gone(pid) for pid in worker_pids(record)), 'every worker is gone')
+
+
+def case_owner_stop_ending(case: Case) -> None:
+    """Ctrl+C while the workers are being ended after a run whose tasks were all done: STOPPED, not COMPLETE."""
+    case.step(run_args('R.json'), 4, ['while it was ending', 'RESULT: STOPPED'])
+
+
+def case_second_start_fails(case: Case) -> None:
+    """The second worker cannot start: a fault of the program; the started worker is asked, not forced."""
+    case.step(run_args('R.json'), 3, ['a fault of this program', 'planted: the second worker',
+                                      'not ended by force', 'ended: worker 0 exit 0'], ['ended through its own handle'])
+    record = record_of(case.folder, 'R.json')
+    case.check(len(record['workers']) == 2 and 'exit_code' not in record['workers'][1],
+               'worker 1 is registered, never started, and not waited for')
+
+
+def case_parent_fault(case: Case) -> None:
+    """A fault of the program itself after the workers started: FAILED; workers asked to stop, never forced."""
+    case.step(run_args('R.json'), 3, ['a fault of this program: ZeroDivisionError', 'not ended by force'],
+              ['ended through its own handle'])
+    record = record_of(case.folder, 'R.json')
+    case.check('program_fault' in record and not any(worker['forced'] for worker in record['workers']),
+               'the fault recorded; no worker forced')
+    case.check(all(gone(pid) for pid in worker_pids(record)), 'every worker is gone')
+
+
+def case_ceiling_startup(case: Case) -> None:
+    """The ceiling comes while the workers are starting: INCOMPLETE; nothing given out."""
+    case.step(run_args('R.json', ceiling=2, limit=1), 5, ['INCOMPLETE: the ceiling came', 'RESULT: INCOMPLETE'],
+              ['TASKS: given out'])
+
+
+def case_ceiling_in_flight(case: Case) -> None:
+    """The ceiling during the work: no task given out once less than the task limit is left; the tasks in hand
+    finish by the ceiling; INCOMPLETE."""
+    case.step(run_args('R.json', tasks=1000, ceiling=5, limit=2), 5, ['CEILING: no task was given out',
+                                                                       'RESULT: INCOMPLETE'])
+    record = record_of(case.folder, 'R.json')
+    case.check(record['tasks_given'] == len(record['tasks']), f'every task given out finished '
+                                                              f'({record["tasks_given"]})')
+    case.check(record['elapsed'] < 5 + 1.0, f'elapsed {record["elapsed"]:.2f} s with a 5 s ceiling (the ending '
+                                            f'included; beyond the ceiling {record["beyond_ceiling"]:.2f} s)')
+
+
+def case_refusals(case: Case) -> None:
+    """Every refusal before any worker starts."""
+    for arguments, words in ((run_args('R.json', workers=1), 'a run needs 2 to'),
+                             (run_args('R.json', workers=os.cpu_count() + 1), 'a run needs 2 to'),
+                             (run_args('sub/R.json'), 'must be a plain file name'),
+                             (run_args('R.txt'), 'must be a plain file name'),
+                             (run_args('R.json', ceiling=721), '--ceiling must be'),
+                             (run_args('R.json', limit=61, ceiling=100), '--ceiling must be'),
+                             (run_args('R.json', limit=10, ceiling=10), '--ceiling must be'),
+                             (run_args('R.json', tasks=0), '--ceiling must be'),
+                             (run_args('R.json', tasks=50001), '--ceiling must be'),
+                             (['topology', '--out', 'T.json'], 'not 64-bit Windows'),
+                             (['run', '--workers', '2'], 'required')):
+        case.step(arguments, 2, [words], ['APPLIED'])
+    case.check(not any(case.folder.iterdir()), 'no record written by any refusal')
+
+
+def case_record_write_fails(case: Case) -> None:
+    """The record cannot be written: a run whose checks all passed is FAILED."""
+    case.step(run_args('R.json'), 3, ['RECORD NOT WRITTEN', 'the record could not be written', 'RESULT: FAILED'])
+
+
+def case_selftest(case: Case) -> None:
+    """The probe's selftest passes here (with NumPy)."""
+    case.step(['selftest'], 0, ['SELFTEST: PASS'])
+
+
+def case_selftest_partial(case: Case) -> None:
+    """Without NumPy the selftest is PARTIAL, exit 1, not PASS."""
+    case.step(['selftest'], 1, ['SELFTEST: PARTIAL'], ['SELFTEST: PASS'])
+
+
+CASES = {name[5:]: function for name, function in globals().items() if name.startswith('case_')}
+
+
+def main(argv: list) -> int:
+    """Run the cases named (or all), print the evidence, and return 0 only if all passed."""
+    if argv[:1] == ['--probe']:
+        return probe.main(argv[1:])
+    chosen = argv or list(CASES)
+    unknown = [name for name in chosen if name not in CASES]
+    if unknown:
+        print(f'REFUSED: unknown cases {unknown}; known: {list(CASES)}', flush=True)
+        return 2
+    print(f'{probe.PROGRAM_VERSION}; probe SHA-256 {probe.program_digest()}', flush=True)
+    print(f'python {sys.version.split()[0]} on {sys.platform}; {os.cpu_count()} processors', flush=True)
+    failed = []
+    for name in chosen:
+        case = Case(name)
+        print(f'CASE {name}: {CASES[name].__doc__.split(chr(10))[0]}', flush=True)
+        try:
+            CASES[name](case)
+        except Exception as fault:                             # noqa: BLE001  (a harness fault fails the case)
+            case.failures.append(f'harness fault: {type(fault).__name__}: {fault}')
+            case.lines.append(f'    FAIL harness fault: {type(fault).__name__}: {fault}')
+        for line in case.lines:
+            print(line, flush=True)
+        print(f'  {name}: {"PASS" if not case.failures else "FAIL"}', flush=True)
+        if case.failures:
+            failed.append(name)
+    print(f'TESTS: {len(chosen) - len(failed)} of {len(chosen)} cases passed' + (f'; failed {failed}' if failed
+                                                                                  else ''), flush=True)
+    return 0 if not failed else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

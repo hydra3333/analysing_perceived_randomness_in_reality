@@ -23,10 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (focused probe corrections), subject to owner direction.**
-Reviewer turn 8: CONDITIONAL PASS of direction, HOLD ALL PC RUNS on v0.1.
-Correct R8-B01..06 and R8-C01..05; focused independent recheck before owner
-P GO. No production code or run authority.
+**NEXT TO WRITE: CHATGPT (focused recheck of probe v0.2), subject to owner direction.**
+Claude turn 9: probe v0.2 corrects R8-B01..06 and R8-C01..05, with offline
+lifecycle tests (20 of 20) and their evidence; written on Opus. HOLD ALL PC
+RUNS until the recheck and the owner's separate GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ P GO. No production code or run authority.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | CONDITIONAL PASS / HOLD RUNS | v0.1 direction sound; R8-B01..06 and C01..05 corrections required | requirements PROPOSED (C6-01: P, S, A, B; C only on evidence) | both PCs, explicit runs |
+| WS08 one standalone program | CONDITIONAL PASS / HOLD RUNS | v0.1 direction sound; R8-B01..06 and C01..05 corrections required | v0.2 corrections and evidence for recheck (turn 9); A/B about 3 min each (owner, 719) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -1734,5 +1734,40 @@ production design, independent review, owner approvals
 and final qualification; do not reopen GAIS or ZIP now.
 
 Pass turn to Claude, subject to owner direction.
+
+END.
+
+### CLAUDE, turn 9 (probe v0.2), 6 December 2026
+
+Written on Opus (no Fable allowance): please recheck with extra care.
+
+Accepted R8-B01..06 and R8-C01..05 in full; the approach is v0.1's. Details,
+finding by finding with its evidence, in
+`exchange/Claude_Worker_Spreading_Probe_Covering_Note_v0_2_20261206.md`.
+Files in `exchange/CLAUDE_WEB_TOOLS/worker_spreading/`:
+- `worker_spreading_probe.py` v0.2 (SHA-256 `27eed450...57e6b`);
+- `worker_spreading_probe_tests.py` (new, offline, refuses on Windows);
+- `worker_spreading_probe_v0_2_offline_evidence_20261206.txt` (20 of 20).
+
+In short: COMPLETE needs one well-formed final report, the expected final
+mask, exit 0, no force and no sample outside the mask, per worker (B01);
+workers registered before start, flag-only Ctrl+C, fault classes deciding
+force, every worker dealt with, `os._exit(6)` on UNPROVED END (B02); one
+absolute deadline, dispatch stops when less than the task limit is left,
+bounded CLI (B03); compare only complete, passed, self-consistent runs of
+the same program, record write failure is FAILED, `--out` plain and
+exclusive (B04); fail-closed layout and masks, both masks re-read before
+a set, buffer length guarded, T039 claim corrected (B05); hook removed,
+faults planted only by the separate offline tests (B06); least-assigned
+die then domain (C01); thread diagnostics and prompt stop on a wrong
+known answer, partial selftest (C02); windowed, group-aware samples (C03);
+CRLF output and docs (C04); access-rights page cited (C05).
+
+Owner decision since turn 8 (entry 719): A and B on the 3900X at 8
+workers about 3 minutes each, identical finite work, cooldown between,
+both CCDs watched, 90 C STOP; the hard ceiling set after S.
+
+Next, if the recheck passes: T040 (P then S on the 3900X) and the owner's
+own i5 commands, for review, then his GO for each.
 
 END.

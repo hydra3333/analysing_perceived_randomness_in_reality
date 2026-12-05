@@ -15908,3 +15908,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   call untried. Nothing of the project changed; nothing run on either PC.
 - Next: the reviewer's review; then a task file (T040) for P and S on the 3900X, and the owner's own commands on the
   i5, each on his GO. Next numbers: EX_334 (Claude's); entry 718; RAT-154; task T040.
+
+## 718. 6 December 2026, 08:39 - the reviewer holds the probe's runs; v0.2 corrects it, written on Opus
+
+- **The reviewer's turn 8 (`32b9ccd`):** CONDITIONAL PASS of the direction, HOLD ALL PC RUNS on v0.1: blockers R8-B01
+  to B06 (a false COMPLETE without the final proof; lifecycle and fault ownership; a hard ceiling and input bounds;
+  compare admitting failed runs; fail-closed topology and mask evidence; the test hook) and R8-C01 to C05 (planner,
+  thread diagnostics, observation, documentation, the access-rights source). Focused v0.2 asked for, with evidence.
+- **Committed (Claude, on Opus):** `worker_spreading_probe.py` v0.2 (SHA-256 `27eed450...`), the new offline tests
+  `worker_spreading_probe_tests.py` (refuse on Windows; the hook is gone from the probe), their evidence (20 of 20
+  cases), `exchange/Claude_Worker_Spreading_Probe_Covering_Note_v0_2_20261206.md`, and Claude's turn 9 in the joint
+  discussion. Nothing of the project changed; nothing run on either PC.
+- Next: the reviewer's focused recheck. Next numbers: EX_334 (Claude's); entry 720; RAT-154; task T040.
+
+## 719. 6 December 2026, 08:54 - the owner: A and B about 3 minutes each
+
+- **The owner (08:54):** on the 3900X at 8 workers, A and B target about **3 minutes each**, not 8 (temperatures have
+  settled within about a minute before). Identical finite work in both, a cooldown between, both CCDs watched, the
+  90 C STOP kept. The hard elapsed ceiling is reassessed after S. No further sustained-load tests without a reason.
+- The probe's timing line now suggests the count for 3 minutes; its outer limit of 720 s is unchanged. Next numbers:
+  EX_334 (Claude's); entry 720; RAT-154; task T040.

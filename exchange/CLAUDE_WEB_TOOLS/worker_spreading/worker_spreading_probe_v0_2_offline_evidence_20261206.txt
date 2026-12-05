@@ -1,0 +1,359 @@
+worker_spreading_probe v0.2 (6 December 2026); probe SHA-256 27eed450bc1263e9ae7705cd40c37ce80bafd5cb340d4db89444a6cc47657e6b
+python 3.13.18 on linux; 2 processors
+CASE normal: Two complete runs (spread auto and off), compare SAME; then compare refuses every damaged or unfit record,
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out A.json --label A  ->  exit 0 (1.4 s)
+    record: /tmp/probe_normal_gz5vthz2/A.json
+    RESULT: COMPLETE
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 6, done 6 of 6; aggregate SHA-256 dc0107bc910818d4afacc8c3267974e568f4ec2d0dc572fddf639b326aa7d236
+    elapsed 1.3 s (beyond the ceiling 0.0 s); task time median 0.35 s (shortest 0.33, longest 0.38); CPU to wall 0.99 (information only); about 1038 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 0, expected 0
+    ok   the output says 'RESULT: COMPLETE'
+    ok   the output says 'ended: worker 0 exit 0, worker 1 exit 0'
+  $ probe run --workers 2 --spread off --tasks 6 --ceiling 60 --task-limit 10 --out B.json --label B  ->  exit 0 (1.4 s)
+    record: /tmp/probe_normal_gz5vthz2/B.json
+    RESULT: COMPLETE
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 6, done 6 of 6; aggregate SHA-256 dc0107bc910818d4afacc8c3267974e568f4ec2d0dc572fddf639b326aa7d236
+    elapsed 1.3 s (beyond the ceiling 0.0 s); task time median 0.33 s (shortest 0.32, longest 0.38); CPU to wall 0.99 (information only); about 1084 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 0, expected 0
+    ok   the output says 'RESULT: COMPLETE'
+  $ probe compare A.json B.json  ->  exit 0 (0.2 s)
+    SAME
+    ok   exit code 0, expected 0
+    ok   the output says 'SAME'
+    ok   record A: final proof, one final report and exit 0 per worker
+    ok   every worker of A is gone
+  $ probe compare A.json C.json  ->  exit 2 (0.1 s)
+    NOT COMPARABLE: C.json: its stored aggregate does not match its digests
+    ok   exit code 2, expected 2
+    ok   the output says 'NOT COMPARABLE'
+    ok   the output says 'stored aggregate does not match'
+  $ probe compare A.json D.json  ->  exit 2 (0.2 s)
+    NOT COMPARABLE: the two runs were made by different programs (SHA-256 differs)
+    ok   exit code 2, expected 2
+    ok   the output says 'NOT COMPARABLE'
+    ok   the output says 'different programs'
+  $ probe compare A.json E.json  ->  exit 1 (0.1 s)
+    DIFFERENT
+    ok   exit code 1, expected 1
+    ok   the output says 'different 1'
+    ok   the output says 'DIFFERENT'
+  $ probe compare A.json F.json  ->  exit 2 (0.1 s)
+    NOT COMPARABLE: F.json is not a complete, passed run (outcome FAILED)
+    ok   exit code 2, expected 2
+    ok   the output says 'not a complete, passed run'
+  $ probe compare A.json G.json  ->  exit 2 (0.1 s)
+    NOT COMPARABLE: G.json: its digests are not exactly tasks 0 to 6-1
+    ok   exit code 2, expected 2
+    ok   the output says 'not exactly tasks 0 to'
+  $ probe compare A.json H.json  ->  exit 2 (0.1 s)
+    NOT COMPARABLE: H.json is not a complete, passed run (outcome COMPLETE)
+    ok   exit code 2, expected 2
+    ok   the output says 'not a complete, passed run'
+  $ probe compare A.json missing.json  ->  exit 2 (0.1 s)
+    NOT COMPARABLE: missing.json cannot be read (FileNotFoundError)
+    ok   exit code 2, expected 2
+    ok   the output says 'cannot be read'
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out A.json --label A  ->  exit 2 (0.2 s)
+    REFUSED: A.json exists already (a record is never written over)
+    ok   exit code 2, expected 2
+    ok   the output says 'exists already'
+    ok   the output does not say 'APPLIED'
+  normal: PASS
+CASE worker_death: A worker that dies during a task: FAILED, every worker dealt with.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 3 (0.7 s)
+    FAILED: worker 1 ended (exit code 7): its pipe closed (EOFError)
+    record: /tmp/probe_worker_death_1p6x7jn7/R.json
+    RESULT: FAILED (worker 1 ended (exit code 7): its pipe closed (EOFError))
+    ended: worker 0 exit 0, worker 1 exit 7
+    tasks given out 2, done 0 of 6; aggregate SHA-256 None (not for comparison: the run is not COMPLETE)
+    elapsed 0.6 s (beyond the ceiling 0.0 s)
+    ok   exit code 3, expected 3
+    ok   the output says 'exit code 7'
+    ok   the output says 'RESULT: FAILED'
+    ok   the record: FAILED, no final proof
+    ok   every worker is gone
+  worker_death: PASS
+CASE worker_hang: A worker that never finishes its task: FAILED after the task limit, ended through its own handle (its
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 30 --task-limit 2 --out R.json --label R  ->  exit 3 (6.7 s)
+    FAILED: worker 1 held task 1 longer than 2 s
+    worker 1: still running after 4 s; ended through its own handle
+    record: /tmp/probe_worker_hang_qrb7v_69/R.json
+    RESULT: FAILED (worker 1 held task 1 longer than 2 s)
+    ended: worker 0 exit 0, worker 1 exit -15
+    tasks given out 6, done 5 of 6; aggregate SHA-256 5023adc9b2d18541e357820fc07063edb0e416e99c6e2f5afaccb42a0125d478 (not for comparison: the run is not COMPLETE)
+    elapsed 6.5 s (beyond the ceiling 0.0 s); task time median 0.36 s (shortest 0.34, longest 0.51); CPU to wall 0.99 (information only); about 1001 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 3, expected 3
+    ok   the output says 'held task 1 longer than 2 s'
+    ok   the output says 'ended through its own handle'
+    ok   the output says 'RESULT: FAILED'
+    ok   exactly one worker ended by force ([1]), one whose identity was proved
+    ok   every worker is gone
+    ok   no worker left unproved
+  worker_hang: PASS
+CASE terminate_fails: A worker that cannot be ended: the other is still dealt with; UNPROVED END (6), the record written, and the
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 30 --task-limit 2 --out R.json --label R  ->  exit 6 (6.7 s)
+    FAILED: worker 0 held task 0 longer than 2 s
+    worker 0: still running after 4 s; ended through its own handle
+    worker 0: ending it failed (OSError: planted: ending worker 0 failed)
+    worker 0: NOT PROVED GONE (process ID 878)
+    record: /tmp/probe_terminate_fails_gp6bh3x7/R.json
+    RESULT: UNPROVED END (worker 0 held task 0 longer than 2 s; workers [0] not proved gone)
+    ended: worker 0 exit None, worker 1 exit 0
+    tasks given out 6, done 5 of 6; aggregate SHA-256 269065c4191517eee49162e7376e37efe0b075b970f39991315431c7628bdafb (not for comparison: the run is not COMPLETE)
+    elapsed 6.6 s (beyond the ceiling 0.0 s); task time median 0.35 s (shortest 0.34, longest 0.36); CPU to wall 0.99 (information only); about 1038 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 6, expected 6
+    ok   the output says 'ending it failed'
+    ok   the output says 'NOT PROVED GONE'
+    ok   the output says 'RESULT: UNPROVED END'
+    ok   the output says 'worker 1 exit 0'
+    ok   the probe left after 6.7 s, before the leftover worker's 12 s task ended (it did not wait for it)
+    ok   the record says UNPROVED END
+    ok   worker 0 (process 878) was indeed still running when the probe left
+    ok   worker 0 ended by itself 6 s later (nothing ended it)
+  terminate_fails: PASS
+CASE known_wrong: A wrong known answer: FAILED, and no task is given out after it.
+  $ probe run --workers 2 --spread auto --tasks 40 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 3 (1.1 s)
+    FAILED: the known-answer check failed in task 2: no more tasks
+    record: /tmp/probe_known_wrong_xo_iy9qg/R.json
+    RESULT: FAILED (the known-answer check failed in task 2: no more tasks)
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 4, done 3 of 40; aggregate SHA-256 b6b79f84bc4c1ee44518090e819e21a153512f051ce9091b8971fd5f943241dc (not for comparison: the run is not COMPLETE)
+    elapsed 1.0 s (beyond the ceiling 0.0 s); task time median 0.33 s (shortest 0.33, longest 0.34); CPU to wall 0.99 (information only); about 1083 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 3, expected 3
+    ok   the output says 'known-answer check failed in task 2'
+    ok   the output says 'RESULT: FAILED'
+    ok   tasks given out 4 of 40 (at most the 3 before it and the one in hand)
+  known_wrong: PASS
+CASE death_at_go: A worker that dies between its first report and its import: a worker failure (not a fault of the program),
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 3 (0.4 s)
+    FAILED: worker 1 ended (exit code 9): its pipe closed (EOFError)
+    record: /tmp/probe_death_at_go_qesf7vfp/R.json
+    RESULT: FAILED (worker 1 ended (exit code 9): its pipe closed (EOFError))
+    ended: worker 0 exit 0, worker 1 exit 9
+    tasks given out 0, done 0 of 6; aggregate SHA-256 None (not for comparison: the run is not COMPLETE)
+    elapsed 0.2 s (beyond the ceiling 0.0 s)
+    ok   exit code 3, expected 3
+    ok   the output says 'worker 1'
+    ok   the output says 'exit code 9'
+    ok   the output says 'RESULT: FAILED'
+    ok   the output does not say 'a fault of this program'
+    ok   the output does not say 'TASKS: given out'
+    ok   every worker is gone
+  death_at_go: PASS
+CASE missing_final: A worker that exits 0 without its final report: FAILED.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 3 (1.9 s)
+    record: /tmp/probe_missing_final_80u57tvb/R.json
+    RESULT: FAILED (worker 0 sent 0 final reports, not 1; worker 1 sent 0 final reports, not 1)
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 6, done 6 of 6; aggregate SHA-256 dc0107bc910818d4afacc8c3267974e568f4ec2d0dc572fddf639b326aa7d236 (not for comparison: the run is not COMPLETE)
+    elapsed 1.8 s (beyond the ceiling 0.0 s); task time median 0.47 s (shortest 0.34, longest 0.55); CPU to wall 1.00 (information only); about 769 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 3, expected 3
+    ok   the output says 'sent 0 final reports, not 1'
+    ok   the output says 'RESULT: FAILED'
+  missing_final: PASS
+CASE changed_final_mask: A final report with other allowed processors: FAILED.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 3 (1.6 s)
+    record: /tmp/probe_changed_final_mask_w4y6pfeq/R.json
+    RESULT: FAILED (worker 0: its allowed processors after the work were 0x000002 (1), not 0x000003 (0-1); worker 1: its allowed processors after the work were 0x000002 (1), not 0x000003 (0-1))
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 6, done 6 of 6; aggregate SHA-256 dc0107bc910818d4afacc8c3267974e568f4ec2d0dc572fddf639b326aa7d236 (not for comparison: the run is not COMPLETE)
+    elapsed 1.4 s (beyond the ceiling 0.0 s); task time median 0.36 s (shortest 0.33, longest 0.44); CPU to wall 1.00 (information only); about 1000 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 3, expected 3
+    ok   the output says 'its allowed processors after the work were'
+    ok   the output says 'RESULT: FAILED'
+  changed_final_mask: PASS
+CASE exit_after_final: A non-zero exit after a well-formed final report: FAILED.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 3 (1.5 s)
+    record: /tmp/probe_exit_after_final_5kyyfxu4/R.json
+    RESULT: FAILED (worker 0 exited with code 3, not 0; worker 1 exited with code 3, not 0)
+    ended: worker 0 exit 3, worker 1 exit 3
+    tasks given out 6, done 6 of 6; aggregate SHA-256 dc0107bc910818d4afacc8c3267974e568f4ec2d0dc572fddf639b326aa7d236 (not for comparison: the run is not COMPLETE)
+    elapsed 1.3 s (beyond the ceiling 0.0 s); task time median 0.37 s (shortest 0.34, longest 0.43); CPU to wall 0.99 (information only); about 981 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 3, expected 3
+    ok   the output says 'exited with code 3, not 0'
+    ok   the output says 'RESULT: FAILED'
+  exit_after_final: PASS
+CASE identity_fault: A worker whose reported process ID is not its own: FAILED before any placement; never ended by force.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 3 (0.3 s)
+    FAILED: worker 1: IDENTITY FAULT: {'pid_recorded': 910, 'pid_reported': 100910}
+    record: /tmp/probe_identity_fault_8vw8q32c/R.json
+    RESULT: FAILED (worker 1: IDENTITY FAULT: {'pid_recorded': 910, 'pid_reported': 100910})
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 0, done 0 of 6; aggregate SHA-256 None (not for comparison: the run is not COMPLETE)
+    elapsed 0.2 s (beyond the ceiling 0.0 s)
+    ok   exit code 3, expected 3
+    ok   the output says 'IDENTITY FAULT'
+    ok   the output says 'RESULT: FAILED'
+    ok   the output does not say 'ended through its own handle'
+    ok   the output does not say 'TASKS: given out'
+    ok   no worker ended by force
+    ok   both workers asked, both exit 0
+  identity_fault: PASS
+CASE owner_stop_startup: Ctrl+C during startup: STOPPED; the workers asked to stop; no task given out.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 4 (0.3 s)
+    Ctrl+C: the owner has asked the run to stop; no more tasks will be given out.
+    record: /tmp/probe_owner_stop_startup_7y4w6gs_/R.json
+    RESULT: STOPPED (the owner stopped the run)
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 0, done 0 of 6; aggregate SHA-256 None (not for comparison: the run is not COMPLETE)
+    elapsed 0.1 s (beyond the ceiling 0.0 s)
+    ok   exit code 4, expected 4
+    ok   the output says 'Ctrl+C'
+    ok   the output says 'RESULT: STOPPED'
+    ok   the output does not say 'TASKS: given out'
+    ok   every worker is gone
+  owner_stop_startup: PASS
+CASE owner_stop_ending: Ctrl+C while the workers are being ended after a run whose tasks were all done: STOPPED, not COMPLETE.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 4 (1.5 s)
+    record: /tmp/probe_owner_stop_ending_spwoeazl/R.json
+    RESULT: STOPPED (the owner stopped the run while it was ending)
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 6, done 6 of 6; aggregate SHA-256 dc0107bc910818d4afacc8c3267974e568f4ec2d0dc572fddf639b326aa7d236 (not for comparison: the run is not COMPLETE)
+    elapsed 1.3 s (beyond the ceiling 0.0 s); task time median 0.36 s (shortest 0.33, longest 0.41); CPU to wall 0.99 (information only); about 1000 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 4, expected 4
+    ok   the output says 'while it was ending'
+    ok   the output says 'RESULT: STOPPED'
+  owner_stop_ending: PASS
+CASE second_start_fails: The second worker cannot start: a fault of the program; the started worker is asked, not forced.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 3 (0.3 s)
+    FAILED: a fault of this program: OSError: planted: the second worker could not be started (line 175, start_fails); its workers are asked to stop, not ended by force
+    record: /tmp/probe_second_start_fails_t5swbc_t/R.json
+    RESULT: FAILED (a fault of this program: OSError: planted: the second worker could not be started (line 175, start_fails))
+    ended: worker 0 exit 0
+    tasks given out 0, done 0 of 6; aggregate SHA-256 None (not for comparison: the run is not COMPLETE)
+    elapsed 0.1 s (beyond the ceiling 0.0 s)
+    ok   exit code 3, expected 3
+    ok   the output says 'a fault of this program'
+    ok   the output says 'planted: the second worker'
+    ok   the output says 'not ended by force'
+    ok   the output says 'ended: worker 0 exit 0'
+    ok   the output does not say 'ended through its own handle'
+    ok   worker 1 is registered, never started, and not waited for
+  second_start_fails: PASS
+CASE parent_fault: A fault of the program itself after the workers started: FAILED; workers asked to stop, never forced.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 3 (0.3 s)
+    FAILED: a fault of this program: ZeroDivisionError: planted: a fault of the program itself (line 188, place_fails); its workers are asked to stop, not ended by force
+    record: /tmp/probe_parent_fault_t9x6ygy2/R.json
+    RESULT: FAILED (a fault of this program: ZeroDivisionError: planted: a fault of the program itself (line 188, place_fails))
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 0, done 0 of 6; aggregate SHA-256 None (not for comparison: the run is not COMPLETE)
+    elapsed 0.2 s (beyond the ceiling 0.0 s)
+    ok   exit code 3, expected 3
+    ok   the output says 'a fault of this program: ZeroDivisionError'
+    ok   the output says 'not ended by force'
+    ok   the output does not say 'ended through its own handle'
+    ok   the fault recorded; no worker forced
+    ok   every worker is gone
+  parent_fault: PASS
+CASE ceiling_startup: The ceiling comes while the workers are starting: INCOMPLETE; nothing given out.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 2 --task-limit 1 --out R.json --label R  ->  exit 5 (3.3 s)
+    INCOMPLETE: the ceiling came while waiting for worker 0's 'ready'
+    record: /tmp/probe_ceiling_startup_toppcsqc/R.json
+    RESULT: INCOMPLETE (the ceiling came while waiting for worker 0's 'ready')
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 0, done 0 of 6; aggregate SHA-256 None (not for comparison: the run is not COMPLETE)
+    elapsed 3.2 s (beyond the ceiling 1.2 s)
+    ok   exit code 5, expected 5
+    ok   the output says 'INCOMPLETE: the ceiling came'
+    ok   the output says 'RESULT: INCOMPLETE'
+    ok   the output does not say 'TASKS: given out'
+  ceiling_startup: PASS
+CASE ceiling_in_flight: The ceiling during the work: no task given out once less than the task limit is left; the tasks in hand
+  $ probe run --workers 2 --spread auto --tasks 1000 --ceiling 5 --task-limit 2 --out R.json --label R  ->  exit 5 (3.6 s)
+    CEILING: no task was given out after 3 s (984 not given out); the tasks in hand finished.
+    record: /tmp/probe_ceiling_in_flight_vecmjzkc/R.json
+    RESULT: INCOMPLETE (the ceiling of 5 s left too little time for another task)
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 16, done 16 of 1000; aggregate SHA-256 2f0e6242baaeaeb74938e41a47547060c9df4ae5e058dc47cf187c0d941f8bd4 (not for comparison: the run is not COMPLETE)
+    elapsed 3.4 s (beyond the ceiling 0.0 s); task time median 0.38 s (shortest 0.33, longest 0.51); CPU to wall 0.99 (information only); about 953 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 5, expected 5
+    ok   the output says 'CEILING: no task was given out'
+    ok   the output says 'RESULT: INCOMPLETE'
+    ok   every task given out finished (16)
+    ok   elapsed 3.39 s with a 5 s ceiling (the ending included; beyond the ceiling 0.00 s)
+  ceiling_in_flight: PASS
+CASE refusals: Every refusal before any worker starts.
+  $ probe run --workers 1 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 2 (0.2 s)
+    REFUSED: --workers 1: a run needs 2 to 2 workers on this PC
+    ok   exit code 2, expected 2
+    ok   the output says 'a run needs 2 to'
+    ok   the output does not say 'APPLIED'
+  $ probe run --workers 3 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 2 (0.2 s)
+    REFUSED: --workers 3: a run needs 2 to 2 workers on this PC
+    ok   exit code 2, expected 2
+    ok   the output says 'a run needs 2 to'
+    ok   the output does not say 'APPLIED'
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out sub/R.json --label sub/R  ->  exit 2 (0.2 s)
+    REFUSED: --out 'sub/R.json' must be a plain file name ending .json (no folder, drive or stream)
+    ok   exit code 2, expected 2
+    ok   the output says 'must be a plain file name'
+    ok   the output does not say 'APPLIED'
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.txt --label   ->  exit 2 (0.1 s)
+    REFUSED: --out 'R.txt' must be a plain file name ending .json (no folder, drive or stream)
+    ok   exit code 2, expected 2
+    ok   the output says 'must be a plain file name'
+    ok   the output does not say 'APPLIED'
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 721 --task-limit 10 --out R.json --label R  ->  exit 2 (0.1 s)
+    REFUSED: --ceiling must be above 0 and at most 720 s, --task-limit above 0, at most 60 s and below the ceiling, --tasks 1 to 50000
+    ok   exit code 2, expected 2
+    ok   the output says '--ceiling must be'
+    ok   the output does not say 'APPLIED'
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 100 --task-limit 61 --out R.json --label R  ->  exit 2 (0.1 s)
+    REFUSED: --ceiling must be above 0 and at most 720 s, --task-limit above 0, at most 60 s and below the ceiling, --tasks 1 to 50000
+    ok   exit code 2, expected 2
+    ok   the output says '--ceiling must be'
+    ok   the output does not say 'APPLIED'
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 10 --task-limit 10 --out R.json --label R  ->  exit 2 (0.1 s)
+    REFUSED: --ceiling must be above 0 and at most 720 s, --task-limit above 0, at most 60 s and below the ceiling, --tasks 1 to 50000
+    ok   exit code 2, expected 2
+    ok   the output says '--ceiling must be'
+    ok   the output does not say 'APPLIED'
+  $ probe run --workers 2 --spread auto --tasks 0 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 2 (0.2 s)
+    REFUSED: --ceiling must be above 0 and at most 720 s, --task-limit above 0, at most 60 s and below the ceiling, --tasks 1 to 50000
+    ok   exit code 2, expected 2
+    ok   the output says '--ceiling must be'
+    ok   the output does not say 'APPLIED'
+  $ probe run --workers 2 --spread auto --tasks 50001 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 2 (0.1 s)
+    REFUSED: --ceiling must be above 0 and at most 720 s, --task-limit above 0, at most 60 s and below the ceiling, --tasks 1 to 50000
+    ok   exit code 2, expected 2
+    ok   the output says '--ceiling must be'
+    ok   the output does not say 'APPLIED'
+  $ probe topology --out T.json  ->  exit 2 (0.1 s)
+    REFUSED: this is not 64-bit Windows: there is no layout to read
+    ok   exit code 2, expected 2
+    ok   the output says 'not 64-bit Windows'
+    ok   the output does not say 'APPLIED'
+  $ probe run --workers 2  ->  exit 2 (0.1 s)
+    ok   exit code 2, expected 2
+    ok   the output says 'required'
+    ok   the output does not say 'APPLIED'
+    ok   no record written by any refusal
+  refusals: PASS
+CASE record_write_fails: The record cannot be written: a run whose checks all passed is FAILED.
+  $ probe run --workers 2 --spread auto --tasks 6 --ceiling 60 --task-limit 10 --out R.json --label R  ->  exit 3 (1.5 s)
+    RECORD NOT WRITTEN (PermissionError: planted: the record cannot be written)
+    RESULT: FAILED (the record could not be written)
+    ended: worker 0 exit 0, worker 1 exit 0
+    tasks given out 6, done 6 of 6; aggregate SHA-256 dc0107bc910818d4afacc8c3267974e568f4ec2d0dc572fddf639b326aa7d236 (not for comparison: the run is not COMPLETE)
+    elapsed 1.3 s (beyond the ceiling 0.0 s); task time median 0.35 s (shortest 0.33, longest 0.38); CPU to wall 0.99 (information only); about 1042 tasks would keep 2 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+    ok   exit code 3, expected 3
+    ok   the output says 'RECORD NOT WRITTEN'
+    ok   the output says 'the record could not be written'
+    ok   the output says 'RESULT: FAILED'
+  record_write_fails: PASS
+CASE selftest: The probe's selftest passes here (with NumPy).
+  $ probe selftest  ->  exit 0 (1.2 s)
+    SELFTEST: PASS
+    ok   exit code 0, expected 0
+    ok   the output says 'SELFTEST: PASS'
+  selftest: PASS
+CASE selftest_partial: Without NumPy the selftest is PARTIAL, exit 1, not PASS.
+  $ probe selftest  ->  exit 1 (0.2 s)
+    SELFTEST: PARTIAL
+    ok   exit code 1, expected 1
+    ok   the output says 'SELFTEST: PARTIAL'
+    ok   the output does not say 'SELFTEST: PASS'
+  selftest_partial: PASS
+TESTS: 20 of 20 cases passed
