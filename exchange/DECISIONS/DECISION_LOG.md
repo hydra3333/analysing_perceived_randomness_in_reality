@@ -15605,3 +15605,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the runner's report `outbox\REPORT_T035.md` (the owner pushes it); then Claude reads it, records the result
   and writes TASK_T036 from its timings.
 - Next numbers: EX_334 (Claude's); entry 699; RAT-152; task T036.
+
+## 699. 5 December 2026, 13:38 - TASK_T035 STOP at step 8: the cause, the gate corrected; TASK_T036 written
+
+- **TASK_T035's report (`outbox/REPORT_T035.md`, commit `2c748fb`, pushed by the owner):** STOP at step 8. Steps 1 to
+  7 passed: **the proof, `RESULT: SAME`** for both games at 4 workers (the rebuild 2003 s; the stored results'
+  environment the same, Python 3.15.2 and 88 packages). Step 8, the reports: POWERBALL all the same; OZLOTTO all the
+  same but draw 1711 (16 ranking files different, its two next-draw print-outs gone). The owner rebooted, then
+  switched to Fable for the cause.
+- **The cause (Claude, reproduced in the cloud):** 53 OZLOTTO forecasts for draw 1711 had been made before its result
+  was on file; the rebuild remade them with the result on file, so they are marked made after (step 7's allowed
+  `MADE_LATER`, used exactly 53 times), and the reports print that mark (the made before/after counts; the next-draw
+  print-out exists only for a draw forecast before its result). Known behaviour of every rebuild (entries 412, 413).
+  The gate's report comparison did not allow for it: Claude's miss; the rehearsals had no such forecast. Not a fault
+  of the build.
+- **Corrected (gate only, blob `9b7dfc9d`;
+  `exchange/Claude_Multiprocessing_C05_T035_Stop_And_T036_v0_1_20261205.md`):** the comparison finds the moved marks,
+  checks that the system's own report maker gives the files on disk, puts the backup's marks back in memory, remakes
+  those draws' reports and requires the backup's bytes and names; a new `resume-check` proves the scratch tree is
+  exactly as its job left it. **TASK_T036 written:** carries on from T035's step 8 in the same folder, no second
+  rebuild. The launcher task accepted as T036 becomes TASK_T037. Nothing under `a_p_r_i_r_DEV/` changed; nothing has
+  run.
+- Next: the reviewer's focused review of the gate's change and T036; then the owner's separate GO to run T036. H-1 v39
+  (candidate, not yet ratified) names T036 as the launcher task: corrected at its ratification.
+- Next numbers: EX_334 (Claude's); entry 700; RAT-152; task T037.

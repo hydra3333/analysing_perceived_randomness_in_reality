@@ -1,4 +1,4 @@
-"""TASK_T035's program: the proof of the multiprocessing build on the accepted results (C05), in the scratch folder.
+"""The program of TASK_T035 and TASK_T036: the multiprocessing build proved on the accepted results (C05).
 
 What this file is for
     The multiprocessing build (RAT-140, slices S1 to S6) must give the science the trees hold. The owner's
@@ -37,7 +37,15 @@ How it is run (TASK_T035.md gives each command in full; always <DEV's python.exe
                                           ranking report and companion text the same bytes once the folder of the
                                           tree that made them is put for the other's (in a workbook, also the width
                                           of the columns that hold that folder); the OV-1 and next-draw print-outs
-                                          present, not judged (they print when and where each forecast was made)
+                                          present, not judged (they print when and where each forecast was made).
+                                          Where the rebuild marked forecasts "made after their result" that the
+                                          backup has as made before (MADE_LATER), the reports that count them are
+                                          made again in memory with the backup's marks put back and must then be
+                                          the backup's, byte for byte
+    resume-check <repository> <list> <tree> <backups>
+                                          before a later task carries on in the scratch tree (TASK_T036): no lock;
+                                          the tree exactly as its research job left it (against that job's own
+                                          backup "after job"); its software the repository's committed software
     manifest <tree> <file>                the size and SHA-256 of every file of the tree, kept in the scratch folder
     check-after-all <tree> <file>         after `Run_Reports ALL --workbooks`: against that manifest, nothing
                                           changed but report files added for the new coverage; the coverage whole;
@@ -60,6 +68,8 @@ Which of the project's own modules it uses (all from the scratch tree, never fro
     reporting.hit_rates, reporting.method_reports           the checks of `seed`, `compare-reports` and
                                                             `check-after-all` (the system's own rules: load_game,
                                                             staleness, expected_files, scored_draws)
+    reporting.report_draws, reporting.measures, reporting.method_table
+                                                            `compare-reports`: the reports made again in memory
     research.backup, research.settings                     `backup`
     research.work_pool                                     `run --ipc` (its pickler is counted)
     deploy/compare_science_with_backup.py                  `compare-science`, and the job log's environment
@@ -67,7 +77,8 @@ Which of the project's own modules it uses (all from the scratch tree, never fro
     REHEARSAL_HELPER (beside this file)                    the scratch checks and the copying
 
 What uses it
-    CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T035.md.
+    CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T035.md (which stopped at its step 8: its comparison did not yet
+    allow for MADE_LATER) and TASK_T036.md (which carries on from there in the same scratch folder).
 """
 from __future__ import annotations
 
@@ -681,6 +692,100 @@ def load_tree_game(tree: Path, game_id: str):
     return records, inventory.read_inventory(printouts_folder(tree, game_id)), report_settings.read_settings(tree)
 
 
+def draws_in_words(draws) -> str:
+    """A few draw numbers in words: '1711', '1709, 1710, 1711', or '1650 to 1711' for more than five."""
+    draws = sorted(draws)
+    if len(draws) > 5:
+        return f'{draws[0]} to {draws[-1]}'
+    return ', '.join(str(draw) for draw in draws) or 'none'
+
+
+def draw_of_name(name: str) -> int:
+    """The draw a ranking file belongs to, from its name: 1160 for 'rankings/d01160/rank_POWERBALL_d01160.xlsx'."""
+    return int(name.split('/')[1][1:])
+
+
+def marks_of(lines) -> dict:
+    """{target: made before its result was on file (True) or after (False)} of a forecast list's lines (bytes or
+    text lines of forecasts.jsonl; the header line is passed over)."""
+    marks = {}
+    for line in lines:
+        record = json.loads(line)
+        if record.get('line') == 'TARGET':
+            marks[record['content']['target']] = not record['envelope'].get('target_result_on_file')
+    return marks
+
+
+def marks_moved(tree: Path, archive, names, game_id: str) -> dict:
+    """The forecasts the rebuild marked "made after the result" that the backup has as "made before" (the science
+    comparison's allowed difference MADE_LATER): {method identity: set of targets}. Refuses (helper.Refused) a
+    mark that moved the other way, or a list or line that is in one and not the other (the science comparison
+    judges those; this is only a guard)."""
+    top = f'{RESEARCH}/{game_id}/variants/'
+    moved = {}
+    for name in sorted(n for n in names if n.startswith(top) and n.endswith('/forecasts.jsonl')):
+        identity = '/'.join(name[len(top):].split('/')[:2])
+        path = tree / name
+        if not path.is_file():
+            raise helper.Refused(f'{game_id}: {identity}: its forecast list is in the backup and not in the tree.')
+        old = marks_of(archive.read(name).splitlines())
+        new = marks_of(path.read_bytes().splitlines())
+        if set(old) != set(new):
+            raise helper.Refused(f'{game_id}: {identity}: its forecast list has other targets than the backup\'s.')
+        back = sorted(target for target in old if new[target] and not old[target])
+        if back:
+            raise helper.Refused(f'{game_id}: {identity}: {len(back)} forecasts are marked made before their result '
+                                 f'in the tree and after it in the backup (first: draw {back[0]}).')
+        targets = {target for target in old if old[target] and not new[target]}
+        if targets:
+            moved[identity] = targets
+    return moved
+
+
+def with_old_marks(records, moved: dict) -> int:
+    """Put back, in this process's copy of a game's records only (nothing is written), the "made before its
+    result was on file" mark of each forecast in moved. Returns how many were put back."""
+    count = 0
+    for state in records.states:
+        for target in moved.get(state.variant.identity, ()):
+            state.targets[target].result_on_file = False
+            count += 1
+    return count
+
+
+def remade(records, settings, draws, with_book) -> dict:
+    """The ranking files of the draws given, made in this process by the system's own report maker from the
+    records as they are in memory (report_draws.make_draw: bytes only, nothing written), prepared as
+    report_job.make_rankings prepares them. with_book: the draws that keep a workbook.
+    Returns {name from the reports folder: bytes}; raises helper.Refused if any could not be made."""
+    from reporting import fair_laws, measures, method_table, report_draws, report_job
+    from reporting.track_table import TrackTable
+    game_id = records.game_id
+    laws = fair_laws.laws_of_game(game_id)
+    snapshots = list(TrackTable(records).snapshots(draws))
+    history = method_table.MethodHistory(records)
+    asked = set()
+    for draw, rows in snapshots:
+        asked |= measures.requests_of(laws, rows)
+    for draw, rows in snapshots:
+        asked |= method_table.requests_of(history, laws, [rows])
+    answers = fair_laws.answer(laws, asked)
+    text_sorts, method_sorts = settings.sorts_with_text(laws), settings.method_sorts_with_text(laws)
+    files = {}
+    for draw, rows in snapshots:
+        expected = report_job.expected_files(game_id, draw, settings, laws, draw in with_book)
+        kinds = sorted(kind for kind, names in expected.items() if names)
+        made = report_draws.make_draw(records, history, draw, rows, answers, kinds, text_sorts, method_sorts)
+        failures = [made['failure']] + [part['failure'] for part in made['kinds'].values()]
+        if any(failure is not None for failure in failures):
+            raise helper.Refused(f'{game_id} draw {draw}: its reports could not be made again in memory.')
+        for part in made['kinds'].values():
+            files.update(part['files'])
+        if set(files) & set().union(*expected.values()) != set().union(*expected.values()):
+            raise helper.Refused(f'{game_id} draw {draw}: making its reports again gave other files than expected.')
+    return files
+
+
 def compare_reports(tree: Path, backups: Path) -> int:
     """Compare the tree's reports with those of the backup made before the rebuild: first the tree's own reports
     by the system's rules (current by its staleness rule, whole by report_state), then the same coverage as the
@@ -689,6 +794,14 @@ def compare_reports(tree: Path, backups: Path) -> int:
     tree that made the backup's is put for this tree's (in a workbook, also the width of each column holding that
     folder). The OV-1 and next-draw print-outs are present in both but not judged: they print when and where each
     forecast was made, which a rebuild moves and the science comparison allows field by field.
+    One thing a rebuild changes that the reports show (decision log entry 412; the science comparison's allowed
+    difference MADE_LATER): a forecast made before its result was on file is, made again, marked made after it.
+    The ranking reports of a draw at or after such a forecast's target count it, and a next-draw print-out exists
+    only for a draw forecast before its result. Those reports are judged exactly all the same: the marks the
+    backup has are put back in this process's copy of the records (marks_moved, with_old_marks; nothing is
+    written), the system's own report maker makes those draws' files again in memory (remade), and they must be
+    the backup's files byte for byte; and the names the system's rules give for those records must be the
+    backup's names.
     backups: the folder that holds the one backup made before the rebuild. Returns 0 SAME, 1 DIFFERENT, 2 not
     compared."""
     tree, backup_path = helper.inside_scratch(tree), reference_backup(backups)
@@ -723,21 +836,51 @@ def compare_reports(tree: Path, backups: Path) -> int:
                   f'{"yes" if same_coverage else "NO"}')
             different |= not same_coverage
             new_names = {path.relative_to(folder).as_posix() for path in folder.rglob('*') if path.is_file()}
-            missing, unexpected = sorted(old_names - new_names), sorted(new_names - old_names)
             old_place = old['made_from']['tree'][1]
             new_place = noted.made_from['tree'][1]
             old_path, new_path = old_place.encode('utf-8'), new_place.encode('utf-8')
+            # The forecasts the rebuild marked made after their result; the draws whose ranking reports count them.
+            moved = marks_moved(tree, archive, names, game_id)
+            moved_count = sum(len(targets) for targets in moved.values())
+            moved_targets = sorted(set().union(*moved.values())) if moved else []
+            touched = sorted(draw for draw in noted.held if moved_targets and draw >= moved_targets[0])
+            again = {}
+            print(f'{game_id}: forecasts made before their result in the backup and marked made after it by the '
+                  f'rebuild (the science comparison\'s MADE_LATER): {moved_count}'
+                  + (f', of {len(moved)} methods, for draws {draws_in_words(moved_targets)}; ranking reports '
+                     f'that count them: those of {len(touched)} draws ({draws_in_words(touched)})'
+                     if moved else ''))
+            if moved:
+                latest = max(noted.held)
+                with_book = (set(noted.workbooks_asked) | {latest}) & set(touched)
+                as_now = remade(records, settings, touched, with_book)
+                on_disk_same = sum((folder / name).read_bytes() == data for name, data in as_now.items())
+                print(f'{game_id}: the report maker run in this process on the records as they are gives the files '
+                      f'on disk for those draws, byte for byte: {on_disk_same} of {len(as_now)}')
+                different |= on_disk_same != len(as_now)
+                put_back = with_old_marks(records, moved)
+                again = remade(records, settings, touched, with_book)
+                expected_names = (set(again) | {name for name in new_names if name.startswith(RANKINGS)
+                                                and draw_of_name(name) not in touched}
+                                  | expected_other_files(records, settings))
+                print(f'{game_id}: with those {put_back} marks put back (in memory only), the system\'s own report '
+                      f'maker made the reports of {len(touched)} draws again: {len(again)} files')
+            else:
+                expected_names = new_names
+            missing, unexpected = sorted(old_names - expected_names), sorted(expected_names - old_names)
             counts = {'rankings': [0, 0], 'texts': [0, 0], 'print-outs': [0, 0]}
             wrong, books, widths = [], 0, 0
-            for name in sorted(old_names & new_names):
+            for name in sorted(old_names & expected_names):
                 if name in SIDE_FILES:
                     continue
                 kind = ('rankings' if name.startswith(RANKINGS)
                         else 'print-outs' if name.startswith(PRINT_OUT_FOLDERS) else 'texts')
-                counts[kind][0] += 1
                 if kind == 'print-outs':
+                    counts[kind][0] += name in new_names
                     continue
-                was, now_bytes = archive.read(top + name), (folder / name).read_bytes()
+                counts[kind][0] += 1
+                was = archive.read(top + name)
+                now_bytes = again[name] if name in again else (folder / name).read_bytes()
                 if name.endswith('.xlsx'):
                     books += 1
                     differs, aside = workbook_differs(was, now_bytes, old_path, new_path)
@@ -748,23 +891,86 @@ def compare_reports(tree: Path, backups: Path) -> int:
                     wrong.append(name)
                 else:
                     counts[kind][1] += 1
+            by_marks = sum(data != (folder / name).read_bytes() for name, data in again.items())
             print(f'{game_id}: the folder of the tree that made the reports: in the backup {old_place}; in the '
                   f'tree {new_place}')
-            print(f'{game_id}: files by name: {len(old_names)} in the backup, {len(new_names)} in the tree; missing '
-                  f'in the tree {len(missing)}; not in the backup {len(unexpected)}')
+            only_old, only_new = sorted(old_names - new_names), sorted(new_names - old_names)
+            from reporting import printouts
+            explained = {name for target in moved_targets for name in printouts.next_draw_names(game_id, target)}
+            unexplained = sorted(set(only_old) - explained) + only_new
+            print(f'{game_id}: files by name: {len(old_names)} in the backup, {len(new_names)} in the tree; in the '
+                  f'backup only {len(only_old)}'
+                  + (' (each the next-draw print-out of a draw whose forecasts the rebuild marked made after its '
+                     'result)' if only_old and not set(only_old) - explained else '')
+                  + f'; in the tree only {len(only_new)}; not explained {len(unexplained)}; against the names the '
+                  f'system\'s rules give' + (' with the marks put back' if moved else '')
+                  + f': missing {len(missing)}; not in the backup {len(unexpected)}')
+            for name in unexplained[:10]:
+                print(f'  {name} (not explained)')
             for name in (missing + unexpected)[:10]:
-                print(f'  {name} ({"missing in the tree" if name in missing else "not in the backup"})')
+                print(f'  {name} ({"missing" if name in missing else "not in the backup"})')
             print(f'{game_id}: RANKING REPORTS: {counts["rankings"][0]} compared ({books} of them workbooks, member '
                   f'by member, {widths} column widths set aside, each of a column holding the tree\'s folder); the '
-                  f'same {counts["rankings"][1]}')
+                  f'same {counts["rankings"][1]}'
+                  + (f' ({len(again)} of them compared as made again with the marks put back; {by_marks} of those '
+                     f'are other bytes on disk, by the marks alone)' if moved else ''))
             print(f'{game_id}: companion texts (README, the CSVs\' column texts): {counts["texts"][0]} compared; the '
                   f'same {counts["texts"][1]}')
             print(f'{game_id}: OV-1 and next-draw print-outs: {counts["print-outs"][0]} present in both, not judged')
             for name in wrong[:10]:
                 print(f'  {name} (different)')
-            different |= bool(missing or unexpected or wrong)
+            different |= bool(missing or unexpected or wrong or unexplained)
     print('REPORTS: DIFFERENT' if different else 'REPORTS: SAME')
     return 1 if different else 0
+
+
+def resume_check(repository: Path, file_list: Path, tree: Path, backups: Path) -> int:
+    """Before a task carries on in a scratch tree an earlier task left: the scratch folder and every folder on the
+    way to the tree are ordinary folders; the tree holds no lock; the tree is exactly as its research job left it
+    (every file the job's own backup "after job" holds is the same bytes in the tree, and the tree holds no other
+    file, the settings of what a backup holds applied); and its software is the repository's committed software
+    (the list is `git ls-files a_p_r_i_r_DEV`), byte for byte. Read-only. Returns 0; raises helper.Refused."""
+    tree, backups = helper.inside_scratch(tree), helper.inside_scratch(backups)
+    real = Path(os.path.realpath(helper.SCRATCH_ROOT))
+    odd = [str(folder) for folder in [tree, *tree.parents]
+           if str(folder).startswith(str(helper.SCRATCH_ROOT)) and (folder.is_symlink()
+                                                                    or os.path.realpath(folder) != str(folder))]
+    print(f'real path of the scratch folder: {real}; folders on the way that are links or junctions: {odd}')
+    if os.path.normcase(str(real)) != os.path.normcase(str(helper.SCRATCH_ROOT)) or odd or not tree.is_dir():
+        raise helper.Refused(f'{tree} is not an ordinary folder under an ordinary {helper.SCRATCH_ROOT}.')
+    tree_imports(tree)
+    from research import backup as backup_rules
+    from research.tree_lock import LOCK_NAME, RECORDS_FOLDER
+    lock = tree / RECORDS_FOLDER / LOCK_NAME
+    print(f'the tree\'s lock file: {"PRESENT" if lock.exists() else "none"}')
+    if lock.exists():
+        raise helper.Refused(f'{lock} exists: a command is running in the tree, or one ended without releasing it.')
+    found = sorted(backups.glob('*_after_job.zip'))
+    if len(found) != 1:
+        raise helper.Refused(f'{backups} does not hold exactly one backup ending _after_job.zip.')
+    in_tree = set(backup_rules.files_to_back_up(tree))
+    with zipfile.ZipFile(found[0]) as archive:
+        held = {name for name in archive.namelist() if not name.endswith('/')}
+        unlike = sorted(name for name in held & in_tree if archive.read(name) != (tree / name).read_bytes())
+    gone, new = sorted(held - in_tree), sorted(in_tree - held)
+    print(f'the tree against its job\'s own backup {found[0].name}: {len(held)} files in the backup, {len(in_tree)} '
+          f'in the tree; changed {len(unlike)}, gone {len(gone)}, new {len(new)}')
+    for name in (unlike + gone + new)[:10]:
+        print(f'  {name}')
+    if unlike or gone or new:
+        raise helper.Refused('the scratch tree is not as its research job left it.')
+    names = [line.strip() for line in file_list.read_text(encoding='utf-8').splitlines() if line.strip()]
+    if not names or not all(name.startswith(helper.DEV_PREFIX) for name in names):
+        raise helper.Refused(f'{file_list} does not list files of {helper.DEV_PREFIX} only.')
+    other = [name for name in names
+             if not (tree / name[len(helper.DEV_PREFIX):]).is_file()
+             or (repository / name).read_bytes() != (tree / name[len(helper.DEV_PREFIX):]).read_bytes()]
+    print(f'the tree\'s software against the repository\'s committed software: {len(names)} files listed; different '
+          f'or missing {len(other)}')
+    if other:
+        raise helper.Refused(f'the scratch tree\'s software is not the repository\'s (first: {other[0]}).')
+    print('RESUME CHECK PASS')
+    return 0
 
 
 def manifest_of(tree: Path) -> dict:
@@ -902,6 +1108,9 @@ def main(arguments) -> int:
         keeping = commands.add_parser(name)
         keeping.add_argument('tree', type=Path)
         keeping.add_argument('file', type=Path)
+    resuming = commands.add_parser('resume-check')
+    for name in ('repository', 'file_list', 'tree', 'backups'):
+        resuming.add_argument(name, type=Path)
     for name in ('run', 'child'):
         running = commands.add_parser(name)
         running.add_argument('tree', type=Path)
@@ -931,6 +1140,8 @@ def main(arguments) -> int:
             return compare_reports(chosen.tree, chosen.backups)
         if chosen.command == 'manifest':
             return manifest(chosen.tree, chosen.file)
+        if chosen.command == 'resume-check':
+            return resume_check(chosen.repository, chosen.file_list, chosen.tree, chosen.backups)
         if chosen.command == 'check-after-all':
             return check_after_all(chosen.tree, chosen.file)
         if chosen.command == 'child':
