@@ -15765,3 +15765,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   example, and in `ENVIRONMENT.ini`; he asks for a specification for discussion with the reviewer, then the normal
   cycle. Claude suggests Fable (High) for it (design of a new part, the owner's standing rule).
 - Next numbers: EX_334 (Claude's); entry 709; RAT-154; task T040.
+
+## 709. 5 December 2026, 17:56 - the installs wait for the spreading; its specification written for discussion
+
+- **The owner (17:51), decided:** (1) **the installs wait until the spreading of workers exists** (one rebuild a tree
+  covers the multiprocessing build and the spreading); (2) in production the 3900X's trees run **8 workers**, the
+  i5-4670's **4** (each tree's own `workers` line in its `ENVIRONMENT.ini`, written by hand; absent means 2); (3) **if
+  the Fable allowance runs out, Opus carries on from where Fable left off, and the reviewer is told so that it is
+  extra vigilant in that review.** He switched to Fable for the specification.
+- **Written (Claude, on Fable): `exchange/Claude_Worker_Spreading_Specification_v0_1_20261205.md`**, a candidate for
+  the reviewer's discussion, then the normal cycle. Entry 707's rules in full (the cache groups read with `ctypes`;
+  the workers dealt over them in a far-apart order so that chiplets fill evenly without knowing them; a worker's mask
+  its whole group; `spread = auto|off`, auto when absent; nothing placed with one group, several processor groups or
+  off Windows; failure said, never fatal); the 3900X worked through; the comments required, with the text for
+  `ENVIRONMENT.example.ini`; the build as one module and one hook in `work_pool.py`, placed by the parent through the
+  worker's process handle; the tests; and the order: the paper, a probe of the real layout (TASK_T040), the build,
+  `work_pool.py`'s Windows gate again, a real-data proof at 8 workers spread (which also qualifies 8), a measured pair
+  off against auto, TASK_T038, the installs.
+- **Where it departs from entry 707, for the owner to decide (each with Claude's recommendation):** D1, Intel
+  processors with performance and efficiency cores are left unplaced (one cache, no chiplets, no such PC to try it
+  on); D3, Windows only. Also D2: the job's own process is not placed. Stated plainly in it: the purpose is heat, not
+  speed (at 8 workers each draw took barely longer than at 4).
+- Next: the reviewer's discussion of the specification. Nothing is built or run on its strength.
+- Next numbers: EX_334 (Claude's); entry 710; RAT-154; task T040 (the probe).
