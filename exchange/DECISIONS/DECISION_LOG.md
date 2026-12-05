@@ -15806,3 +15806,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   program's bounds; and three owner questions (OQ1 A and B back to back, OQ2 12 workers later and dry-run only now,
   OQ3 relay the brief first).
 - Next: the reviewer's turn 3. Next numbers: EX_334 (Claude's); entry 711; RAT-154; task T040.
+
+## 711. 5 December 2026, 20:23 - the owner's answers to OQ1 to OQ3 (worker spreading)
+
+- **OQ1: YES** to Claude's recommendation: on the 3900X, a short unspread run (A) then a spread run (B), same invented
+  work, 8 workers, about 8 minutes each with a cool-down between, the owner watching both CCDs.
+- **OQ2:** investigate at **8 now**, to see how the workers are spread over the CCDs and CCXs (expected 2 per CCX, 4
+  CCXs); 12 later. **The design must allow any worker count, including uneven ones (for example 9)**: the planner
+  handles every count, proved by dry-run plans. (Note: on the 3900X's four groups, counts of 8 and 12 split evenly
+  over the CCDs whatever the mapping, and 9 gives 5 and 4 whatever the mapping; counts that leave 2 over after a whole
+  round (2, 6, 10) are the ones that need the CCX-to-CCD pairing.)
+- **OQ3:** the research brief to GAIS first, then iterate, "remembering GAIS often gets things wrong but can possibly
+  turn up some OK research": its findings are leads to be checked, not answers.
+- Nothing has yet been sent to the reviewer about turn 2; the owner relays it with these answers.
+- Next numbers: EX_334 (Claude's); entry 712; RAT-154; task T040.
