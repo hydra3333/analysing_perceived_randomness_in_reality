@@ -15592,3 +15592,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the owner's separate GO to run T035 (the reviewer said it may follow this correction once checked); then
   TASK_T036. H-1 v38 is behind (S5, S6, RAT-147 to RAT-151): its refresh is proposed to the owner.
 - Next numbers: EX_334 (Claude's); entry 698; RAT-152; task T036.
+
+## 698. 5 December 2026, 11:30 - TASK_T035 FINAL PASS; the owner's GO to run it
+
+- **The reviewer (11:25, `exchange/ChatGPT_Multiprocessing_C05_T035_Round2_Recheck_v0_1_20261205.md`, commit
+  `8a7b3ce`):** TASK_T035 r2 FINAL PASS; the gate's blob (`c2b95ef3`) verified independently; all findings closed;
+  T036 retained.
+- **The owner (11:25): "good work, GO."** His GO to run TASK_T035 on his PC, by the local runner, in
+  `D:\DELETE_ME\a_p_r_i_r\T035` only, as the task r2 is written (commit `8a7b3ce` or later, with the task and its gate
+  unchanged; step 1 checks the gate's blob). It authorises that task alone: no install, no run in a real tree, no
+  other task. He watches the PC's temperatures for the first half hour of the rebuild; a power-off is a STOP.
+- Next: the runner's report `outbox\REPORT_T035.md` (the owner pushes it); then Claude reads it, records the result
+  and writes TASK_T036 from its timings.
+- Next numbers: EX_334 (Claude's); entry 699; RAT-152; task T036.
