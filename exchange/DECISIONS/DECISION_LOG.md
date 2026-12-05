@@ -15711,3 +15711,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   18,945 report files must be byte for byte what 4 workers made. No program changed.
 - Next: the reviewer's read of T039; the owner's GO to run it; TASK_T038 (the launchers) prepared for review.
 - Next numbers: EX_334 (Claude's); entry 705; RAT-152; task T040.
+
+## 705. 5 December 2026, 17:10 - H-2 v40 RATIFIED (RAT-152); Claude's handovers ratified as written (RAT-153, standing)
+
+- **RATIFIED as RAT-152 (the owner, 17:09: "ratified"):** H-2 v40, the reviewer's handover, and its introductory blurb
+  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v40_20261205.md`, SHA-256 `a627b311f2364e6a...`; blurb
+  `80e8b63fa9d10a91...`; commits `2fdce1c`, `2d4165c`, written by the reviewer after C05's real-data PASS and its T039
+  review `2ac5d27`). It replaces H-2 v39 (RAT-147), which is history.
+- **RATIFIED as RAT-153, a standing rule (the owner, 17:09):** "from now on until I perhaps change it for future
+  handovers after that, all handovers you generate are ratified": every handover Claude writes (H-1 and its blurb) is
+  ratified when committed into `doc/HANDOVER/`, and is recorded so, until the owner changes this rule. The H-1 refresh
+  stays where he put it (entry 704): after the reviewer's verdict and the installs.
+- **The reviewer's T039 review (`2ac5d27`): FINAL PASS.** The owner's GO to run T039 is not yet given.
+- Next numbers: EX_334 (Claude's); entry 706; RAT-154; task T040.
