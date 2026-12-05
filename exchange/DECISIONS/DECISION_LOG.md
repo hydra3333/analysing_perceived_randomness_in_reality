@@ -15871,3 +15871,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   runner set up.
 - Next: the reviewer's turn 7; then the owner's GO to build the program. Next numbers: EX_334 (Claude's); entry 715;
   RAT-154; task T040.
+
+## 715. 5 December 2026, 21:09 - the owner runs the i5's investigation commands himself
+
+- **The owner (21:09), C6-02 settled:** on the i5-4670 he runs the investigation program's commands (P and S) himself
+  when the time comes, with Claude telling him exactly how; no runner is set up there. He has relayed Claude's turn 6
+  to the reviewer.
+- Next numbers: EX_334 (Claude's); entry 716; RAT-154; task T040.
