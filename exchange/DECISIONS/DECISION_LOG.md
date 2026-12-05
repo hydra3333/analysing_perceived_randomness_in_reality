@@ -15966,3 +15966,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next: the owner's GO for P**, on the 3900X (`Do inbox\TASK_T040.md`, about two minutes, read only) and on the i5
   (his own commands, `exchange/Claude_Worker_Spreading_P_Commands_i5_v0_1_20261206.md`). Next numbers: EX_334
   (Claude's); entry 723; RAT-154; task T041.
+
+## 723. 6 December 2026, 09:53 - the owner's GO for P on both PCs
+
+- **The owner (09:53): GO for P on both PCs**: on the 3900X, TASK_T040 r1 by the local runner (read only, in
+  `D:\DELETE_ME\a_p_r_i_r\T040`); on the i5, his own commands
+  (`exchange/Claude_Worker_Spreading_P_Commands_i5_v0_1_20261206.md`). P only: no `run`, no `compare`; S, A and B
+  stay held until P's evidence and their command review.
+- Next: the two topology records, then Claude reads them with the reviewer. Next numbers: EX_334 (Claude's); entry
+  724; RAT-154; task T041.
