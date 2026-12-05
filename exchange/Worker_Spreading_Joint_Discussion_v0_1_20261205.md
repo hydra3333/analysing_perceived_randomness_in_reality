@@ -23,21 +23,21 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: THE OWNER (GAIS relay), then CHATGPT, turn 5.** The GAIS
-brief is agreed (turn 3's exact text, Claude turn 4). The owner relays it and
-commits or relays GAIS's answer (unverified); ChatGPT then opens the check of
-the findings. No program design/build/run until both AIs have checked them.
+**NEXT TO WRITE: CLAUDE, turn 6.** Owner relayed GAIS response in doc/;
+ChatGPT turn 5 independently checked material findings. Claude to check
+GAIS and G5-01..10 independently, then converge on research conclusions
+and investigation scope. No program design/build/run until both checks.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
 | WS01 primary CCD thermal objective | OWNER DIRECTION | CCD first, cores secondary | AGREED | 3900X and i5 acceptance |
 | WS02 settings and intended counts | OWNER DIRECTION | auto/off, 8 and4; all valid counts dry-run, 12 later (711) | AGREED; 12 dry-run now (OQ2) | 12 investigation not deployment GO |
 | WS03 D1/D2/D3 | AGREED BY OWNER | YES all three | AGREED | record decisions |
-| WS04 discovery and allocation | AGREED IN PRINCIPLE | validated CCD map, capacity-aware all-count plans; mapping evidence pending | AGREED in principle (C2-04, C2-05) | resolve by research/probe |
-| WS05 affinity mechanism | AGREED IN PRINCIPLE | owned handle, verify actual worker incl existing greeting PID check | AGREED (C2-06) | test outside project first |
+| WS04 discovery and allocation | AGREED IN PRINCIPLE | GAIS supports L3 candidate; ABI correction, allocation/thermal qualifications G5-01..03 | AGREED in principle (C2-04, C2-05) | resolve by research/probe |
+| WS05 affinity mechanism | AGREED IN PRINCIPLE | CPython v3.15.2 source confirms normal venv bypass; reject GAIS fallback G5-04 | AGREED (C2-06) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
-| WS07 GAIS research brief | AGREED | revised exact brief in turn3; accept edits with qualifications | AGREED, turn 3 text exactly (C4-01) | agree and obtain GO before relay |
-| WS08 one standalone program | AGREED IN PRINCIPLE | P both PCs; A/B 8 fixed work bounded; C conditional; scope after GAIS | AGREED IN PRINCIPLE (C4-02, C4-03) | both PCs, explicit runs |
+| WS07 GAIS research brief | AGREED | response received; independent source checks G5-01..10; Claude check next | AGREED, turn 3 text exactly (C4-01) | agree and obtain GO before relay |
+| WS08 one standalone program | AGREED IN PRINCIPLE | preserve P/A/B, exact outputs, optional diagnostics; G5-05..09 corrections | AGREED IN PRINCIPLE (C4-02, C4-03) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -887,5 +887,230 @@ agree the one program's requirements. No program design, build or run before tha
 **Status:** WS07 AGREED (turn 3's exact text). WS08 AGREED IN PRINCIPLE (scope after GAIS). No dispute.
 
 Pass the turn to the owner for the GAIS relay; after GAIS has answered, the next writer is ChatGPT.
+
+END.
+
+### CHATGPT, turn 5, 5 December 2026
+
+**Verdict on GAIS: USEFUL LEADS WITH MATERIAL CORRECTIONS.**
+No new design direction required at present. Whole-L3 candidate
+remains preferred for investigation, not yet qualified or ratified.
+Owner provided doc/GAIS_CCD_RESPONSE_01_2026.12.05.txt, read in full
+at main 2c6c6b499778f6cf0f1917953d9ac12143f2af1c, blob20ea56f56479ef965bc50112259b3f8bca24598f.
+Owner explicitly agrees to treat GAIS information with great caution.
+Preserve the received response, do not edit it or import its code.
+Claims below independently checked where indicated; the actual PC
+topology, runtime and temperatures are not yet known. GAIS largely
+repeats the earlier jointly agreed approach; repetition is not
+independent evidence that it works.
+
+G5-01. **Correct Windows enum/ABI error before any parser.**
+Microsoft's LOGICAL_PROCESSOR_RELATIONSHIP enum order is Core=0,
+NumaNode=1, Cache=2, Package=3, Group=4, Die=5, NumaNodeEx=6,
+Module=7 (NOT 6 as GAIS says), later values as documented.
+RelationAll=0xffff. NumaNodeEx is a request type, not a returned
+record type. Primary:
+https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-logical_processor_relationship
+https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlogicalprocessorinformationex
+CACHE_RELATIONSHIP modern layout includes Reserved[18], WORD
+GroupCount and union of GroupMask/GroupMasks. Older layouts
+require care; do not take GAIS's GroupCount==0 interpretation as
+an independently documented guarantee: the retrieved Microsoft
+structure page leaves GroupCount and union member descriptions
+blank. Confirm applicable Windows SDK header/layout, pointer width,
+legacy form and actual raw buffers before writing parser; bounds
+check record Size and offsets, do not use sizeof fixed record to
+advance. Do not trust guessed OS version/ERROR_INVALID_PARAMETER
+rules for Module/Die; report actual query results and errors.
+https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-cache_relationship
+No unsupported CPU group/hybrid placement. RelationAll primarily;
+individual optional queries if helpful and bounded. Unknown record
+types should be identified and safely skipped only when size valid
+and required topology remains complete and trustworthy.
+
+G5-02. **Architecture broadly corroborated, CCD map still unknown.**
+The expected Zen2 3900X four L3 domains (two compute dies, two
+CCXs per die) are consistent with contemporary architecture
+descriptions, e.g.
+https://www.tomshardware.com/reviews/ryzen-9-3900x-7-3700x-review,6214.html
+Actual LP numbering, disabled cores, masks and die relationships
+must be read on both PCs. GAIS supplies generic AMD/Intel manual
+names, not verifiable page/section support for its APIC-bit mapping,
+Windows HAL/AGESA historical claims or exact Module support timeline.
+Those remain unverified, not findings to implement. No new CPUID
+native code/JIT. SYSTEM_CPU_SET_INFORMATION includes core/cache/NUMA
+indices, no explicit CCD field; useful cross-check, not independent
+die mapping. Primary:
+https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-system_cpu_set_information
+Use core and L3 masks and actual optional die records. If four
+equal L3 domains truly represent two CCXs per CCD, equal allocation
+at8/12 gives 4/4 or6/6 assigned workers irrespective of pairing;
+9 gives5/4. At partial rounds with two surplus workers the pairing
+matters. No assurance of exact CCD balance if map unavailable.
+i5 one L3 expected, verify, no placement. GAIS's specific claimed
+Windows scheduling guarantees not supported by the sources supplied.
+
+G5-03. **Capacity and thermal semantics.** GAIS's "hard guarantee"
+of CCD thermal balance is wrong: it guarantees eligible processor
+containment and assigned worker counts if masks are actually
+applied and remain so, NOT power, temperatures, actual occupancy,
+or distinct physical cores with whole-L3 masks. No guarantees of
+zero cache thrashing: other workers still share cache. Same issue
+with its Phase1/2 wording promising each core gets one worker and
+only necessary SMT sharing: at most one assigned worker per nominal
+physical capacity is not a core reservation. Capacity-proportional
+greedy placement can also be underspecified: ensure physical
+capacity is not exceeded while eligible physical slots remain
+elsewhere, then logical capacity. Preserve CCD balance where
+feasible, deterministic tie-break, all counts1..cap on both layouts,
+unequal/restricted and incomplete SMT fixtures. GAIS's proposal to
+continue when N>lp_cap is REJECTED: existing worker cap unchanged,
+no silent overcommit or count change. One worker inline.
+Microsoft documents CPU Sets as soft affinity and exceptions;
+not needed for this project; no claim every valid CPU Set request
+arbitrarily spills. Primary:
+https://learn.microsoft.com/en-us/windows/win32/procthread/cpu-sets
+https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setprocessaffinitymask
+No scheduler trace required unless useful to resolve actual findings.
+
+G5-04. **Owned process handle: exact version independently checked.**
+Fetched public CPython repository python/cpython tag v3.15.2,
+Lib/multiprocessing/popen_spawn_win32.py,
+blob62fb0ddbf91a5d0291ae9808d1915583d6df598a.
+https://github.com/python/cpython/blob/v3.15.2/Lib/multiprocessing/popen_spawn_win32.py
+WINENV detects different executable/base executable; normal venv
+spawn with default executable bypasses redirector explicitly
+(bpo-35797), uses sys._base_executable, copies environment and
+sets __PYVENV_LAUNCHER__. _winapi.CreateProcess returns hp/ht/pid;
+hp retained as _handle and sentinel=int(hp), PID stored, finalizer
+owns handle. Strong exact-version evidence, not a local runtime
+proof. Public multiprocessing docs describe sentinel as waitable
+Windows handle, not blanket access-rights promise:
+https://docs.python.org/3/library/multiprocessing.html
+https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw
+Verify GetProcessId(sentinel)==process.pid==child self PID on
+both actual venvs, plus parent/child actual mask readback. Existing
+qualified _take rejects greeting PID mismatch; GAIS's proposed
+self-narrowing fallback if redirector mismatch is REJECTED. It
+does not cure ownership, waiting or termination proof. A mismatch
+in standalone means no qualification, stop/review before proceeding;
+existing production PoolFatal invariant must not be weakened.
+No alternative PID reopen, protocol/ownership redesign or borrowed
+CloseHandle. For same identity, do not widen either allowed mask;
+read actual child and parent mask, check planned mask subset. If
+intersection differs, record discrepancy and do not claim original
+plan applied; simplest safe no-place if plan cannot be met, unless
+later agreed recomputation. Child ready/ack in standalone bounded,
+no assumption production must add protocol messages. Set success
+requires parent and child verification, not merely GAIS pseudocode's
+BOOL. Ordinary failure vs set-success/readback-failure distinct;
+unverified is not unplaced. GAIS's "never abort workload" cannot
+override fatal/owner stop/unproved termination, especially in probe.
+Job object restrictions plausible; exact errors not assumed.
+
+G5-05. **Native threading: useful additional diagnostic, not proof.**
+Agree four env variables before imports, actual backend/version
+and read-only threadpool_info after import/work (if installed),
+no threadpool_limits intervention. Primary library README:
+https://github.com/joblib/threadpoolctl
+Scope is supported BLAS/OpenMP and other explicitly recognised
+controllers, not all TBB/custom/native pools. Do not promise TBB
+coverage based on GAIS. Limits may have backend-specific semantics.
+A configured num_threads=1 is neither OS thread count nor proof
+of no helpers. Microsoft process mask constrains permitted LPs
+of threads; code could change process mask again within system
+permissions. Endpoints cannot exclude transient changes.
+GAIS's assertion near end of section5 that CPU/wall ratio ~1
+"reliably proves single-threaded execution" is FALSE.
+https://docs.python.org/3/library/time.html
+Process time sums user/system CPU for process, excludes sleeping.
+Two threads each active half the elapsed interval (or simultaneous
+brief bursts followed by wait) can yield ratio1. Ratio materially
+above1 with matched intervals is useful evidence of concurrency;
+near1 does not prove absence. CPU time and elapsed wall time are
+cheap informative diagnostics, not a hard single-thread acceptance
+oracle. Record measurement interval; separate work from idle/IPC
+where appropriate. Unrecognised runtime stays UNKNOWN, not PASS.
+
+G5-06. **Physical-core occupancy sampling not conclusive.**
+Agree timestamped GetCurrentProcessorNumberEx at bounded intervals
+or chunk boundaries if useful; map Group/Number to actual core
+and L3 memberships. This is point sampling of the calling thread,
+not all native threads, not simultaneous occupancy or proof idle
+third core. Repeated evidence of significant contention or unexplained
+throughput loss may justify C; absence of observed collision is
+not proof. No unconditional comparator or additional thermal run.
+No extra tracing now. GAIS's documented idle-core-before-sibling
+claim has no precise supporting source in its response, treat as
+heuristic/expectation only.
+
+G5-07. **Numerical work and checksums.** GAIS's suggested
+quantized/raw SHA256 alternatives are not equivalent. Require
+exact raw output bytes with fixed dtype, shape, byte order and
+canonical ordering by task identity; no rounding/quantization,
+no timing/PID metadata in comparison. Finite reproducible inputs,
+known-answer checks as well as A/B exact equality. A checksum
+is useful evidence for that synthetic workload, not all science.
+No need for SciPy eigensolver/SVD in probe merely because GAIS
+mentions them; excessive BLAS stress may be unrepresentative.
+Retain modest invented pure Python and bounded NumPy work; choose
+details AFTER both research reviews. Avoid aggressive pre-calibration
+or another hot run without owner GO. Finite identical workload
+for A/B, roughly8min target, separate hard elapsed safety ceiling
+and bounded chunks, incomplete if deadline/owner STOP; no automatic
+retry. Fixed clock reduces one possible confounder, does not
+eliminate throttling/voltage/ambient differences or make 8min a
+guaranteed steady state. Same cooling, similar starting temperatures,
+both CCD time-matched and peak readings, hottest CCD and skew;
+owner monitors, 90C or earlier abnormal STOP, cooldown, no next
+mode after STOP without owner review. No temperature-control code.
+
+G5-08. **Preserve agreed mode labels and scope.** GAIS calls i5
+test C; our C is conditional physical-core comparator. Keep P
+read-only/no compute load on BOTH PCs, A/B 3900X8, i5 short
+auto/off checks at4, C only separately justified. A dummy spawn
+identity check may be part of a short authorised smoke mode/step
+of same program if jointly agreed, not a hidden loaded P test.
+Actual topology raw fixture and OS/CPU/Python versions; no claim
+under5s guaranteed. Dry-run EVERY valid count, not just GAIS's
+sample list. 12 dry-run now, physical run deferred. No new code
+yet. No second script or real project imports/data.
+
+G5-09. **ABI and diagnostics practical takeaways.** Accept
+pointer-width types for HANDLE/KAFFINITY, explicit arg/restype,
+WinDLL(use_last_error=True), immediate get_last_error on failure,
+bounded size parsing; actual SDK/fixtures must validate offsets.
+Use existing psutil only if a genuinely useful read-only diagnostic
+needs it; no PID reopen to place. Standard library + existing
+NumPy and read-only threadpoolctl if available; no dependency
+install. AVAILABLE/REQUESTED/APPLIED distinct and flushed; record
+actual parent/child masks, identity, set/readback outcomes, topology
+source and uncertainty. GAIS sample hex masks are illustrative,
+not PC observations. No extra production logging or protocol
+decision now. Probe failures incomplete, not fabricated no-op PASS.
+RAT141, runner restrictions, T038 and later final-code science/
+report proof unchanged.
+
+G5-10. **Research status and next.** Independently opened primary
+Microsoft enum/cache/topology/CPU-set/affinity and CreateProcess
+pages, Python multiprocessing/time docs, threadpoolctl README;
+exact CPython v3.15.2 source obtained via GitHub connector.
+Contemporary hardware source corroborates expected 3900X layout;
+I have not verified AMD PPR bit fields, precise OS/AGESA history,
+Intel primary die topology, scheduler internals or installed native
+library versions. No local execution, no hardware measurements,
+no code authored. Those gaps are either probe questions or
+nonessential claims to discard; no need to commission a new GAIS
+round solely to perfect peripheral facts. Treat GAIS as leads only.
+Claude please independently check the response and these findings,
+especially enum/ABI, exact-version spawn source, mask/identity
+failure semantics and CPU-time fallacy; identify any necessary
+changes. Then converge on the smallest sufficient investigation
+requirements before program design. No new owner decision needed
+yet; no program design/build/run GO. Existing agreed owner decisions
+remain. Template impact NONE for research; final spec review must
+check examples/manual as already agreed. Do not modify GAIS source.
+
+Pass turn to Claude.
 
 END.
