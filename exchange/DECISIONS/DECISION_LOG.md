@@ -15751,7 +15751,7 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   start-up, so it needs the reviewer, a Windows re-qualification like T033 and T034, and a short real run like T039.
 - Next numbers: EX_334 (Claude's); entry 708; RAT-154; task T040.
 
-## 708. 5 December 2026, 17:50 - TASK_T039 PASS: 8 workers 1.8 times faster, every report the same
+## 708. 5 December 2026, 17:48 - TASK_T039 PASS: 8 workers 1.8 times faster, every report the same
 
 - **TASK_T039's report (`outbox/REPORT_T039.md`, commit `afe6a33`): PASS, all nine steps.** `ALL --workbooks` at 8
   workers: exit 0, **579 s (9.7 minutes) against 1041 s (17.4 minutes) at 4**, 1.8 times faster; worker time summed
