@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 5 December 2026 (entry 706: the owner's GO to run TASK_T039, 8 workers on the reports; H-2 v40 ratified, RAT-152; Claude's handovers ratified as written, RAT-153).
+**Last updated:** 5 December 2026 (entry 708: TASK_T039 PASS, 8 workers 1.8 times faster on the reports, every file the same; the spreading of workers across cache groups agreed (entry 707), its specification next; then T038 and the installs; H-2 v40 in force, RAT-152; Claude's handovers ratified as written, RAT-153).
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is

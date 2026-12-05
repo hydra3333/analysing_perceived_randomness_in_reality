@@ -15750,3 +15750,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   any other value refused. (6) Results cannot change (only placement); it changes the Windows-qualified worker
   start-up, so it needs the reviewer, a Windows re-qualification like T033 and T034, and a short real run like T039.
 - Next numbers: EX_334 (Claude's); entry 708; RAT-154; task T040.
+
+## 708. 5 December 2026, 17:50 - TASK_T039 PASS: 8 workers 1.8 times faster, every report the same
+
+- **TASK_T039's report (`outbox/REPORT_T039.md`, commit `afe6a33`): PASS, all nine steps.** `ALL --workbooks` at 8
+  workers: exit 0, **579 s (9.7 minutes) against 1041 s (17.4 minutes) at 4**, 1.8 times faster; worker time summed
+  for the ranking reports 3690.7 s against 3646.7 s at 4 (each draw barely slower), so about 6.4 workers' worth of
+  work at once; working sets at most 5258 MB summed (10 processes); IPC as at 4 (64.1 MB out, 2925.8 MB in, the
+  largest reply 8549027 bytes). **`AFTER ALL: PASS`: all 18,945 report files byte for byte what 4 workers made**
+  (removed 0, changed 0, added 0; outside the reports nothing changed); the settings back at `workers = 4`. The owner
+  watched: CCD #0 peaked at 88.3 C, CCD #1 about 52 C (79.5 C at most). The runner wrote its report with its file tool
+  after the permission settings refused a shell write (recorded as a deviation; no task command refused).
+- **The owner (17:47):** the spreading design must carry thorough comments in the code, with the 3900X as a worked
+  example, and in `ENVIRONMENT.ini`; he asks for a specification for discussion with the reviewer, then the normal
+  cycle. Claude suggests Fable (High) for it (design of a new part, the owner's standing rule).
+- Next numbers: EX_334 (Claude's); entry 709; RAT-154; task T040.
