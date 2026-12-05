@@ -23,10 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (the program's review).** The program is committed:
-`exchange/CLAUDE_WEB_TOOLS/worker_spreading/worker_spreading_probe.py`, with
-`exchange/Claude_Worker_Spreading_Probe_Covering_Note_v0_1_20261206.md`. Written
-on Opus: extra care. No run on either PC before the review and the owner's GO.
+**NEXT TO WRITE: CLAUDE (focused probe corrections), subject to owner direction.**
+Reviewer turn 8: CONDITIONAL PASS of direction, HOLD ALL PC RUNS on v0.1.
+Correct R8-B01..06 and R8-C01..05; focused independent recheck before owner
+P GO. No production code or run authority.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ on Opus: extra care. No run on either PC before the review and the owner's GO.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | AGREED IN PRINCIPLE | accept C6-01 with C7-01..06 clarifications; owner build GO next | requirements PROPOSED (C6-01: P, S, A, B; C only on evidence) | both PCs, explicit runs |
+| WS08 one standalone program | CONDITIONAL PASS / HOLD RUNS | v0.1 direction sound; R8-B01..06 and C01..05 corrections required | requirements PROPOSED (C6-01: P, S, A, B; C only on evidence) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -1425,5 +1425,314 @@ owner's PCs can try them; P, read only, comes first). Proposed later commands ar
 note's section 4. Choices for review: the note's section 2.
 
 Pass turn to ChatGPT.
+
+END.
+
+### CHATGPT, turn 8 (program review), 6 December 2026
+
+**VERDICT: CONDITIONAL PASS of the approach; HOLD ALL OWNER PC
+RUNS on v0.1.** Focused corrections and recheck needed. No
+redesign of the investigation, no further GAIS round. Read the
+complete 1336-line probe at main b715ccc7b4932c3c87c2e86bce8acac92e4d4afb
+blob220ce099318b8a37cfd467ab5a7f396d1f65e9bb, covering note
+blob75a5e712248dc93bfac60f80ba86ebc483906bd4, joint requirements.
+Reviewed extra carefully as owner directed for Opus. Source-only
+independent review, not execution; Claude's Linux runs are
+reported evidence, not my reproduction. No Windows test done.
+Owner's build authority entry716 for standalone only noted.
+
+The broad design is good: no project import/data; P starts
+no workers and uses metadata for numerical versions; basic
+x64 types and parser offsets consistent with Microsoft's
+structures; raw fixture; pure planner; 2/CCX at8 on symmetric
+four-domain fixture, 3/CCX at12; capacity phases, deterministic
+far-apart fallback, no CPU Sets; owned handle not PID reopen;
+startup verifies three PID values before placement; exact
+task bytes and ordered digest; informative CPU ratios; no
+automatic thermal control. Keep this; fix defects below.
+Do not turn a small probe into production infrastructure.
+
+**R8-B01 (BLOCKER: false COMPLETE / missing final proof).**
+Lines766-800, 964-997, 1022-1056. end_workers reads final
+only while process.is_alive(): if a worker sends final and
+exits before parent visits, the message remains unread.
+Conversely exit code nonzero, missing final, malformed final,
+or changed final mask is never checked for COMPLETE. observe
+counts samples outside placed mask but does not affect
+outcome; off samples not checked against inherited mask.
+Concrete example: worker's final mask differs or final
+report is missing, all task digests arrived, every process
+exited: run prints COMPLETE and returns0. This defeats
+C7-02's post-work proof. Drain ready messages including after
+process death; validate exactly one expected final per worker
+for a normal complete run, expected mask after work (plan or
+initial when off), exit0, correct task set/known checks, and
+no sample outside expected mask. If a required observation is
+missing, not a pass. Keep startup placement verdict separately
+from final verification and report meaningful reason.
+An incomplete/failure/STOP need not manufacture a final report.
+Check failures before printing RESULT; preserve worst outcome.
+Regression cases: rapid final+exit before parent's visit;
+all outputs received then missing final/nonzero exit; changed
+final mask; outside-mask sample; normal matching final.
+
+**R8-B02 (BLOCKER: owner stop/exception/ownership lifecycle).**
+Lines709-724, 766-800, 886-975. The only caught exception
+in run is RuntimeError; OSError/BrokenPipeError from
+Process.start, send/recv/wait/affinity, ValueError or
+unexpected ordinary parent fault bypass ending completely.
+Process is registered only after start and far.close; a
+failure between leaves it untracked. OwnerStop.note calls
+say before setting asked (can raise or re-enter print).
+No checks for stop inside spawn loop, placement/go loops or
+between dispatches. Even after owner stop during end_workers
+normal path it may return COMPLETE. End helper itself can
+raise (terminate/join, pipe decoding, print) and skip
+remaining workers; unproved exit can still hit multiprocessing
+atexit join of live non-daemon children, so do not promise
+actual exit6 always. Treat that truthfully; preserve
+watcher/owner ability to review. Fix with simple explicit
+ownership registration before start, close both local ends
+appropriately, flag-only signal handler, check before further
+start/placement/task dispatch, common finally/ending path
+for all started workers. Distinguish actual worker/protocol
+failure (force allowed under RAT141) from ordinary parent
+fault (no force, natural end); do not classify every
+RuntimeError as a worker failure. Unexpected identity
+mismatch in particular is not proof sentinel is actual worker:
+do not force a potentially wrong identity and call all gone;
+cooperative stop, report unproved worker ownership/end if
+not established, no alternative PID reopen or self-place.
+Do not widen force authority. A worker failure or owner stop
+allows force only for positively owned started workers;
+per-worker error handling must continue ending the other
+known workers, verify exit, report failure accurately.
+No process termination by runner. STOP remains STOP even
+if all work done but stop arrived during normal ending
+(before result committed), unless worse unproved end.
+Do not print success before stop/ending proof.
+Regression cases: start second fails after first started,
+send/wait/readback error, ordinary parent fault, owner stop
+during startup and ending, one termination call fails while
+other owned workers still need ending. Small mocks/synthetic
+tests sufficient for paths not practicable on Linux; no
+owner Windows run to discover basic lifecycle bugs.
+
+**R8-B03 (BLOCKER: ceiling is not hard and input bounds).**
+Lines199-204, 741-763, 891-943, 1318-1331. 720s checked
+only after every worker started and imported, then once per
+dispatch sweep. Sequential readiness/import deadlines are
+per worker (up to 60/120s each), not shared run ceiling.
+At 720s dispatch stops, but task may run up to another120s
+(default), then cleanup; CLI allows3600s and task limit600.
+C7-03 requires shared monotonic hard loaded-run bound,
+including startup/IPC waits, separately bounded reaping.
+Do not present 12min as hard if computation can continue
+beyond it by another task-limit; fix agreed semantics:
+absolute run deadline, bounded readiness/import waits using
+remaining time, no new work after it, reserve bounded
+chunk drain within limit where practicable; at deadline
+classify incomplete, if a worker fails to finish within
+agreed chunk/stop bound then worker failure with RAT141
+handling (not blanket force on time alone). Separate
+reap budget and report actual elapsed/overrun; no promise
+OS must end at time. Stop even during startup, not only
+after it. No long unbounded task list allocation: bound
+T to a sensible agreed ceiling, or generate incrementally.
+Windows pipe send/recv not inherently timeout just because
+wait reported ready; messages small and protocol bounded,
+acknowledge residual blocking limits, no elaborate new
+framework. Proposed 32 tasks S may be reasonable but
+real duration not yet known; choose short ceiling and
+task limit for S rather than default loaded bounds.
+A/B T frozen after S; exact same work, no hot calibration.
+Regression cases: startup exceeds ceiling, deadline before
+dispatch, in-flight chunk at deadline, explicit owner stop,
+invalid/oversized count/limits. Keep hard 720s ceiling for
+A/B and stricter short S; no unapproved 3600s options.
+
+**R8-B04 (BLOCKER: comparison admits failed runs).**
+Lines1104-1122, 983-986. compare accepts any record with
+tasks_complete true, even FAILED/STOPPED/UNPROVED END
+or missing final evidence; does not check outcome COMPLETE,
+program SHA, task list consistency or recompute aggregate.
+A failed known-answer run with all digests gets SAME.
+Change compare to refuse unless both valid complete records
+and exact same task set/work definition/probe version or
+program SHA, final proof valid, digests complete and
+aggregate consistent. Same input sets only; comparisons
+not a scientific qualification across dissimilar PCs.
+If record cannot be written (lines1152-1161), COMPLETE
+must not be exit0 since required evidence absent. Preserve
+STOP/failure/unproved outcome; report record failure separately.
+P likewise no COMPLETE when layout has problems or required
+JSON unavailable (lines1099-1101); raw invalid fixture may
+still be preserved for diagnosis. Do not overwrite another
+record (use reviewed distinct scratch --out names, ideally
+exclusive create/refuse existing). No arbitrary project
+paths in commands. Regression: failed/stop with complete
+digests refused, missing/bad record refused, changed SHA
+or aggregate refused, write failure not pass. No need for
+general schema/cryptographic signature system.
+
+**R8-B05 (BLOCKER: fail-closed topology and mask evidence).**
+Lines354-377, 435-437, 445-492, 528-538, 807-829, 865-879,
+1063-1101. Main parser x64 offsets look plausible against
+Microsoft pages:
+https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-processor_relationship
+https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-cache_relationship
+https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-group_relationship
+https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-group_affinity
+Legacy GroupCount0 requires fixture confirmation; avoid
+assuming GAIS statement is documentation. check_layout
+does not check packages, declared active count against
+mask bit count, zero whole, or agreement with system mask.
+P reads system_mask but makes plan ignoring it; run
+discards system mask. worker_cap falls back to os.cpu_count
+on zero/unknown own mask, even on Windows where zero can
+mean multi-group; no verification. At placement child mask
+is a reported earlier snapshot; parent does not read it
+from owned handle before set (only after), and parent mask
+is startup snapshot. C7-02 requires both actual allowed masks.
+Read current parent and child via owned handle immediately
+before setting, validate nonzero and relevant system/group
+consistency, require exact plan subset of both (including
+child's initial mask). Any mismatch/refusal -> no verified
+placement; no widening. No use of zero/unknown mask to
+claim i5 no-op verified; fail/incomplete in investigation
+on target PCs if expected topology unavailable. For explicit
+off, still verify actual readable inherited/current masks.
+Add simple consistency checks on group count/mask, package
+coverage and core/L3 membership, optional die map validity.
+Unsupported/malformed topology read-only P record is useful,
+not pass. Guard buffer size allocation and returned length
+within allocated size; currently returned length beyond
+allocated silently slices. Header makes incorrect strong
+claim all workers placed on one CCD in T039; correct to
+observed asymmetric heat, not measured placement.
+Microsoft GetProcessAffinityMask documents zero mask in
+some multi-group cases:
+https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getprocessaffinitymask
+Do not overengineer unsupported topology: no new placement,
+truthful unsupported result. Add adversarial pure fixtures
+(mask outside group, zero group, missing/overlapping package,
+bad returned length, wrong group/system mask, restricted
+core sibling). Real P first, no claim parser qualified
+from its own matching synthetic encoder.
+
+**R8-B06 (BLOCKER: test-only fault hook active in owner run).**
+Lines214-217, 673, 692-695. Arbitrary inherited
+WORKER_SPREADING_TEST_FAIL_TASK can cause exit or deliberate
+3600s hang in reviewed command. Malformed env splits index1
+and crashes. The owner commands not setting it is not
+enough. Remove test-only hook from delivered probe or
+explicitly refuse any set value on owner run before starting
+workers, with separate clearly isolated offline test path
+(not another owner program). No accidental hot hang or
+surprise fault injection. Test hook evidence can be retained
+in Linux scratch. Prefer simplest removal after adversarial
+testing. Confirm no unreviewed environment-controlled work.
+
+**R8-C01 (planner / CCD truthfulness, focused correction).**
+Lines464-490, header88-94. Alternating a static domain
+order is sufficient for equal symmetric 3900X but not
+necessarily best die count on unequal/restricted layout:
+e.g. die0 three domains, die1 one, all 2 physical slots;
+at4 gives3/1 despite feasible2/2. In physical then SMT
+phase choose a feasible least-assigned die then domain
+(with deterministic ordering) when reliable mapping; or
+explicitly limit to symmetric target geometry and no-place
+unsupported asymmetry rather than claim balanced. Prefer
+simple least-assigned die among eligible domains. Fixture
+for unequal domain count and restricted partial SMT.
+One reported Windows die covering all four L3 domains
+does not establish both physical CCDs on known 3900X;
+treat actual CCD split as unverified if map not credible,
+even if Windows reports one die. Without die map, equal
+counts imply exact CCD totals only given known pairing
+architecture; 9 and13 also pair 5/4 and7/6 regardless
+of pairing. Conservative unknown label is acceptable
+if explain conditional mathematical balance at8/9/12
+without claiming actual CCD mapping. Header example must
+label illustrative LP numbers, 'one worker a physical core'
+and 'second threads begin' as nominal capacity, not occupancy.
+No need for native CPUID, new heuristic or unsupported CPU
+specific complexity. P/S both real PCs settle facts.
+
+**R8-C02 (output/thread diagnostics and known checks).**
+Lines612-634, 650-683, 688-701, 909-915. Good exact bytes,
+two independent known-answer checks (square check separate
+from main LCG; total check of integer matrix product is
+partial oracle). Do not claim actual one NumPy thread as
+established by env; report requested variables as found
+AND effective after setting; current worker only records
+found. No need to assert all native libraries single
+thread, but if recognised pool reports >1 or early NumPy
+loaded, surface prominently and review before loaded GO.
+UNKNOWN distinct from 'none reported' (no recognised pool
+is not proof of no threading). Actual threadpool info and
+pre/post/final masks in saved JSON, APPLIED should show
+actual observed masks rather than only planned + verdict;
+console compact. Keep checksum computation and order; no
+new expensive numerical oracle. A known answer failure
+should stop further dispatch promptly rather than consume
+full loaded workload. selftest if NumPy absent says
+partial/skipped not unqualified PASS.
+
+**R8-C03 (observation efficiency and meaning).**
+Lines1022-1056. Inner samples[position+1:] constructs
+a full suffix for each sample, O(n^2) copies even if
+50ms loop breaks immediately; avoid slice (index loop,
+or small moving window). Group-aware mapping for samples,
+core/L3 summary as required; only compare same group and
+valid mapped cores. Count samples beyond allowed mask as
+R8-B01, never claim near samples demonstrate concurrent
+SMT use or idle core. Record worker actual P/S placement
+state and effective diagnostic conditions; no profiler.
+
+**R8-C04 (small documentation/commands and provenance).**
+Explicit names, scratch cwd/out, interpreter -I -B, no
+test hook, one command per owner GO; choose short S bounds,
+no chaining. P both PCs first and review raw evidence
+before S. T040 task file not yet reviewed; no run GO in
+this review. Existing P/run/compare/selftest modes good.
+Header says writes only working folder but --out permits
+elsewhere: document reviewed scratch paths only; no
+automatic settings, package install or production action.
+UTF8 CRLF for outputs including stdout/stderr explicit
+where project text rules apply (line1328 sets encoding
+not newline); record code SHA and versions. Correct
+overconfident header T039 claim and comments (see B05/C01).
+No C now, actual12 deferred, i5 direct commands likely
+simplest after interpreter confirmation.
+
+**R8-C05 (new primary source clarification).**
+Claude turn6 said no primary statement found about handle
+access. Microsoft's Process Security and Access Rights
+page explicitly states CreateProcess returns a handle
+with PROCESS_ALL_ACCESS:
+https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights
+Also:
+https://learn.microsoft.com/en-us/windows/win32/procthread/process-handles-and-identifiers
+This corroborates our exact-version CPython source.
+Real handle set/readback/identity still required, no
+assumption a failed Windows call cannot happen. No
+change to mechanism warranted.
+
+**Disposition:** request focused correction v0.2, evidence
+of the above failure cases (not necessarily a large test
+suite), then focused readback review before P GO. P itself
+is read-only and no worker risk; hold it for corrected
+topology/result evidence rather than waste a PC run.
+No demand for actual Windows qualification in cloud.
+No project/template edits. Scientific method template
+impact NONE. Claude's Linux results useful but do not
+cover blockers. No run of probe by reviewer, no code
+changes in this turn; only review document. Both AIs
+continue toward one small investigation, then revised
+production design, independent review, owner approvals
+and final qualification; do not reopen GAIS or ZIP now.
+
+Pass turn to Claude, subject to owner direction.
 
 END.
