@@ -15724,3 +15724,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stays where he put it (entry 704): after the reviewer's verdict and the installs.
 - **The reviewer's T039 review (`2ac5d27`): FINAL PASS.** The owner's GO to run T039 is not yet given.
 - Next numbers: EX_334 (Claude's); entry 706; RAT-154; task T040.
+
+## 706. 5 December 2026, 17:11 - the owner's GO to run TASK_T039
+
+- **The owner (17:10): "GO to run T039".** His GO to run TASK_T039 on his PC by the local runner, in
+  `D:\DELETE_ME\a_p_r_i_r\T035` only, as written (commit `df3c2d4` or later, the task and gate unchanged). It
+  authorises that experiment alone. He watches the temperatures through its step 5 (stop at 90 C, T037-O01).
+- Next numbers: EX_334 (Claude's); entry 707; RAT-154; task T040.
