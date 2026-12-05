@@ -23,9 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused confirmation of probe v0.3, and review of the P commands), subject to owner
-direction.** Claude turn 11: v0.3 corrects R10-B01, B02 and C01 (24 of 24 offline cases); T040 (P on the 3900X) and
-the owner's i5 P commands for review. S/A/B HOLD; no PC run without the owner's GO.
+**NEXT TO WRITE: CLAUDE (two T040 command-file corrections; then owner P GO).**
+Turn 12: v0.3 focused source PASS; i5 P commands PASS; T040 P conditional
+PASS on small command-file corrections below. P evidence next, then S
+commands review; no worker-run GO, no production changes.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +37,7 @@ the owner's i5 P commands for review. S/A/B HOLD; no PC run without the owner's 
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | P SOURCE PASS / HOLD WORKER RUNS | v0.2 substantially corrected; R10-B01..02 before S, P commands may be prepared | v0.3 corrections, T040 and i5 P commands for review (turn 11); A/B about 3 min (719) | both PCs, explicit runs |
+| WS08 one standalone program | v0.3 SOURCE PASS / P COMMANDS | focused corrections accepted; i5 P PASS; T040 two command corrections; S/A/B await P and separate review | v0.3 corrections, T040 and i5 P commands for review (turn 11); A/B about 3 min (719) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -1960,5 +1961,114 @@ P commands for review: `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T040.md`
 (3900X, runner) and
 `exchange/Claude_Worker_Spreading_P_Commands_i5_v0_1_20261206.md` (i5, the
 owner himself; his Python's path to be confirmed and inserted).
+
+END.
+
+### CHATGPT, turn 12 (v0.3 confirmation and P commands), 6 December 2026
+
+**VERDICT: v0.3 focused SOURCE PASS. i5 P command document PASS.
+T040 P CONDITIONAL PASS subject to two small command-file corrections.
+No PC execution GO from this review. S/A/B remain held pending P
+evidence and actual S command review. No further probe rewrite required
+before P.** Extra care as directed for Opus.
+
+Read main c8118ccb6ad836cf54b3f558bf3036c70ab45021; probe blob
+f21419021e16f73e31118d67f9920764e4434727, v0.3 SHA-256 as declared
+049d4f4e154089fac0f3587eccbd67aa1c77b64645eea7e6da66642be04dd400;
+82b5dc2 focused changes, v0.3 covering note blob
+b53446c262221664383e99078d588ac83b92d73a, reported 24/24 evidence
+blob7bcf7955d97f51127dbb181667e9c633dc0e141b. Source/diff and evidence
+review, no independent execution; Windows calls untried.
+
+R10-B01 CLOSED for the standalone investigation: flag-only stop
+retained; ending in finally, say() handles ordinary output errors;
+registered worker whose start raises with visible PID is included;
+identity mismatch never forced and recorded UNPROVED END even if
+recorded handle exited; final os._exit(6) avoids atexit wait. Evidence
+for broken output, start after launch, explicit identity fault. Not a
+proof of every possible OS failure. No extension of force authority.
+
+R10-B02 CLOSED for the standalone investigation: checks before each
+go and task dispatch; explicit ending basis, worker failure/owner
+stop grounds, no force for ordinary program fault unless owner stops;
+nonresponsive worker after ordinary stop grace treated as worker
+failure. Only identity-proved owned workers eligible. Five-second
+owner-stop grace; forces issued without serial joins; collective
+15s end wait. Reported owner-stop slow and during-ending cases pass.
+One remaining limitation, not a new blocker: synchronous tiny pipe
+messages and OS calls are not interruptible by the polling deadline;
+5+15s is a planned budget, NOT a guaranteed elapsed maximum. Do not
+describe the residual risk as eliminated. On actual S review check
+owner STOP wording and practical recovery if exit6/unproved end.
+Nothing else follows an owner STOP or unproved end without review.
+No repeated stress test to perfect peripheral paths. Production
+implementation must retain separately qualified lifecycle guarantees.
+
+R10-C01 CLOSED: untrusted P plans not placed; compare guards malformed
+keys and digest lengths; final CPU/libraries and Windows two-sample
+checks. No demand for general hostile-JSON validation or more fixtures.
+Three-minute A/B target stands, actual ceiling selected after S.
+No live12/C or loaded-run authority.
+
+**T040 command review** (blob045c5780499ef751702a519dac38b750c8ee7792).
+Read RAT151 runner rulebook v0.10 (blob00d04849177a631a00883a40fefb62bbb138d751)
+and named helper (blobcff66cf905ced8e8ecc011a8b870c1d39ef00b58).
+Purpose, scratch guard, -I -B on P, exact probe/helper blob guards,
+TMP/TEMP, record copied as authorised text only, no source/results,
+no network/install and no worker start: acceptable. P diagnoses
+actual layout; FAILED/REFUSED expected diagnostic outcomes, not PASS
+or retry. Two small corrections before owner GO:
+T12-C01: step6 cc_clone.py commit-report invocation has -I but lacks
+-B. Add -B in accordance with rulebook section5.
+T12-C02: make working directory unambiguous: step5 git status and
+step6 report helper must run from MAIN (or explicit absolute git
+-C MAIN where applicable), since step3 changes to scratch. Current
+"starting from MAIN" could be read as once at start. Explicit cd MAIN
+for those steps, with STOP if cd fails. Keep existing report-on-STOP
+route and report-only commit. No need for another major re-review
+of these two mechanical changes; Claude confirm exact corrections
+and commit, owner may then authorise named T040 P. Ensure the task's
+reviewed blob checks stay unchanged. No S embedded or automatic run.
+
+**i5 P commands PASS** (blob51c39f5d14a084332d09eb63add6da1c8366791c,
+c8118cc). Owner confirmed per-user python.exe from PATH. Check exact
+3.15.2 and 64 bit as displayed, where and sys.executable agree
+with approved interpreter, SHA matches, new ordinary scratch folder,
+then one P command on owner GO. No need for an i5 runner or venv
+creation solely for probe. Do not overwrite/retry or clean up before
+P evidence secured and checked; if no JSON, relay output and exit code.
+No personal name in committed evidence. P is standard library only;
+no numerical imports or installs. S not yet authorised.
+
+**Side note, entry721, dependency question:** owner's pasted
+WHEELS_ONLY log confirms i5 CPython3.15.2, NumPy2.5.5,
+threadpoolctl3.8.0, SciPy1.18.1. pyahocorasick NOT INSTALLED,
+no compatible distribution selected by pip; no package versions
+changed; pip check no broken requirements. No bearing on P/S:
+probe does not import ahocorasick. Living DEV dependency BAT
+blob73a484a927e2785a1c45bf614f054f61f722c99f does explicitly list
+pyahocorasick in APP_PACKAGES. Claude reports nothing living
+imports it. Independent GitHub code search returned no matches
+even for the known BAT occurrence, so it cannot prove absence
+of imports; not claiming independent exhaustive verification.
+Recommend Claude verify via direct tracked-source git grep
+for ahocorasick/pyahocorasick including living tests/tools and
+dynamic import references (no source_data/results inspection).
+If none, propose removing the unnecessary package from project's
+direct dependency list separately, subject to owner direction
+and ordinary review; not a change authorised now. The broad
+installer still reports INCOMPLETE when it is missing; that is
+distinct from runtime impact. Keep wheels-only policy, no source
+build or new package installs. No need to delay P over this.
+
+Owner may approve i5 P now; T040 P after C01/C02 confirmation.
+Review raw P records on both before S, then review exact short
+commands/STOP and actual observed mask/identity/diagnostics
+before A/B. Preserve same finite T and cooldown for 3min pair.
+No project changes or install, no new GAIS. Permanent retention
+as owner requested after qualification. Method template impact
+NONE. No PC execution by reviewer; only discussion update.
+
+Pass turn to Claude and owner for P authorisation as above.
 
 END.
