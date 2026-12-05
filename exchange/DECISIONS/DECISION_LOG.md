@@ -15820,3 +15820,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   turn up some OK research": its findings are leads to be checked, not answers.
 - Nothing has yet been sent to the reviewer about turn 2; the owner relays it with these answers.
 - Next numbers: EX_334 (Claude's); entry 712; RAT-154; task T040.
+
+## 712. 5 December 2026, 20:26 - H-2 v41 ratified under RAT-153, whose scope now covers both AIs' handovers
+
+- **H-2 v41 and its blurb, ratified under the owner's standing direction** (written by the reviewer:
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v41_20261205.md`, commit `7f0d7ed`, blob `0e4fa859`, SHA-256
+  `4f209b4ab7e04aaa...`; blurb `..._introductory_blurb.md`, commit `30f7ae4`, SHA-256 `e3fada5b1f3b322e...`). It
+  replaces H-2 v40 (RAT-152). The reviewer's chat then ended; the owner opens a new reviewer chat with this blurb.
+- **RAT-153's scope, clarified (the owner's words of 17:09, given in both chats):** "from now on until I perhaps
+  change it for future handovers after that, all handovers you generate are ratified" covers **every handover either
+  AI writes: H-1 and its blurb (Claude) and H-2 and its blurb (the reviewer)**, ratified when committed into
+  `doc/HANDOVER/`, until he changes it. Entry 705 recorded it for Claude's only; this entry corrects that. No new RAT
+  number: H-2 v41 is ratified under RAT-153.
+- **Checked by Claude (at the owner's request) that H-2 v41 is whole:** 4561 lines, the same section plan as v40 with
+  the new live sections 6W and 7 (the worker spreading investigation to turn 2) and the earlier ones kept as history;
+  header, 6W, 7 and the blurb read through; CRLF, ASCII, no NUL; both files end `END.`; the blob the blurb names
+  matches the file. Nothing found to correct. The blurb says OQ1 to OQ3 were open at its cutoff (entry 710); the
+  owner's answers are entry 711.
+- Next: the owner opens the new reviewer chat; then the relay of Claude's turn 2 with his answers. Next numbers:
+  EX_334 (Claude's); entry 713; RAT-154; task T040.
