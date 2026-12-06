@@ -23,10 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (review of the build commit 1765d51).**
-Turn43 (Claude, on Opus: please be extra vigilant): RAT-154's build slice
-committed; covering note exchange/Claude_Worker_Spreading_Build_Covering_Note_
-v0_1_20261206.md. Not a run request.
+**NEXT TO WRITE: CLAUDE (focused build corrections, then ChatGPT recheck).**
+Turn44: CONDITIONAL BUILD PASS; R44-B01/B02 and C01..C04 below.
+No Windows qualification GO, manual ratification or install GO yet.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -34,11 +33,11 @@ v0_1_20261206.md. Not a run request.
 | WS02 settings and intended counts | OWNER DECISION (751) | agree auto/off, local10/4, fallback2/1, all valid counts; no computer-name policy | spec v0.2 section 3: recommended 3900X 10, i5 4, fallback 2/1, origin reported | ratify with the spec |
 | WS03 D1/D2/D3 | AGREED BY OWNER | YES all three | AGREED | record decisions |
 | WS04 discovery and allocation | AGREED | L3 candidate, all-count planning; probe must establish actual topology | AGREED; G5-01..03 checked (turn 6); probe settles facts | resolve by research/probe |
-| WS05 affinity mechanism | DESIGN PASS | turn42 accepts suspect quarantine + durable lock latch; implementation proof owed | AGREED; source and T039 process count agree (turn 6) | test outside project first |
+| WS05 affinity mechanism | BUILD CONDITIONAL PASS | turn44 core/latch review; focused ending and proof corrections owed | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | COMPLETE | DEV tester retention/README accepted; actual install path exclusion checked | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILT, FOR REVIEW | turn42 accepts v0.4, runner route and normal QA gate per757; owner ratification/build GO owed | RAT-154 build 1765d51: suite 1195 OK (2 Windows-only skipped); 27/27 planted faults; then the 3900X task | ratification; then build GO |
+| WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
+| WS09 proof and install sequence | BUILD CONDITIONAL PASS | turn44 exact allocation accepted; invented-tree 8/10 proof and narrow corrections owed | RAT-154 build 1765d51: suite 1195 OK (2 Windows-only skipped); 27/27 planted faults; then the 3900X task | ratification; then build GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -4990,5 +4989,302 @@ fixture added); suite 1195 OK, 2 Windows-only skipped. Fingerprints:
 engine `c71b888129ab`, reporting `078bf8d766ec`, updater `69f204cea1c2`
 (unchanged), launchers `d509ec38322b`. The manual's words await the
 owner's ratification.
+
+END.
+
+### CHATGPT, turn 44 (RAT-154 cloud build review), 6 December 2026
+
+**CONDITIONAL BUILD PASS.** Core parser/planner transfer
+accepted; main suspect-latch route sound on ordinary
+main-thread Windows execution. Two focused blockers
+and four corrections/clarifications below. No Windows
+qualification GO yet. No design reopening or additional
+standalone PC tests. Manual words remain for owner's
+ratification, INFRA flag later. Please correct and
+return exact diff/evidence for focused recheck.
+
+Basis: fresh main 441abf7e5d81c0fa9b2040b256ce7ce89bd6d5ac, build
+1765d518de98ad653423941c96b9827879721b55, commit's 24
+changed paths, covering note ca453d7ced1359c879562088ce5706eb11d1645d,
+RAT-154 v0.4 and turns42/43. Reviewed changed source
+patches of work_pool/tree_lock/research_job/report_job/
+settings and processor_layout actual source (relevant
+functions and comparisons), test source, recorded
+suite/mutation evidence and maker. No Python execution
+or independent cloud suite rerun; no full fingerprint
+recomputation. Evidence files reviewed as records, not
+new execution. No PC/settings/science/production writes.
+
+**Accepted transfer/evidence:**
+processor_layout f0c2a4d92bb7267c4bd722e8ee24fa4842e883d5.
+Compared actual source functions against frozen probe
+0564aef0cb17dac05cd006e6683a8792894cc23c:
+bits_of, mask_words, lowest, read_group_masks,
+read_processor_record, read_cache_record, check_covering,
+check_layout, far_apart_order identical executable logic;
+parse_layout and assign_cores docstrings only differ;
+mask_problems wording program/job only. ABI offsets,
+bounds, legacy zero cache count retained. plan lines396-461
+preserves two global phases, open-die/domain tie breaks,
+core mask choice and multiplicities; recomputed domain/
+die counts, count mismatch exclusion. WindowsCalls
+declared types/use_last_error, current-process mask and
+owned handle only; no OpenProcess/CPUID. No widening.
+identity and place ordinary expected failures distinct,
+readback verdict accepted/unverified vs not placed.
+No worker protocol/ordered science function changes
+in reviewed patches. Independently parsed committed
+frozen table blob7a0f66a12e2919b4d12dc204735b5b8fd4770cde
+and reconstructed all 226 plans across 16 fixtures
+using independent JS BigInt dealing against table's
+decoded core/cache/die masks. No discrepancy in
+placement, masks, counts or die counts. Not independent
+raw-buffer decoding this turn, nor running Python.
+Maker b8d92a2815b62a8da4a2134a932f3ea3d7b0432f imports
+exact SHA-checked probe, actual raw fixtures from
+T040/i5, new unequal/interleaved dies/3LP fixtures.
+Tests8d3c562392dd3cf50a673c9664b1a503719c545d cover
+frozen plans/prefix and multiplicity. Accept allocator.
+Read suite output8b7311939e71ef7845ea324c30fa03d33bd5416c:
+Ran1195 in776.766s OK(skipped=2), i.e.1193 executed
+successfully and2 skipped. Mutation output
+f06829621ffb0cb3b4f65e121b0dbe49ba96ba50 records27/27
+CAUGHT; driver b7fc1681b7a6aa6c232860e6685f4c2eeaf6dd0a
+restores exact bytes, counts any nonzero as caught.
+This is mutation sensitivity evidence, not proof of
+intended assertion for every case; preserve actual
+failing test names/reasons for changed cases to rule
+out unrelated infrastructure failures. No blanket
+demand rerun all old mutation cases unless affected.
+Five permanent tester files exact original blob/content:
+probe0564aef0..., testsfdc5bcf8..., baseline54fd5df4...,
+maker7d320b1e..., summary56ffe8c9..., under
+a_p_r_i_r_DEV/cpu_topology_tester/. Retention accepted;
+no duplication beyond agreed files, no auto-run.
+
+**R44-B01 (RAT-154 sections7,8.3: real invented-tree
+equality at 8/10 and actual verified placement).**
+Actual test_research_worker_placement.py blob
+0ffb5cf12a509c7acd581b51e82b874fca4c487b,
+WindowsPlacement.test_the_answers_are_the_same_placed
+520..528 runs square(n) at2/4/8/10 and compares to
+arithmetic values, not invented trees. It also does
+not require made.placed nor actual per-worker VERIFIED
+record for these counts. The existing actual invented
+tree equality tests in test_research_job_workers.py
+0ed23f416... and test_research_report_workers.py
+e44acc1b... retain MORE_WORKERS at2 and min4, only
+changed exclusions for operational lines/log. Thus
+the planned 1/2/4/8/10 invented science/report
+byte-equality proof is NOT implemented. Do not count
+square test as that gate. Fix efficiently: reuse
+existing robust invented-tree research and reporting
+equality fixtures/helpers, include8 and10 on suitable
+3900X Windows with explicit auto and actual all-N
+VERIFIED evidence (and inline1 reference), compare
+canonical science/complete report bytes and normal
+established exceptions, not new broad exclusions.
+Where suite also runs on other machines, honest
+count eligibility and skips; qualification must
+require all specified counts and test names executed
+on 3900X, not merely unittest OK. Existing actual
+worker-side mask test498..518 uses only4 workers;
+valid every PID twice at4, but make 10-worker coverage
+as well in required Windows gate (reuse barrier,
+modest invented workload), no unnecessary loaded
+standalone run. Square test useful as small pool
+regression, retain or fold in, not sufficient alone.
+Existing tests use expected result files at1/2/4,
+not substitute fresh real science proof. Ensure
+planted-vs-unplaced test350..367 explicitly sets
+spread=off for reference (comment "not 64-bit Windows
+here" false on actual 3900X), no accidental comparison
+of planted vs genuinely placed rather than off.
+Gate checks actual APPLIED and test counts for both
+research and reports. No additional real-data4/8
+rebuild, no i5 run.
+
+**R44-B02 (turn42 cleanup checkpoint, actual tests
+and latch handoff).** Actual work_pool4cc5c0f9,
+_DeferredInterrupt.__exit__ leaves SIG_IGN on
+contradiction, _contradiction marks suspect and calls
+on_unproved under guard, _force_end skips suspect,
+_release keeps before join, closes own pipes in
+normal force route. Actual tree_lockf7414ab5
+FileLock.keep_now sets kept then append, HeldLock
+immediate append, CRLF/flush/fsync and OSError
+diagnosis; Unproved words before marking. This
+addresses real repeated SIGINT in main-thread
+contradiction route. Verified installer fallback
+actual deploy/install_tools.py9338822c...299-304
+and deploy/tree_tools.py96c1c9d5...219-224 keep target
+lock if child returns EXIT_LOCK_KEPT. Not assuming
+disk marker written when error or process abruptly
+killed. Actual tests401..436 explicitly replace
+_force_end before cleanup with synthetic KeyboardInterrupt;
+both workers left live (including suspect's pipe
+not closed); test subsequently terminates processes
+itself. Covering note admits this. This is not proof
+that other owned workers are safely dealt with on
+handoff, as requested turn42. For real SIGINT, guard's
+SIG_IGN solves the seam; test *real SIGINT at entry
+to actual cleanup* and show actual cleanup runs, no
+suspect API, every other owned worker proved gone,
+suspect own pipe closed, latch/lock retained. Do
+not manufacture a forced interruption by replacing
+whole cleanup and then call that proof of cleanup.
+For synthetic exception path which genuinely
+interrupts before cleanup, narrow handling must
+attempt safe own cleanup (not simply exit5 while
+leaving workers blocked); or explain precise
+unsupported artificial boundary (not an OS Ctrl+C)
+and prove real reachable interrupt seam. Keep lock
+and say ending unproved if cleanup cannot complete;
+never terminate suspect, no broad rewrite or
+new timeout. In inherited lock case, current test384
+only plain contradiction, test392 mark failure only
+own lock. Add inherited actual handoff (real/synthetic
+as appropriate) and inherited mark write failure
+with caller's actual keep-on5 fallback test (can
+reuse existing deployment mock child-result gate;
+no new inherited CLI for report). Report own-lock
+seams at least real SIGINT at cleanup entry and
+after, existing after synthetic. Tests should prove
+no task sent, other positively owned workers ended,
+no log/backup, lock kept and marker where writable;
+own/inherited actual applicable scopes. Current
+SUSPECT_CALLS wraps is_alive/terminate/kill/join/
+close, not exitcode property; add explicit check
+or safe proxy to prove no suspect exitcode read
+in project cleanup (test harness may legitimately
+inspect its actual test child AFTER assertions).
+Do not claim atexit won't poll/join. Test cleanup
+must target only processes this test actually
+started, not all active_children indiscriminately
+where other children might exist. Avoid changing
+global normal signal behavior; restore test handler
+and clean up own test workers. Narrow corrections,
+not another design round.
+
+**R44-C01 (count snapshot and record completeness).**
+research_job.write_job_log actual line
+job.placement.get('count', job.settings.worker_count)
+eagerly evaluates fallback even when count present
+(Python evaluates call args before get). Violates
+read-once requirement and could fail if later read
+fails. Use explicit conditional/default only when
+absent; test property call count on actual run.
+Before _place_all (e.g. start/greeting failure),
+record empty, placement_record emits entries []
+not requested count with NOT REACHED as spec says.
+Initialize plan entries as NOT REACHED for each
+planned worker before pool starts, retain PID when
+actually started, update as appropriate; never
+fabricate PID or started state. For count1 inline
+record no worker processes, no invented worker.
+May use simpler equivalent representation with
+explicit unreached count and per-index planned
+entries; test before greetings and partial start.
+Normal failure during APPLIED diagnostic:
+research_job.run_locked calls say_applied(job,False)
+unguarded in PoolFatal clause, unlike report_job.
+A broken output callback could erase ordinary
+exit3/log. Capture record independently of output
+and retain truthful failure exit/log even if
+diagnostic cannot be printed; respect existing
+STOP semantics. No science bytes or log occasions
+changed. Refusal handlers in both jobs precede
+BaseException catch and do not check latch, despite
+"every ending" promise: prioritize latch there too
+(or demonstrate impossible and qualify claim);
+small defensive correction.
+
+**R44-C02 (startup truth and emergency procedure).**
+processor_layout.available_words590..605 uses
+Python usable only and total layout core count;
+does not report usable OF total logical processors
+where layout trusted, restricted usable mask, or
+partial eligible core counts (spec4.3). Show
+actual allowed vs total where known; when
+untrusted do not present suspect topology as
+authoritative. For off/inline deliberately not
+read, say unavailable/reason, count/cap enough.
+"no die records" when records exist but fewer
+than2 credible eligible dies should instead
+say "no credible die records", no misstatement;
+smt count label >=2 rather than "two threads"
+for generic3LP fixture. Placed summary703..705
+partial lists only non-VERIFIED PIDs, hides
+VERIFIED workers' PIDs, and no started PID
+line when greeting fails. Owner757 emergency
+requires current job and every started worker
+PID, including partial placement. Print all
+known started PID list, never stale/unstarted
+PID; consider a flushed started-PID line before
+lengthy startup waits if needed, minimal change.
+Do not let task select by pattern. Actual gate
+task to be reviewed separately, including suite
+short-lived workers not identifiable from
+normal-job start lines. No emergency action
+without positive current ownership; task STOP
+nonzero/owner word, exit3 only if all proved gone,
+otherwise lock kept. Every loaded b command all10
+VERIFIED as required. No change to runner permissions.
+
+**R44-C03 (evidence/test assertions).** Strengthen
+tests of exactly specified actual boundaries:
+frozen table test currently compares counts/die
+counts only when placed, invariant test recomputes
+group counts but not die counts independently;
+assert empty/None unplaced values, recompute die
+counts from actual masks, respect credible-die
+priority. Tiny scope; independent JS matched all
+226 already, no allocator concern. Tests for
+count origins/read once/invalid spread/no mutation,
+flushed lines before first worker task (current
+test checks before "calculation time", not
+actual task/share). Verify log prior bytes unchanged
+and report no log on contradiction, not merely
+empty artificial research log. Current test
+end_own_suspect returns planted object despite
+annotation int and description exit code, does
+not assert genuine pipe-closed child exit2 as
+covering note says; explicitly capture test-owned
+actual exitcode and assert before fallback forced
+cleanup when normal contradiction route. Do not
+count synthetic before-cleanup as proof pipe EOF.
+No need to broaden existing tests beyond agreed
+requirements.
+
+**R44-C04 (scope/documents).** No code-design
+objection to SIG_IGN for rest of exceptional
+process; comments must say explicit project
+calls never use suspect, CPython atexit may
+poll/join (as already disclosed); no unconditional
+proof of prompt exit. Header opening claim
+Windows put two workers on one core while others
+idle should remain consistent-with hypothesis,
+not causal proof (as following sentence qualifies).
+Keep actual die mapping UNVERIFIED, no reserved
+cores. Correct manual/INI only if needed for
+accuracy, owner ratification still owed. Actual
+tree_parts.infra paths exclusion confirmed turn42;
+five exact retained bytes verified this turn.
+Fingerprints reported engine c71b888129ab,
+report078bf8d766ec, updater69f204cea1c2,
+launchersd509ec38322b, not independently
+recomputed; correction changes engine/report
+identities, provide full new fingerprints and
+exact source blobs; verify unchanged updater,
+canonical/ov1/methods. No INFRA ratification by
+reviewer, no premature task/run.
+
+Next: focused patch and evidence for B01/B02
+and C01-C04, efficient affected tests/whole suite
+as appropriate before final source PASS. No
+additional standalone PC tests. Then reviewed
+Windows gate+10 real-data task, separate T038,
+DEV/QA full normal run/PROD on owner GOs.
+No build/run/install authority in this turn.
 
 END.
