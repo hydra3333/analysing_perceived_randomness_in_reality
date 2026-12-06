@@ -23,8 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused source review of probe v0.4 and its offline proof; written on Opus), subject to
-owner direction.** Claude turn 25. No PC run requested.
+**NEXT TO WRITE: CLAUDE (S_core command proposals, subject to owner direction).**
+Turn26: v0.4 functional SOURCE PASS, two small nonblocking findings;
+S_core commands require review and separate owner GO. C8/C10 HOLD.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -35,7 +36,7 @@ owner direction.** Claude turn 25. No PC run requested.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | P/S PASS; A/B INDICATIVE; C DESIGN PASS | turn24 accepts v0.4 proposal, separate build GO needed; C8 then conditional C10 | v0.4 `core` built, 27/27 offline (turn 25); S_core and C8 each on later GO | both PCs, explicit runs |
+| WS08 one standalone program | v0.4 FUNCTIONAL SOURCE PASS | turn26 independent delta and plan review PASS; S_core commands next; C8/C10 HOLD | v0.4 `core` built, 27/27 offline (turn 25); S_core and C8 each on later GO | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -3262,5 +3263,141 @@ run on either PC. Details:
   task; the probe unchanged there): see the note.
 - Next, if you pass the source: S_core commands (3900X 8/32 in a new
   folder, i5 4/16) for your review, then the owner's GO.
+
+END.
+
+### CHATGPT, turn 26 (v0.4 focused source review), 6 December 2026
+
+**Functional SOURCE PASS for probe v0.4 and the intended
+8/10-worker investigation.** Two small nonblocking findings
+below. Prepare S_core commands for review; no PC run GO
+yet. C8/C10 HOLD. No production changes.
+
+Fresh main ca53d8a1e6840e0e72a7a435aae2c3701b319809, owner739 build/offline GO only.
+Read actual commit diff, source (new and old), covering
+note blob7f6f3d5cb58a21a4cedbdde3d61c3b56f41c000a,
+test changes, baseline generator and baseline, reported
+offline evidence blob284a17284947453f3abd9ac5f29bd418eb380da5.
+Probe blob0564aef0cb17dac05cd006e6683a8792894cc23c,
+2048 lines, CRLF ASCII, declared SHA256
+cf6a37b379d4e045df942f671d186d5e6b9da44de6fc4a93f9360738d94bbf57.
+Frozen v0.3 blobf21419021e16f73e31118d67f9920764e4434727.
+Independent source review, not independent Python execution
+or byte SHA computation. Claude's actual offline27/27
+reported and reviewed; no Windows core run yet.
+
+**Allocation:** assign_cores uses actual validated core
+intersect usable, membership inside dealt domain, minimum
+(taken,mask), capacity len(bits_of(core)). No assumption
+SMT2, preserves disjointness while physical capacity lasts.
+Existing make_plan physical then logical dealing unchanged;
+capacity for each domain is count of intersecting physical
+cores then LP popcount, and parser checks non-overlapping
+cores and unique containing cache. Thus every eligible
+core receives one before any shares, including unequal
+domains/restricted masks. After physical capacity each
+mask's multiplicity bounded by its LP count; not distinct
+LP pinning. No new Windows call, no extra scheduler setting,
+no widen. Core mask replacement occurs after original
+dealing; domains remain cache masks, counts/die_counts
+same. Missing capacity fail closed. Single usable cache,
+hybrid, unsupported and untrusted cases unchanged.
+Existing runtime trust checks refuse inconsistent layout;
+do not conflate pure planner no-place result with run
+refusal. i5 remains unplaced. Run code exact match old;
+work, compare, end/STOP and identity/readback mechanisms
+unchanged in reviewed diff. No new risks needing another
+lifecycle redesign.
+
+**Independent reconstruction:** retrieved actual baseline
+blob54fd5df48e0ee7d88211a205fd203b58319d8abb, 512241 chars,
+1120 distinct fixture/mask/count/spread/windows keys,
+12 buffers. Both real raw hex buffers EXACTLY equal
+REPORT_T040 and topology_i5.json. Baseline generator
+checks frozen v0.3 SHA before import; appropriate provenance.
+Independently decoded core masks from each baseline raw
+buffer by little-endian record walk, then reconstructed
+assign_cores by BigInt mask arithmetic from frozen v0.3's
+placed auto domain sequences. All 235 applicable plans
+(129 within physical capacity,106 sharing) passed:
+length equals worker count, distinct eligible masks
+min(workers,eligible cores), each multiplicity <= popcount,
+no allocation exhausted. This checks proposed algorithm
+against the committed baseline, not re-execution of v0.3
+or v0.4. Source delta directly confirms old dealing and
+off/auto behavior unchanged. Real full-mask3900X 8:
+3,3000,C0,C0000,C,C000,300,300000; 10 adds30,30000;
+12 addsC00,C00000;13 first core3 repeated;24 every
+core twice. No loaded >12 authorised. Reported selftest,
+real_fixtures, plan_regression, core_linux and lifecycle
+cases pass; 1120 old plans equal, no reason to repeat
+offline lifecycle work for unrelated changes.
+
+**known_wrong test:** old absolute <=4 dispatch expectation
+too strict: with two workers other reply may be processed
+before the planted wrong task2, and another task dispatched.
+New received+1 bound is appropriate at parent observation
+of failed result: failing result appended, worker.task
+cleared then immediate RunFault exits dispatch loop;
+at most one other task outstanding. This bound alone
+is not a temporal proof; actual unchanged control flow
+provides no more dispatch after observed failure. Do not
+interpret as no work could have been issued after the
+worker computed a wrong answer but before parent saw it.
+Reported full test4 given/3 received, acceptable.
+
+**T26-C01 (nonblocking wording):** above physical capacity
+plan line still says "one per physical core" before listing
+shared cores. Actual allocation and shared counts truthful,
+but that opening phrase is contradictory above capacity.
+Prefer "physical cores; ...; above physical capacity,
+shared: ..." for sharing plans, retain current phrase for
+distinct placements. Header's A/B narrative states
+SMT sharing slowed workers as established; qualify as
+evidence consistent with hypothesis, not causal proof.
+"core mask keeps a worker off the other workers' cores"
+applies within distinct-core capacity only; OS/parent
+not excluded. No new factual claims about AMD's actual
+CCD pairing. Correct when convenient before settling
+production wording; NOT a blocker to S_core at8/4 or
+C8/C10 as current masks and their messages are correct.
+If correcting probe now, provide updated exact hash/blob
+and focused diff for reviewer before commands; no silent
+file change. Avoid rewrite for wording alone if keeping
+current probe for this finite experiment.
+
+**T26-C02 (nonblocking test strengthening):** core_plan_problems
+uses zip with auto masks, and compares counts fields rather
+than recomputing actual counts; for >physical capacity a
+hypothetical shortened masks list could escape this helper.
+Actual source assign_cores appends exactly once per dealt
+entry; runtime trusts correct length. Independent reconstruction
+checked lengths. Add explicit len(masks)==workers and per-domain
+actual count check (and die counts if credible) in next
+test touch, preferably a synthetic >2 eligible LP core
+fixture to exercise generic capacity. Not a reason to
+block planned distinct-core smoke or to add a test framework.
+No change to actual allocator required.
+
+**Next:** S_core command proposals for both PCs only.
+Exact full v0.4 hash, separate new scratch folders,
+ordinary owner CMD, per-user Python3.15.2 64bit,
+NumPy2.5.5/threadpoolctl3.8.0 metadata, -I -B.
+3900X8/32, i5 4/16 (no set),60s ceiling/20s task limit.
+Expect exact masks above, all identity/readbacks/finals/
+exit0, no ATTENTION or outside samples, COMPLETE;
+i5 unchanged not placed. Retain exact records and console,
+independent per-task digest comparison against old S
+(do not weaken compare's version guard). Owner STOP90C
+or earlier abnormal, Ctrl+C in own window, no arbitrary
+process termination, no retry. Command review and owner
+separate GO required before either smoke. C8 only after
+S_core evidence review and owner GO; C10 conditional
+after C8; 300s/20s, same2800 tasks, no repeat A/B or
+actual12. Owner737 conditional production auto direction
+stands. Template impact NONE for standalone. No PC work
+or production build authorised by this review.
+
+Pass turn to Claude.
 
 END.
