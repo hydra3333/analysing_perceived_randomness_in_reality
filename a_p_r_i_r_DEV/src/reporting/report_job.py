@@ -748,6 +748,18 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
             done, refused, incomplete = 0, 0, 0
             count, record, started_workers = settings.worker_count, [], False     # the count read once
             made_plan, _ = processor_layout.announce(settings, count, say, MOST_WORKERS)
+
+            def say_startup_applied() -> None:
+                """A start that did not complete: its APPLIED lines from the record in memory, once, let go if they
+                cannot be said (RAT-154 4.3; the reviewer's R46-B01). No process is asked anything."""
+                if started_workers or said_applied:
+                    return
+                said_applied.append(True)
+                try:
+                    processor_layout.say_applied(say, made_plan, record, count, False)
+                except BaseException:
+                    pass
+            said_applied = []
             try:
                 with Workers(count, say=say, placement=made_plan, record=record,
                              on_unproved=unproved.latch) as workers:
@@ -793,15 +805,15 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
                         say(timing_line(game_id, counts, reading))
                         say_times(say, game_id, None, draw_timing)
             except WorkersNotGone:
+                say_startup_applied()           # a start that did not complete: what was recorded
                 raise                           # the lock is kept (tree_lock): nothing more is done
+            except KeyboardInterrupt:
+                say_startup_applied()
+                raise
             except PoolFatal as fatal:
+                say_startup_applied()           # the start failed part way: say what happened, truthfully
                 if unproved.words:              # a contradicted handle: never the ordinary failure's ending
                     raise WorkersNotGone(unproved.words) from fatal
-                if not started_workers:         # the start failed part way: say what happened, truthfully
-                    try:
-                        processor_layout.say_applied(say, made_plan, record, count, False)
-                    except BaseException:
-                        pass
                 # The workers have ended and been seen gone; the ending is EXIT_WORKERS_FAILED whatever happens
                 # while it is said: what is said is let go if it cannot be (a fault, or a Ctrl+C now).
                 try:

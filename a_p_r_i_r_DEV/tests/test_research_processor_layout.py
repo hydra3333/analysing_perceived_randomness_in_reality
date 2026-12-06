@@ -386,6 +386,20 @@ class TheWords(unittest.TestCase):
                       pl.available_words(layout_of('three-processor cores (new)'), 12, 12))
         self.assertIn('was not read (one worker)', pl.available_words(None, 4, 4, 'one worker'))
 
+    def test_available_counts_only_the_dies_relied_on_and_shows_a_count_disagreement(self):
+        three = pl.parse_layout(built(smt(12), [0x3F, 0xFC0, 0x3F000, 0xFC0000], dies=[0x3F, 0xFC0, 0xFFF000]))
+        self.assertEqual(three.problems, [])
+        three.process_mask = 0xFFF                                      # two cache groups, two of the three dies
+        words = pl.available_words(three, 12, 12)
+        self.assertIn('2 credible die records (of 3: the others hold none of this job\'s processors)', words)
+        self.assertEqual(pl.plan(three, 0xFFF, 2, 'auto', True, 12).die_counts, [1, 1])
+        ryzen = layout_of('3900X real (T040)')
+        ryzen.process_mask = ALL24
+        mismatch = pl.available_words(ryzen, 16, 16)
+        self.assertIn('this Python counts 16 usable logical processors but its processor mask allows 24 of 24 (they '
+                      'disagree, so nothing is placed', mismatch)
+        self.assertFalse(pl.plan(ryzen, ALL24, 8, 'auto', True, 16).placed)
+
     def test_applied(self):
         made = plan_of('3900X real (T040)', 2)
         good = [pl.Placed(1, 11, 0x3, verdict=pl.VERIFIED), pl.Placed(2, 12, 0x3000, verdict=pl.VERIFIED)]

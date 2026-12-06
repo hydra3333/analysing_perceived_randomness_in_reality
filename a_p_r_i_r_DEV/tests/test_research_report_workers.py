@@ -133,6 +133,7 @@ class ReportsWithWorkersTests(fx.JobCase):
         """(exit code, steady lines said, files) of a run in one process."""
         tree = self.fresh(1)
         code, said = run_reports(tree, request)
+        fx.assert_applied(self, said, 1)
         return code, steady(said), fx.files_under(tree)
 
     def test_one_two_and_four_workers_write_the_same_and_say_the_same(self):
@@ -141,9 +142,9 @@ class ReportsWithWorkersTests(fx.JobCase):
     @unittest.skipUnless(all(fx.placing(count) for count in (8, 10)),
                          'needs a PC that places 8 and 10 workers (the 3900X; RAT-154 section 8.3 requires it there)')
     def test_eight_and_ten_placed_workers_write_the_same_and_say_the_same(self):
-        self.compare_counts((8, 10))
+        self.compare_counts((8, 10), require_placed=True)
 
-    def compare_counts(self, counts):
+    def compare_counts(self, counts, require_placed: bool = False):
         """Every report file and every line said (but the varying ones) at these counts, placed where this PC
         places them, against one worker: byte for byte."""
         code, said, files = self.reference()
@@ -153,7 +154,7 @@ class ReportsWithWorkersTests(fx.JobCase):
             with self.subTest(workers=workers):
                 tree = self.fresh(workers)
                 mine, words = run_reports(tree)
-                fx.assert_applied(self, words, workers)
+                fx.assert_applied(self, words, workers, require_placed=require_placed)
                 self.assertEqual(mine, code)
                 self.assertEqual(steady(words), said)
                 self.assertEqual(fx.files_under(tree), files)
@@ -161,6 +162,7 @@ class ReportsWithWorkersTests(fx.JobCase):
                 self.assertEqual(len(lines), 1, words)
                 self.assertIn('14 draws', lines[0])
                 again, words = run_reports(tree)            # a run that changes nothing writes nothing
+                fx.assert_applied(self, words, workers, require_placed=require_placed)
                 self.assertEqual(again, code)
                 self.assertEqual(fx.files_under(tree), files)
                 self.assertTrue(any('0 ranking files written' in line for line in words), words)

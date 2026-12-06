@@ -241,14 +241,16 @@ def applied_lines(said) -> list:
     return [line for line in said if line.startswith('APPLIED: ')]
 
 
-def assert_applied(case, said, count: int, spread: str = 'auto') -> None:
+def assert_applied(case, said, count: int, spread: str = 'auto', require_placed: bool = False) -> None:
     """Assert what a run with `count` workers and this spread setting must have applied on this PC: every worker
-    VERIFIED where this PC places that count; otherwise nothing placed, or no worker processes at one worker."""
+    VERIFIED where this PC places that count; otherwise nothing placed, or no worker processes at one worker.
+    require_placed: every worker VERIFIED, whatever a fresh reading of the layout would say (the tests named for
+    placed runs: a fall back to unplaced must fail them, never pass)."""
     lines = applied_lines(said)
     case.assertTrue(lines, 'no APPLIED line was said')
     if count == 1:
         case.assertEqual(lines, ['APPLIED: inline: no worker processes'])
-    elif spread == 'auto' and placing(count):
+    elif require_placed or (spread == 'auto' and placing(count)):
         case.assertEqual(len(lines), 1, lines)
         case.assertTrue(lines[0].startswith(f'APPLIED: {count} of {count} workers VERIFIED on their planned cores'),
                         lines)

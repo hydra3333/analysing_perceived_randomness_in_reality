@@ -91,11 +91,17 @@ class Planted:
         self.contradict, self.fail, self.bend = contradict, fail or {}, bend or {}
         self.raise_at = raise_at or {}
         self.pool = None
-        self.calls, self.masks_now, self.suspect_calls, self.seen = [], {}, [], {}
+        self.calls, self.masks_now, self.suspect_calls, self.seen, self.pids = [], {}, [], {}, {}
         self.suspect, self.suspect_popen = None, None
 
     def bind(self, pool):
+        """Bind to the pool and keep every worker it has started so far (the pool asks for its calls once all have
+        started), so that the test's own clean-up covers all of them even if an assertion fails first."""
         self.pool = pool
+        for worker in pool.workers:
+            if worker.started:
+                self.seen.setdefault(worker.index, worker.process)
+                self.pids.setdefault(worker.index, worker.process.pid)     # kept: the pool closes ended ones
         return self
 
     def number(self, handle):
@@ -182,7 +188,7 @@ class CountingWorkers(Workers):
         self.sends = 0
 
     def _calls(self):
-        return self.planted
+        return self.planted.bind(self)
 
     def _send(self, worker, message, what, data=None):
         self.sends += 1
@@ -491,7 +497,27 @@ class InTheJobs(InterruptsRestored, fx.JobCase):
                 self.assertIsNone(self.lock_after)
                 self.assertEqual(fx.files_under(self.place, folder='.'), before, 'nothing was written')
 
-    def assert_unproved_ending(self, code, said, planted, log_before=b'', marked=True):
+    def assert_startup_applied(self, said, planted, suspect=2):
+        """R46-B01: an incomplete start's APPLIED lines, said from the record: the partial verdicts and the exact
+        started process IDs (the test's own workers), and the suspect's own recorded ID, never the number its handle
+        named."""
+        pids = [planted.pids[number] for number in sorted(planted.pids)]
+        applied = [line for line in said if line.startswith('APPLIED: ')]
+        named = (f'APPLIED: worker {suspect} (process {planted.pids[suspect]}): NOT PLACED: its process handle '
+                 f'names another process')
+        if suspect == 2:                                    # worker 1 was placed before the contradiction
+            head, rest = '1 of 2 workers VERIFIED (1 NOT PLACED, 1 VERIFIED', [named]
+        else:                                               # worker 2 was never reached
+            head, rest = '0 of 2 workers VERIFIED (1 NOT PLACED, 1 NOT REACHED', [
+                named, f'APPLIED: worker 2 (process {planted.pids[2]}): NOT REACHED']
+        self.assertEqual(len(applied), 1 + len(rest), said)
+        self.assertIn(f'{head}; 2 started: processes {" ".join(str(pid) for pid in pids)})', applied[0])
+        self.assertIn('the start did not complete', applied[0])
+        self.assertEqual(applied[1:], rest)
+        self.assertNotIn(str(planted.pids[suspect] + 1_000_000), ' '.join(applied))
+        self.assertLess(said.index(applied[-1]), len(said) - 1, 'said before the ending')
+
+    def assert_unproved_ending(self, code, said, planted, log_before=b'', marked=True, suspect=2):
         self.assertEqual(code, tree_lock.EXIT_LOCK_KEPT)
         self.assertIsNotNone(self.lock_after, 'the lock is kept')
         self.assertEqual(tree_lock.KEPT_MARK.encode('ascii') in self.lock_after, marked)
@@ -501,6 +527,7 @@ class InTheJobs(InterruptsRestored, fx.JobCase):
         self.assertIn('names process', said[-1])
         self.assertEqual(planted.suspect_calls, [], 'nothing called or read through the suspect\'s handle')
         self.assertEqual(getattr(planted.pool, 'sends', 0), 0, 'no task or shared value sent')
+        self.assert_startup_applied(said, planted, suspect)
 
     def assert_cleaned_up(self, planted):
         self.assertEqual([index for index, _ in planted.pool.ended], [1], 'the other worker proved gone')
@@ -526,16 +553,25 @@ class InTheJobs(InterruptsRestored, fx.JobCase):
         def at_entry(pool):
             signal.raise_signal(signal.SIGINT)
             return original(pool)
+
+        def after_it(pool):
+            try:
+                original(pool)
+            finally:
+                signal.raise_signal(signal.SIGINT)                  # real, after the clean-up restored its handler
+                raise KeyboardInterrupt                             # and a synthetic one that replaces the ending
         for name, patch in (('plain', mock.patch.object(Workers, 'say', Workers.say)),
                             ('a real Ctrl+C at the clean-up\'s entry', mock.patch.object(Workers, '_force_end',
-                                                                                          at_entry))):
+                                                                                          at_entry)),
+                            ('after the clean-up', mock.patch.object(Workers, '_force_end', after_it))):
             with self.subTest(name):
                 self.make_inherited_lock()
                 planted = self.planted(contradict=1)
                 with patch:
                     code, said = self.planted_run(planted, under_lock='0123abcd')
-                self.assert_unproved_ending(code, said, planted)
+                self.assert_unproved_ending(code, said, planted, suspect=1)
                 self.assertEqual([index for index, _ in planted.pool.ended], [2])
+                self.assertTrue(planted.pool.workers[0].pipe.closed, 'the suspect\'s own pipe end closed')
                 self.assertEqual(end_own(planted)[1], work_pool.EXIT_PIPE_CLOSED)
                 self.lock.unlink()
 
@@ -565,10 +601,10 @@ class InTheJobs(InterruptsRestored, fx.JobCase):
             return original_force_end(pool)
 
         def after_it(pool):
-            signal.raise_signal(signal.SIGINT)
             try:
                 original_force_end(pool)
             finally:
+                signal.raise_signal(signal.SIGINT)                  # real, after the clean-up restored its handler
                 raise KeyboardInterrupt                             # and a synthetic one that replaces the ending
 
         def between(*arguments, **keywords):
@@ -602,11 +638,42 @@ class InTheJobs(InterruptsRestored, fx.JobCase):
             code, said = self.planted_run(planted)
         self.assert_unproved_ending(code, said, planted)
 
+    def test_a_diagnostic_that_cannot_be_said_does_not_divert_exit_5(self):
+        """The incomplete start's APPLIED lines are a diagnostic: an output that fails (an error, or an interruption
+        while they are said) never changes an exit 5, after a contradiction or after an ordinary worker that could
+        not be proved gone."""
+        cases = (('a contradiction, the output broken', OSError(32, 'the output pipe broke (planted)'),
+                  {'contradict': 2}),
+                 ('a worker not proved gone, interrupted while said', KeyboardInterrupt(),
+                  {'raise_at': {2: WorkersNotGone('planted: not proved gone')}}))
+        for name, failure, options in cases:
+            with self.subTest(name):
+                if self.lock.exists():
+                    self.lock.unlink()
+
+                def broken(line):
+                    if line.startswith('APPLIED: '):
+                        raise failure
+                planted = self.planted(**options)
+                with mock.patch.object(pl, 'plan_for',
+                                       lambda calls, workers, spread, usable: (RYZEN, '', plan_of(2))), \
+                        mock.patch.object(work_pool.Workers, '_calls', lambda pool: planted.bind(pool)):
+                    with fx.ImportPath(self.place):
+                        code = research_job.run(self.place, (fx.GAME,), now=lambda: fx.FIXED_TIME, say=broken,
+                                                no_update=True, update=fx.never_the_real_updater,
+                                                backup=self.backup)
+                self.assertEqual(code, tree_lock.EXIT_LOCK_KEPT)
+                self.assertTrue(self.lock.is_file(), 'the lock is kept')
+                self.assertEqual((self.log_bytes(), self.backups), (b'', []))
+                self.assertEqual(planted.suspect_calls, [])
+
     def test_a_ctrl_c_before_any_contradiction_is_an_ordinary_stop(self):
         planted = self.planted(raise_at={1: 'SIGINT'})
         code, said = self.planted_run(planted)
         self.assertEqual(code, research_job.EXIT_STOPPED_BY_OWNER)
         self.assertIsNone(self.lock_after, 'the lock is released')
+        applied = [line for line in said if line.startswith('APPLIED: ')]
+        self.assertTrue(applied and 'the start did not complete' in applied[0], 'the stop says what was recorded')
         self.assertEqual(sorted(index for index, _ in planted.pool.ended), [1, 2])
 
     def test_a_start_that_fails_part_way(self):
@@ -648,10 +715,10 @@ class InTheJobs(InterruptsRestored, fx.JobCase):
             return original_force_end(pool)
 
         def after_it(pool):
-            signal.raise_signal(signal.SIGINT)
             try:
                 original_force_end(pool)
             finally:
+                signal.raise_signal(signal.SIGINT)                  # real, after the clean-up restored its handler
                 raise KeyboardInterrupt
         for name, patch in (('plain', mock.patch.object(Workers, 'say', Workers.say)),
                             ('a real Ctrl+C at the clean-up\'s entry', mock.patch.object(Workers, '_force_end',
@@ -667,8 +734,11 @@ class InTheJobs(InterruptsRestored, fx.JobCase):
                 self.assertIn(tree_lock.KEPT_MARK.encode('ascii'), self.lock_after)
                 self.assertIn('THE TREE\'S LOCK IS KEPT', said[-1])
                 self.assertEqual(planted.suspect_calls, [])
+                self.assertEqual(getattr(planted.pool, 'sends', 0), 0, 'no task or shared value sent')
                 self.assertEqual(self.log_bytes(), log_before, 'the reports write no job log')
                 self.assertEqual([index for index, _ in planted.pool.ended], [2])
+                self.assertTrue(planted.pool.workers[0].pipe.closed, 'the suspect\'s own pipe end closed')
+                self.assert_startup_applied(said, planted, suspect=1)
                 self.assertEqual(end_own(planted)[1], work_pool.EXIT_PIPE_CLOSED)
 
     def test_the_log_and_the_backup_check_the_latch(self):
@@ -693,9 +763,10 @@ class WindowsPlacement(unittest.TestCase):
         reads each worker's own mask from inside, then again after numerical work."""
         import tempfile
         layout, _ = pl.read_layout(pl.WindowsCalls())
-        counts = [count for count in (4, 10) if count <= pl.usable_count()]
-        for count in counts:
+        for count in (4, 10):
             with self.subTest(workers=count):
+                if count > pl.usable_count():
+                    self.skipTest(f'only {pl.usable_count()} usable processors: {count} workers not covered')
                 made = pl.plan(layout, layout.process_mask if layout else 0, count, 'auto', True, pl.usable_count())
                 if not made.placed:
                     self.skipTest(f'this PC places nothing: {made.why}')

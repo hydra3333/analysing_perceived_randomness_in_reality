@@ -600,11 +600,15 @@ def credible_dies(layout: Layout, usable: int) -> list:
 
 
 def die_words(layout: Layout, usable: int) -> str:
-    """'no die records', 'n credible die records', or 'n die record(s), not credible (...)'."""
+    """'no die records', 'n credible die records' (with 'of m' when other records hold none of this job's
+    processors), or 'n die record(s), not credible (...)'."""
     if not layout.dies:
         return 'no die records'
-    if credible_dies(layout, usable):
-        return f'{len(layout.dies)} credible die records'
+    credible = credible_dies(layout, usable)
+    if credible:
+        rest = f' (of {len(layout.dies)}: the others hold none of this job\'s processors)' \
+            if len(credible) < len(layout.dies) else ''
+        return f'{len(credible)} credible die records{rest}'
     return (f'{len(layout.dies)} die record(s), not credible (fewer than two with this job\'s processors, or not '
             f'holding whole cache groups)')
 
@@ -620,6 +624,11 @@ def available_words(layout: Layout | None, usable_count: int, most: int, reason:
                 f'Windows reported is NOT CONSISTENT and is not relied on: ' + '; '.join(layout.problems))
     whole = layout.whole()
     usable = layout.process_mask if layout.process_mask else whole
+    if len(bits_of(usable)) != usable_count:          # the two views of "usable" disagree: say both
+        return (f'this Python counts {usable_count} usable logical processors but its processor mask allows '
+                f'{len(bits_of(usable))} of {len(bits_of(whole))} (they disagree, so nothing is placed; the most '
+                f'workers: {most}); {len(layout.cores)} physical cores in {len(layout.caches_l3)} level-3 cache '
+                f'group(s); {die_words(layout, usable)}')
     groups = sorted(layout.caches_l3, key=lowest)
     multi = sum(1 for core in layout.cores if len(bits_of(core)) > 1)
     per_group = ' '.join(str(sum(1 for core in layout.cores if core & group)) for group in groups)

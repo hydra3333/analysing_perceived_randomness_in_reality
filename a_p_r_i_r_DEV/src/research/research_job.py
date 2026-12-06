@@ -1067,6 +1067,7 @@ def say_applied(job: Job, complete: bool) -> None:
     applied = processor_layout.applied_words(placement['plan'], placement['list'], placement['count'] > 1, complete)
     placement['record'] = processor_layout.placement_record(placement['lines'], placement['plan'],
                                                             placement['list'], applied, complete)
+    placement['said'] = True
     try:
         for line in applied:
             job.say(f'APPLIED: {line}')
@@ -1074,6 +1075,19 @@ def say_applied(job: Job, complete: bool) -> None:
     except Exception:
         if complete:
             raise
+
+
+def say_startup_applied(job: Job) -> None:
+    """When the workers' start did not complete (the pool's block was never entered) and its APPLIED lines were not
+    said: say them now, from the record kept in memory, as an incomplete start (RAT-154 section 4.3; the reviewer's
+    R46-B01). On exit 5 these flushed lines are the only record. No process is asked anything; a failure to say them
+    is let go, so that the ending in progress (exit 3, 4 or 5) stands."""
+    if not job.placement or job.workers is not None or job.placement.get('said'):
+        return
+    try:
+        say_applied(job, False)
+    except BaseException:
+        pass
 
 
 def back_up_after_the_job(job: Job, started: str) -> bool:
@@ -1136,13 +1150,16 @@ def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_
                     say(traceback.format_exc())
                 say(endings[-1])
     except WorkersNotGone:
+        say_startup_applied(job)                # a start that did not complete: what was recorded (RAT-154 4.3)
         raise                                   # the lock is kept (run, tree_lock): nothing more is done
     except PoolFatal as fatal:
+        say_startup_applied(job)
         if job.unproved.words:                  # a contradicted handle: never the ordinary failure's ending
             raise WorkersNotGone(job.unproved.words) from fatal
-        if not job.placement['record']['complete'] and job.workers is None:
-            say_applied(job, False)             # the start failed part way: say what happened, truthfully
         return end_after_worker_failure(job, games, started, endings, fatal)
+    except KeyboardInterrupt:
+        say_startup_applied(job)
+        raise
     how = ('at least one game did not finish' if stopped
            else 'finished, but not cleanly: the updater or a method did not finish' if job.failed else 'finished')
     done = 'the job log line may or may not have been written; no backup was made.'

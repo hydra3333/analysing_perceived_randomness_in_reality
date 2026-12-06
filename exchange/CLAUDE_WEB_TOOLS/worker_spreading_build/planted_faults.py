@@ -114,6 +114,22 @@ FAULTS = [
     ('plan: a non-credible die record called none', 'src/research/processor_layout.py',
      "        none = 'no die records' if not layout.dies else 'no credible die records'",
      "        none = 'no die records'"),
+    # turn 46's corrections (R46-B01, R46-C02)
+    ('research job: no APPLIED on an unproved start (exit 5)', 'src/research/research_job.py',
+     "        say_startup_applied(job)                # a start that did not complete: what was recorded (RAT-154 4.3)",
+     "        pass"),
+    ('reports: no APPLIED on an unproved start (exit 5)', 'src/reporting/report_job.py',
+     "                say_startup_applied()           # a start that did not complete: what was recorded",
+     "                pass"),
+    ('research job: a failed diagnostic diverts exit 5', 'src/research/research_job.py',
+     "        say_applied(job, False)\r\n    except BaseException:\r\n        pass",
+     "        say_applied(job, False)\r\n    except ZeroDivisionError:\r\n        pass"),
+    ('available: every die record counted as credible', 'src/research/processor_layout.py',
+     "        return f'{len(credible)} credible die records{rest}'",
+     "        return f'{len(layout.dies)} credible die records'"),
+    ('available: a usable-count disagreement not shown', 'src/research/processor_layout.py',
+     "    if len(bits_of(usable)) != usable_count:          # the two views of \"usable\" disagree: say both",
+     "    if False:"),
 ]
 
 

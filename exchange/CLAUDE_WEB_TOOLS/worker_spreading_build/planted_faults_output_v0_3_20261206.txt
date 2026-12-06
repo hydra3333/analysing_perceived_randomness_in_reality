@@ -1,0 +1,12 @@
+Planted faults for the turn-46 corrections (planted_faults.py faults 35 to 39; the 34 earlier ones are in
+planted_faults_output_v0_2_20261206.txt and were not rerun). Fault 37 (a failed diagnostic diverting exit 5) was
+first MISSED: say_applied already lets an ordinary output error go, so the test was extended to the case the outer
+guard serves (an interruption while the lines are said after a worker not proved gone); rerun with --only 37.
+
+CAUGHT: research job: no APPLIED on an unproved start (exit 5) [test_a_contradiction_in_the_research_job, test_a_contradiction_under_an_inherited_lock, test_a_mark_that_cannot_be_written, test_a_second_interrupt_at_each_real_seam]
+CAUGHT: reports: no APPLIED on an unproved start (exit 5) [test_the_reports_job]
+CAUGHT: research job: a failed diagnostic diverts exit 5 [test_a_diagnostic_that_cannot_be_said_does_not_divert_exit_5]
+CAUGHT: available: every die record counted as credible [test_available_counts_only_the_dies_relied_on_and_shows_a_count_disagreement]
+CAUGHT: available: a usable-count disagreement not shown [test_available_counts_only_the_dies_relied_on_and_shows_a_count_disagreement]
+
+5 of 5 planted faults caught, each by named failing tests.

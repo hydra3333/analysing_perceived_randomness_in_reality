@@ -194,7 +194,7 @@ class JobWithWorkersTests(fx.JobCase):
         path = fx.method_folder(tree, 'E_901', name) / 'method.py'
         path.write_text(path.read_text(encoding='ascii') + code, encoding='ascii')
 
-    def run_counts(self, workers: int, pristine: Path, tree: Path) -> dict:
+    def run_counts(self, workers: int, pristine: Path, tree: Path, require_placed: bool = False) -> dict:
         """Put the pristine tree back at its place, set the workers and spread = auto (explicitly: placed wherever
         this PC places them, RAT-154), then: a first fill, a catch-up after new results, and a job that has
         nothing to do. Asserts what each job applied (fx.assert_applied); returns what each wrote and said, and
@@ -209,7 +209,7 @@ class JobWithWorkersTests(fx.JobCase):
             if step == 'catch-up':
                 fx.write_results(tree, GAME, LAST_AFTER_NEW, version=2)
             code, said = fx.run_job(tree)
-            fx.assert_applied(self, said, workers)
+            fx.assert_applied(self, said, workers, require_placed=require_placed)
             runs.append((code, [line for line in said if not any(word in line for word in VARYING)],
                          fx.files_under(tree)))
         log = [{key: value for key, value in json.loads(line).items() if key not in LOG_VARYING}
@@ -222,9 +222,9 @@ class JobWithWorkersTests(fx.JobCase):
     @unittest.skipUnless(all(fx.placing(count) for count in (8, 10)),
                          'needs a PC that places 8 and 10 workers (the 3900X; RAT-154 section 8.3 requires it there)')
     def test_eight_and_ten_placed_workers_write_the_same(self):
-        self.compare_counts((8, 10))
+        self.compare_counts((8, 10), require_placed=True)
 
-    def compare_counts(self, counts):
+    def compare_counts(self, counts, require_placed: bool = False):
         """Every file, every line said (but the varying ones) and the job log of jobs at these counts, placed where
         this PC places them, against one worker: byte for byte."""
         tree = self.tree(variants=VARIANTS, name='same')
@@ -237,7 +237,7 @@ class JobWithWorkersTests(fx.JobCase):
         self.assertEqual(reference['runs'][2][2], reference['runs'][1][2], 'the third job wrote something')
         for workers in counts:
             with self.subTest(workers=workers):
-                other = self.run_counts(workers, pristine, tree)
+                other = self.run_counts(workers, pristine, tree, require_placed)
                 for step, (mine, theirs) in enumerate(zip(other['runs'], reference['runs'])):
                     self.assertEqual(mine[0], theirs[0], f'exit code of job {step + 1}')
                     self.assertEqual(sorted(mine[2]), sorted(theirs[2]), f'files of job {step + 1}')
