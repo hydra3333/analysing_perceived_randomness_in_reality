@@ -1,0 +1,100 @@
+(The owner's Command Prompt window on the 3900X, 6 December 2026, 11:01 to 11:08, as he pasted it into the Claude web
+chat in four parts, joined here in order without change.)
+
+D:\DELETE_ME>mkdir D:\DELETE_ME\probe_3900X_S
+
+D:\DELETE_ME>cd /d D:\DELETE_ME\probe_3900X_S
+
+D:\DELETE_ME\probe_3900X_S>copy "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\worker_spreading\worker_spreading_probe.py" .
+        1 file(s) copied.
+
+D:\DELETE_ME\probe_3900X_S>certutil -hashfile worker_spreading_probe.py SHA256
+SHA256 hash of worker_spreading_probe.py:
+049d4f4e154089fac0f3587eccbd67aa1c77b64645eea7e6da66642be04dd400
+CertUtil: -hashfile command completed successfully.
+
+D:\DELETE_ME\probe_3900X_S>where python
+C:\Users\u\AppData\Local\Programs\Python\Python315\python.exe
+C:\Users\u\AppData\Local\Programs\Python\Python314\python.exe
+C:\Users\u\AppData\Local\Microsoft\WindowsApps\python.exe
+
+D:\DELETE_ME\probe_3900X_S>python -I -B -c "import sys, struct, importlib.metadata as m; print(sys.executable); print(sys.version); print(struct.calcsize('P') * 8, 'bit'); print('numpy', m.version('numpy'), 'threadpoolctl', m.version('threadpoolctl'))"
+C:\Users\u\AppData\Local\Programs\Python\Python315\python.exe
+3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+64 bit
+numpy 2.5.5 threadpoolctl 3.8.0
+
+D:\DELETE_ME\probe_3900X_S>python -I -B worker_spreading_probe.py run --workers 8 --spread off --tasks 32 --ceiling 60 --task-limit 20 --label S_off --out S_off.json
+worker_spreading_probe v0.3 (6 December 2026); run S_off
+AVAILABLE: this program may use 0xFFFFFF (0-23); cap 24; layout read and trusted
+REQUESTED: workers 8, spread off, tasks 32, ceiling 60 s, task limit 20 s
+PLAN: workers 8: not placed: spread is off
+APPLIED:
+  worker 0 (process 2060): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 1 (process 14940): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 2 (process 17760): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 3 (process 7216): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 4 (process 10672): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 5 (process 20060): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 6 (process 8740): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 7 (process 9672): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+TASKS: given out now.
+record: D:\DELETE_ME\probe_3900X_S\S_off.json
+RESULT: COMPLETE
+ended: worker 0 exit 0, worker 1 exit 0, worker 2 exit 0, worker 3 exit 0, worker 4 exit 0, worker 5 exit 0, worker 6 exit 0, worker 7 exit 0
+tasks given out 32, done 32 of 32; aggregate SHA-256 62ae783e9dbfe09f3c7dcd91d512eb64b9d1e1759011e7daec839c115331ade0
+elapsed 3.0 s (beyond the ceiling 0.0 s); task time median 0.52 s (shortest 0.51, longest 0.54); CPU to wall 1.00 (information only); about 2761 tasks would keep 8 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+SAMPLES: 64; outside the worker's expected processors 0; pairs of samples from two workers on one core within 50 ms 12 (an indication only, not proof of sharing or of an idle core)
+  worker 0: logical processors [0, 1, 2, 8, 12]; cores [0, 1, 4, 6]
+  worker 1: logical processors [6, 8, 10, 14, 16, 18]; cores [3, 4, 5, 7, 8, 9]
+  worker 2: logical processors [0, 2, 6]; cores [0, 1, 3]
+  worker 3: logical processors [2, 4, 6, 12]; cores [1, 2, 3, 6]
+  worker 4: logical processors [4, 6, 7, 8]; cores [2, 3, 4]
+  worker 5: logical processors [8, 9, 10, 11, 12]; cores [4, 5, 6]
+  worker 6: logical processors [0, 6, 10, 14]; cores [0, 3, 5, 7]
+  worker 7: logical processors [2, 4, 16]; cores [1, 2, 8]
+
+D:\DELETE_ME\probe_3900X_S>echo EXIT %ERRORLEVEL%
+EXIT 0
+
+D:\DELETE_ME\probe_3900X_S>python -I -B worker_spreading_probe.py run --workers 8 --spread auto --tasks 32 --ceiling 60 --task-limit 20 --label S_auto --out S_auto.json
+worker_spreading_probe v0.3 (6 December 2026); run S_auto
+AVAILABLE: this program may use 0xFFFFFF (0-23); cap 24; layout read and trusted
+REQUESTED: workers 8, spread auto, tasks 32, ceiling 60 s, task limit 20 s
+PLAN: workers 8: per cache group 2 2 2 2; by die: no credible die records; every cache group has the same count
+APPLIED:
+  worker 0 (process 26360): VERIFIED; planned 0x00003F (0-5); observed 0x00003F (0-5) before and 0x00003F (0-5) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 1 (process 24404): VERIFIED; planned 0x03F000 (12-17); observed 0x03F000 (12-17) before and 0x03F000 (12-17) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 2 (process 21112): VERIFIED; planned 0x000FC0 (6-11); observed 0x000FC0 (6-11) before and 0x000FC0 (6-11) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 3 (process 23700): VERIFIED; planned 0xFC0000 (18-23); observed 0xFC0000 (18-23) before and 0xFC0000 (18-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 4 (process 16468): VERIFIED; planned 0x00003F (0-5); observed 0x00003F (0-5) before and 0x00003F (0-5) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 5 (process 20244): VERIFIED; planned 0x03F000 (12-17); observed 0x03F000 (12-17) before and 0x03F000 (12-17) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 6 (process 23872): VERIFIED; planned 0x000FC0 (6-11); observed 0x000FC0 (6-11) before and 0x000FC0 (6-11) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 7 (process 5004): VERIFIED; planned 0xFC0000 (18-23); observed 0xFC0000 (18-23) before and 0xFC0000 (18-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+TASKS: given out now.
+record: D:\DELETE_ME\probe_3900X_S\S_auto.json
+RESULT: COMPLETE
+ended: worker 0 exit 0, worker 1 exit 0, worker 2 exit 0, worker 3 exit 0, worker 4 exit 0, worker 5 exit 0, worker 6 exit 0, worker 7 exit 0
+tasks given out 32, done 32 of 32; aggregate SHA-256 62ae783e9dbfe09f3c7dcd91d512eb64b9d1e1759011e7daec839c115331ade0
+elapsed 2.4 s (beyond the ceiling 0.0 s); task time median 0.52 s (shortest 0.50, longest 0.53); CPU to wall 0.99 (information only); about 2769 tasks would keep 8 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+SAMPLES: 64; outside the worker's expected processors 0; pairs of samples from two workers on one core within 50 ms 2 (an indication only, not proof of sharing or of an idle core)
+  worker 0: logical processors [2, 3, 4]; cores [1, 2]
+  worker 1: logical processors [12, 14, 15, 16]; cores [6, 7, 8]
+  worker 2: logical processors [9, 10, 11]; cores [4, 5]
+  worker 3: logical processors [18, 20]; cores [9, 10]
+  worker 4: logical processors [0, 1, 2, 4]; cores [0, 1, 2]
+  worker 5: logical processors [12, 13, 14]; cores [6, 7]
+  worker 6: logical processors [7, 9, 10, 11]; cores [3, 4, 5]
+  worker 7: logical processors [18, 20]; cores [9, 10]
+
+D:\DELETE_ME\probe_3900X_S>echo EXIT %ERRORLEVEL%
+EXIT 0
+
+D:\DELETE_ME\probe_3900X_S>python -I -B worker_spreading_probe.py compare S_off.json S_auto.json
+runs: 'S_off' (workers 8, spread off) and 'S_auto' (workers 8, spread auto)
+tasks compared 32; different 0
+aggregate: 62ae783e9dbfe09f3c7dcd91d512eb64b9d1e1759011e7daec839c115331ade0 and 62ae783e9dbfe09f3c7dcd91d512eb64b9d1e1759011e7daec839c115331ade0
+SAME
+
+D:\DELETE_ME\probe_3900X_S>echo EXIT %ERRORLEVEL%
+EXIT 0
