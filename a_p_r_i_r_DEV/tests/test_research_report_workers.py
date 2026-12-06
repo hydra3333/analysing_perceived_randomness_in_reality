@@ -121,10 +121,12 @@ class ReportsWithWorkersTests(fx.JobCase):
         shutil.copytree(self.place, self.pristine)
 
     def fresh(self, workers: int):
-        """The pristine tree back at its place (the reports name the tree's folder), with `workers` set."""
+        """The pristine tree back at its place (the reports name the tree's folder), with `workers` set and
+        spread = auto (explicitly: placed wherever this PC places them, RAT-154)."""
         shutil.rmtree(self.place)
         shutil.copytree(self.pristine, self.place)
         fx.with_workers(self.place, workers)
+        fx.with_spread(self.place, 'auto')
         return self.place
 
     def reference(self, request=ALL_WORKBOOKS) -> tuple:
@@ -134,13 +136,24 @@ class ReportsWithWorkersTests(fx.JobCase):
         return code, steady(said), fx.files_under(tree)
 
     def test_one_two_and_four_workers_write_the_same_and_say_the_same(self):
+        self.compare_counts(MORE_WORKERS)
+
+    @unittest.skipUnless(all(fx.placing(count) for count in (8, 10)),
+                         'needs a PC that places 8 and 10 workers (the 3900X; RAT-154 section 8.3 requires it there)')
+    def test_eight_and_ten_placed_workers_write_the_same_and_say_the_same(self):
+        self.compare_counts((8, 10))
+
+    def compare_counts(self, counts):
+        """Every report file and every line said (but the varying ones) at these counts, placed where this PC
+        places them, against one worker: byte for byte."""
         code, said, files = self.reference()
         self.assertEqual(code, report_job.EXIT_DONE, said)
         self.assertGreater(sum(name.endswith('.xlsx') for name in files), 10)
-        for workers in MORE_WORKERS:
+        for workers in counts:
             with self.subTest(workers=workers):
                 tree = self.fresh(workers)
                 mine, words = run_reports(tree)
+                fx.assert_applied(self, words, workers)
                 self.assertEqual(mine, code)
                 self.assertEqual(steady(words), said)
                 self.assertEqual(fx.files_under(tree), files)

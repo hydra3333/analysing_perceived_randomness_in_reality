@@ -2,11 +2,12 @@
 placing of one worker (worker spreading, RAT-154).
 
 What this file is for
-    On the owner's Ryzen 9 3900X, Windows left to itself put a job's worker processes on one of the two chiplets,
-    often two of them on one core's two threads (hyperthreads) while other cores idled. For the same invented work
+    On the owner's Ryzen 9 3900X, Windows left to itself put most of a job's worker processes on one of the two
+    chiplets, and the probe's records are consistent with two of them often sharing one core's two threads
+    (hyperthreads) while other cores idled (consistent with, not proof of, that cause). For the same invented work
     at 8 workers it took 275.8 s unplaced, 235.2 s with each worker held to one level-3 cache group, and 183.2 s with
     each worker held to one physical core, the hotter chiplet peaking at 86.0, 81.8 and 81.0 C (the standalone
-    probe's runs A, B and C8; A and B are consistent with two workers sharing a core, not a proof of it). This file
+    probe's runs A, B and C8). This file
     reads the processor's layout from Windows, plans one physical core for each worker, and places one worker
     through its own process handle. It decides where a calculation runs, never what it computes or the order in
     which the job uses the answers: no result can change because of it.
@@ -450,8 +451,9 @@ def plan(layout: Layout | None, usable: int, workers: int, spread: str, windows6
         split = 'split by die (Windows\' die records) ' + ' and '.join(str(count) for count in die_counts)
     else:
         die_counts = None
-        split = ('no die records; every cache group has the same count' if len(set(counts)) == 1
-                 else 'no die records; the split by die is UNVERIFIED')
+        none = 'no die records' if not layout.dies else 'no credible die records'
+        split = (f'{none}; every cache group has the same count' if len(set(counts)) == 1
+                 else f'{none}; the split by die is UNVERIFIED')
     shared = sorted({(number, taken[mask]) for mask, number in zip(masks, numbers) if taken[mask] > 1})
     used = len(set(masks))
     sharing = ('; above physical capacity, shared: ' + ', '.join(f'core {number} by {count}'
@@ -587,21 +589,50 @@ def placement_record(lines: list, made_plan: Plan, record: list, applied: list, 
             'applied': applied, 'complete': complete, 'entries': [entry.as_record() for entry in record]}
 
 
+def credible_dies(layout: Layout, usable: int) -> list:
+    """The die records the plan relies on: those with processors this job may use, when there are two or more and
+    each level-3 group (restricted to the job's processors) lies within one of them; otherwise []."""
+    dies = sorted((die for die in layout.dies if die & usable), key=lowest)
+    groups = [cache & usable for cache in layout.caches_l3 if cache & usable]
+    if len(dies) >= 2 and all(any(group & ~die == 0 for die in dies) for group in groups):
+        return dies
+    return []
+
+
+def die_words(layout: Layout, usable: int) -> str:
+    """'no die records', 'n credible die records', or 'n die record(s), not credible (...)'."""
+    if not layout.dies:
+        return 'no die records'
+    if credible_dies(layout, usable):
+        return f'{len(layout.dies)} credible die records'
+    return (f'{len(layout.dies)} die record(s), not credible (fewer than two with this job\'s processors, or not '
+            f'holding whole cache groups)')
+
+
 def available_words(layout: Layout | None, usable_count: int, most: int, reason: str = '') -> str:
-    """The AVAILABLE line: what this Python may use and what the processor is."""
-    words = f'this Python may use {usable_count} logical processors (the most workers: {most})'
+    """The AVAILABLE line: what this Python may use, of what, and what the processor is (only a layout that passed
+    every check is described as the processor; an inconsistent one is said to be so and not relied on)."""
     if layout is None:
-        return words + (f'; the processor\'s layout was not read ({reason})' if reason else '')
-    smt = sum(1 for core in layout.cores if len(bits_of(core)) > 1)
-    cores_by_cache = [sum(1 for core in layout.cores if core & cache) for cache in sorted(layout.caches_l3,
-                                                                                         key=lowest)]
-    words += (f'; {len(layout.cores)} physical cores ({smt} with two threads) in {len(layout.caches_l3)} level-3 '
-              f'cache group(s) ({" ".join(str(count) for count in cores_by_cache)} cores)')
-    words += f'; {len(layout.dies)} die records' if layout.dies else '; no die records'
+        return (f'this Python may use {usable_count} logical processors (the most workers: {most}); the processor\'s '
+                f'layout was not read ({reason or "no reason given"})')
+    if layout.problems:
+        return (f'this Python may use {usable_count} logical processors (the most workers: {most}); the layout '
+                f'Windows reported is NOT CONSISTENT and is not relied on: ' + '; '.join(layout.problems))
+    whole = layout.whole()
+    usable = layout.process_mask if layout.process_mask else whole
+    groups = sorted(layout.caches_l3, key=lowest)
+    multi = sum(1 for core in layout.cores if len(bits_of(core)) > 1)
+    per_group = ' '.join(str(sum(1 for core in layout.cores if core & group)) for group in groups)
+    words = (f'this Python may use {usable_count} of {len(bits_of(whole))} logical processors (the most workers: '
+             f'{most}); {len(layout.cores)} physical cores ({multi} with two or more threads) in {len(groups)} '
+             f'level-3 cache group(s) ({per_group} cores)')
+    if usable != whole:
+        eligible = [core & usable for core in layout.cores if core & usable]
+        words += (f'; this job may use {len(eligible)} of those cores, in part or whole ('
+                  + ' '.join(str(sum(1 for core in eligible if core & group)) for group in groups) + ' per group)')
+    words += '; ' + die_words(layout, usable)
     if len(set(layout.efficiency)) > 1:
         words += f'; efficiency classes {sorted(set(layout.efficiency))}'
-    if layout.problems:
-        words += '; NOT CONSISTENT: ' + '; '.join(layout.problems)
     return words
 
 
@@ -635,7 +666,8 @@ class Placed:
 
     def words(self) -> str:
         """The entry in words, for a worker that is not VERIFIED."""
-        return f'worker {self.worker} (process {self.pid}): {self.verdict}' + (f': {self.why}' if self.why else '')
+        where = f'process {self.pid}' if self.pid is not None else 'not started'
+        return f'worker {self.worker} ({where}): {self.verdict}' + (f': {self.why}' if self.why else '')
 
 
 def identity(calls, handle, entry: Placed) -> bool:
@@ -684,24 +716,26 @@ def place(calls, handle, entry: Placed) -> None:
 
 
 def applied_words(plan_made: Plan, record: list, workers_started: bool, complete: bool) -> list:
-    """The APPLIED line(s) from the placement record. complete: False if the start failed or stopped part way."""
-    pids = ' '.join(str(entry.pid) for entry in record if entry.pid is not None)
+    """The APPLIED line(s) from the placement record. complete: False if the start failed or stopped part way. The
+    process ID of every worker that started is listed (none that did not start: the record holds an ID only once
+    its process has started), so that the owner can tell this run's workers from any other python.exe."""
     if not workers_started:
         return ['inline: no worker processes']
-    if not record:
-        return ['the start did not complete before placement: no worker was placed or reached']
+    started = [entry for entry in record if entry.pid is not None]
+    pids = f'processes {" ".join(str(entry.pid) for entry in started)}' if started else 'no process started'
     if not plan_made.placed:
-        line = f'not placed ({plan_made.why}); {len(record)} workers started (processes {pids})'
+        line = f'not placed ({plan_made.why}); {len(started)} of {plan_made.workers} workers started ({pids})'
         return [line if complete else line + '; the start did not complete']
     verified = sum(1 for entry in record if entry.verdict == VERIFIED)
     if complete and verified == len(record) == plan_made.workers:
-        return [f'{verified} of {plan_made.workers} workers VERIFIED on their planned cores (processes {pids})']
+        return [f'{verified} of {plan_made.workers} workers VERIFIED on their planned cores ({pids})']
     tallies = {}
     for entry in record:
         tallies[entry.verdict] = tallies.get(entry.verdict, 0) + 1
     summary = ', '.join(f'{count} {verdict}' for verdict, count in sorted(tallies.items()))
-    lines = [f'{verified} of {plan_made.workers} workers VERIFIED ({summary}): a partial placement is not a verified '
-             f'balanced run' + ('' if complete else '; the start did not complete, the rest not reached')]
+    lines = [f'{verified} of {plan_made.workers} workers VERIFIED ({summary}; {len(started)} started: {pids}): a '
+             f'partial placement is not a verified balanced run'
+             + ('' if complete else '; the start did not complete, the rest not reached')]
     lines += [entry.words() for entry in record if entry.verdict != VERIFIED]
     return lines
 

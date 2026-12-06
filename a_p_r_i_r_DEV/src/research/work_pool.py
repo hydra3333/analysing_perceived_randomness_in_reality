@@ -42,9 +42,13 @@ How it works
     this process, so that no later interrupt can come between the latch and the lock; only the parent's own pipe end is
     closed, so that a genuine worker reads the end of its pipe and ends by itself. Every other worker is ended and
     proved as always, and the suspect stays unproved, so WorkersNotGone follows: the job ends with exit 5 and the
-    lock kept, whatever Ctrl+C comes after. Python's own exit handler may still wait (join, never terminate: the
-    workers are not daemonic) on the suspect's handle when the job's interpreter exits, so the job's process may
-    not end promptly; nothing here claims it will.
+    lock kept, whatever Ctrl+C comes after. No call of the project ever goes through the suspect's handle, but
+    Python's own exit handler may still poll and join it (never terminate it: the workers are not daemonic) when
+    the job's interpreter exits, so the job's process may not end promptly; nothing here claims it will. Because
+    Ctrl+C is ignored from the contradiction on, no Ctrl+C typed by the owner can interrupt the clean-up that
+    follows: only an exception raised by code itself could, and the project raises none there (the tests plant one
+    to show that the lock and exit 5 still hold, not that the clean-up ran). Ctrl+Break is not handled by Python:
+    it ends the whole process at once, leaving the lock file in place, as for a killed command.
 
 What a reading of this file must not assume (the gates of S1, on Windows, before S2 relies on it)
     A read lasts as long as the worker takes to send its message; a send to an idle worker lasts as long as it
@@ -342,6 +346,9 @@ class Workers:
         self.active = False
         self.placement = placement
         self.record = record if record is not None else []
+        if placement is not None and not self.inline:         # one entry for every planned worker, not yet reached
+            self.record[:] = [processor_layout.Placed(index, None, placement.masks[index - 1])
+                              for index in range(1, count + 1)]
         self.on_unproved = on_unproved
         self.unproved = ''
         self.placement_complete = False
@@ -371,6 +378,8 @@ class Workers:
                 with _DeferredInterrupt():                  # a Ctrl+C here is acted on once it is registered
                     _start_process(process)
                     worker.state = 'starting'
+                    if self.placement is not None:          # its process ID, known now that it has started
+                        self.record[index - 1].pid = process.pid
                     child_end.close()                       # the parent never keeps the worker's end
                     worker.child_end = None
             self._settle_all('starting the workers')
@@ -401,9 +410,7 @@ class Workers:
         after the latch."""
         if self.placement is None:
             return
-        entries = [processor_layout.Placed(worker.index, worker.process.pid, self.placement.masks[worker.index - 1])
-                   for worker in self.workers]
-        self.record[:] = entries
+        entries = self.record
         if not self.placement.placed:
             for entry in entries:
                 entry.verdict, entry.why = processor_layout.NOT_PLACED, f'as planned: {self.placement.why}'

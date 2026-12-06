@@ -195,17 +195,21 @@ class JobWithWorkersTests(fx.JobCase):
         path.write_text(path.read_text(encoding='ascii') + code, encoding='ascii')
 
     def run_counts(self, workers: int, pristine: Path, tree: Path) -> dict:
-        """Put the pristine tree back at its place, set the workers, then: a first fill, a catch-up after new
-        results, and a job that has nothing to do. Returns what each wrote and said, and the job log."""
+        """Put the pristine tree back at its place, set the workers and spread = auto (explicitly: placed wherever
+        this PC places them, RAT-154), then: a first fill, a catch-up after new results, and a job that has
+        nothing to do. Asserts what each job applied (fx.assert_applied); returns what each wrote and said, and
+        the job log."""
         if tree.exists():
             shutil.rmtree(tree)
         shutil.copytree(pristine, tree)
         fx.with_workers(tree, workers)
+        fx.with_spread(tree, 'auto')
         runs = []
         for step in ('fill', 'catch-up', 'again'):
             if step == 'catch-up':
                 fx.write_results(tree, GAME, LAST_AFTER_NEW, version=2)
             code, said = fx.run_job(tree)
+            fx.assert_applied(self, said, workers)
             runs.append((code, [line for line in said if not any(word in line for word in VARYING)],
                          fx.files_under(tree)))
         log = [{key: value for key, value in json.loads(line).items() if key not in LOG_VARYING}
@@ -213,6 +217,16 @@ class JobWithWorkersTests(fx.JobCase):
         return {'runs': runs, 'log': log}
 
     def test_one_two_and_four_workers_write_the_same(self):
+        self.compare_counts(MORE_WORKERS)
+
+    @unittest.skipUnless(all(fx.placing(count) for count in (8, 10)),
+                         'needs a PC that places 8 and 10 workers (the 3900X; RAT-154 section 8.3 requires it there)')
+    def test_eight_and_ten_placed_workers_write_the_same(self):
+        self.compare_counts((8, 10))
+
+    def compare_counts(self, counts):
+        """Every file, every line said (but the varying ones) and the job log of jobs at these counts, placed where
+        this PC places them, against one worker: byte for byte."""
         tree = self.tree(variants=VARIANTS, name='same')
         pristine = self.root / 'pristine'
         shutil.copytree(tree, pristine)
@@ -221,7 +235,7 @@ class JobWithWorkersTests(fx.JobCase):
         self.assertEqual(codes, [1, 1, 1], 'the planted crash makes each job end "not cleanly"')
         self.assertGreater(len(reference['runs'][0][2]), 20)
         self.assertEqual(reference['runs'][2][2], reference['runs'][1][2], 'the third job wrote something')
-        for workers in MORE_WORKERS:
+        for workers in counts:
             with self.subTest(workers=workers):
                 other = self.run_counts(workers, pristine, tree)
                 for step, (mine, theirs) in enumerate(zip(other['runs'], reference['runs'])):

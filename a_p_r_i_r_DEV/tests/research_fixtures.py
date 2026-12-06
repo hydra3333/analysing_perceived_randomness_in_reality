@@ -214,6 +214,49 @@ def with_workers(tree: Path, workers: int) -> None:
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
+def with_spread(tree: Path, spread: str) -> None:
+    """Write `spread = <word>` in an invented tree's settings file (RAT-154), replacing any such line, so that a test
+    says which placement it means rather than relying on the default; for example with_spread(tree, 'off')."""
+    path = tree / 'ENVIRONMENT.ini'
+    lines = [line for line in path.read_text(encoding='utf-8').splitlines() if not line.startswith('spread =')]
+    lines.insert(lines.index('[environment]') + 1, f'spread = {spread}')
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def placing(count: int) -> bool:
+    """True if this PC places `count` workers under spread = auto (RAT-154): 64-bit Windows, at least `count` usable
+    processors, and a trusted layout with two or more level-3 cache groups (the owner's 3900X); False elsewhere
+    (the cloud, the i5)."""
+    from research import processor_layout as layout_module
+    from research.work_pool import MOST_WORKERS
+    usable = layout_module.usable_count()
+    if count < 2 or not layout_module.windows64() or count > min(usable, MOST_WORKERS):
+        return False
+    _, _, made = layout_module.plan_for(layout_module.windows_calls(), count, 'auto', usable)
+    return made.placed
+
+
+def applied_lines(said) -> list:
+    """The APPLIED lines a job or a reports run said."""
+    return [line for line in said if line.startswith('APPLIED: ')]
+
+
+def assert_applied(case, said, count: int, spread: str = 'auto') -> None:
+    """Assert what a run with `count` workers and this spread setting must have applied on this PC: every worker
+    VERIFIED where this PC places that count; otherwise nothing placed, or no worker processes at one worker."""
+    lines = applied_lines(said)
+    case.assertTrue(lines, 'no APPLIED line was said')
+    if count == 1:
+        case.assertEqual(lines, ['APPLIED: inline: no worker processes'])
+    elif spread == 'auto' and placing(count):
+        case.assertEqual(len(lines), 1, lines)
+        case.assertTrue(lines[0].startswith(f'APPLIED: {count} of {count} workers VERIFIED on their planned cores'),
+                        lines)
+    else:
+        case.assertEqual(len(lines), 1, lines)
+        case.assertTrue(lines[0].startswith('APPLIED: not placed ('), lines)
+
+
 def add_toy_variant(tree: Path, family: str, variant: str, games=('POWERBALL', 'OZLOTTO'), minimum: int = 3,
                     behaviour: dict | None = None, helpers=()) -> Path:
     """Add a toy variant folder (method.py and VARIANT.json) to a tree; return the folder.

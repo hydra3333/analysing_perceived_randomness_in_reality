@@ -158,7 +158,10 @@ class ThePlan(unittest.TestCase):
                         self.assertEqual(made.counts, frozen['counts'])
                         self.assertEqual(made.die_counts, frozen['die_counts'])
                     else:
-                        self.assertEqual(made.masks, [None] * frozen['workers'])
+                        self.assertEqual((frozen['masks'], frozen['counts'], frozen['die_counts']), (None, None, None))
+                        self.assertEqual((made.masks, made.counts, made.die_counts, made.domains, made.cores),
+                                         ([None] * frozen['workers'], [], None, [], []))
+                        self.assertTrue(made.why and made.words == f'not placed: {made.why}')
                     compared += 1
         self.assertEqual(compared, 226)
 
@@ -177,6 +180,13 @@ class ThePlan(unittest.TestCase):
                     self.assertTrue(all(mask in eligible for mask in made.masks), 'exact eligible core masks')
                     self.assertEqual(made.counts, [sum(1 for mask in made.masks if mask & ~domain == 0)
                                                    for domain in made.domains])
+                    dies = pl.credible_dies(layout, usable)
+                    if dies:                                                    # recomputed from the masks
+                        self.assertEqual(made.die_counts, [sum(1 for mask in made.masks if mask & ~die == 0)
+                                                           for die in dies])
+                        self.assertEqual(sum(made.die_counts), workers)
+                    else:
+                        self.assertIsNone(made.die_counts)
                     for prefix in range(1, workers + 1):                         # no early reuse, on every prefix
                         used = made.masks[:prefix]
                         if len(set(used)) < len(used):
@@ -348,14 +358,33 @@ class TheWords(unittest.TestCase):
                                ryzen, '', made, 24, 24)
         self.assertTrue(lines[0].startswith('WORKERS: 10 (from ENVIRONMENT.ini); spread = auto (the default: '
                                             'ENVIRONMENT.ini names none); job process '))
-        self.assertEqual(lines[1], 'AVAILABLE: this Python may use 24 logical processors (the most workers: 24); 12 '
-                                   'physical cores (12 with two threads) in 4 level-3 cache group(s) (3 3 3 3 cores); '
-                                   'no die records')
+        self.assertEqual(lines[1], 'AVAILABLE: this Python may use 24 of 24 logical processors (the most workers: '
+                                   '24); 12 physical cores (12 with two or more threads) in 4 level-3 cache group(s) '
+                                   '(3 3 3 3 cores); no die records')
         self.assertEqual(lines[2], 'REQUESTED: ' + made.words)
         off = pl.start_lines(4, ('from ENVIRONMENT.ini', 'from ENVIRONMENT.ini'), 'off', None, 'spread = off',
                              pl.plan(None, 0, 4, 'off', True, 4), 4, 4)
         self.assertIn('the processor\'s layout was not read (spread = off)', off[1])
         self.assertEqual(off[2], 'REQUESTED: not placed: spread = off')
+
+    def test_available_tells_allowed_of_total_and_never_presents_an_untrusted_layout(self):
+        halves = layout_of('3900X one thread per core')
+        halves.process_mask = 0x555555
+        words = pl.available_words(halves, 12, 12)
+        self.assertIn('may use 12 of 24 logical processors', words)
+        self.assertIn('this job may use 12 of those cores, in part or whole (3 3 3 3 per group)', words)
+        untrusted = pl.available_words(layout_of('untrusted'), 8, 8)
+        self.assertIn('NOT CONSISTENT and is not relied on', untrusted)
+        self.assertNotIn('physical cores', untrusted)
+        self.assertIn("2 credible die records",
+                      pl.available_words(layout_of('3900X with dies'), 24, 24))
+        lone = pl.parse_layout(built(smt(4), [0x0F, 0xF0], dies=[0xFF]))
+        self.assertEqual(lone.problems, [])
+        self.assertIn('1 die record(s), not credible', pl.available_words(lone, 8, 8))
+        self.assertIn('no credible die records', pl.plan(lone, 0xFF, 2, 'auto', True, 8).words)
+        self.assertIn('4 physical cores (4 with two or more threads)',
+                      pl.available_words(layout_of('three-processor cores (new)'), 12, 12))
+        self.assertIn('was not read (one worker)', pl.available_words(None, 4, 4, 'one worker'))
 
     def test_applied(self):
         made = plan_of('3900X real (T040)', 2)
@@ -365,17 +394,20 @@ class TheWords(unittest.TestCase):
         partial = [good[0], pl.Placed(2, 12, 0x3000, verdict=pl.UNVERIFIED, why='read back 0x0')]
         lines = pl.applied_words(made, partial, True, True)
         self.assertIn('1 of 2 workers VERIFIED', lines[0])
+        self.assertIn('2 started: processes 11 12', lines[0], 'every started worker\'s process, VERIFIED or not')
         self.assertIn('a partial placement is not a verified balanced run', lines[0])
         self.assertEqual(lines[1], 'worker 2 (process 12): UNVERIFIED: read back 0x0')
         broken = [good[0], pl.Placed(2, 12, 0x3000)]
         self.assertIn('the start did not complete, the rest not reached', pl.applied_words(made, broken, True,
                                                                                             False)[0])
-        self.assertEqual(pl.applied_words(made, [], True, False),
-                         ['the start did not complete before placement: no worker was placed or reached'])
+        unstarted = [pl.Placed(1, 11, 0x3), pl.Placed(2, None, 0x3000)]           # greeting failed; one never started
+        lines = pl.applied_words(made, unstarted, True, False)
+        self.assertIn('0 of 2 workers VERIFIED (2 NOT REACHED; 1 started: processes 11)', lines[0])
+        self.assertEqual(lines[1:], ['worker 1 (process 11): NOT REACHED', 'worker 2 (not started): NOT REACHED'])
         self.assertEqual(pl.applied_words(made, [], False, True), ['inline: no worker processes'])
         unplaced = pl.plan(None, 0, 2, 'off', True, 2)
         self.assertEqual(pl.applied_words(unplaced, [pl.Placed(1, 11, None), pl.Placed(2, 12, None)], True, True),
-                         ['not placed (spread = off); 2 workers started (processes 11 12)'])
+                         ['not placed (spread = off); 2 of 2 workers started (processes 11 12)'])
         record = good[0].as_record()
         self.assertEqual(record, {'worker': 1, 'pid': 11, 'planned': '0x3', 'handle_pid': None,
                                   'set': 'not called', 'mask_before': None, 'mask_after': None,

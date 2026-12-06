@@ -950,7 +950,7 @@ def write_job_log(job: Job, games, started: str, endings: list, how: str) -> Non
             'infrastructure_fingerprint': code_identity.stored_fingerprint(job.settings.tree_root),
             'rebuilt': job.rebuilt, 'failed': job.failed, 'warnings': job.warnings, 'endings': endings,
             'written': {game_id: dict(counts) for game_id, counts in job.counts.items()},
-            'workers': job.placement.get('count', job.settings.worker_count),
+            'workers': job.placement['count'] if 'count' in job.placement else job.settings.worker_count,
             'workers_placement': job.placement.get('record', {}),
             'method_seconds': {game_id: {identity: {'calculations': made, 'seconds': round(seconds, 3),
                                                     'longest': round(longest, 3)}
@@ -1018,6 +1018,8 @@ def run(tree_root: Path, games, *, no_update: bool = False, rebuild=(), rebuild_
             return end_unproved(say, unproved)
         return code
     except (SettingsRefused, LaunchRefused, VariantRefused) as refusal:
+        if unproved.words:                      # no refusal can follow a contradiction; checked all the same
+            return end_unproved(say, unproved)
         say(f'REFUSED: {refusal}')
         say('RESEARCH JOB - END - refused before any game was worked; nothing was written.')
         return EXIT_REFUSED
@@ -1057,13 +1059,21 @@ def end_unproved(say, unproved: Unproved) -> int:
 
 
 def say_applied(job: Job, complete: bool) -> None:
-    """Say the APPLIED line(s), flushed, before the first task or shared value (complete), or after a start that
-    failed part way (not complete); keep them for the job log."""
+    """Keep the APPLIED line(s) for the job log, then say them, flushed: before the first task or shared value
+    (complete), or after a start that failed part way (not complete). The record is kept before anything is said,
+    so that an output that fails cannot lose it; after a failed start a failure to say them is let go (the job's
+    ending, exit 3 with its log line, stands), while a Ctrl+C keeps its own meaning."""
     placement = job.placement
-    applied = processor_layout.say_applied(job.say, placement['plan'], placement['list'], placement['count'],
-                                           complete)
+    applied = processor_layout.applied_words(placement['plan'], placement['list'], placement['count'] > 1, complete)
     placement['record'] = processor_layout.placement_record(placement['lines'], placement['plan'],
                                                             placement['list'], applied, complete)
+    try:
+        for line in applied:
+            job.say(f'APPLIED: {line}')
+        processor_layout.flush_output()
+    except Exception:
+        if complete:
+            raise
 
 
 def back_up_after_the_job(job: Job, started: str) -> bool:

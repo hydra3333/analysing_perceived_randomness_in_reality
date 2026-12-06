@@ -816,6 +816,8 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
                     pass
                 return EXIT_WORKERS_FAILED
     except (SettingsRefused, LaunchRefused) as refusal:
+        if unproved.words:                      # no refusal can follow a contradiction; checked all the same
+            return end_unproved(say, unproved)
         say(f'REFUSED: {refusal}')
         say('REPORTS - END - refused; nothing was written.')
         return EXIT_REFUSED
