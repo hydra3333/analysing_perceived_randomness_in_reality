@@ -16396,3 +16396,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   without two small edits, by a slip; the next commit completes it with these records.)
 - Next: the reviewer's focused recheck; then the owner's ratification and a separate build GO. Nothing is built.
 - Next numbers: EX_334 (Claude's); entry 759; RAT-154; task T042.
+
+## 759. 6 December 2026, 16:45 - the owner: a short manual section "How to Manually Remove a Lock", after PROD
+
+- **The owner (16:43):** if the manual has none, a new short section "How to Manually Remove a Lock", written later,
+  after worker spreading is implemented in PROD. The manual today mentions removing `records\TREE.lock` by hand only
+  inside its exit-5 bullets; the new section gathers the steps in one place: read the lock file (what took it, when,
+  its process, any KEPT mark); in Task Manager's Details view, with the command-line column, check that no
+  `python.exe` of that tree is running and that the process IDs in the lock and the job's last lines are gone;
+  then delete the one file and run the command again; after an Install or Copy_From_PROD both trees may hold a
+  lock; after a contradicted worker handle (specification v0.4), ask Claude first.
+- Its words go to the owner for ratification as usual (INFRA flag after). Next numbers: EX_334 (Claude's); entry 760;
+  RAT-154; task T042.
