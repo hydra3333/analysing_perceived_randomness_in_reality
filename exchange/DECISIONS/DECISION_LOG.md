@@ -16231,3 +16231,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Committed for review:** the C10 commands (10 workers, the same 2,800 tasks); Claude's turn 31.
 - Next: the reviewer's verdict on C8 and review of C10; then the owner's GO for C10. Next numbers: EX_334 (Claude's);
   entry 746; RAT-154; task T042.
+
+## 746. 6 December 2026, 14:35 - the owner asks for C12 as well as C10
+
+- **The owner (14:35):** run C10 and then C12 (12 workers, one on every physical core), each with HWMonitor's log; the
+  same folder with distinct file names is fine. This changes entry 735's "no need to investigate twelve workers at
+  present". C12 commands committed for the reviewer (`exchange/Claude_Worker_Spreading_C12_Commands_3900X_v0_1_20261206.md`);
+  C10 first, at least 5 minutes' rest, then C12, each on its own GO after the review.
+- Next numbers: EX_334 (Claude's); entry 747; RAT-154; task T042.
