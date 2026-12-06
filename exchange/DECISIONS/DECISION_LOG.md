@@ -16210,3 +16210,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Committed for review:** the C8 commands for the 3900X (8 workers, `--spread core`, the same 2,800 tasks, ceiling
   300 s, task limit 20 s, the agreed measures and gate); Claude's turn 29.
 - Next: the reviewer; then the owner's GO for C8. Next numbers: EX_334 (Claude's); entry 744; RAT-154; task T042.
+
+## 744. 6 December 2026, 14:20 - S_core passes on both PCs; the owner's GO for C8
+
+- **The reviewer's turn 30 (`83fa6b2`):** S_core FINAL PASS on both PCs (its own checks of both records, consoles and
+  every task digest against v0.3); the C8 commands PASS without corrections; recommends the owner's GO for C8 only.
+  C10 held until C8's evidence and its independent review.
+- **The owner (14:20): GO for C8** (8 workers, `--spread core`, the same 2,800 tasks, ceiling 300 s), command by
+  command.
+- Next numbers: EX_334 (Claude's); entry 745; RAT-154; task T042.
