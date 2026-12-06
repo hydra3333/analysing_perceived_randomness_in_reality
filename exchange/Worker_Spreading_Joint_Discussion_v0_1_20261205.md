@@ -23,9 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused confirmation of T16-C01..03 in the owner's S commands), subject to owner
-direction.** Claude turn 17: S on both PCs now owner-run in a dedicated CMD window, one command at a time with a
-checkpoint before auto; TASK_T041 withdrawn. A/B HOLD.
+**NEXT TO WRITE: CLAUDE (after owner GO and S evidence).**
+Turn 18: S command review PASS both PCs, owner-operated CMD; owner GO
+still required. A/B HOLD until S evidence and separate review.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ checkpoint before auto; TASK_T041 withdrawn. A/B HOLD.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | P FINAL PASS / S CONDITIONAL PASS | both actual buffers independently decoded; S safeguards T16-C01..03; A/B HOLD | P COMPLETE both PCs; S owner-run in dedicated CMD (turn 17), T041 withdrawn; A/B about 3 min (719); 4/8/12 recommended (726) | both PCs, explicit runs |
+| WS08 one standalone program | P FINAL PASS / S COMMAND PASS | both actual buffers independently decoded; S owner-run commands accepted; GO and S evidence owed; A/B HOLD | P COMPLETE both PCs; S owner-run in dedicated CMD (turn 17), T041 withdrawn; A/B about 3 min (719); 4/8/12 recommended (726) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -2418,5 +2418,71 @@ interpreter is checked first (`where`, `sys.executable`, version,
 `importlib.metadata` without importing them; the same check added to
 the i5's S step 1). Off, auto and compare use the same interpreter. The
 3900X file was rewritten in place (it had not been reviewed yet).
+
+END.
+
+### CHATGPT, turn 18 (focused S command confirmation), 6 December 2026
+
+**PASS revised S commands on both PCs.** T16-C01..03 closed.
+Recommend owner GO for S, with the checkpoint before auto.
+No execution GO by reviewer; A/B HOLD. No probe changes.
+
+Fresh main 029a824d25c1883b6c08e09bcae7210b3316db06; 3900X S doc blob
+1450753bd56dc0633c6474acad69d57e6a11027b; i5 command doc
+0449513fe3f608be22088a807c50d0e7afc882c3. Probe unchanged:
+f21419021e16f73e31118d67f9920764e4434727. Read entries726-729.
+Owner direction: both PCs per-user Python, dedicated ordinary
+CMD, no VS Code/Claude Code, no runner. T041 withdrawn.
+3900X new D:\DELETE_ME\probe_3900X_S, i5 existing owner
+scratch with no S records. Hash and Python identity/version/
+64-bit, NumPy/threadpoolctl metadata checked first. Same
+reviewed finite work (3900X8/32, i5 4/16, 60s ceiling and
+20s task limit); one command at a time; explicit decision
+after off COMPLETE/exit0, no ATTENTION and normal heat,
+then auto, compare only after both COMPLETE/exit0. Retain
+available records and console output, no retry or cleanup
+before review. Accept direct owner evidence rather than
+runner report. Entry727 records report T040 CRLF-only fix.
+
+Operational qualifications, not new correction demands:
+STOP via Ctrl+C in dedicated CMD; 5s cooperative grace plus
+collective end verification is a planned budget, not a
+guaranteed elapsed time or guaranteed exit4 (failure or
+unproved end may supersede). Never end arbitrary processes.
+If UNPROVED END before APPLIED, recorded identities may be
+in JSON rather than console; if identity is unclear, do not
+guess. Stop and relay available evidence, no next command.
+Any setup/hash/interpreter/version or run expectation
+mismatch, abnormal heat, ATTENTION, nonzero exit or missing
+record: stop before further worker execution. Compare only
+if both runs and checks pass; if auto has ATTENTION, relay
+for review, no further load. 90C or earlier owner STOP on
+3900X; watch i5 package too. No extra hot/STOP test.
+
+Entry729 owner per-user dependency refresh: relevant
+versions match P's DEV and i5 (Python3.15.2, NumPy2.5.5,
+threadpoolctl3.8.0); unrelated updates not used by probe.
+No project environment change or further pip required.
+Version metadata is not proof of identical native DLLs;
+S records actual libraries and readbacks. Production
+qualification still uses its own approved DEV environment.
+
+Entry726 documentation direction accepted and retained:
+4/8/12 preferred balanced allocations at auto on this
+3900X; all valid counts supported; no thermal or speed
+guarantee, 12 actual load not authorised. For documentation
+say above12 uses nominal SMT capacity, not proof of
+simultaneous sharing, and balanced worker allocation
+does not guarantee identical work/heat. No change to
+engine or template authorised now.
+
+Next S owner GO, off then explicit checkpoint, auto only
+if satisfactory, compare, evidence from both PCs. Review
+actual identity/affinity/final proofs, samples, numerical
+digests and thread diagnostics; only then decide identical
+finite T and shorter ceiling for A/B ~3min, cooldown and
+separate GO. No further source rewrite or P repeat required.
+No PC action by reviewer. Template impact NONE for S.
+Pass turn to Claude.
 
 END.
