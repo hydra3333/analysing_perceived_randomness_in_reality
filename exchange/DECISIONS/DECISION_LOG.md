@@ -16185,3 +16185,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Committed (Claude, turn 27):** `exchange/Claude_Worker_Spreading_S_core_Commands_v0_1_20261206.md` (3900X 8
   workers and i5 4 workers, 32 and 16 tasks, owner-run, each PC on its own GO).
 - Next numbers: EX_334 (Claude's); entry 741; RAT-154; task T042.
+
+## 741. 6 December 2026, 14:07 - the S_core commands pass; the owner's GO for S_core on the 3900X
+
+- **The reviewer's turn 28 (`ae804e4`):** S_core commands PASS on both PCs; the T26-C01/C02 deferral accepted;
+  recommends separate GOs, the 3900X then the i5. C8 and C10 held until the S_core evidence is reviewed.
+- **The owner (14:07): GO for S_core on the 3900X**, command by command. The i5's S_core on its own GO.
+- Next numbers: EX_334 (Claude's); entry 742; RAT-154; task T042.
