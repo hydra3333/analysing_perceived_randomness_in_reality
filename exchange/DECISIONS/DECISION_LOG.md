@@ -16042,3 +16042,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   CPython 3.15 on the PATH (kept by the same dependency script), a copy of the probe in a new folder. Claude: no
   objection (the probe needs only NumPy; the interpreter, NumPy and threadpoolctl are checked first on both PCs).
 - Next numbers: EX_334 (Claude's); entry 729; RAT-154; task T042.
+
+## 729. 6 December 2026, 10:56 - the 3900X's per-user Python, as S will use it
+
+- **The owner ran his own dependency script on the 3900X's per-user CPython (10:56):** Python 3.15.2; numpy 2.5.5 and
+  threadpoolctl 3.8.0 (the same as the i5's and DEV's venv), pyahocorasick 2.3.1 present; three unrelated packages
+  moved (pandas 3.1.2, pipdeptree 4.2.18, xlsxwriter 3.3.5); `SUCCESS`, no broken requirements. This is his personal
+  interpreter, not a project tree's environment: no tree, venv or setting of the project changed. The probe uses
+  only numpy and threadpoolctl; S's step 1 prints both versions again.
+- Next numbers: EX_334 (Claude's); entry 730; RAT-154; task T042.
