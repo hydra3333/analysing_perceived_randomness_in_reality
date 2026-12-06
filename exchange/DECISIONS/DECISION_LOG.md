@@ -16664,3 +16664,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (768), O01 (769), the next work (T038, the manual's words, DEV, QA in full, PROD), the lessons of 6 and 7 December.
 - Next: TASK_T038 for the reviewer's task review. Next numbers: EX_334 (Claude's); entry 776; RAT-155; task T038
   (reserved), then T043.
+
+## 776. 7 December 2026, 02:55 - TASK_T038: an outline first, for the owner's two choices and the reviewer's agreement
+
+- **Written (Claude, on Opus):** `exchange/Claude_T038_Outline_v0_1_20261207.md`, the shape of T038 before its task
+  file (to save the review rounds T042 needed): part A, the runner alone on invented results in a folder with a
+  non-ASCII name (`T038_Pr\u00fcfung`), two scratch trees with their own `.venv`, the launchers' refusals and
+  success, CMD's redirected bytes, the start lines at 10/auto, `Install.bat QA` with its child job under the held
+  lock; part B, the owner in his own CMD window on real results: Ctrl+C in a research job's methods' phase and in a
+  reports' run (CMD's "Terminate batch job" answered N; exit 4; no lock), a full rerun proved SAME, a workbook held
+  in Excel (NOT CURRENT, then made current). Claude's turn 55.
+- **Asked of the owner (Q1, Q2):** real results for part B (recommended); part B typed by him in his own CMD window
+  (recommended). No run is asked.
+- Next numbers: EX_334 (Claude's); entry 777; RAT-155; task T038 (reserved), then T043.
