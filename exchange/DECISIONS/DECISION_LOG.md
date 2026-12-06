@@ -16341,3 +16341,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   scratch folder must be an ordinary folder on D: and not a substituted drive, so on the i5 a runner task would STOP
   there (the owner ran the probe there himself, so nothing was affected). Not checked; nothing to do now.
 - Next numbers: EX_334 (Claude's); entry 755; RAT-154; task T042.
+
+## 755. 6 December 2026, 16:05 - entry 754 put in context: the two-PC proposal frees the trees from drive letters
+
+- **The owner (16:01)** pointed out that the parked two-PC proposal v0.2 (U7; a three-line settings file) lets a tree
+  lie anywhere, so the letters no longer bind the trees. Agreed: matching letters on the i5 would be a convenience,
+  not a need. Entry 754's runner point stands only while today's settings and rulebook v0.10 are in force; when the
+  two-PC work is built, the runner's rulebook and permission settings are revised with it to name the real trees and
+  backup folders wherever they lie (and any second letter for their drives).
+- Next numbers: EX_334 (Claude's); entry 756; RAT-154; task T042.
