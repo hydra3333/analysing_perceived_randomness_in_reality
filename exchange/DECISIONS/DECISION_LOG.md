@@ -16625,3 +16625,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   running, and the log puts the suite's start at about 00:06 to 00:11. A fact slip in the report's header, nothing
   else turns on it; put to the reviewer.
 - Next numbers: EX_334 (Claude's); entry 774; RAT-155; task T043.
+
+## 774. 7 December 2026, 02:00 - T042 FINAL TECHNICAL PASS (turn 54); the owner accepts the one deviation, no rerun
+
+- **The reviewer's turn 54 (`98c84f0`):** FINAL TECHNICAL PASS of TASK_T042, RAT-154's Windows and real-data
+  qualification on the 3900X at `workers = 10`, `spread = auto` (not an install GO, not T038's qualification). The
+  speed-ups checked against REPORT_T035, T037 and T039: rebuild 2.30 times; all reports 2.92 times (against 4) and
+  1.63 times (against 8 unplaced); measured job-level comparisons, not affinity alone. Keep 10/auto on the 3900X and
+  4/auto on the i5 (its final acceptance deferred); no case for 12 in production. The bounded scope of RESULT and
+  REPORTS SAME (named permitted differences; print-outs present, not compared; new workbooks checked for coverage and
+  form) and of OUTSIDE UNCHANGED (metadata) restated.
+- **P54-01 (the owner's decision, 02:00, on Claude's and the reviewer's recommendation):** the runner's re-ask on
+  `THEMAL GO` (the task said anything else is a STOP) is accepted as a disclosed deviation; no rerun. The misspelt
+  reply is not a GO and a STOP may never be reinterpreted. For later tasks: at a human confirmation step, one
+  clarification of an unrecognised reply is allowed while nothing starts; only the exact words continue; `STOP` or a
+  negative reply ends the step at once. Machine-failure STOP rules stay strict.
+- **P54-02:** O01 was agreed (entry 769) and is part of the GO of entry 771; the runner's "not agreed" is a relay
+  omission, not a withdrawal. Later tasks: Claude gives the owner the exact launch line carrying settled options, or
+  the task cites the entry. **P54-03:** waiting in the background on other long commands is accepted and may be
+  allowed for any long command in later task text; the report's abbreviated step 4 command 2 is noted (outputs and
+  gate verify it). **P54-04:** the report's header start, 00:38, is wrong (the GO 00:10; the suite running by 00:11;
+  the start not established exactly; the end 01:20 as reported); the report itself is not rewritten.
+- **A correction to entry 773:** the log has 7200 samples whose timestamps run from 0.5 s to 4808 s (about 80
+  minutes, so not every 0.5 s: about 0.67 s apart on average, the longest gap under 2 s); "0.5 s samples" there is
+  wrong. The peaks stand as read from the timestamps.
+- Next: Claude refreshes H-1 (the owner's choice, 02:00), then prepares TASK_T038 on the final build for review
+  (real launchers in a scratch tree with its own environment, a non-ASCII path, CMD's redirected output, the owner's
+  Ctrl+C in the methods and the reports, a workbook held in Excel, the Windows entry and the inherited lock, 10/auto
+  written explicitly). No install GO. Next numbers: EX_334 (Claude's); entry 775; RAT-155; task T043.
