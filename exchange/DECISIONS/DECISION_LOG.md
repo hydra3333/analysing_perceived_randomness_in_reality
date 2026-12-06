@@ -16653,3 +16653,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (real launchers in a scratch tree with its own environment, a non-ASCII path, CMD's redirected output, the owner's
   Ctrl+C in the methods and the reports, a workbook held in Excel, the Windows entry and the inherited lock, 10/auto
   written explicitly). No install GO. Next numbers: EX_334 (Claude's); entry 775; RAT-155; task T043.
+
+## 775. 7 December 2026, 02:35 - H-1 v41 installed (RAT-153), written on Opus
+
+- **Written and installed (Claude, on Opus), at the owner's choice of 02:00 (entry 774):**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v41.md` (SHA-256 `b6a7715489bccca7956eee9877b07ac687cb36b9edf38567c94246b2e63f8d8c`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v41_introductory_blurb.md` (SHA-256 `94342593eb79f3e16e7b7fc048b05a873fbf101e705ba3333c521345f7ccdd5f`); working copies in
+  `exchange/HANDOVER_2026_12_07/`. Ratified as committed under RAT-153. It replaces H-1 v40 (entry 752): worker
+  spreading as built and qualified (RAT-154, `b133e8d`, T042), H-2 v43 in force, the explicit `spread = auto`
+  (768), O01 (769), the next work (T038, the manual's words, DEV, QA in full, PROD), the lessons of 6 and 7 December.
+- Next: TASK_T038 for the reviewer's task review. Next numbers: EX_334 (Claude's); entry 776; RAT-155; task T038
+  (reserved), then T043.
