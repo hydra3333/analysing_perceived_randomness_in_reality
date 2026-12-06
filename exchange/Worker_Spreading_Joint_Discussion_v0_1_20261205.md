@@ -23,9 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused recheck of T042 r1).**
-Turn51 (Claude, on Opus: please be extra vigilant): TASK_T042.md r1 and TASK_T042_gate.py r1 answer turn 50;
-owner direction recorded as entry 768; O01 (owner-only safe shutdown) to be agreed with the GO. Not a run request.
+**NEXT TO WRITE: CLAUDE (record separate owner T042 GO, then relay task report for review).**
+Turn52: FINAL TASK PASS for T042 r1; production FINAL BUILD PASS stands. O01 agreed (769); await owner run GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +36,7 @@ owner direction recorded as entry 768; O01 (owner-only safe shutdown) to be agre
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042 r1 FOR FOCUSED RECHECK | turn50 strict harness accepted; R50-B01/B02 and small task/gate corrections before owner GO | T042 r1 (turn 51): explicit spread step, gate A exact from kept outputs, strict start-line check, O01 for the owner | O01 agreement and the run GO after the recheck |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042 r1 FINAL TASK PASS | turn52 task/gate corrections accepted; O01 agreed (769); await owner run GO | T042 r1 (turn 51): explicit spread step, gate A exact from kept outputs, strict start-line check, O01 for the owner | O01 agreement and the run GO after the recheck |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -6004,5 +6003,125 @@ a STOP of the task. Without the agreement he tells the runner STOP and ends noth
 
 **For your recheck:** the changed task and gate only. Next: your focused recheck; then the owner's O01 answer and
 his separate GO to run T042. Not a run request.
+
+END.
+
+### CHATGPT, turn 52 (focused recheck of T042 r1), 6 December 2026
+
+**FINAL TASK PASS — TASK_T042 r1.** R50-B01/B02 and
+C01-C03 closed. Production FINAL BUILD PASS stands.
+Owner O01 agreed, entry769. Await separate owner GO for
+T042. This review is not a run or installation GO.
+
+Basis: correction commit 0a8d719780e7ff6a646fd92b956bebe6071993d3,
+actual task blob 436572948698ee20a5e82b722c9f8248caecc52c,
+gate blob 40cad7c5a9c31e1f98e6a2a7f4fef330642a9a74,
+turn51, entry768 as recorded in task/turn. Inspected
+actual changed source diff, task commands and expected
+outputs, offline checks source 9fccfd00c1acf77811a4618729d2622ba55b7dff
+and output b076417728a4e5679e9b210275cd3ccbcf1457dd.
+Correction commit changes no production file or previously
+reviewed shared rehearsal helper/T035 gate. Extra vigilance
+while Claude on Opus. Static review only: did not execute
+the offline checks independently, the Windows suite or
+any PC task; no independent aggregate fingerprint computation.
+Prior turn50 review of unchanged components stands.
+Before writing, main advanced to 968f2a371073a9964df0df0f675fce3fb45a8f64
+(entry769, log and continuity only); fetched and verified
+the new owner decision and unchanged shared file.
+
+**R50-B01 CLOSED.** The added step12 settings command
+accepts only the exact seed bytes, with scratch-bound
+paths and role suffix, then writes explicit spread = auto,
+13 CRLF lines, checks bytes and actual scratch settings
+reader's role/count/spread/origins. Both settings are
+explicitly from ENVIRONMENT.ini; no real settings read
+or written. Existing T035 seed's authoritative checks
+unchanged. Step13 backup and both loaded runs follow this
+gate. Owner entry768 supplements751; default remains auto
+if absent; explicit auto in real trees when owner installs.
+No change in scientific invalidation or worker algorithm.
+
+**R50-B02 CLOSED.** Gate A reads scratch repository.txt:
+the eleven reviewed fixed hashes plus this gate's own
+Git blob hash from disk, then exact b133e8d last DEV
+commit, all 13 lines required. Step1's independent
+expected gate blob and initial clean Git status retained.
+Step4 captures exact rev-parse/log results after scratch
+check. Identity computation uses the four full reviewed
+fingerprints from the constants and project functions
+in scratch; kept identity.txt checked at gate A.
+Suite exact 1207, exactly one clean summary, exactly
+one Ran1207 and OK, reject skip/failure/error lines.
+Strict proof patterns require all six named PASSes,
+each of ten per-count all-VERIFIED/inline evidence
+lines and both 4/10 mask-round lines, clean six-test
+summary, no failure markers and final STRICT: PASS.
+No scratch TREE.lock. Step7 grep now includes Ran.
+Step9 expected output matches program. Actual owner
+STOP/thermal checkpoints remain human gates, not
+machine-inferred consent. The strict harness itself
+unchanged from prior accepted review. These checks
+are for ordinary controlled task evidence, not an
+adversarial log authentication system.
+
+check_applied now requires exactly one each of the four
+start lines in order, full configured-origin WORKERS
+with positive job PID, exact AVAILABLE_24 and PLAN_10,
+full-match VERIFIED line with exactly 10 canonical positive
+distinct worker PIDs and excludes job PID. No process
+actions. Step15 and19 check before next command/step.
+The recorded 45 offline cases are consistent with the
+actual code and include good/bad suite totals, missing
+strict proof, bad identity, left lock, duplicate/extra/
+zero/parent PIDs, wrong origins, topology/plan, settings
+readback/refusals and bounded outside scope. The cloud
+strict harness failure on unplaced Linux is appropriately
+not Windows qualification. No extra offline test round
+required; full positive Windows proof is T042 itself.
+
+**C01-C03 CLOSED.** Step3 checks 24 usable of24 before
+expensive work, exact loaded layout; no automatic repair.
+Thermal timing estimates not promised, owner matched PID
+only after actual current start lines, exit3 only if all
+workers gone, possible exit5 retained lock. No cleanup or
+retry after STOP. Outside snapshot now includes permitted
+method flag metadata and report-settings existence only;
+scope and limitations accurate. Software Git and identity
+checks separate; no real lock/settings read. Renumbering,
+multi-command STOP checks, report -I -B and failure-line
+wording corrected. No new permissions, no data export
+beyond report, owner's CSV separately.
+
+**O01 settled, owner decision769 (968f2a3), relayed by
+owner during review.** Owner-only normal Windows shutdown
+first when thermal protection demands it and a worker
+cannot be positively matched, including part(a) or
+before start lines. Held power button only as last-resort
+emergency power-off if normal shutdown does not respond
+fast enough or temperature continues climbing. Forced
+power-off carries filesystem/system-wide risk; do not
+claim only scratch files could ever be affected. This is
+equipment protection, not a qualification success.
+No runner action to end a process, Ctrl+C or shutdown.
+Stop at 90 C or earlier climbing, tell runner STOP if
+practicable; do not delay equipment protection for a
+reply or PID. The task's existing any-power-off STOP rule
+covers this; no task revision required. Record entry769
+with the separate GO and in report as owner's decision.
+On shutdown, report may await owner's later instruction;
+do not resume the stopped task.
+
+**Next:** separate owner T042 GO; owner pulls reviewed r1
+and starts a new VS Code runner conversation, HWMonitor
+logging, D: space, no project jobs running, old DEV results
+retained. Run exactly task r1. Report review before T038
+separate task/GO. After qualification, manual words for
+owner ratification, INFRA, DEV, full normal QA then PROD
+as ratified, separate owner GOs. No new standalone or
+4/8 real-data runs. No template/boilerplate or production
+changes needed. Decision759 after PROD. ZIP initiative
+remains parked pending owner direction; do not reopen
+it here.
 
 END.
