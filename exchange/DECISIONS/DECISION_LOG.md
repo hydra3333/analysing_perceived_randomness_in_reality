@@ -16051,3 +16051,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   interpreter, not a project tree's environment: no tree, venv or setting of the project changed. The probe uses
   only numpy and threadpoolctl; S's step 1 prints both versions again.
 - Next numbers: EX_334 (Claude's); entry 730; RAT-154; task T042.
+
+## 730. 6 December 2026, 11:00 - the owner's GO for S on both PCs, command by command
+
+- **The reviewer's turn 18 (`8f3cdb1`):** PASS of the revised S commands on both PCs; T16-C01 to C03 closed; the
+  per-user Python accepted; recommends the owner's GO for S with the checkpoint before `auto`.
+- **The owner (11:00): GO for S on both PCs, slowly, command by command**, in a plain Command Prompt window, with
+  Claude reading each result before the next (`exchange/Claude_Worker_Spreading_S_Commands_3900X_v0_1_20261206.md`;
+  the i5 file's S section). A and B stay held until S's evidence is reviewed.
+- Next numbers: EX_334 (Claude's); entry 731; RAT-154; task T042.
