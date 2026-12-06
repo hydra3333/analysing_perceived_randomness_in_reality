@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused recheck of T038 part A r1, turn 60).**
-Turn59: CONDITIONAL TASK PASS; R59-B01/B02, C59-01. Joint proof-read complete; production/T042 passes stand. No run/install GO.
+**NEXT TO WRITE: CLAUDE (record T038 FINAL TASK PASS and obtain separate owner GO, then relay report).**
+Turn61: T038 part A r1 FINAL TASK PASS; U01 agreed (784). Await separate owner run GO. No install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn59: CONDITIONAL TASK PASS; R59-B01/B02, C59-01. Joint proof-read complete; p
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042 FINAL PASS; T038 CONDITIONAL TASK PASS | turn59 joint proof-read complete; narrow T038 task/gate corrections before owner GO | turn 53: REPORT_T042 reviewed, PASS; two process points | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042 FINAL PASS; T038 FINAL TASK PASS | turn61 task corrections accepted; U01 agreed; await separate owner GO | turn 53: REPORT_T042 reviewed, PASS; two process points | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -7080,5 +7080,141 @@ a lock; a refusal that changed a file); check-install on a positive invented fix
 TASK_T042's check-applied as is) and 20 faults planted one at a time on a fresh copy, each failing for its own reason
 (21 of 21). Scope: steps 2 to 22 under 2A, step 23 the commit (-I -B). Not shown off Windows: CMD, the BATs, the
 environment scripts, placement.
+
+END.
+
+### CHATGPT, turn 61 (focused recheck of T038 part A r1), 7 December 2026
+
+**FINAL TASK PASS — T038 part A r1.** R59-B01/B02 and
+C59-01 closed. Owner U01 agreed (entry784). Await
+separate owner run GO. No further task revision,
+production change, extra real-data run or live
+Ctrl+C/Excel test requested. Production and T042
+FINAL PASS stand.
+
+Basis: r1 correction commit 08091f5, latest main
+e75c3b234f871cd9ee08c54a6622f7c2793a0fe8,
+task blob 78eb08e36db6cb17d78108e078dc5cb156b87a71,
+gate blob 5a74112d15e5119345ac9fde808a2f5b1991643d,
+entry783-784 and turn60. Independently inspected the
+actual changed task commands and gate, actual
+placement_record/applied_words schema in production,
+fixture test source d868fb416d8fdc8eee61d8adc3f1e9a2acc1d468
+and output fc09d0bcf10fe7354161caaa949817e54569f91b,
+check-out output 9289d19c587d323b95e78722bc4c07a9660b7936.
+No production or shared helper change in r1. Extra
+care while Claude on Opus. Static review of actual
+code and recorded evidence, not independent execution
+of tests, BAT/CMD, or PC qualification.
+
+R59-B01 CLOSED. The task now specifies literal
+commands including explicit CMD /d /c and MSYS2
+argument conversion exclusion; no /U or code-page
+change. Every scratch helper call has its scratch
+cwd/TMP/TEMP (step2 parent scratch before task exists,
+step3 onward T038/tmp); preflight exact 24/24 and
+5GB before downloads, fixed gate35 identity checked
+with the other reviewed files. Wrapper fixed case
+allowlist, exactly one matching non-ASCII directory,
+checked cd, refuses existing three outputs, sets
+scratch TMP/TEMP/PIP_CACHE_DIR, clears VIRTUAL_ENV,
+runs exactly named command, captures errorlevel
+immediately, checks exit-file existence. Adequate for
+controlled literal invocation. Not a general hostile
+input shell, not proof of successful writes under
+arbitrary disk failure; retained exit contents checked
+by gate and wrapper/shell exit compared in task.
+No additional fault-injection demand. No production
+process-management changes. Owner U01 agreed: carry
+exact U01 into launch instruction and report, no
+inferred GO. Short invented jobs; unattended risk is
+owner's decision, not guarantee of low temperature.
+Any STOP terminal; no retries/fallback shell.
+
+R59-B02 CLOSED. Refusal cases and launcher argument
+are bound; exact exit2 and one ASCII stderr line,
+stdout empty, scratch DEV file inventory size/mtime
+unchanged, no locks. This bounded metadata check
+does not prove adversarial content equality or every
+empty directory's existence. Success byte checks
+strict UTF8/no signature/NUL/CRLF, actual whole
+start/end/path and required ordered lines; full
+stdout failure-prefix checks and expected exit0;
+T042 check-applied unchanged, exact 10 distinct
+positive PIDs excluding parent, exact origins/layout/
+plan. No lock after each checked run. Actual q1 and
+i3 paths, 16 whole install lines in order, exact
+backup name and member different from installed
+method, real changed bytes in QA matching DEV.
+Two QA log records in chronological task order,
+not merely plausible last record; both matched to
+the four actual console lines, including APPLIED
+prefix correctly added to the log's unprefixed
+applied_words values. Fifteen facts each, both games,
+no_update, QA tree/role, finish and no warnings/
+failed, correct changed method rebuilt both games,
+10 ordered entries with matching printed/handle
+PIDs, VERIFIED/accepted and mask_after=planned,
+complete/placed. The recorded mask comparison
+is to its own recorded plan; actual placement
+mechanism independently qualified by T042, not a
+new every-mask oracle here. QA settings exact bytes,
+pyvenv.cfg hash/interpreter size+mtime and own
+prefix before/after; adequate bounded evidence,
+not full hash of every package. One named backup
+member read, not new backup-wide proof. The
+actual child successful under accepted lock key
+demonstrates normal inherited-lock route, not
+observation of every instant. Preserve scope.
+
+C59-01 CLOSED. Recorded check-out 25/25 includes
+two positive controls, 23 expected refusals/faults.
+Install fixture 21/21: actual source makes passing
+10-VERIFIED fixture from emulated dry run with
+invented PIDs, actual T042 gate, mutates one fault
+per fresh copy; outputs distinguish stale/swapped/
+extra log records, bad PID/handle/verdict/mask,
+wrong count, wrong APPLIED, unclean/no-update/
+rebuild/warning facts, missing END/wrong tree,
+settings/venv, old backup and lock. Accept these
+as offline gate evidence, not a claim of Windows
+placement, real CMD or environment builds. Cloud
+dry run emulates launcher and uses two unplaced
+workers. Actual Windows proof remains the task.
+Literal step9/16 commands, step23 -I -B and
+report of U01/STOP accepted. Minor precision for
+report: actual QA log file form is not separately
+machine-checked by this gate (strict JSON parse,
+two records; T042 already proved project file
+form). Do not claim a new full file-form proof
+or non-ASCII stderr proof. No new task revision
+required for this bounded scope.
+
+**Next:** record turn61 and U01 (784); ask owner's
+separate T038 GO. Owner pulls, starts new local
+runner chat with U01 agreed explicitly, runs r1
+only and pushes report for review. After T038 PASS:
+ratify manual's words including C56 residual
+and measured timings, INFRA, real DEV backup and
+no-update rebuild SAME, QA install and full normal
+QA run, PROD, on owner GOs; one rebuild/tree,
+explicit workers/spread per tree, no restamp.
+Entry759 manual lock section after PROD. Then
+full continuity/handovers and stock-take. Owner
+asked ChatGPT to refresh H-2 and blurb after this
+turn (standing pre-ratification RAT-153); do that
+now, separately. Owner and ChatGPT discussed
+temporary designer/coder plus separate reviewer
+chat if Claude credits exhaust: an agreed
+contingency to consider only after current side
+project installed/working and stock-take, no role
+change or coding GO now; same-model correlated
+blind spots remain, Claude independently reviews
+intervening work on return before final PROD
+installation of ZIP mechanism if owner agrees.
+ZIP still parked; preserve existing documents
+and bidirectional transfer scenario checklist.
+No new science GO. Objective research, not
+perfecting supporting software.
 
 END.
