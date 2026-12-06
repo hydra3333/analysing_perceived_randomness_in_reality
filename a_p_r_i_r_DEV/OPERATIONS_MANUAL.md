@@ -885,7 +885,38 @@ the same order as before, so the results are the same at any number of workers.
 - **The setting.** `workers = n` in the `[environment]` section of `ENVIRONMENT.ini`, each tree its own. Left out,
   it is 2 (1 on a PC with one usable processor); 1 starts no worker process at all; at most the processors this
   Python may use (which Windows can set below the PC's total), and never more than 30. A tree's settings file is
-  changed by hand; nothing else changes it.
+  changed by hand; nothing else changes it. Changing the number needs no rebuild.
+- **Where the workers run (the `spread` setting; RAT-154).** `spread = auto` (also when the line is left out): on a
+  64-bit Windows PC whose processor has two or more groups of cores sharing a level-3 cache, each worker is given
+  one physical core of its own (both of its threads), dealt as evenly over the chiplets and cache groups as the
+  layout Windows reports allows, so that Windows cannot put two workers on one core while another core has none.
+  A processor with one level-3 cache (the Core i5-4670), with cores of two kinds (Intel's performance and efficiency
+  cores), with more than 64 logical processors, or whose layout Windows reports inconsistently is left alone, as is
+  any PC that is not 64-bit Windows. `spread = off`: Windows places the workers itself, as before. Any other word
+  is refused before anything runs. Placement changes where the work runs and how warm each part of the processor
+  gets; it cannot change any result. The job's own process is never placed.
+- **The start lines.** Before any work is given to the workers, a research job and `Run_Reports.bat` say four
+  lines: `WORKERS:` the number and where it came from (`from ENVIRONMENT.ini`, or `the default`), the spread word
+  and where it came from, and the command's own process ID; `AVAILABLE:` the logical processors this Python may use
+  and the processor's cores and cache groups; `REQUESTED:` the plan, for example `10 workers on 10 physical cores:
+  cores 0 6 3 9 1 7 4 10 2 8; per cache group 3 2 3 2; no die records; the split by die is UNVERIFIED` (Windows
+  does not say which cache groups share a chiplet on the 3900X), or `not placed:` and why; `APPLIED:` what was
+  done, for example `10 of 10 workers VERIFIED on their planned cores (processes ...)`. VERIFIED means the worker's
+  allowed processors were set and read back as planned; UNVERIFIED that they were set but read back otherwise (the
+  line says what); NOT PLACED that nothing was set (the line says why). Anything but all VERIFIED is followed by a
+  line for each such worker and the words "a partial placement is not a verified balanced run"; the job carries on
+  as it would unplaced, and you may stop it with Ctrl+C. The research job's log keeps the same under
+  `workers_placement`; `Run_Reports.bat` only says them. The process IDs are there so that, in an emergency, a worker
+  of this run can be told apart from any other `python.exe` in Task Manager.
+- **The recommended counts** (decision log entry 751; measured on 6 December 2026, one short run each of invented
+  work at a fixed 4 GHz with the stock cooler, the fan high and an external intake fan, so a guide, not a
+  guarantee): **the Ryzen 9 3900X: `workers = 10`**; the Core i5-4670: `workers = 4`. On the 3900X, one worker per
+  core: 8 workers 183 s, 10 workers 146 s, 12 workers 123 s for the same work; the hotter chiplet peaked at 81.0,
+  83.5 and 86.25 C. 12 was about 19 per cent faster than 10, but 10 ran cooler (its hotter chiplet's mean over the
+  same 30 seconds of load 3.8 C lower, its peak 2.75 C lower), with the fan slower, and leaves two cores without a
+  worker. 8 is the conservative choice for a warm room or a very long job; 12 is allowed but not recommended. **The
+  first time a tree runs at a new count, watch both chiplets in HWMonitor and stop (Ctrl+C) at 90 C, or earlier if
+  a reading keeps climbing.** The long real runs' times will be added here once measured.
 - **Task Manager** shows one `python.exe` for the command and one for each worker. Some may be idle while one works
   on a long task: that is normal.
 - **Progress.** Once a minute while a phase runs, the command says how many tasks are calculated and how many
@@ -906,12 +937,18 @@ the same order as before, so the results are the same at any number of workers.
   after that (while the job writes its log line or makes its backup), its last line says which of the two was
   already done. Exit code 4.
 - **If a worker cannot be proved to have ended**, the command keeps the tree's lock and marks it, says `THE TREE'S
-  LOCK IS KEPT`, and ends with exit code 5. Look in Task Manager (the Details view, with the command line column)
-  for a `python.exe` of that tree; when none is running, delete `records\TREE.lock` by hand and run the command
-  again. An `Install.bat` or `Copy_From_PROD.bat` whose destination job ends so keeps its own lock on that tree
-  too, says so, and itself ends with exit code 1 (done, but the destination's job did not finish cleanly).
-- **The results do not depend on the number of workers**: the build was made so, and is proved at 1, 2 and 4
-  workers on both games before any tree is rebuilt with it (the proof stage, C05).
+  LOCK IS KEPT`, and ends with exit code 5. One rare case of this (RAT-154): a worker's process handle names
+  another process than the worker that started. The command then sets nothing, sends nothing and ends nothing
+  through that handle; it keeps and marks the lock at once, so that even a second Ctrl+C cannot release it; and its
+  window may not return to the prompt by itself, because Python itself waits on that handle as it exits. In that
+  case **do not remove the lock: ask Claude first**, with the command's last lines. Otherwise: look in Task Manager
+  (the Details view, with the command line column) for a `python.exe` of that tree; when none is running, delete
+  `records\TREE.lock` by hand and run the command again. An `Install.bat` or `Copy_From_PROD.bat` whose destination
+  job ends so keeps its own lock on that tree too, says so, and itself ends with exit code 1 (done, but the
+  destination's job did not finish cleanly).
+- **The results do not depend on the number of workers or where they run**: the build was made so, and is proved at
+  1, 2 and 4 workers on both games before any tree is rebuilt with it (the proof stage, C05), and, placed, at 8 and
+  10 workers on invented trees and 10 on real data (RAT-154's qualification).
 
 ---
 

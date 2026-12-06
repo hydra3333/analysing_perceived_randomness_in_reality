@@ -78,11 +78,11 @@ from reporting import ranking_reports, report_settings, workbook
 from reporting.report_inputs import InputsRefused, load_game
 from reporting.report_settings import ReportSettingsRefused
 from reporting.track_table import TrackTable
-from research import code_identity, science_identity
+from research import code_identity, processor_layout, science_identity
 from research.settings import SettingsRefused
-from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, enter_tree, tree_lock
+from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
 from research.windows_text import say_line
-from research.work_pool import PoolFatal, Workers, WorkersNotGone
+from research.work_pool import MOST_WORKERS, PoolFatal, Workers, WorkersNotGone
 
 # The games, in the order a run for BOTH works them. They are never pooled.
 GAMES = ('POWERBALL', 'OZLOTTO')
@@ -731,19 +731,28 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
     started once the lock is held: EXIT_WORKERS_FAILED if they fail (nothing more is made; what was written
     stands; the draws being made stay pending), EXIT_STOPPED_BY_OWNER on Ctrl+C, EXIT_LOCK_KEPT if one could
     not be proved to have ended. The time of the walks and draws received is said however a game ends. No job
-    log and no backup, as before.
+    log and no backup, as before. Its workers are placed by the tree's spread setting (RAT-154): the start lines
+    WORKERS, AVAILABLE, REQUESTED and APPLIED go to the console only. A worker whose process handle names another
+    process latches the run's ending: EXIT_LOCK_KEPT whatever exception follows (RAT-154 section 4.2).
     """
     now = now or (lambda: datetime.now(timezone.utc))
     started = now().astimezone().strftime('%Y-%m-%d %H:%M')
     timings = {}                                # {game: (walk timing, draw timing)}, for the times received
+    unproved = Unproved()                       # the latch of a contradicted worker handle (RAT-154 section 4.2)
     try:
         settings = enter_tree(Path(tree_root))
         say(f'REPORTS - START - {started} - the {settings.role} tree at {settings.tree_root} - {request.mode}'
             + (f' {request.draw}' if request.mode == DRAW else '') + (' --workbooks' if request.workbooks else ''))
-        with tree_lock(settings.tree_root, 'reports', started):
+        with tree_lock(settings.tree_root, 'reports', started) as lock:
+            unproved.lock = lock
             done, refused, incomplete = 0, 0, 0
+            count, record, started_workers = settings.worker_count, [], False     # the count read once
+            made_plan, _ = processor_layout.announce(settings, count, say, MOST_WORKERS)
             try:
-                with Workers(settings.worker_count, say=say) as workers:
+                with Workers(count, say=say, placement=made_plan, record=record,
+                             on_unproved=unproved.latch) as workers:
+                    started_workers = True
+                    processor_layout.say_applied(say, made_plan, record, count, True)
                     for game_id in games:
                         walk_timing, draw_timing = fair_laws.new_walk_timing(), new_draw_timing()
                         timings[game_id] = (walk_timing, draw_timing)
@@ -786,6 +795,13 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
             except WorkersNotGone:
                 raise                           # the lock is kept (tree_lock): nothing more is done
             except PoolFatal as fatal:
+                if unproved.words:              # a contradicted handle: never the ordinary failure's ending
+                    raise WorkersNotGone(unproved.words) from fatal
+                if not started_workers:         # the start failed part way: say what happened, truthfully
+                    try:
+                        processor_layout.say_applied(say, made_plan, record, count, False)
+                    except BaseException:
+                        pass
                 # The workers have ended and been seen gone; the ending is EXIT_WORKERS_FAILED whatever happens
                 # while it is said: what is said is let go if it cannot be (a fault, or a Ctrl+C now).
                 try:
@@ -803,27 +819,49 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
         say(f'REFUSED: {refusal}')
         say('REPORTS - END - refused; nothing was written.')
         return EXIT_REFUSED
-    except WorkersNotGone as unproved:
+    except WorkersNotGone as not_gone:
+        if unproved.words:
+            return end_unproved(say, unproved)
         try:                                    # the lock is already kept and marked
-            say(f'REPORTS - END - {unproved} THE TREE\'S LOCK IS KEPT. When Task Manager shows that none of those '
+            say(f'REPORTS - END - {not_gone} THE TREE\'S LOCK IS KEPT. When Task Manager shows that none of those '
                 f'processes is running, remove the lock file by hand (records\\TREE.lock in the tree) and run the '
                 f'same command again.')
         except BaseException:
             pass
         return EXIT_LOCK_KEPT
     except KeyboardInterrupt:
+        if unproved.words:                      # a Ctrl+C after a contradiction never makes an ordinary stop
+            return end_unproved(say, unproved)
         try:
             say('REPORTS - END - stopped by the owner (Ctrl+C). Every report already written stands, and the draws '
                 'being made stay pending; the run\'s worker processes have ended. Run the same command again.')
         except BaseException:
             pass
         return EXIT_STOPPED_BY_OWNER
+    except BaseException:
+        if unproved.words:                      # whatever else travels after a contradiction (RAT-154 4.2)
+            return end_unproved(say, unproved)
+        raise
+    if unproved.words:                          # cannot be reached without an exception; kept as a backstop
+        return end_unproved(say, unproved)
     say(f'REPORTS - END - {now().astimezone().strftime("%Y-%m-%d %H:%M")} - '
         + ('every report asked for is made and current.' if not refused + incomplete
            else f'{refused} of {len(games)} games refused and {incomplete} incomplete; see above.'))
     if not refused + incomplete:
         return EXIT_DONE
     return EXIT_REFUSED if refused == len(games) else EXIT_INCOMPLETE
+
+
+def end_unproved(say, unproved: Unproved) -> int:
+    """The ending of a run whose worker's process handle named another process (RAT-154 section 4.2): the lock is
+    kept (latched when it was found); EXIT_LOCK_KEPT whatever exception arrived. The words are let go if they cannot
+    be said."""
+    try:
+        say(f'REPORTS - END - {unproved.ending()}')
+        processor_layout.flush_output()
+    except BaseException:
+        pass
+    return EXIT_LOCK_KEPT
 
 
 def say_times(say, game_id: str, walk_timing: dict | None, draw_timing: dict) -> None:

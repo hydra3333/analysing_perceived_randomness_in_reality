@@ -79,13 +79,14 @@ from research.forecast_engine import (ANSWER, FORECAST, FORECAST_REPLY_SCHEMA, I
                                       view_digest_for)
 from research.game_state import (MAIN_BARREL, GameRecords, VariantState, lists_of_variants_not_installed,
                                  load_variant_state, summarise_target_line)
-from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, enter_tree, tree_lock
+from research import processor_layout
+from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
 from research.reader import ResultsRefused, results_on_file
 from research.scoring import score_content
 from research.settings import SettingsRefused, TreeSettings
 from research.variant_folders import VariantRefused, find_variants, load_method
 from research.windows_text import say_line
-from research.work_pool import PoolFatal, Task, Workers, WorkersNotGone
+from research.work_pool import MOST_WORKERS, PoolFatal, Task, Workers, WorkersNotGone
 
 # The games, in the order a job for BOTH works them. They are never pooled.
 GAMES = ('POWERBALL', 'OZLOTTO')
@@ -152,6 +153,8 @@ class Job:
     methods: dict = field(default_factory=dict)
     workers: object = None
     timings: dict = field(default_factory=dict)
+    placement: dict = field(default_factory=dict)
+    unproved: object = None
 
     def warn(self, text: str) -> None:
         """Say a warning now and keep it to be said again at the end of the job."""
@@ -937,13 +940,18 @@ def environment_versions() -> dict:
 
 def write_job_log(job: Job, games, started: str, endings: list, how: str) -> None:
     """Add this job's one line to the job log: the time, the Python and package versions, what was rebuilt and
-    why, any method that failed with the reason, and how each game ended."""
+    why, any method that failed with the reason, how each game ended, and where the workers ran (workers_placement,
+    RAT-154: an operational record only). Nothing is written once a contradicted worker handle has latched the
+    job's ending (RAT-154 section 4.2): that ending has no job-log line."""
+    if job.unproved is not None and job.unproved.words:
+        return
     line = {'started': started, 'ended': job.local_time(), 'time_utc': job.utc_time(), 'how': how,
             'computed_in': job.computed_in(), 'games': list(games), 'no_update': job.no_update,
             'infrastructure_fingerprint': code_identity.stored_fingerprint(job.settings.tree_root),
             'rebuilt': job.rebuilt, 'failed': job.failed, 'warnings': job.warnings, 'endings': endings,
             'written': {game_id: dict(counts) for game_id, counts in job.counts.items()},
-            'workers': job.settings.worker_count,
+            'workers': job.placement.get('count', job.settings.worker_count),
+            'workers_placement': job.placement.get('record', {}),
             'method_seconds': {game_id: {identity: {'calculations': made, 'seconds': round(seconds, 3),
                                                     'longest': round(longest, 3)}
                                          for identity, (made, seconds, longest) in sorted(timing['methods'].items())}
@@ -995,38 +1003,76 @@ def run(tree_root: Path, games, *, no_update: bool = False, rebuild=(), rebuild_
     """
     now = now or (lambda: datetime.now(timezone.utc))
     started = now().astimezone().strftime('%Y-%m-%d %H:%M')
+    unproved = Unproved()                       # the latch of a contradicted worker handle (RAT-154 section 4.2)
     try:
         settings = enter_tree(Path(tree_root))
         say(f'RESEARCH JOB - START - {started} - the {settings.role} tree at {settings.tree_root}')
         say(f'About to work: {", ".join(games)}' + (' (results updater left out: --no-update)' if no_update else '')
             + (f'; rebuilding {", ".join(sorted(rebuild))} (--rebuild)' if rebuild else '')
             + ('; rebuilding everything (--rebuild-all)' if rebuild_all else ''))
-        with tree_lock(settings.tree_root, 'research job', started, held_key=under_lock):
-            return run_locked(settings, games, no_update, rebuild, rebuild_all, now, say, checkpoint, started,
-                              update, backup)
+        with tree_lock(settings.tree_root, 'research job', started, held_key=under_lock) as lock:
+            unproved.lock = lock
+            code = run_locked(settings, games, no_update, rebuild, rebuild_all, now, say, checkpoint, started,
+                              update, backup, unproved)
+        if unproved.words:                      # cannot be reached without an exception; kept as a backstop
+            return end_unproved(say, unproved)
+        return code
     except (SettingsRefused, LaunchRefused, VariantRefused) as refusal:
         say(f'REFUSED: {refusal}')
         say('RESEARCH JOB - END - refused before any game was worked; nothing was written.')
         return EXIT_REFUSED
-    except WorkersNotGone as unproved:
+    except WorkersNotGone as not_gone:
+        if unproved.words:
+            return end_unproved(say, unproved)
         try:                                    # the lock is already kept and marked: nothing may change the code
-            say(f'RESEARCH JOB - END - {unproved} THE TREE\'S LOCK IS KEPT: no job log line, no backup. When Task '
+            say(f'RESEARCH JOB - END - {not_gone} THE TREE\'S LOCK IS KEPT: no job log line, no backup. When Task '
                 f'Manager shows that none of those processes is running, remove the lock file by hand '
                 f'(records\\TREE.lock in the tree) and run the same command again.')
         except BaseException:
             pass
         return EXIT_LOCK_KEPT
     except KeyboardInterrupt as stop:
+        if unproved.words:                      # a Ctrl+C after a contradiction never makes an ordinary stop
+            return end_unproved(say, unproved)
         late = stop.args[0] if isinstance(stop, StoppedLate) else ('no job log line and no backup were made.')
         say(f'RESEARCH JOB - END - stopped by the owner (Ctrl+C). Every line already written stands; the job\'s '
             f'worker processes have ended; {late} Run the same command again to continue from there.')
         return EXIT_STOPPED_BY_OWNER
+    except BaseException:
+        if unproved.words:                      # whatever else travels after a contradiction (RAT-154 4.2)
+            return end_unproved(say, unproved)
+        raise
+
+
+def end_unproved(say, unproved: Unproved) -> int:
+    """The ending of a job whose worker's process handle named another process (RAT-154 section 4.2): the lock is
+    kept (latched when it was found), no job log line, no backup; EXIT_LOCK_KEPT whatever exception arrived. The
+    words are said and let go if they cannot be."""
+    try:
+        say(f'RESEARCH JOB - END - {unproved.ending()}')
+        processor_layout.flush_output()
+    except BaseException:
+        pass
+    return EXIT_LOCK_KEPT
+
+
+def say_applied(job: Job, complete: bool) -> None:
+    """Say the APPLIED line(s), flushed, before the first task or shared value (complete), or after a start that
+    failed part way (not complete); keep them for the job log."""
+    placement = job.placement
+    applied = processor_layout.say_applied(job.say, placement['plan'], placement['list'], placement['count'],
+                                           complete)
+    placement['record'] = processor_layout.placement_record(placement['lines'], placement['plan'],
+                                                            placement['list'], applied, complete)
 
 
 def back_up_after_the_job(job: Job, started: str) -> bool:
     """The job's last step: a backup of the tree, made while the job still holds the lock. If it cannot be made
     the job says so loudly and notes it in the job log; what the job computed stands (scheme section 7).
-    Returns True if the backup was made."""
+    Returns True if the backup was made. No backup is made once a contradicted worker handle has latched the job's
+    ending (RAT-154 section 4.2)."""
+    if job.unproved is not None and job.unproved.words:
+        return False
     try:
         path = job.backup(job.settings, 'after job', job.now().astimezone())
     except Exception as fault:                  # a backup that fails must not undo or hide the job's work
@@ -1042,9 +1088,10 @@ def back_up_after_the_job(job: Job, started: str) -> bool:
 
 
 def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_all: bool, now, say, checkpoint,
-               started: str, update, backup) -> int:
-    """The job once it holds the job lock: read the methods, settle the engine's fingerprint, then work each
-    game. Arguments and result as for run()."""
+               started: str, update, backup, unproved: Unproved | None = None) -> int:
+    """The job once it holds the job lock: read the methods, settle the engine's fingerprint, then start the
+    workers (placed by the tree's spread setting, RAT-154) and work each game. Arguments and result as for run();
+    unproved: the job's latch (a new one if None)."""
     tree_root = settings.tree_root
     variants, refused = find_variants(tree_root / METHODS_FOLDER)
     unknown = sorted(set(rebuild) - {variant.identity for variant in variants})
@@ -1052,14 +1099,20 @@ def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_
         raise VariantRefused(f'--rebuild names no method of this tree: {", ".join(unknown)}. Give each as '
                              f'<family>/<variant>, for example E_002/RECUR_MEAN_ALL_V1.')
     job = Job(settings=settings, variants=variants, rebuild=frozenset(rebuild), no_update=no_update, update=update,
-              backup=backup, now=now, say=say, checkpoint=checkpoint)
+              backup=backup, now=now, say=say, checkpoint=checkpoint, unproved=unproved or Unproved())
     for name, why in refused:
         job.warn(f'the method folder {name} fails its checks and is passed over: {why}')
         job.failed.append(f'{name}: passed over: {why}')
     settle_infrastructure(job, rebuild_all)
     endings, stopped = [], False
+    count, record = settings.worker_count, []           # the count is read once (RAT-154 section 3)
+    made_plan, lines = processor_layout.announce(settings, count, say, MOST_WORKERS)
+    job.placement = {'count': count, 'plan': made_plan, 'lines': lines, 'list': record,
+                     'record': processor_layout.placement_record(lines, made_plan, record, [], False)}
     try:
-        with Workers(settings.worker_count, say=say) as job.workers:
+        with Workers(count, say=say, placement=made_plan, record=record,
+                     on_unproved=job.unproved.latch) as job.workers:
+            say_applied(job, True)
             for game_id in games:
                 try:
                     endings.append(run_game(job, game_id))
@@ -1075,6 +1128,10 @@ def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_
     except WorkersNotGone:
         raise                                   # the lock is kept (run, tree_lock): nothing more is done
     except PoolFatal as fatal:
+        if job.unproved.words:                  # a contradicted handle: never the ordinary failure's ending
+            raise WorkersNotGone(job.unproved.words) from fatal
+        if not job.placement['record']['complete'] and job.workers is None:
+            say_applied(job, False)             # the start failed part way: say what happened, truthfully
         return end_after_worker_failure(job, games, started, endings, fatal)
     how = ('at least one game did not finish' if stopped
            else 'finished, but not cleanly: the updater or a method did not finish' if job.failed else 'finished')

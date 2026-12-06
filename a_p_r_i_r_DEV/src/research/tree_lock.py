@@ -23,6 +23,13 @@ What this file is for
     with EXIT_LOCK_KEPT (keep()). The owner then checks Task Manager and removes the lock by hand, as for a killed
     command.
 
+    Worker spreading (RAT-154, section 4.2) adds one case that must not wait for an exception to reach the lock:
+    a worker whose process handle names another process. The pool calls the job's Unproved.latch at once, under its
+    deferred-interrupt guard, and the latch calls the lock's keep_now(): the job's own lock (FileLock) is set to be
+    kept first and then marked with KEPT_MARK; a lock the job works under (HeldLock) is marked at once. From then on
+    no exception that leaves the block (a second Ctrl+C included) can remove the file, and the job ends with
+    EXIT_LOCK_KEPT whatever exception travels (the jobs check Unproved.words first in every ending).
+
     It also gives every command its first step, enter_tree: the settings file is read and the folder is checked
     to be the tree the file says (research/settings.py), and the folders a command writes in must be real
     folders inside the tree. A folder that is a link or a junction to somewhere else refuses the command before
@@ -133,6 +140,13 @@ class FileLock:
         processes ended."""
         self.kept = True
 
+    def keep_now(self) -> str:
+        """The latch of a contradicted worker handle (RAT-154): keep the lock, then mark the file (KEPT_MARK), so
+        that whatever leaves the block, the file stays. Returns '' or the words of a failure to write the mark (the
+        lock is kept all the same)."""
+        self.kept = True
+        return append_kept_mark(self.path)
+
     def __enter__(self):
         """Take the lock, or refuse if the file exists."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -191,18 +205,57 @@ class HeldLock:
     def keep(self) -> None:
         """Nothing to do: a held lock is always left in place."""
 
+    def keep_now(self) -> str:
+        """The latch of a contradicted worker handle (RAT-154): mark the file now (KEPT_MARK), so that the command
+        holding the lock keeps it. Returns '' or the words of a failure to write the mark (the job's EXIT_LOCK_KEPT
+        then still tells the command, which keeps its lock on that code)."""
+        return append_kept_mark(self.path)
+
     def __exit__(self, kind=None, *exc):
         """Leave the lock where it is: the command that made it removes it; but first, if the job's workers were
         not proved to have ended, mark the file so that the command keeps it too."""
         if kind is not None and issubclass(kind, WorkersNotGone):
-            try:
-                with open(self.path, 'ab') as stream:
-                    stream.write(windows_lines(KEPT_MARK + '\n').encode('ascii'))
-                    stream.flush()
-                    os.fsync(stream.fileno())
-            except OSError:
-                pass                            # the exit code (EXIT_LOCK_KEPT) still tells the command
+            append_kept_mark(self.path)         # a failure is let go: the exit code (EXIT_LOCK_KEPT) still tells
         return False
+
+
+def append_kept_mark(path: Path) -> str:
+    """Add the line KEPT_MARK to a lock file, flushed and synced to the disk. Returns '' or the words of the failure
+    (an OSError); raises nothing else of its own."""
+    try:
+        with open(path, 'ab') as stream:
+            stream.write(windows_lines(KEPT_MARK + '\n').encode('ascii'))
+            stream.flush()
+            os.fsync(stream.fileno())
+    except OSError as error:
+        return f'the mark could not be written into {path} ({error})'
+    return ''
+
+
+class Unproved:
+    """A job's latch for a contradicted worker handle (RAT-154 section 4.2). words: '' until latched. lock: the lock
+    the job holds or works under (set when it is taken). mark_problem: '' or why the mark was not written."""
+
+    def __init__(self) -> None:
+        self.words = ''
+        self.lock = None
+        self.mark_problem = ''
+
+    def latch(self, words: str) -> None:
+        """Called by the pool under its deferred-interrupt guard: remember the words, then keep and mark the lock.
+        Raises nothing of its own."""
+        if not self.words:
+            self.words = words
+        if self.lock is not None:
+            self.mark_problem = self.lock.keep_now()
+
+    def ending(self) -> str:
+        """The job's last words for this ending."""
+        return (f'{self.words}. THE TREE\'S LOCK IS KEPT' + ('' if not self.mark_problem else
+                                                            f' (but {self.mark_problem})')
+                + ': no job log line, no backup. Nothing was ended or proved through that handle; the job\'s process '
+                  'may not end by itself while Python waits on it. Do not remove the lock: ask Claude first, '
+                  'with these lines (the owner\'s rule, RAT-154).')
 
 
 def marked_kept(path: Path) -> bool:

@@ -37,10 +37,11 @@ VARIANTS = ('TOY_A_V1', 'TOY_B_V1', ('TOY_C_V1', {'crash_at': [1150]}), ('TOY_D_
             ('TOY_E_V1', {'short_below': 6}), ('TOY_F_V1', {'verify_fail_at': [1151]}), ('TOY_G_V1', {'scale': 2}),
             ('TOY_H_V1', {'rotate': 3}), ('TOY_I_V1', {'bad_output_at': [1153]}), 'TOY_J_V1')
 # Said lines that differ between runs by their nature: timings, progress and the workers' waiting lines.
-VARYING = ("calculation time", " calculated, ", "Waiting for the workers")
+VARYING = ("calculation time", " calculated, ", "Waiting for the workers",
+           "WORKERS: ", "AVAILABLE: ", "REQUESTED: ", "APPLIED: ")       # and the start lines (RAT-154)
 # Job-log fields that differ between runs by their nature.
 LOG_VARYING = ('started', 'ended', 'time_utc', 'method_seconds', 'dropped_seen', 'ov1_seconds', 'fair_law_seconds',
-               'report_seconds', 'workers', 'python', 'packages')
+               'report_seconds', 'workers', 'python', 'packages', 'workers_placement')
 # Appended to a toy method.py: it ends its own process at a target, but only in a worker.
 DIES_IN_A_WORKER = '''
 import multiprocessing as _multiprocessing

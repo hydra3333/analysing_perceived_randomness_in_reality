@@ -35,7 +35,8 @@ ALL_WORKBOOKS = report_job.Request(mode=report_job.ALL, workbooks=True)
 # Lines whose words differ between runs by their nature (times; the workers' own progress lines).
 # Two workers, and four where the PC has the processors (the setting allows at most the usable processors).
 MORE_WORKERS = sorted({2, min(4, work_pool.usable_processors())})
-VARYING = ('calculation time', ' calculated, ', 'Waiting for the workers', ': seconds: reading ')
+VARYING = ('calculation time', ' calculated, ', 'Waiting for the workers', ': seconds: reading ',
+           'WORKERS: ', 'AVAILABLE: ', 'REQUESTED: ', 'APPLIED: ')       # and the start lines (RAT-154)
 
 
 def real(*arguments):

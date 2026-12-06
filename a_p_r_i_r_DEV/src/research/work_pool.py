@@ -29,6 +29,23 @@ How it works
     proved by join() and an exit code; a worker that cannot be proved gone keeps its handle and is reported
     (WorkersNotGone), so that no lock is released on its account.
 
+    Worker spreading (RAT-154, doc/Predictive_Randomness_Worker_Spreading_Specification_v0_4.md section 4.2).
+    When the job gives a plan, every worker is placed once, after all of them have greeted and before anything is
+    sent to any (_place_all, with research/processor_layout.py): its handle's process ID is compared with the one
+    recorded at its start, and only then is its allowed-processor mask set and read back. Placement can only move
+    a worker; it never changes what a worker computes or the order of the answers. A failure to read or set is said
+    and the job runs unplaced or partly placed. A handle whose process ID is a different number (a contradiction:
+    not expected, since Python takes the handle and the ID from one CreateProcess call) marks that worker SUSPECT
+    under the deferred-interrupt guard, latches the tree's lock as kept through the job's on_unproved (before
+    anything else can happen), and is PoolFatal. A suspect worker's handle is then never used again: no is_alive,
+    terminate, join, exit-code read or close through it (_force_end, _release); Ctrl+C is ignored from then on in
+    this process, so that no later interrupt can come between the latch and the lock; only the parent's own pipe end is
+    closed, so that a genuine worker reads the end of its pipe and ends by itself. Every other worker is ended and
+    proved as always, and the suspect stays unproved, so WorkersNotGone follows: the job ends with exit 5 and the
+    lock kept, whatever Ctrl+C comes after. Python's own exit handler may still wait (join, never terminate: the
+    workers are not daemonic) on the suspect's handle when the job's interpreter exits, so the job's process may
+    not end promptly; nothing here claims it will.
+
 What a reading of this file must not assume (the gates of S1, on Windows, before S2 relies on it)
     A read lasts as long as the worker takes to send its message; a send to an idle worker lasts as long as it
     takes to read it. Large messages in both directions, a worker that dies in the middle of a message, a full
@@ -37,10 +54,12 @@ What a reading of this file must not assume (the gates of S1, on Windows, before
     starts. At one worker the parent cannot see inside a task until it returns.
 
 Which of the project's own modules it uses
-    none (it imports the package "research" only to report its folder)
+    research.processor_layout   identity, place, Placed and its verdicts: worker spreading (RAT-154)
+    (it also imports the package "research" to report its folder)
 
 What uses it
-    Nothing yet. Its tests: tests/test_research_work_pool.py.
+    research/research_job.py and reporting/report_job.py (their workers), and the tests:
+    tests/test_research_work_pool.py, tests/test_research_worker_placement.py and the job workers' tests.
 """
 from __future__ import annotations
 
@@ -58,6 +77,8 @@ from multiprocessing import connection
 from multiprocessing.reduction import ForkingPickler
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator
+
+from research import processor_layout
 
 DEFAULT_WORKERS = 2               # the owner's default (RAT-140, 7.1)
 MOST_WORKERS = 30                 # Windows waits on at most 64 handles at once; each worker has two
@@ -209,6 +230,7 @@ class _DeferredInterrupt:
     def __enter__(self):
         self.pressed = False
         self.previous = None
+        self.leave_quiet = False          # set only for a contradicted worker handle (RAT-154): Ctrl+C then stays off
         if threading.current_thread() is threading.main_thread():
             self.previous = signal.signal(signal.SIGINT, self._note)
         return self
@@ -218,7 +240,7 @@ class _DeferredInterrupt:
 
     def __exit__(self, kind, error, trace) -> bool:
         if self.previous is not None:
-            signal.signal(signal.SIGINT, self.previous)
+            signal.signal(signal.SIGINT, signal.SIG_IGN if self.leave_quiet else self.previous)
         if self.pressed and not (kind is not None and issubclass(kind, KeyboardInterrupt)):
             raise KeyboardInterrupt        # the owner's stop wins over anything else that happened meanwhile
         return False
@@ -252,6 +274,7 @@ class Worker:
         self.ack = None               # ('shared' or 'dropped', key) while acking
         self.long_said = False
         self.exitcode = None
+        self.suspect = ''             # set only when its handle names another process (RAT-154): never used again
 
     @property
     def started(self) -> bool:
@@ -290,11 +313,17 @@ class Workers:
     Only one run may be active at a time; a phase that stops early must close its run (closing the generator).
     ended: after the block, [(worker number, exit code)] of every worker started; a worker never started is not
     listed.
+    placement: the job's processor_layout.Plan, or None (nothing is placed and nothing is recorded, as before).
+    record: the job's own list, filled with one processor_layout.Placed for each worker as placement deals with it
+    (so that a start that fails part way leaves what happened). on_unproved: called with the words of a
+    contradicted handle, under the deferred-interrupt guard, before anything else happens (the job latches its lock
+    as kept and its ending as exit 5); unproved: those words, once set.
     """
 
     def __init__(self, count: int, say: Callable[[str], None] | None = None,
                  progress_seconds: float = PROGRESS_SECONDS, long_task_seconds: float = LONG_TASK_SECONDS,
-                 _target: Callable | None = None):
+                 _target: Callable | None = None, placement=None, record: list | None = None,
+                 on_unproved: Callable[[str], None] | None = None):
         reason = check_workers(count)
         if reason:
             raise ValueError(f'work_pool: {count} workers: {reason}.')
@@ -311,6 +340,11 @@ class Workers:
         self.shared_keys: set = set()
         self.own_folder = ''
         self.active = False
+        self.placement = placement
+        self.record = record if record is not None else []
+        self.on_unproved = on_unproved
+        self.unproved = ''
+        self.placement_complete = False
 
     def say(self, line: str) -> None:
         """Give a progress or diagnostic line to the caller's output. A failure to show it (for example a closed
@@ -340,6 +374,7 @@ class Workers:
                     child_end.close()                       # the parent never keeps the worker's end
                     worker.child_end = None
             self._settle_all('starting the workers')
+            self._place_all()                               # before anything is sent to any worker (RAT-154)
         except (KeyboardInterrupt, PoolFatal):
             self._force_end()
             raise
@@ -350,6 +385,62 @@ class Workers:
             self._end_naturally()
             raise
         return self
+
+    # ------------------------------------------------------------------ placing (RAT-154)
+
+    def _calls(self):
+        """The Windows calls placement uses (kept apart so that the tests can plant their own)."""
+        return processor_layout.windows_calls()
+
+    def _place_all(self) -> None:
+        """Place every worker by the job's plan, once, after every greeting and before the first message (see the
+        header, "Worker spreading"). Each worker's identity reading and placement run under the deferred-interrupt
+        guard, so that a Ctrl+C cannot fall between reading an identity and acting on it. Only OSError and ctypes'
+        argument errors of the calls are caught (in processor_layout, at the call); any other fault of this code
+        leaves by __enter__'s ordinary path (the workers ended naturally), and a contradicted handle is PoolFatal
+        after the latch."""
+        if self.placement is None:
+            return
+        entries = [processor_layout.Placed(worker.index, worker.process.pid, self.placement.masks[worker.index - 1])
+                   for worker in self.workers]
+        self.record[:] = entries
+        if not self.placement.placed:
+            for entry in entries:
+                entry.verdict, entry.why = processor_layout.NOT_PLACED, f'as planned: {self.placement.why}'
+            self.placement_complete = True
+            return
+        calls = self._calls()
+        for worker, entry in zip(self.workers, entries):
+            with _DeferredInterrupt() as guard:
+                if calls is None:
+                    entry.verdict, entry.why = processor_layout.NOT_PLACED, 'no Windows calls on this system'
+                    continue
+                if not processor_layout.identity(calls, worker.process.sentinel, entry):
+                    if entry.handle_pid is not None:            # an affirmative contradiction
+                        guard.leave_quiet = True
+                        self._contradiction(worker, entry)
+                    continue
+                processor_layout.place(calls, worker.process.sentinel, entry)
+        self.placement_complete = True
+
+    def _contradiction(self, worker: Worker, entry) -> None:
+        """A worker's handle names another process: mark it suspect, latch the job's ending through on_unproved
+        (a failure there is said, never allowed to divert the ending), and raise PoolFatal. Called under the
+        deferred-interrupt guard, which then leaves Ctrl+C ignored (in the main thread) for the rest of this
+        process: no later interrupt can come between this latch and the tree's lock (RAT-154 section 4.2, the
+        reviewer's R40-B01). Makes no call through the suspect's handle."""
+        words = (f'worker {worker.index}\'s process handle names process {entry.handle_pid}, not the worker recorded '
+                 f'at its start and greeted as process {entry.pid}')
+        worker.suspect = words
+        entry.verdict, entry.why = processor_layout.NOT_PLACED, 'its process handle names another process'
+        self.unproved = words
+        if self.on_unproved is not None:
+            try:
+                self.on_unproved(words)
+            except Exception as error:
+                self.say(f'Keeping the tree\'s lock for a contradicted worker handle failed ({type(error).__name__}: '
+                         f'{error}); the job still ends with the lock kept.')
+        raise PoolFatal(f'{words}. Nothing was placed, sent or ended through that handle.')
 
     # ------------------------------------------------------------------ ending
 
@@ -397,7 +488,7 @@ class Workers:
         previous = _quiet_interrupts()
         try:
             for worker in self.workers:
-                if worker.started and worker.state != 'gone':
+                if worker.started and worker.state != 'gone' and not worker.suspect:   # never through a suspect
                     try:
                         if worker.process.is_alive():
                             worker.process.terminate()       # only processes this job started (RAT-141)
@@ -429,6 +520,9 @@ class Workers:
                         except OSError:
                             pass
                 continue
+            if worker.suspect:                          # its handle is not proved to be the worker's: unproved
+                kept.append(worker)
+                continue
             try:
                 worker.process.join()
                 worker.exitcode = worker.process.exitcode
@@ -447,7 +541,8 @@ class Workers:
         self.workers = kept
         if kept:
             raise WorkersNotGone('these workers could not be proved to have ended: '
-                                 + ', '.join(f'worker {w.index} (process {w.process.pid})' for w in kept)
+                                 + ', '.join(f'worker {w.index} (process {w.process.pid})'
+                                             + (f' ({w.suspect})' if w.suspect else '') for w in kept)
                                  + '. Check Task Manager before anything else is started in this tree.')
 
     # ------------------------------------------------------------------ the one wait

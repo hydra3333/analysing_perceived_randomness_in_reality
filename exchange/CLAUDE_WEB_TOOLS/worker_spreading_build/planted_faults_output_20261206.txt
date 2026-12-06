@@ -1,0 +1,29 @@
+CAUGHT: parser: a record past the end read
+CAUGHT: parser: overlapping masks allowed
+CAUGHT: parser: a core across caches allowed
+CAUGHT: parser: several groups allowed
+CAUGHT: planner: logical capacity first
+CAUGHT: planner: core ties by the highest mask
+CAUGHT: planner: far-apart ties dropped
+CAUGHT: planner: one-cache processors placed
+CAUGHT: planner: hybrids placed
+CAUGHT: planner: usable counts not compared
+CAUGHT: planner: old words above capacity
+CAUGHT: place: a mask outside the worker's allowed
+CAUGHT: place: a bent read-back called VERIFIED
+CAUGHT: identity: a failed read taken as a contradiction
+CAUGHT: step: placed before the greetings
+CAUGHT: step: Ctrl+C not kept off after a contradiction
+CAUGHT: step: the latch not called
+CAUGHT: ending: terminate through a suspect
+CAUGHT: ending: join through a suspect
+CAUGHT: lock: keep_now does not keep
+CAUGHT: lock: held lock not marked at once
+CAUGHT: research job: a Ctrl+C after a contradiction is an ordinary stop
+CAUGHT: research job: the log written after a contradiction
+CAUGHT: research job: the backup made after a contradiction
+CAUGHT: research job: APPLIED not said after a failed start
+CAUGHT: reports: a Ctrl+C after a contradiction is an ordinary stop
+CAUGHT: settings: any spread word accepted
+27 of 27 planted faults caught
+exit 0

@@ -2,14 +2,17 @@ r"""A tree's settings file, ENVIRONMENT.ini: reading it, and how a tree knows wh
 
 What this file is for
     Every tree (DEV, QA, PROD) has one small settings file at its root, of the same form in all three: the
-    tree's own role, and for each of the three roles where that tree lies and where its backups go. One line is
+    tree's own role, and for each of the three roles where that tree lies and where its backups go. Two lines are
     optional and the tree's own: "workers", how many worker processes its jobs use (the multiprocessing design,
-    doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md, RAT-140, section 7.1). It is never copied between
-    trees and has nothing to do with where trees lie.
+    doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md, RAT-140, section 7.1), and "spread", where they run
+    (worker spreading, doc/Predictive_Randomness_Worker_Spreading_Specification_v0_4.md, RAT-154, section 3:
+    "auto", one physical core for each worker where the processor allows it, or "off"). Neither is ever copied
+    between trees, and neither has anything to do with where trees lie.
 
         [environment]
         role = QA
         workers = 2                   (optional: the job's worker processes; absent means 2)
+        spread = auto                 (optional: "auto" or "off"; absent means auto)
         [DEV]
         tree_root = E:\...\a_p_r_i_r_DEV
         backup_root = T:\a_p_r_i_r_backups\DEV
@@ -50,6 +53,9 @@ SETTINGS_FILE_NAME = 'ENVIRONMENT.ini'
 EXAMPLE_FILE_NAME = 'ENVIRONMENT.example.ini'
 # The three roles a tree can have.
 ROLES = ('DEV', 'QA', 'PROD')
+# The words of [environment] spread (RAT-154 section 3), and its meaning when the line is absent.
+SPREAD_VALUES = ('auto', 'off')
+SPREAD_DEFAULT = 'auto'
 # A tree's own Python environment, a folder at its root (built by the owner's two scripts; left out of backups).
 ENVIRONMENT_FOLDER = '.venv'
 
@@ -72,10 +78,22 @@ class TreeSettings:
 
     role: this tree's own role, 'DEV', 'QA' or 'PROD'.  places: {role: TreePlace} for all three roles.
     workers: the number the file gives under [environment] workers, or None if it gives none.
+    spread: 'auto' or 'off' as the file gives it under [environment] spread, or None if it gives none.
     """
     role: str
     places: dict
     workers: int | None = None
+    spread: str | None = None
+
+    @property
+    def spread_value(self) -> str:
+        """Where this tree's workers run: the file's word, or 'auto' when it has none."""
+        return self.spread if self.spread is not None else SPREAD_DEFAULT
+
+    def origins(self) -> tuple:
+        """(where the worker count comes from, where spread comes from), in words for the start line."""
+        return ('from ENVIRONMENT.ini' if self.workers is not None else 'the default: ENVIRONMENT.ini names none',
+                'from ENVIRONMENT.ini' if self.spread is not None else 'the default: ENVIRONMENT.ini names none')
 
     @property
     def worker_count(self) -> int:
@@ -141,9 +159,10 @@ def settings_from_text(text: str, file_path) -> TreeSettings:
     text: the file's text.  file_path: where it came from, for the messages.
     Returns the TreeSettings. Refuses (SettingsRefused), in this order: a text Python's INI reader rejects; a
     missing section or key; a role that is not DEV, QA or PROD; a workers value that is not a whole number of at
-    least 1; a path that is relative or not real; two roles with one tree_root, or one tree inside another; a
-    backup folder that is one of the trees or lies inside one. (Whether this PC allows that many workers is
-    checked by read_settings, when a tree is entered: a backup's file may come from another PC.)
+    least 1; a spread value that is not "auto" or "off"; a path that is relative or not real; two roles with one
+    tree_root, or one tree inside another; a backup folder that is one of the trees or lies inside one. (Whether
+    this PC allows that many workers is checked by read_settings, when a tree is entered: a backup's file may come
+    from another PC.)
     """
     parser = configparser.ConfigParser(interpolation=None, delimiters=('=',), strict=True)
     parser.optionxform = str
@@ -170,6 +189,13 @@ def settings_from_text(text: str, file_path) -> TreeSettings:
             raise SettingsRefused(f'{file_path} [environment] workers: "{text_value}" is not a whole number of at '
                                   f'least 1. Write a number such as 2, or remove the line to use the default.')
         workers = int(text_value)
+    spread = None
+    if parser.has_option('environment', 'spread'):
+        spread = parser.get('environment', 'spread').strip()
+        if spread not in SPREAD_VALUES:
+            raise SettingsRefused(f'{file_path} [environment] spread: "{spread}" is not one of '
+                                  f'{" or ".join(SPREAD_VALUES)}. Write one of them, or remove the line for the '
+                                  f'default ({SPREAD_DEFAULT}).')
     places = {name: TreePlace(_real_absolute_path(value(name, 'tree_root'), f'{file_path} [{name}] tree_root'),
                               _real_absolute_path(value(name, 'backup_root'), f'{file_path} [{name}] backup_root'))
               for name in ROLES}
@@ -185,7 +211,7 @@ def settings_from_text(text: str, file_path) -> TreeSettings:
                 raise SettingsRefused(f'{file_path} [{name}] backup_root: "{places[name].backup_root}" is the {tree} '
                                       f'tree "{places[tree].tree_root}" or lies inside it. A backup folder lies '
                                       f'outside all three trees.')
-    return TreeSettings(role=role, places=places, workers=workers)
+    return TreeSettings(role=role, places=places, workers=workers, spread=spread)
 
 
 def read_settings(tree_folder: Path, must_be: str | None = None) -> TreeSettings:
