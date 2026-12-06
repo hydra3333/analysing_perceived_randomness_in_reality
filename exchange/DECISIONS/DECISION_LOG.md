@@ -16578,3 +16578,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   conversation after `git pull --ff-only`, HWMonitor logging, at least 15 GB free on D:, nothing of the project
   running, no research job run in DEV since the pull. Then the report's review; T038 is a separate task and GO.
 - Next numbers: EX_334 (Claude's); entry 771; RAT-155; task T043.
+
+## 771. 7 December 2026, 00:10 - the owner's GO: TASK_T042 r1 is running
+
+- **The owner's GO (00:10):** run TASK_T042 r1 exactly as written, on the 3900X, by the local runner in VS Code;
+  he has started it (`Do inbox\TASK_T042.md`). O01 as entry 769, with entry 770's correction. Nothing else is
+  authorised by this GO: no install, no DEV, QA or PROD run, no T038.
+- Next: the runner's report `outbox/REPORT_T042.md`, pushed by the owner; Claude's and the reviewer's review of it.
+- Next numbers: EX_334 (Claude's); entry 772; RAT-155; task T043.
