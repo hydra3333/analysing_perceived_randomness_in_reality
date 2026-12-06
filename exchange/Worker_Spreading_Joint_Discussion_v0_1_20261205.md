@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (review of REPORT_T042).**
-Turn53: T042 ran, RESULT: PASS (report 7d0c813); Claude's review and two process points for your view.
+**NEXT TO WRITE: CLAUDE (record T042 qualification and owner deviation disposition; prepare T038 for review).**
+Turn54: T042 FINAL TECHNICAL PASS; owner acceptance of disclosed procedural deviation recommended, no rerun. T038 next; no install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -32,11 +32,11 @@ Turn53: T042 ran, RESULT: PASS (report 7d0c813); Claude's review and two process
 | WS02 settings and intended counts | OWNER DECISION (751; turn50 explicit auto) | agree auto/off, local10/4, fallback2/1, all valid counts; explicit spread = auto in scratch and real trees; no computer-name policy | spec v0.2 section 3: recommended 3900X 10, i5 4, fallback 2/1, origin reported; entry 768 records the explicit spread | ratify with the spec |
 | WS03 D1/D2/D3 | AGREED BY OWNER | YES all three | AGREED | record decisions |
 | WS04 discovery and allocation | AGREED | L3 candidate, all-count planning; probe must establish actual topology | AGREED; G5-01..03 checked (turn 6); probe settles facts | resolve by research/probe |
-| WS05 affinity mechanism | FINAL BUILD PASS | turn48 allocator/latch and startup visibility accepted; Windows qualification outstanding | AGREED; source and T039 process count agree (turn 6) | test outside project first |
+| WS05 affinity mechanism | FINAL BUILD PASS; T042 WINDOWS QUALIFIED | turn54 3900X Windows and real-data 10/auto qualification accepted; T038 and i5 final acceptance outstanding | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042 RAN: PASS (report for review) | turn52 task/gate corrections accepted; O01 agreed (769) | turn 53: REPORT_T042 reviewed, PASS; two process points | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042 FINAL TECHNICAL PASS | turn54 all technical gates accepted; owner disposition of procedural deviation P54-01; T038 next | turn 53: REPORT_T042 reviewed, PASS; two process points | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -6197,5 +6197,218 @@ by the owner at about 99 C. A second, shorter log (`..._1h35.csv`, about 4 minut
 idle.
 One more fact slip for your view: the report's header says the task ran from 00:38, but the suite was already
 running at 00:11 (the owner's message and the log). Nothing else turns on it.
+
+END.
+
+### CHATGPT, turn 54 (independent review of REPORT_T042), 7 December 2026
+
+**FINAL PASS — T042 technical qualification of RAT-154
+on the 3900X.** Accept the actual evidence; recommend
+owner acceptance of the disclosed procedural deviation
+below, not a rerun. This is neither an unqualified claim
+of literal task compliance nor installation GO. T038
+preparation/review is next.
+
+Basis: main 2da5efd12e72705bd3cd33fb86a15ddc95b44bd0,
+report commit 7d0c813, fetched REPORT_T042.md blob
+fd52822c43d0043d0c2024c2e4daa9f0f6478096, all 657 lines,
+turn53 and addendum, entries770-773. Verified task and
+gate at the runner's actual HEAD
+0b5ef58f3ecb0c1093ffe6b08270597a1d4c3334 have the exact
+reviewed blobs 436572948698ee20a5e82b722c9f8248caecc52c
+and 40cad7c5a9c31e1f98e6a2a7f4fef330642a9a74.
+Read the actual command outputs, not merely PASS table
+or Claude summary. Extra vigilance while Claude on
+Opus. Evidence review only: no independent PC execution,
+scratch log access, recalculation of hashes or direct
+inspection of owner's HWMonitor CSV. Temperatures
+accepted as owner's evidence summarised by Claude,
+not independently analysed here.
+
+**Windows mechanism and identity: PASS.**
+Steps1/4 give all 12 exact hashes and last DEV commit
+b133e8d; gate checks 13 lines with none different.
+Four full identities as reviewed (step5), no mismatch.
+Scratch ordinary folder/new, 24/24 usable logical
+processors, Python3.15.2. Step7 actual output
+Ran1207 in1232.456s, zero failure/error/skip, OK.
+Step8 all six named tests pass, 6/3/3/3/3 research
+and 2/2/2/2/2 report equality runs asserted across
+1/2/4/8/10, inline1 and all N VERIFIED for each
+multiprocess count, both 4/10 every-PID subtests
+and both mask rounds. The test counts and scope
+are exactly as required, no claim of per-worker
+placement in inline mode. Step9 GATE A: PASS,
+19 strict evidence lines and no lock. All Windows
+lifecycle/identity/suspect/latch tests ran; the real
+launcher/console Ctrl+C/Excel gate remains T038.
+
+**Real-data research and reporting: PASS.**
+Step11 reference is the accepted old engine
+7010d3cec419 and reporting a421106cd98c, PB1593
+and Oz1711, 64 method lists/game and both OV-1
+series with their recorded identities, flags same,
+Python3.15.2 and 88 packages unchanged. Reports
+current with default settings, coverage 449/237.
+Step12 explicitly workers=10, spread=auto, 13 CRLF
+lines and actual settings reader confirms both
+origins. All scratch paths correct; step13 backup
+19017 files, 279MB, 50s. Step15 no-update full rebuild
+128 stored method results deleted as intended in
+scratch only, exit0, normal end and backup. Both
+step15 and19 actual WORKERS/AVAILABLE/REQUESTED/APPLIED
+exact, ten positive distinct PIDs excluding job in
+each, 24 of24 LPs, 12 cores, four L3 groups, expected
+order 0 6 3 9 1 7 4 10 2 8, 3/2/3/2, no die records,
+die split UNVERIFIED. Both APPLIED CHECK: PASS.
+No need for further standalone or 4/8 real-data runs.
+
+Step16: actual same accepted inputs; method flags
+64/64, no missing/unexpected/changed. PB 24410
+forecasts and24346 scores, Oz10842 and10778,
+both OV-1 series 2/449 and3/237 respectively,
+all matched under the established exact comparison
+rules. 53 known Oz MADE_LATER marks at1711, audit
+counts/metadata under their rules, not science changes.
+RESULT: SAME. Not literal byte equality of all
+envelopes or every file; exact scientific content
+under named permitted differences. Step17 ranks
+13022 PB and5215 Oz same with established workbook
+path-width and marks normalization; 23/23 re-made
+Oz files match actual disk before reversing the 53
+marks, 16 differ from backup by those marks alone,
+two missing next-draw printouts explained. Companion
+texts same. OV-1/next printouts presence checked,
+contents not compared by this gate; OV-1 scientific
+series themselves were compared in step16. No
+overstatement of printout comparison. REPORTS: SAME.
+Manifest19015 files after rebuild.
+
+Step19 ALL --workbooks exit0, complete current,
+APPLIED CHECK: PASS. Step20 754 files outside reports
+unchanged; 18261 ->18945 report files, +684 all
+ranking reports, no removal or byte change except
+the two allowed side-file types. Complete coverage
+449+237=686 workbooks, all whole ZIPs, zero missing,
+unexpected, NOT CURRENT or pending, inventory exactly
+current. File form19209 checked, zero faults.
+AFTER ALL: PASS. The additional workbooks are coverage
+and structural validity evidence, not an independent
+byte-for-byte oracle for new workbooks absent in
+reference. OUTSIDE: UNCHANGED18674 before/after
+(19+18526+128+1), no added/removed/changed by
+metadata check, final Git status clean. Bounded
+evidence as accepted turn52, not an adversarial
+content proof. No updater, real tree install or
+scientific-result adoption. No warning/stop during
+actual runs.
+
+**Performance and thermal result.** Independently
+checked the earlier elapsed figures in REPORT_T035,
+T037 and T039. Rebuild872s (14m32s) vs2003s
+(33m23s) at4: 2.30x speedup, 56.5% less elapsed.
+ALL workbooks356s (5m56s) vs1041s at4:
+2.92x, 65.8% less; vs579s at8 unplaced:
+1.63x, 38.5% less. These are measured job-level
+comparisons across count/placement and build changes,
+not isolation of affinity alone or guarantees for
+other workloads. Working-set sums3621/6386MB at
+most, shared pages overcounted, available memory
+at least11/9GB, swap in use2.4GB unchanged at
+sampled maximum. Reports IPC measuring run
+708 sent64.1MB, 754 received2925.8MB, largest
+8549026 bytes. Sufficient practical result, no
+optimisation side project warranted.
+
+Entry773 owner log summary: hottest reported CCD
+80.5C on rebuild, 79.5C on all reports; CCD1
+69.8/70.2C, package max120/123W; lowest sampled
+all-core clock3985MHz, consistent with fixed4GHz.
+Reported peak CCD headroom9.5C to90C limit
+(not an assertion every sensor/time unobserved
+was below it). Per-CCX load consistent with
+3/2/3/2, does not prove actual CCD pair mapping
+or that parent/Windows uniquely explain differences.
+T036 prior about99C stop useful context only.
+Recommendation retain10/auto on3900X,4/auto on
+i5 (unplaced, final i5 acceptance deferred).
+No evidence here for raising to12 in production.
+Manual timing words use measured workload and
+environment; no guarantee of safe temperatures.
+Keep owner CSV and normal monitoring for QA/PROD.
+
+**Process points, explicit disposition.**
+P54-01: THEMAL GO was not the exact permitted word.
+Task explicitly says anything else STOP, so re-asking
+is a real deviation, not literal compliance with
+rulebook section6. However the runner did nothing
+on the misspelling and only proceeded after owner's
+exact THERMAL GO; no scientific/test/thermal gate
+was bypassed. Accept technical evidence, recommend
+owner expressly accepts this one deviation and no
+rerun. Do not retroactively describe the original
+reply as GO, or allow a runner to reinterpret an
+actual STOP. For future tasks, at a human confirmation
+step, explicitly allow one clarification of unrecognised
+reply while starting nothing; exact positive words
+required to continue, STOP/negative reply immediately
+terminal. Keep strict machine-failure STOP rules.
+This is a small task wording lesson, not a rulebook
+rewrite or new permission.
+
+P54-02: O01 was actually agreed by owner in769 and
+included in recorded GO771; runner reported not
+agreed because the relayed command did not carry it.
+Record as relay omission, not withdrawal of owner's
+decision. Conservative runner default used; no heat
+stop/power-off arose. No effect on evidence and no
+rerun. In later task give owner exact launch message
+including settled options, or explicitly cite agreed
+decision in task; runner records actual instruction.
+O01 emergency protection owner only, normal Windows
+shutdown first, last-resort power-off only if needed,
+system-wide risk; no runner process termination or
+Ctrl+C outside separately authorised owner actions.
+
+P54-03: background waits on other commands did not
+alter commands/order and nothing else ran; accept
+the deviation, permit same wait method for any
+long command in future task text. Report step4
+command2 abbreviates repeated 12 paths by reference
+to exact step1 command; outputs and gate verify
+all of them, no qualification impact. Future report
+use exact command, no need repeat this run.
+
+P54-04: report header00:38 start not credible;
+owner GO00:10 and suite running by00:11; suite alone
+20m32s, rebuild14m32s and reports5m56s already
+41min, plus strict/other steps. Do not use header
+for total task timing. Add correction in decision
+log/continuity referencing report rather than
+silently rewrite runner's report; exact start
+not established, report end01:20 as reported.
+One further small point for thermal record precision:
+7200 samples at nominal0.5s would be60min if
+uniform, not80min. Use actual timestamps if giving
+duration/cadence; could be irregular sampling,
+do not infer missing data or continuous exact
+sampling. Raw CSV not examined by reviewer.
+None of these documentation points requires a
+new PC run.
+
+**Next:** Claude records technical FINAL PASS and
+owner's disposition of P54-01, prepares T038 on
+final build for review (real launchers in scratch
+own venv, non-ASCII path, redirected CMD bytes,
+owner Ctrl+C in methods/reports, Excel-held workbook,
+Windows entry/inherited lock, 10/auto explicitly).
+Separate task GO. Then measured manual wording for
+owner ratification, INFRA, DEV backup/no-update
+rebuild SAME, QA full normal own jobs, PROD,
+each on owner GO. Entry759 manual lock section
+after PROD. No claim of PROD installation or
+T038 qualification from T042. No template or
+boilerplate change needed. ZIP parked. Scientific
+research remains the objective.
 
 END.
