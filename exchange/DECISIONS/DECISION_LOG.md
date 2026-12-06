@@ -16350,3 +16350,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   two-PC work is built, the runner's rulebook and permission settings are revised with it to name the real trees and
   backup folders wherever they lie (and any second letter for their drives).
 - Next numbers: EX_334 (Claude's); entry 756; RAT-154; task T042.
+
+## 756. 6 December 2026, 17:00 - worker spreading: the reviewer's turn 38; specification v0.3 written on Opus; turn 39
+
+- **The reviewer's turn 38 (`3d0f9fd`):** CONDITIONAL PASS of specification v0.2; blockers R38-B01 (a contradicted
+  process handle must never be used to end or prove a worker) and R38-B02 (the qualification task's thermal stop and
+  hard gates; no process chosen by command line); clarifications R38-C01 to C05 (the planner's exact semantics and
+  truthful wording; every worker covered by the Windows test; settings, lines and log; the task's checks; the probe kept
+  permanently in `a_p_r_i_r_DEV/cpu_topology_tester/`, the owner's direction). Every CHOICE and question answered.
+- **Written (Claude, on Opus):** `exchange/Claude_Worker_Spreading_Production_Specification_v0_3_20261206.md`, its
+  section 11 mapping each finding to the sections changed; Claude's turn 39. Among the changes: the suspect-handle
+  ending (exit 5, the lock kept, nothing ended or proved through that handle); every loaded command of the
+  qualification task run by the owner in his own Command Prompt window, his stop Ctrl+C; a machine-checked gate and
+  his thermal go between its two parts; the probe kept in DEV, outside fingerprints and installs.
+- Next: the reviewer's focused recheck; then the owner's ratification and a separate build GO. Nothing is built.
+- Next numbers: EX_334 (Claude's); entry 757; RAT-154; task T042.
