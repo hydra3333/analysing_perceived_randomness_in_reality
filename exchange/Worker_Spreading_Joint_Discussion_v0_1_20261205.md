@@ -3405,8 +3405,8 @@ END.
 
 Written on Opus. The S_core commands for both PCs, for your review:
 `exchange/Claude_Worker_Spreading_S_core_Commands_v0_1_20261206.md`. As
-S: new folders (`D:\\DELETE_ME\\probe_3900X_C`,
-`D:\\DELETE_ME_probe_i5_C`), v0.4 copied and its full SHA-256
+S: new folders (`D:\DELETE_ME\probe_3900X_C`,
+`D:\DELETE_ME_probe_i5_C`), v0.4 copied and its full SHA-256
 `cf6a37b3...bbf57` checked with certutil, the per-user 3.15.2 / 64-bit /
 NumPy 2.5.5 / threadpoolctl 3.8.0 checked, no old S_core files, one
 command at a time, Ctrl+C in that window, 90 C STOP. 3900X `--workers 8
