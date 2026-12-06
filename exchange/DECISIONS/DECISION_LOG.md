@@ -16034,3 +16034,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   section); TASK_T041 withdrawn (banner, text kept); REPORT_T040 normalised to CRLF (line endings only).
 - Next: the reviewer's focused confirmation; then the owner's GO for S on each PC. Next numbers: EX_334 (Claude's);
   entry 728; RAT-154; task T041 is withdrawn, so the next task file is T042.
+
+## 728. 6 December 2026, 10:55 - S on the 3900X exactly as on the i5
+
+- **The owner (10:55):** Claude Code once failed to open a separate window and its output was only in an IDE tab;
+  so S on the 3900X runs as on the i5: a plain Command Prompt window (no VS Code, no Claude Code), his per-user
+  CPython 3.15 on the PATH (kept by the same dependency script), a copy of the probe in a new folder. Claude: no
+  objection (the probe needs only NumPy; the interpreter, NumPy and threadpoolctl are checked first on both PCs).
+- Next numbers: EX_334 (Claude's); entry 729; RAT-154; task T042.

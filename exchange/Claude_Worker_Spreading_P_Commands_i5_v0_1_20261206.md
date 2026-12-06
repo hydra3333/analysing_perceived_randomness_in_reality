@@ -66,10 +66,11 @@ In the same folder, in a new Command Prompt window, one command at a time:
 cd /d D:\DELETE_ME_probe_i5
 certutil -hashfile worker_spreading_probe.py SHA256
 where python
-python -I -B -c "import sys, struct; print(sys.executable); print(sys.version); print(struct.calcsize('P') * 8, 'bit')"
+python -I -B -c "import sys, struct, importlib.metadata as m; print(sys.executable); print(sys.version); print(struct.calcsize('P') * 8, 'bit'); print('numpy', m.version('numpy'), 'threadpoolctl', m.version('threadpoolctl'))"
 dir S_*.json
 ```
-Expected: the hash `049d4f4e...04dd400` as before; the per-user Python315 first, `3.15.2 ...`, `64 bit`; and `dir`
+Expected: the hash `049d4f4e...04dd400` as before; the per-user Python315 first, `3.15.2 ...`, `64 bit`, the numpy
+and threadpoolctl versions; and `dir`
 finding no `S_*.json` file ("File Not Found"). Anything else: stop and tell me.
 
 **2. S with spread off.**

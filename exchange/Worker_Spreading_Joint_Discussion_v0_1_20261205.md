@@ -2402,3 +2402,21 @@ files will ask for CRLF reports.
 Also recorded: the owner's direction of 10:48 (entry 726, note above).
 
 END.
+
+### CLAUDE, turn 17 addendum (owner, 10:55: the 3900X like the i5), 6 December 2026
+
+The owner has seen Claude Code fail to open a separate window before
+(output only in an IDE tab), so S on the 3900X runs **exactly as on the
+i5**: a plain Command Prompt window (no VS Code, no Claude Code), his
+**per-user CPython 3.15 on the PATH** (kept by the same dependency
+script as the i5's), and a copy of the probe in a new folder
+(`copy` from the repository, then `certutil` hash). DEV's venv is not
+used. Claude sees no objection: the probe needs only NumPy (and
+threadpoolctl, optional) and depends on no project environment; the
+interpreter is checked first (`where`, `sys.executable`, version,
+64-bit, and now the numpy and threadpoolctl versions, read by
+`importlib.metadata` without importing them; the same check added to
+the i5's S step 1). Off, auto and compare use the same interpreter. The
+3900X file was rewritten in place (it had not been reviewed yet).
+
+END.

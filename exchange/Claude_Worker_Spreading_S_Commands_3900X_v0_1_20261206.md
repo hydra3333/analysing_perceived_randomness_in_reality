@@ -1,9 +1,11 @@
 # The worker-spreading probe's smoke run (S) on the 3900X: the owner's own commands
 
 **From:** the Claude web chat (on Opus). **For:** the reviewer's focused confirmation (T16-C01 to C03), then the
-owner, who runs these himself **only after his GO**. This replaces TASK_T041 (withdrawn): the owner runs S in a
-dedicated Command Prompt window, as on the i5, so that Ctrl+C reaches the probe itself (its 5 s stop grace) and no
-one ever has to pick a process to end. The runner takes no part.
+owner, who runs these himself **only after his GO**. This replaces TASK_T041 (withdrawn). **As on the i5:** a plain
+Command Prompt window opened only for this (not VS Code, not Claude Code), the owner's **per-user CPython found on
+the PATH as `python`** (installed and kept up to date by the same dependency script as the i5's; entry 728), and a
+copy of the probe in a new folder. Ctrl+C in that window reaches the probe itself (its 5 s stop grace), and no one
+ever has to pick a process to end. The runner takes no part.
 
 **What S is.** The probe's own 8 worker processes do 32 small invented tasks, first with spread `off` (nothing
 placed), then, **only if the first run was COMPLETE and you decide to go on**, with spread `auto` (2 per cache
@@ -20,22 +22,26 @@ group), then `compare`. Each run takes a few seconds and causes no lasting load.
   Details, only for the process numbers that run printed on its `APPLIED` lines (`worker N (process NNNN)`), and
   tell me what you see.
 
-## The commands (in a new Command Prompt window; one at a time; read each result before the next)
+## The commands (Start, type `cmd`, Enter: a new Command Prompt window; one command at a time; read each result)
 
-**1. A new folder, and the probe and the Python as reviewed.**
+**1. A new folder, a copy of the probe as reviewed, and the Python.**
 ```
 mkdir D:\DELETE_ME\probe_3900X_S
 cd /d D:\DELETE_ME\probe_3900X_S
-certutil -hashfile "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\worker_spreading\worker_spreading_probe.py" SHA256
-"E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B -c "import sys, struct; print(sys.executable); print(sys.version); print(struct.calcsize('P') * 8, 'bit')"
+copy "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\worker_spreading\worker_spreading_probe.py" .
+certutil -hashfile worker_spreading_probe.py SHA256
+where python
+python -I -B -c "import sys, struct, importlib.metadata as m; print(sys.executable); print(sys.version); print(struct.calcsize('P') * 8, 'bit'); print('numpy', m.version('numpy'), 'threadpoolctl', m.version('threadpoolctl'))"
 ```
-Expected: `mkdir` silent (if the folder exists already: stop and tell me); the hash
-`049d4f4e154089fac0f3587eccbd67aa1c77b64645eea7e6da66642be04dd400`; then DEV's `python.exe` path, `3.15.2 ...` and
-`64 bit`. Anything else: stop and tell me.
+Expected: `mkdir` silent (if the folder exists already: stop and tell me); `1 file(s) copied.`; the hash
+`049d4f4e154089fac0f3587eccbd67aa1c77b64645eea7e6da66642be04dd400`; `where` listing the per-user Python first (a path
+ending `\AppData\Local\Programs\Python\Python315\python.exe`); then that same path, `3.15.2 ...`, `64 bit`, and the
+numpy and threadpoolctl versions. If the first path ends `\WindowsApps\python.exe` (the Microsoft Store stub), the
+version is not 3.15, it is not 64 bit, or numpy is not found: stop and tell me.
 
 **2. S with spread off.**
 ```
-"E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\worker_spreading\worker_spreading_probe.py" run --workers 8 --spread off --tasks 32 --ceiling 60 --task-limit 20 --label S_off --out S_off.json
+python -I -B worker_spreading_probe.py run --workers 8 --spread off --tasks 32 --ceiling 60 --task-limit 20 --label S_off --out S_off.json
 echo EXIT %ERRORLEVEL%
 ```
 Expected, among the lines: `PLAN: workers 8: not placed: spread is off`; `APPLIED:` with eight workers each
@@ -48,7 +54,7 @@ and the temperatures looked normal. Otherwise stop and send me what you have; yo
 
 **3. S with spread auto (your decision, after the checkpoint).**
 ```
-"E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\worker_spreading\worker_spreading_probe.py" run --workers 8 --spread auto --tasks 32 --ceiling 60 --task-limit 20 --label S_auto --out S_auto.json
+python -I -B worker_spreading_probe.py run --workers 8 --spread auto --tasks 32 --ceiling 60 --task-limit 20 --label S_auto --out S_auto.json
 echo EXIT %ERRORLEVEL%
 ```
 Expected, among the lines: `PLAN: workers 8: per cache group 2 2 2 2; by die: no credible die records; every cache
@@ -59,7 +65,7 @@ workers 2 and 6 `0x000FC0 (6-11)`, workers 3 and 7 `0xFC0000 (18-23)`; `RESULT: 
 
 **4. Compare: only if steps 2 and 3 both printed `RESULT: COMPLETE`.**
 ```
-"E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\worker_spreading\worker_spreading_probe.py" compare S_off.json S_auto.json
+python -I -B worker_spreading_probe.py compare S_off.json S_auto.json
 echo EXIT %ERRORLEVEL%
 ```
 Expected: `runs: 'S_off' (workers 8, spread off) and 'S_auto' (workers 8, spread auto)`; `tasks compared 32;
