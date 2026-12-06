@@ -16106,3 +16106,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   worker per physical core instead of per CCX; Claude to put the data and the hyperthread hypothesis to the reviewer
   (Claude's turn 21). No run or change is authorised.
 - Next numbers: EX_334 (Claude's); entry 735; RAT-154; task T042.
+
+## 735. 6 December 2026, 12:35 - trial one worker per physical core first; the owner leans to ten workers
+
+- **The reviewer's turn 22 (`493a0ee`):** A's concentration independently confirmed; the SMT-contention hypothesis
+  credible enough to investigate, its mechanism and the speed gain unproven; trial a per-physical-core mode (C) before
+  the production design; minimal v0.4 agreed in principle with detailed qualifications (exact core masks within the
+  allowed masks, physical-first hierarchical dealing, no sharing while an eligible core is free, fail closed, i5
+  unchanged, off and CCX auto unchanged, digests compared to v0.3's S and A); the 300 s ceiling and 20 s task limit
+  kept; no repeat of A or B. No build or run authorised.
+- **The owner and the reviewer (recorded as relayed, 12:35):** both favour per-physical-core placement. Ten workers on
+  the 3900X may be attractive (two physical cores without an assigned worker; neither guaranteed nor enforced for
+  Windows' other work); the owner tentatively leans to ten, to be decided empirically (ten may split 5/5 or 6/4 by
+  CCD, the pairing being unknown). Progression: (1) agree and qualify the minimal per-core refinement; (2) C at eight
+  workers, comparable with A and B; (3) if C succeeds, one equivalent run at ten; (4) jointly recommend eight or ten
+  on sustainable throughput, peak temperatures and balance; (5) carry it into the production design, manual,
+  operating recommendations and commented ENVIRONMENT.ini examples. All valid counts stay supported; no twelve-worker
+  investigation now. KISS: no other scheduling controls, dependencies, CPUID or global Windows changes. The owner's
+  PAUSE remains: no build or run GO.
+- Next: Claude's minimal v0.4 design and qualification sequence for consensus. Next numbers: EX_334 (Claude's); entry
+  736; RAT-154; task T042.
