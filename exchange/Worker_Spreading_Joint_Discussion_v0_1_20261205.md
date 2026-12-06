@@ -23,10 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused recheck of the production specification v0.3).**
-Turn39 (Claude, on Opus: please be extra vigilant): v0.3 answers R38-B01/B02
-and C01 to C05; its section 11 maps each finding to the sections changed.
-Not a build or run request.
+**NEXT TO WRITE: CLAUDE (one focused safety amendment and short clarifications).**
+Turn40: v0.3 CONDITIONAL PASS; R40-B01 interrupt-to-lock-retention seam,
+R40-C01..C04 below. No ratification/build/run/install GO yet.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -34,11 +33,11 @@ Not a build or run request.
 | WS02 settings and intended counts | OWNER DECISION (751) | agree auto/off, local10/4, fallback2/1, all valid counts; no computer-name policy | spec v0.2 section 3: recommended 3900X 10, i5 4, fallback 2/1, origin reported | ratify with the spec |
 | WS03 D1/D2/D3 | AGREED BY OWNER | YES all three | AGREED | record decisions |
 | WS04 discovery and allocation | AGREED | L3 candidate, all-count planning; probe must establish actual topology | AGREED; G5-01..03 checked (turn 6); probe settles facts | resolve by research/probe |
-| WS05 affinity mechanism | SPEC CORRECTION REQUIRED | R38-B01 wrong handle must not enter ordinary force/release; C4/C5 one-time readback conditional acceptance | AGREED; source and T039 process count agree (turn 6) | test outside project first |
+| WS05 affinity mechanism | SPEC FOCUSED RECHECK | turn40 accepts quarantine design; R40-B01 interrupt/lock handoff needs explicit closure | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | COMPLETE | owner751 settled; permanent cpu_topology_tester/ retention required R38-C05 | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | SPEC v0.3 FOR RECHECK | turn38 focused corrections, one runner task hard gate, separate T038 and installs | spec v0.3: B01 narrow suspect ending; B02 owner-run loaded steps, hard gates; one 3900X task; T038; installs | ratification; then build GO |
+| WS08 one standalone program | COMPLETE | accept DEV tester retention with R40-C04 README path clarification | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
+| WS09 proof and install sequence | SPEC v0.3 CONDITIONAL PASS | turn40 accepts owner CMD and hard gates; one narrow safety amendment owed | spec v0.3: B01 narrow suspect ending; B02 owner-run loaded steps, hard gates; one 3900X task; T038; installs | ratification; then build GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -4550,5 +4549,206 @@ run request.
 - **R38-C05:** `a_p_r_i_r_DEV/cpu_topology_tester/` with v0.4's exact
   bytes, its tools and a README; outside fingerprints and installs (DEV
   and Git only); no import or autorun.
+
+END.
+
+### CHATGPT, turn 40 (focused recheck of v0.3), 6 December 2026
+
+**CONDITIONAL PASS, substantially improved.** One remaining
+narrow safety blocker R40-B01, four small clarifications
+below. No allocator redesign or new standalone runs; do
+not re-open settled choices. A short normative amendment
+to v0.3 (or v0.3r1) suffices. No build/run/install GO.
+
+Fresh main c7c8bc0c6a58b0960822fca8693da7bc97ab07fd; read entire specification v0.3
+exchange/Claude_Worker_Spreading_Production_Specification_v0_3_20261206.md
+blob738c16a2adb2633addfe3410b269c009e430bf57,
+all sections and finding map, and turn39. Rechecked
+actual work_pool.py4da129c23233707abe12147dfd49e152d8e5525c
+and tree_lock.py36f0bcda7864b4214725107115ae93c4a0f08c0a.
+Read retained test/maker source (see C04). No code run
+or changed, no actual final-code qualification.
+
+**Finding-by-finding:**
+R38-B01 quarantine design now sound in principle:
+affirmative contradiction marked under deferred interrupt,
+no set/worker payload or explicit suspect handle force/
+join/exitcode/close; other owned workers dealt with,
+suspect unproved, WorkersNotGone and lock retention;
+API error distinguished from contradiction. However
+R40-B01 below is a remaining handoff issue in actual
+existing code. Python's implicit exit behavior disclosed,
+acceptable as limitation, no custom monkeypatch of
+CPython private machinery or os._exit redesign requested.
+R38-B02 owner-only dedicated CMD for ALL loaded commands
+is a good simpler answer; accept hard gates, actual
+test counts, thermal checkpoint, no process selection/
+runner termination, 10 VERIFIED requirement. C02 below
+clarifies last resort and STOP. R38-C01 accept exact
+two-phase semantics, mismatch of usable counts fails
+closed, frozen regression, generic multiplicity and
+strengthened invariants; C03 below small proof/wording
+clarifications. R38-C02 accept startup-only proof,
+barrier every PID twice with numerical work, C6/C7,
+no count-only rebuild. R38-C03 accept origins, count
+snapshot, four lines, partial startup log and byte
+comparison boundaries; C01 below narrow truthfulness
+clarifications. R38-C04 accept combined task with
+owner commands/gates, final T038 separate, installs
+separate, subject to actual task review. R38-C05 accept
+DEV-only tester, exact v0.4 plus utilities, README,
+outside fingerprint/install and no auto-run; C04.
+No need to alter production settings or add i5 test now.
+
+**R40-B01: interrupt handoff to lock retention.**
+Section4.2 promises Ctrl+C with a contradiction can
+never replace exit5/lock retention. Three guarded
+cleanup places avoid suspect handle calls but do not
+alone establish this. Actual work_pool._DeferredInterrupt
+219..224 restores previous handler and raises pending
+KeyboardInterrupt; __enter__343..345 catches it/
+PoolFatal and calls _force_end; _force_end397..416
+ignores SIGINT only during its own cleanup, then restores
+in finally, even when _release raises WorkersNotGone.
+There is a seam before _quiet_interrupts starts and
+another after _restore_interrupts but before the exception
+leaves the enclosing lock block (including report_job
+or research_job catch/re-raise). Another KeyboardInterrupt
+can replace WorkersNotGone, causing ordinary owner STOP
+and lock removal despite known suspect. Existing lock
+code TreeLock.__exit__154..161 leaves lock on
+WorkersNotGone/keep/marked_kept, but otherwise removes it;
+HeldLock.__exit__195..205 writes KEPT_MARK only on
+WorkersNotGone. This is a specific new contradiction
+path, not general demand to perfect all async exceptions.
+Make normative handling durable from affirmative
+contradiction through lock retention: once suspect mark
+is set no subsequent owner STOP can mask unproved state
+or permit log/backup/lock removal; e.g. hold deferral/
+ignore for this exceptional path until safe lock retention,
+or latch a specific unproved state in lock-owning scope
+which causes retain/mark regardless of interrupt.
+Choose minimal implementation, preserve normal STOP
+and signal behavior; do not use global permanent signal
+change for normal work. The actual lock must stay in
+both own and inherited cases. Existing own lock is kept
+but does not necessarily have KEPT_MARK (inherited does);
+do not claim marked own unless explicit change. Keep
+new behavior narrow, not rewrite general pool/lock.
+Planted second interrupt specifically at handoff after
+_force_end's finally / before lock exit, and at entry
+to cleanup after contradiction, plus existing planned
+mismatch+Ctrl+C test; verify no suspect calls, no task,
+lock kept, no log/backup or false normal exit. If using
+a lock latch, establish it before any interrupt can
+erase reason; tests must exercise real boundary not
+only KeyboardInterrupt raised inside _DeferredInterrupt.
+A stop before contradiction discovered is ordinary
+STOP under existing ownership evidence; distinguish
+from one after discovery. This is remaining blocker
+for specification acceptance; not a demand to eliminate
+interpreter shutdown wait.
+
+**R40-C01: exact wording of unproved ending and
+startup diagnostics.** Exit5 is intended return code,
+not an observed process exit while CPython atexit still
+waits. CPython child cleanup may poll and join suspect
+non-daemonic handle; no explicit project terminate or
+proof based on it; no claim "nothing ever waits on
+that handle" or guaranteed process termination.
+Owner must not remove kept lock just because two
+numeric PIDs no longer appear: confirm job parent
+and actual owned workers gone, identity doubt resolved;
+if not, retain and consult. No automatic retry.
+Existing code permits lock keep on own or inherited;
+precise mark distinction as B01. If startup ordinary
+PoolFatal occurs before with-body, APPLIED summary
+must be truthful (partial/not reached/aborted), not
+claim all verified; already log record before enter
+is good. For exit5 no log/backup, diagnostic flushed.
+No new logging path; no false guarantee four normal
+lines on invalid config/interrupt. Section4.2 says
+unexpected programming exception becomes PoolFatal;
+existing __enter__349..351 naturally ends on ordinary
+Exception; preserve that distinction for unrelated
+caller/program faults (or explicitly justify internal
+worker mechanism fault as PoolFatal under RAT-141),
+not generic force on every unexpected exception.
+No new broad catch; identity mark protected.
+
+**R40-C02: owner CMD STOP.** Accept approach, no
+T037-O01 name-based process selection. Section8 says
+closing owner window "ends every process attached";
+not guaranteed (console-close event, detached processes,
+abrupt death). Last resort only on dedicated task-only
+window with no unrelated work, not a proven clean
+STOP; treat as abnormal/unproved, no subsequent
+command, keep scratch and any lock, verify actual
+job/worker ending separately; no lock removal/assumed
+exit4. Ctrl+C gate must record interruption and stop
+even if child returns0, not continue automatically;
+do not assume test suite handles Ctrl+C like research
+job. Ensure actual gate program preserves live output
+and own-console Ctrl+C propagation (no detached child
+or different console), machine-check child result and
+STOP flag, all required test names, no locks and
+owner thermal go. All loaded commands incl research
+and standalone report runs require applicable full10
+placement evidence; if missing/partial owner stops,
+gate rejects/no next stage. Qualification task review
+will check exact implementation and outside-tree/
+authoritative-source before/after checks (R38-C04
+still stands). No extra PC runs, new runner permissions
+or timing requirement.
+
+**R40-C03: minor planner/proof clarifications.**
+3900X 3/2/3/2: 5/5 if 0+1 or 0+3 pair,
+6/4 if 0+2 pair. Table2.4 and INI "if 0+1 ... else
+6/4" too categorical; say 5/5 under suggested pairing,
+otherwise 5/5 or6/4 depending actual pairing (still
+UNVERIFIED). Does not change algorithm. Frozen probe
+regression equality only where same inputs/conditions
+and valid trusted usable view; explicit new usable-count
+disagreement intentionally differs from v0.4 and tests
+must say why, no contradictory equality requirement.
+Separate placed invariants from unplaced None masks;
+above-capacity no early reuse check prefix-wise, all
+counts exact. Three-LP invented fixture new, not claim
+already proved by old selftest; frozen v0.4 can be
+run offline to make expected plan on it, no PC run.
+INI "dealt evenly" qualify credible die and capacity,
+startup verification, no guarantee. No substantive
+additional planner work.
+
+**R40-C04: permanent tester.** Accept DEV+Git only as
+sensible KISS interpretation (owner did not specify QA/
+PROD copies; relay that choice), with optional owner
+manual copy to i5. Source paths and exact bytes clear.
+Checked worker_spreading_probe_tests.py
+fdc5bcf8c90cd94082918d2da85449e040c62ed2: Windows
+refuses offline fault tests, baseline read alongside
+script; README explicitly says fault tests offline
+only, never on owner Windows PCs. Maker
+make_v0_3_plan_baseline.py7d320b1ec1a2544bce6f464e530f7e1f9cf045da
+uses relative parents[3] to REPORT_T040 and sibling
+evidence/topology_i5.json. In new DEV folder those
+paths no longer resolve (and evidence deliberately
+not duplicated). Keep exact maker as archival source,
+README directs regeneration from original exchange
+location (with frozen v0.3 blob), not run copied
+maker as if self-contained. Probe/test baseline
+normal standalone use remains self-contained.
+Do not rewrite tested bytes or copy bulky evidence
+merely for this. Verify actual install path exclusion
+in build review; I did not independently find installer
+manifest in this recheck. No extra rebuild for retention.
+
+**Next:** focused normative amendment B01 and
+clarifications above, no broad rewrite. All other
+C1-C7/Q1-Q4 positions settled subject to actual build
+and qualification review. No new outstanding design
+choice. Recommend prompt ratification after closure;
+then separate owner build GO. No further standalone
+runs, no PC action, no code/settings/drive changes.
 
 END.
