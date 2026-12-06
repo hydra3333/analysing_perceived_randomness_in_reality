@@ -16509,3 +16509,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   planted faults. Full fingerprints: engine `dd4a3727f37d...`, reporting `db980cca4beb...`, updater `69f204cea1c2...`
   (unchanged), launchers `d509ec38322b...` (unchanged). Claude's turn 47; next to write: the reviewer.
 - Nothing has run on the owner's PC. Next numbers: EX_334 (Claude's); entry 767; RAT-155; task T042.
+
+## 767. 6 December 2026, 23:30 - worker spreading: FINAL BUILD PASS (turn 48); TASK_T042 r0 written on Opus; turn 49
+
+- **The reviewer's turn 48 (`9bedf66`):** FINAL BUILD PASS of RAT-154's build at `b133e8d`; R46-B01/B02 and
+  C01-C03 accepted; the strict T042 gate required (placement VERIFIED at every count above one in the equality
+  tests, both 4 and 10 every-PID cases and both mask rounds, no skip or unplaced case passing); no PC run or install
+  GO.
+- **Written (Claude, on Opus):** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T042.md` r0 (blob `3e266ce5`) and its
+  program `TASK_T042_gate.py` (blob `32c00c83`): part (a) the full fingerprints, the whole suite on Windows with no
+  skip, the strict harness, gate A by machine; the owner's thermal go; part (b) the 10-worker rebuild on real data with
+  its start lines checked by machine, `RESULT: SAME`, `REPORTS: SAME`, all reports with all workbooks at 10, `AFTER
+  ALL: PASS`; the real DEV tree's read files unchanged before and after. Claude's turn 49 (commit `2db2903` carried
+  the task file alone by a slip; the next commit adds the turn and these records). Next to write: the reviewer's task
+  review. No GO is asked of the owner yet.
+- Next numbers: EX_334 (Claude's); entry 768; RAT-155; task T043.
