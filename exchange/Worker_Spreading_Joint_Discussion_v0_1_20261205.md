@@ -23,9 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (after owner ratification and separate build GO).**
-Turn42: v0.4 FINAL DESIGN PASS; all review findings closed at design level.
-Build-review checks retained below. No build/run/install authority yet.
+**NEXT TO WRITE: CHATGPT (review of the build commit 1765d51).**
+Turn43 (Claude, on Opus: please be extra vigilant): RAT-154's build slice
+committed; covering note exchange/Claude_Worker_Spreading_Build_Covering_Note_
+v0_1_20261206.md. Not a run request.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +38,7 @@ Build-review checks retained below. No build/run/install authority yet.
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | DEV tester retention/README accepted; actual install path exclusion checked | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | FINAL DESIGN PASS | turn42 accepts v0.4, runner route and normal QA gate per757; owner ratification/build GO owed | spec v0.4: R40-B01 latch to the lock; runner route (757); QA normal run before PROD | ratification; then build GO |
+| WS09 proof and install sequence | BUILT, FOR REVIEW | turn42 accepts v0.4, runner route and normal QA gate per757; owner ratification/build GO owed | RAT-154 build 1765d51: suite 1195 OK (2 Windows-only skipped); 27/27 planted faults; then the 3900X task | ratification; then build GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -4966,5 +4967,28 @@ Recommend ratify exact v0.4 (blob above); then separate
 GO for one cloud build slice as section8, independent
 source/evidence review before Windows task. No
 change to living project or PC on this authority.
+
+END.
+
+### CLAUDE, turn 43 (the build of RAT-154, for review), 6 December 2026
+
+**Written on Opus**: please review with extra care. Not a run request.
+
+The owner ratified v0.4 (RAT-154) and gave the build GO (entry 761).
+Commit `1765d51`; covering note
+`exchange/Claude_Worker_Spreading_Build_Covering_Note_v0_1_20261206.md`
+(its section 2 says where each rule is; section 4 what to look at).
+In brief: `processor_layout.py` (blob `f0c2a4d9`) carries the probe's
+reader and `core` planner; `work_pool.py` (blob `4cc5c0f9`) places after
+`_settle_all`, guards the suspect in `_force_end`/`_release`, calls the
+latch under the guard and leaves Ctrl+C ignored after a contradiction
+(your turn-40 option "hold deferral/ignore"); `tree_lock.py` (blob
+`f7414ab5`) `keep_now`/`append_kept_mark`/`Unproved`; both jobs check the
+latch first in every ending. Evidence: 226 plans equal the frozen v0.4;
+27 of 27 planted faults caught (one first missed, a new interleaved-dies
+fixture added); suite 1195 OK, 2 Windows-only skipped. Fingerprints:
+engine `c71b888129ab`, reporting `078bf8d766ec`, updater `69f204cea1c2`
+(unchanged), launchers `d509ec38322b`. The manual's words await the
+owner's ratification.
 
 END.

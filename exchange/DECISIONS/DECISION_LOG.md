@@ -16435,3 +16435,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   probe kept in `a_p_r_i_r_DEV/cpu_topology_tester/`, the tests. It authorises nothing on the owner's PC: the
   qualification task, T038 and the installs each need his separate GO.
 - Next numbers: EX_334 (Claude's); entry 762; RAT-155; task T042.
+
+## 762. 6 December 2026, 18:45 - worker spreading: RAT-154's build committed on Opus (`1765d51`); turn 43
+
+- **Built (Claude, on Opus; the owner's GO, entry 761):** commit `1765d51`, covering note
+  `exchange/Claude_Worker_Spreading_Build_Covering_Note_v0_1_20261206.md`. New `src/research/processor_layout.py`
+  (blob `f0c2a4d9`); `work_pool.py` (blob `4cc5c0f9`: the placement step after every greeting, the suspect-handle
+  ending, the latch hook, Ctrl+C left off after a contradiction); `tree_lock.py` (blob `f7414ab5`: `keep_now`,
+  `append_kept_mark`, `Unproved`); `settings.py` (`spread`); both jobs (the four start lines, the `workers_placement`
+  log key, the latched endings); `ENVIRONMENT.example.ini`; the manual's words (for the owner's ratification);
+  `cpu_topology_tester/` (the probe v0.4 kept, DEV only); 47 new tests and the frozen-v0.4 table (226 plans).
+- **Evidence (the cloud):** the suite 1195 tests OK, 2 Windows-only skipped (776.8 s); 27 of 27 planted faults
+  caught; every plan equal to the frozen probe's. Fingerprints: engine `c71b888129ab`, reporting `078bf8d766ec`,
+  updater `69f204cea1c2` (unchanged), launchers `d509ec38322b`.
+- Next: the reviewer's review of the build; corrections; FINAL PASS. Then the qualification task (RAT-154 8.3) for
+  review, then the owner's GO. Nothing has run on the owner's PC.
+- Next numbers: EX_334 (Claude's); entry 763; RAT-155; task T042.
