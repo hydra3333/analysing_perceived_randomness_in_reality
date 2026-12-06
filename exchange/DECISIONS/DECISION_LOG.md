@@ -16138,3 +16138,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   UNVERIFIED) and its qualification sequence (offline proof; S_core on both PCs; C8; C10 only if C8 is acceptable;
   a joint 8-or-10 recommendation), with the C8 acceptance stated beforehand. No build or run requested.
 - Next numbers: EX_334 (Claude's); entry 737; RAT-154; task T042.
+
+## 737. 6 December 2026, 12:42 - if per-core works, it becomes what spread = auto means
+
+- **The owner (12:42):** the new `core` placement, if it works, replaces the current `auto` (whole-CCX) placement in the
+  production design; `core` as a separate mode is acceptable only as an interim, in the standalone probe, so that C8
+  can be compared with A (off) and B (CCX auto). The production setting stays `spread = off|auto` (default `auto`,
+  entry 711); `auto` then means one worker per physical core, spread by die and cache group, where that placement is
+  possible. No build or run authorised by this.
+- Next numbers: EX_334 (Claude's); entry 738; RAT-154; task T042.

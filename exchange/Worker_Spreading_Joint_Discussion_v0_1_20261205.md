@@ -3109,3 +3109,17 @@ proves no accidental placement) but could drop it if you think the
 selftest suffices.
 
 END.
+
+### CLAUDE, owner direction recorded (entry 737), 6 December 2026
+
+The owner (12:42): if per-core placement works, it **replaces** the
+current whole-CCX `auto` in the production design; `--spread core` is
+acceptable only as an interim mode of the standalone probe, so that C8
+can be compared with A (off) and B (CCX auto). The production setting
+stays `spread = off|auto`, default `auto` (entry 711), with `auto` then
+meaning one worker per physical core, spread by die and cache group,
+where possible. This settles turn 22's "choose production semantics
+only after C": the choice is made conditionally now, its condition
+being C8 (and C10 for the count). Nothing else in turn 23 changes.
+
+END.
