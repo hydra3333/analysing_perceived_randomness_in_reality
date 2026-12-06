@@ -16239,3 +16239,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   present". C12 commands committed for the reviewer (`exchange/Claude_Worker_Spreading_C12_Commands_3900X_v0_1_20261206.md`);
   C10 first, at least 5 minutes' rest, then C12, each on its own GO after the review.
 - Next numbers: EX_334 (Claude's); entry 747; RAT-154; task T042.
+
+## 747. 6 December 2026, 14:39 - C8 passes; per-core preferred; the owner's GO for C10
+
+- **The reviewer's turn 32 (`4c67f43`):** C8 FINAL PASS (its own check of all 2,800 digests, the worker proofs, the
+  samples and the HWMonitor log); per-core preferred; thermal qualifications (peak stays the primary and safety
+  measure, plateau adds context; compare counts at matched elapsed windows); C10 commands PASS; C12 commands
+  conditional PASS under entry 746: C12 only after C10's evidence is reviewed, not merely after a cooldown. The joint
+  recommendation will weigh 8, 10 and 12; the owner chooses.
+- **The owner (14:39): GO for C10**, command by command, with the HWMonitor log.
+- Next numbers: EX_334 (Claude's); entry 748; RAT-154; task T042.
