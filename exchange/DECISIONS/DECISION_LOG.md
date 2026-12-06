@@ -16677,3 +16677,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Asked of the owner (Q1, Q2):** real results for part B (recommended); part B typed by him in his own CMD window
   (recommended). No run is asked.
 - Next numbers: EX_334 (Claude's); entry 777; RAT-155; task T038 (reserved), then T043.
+
+## 777. 7 December 2026, 03:10 - the owner: no live Ctrl+C test; a careful joint proof-read instead, risk accepted
+
+- **The owner's decision (02:07), his words:** "I prefer not to test control-C stuff ... if you and chatgpt proof
+  read it very carefully and iterate to agreement that it would work then I accept the risk ... I do not want to
+  waste our time on something which I assess I likely will never use."
+- **So:** T038 has no Ctrl+C by the owner (outline part B's steps 1 and 3 dropped; Q1 and Q2 fall away). In their
+  place, Claude and the reviewer each proof-read the Ctrl+C path of the final build and iterate to agreement that it
+  works; the owner accepts the remaining risk. **What already stands as evidence:** TASK_T034 (entry 672), the owner's
+  real console Ctrl+C in his own CMD window on S1's pool (`37ccd52`): both rounds PASS (workers ignore Ctrl+C from
+  their first statement; the parent acts; the workers end at once); T042's suite on Windows, with real SIGINT at the
+  entry and after the clean-up in both jobs (RAT-154). **What the proof-read must cover:** every change since
+  `37ccd52` to the interrupt path (`work_pool.py`, the KeyboardInterrupt clauses of `research_job.py` and
+  `report_job.py`, `tree_lock.py`'s latch: 1315 lines added, 254 removed in those four files in all, most of it not
+  on that path), the exit code 4 and the lock's release, a Ctrl+C in the methods', OV-1, fair-law and reports'
+  phases, a second press, and CMD's own "Terminate batch job (Y/N)?" after the launcher's Python ends (the manual
+  should tell the owner what to answer). Not covered by any run: a real console Ctrl+C through the `.bat` launcher on
+  the final build (accepted by the owner).
+- **Still open for the owner:** whether T038 keeps a short Excel check (he opens one named workbook of the scratch
+  tree during a reports' run and closes it after; about 5 minutes), or relies on the suite's simulated held file and
+  review as for Ctrl+C. The rest of T038 (part A: the runner alone) is unchanged.
+- Next numbers: EX_334 (Claude's); entry 778; RAT-155; task T038 (reserved), then T043.

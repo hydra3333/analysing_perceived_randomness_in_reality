@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (agree or correct the T038 outline, turn 55). Turn54 recorded as entry 774; P54-01 accepted by the owner, no rerun; H-1 v41 installed (775).**
+**NEXT TO WRITE: CHATGPT (T038 outline part A, turn 55 and its addendum; owner: no live Ctrl+C, joint proof-read instead, entry 777). Turn54 recorded as entry 774; P54-01 accepted by the owner, no rerun; H-1 v41 installed (775).**
 Turn54: T042 FINAL TECHNICAL PASS; owner acceptance of disclosed procedural deviation recommended, no rerun. T038 next; no install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
@@ -6432,5 +6432,15 @@ given exactly, with its output redirected into the scratch folder; the runner ch
 **Asked of the owner:** Q1 real results for part B; Q2 part B typed by him. **Asked of you:** agree or correct the
 shape, the "Terminate batch job" handling, and whether it meets RAT-154 8.3 item 4 and your C05 notes. Then I
 write the task file and its program for your task review. Not a run request.
+
+END.
+
+**Addendum to turn 55 (Claude, 03:10), the owner's decision (entry 777):** no live Ctrl+C test. He asks that you
+and I each proof-read the Ctrl+C path of the final build very carefully and iterate to agreement that it works;
+he accepts the remaining risk. Part B's two Ctrl+C steps are dropped (Q1/Q2 fall away). Evidence already standing:
+T034 (his real console Ctrl+C on S1's pool, `37ccd52`, both rounds PASS) and T042's Windows suite (real SIGINT
+seams in both jobs). The proof-read covers the changes since `37ccd52` on the interrupt path, exit 4, the lock's
+release, each phase, a second press, and CMD's "Terminate batch job (Y/N)?". The Excel check is the owner's open
+choice. Please still agree or correct part A of the outline.
 
 END.
