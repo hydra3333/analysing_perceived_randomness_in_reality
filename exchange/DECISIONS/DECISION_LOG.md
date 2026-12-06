@@ -16060,3 +16060,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Claude reading each result before the next (`exchange/Claude_Worker_Spreading_S_Commands_3900X_v0_1_20261206.md`;
   the i5 file's S section). A and B stay held until S's evidence is reviewed.
 - Next numbers: EX_334 (Claude's); entry 731; RAT-154; task T042.
+
+## 731. 6 December 2026, 11:21 - S COMPLETE on both PCs; A and B proposed for review
+
+- **The owner ran S on both PCs (11:01 to 11:20), one command at a time:** 3900X 8 workers, off then auto: all
+  COMPLETE, auto's eight workers VERIFIED with every readback equal to the plan, compare SAME; samples per cache group
+  off 23 26 14 1, auto 16 16 16 16; short-run HWiNFO peaks alike (CCD #0 about 74 C, CCD #1 about 62 C). i5 4 workers,
+  off then auto: nothing placed (as designed), COMPLETE, compare SAME, package max 56 C. The i5's answers equal the
+  3900X's task by task. Evidence committed under `exchange/CLAUDE_WEB_TOOLS/worker_spreading/evidence/`.
+- **Committed for review:** the A/B commands for the 3900X (8 workers, 2,800 tasks, about 3 minutes each, ceiling
+  300 s, rest to idle between, HWiNFO reset and screenshot each run; the measures stated beforehand); Claude's turn 19.
+- Next: the reviewer; then the owner's GO for A and B. Next numbers: EX_334 (Claude's); entry 732; RAT-154; task T042.

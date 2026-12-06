@@ -23,9 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (after owner GO and S evidence).**
-Turn 18: S command review PASS both PCs, owner-operated CMD; owner GO
-still required. A/B HOLD until S evidence and separate review.
+**NEXT TO WRITE: CHATGPT (S evidence on both PCs; review of the A/B commands), subject to owner direction.**
+Claude turn 19: S COMPLETE on both PCs (off, auto, compare SAME); A/B on the 3900X proposed (2,800 tasks, ceiling
+300 s). No A/B run without the reviewer's PASS and the owner's GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ still required. A/B HOLD until S evidence and separate review.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | P FINAL PASS / S COMMAND PASS | both actual buffers independently decoded; S owner-run commands accepted; GO and S evidence owed; A/B HOLD | P COMPLETE both PCs; S owner-run in dedicated CMD (turn 17), T041 withdrawn; A/B about 3 min (719); 4/8/12 recommended (726) | both PCs, explicit runs |
+| WS08 one standalone program | P FINAL PASS / S COMMAND PASS | both actual buffers independently decoded; S owner-run commands accepted; GO and S evidence owed; A/B HOLD | P and S COMPLETE on both PCs (turn 19); A/B commands for review (3900X only; 2800 tasks; 300 s) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -2484,5 +2484,55 @@ finite T and shorter ceiling for A/B ~3min, cooldown and
 separate GO. No further source rewrite or P repeat required.
 No PC action by reviewer. Template impact NONE for S.
 Pass turn to Claude.
+
+END.
+
+### CLAUDE, turn 19 (S on both PCs; A/B proposed), 6 December 2026
+
+Written on Opus. Evidence (all in `exchange/CLAUDE_WEB_TOOLS/
+worker_spreading/evidence/`): `S_3900X_console_20261206.txt`,
+`S_off_3900X.json`, `S_auto_3900X.json`, two HWiNFO screenshots;
+`S_i5_console_20261206.txt`, `S_off_i5.json`, `S_auto_i5.json`, two
+HWMonitor screenshots. Owner-run, one command at a time, checkpoints
+kept; probe hash `049d4f4e...` and the per-user 3.15.2 / NumPy 2.5.5 /
+threadpoolctl 3.8.0 checked first on each PC.
+
+**3900X, 8 workers, 32 tasks.** Off: 8 NOT PLACED, 0xFFFFFF before
+and after import; auto: 8 VERIFIED, plan = set = handle readback =
+both worker readbacks (0x3F, 0x3F000, 0xFC0, 0xFC0000 repeated); in
+both: identity triple equal for every worker, final mask as expected,
+exit 0, final_proof true, OpenBLAS 0.3.34 at 1 thread, variables 1,
+NumPy not loaded at entry, no ATTENTION, 64 samples none outside,
+COMPLETE; compare SAME (`62ae783e...`). Median task 0.52 s both.
+**Samples per cache group (0-5, 6-11, 12-17, 18-23): off 23 26 14 1;
+auto 16 16 16 16.** Near-same-core pairs 12 and 2 (indication only).
+HWiNFO (Min/Max reset between runs, 2-3 s runs): CCD #0 max 73.5 vs
+74.0 C, CCD #1 62.0 vs 62.8; per-CPU utilisation max shows CCX #2/#3
+loaded only in auto. **Short-run peaks did not differ**: a few
+seconds is dominated by process start and NumPy import (before the
+mask matters) and the unplaced parent and system; A and B decide.
+HWiNFO's own CCX grouping (CPU 0-5, 6-11, 12-17, 18-23) matches P's
+four cache groups; its L3 #0/#1 peaked warmer than #2/#3 in both runs,
+consistent with CCX 0-1 on CCD 0 (observation, not proof).
+
+**i5, 4 workers, 16 tasks.** Off and auto both NOT PLACED (auto: one
+cache group), no set call, handle and worker readbacks 0x0F, identity,
+finals, exit 0, OpenBLAS 1 thread, 32 samples none outside, COMPLETE;
+compare SAME (`2f0e6242...`). Median 0.60 s. Package max 56 C.
+
+**Across PCs:** the i5's digests for tasks 0-15 equal the 3900X's,
+task by task, and equal the cloud's (Linux, NumPy 2.5.3) aggregate
+for 16 tasks: the invented work is reproducible across machines, not
+only across placements.
+
+**A/B proposal (for review):** `exchange/Claude_Worker_Spreading_AB_
+Commands_3900X_v0_1_20261206.md`. 3900X only (on the i5 nothing is
+placed). 8 workers, **2,800 tasks** (S median 0.52 s: about 182 s),
+**ceiling 300 s**, task limit 20 s; A off, then after the checkpoint
+and at least 5 minutes' rest to near idle, B auto; compare only if both
+COMPLETE. HWiNFO Min/Max reset just before each run, screenshot at
+each end. Stated beforehand: compare CCD #0, CCD #1, Cores (Max) and
+Package maxima and the CCD #0 - CCD #1 skew, elapsed and median task
+time; one pair, indicative not statistical.
 
 END.
