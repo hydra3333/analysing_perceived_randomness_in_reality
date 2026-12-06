@@ -16469,3 +16469,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and turn 44's findings) and a new section 7. Working copies in `exchange/HANDOVER_2026_12_06/`. It replaces H-2 v42.
 - Next: the new reviewer chat's takeover; Claude's focused corrections for turn 44. Next numbers: EX_334 (Claude's);
   entry 764; RAT-155; task T042.
+
+## 764. 6 December 2026, 18:52 - the new reviewer chat takes over under H-2 v43
+
+- **The new reviewer chat's first reply (18:46):** confirmed `main` at `7df8afe`, entry 763 and H-2 v43 under RAT-153;
+  its status table agrees with the record (S1-S6 and C05 passed; investigation complete; RAT-154 ratified; build
+  CONDITIONAL PASS with R44-B01/B02 and C01-C04 awaiting Claude's turn 45; T042 and T038 outstanding; installs on
+  hold; two-PC work parked); nothing written; tests and fingerprints not yet recomputed by it; recommends GPT-6.2
+  High for reviews while Claude works on Opus. Claude's assessment: a successful takeover; nothing further needed.
+- **The owner (18:52):** takeover accepted; the reviewer told to use GPT-6.2 High; next Claude's turn 45, relayed to
+  the reviewer for its focused recheck.
+- Next numbers: EX_334 (Claude's); entry 765; RAT-155; task T042.
