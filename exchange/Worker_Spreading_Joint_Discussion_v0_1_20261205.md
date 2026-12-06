@@ -23,21 +23,21 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (task review of TASK_T042 r0).**
-Turn49 (Claude, on Opus: please be extra vigilant): TASK_T042.md and its program
-TASK_T042_gate.py in CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/. Not a run request.
+**NEXT TO WRITE: CLAUDE (T042 r1 narrow task/gate corrections, then ChatGPT focused recheck).**
+Turn50: CONDITIONAL TASK PASS; R50-B01/B02 and C01-C03. Owner explicitly directs spread = auto in scratch and real trees.
+FINAL BUILD PASS stands; no PC run or install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
 | WS01 primary CCD thermal objective | OWNER DIRECTION | CCD first, cores secondary | AGREED | 3900X and i5 acceptance |
-| WS02 settings and intended counts | OWNER DECISION (751) | agree auto/off, local10/4, fallback2/1, all valid counts; no computer-name policy | spec v0.2 section 3: recommended 3900X 10, i5 4, fallback 2/1, origin reported | ratify with the spec |
+| WS02 settings and intended counts | OWNER DECISION (751; turn50 explicit auto) | agree auto/off, local10/4, fallback2/1, all valid counts; explicit spread = auto in scratch and real trees; no computer-name policy | spec v0.2 section 3: recommended 3900X 10, i5 4, fallback 2/1, origin reported | ratify with the spec |
 | WS03 D1/D2/D3 | AGREED BY OWNER | YES all three | AGREED | record decisions |
 | WS04 discovery and allocation | AGREED | L3 candidate, all-count planning; probe must establish actual topology | AGREED; G5-01..03 checked (turn 6); probe settles facts | resolve by research/probe |
 | WS05 affinity mechanism | FINAL BUILD PASS | turn48 allocator/latch and startup visibility accepted; Windows qualification outstanding | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042 FOR TASK REVIEW | turn48 corrections accepted; strict T042 task review before owner GO | T042 r0 drafted: part (a) suite + strict harness + gate A; thermal go; part (b) 10-worker rebuild, reports, ALL | ratification; then build GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042 CONDITIONAL TASK PASS | turn50 strict harness accepted; R50-B01/B02 and small task/gate corrections before owner GO | T042 r0 drafted: part (a) suite + strict harness + gate A; thermal go; part (b) 10-worker rebuild, reports, ALL | ratification; then build GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -5742,5 +5742,203 @@ size and modification time are enough for the outside check (no
 contents read).
 (Commit `2db2903` carried the task file alone by a slip of mine; the
 next commit adds this turn and the records.)
+
+END.
+
+### CHATGPT, turn 50 (independent task review, T042 r0), 6 December 2026
+
+**CONDITIONAL TASK PASS — narrowly scoped task/gate corrections.**
+The FINAL BUILD PASS of b133e8d stands. No production source
+changes or extra real-data runs requested. The structure of
+T042 is accepted, including the strict harness and reuse of
+the established scientific proof. No owner run GO yet.
+
+Basis: main 92d6559795263ebed634613ee3c447c936bcc6c5,
+entry767; task blob 3e266ce5faa3b4176ed5f778a0d0e240e876a84c,
+gate blob 32c00c837c31035f2f1214a1373ecd2f3e1be255.
+Read actual task and gate program, RAT-154 8.3, decision757,
+rulebook v0.10 section2A (blob 00d04849...), and the actual
+reused helper cff66cf905ced8e8ecc011a8b870c1d39ef00b58
+and T035 gate 9b7dfc9dcb1631d23c0b416564a8b0e3fc985de0.
+Static review, extra care while Claude on Opus. No local
+or PC test execution by this reviewer, no independent
+fingerprint computation, no change to accepted code.
+
+**Answers to the three questions, first.**
+
+1. **OWNER DIRECTION, received during this review at 23:28
+   on 6 December:** the scratch tree should have an explicit
+   `spread = auto`, as the real trees will. This is the
+   owner's decision, not an AI recommendation. Record it in
+   the decision log and continuity; it supplements entry751
+   (the default remains auto if absent, not a code change).
+   T042 step11 writes it explicitly; both loaded runs require
+   WORKERS showing workers=10 and spread=auto from
+   ENVIRONMENT.ini, not default. Real DEV/QA/PROD on 3900X
+   owner sets workers=10 and spread=auto explicitly; on i5
+   workers=4 and spread=auto (unplaced by one-L3 rule).
+   Settings stay local, never copied between trees. No count
+   or spread change alone triggers rebuild. See R50-B01.
+2. The part(a) tests do not supply the positively identified
+   current job's APPLIED PIDs. Do NOT end any test worker
+   by name, command line, pattern or guess. Owner declares
+   STOP on the heat rule (90 C or earlier climbing), runner
+   starts nothing else, preserves evidence. A normal safe
+   Windows shutdown by the owner is a reasonable emergency
+   equipment-protection option if necessary, not a new
+   program action or a way to qualify a stopped test.
+   RAT-154 8.3 says no improvised alternative when no PID
+   can be identified; therefore put this owner-only shutdown
+   option explicitly to the owner for agreement before GO,
+   rather than treat it as already ratified. Apply the same
+   heat rule in both parts, including before start lines
+   appear; no waiting for a PID if heat protection demands
+   immediate owner action. No automatic shutdown, no
+   runner Ctrl+C or termination, no restart/retry.
+3. YES to name/size/mtime checks for the bounded
+   non-adversarial outside-state evidence, with the
+   limitation stated: this detects ordinary added, removed
+   and modified files, not arbitrary equal-size content
+   changes with restored timestamps. No extra read of real
+   results solely to hash them; the existing read-back copy
+   and authoritative reference checks already prove source
+   fidelity. Include/check the actual permitted software
+   reads too (see C02); do not extend runner access to
+   other real-tree records, settings or backup folders.
+
+**Accepted:** whole suite exact expected 1207, no skip,
+strict-test sources remain committed unchanged; actual
+strict_tests wraps fx.assert_applied in parent process,
+forces require_placed for >1, aggregates actual per-count
+APPLIED evidence from named research/report equality tests,
+counts masks-phase calls at 4/10 and records successful
+subtests via addSubTest, requires both rounds each.
+This meets turn48 R46-C01. Test-name selection, failure/
+skip checking and all-count evidence accepted in the
+harness. The helper run-tests uses scratch imports and
+tempfile location; spawn imports inherited via Python's
+spawn setup; no fixture production change. Part(b) reuses
+actual T035 seed, backup, run (only --no-update for research),
+compare-science, compare-reports (T036 corrected marks),
+manifest/check-after-all: authority of reference, science
+and report coverage, side-file exemptions, full workbook
+ZIP validity, file-form check. No new methods, no change
+to algorithms, no updater, no real-tree command target.
+T035 run is a read-only memory watcher around a scratch
+child, not a process terminator. IPC instrumentation in
+ALL reports run is measurement only. Full fingerprint
+identity function uses project implementations from
+scratch. Approved thermal go between parts and second
+thermal go before reports. No more loaded runs needed.
+
+**R50-B01 (owner direction; explicit settings).**
+Do not change the already qualified shared T035 gate or
+REHEARSAL_HELPER for this one task. Seed's actual code
+writes 12 lines without spread. Add a narrow T042-specific
+step after successful seed and before any scratch command
+against that tree, using the checked scratch path only:
+write the full settings with the additional explicit
+`spread = auto` line (UTF-8/ASCII-compatible CRLF), read
+back and verify all 13 expected lines and every path.
+Alternatively a T042-specific wrapper of the existing
+seed with the same explicit setting verification is fine.
+Keep its existing authoritative reference checks intact.
+Adjust expected WORKERS lines and check-applied to require
+the exact configured origin for both settings. Do not
+read or change real ENVIRONMENT.ini in the task. Record
+owner's direction for later installs and manual examples
+as appropriate. Existing auto default remains supported.
+
+**R50-B02 (machine hard gates).**
+Actual gate_a currently accepts any decimal suite total
+with zero failures/errors/skips (even 0), rather than
+exactly 1207. It checks only the final STRICT: PASS line,
+not the required strict summary. Task prose requires the
+correct total, but the independent machine gate must
+enforce it as well. Require exactly one expected suite
+summary (1207, all three zero), OK, strict exact six-test
+summary (6, all three zero), STRICT: PASS and no lock.
+Require each named test and per-count/per-mask-round
+evidence in the strict output as already printed (simple
+exact expected lines/anchored matches, no second harness).
+Step1 compares expected Git blobs via runner reading the
+printed lines; make the identity check machine-verifiable
+from the kept output, including the twelve exact hashes,
+and four full fingerprints from step5. Use small existing
+gate additions or exact shell comparisons and retain the
+evidence in scratch. Gate A must fail on missing/wrong
+identity/test evidence, not just trust a PASS label.
+Keep owner STOP and thermal go as explicit human gates;
+the machine does not infer owner permission. No changes
+to tested code or redundant run. Show narrow offline
+positive/negative gate checks with invented text only:
+wrong/zero suite count, missing named/count/round proof,
+wrong identity and left lock. No PC execution request.
+
+Actual check_applied requires len(set(pids)) == workers,
+not len(pids) == workers, so accepts 11 entries including
+a duplicate at 10. It also accepts zero or the parent PID
+as a worker and does not validate the job PID in WORKERS.
+Parse the exact WORKERS line including configured origins
+and positive job PID; require exactly 10 positive integer
+worker PIDs, exactly 10 distinct, none equal to parent;
+one each of the four start lines, in order; retain exact
+PLAN_10 and full-match APPLIED. These are diagnostic
+evidence checks, never use PIDs to act on a process.
+Check invented good, duplicate/extra, zero, parent,
+missing/wrong origin and unverified examples. No new
+production process management.
+
+**Small clarifications (same narrow revision).**
+C01. Step3 currently permits >=10 usable LPs although step14
+requires the exact full 24-LP 3900X plan, and the strict
+gate seeks the normal 3900X. Prefer require 24 of 24 up
+front (and check the AVAILABLE line's expected hardware
+counts before accepting each loaded run); a changed
+affinity configuration is a STOP before expensive work.
+No automatic repair. The time/heat estimates are estimates,
+not a guarantee. The promise of start lines 'within a
+minute' is not guaranteed; say where to read them once
+available. On worker emergency stop, exit3/released lock
+is expected only if all workers proved gone; exit5/kept
+lock remains possible and must not be removed by runner.
+No blanket termination/cleanup after STOP.
+
+C02. Outside snapshot covers the permitted data/results/log
+read scope (slightly broader than selected masters, which
+is fine for metadata), but seed also reads real method
+flags and checks REPORT_SETTINGS.ini existence, and copy-dev
+reads the committed software. The task must describe its
+scope accurately: include permitted method-flag metadata
+in the outside snapshot, rely on initial/final git status
+and committed software identity for tracked software; note
+the report-settings existence check only, not its contents.
+The outside result is metadata unchanged, not independent
+content proof. Do not inspect real lock/other records or
+real settings. On STOP, preserve the before snapshot and
+all evidence; no extra after-check command after STOP
+unless expressly permitted in a later task.
+C03. Correct step-reference slips (before-owner text refers
+to step13 checking old engine; actual step11 does; outside
+comparison step19 not18; STOP report step20). Explicit
+stop/exit check between commands in multi-command steps,
+no continuing after failure even to another gate. The
+final report command lacks -B, contrary to rulebook5:
+add -B. Clarify STOP indicators are actual failure lines,
+not substrings in PASS lines (NOT CURRENT 0 and UNCHANGED).
+Report exact observed outputs with no draw values, preserve
+the approved report-only export. Nothing copied out except
+report; owner sends CSV separately. No template/boilerplate
+change, no new permissions.
+
+Next: Claude T042 r1, focused recheck of changed task/gate
+only, then owner's separate GO if accepted. Questions1
+settled by owner, question2 explicitly owner approval
+before GO; question3 accepted with limited scope/claim.
+No reopening of RAT-154 or production build. T038 remains
+separate, then manual wording/INFRA, DEV, full normal QA,
+PROD, separate owner GOs. Decision759 lock section after
+PROD. Our objective is scientific research, not perfecting
+supporting software.
 
 END.
