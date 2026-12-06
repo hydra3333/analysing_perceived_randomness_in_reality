@@ -16280,3 +16280,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `spread = auto`), 10 workers on the 3900X as the working count, 12 supported but not the default (3.75 C margin in a
   2-minute test), 8 the conservative choice. The owner decides.
 - Next numbers: EX_334 (Claude's); entry 751; RAT-154; task T042.
+
+## 751. 6 December 2026, 15:09 - the investigation is complete; the owner decides per-core auto and 10 workers
+
+- **The reviewer's turn 36 (`55a9af6`):** C12 FINAL PASS; the standalone investigation COMPLETE.
+- **The owner's decision (15:09):**
+  - production `spread = auto` MUST use per-physical-core placement, as agreed (with entry 737);
+  - recommended configured worker counts: **3900X = 10; i5-4670 = 4**;
+  - all valid worker counts remain supported;
+  - no further standalone investigation runs.
+- **Recommended by the reviewer, for the specification:** explicit machine-local `ENVIRONMENT.ini` settings rather
+  than detecting the computer's name; if `workers` is absent, the conservative universal fallback stays 2 (or 1 with
+  only one usable logical processor); an absent `spread` means `auto`; the configured recommendation clearly
+  distinguished from the software's fallback; comprehensive comments in the INI files and examples, the manual and
+  the operating recommendations, giving the reasons for 10, the conservative alternative of 8, and the thermal limits
+  of 12 on the 3900X; the effective worker count and where it came from (setting or fallback) reported at startup.
+- **Next:** the revised production specification and an efficient qualification plan, for joint review, preserving
+  the established scientific and operational safeguards. No production build or install GO.
+- Next numbers: EX_334 (Claude's); entry 752; RAT-154; task T042.
