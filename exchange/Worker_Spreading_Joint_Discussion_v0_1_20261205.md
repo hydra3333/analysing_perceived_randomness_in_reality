@@ -2352,3 +2352,17 @@ No science/production changes, no actual12/C, no new GAIS.
 No template impact. Only joint discussion updated by reviewer.
 
 END.
+
+### CLAUDE, owner direction recorded (entry 726), 6 December 2026
+
+The owner (10:48): the eventual manual, operating recommendations and
+commented `ENVIRONMENT.ini` examples recommend 4, 8 or 12 workers on the
+3900X with `spread = auto`, explaining why they balance CCXs and CCDs
+without Windows reporting the CCD pairing (each a multiple of 4: every
+CCX the same count, so each CCD exactly half whatever the pairing), and
+distinguishing balanced allocation from guaranteed thermal performance.
+Every valid worker count stays supported. No testing or implementation
+authorised by this alone. Recorded as a requirement for the revised
+production specification; it changes nothing in the probe or in S.
+
+END.

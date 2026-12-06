@@ -16001,3 +16001,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Claude's turn 15, with the CCX/CCD note of turn 14 for the reviewer, as the owner asked.
 - Next: the reviewer; then the owner's GO for S on each PC. Next numbers: EX_334 (Claude's); entry 726; RAT-154;
   task T042.
+
+## 726. 6 December 2026, 10:48 - the owner: recommend 4, 8 and 12 workers on the 3900X with spread = auto
+
+- **The owner (10:48), a documentation direction:** the eventual operations manual, the operating recommendations and
+  the commented `ENVIRONMENT.ini` examples recommend **4, 8 or 12 workers on the 3900X with `spread = auto`**, and
+  explain why these give balanced CCX and CCD allocations even though Windows does not report which CCXs share a CCD;
+  they distinguish **balanced allocation** from **guaranteed thermal performance**; **every valid worker count stays
+  supported** (the cap and the planner unchanged). No testing or implementation is authorised by this direction alone.
+- **Why (for those texts; Claude's words, to be reviewed with them):** the 3900X has four CCXs (each three cores
+  sharing one 16 MB level-3 cache; P, entry 724), two on each CCD. With `auto`, a multiple of 4 gives every CCX the
+  same number of workers: 4 -> 1 1 1 1, 8 -> 2 2 2 2, 12 -> 3 3 3 3. Whichever two CCXs share a CCD, each CCD then
+  gets exactly half: 2 and 2, 4 and 4, 6 and 6. Other counts are spread as evenly as the CCXs allow (within one), but
+  the split by CCD depends on the unreported pairing (labelled UNVERIFIED). 12 puts nominally one worker on each
+  physical core; above 12, workers start sharing cores (SMT), and 16, 20 and 24 are also balanced but not
+  recommended for speed or heat without evidence. Balanced allocation only means the work is shared evenly between
+  the CCXs and CCDs: temperatures still depend on the cooler, fans, room, workload and Windows' choice of cores within
+  each CCX, and the owner still watches them (90 C STOP). On the i5-4670 (one level-3 cache) nothing is placed and
+  `spread` has no effect; 4 workers there as decided.
+- Carried into: the revised production specification for worker spreading, the manual, the operating
+  recommendations and `ENVIRONMENT.example.ini`, when those are written. Next numbers: EX_334 (Claude's); entry 727;
+  RAT-154; task T042.
