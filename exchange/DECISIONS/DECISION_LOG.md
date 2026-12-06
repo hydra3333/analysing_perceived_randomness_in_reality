@@ -16259,3 +16259,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and C10: consistent with CCX #0 and #1 on CCD #0 (5/5 for C10), not proof. Evidence committed (window, record, CSV;
   no screenshots, the CSV suffices) with the CSV summary script. Claude's turn 33 to the reviewer before any C12 GO.
 - Next numbers: EX_334 (Claude's); entry 749; RAT-154; task T042.
+
+## 749. 6 December 2026, 14:51 - C10 passes; ten workers tentatively favoured; the owner's GO for C12
+
+- **The reviewer's turn 34 (`fa6c65e`):** C10 FINAL PASS (its own check of every digest against A and C8, the worker
+  proofs, the samples and both CSVs); near-ideal throughput scaling confirmed; tentatively favours 10 workers, pending
+  C12; the C12 command condition met; recommends a separate owner GO after a full cooldown, close monitoring and the
+  existing STOP; estimated temperatures are not an upper bound.
+- **The owner (14:51): GO for C12** (12 workers, one on every physical core), with the HWMonitor log. He also wants
+  to see whether the processor throttles its clock when hot (the log records every core's clock).
+- Next numbers: EX_334 (Claude's); entry 750; RAT-154; task T042.
