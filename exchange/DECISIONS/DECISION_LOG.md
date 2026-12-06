@@ -16565,3 +16565,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Given ahead of the GO for the reviewer's recheck of T042 r1 (turn 52) to take into account; the task's O01 text
   names the safe shutdown and its STOP rule already covers any power-off. The run GO itself is still to be asked.
 - Next numbers: EX_334 (Claude's); entry 770; RAT-155; task T043.
+
+## 770. 7 December 2026, 00:05 - TASK_T042 r1: FINAL TASK PASS (turn 52); the owner's GO to run it is asked
+
+- **The reviewer's turn 52 (`09c6fc6`):** FINAL TASK PASS of T042 r1 (TASK_T042.md blob `43657294`,
+  TASK_T042_gate.py blob `40cad7c5`); R50-B01/B02 and C01-C03 closed; the 45 offline cases consistent with the code;
+  no further corrections. O01 settled by entry 769, with one correction to Claude's advice there, accepted: a forced
+  power-off carries file-system and system-wide risk, not only to the scratch folder; it is a last resort for
+  equipment protection only, never a qualification success; equipment protection is not delayed for a reply or a
+  PID; after a shutdown the report may wait for the owner's instruction and the task is not resumed.
+- **Asked of the owner:** his separate GO to run T042 r1 exactly, on the 3900X, by the local runner in a new VS Code
+  conversation after `git pull --ff-only`, HWMonitor logging, at least 15 GB free on D:, nothing of the project
+  running, no research job run in DEV since the pull. Then the report's review; T038 is a separate task and GO.
+- Next numbers: EX_334 (Claude's); entry 771; RAT-155; task T043.
