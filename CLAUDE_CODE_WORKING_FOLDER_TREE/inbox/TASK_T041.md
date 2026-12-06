@@ -1,3 +1,7 @@
+**WITHDRAWN (6 December 2026, entry 727): DO NOT RUN.** At the reviewer's T16-C01 the owner runs S on the 3900X
+himself in a dedicated Command Prompt window: `exchange/Claude_Worker_Spreading_S_Commands_3900X_v0_1_20261206.md`.
+This file is kept unchanged below as the record of what was reviewed.
+
 # TASK_T041 - the worker-spreading probe's smoke run (S) on this PC: 8 workers, spread off then auto, a few seconds
 
 **Task ID:** T041. **Date:** 6 December 2026. **Author:** the Claude web chat (written on Opus). **Rulebook v0.10**

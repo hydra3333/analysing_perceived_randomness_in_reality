@@ -16022,3 +16022,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Carried into: the revised production specification for worker spreading, the manual, the operating
   recommendations and `ENVIRONMENT.example.ini`, when those are written. Next numbers: EX_334 (Claude's); entry 727;
   RAT-154; task T042.
+
+## 727. 6 December 2026, 10:49 - P passes on both PCs; S becomes the owner's own commands on both
+
+- **The reviewer's turn 16 (`2ef3864`):** P FINAL PASS on both PCs (its own decoding of the recorded raw bytes and
+  check of every plan); no CCD identification mechanism to be added; the S workloads accepted; the S command
+  arrangements a conditional PASS on T16-C01 (a safe owner STOP: preferably the owner's own Command Prompt, where
+  Ctrl+C reaches the probe), T16-C02 (a separate decision before `auto`) and T16-C03 (evidence and reports, CRLF).
+- **Committed (Claude, turn 17):** S on both PCs as the owner's own commands, one at a time with a checkpoint before
+  `auto` (`exchange/Claude_Worker_Spreading_S_Commands_3900X_v0_1_20261206.md`, and the i5 file's revised S
+  section); TASK_T041 withdrawn (banner, text kept); REPORT_T040 normalised to CRLF (line endings only).
+- Next: the reviewer's focused confirmation; then the owner's GO for S on each PC. Next numbers: EX_334 (Claude's);
+  entry 728; RAT-154; task T041 is withdrawn, so the next task file is T042.

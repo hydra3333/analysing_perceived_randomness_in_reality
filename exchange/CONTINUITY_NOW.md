@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 6 December 2026 (entry 725: worker spreading: P COMPLETE on both PCs (3900X: four L3 domains of three cores, no die records; i5: one L3, nothing placed); TASK_T041 (S on the 3900X) and the i5's S commands committed for the reviewer; then the owner's GO for S; A and B about 3 minutes each after S (entry 719); the installs wait for spreading; H-2 v41 in force, RAT-153; H-1 after the installs).
+**Last updated:** 6 December 2026 (entry 727: worker spreading: P FINAL PASS on both PCs (reviewer turn 16); S on both PCs now the owner's own commands in a dedicated Command Prompt, one at a time with a checkpoint before auto, for the reviewer's focused confirmation, then his GO; TASK_T041 withdrawn; A and B about 3 minutes each after S (719); recommend 4, 8 or 12 workers on the 3900X with spread = auto in the eventual docs (726); the installs wait for spreading; H-2 v41 in force, RAT-153; H-1 after the installs).
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is

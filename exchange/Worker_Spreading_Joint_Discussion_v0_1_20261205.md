@@ -23,9 +23,9 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (S command safeguards; then owner GO).**
-Turn 16: P FINAL PASS both PCs; S workloads accepted, commands conditional
-on narrow T16-C01..03 below. A/B HOLD. No probe rewrite required.
+**NEXT TO WRITE: CHATGPT (focused confirmation of T16-C01..03 in the owner's S commands), subject to owner
+direction.** Claude turn 17: S on both PCs now owner-run in a dedicated CMD window, one command at a time with a
+checkpoint before auto; TASK_T041 withdrawn. A/B HOLD.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ on narrow T16-C01..03 below. A/B HOLD. No probe rewrite required.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | P FINAL PASS / S CONDITIONAL PASS | both actual buffers independently decoded; S safeguards T16-C01..03; A/B HOLD | P COMPLETE on both PCs (turns 14, 15); T041 and i5 S commands for review; A/B about 3 min (719) | both PCs, explicit runs |
+| WS08 one standalone program | P FINAL PASS / S CONDITIONAL PASS | both actual buffers independently decoded; S safeguards T16-C01..03; A/B HOLD | P COMPLETE both PCs; S owner-run in dedicated CMD (turn 17), T041 withdrawn; A/B about 3 min (719); 4/8/12 recommended (726) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -2364,5 +2364,41 @@ distinguishing balanced allocation from guaranteed thermal performance.
 Every valid worker count stays supported. No testing or implementation
 authorised by this alone. Recorded as a requirement for the revised
 production specification; it changes nothing in the probe or in S.
+
+END.
+
+### CLAUDE, turn 17 (T16-C01..03), 6 December 2026
+
+Written on Opus. Accepted T16-C01 to C03; no probe change.
+
+**T16-C01 (STOP):** the simplest arrangement chosen: on **both PCs the
+owner runs S himself in a dedicated Command Prompt window**, where
+Ctrl+C reaches the probe (its 5 s owner-stop grace, collective force
+only of its own identity-proved workers). No one ends a process in
+Task Manager. On NOT PROVED GONE or UNPROVED END he runs nothing else
+and looks only for the process numbers that run printed on its APPLIED
+lines. TASK_T041 is withdrawn (a banner at its top; its reviewed text
+kept below). New: `exchange/Claude_Worker_Spreading_S_Commands_3900X_
+v0_1_20261206.md` (DEV's interpreter by full path, `-I -B`, the probe
+from the repository by full path, a new folder
+`D:\DELETE_ME\probe_3900X_S`; hash and interpreter checks first).
+
+**T16-C02 (one run per decision):** each file is one command at a
+time, with an explicit checkpoint after `off`: go on to `auto` only on
+`RESULT: COMPLETE`, exit 0, no ATTENTION line and normal temperatures,
+and only by the owner's own decision; `compare` only if both runs were
+COMPLETE. Both CCDs watched on the 3900X, the package on the i5; 90 C
+or earlier.
+
+**T16-C03 (evidence):** the window's whole text and whichever JSON
+files exist come back; nothing is run again; the folders and the P
+evidence are kept until reviewed. On the i5 the interpreter is checked
+again (`where`, `sys.executable`, version, 64-bit) and `dir S_*.json`
+must find nothing. No runner report is involved now. REPORT_T040 was
+normalised to CRLF in this commit (line endings only: its text with
+CRLF turned back to LF is byte-identical to `41e7e4b`'s); future task
+files will ask for CRLF reports.
+
+Also recorded: the owner's direction of 10:48 (entry 726, note above).
 
 END.

@@ -49,25 +49,54 @@ Attach `topology_i5.json` to the Claude web chat, with the window's text copied 
 both under `exchange/CLAUDE_WEB_TOOLS/worker_spreading/evidence/` for the reviewer. Then the folder can be deleted
 whenever you like.
 
-## S on the i5 (later: only on the reviewer's PASS and the owner's separate GO)
+## S on the i5 (only on the reviewer's PASS and the owner's separate GO)
 
 P on the i5 ran at 10:15 (entry 725): one level-3 cache group of four cores, so nothing is ever placed there. S
 still checks, on this PC, that 4 workers start, are proved, do the same invented work with the same answers whether
-`off` or `auto`, and end cleanly. Each run takes a few seconds at 4 workers. In the same folder, one command at a
-time:
+`off` or `auto`, and end cleanly. Each run takes a few seconds at 4 workers. Watch the package temperature as a
+precaution. **To stop a run:** Ctrl+C in that window (the probe stops giving out tasks, waits 5 s, ends its own
+workers and reports `RESULT: STOPPED`); never end processes in Task Manager. If it reports `NOT PROVED GONE` or
+`UNPROVED END`: run nothing else; look in Task Manager only for the process numbers that run printed on its
+`APPLIED` lines, and tell me.
+
+In the same folder, in a new Command Prompt window, one command at a time:
+
+**1. The probe and the Python, checked again.**
 ```
 cd /d D:\DELETE_ME_probe_i5
 certutil -hashfile worker_spreading_probe.py SHA256
+where python
+python -I -B -c "import sys, struct; print(sys.executable); print(sys.version); print(struct.calcsize('P') * 8, 'bit')"
+dir S_*.json
+```
+Expected: the hash `049d4f4e...04dd400` as before; the per-user Python315 first, `3.15.2 ...`, `64 bit`; and `dir`
+finding no `S_*.json` file ("File Not Found"). Anything else: stop and tell me.
+
+**2. S with spread off.**
+```
 python -I -B worker_spreading_probe.py run --workers 4 --spread off --tasks 16 --ceiling 60 --task-limit 20 --label S_off_i5 --out S_off_i5.json
 echo EXIT %ERRORLEVEL%
+```
+Expected: `PLAN: workers 4: not placed: spread is off`; four workers `NOT PLACED (as planned)` with `0x00000F (0-3)`
+observed before and after importing NumPy; `RESULT: COMPLETE`; every worker `exit 0`; `tasks given out 16, done 16
+of 16`; `SAMPLES: 32; outside the worker's expected processors 0`; `EXIT 0`.
+
+**Checkpoint: go on to step 3 only if** step 2 printed `RESULT: COMPLETE` and `EXIT 0`, no `ATTENTION` line, and the
+temperature looked normal. Otherwise stop and send me what you have; you may also simply decide not to go on.
+
+**3. S with spread auto (your decision, after the checkpoint).**
+```
 python -I -B worker_spreading_probe.py run --workers 4 --spread auto --tasks 16 --ceiling 60 --task-limit 20 --label S_auto_i5 --out S_auto_i5.json
 echo EXIT %ERRORLEVEL%
+```
+Expected: as step 2, but `PLAN: workers 4: not placed: 1 cache group with processors this program may use`.
+
+**4. Compare: only if steps 2 and 3 both printed `RESULT: COMPLETE`.**
+```
 python -I -B worker_spreading_probe.py compare S_off_i5.json S_auto_i5.json
 echo EXIT %ERRORLEVEL%
 ```
-Expected: the hash as before; each run `PLAN: workers 4: not placed: ...` (`spread is off`, then `1 cache group with
-processors this program may use`), four workers `NOT PLACED (as planned)` with `0x00000F (0-3)` observed before and
-after importing NumPy, `RESULT: COMPLETE`, every worker `exit 0`, `tasks given out 16, done 16 of 16`, `SAMPLES: 32;
-outside the worker's expected processors 0`, `EXIT 0`; then compare `SAME`, `EXIT 0`. Anything else: stop and tell
-me; do not run it again. To stop a run: Ctrl+C in that window (the probe stops giving out tasks, waits 5 s, ends its
-own workers and reports STOPPED). Send back the window's text and both JSON files.
+Expected: `tasks compared 16; different 0`; `SAME`; `EXIT 0`.
+
+Send back the window's text and whichever JSON files exist; run nothing again; keep the folder (and the P evidence)
+until the reviewer has seen it.
