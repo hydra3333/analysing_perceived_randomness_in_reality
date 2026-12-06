@@ -16093,3 +16093,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Package 83.4 C. Windows packed most workers two to a core on CCX #1, on CCD #0. Evidence committed.
 - **The owner (12:04): GO for B** (spread auto: each worker's affinity set to its CCX, 2 per CCX), after the cooldown.
 - Next numbers: EX_334 (Claude's); entry 734; RAT-154; task T042.
+
+## 734. 6 December 2026, 12:23 - B COMPLETE; the owner pauses to weigh one worker per physical core
+
+- **B ran (about 12:10 to 12:15):** spread auto, 8 workers VERIFIED, 2,800 tasks, COMPLETE, exit 0, the same aggregate
+  as A. Hottest CCD peak 81.8 C against A's 86.0 C (-4.2 C); CCD #1 72.5 against 69.8 C; elapsed 235.2 s against
+  275.8 s (15 % faster); median task 0.66 s against 0.81 s (S: 0.52 s). The owner noticed, and his middle screenshot
+  shows, both hyperthreads of one core busy inside each CCX while its other cores idled; A's samples show the same
+  across the chip (1.7 to 1.8 workers on average on each of CCX #1's three cores). **`B_auto.json` was deleted by
+  accident**: B's console and screenshots remain; the formal compare was not run (the printed aggregates are equal).
+- **The owner (12:23):** stop here, rather than spend time on a possibly wasted path, and examine the merits of one
+  worker per physical core instead of per CCX; Claude to put the data and the hyperthread hypothesis to the reviewer
+  (Claude's turn 21). No run or change is authorised.
+- Next numbers: EX_334 (Claude's); entry 735; RAT-154; task T042.

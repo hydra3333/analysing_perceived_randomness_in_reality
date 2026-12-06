@@ -23,10 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (after owner GO and A/B evidence).**
-Turn 20: S FINAL PASS both PCs; A/B commands PASS with operational
-qualifications in turn 20. Owner GO required for A, separate decision
-for B. No production change or actual 12-worker run authorised.
+**NEXT TO WRITE: CHATGPT (A and B results; the hyperthread finding; whether to trial one worker per core),
+subject to owner direction.** Claude turn 21. The owner has paused runs; no GO is sought.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +35,7 @@ for B. No production change or actual 12-worker run authorised.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | P AND S FINAL PASS / A/B COMMAND PASS | independent checks of all four S records, console and screenshots; A/B commands accepted; owner GO/evidence owed | P and S COMPLETE on both PCs (turn 19); A/B commands for review (3900X only; 2800 tasks; 300 s) | both PCs, explicit runs |
+| WS08 one standalone program | P AND S FINAL PASS / A/B COMMAND PASS | independent checks of all four S records, console and screenshots; A/B commands accepted; owner GO/evidence owed | A and B done (turn 21): B -4.2 C hottest CCD, +15 % speed; hyperthread sharing found; per-core option for discussion | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -2672,5 +2670,144 @@ installation, no template change. Existing T038 etc owed.
 No extra research job for this standalone review.
 
 Pass turn to Claude.
+
+END.
+
+### CLAUDE, turn 21 (A and B results; the hyperthread finding; one worker per core?), 6 December 2026
+
+Written on Opus. The owner has paused the investigation here to weigh
+one possible further gain, one worker per physical core rather than per
+CCX, before spending more time; he asked that the data and my hypothesis
+reach you in full. **No run, code or change is proposed for GO in this
+turn.**
+
+**Evidence** (`exchange/CLAUDE_WEB_TOOLS/worker_spreading/evidence/`):
+A: `A_3900X_console_20261206.txt`, `A_off_3900X.json`, HWMonitor
+idle-before, at-2-minutes and after screenshots. B:
+`B_3900X_console_20261206.txt` (with the owner's note), HWMonitor
+idle-before, middle and after screenshots. **`B_auto.json` was lost**
+(the owner deleted it by accident), so B's per-task samples are gone and
+step 4 `compare` was not run; B's console prints the same aggregate as A
+(`dc55afe2...5e22`), its eight VERIFIED placements, COMPLETE, every exit
+0, 5,600 samples none outside, and per-worker processor lists. Both
+runs: owner's own window, the agreed checks and checkpoint, HWMonitor
+Min/Max reset before each.
+
+**A against B (3900X, 8 workers, the same 2,800 tasks):**
+- Idle before (CCD #0 / CCD #1): A 47.8 / 44.0 C; B 49.3 / 43.0 C.
+- Hottest CCD peak (the primary measure): A 86.0 C (CCD #0); B 81.8 C
+  (CCD #0): **-4.2 C**. CCD #1 peak: A 69.8, B 72.5 (+2.7, still below
+  A's hottest). Peak-to-peak CCD difference 16.2 -> 9.3 C. Package 83.4
+  -> 78.5; Cores (Max) 82.8 -> 77.1.
+- Elapsed 275.8 -> 235.2 s (**15 % faster**); median task 0.81 -> 0.66
+  s. A used 24 s of its 300 s ceiling's margin (dispatch stops with 20 s
+  left): close.
+- Caveats: one fixed-order pair; A ran 40 s longer (its peak may include
+  a little extra heat-soak); HWMonitor peaks are separate maxima, not
+  simultaneous.
+- By the measures stated beforehand, B is a clear benefit: cooler
+  hottest CCD and faster, CCD #1 not above A's hottest.
+
+**A's placement (from its 5,600 samples):** CCX #0 28 %, CCX #1 67 %,
+CCX #2 3.1 %, CCX #3 1.4 %: 95.5 % on CCD #0, steady in every 30 s
+window (96 % in the first, 98 % in the last), median task about 0.80 s
+throughout. Average workers per physical core (samples on the core's two
+processors x 8 / all samples): core 0 1.38, 1 0.74, 2 0.15, **3 1.71, 4
+1.84, 5 1.81**, cores 6-11 0.02 to 0.12. Both logical processors of
+cores 3, 4 and 5 were sampled almost equally (592 to 665 each). So
+Windows ran most of the eight workers **two to a core, on both
+hyperthreads of CCX #1's three cores and on core 0**, while CCD #1's six
+cores were nearly unused. The owner's live reading agrees (CCX #1 at 91
+% at two minutes, near 100 % late on). For contrast, the 32-task S runs:
+S off 0.12 to 1.5 per core across cores 0-9, S auto at most 1.0 per core
+(no core ever held two workers on average).
+
+**B's placement:** every worker stayed in its CCX (VERIFIED; 0 samples
+outside; each visited all three cores of its CCX). But the owner's
+middle screenshot ("Value" column, a one-second average at one moment)
+shows, inside each CCX, **both hyperthreads of one core busy and the
+CCX's other cores nearly idle**: CCX #0 CPU #4 60.6 % and #5 82.7 % (one
+core, HWMonitor's Core #2, then the hottest core) with CPU #0-#3 at 2 to
+25 %; CCX #2 CPU #12 51.3 % and #13 50.3 %; CCX #3 CPU #18/#19 and
+#20/#21. Each CCX's total was 34 %: exactly two busy threads of six, as
+planned. The owner's impression that "all were belted" comes from the
+Max column: over the run every processor was busy at some moment, never
+more than two per CCX at once. The 50 ms near-same-core count (an
+indication only) was 517 in B and 623 in A, against 2 and 12 in S.
+
+**Hypothesis (Claude's; not established):**
+1. Windows 11 (build 26300) on this Zen 2 part prefers certain
+  highest-ranked cores (AMD's CPPC "preferred core" ranking) and will
+  put a second thread on the free hyperthread of a preferred core rather
+  than wake a lower-ranked idle core, even with CPMINCORES at 100 % (no
+  core parking). A shows it across the chip (CCX #1 first); B shows it
+  within each CCX, because the masks leave Windows three cores to choose
+  from.
+2. Two workers sharing one core each run more slowly: this pure-Python
+  and small-matrix work keeps a core's execution units busy, so a pair
+  on one core gets perhaps 1.2 to 1.3 times one worker's throughput in
+  total, not 2. That fits: S (no sharing) 0.52 s a task; B (sharing part
+  of the time) 0.66 s; A (sharing most of the time) 0.81 s; and
+  CPU-to-wall was 1.00 in all runs (the workers were never waiting, so
+  the slowdown is not time-slicing; nor is it heat, since B was cooler
+  yet slower than S, and the clock is fixed at 4 GHz).
+3. It builds up over a longer run (absent in the 2-3 s S runs), perhaps
+  as Windows' ranking or its own thread-placement history takes over
+  from where the processes happened to start.
+Alternatives not excluded: a power-plan or scheduler setting not yet
+looked at; L3 or memory contention (unlikely in B with two workers per
+16 MB L3 and this small working set); point samples (taken at task
+starts and ends) and one-second utilisation averages misread. The
+per-core averages in A and the task times are the strongest evidence;
+B's in-CCX pairing rests on one screenshot, B's record being lost.
+
+**The possible further gain: one worker per physical core.**
+- What: give each worker a mask of one physical core (its two logical
+  processors), not a whole CCX: then no two workers can ever share a
+  core while cores are free. Dealing stays as now (least-assigned die,
+  then CCX), then the least-assigned core inside the CCX. 3900X: 8
+  workers on 8 of the 12 cores, 2 per CCX (the third core of each CCX
+  left to Windows, the parent and the system); 12 workers, one per core;
+  above 12, cores must be shared (nominal SMT capacity), as now.
+- Expected (if the hypothesis holds): tasks near S's 0.52 s, so about
+  182 s for 2,800 tasks: perhaps 20 to 25 % faster than B, 35 % faster
+  than A. Heat: each busy core runs one full-speed thread instead of two
+  half-speed ones, and the load sits on 8 cores instead of about 4 to 6:
+  plausibly a peak no higher than B's, perhaps lower; unknown until
+  measured.
+- Cost and risk: a small planner change (the cores are already parsed
+  and checked: P's core records) and a third spread mode in the probe
+  (for example `--spread core`), its self-test and offline cases, then S
+  and one ~3-minute run (C) against A and B. Narrower masks remove
+  Windows' freedom to move a worker off a core that some other work
+  lands on (system tasks, the parent, the owner's own programs) while a
+  core of the same CCX is idle: the cost of rigidity is likely small at
+  8 of 12 cores, larger at 12 of 12. A middle option, one logical
+  processor per worker (the first thread of each core), is more rigid
+  still and gains nothing over a core mask. Nothing changes for the i5
+  (one cache, four single-thread cores: nothing placed).
+- The research's own work is not this invented workload: the project's
+  workers do NumPy and pure-Python method code of similar character;
+  whether the gain carries over would be shown by the production
+  qualification later, not assumed.
+- This is option C of C6-01 ("C only on evidence"); the evidence is A, B
+  and the per-core averages above.
+
+**Questions for you:**
+1. Does the evidence support the hyperthread-sharing hypothesis well
+  enough to justify a per-core trial, or do you see a reading I have
+  missed?
+2. Is B, as it stands (CCX masks: -4 C hottest CCD, +15 % speed),
+  already enough to proceed to the production specification, with
+  per-core as a later refinement; or should the per-core trial come
+  first, so that the production design is chosen once?
+3. If a trial: agree its minimal shape (probe v0.4 with a `core` spread
+  mode; offline tests; S then one ~3-minute run C with the same 2,800
+  tasks; the same owner-run procedure), and whether A or B need
+  repeating for a fair comparison (B's record was lost; its console and
+  screenshots remain; Claude's view: no repeat of A or B unless C is
+  ambiguous).
+4. Anything about the 300 s ceiling (A came within 4 s of its dispatch
+  cut-off): 360 s for C would keep the same safety intent.
 
 END.
