@@ -1,0 +1,65 @@
+(The owner's Command Prompt window on the i5-4670, 6 December 2026, 14:14 to 14:15, S_core with probe v0.4, as he
+pasted it into the Claude web chat in two parts, joined here in order without change. The folder is
+D:\DELETE_ME_probe_i5_C\probe_3900X_C: a new folder on the i5 holding only the copied v0.4 probe; its name comes from
+the copy, and this is the i5's run.)
+
+D:\DELETE_ME_probe_i5_C\probe_3900X_C>dir
+ Volume in drive D is E-SSD
+ Volume Serial Number is 84FE-66CF
+
+ Directory of D:\DELETE_ME_probe_i5_C\probe_3900X_C
+
+06/12/2026  02:12 PM    <DIR>          .
+06/12/2026  02:12 PM    <DIR>          ..
+06/12/2026  02:07 PM           125,564 worker_spreading_probe.py
+               1 File(s)        125,564 bytes
+               2 Dir(s)  511,937,605,632 bytes free
+
+D:\DELETE_ME_probe_i5_C\probe_3900X_C>certutil -hashfile worker_spreading_probe.py SHA256
+SHA256 hash of worker_spreading_probe.py:
+cf6a37b379d4e045df942f671d186d5e6b9da44de6fc4a93f9360738d94bbf57
+CertUtil: -hashfile command completed successfully.
+
+D:\DELETE_ME_probe_i5_C\probe_3900X_C>where python
+C:\Users\u\AppData\Local\Programs\Python\Python315\python.exe
+C:\Users\u\AppData\Local\Programs\Python\Python314\python.exe
+C:\Users\u\AppData\Local\Microsoft\WindowsApps\python.exe
+
+D:\DELETE_ME_probe_i5_C\probe_3900X_C>python -I -B -c "import sys, struct, importlib.metadata as m; print(sys.executable); print(sys.version); print(struct.calcsize('P') * 8, 'bit'); print('numpy', m.version('numpy'), 'threadpoolctl', m.version('threadpoolctl'))"
+C:\Users\u\AppData\Local\Programs\Python\Python315\python.exe
+3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+64 bit
+numpy 2.5.5 threadpoolctl 3.8.0
+
+D:\DELETE_ME_probe_i5_C\probe_3900X_C>dir S_core*.json
+ Volume in drive D is E-SSD
+ Volume Serial Number is 84FE-66CF
+
+ Directory of D:\DELETE_ME_probe_i5_C\probe_3900X_C
+
+File Not Found
+
+D:\DELETE_ME_probe_i5_C\probe_3900X_C>python -I -B worker_spreading_probe.py run --workers 4 --spread core --tasks 16 --ceiling 60 --task-limit 20 --label S_core_i5 --out S_core_i5.json
+worker_spreading_probe v0.4 (6 December 2026); run S_core_i5
+AVAILABLE: this program may use 0x00000F (0-3); cap 4; layout read and trusted
+REQUESTED: workers 4, spread core, tasks 16, ceiling 60 s, task limit 20 s
+PLAN: workers 4: not placed: 1 cache group with processors this program may use
+APPLIED:
+  worker 0 (process 11492): NOT PLACED (as planned); planned None; observed 0x00000F (0-3) before and 0x00000F (0-3) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 1 (process 6032): NOT PLACED (as planned); planned None; observed 0x00000F (0-3) before and 0x00000F (0-3) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 2 (process 9040): NOT PLACED (as planned); planned None; observed 0x00000F (0-3) before and 0x00000F (0-3) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 3 (process 6200): NOT PLACED (as planned); planned None; observed 0x00000F (0-3) before and 0x00000F (0-3) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+TASKS: given out now.
+record: E:\D-DRIVE\DELETE_ME_probe_i5_C\probe_3900X_C\S_core_i5.json
+RESULT: COMPLETE
+ended: worker 0 exit 0, worker 1 exit 0, worker 2 exit 0, worker 3 exit 0
+tasks given out 16, done 16 of 16; aggregate SHA-256 2f0e6242baaeaeb74938e41a47547060c9df4ae5e058dc47cf187c0d941f8bd4
+elapsed 2.9 s (beyond the ceiling 0.0 s); task time median 0.60 s (shortest 0.59, longest 0.62); CPU to wall 0.99 (information only); about 1200 tasks would keep 4 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+SAMPLES: 32; outside the worker's expected processors 0; pairs of samples from two workers on one core within 50 ms 11 (an indication only, not proof of sharing or of an idle core)
+  worker 0: logical processors [0, 1, 2, 3]; cores [0, 1, 2, 3]
+  worker 1: logical processors [1, 2, 3]; cores [1, 2, 3]
+  worker 2: logical processors [0, 3]; cores [0, 3]
+  worker 3: logical processors [0, 1, 2, 3]; cores [0, 1, 2, 3]
+
+D:\DELETE_ME_probe_i5_C\probe_3900X_C>echo EXIT %ERRORLEVEL%
+EXIT 0
