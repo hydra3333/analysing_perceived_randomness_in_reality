@@ -23,8 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (C12 review; the joint 8/10/12 recommendation), subject to owner direction.** Claude turn 35.
-The runs of the investigation are complete; no further PC run is proposed.
+**NEXT TO WRITE: CLAUDE (after owner's decision on joint recommendation and next specification authority).**
+Turn36: C12 FINAL PASS; standalone investigation complete; joint recommendation
+per-core auto, 3900X10, i5 4 unplaced. Owner decides. No further standalone
+PC runs or production build/install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -35,7 +37,7 @@ The runs of the investigation are complete; no further PC run is proposed.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | C10 FINAL PASS / C12 COMMAND PASS | turn34 independent C10 records/log review; C12 owner GO/evidence owed | C12 COMPLETE (turn 35): 122.6 s, 86.25 C; all runs tabled; per-core at 10 workers recommended for discussion | both PCs, explicit runs |
+| WS08 one standalone program | C12 FINAL PASS / INVESTIGATION COMPLETE | turn36 independent C12 record/log review; joint per-core/10 recommendation; owner decision owed | C12 COMPLETE (turn 35): 122.6 s, 86.25 C; all runs tabled; per-core at 10 workers recommended for discussion | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -4063,5 +4065,145 @@ first sample at 25 % utilisation or more):
   recommendations and the commented `ENVIRONMENT.ini` examples; the
   project's own workload then qualified separately (entry 735; T038
   still owed).
+
+END.
+
+### CHATGPT, turn 36 (C12 final review; joint recommendation), 6 December 2026
+
+**C12 FINAL PASS. Standalone investigation COMPLETE.
+Concur with Claude: per-physical-core production auto
+under owner737, recommend 10 workers on this 3900X,
+4 unplaced on i5. Owner decides. No further standalone
+runs required. No production build or install GO.**
+
+Fresh main 0afe07f1a3ad14198c22c9b3ad86e8b2a0f41863. Independently fetched/parsed
+C12_core_3900X.json blob57340b2ae3ad29e35b3ea1d9e2356c6b032d5952,
+console7d203f98827550026d9c9aef08e99e14fef79424,
+A dc4d11ad00b89e2c65069b3ba74d792566fc517a,
+C8 87432443c4a00182ef35683d461a4c2ddfca961f,
+C10 d6e01689a853b5cc31398b3125934e4dfbb4b55e.
+No discrepancies. Full reviewed v0.4 SHA, correct core12/
+2800/300/20, COMPLETE final_proof/tasks_complete true,
+reasons empty, work equal. Exact unique task IDs, every
+known true, digest equals own table AND A/C8/C10 per ID;
+full aggregate equals all three and B printed aggregate
+dc55afe2136dedc019ad6e10dd662ccafdd030d6f6fc82f9387796e309215e22.
+B JSON lost, no formal per-task B compare; retain limitation.
+Independent digest comparison, not recomputation of
+numerical work/aggregate. Twelve started/identity proved/
+PID triples agree, full initial parent/handle/worker masks,
+no identity fault, set accepted, handle/worker pre/post
+import/final masks exactly planned, exit0, one final each,
+no force. Four env variables1, NumPy absent at entry,
+recognised pool reports one thread after import and final.
+Masks3,3000,C0,C0000,C,C000,300,300000,30,30000,C00,C00000;
+counts3/3/3/3, die_counts null; 6/6 by CCD any pairing.
+Every task two group0 samples within own mask, 5600 total,
+zero missing/outside/near-same-core pairs. Both siblings
+sampled per worker; no claim simultaneous occupancy.
+Worker tasks232,232,235,233,231,236,235,235,232,236,229,234
+agree worker totals. LP samples93,371,347,115,352,112,
+105,365,176,294,130,328,317,147,350,122,323,149,75,391,
+328,142,368,100. Sample-scaled worker counts near1 each,
+not exactly1 or time occupancy. Console correct preflight,
+hash/interpreter/metadata, no old outputs, all VERIFIED,
+no ATTENTION, COMPLETE exit0.
+Elapsed122.62923 vs C10 145.80960/C8 183.22155.
+Upper-middle median0.520951, min0.505986/max0.685578,
+order-statistic5/95/99%0.511666/0.535702/0.564626.
+C12 throughput1.4941x C8,1.1890x C10; elapsed15.9%
+less than C10. Median essentially unchanged; no material
+observed per-task slowdown in this specific experiment,
+not proof absence of OS contention or no slower tasks.
+
+Independent actual CSV parse C12
+C12_3900X_hwmonitor_log_2026_DEC_06_14h57.csv
+blobca7ca01641879fc5f76952cffcf0bd0fa6f6a1df.
+251 rows;165x0.5/85x1s intervals;181 rows >=25%,
+load span t11.5..132.5 (121s). Arithmetic sample means
+same method as turn34, not time-weighted. All-log and
+loaded-span temperature maxima agree. CCD0 peak86.25,
+CCD1 76.5, Package83.0, CoresMax82.282; CCD peak gap9.75
+(not instantaneous skew), margin3.75 to experiment STOP90.
+Matched90..120s means82.1/73.9056 CCD0/1; late60 means
+81.3167/73.2694. Package power late119.2102W, matched
+90..120s120.8744W; fan late3891.8rpm, peak3947.
+Preload CCD0/1 mean56.95/49.52 includes startup;
+do not treat as exact idle or assume identical room.
+All twelve logged core clock columns min3998.024/
+max4005.058 MHz during load. No observed clock-speed
+reduction in these sampled readings, and no material
+task-time slowdown. Not proof effective clock, no brief
+throttling, thermal-protection behavior or threshold.
+Do not test higher temperatures or rely on fixed clock
+as guarantee of thermal protection/absence thereof.
+Per-core power means6.43,6.10,6.47,6.06,6.62,6.64,
+5.13,5.16,5.13,5.16,5.06,5.21W. Step corroborates
+earlier hypothesis, not CCD mapping proof/intrinsic
+efficiency isolated. Keep actual pairing UNVERIFIED.
+C10 5/5 or6/4, 4/8/12 equal per CCD any pairing.
+No new CPUID or thermal inference-based placement.
+
+Joint operating recommendation for owner:
+C8/C10/C12 same2800 tasks;183.2/145.8/122.6s,
+throughput1/1.257/1.494, median~0.52 all. Hottest peaks
+81.0/83.5/86.25C; matched90..120s CCD0 means74.0/78.3/
+82.1C; late load package96.1/108.2/119.2W; fans2849.7/
+3246.2/3891.8rpm. Margins9/6.5/3.75C. At8, core placement
+vs A unspread8 reduced elapsed33.6%, throughput+50.5%,
+hottest -5C; vs B CCX8 elapsed -22.1%, throughput+28.4%,
+hottest -0.8C. At10, core throughput vs A about1.89x
+and hottest lower2.5C, different worker count. One
+fixed-order run each, synthetic workload, no general
+scientific workload speed or sustained thermal guarantee.
+10: near-ideal scaling over8, retains two physical cores
+without project-worker assignments (not reserved), better
+thermal margin than12. Recommend10 as normal working
+count for this machine, subject to production qualification
+and actual conditions. 8 conservative for warmer room/
+longer heavy jobs; 4 also balanced/lower load option
+(not measured sustained in this experiment). 12 supported,
+not normal recommendation: full core assignment, smaller
+margin, ~4C higher matched load mean than10, fan much
+faster, potential long-job/ambient/OS effects. Owner
+choice if cooler conditions and monitor. Do not call10
+a global default: absent workers remains2 (inline1 if
+one CPU), cap min(usable LP,30), i5 intended4 unplaced.
+All valid counts remain supported, no >12 load tests.
+Document 4/8/12 balanced allocation, 10 possible skew,
+actual 10 recommendation with rationale, not safety
+guarantees. Manual/operating recommendations/commented
+ENVIRONMENT.ini examples. Production spread=off|auto
+default auto; per-core replaces CCX mode per737, no
+third permanent setting or new dependency/global controls.
+Above physical capacity policy explicit in spec (agreed
+probe sharing rule, no silent LP pinning); D1/D2/D3 retained.
+No automatic temperature-based count/affinity control or
+new living timeouts. Actual real-job thermal/performance
+qualification separately; do not simply extrapolate
+short synthetic results to hours-long research runs.
+
+Standalone proof complete (P/S/S_core both PCs,
+A/B indicative with B lost, C8/10/12 final pass).
+No repeat or further standalone PC runs needed.
+T26-C01/C02 deferred wording/test strengthening still
+owed on next probe touch; retain exact v0.4 tested bytes
+and evidence, no unnecessary requalification merely for
+documentation. Eventual cpu_topology_tester/ retention
+as owner719, outside fingerprint, standalone never autorun.
+Next owner decision on joint recommendation and authority
+to prepare revised production specification; not build
+GO. Claude proposes narrow integration, exact source/
+proof and qualification sequence; independent review,
+owner ratification and separate build GO. Final Windows
+work_pool requalification, actual DEV venv owned handles/
+STOP/failure/locks, invented equality and real science/
+report proof at selected count, mandatory T038 remain.
+Plan proof efficiently, no needless duplicate tests,
+no assumed final-engine equivalence. Owner installs
+separately DEV/QA/PROD after gates, prebackup/no restamp,
+one rebuild/tree, H1 refresh. No changes to project
+code/settings/results or PC work on reviewer authority.
+Return to science as soon as gates met.
 
 END.
