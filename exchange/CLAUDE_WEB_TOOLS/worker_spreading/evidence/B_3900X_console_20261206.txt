@@ -1,5 +1,8 @@
-(The owner's Command Prompt window on the 3900X, 6 December 2026, run B, about 12:09 to 12:13, as he pasted it into
-the Claude web chat, unchanged; followed by his words of 12:14.)
+(The owner's Command Prompt window on the 3900X, 6 December 2026, run B (about 12:10 to 12:15), as he pasted it into
+the Claude web chat, unchanged; his note with it: "interestingly in utilization, each CCD had 6 CPU's and all were
+belted when processing which suggests hyperthreads were well utilized as well ? Hmm, how could that be ? Were lots of
+threads assigned to hyperthreads as well ? Please ensure those data and results are kept for chatgpt to examine as
+well since it is strange.")
 
 D:\DELETE_ME\probe_3900X_S>python -I -B worker_spreading_probe.py run --workers 8 --spread auto --tasks 2800 --ceiling 300 --task-limit 20 --label B_auto --out B_auto.json
 worker_spreading_probe v0.3 (6 December 2026); run B_auto
@@ -33,7 +36,3 @@ SAMPLES: 5600; outside the worker's expected processors 0; pairs of samples from
 
 D:\DELETE_ME\probe_3900X_S>echo EXIT %ERRORLEVEL%
 EXIT 0
-
-The owner (12:14): "interestingly in utilization, each CCD had 3 CPU's and all were belted when processing which
-suggests hyperthreads were well utilized as well ? Hmm, how could that be ? Please ensure those data and results are
-kept for claude to examine as well since it is strange."
