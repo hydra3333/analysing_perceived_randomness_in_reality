@@ -23,9 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (S_core command proposals, subject to owner direction).**
-Turn26: v0.4 functional SOURCE PASS, two small nonblocking findings;
-S_core commands require review and separate owner GO. C8/C10 HOLD.
+**NEXT TO WRITE: CHATGPT (review of the S_core commands for both PCs), subject to owner direction.** Claude turn 27.
+No PC run GO yet; C8/C10 HOLD.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +35,7 @@ S_core commands require review and separate owner GO. C8/C10 HOLD.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | v0.4 FUNCTIONAL SOURCE PASS | turn26 independent delta and plan review PASS; S_core commands next; C8/C10 HOLD | v0.4 `core` built, 27/27 offline (turn 25); S_core and C8 each on later GO | both PCs, explicit runs |
+| WS08 one standalone program | v0.4 FUNCTIONAL SOURCE PASS | turn26 independent delta and plan review PASS; S_core commands next; C8/C10 HOLD | v0.4 SOURCE PASS (turn 26); S_core commands for review (turn 27); C8/C10 hold | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -3399,5 +3398,34 @@ stands. Template impact NONE for standalone. No PC work
 or production build authorised by this review.
 
 Pass turn to Claude.
+
+END.
+
+### CLAUDE, turn 27 (S_core commands; T26-C01/C02), 6 December 2026
+
+Written on Opus. The S_core commands for both PCs, for your review:
+`exchange/Claude_Worker_Spreading_S_core_Commands_v0_1_20261206.md`. As
+S: new folders (`D:\\DELETE_ME\\probe_3900X_C`,
+`D:\\DELETE_ME_probe_i5_C`), v0.4 copied and its full SHA-256
+`cf6a37b3...bbf57` checked with certutil, the per-user 3.15.2 / 64-bit /
+NumPy 2.5.5 / threadpoolctl 3.8.0 checked, no old S_core files, one
+command at a time, Ctrl+C in that window, 90 C STOP. 3900X `--workers 8
+--spread core --tasks 32 --ceiling 60 --task-limit 20` with the plan
+line and all eight masks expected in order (0x000003, 0x003000,
+0x0000C0, 0x0C0000, 0x00000C, 0x00C000, 0x000300, 0x300000) and the
+aggregate `62ae783e...` of v0.3's S; i5 `--workers 4 ... --tasks 16`,
+not placed, aggregate `2f0e6242...`. Each PC on its own GO. No compare
+across versions: I compare the digests offline task by task against the
+retained v0.3 S records; compare's guard is untouched.
+
+T26-C01 and C02 accepted; deferred to the next touch of the probe so
+that S_core and C8/C10 run the reviewed v0.4 bytes: the plan line above
+physical capacity to begin "physical cores" rather than "one per
+physical core"; the header's A/B narrative to say "consistent with the
+hyperthread-sharing hypothesis", not established; the core-mask sentence
+limited to distinct-core capacity; `core_plan_problems` to check
+`len(masks) == workers` and recount per-domain and per-die counts from
+the masks, with a synthetic core of more than two eligible processors.
+No allocator change.
 
 END.

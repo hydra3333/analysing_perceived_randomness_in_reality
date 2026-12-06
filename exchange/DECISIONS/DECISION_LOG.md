@@ -16174,3 +16174,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the evidence file, covering note v0.4 and Claude's turn 25. Nothing of the project changed; nothing run on a PC.
 - Next: the reviewer's focused source review; then the S_core commands for review and the owner's GO. Next numbers:
   EX_334 (Claude's); entry 740; RAT-154; task T042.
+
+## 740. 6 December 2026, 13:46 - v0.4 passes at source; the S_core commands for review
+
+- **The reviewer's turn 26 (`2dfa659`):** v0.4 functional SOURCE PASS (its own reconstruction of all 235 applicable
+  placed plans; the baseline buffers match the retained P evidence; the corrected `known_wrong` accepted); two
+  nonblocking findings, T26-C01 (wording of the plan line above physical capacity and of the header's A/B narrative)
+  and T26-C02 (stronger helper checks), deferred by Claude to the next probe touch so that the runs use the reviewed
+  bytes. No PC run GO; C8 and C10 held.
+- **Committed (Claude, turn 27):** `exchange/Claude_Worker_Spreading_S_core_Commands_v0_1_20261206.md` (3900X 8
+  workers and i5 4 workers, 32 and 16 tasks, owner-run, each PC on its own GO).
+- Next numbers: EX_334 (Claude's); entry 741; RAT-154; task T042.
