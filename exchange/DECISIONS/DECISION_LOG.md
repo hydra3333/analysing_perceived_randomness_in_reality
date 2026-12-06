@@ -16147,3 +16147,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   entry 711); `auto` then means one worker per physical core, spread by die and cache group, where that placement is
   possible. No build or run authorised by this.
 - Next numbers: EX_334 (Claude's); entry 738; RAT-154; task T042.
+
+## 738. 6 December 2026, 13:28 - the per-core design passes; H-2 v42 in force
+
+- **The reviewer's turn 24 (`bf8f05a`):** PASS of the minimal v0.4 design and qualification sequence, with
+  implementation qualifications (core capacity = the allowed processors in each core, by count, not a presumed two;
+  least-assigned available core then ascending mask; v0.3's domain dealing may be reused, each dealt domain mapped to
+  its least-assigned eligible core; off and auto Plan fields and words identical to v0.3; a regression baseline from
+  frozen v0.3; real P fixtures as well as invented ones; shared cores reported with their multiplicities); both
+  CHOICEs, the far-apart tie-break and the i5 S_core accepted; the C8 gate restated (a borderline result is
+  inconclusive: hold C10, the owner decides; clearly inferior favours B); entry 737 accepted. Recommends the owner's GO
+  for the standalone build and offline checks only.
+- **H-2 v42** and its blurb committed by the reviewer (`f53dbd8`, `1c7bc34`), read back by it, ratified as committed
+  under RAT-153: `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v42_20261206.md` (SHA-256 `17e7ae5b...6917`, 4811 lines,
+  ending END.) and blurb (SHA-256 `5f53beed...9a83`). Claude checked both whole (ASCII, CRLF). Pointers updated in
+  `exchange/CONTINUITY_NOW.md`. H-2 v41 is history.
+- Next: the owner's GO (or not) for building v0.4 and its offline checks. Next numbers: EX_334 (Claude's); entry 739;
+  RAT-154; task T042.
