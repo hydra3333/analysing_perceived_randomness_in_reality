@@ -16365,3 +16365,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   his thermal go between its two parts; the probe kept in DEV, outside fingerprints and installs.
 - Next: the reviewer's focused recheck; then the owner's ratification and a separate build GO. Nothing is built.
 - Next numbers: EX_334 (Claude's); entry 757; RAT-154; task T042.
+
+## 757. 6 December 2026, 16:35 - the owner: the runner in VS Code runs the qualification task; a full normal run in QA
+
+- **The owner (16:29, 16:33):** development and testing in DEV go on as usual (the cloud build, then the local runner's
+  tasks through Claude Code in VS Code on his PC; "vscode has worked well for us so far"), **and the runner runs the
+  worker-spreading qualification task, its loaded steps included** (he leans to the runner, as Claude recommended);
+  then, after DEV's install, **a full normal run in QA** before PROD.
+- **What this changes in specification v0.3, section 8 (to be folded in with the reviewer's recheck):** step 3's
+  loaded commands are the runner's, not the owner's own window. The owner's emergency stop stays T037-O01, now with
+  positive identification: the job's start lines print its own process ID and every worker's, and he ends only a
+  worker whose process ID he has matched to those lines (never one chosen by name, command line or pattern); the job
+  then ends its other workers and releases its lock (exit 3). The runner never ends a process or presses Ctrl+C. The
+  machine-checked gate and his thermal go between the two parts stand. Step 6 gains the QA run: after `Install.bat QA`,
+  QA's own `Run_Research.bat` and `Run_Reports.bat` as in PROD, the start lines and temperatures watched.
+- Next numbers: EX_334 (Claude's); entry 758; RAT-154; task T042.
