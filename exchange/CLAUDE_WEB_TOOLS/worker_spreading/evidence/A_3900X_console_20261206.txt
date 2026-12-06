@@ -1,0 +1,65 @@
+(The owner's Command Prompt window on the 3900X, 6 December 2026, 11:46 to about 11:55, run A, as he attached it to the Claude web chat, unchanged.)
+
+D:\DELETE_ME\probe_3900X_S>cd /d D:\DELETE_ME\probe_3900X_S
+
+D:\DELETE_ME\probe_3900X_S>certutil -hashfile worker_spreading_probe.py SHA256
+SHA256 hash of worker_spreading_probe.py:
+049d4f4e154089fac0f3587eccbd67aa1c77b64645eea7e6da66642be04dd400
+CertUtil: -hashfile command completed successfully.
+
+D:\DELETE_ME\probe_3900X_S>where python
+C:\Users\u\AppData\Local\Programs\Python\Python315\python.exe
+C:\Users\u\AppData\Local\Programs\Python\Python314\python.exe
+C:\Users\u\AppData\Local\Microsoft\WindowsApps\python.exe
+
+D:\DELETE_ME\probe_3900X_S>python -I -B -c "import sys, struct, importlib.metadata as m; print(sys.executable); print(sys.version); print(struct.calcsize('P') * 8, 'bit'); print('numpy', m.version('numpy'), 'threadpoolctl', m.version('threadpoolctl'))"
+C:\Users\u\AppData\Local\Programs\Python\Python315\python.exe
+3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+64 bit
+numpy 2.5.5 threadpoolctl 3.8.0
+
+D:\DELETE_ME\probe_3900X_S>dir A_*.json B_*.json
+ Volume in drive D is D-DRIVE
+ Volume Serial Number is E207-5091
+
+ Directory of D:\DELETE_ME\probe_3900X_S
+
+
+ Directory of D:\DELETE_ME\probe_3900X_S
+
+File Not Found
+
+D:\DELETE_ME\probe_3900X_S>python -I -B worker_spreading_probe.py run --workers 8 --spread off --tasks 2800 --ceiling 300 --task-limit 20 --label A_off --out A_off.json
+worker_spreading_probe v0.3 (6 December 2026); run A_off
+AVAILABLE: this program may use 0xFFFFFF (0-23); cap 24; layout read and trusted
+REQUESTED: workers 8, spread off, tasks 2800, ceiling 300 s, task limit 20 s
+PLAN: workers 8: not placed: spread is off
+APPLIED:
+  worker 0 (process 20912): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 1 (process 24320): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 2 (process 26196): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 3 (process 26116): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 4 (process 11360): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 5 (process 26552): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 6 (process 5200): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 7 (process 23800): NOT PLACED (as planned); planned None; observed 0xFFFFFF (0-23) before and 0xFFFFFF (0-23) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+TASKS: given out now.
+record: D:\DELETE_ME\probe_3900X_S\A_off.json
+RESULT: COMPLETE
+ended: worker 0 exit 0, worker 1 exit 0, worker 2 exit 0, worker 3 exit 0, worker 4 exit 0, worker 5 exit 0, worker 6 exit 0, worker 7 exit 0
+tasks given out 2800, done 2800 of 2800; aggregate SHA-256 dc55afe2136dedc019ad6e10dd662ccafdd030d6f6fc82f9387796e309215e22
+elapsed 275.8 s (beyond the ceiling 0.0 s); task time median 0.81 s (shortest 0.50, longest 0.89); CPU to wall 1.00 (information only); about 1784 tasks would keep 8 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+SAMPLES: 5600; outside the worker's expected processors 0; pairs of samples from two workers on one core within 50 ms 623 (an indication only, not proof of sharing or of an idle core)
+  worker 0: logical processors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23]; cores [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  worker 1: logical processors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23]; cores [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  worker 2: logical processors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21]; cores [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  worker 3: logical processors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 21, 22]; cores [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  worker 4: logical processors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 21, 22]; cores [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  worker 5: logical processors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22]; cores [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  worker 6: logical processors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23]; cores [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  worker 7: logical processors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]; cores [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+D:\DELETE_ME\probe_3900X_S>echo EXIT %ERRORLEVEL%
+EXIT 0
+
+D:\DELETE_ME\probe_3900X_S>
