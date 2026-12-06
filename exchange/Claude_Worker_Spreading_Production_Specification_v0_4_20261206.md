@@ -255,12 +255,12 @@ before, the set call's outcome (not called with the reason, refused with the err
   is ended or proved through a handle that is not the worker's.)
 - **Nothing else in `work_pool.py` changes:** the protocol and its messages, `_worker_main`, the states, the wait, the
   natural ending, the forced ending of every non-suspect worker, the proofs of gone and the lock rules are as
-  qualified. A worker does not know it was placed. The step's `except` clauses catch `OSError` and the `ctypes`
-  errors of the five calls only, at the call; never `KeyboardInterrupt`, `PoolFatal` or `WorkersNotGone`.
-  **[R40-C01]** Any other exception in the step (a fault of this code, not of a worker) is left to `__enter__`'s
-  existing ordinary-`Exception` path, which ends the workers naturally (told to stop, proved gone) and re-raises it,
-  as for any fault of the program today: no new broad catch and no forced ending for it. The identity mark is never
-  affected: a contradiction is handled before anything else can raise.
+  qualified, with only the latch above added. A worker does not know it was placed. The step's `except` clauses
+  catch `OSError` and the `ctypes` errors of the five calls only, at the call; never `KeyboardInterrupt`,
+  `PoolFatal` or `WorkersNotGone`. **[R40-C01]** Any other exception in the step (a fault of this code, not of a
+  worker) is left to `__enter__`'s existing ordinary-`Exception` path, which ends the workers naturally (told to
+  stop, proved gone) and re-raises it, as for any fault of the program today: no new broad catch and no forced
+  ending for it. The identity mark is never affected: a contradiction is handled before anything else can raise.
 - **C4 (accepted with C02): no change to the worker's code.** The process's mask is read back through its handle once,
   at the start (startup-only assurance: placement is not monitored during the run). The suite's Windows-only tests
   read the mask from inside every placed worker (section 7). **C5 (accepted):** no read-back at the end of a run.
@@ -320,10 +320,10 @@ as `workers` is) and a contradicted handle identity (section 4.2: exit 5, the lo
   marks of a rebuild, the fingerprint and inventory fields an install or rebuild legitimately changes); the job log's
   operational fields (times, the new placement key) and the console are not compared. No blanket exemption beyond
   those.
-- **Fingerprints:** the engine's (`settings.py`, `work_pool.py`, `research_job.py`, the new module) and the reporting
-  part's (`report_job.py`) change: each tree's first job after its install rebuilds; one rebuild a tree covers the
-  multiprocessing build and this. **Changing `workers` or `spread` alone changes no fingerprint and causes no rebuild**
-  **[C02]**.
+- **Fingerprints:** the engine's (`settings.py`, `work_pool.py`, `tree_lock.py` [R40-B01], `research_job.py`, the new
+  module) and the reporting part's (`report_job.py`) change: each tree's first job after its install rebuilds; one
+  rebuild a tree covers the multiprocessing build and this. **Changing `workers` or `spread` alone changes no
+  fingerprint and causes no rebuild** **[C02]**.
 - **`work_pool.py` leaves blob `4da129c2`:** its Windows gate is run again (section 8). `ov1_numeric.py`, the
   canonical encoding and the updater's folder are not touched; the task's first step checks them.
 - **The manual:** its "Worker processes" section gains the placement paragraph and the recommendations (section 6);

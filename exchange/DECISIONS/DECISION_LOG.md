@@ -16380,3 +16380,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   machine-checked gate and his thermal go between the two parts stand. Step 6 gains the QA run: after `Install.bat QA`,
   QA's own `Run_Research.bat` and `Run_Reports.bat` as in PROD, the start lines and temperatures watched.
 - Next numbers: EX_334 (Claude's); entry 758; RAT-154; task T042.
+
+## 758. 6 December 2026, 17:20 - worker spreading: the reviewer's turn 40; specification v0.4 written on Opus; turn 41
+
+- **The reviewer's turn 40 (`0a13608`):** CONDITIONAL PASS of v0.3, substantially improved; one narrow blocker
+  R40-B01 (a second interrupt must never undo the kept lock after a contradicted handle); clarifications R40-C01 to
+  C04; the owner's direction of entry 757 accepted (the local runner in VS Code runs the qualification task, loaded
+  steps included; his emergency stop by a positively identified worker; the full normal run in QA before PROD); the
+  DEV-only tester accepted; all other design choices settled.
+- **Written (Claude, on Opus):** `exchange/Claude_Worker_Spreading_Production_Specification_v0_4_20261206.md`, v0.3
+  with a short normative amendment (its section 12): the latch from the contradiction to the lock (`on_unproved`; the
+  lock's `keep_now()`; both jobs end with exit 5 whatever exception travels; `tree_lock.py` joins the changed files);
+  the wording of exit 5 and the owner's rule before removing a kept lock; section 8.3 for the runner route; the QA run;
+  the 10-worker pairing words; the maker archival only. Claude's turn 41. (Commit `a6f3b7f` carried the paper alone,
+  without two small edits, by a slip; the next commit completes it with these records.)
+- Next: the reviewer's focused recheck; then the owner's ratification and a separate build GO. Nothing is built.
+- Next numbers: EX_334 (Claude's); entry 759; RAT-154; task T042.
