@@ -16551,3 +16551,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   patterns. TASK_T035's program and REHEARSAL_HELPER unchanged; no production code changed. Claude's turn 51; next to
   write: the reviewer's focused recheck. No GO is asked of the owner yet.
 - Next numbers: EX_334 (Claude's); entry 769; RAT-155; task T043.
+
+## 769. 6 December 2026, 23:54 - TASK_T042: the owner agrees option O01, with a forced power-off as the last resort
+
+- **The owner's decision (23:54), on Claude's recommendation:** O01 is agreed for TASK_T042. When no worker's PID
+  can be matched positively (part (a); a loaded run before its start lines; a PID that cannot be matched) and the heat
+  demands it at once, the owner shuts the PC down himself: normally Start, Shut down; and, as an emergency
+  power-off, by pressing and holding the power button if that is what it takes. Claude's advice with it: the safe
+  shutdown first; the held power button only if Windows does not respond quickly enough or a reading keeps climbing
+  towards the danger point (a forced power-off can leave half-written files, which here can only be in the scratch
+  folder: nothing writes the real DEV tree or the repository during the runs). Either is a STOP of the task (its
+  "any power-off, chosen or not"); never the runner's act, never automatic.
+- Given ahead of the GO for the reviewer's recheck of T042 r1 (turn 52) to take into account; the task's O01 text
+  names the safe shutdown and its STOP rule already covers any power-off. The run GO itself is still to be asked.
+- Next numbers: EX_334 (Claude's); entry 770; RAT-155; task T043.
