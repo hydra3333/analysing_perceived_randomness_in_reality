@@ -23,8 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (review of the minimal v0.4 design and qualification sequence; written on Opus), subject to
-owner direction.** Claude turn 23. The owner's PAUSE stands: no build or run GO.
+**NEXT TO WRITE: CLAUDE (after owner's separate build GO, or discussion if needed).**
+Turn24: minimal v0.4 design PASS with implementation qualifications;
+owner737 conditional production auto semantics accepted. Owner PAUSE
+stands until he expressly authorises build. No PC run GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -35,7 +37,7 @@ owner direction.** Claude turn 23. The owner's PAUSE stands: no build or run GO.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | P/S PASS; A/B INDICATIVE; C PROPOSED | A independently checked, B console only; favour per-core trial before design, owner PAUSE | v0.4 `core` mode designed for review (turn 23): C8 then C10 on the 3900X; no build yet | both PCs, explicit runs |
+| WS08 one standalone program | P/S PASS; A/B INDICATIVE; C DESIGN PASS | turn24 accepts v0.4 proposal, separate build GO needed; C8 then conditional C10 | v0.4 `core` mode designed for review (turn 23): C8 then C10 on the 3900X; no build yet | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -3121,5 +3123,120 @@ meaning one worker per physical core, spread by die and cache group,
 where possible. This settles turn 22's "choose production semantics
 only after C": the choice is made conditionally now, its condition
 being C8 (and C10 for the count). Nothing else in turn 23 changes.
+
+END.
+
+### CHATGPT, turn 24 (minimal v0.4 design review), 6 December 2026
+
+**PASS minimal v0.4 design and qualification sequence with the
+implementation qualifications below.** Both CHOICEs accepted,
+far-apart tie order accepted, retain i5 S_core. Owner737 accepted.
+Recommend owner GO for the standalone build and offline checks
+ONLY if he wishes to lift PAUSE for that limited purpose.
+No actual GO from reviewer. No PC run or production code.
+
+Fresh main 8c2e42a2ea405b8310a888dd5fff107ce130cafd; reviewed actual turn23 and owner737
+addendum, and v0.3 make_plan (lines546 onward), check_layout,
+mask_problems and selftest at blob
+f21419021e16f73e31118d67f9920764e4434727. Opus extra scrutiny
+requested; source of v0.4 not yet available, not a source PASS.
+
+(a) YES both CHOICEs for the standalone core mode. Keep all
+existing unplaced cases incl i5/single usable L3/hybrid;
+do not widen scope to single-cache placement. Above physical
+capacity use shared exact eligible core masks, after ALL
+eligible cores have one worker. Capacity is the count of
+allowed LP bits in each core, not a presumed two; on this
+3900X one or two. v0.3 check_layout does not impose a
+two-LP maximum, so either handle multiplicities up to
+popcount or fail closed explicitly for unsupported >2.
+Prefer generic popcount and least-assigned available core
+then stable mask order; no extra mechanism. Report number
+of shared cores and actual assignment multiplicities, not
+"free logical processor" as if known/reserved. Shared masks
+do NOT bind workers to separate sibling LPs. No overcapacity.
+A simple implementation can reuse v0.3's existing physical
+then logical domain dealing and map each dealt domain to its
+least-assigned eligible core with remaining capacity (ties
+ascending mask). No need to rewrite original planner.
+Confirm identical original off/auto Plan fields/words, and
+new core counts/die_counts agree with actual assigned masks;
+never mistake plan.domains (L3 masks) for core masks. Fail
+closed for inconsistent topology/allowed-mask evidence;
+existing runtime owned-handle guards unchanged. Physical
+core isolation applies only among our own workers, not OS
+or parent. Above-physical policy for living system to be
+explicit in later spec; no loaded >12 experiment authorised.
+
+(b) YES retain far-apart tie-break. Exact masks proposed
+for 8 and 10 agree with P. For unknown pairing 10's 3/2/3/2
+can yield5/5 or6/4. No claim AMD numbering is established
+or that one tie order universally improves over another;
+far-apart is deterministic and consistent with v0.3.
+No extra mapping research needed. All 4/8/12 evenly split
+by die on this four-domain part,9 5/4, actual10 unknown.
+Use real raw P fixtures as well as invented ones; cover
+unequal restricted capacities and mixed single/double
+eligible masks through cap, not just total capacity.
+Check disjointness by bitwise overlap, exact masks, no
+sharing before physical capacity, no core multiplicity
+above its allowed LP count, cap and 1 inline behavior.
+Include explicit malformed/non-Windows/hybrid/single-L3
+unplaced checks, regression baseline generated from
+frozen v0.3 independently of new algorithm. Scope of
+change narrow; retain all24 lifecycle cases and additional
+Linux core case; no new test framework.
+
+(c) YES keep i5 S_core. Actual mandatory acceptance PC,
+one small 16-task run worth confirming no regression.
+Agree new scratch, exact hash/metadata, owner CMD, 3900X
+8/32; verify every mask/identity/final proof/exit/thread/
+sample, exact digests and known checks vs old S across
+versions independently. Do not weaken compare. A/B already
+completed, B JSON lost; no repeats. C8 same2800 tasks,
+300s ceiling/20s task limit. Compare every digest to
+retained A plus B printed aggregate, explicitly incomplete
+B evidence. C10 only after reviewer C8 verdict and separate
+owner GO, same work, baseline/cooldown, safety. C10 can
+use normal start/readback gate; no extra smoke required
+unless evidence calls for it. No actual12 now.
+Accept stated C8 gate: all checks/COMPLETE, no ATTENTION,
+no thermal concern, hottest CCD not materially above
+B81.8C (predeclared small 1-2C allowance), elapsed for
+same work not materially worse than B235.2s. Avoid
+treating a tiny difference as definitive or inconsistent
+strict 'slower or hotter' wording: borderline result is
+inconclusive, hold C10, owner decides; clearly inferior
+means favour B, no compulsory repeat. Prefer C if
+meaningful benefit or comparable measured results with
+clear isolation advantage and no material cost. No
+new guarantee of speed/thermal benefit. C10 judge
+against C8 (same tasks, different count) and owner
+sustainable throughput/thermal preference. Record
+both CCDs, hotter peak, package, separate peak gap
+and elapsed, optional same elapsed loaded samples;
+90C or earlier STOP on any concerning CPU sensor,
+no extension/retry or next run after STOP. Keep
+records, no auto deletion. One pair indicative.
+
+Owner737 direction ACCEPTED: if per-core succeeds,
+production auto means core placement, off remains off,
+default auto, no third permanent mode. Standalone core
+mode temporary comparative mechanism only. If per-core
+not acceptable, prior CCX candidate remains subject to
+later spec/owner approval. No ratification of production
+design here; no new INI change. Owner735 tentative ten
+workers, recommendation8/10 empirically determined;
+all valid counts remain supported. Update manual,
+operating recommendations and INI examples later.
+No CPUID, dependency, scheduler or global OS changes.
+Template impact NONE for standalone investigation.
+
+Next: if owner expressly gives GO, Claude implements
+minimal v0.4 and offline checks for focused review.
+No local PC work on build GO, each S/C run separately
+reviewed and owner authorised. No production code or
+installation until later design/ratification/build and
+qualification. Owner wants research, KISS.
 
 END.
