@@ -1,0 +1,68 @@
+(The owner's Command Prompt window on the 3900X, 6 December 2026, 14:08 to 14:09, S_core with probe v0.4, as he pasted
+it into the Claude web chat in two parts, joined here in order without change.)
+
+D:\DELETE_ME\probe_3900X_S>cd ..
+
+D:\DELETE_ME>mkdir D:\DELETE_ME\probe_3900X_C
+
+D:\DELETE_ME>cd /d D:\DELETE_ME\probe_3900X_C
+
+D:\DELETE_ME\probe_3900X_C>copy "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\worker_spreading\worker_spreading_probe.py" .
+        1 file(s) copied.
+
+D:\DELETE_ME\probe_3900X_C>certutil -hashfile worker_spreading_probe.py SHA256
+SHA256 hash of worker_spreading_probe.py:
+cf6a37b379d4e045df942f671d186d5e6b9da44de6fc4a93f9360738d94bbf57
+CertUtil: -hashfile command completed successfully.
+
+D:\DELETE_ME\probe_3900X_C>where python
+C:\Users\u\AppData\Local\Programs\Python\Python315\python.exe
+C:\Users\u\AppData\Local\Programs\Python\Python314\python.exe
+C:\Users\u\AppData\Local\Microsoft\WindowsApps\python.exe
+
+D:\DELETE_ME\probe_3900X_C>python -I -B -c "import sys, struct, importlib.metadata as m; print(sys.executable); print(sys.version); print(struct.calcsize('P') * 8, 'bit'); print('numpy', m.version('numpy'), 'threadpoolctl', m.version('threadpoolctl'))"
+C:\Users\u\AppData\Local\Programs\Python\Python315\python.exe
+3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+64 bit
+numpy 2.5.5 threadpoolctl 3.8.0
+
+D:\DELETE_ME\probe_3900X_C>dir S_core*.json
+ Volume in drive D is D-DRIVE
+ Volume Serial Number is E207-5091
+
+ Directory of D:\DELETE_ME\probe_3900X_C
+
+File Not Found
+
+D:\DELETE_ME\probe_3900X_C>python -I -B worker_spreading_probe.py run --workers 8 --spread core --tasks 32 --ceiling 60 --task-limit 20 --label S_core --out S_core.json
+worker_spreading_probe v0.4 (6 December 2026); run S_core
+AVAILABLE: this program may use 0xFFFFFF (0-23); cap 24; layout read and trusted
+REQUESTED: workers 8, spread core, tasks 32, ceiling 60 s, task limit 20 s
+PLAN: workers 8: one per physical core; cores 0 6 3 9 1 7 4 10; per cache group 2 2 2 2; by die: no credible die records; every cache group has the same count
+APPLIED:
+  worker 0 (process 24240): VERIFIED; planned 0x000003 (0-1); observed 0x000003 (0-1) before and 0x000003 (0-1) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 1 (process 22624): VERIFIED; planned 0x003000 (12-13); observed 0x003000 (12-13) before and 0x003000 (12-13) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 2 (process 24340): VERIFIED; planned 0x0000C0 (6-7); observed 0x0000C0 (6-7) before and 0x0000C0 (6-7) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 3 (process 4252): VERIFIED; planned 0x0C0000 (18-19); observed 0x0C0000 (18-19) before and 0x0C0000 (18-19) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 4 (process 22456): VERIFIED; planned 0x00000C (2-3); observed 0x00000C (2-3) before and 0x00000C (2-3) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 5 (process 8564): VERIFIED; planned 0x00C000 (14-15); observed 0x00C000 (14-15) before and 0x00C000 (14-15) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 6 (process 3944): VERIFIED; planned 0x000300 (8-9); observed 0x000300 (8-9) before and 0x000300 (8-9) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+  worker 7 (process 21160): VERIFIED; planned 0x300000 (20-21); observed 0x300000 (20-21) before and 0x300000 (20-21) after importing NumPy 2.5.5; libraries openblas 0.3.34.237.2 threads 1
+TASKS: given out now.
+record: D:\DELETE_ME\probe_3900X_C\S_core.json
+RESULT: COMPLETE
+ended: worker 0 exit 0, worker 1 exit 0, worker 2 exit 0, worker 3 exit 0, worker 4 exit 0, worker 5 exit 0, worker 6 exit 0, worker 7 exit 0
+tasks given out 32, done 32 of 32; aggregate SHA-256 62ae783e9dbfe09f3c7dcd91d512eb64b9d1e1759011e7daec839c115331ade0
+elapsed 3.0 s (beyond the ceiling 0.0 s); task time median 0.52 s (shortest 0.51, longest 0.54); CPU to wall 1.00 (information only); about 2778 tasks would keep 8 workers busy for 3 minutes at this median (a suggestion: the owner fixes the count)
+SAMPLES: 64; outside the worker's expected processors 0; pairs of samples from two workers on one core within 50 ms 0 (an indication only, not proof of sharing or of an idle core)
+  worker 0: logical processors [1]; cores [0]
+  worker 1: logical processors [12, 13]; cores [6]
+  worker 2: logical processors [6, 7]; cores [3]
+  worker 3: logical processors [18, 19]; cores [9]
+  worker 4: logical processors [2]; cores [1]
+  worker 5: logical processors [14, 15]; cores [7]
+  worker 6: logical processors [9]; cores [4]
+  worker 7: logical processors [20, 21]; cores [10]
+
+D:\DELETE_ME\probe_3900X_C>echo EXIT %ERRORLEVEL%
+EXIT 0
