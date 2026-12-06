@@ -1,0 +1,55 @@
+Offline checks of TASK_T042_gate.py r1 (blob 40cad7c5a9c31e1f98e6a2a7f4fef330642a9a74), 6 December 2026, in the cloud
+(Python 3.15.0b4, Linux; invented text and invented folders only; temporary folder shown as <temp>).
+Command: python -B exchange/CLAUDE_WEB_TOOLS/worker_spreading_build/t042_gate_offline_checks.py .
+
+PASS: gate-a good: exit 0 (expected 0); locks in the task folder: [] | GATE A: PASS
+PASS: gate-a suite total 1206: exit 1 (expected 1); NOT SHOWN: suite.txt TESTS RUN 1207 clean: 0 matching lines, not 1 | NOT SHOWN: suite.txt Ran 1207: 0 matching lines, not 1
+PASS: gate-a suite total 0: exit 1 (expected 1); NOT SHOWN: suite.txt TESTS RUN 1207 clean: 0 matching lines, not 1 | NOT SHOWN: suite.txt Ran 1207: 0 matching lines, not 1
+PASS: gate-a suite one skipped: exit 1 (expected 1); NOT SHOWN: suite.txt TESTS RUN 1207 clean: 0 matching lines, not 1 | NOT SHOWN: suite.txt OK: 0 matching lines, not 1
+PASS: gate-a suite two summaries: exit 1 (expected 1); NOT SHOWN: suite.txt TESTS RUN 1207 clean: 2 matching lines, not 1 | NOT SHOWN: suite.txt: 2 TESTS RUN lines, not 1
+PASS: gate-a suite no OK: exit 1 (expected 1); NOT SHOWN: suite.txt OK: 0 matching lines, not 1
+PASS: gate-a strict missing a named test: exit 1 (expected 1); NOT SHOWN: strict.txt TEST test_research_worker_placement.WindowsPlacement.test_every_worker_reads_its_own_planned_core: 0 matching lines, not 1
+PASS: gate-a strict missing reports at 8: exit 1 (expected 1); NOT SHOWN: strict.txt reports equality at 8: 0 matching lines, not 1
+PASS: gate-a strict 0 runs asserted: exit 1 (expected 1); NOT SHOWN: strict.txt research job equality at 10: 0 matching lines, not 1 | NOT SHOWN: strict.txt reports equality at 10: 0 matching lines, not 1
+PASS: gate-a strict one mask round at 10: exit 1 (expected 1); NOT SHOWN: strict.txt every worker at 10: 0 matching lines, not 1
+PASS: gate-a strict summary 5 tests: exit 1 (expected 1); NOT SHOWN: strict.txt the strict summary: 0 matching lines, not 1
+PASS: gate-a strict last line not PASS: exit 1 (expected 1); NOT SHOWN: strict.txt: a NOT SHOWN, STRICT: FAIL or STOP: line | NOT SHOWN: strict.txt: the last line is not STRICT: PASS
+PASS: gate-a wrong fingerprint: exit 1 (expected 1); NOT SHOWN: identity.txt engine: 0 matching lines, not 1
+PASS: gate-a identity not PASS: exit 1 (expected 1); NOT SHOWN: identity.txt IDENTITY: PASS: 0 matching lines, not 1
+PASS: gate-a wrong blob (work_pool): exit 1 (expected 1); NOT SHOWN: repository.txt: the blobs or the commit are not as reviewed
+PASS: gate-a wrong blob (this program): exit 1 (expected 1); NOT SHOWN: repository.txt: the blobs or the commit are not as reviewed
+PASS: gate-a wrong DEV commit: exit 1 (expected 1); NOT SHOWN: repository.txt: the blobs or the commit are not as reviewed
+PASS: gate-a lock left: exit 1 (expected 1); NOT SHOWN: a lock was left
+PASS: check-applied good: exit 0 (expected 0); job process: 3900; worker process IDs: 10, positive 10, distinct 10, the job's among them 0 | APPLIED CHECK: PASS
+PASS: check-applied 11 entries, one duplicate: exit 1 (expected 1); NOT SHOWN: the worker process IDs (want exactly 10, positive, distinct, none the job's)
+PASS: check-applied 10 entries, one duplicate: exit 1 (expected 1); NOT SHOWN: the worker process IDs (want exactly 10, positive, distinct, none the job's)
+PASS: check-applied 9 entries: exit 1 (expected 1); NOT SHOWN: the worker process IDs (want exactly 10, positive, distinct, none the job's)
+PASS: check-applied a zero process ID: exit 1 (expected 1); NOT SHOWN: the worker process IDs (want exactly 10, positive, distinct, none the job's)
+PASS: check-applied the job among the workers: exit 1 (expected 1); NOT SHOWN: the worker process IDs (want exactly 10, positive, distinct, none the job's)
+PASS: check-applied spread by default: exit 1 (expected 1); NOT SHOWN: the WORKERS line (want 10 workers and spread auto, both from ENVIRONMENT.ini, and the job's process ID)
+PASS: check-applied workers by default: exit 1 (expected 1); NOT SHOWN: the WORKERS line (want 10 workers and spread auto, both from ENVIRONMENT.ini, and the job's process ID)
+PASS: check-applied no job process ID: exit 1 (expected 1); NOT SHOWN: the WORKERS line (want 10 workers and spread auto, both from ENVIRONMENT.ini, and the job's process ID)
+PASS: check-applied 8 workers: exit 1 (expected 1); NOT SHOWN: the WORKERS line (want 10 workers and spread auto, both from ENVIRONMENT.ini, and the job's process ID)
+PASS: check-applied UNVERIFIED: exit 1 (expected 1); NOT SHOWN: the APPLIED line (want 10 of 10 workers VERIFIED, with their processes)
+PASS: check-applied 22 of 24 usable: exit 1 (expected 1); NOT SHOWN: the AVAILABLE line (want the whole 3900X: 24 of 24, 12 cores, 4 cache groups)
+PASS: check-applied another plan: exit 1 (expected 1); NOT SHOWN: the REQUESTED line (want the 3900X's plan for 10 workers)
+PASS: check-applied two APPLIED lines: exit 1 (expected 1); NOT SHOWN: 2 APPLIED: lines, not 1
+PASS: check-applied out of order: exit 1 (expected 1); NOT SHOWN: the start lines are not in the order WORKERS, AVAILABLE, REQUESTED, APPLIED
+PASS: check-applied no AVAILABLE line: exit 1 (expected 1); NOT SHOWN: 0 AVAILABLE: lines, not 1
+PASS: settings good (2 workers: the cloud has 2 processors): exit 0 (expected 0); read by the tree's own settings module: role DEV; workers 2; spread auto; origins ('from ENVIRONMENT.ini', 'from ENVIRONMENT.ini') | SETTINGS PASS
+PASS: the file written has 13 CRLF lines, spread after workers
+PASS: settings again (the file is no longer the seed's): exit 1 (expected 1); STOP: <temp>/DELETE_ME/a_p_r_i_r/T042/q10_DEV/ENVIRONMENT.ini is not the twelve lines the seed writes for 2 workers: nothing written
+PASS: settings with another workers count than the seed's: exit 1 (expected 1); STOP: <temp>/DELETE_ME/a_p_r_i_r/T042/q10_DEV/ENVIRONMENT.ini is not the twelve lines the seed writes for 10 workers: nothing written
+PASS: settings outside the scratch folder: exit 2 (expected 2); STOP: refused: <temp>/elsewhere/q10_DEV is not under <temp>/DELETE_ME: this program writes nowhere else.
+PASS: outside-snapshot: exit 0 (expected 0); snapshot kept: <temp>/DELETE_ME/a_p_r_i_r/T042/outside_before.json | SNAPSHOT MADE
+PASS: outside-compare unchanged: exit 0 (expected 0); the real DEV tree against the snapshot: 4 files then, 4 now; added 0, removed 0, changed 0 | OUTSIDE: UNCHANGED
+PASS: outside-compare, a lock written (outside the scope: not seen): exit 0 (expected 0); the real DEV tree against the snapshot: 4 files then, 4 now; added 0, removed 0, changed 0 | OUTSIDE: UNCHANGED
+PASS: outside-compare, a method flag changed: exit 1 (expected 1); OUTSIDE: CHANGED | STOP: the real DEV tree changed during the task
+PASS: outside-snapshot again: exit 0 (expected 0); snapshot kept: <temp>/DELETE_ME/a_p_r_i_r/T042/outside_before.json | SNAPSHOT MADE
+PASS: outside-compare, REPORT_SETTINGS.ini appeared: exit 1 (expected 1); OUTSIDE: CHANGED | STOP: the real DEV tree changed during the task
+ALL CASES AS EXPECTED
+
+Format alignment (the strict harness's real output in the cloud, where nothing can be placed, against gate-a's patterns):
+strict-tests exit 1, STRICT: FAIL (as expected off Windows: 2 tests failed unplaced at 2 workers, 4 skipped).
+Patterns matched by that real output: research job equality at 1, reports equality at 1 (1 line each);
+every other pattern 0 (its line printed NO, FAILED or SKIPPED there). So gate-a's patterns match what the harness prints.

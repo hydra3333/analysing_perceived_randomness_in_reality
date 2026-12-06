@@ -16524,3 +16524,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the task file alone by a slip; the next commit adds the turn and these records). Next to write: the reviewer's task
   review. No GO is asked of the owner yet.
 - Next numbers: EX_334 (Claude's); entry 768; RAT-155; task T043.
+
+## 768. 6 December 2026, 23:50 - worker spreading: T042 CONDITIONAL (turn 50); `spread = auto` explicit; T042 r1
+
+- **The owner's direction (given to the reviewer during its turn 50, 23:28; recorded here as the owner's
+  decision):** every tree names its spread explicitly: the scratch tree of TASK_T042 has `spread = auto` in its
+  ENVIRONMENT.ini, and so will the real trees. On the 3900X the owner sets `workers = 10` and `spread = auto` by
+  hand in DEV, QA and PROD; on the i5-4670 `workers = 4` and `spread = auto` (left unplaced there by the one-L3
+  rule). It supplements entry 751; no code changes: a file without the line still means `auto`. Settings stay each
+  tree's own and are never copied between trees; changing the count or the spread alone needs no rebuild. To carry
+  into the install tasks and the manual's examples when they are next written.
+- **The reviewer's turn 50 (`717d86d`):** CONDITIONAL TASK PASS of T042 r0; the FINAL BUILD PASS of `b133e8d`
+  stands; the structure, the strict harness and the reuse of TASK_T035's proof accepted. Open: R50-B01 (write the
+  explicit spread in a T042-specific step, TASK_T035's program unchanged; check the configured origins); R50-B02
+  (gate A to check the kept outputs exactly: blobs, fingerprints, the suite's 1207, every line of the strict
+  evidence; check-applied to parse the job's PID and require exactly 10 positive distinct worker PIDs, none the
+  job's, the four start lines once each in order); C01 (all 24 processors up front, the AVAILABLE line checked;
+  estimates; exit 3 or 5 after a worker stop, the runner never removing a kept lock); C02 (the outside check's scope
+  and its limit stated; method flags included); C03 (step references, one command at a time, `-B` on the report's
+  commit, exact STOP lines). The answer to question 2: the owner-only safe shutdown when no PID can be matched must be
+  put to the owner for agreement with the GO. Question 3: names, sizes and times accepted, the limit stated.
+- **Written (Claude, on Opus):** TASK_T042.md r1 (blob `43657294`) and TASK_T042_gate.py r1 (blob `40cad7c5`), with
+  owner option O01 (the safe shutdown) to be agreed with the GO; offline checks of the gate on invented text and
+  folders, 45 of 45 as expected (`exchange/CLAUDE_WEB_TOOLS/worker_spreading_build/t042_gate_offline_checks.py` and
+  its output `..._output_r1_20261206.txt`), and the strict harness's real cloud output matched against the gate's
+  patterns. TASK_T035's program and REHEARSAL_HELPER unchanged; no production code changed. Claude's turn 51; next to
+  write: the reviewer's focused recheck. No GO is asked of the owner yet.
+- Next numbers: EX_334 (Claude's); entry 769; RAT-155; task T043.
