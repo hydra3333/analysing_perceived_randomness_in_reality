@@ -16823,3 +16823,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `..._H2_v44_20261207_introductory_blurb.md` (SHA-256 `4abd2002abd84eda9d2ae0d263c78f6ba5a5eadc3bfc518572a13a2997e60763`). It replaces H-2 v43 (entry 763).
 - **Asked of the owner:** his separate GO to run T038 part A r1 exactly, unattended (U01).
 - Next numbers: EX_334 (Claude's); entry 786; RAT-155; task T043.
+
+## 786. 7 December 2026, 09:50 - the owner's GO: TASK_T038 part A r1, unattended (U01)
+
+- **The owner's GO (09:49), his word:** "go": run TASK_T038 part A r1 exactly as written, unattended (U01, entry 784),
+  on the 3900X, by the local runner in a new VS Code conversation (`Do inbox\TASK_T038.md (U01 agreed)`). Nothing
+  else is authorised by it: no install, no run in DEV, QA or PROD.
+- Next: the runner's report `outbox/REPORT_T038.md`, pushed by the owner; Claude's and the reviewer's review of it.
+- Next numbers: EX_334 (Claude's); entry 787; RAT-155; task T043.
