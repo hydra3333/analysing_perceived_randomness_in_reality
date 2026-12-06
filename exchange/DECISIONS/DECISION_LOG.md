@@ -16298,3 +16298,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the revised production specification and an efficient qualification plan, for joint review, preserving
   the established scientific and operational safeguards. No production build or install GO.
 - Next numbers: EX_334 (Claude's); entry 752; RAT-154; task T042.
+
+## 752. 6 December 2026, 15:25 - H-1 v40 installed (RAT-153), written on Opus
+
+- **The owner (15:13):** "the fable limit resets in 2 days time, so yes to opus now please. yes bring forward H-1
+  refresh to right now." The refresh he had put after the installs (entry 704) is brought forward.
+- **Installed and ratified as committed under RAT-153** (entry 705, scope entry 712): H-1 v40,
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v40.md` (SHA-256 `cbabde02230947cb...`) and its blurb
+  (`69527cb5b3aa9829...`); working copies in `exchange/HANDOVER_2026_12_06/`. Written on Opus. It replaces H-1 v38
+  (RAT-146); the v39 candidate of 5 December was never ratified and is superseded. It covers C05's real-data part,
+  T039, the worker-spreading investigation and the owner's decision of entry 751, and names the next deliverable: the
+  revised production specification for worker spreading and an efficient qualification plan, for joint review, on
+  Opus (the reviewer told to be extra vigilant).
+- Next numbers: EX_334 (Claude's); entry 753; RAT-154; task T042.

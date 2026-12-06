@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 6 December 2026 (entry 751: worker spreading: the standalone investigation is COMPLETE (reviewer turn 36); the owner decided: production `spread = auto` uses one worker per physical core; recommended counts 3900X 10, i5-4670 4, set in each tree's ENVIRONMENT.ini; absent `workers` falls back to 2; all counts supported; next the revised production specification and qualification plan for joint review; the installs wait for it; H-2 v42 in force (RAT-153); H-1 after the installs).
+**Last updated:** 6 December 2026 (entry 752: H-1 v40 installed, ratified as committed (RAT-153), written on Opus. Entry 751: worker spreading: the standalone investigation is COMPLETE (reviewer turn 36); the owner decided: production `spread = auto` uses one worker per physical core; recommended counts 3900X 10, i5-4670 4, set in each tree's ENVIRONMENT.ini; absent `workers` falls back to 2; all counts supported; next the revised production specification and qualification plan for joint review; the installs wait for it; H-2 v42 in force (RAT-153)).
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
@@ -63,7 +63,7 @@ backup of a pool-fatal or owner-stopped run (entry 660); backups otherwise as th
 (`exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`), the reviewer's CONDITIONAL PASS (TPC-01 to
 TPC-09), Claude's turn 9 owed. **His PC:** all three trees hold 64 methods a game in 24 families (entry 648; launchers
 `fed386e4b980`); results through Powerball 1593 and Oz Lotto 1711; Powerball 1594 comes with PROD's next job; the whole
-suite passed on Windows at S1 (entry 672). Handovers: H-1 v38 (RAT-146, entry 684); H-2 v42 (RAT-153, entry 738). (This
+suite passed on Windows at S1 (entry 672). Handovers: H-1 v40 (RAT-153, entry 752); H-2 v42 (RAT-153, entry 738). (This
 paragraph replaced a stack of earlier status paragraphs on 4 December; Git keeps them.)
 
 ## For the owner: NOW
@@ -164,9 +164,11 @@ history and the decision log, entries 537 to 602.)
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v38** (RAT-146, entry 684): `doc/HANDOVER/Claude_Primary_Handover_H1_v38.md` (SHA-256
-  `dbaac12110d1e552f1abc81780de0698dda7f995b8402ae9f5d31661a6d8fd87`) and its blurb beside it (SHA-256
-  `9b4a1d2e71a373d871e75ce4787b2cd2ded41f73233fb666b645d8271be356e7`). H-1 v37 (RAT-144) is history.
+- **For Claude: H-1 v40** (ratified under RAT-153 as committed, entry 752; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v40.md` (SHA-256
+  `cbabde02230947cbe07c14f3b89f5ed64b7d076e4a1ee2d0a08032affa3684b3`) and its blurb beside it (SHA-256
+  `69527cb5b3aa9829249d1211fae20074dce6ac6a01461c12f2e5788bee0f73f7`). H-1 v38 (RAT-146) is history; the v39
+  candidate of 5 December (`exchange/HANDOVER_2026_12_05/`) was never ratified.
 - **For the reviewer: H-2 v42** (ratified under RAT-153 as committed, entry 738; `f53dbd8`, blurb `1c7bc34`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v42_20261206.md` (SHA-256
   `17e7ae5bcb74c901d9b714a4976b536a3e441ea7c3624c2f528ce9ca7efb6917`) and its blurb beside it (SHA-256
