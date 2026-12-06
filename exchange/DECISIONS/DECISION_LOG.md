@@ -16451,3 +16451,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's review of the build; corrections; FINAL PASS. Then the qualification task (RAT-154 8.3) for
   review, then the owner's GO. Nothing has run on the owner's PC.
 - Next numbers: EX_334 (Claude's); entry 763; RAT-155; task T042.
+
+## 763. 6 December 2026, 18:40 - the reviewer's turn 44 (build CONDITIONAL PASS); its chat ended; H-2 v43 by Claude
+
+- **The reviewer's turn 44 (`5db2f02`):** CONDITIONAL BUILD PASS of RAT-154's build `1765d51`: the parser and planner
+  transfer accepted (all 226 plans reconstructed independently), the tester's five files exact, the latch route sound
+  on ordinary main-thread execution. Open: R44-B01 (placed invented-tree science and report equality at 1/2/4/8/10
+  not implemented; every-PID coverage at 10), R44-B02 (the clean-up handoff tests; inherited-lock seams; no suspect
+  exitcode read; own-process cleanup), R44-C01 to C04. NEXT TO WRITE: Claude (focused corrections).
+- **The owner (18:30):** the reviewer chat then reached its maximum length; he asked Claude to bring the reviewer's
+  handover up to date and give the blurb, to induct a new reviewer chat (the owner's one specific change to the
+  reviewer's files).
+- **Installed and ratified as committed under RAT-153:** H-2 v43,
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v43_20261206.md` (SHA-256 `50908fcddab32c62...`) and its blurb
+  (`663455baa60e5d26...`), written by Claude at the owner's request: v42 kept whole; its 6X and section 7 made
+  historical (7O); a new live 6Y (the investigation's results, the owner's decisions 751/757/759, RAT-154, the build
+  and turn 44's findings) and a new section 7. Working copies in `exchange/HANDOVER_2026_12_06/`. It replaces H-2 v42.
+- Next: the new reviewer chat's takeover; Claude's focused corrections for turn 44. Next numbers: EX_334 (Claude's);
+  entry 764; RAT-155; task T042.
