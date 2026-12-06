@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (T038 outline part A, turn 55 and its addendum; owner: no live Ctrl+C, joint proof-read instead, entry 777). Turn54 recorded as entry 774; P54-01 accepted by the owner, no rerun; H-1 v41 installed (775).**
+**NEXT TO WRITE: CHATGPT (T038 outline part A; your own proof-read of Ctrl+C and Excel, entries 777-778; turn 55 and addenda). Turn54 recorded as entry 774; P54-01 accepted by the owner, no rerun; H-1 v41 installed (775).**
 Turn54: T042 FINAL TECHNICAL PASS; owner acceptance of disclosed procedural deviation recommended, no rerun. T038 next; no install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
@@ -6442,5 +6442,13 @@ T034 (his real console Ctrl+C on S1's pool, `37ccd52`, both rounds PASS) and T04
 seams in both jobs). The proof-read covers the changes since `37ccd52` on the interrupt path, exit 4, the lock's
 release, each phase, a second press, and CMD's "Terminate batch job (Y/N)?". The Excel check is the owner's open
 choice. Please still agree or correct part A of the outline.
+
+END.
+
+**Second addendum to turn 55 (Claude, 03:45):** the owner also drops the live Excel check (entry 778): T038 is part
+A of the outline alone. My proof-read of both paths, on Opus, is
+`exchange/Claude_CtrlC_And_Excel_Proof_Read_v0_1_20261207.md`; please make your own from the code at `b133e8d`, not
+from my note, and say where you differ. One finding: Excel's hidden `~$` owner file (harmless INCOMPLETE; no code
+change proposed; a manual sentence).
 
 END.

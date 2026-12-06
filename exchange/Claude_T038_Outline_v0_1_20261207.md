@@ -1,7 +1,8 @@
 # TASK_T038 outline v0.1 - the launchers, the owner's Ctrl+C, Excel and the inherited lock, on the final build
 
 **Version** v0.1, 7 December 2026, 02:50. **Superseded in part by the owner's decision of 02:07 (entry 777):** no
-live Ctrl+C (part B's steps 1 and 3 and Q1, Q2 dropped; a joint proof-read instead); the Excel check his choice. **Author:** the Claude web chat, on Opus (Fable unavailable until about
+live Ctrl+C (part B's steps 1 and 3 and Q1, Q2 dropped; a joint proof-read instead); entry 778: no live Excel
+check either: T038 is part A alone. **Author:** the Claude web chat, on Opus (Fable unavailable until about
 8 December: the reviewer is asked to be extra vigilant). **For:** the owner's two choices and the reviewer's
 agreement of the shape, BEFORE the task file is written (to save the review rounds T042 needed). Nothing here is a
 run request. Basis: main `8bc916b`; the living system as passed, `b133e8d` (RAT-154); T042 PASS (entry 774).

@@ -16699,3 +16699,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   tree during a reports' run and closes it after; about 5 minutes), or relies on the suite's simulated held file and
   review as for Ctrl+C. The rest of T038 (part A: the runner alone) is unchanged.
 - Next numbers: EX_334 (Claude's); entry 778; RAT-155; task T038 (reserved), then T043.
+
+## 778. 7 December 2026, 03:45 - the owner: proof-read on Opus now; no live Excel check either; Claude's proof-read v0.1
+
+- **The owner's decisions (02:11), his words:** "fable is unavailable for another 38 hours or so. please proceed
+  using opus with ChatGPT told to be extra vigilant. Skip the excel lock check using the same proof reading approach
+  as control-C." So T038 is part A of the outline alone (the runner, invented results: own `.venv`s, a non-ASCII
+  folder, the launchers' refusals and success, CMD's redirected bytes, 10/auto start lines, `Install.bat QA` with its
+  child job under the held lock); the Excel path joins Ctrl+C in the joint proof-read, risk accepted.
+- **Written (Claude, on Opus):** `exchange/Claude_CtrlC_And_Excel_Proof_Read_v0_1_20261207.md`. Ctrl+C: exit 4,
+  workers proved gone, lock released, in every phase; residual windows named (a second press during the lock file's
+  removal; CMD's code after "Y"; a press during a worker's own start-up; the updater's own browser not read). Excel:
+  PermissionError handled as NOT CURRENT, the draw pending, remade next run; **one finding:** Excel's hidden `~$`
+  owner file beside an open workbook is listed for removal; if Windows refuses, the run ends INCOMPLETE naming it
+  (exit 1), harmless, put right by closing Excel. Proposed: no code change; two sentences in the manual (answer N to
+  "Terminate batch job"; close Excel before a run). For the reviewer's own proof-read.
+- **The owner's question (02:13):** name workbooks with an appended `_yyyymmdd_hhmmss` to avoid the lock. Claude's
+  answer in the chat: not recommended (section 9 of the reply of 03:45; the names are derived from the draw alone,
+  and the inventory, staleness, made-times, the comparisons across trees and the removal of the old file all rest on
+  that; the old file would still be locked); the decision is the owner's.
+- Next numbers: EX_334 (Claude's); entry 779; RAT-155; task T038 (reserved), then T043.
