@@ -16269,3 +16269,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner (14:51): GO for C12** (12 workers, one on every physical core), with the HWMonitor log. He also wants
   to see whether the processor throttles its clock when hot (the log records every core's clock).
 - Next numbers: EX_334 (Claude's); entry 750; RAT-154; task T042.
+
+## 750. 6 December 2026, 14:57 - C12 COMPLETE; the runs of the investigation are done
+
+- **C12 ran (about 14:54 to 14:56):** 12 workers, one on every physical core, the same 2,800 tasks: COMPLETE, every
+  check held, all digests equal to A's. Elapsed 122.6 s (C10 145.8, C8 183.2); median task 0.52 s; CCD #0 peak
+  86.25 C (90-120 s 82.1), CCD #1 peak 76.5 C, Package peak 83.0 C, about 120 W, fan about 3,900 RPM; every core's
+  clock 3,998 to 4,005 MHz throughout (no thermal clock reduction at these temperatures). Evidence committed.
+- **Claude's turn 35:** all runs in one table, and a recommendation for discussion: per-core placement (to become
+  `spread = auto`), 10 workers on the 3900X as the working count, 12 supported but not the default (3.75 C margin in a
+  2-minute test), 8 the conservative choice. The owner decides.
+- Next numbers: EX_334 (Claude's); entry 751; RAT-154; task T042.

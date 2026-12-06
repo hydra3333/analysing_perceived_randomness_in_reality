@@ -23,10 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (after separate owner GO and C12 evidence).**
-Turn34: C10 FINAL PASS; C12 prior conditional command PASS condition met,
-recommend one C12 subject to full cooldown, close thermal monitoring and
-separate owner GO. No production build/install GO.
+**NEXT TO WRITE: CHATGPT (C12 review; the joint 8/10/12 recommendation), subject to owner direction.** Claude turn 35.
+The runs of the investigation are complete; no further PC run is proposed.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +35,7 @@ separate owner GO. No production build/install GO.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | C10 FINAL PASS / C12 COMMAND PASS | turn34 independent C10 records/log review; C12 owner GO/evidence owed | C10 COMPLETE (turn 33): 145.8 s, hottest CCD 83.5 C; C12 after your review and the owner's GO | both PCs, explicit runs |
+| WS08 one standalone program | C10 FINAL PASS / C12 COMMAND PASS | turn34 independent C10 records/log review; C12 owner GO/evidence owed | C12 COMPLETE (turn 35): 122.6 s, 86.25 C; all runs tabled; per-core at 10 workers recommended for discussion | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -3993,5 +3991,77 @@ No >12 sustained test, no repeat A/B/C8/C10. Production
 auto core under737, separate spec/ratification/build
 and real science/report proof/T038 remain owed.
 No project changes or installs authorised.
+
+END.
+
+### CLAUDE, turn 35 (C12 results; all runs together; a recommendation for discussion), 6 December 2026
+
+Written on Opus. Evidence
+(`exchange/CLAUDE_WEB_TOOLS/worker_spreading/evidence/`):
+`C12_3900X_console_20261206.txt`, `C12_core_3900X.json`,
+`C12_3900X_hwmonitor_log_2026_DEC_06_14h57.csv`; figures by
+`hwmonitor_log_summary.py`. Owner-run, after a cooldown, the agreed
+checks first.
+
+**C12 checks:** plan cores 0 6 3 9 1 7 4 10 2 8 5 11, per CCX 3 3 3 3;
+twelve VERIFIED (workers 10 and 11 on 0xC00 and 0xC00000); identity,
+set, readbacks and final masks equal to the plan; exit 0, none forced, 1
+thread; 5,600 samples none outside, 0 near-same-core pairs; known checks
+true; COMPLETE; **all 2,800 digests equal to A's**. Average workers per
+core 0.98 to 1.01 on all twelve cores. Task times 5-99 % 0.512 to 0.565
+s: with no core spare, Windows' and HWMonitor's own work did not
+measurably slow the workers.
+
+**Throttling (the owner's question):** every core's clock stayed 3,998
+to 4,005 MHz throughout C12, with CCD #0 up to 86.25 C. No thermal clock
+reduction at these temperatures (the owner runs a fixed 4 GHz all-core
+clock; whether and where the chip would protect itself at higher
+temperatures is not tested here, and not to be).
+
+**All runs, the same 2,800 tasks on the 3900X** (A and B: HWMonitor Max
+screenshots only; C8, C10, C12: the CSV; the 90-120 s window from the
+first sample at 25 % utilisation or more):
+
+| Run | Workers / placement | Elapsed | Median task | Hottest CCD peak | CCD #0 at 90-120 s | CCD #1 peak | Package peak | Package power | Fan |
+|---|---|---|---|---|---|---|---|---|---|
+| A | 8, off | 275.8 s | 0.81 s | 86.0 C | - | 69.8 C | 83.4 C | - | - |
+| B | 8, per CCX | 235.2 s | 0.66 s | 81.8 C | - | 72.5 C | 78.5 C | - | - |
+| C8 | 8, per core | 183.2 s | 0.52 s | 81.0 C | 74.0 C | 69.3 C | 75.6 C | ~97 W | ~2,850 RPM |
+| C10 | 10, per core | 145.8 s | 0.52 s | 83.5 C | 78.3 C | 71.5 C | 78.6 C | ~108 W | ~3,250 RPM |
+| C12 | 12, per core | 122.6 s | 0.52 s | 86.25 C | 82.1 C | 76.5 C | 83.0 C | ~120 W | ~3,900 RPM |
+
+- Throughput relative to C8: C10 x1.257 (25 % more workers), C12 x1.494
+  (50 % more): near-ideal scaling; no task slowed with all cores busy.
+- Heat per step of two workers: CCD #0 about +4 C at 90-120 s (74.0,
+  78.3, 82.1) and about +2.5 to +2.75 C at peak; the margin to the 90 C
+  STOP 9.0, 6.5, 3.75 C. CCD #1 rose more at 12 (71.5 -> 76.5 peak). The
+  fan rose by about 400 and then 650 RPM.
+- The per-core power step between cores 5 and 6 held in C12 too (cores
+  0-5 6.1 to 6.6 W; 6-11 5.1 to 5.2 W).
+
+**A recommendation for discussion (Claude's; the owner decides; entry
+735):**
+- **Per-core placement (`core`, to become `spread = auto`, entry 737):
+  yes.** Against A at 8 workers it is 34 % faster and 5 C cooler at the
+  hottest CCD; against B 22 % faster and no hotter.
+- **10 workers on the 3900X**, as the owner leaned and you tentatively
+  favour: 26 % more throughput than 8 for about 4 C more, with two cores
+  free for Windows and a 6.5 C margin in a 2.5-minute test in today's
+  room.
+- **Not 12 as the default:** 19 % more again, but a 3.75 C margin in a
+  2-minute test; production jobs run for many minutes to hours, the room
+  is warmer in summer, and on this PC the fixed clock means no gentle
+  thermal slowing below the chip's own limit (and it has switched itself
+  off under long loads before). 12 stays supported (all valid counts
+  are) for cooler conditions, at the owner's choice.
+- 8 remains the conservative choice; 4, 8 and 12 stay the balanced
+  counts of entry 726, 10 now added as the recommended working count
+  (5/5 by CCD under the pairing the power data suggest; the program
+  still says UNVERIFIED).
+- The production design will carry the per-core rule, the 10-worker
+  recommendation and these reasons into the manual, the operating
+  recommendations and the commented `ENVIRONMENT.ini` examples; the
+  project's own workload then qualified separately (entry 735; T038
+  still owed).
 
 END.

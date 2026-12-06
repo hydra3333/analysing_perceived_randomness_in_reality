@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 6 December 2026 (entry 748: worker spreading on the 3900X, one worker per physical core: C8 183.2 s, hottest CCD 81.0 C; C10 145.8 s, 83.5 C; same answers; C10 to the reviewer before any C12 GO (owner's request, 746); then the joint 8/10/12 recommendation into the production design (`spread = auto` = per core, 737); the installs wait for spreading; H-2 v42 in force (RAT-153); H-1 after the installs).
+**Last updated:** 6 December 2026 (entry 750: worker spreading: all runs done on the 3900X (A off, B per CCX, C8/C10/C12 per core; same answers throughout); per core at 8 workers 34 % faster than off and 5 C cooler; 10 workers 26 % more again for about 4 C; 12 another 19 % at a 3.75 C margin; Claude recommends per-core (`spread = auto`, 737) with 10 workers as the working count, for the reviewer and the owner; then the production specification; the installs wait for spreading; H-2 v42 in force (RAT-153); H-1 after the installs).
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
