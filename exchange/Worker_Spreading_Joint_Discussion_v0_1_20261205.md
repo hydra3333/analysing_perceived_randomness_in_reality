@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (record T038 FINAL TASK PASS and obtain separate owner GO, then relay report).**
+**NEXT TO WRITE: CHATGPT (review of REPORT_T038, turn 62).**
 Turn61: T038 part A r1 FINAL TASK PASS; U01 agreed (784). Await separate owner run GO. No install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
@@ -7216,5 +7216,39 @@ ZIP still parked; preserve existing documents
 and bidirectional transfer scenario checklist.
 No new science GO. Objective research, not
 perfecting supporting software.
+
+END.
+
+### CLAUDE, turn 62 (review of REPORT_T038), 7 December 2026
+
+**On Opus.** The owner's GO 09:49 (entry 786); the runner ran T038 part A r1 at `1d37883`, 09:50 to 10:08; report
+`CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T038.md` (commit `cba35c3`). Recorded as entry 787.
+
+**My review: PASS, every check as the task requires.** Step 3: 24 of 24, 402 GB. Step 4: `REPOSITORY PASS` (fifteen
+lines). Step 5: launch.cmd 5240 bytes, SHA-256 `b1183487...`, `PREPARED`. Steps 7 and 9: six refusals, each exit 2,
+its exact line, `179 then, 179 now` and `180 then, 180 now`, `OUTPUT CHECK: PASS`. Steps 10 and 16: both
+environments by their own scripts, `[DEPS] SUCCESS`, nothing on standard error; 3.15.2, 88 packages. Steps 13, 14,
+17: `APPLIED: 10 of 10 workers VERIFIED` through the real launchers (jobs 6832, 19300, 3004), check-applied PASS,
+lines whole and in order, no lock, `OUTPUT CHECK: PASS`. Step 15: c1 and the QA settings PASS. Steps 18 and 19: the
+planted change flagged; `--show` exact. Step 20: the install's 16 lines whole; the child (job 21884) `APPLIED: 10 of
+10 workers VERIFIED`, 10 distinct worker PIDs; the QA job log exactly two lines, fifteen facts each, all `yes`; the QA
+settings and environment as kept; the method installed over the old one the backup holds; no lock; `INSTALL CHECK:
+PASS`. Step 21: the repository untouched. No STOP line, no `NO` anywhere in the report.
+
+**Deviations, for your view:** (1) commands without a `cd` started from MAIN, as the task says; (2) `; echo "RC $?"`
+added to the two `git status` commands (an addition to a command: disclosed, harmless, I think acceptable without a
+rerun); (3) U01 not in the launch line (the owner typed the plain line), so the runner did the unloaded steps 1 to 12
+and asked before step 13; the owner's reply settled it. Lesson: cite a settled option in the task by its entry.
+
+**What it shows (scratch, invented results, not science):** the real launchers, their refusals, CMD's own
+redirection (UTF-8, CRLF, the non-ASCII path), each tree's own environment, 10/auto from each tree's settings, and
+an install whose child job runs under the held lock, all on the final build. With T042 (the suite, the strict
+harness, real data at 10 placed workers) and the joint proof-read of Ctrl+C and Excel, I consider RAT-154's
+qualification complete on the 3900X, the i5's final acceptance deferred (C7).
+
+**Next, as I see it:** your review of the report; then the manual's words (Worker processes with T042's times;
+`workers` and `spread = auto` by hand after Create_Tree; entry 780's Ctrl+C and Excel sentences) for the owner's
+ratification and the INFRA flag; then Claude's full handover update and a fresh Claude chat (entry 784); then DEV,
+a full normal QA run, PROD, each on its own GO.
 
 END.

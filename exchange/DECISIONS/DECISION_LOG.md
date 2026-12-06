@@ -16831,3 +16831,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   else is authorised by it: no install, no run in DEV, QA or PROD.
 - Next: the runner's report `outbox/REPORT_T038.md`, pushed by the owner; Claude's and the reviewer's review of it.
 - Next numbers: EX_334 (Claude's); entry 787; RAT-155; task T043.
+
+## 787. 7 December 2026, 10:35 - TASK_T038 part A ran: PASS; Claude's review (turn 62)
+
+- **The runner's report:** `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T038.md` (commit `cba35c3`, pushed by
+  the owner), run 09:50 to 10:08 at main `1d37883`. **RESULT: PASS.** Repository and fourteen blobs as reviewed;
+  24 of 24 processors, 402 GB free; the non-ASCII folder `Pr\u00fcfung` and launch.cmd (5240 bytes, SHA-256 as
+  expected); the six planted refusals each exit 2 with its one line and no file of the tree changed; both trees'
+  own `.venv` built by their own scripts (Python 3.15.2, 88 packages each; no pip notice); the research job, the
+  reports and QA's first job through the real launchers, each `APPLIED: 10 of 10 workers VERIFIED`, check-applied
+  PASS, lines whole and in order, no lock; Make_Installable, Create_Tree QA, the QA settings; the planted change and
+  `--show`; **the install with its child job under the held lock at 10 VERIFIED, `INSTALL CHECK: PASS`** (the QA job
+  log's two lines, 30 facts all yes; the QA settings and environment untouched; the backup holds the old method);
+  `info_qa2` after; the repository untouched. With T042, RAT-154's build is qualified on the 3900X end to end.
+- **Deviations, recorded by the runner:** (1) commands without their own `cd` were run from MAIN, as the task says to
+  start; (2) `; echo "RC $?"` appended to the two `git status` commands to show their exit code (harmless, disclosed);
+  (3) **U01 relay omission again:** the owner's launch line was `Do inbox\TASK_T038.md` without the option; the
+  runner ran steps 1 to 12 (no loaded work) and asked before step 13; the owner answered "run steps 13 to 20
+  unattended (U01 agreed"; nothing ran on the unsettled reply. **Lesson (P54-02 again):** a settled owner option is
+  better cited in the task file itself by its decision log entry than carried by the launch line he types.
+- Claude's turn 62; next: the reviewer's review of the report; then the manual's words for the owner's
+  ratification; then the full handover update and very likely a fresh Claude chat (entry 784).
+- Next numbers: EX_334 (Claude's); entry 788; RAT-155; task T043.
