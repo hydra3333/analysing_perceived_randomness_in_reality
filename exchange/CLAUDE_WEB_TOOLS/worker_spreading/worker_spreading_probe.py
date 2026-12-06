@@ -22,7 +22,11 @@ What this file is for
     WRITTEN ON OPUS (the Fable allowance had run out): by the owner's direction the reviewer reads it with extra care.
     v0.2 corrects v0.1 for the reviewer's R8-B01 to B06 and R8-C01 to C05; v0.3 corrects v0.2 for R10-B01, B02 and
     C01 (the ending always runs and survives failed reporting; a short grace and collective force after the owner's
-    Ctrl+C; grounds for force recorded; identity faults never counted as proved gone; small guards).
+    Ctrl+C; grounds for force recorded; identity faults never counted as proved gone; small guards). v0.4 adds one
+    spread mode, `core` (one worker per physical core: Claude's turn 23, the reviewer's turns 22 and 24, decision log
+    entries 735 to 739); `off` and `auto` are unchanged, proved against v0.3's own plans (the tests' case
+    `plan_regression`). `core` is an interim mode of this probe only: if it proves itself, the production design's
+    `spread = auto` will mean it (owner, entry 737).
 
 How it is run (always with the PC's approved interpreter, -I -B, from a scratch folder; one command a GO; never
 chained)
@@ -30,9 +34,10 @@ chained)
         P: read only. No worker is started and no numerical library is imported. Prints the layout, the
         program's own and the system's allowed processors, the versions, a plan for every worker count from 1 to
         the cap (and the cap plus one refused), and the raw buffer (the parser's fixture).
-    worker_spreading_probe.py run --workers N --spread auto|off --tasks T --ceiling SECONDS --task-limit SECONDS
+    worker_spreading_probe.py run --workers N --spread off|auto|core --tasks T --ceiling SECONDS --task-limit SECONDS
                                   --out NAME.json [--label TEXT]
-        S, A and B: N worker processes; with "auto" they are placed when the processor allows it, with "off" never.
+        S, A, B and C: N worker processes; with "auto" each is placed on a whole cache group (CCX) when the processor
+        allows it, with "core" on one physical core of its own (2. below), with "off" never.
         Tasks 0 to T-1, the same calculation whatever N, the placement or the PC. A short run (a few tasks, a short
         ceiling) is the smoke run S; A (off) and B (auto) are the same command with the same agreed T, sized from S
         for about 3 minutes each at 8 workers on the 3900X (the owner, entry 719; the ceiling is set after S).
@@ -101,6 +106,25 @@ How it works
      Each worker's allowed processors (its affinity mask) are all those of its domain that this program may use:
      Windows still decides which of them it runs on. The cap is the project's: the processors this program may
      use, never more than 30.
+
+     The `core` mode (v0.4). Run A and B showed that Windows, left free inside a cache group (and across the chip
+     with spread off), often runs two workers on the two logical processors (hyperthreads) of one core while other
+     cores of the group are idle, and that each such worker then runs more slowly. `core` places nothing wherever
+     `auto` places nothing (so never on a PC with one level-3 cache, such as the i5), and deals the workers to
+     the cache groups exactly as `auto` does (the same physical-then-logical capacities, dies, far-apart ties).
+     Each worker dealt to a group is then given ONE PHYSICAL CORE of that group: the eligible core (a core record's
+     processors that this program may use) with the fewest workers so far and, among those, the lowest mask; the
+     worker's mask is that core's eligible processors (both hyperthreads where both are allowed, one where only one
+     is). Because the dealing fills every group to its count of eligible cores before any group is given more, no
+     core gets a second worker while any eligible core is free; above that (more workers than eligible cores) a
+     core takes further workers up to its own count of eligible processors, and the plan line says which cores are
+     shared and by how many. A core mask keeps a worker off the other workers' cores, not off the system's or the
+     parent's: Windows still runs anything else wherever it likes.
+     The 3900X (P's real layout, no die records): 8 workers get cores 0, 6, 3, 9, 1, 7, 4, 10 (masks 0x03, 0x3000,
+     0xC0, 0xC0000, 0x0C, 0xC000, 0x300, 0x300000): two in each cache group, one core of each group free, four on
+     each CCD whatever the pairing. 10 workers add cores 2 and 8 (0x30, 0x30000; three in groups 0 and 2): 5 and 5
+     by CCD if groups 0 and 1 share a die, as AMD builds it, else 6 and 4 (said UNVERIFIED). 12: one per core.
+     13 and more: cores shared, said so.
 
      Worked example, the Ryzen 9 3900X as AMD builds it. The logical processor numbers below are ILLUSTRATIVE: the
      real numbering is whatever topology prints on the PC. 12 cores, 24 logical processors; two CCDs, each with two
@@ -217,7 +241,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-PROGRAM_VERSION = 'worker_spreading_probe v0.3 (6 December 2026)'
+PROGRAM_VERSION = 'worker_spreading_probe v0.4 (6 December 2026)'
 
 # The four variables the project sets to 1 before any numerical import (research/__init__.py).
 THREAD_VARIABLES = ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS')
@@ -524,6 +548,26 @@ class Plan:
     words: str
 
 
+def assign_cores(layout: Layout, usable: int, domains: list, dealt: list) -> tuple | None:
+    """The `core` mode's step after the dealing (see the header, "How it works", 2): for each worker, in the order
+    dealt, the eligible core of its domain with the fewest workers so far (ties: the lowest mask) that still has an
+    eligible logical processor to spare. Returns (masks, core numbers, workers per core mask), or None if a domain
+    ran out (which the dealing's capacities rule out for a trusted layout)."""
+    eligible = [[core & usable for core in layout.cores if core & usable and core & usable & ~domain == 0]
+                for domain in domains]
+    number_of = {core & usable: position for position, core in enumerate(layout.cores) if core & usable}
+    taken, masks, numbers = {}, [], []
+    for index in dealt:
+        free = [core for core in eligible[index] if taken.get(core, 0) < len(bits_of(core))]
+        if not free:
+            return None
+        choice = min(free, key=lambda core: (taken.get(core, 0), core))
+        taken[choice] = taken.get(choice, 0) + 1
+        masks.append(choice)
+        numbers.append(number_of[choice])
+    return masks, numbers, taken
+
+
 def far_apart_order(count: int) -> list:
     """The domain numbers 0..count-1 in the far-apart order: each number's binary digits reversed, in rising
     order of that reversal. 2 -> [0, 1]; 3 -> [0, 2, 1]; 4 -> [0, 2, 1, 3]; 8 -> [0, 4, 2, 6, 1, 5, 3, 7].
@@ -594,6 +638,17 @@ def make_plan(layout: Layout | None, usable: int, workers: int, spread: str, win
         split = ('by die: no credible die records; every cache group has the same count' if len(set(counts)) == 1
                  else 'by die: no credible die records; the split by die is UNVERIFIED')
     words = f'workers {workers}: per cache group {" ".join(str(count) for count in counts)}; {split}'
+    if spread == 'core':
+        assigned = assign_cores(layout, usable, domains, dealt)
+        if assigned is None:
+            return not_placed(workers, 'the cores cannot hold this many workers')
+        masks, numbers, taken = assigned
+        shared = sorted((number, taken[mask]) for mask, number in zip(masks, numbers) if taken[mask] > 1)
+        shared = sorted(set(shared))
+        sharing = ('; above physical capacity, shared: ' + ', '.join(f'core {number} by {count}'
+                                                                     for number, count in shared)) if shared else ''
+        words = (f'workers {workers}: one per physical core; cores {" ".join(str(number) for number in numbers)}'
+                 f'{sharing}; per cache group {" ".join(str(count) for count in counts)}; {split}')
     return Plan(workers, True, masks, domains, counts, die_counts, words)
 
 
@@ -1691,6 +1746,77 @@ def buffer_refused(sizes: tuple) -> bool:
     return False
 
 
+def core_plan_problems(layout: Layout, usable: int, workers: int) -> list:
+    """What is wrong with the `core` plan for this count, judged against `auto`'s plan and the core records: the
+    same placed or not and the same domain counts as `auto`; masks exactly eligible core masks within their domains;
+    no core with more workers than its eligible processors; no core shared while an eligible core is free."""
+    core, auto = make_plan(layout, usable, workers, 'core', True), make_plan(layout, usable, workers, 'auto', True)
+    if core.placed != auto.placed:
+        return [f'{workers}: placed {core.placed} but auto {auto.placed}']
+    if not core.placed:
+        return []
+    problems = []
+    if core.counts != auto.counts or core.die_counts != auto.die_counts:
+        problems.append(f'{workers}: counts {core.counts} differ from auto {auto.counts}')
+    eligible = [entry & usable for entry in layout.cores if entry & usable]
+    if any(mask not in eligible for mask in core.masks):
+        problems.append(f'{workers}: a mask is not an eligible core mask')
+    for mask, domain in zip(core.masks, auto.masks):
+        if mask & ~domain:
+            problems.append(f'{workers}: core {mask_words(mask)} outside its cache group')
+    uses = {mask: core.masks.count(mask) for mask in core.masks}
+    if any(count > len(bits_of(mask)) for mask, count in uses.items()):
+        problems.append(f'{workers}: a core has more workers than processors')
+    if any(count > 1 for count in uses.values()) and len(uses) < len(eligible):
+        problems.append(f'{workers}: a core is shared while an eligible core is free')
+    if workers <= len(eligible) and len(uses) != workers:
+        problems.append(f'{workers}: within physical capacity but not one worker per core')
+    if core.masks != make_plan(layout, usable, workers, 'core', True).masks:
+        problems.append(f'{workers}: not deterministic')
+    return problems
+
+
+def core_checks(check) -> None:
+    """The self-test's checks of the `core` mode (v0.4) on built layouts."""
+    all24, half24 = 0xFFFFFF, 0x555555
+    caches = [0x3F, 0xFC0, 0x3F000, 0xFC0000]
+    ryzen = parse_layout(built_buffer(smt_cores(12), caches))
+    ryzen_dies = parse_layout(built_buffer(smt_cores(12), caches, [0xFFF, 0xFFF000]))
+    cases = (('3900X without dies', ryzen, all24), ('3900X with dies', ryzen_dies, all24),
+             ('3900X one thread per core', ryzen, half24), ('3900X two groups', ryzen, 0x3F | 0x3F000),
+             ('9900X-like', parse_layout(built_buffer(smt_cores(12), [0xFFF, 0xFFF000], [0xFFF, 0xFFF000])), all24),
+             ('unequal 2 and 6 cores', parse_layout(built_buffer(smt_cores(8), [0xF, 0xFFF0])), 0xFFFF),
+             ('partial SMT', parse_layout(built_buffer([0b1, 0b10, 0b1100, 0b110000], [0b11, 0b111100])), 0b111111),
+             ('single and double cores in one group',
+              parse_layout(built_buffer([0b1, 0b110, 0b1000, 0b110000], [0b111, 0b111000])), 0b111111),
+             ('i5', parse_layout(built_buffer([1, 2, 4, 8], [0xF])), 0xF),
+             ('two efficiency classes', parse_layout(built_buffer(smt_cores(4), [0x0F, 0xF0],
+                                                                  efficiency=[1, 1, 0, 0])), 0xFF),
+             ('untrusted', parse_layout(built_buffer(smt_cores(4), [0x0F, 0x3C])), 0xFF))
+    for words, layout, usable in cases:
+        problems = []
+        for count in range(1, worker_cap(usable) + 1):
+            problems += core_plan_problems(layout, usable, count)
+        check(not problems, f'core: {words}: every count 1 to {worker_cap(usable)} ({problems[:3]})')
+    eight = [0x3, 0x3000, 0xC0, 0xC0000, 0xC, 0xC000, 0x300, 0x300000]
+    check(make_plan(ryzen, all24, 8, 'core', True).masks == eight, 'core: 3900X 8 -> cores 0 6 3 9 1 7 4 10')
+    check(make_plan(ryzen, all24, 10, 'core', True).masks == eight + [0x30, 0x30000], 'core: 3900X 10 adds cores 2 8')
+    check(make_plan(ryzen, all24, 12, 'core', True).masks == eight + [0x30, 0x30000, 0xC00, 0xC00000],
+          'core: 3900X 12 -> one per core')
+    thirteen = make_plan(ryzen, all24, 13, 'core', True)
+    check(thirteen.masks[12] == 0x3 and 'core 0 by 2' in thirteen.words, 'core: 3900X 13 shares core 0, said so')
+    check('one per physical core; cores 0 6 3 9 1 7 4 10; per cache group 2 2 2 2' in
+          make_plan(ryzen, all24, 8, 'core', True).words, 'core: the 8-worker plan line')
+    halves = make_plan(ryzen, half24, 8, 'core', True).masks
+    check(all(len(bits_of(mask)) == 1 for mask in halves) and len(set(halves)) == 8,
+          'core: one thread per core allowed: eight single-processor masks')
+    partial = parse_layout(built_buffer([0b1, 0b10, 0b1100, 0b110000], [0b11, 0b111100]))
+    check(make_plan(partial, 0b111111, 5, 'core', True).masks.count(0b1) == 1, 'core: partial SMT never shares a '
+                                                                              'single-processor core')
+    check(not make_plan(ryzen, all24, 8, 'core', False).placed, 'core: not Windows: nothing placed')
+    check(make_plan(ryzen, all24, 8, 'off', True).placed is False, 'core: off still places nothing')
+
+
 def selftest(arguments) -> int:
     """The pure logic, offline. COMPLETE (PASS) only if every check ran and passed; DIFFERENT for a failure or for
     a partial self-test (NumPy missing, so the task checks could not run)."""
@@ -1860,6 +1986,7 @@ def selftest(arguments) -> int:
           'observe: two samples a task, as expected on Windows')
     check(observe([{'worker': 0, 'samples': [[1.0, (0, 1)], [1.1, None]]}], workers, placed, parse_layout(ryzen),
                   True)['summary']['tasks_without_two_samples'] == 1, 'observe: a task missing a sample is counted')
+    core_checks(check)
     for name, good_name in (('A.json', True), ('run_A-8.json', True), ('..\\x.json', False), ('C:x.json', False),
                             ('sub/x.json', False), ('x.txt', False), ('.json', False), ('x.json:s', False)):
         check(plain_name(name) == good_name, f'--out {name!r}: {"accepted" if good_name else "refused"}')
@@ -1887,7 +2014,7 @@ def main(argv) -> int:
     commands.add_parser('topology').add_argument('--out', required=True)
     running = commands.add_parser('run')
     running.add_argument('--workers', type=int, required=True)
-    running.add_argument('--spread', choices=('auto', 'off'), required=True)
+    running.add_argument('--spread', choices=('off', 'auto', 'core'), required=True)
     running.add_argument('--tasks', type=int, required=True)
     running.add_argument('--ceiling', type=float, default=CEILING_MAX)
     running.add_argument('--task-limit', type=float, default=20.0)

@@ -23,10 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (after owner's separate build GO, or discussion if needed).**
-Turn24: minimal v0.4 design PASS with implementation qualifications;
-owner737 conditional production auto semantics accepted. Owner PAUSE
-stands until he expressly authorises build. No PC run GO.
+**NEXT TO WRITE: CHATGPT (focused source review of probe v0.4 and its offline proof; written on Opus), subject to
+owner direction.** Claude turn 25. No PC run requested.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +35,7 @@ stands until he expressly authorises build. No PC run GO.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | P/S PASS; A/B INDICATIVE; C DESIGN PASS | turn24 accepts v0.4 proposal, separate build GO needed; C8 then conditional C10 | v0.4 `core` mode designed for review (turn 23): C8 then C10 on the 3900X; no build yet | both PCs, explicit runs |
+| WS08 one standalone program | P/S PASS; A/B INDICATIVE; C DESIGN PASS | turn24 accepts v0.4 proposal, separate build GO needed; C8 then conditional C10 | v0.4 `core` built, 27/27 offline (turn 25); S_core and C8 each on later GO | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -3238,5 +3236,31 @@ No local PC work on build GO, each S/C run separately
 reviewed and owner authorised. No production code or
 installation until later design/ratification/build and
 qualification. Owner wants research, KISS.
+
+END.
+
+### CLAUDE, turn 25 (probe v0.4 built; offline proof), 6 December 2026
+
+Written on Opus (extra care please). Built on the owner's GO of 13:30
+(entry 739), for the standalone build and offline checks only; nothing
+run on either PC. Details:
+`exchange/Claude_Worker_Spreading_Probe_Covering_Note_v0_4_20261206.md`.
+
+- Probe v0.4: SHA-256 `cf6a37b3...bbf57`, blob `0564aef0`; the focused
+  diff is this commit's diff against v0.3 (132 lines added, 5 changed).
+  One `if spread == 'core':` block after v0.3's unchanged dealing,
+  mapping each dealt domain to its least-assigned eligible core with
+  capacity (ties ascending mask); capacity = the core's eligible
+  processors by count.
+- Proof: selftest PASS (new core checks on 11 built layouts, every
+  count); offline tests 27 of 27: `plan_regression` (1,120 `off`/`auto`
+  plans equal to the frozen v0.3's, from a baseline its own script made
+  from blob `f2141902`), `real_fixtures` (P's raw 3900X and i5 buffers:
+  8 -> cores 0 6 3 9 1 7 4 10; 10 adds 2 8; i5 nothing), `core_linux`;
+  the 24 lifecycle cases unchanged.
+- One test expectation corrected (`known_wrong`, timing-dependent by one
+  task; the probe unchanged there): see the note.
+- Next, if you pass the source: S_core commands (3900X 8/32 in a new
+  folder, i5 4/16) for your review, then the owner's GO.
 
 END.

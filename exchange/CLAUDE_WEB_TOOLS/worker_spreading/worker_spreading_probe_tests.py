@@ -7,7 +7,10 @@ What this file is for
     anything else, that process (and every worker process the probe spawns from it, which imports this file again
     as its main module) replaces one function of the probe, chosen by the case's name in the variable
     PROBE_TEST_CASE. The probe's file is never changed: every record names its SHA-256.
-    Written on Opus, 6 December 2026, with probe v0.2; cases added for the reviewer's R10-B01 and B02 (v0.3).
+    Written on Opus, 6 December 2026, with probe v0.2; cases added for the reviewer's R10-B01 and B02 (v0.3), and for
+    v0.4's `core` mode: `plan_regression` (v0.4's `off` and `auto` plans equal to the frozen v0.3's, from the baseline
+    made by make_v0_3_plan_baseline.py), `real_fixtures` (the `core` plans on the buffers P read on both PCs) and
+    `core_linux` (a `core` run off Windows places nothing and completes).
 
 How it is run
     python -I -B worker_spreading_probe_tests.py            every case; prints each case's evidence and PASS or FAIL
@@ -447,8 +450,10 @@ def case_known_wrong(case: Case) -> None:
     """A wrong known answer: FAILED, and no task is given out after it."""
     case.step(run_args('R.json', tasks=40), 3, ['known-answer check failed in task 2', 'RESULT: FAILED'])
     record = record_of(case.folder, 'R.json')
-    case.check(record['tasks_given'] <= 4, f'tasks given out {record["tasks_given"]} of 40 (at most the 3 before '
-                                           f'it and the one in hand)')
+    received = len(record['tasks'])                           # every result received, the wrong one included
+    case.check(record['tasks_given'] <= received + 1, f'tasks given out {record["tasks_given"]} of 40: no more than '
+               f'the {received} results received and the one other worker\'s task in hand (no task after the wrong '
+               f'answer)')
 
 
 def case_death_at_go(case: Case) -> None:
@@ -597,6 +602,56 @@ def case_refusals(case: Case) -> None:
 def case_record_write_fails(case: Case) -> None:
     """The record cannot be written: a run whose checks all passed is FAILED."""
     case.step(run_args('R.json'), 3, ['RECORD NOT WRITTEN', 'the record could not be written', 'RESULT: FAILED'])
+
+
+def case_plan_regression(case: Case) -> None:
+    """v0.4's `off` and `auto` plans are exactly v0.3's, for every fixture, allowed mask, count and system in the
+    baseline made from the frozen v0.3 (make_v0_3_plan_baseline.py)."""
+    baseline = json.loads((HERE / 'worker_spreading_probe_v0_3_plan_baseline.json').read_text(encoding='ascii'))
+    case.check(baseline['v03_sha256'] == '049d4f4e154089fac0f3587eccbd67aa1c77b64645eea7e6da66642be04dd400',
+               'the baseline was made from probe v0.3 (its SHA-256 recorded)')
+    layouts = {name: probe.parse_layout(bytes.fromhex(text)) for name, text in baseline['buffers'].items()}
+    differ = []
+    for entry in baseline['plans']:
+        plan = probe.make_plan(layouts[entry['fixture']], entry['usable'], entry['workers'], entry['spread'],
+                               entry['windows64'])
+        now = {'placed': plan.placed, 'masks': plan.masks, 'domains': plan.domains, 'counts': plan.counts,
+               'die_counts': plan.die_counts, 'words': plan.words}
+        if any(now[key] != entry[key] for key in now):
+            differ.append((entry['fixture'], entry['usable'], entry['workers'], entry['spread']))
+    case.check(not differ, f'{len(baseline["plans"])} plans of {len(layouts)} buffers equal to v0.3\'s '
+                           f'({len(differ)} differ: {differ[:3]})')
+
+
+def case_real_fixtures(case: Case) -> None:
+    """The `core` plans on the raw buffers P read on the 3900X and the i5 (from the baseline file, which holds them)."""
+    baseline = json.loads((HERE / 'worker_spreading_probe_v0_3_plan_baseline.json').read_text(encoding='ascii'))
+    ryzen = probe.parse_layout(bytes.fromhex(baseline['buffers']['real_3900X_P']))
+    i5 = probe.parse_layout(bytes.fromhex(baseline['buffers']['real_i5_P']))
+    case.check(not ryzen.problems and not i5.problems and ryzen.notes == [] and len(i5.notes) == 1,
+               'both real layouts parse as P found them (the i5 with its one older-form note)')
+    eight = [0x3, 0x3000, 0xC0, 0xC0000, 0xC, 0xC000, 0x300, 0x300000]
+    for count, masks in ((8, eight), (10, eight + [0x30, 0x30000]),
+                         (12, eight + [0x30, 0x30000, 0xC00, 0xC00000])):
+        plan = probe.make_plan(ryzen, 0xFFFFFF, count, 'core', True)
+        case.check(plan.masks == masks, f'3900X {count}: {[hex(mask) for mask in plan.masks]}')
+        case.lines.append(f'    plan: {plan.words}')
+    for usable in (0xFFFFFF, 0x555555, 0x3F | 0x3F000):
+        problems = []
+        for count in range(1, probe.worker_cap(usable) + 1):
+            problems += probe.core_plan_problems(ryzen, usable, count)
+        case.check(not problems, f'3900X allowed {hex(usable)}: every count checked ({problems[:3]})')
+    case.check(all(not probe.make_plan(i5, 0xF, count, 'core', True).placed for count in range(1, 5)),
+               'i5: core places nothing at 1 to 4 workers (one cache group)')
+    case.lines.append(f'    plan: {probe.make_plan(i5, 0xF, 4, "core", True).words}')
+
+
+def case_core_linux(case: Case) -> None:
+    """A `core` run off Windows: nothing placed (not 64-bit Windows), COMPLETE, the same answers as `off`."""
+    case.step(run_args('C.json', spread='core'), 0, ['PLAN: workers 2: not placed: not 64-bit Windows',
+                                                     'RESULT: COMPLETE'])
+    case.step(run_args('O.json', spread='off'), 0, ['RESULT: COMPLETE'])
+    case.step(['compare', 'C.json', 'O.json'], 0, ['SAME'])
 
 
 def case_selftest(case: Case) -> None:

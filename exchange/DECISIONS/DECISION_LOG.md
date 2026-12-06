@@ -16164,3 +16164,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `exchange/CONTINUITY_NOW.md`. H-2 v41 is history.
 - Next: the owner's GO (or not) for building v0.4 and its offline checks. Next numbers: EX_334 (Claude's); entry 739;
   RAT-154; task T042.
+
+## 739. 6 December 2026, 13:30 - the owner's GO to build v0.4; built and proved offline
+
+- **The owner (13:30): GO** to lift the PAUSE for the standalone build of probe v0.4 and its offline checks only.
+- **Committed (Claude, on Opus):** probe v0.4 (`--spread core`; SHA-256 `cf6a37b3...`, blob `0564aef0`; 132 lines
+  added and 5 changed against v0.3), the offline tests (27 of 27; new `plan_regression`, `real_fixtures`,
+  `core_linux`; one timing-dependent expectation in `known_wrong` corrected), the v0.3 plan baseline and its maker,
+  the evidence file, covering note v0.4 and Claude's turn 25. Nothing of the project changed; nothing run on a PC.
+- Next: the reviewer's focused source review; then the S_core commands for review and the owner's GO. Next numbers:
+  EX_334 (Claude's); entry 740; RAT-154; task T042.
