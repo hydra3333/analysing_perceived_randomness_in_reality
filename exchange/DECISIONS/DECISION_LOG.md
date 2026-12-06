@@ -16421,3 +16421,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   build slice.
 - Next: the owner's ratification (RAT-154 if given); then his separate build GO. Next numbers: EX_334 (Claude's);
   entry 761; RAT-154; task T042.
+
+## 761. 6 December 2026, 16:46 - RAT-154: worker spreading specification v0.4 RATIFIED; the owner's build GO
+
+- **The owner (16:46): "yes all ratified as you recommend. go."**
+- **RATIFIED as RAT-154:** the worker-spreading production specification and qualification plan v0.4, installed as
+  `doc/Predictive_Randomness_Worker_Spreading_Specification_v0_4.md` (the candidate
+  `exchange/Claude_Worker_Spreading_Production_Specification_v0_4_20261206.md`, blob `453ef41a`, reviewed in turn 42,
+  with only its status words changed); v0.1 to v0.3 in `exchange/` are its history.
+- **The owner's build GO:** the one cloud build slice of its section 8.2, on Opus as Claude recommended (the reviewer
+  to be extra vigilant): `src/research/processor_layout.py`, the placement step, the suspect ending and the latch in
+  `work_pool.py` and `tree_lock.py`, the settings, the two jobs, the example settings file, the manual's words, the
+  probe kept in `a_p_r_i_r_DEV/cpu_topology_tester/`, the tests. It authorises nothing on the owner's PC: the
+  qualification task, T038 and the installs each need his separate GO.
+- Next numbers: EX_334 (Claude's); entry 762; RAT-155; task T042.
