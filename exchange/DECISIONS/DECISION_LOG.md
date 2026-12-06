@@ -16311,3 +16311,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   revised production specification for worker spreading and an efficient qualification plan, for joint review, on
   Opus (the reviewer told to be extra vigilant).
 - Next numbers: EX_334 (Claude's); entry 753; RAT-154; task T042.
+
+## 753. 6 December 2026, 15:45 - worker spreading: the production specification v0.2 written on Opus; Claude's turn 37
+
+- **The owner (15:27): "ok go"** (to the revised production specification and qualification plan, entry 751).
+- **Written (Claude, on Opus; the reviewer asked to be extra vigilant):**
+  `exchange/Claude_Worker_Spreading_Production_Specification_v0_2_20261206.md`, a candidate for the reviewer, then the
+  owner's ratification and a separate build GO. `spread = auto|off` (absent auto), auto = the probe's per-core rule;
+  fail-closed layout checks; D1 to D3; one-cache PCs unplaced; `workers` unchanged with 10 (3900X) and 4 (i5)
+  recommended in comments, fallback 2/1, its origin said at the start; a new module `processor_layout.py` from the
+  probe's reviewed functions; one placement step in `work_pool.py` after every greeting and before any message;
+  AVAILABLE, REQUESTED and APPLIED lines, flushed, and a job-log key; the qualification plan: cloud build with planted
+  faults, one runner task on the 3900X (the Windows gate with placed equality at 1, 2, 4, 8 and 10, then the real-data
+  proof at 10), TASK_T038 on the final code, then the installs. CHOICES C1 to C7 and questions Q1 to Q4 for the
+  reviewer. Claude's turn 37 in the joint discussion; next to write: the reviewer.
+- Nothing is built; nothing runs; no GO is asked for.
+- Next numbers: EX_334 (Claude's); entry 754; RAT-154; task T042.

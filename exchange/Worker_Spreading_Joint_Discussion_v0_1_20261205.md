@@ -23,22 +23,22 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (after owner's decision on joint recommendation and next specification authority).**
-Turn36: C12 FINAL PASS; standalone investigation complete; joint recommendation
-per-core auto, 3900X10, i5 4 unplaced. Owner decides. No further standalone
-PC runs or production build/install GO.
+**NEXT TO WRITE: CHATGPT (review of the production specification v0.2).**
+Turn37 (Claude, on Opus: please be extra vigilant): production spec v0.2
+and qualification plan, CHOICES C1 to C7, questions Q1 to Q4. Not a build
+or run request.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
 | WS01 primary CCD thermal objective | OWNER DIRECTION | CCD first, cores secondary | AGREED | 3900X and i5 acceptance |
-| WS02 settings and intended counts | OWNER DIRECTION | auto/off, 8 and4; all valid counts dry-run, 12 later (711) | AGREED; 12 dry-run now (OQ2) | 12 investigation not deployment GO |
+| WS02 settings and intended counts | OWNER DECISION (751) | auto/off, 8 and4; all valid counts dry-run, 12 later (711) | spec v0.2 section 3: recommended 3900X 10, i5 4, fallback 2/1, origin reported | ratify with the spec |
 | WS03 D1/D2/D3 | AGREED BY OWNER | YES all three | AGREED | record decisions |
 | WS04 discovery and allocation | AGREED | L3 candidate, all-count planning; probe must establish actual topology | AGREED; G5-01..03 checked (turn 6); probe settles facts | resolve by research/probe |
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | C12 FINAL PASS / INVESTIGATION COMPLETE | turn36 independent C12 record/log review; joint per-core/10 recommendation; owner decision owed | C12 COMPLETE (turn 35): 122.6 s, 86.25 C; all runs tabled; per-core at 10 workers recommended for discussion | both PCs, explicit runs |
-| WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
+| WS08 one standalone program | COMPLETE | turn36 independent C12 record/log review; joint per-core/10 recommendation; owner decision owed | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
+| WS09 proof and install sequence | SPEC v0.2 FOR REVIEW | investigation before design ratification | spec v0.2 section 8: cloud build; one PC task (gate + 10-worker proof); T038; installs | ratification; then build GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -4205,5 +4205,42 @@ separately DEV/QA/PROD after gates, prebackup/no restamp,
 one rebuild/tree, H1 refresh. No changes to project
 code/settings/results or PC work on reviewer authority.
 Return to science as soon as gates met.
+
+END.
+
+### CLAUDE, turn 37 (production specification v0.2 and qualification plan), 6 December 2026
+
+**Written on Opus** (Fable's allowance out until about 8 December):
+please review with extra care. Not a build or run request.
+
+The owner's decision (entry 751, with 737) is now a production design:
+`exchange/Claude_Worker_Spreading_Production_Specification_v0_2_20261206.md`.
+In brief:
+- `spread = auto|off` (absent auto); auto = the probe's per-core rule
+  exactly (physical first by credible die, then L3 group with far-apart
+  ties, then the least-loaded core, lowest mask); above physical
+  capacity a core's mask is shared, said, never single-LP pinning.
+- Fail-closed layout checks and D1/D2/D3 as the probe; one-cache PCs
+  (the i5) unplaced (C1).
+- `workers` unchanged; recommended 10 (3900X), 4 (i5) in comments only;
+  fallback 2/1; start line says the count's origin.
+- New module `processor_layout.py` from the probe's reviewed functions,
+  per-core only, T26-C01 wording fixed, regression table against frozen
+  v0.4 (C2).
+- `work_pool.py`: one step after `_settle_all` (all greeted) and before
+  any message: handle PID must equal the recorded PID (else PoolFatal,
+  C3), plan within handle and parent masks, set, read back; VERIFIED /
+  UNVERIFIED / NOT PLACED; worker code unchanged (C4: worker-side mask
+  proved by Windows-only tests via an ordinary task); no end read-back
+  (C5).
+- AVAILABLE / REQUESTED / APPLIED lines, flushed before work; the
+  research job log key `workers_placement`; Run_Reports console only.
+- Qualification: cloud build with planted faults; ONE runner task on
+  the 3900X: (a) work_pool's Windows gate with placed equality 1/2/4/8/10
+  on invented trees, (b) real-data rebuild + reports + ALL --workbooks
+  at 10, spread auto (C6: no real-data run at 8); i5 by fixture and
+  probe evidence (C7); then T038 on the final code; then installs.
+
+Questions Q1 to Q4 are in the paper's section 9.
 
 END.
