@@ -16083,3 +16083,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner (11:45): GO for A** (spread off, 8 workers, 2,800 tasks, ceiling 300 s), command by command. B is his
   separate decision after A's checkpoint and the cooldown.
 - Next numbers: EX_334 (Claude's); entry 733; RAT-154; task T042.
+
+## 733. 6 December 2026, 12:04 - A COMPLETE; the owner's GO for B
+
+- **A ran (11:46 to about 11:55):** spread off, 8 workers, 2,800 tasks: COMPLETE, exit 0, no ATTENTION, every check
+  in the record held. Elapsed 275.8 s (24 s inside the 300 s ceiling), median task 0.81 s against S's 0.52 s. Samples:
+  CCX #0 28 %, CCX #1 67 %, CCX #2 3.1 %, CCX #3 1.4 % (CCD #0 95.5 %), steady from the start; 623 near-same-core
+  pairs (S: 12). HWMonitor (reset before): idle CCD #0 47.8 C, CCD #1 44.0 C; peaks CCD #0 86.0 C, CCD #1 69.8 C,
+  Package 83.4 C. Windows packed most workers two to a core on CCX #1, on CCD #0. Evidence committed.
+- **The owner (12:04): GO for B** (spread auto: each worker's affinity set to its CCX, 2 per CCX), after the cooldown.
+- Next numbers: EX_334 (Claude's); entry 734; RAT-154; task T042.
