@@ -12,12 +12,14 @@ What this file is for
     only: never a draw's numbers (the results are invented in any case). It writes only under D:\\DELETE_ME\\.
 
 How it is run (TASK_T038.md gives each command in full; always <DEV's python.exe> -I -B TASK_T038_gate.py ...)
-    repository <task folder>                  repository.txt (written at step 4) against the blobs reviewed
-    prepare <task folder>                     the folder `Pr\\u00fcfung` (made by its code points), its `out`, `tmp`
-                                              and `pip_cache` folders, and launch.cmd; prints the wrapper's SHA-256
+    repository <task folder>                  repository.txt (step 4) against the blobs reviewed and DEV's last commit
+    prepare <task folder>                     the folder `Pr\\u00fcfung` (made by its code points), its `out` and
+                                              `pip_cache` folders (`tmp` is step 3's), and launch.cmd; prints the
+                                              wrapper's SHA-256
     copy <repository> <file list> <task folder>
                                               DEV's committed files (the method families E_001 and E_002 only, as
-                                              TASK_T030) into the scratch tree s38_DEV, read back (REHEARSAL_HELPER)
+                                              TASK_T030) into the scratch tree s38_DEV, read back (REHEARSAL_HELPER);
+                                              the tree's files kept for the refusals' check
     settings <task folder> --role DEV|QA --workers <n>
                                               the tree's ENVIRONMENT.ini, UTF-8 without a signature, CRLF, with
                                               `workers = <n>` and `spread = auto` (the owner's entry 768): for DEV
@@ -25,31 +27,42 @@ How it is run (TASK_T038.md gives each command in full; always <DEV's python.exe
                                               Create_Tree.bat writes; read back; read by the tree's own settings
     plant-edit <task folder>                  one comment line added to s38_DEV's E_002/RECUR_MEDIAN_ALL_V1 method
                                               (REHEARSAL_HELPER), so that there is a real change to install
+    qa-snapshot <task folder>                 the QA tree's environment before the install (pyvenv.cfg's SHA-256,
+                                              python.exe's size and time), for check-install
     check-out <task folder> <case> --refused <launcher> | --ran [--applied <n>]
                                               a launcher's kept outputs: the exit code; both files as bytes (UTF-8
                                               without a signature, no NUL, every line ending CRLF, no CR CR LF);
-                                              --refused: standard output empty, standard error exactly that
-                                              launcher's refusal line; --ran: exit 0, standard error empty, standard
-                                              output holding the tree's path in UTF-8 (the `Pr\\u00fcfung` bytes) and
-                                              no escaped character; --applied: the start lines as TASK_T042's
-                                              check-applied requires them, for n workers
-    check-install <task folder>               the install's case `i3`: its lines in order, the QA job's start lines
-                                              (check-applied), the QA job-log record of that job (10 VERIFIED), the
-                                              changed method in QA as in DEV, the backup made, no lock in any tree
+                                              --refused: the case must be the one planted for that launcher; exit 2,
+                                              standard output empty, standard error exactly its one refusal line,
+                                              and no file of the tree added, removed or changed; --ran: exit 0,
+                                              standard error empty, the folder's UTF-8 bytes, nothing escaped, no
+                                              failure line, and the case's own lines whole and in order (its start
+                                              and end lines with the tree's full path); --applied: the start lines as
+                                              TASK_T042's check-applied requires them; always: no lock left
+    check-install <task folder>               the install's case `i3`: its lines whole and in order; the child's
+                                              start lines (check-applied); the QA job log exactly two lines, the
+                                              first job's (q1) and the child's (i3), each against its own printed
+                                              start lines and its facts (finished, --no-update, QA, both games, what
+                                              was rebuilt, 10 entries VERIFIED with the printed PIDs, masks as
+                                              planned); the QA settings and environment untouched; the changed
+                                              method installed over the old one the named backup holds; no lock
     Exit code: 0 PASS or done; 1 not as expected; 2 refused, or an unexpected fault (its account in
     gate_errors.txt in the working folder).
 
 Which part of the design it carries out
     RAT-154 section 8.3 item 4 (T038), as narrowed by the owner's entries 777 and 778 and agreed in the reviewer's
-    turn 56; TASK_T029 and TASK_T030's patterns; TASK_T042's check of the start lines; rulebook v0.10 section 2A.
+    turn 56, with the corrections of its turn 59 (r1); TASK_T029 and TASK_T030's patterns; TASK_T042's check of the
+    start lines; rulebook v0.10 section 2A.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import re
 import sys
 import traceback
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))    # -I leaves the script's folder off the path
@@ -62,12 +75,16 @@ STEM = 's38'
 WORKERS = 10                                # the 3900X's count (the owner's entries 751 and 768)
 FAMILIES = 'E_001,E_002'
 EDITED = ('src', 'methods', 'E_002', 'RECUR_MEDIAN_ALL_V1', 'method.py')
-LAUNCHERS = {'Run_Research.bat': 'src\\research_command.py', 'Run_Reports.bat': 'src\\research_command.py',
-             'Install.bat': 'deploy\\dev_command.py'}
 REFUSED_SETTINGS = ('REFUSED: ENVIRONMENT.ini is missing beside this launcher, so this folder is not a tree. In DEV, '
                     'copy ENVIRONMENT.example.ini to ENVIRONMENT.ini and check its paths. ')
 REFUSED_VENV = ('REFUSED: this tree\'s Python, .venv\\Scripts\\python.exe beside this launcher, was not found. Build '
                 'the tree\'s .venv first. ')
+# Each refusal case: its launcher and the missing prerequisite it is planted for (steps 7 and 9).
+REFUSALS = {'r1': ('Run_Research.bat', REFUSED_SETTINGS), 'p1': ('Run_Reports.bat', REFUSED_SETTINGS),
+            'i1': ('Install.bat', REFUSED_SETTINGS), 'r2': ('Run_Research.bat', REFUSED_VENV),
+            'p2': ('Run_Reports.bat', REFUSED_VENV), 'i2': ('Install.bat', REFUSED_VENV)}
+# Lines that are never part of a successful run's standard output (at their start).
+FAILURE_STARTS = ('STOP', 'REFUSED', 'WARNING', 'A STOP is a STOP', 'THE ', 'Traceback', 'NOT SHOWN')
 # What step 4 keeps in repository.txt (`git rev-parse` of these, in this order, then `git log --format=%H -1 --
 # a_p_r_i_r_DEV`). This program's own blob is computed from the bytes of the file that runs (a file cannot hold it).
 EXPECTED_BLOBS = (('a_p_r_i_r_DEV/Run_Research.bat', '8e3325bc081fdd0c601a62f4e25d907eb3b725c0'),
@@ -83,6 +100,8 @@ EXPECTED_BLOBS = (('a_p_r_i_r_DEV/Run_Research.bat', '8e3325bc081fdd0c601a62f4e2
                   ('a_p_r_i_r_DEV/src/research/work_pool.py', '9e03b0a20dcb852bb9c364b5173b3bc55fe86808'),
                   ('CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/REHEARSAL_HELPER.py',
                    'cff66cf905ced8e8ecc011a8b870c1d39ef00b58'),
+                  ('CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T035_gate.py',
+                   '9b7dfc9dcb1631d23c0b416564a8b0e3fc985de0'),
                   ('CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T042_gate.py',
                    '40cad7c5a9c31e1f98e6a2a7f4fef330642a9a74'),
                   ('CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T038_gate.py', None))
@@ -114,26 +133,41 @@ CASES = (
     ('venv_qa_2', r'call "%HERE%s38_QA\install_upgrade_dependencies_into_venv.bat" INSTALL'),
     ('info_qa', r'"%HERE%s38_QA\.venv\Scripts\python.exe" ' + INFO),
     ('q1', r'call "%HERE%s38_QA\Run_Research.bat" --no-update'),
+    ('info_qa2', r'"%HERE%s38_QA\.venv\Scripts\python.exe" ' + INFO),
     ('m2', r'call "%HERE%s38_DEV\Make_Installable.bat" E_002/RECUR_MEDIAN_ALL_V1'),
     ('i3s', r'call "%HERE%s38_DEV\Install.bat" QA --show'),
     ('i3', r'call "%HERE%s38_DEV\Install.bat" QA'),
 )
+CASE_NAMES = tuple(case for case, _ in CASES)
 
 
 def wrapper_text() -> str:
-    """launch.cmd, ASCII, CRLF. `%~1` names the case; its two outputs and its exit code go to out\\<case>_*.txt."""
+    """launch.cmd, ASCII, CRLF. Started as `cmd.exe /d /c <launch.cmd> <case>`. It refuses before any write unless
+    the case is one of CASE_NAMES, exactly one folder Pr*fung lies beside it, the working folder can be made this
+    task's folder, and none of the case's three output files exists yet. The command's exit code is taken on the
+    line after it; an exit code that cannot be written is a refusal (9), never a success."""
     lines = ['@echo off', 'setlocal DisableDelayedExpansion',
              'rem TASK_T038 part A: written by TASK_T038_gate.py prepare. ASCII only. Runs the one command its first',
              'rem word names, with CMD\'s own redirection, from the one folder Pr*fung beside this file.',
-             'set "TASK=%~dp0"', 'set "HERE="', 'for /d %%D in ("%TASK%Pr*fung") do set "HERE=%%~fD\\"',
-             'if not defined HERE goto no_folder', 'set "OUT=%TASK%out\\%~1"', 'set "VIRTUAL_ENV="',
-             'set "TMP=%TASK%tmp"', 'set "TEMP=%TASK%tmp"', 'set "PIP_CACHE_DIR=%TASK%pip_cache"',
-             'if exist "%OUT%_exit.txt" goto ran_before', 'goto case_%~1']
+             'set "TASK=%~dp0"', 'set "CASE=%~1"', 'set "KNOWN="',
+             'for %%C in (' + ' '.join(CASE_NAMES) + ') do if "%%C"=="%CASE%" '
+             'set "KNOWN=1"',
+             'if not defined KNOWN goto unknown_case', 'set "HERE="', 'set "FOUND=0"',
+             'for /d %%D in ("%TASK%Pr*fung") do (set "HERE=%%~fD\\" & set /a FOUND+=1 >nul)',
+             'if not "%FOUND%"=="1" goto no_folder', 'cd /d "%TASK%" || goto no_cd', 'set "OUT=%TASK%out\\%CASE%"',
+             'if exist "%OUT%_stdout.txt" goto ran_before', 'if exist "%OUT%_stderr.txt" goto ran_before',
+             'if exist "%OUT%_exit.txt" goto ran_before', 'set "VIRTUAL_ENV="', 'set "TMP=%TASK%tmp"',
+             'set "TEMP=%TASK%tmp"', 'set "PIP_CACHE_DIR=%TASK%pip_cache"', 'goto case_%CASE%']
     for case, command in CASES:
-        lines += [f':case_{case}', f'{command} > "%OUT%_stdout.txt" 2> "%OUT%_stderr.txt"', 'goto done']
-    lines += [':done', 'set "CODE=%ERRORLEVEL%"', '> "%OUT%_exit.txt" echo %CODE%', 'echo EXIT %CODE%',
-              'exit /b %CODE%', ':no_folder', 'echo STOP: no folder Pr*fung beside launch.cmd', 'exit /b 9',
-              ':ran_before', 'echo STOP: the case %~1 has run before: nothing was run', 'exit /b 9']
+        lines += [f':case_{case}', f'{command} > "%OUT%_stdout.txt" 2> "%OUT%_stderr.txt"', 'set "CODE=%ERRORLEVEL%"',
+                  'goto done']
+    lines += [':done', '> "%OUT%_exit.txt" echo %CODE%', 'if not exist "%OUT%_exit.txt" goto no_exit_file',
+              'echo EXIT %CODE%', 'exit /b %CODE%',
+              ':no_exit_file', 'echo STOP: the exit code %CODE% could not be written', 'exit /b 9',
+              ':unknown_case', 'echo STOP: no such case: nothing was run', 'exit /b 9',
+              ':no_folder', 'echo STOP: not exactly one folder Pr*fung beside launch.cmd: nothing was run',
+              'exit /b 9', ':no_cd', 'echo STOP: the working folder could not be set: nothing was run', 'exit /b 9',
+              ':ran_before', 'echo STOP: the case %CASE% has run before: nothing was run', 'exit /b 9']
     for line in lines:
         assert line.isascii(), line
     return '\r\n'.join(lines) + '\r\n'
@@ -168,7 +202,9 @@ def prepare(task: Path) -> None:
     made = task / FOLDER
     if made.exists():
         raise NotAsExpected(f'{made} exists already: nothing was made.')
-    for folder in (made, task / 'out', task / 'tmp', task / 'pip_cache'):
+    if not (task / 'tmp').is_dir():
+        raise NotAsExpected(f'{task / "tmp"} is not there: step 3 makes it.')
+    for folder in (made, task / 'out', task / 'pip_cache'):
         folder.mkdir()
     found = [path.name for path in task.iterdir() if path.is_dir() and path.name.startswith('Pr')]
     print(f'folder made: {made}')
@@ -185,8 +221,23 @@ def prepare(task: Path) -> None:
     print('PREPARED')
 
 
+def tree_files(where: Path) -> dict:
+    """{relative path: [size, modification time in nanoseconds]} of every file of a tree (names and details only)."""
+    return {path.relative_to(where).as_posix(): [path.stat().st_size, path.stat().st_mtime_ns]
+            for path in sorted(where.rglob('*')) if path.is_file()}
+
+
+def keep_tree_files(task: Path) -> None:
+    """The scratch DEV tree's files now, kept for the refusals' check (steps 6 and 8)."""
+    found = tree_files(tree(task, 'DEV'))
+    (task / 'tree_files.json').write_text(json.dumps(found, sort_keys=True) + '\n', encoding='utf-8')
+    print(f'the scratch DEV tree\'s files kept for the refusals\' check: {len(found)}')
+
+
 def copy(repository: Path, file_list: Path, task: Path) -> None:
-    helper.copy_dev(repository, file_list, tree(helper.inside_scratch(task), 'DEV'), FAMILIES)
+    task = helper.inside_scratch(task)
+    helper.copy_dev(repository, file_list, tree(task, 'DEV'), FAMILIES)
+    keep_tree_files(task)
 
 
 def settings_lines(task: Path, role: str, workers: int | None) -> list:
@@ -227,6 +278,8 @@ def settings(task: Path, role: str, workers: int) -> None:
     if (read.role, read.workers, read.spread, read.origins()) != (role, workers, 'auto', ('from ENVIRONMENT.ini',
                                                                                          'from ENVIRONMENT.ini')):
         raise NotAsExpected('the tree does not read the settings as written')
+    if role == 'DEV':
+        keep_tree_files(task)
     print('SETTINGS PASS')
 
 
@@ -254,6 +307,65 @@ def text_faults(data: bytes) -> list:
     return faults
 
 
+TIME = r'\d{4}-\d\d-\d\d \d\d:\d\d'
+
+
+def expected_lines(task: Path, case: str) -> list:
+    """For a successful case: the regular expressions that must each match one whole line of its standard output,
+    in this order (the start line and the end line with the tree's full path; the fixed lines exactly)."""
+    dev, qa = re.escape(str(tree(task, 'DEV'))), re.escape(str(tree(task, 'QA')))
+    about = re.escape('About to work: POWERBALL, OZLOTTO (results updater left out: --no-update)')
+    research = lambda where, role: [rf'RESEARCH JOB - START - {TIME} - the {role} tree at {where}', about,  # noqa
+                                    r'WORKERS: .*', r'AVAILABLE: .*', r'REQUESTED: .*', r'APPLIED: .*',
+                                    rf'RESEARCH JOB - END - {TIME} - the {role} tree at {where}',
+                                    re.escape('The job finished.')]
+    return {'r3': research(dev, 'DEV'), 'q1': research(qa, 'QA'),
+            'p3': [rf'REPORTS - START - {TIME} - the DEV tree at {dev} - LAST', r'WORKERS: .*', r'AVAILABLE: .*',
+                   r'REQUESTED: .*', r'APPLIED: .*',
+                   rf'REPORTS - END - {TIME} - every report asked for is made and current\.'],
+            'c1': [rf'CREATE the QA tree at {qa}, from DEV \({dev}\):',
+                   re.escape("  copied: the infrastructure and 4 methods (75 files), and DEV's accepted results (4 "
+                             "files). The settings file was written last."), r'The QA tree is created\. .*'],
+            'i3s': [rf'INSTALL from DEV \({dev}\) into the QA tree \({qa}\):',
+                    re.escape('  replace: E_002/RECUR_MEDIAN_ALL_V1 (its results in the QA tree are made again)'),
+                    re.escape('--show: nothing was changed.')],
+            'i3': install_lines(task)}.get(case, [])
+
+
+def install_lines(task: Path) -> list:
+    """The install's lines that must appear, whole and in this order (check-install; case i3)."""
+    dev, qa = re.escape(str(tree(task, 'DEV'))), re.escape(str(tree(task, 'QA')))
+    backups = re.escape(str(task / FOLDER / helper.BACKUPS_FOLDER / 'QA' / 'QA_'))
+    rebuilt = 'REBUILT (said again): {}: E_002/RECUR_MEDIAN_ALL_V1: its stored results were made by other files than ' \
+              'the method has now'
+    return [rf'INSTALL from DEV \({dev}\) into the QA tree \({qa}\):',
+            re.escape('  replace: E_002/RECUR_MEDIAN_ALL_V1 (its results in the QA tree are made again)'),
+            rf'Backup made of the QA tree: {backups}\d{{8}}_\d{{6}}_before_install\.zip',
+            re.escape('Installed into the QA tree: 0 infrastructure files, 1 methods.'),
+            re.escape("Now the QA tree's own research job (results updater left out), under the lock held:"),
+            rf'RESEARCH JOB - START - {TIME} - the QA tree at {qa}',
+            re.escape('About to work: POWERBALL, OZLOTTO (results updater left out: --no-update)'),
+            r'WORKERS: .*', r'AVAILABLE: .*', r'REQUESTED: .*', r'APPLIED: .*',
+            rf'RESEARCH JOB - END - {TIME} - the QA tree at {qa}',
+            re.escape(rebuilt.format('POWERBALL')), re.escape(rebuilt.format('OZLOTTO')),
+            re.escape('The job finished.'),
+            re.escape('Install finished: the QA tree has the software and its results are up to date with it.')]
+
+
+def in_order(lines: list, patterns: list, problems: list, what: str) -> None:
+    """Each pattern must match a whole line, after the line the one before it matched."""
+    place = -1
+    for pattern in patterns:
+        found = next((index for index in range(place + 1, len(lines)) if re.fullmatch(pattern, lines[index])), None)
+        if found is None:
+            print(f'{what}: NOT FOUND in order: {pattern}')
+            problems.append(f'{what}: a whole line matching {pattern!r}, after the one before it')
+        else:
+            place = found
+    print(f'{what}: {len(patterns)} lines checked whole, in order: '
+          f'{"yes" if not any(p.startswith(what + ":") for p in problems) else "NO"}')
+
+
 def check_out(task: Path, case: str, refused: str | None, applied: int | None) -> None:
     task = helper.inside_scratch(task)
     out = task / 'out'
@@ -268,25 +380,47 @@ def check_out(task: Path, case: str, refused: str | None, applied: int | None) -
         if faults:
             problems.append(f'{name}: {"; ".join(faults)}')
     if refused:
-        why = REFUSED_SETTINGS if case[0] in 'rpi' and case[1] == '1' else REFUSED_VENV
-        want = why.rstrip(' ').encode('ascii')
+        planted = REFUSALS.get(case)
+        if planted is None or planted[0] != refused:
+            raise helper.Refused(f'the case {case} is not the refusal planted for {refused}')
+        why = planted[1]
         line = stderr[:-2].rstrip(b' ') if stderr.endswith(b'\r\n') else stderr
         print(f'{case}: the refusal line: {stderr.decode("utf-8", "replace").strip()}')
-        if code != b'2' or stdout or line != want or stderr.count(b'\r\n') != 1:
+        if code != b'2' or stdout or line != why.rstrip(' ').encode('ascii') or stderr.count(b'\r\n') != 1:
             problems.append(f'the refusal (want exit 2, nothing on standard output, and exactly one line, '
                             f'"{why.strip()}" (CMD\'s echo may keep the space before its redirection))')
+        before = json.loads((task / 'tree_files.json').read_text(encoding='utf-8'))
+        now = tree_files(tree(task, 'DEV'))
+        changed = sorted(set(before) ^ set(now)) + sorted(name for name in before if name in now and
+                                                           before[name] != now[name])
+        print(f'{case}: the scratch DEV tree\'s files against those kept: {len(before)} then, {len(now)} now; '
+              f'added, removed or changed: {changed}')
+        if changed:
+            problems.append('the refusal wrote, removed or changed a file of the tree')
     else:
+        if case in REFUSALS:
+            raise helper.Refused(f'the case {case} is a refusal: check it with --refused')
+        text = stdout.decode('utf-8', 'replace').replace('\r\n', '\n')
+        lines = text.split('\n')
         holds = FOLDER_UTF8 in stdout
         escaped = b'\\xfc' in stdout or b'\\u00fc' in stdout
+        failing = [line for line in lines if line.startswith(FAILURE_STARTS)]
         print(f'{case}: standard output names the tree\'s folder in UTF-8 ({FOLDER_UTF8.hex(" ")}): '
-              f'{"yes" if holds else "NO"}; an escaped character: {"YES" if escaped else "no"}')
-        if code != b'0' or stderr or not holds or escaped:
-            problems.append('the run (want exit 0, standard error empty, the folder in UTF-8, nothing escaped)')
+              f'{"yes" if holds else "NO"}; an escaped character: {"YES" if escaped else "no"}; lines beginning '
+              f'as a failure does: {len(failing)}')
+        if code != b'0' or stderr or not holds or escaped or failing:
+            problems.append('the run (want exit 0, standard error empty, the folder in UTF-8, nothing escaped, no '
+                            'failure line)')
+        in_order(lines, expected_lines(task, case), problems, case)
         if applied:
             try:
                 gate42.check_applied(out / f'{case}_stdout.txt', applied)
             except gate42.NotAsExpected as reason:
                 problems.append(str(reason))
+    left = locks(task)
+    print(f'locks in the task folder: {left}')
+    if left:
+        problems.append('a lock was left')
     if problems:
         for problem in problems:
             print(f'NOT SHOWN: {problem}')
@@ -299,32 +433,75 @@ def locks(task: Path) -> list:
     return sorted(str(path) for path in helper.inside_scratch(task).rglob('TREE.lock'))
 
 
+def venv_state(where: Path) -> dict:
+    """A tree's own Python environment, by its configuration file's bytes and its interpreter's size and time."""
+    venv = where / '.venv'
+    python = venv / 'Scripts' / 'python.exe'
+    return {'pyvenv.cfg': hashlib.sha256((venv / 'pyvenv.cfg').read_bytes()).hexdigest(),
+            'python.exe': [python.stat().st_size, python.stat().st_mtime_ns]}
+
+
+def qa_snapshot(task: Path) -> None:
+    """The QA tree's environment before the install (step 18), kept for check-install."""
+    task = helper.inside_scratch(task)
+    state = venv_state(tree(task, 'QA'))
+    (task / 'qa_venv_before.json').write_text(json.dumps(state, sort_keys=True) + '\n', encoding='utf-8')
+    print(f'the QA tree\'s environment kept: pyvenv.cfg SHA-256 {state["pyvenv.cfg"][:16]}...; python.exe '
+          f'{state["python.exe"][0]} bytes')
+    print('SNAPSHOT MADE')
+
+
+def console_start(task: Path, case: str) -> dict:
+    """The four start lines a case printed, by their first word."""
+    lines = (task / 'out' / f'{case}_stdout.txt').read_bytes().decode('utf-8').replace('\r\n', '\n').split('\n')
+    return {head: [line for line in lines if line.startswith(head + ': ')] for head in
+            ('WORKERS', 'AVAILABLE', 'REQUESTED', 'APPLIED')}
+
+
+def check_record(record: dict, console: dict, role: str, where: Path, rebuilt: list, problems: list,
+                 what: str) -> None:
+    """One job-log line against the job's own console lines (cases q1 and i3)."""
+    place = record.get('workers_placement', {})
+    entries = place.get('entries', [])
+    applied = place.get('applied', [])
+    pids = []
+    if len(console['APPLIED']) == 1:
+        found = re.search(r'\(processes ([0-9 ]+)\)$', console['APPLIED'][0])
+        pids = [int(pid) for pid in found.group(1).split()] if found else []
+    facts = {
+        'how finished': record.get('how') == 'finished',
+        'no_update': record.get('no_update') is True,
+        'role and tree': record.get('computed_in') == {'role': role, 'tree_root': str(where)},
+        'games': record.get('games') == ['POWERBALL', 'OZLOTTO'],
+        'rebuilt': record.get('rebuilt') == rebuilt,
+        'failed and warnings none': record.get('failed') == [] and record.get('warnings') == [],
+        'workers': record.get('workers') == WORKERS,
+        'workers_line as printed': [place.get('workers_line')] == console['WORKERS'],
+        'available as printed': [place.get('available')] == console['AVAILABLE'],
+        'requested as printed': [place.get('requested')] == console['REQUESTED'],
+        'applied as printed': ['APPLIED: ' + line for line in applied] == console['APPLIED'],
+        'placed and complete': place.get('placed') is True and place.get('complete') is True,
+        f'{WORKERS} entries, in worker order': [entry.get('worker') for entry in entries] ==
+                                               list(range(1, WORKERS + 1)),
+        'each entry VERIFIED, its PID as printed and its handle\'s': len(pids) == WORKERS and all(
+            entry.get('verdict') == 'VERIFIED' and entry.get('pid') == pid and entry.get('handle_pid') == pid
+            for entry, pid in zip(entries, pids)) and len(entries) == WORKERS,
+        'each entry set accepted, its mask after as planned': all(
+            entry.get('set') == 'accepted' and entry.get('planned') is not None
+            and entry.get('mask_after') == entry.get('planned') for entry in entries) and len(entries) == WORKERS}
+    for name, held in facts.items():
+        print(f'{what}: {name}: {"yes" if held else "NO"}')
+        if not held:
+            problems.append(f'{what}: {name}')
+
+
 def check_install(task: Path) -> None:
     task = helper.inside_scratch(task)
     dev, qa = tree(task, 'DEV'), tree(task, 'QA')
+    problems = []
     text = (task / 'out' / 'i3_stdout.txt').read_bytes().decode('utf-8', 'replace').replace('\r\n', '\n')
     lines = text.split('\n')
-    problems = []
-    want = [f'INSTALL from DEV ({dev}) into the QA tree ({qa}):',
-            '  replace: E_002/RECUR_MEDIAN_ALL_V1 (its results in the QA tree are made again)',
-            f'Backup made of the QA tree: {task / FOLDER / helper.BACKUPS_FOLDER / "QA" / "QA_"}',
-            'Installed into the QA tree: 0 infrastructure files, 1 methods.',
-            'Now the QA tree\'s own research job (results updater left out), under the lock held:',
-            ('RESEARCH JOB - START - ', f' - the QA tree at {qa}'),
-            'REBUILT (said again): POWERBALL: E_002/RECUR_MEDIAN_ALL_V1: ',
-            'REBUILT (said again): OZLOTTO: E_002/RECUR_MEDIAN_ALL_V1: ',
-            'The job finished.',
-            'Install finished: the QA tree has the software and its results are up to date with it.']
-    place = -1
-    for words in want:
-        parts = words if isinstance(words, tuple) else (words,)
-        found = next((index for index in range(place + 1, len(lines)) if all(part in lines[index] for part in parts)),
-                     None)
-        print(f'in order: {words!r}: {"line " + str(found + 1) if found is not None else "NOT FOUND"}')
-        if found is None:
-            problems.append(f'the line holding {words!r}, after the one before it')
-        else:
-            place = found
+    in_order(lines, install_lines(task), problems, 'i3')
     code = (task / 'out' / 'i3_exit.txt').read_bytes().strip()
     print(f'i3: exit code {code.decode("ascii", "replace")}')
     if code != b'0':
@@ -333,35 +510,36 @@ def check_install(task: Path) -> None:
         gate42.check_applied(task / 'out' / 'i3_stdout.txt', WORKERS)
     except gate42.NotAsExpected as reason:
         problems.append(str(reason))
-    log = (qa / 'records' / 'JOB_LOG.jsonl').read_bytes().decode('utf-8').strip().split('\n')
-    last = json.loads(log[-1])
-    record = last.get('workers_placement', {})
-    applied = record.get('applied', [])
-    print(f'the QA job log: {len(log)} lines; the last: workers_line {record.get("workers_line", "")[:72]!r}...; '
-          f'complete {record.get("complete")}; applied {len(applied)} line(s); entries '
-          f'{len(record.get("entries", []))}')
-    if (not record.get('workers_line', '').startswith(f'WORKERS: {WORKERS} (from ENVIRONMENT.ini); spread = auto '
-                                                      f'(from ENVIRONMENT.ini); job process ')
-            or record.get('complete') is not True or len(applied) != 1
-            or not applied[0].startswith(f'APPLIED: {WORKERS} of {WORKERS} workers VERIFIED on their planned cores '
-                                         f'(processes ')
-            or len(record.get('entries', [])) != WORKERS):
-        problems.append(f'the QA job log\'s last record (want {WORKERS} workers, spread auto, both from '
-                        f'ENVIRONMENT.ini, complete, one APPLIED line of {WORKERS} VERIFIED, {WORKERS} entries)')
+    log = [json.loads(line) for line in
+           (qa / 'records' / 'JOB_LOG.jsonl').read_bytes().decode('utf-8').strip().split('\n')]
+    print(f'the QA job log: {len(log)} lines (want 2: the QA tree\'s first job, then the install\'s child job)')
+    if len(log) != 2:
+        problems.append('the QA job log holds exactly two lines')
+    else:
+        rebuilt = [f'{game}: E_002/RECUR_MEDIAN_ALL_V1: its stored results were made by other files than the method '
+                   f'has now' for game in ('POWERBALL', 'OZLOTTO')]
+        check_record(log[0], console_start(task, 'q1'), 'QA', qa, [], problems, 'QA log line 1 (q1)')
+        check_record(log[1], console_start(task, 'i3'), 'QA', qa, rebuilt, problems, 'QA log line 2 (i3)')
     kept = (qa / 'ENVIRONMENT.ini').read_bytes() == ('\r\n'.join(settings_lines(task, 'QA', WORKERS)) + '\r\n').encode()
-    print(f'the QA tree\'s settings file as its settings step wrote it: {"yes" if kept else "NO"}; its Python still '
-          f'there: '
-          f'{"yes" if (qa / ".venv" / "Scripts" / "python.exe").is_file() else "NO"}')
-    if not kept or not (qa / '.venv' / 'Scripts' / 'python.exe').is_file():
-        problems.append('the QA tree\'s own settings and Python left as they were')
-    same = qa.joinpath(*EDITED).read_bytes() == dev.joinpath(*EDITED).read_bytes()
-    print(f'the changed method in QA is DEV\'s, byte for byte: {"yes" if same else "NO"}')
-    if not same:
-        problems.append('the changed method was not installed')
-    backups = sorted(path.name for path in (task / FOLDER / helper.BACKUPS_FOLDER / 'QA').glob('*_before_install.zip'))
-    print(f'backups before the install: {backups}')
-    if len(backups) != 1:
-        problems.append('one backup before the install')
+    before = json.loads((task / 'qa_venv_before.json').read_text(encoding='utf-8'))
+    same_venv = venv_state(qa) == before
+    print(f'the QA tree\'s settings file as its settings step wrote it: {"yes" if kept else "NO"}; its environment '
+          f'as kept before the install: {"yes" if same_venv else "NO"}')
+    if not kept or not same_venv:
+        problems.append('the QA tree\'s own settings and environment left as they were')
+    installed = qa.joinpath(*EDITED).read_bytes()
+    same = installed == dev.joinpath(*EDITED).read_bytes()
+    named = re.search(r'Backup made of the QA tree: (.*_before_install\.zip)$', text, re.M)
+    backups = sorted((task / FOLDER / helper.BACKUPS_FOLDER / 'QA').glob('*_before_install.zip'))
+    old = b''
+    if named and len(backups) == 1 and str(backups[0]) == named.group(1):
+        with zipfile.ZipFile(backups[0]) as archive:
+            old = archive.read('/'.join(EDITED))
+    print(f'the changed method in QA is DEV\'s, byte for byte: {"yes" if same else "NO"}; the backup the install '
+          f'named is the one there: {"yes" if old else "NO"}; its method differs from the installed one: '
+          f'{"yes" if old and old != installed else "NO"}')
+    if not same or not old or old == installed:
+        problems.append('the changed method installed over the old one, which the named backup holds')
     left = locks(task)
     print(f'locks in the task folder: {left}')
     if left:
@@ -377,7 +555,7 @@ def check_install(task: Path) -> None:
 def main(arguments) -> int:
     parser = argparse.ArgumentParser(prog='TASK_T038_gate.py')
     commands = parser.add_subparsers(dest='command', required=True)
-    for name in ('repository', 'prepare', 'plant-edit', 'check-install'):
+    for name in ('repository', 'prepare', 'plant-edit', 'qa-snapshot', 'check-install'):
         commands.add_parser(name).add_argument('task', type=Path)
     command = commands.add_parser('copy')
     command.add_argument('repository', type=Path)
@@ -389,9 +567,9 @@ def main(arguments) -> int:
     command.add_argument('--workers', type=int, required=True)
     command = commands.add_parser('check-out')
     command.add_argument('task', type=Path)
-    command.add_argument('case', choices=[case for case, _ in CASES])
+    command.add_argument('case', choices=CASE_NAMES)
     group = command.add_mutually_exclusive_group(required=True)
-    group.add_argument('--refused', choices=sorted(LAUNCHERS))
+    group.add_argument('--refused', choices=sorted({launcher for launcher, _ in REFUSALS.values()}))
     group.add_argument('--ran', action='store_true')
     command.add_argument('--applied', type=int)
     given = parser.parse_args(arguments)
@@ -406,6 +584,8 @@ def main(arguments) -> int:
             settings(given.task, given.role, given.workers)
         elif given.command == 'plant-edit':
             plant_edit(given.task)
+        elif given.command == 'qa-snapshot':
+            qa_snapshot(given.task)
         elif given.command == 'check-out':
             check_out(given.task, given.case, given.refused, given.applied)
         else:

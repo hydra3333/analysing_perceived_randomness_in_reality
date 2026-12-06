@@ -1,0 +1,370 @@
+$ gate prepare <scratch>/a_p_r_i_r/T038
+folder made: <scratch>/a_p_r_i_r/T038/Prüfung
+its name, by code point: U+0050 U+0072 U+00FC U+0066 U+0075 U+006E U+0067; as UTF-8 bytes: 50 72 c3 bc 66 75 6e 67; folders beginning Pr: 1
+launch.cmd: 5240 bytes, ASCII, CRLF, 22 cases; SHA-256 b1183487bc1e4cd5ae0fa770d6f63e5f8016290f7dfefcdb027f8db16f182609
+PREPARED
+  -> 0
+$ gate copy /home/claude/analysing_perceived_randomness_in_reality <scratch>/a_p_r_i_r/T038/files.txt <scratch>/a_p_r_i_r/T038
+files listed: 485; copied and read back: 179; families kept: ['E_001', 'E_002']
+COPY PASS
+the scratch DEV tree's files kept for the refusals' check: 179
+  -> 0
+== r1: exit 2
+
+REFUSED: ENVIRONMENT.ini is missing beside this launcher, so this folder is not a tree. In DEV, copy ENVIRONMENT.example.ini to ENVIRONMENT.ini and check its paths. 
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 r1 --refused Run_Research.bat
+r1: exit code 2; standard output 0 bytes, 0 lines; standard error 167 bytes, 1 lines
+r1 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+r1 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+r1: the refusal line: REFUSED: ENVIRONMENT.ini is missing beside this launcher, so this folder is not a tree. In DEV, copy ENVIRONMENT.example.ini to ENVIRONMENT.ini and check its paths.
+r1: the scratch DEV tree's files against those kept: 179 then, 179 now; added, removed or changed: []
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+== p1: exit 2
+
+REFUSED: ENVIRONMENT.ini is missing beside this launcher, so this folder is not a tree. In DEV, copy ENVIRONMENT.example.ini to ENVIRONMENT.ini and check its paths. 
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 p1 --refused Run_Reports.bat
+p1: exit code 2; standard output 0 bytes, 0 lines; standard error 167 bytes, 1 lines
+p1 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+p1 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+p1: the refusal line: REFUSED: ENVIRONMENT.ini is missing beside this launcher, so this folder is not a tree. In DEV, copy ENVIRONMENT.example.ini to ENVIRONMENT.ini and check its paths.
+p1: the scratch DEV tree's files against those kept: 179 then, 179 now; added, removed or changed: []
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+== i1: exit 2
+
+REFUSED: ENVIRONMENT.ini is missing beside this launcher, so this folder is not a tree. In DEV, copy ENVIRONMENT.example.ini to ENVIRONMENT.ini and check its paths. 
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 i1 --refused Install.bat
+i1: exit code 2; standard output 0 bytes, 0 lines; standard error 167 bytes, 1 lines
+i1 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+i1 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+i1: the refusal line: REFUSED: ENVIRONMENT.ini is missing beside this launcher, so this folder is not a tree. In DEV, copy ENVIRONMENT.example.ini to ENVIRONMENT.ini and check its paths.
+i1: the scratch DEV tree's files against those kept: 179 then, 179 now; added, removed or changed: []
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+$ gate settings <scratch>/a_p_r_i_r/T038 --role DEV --workers 2
+[environment]
+role = DEV
+workers = 2
+spread = auto
+[DEV]
+tree_root = <scratch>/a_p_r_i_r/T038/Prüfung/s38_DEV
+backup_root = <scratch>/a_p_r_i_r/T038/Prüfung/backups/DEV
+[QA]
+tree_root = <scratch>/a_p_r_i_r/T038/Prüfung/s38_QA
+backup_root = <scratch>/a_p_r_i_r/T038/Prüfung/backups/QA
+[PROD]
+tree_root = <scratch>/a_p_r_i_r/T038/Prüfung/s38_PROD
+backup_root = <scratch>/a_p_r_i_r/T038/Prüfung/backups/PROD
+13 lines, UTF-8 without a signature, CRLF, read back the same; every path above lies under <scratch>
+read by the tree's own settings module: role DEV; workers 2; spread auto; origins ('from ENVIRONMENT.ini', 'from ENVIRONMENT.ini'); tree <scratch>/a_p_r_i_r/T038/Prüfung/s38_DEV
+the scratch DEV tree's files kept for the refusals' check: 180
+SETTINGS PASS
+  -> 0
+== r2: exit 2
+
+REFUSED: this tree's Python, .venv\Scripts\python.exe beside this launcher, was not found. Build the tree's .venv first. 
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 r2 --refused Run_Research.bat
+r2: exit code 2; standard output 0 bytes, 0 lines; standard error 123 bytes, 1 lines
+r2 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+r2 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+r2: the refusal line: REFUSED: this tree's Python, .venv\Scripts\python.exe beside this launcher, was not found. Build the tree's .venv first.
+r2: the scratch DEV tree's files against those kept: 180 then, 180 now; added, removed or changed: []
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+== p2: exit 2
+
+REFUSED: this tree's Python, .venv\Scripts\python.exe beside this launcher, was not found. Build the tree's .venv first. 
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 p2 --refused Run_Reports.bat
+p2: exit code 2; standard output 0 bytes, 0 lines; standard error 123 bytes, 1 lines
+p2 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+p2 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+p2: the refusal line: REFUSED: this tree's Python, .venv\Scripts\python.exe beside this launcher, was not found. Build the tree's .venv first.
+p2: the scratch DEV tree's files against those kept: 180 then, 180 now; added, removed or changed: []
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+== i2: exit 2
+
+REFUSED: this tree's Python, .venv\Scripts\python.exe beside this launcher, was not found. Build the tree's .venv first. 
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 i2 --refused Install.bat
+i2: exit code 2; standard output 0 bytes, 0 lines; standard error 123 bytes, 1 lines
+i2 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+i2 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+i2: the refusal line: REFUSED: this tree's Python, .venv\Scripts\python.exe beside this launcher, was not found. Build the tree's .venv first.
+i2: the scratch DEV tree's files against those kept: 180 then, 180 now; added, removed or changed: []
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+== info_dev: exit 0
+prefix '<scratch>/a_p_r_i_r/T038/Pr\xfcfung/s38_DEV/.venv'
+version 3.15.0b4
+packages 28
+
+
+POWERBALL: invented results through draw 1259
+OZLOTTO: invented results through draw 1589
+INVENTED RESULTS WRITTEN
+== r3: exit 0
+s, 0.3 s (longest 0.3 s, draw 1259).
+POWERBALL: finished. Results on file through draw 1259; written: 155 forecasts, 151 scores, 2 series files, 39 report files. prevailing OV-1: starts at draw 1592; no line yet
+OZLOTTO: results on file through draw 1589; 4 methods in the tree
+OZLOTTO: processed target draw 1499 (results on file through 1589); so far 25 forecasts and 25 scores written
+OZLOTTO: processed target draw 1524 (results on file through 1589); so far 50 forecasts and 50 scores written
+OZLOTTO: processed target draw 1549 (results on file through 1589); so far 75 forecasts and 75 scores written
+OZLOTTO: processed target draw 1574 (results on file through 1589); so far 100 forecasts and 100 scores written
+OZLOTTO: the methods' calculation time, summed over the calls where they ran (not the job's elapsed time): 155 calculations (forecasts, NO_FORECASTs and failures), 0.4 s. Slowest: E_001/FULL_HISTORY_RAW_COUNTS_V1 0.3 s for 116 calls (mean 0.002 s, longest 0.01 s); E_002/RECUR_MEAN_LAST8_V1 0.1 s for 13 calls (mean 0.004 s, longest 0.01 s); E_002/RECUR_MEDIAN_ALL_V1 0.0 s for 13 calls (mean 0.003 s, longest 0.00 s); E_002/RECUR_MEAN_ALL_V1 0.0 s for 13 calls (mean 0.003 s, longest 0.01 s).
+OZLOTTO: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 115 tables, 2.3 s (longest 0.09 s, draw 1506).
+OZLOTTO: the fair-law walks' calculation time, for the walks received, summed where they ran (not the job's elapsed time): 4 walks, 1.1 s (longest 0.4 s).
+OZLOTTO: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 1 draws, 0.1 s (longest 0.1 s, draw 1589).
+OZLOTTO: finished. Results on file through draw 1589; written: 155 forecasts, 151 scores, 2 series files, 32 report files. prevailing OV-1: starts at draw 1709; no line yet
+Backup made: <scratch>/a_p_r_i_r/T038/Prüfung/backups/DEV/DEV_20261207_093227_after_job.zip
+RESEARCH JOB - END - 2026-12-07 09:32 - the DEV tree at <scratch>/a_p_r_i_r/T038/Prüfung/s38_DEV
+POWERBALL: finished. Results on file through draw 1259; written: 155 forecasts, 151 scores, 2 series files, 39 report files. prevailing OV-1: starts at draw 1592; no line yet
+OZLOTTO: finished. Results on file through draw 1589; written: 155 forecasts, 151 scores, 2 series files, 32 report files. prevailing OV-1: starts at draw 1709; no line yet
+The job finished.
+
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 r3 --ran --applied 2
+r3: exit code 0; standard output 4549 bytes, 31 lines; standard error 0 bytes, 0 lines
+r3 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+r3 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+r3: standard output names the tree's folder in UTF-8 (50 72 c3 bc 66 75 6e 67): yes; an escaped character: no; lines beginning as a failure does: 0
+r3: 8 lines checked whole, in order: yes
+    ['WORKERS: 2 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 246']
+    ["AVAILABLE: this Python may use 2 logical processors (the most workers: 2); the processor's layout was not read (not 64-bit Windows)"]
+    ['REQUESTED: not placed: not 64-bit Windows']
+    ['APPLIED: not placed (not 64-bit Windows); 2 of 2 workers started (processes 248 249)']
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+== p3: exit 0
+REPORTS - START - 2026-12-07 09:32 - the DEV tree at <scratch>/a_p_r_i_r/T038/Prüfung/s38_DEV - LAST
+WORKERS: 2 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 250
+AVAILABLE: this Python may use 2 logical processors (the most workers: 2); the processor's layout was not read (not 64-bit Windows)
+REQUESTED: not placed: not 64-bit Windows
+APPLIED: not placed (not 64-bit Windows); 2 of 2 workers started (processes 252 253)
+POWERBALL: reports made: 0 ranking files written for 0 draws, 0 removed; 0 other report files written, 0 removed
+POWERBALL: seconds: reading 0.0, laws 0.0, tables 0.0, text 0.0, CSV 0.0, workbooks 0.0, print-outs 0.0
+OZLOTTO: reports made: 0 ranking files written for 0 draws, 0 removed; 0 other report files written, 0 removed
+OZLOTTO: seconds: reading 0.0, laws 0.0, tables 0.0, text 0.0, CSV 0.0, workbooks 0.0, print-outs 0.0
+REPORTS - END - 2026-12-07 09:32 - every report asked for is made and current.
+
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 p3 --ran --applied 2
+p3: exit code 0; standard output 982 bytes, 10 lines; standard error 0 bytes, 0 lines
+p3 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+p3 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+p3: standard output names the tree's folder in UTF-8 (50 72 c3 bc 66 75 6e 67): yes; an escaped character: no; lines beginning as a failure does: 0
+p3: 6 lines checked whole, in order: yes
+    ['WORKERS: 2 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 250']
+    ["AVAILABLE: this Python may use 2 logical processors (the most workers: 2); the processor's layout was not read (not 64-bit Windows)"]
+    ['REQUESTED: not placed: not 64-bit Windows']
+    ['APPLIED: not placed (not 64-bit Windows); 2 of 2 workers started (processes 252 253)']
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+== m1: exit 0
+already flagged, unchanged: E_001/FULL_HISTORY_RAW_COUNTS_V1 (fingerprint b86315c8ce9e...)
+already flagged, unchanged: E_002/RECUR_MEAN_ALL_V1 (fingerprint 6214b45fbcab...)
+already flagged, unchanged: E_002/RECUR_MEAN_LAST8_V1 (fingerprint 4a9cec6cb75c...)
+already flagged, unchanged: E_002/RECUR_MEDIAN_ALL_V1 (fingerprint 6be9053a6c02...)
+flagged: the infrastructure (engine dd4a3727f37d..., updater 69f204cea1c2..., launchers d509ec38322b...)
+Done.
+
+
+== c1: exit 0
+CREATE the QA tree at <scratch>/a_p_r_i_r/T038/Prüfung/s38_QA, from DEV (<scratch>/a_p_r_i_r/T038/Prüfung/s38_DEV):
+  copied: the infrastructure and 4 methods (75 files), and DEV's accepted results (4 files). The settings file was written last.
+The QA tree is created. It has no Python environment and no results of its own yet. Next, in <scratch>/a_p_r_i_r/T038/Prüfung/s38_QA: run create_venv.bat, then install_upgrade_dependencies_into_venv.bat, then Run_Research.bat --no-update (its first job computes everything, which takes a while).
+
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 c1 --ran
+c1: exit code 0; standard output 586 bytes, 3 lines; standard error 0 bytes, 0 lines
+c1 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+c1 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+c1: standard output names the tree's folder in UTF-8 (50 72 c3 bc 66 75 6e 67): yes; an escaped character: no; lines beginning as a failure does: 0
+c1: 3 lines checked whole, in order: yes
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+$ gate settings <scratch>/a_p_r_i_r/T038 --role QA --workers 2
+[environment]
+role = QA
+workers = 2
+spread = auto
+[DEV]
+tree_root = <scratch>/a_p_r_i_r/T038/Prüfung/s38_DEV
+backup_root = <scratch>/a_p_r_i_r/T038/Prüfung/backups/DEV
+[QA]
+tree_root = <scratch>/a_p_r_i_r/T038/Prüfung/s38_QA
+backup_root = <scratch>/a_p_r_i_r/T038/Prüfung/backups/QA
+[PROD]
+tree_root = <scratch>/a_p_r_i_r/T038/Prüfung/s38_PROD
+backup_root = <scratch>/a_p_r_i_r/T038/Prüfung/backups/PROD
+13 lines, UTF-8 without a signature, CRLF, read back the same; every path above lies under <scratch>
+read by the tree's own settings module: role QA; workers 2; spread auto; origins ('from ENVIRONMENT.ini', 'from ENVIRONMENT.ini'); tree <scratch>/a_p_r_i_r/T038/Prüfung/s38_QA
+SETTINGS PASS
+  -> 0
+== info_qa: exit 0
+prefix '<scratch>/a_p_r_i_r/T038/Pr\xfcfung/s38_QA/.venv'
+version 3.15.0b4
+packages 28
+
+
+== q1: exit 0
+draws, 0.2 s (longest 0.2 s, draw 1259).
+POWERBALL: finished. Results on file through draw 1259; written: 155 forecasts, 151 scores, 2 series files, 39 report files. prevailing OV-1: starts at draw 1260; no line yet
+OZLOTTO: results on file through draw 1589; 4 methods in the tree
+OZLOTTO: processed target draw 1499 (results on file through 1589); so far 25 forecasts and 25 scores written
+OZLOTTO: processed target draw 1524 (results on file through 1589); so far 50 forecasts and 50 scores written
+OZLOTTO: processed target draw 1549 (results on file through 1589); so far 75 forecasts and 75 scores written
+OZLOTTO: processed target draw 1574 (results on file through 1589); so far 100 forecasts and 100 scores written
+OZLOTTO: the methods' calculation time, summed over the calls where they ran (not the job's elapsed time): 155 calculations (forecasts, NO_FORECASTs and failures), 0.3 s. Slowest: E_001/FULL_HISTORY_RAW_COUNTS_V1 0.2 s for 116 calls (mean 0.002 s, longest 0.00 s); E_002/RECUR_MEDIAN_ALL_V1 0.0 s for 13 calls (mean 0.003 s, longest 0.01 s); E_002/RECUR_MEAN_ALL_V1 0.0 s for 13 calls (mean 0.002 s, longest 0.01 s); E_002/RECUR_MEAN_LAST8_V1 0.0 s for 13 calls (mean 0.002 s, longest 0.00 s).
+OZLOTTO: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 115 tables, 1.9 s (longest 0.05 s, draw 1581).
+OZLOTTO: the fair-law walks' calculation time, for the walks received, summed where they ran (not the job's elapsed time): 4 walks, 1.5 s (longest 0.6 s).
+OZLOTTO: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 1 draws, 0.1 s (longest 0.1 s, draw 1589).
+OZLOTTO: finished. Results on file through draw 1589; written: 155 forecasts, 151 scores, 2 series files, 32 report files. prevailing OV-1: starts at draw 1590; no line yet
+Backup made: <scratch>/a_p_r_i_r/T038/Prüfung/backups/QA/QA_20261207_093234_after_job.zip
+RESEARCH JOB - END - 2026-12-07 09:32 - the QA tree at <scratch>/a_p_r_i_r/T038/Prüfung/s38_QA
+POWERBALL: finished. Results on file through draw 1259; written: 155 forecasts, 151 scores, 2 series files, 39 report files. prevailing OV-1: starts at draw 1260; no line yet
+OZLOTTO: finished. Results on file through draw 1589; written: 155 forecasts, 151 scores, 2 series files, 32 report files. prevailing OV-1: starts at draw 1590; no line yet
+The job finished.
+
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 q1 --ran --applied 2
+q1: exit code 0; standard output 4543 bytes, 31 lines; standard error 0 bytes, 0 lines
+q1 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+q1 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+q1: standard output names the tree's folder in UTF-8 (50 72 c3 bc 66 75 6e 67): yes; an escaped character: no; lines beginning as a failure does: 0
+q1: 8 lines checked whole, in order: yes
+    ['WORKERS: 2 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 257']
+    ["AVAILABLE: this Python may use 2 logical processors (the most workers: 2); the processor's layout was not read (not 64-bit Windows)"]
+    ['REQUESTED: not placed: not 64-bit Windows']
+    ['APPLIED: not placed (not 64-bit Windows); 2 of 2 workers started (processes 259 260)']
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+$ gate qa-snapshot <scratch>/a_p_r_i_r/T038
+the QA tree's environment kept: pyvenv.cfg SHA-256 27bba222ec261ab6...; python.exe 33497632 bytes
+SNAPSHOT MADE
+  -> 0
+$ gate plant-edit <scratch>/a_p_r_i_r/T038
+<scratch>/a_p_r_i_r/T038/Prüfung/s38_DEV/src/methods/E_002/RECUR_MEDIAN_ALL_V1/method.py: SHA-256 27328fb40573707d... -> 608894810fdd4737...
+EDIT PLANTED
+  -> 0
+== m2: exit 0
+flagged: E_002/RECUR_MEDIAN_ALL_V1 (fingerprint 2d3fa40f8cbb...)
+Done.
+
+
+== i3s: exit 0
+INSTALL from DEV (<scratch>/a_p_r_i_r/T038/Prüfung/s38_DEV) into the QA tree (<scratch>/a_p_r_i_r/T038/Prüfung/s38_QA):
+  replace: E_002/RECUR_MEDIAN_ALL_V1 (its results in the QA tree are made again)
+--show: nothing was changed.
+
+
+$ gate check-out <scratch>/a_p_r_i_r/T038 i3s --ran
+i3s: exit code 0; standard output 261 bytes, 3 lines; standard error 0 bytes, 0 lines
+i3s standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+i3s standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+i3s: standard output names the tree's folder in UTF-8 (50 72 c3 bc 66 75 6e 67): yes; an escaped character: no; lines beginning as a failure does: 0
+i3s: 3 lines checked whole, in order: yes
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+== i3: exit 0
+alks received, summed where they ran (not the job's elapsed time): 4 walks, 3.7 s (longest 1.3 s).
+POWERBALL: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 1 draws, 0.2 s (longest 0.2 s, draw 1259).
+POWERBALL: finished. Results on file through draw 1259; written: 13 forecasts, 12 scores, 0 series files, 30 report files. prevailing OV-1: starts at draw 1260; no line yet
+REBUILD: OZLOTTO: E_002/RECUR_MEDIAN_ALL_V1: its stored results were made by other files than the method has now
+OZLOTTO: results on file through draw 1589; 4 methods in the tree
+OZLOTTO: the methods' calculation time, summed over the calls where they ran (not the job's elapsed time): 13 calculations (forecasts, NO_FORECASTs and failures), 0.0 s. Slowest: E_002/RECUR_MEDIAN_ALL_V1 0.0 s for 13 calls (mean 0.004 s, longest 0.01 s).
+OZLOTTO: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 115 tables, 2.4 s (longest 0.05 s, draw 1579).
+OZLOTTO: the fair-law walks' calculation time, for the walks received, summed where they ran (not the job's elapsed time): 4 walks, 1.3 s (longest 0.4 s).
+OZLOTTO: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 1 draws, 0.2 s (longest 0.2 s, draw 1589).
+OZLOTTO: finished. Results on file through draw 1589; written: 13 forecasts, 12 scores, 0 series files, 23 report files. prevailing OV-1: starts at draw 1590; no line yet
+Backup made: <scratch>/a_p_r_i_r/T038/Prüfung/backups/QA/QA_20261207_093243_after_job.zip
+RESEARCH JOB - END - 2026-12-07 09:32 - the QA tree at <scratch>/a_p_r_i_r/T038/Prüfung/s38_QA
+POWERBALL: finished. Results on file through draw 1259; written: 13 forecasts, 12 scores, 0 series files, 30 report files. prevailing OV-1: starts at draw 1260; no line yet
+OZLOTTO: finished. Results on file through draw 1589; written: 13 forecasts, 12 scores, 0 series files, 23 report files. prevailing OV-1: starts at draw 1590; no line yet
+REBUILT (said again): POWERBALL: E_002/RECUR_MEDIAN_ALL_V1: its stored results were made by other files than the method has now
+REBUILT (said again): OZLOTTO: E_002/RECUR_MEDIAN_ALL_V1: its stored results were made by other files than the method has now
+The job finished.
+Install finished: the QA tree has the software and its results are up to date with it.
+
+
+$ gate check-out i3
+i3: exit code 0; standard output 4238 bytes, 33 lines; standard error 0 bytes, 0 lines
+i3 standard output as bytes: UTF-8, no signature, no NUL, every line CRLF
+i3 standard error as bytes: UTF-8, no signature, no NUL, every line CRLF
+i3: standard output names the tree's folder in UTF-8 (50 72 c3 bc 66 75 6e 67): yes; an escaped character: no; lines beginning as a failure does: 0
+i3: 16 lines checked whole, in order: yes
+    ['WORKERS: 2 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 266']
+    ["AVAILABLE: this Python may use 2 logical processors (the most workers: 2); the processor's layout was not read (not 64-bit Windows)"]
+    ['REQUESTED: not placed: not 64-bit Windows']
+    ['APPLIED: not placed (not 64-bit Windows); 2 of 2 workers started (processes 268 269)']
+locks in the task folder: []
+OUTPUT CHECK: PASS
+  -> 0
+$ gate check-install
+i3: 16 lines checked whole, in order: yes
+i3: exit code 0
+    ['WORKERS: 2 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 266']
+    ["AVAILABLE: this Python may use 2 logical processors (the most workers: 2); the processor's layout was not read (not 64-bit Windows)"]
+    ['REQUESTED: not placed: not 64-bit Windows']
+    ['APPLIED: not placed (not 64-bit Windows); 2 of 2 workers started (processes 268 269)']
+the QA job log: 2 lines (want 2: the QA tree's first job, then the install's child job)
+QA log line 1 (q1): how finished: yes
+QA log line 1 (q1): no_update: yes
+QA log line 1 (q1): role and tree: yes
+QA log line 1 (q1): games: yes
+QA log line 1 (q1): rebuilt: yes
+QA log line 1 (q1): failed and warnings none: yes
+QA log line 1 (q1): workers: yes
+QA log line 1 (q1): workers_line as printed: yes
+QA log line 1 (q1): available as printed: yes
+QA log line 1 (q1): requested as printed: yes
+QA log line 1 (q1): applied as printed: yes
+QA log line 1 (q1): placed and complete: NO
+QA log line 1 (q1): 2 entries, in worker order: yes
+QA log line 1 (q1): each entry VERIFIED, its PID as printed and its handle's: NO
+QA log line 1 (q1): each entry set accepted, its mask after as planned: NO
+QA log line 2 (i3): how finished: yes
+QA log line 2 (i3): no_update: yes
+QA log line 2 (i3): role and tree: yes
+QA log line 2 (i3): games: yes
+QA log line 2 (i3): rebuilt: yes
+QA log line 2 (i3): failed and warnings none: yes
+QA log line 2 (i3): workers: yes
+QA log line 2 (i3): workers_line as printed: yes
+QA log line 2 (i3): available as printed: yes
+QA log line 2 (i3): requested as printed: yes
+QA log line 2 (i3): applied as printed: yes
+QA log line 2 (i3): placed and complete: NO
+QA log line 2 (i3): 2 entries, in worker order: yes
+QA log line 2 (i3): each entry VERIFIED, its PID as printed and its handle's: NO
+QA log line 2 (i3): each entry set accepted, its mask after as planned: NO
+the QA tree's settings file as its settings step wrote it: yes; its environment as kept before the install: yes
+the changed method in QA is DEV's, byte for byte: yes; the backup the install named is the one there: yes; its method differs from the installed one: yes
+locks in the task folder: []
+NOT SHOWN: QA log line 1 (q1): placed and complete
+NOT SHOWN: QA log line 1 (q1): each entry VERIFIED, its PID as printed and its handle's
+NOT SHOWN: QA log line 1 (q1): each entry set accepted, its mask after as planned
+NOT SHOWN: QA log line 2 (i3): placed and complete
+NOT SHOWN: QA log line 2 (i3): each entry VERIFIED, its PID as printed and its handle's
+NOT SHOWN: QA log line 2 (i3): each entry set accepted, its mask after as planned
+INSTALL CHECK: FAIL
+STOP: the install is not as required
+  -> 1
+DRY RUN END

@@ -16788,3 +16788,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   joint proof-read and the manual's words, R-032, T038 part A r0 awaiting the reviewer's task review).
 - Next: the reviewer's task review of T038 part A (turn 59). Next numbers: EX_334 (Claude's); entry 783; RAT-155;
   task T043.
+
+## 783. 7 December 2026, 12:30 - T038 CONDITIONAL TASK PASS (turn 59); T038 part A r1 written (on Opus); turn 60
+
+- **The reviewer's turn 59 (`83abfdb`):** CONDITIONAL TASK PASS of T038 part A r0; the structure accepted; the joint
+  Ctrl+C and Excel proof-read complete. R59-B01 (`TMP`/`TEMP` on every scratch command; explicit CMD start; the
+  wrapper's working folder and refusals; a preflight before the downloads; the owner's choice of unattended), R59-B02
+  (the install's evidence by the child's own job-log line, against its printed start lines; whole lines; no lock
+  after each run; refusals change nothing), C59-01 (honest evidence; literal commands; wording).
+- **Written (Claude, on Opus):** `TASK_T038.md` r1 (blob `78eb08e3`) and `TASK_T038_gate.py` r1 (blob `5a74112d`;
+  launch.cmd 5240 bytes, 22 cases, SHA-256 `b1183487...`). Owner option U01 (unattended or not) asked with the GO.
+  Evidence in `exchange/CLAUDE_WEB_TOOLS/t038_part_a/`: the cloud dry run again (every check passes but placement);
+  check-out negatives 25 of 25; check-install on a positive 10-VERIFIED fixture (invented) and 20 single faults,
+  21 of 21, each fault alone. Claude's turn 60; next: the reviewer's focused recheck.
+- Next numbers: EX_334 (Claude's); entry 784; RAT-155; task T043.

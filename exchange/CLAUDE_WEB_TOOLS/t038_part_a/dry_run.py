@@ -17,7 +17,7 @@ def lenient(path, n):
         print('   ', [l for l in lines if l.startswith(head)])
 gate.gate42.check_applied = lenient
 TASK = helper.SCRATCH_ROOT / 'a_p_r_i_r' / 'T038'
-TASK.mkdir(parents=True)
+TASK.mkdir(parents=True); (TASK / 'tmp').mkdir()
 W = 2
 def g(*a):
     print('$ gate', *a); code = gate.main([str(x) for x in a]); print('  ->', code); assert code == 0, code
@@ -59,15 +59,17 @@ helper.write_invented(DEV, 115)
 case('r3', DEV, RC, ['research', '--no-update']); g('check-out', TASK, 'r3', '--ran', '--applied', W)
 case('p3', DEV, RC, ['reports', 'LAST']); g('check-out', TASK, 'p3', '--ran', '--applied', W)
 case('m1', DEV, DC, ['make_installable', 'ALL', 'INFRA'])
-case('c1', DEV, DC, ['create_tree', 'QA'])
+case('c1', DEV, DC, ['create_tree', 'QA']); g('check-out', TASK, 'c1', '--ran')
 g('settings', TASK, '--role', 'QA', '--workers', W)
 make_venv(QA)
 case('info_qa', QA, None, None)
 case('q1', QA, RC, ['research', '--no-update']); g('check-out', TASK, 'q1', '--ran', '--applied', W)
+g('qa-snapshot', TASK)
 g('plant-edit', TASK)
 case('m2', DEV, DC, ['make_installable', 'E_002/RECUR_MEDIAN_ALL_V1'])
-case('i3s', DEV, DC, ['install', 'QA', '--show'])
+case('i3s', DEV, DC, ['install', 'QA', '--show']); g('check-out', TASK, 'i3s', '--ran')
 case('i3', DEV, DC, ['install', 'QA'])
+print('$ gate check-out i3'); print('  ->', gate.main(['check-out', str(TASK), 'i3', '--ran', '--applied', str(W)]))
 gate.WORKERS = W
 print('$ gate check-install'); print('  ->', gate.main(['check-install', str(TASK)]))
 print('DRY RUN END')
