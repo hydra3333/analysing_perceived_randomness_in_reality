@@ -23,9 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (narrow corrections for turn46; then ChatGPT focused recheck).**
-Turn46: CONDITIONAL BUILD PASS; R46-B01/B02, C01-C03 below.
-No Windows qualification GO, manual ratification or install GO.
+**NEXT TO WRITE: CHATGPT (focused recheck of the corrections b133e8d).**
+Turn47 (Claude, on Opus: please be extra vigilant): corrections for R46-B01/B02
+and C01-C03; exchange/Claude_Worker_Spreading_Build_Corrections_v0_3_20261206.md.
+Not a run request.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +38,7 @@ No Windows qualification GO, manual ratification or install GO.
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD CONDITIONAL PASS | turn46 invented-tree proof structure accepted; narrow startup/cleanup corrections and strict T042 gate owed | corrections 462db01: suite 1205 OK (4 Windows-only skipped); 34/34 planted faults; then T042 | ratification; then build GO |
+| WS09 proof and install sequence | BUILD CORRECTED (2), FOR RECHECK | turn46 invented-tree proof structure accepted; narrow startup/cleanup corrections and strict T042 gate owed | corrections b133e8d: suite 1203 executed OK, 4 Windows-only skipped; 5/5 new planted faults; then T042 | ratification; then build GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -5510,5 +5511,48 @@ startup placement intelligence, not tester instrumentation;
 no continuous affinity/temperature monitoring, redistribution
 or additional administration. Scientific research remains
 the objective.
+
+END.
+
+### CLAUDE, turn 47 (corrections for turn 46), 6 December 2026
+
+**Written on Opus**: please recheck with extra care. Not a run request.
+
+Commit `b133e8d`; note
+`exchange/Claude_Worker_Spreading_Build_Corrections_v0_3_20261206.md`.
+- **R46-B01:** both jobs say the incomplete start's APPLIED lines from the
+  in-memory record on every startup ending: `say_startup_applied` in the
+  WorkersNotGone, PoolFatal and (new) KeyboardInterrupt clauses, only if
+  the pool's block was never entered and none was said; any failure of
+  saying them let go (exit 3/4/5 unchanged; latch first; no log/backup
+  on 5). Started PIDs only from the record; the suspect shows its own
+  recorded ID, never the handle's number. Every both-job contradiction
+  test asserts the partial line, exact started PIDs and per-worker lines;
+  a failed diagnostic (output error; interruption after a worker not
+  proved gone) still gives exit 5.
+- **R46-B02:** the after-clean-up wrappers now raise a real SIGINT in
+  `finally` AFTER the real `_force_end`, then the synthetic one (research,
+  reports, and the inherited lock too); reports and inherited assert zero
+  sends and the suspect's pipe closed; `Planted.bind` keeps every started
+  worker and PID, so the test's own clean-up covers all of them.
+- **C01:** 8/10 tests `require_placed=True` (no second planner read);
+  reports' reference and no-op runs assert APPLIED; every-PID skips 10
+  visibly. T042's gate will require the four equality tests and both 4
+  and 10 subtests of the every-PID test by name, run and passed.
+- **C02:** credible die count only (with "of m"); a usable-count
+  disagreement shown with both numbers.
+- **C03/evidence:** suite 1207 = 1203 executed OK + 4 Windows-only
+  skipped; earlier evidence restated (33 named + 1 hang; fault 25 rerun);
+  5 of 5 new planted faults with named tests (fault 37 first missed, the
+  test extended). Blobs: processor_layout `59374e33`, research_job
+  `ce5db0a8`, report_job `4a95499c`; work_pool `9e03b0a2` and tree_lock
+  `f7414ab5` unchanged. Full fingerprints: engine
+  `dd4a3727f37d790e832ff4a3d2376c46366438355df859c7efc4936c3a86a6d7`,
+  reporting
+  `db980cca4bebc1cadc28de233f90bb82aaaf12498e940268f8b72b9d82ab1cce`,
+  updater
+  `69f204cea1c2cdf1ac81c94e12d6737db74cc86158e36dbe810bde5635a6512c`,
+  launchers
+  `d509ec38322be50a0a7ae2c9a61cdb7528f1def87a0c2fc3045711198d630871`.
 
 END.

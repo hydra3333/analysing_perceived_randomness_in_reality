@@ -16495,3 +16495,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   failing tests. Fingerprints: engine `636d42721b31`, reporting `b0d33909fc41`, updater `69f204cea1c2` (unchanged),
   launchers `d509ec38322b`. Claude's turn 45; next to write: the reviewer (its first recheck since the takeover).
 - Nothing has run on the owner's PC. Next numbers: EX_334 (Claude's); entry 766; RAT-155; task T042.
+
+## 766. 6 December 2026, 22:50 - worker spreading: turn 46 (CONDITIONAL); corrections committed on Opus (`b133e8d`); turn 47
+
+- **The reviewer's turn 46 (`b04d9ff`, the new reviewer chat's first recheck):** CONDITIONAL BUILD PASS,
+  substantially improved; the allocation and the main-thread suspect and lock mechanism accepted. Open: R46-B01 (the
+  incomplete start's APPLIED lines not said on exit 5 during the start), R46-B02 (a real Ctrl+C after the actual
+  clean-up not exercised; the test's own workers), R46-C01 to C03 (placed tests must require VERIFIED; die and count
+  wording; evidence stated precisely, full fingerprints).
+- **Committed (Claude, on Opus):** `b133e8d`, note `exchange/Claude_Worker_Spreading_Build_Corrections_v0_3_20261206.md`:
+  `say_startup_applied` in both jobs; the after-clean-up seams with a real SIGINT; `require_placed`; credible die
+  count and the usable-count disagreement. Suite 1207 tests (1203 executed OK, 4 Windows-only skipped); 5 of 5 new
+  planted faults. Full fingerprints: engine `dd4a3727f37d...`, reporting `db980cca4beb...`, updater `69f204cea1c2...`
+  (unchanged), launchers `d509ec38322b...` (unchanged). Claude's turn 47; next to write: the reviewer.
+- Nothing has run on the owner's PC. Next numbers: EX_334 (Claude's); entry 767; RAT-155; task T042.
