@@ -872,3 +872,14 @@ What to look at then, each game on its own:
 - whether E_22's and E_002 LAST8's WORST tracks hold up on the new draws, or fall back as luck does;
 - whether Oz Lotto shows the same lean.
 Status: OPEN (to be raised at the review). Decision log entry 615.
+
+## R-032  A later idea: workbooks named with the time they were made
+
+Raised by the owner, 7 December 2026, 02:13: name each workbook with an appended `_yyyymmdd_hhmmss`, the newest
+winning, older copies deleted where Windows allows and a refused delete ignored, so that a workbook held open in
+Excel never stops a run. Kept for now as it is (the owner, 02:18): an open workbook is left untouched and listed
+NOT CURRENT, and the next run with Excel closed remakes it (proof-read with the reviewer, entries 777, 778). Why not
+now: the draw-only name is what the reports' planning, staleness, made-times, the comparisons across trees and the
+task gates rest on, so the change would be a reporting change with its tests, manual and a review round, before the
+installs, for a convenience seldom needed. When: only if open workbooks become a real nuisance in use.
+Status: PARKED. Decision log entry 779.

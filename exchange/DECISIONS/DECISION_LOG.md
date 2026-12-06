@@ -16719,3 +16719,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and the inventory, staleness, made-times, the comparisons across trees and the removal of the old file all rest on
   that; the old file would still be locked); the decision is the owner's.
 - Next numbers: EX_334 (Claude's); entry 779; RAT-155; task T038 (reserved), then T043.
+
+## 779. 7 December 2026, 02:18 - the owner keeps the held-workbook handling as it is; the timestamp idea parked (R-032)
+
+- **The owner's question (02:13):** name workbooks with an appended `_yyyymmdd_hhmmss` (the newest wins; older
+  copies deleted where allowed, a refused delete ignored), to avoid Excel's lock. Claude's view: it would work
+  (with the delete attempts, no growing pile, though every engine or reporting change remakes all 686 workbooks), but
+  the draw-only name carries the reports' planning, staleness, made-times, the comparisons across trees and the task
+  gates, so it is a reporting change with review before the installs, for little gain.
+- **The owner's decision (02:18), his words:** "OK. i like 'An open workbook is left untouched and listed as NOT
+  CURRENT, and the next run with Excel closed remakes it' and proof-reading." The handling stays as built; the idea
+  is parked as reminder R-032 in `exchange/OWNER_REMINDERS.md`.
+- Next numbers: EX_334 (Claude's); entry 780; RAT-155; task T038 (reserved), then T043.
