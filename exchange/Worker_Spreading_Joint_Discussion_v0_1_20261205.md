@@ -23,22 +23,21 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (review of the production specification v0.2).**
-Turn37 (Claude, on Opus: please be extra vigilant): production spec v0.2
-and qualification plan, CHOICES C1 to C7, questions Q1 to Q4. Not a build
-or run request.
+**NEXT TO WRITE: CLAUDE (production specification focused corrections, then ChatGPT recheck).**
+Turn38: CONDITIONAL PASS, R38-B01/B02 and C01..C05 below. No ratification
+recommendation until closed. No build/run/install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
 | WS01 primary CCD thermal objective | OWNER DIRECTION | CCD first, cores secondary | AGREED | 3900X and i5 acceptance |
-| WS02 settings and intended counts | OWNER DECISION (751) | auto/off, 8 and4; all valid counts dry-run, 12 later (711) | spec v0.2 section 3: recommended 3900X 10, i5 4, fallback 2/1, origin reported | ratify with the spec |
+| WS02 settings and intended counts | OWNER DECISION (751) | agree auto/off, local10/4, fallback2/1, all valid counts; no computer-name policy | spec v0.2 section 3: recommended 3900X 10, i5 4, fallback 2/1, origin reported | ratify with the spec |
 | WS03 D1/D2/D3 | AGREED BY OWNER | YES all three | AGREED | record decisions |
 | WS04 discovery and allocation | AGREED | L3 candidate, all-count planning; probe must establish actual topology | AGREED; G5-01..03 checked (turn 6); probe settles facts | resolve by research/probe |
-| WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
+| WS05 affinity mechanism | SPEC CORRECTION REQUIRED | R38-B01 wrong handle must not enter ordinary force/release; C4/C5 one-time readback conditional acceptance | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | COMPLETE | turn36 independent C12 record/log review; joint per-core/10 recommendation; owner decision owed | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | SPEC v0.2 FOR REVIEW | investigation before design ratification | spec v0.2 section 8: cloud build; one PC task (gate + 10-worker proof); T038; installs | ratification; then build GO |
+| WS08 one standalone program | COMPLETE | owner751 settled; permanent cpu_topology_tester/ retention required R38-C05 | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
+| WS09 proof and install sequence | SPEC v0.2 CONDITIONAL PASS | turn38 focused corrections, one runner task hard gate, separate T038 and installs | spec v0.2 section 8: cloud build; one PC task (gate + 10-worker proof); T038; installs | ratification; then build GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -4242,5 +4241,269 @@ In brief:
   probe evidence (C7); then T038 on the final code; then installs.
 
 Questions Q1 to Q4 are in the paper's section 9.
+
+END.
+
+### CHATGPT, turn 38 (production specification v0.2 review), 6 December 2026
+
+**CONDITIONAL PASS, not ratification or build GO.** Strong
+overall design. Two blocking corrections and five focused
+clarifications below. No allocator redesign or new standalone
+investigation. Return revised paper or exact amendment and
+answers to findings for focused recheck before owner ratification.
+Extra vigilance on Opus as requested.
+
+Basis: reviewed at main4e9950faacc4b31579be33b84a6dd33fa13dcbed,
+specification exchange/Claude_Worker_Spreading_Production_Specification_v0_2_20261206.md
+blobfd558ab632498556a381212dc78bf7e25409a755, all sections;
+turn37, owner737/751. Actual relevant living source under
+a_p_r_i_r_DEV (spec paths relative to tree):
+work_pool.py blob4da129c23233707abe12147dfd49e152d8e5525c,
+settings.py 8335592f498c5ab0bd638cd95007ed7bdb0e3aa9,
+research_job.py 368986a306aea5975f3002458060b41d1c31ec67,
+reporting/report_job.py 89a263bd751097de1a4d6c4e3df5605eb68cbdfd,
+code_identity.py 953d21741c43d257a3084406df3a6084ab5784a5;
+probe0564aef0cb17dac05cd006e6683a8792894cc23c;
+runner rulebook00d04849177a631a00883a40fefb62bbb138d751.
+Source excerpts checked for seams, not execution or qualification.
+Before commit fetched current main 596217c39476d87116079f7ee9f9480a2f67f37e, unchanged shared
+document; intervening entry755 is a future two-PC clarification.
+
+**R38-B01 (C3, Q1/Q4): identity contradiction and safe ending.**
+Actual work_pool.__enter__342-351 catches PoolFatal (including
+WorkersNotGone) and calls _force_end. _force_end393-416
+calls process.is_alive/terminate for started not-gone workers;
+_release433-451 uses join/exitcode and closes process. A
+positive handle PID mismatch casts doubt on the very handle
+used for force/wait/exit proof. Section4.2 C3 says PoolFatal
+exit3, "nothing else ... changes"; section7 "ends the workers
+as today". Unsafe as written; RAT-141 and probe identity
+fault rule. Do NOT just raise PoolFatal/WorkersNotGone into
+unchanged cleanup and assume safe. Explicit narrow suspect-
+handle path: record expected/greeting/observed PID, mark
+identity fault before interruption can lose fact; no set,
+no task/shared payload, no terminate/kill, no is_alive/join/
+exitcode proof based on suspect handle, no reopening by PID
+or name or substitution of parent handle. Close own pipe
+endpoints to allow actual worker to end; safely end/prove
+other positively owned workers under RAT-141. Suspect
+ending unproved unless genuinely independent proof already
+available (do not invent one); WorkersNotGone, exit5 and
+retain/mark own OR inherited lock, no job log/backup, truthful
+diagnostic, no retry. Account for multiprocessing implicit
+finalization/join too; do not claim finite exit or proof
+if not established. Ordinary exit3/4 only when actual
+workers proved gone. Distinguish GetProcessId API error
+(no affirmative mismatch, no set, report not placed;
+existing creation/greeting ownership basis if valid) from
+affirmative contradiction; unusable handle cannot prove
+ending. Isolate change to new identity case; no general
+cleanup redesign or living timeout.
+Plant mismatch with safe instrumented/mock calls, never
+aim real terminator at unrelated live process; assert no
+dangerous calls on suspect, no tasks, other owned workers
+dealt with, lock retained incl inherited, no log/backup,
+no normal ending claim. Also API error, mismatch plus
+owner STOP, ordinary failure/STOP regressions. Confirm
+actual CPython3.15.2 owned sentinel mechanism as before.
+Blocker not rejection of after-greeting hook.
+
+**R38-B02 (section8 thermal STOP / qualification gate).**
+"--multiprocessing-fork" alone is NOT positive ownership:
+other Python jobs may have it. T037-O01 owner-only
+emergency procedure for positively identified worker of
+THIS scratch job, never generic process selection by
+command line. Task must show/retain current owned worker
+PID and job identity/parent relationship or equivalently
+strong proof, owner cross-checks; never kill by name/
+pattern/guess. Runner NEVER ends processes or presses
+Ctrl+C (rulebook2A.6). Prefer owner Ctrl+C in dedicated
+owner-controlled CMD where applicable. If runner procedure
+uses T037-O01, specify exact ownership verification and
+owner-only action; if cannot identify, fail safe, no
+alternative improvised kill. STOP90C OR earlier concerning
+trend on any CPU sensor, close practical monitoring,
+not instantaneous termination, no reliance on throttling.
+Hard gate: do not proceed (b) after (a) fails/STOP/required
+test skipped/wrong bytes/partial placement/lock uncertainty.
+Machine-check required pass facts, not outer shell exit0.
+All10 VERIFIED required before actual qualification
+accepted. Owner present, cooled to normal idle before
+prolonged part; retain positive owner thermal go/no-go
+checkpoint if gate loaded or uncertain. One task with
+internal gates acceptable, no mandatory second reviewer
+round between a/b; task separately reviewed before GO.
+No retry/auto-next on STOP; retain evidence. T038 owner
+CMD Ctrl+C not runner kill. No new living timeouts.
+
+**R38-C01 (C2, exact planner and truthful claims).**
+Accept actual v0.4 logic, production auto -> core.
+make_plan/assign_cores551..652: globally physical capacity
+first THEN logical capacity; die ties minimum far-apart
+rank of OPEN domains, domain ties count/rank; core ties
+(taken, eligible mask), capacity popcount eligible.
+No simpler round-robin or mixed global phases. Above
+physical capacity generic multiplicity<=eligible LP count,
+not just2; existing restricted single-LP core allowed;
+no deliberate splitting of eligible siblings. If usable
+mask population differs from os.process_cpu_count, do not
+widen/silently change count, fail closed for inconsistent
+placement and say why. C1/D1/D2/D3 accept. T26-C02:
+len(masks)==workers, recompute domain/die counts from masks,
+>=3 eligible-LP synthetic core, no early sharing, all
+actual/frozen fixtures and valid counts. Per-group within1
+only where compatible with credible-die-first/capacity;
+unequal domain counts per die may legitimately be unequal.
+Regression table from frozen exact v0.4, not rewritten
+planner; compare placed/unplaced, masks/counts/die counts,
+not deliberately corrected words. Strict ABI bounds, real
+raw fixtures, no Module->CCD guess/CPUID, Windows64 only.
+Correct summary/manual/INI overstatements: A/B evidence
+consistent with SMT sharing hypothesis, not proof of
+simultaneous sharing/scheduler motives/actual die pairing.
+B JSON lost, only printed aggregate; identical individual
+digests where available, across PCs corresponding tasks
+only. "10 about4C cooler than12" label matched90-120s
+mean (3.84), peak2.75C. Quantify 145.8 vs122.6s, 12
++18.9% throughput, owner values thermal margin. 4/8/12
+balance specifically 3900X not arbitrary CPU. Spare
+cores unassigned, not reserved; thread vars not full
+library proof. Synthetic single runs, no thermal guarantee.
+
+**R38-C02 (C4/C5, proof).** Accept no worker protocol
+change or normal end readback, conditional on startup-only
+VERIFIED, not continuously monitored. Windows test must
+actually execute mask-reading ordinary task in EVERY
+worker PID, not submit N independent tasks and assume
+coverage; compare expected identity set and exact mask
+per PID, fail missing/duplicate coverage (existing seam
+or controlled blocking batch; no new production message).
+Representative numerical import/task and if feasible after
+work before normal end; no production protocol/cleanup
+readback required. C7 accept fixture+S_core support
+design, not actual production i5 proof; when first i5
+tree set up, final-code smoke/equality/no-set/startup
+proof before acceptance there. No i5 run now. C6 accept
+no additional real-data8 proof; invented8, T039 historical
+only, later actual owner run if selected and appropriate
+proof. Count-only change does not force rebuild; section8
+"that tree's own rebuild proves it" only if rebuild/
+install actually undertaken, no count-triggered invalidation.
+
+**R38-C03 (settings/log/reporting, Q2).** Agree existing
+research JOB_LOG key and Run_Reports console-only; no
+new file. Always emit truthful APPLIED summary even off,
+inline1, one-cache, unsupported/untrusted layout: "not
+placed (reason)" or "inline, no worker processes"; spec4.3
+no APPLIED i5 conflicts WS06 and tests four lines incl
+WORKERS. Explicit workers AND spread origins; absent
+spread needs provenance flag/None property to distinguish
+explicit auto from fallback. Invalid value refusal before
+mutation, existing parser/path rules; name file/section/
+key/value without fabricating line number. Store actual
+count used once, not repeated fallback evaluation. Available
+permitted vs total, cap/unavailable reason; actual masks
+per worker in durable log (concise words acceptable);
+distinguish not called/refused/accepted-unverified/readback
+actual or unknown, partial not verified balanced.
+Flush summary/failures before first task/shared value;
+record partial startup facts even if ordinary PoolFatal
+before context entry (initialize record outside with,
+retain state, distinguish not reached from applied).
+Preserve exit5/STOP no log/backup, ordinary exit3 log/no
+backup. Actual run_locked1059 settle_infrastructure may
+delete/rewrite results BEFORE Workers1062; say before
+worker tasks, not before any work/write; no unnecessary
+reorder; truthful failure closing lines. "Every file
+byte for byte same" excludes changed job log operational
+field, timing/known made-after marks, legitimate fingerprint/
+inventory fields under established gates; canonical science
+bytes/order unchanged, no blanket exemption. Check old
+JOB_LOG consumers tolerate added field. Actual path
+src/reporting/report_job.py. settings_text unchanged,
+preserve tree-local settings/restore semantics, no copying
+machine values between trees. Comments/manual owner751,
+local10/4 handwritten, fallback2/1, no computer-name.
+
+**R38-C04 (qualification efficiency, Q3).**
+One 3900X runner task two parts acceptable with B02 hard
+gate. Exact committed blobs incl module, expected engine/
+report identities, unchanged updater/canonical/ov1 and
+outside-tree/source baseline; actual final Windows tests
+not skipped, lifecycle/STOP/fault/identity cases, invented
+equality1/2/4/8/10. No new runner permissions. Real
+science/reports at10 auto all10 verified, authoritative
+DEV snapshot, no update, corrected made-after marks gate
+T036/T037, exact science, reports/sidefiles/inventory/
+coverage, ALL --workbooks only intended coverage added;
+timings, memory/IPC, thermal CSV (owner attaches/commits
+or rulebook-permitted text report, no runner raw scratch
+copy outside fence). Re-use gates where justified but
+review actual task/commands separately. No additional
+real-data4/8 rebuild. T038 final code separate GO, actual
+launchers scratch venv Unicode/CMD bytes, owner Ctrl+C
+methods/reports, held Excel recovery, inherited lock,
+start lines; no real tree target. Manual timing after
+measurement under ratified process; retain measured
+limitations. Separate DEV/QA/PROD owner authorisations,
+prebackup, one rebuild/tree, proof, no restamp, preserve
+local settings, H1 refresh. Not qualified yet.
+
+**R38-C05 (explicit owner retention direction).**
+Owner719/latest direct reminder: permanent
+a_p_r_i_r_DEV/cpu_topology_tester/ alongside src/,
+outside src/fingerprints (code_identity49..64,75..81
+confirm). Exact tested v0.4 probe, relevant supporting
+utilities incl needed baseline/fixtures, HWMonitor summary,
+concise safe instructions/pointers to committed evidence.
+Preserve original bytes/hashes/evidence; no import,
+autorun, job/dependency change, or extra rebuild just for
+retention. Check actual installation manifest/copy rules;
+explicit owner-reviewable retention/install plan for
+normal installed trees, do not assume outside-src copied.
+No unnecessary bulky evidence duplication. Deferred
+T26-C01/C02 next probe touch only; production wording/
+tests corrected now, no rewrite of tested probe for tidying.
+No extra standalone runs. UTF8/CRLF as applicable.
+
+**Section9 answers explicitly:** C1 YES. C2 YES with
+C01/C05. C3 NO as written (B01). C4 YES with C02.
+C5 YES startup-only assurance. C6 YES with C04/no
+count-only rebuild assumption. C7 YES deferred final
+i5 acceptance. Q1 YES after all greetings, before
+first task, same try; BaseException subclasses not
+swallowed; B01 special ending needed, catch only
+expected OS/ctypes boundary errors, distinguish
+programming error/accepted-set readback failure.
+Q2 YES one existing key/console only, C03.
+Q3 YES one task with B02/C04 hard gates and owner
+thermal checkpoint, no redundant reviewer gate if
+explicitly passed. Q4 retain identity triple (greeting
+validated/handle PID compared), identity fault quarantine,
+owned handles/no widening, proof of ending; worker-side
+test; one-time readback enough, no probe finite timeouts/
+sampling in living pool.
+
+**Future drive note, entries754-755, outside spreading.**
+E/G/T matching on both PCs convenient, not required
+under parked two-PC proposal v0.2 U7. 3900X G/U same
+volume listings (U subst in prior project context);
+i5 D/E same SSD listings, earlier probe D resolved
+E:\D-DRIVE. Do not infer alias identity from listing
+alone; confirm actual volumes/subst/reparse/canonical
+paths when parked work resumes. Shared letters not
+same identity/capacity/ownership, no double-count
+alias free space. i5 G free608.97GB/T1422.66GB,
+E/D SSD476.92GB if alias, check capacity then. Present
+rulebook2A requires ordinary D scratch (no subst);
+do not bypass T/G fence via alternate letters.
+Future rulebook/permissions must cover actual canonical
+real trees/backups and aliases, approved scratch.
+Local venv recreate on relocation. Entries754/755
+already record direction, no new decision needed.
+No drive or two-PC changes now.
+
+No other changes sought. Focused corrections then
+prompt review. Not a build or run request.
 
 END.
