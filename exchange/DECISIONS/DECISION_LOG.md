@@ -16408,3 +16408,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   lock; after a contradicted worker handle (specification v0.4), ask Claude first.
 - Its words go to the owner for ratification as usual (INFRA flag after). Next numbers: EX_334 (Claude's); entry 760;
   RAT-154; task T042.
+
+## 760. 6 December 2026, 16:50 - worker spreading: specification v0.4 FINAL DESIGN PASS (turn 42)
+
+- **The reviewer's turn 42 (`ab304cd`):** FINAL DESIGN PASS of
+  `exchange/Claude_Worker_Spreading_Production_Specification_v0_4_20261206.md` (blob `453ef41a`); R40-B01 and R40-C01
+  to C04 closed at design level; entry 757 fully accepted; implementation review checkpoints recorded (the latch's
+  durability under the guard, with flush and fsync; the inherited lock's fallback traced at the installing caller;
+  the other workers still dealt with; the emergency stop's positive identification against the current job; exact
+  transfer of the planner; every worker's PID covered; no silent skips). No further specification revision or
+  standalone investigation. Recommends the owner's ratification of v0.4, then a separate build GO for the one cloud
+  build slice.
+- Next: the owner's ratification (RAT-154 if given); then his separate build GO. Next numbers: EX_334 (Claude's);
+  entry 761; RAT-154; task T042.
