@@ -16126,3 +16126,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   PAUSE remains: no build or run GO.
 - Next: Claude's minimal v0.4 design and qualification sequence for consensus. Next numbers: EX_334 (Claude's); entry
   736; RAT-154; task T042.
+
+## 736. 6 December 2026, 12:38 - the per-core design on Opus; Claude's turn 23
+
+- **Fable unavailable (12:38):** the owner could not switch models (limit reached); the design proceeds on Opus and
+  the reviewer is asked for extra vigilance, by the owner's direction of 5 December.
+- **Claude's turn 23:** the minimal v0.4 design (one new `--spread core` mode; `off` and `auto` unchanged and
+  regression-checked; core places nothing wherever auto does, so not on the i5; exact core masks, physical first, die
+  then domain then the first free core; second workers only above physical capacity, reported; 8 on the 3900X: cores
+  0, 6, 3, 9, 1, 7, 4, 10; 10 adds cores 2 and 8, 5/5 by CCD under AMD's likely pairing, else 6/4, labelled
+  UNVERIFIED) and its qualification sequence (offline proof; S_core on both PCs; C8; C10 only if C8 is acceptable;
+  a joint 8-or-10 recommendation), with the C8 acceptance stated beforehand. No build or run requested.
+- Next numbers: EX_334 (Claude's); entry 737; RAT-154; task T042.

@@ -10,7 +10,7 @@ milestones back to 14 November, is kept whole and unchanged in
 `82661a060a565d211ed9ed9f5ee9aaf2873c2dd156bc3397af25c5c7a42f1e60`). Nothing was dropped: every live obligation and
 idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 6 December 2026 (entry 734: worker spreading: P, S, A and B done on the 3900X (B: -4.2 C on the hottest CCD and 15 % faster than A); Windows found to put two workers on one core's hyperthreads while other cores idle; the owner has paused to weigh one worker per physical core (Claude's turn 21 to the reviewer); no run authorised; the installs wait for spreading; H-2 v41 in force, RAT-153; H-1 after the installs).
+**Last updated:** 6 December 2026 (entry 736: worker spreading: after A and B (B: -4.2 C hottest CCD, 15 % faster), one worker per physical core is to be trialled first; Claude's turn 23 (written on Opus, Fable unavailable) proposes probe v0.4's `core` mode and the sequence S_core, C8, then C10 if acceptable, for the reviewer; the owner leans to ten workers on the 3900X, to be decided from the runs; PAUSE: no build or run GO; the installs wait for spreading; H-2 v41 in force, RAT-153; H-1 after the installs).
 (RAT-140, `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`), the amended hard rule (a job may end only its own
 workers, when one fails or the owner stops it; RAT-141) and the UTF-8 file-form amendment (RAT-142,
 `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`); the shared discussion is
