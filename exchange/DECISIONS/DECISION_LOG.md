@@ -16192,3 +16192,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   recommends separate GOs, the 3900X then the i5. C8 and C10 held until the S_core evidence is reviewed.
 - **The owner (14:07): GO for S_core on the 3900X**, command by command. The i5's S_core on its own GO.
 - Next numbers: EX_334 (Claude's); entry 742; RAT-154; task T042.
+
+## 742. 6 December 2026, 14:13 - S_core on the 3900X COMPLETE; the owner's GO for S_core on the i5
+
+- **S_core on the 3900X (14:09):** probe v0.4, 8 workers, `--spread core`, 32 tasks: eight VERIFIED on cores
+  0 6 3 9 1 7 4 10 as planned; identity, set, all readbacks and final masks equal to the plan; every sample on the
+  worker's own core; 0 near-same-core pairs; COMPLETE, exit 0; median task 0.52 s; every digest equal to v0.3's S on
+  this PC, task by task. Evidence committed (window and record).
+- **The owner (14:13): GO for S_core on the i5.**
+- Next numbers: EX_334 (Claude's); entry 743; RAT-154; task T042.
