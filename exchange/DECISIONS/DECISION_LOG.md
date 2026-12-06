@@ -16071,3 +16071,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Committed for review:** the A/B commands for the 3900X (8 workers, 2,800 tasks, about 3 minutes each, ceiling
   300 s, rest to idle between, HWiNFO reset and screenshot each run; the measures stated beforehand); Claude's turn 19.
 - Next: the reviewer; then the owner's GO for A and B. Next numbers: EX_334 (Claude's); entry 732; RAT-154; task T042.
+
+## 732. 6 December 2026, 11:45 - S passes on both PCs; the owner's GO for A
+
+- **The reviewer's turn 20 (`4036ed8`):** S FINAL PASS on both PCs (its own checks of the four records, the consoles
+  and the screenshots); the A/B commands PASS with operational qualifications: STOP at 90 C or anything unusual on any
+  processor sensor (Ctrl+C in that window; after a STOP no B to complete the pair); both CCDs' idle readings before
+  each run and a return near them after at least 5 minutes; optional readings at about 60 s and near the end; the
+  primary measure is the hottest CCD's peak (either CCD), with B's throughput not materially worse; similar peaks mean
+  no clear benefit shown in this experiment, not that spreading never helps.
+- **The owner (11:45): GO for A** (spread off, 8 workers, 2,800 tasks, ceiling 300 s), command by command. B is his
+  separate decision after A's checkpoint and the cooldown.
+- Next numbers: EX_334 (Claude's); entry 733; RAT-154; task T042.
