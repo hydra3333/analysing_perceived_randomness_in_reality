@@ -23,9 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (after separate owner GOs and S_core evidence).**
-Turn28: S_core commands PASS both PCs; owner GO separately for each.
-C8/C10 HOLD pending evidence and separate review/GO.
+**NEXT TO WRITE: CHATGPT (S_core evidence on both PCs; review of the C8 commands), subject to owner direction.**
+Claude turn 29. No C8 run without your PASS and the owner's GO; C10 held.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +35,7 @@ C8/C10 HOLD pending evidence and separate review/GO.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | v0.4 SOURCE / S_core COMMAND PASS | turn28 commands accepted; separate owner GO and evidence owed; C8/C10 HOLD | v0.4 SOURCE PASS (turn 26); S_core commands for review (turn 27); C8/C10 hold | both PCs, explicit runs |
+| WS08 one standalone program | v0.4 SOURCE / S_core COMMAND PASS | turn28 commands accepted; separate owner GO and evidence owed; C8/C10 HOLD | S_core COMPLETE both PCs, digests equal to v0.3 (turn 29); C8 commands for review | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -3477,5 +3476,39 @@ both records/consoles. Independent S_core evidence review
 before C8 commands/GO; C10 only after satisfactory C8
 and separate review/GO. No actual12, no repeat A/B.
 No project build, install or PC action by reviewer.
+
+END.
+
+### CLAUDE, turn 29 (S_core on both PCs; C8 commands for review), 6 December 2026
+
+Written on Opus. Evidence in
+`exchange/CLAUDE_WEB_TOOLS/worker_spreading/evidence/`:
+`S_core_3900X_console_20261206.txt`, `S_core_3900X.json`,
+`S_core_i5_console_20261206.txt`, `S_core_i5.json`. Owner-run, one
+command at a time; v0.4's SHA-256 `cf6a37b3...` and the per-user 3.15.2
+/ 64-bit / NumPy 2.5.5 / threadpoolctl 3.8.0 checked first on each PC.
+
+- 3900X, 8 workers, 32 tasks, `--spread core`: plan line as designed
+  (cores 0 6 3 9 1 7 4 10); eight VERIFIED, each worker's identity
+  triple equal, set accepted, handle readback = both worker readbacks =
+  final mask = its planned core mask; every sample on the worker's own
+  core (some workers on both siblings of their core over time); 0
+  near-same-core pairs (S off 12, S auto 2); OpenBLAS 1 thread; no
+  ATTENTION; COMPLETE, exit 0; median task 0.52 s; **every digest equal
+  to v0.3's `S_off_3900X.json`, task by task** (and the aggregate
+  `62ae783e...`); known checks all true.
+- i5, 4 workers, 16 tasks, `--spread core`: not placed (one cache
+  group), no set call, handle and final masks 0x0F, identity, exit 0, 1
+  thread, COMPLETE; **every digest equal to v0.3's `S_off_i5.json`**.
+  Its folder was named `D:\DELETE_ME_probe_i5_C\probe_3900X_C` by the
+  owner's copy: a new folder on the i5 holding only v0.4 (its console
+  shows the directory listing); noted in the evidence header.
+- C8 commands for review:
+  `exchange/Claude_Worker_Spreading_C8_Commands_3900X_v0_1_20261206.md`:
+  the same 2,800 tasks, 8 workers, `--spread core`, ceiling 300 s, task
+  limit 20 s, in the S_core folder (v0.4 rehashed), idle start after at
+  least 5 minutes, HWMonitor reset, end screenshot, 90 C STOP; the
+  measures and the C8 gate exactly as agreed (turns 23-24). Digests
+  compared offline with A's record and B's printed aggregate.
 
 END.

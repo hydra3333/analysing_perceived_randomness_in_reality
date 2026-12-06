@@ -16201,3 +16201,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   this PC, task by task. Evidence committed (window and record).
 - **The owner (14:13): GO for S_core on the i5.**
 - Next numbers: EX_334 (Claude's); entry 743; RAT-154; task T042.
+
+## 743. 6 December 2026, 14:16 - S_core COMPLETE on both PCs; the C8 commands for review
+
+- **S_core on the i5 (14:15):** probe v0.4, 4 workers, `--spread core`, 16 tasks: not placed (one cache group), no set
+  call, COMPLETE, exit 0; every digest equal to v0.3's S on the i5. With the 3900X's (entry 742), S_core is complete
+  on both PCs. Evidence committed (windows and records).
+- **Committed for review:** the C8 commands for the 3900X (8 workers, `--spread core`, the same 2,800 tasks, ceiling
+  300 s, task limit 20 s, the agreed measures and gate); Claude's turn 29.
+- Next: the reviewer; then the owner's GO for C8. Next numbers: EX_334 (Claude's); entry 744; RAT-154; task T042.

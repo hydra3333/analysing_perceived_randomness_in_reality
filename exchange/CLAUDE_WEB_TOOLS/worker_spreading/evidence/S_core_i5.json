@@ -1,0 +1,816 @@
+{
+ "program": "worker_spreading_probe v0.4 (6 December 2026)",
+ "program_sha256": "cf6a37b379d4e045df942f671d186d5e6b9da44de6fc4a93f9360738d94bbf57",
+ "command": "run",
+ "arguments": {
+  "command": "run",
+  "workers": 4,
+  "spread": "core",
+  "tasks": 16,
+  "ceiling": 60.0,
+  "task_limit": 20.0,
+  "label": "S_core_i5",
+  "out": "S_core_i5.json"
+ },
+ "started": "2026-12-06T14:15:06",
+ "environment": {
+  "python": "3.15.2",
+  "python_bits": 64,
+  "executable": "C:\\Users\\u\\AppData\\Local\\Programs\\Python\\Python315\\python.exe",
+  "os": "Windows-10-10.0.19045-SP0",
+  "cpu": "Intel(R) Core(TM) i5-4670 CPU @ 3.40GHz",
+  "numpy": "2.5.5",
+  "threadpoolctl": "3.8.0",
+  "os_cpu_count": 4
+ },
+ "parent_variables_found": {
+  "OMP_NUM_THREADS": null,
+  "OPENBLAS_NUM_THREADS": null,
+  "MKL_NUM_THREADS": null,
+  "NUMEXPR_NUM_THREADS": null
+ },
+ "parent_numpy_at_entry": false,
+ "work": {
+  "py_steps": 1200000,
+  "matrix": 160,
+  "float_rounds": 24
+ },
+ "plan": {
+  "words": "workers 4: not placed: 1 cache group with processors this program may use",
+  "masks": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "counts": [],
+  "die_counts": null
+ },
+ "outcome": "COMPLETE",
+ "reasons": [],
+ "final_proof": true,
+ "ending_basis": "ordinary",
+ "elapsed": 2.8817041000002064,
+ "beyond_ceiling": 0.0,
+ "tasks_complete": true,
+ "tasks_given": 16,
+ "aggregate": "2f0e6242baaeaeb74938e41a47547060c9df4ae5e058dc47cf187c0d941f8bd4",
+ "digests": {
+  "0": "050d9b7c31d93b6d4628a90aab1bcd8ef006f81f304f3cfe4d15130b7f809a97",
+  "1": "02d694a9c24acef8aa3afacf68eb390039c632ffab70198d46b78367a81ee72c",
+  "2": "234ecd9fd8ab4ed7fc521c9c99bdfeae4ac5b8ff3c7ec9ac8b4be2fe112e8da8",
+  "3": "3fb3fb0318a048ba307488a9f1006aa80a88134b817954138427d59267bfed75",
+  "4": "a9d25b07f1f5b9866e1b6aa93b6b9da9e061ce832ed37bae589dd1003a0ff6f2",
+  "5": "cbaad3237afd17c91b64c9532eda68fdec2498148d4d6c7905b9782f0a867f9f",
+  "6": "d947436d32a34eded0e126d2efd4647b711b59cecf910fe827ef3154c2044508",
+  "7": "a707c2ce86aef39d281de471975421bf5402c5e6bf40db971132528591404369",
+  "8": "185e30dc65bdf16c793ff6123e04f2db7f2115ee34d31c3212dc8dc2f4970aaa",
+  "9": "de6e3f6ee5123b09f83d7f046399dba1423b0d06b4480a6f1620fa441fedd684",
+  "10": "b3217ac5e12d7a44fcfc4c802bd1deee8a67ad43b74f4e806af0c14f8c0de33f",
+  "11": "6e570de756d39740842224ae97c9b1246dcb23a2b80062a2b9c7870a70553332",
+  "12": "c8e3a33c3521c67e005cf5c7cac6c9e3144e3d60f1b742c33783160faf15addd",
+  "13": "1ebdd30eba779e4ff646186170b225e27b45988aef8f091c4f599ee006eff4ee",
+  "14": "f12bb06e77b944df024a0feded9e01f4de7b9a1b45cdc802b19035909cda402f",
+  "15": "020377a230aa7179bcb5549c1b51a528e68ca82844d5ff8df50cf9d9fc68648d"
+ },
+ "workers": [
+  {
+   "index": 0,
+   "started": true,
+   "identity_proved": true,
+   "identity_fault": false,
+   "status": "NOT PLACED (as planned)",
+   "done": 4,
+   "forced": false,
+   "forced_because": "",
+   "finals": [
+    {
+     "mask_after_work": 15,
+     "libraries": [
+      {
+       "user_api": "blas",
+       "internal_api": "openblas",
+       "num_threads": 1,
+       "prefix": "libscipy_openblas",
+       "filepath": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+       "version": "0.3.34.237.2"
+      }
+     ],
+     "cpu_seconds": 2.390625
+    }
+   ],
+   "ready": {
+    "pid": 11492,
+    "mask": 15,
+    "variables_found": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+    },
+    "variables_effective": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+    },
+    "numpy_at_entry": false,
+    "libraries_before_import": []
+   },
+   "identity": {
+    "pid_recorded": 11492,
+    "pid_reported": 11492,
+    "pid_of_handle": 11492
+   },
+   "placement": {
+    "mask_reported": 15,
+    "set": "not called",
+    "mask_parent_now": 15,
+    "mask_handle_before": 15
+   },
+   "applied": {
+    "mask_before_import": 15,
+    "mask_after_import": 15,
+    "numpy": "2.5.5",
+    "libraries": [
+     {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "version": "0.3.34.237.2"
+     }
+    ]
+   },
+   "exit_code": 0
+  },
+  {
+   "index": 1,
+   "started": true,
+   "identity_proved": true,
+   "identity_fault": false,
+   "status": "NOT PLACED (as planned)",
+   "done": 4,
+   "forced": false,
+   "forced_because": "",
+   "finals": [
+    {
+     "mask_after_work": 15,
+     "libraries": [
+      {
+       "user_api": "blas",
+       "internal_api": "openblas",
+       "num_threads": 1,
+       "prefix": "libscipy_openblas",
+       "filepath": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+       "version": "0.3.34.237.2"
+      }
+     ],
+     "cpu_seconds": 2.375
+    }
+   ],
+   "ready": {
+    "pid": 6032,
+    "mask": 15,
+    "variables_found": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+    },
+    "variables_effective": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+    },
+    "numpy_at_entry": false,
+    "libraries_before_import": []
+   },
+   "identity": {
+    "pid_recorded": 6032,
+    "pid_reported": 6032,
+    "pid_of_handle": 6032
+   },
+   "placement": {
+    "mask_reported": 15,
+    "set": "not called",
+    "mask_parent_now": 15,
+    "mask_handle_before": 15
+   },
+   "applied": {
+    "mask_before_import": 15,
+    "mask_after_import": 15,
+    "numpy": "2.5.5",
+    "libraries": [
+     {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "version": "0.3.34.237.2"
+     }
+    ]
+   },
+   "exit_code": 0
+  },
+  {
+   "index": 2,
+   "started": true,
+   "identity_proved": true,
+   "identity_fault": false,
+   "status": "NOT PLACED (as planned)",
+   "done": 4,
+   "forced": false,
+   "forced_because": "",
+   "finals": [
+    {
+     "mask_after_work": 15,
+     "libraries": [
+      {
+       "user_api": "blas",
+       "internal_api": "openblas",
+       "num_threads": 1,
+       "prefix": "libscipy_openblas",
+       "filepath": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+       "version": "0.3.34.237.2"
+      }
+     ],
+     "cpu_seconds": 2.375
+    }
+   ],
+   "ready": {
+    "pid": 9040,
+    "mask": 15,
+    "variables_found": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+    },
+    "variables_effective": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+    },
+    "numpy_at_entry": false,
+    "libraries_before_import": []
+   },
+   "identity": {
+    "pid_recorded": 9040,
+    "pid_reported": 9040,
+    "pid_of_handle": 9040
+   },
+   "placement": {
+    "mask_reported": 15,
+    "set": "not called",
+    "mask_parent_now": 15,
+    "mask_handle_before": 15
+   },
+   "applied": {
+    "mask_before_import": 15,
+    "mask_after_import": 15,
+    "numpy": "2.5.5",
+    "libraries": [
+     {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "version": "0.3.34.237.2"
+     }
+    ]
+   },
+   "exit_code": 0
+  },
+  {
+   "index": 3,
+   "started": true,
+   "identity_proved": true,
+   "identity_fault": false,
+   "status": "NOT PLACED (as planned)",
+   "done": 4,
+   "forced": false,
+   "forced_because": "",
+   "finals": [
+    {
+     "mask_after_work": 15,
+     "libraries": [
+      {
+       "user_api": "blas",
+       "internal_api": "openblas",
+       "num_threads": 1,
+       "prefix": "libscipy_openblas",
+       "filepath": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+       "version": "0.3.34.237.2"
+      }
+     ],
+     "cpu_seconds": 2.421875
+    }
+   ],
+   "ready": {
+    "pid": 6200,
+    "mask": 15,
+    "variables_found": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+    },
+    "variables_effective": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+    },
+    "numpy_at_entry": false,
+    "libraries_before_import": []
+   },
+   "identity": {
+    "pid_recorded": 6200,
+    "pid_reported": 6200,
+    "pid_of_handle": 6200
+   },
+   "placement": {
+    "mask_reported": 15,
+    "set": "not called",
+    "mask_parent_now": 15,
+    "mask_handle_before": 15
+   },
+   "applied": {
+    "mask_before_import": 15,
+    "mask_after_import": 15,
+    "numpy": "2.5.5",
+    "libraries": [
+     {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "version": "0.3.34.237.2"
+     }
+    ]
+   },
+   "exit_code": 0
+  }
+ ],
+ "tasks": [
+  {
+   "digest": "02d694a9c24acef8aa3afacf68eb390039c632ffab70198d46b78367a81ee72c",
+   "known": true,
+   "task": 1,
+   "wall": 0.5858483999909367,
+   "cpu": 0.578125,
+   "samples": [
+    [
+     230132.9917817,
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     230133.5776344,
+     [
+      0,
+      1
+     ]
+    ]
+   ],
+   "worker": 1
+  },
+  {
+   "digest": "050d9b7c31d93b6d4628a90aab1bcd8ef006f81f304f3cfe4d15130b7f809a97",
+   "known": true,
+   "task": 0,
+   "wall": 0.5887682000175118,
+   "cpu": 0.59375,
+   "samples": [
+    [
+     230132.9917391,
+     [
+      0,
+      2
+     ]
+    ],
+    [
+     230133.580511,
+     [
+      0,
+      3
+     ]
+    ]
+   ],
+   "worker": 0
+  },
+  {
+   "digest": "3fb3fb0318a048ba307488a9f1006aa80a88134b817954138427d59267bfed75",
+   "known": true,
+   "task": 3,
+   "wall": 0.6155969999963418,
+   "cpu": 0.609375,
+   "samples": [
+    [
+     230132.9918429,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     230133.6074438,
+     [
+      0,
+      2
+     ]
+    ]
+   ],
+   "worker": 3
+  },
+  {
+   "digest": "234ecd9fd8ab4ed7fc521c9c99bdfeae4ac5b8ff3c7ec9ac8b4be2fe112e8da8",
+   "known": true,
+   "task": 2,
+   "wall": 0.6207668000133708,
+   "cpu": 0.609375,
+   "samples": [
+    [
+     230132.9917816,
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     230133.6125525,
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "worker": 2
+  },
+  {
+   "digest": "cbaad3237afd17c91b64c9532eda68fdec2498148d4d6c7905b9782f0a867f9f",
+   "known": true,
+   "task": 5,
+   "wall": 0.5946165999921504,
+   "cpu": 0.59375,
+   "samples": [
+    [
+     230133.5806779,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     230134.1753049,
+     [
+      0,
+      1
+     ]
+    ]
+   ],
+   "worker": 0
+  },
+  {
+   "digest": "a9d25b07f1f5b9866e1b6aa93b6b9da9e061ce832ed37bae589dd1003a0ff6f2",
+   "known": true,
+   "task": 4,
+   "wall": 0.6211130000010598,
+   "cpu": 0.59375,
+   "samples": [
+    [
+     230133.5782317,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     230134.1993539,
+     [
+      0,
+      1
+     ]
+    ]
+   ],
+   "worker": 1
+  },
+  {
+   "digest": "a707c2ce86aef39d281de471975421bf5402c5e6bf40db971132528591404369",
+   "known": true,
+   "task": 7,
+   "wall": 0.5912416999926791,
+   "cpu": 0.59375,
+   "samples": [
+    [
+     230133.6129593,
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     230134.204208,
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "worker": 2
+  },
+  {
+   "digest": "d947436d32a34eded0e126d2efd4647b711b59cecf910fe827ef3154c2044508",
+   "known": true,
+   "task": 6,
+   "wall": 0.6226767999760341,
+   "cpu": 0.609375,
+   "samples": [
+    [
+     230133.6076451,
+     [
+      0,
+      2
+     ]
+    ],
+    [
+     230134.2303305,
+     [
+      0,
+      3
+     ]
+    ]
+   ],
+   "worker": 3
+  },
+  {
+   "digest": "185e30dc65bdf16c793ff6123e04f2db7f2115ee34d31c3212dc8dc2f4970aaa",
+   "known": true,
+   "task": 8,
+   "wall": 0.5947709000029135,
+   "cpu": 0.59375,
+   "samples": [
+    [
+     230134.1756134,
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     230134.7703886,
+     [
+      0,
+      3
+     ]
+    ]
+   ],
+   "worker": 0
+  },
+  {
+   "digest": "de6e3f6ee5123b09f83d7f046399dba1423b0d06b4480a6f1620fa441fedd684",
+   "known": true,
+   "task": 9,
+   "wall": 0.586115999991307,
+   "cpu": 0.59375,
+   "samples": [
+    [
+     230134.1995433,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     230134.7856629,
+     [
+      0,
+      1
+     ]
+    ]
+   ],
+   "worker": 1
+  },
+  {
+   "digest": "b3217ac5e12d7a44fcfc4c802bd1deee8a67ad43b74f4e806af0c14f8c0de33f",
+   "known": true,
+   "task": 10,
+   "wall": 0.5884227000060491,
+   "cpu": 0.578125,
+   "samples": [
+    [
+     230134.2043869,
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     230134.7928126,
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "worker": 2
+  },
+  {
+   "digest": "6e570de756d39740842224ae97c9b1246dcb23a2b80062a2b9c7870a70553332",
+   "known": true,
+   "task": 11,
+   "wall": 0.6178906999994069,
+   "cpu": 0.609375,
+   "samples": [
+    [
+     230134.2305128,
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     230134.8484075,
+     [
+      0,
+      2
+     ]
+    ]
+   ],
+   "worker": 3
+  },
+  {
+   "digest": "c8e3a33c3521c67e005cf5c7cac6c9e3144e3d60f1b742c33783160faf15addd",
+   "known": true,
+   "task": 12,
+   "wall": 0.6093637000012677,
+   "cpu": 0.609375,
+   "samples": [
+    [
+     230134.7706648,
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     230135.3800331,
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "worker": 0
+  },
+  {
+   "digest": "1ebdd30eba779e4ff646186170b225e27b45988aef8f091c4f599ee006eff4ee",
+   "known": true,
+   "task": 13,
+   "wall": 0.5991604000155348,
+   "cpu": 0.59375,
+   "samples": [
+    [
+     230134.7858249,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     230135.3849886,
+     [
+      0,
+      2
+     ]
+    ]
+   ],
+   "worker": 1
+  },
+  {
+   "digest": "f12bb06e77b944df024a0feded9e01f4de7b9a1b45cdc802b19035909cda402f",
+   "known": true,
+   "task": 14,
+   "wall": 0.6070253000070807,
+   "cpu": 0.59375,
+   "samples": [
+    [
+     230134.7929924,
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     230135.400021,
+     [
+      0,
+      3
+     ]
+    ]
+   ],
+   "worker": 2
+  },
+  {
+   "digest": "020377a230aa7179bcb5549c1b51a528e68ca82844d5ff8df50cf9d9fc68648d",
+   "known": true,
+   "task": 15,
+   "wall": 0.5998341999948025,
+   "cpu": 0.59375,
+   "samples": [
+    [
+     230134.8491677,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     230135.4490055,
+     [
+      0,
+      3
+     ]
+    ]
+   ],
+   "worker": 3
+  }
+ ],
+ "observation": {
+  "samples": 32,
+  "outside_mask": 0,
+  "near_same_core": 11,
+  "tasks_without_two_samples": 0,
+  "per_worker": {
+   "1": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "0": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "3": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "2": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ]
+  }
+ }
+}
