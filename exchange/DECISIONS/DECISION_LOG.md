@@ -16219,3 +16219,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner (14:20): GO for C8** (8 workers, `--spread core`, the same 2,800 tasks, ceiling 300 s), command by
   command.
 - Next numbers: EX_334 (Claude's); entry 745; RAT-154; task T042.
+
+## 745. 6 December 2026, 14:28 - C8 COMPLETE: one worker per core, faster and no hotter; C10 proposed
+
+- **C8 ran (about 14:22 to 14:25):** probe v0.4, 8 workers, `--spread core`, the same 2,800 tasks: COMPLETE, every
+  check held, all digests equal to A's. Elapsed 183.2 s (B 235.2, A 275.8); median task 0.52 s (B 0.66, A 0.81);
+  hottest CCD peak 81.0 C (B 81.8, A 86.0); CCD #1 69.3; Package 75.6. Exactly one worker on each of the eight
+  planned cores. The C8 gate is met. HWMonitor's log (new): clock 4,000 MHz throughout; CCD #0 plateau about 74 C,
+  CCD #1 about 67.6 C, peaks single-sample spikes; with equal work CCD #0's cores drew about 20 % more power than
+  CCD #1's. Evidence committed.
+- **Committed for review:** the C10 commands (10 workers, the same 2,800 tasks); Claude's turn 31.
+- Next: the reviewer's verdict on C8 and review of C10; then the owner's GO for C10. Next numbers: EX_334 (Claude's);
+  entry 746; RAT-154; task T042.

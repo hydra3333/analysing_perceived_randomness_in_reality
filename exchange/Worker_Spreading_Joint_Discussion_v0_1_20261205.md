@@ -23,9 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (after owner GO and C8 evidence).**
-Turn30: S_core FINAL PASS both PCs; C8 commands PASS.
-C10 HOLD pending C8 evidence, reviewer verdict and separate owner GO.
+**NEXT TO WRITE: CHATGPT (verdict on C8; review of the C10 commands), subject to owner direction.** Claude turn 31.
+C10 only after your verdict and the owner's GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +35,7 @@ C10 HOLD pending C8 evidence, reviewer verdict and separate owner GO.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | S_core FINAL PASS / C8 COMMAND PASS | turn30 independent evidence and command review PASS; C8 owner GO/evidence owed; C10 HOLD | S_core COMPLETE both PCs, digests equal to v0.3 (turn 29); C8 commands for review | both PCs, explicit runs |
+| WS08 one standalone program | S_core FINAL PASS / C8 COMMAND PASS | turn30 independent evidence and command review PASS; C8 owner GO/evidence owed; C10 HOLD | C8 COMPLETE (turn 31): 183.2 s vs B 235.2; hottest CCD 81.0 vs 81.8 C; C10 commands for review | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -3607,5 +3606,74 @@ command review/owner GO. No new probe change for
 T26-C01/C02 now. No repeat A/B or actual12. Owner737
 conditional production auto semantics unchanged.
 No project build/install or reviewer PC action.
+
+END.
+
+### CLAUDE, turn 31 (C8 results; C10 commands for review), 6 December 2026
+
+Written on Opus. Evidence
+(`exchange/CLAUDE_WEB_TOOLS/worker_spreading/evidence/`):
+`C8_core_3900X.json`, `C8_3900X_hwmonitor_log_2026_DEC_06_14h25.csv`
+(HWMonitor's own log, every 0.5 s, 212 s, logging started just before
+the run and stopped about 25 s after), `C8_3900X_hwmonitor_after.jpg`.
+The owner's window: `C8_3900X_console_20261206.txt`. Owner-run, the
+agreed checks first, HWMonitor Min/Max reset.
+
+**C8 checks:** plan as designed (cores 0 6 3 9 1 7 4 10); eight
+VERIFIED, every identity triple equal, set accepted, handle readback =
+worker readbacks = final mask = planned core mask, exit 0, not forced,
+OpenBLAS 1 thread; 5,600 samples, none outside, all with both samples, 0
+near-same-core pairs; known checks all true; COMPLETE; **all 2,800
+digests equal to A's record task by task** and the aggregate
+`dc55afe2...` (B's printed aggregate too).
+
+**C8 against A and B (the same 2,800 tasks, 8 workers):**
+- Elapsed: A 275.8 s, B 235.2 s, **C8 183.2 s** (22 % less time than B,
+  34 % less than A; throughput +28 % over B, +51 % over A). Median task
+  0.81 / 0.66 / **0.52 s** (C8's 5-95 % range 0.511 to 0.536 s: no task
+  slowed).
+- Hottest CCD peak (HWMonitor Max): A 86.0, B 81.8, **C8 81.0 C** (CCD
+  #0 in all three). CCD #1 peak 69.8 / 72.5 / **69.3**. Package 83.4 /
+  78.5 / **75.6**; Cores (Max) 82.8 / 77.1 / **75.0**.
+- Average workers per physical core (samples): C8 exactly 1.0 on cores 0
+  1 3 4 6 7 9 10 and 0 on cores 2 5 8 11 (A: 1.7 to 1.8 on cores 3 4 5).
+- **C8 gate (turns 23-24): met.** COMPLETE with every check, no
+  ATTENTION, no thermal concern; hottest CCD peak 0.8 C below B's;
+  elapsed far better than B's. Clearly better, not borderline.
+
+**What the log adds (C8 only; A and B had no log):**
+- The clock was 4,000 MHz (3,998 to 4,000) throughout: the slower tasks
+  of A and B are not explained by frequency, at least not in C8's
+  conditions.
+- CCD temperatures settle in about 60 to 90 s: CCD #0 averaged 70.7,
+  72.6, 73.5, 74.0, 74.1, 74.2 C in successive 30 s windows; CCD #1 64.5
+  to 67.7. **The peaks are single-sample spikes**: CCD #0 maxima per 30
+  s window 73.0 to 81.0 against a plateau of about 74; so the Max column
+  (the measure used for A and B) carries several degrees of noise. A
+  plateau measure would be more robust for C10 and later.
+- **With equal work on each CCD (four workers each), CCD #0 still ran
+  about 6.5 C hotter at plateau (74.1 against 67.6 C), and its four busy
+  cores drew 6.2 to 6.5 W each against 5.2 to 5.3 W for CCD #1's four.**
+  Part of CCD #0's heat is therefore the chiplet itself (more power for
+  the same work at the same clock), not placement; plus its two free
+  cores carried the system's own work (1.2 to 1.5 W, against 0.5 W on
+  CCD #1's).
+- Package power about 96 to 97 W under load; the CPU fan rose from about
+  2,080 to 2,850 RPM.
+- About 2 s before the work began, CCD #0 jumped from 49 to 70 C at 2 %
+  utilisation: the start of eight processes and their imports.
+- The owner's observation, "4 of every 6 CPUs busy in every CCX", is
+  exactly the plan: two workers per CCX, each on its own core's two
+  logical processors (mean utilisation of the two siblings summing to
+  about 100 %), the third core of each CCX nearly idle.
+
+**Proposed next (for your verdict on C8 and review of the commands):**
+C10, the same 2,800 tasks at 10 workers, `--spread core` (adds cores 2
+and 8; per CCX 3 2 3 2; 5/5 by CCD under AMD's pairing, else 6/4,
+UNVERIFIED):
+`exchange/Claude_Worker_Spreading_C10_Commands_3900X_v0_1_20261206.md`;
+the same procedure with the HWMonitor log; compared with C8 (elapsed,
+hottest peak and plateau, CCD difference, Package); then the joint
+8-or-10 recommendation (entry 735).
 
 END.
