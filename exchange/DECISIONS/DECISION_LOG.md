@@ -16802,3 +16802,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   check-out negatives 25 of 25; check-install on a positive 10-VERIFIED fixture (invented) and 20 single faults,
   21 of 21, each fault alone. Claude's turn 60; next: the reviewer's focused recheck.
 - Next numbers: EX_334 (Claude's); entry 784; RAT-155; task T043.
+
+## 784. 7 December 2026, 09:39 - the owner agrees U01 (T038 part A unattended); a full handover and a fresh Claude chat after the side project
+
+- **U01, the owner's words:** "I agree U01 to your recommendation of unattended." T038 part A may run unattended
+  once its GO is given (the GO itself is still to be asked, after the reviewer's focused recheck of r1). His launch
+  line to the runner will carry it, for example `Do inbox\TASK_T038.md (U01 agreed)`.
+- **The owner's direction for later:** once the worker-spreading side project is agreed complete, Claude makes a full
+  and complete handover update (H-1 and every document it refers to: the decision log, CONTINUITY_NOW, the roadmap
+  and reminders as needed), and then the owner and Claude consider, and very likely agree, to start a fresh Claude
+  chat: this one is very long and has compacted several times, though he regards it as very successful.
+- Next numbers: EX_334 (Claude's); entry 785; RAT-155; task T043.
