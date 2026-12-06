@@ -16813,3 +16813,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and reminders as needed), and then the owner and Claude consider, and very likely agree, to start a fresh Claude
   chat: this one is very long and has compacted several times, though he regards it as very successful.
 - Next numbers: EX_334 (Claude's); entry 785; RAT-155; task T043.
+
+## 785. 7 December 2026, 09:50 - T038 part A r1 FINAL TASK PASS (turn 61); H-2 v44 installed by the reviewer; the GO asked
+
+- **The reviewer's turn 61 (`62bb67d`):** FINAL TASK PASS of TASK_T038 part A r1 (task blob `78eb08e3`, program blob
+  `5a74112d`); R59-B01, R59-B02 and C59-01 closed; U01 agreed (entry 784). No install GO.
+- **H-2 v44, installed by the reviewer (`b0b3697`, `3a5bd52`; ratified as committed under RAT-153):**
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v44_20261207.md` (SHA-256 `9a7537cd6563febdf45b9a6a832e5b8e1502e1745c78ffa4b31ebda5f4866fd9`) and its blurb
+  `..._H2_v44_20261207_introductory_blurb.md` (SHA-256 `4abd2002abd84eda9d2ae0d263c78f6ba5a5eadc3bfc518572a13a2997e60763`). It replaces H-2 v43 (entry 763).
+- **Asked of the owner:** his separate GO to run T038 part A r1 exactly, unattended (U01).
+- Next numbers: EX_334 (Claude's); entry 786; RAT-155; task T043.
