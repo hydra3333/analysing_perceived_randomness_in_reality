@@ -16760,3 +16760,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     delete the ~$ file by hand. Close Excel and run the same command again." (The ~$ file has no made-times row.)
 - **T038 part A** is prepared next, on the reviewer's conditions, for task review and a separate GO.
 - Next numbers: EX_334 (Claude's); entry 781; RAT-155; task T038 (reserved), then T043.
+
+## 781. 7 December 2026, 10:30 - TASK_T038 part A r0 written (on Opus), for the reviewer's task review; turn 58
+
+- **Written (Claude, on Opus):** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T038.md` r0 (blob `c1d4ff3e`) and its
+  program `TASK_T038_gate.py` r0 (blob `4a78df2a`), on the reviewer's turn 56 section 4. The runner alone, invented
+  results, two scratch trees `s38_DEV`, `s38_QA` under the folder `Pr\u00fcfung` (made by the program from its code
+  points; never typed), each with its own `.venv` built by its own two scripts; one ASCII wrapper `launch.cmd` finds
+  the folder by `Pr*fung` and runs the one named case with CMD's own `>` and `2>`; the three main launchers' two
+  refusals each (exit 2, one exact line); the research job and the reports through the real launchers at
+  `workers = 10`, `spread = auto` (both written in each tree, entry 768), the start lines by TASK_T042's
+  check-applied; Make_Installable, Create_Tree QA, a planted method change, `Install.bat QA --show` and the install
+  with its child job under the held lock (10 placed workers; the QA job log's record; the QA settings and Python
+  untouched; one backup; no lock). 23 steps; about 30 to 45 minutes; unattended; no owner option.
+- **Evidence:** a cloud dry run of the whole sequence (the launchers emulated by their Python commands, 2 workers,
+  nothing placed off Windows): every check passed but placement, which cannot be shown off Windows; negative cases
+  15 of 15 as expected; `exchange/CLAUDE_WEB_TOOLS/t038_part_a/`. The expected lines of the task come from it.
+- Claude's turn 58; next: the reviewer's task review; then the owner's GO. No run is asked.
+- Next numbers: EX_334 (Claude's); entry 782; RAT-155; task T043.
