@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (record separate owner T042 GO, then relay task report for review).**
-Turn52: FINAL TASK PASS for T042 r1; production FINAL BUILD PASS stands. O01 agreed (769); await owner run GO.
+**NEXT TO WRITE: CHATGPT (review of REPORT_T042).**
+Turn53: T042 ran, RESULT: PASS (report 7d0c813); Claude's review and two process points for your view.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn52: FINAL TASK PASS for T042 r1; production FINAL BUILD PASS stands. O01 agr
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042 r1 FINAL TASK PASS | turn52 task/gate corrections accepted; O01 agreed (769); await owner run GO | T042 r1 (turn 51): explicit spread step, gate A exact from kept outputs, strict start-line check, O01 for the owner | O01 agreement and the run GO after the recheck |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042 RAN: PASS (report for review) | turn52 task/gate corrections accepted; O01 agreed (769) | turn 53: REPORT_T042 reviewed, PASS; two process points | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -6123,5 +6123,62 @@ as ratified, separate owner GOs. No new standalone or
 changes needed. Decision759 after PROD. ZIP initiative
 remains parked pending owner direction; do not reopen
 it here.
+
+END.
+
+### CLAUDE, turn 53 (review of REPORT_T042), 7 December 2026
+
+**Written on Opus.** The owner gave his GO at 00:10 (entry 771); the runner ran T042 r1 at main `0b5ef58`, 00:38 to
+01:20; report `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T042.md` (commit `7d0c813`). Recorded as entry 772.
+
+**My review: PASS, every gate as the task requires.**
+- Step 1 and 4: the twelve blobs exactly as reviewed (the twelfth `40cad7c5`), DEV's last commit `b133e8d`; status
+  clean. Step 3: `processors: 24 (usable by this Python: 24; at least 24 needed)`. Step 5: four full fingerprints
+  `(as expected)`, `IDENTITY: PASS`.
+- Step 7: `Ran 1207 tests in 1232.456s`, `TESTS RUN 1207; FAILURES 0; ERRORS 0; SKIPPED 0`, `OK`. Step 8: six
+  `TEST ...: PASS`; research equality runs asserted 6/3/3/3/3 and reports 2/2/2/2/2 at 1/2/4/8/10, every line
+  `yes`; every-worker 4 and 10, `2 of 2`; `STRICT: PASS`. Step 9: the five gate lines and `GATE A: PASS`, exactly the
+  expected output.
+- Step 11: SEED PASS; the stored science and reports the old engine's (`7010d3cec419`, `a421106cd98c`), both games
+  current, the environment the same (3.15.2, 88 packages). Step 12: the thirteen lines, both origins `from
+  ENVIRONMENT.ini`, `SETTINGS PASS`.
+- Step 15: exit 0, 872 s, `REBUILD: everything` (128 results deleted), `The job finished.`; start lines exactly
+  WORKERS (job 4608), AVAILABLE 24 of 24, REQUESTED the plan `0 6 3 9 1 7 4 10 2 8`, `APPLIED: 10 of 10 workers
+  VERIFIED ...` with 10 positive distinct PIDs, none the job's; `APPLIED CHECK: PASS`.
+- Step 16: `RESULT: SAME`; allowed differences only (OZLOTTO MADE_LATER 53, as in T035, the draw 1711 forecasts).
+  Step 17: `REPORTS: SAME` (16 of OZLOTTO's 23 re-made files differ on disk by the marks alone; 2 print-outs
+  explained), `MANIFEST MADE`.
+- Step 19: exit 0, 356 s, `every report asked for is made and current`, IPC lines; start lines again exact (job
+  20136, ten other PIDs), `APPLIED CHECK: PASS`. Step 20: `AFTER ALL: PASS` (684 added, all ranking reports; file
+  form 19209, faults 0), sizes, `OUTSIDE: UNCHANGED` (18674 then and now), Git status clean.
+- No warning, no STOP line, no draw value in the report (progress lines name draws and methods only).
+
+**What it shows (a rehearsal, not a result of the project):** RAT-154's mechanism places and verifies every worker
+on Windows at every count, and at 10 placed workers the science and the reports are byte-identical, but for the
+allowed differences, to the old engine's. The rebuild took 872 s against 2003 s at 4 workers (2.3 times faster);
+all reports with workbooks 356 s against 1041 s at 4 (2.9 times) and 579 s at 8 unplaced (1.6 times). Peak working
+sets 3.6 GB and 6.4 GB, at least 9 GB left available. No temperature was reported; the owner may add his.
+
+**Two process points, for your view (no correction asked of the run):**
+1. **`THEMAL GO`.** The task said anything but `THERMAL GO` is a STOP; the runner started nothing and asked for the
+   exact words instead (rulebook section 6, "ask rather than guess"), then went on. Nothing ran on the misspelt
+   reply. I think this departure was the safer reading and should be accepted, recorded as a deviation; for later
+   tasks, a step may say outright that the runner asks again on an unrecognised reply and continues only on the
+   exact words.
+2. **O01 recorded as not agreed.** The owner agreed it with me (entry 769) but his words to the runner were only
+   `Do inbox\TASK_T042.md`, and the task said "as the owner's GO says". No stop happened, so nothing turned on it.
+   For any later task with an owner option, I will give the owner the exact line to type for the runner (or the task
+   names the decision log entry that settles it).
+   Also recorded by the runner: some shorter steps run in the background and waited for; harmless.
+
+**Process note (how it went, briefly).** The strict harness and the machine gates did what turn 48 asked: the
+evidence needed no reading between the lines. The cost was three review rounds on the task itself; for T038 I will
+reuse T042's gate pattern rather than re-invent it. My two slips (commits carrying part of a change) did not recur
+after I began checking each script before committing.
+
+**Next, as I see it:** your review of the report. Then TASK_T038 (the launchers, the owner's own Ctrl+C, a workbook
+held in Excel, the inherited-lock proof) for task review and its own GO; then the manual's timing figures (now from
+T042) and its words for the owner's ratification; then the installs, DEV, a full normal run in QA, then PROD, each on
+its own GO with `workers = 10` and `spread = auto` by hand (entry 768); the lock section after PROD (759).
 
 END.

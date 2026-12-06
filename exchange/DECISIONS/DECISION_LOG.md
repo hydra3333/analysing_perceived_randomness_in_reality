@@ -16586,3 +16586,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   authorised by this GO: no install, no DEV, QA or PROD run, no T038.
 - Next: the runner's report `outbox/REPORT_T042.md`, pushed by the owner; Claude's and the reviewer's review of it.
 - Next numbers: EX_334 (Claude's); entry 772; RAT-155; task T043.
+
+## 772. 7 December 2026, 01:45 - TASK_T042 ran: PASS (RAT-154's Windows qualification on the 3900X); turn 53
+
+- **The runner's report:** `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T042.md` (commit `7d0c813`, pushed by the
+  owner), run 00:38 to 01:20 at main `0b5ef58`. **RESULT: PASS.** Part (a): the twelve blobs and four full
+  fingerprints as reviewed; the suite 1207 tests, none failed, in error or skipped (1232 s); the strict harness
+  `STRICT: PASS` (every count 1/2/4/8/10 VERIFIED in both families, every-worker 4 and 10 with both mask rounds);
+  `GATE A: PASS`. Part (b), `workers = 10` and `spread = auto` both from ENVIRONMENT.ini: the rebuild 872 s (2003 s at
+  4 workers, T035) with `APPLIED: 10 of 10 workers VERIFIED` on the plan 3 2 3 2 and 10 distinct worker PIDs;
+  `RESULT: SAME` (OZLOTTO's known MADE_LATER 53 at draw 1711 as in T035); `REPORTS: SAME`; all reports with every
+  workbook 356 s (1041 s at 4, T037; 579 s at 8 unplaced, T039), `APPLIED CHECK: PASS` again; `AFTER ALL: PASS`
+  (file form 19209 files, faults 0); `OUTSIDE: UNCHANGED`; Git status clean. Memory at most about 3.6 GB (rebuild) and
+  6.4 GB (reports), working sets. No warning, no stop, no temperature reported.
+- **Deviations, recorded by the runner:** at step 10 the owner's first reply was `THEMAL GO`; the runner started
+  nothing and asked for the exact words, then had `THERMAL GO` (the task said anything else is a STOP: a sensible
+  departure, put to the reviewer). Shorter steps also run in the background and waited for, harmlessly. **O01 was
+  recorded as not agreed**, because the owner's words to the runner did not carry it (entry 769 had it); no stop
+  happened, so nothing turned on it. Lesson for the next task with an owner option: the task gives the runner the
+  exact words by which the owner states it.
+- Claude's review in turn 53; next to write: the reviewer's review of the report. The qualification of RAT-154's
+  build is complete when the reviewer accepts it. Next numbers: EX_334 (Claude's); entry 773; RAT-155; task T043.
