@@ -16778,3 +16778,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   15 of 15 as expected; `exchange/CLAUDE_WEB_TOOLS/t038_part_a/`. The expected lines of the task come from it.
 - Claude's turn 58; next: the reviewer's task review; then the owner's GO. No run is asked.
 - Next numbers: EX_334 (Claude's); entry 782; RAT-155; task T043.
+
+## 782. 7 December 2026, 11:00 - H-1 v42 installed (RAT-153), at the owner's request, written on Opus
+
+- **The owner's request (09:22):** the week's token allowance is nearly spent; bring the handover fully up to date.
+- **Installed:** `doc/HANDOVER/Claude_Primary_Handover_H1_v42.md` (SHA-256 `83ecdda7db45edfe393865d23c59a7ef884ad039d4f18a475948aec8c658a36d`) and its blurb
+  `..._H1_v42_introductory_blurb.md` (SHA-256 `844611885f35197a131a41f213240729ce893cce75334dd10a7a6477050124e7`); working copies in `exchange/HANDOVER_2026_12_07/`. Ratified
+  as committed under RAT-153. It replaces H-1 v41 (entry 775): entries 776 to 781 (no live Ctrl+C or Excel, the
+  joint proof-read and the manual's words, R-032, T038 part A r0 awaiting the reviewer's task review).
+- Next: the reviewer's task review of T038 part A (turn 59). Next numbers: EX_334 (Claude's); entry 783; RAT-155;
+  task T043.
