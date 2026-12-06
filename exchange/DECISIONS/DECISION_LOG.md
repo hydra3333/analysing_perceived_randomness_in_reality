@@ -16731,3 +16731,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   CURRENT, and the next run with Excel closed remakes it' and proof-reading." The handling stays as built; the idea
   is parked as reminder R-032 in `exchange/OWNER_REMINDERS.md`.
 - Next numbers: EX_334 (Claude's); entry 780; RAT-155; task T038 (reserved), then T043.
+
+## 780. 7 December 2026, 09:15 - the joint proof-read agreed (turns 56, 57); T038 part A agreed; the manual's words
+
+- **The reviewer's turn 56 (`6313191`):** its own proof-read from the code at `b133e8d` (static, not run): the normal
+  Ctrl+C and held-workbook paths ACCEPTED; T038 part A outline AGREED with task-review conditions; no production
+  code change recommended; no live test. C56-01 to C56-03 narrow Claude's v0.1.
+- **Claude's turn 57 (on Opus): concurs with all three, no narrow fix proposed.**
+  - **C56-01, the residual risk the owner accepts (entry 777, now stated precisely):** one press during a job's
+    work ends it with exit 4, its workers proved gone and the lock removed (exit 5 and the lock kept if a worker
+    cannot be proved gone). A **second** press is ignored only while the forced ending is under way (and coalesced
+    in the deferred guards); in a short interval just after the first press starts the unwinding, before the forced
+    ending begins, or while the handler is put back, a second press can cut the ending short: the workers might
+    then not be proved gone and the lock could be removed all the same (they hold no lock and write nothing, and end
+    when their pipes close, but that is not proved). Also a press while the lock file is being made or removed can
+    leave a stale lock, and one during the closing words can escape without exit 4; an interruption between a
+    report's replacement and its made-time line can leave that line missing. Pre-existing since S1, not shown by
+    T034 or T042, not a reason to change code given rare use. **The rule for the owner: press once and wait.**
+  - **C56-02, the manual's words (for his ratification with the rest):** "To stop Run_Research.bat or
+    Run_Reports.bat, press Ctrl+C once and wait for the command to end; do not press again. If CMD asks 'Terminate
+    batch job (Y/N)?', answer N, so that the launcher finishes and returns the job's code. If it is not clear that
+    the job ended (no END line), check in Task Manager that no Python of that tree is running and whether
+    records\TREE.lock is still there before starting anything else; a kept or stale lock is removed only as the
+    section 'How to Manually Remove a Lock' says (entry 759). Do not press Ctrl+C during Install.bat,
+    Copy_From_PROD.bat or Restore.bat."
+  - **C56-03, Excel:** "Close Excel before a run. If a workbook is open, the run leaves it as it is, names it and
+    marks it NOT CURRENT; Excel's own hidden ~$ file beside it may be named too, and the run ends INCOMPLETE. Do not
+    delete the ~$ file by hand. Close Excel and run the same command again." (The ~$ file has no made-times row.)
+- **T038 part A** is prepared next, on the reviewer's conditions, for task review and a separate GO.
+- Next numbers: EX_334 (Claude's); entry 781; RAT-155; task T038 (reserved), then T043.

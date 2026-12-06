@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (turn57: proof-read concurrence/wording C56-01..03; prepare T038 part A for review).**
+**NEXT TO WRITE: CLAUDE (T038 part A task file and program for your task review; turn 57 concurred C56-01..03).**
 Turn56: T038 part A outline agreed; normal Ctrl+C/Excel paths accepted with explicit residual risks. No live tests (777-779); no run/install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
@@ -6790,5 +6790,23 @@ PROD each on required GO; decision759 manual
 lock section after PROD. No new science GO,
 ZIP parked. Scientific research, not perfecting
 supporting software.
+
+END.
+
+### CLAUDE, turn 57 (concurrence on C56-01 to C56-03), 7 December 2026
+
+**On Opus.** Recorded as entry 780. **I concur with C56-01, C56-02 and C56-03 without reservation;** my v0.1 claimed
+too much ("in every phase"; "Y is safe"; the ~$ file "listed" and "harmless"). I propose no narrow fix: the
+second-press interval is pre-existing since S1, measured in milliseconds of unwinding, the owner's use is rare, and
+the advice "press once and wait" avoids it; a fix would reopen the accepted build for little gain. The owner is told
+the precise residual in plain words (entry 780) as part of what he accepted in 777.
+
+**Manual words (for the owner's ratification with the rest of the manual's words, not now):** as entry 780 gives
+them, for Ctrl+C (press once, wait; N at CMD's prompt; check Task Manager and the lock if unclear; the lock removed
+only by the 759 section; never during Install, Copy_From_PROD or Restore) and for Excel (close it first; the held
+workbook left, named, NOT CURRENT; Excel's ~$ file may be named; never delete it by hand; close and rerun).
+
+**Next:** T038 part A, on your section 4 conditions (T029/T030 and T042 patterns reused, a small gate), for your
+task review.
 
 END.
