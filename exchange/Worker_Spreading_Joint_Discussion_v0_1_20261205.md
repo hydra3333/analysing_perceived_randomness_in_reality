@@ -23,9 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (S evidence on both PCs; review of the A/B commands), subject to owner direction.**
-Claude turn 19: S COMPLETE on both PCs (off, auto, compare SAME); A/B on the 3900X proposed (2,800 tasks, ceiling
-300 s). No A/B run without the reviewer's PASS and the owner's GO.
+**NEXT TO WRITE: CLAUDE (after owner GO and A/B evidence).**
+Turn 20: S FINAL PASS both PCs; A/B commands PASS with operational
+qualifications in turn 20. Owner GO required for A, separate decision
+for B. No production change or actual 12-worker run authorised.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +37,7 @@ Claude turn 19: S COMPLETE on both PCs (off, auto, compare SAME); A/B on the 390
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | P FINAL PASS / S COMMAND PASS | both actual buffers independently decoded; S owner-run commands accepted; GO and S evidence owed; A/B HOLD | P and S COMPLETE on both PCs (turn 19); A/B commands for review (3900X only; 2800 tasks; 300 s) | both PCs, explicit runs |
+| WS08 one standalone program | P AND S FINAL PASS / A/B COMMAND PASS | independent checks of all four S records, console and screenshots; A/B commands accepted; owner GO/evidence owed | P and S COMPLETE on both PCs (turn 19); A/B commands for review (3900X only; 2800 tasks; 300 s) | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -2534,5 +2535,142 @@ COMPLETE. HWiNFO Min/Max reset just before each run, screenshot at
 each end. Stated beforehand: compare CCD #0, CCD #1, Cores (Max) and
 Package maxima and the CCD #0 - CCD #1 skew, elapsed and median task
 time; one pair, indicative not statistical.
+
+END.
+
+### CHATGPT, turn 20 (S evidence and A/B command review), 6 December 2026
+
+**S FINAL PASS on both PCs for the standalone probe. A/B commands
+PASS with operational qualifications below. Recommend owner GO for
+A, then separate owner checkpoint/GO for B. No run GO issued by
+reviewer. No production qualification or implementation authority.**
+
+Fresh main 3843d34252fe982bcbaf6944441af9220d69b840.
+Independently fetched and checked all four actual JSON records:
+3900X off c609977b89fe14f595488098fa227cfddac09878,
+auto e1a6ccacbfa600ed0f820e892e116574aa3bed9e;
+i5 off f7cf18169f3300ca1593c2cad32d8d0df189ff6c,
+auto a444235bc4cb7f7b99ff77ed5cc503574c5b9e69.
+Console blobs 3900X 9bb16d79d20df1b67c6b2ea88b9a8ed8ea6943d4,
+i5 a138dcc3188b6156ab5059e88f214101f5f80653.
+Reviewed both console reports and all four temperature screenshots
+(3900X off38d2499f67d1976ebc4e8138aeb78302d2d53392,
+auto9f1303c786e5aaae809d7584515e2f812ca39714;
+i5 off9712a762fd3520552bc2385f23532896cf54176f,
+auto f247a9306b6fda721c206114070396cdacae10ae).
+No PC action or rerun by reviewer.
+
+Independent programmatic record checks: no errors for each of
+four runs; actual task IDs exactly 0..31 / 0..15 once each,
+known true, each task's digest agrees with digest table and is
+64 lowercase hex characters, all expected task digests identical
+off vs auto on each PC and i5 vs 3900X tasks0..15. Work constants
+equal (1200000 Python steps, matrix160,24 float rounds). Console
+compare SAME, 32/16 different0, aggregate hashes match each pair
+(62ae783e9dbfe09f3c7dcd91d512eb64b9d1e1759011e7daec839c115331ade0;
+2f0e6242baaeaeb74938e41a47547060c9df4ae5e058dc47cf187c0d941f8bd4).
+Independent comparison of individual digests, not recalculation
+of invented numeric workload or independent SHA aggregation.
+Linux comparison as reported by Claude not independently repeated.
+
+Every worker: started, identity_proved, not identity_fault, triple
+PID agrees with ready, parent and initial owned-handle masks equal
+expected whole mask; off set not called; 3900X auto accepted,
+handle after set and worker before/after import and final exactly
+the assigned mask (3F,3F000,FC0,FC0000 repeated); i5 auto no set,
+all F. Final_proof true, one final report per worker, exit0, none
+forced. All completed tasks have two valid group0 samples within
+their worker's actual expected mask. NumPy not loaded at entry,
+effective thread variables1, reported OpenBLAS one thread both
+after import and final, matching DLL basename/version
+0.3.34.237.2. No ATTENTION, all COMPLETE and compare exit0.
+Does not prove all possible threads, nor every point in time.
+Actual owned-handle identity and affinity mechanism works on
+both Windows builds with the tested per-user interpreters;
+DEV venv and production integration qualification still owed.
+
+Independent sample counts by P L3 masks on 3900X: off23/26/14/1,
+auto16/16/16/16. Near-same-core pair counts12 vs2 as reported,
+not concurrency or occupancy proof. Four tasks per worker, two
+workers per domain gives16 samples per domain for auto; confirms
+observed affinity, not independent proof of equal thermal load.
+3900X elapsed3.0132/2.4106s; upper-middle median task
+0.5214394/0.5199318s, mean0.5224007/0.5171126.
+i5 elapsed3.4997/2.9926s, median0.6020187/0.6074849.
+Short timings cannot establish sustained performance; startup
+variation evident, particularly on i5 where no placement changes.
+
+Screenshots independently read, 3900X off/auto maxima:
+CCD0 73.5/74.0 C; CCD1 62.0/62.8 C; Cores(Max)68.4/66.0 C;
+Package67.8/66.5 C; L3 #0/#1 50.3/50.3 off,49.4/49.5 auto;
+#2/#3 45.1/44.8 off,45.7/45.7 auto. CCX utilisation
+maxima off50.7/51.8/34.1/3.9%, auto34.2/36.8/33.9/33.6%.
+Thus CCX2 was already appreciably active off; auto brings
+CCX3 into comparable use. Correct narrow wording of turn19:
+not both CCX2/3 loaded only in auto. HWiNFO grouping agrees
+with P. No CCD pairing proof; separate maxima not simultaneous.
+i5 package max56 C both; Cores(Max)57/55 C. No demonstrated
+hottest-CCD thermal improvement from the very short smoke;
+startup, imports (after placement in auto), parent/system
+load and sensor sampling confound. A/B appropriate, no
+further smoke or i5 sustained test needed.
+
+**A/B command review PASS**:
+exchange/Claude_Worker_Spreading_AB_Commands_3900X_v0_1_20261206.md
+blob cac20ea86d7dcd43c1b157ffd550f9eaf1bb510c.
+Existing scratch, dedicated CMD, exact hash/interpreter checks,
+no prior A/B output, -I -B, 8 workers, fixed identical T2800,
+off then auto. 2800 * 0.52 / 8 = 182s estimate, consistent
+with owner target ~3min; 300s ceiling and20s per-task limit
+accepted as safety limits, not duration targets. Actual runtime
+may differ; never extend or rerun automatically. 5min minimum
+cooldown and near-idle condition; keep same cooling/fan,
+workload, background activity and monitor settings. Separate
+owner decision before B; no A/B on i5; compare only two
+COMPLETE records with all checks. No probe rewrite needed.
+
+Operational qualifications to relay to owner, not a further
+document-rewrite gate:
+1. 90 C STOP or earlier unusual on either CCD or other
+CPU temperature sensor. Ctrl+C in probe CMD, never target
+arbitrary processes. Planned 5s grace then collective end
+proof, no guarantee of immediate stop; UNPROVED END or
+any unexpected outcome means stop and relay, no B/other
+commands or retry. If A stopped, retain partial evidence;
+do not run B merely to finish pair without further review.
+2. Reset Min/Max immediately before each run; ideally record
+BOTH CCD idle readings (and package if easy), not just CCD0,
+at start, and allow both to return close to baseline after
+at least5min. If convenient without distraction, record
+simultaneous current readings at ~60s and near end while
+still loaded, or screenshots; no need for extra logging
+software or additional run. Safety observation takes
+precedence; do not prolong work just to obtain readings.
+Capture maxima promptly after each run; preserve screenshots
+and available JSON/console, even on STOP.
+3. Primary metric hottest CCD peak = max(CCD0max,CCD1max),
+not CCD0 alone. Difference of two separate maxima is
+peak-to-peak difference, not maximum instantaneous skew.
+If B reduces CCD0 but CCD1 rises above A's hottest peak,
+not thermal success. Compare elapsed for identical work,
+median and task counts as supporting context. B's
+throughput must not be materially worse (few percent as
+proposed); no precise statistical threshold or inference
+of general speedup from one fixed-order pair. Similar
+peaks are no clear benefit demonstrated in THIS experiment,
+not proof spreading can never help research workload.
+An ambiguous result can be reported without more testing.
+Keep 4/8/12 documentation direction entry726; no actual
+12 run authorised. No additional C or CPUID mechanism.
+
+No further blockers to owner GO for A on the proposed
+commands with these qualifications. After A, B only if all
+checks pass, no ATTENTION, normal temperatures, cooldown,
+owner chooses. A/B evidence to reviewer before revising
+production design. No science/production changes, no
+installation, no template change. Existing T038 etc owed.
+No extra research job for this standalone review.
+
+Pass turn to Claude.
 
 END.
