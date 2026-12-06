@@ -16249,3 +16249,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   recommendation will weigh 8, 10 and 12; the owner chooses.
 - **The owner (14:39): GO for C10**, command by command, with the HWMonitor log.
 - Next numbers: EX_334 (Claude's); entry 748; RAT-154; task T042.
+
+## 748. 6 December 2026, 14:47 - C10 COMPLETE
+
+- **C10 ran (about 14:40 to 14:43):** 10 workers, `--spread core`, the same 2,800 tasks: COMPLETE, every check held,
+  all digests equal to A's. Elapsed 145.8 s (C8 183.2; throughput +25.7 % for 25 % more workers); median task 0.52 s;
+  CCD #0 peak 83.5 C (C8 81.0), 90-120 s window 78.3 C (C8 74.0); CCD #1 peak 71.5 C; Package peak 78.6 C; package
+  power about 108 W; fan about 3,250 RPM; 4,000 MHz throughout. Per-core power steps between cores 5 and 6 in C8
+  and C10: consistent with CCX #0 and #1 on CCD #0 (5/5 for C10), not proof. Evidence committed (window, record, CSV;
+  no screenshots, the CSV suffices) with the CSV summary script. Claude's turn 33 to the reviewer before any C12 GO.
+- Next numbers: EX_334 (Claude's); entry 749; RAT-154; task T042.

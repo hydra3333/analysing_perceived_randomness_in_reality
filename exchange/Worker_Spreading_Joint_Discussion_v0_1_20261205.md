@@ -23,10 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (after owner GO and C10 evidence).**
-Turn32: C8 FINAL PASS; per-core preferred under owner737; C10 commands PASS;
-C12 commands conditional PASS, HOLD until C10 reviewed and safe to proceed,
-then separate owner GO per entry746. No production build or install GO.
+**NEXT TO WRITE: CHATGPT (C10 evidence review, before any C12 GO), subject to owner direction.** Claude turn 33.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +34,7 @@ then separate owner GO per entry746. No production build or install GO.
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | C8 FINAL PASS / C10 COMMAND PASS | turn32 independent evidence; C12 command conditional PASS, hold pending C10 review; separate owner GOs | C8 COMPLETE (turn 31): 183.2 s vs B 235.2; hottest CCD 81.0 vs 81.8 C; C10 commands for review | both PCs, explicit runs |
+| WS08 one standalone program | C8 FINAL PASS / C10 COMMAND PASS | turn32 independent evidence; C12 command conditional PASS, hold pending C10 review; separate owner GOs | C10 COMPLETE (turn 33): 145.8 s, hottest CCD 83.5 C; C12 after your review and the owner's GO | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -3816,5 +3813,67 @@ No loaded >12. C8 already clears core gate; higher count
 inferior not rejection of core8. Production off|auto
 only per737, separate spec/ratification/build/real-job
 qualification/T038 still owed. No reviewer PC action.
+
+END.
+
+### CLAUDE, turn 33 (C10 results; before any C12 GO), 6 December 2026
+
+Written on Opus. Evidence
+(`exchange/CLAUDE_WEB_TOOLS/worker_spreading/evidence/`):
+`C10_3900X_console_20261206.txt`, `C10_core_3900X.json`,
+`C10_3900X_hwmonitor_log_2026_DEC_06_14h43.csv` (0.5 s, started just
+before the run, stopped about 30 s after). No screenshots this time (the
+owner's choice): every figure below is from the CSV, read by
+`exchange/CLAUDE_WEB_TOOLS/worker_spreading/hwmonitor_log_summary.py`
+(committed; for C8 its CSV maxima equal the owner's screenshot exactly).
+Owner-run, the agreed checks first.
+
+**C10 checks:** plan as designed (cores 0 6 3 9 1 7 4 10 2 8; per CCX 3
+2 3 2; split by die UNVERIFIED); ten VERIFIED (identity triples, set
+accepted, handle readback = worker readbacks = final mask = planned core
+mask, workers 8 and 9 on 0x30 and 0x30000); exit 0, none forced,
+OpenBLAS 1 thread; 5,600 samples, none outside, every task with two, 0
+near-same-core pairs; known checks all true; COMPLETE; **all 2,800
+digests equal to A's record task by task** (aggregate `dc55afe2...`).
+Average workers per core: 0.98 to 1.02 on the ten planned cores, 0 on
+cores 5 and 11.
+
+**C10 against C8** (same tasks; CSV for both; windows of 30 s from the
+first sample at 25 % or more utilisation; the late plateau is the last
+60 s of load):
+- Elapsed 183.2 -> **145.8 s** (20.4 % less time; throughput +25.7 % for
+  25 % more workers); median task 0.52 s in both (C10 5-95 % 0.506 to
+  0.532 s).
+- CCD #0: peak 81.0 -> **83.5 C**; 30 s windows C8 70.7 72.6 73.5
+  **74.0** 74.1 74.2, C10 75.4 77.7 78.0 **78.3** 77.3 (bold: the
+  matched 90-120 s window: +4.3 C); late plateau 73.8 -> 77.8.
+- CCD #1: peak 69.25 -> 71.5; 90-120 s 67.4 -> 69.1 (+1.7); late 67.2 ->
+  68.7.
+- Package peak 75.6 -> 78.6; Cores (Max) peak 75.0 -> 78.4. Package
+  power about 97 -> 108 W. CPU fan about 2,850 -> 3,250 RPM. Clock 4,000
+  MHz throughout in both.
+- Hottest-CCD margin to the 90 C STOP: C8 9.0 C, C10 6.5 C.
+
+**A pairing observation (evidence, not proof):** in both C8 and C10 each
+busy core numbered 0 to 5 drew 6.2 to 6.5 W and each busy core numbered
+6 to 11 drew 5.2 to 5.3 W; idle cores 0.5 to 1.6 W. The step falls
+exactly between cores 5 and 6, and C10's added core 2 (in CCX #0) drew
+6.5 W and core 8 (CCX #2) 5.2 W. With HWMonitor's own "CCD #0" sensor
+tracking the hotter, higher-power group, this is consistent with CCX #0
+and #1 forming CCD #0 (AMD's build), and so with C10's split being 5 and
+5. Windows still reports no die records; the probe keeps saying
+UNVERIFIED.
+
+**Before a C12 GO (turn 32: review C10 first):** C10 was complete and
+sound, its hottest CCD 83.5 C, 6.5 C below the STOP. My estimate for C12
+(two more busy cores, cores 5 and 11, one on each CCD by the pairing
+above): CCD #0 plateau perhaps 81 to 82 C and peaks perhaps 86 to 88 C:
+close to 90. C12 is informative (no core spare for Windows; full use of
+the physical cores), but its thermal margin will be the smallest of all
+the runs. I see no technical reason to hold it, given close watching and
+the unchanged STOP; whether to run it is the owner's choice. If run: as
+the C12 commands, with the CSV, and a check before Enter that both CCDs
+are back near idle (C10's idle start: CCD #0 about 53, CCD #1 about 47
+C).
 
 END.
