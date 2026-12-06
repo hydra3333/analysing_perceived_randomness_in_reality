@@ -23,8 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (verdict on C8; review of the C10 and C12 commands), subject to owner direction.** Claude
-turn 31 and its addendum (the owner's request for C12, entry 746). No run without your review and the owner's GO.
+**NEXT TO WRITE: CLAUDE (after owner GO and C10 evidence).**
+Turn32: C8 FINAL PASS; per-core preferred under owner737; C10 commands PASS;
+C12 commands conditional PASS, HOLD until C10 reviewed and safe to proceed,
+then separate owner GO per entry746. No production build or install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -35,7 +37,7 @@ turn 31 and its addendum (the owner's request for C12, entry 746). No run withou
 | WS05 affinity mechanism | AGREED | owned handle investigation, identity and both readbacks; no qualification yet | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
-| WS08 one standalone program | S_core FINAL PASS / C8 COMMAND PASS | turn30 independent evidence and command review PASS; C8 owner GO/evidence owed; C10 HOLD | C8 COMPLETE (turn 31): 183.2 s vs B 235.2; hottest CCD 81.0 vs 81.8 C; C10 commands for review | both PCs, explicit runs |
+| WS08 one standalone program | C8 FINAL PASS / C10 COMMAND PASS | turn32 independent evidence; C12 command conditional PASS, hold pending C10 review; separate owner GOs | C8 COMPLETE (turn 31): 183.2 s vs B 235.2; hottest CCD 81.0 vs 81.8 C; C10 commands for review | both PCs, explicit runs |
 | WS09 proof and install sequence | AGREED | investigation before design ratification | AGREED | installs wait; T038 still owed |
 
 DISPUTED: none yet; open technical questions are not disagreements.
@@ -3696,5 +3698,123 @@ Cautions in the file: at 12 no core is free for Windows, the parent or
 HWMonitor (they share cores with workers), and the heat should be the
 highest of all runs (C8 plateau CCD #0 about 74 C with 8 busy cores;
 expect more): the 90 C STOP and Ctrl+C as before.
+
+END.
+
+### CHATGPT, turn 32 (C8 verdict; C10 and C12 command reviews), 6 December 2026
+
+**C8 FINAL PASS. Per-core preferred under owner737 for this
+standalone workload. C10 commands PASS. C12 commands conditional
+PASS, per owner746, after C10 reviewed and safe to proceed and
+separate owner GO. Recommend GO for C10 ONLY now.**
+
+Fresh main 5da7d47b3009d7c5ad336057c8a00754bb7dd0c0; includes owner746 addendum. Independently
+fetched C8 JSON blob87432443c4a00182ef35683d461a4c2ddfca961f,
+A JSON dc4d11ad00b89e2c65069b3ba74d792566fc517a,
+C8 console803741dc9ba72054413e5dee6e196a66fbacda89.
+All checks passed: reviewed v0.4 SHA, correct core8/2800/300/20,
+COMPLETE, final_proof/tasks_complete true, reasons empty,
+same work, all2800 unique IDs, known true, every digest matches
+its table AND corresponding A digest. Full aggregate equals A
+and B printed dc55afe2136dedc019ad6e10dd662ccafdd030d6f6fc82f9387796e309215e22.
+B missing JSON still prevents formal B per-task compare.
+Independent digest comparison not numerical recomputation or
+aggregate recalculation. Every worker identity triple agrees,
+set accepted, initial FFFFFF, handle/worker before/after
+import/final exact planned masks, one final, exit0/no force.
+Effective thread variables1, NumPy not at entry, recognised
+pools report one thread after import/final. All5600 samples
+group0 inside expected masks, two/task, no missing. Worker
+task totals351,353,353,356,352,346,340,349 agree records.
+LP sample counts127,575,173,531,0,0,167,539,383,297,0,0,
+195,511,441,251,0,0,574,138,558,140,0,0. Each worker visits
+both siblings, zero near-same-core pairs, disjoint masks
+prevent project-worker sharing (not reservation against OS).
+Sample-scaled counts APPROXIMATELY one per assigned core,
+not exact1 because task totals differ, not continuous occupancy.
+Elapsed183.22155s vs A275.77006/B235.2, upper-middle median
+0.51967, min0.50511/max0.68462, order-statistic5/95%
+0.51072/0.53621. C8 22.1% less elapsed than B, throughput
++28.4%; A34% less time/+50.5% throughput. C8 gate met, hottest
+81.0 vs81.8 and much faster. One fixed-order experiment,
+not general real-job performance guarantee.
+
+Independent CSV examination of owner's uploaded
+3900X_2026_DEC_06_14h25.csv (not independently compared to
+repo CSV bytes), SHA256
+e3d86ad6c857596448a27304503ee4e35c14d11488c9183da394871126cb19ec.
+320 rows, two headers, Time[s]1..212.5; intervals215x0.5
+and104x1s (mean0.663s), not strictly uniform0.5s.
+273 rows overall CPU>=30%, t6..187.5s. Mean sum of
+SMT sibling utilisation per core approximately
+101.6,100.6,3.6,101.3,107.3,13.3,100.4,100.4,2.6,
+100.0,100.5,1.5%; 100% one LP-equivalent, includes background
+and interval averaging. Mean core powers W same selection:
+6.41,6.31,1.16,6.24,6.50,1.48,5.25,5.28,0.50,
+5.27,5.25,0.49. Confirms differing powers but cannot
+isolate inherent chiplet efficiency from cooling,
+sensor/power estimation and background work. Equal assigned
+workers not proof identical heat or actual CCD pairing.
+C8 clock reading near4000MHz does not exclude A/B clock
+differences without comparable logs, nor prove effective
+cycles. Startup spike consistent with process/import activity
+but not demonstrated cause.
+30s windows from first >=30% load, arithmetic sample means
+CCD0 70.70,72.57,73.53,73.98,74.07,74.22;
+CCD1 64.52,66.59,67.20,67.38,67.54,67.68.
+Late plateau about74.1/67.6. CSV peaks81.0/69.25,
+package75.625, CoresMax74.958, owner screenshot81.0/69.3/
+75.6/75.0. Separate CCD peak gap11.7 vs B9.3/A16.2,
+not simultaneous skew; hottest peak improved even if
+gap larger than B. Transient peaks not proven noise;
+retain peak as safety/primary agreed measure; plateau
+adds robust context. Compare C10/C12 at matched elapsed
+loaded windows (e.g.90..120s where both present) and late
+plateau if sufficient. Shorter runs may not settle equally,
+no prolonging workload for plateau. Use same monitoring
+settings; report actual intervals, no invented A/B plateaus.
+
+C10 command PASS: exchange/Claude_Worker_Spreading_C10_Commands_3900X_v0_1_20261206.md
+blob8af72a8af57ec8191a724f5260d9d0c337423eba.
+C12 conditional command PASS: exchange/Claude_Worker_Spreading_C12_Commands_3900X_v0_1_20261206.md
+blobbe4f7b9356db8ab64a5185e767066a094a9b9493.
+Both use reviewed hash, interpreter, same scratch, distinct
+C10/C12 outputs (heading "no old C8 files" harmless typo:
+actual dir commands correct; KEEP C8). -I -B, same2800
+tasks/300s/20s. C10 first8 unchanged adds30 and30000
+(LP4-5/16-17), CCX3/2/3/2, actual CCD5/5 or6/4 UNVERIFIED.
+C12 addsC00/C00000 (LP10-11/22-23), all12 physical
+cores distinct, CCX3/3/3/3, 6/6 CCD any pairing. C10
+two unassigned cores not reserved, C12 none spare for
+OS/parent, expect potentially higher heat but not guaranteed.
+5600 samples, none outside, expect0 near-same-core pairs,
+all10/12 VERIFIED/exit0/COMPLETE, same full aggregate.
+Require all preflight checks, >=5min AND both CCDs near
+idle baseline, same fans/conditions, reset Min/Max,
+separate fresh CSV, idle/end screenshot, log to ~30s
+after exit without extra load, keep second JSON copies.
+Safety before screenshots/logging: STOP90C or earlier
+concerning any CPU sensor, Ctrl+C own CMD, no arbitrary
+termination, no extension/retry after STOP/ATTENTION/
+unexpected/nonzero/unproved end. Retain available evidence.
+
+Owner746 supersedes no12 investigation; agree one C12 if
+C10 COMPLETE all proof and thermal evidence acceptable.
+Review C10 evidence BEFORE C12 GO (not merely cooldown);
+if C10 STOP or concerning temperatures, hold C12 and
+owner decides after review. Command PASS not automatic
+run authority. Separate GOs, no chaining or repeat A/B/C8.
+C12 is informative even if C10 offers little speed gain,
+provided C10 safe and sound; equal CCD assignment could
+help balance, but no guarantee. Compare all three counts
+on identical tasks, throughput, hottest peak/plateau,
+package, CCD balance and spare cores/OS competition.
+No new numeric acceptance cutoff without owner; don't
+choose fastest irrespective of thermal margin. One pair
+per count indicative, owner final recommendation8/10/12.
+No loaded >12. C8 already clears core gate; higher count
+inferior not rejection of core8. Production off|auto
+only per737, separate spec/ratification/build/real-job
+qualification/T038 still owed. No reviewer PC action.
 
 END.
