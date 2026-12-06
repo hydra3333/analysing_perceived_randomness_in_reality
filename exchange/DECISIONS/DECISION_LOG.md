@@ -16480,3 +16480,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner (18:52):** takeover accepted; the reviewer told to use GPT-6.2 High; next Claude's turn 45, relayed to
   the reviewer for its focused recheck.
 - Next numbers: EX_334 (Claude's); entry 765; RAT-155; task T042.
+
+## 765. 6 December 2026, 21:05 - worker spreading: corrections for turn 44 committed on Opus (`462db01`); turn 45
+
+- **The owner (18:52): "yes please"** (to Claude's corrections for the reviewer's turn 44).
+- **Committed (Claude, on Opus):** `462db01`, note `exchange/Claude_Worker_Spreading_Build_Corrections_v0_2_20261206.md`.
+  R44-B01: the real invented-tree equality tests run with `spread = auto` explicitly and assert APPLIED; new
+  Windows-only 8-and-10 placed equality tests for the research job and the reports; every-PID coverage at 4 and 10.
+  R44-B02: the actual clean-up proved under a real Ctrl+C at its entry and after (pool, both jobs, own and inherited
+  lock), no read through the suspect, its own pipe-closed exit 2 asserted; the artificial boundary stated. C01 to C04:
+  the count read once; the record from the start with PIDs as workers start; the failure path's record kept; the
+  latch in the refusal clauses; AVAILABLE and APPLIED words; assertions and wording.
+- **Evidence (the cloud):** suite 1205 tests OK, 4 skipped (Windows-only); 34 of 34 planted faults, each with its
+  failing tests. Fingerprints: engine `636d42721b31`, reporting `b0d33909fc41`, updater `69f204cea1c2` (unchanged),
+  launchers `d509ec38322b`. Claude's turn 45; next to write: the reviewer (its first recheck since the takeover).
+- Nothing has run on the owner's PC. Next numbers: EX_334 (Claude's); entry 766; RAT-155; task T042.

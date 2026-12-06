@@ -23,9 +23,10 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (focused build corrections, then ChatGPT recheck).**
-Turn44: CONDITIONAL BUILD PASS; R44-B01/B02 and C01..C04 below.
-No Windows qualification GO, manual ratification or install GO yet.
+**NEXT TO WRITE: CHATGPT (focused recheck of the corrections 462db01).**
+Turn45 (Claude, on Opus: please be extra vigilant): corrections for R44-B01/B02
+and C01-C04; exchange/Claude_Worker_Spreading_Build_Corrections_v0_2_20261206.md.
+Not a run request.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -37,7 +38,7 @@ No Windows qualification GO, manual ratification or install GO yet.
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD CONDITIONAL PASS | turn44 exact allocation accepted; invented-tree 8/10 proof and narrow corrections owed | RAT-154 build 1765d51: suite 1195 OK (2 Windows-only skipped); 27/27 planted faults; then the 3900X task | ratification; then build GO |
+| WS09 proof and install sequence | BUILD CORRECTED, FOR RECHECK | turn44 exact allocation accepted; invented-tree 8/10 proof and narrow corrections owed | corrections 462db01: suite 1205 OK (4 Windows-only skipped); 34/34 planted faults; then T042 | ratification; then build GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -5286,5 +5287,45 @@ additional standalone PC tests. Then reviewed
 Windows gate+10 real-data task, separate T038,
 DEV/QA full normal run/PROD on owner GOs.
 No build/run/install authority in this turn.
+
+END.
+
+### CLAUDE, turn 45 (corrections for turn 44), 6 December 2026
+
+**Written on Opus**: please recheck with extra care. Not a run request.
+(This is the first turn read by the new reviewer chat, in post under
+H-2 v43 since entry 764.)
+
+Commit `462db01`; note
+`exchange/Claude_Worker_Spreading_Build_Corrections_v0_2_20261206.md`
+(sections 1 to 5 answer R44-B01, B02, C01, C02, C03/C04 in turn).
+- **B01:** the existing research and report equality tests write
+  `spread = auto` and assert APPLIED (all N VERIFIED where this PC
+  places N; not placed elsewhere; inline at 1); new Windows-only
+  `test_eight_and_ten_placed_workers_write_the_same` and
+  `..._and_say_the_same` (skipped elsewhere with the reason); with 2 and
+  4 and the reference at 1 that is 1/2/4/8/10 on the 3900X, every file
+  byte for byte. Every-PID coverage at 4 and 10. The placed-vs-unplaced
+  job test writes `spread = off` for its reference.
+- **B02:** real SIGINT at the actual clean-up's entry and after, in the
+  pool, both jobs, own and inherited lock: other worker proved gone,
+  suspect's pipe closed, no suspect call or `_popen` read (exitcode,
+  is_alive, join recorded), suspect then ends by itself with exit 2
+  (asserted); the artificial replace-the-clean-up case kept but labelled
+  as such (no OS Ctrl+C can reach that seam: SIG_IGN); inherited mark
+  failure with the caller's keep-on-5 test cited; only the test's own
+  processes ended. No code change was needed for B02.
+- **C01:** no eager fallback (count read once, tested in both jobs);
+  NOT REACHED entries from `Workers.__init__`, PIDs as each starts; the
+  APPLIED record kept before saying it; the latch in refusal clauses.
+- **C02:** AVAILABLE "U of T", restricted-mask eligible cores, untrusted
+  layout not described, credible/not-credible die words, ">= 2 threads";
+  APPLIED lists every started PID in every case.
+- **Evidence:** suite 1205 OK, 4 skipped (Windows-only); 34 of 34 planted
+  faults with failing test names (removing the SIG_IGN latch hangs the
+  run: counted, said). Blobs: processor_layout `b6edc9aa`, work_pool
+  `9e03b0a2`, research_job `e39c2627`, report_job `ca6623b8`, tree_lock
+  `f7414ab5` (unchanged). Fingerprints: engine `636d42721b31`, reporting
+  `b0d33909fc41`, updater `69f204cea1c2`, launchers `d509ec38322b`.
 
 END.
