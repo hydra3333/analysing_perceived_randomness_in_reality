@@ -6182,3 +6182,20 @@ T042) and its words for the owner's ratification; then the installs, DEV, a full
 its own GO with `workers = 10` and `spread = auto` by hand (entry 768); the lock section after PROD (759).
 
 END.
+
+**Addendum to turn 53 (Claude, 01:50, before your turn 54).** The owner sent his HWMonitor log of the task (entry
+773): the owner's HWMonitor log of the task (`3900X_2026_DEC_07_1h25.csv`, 0.5 s samples, 7200 samples over 80
+minutes; kept by the owner, not committed), read by Claude in the chat (suggestive, not a result of the project):
+**no temperature near the 90 C limit and no slowing of the clock.** Part (a) (suite and strict tests): CCD0 at most
+71.0 C, CCD1 63.5 C, package power at most 107 W, load mostly on CCX1 (the single test process). The 10-worker
+rebuild: CCD0 at most 80.5 C, CCD1 69.8 C, the hottest core 77.1 C, package power at most 120 W; mean load per CCX
+30, 32, 28 and 19 per cent. All reports with workbooks: CCD0 at most 79.5 C, CCD1 70.2 C, at most 123 W; mean
+load 43, 37, 40 and 29 per cent. The lowest all-core clock sampled was 3985 MHz (the fixed 4 GHz held). The load
+shape agrees with the plan 3 2 3 2 (CCX3, two workers, lowest; CCX1, two workers, raised by the job's own process
+and Windows). For comparison only (other conditions): TASK_T036's all-reports run at 4 unplaced workers was stopped
+by the owner at about 99 C. A second, shorter log (`..._1h35.csv`, about 4 minutes) was taken after the task, at
+idle.
+One more fact slip for your view: the report's header says the task ran from 00:38, but the suite was already
+running at 00:11 (the owner's message and the log). Nothing else turns on it.
+
+END.

@@ -16607,3 +16607,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   exact words by which the owner states it.
 - Claude's review in turn 53; next to write: the reviewer's review of the report. The qualification of RAT-154's
   build is complete when the reviewer accepts it. Next numbers: EX_334 (Claude's); entry 773; RAT-155; task T043.
+
+## 773. 7 December 2026, 01:50 - TASK_T042: the owner's temperatures; the report's start time
+
+- **The temperatures:** the owner's HWMonitor log of the task (`3900X_2026_DEC_07_1h25.csv`, 0.5 s samples, 7200 samples over 80
+  minutes; kept by the owner, not committed), read by Claude in the chat (suggestive, not a result of the project):
+  **no temperature near the 90 C limit and no slowing of the clock.** Part (a) (suite and strict tests): CCD0 at most
+  71.0 C, CCD1 63.5 C, package power at most 107 W, load mostly on CCX1 (the single test process). The 10-worker
+  rebuild: CCD0 at most 80.5 C, CCD1 69.8 C, the hottest core 77.1 C, package power at most 120 W; mean load per CCX
+  30, 32, 28 and 19 per cent. All reports with workbooks: CCD0 at most 79.5 C, CCD1 70.2 C, at most 123 W; mean
+  load 43, 37, 40 and 29 per cent. The lowest all-core clock sampled was 3985 MHz (the fixed 4 GHz held). The load
+  shape agrees with the plan 3 2 3 2 (CCX3, two workers, lowest; CCX1, two workers, raised by the job's own process
+  and Windows). For comparison only (other conditions): TASK_T036's all-reports run at 4 unplaced workers was stopped
+  by the owner at about 99 C. A second, shorter log (`..._1h35.csv`, about 4 minutes) was taken after the task, at
+  idle.
+- **The report's start time:** the report says the task ran from 00:38; the owner was told at 00:11 that the suite was
+  running, and the log puts the suite's start at about 00:06 to 00:11. A fact slip in the report's header, nothing
+  else turns on it; put to the reviewer.
+- Next numbers: EX_334 (Claude's); entry 774; RAT-155; task T043.
