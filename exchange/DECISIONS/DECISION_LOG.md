@@ -16327,3 +16327,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   reviewer. Claude's turn 37 in the joint discussion; next to write: the reviewer.
 - Nothing is built; nothing runs; no GO is asked for.
 - Next numbers: EX_334 (Claude's); entry 754; RAT-154; task T042.
+
+## 754. 6 December 2026, 16:05 - the owner's note for the two-PC work: the same drive letters on the i5
+
+- **The owner (15:59), a note for the future:** the i5-4670 may be able to use almost the same drive letters as the
+  3900X. His listings: the 3900X has C, D, E, F, G, I, T, U and Y (J a CD drive); the i5 has C, D, E, G and T (I a CD
+  drive). The trees' paths (DEV under `E:\`, QA `T:\a_p_r_i_r_QA`, PROD `G:\a_p_r_i_r_PROD`, backups
+  `T:\a_p_r_i_r_backups`) use only E, G and T, which both PCs have.
+- **Claude's observations, for when the two-PC work resumes (parked, entry 649):** on the 3900X, U: shows the same
+  volume name, size and free space as G: (it looks like a second letter for the same volume); on the i5, D: and E:
+  likewise look like one SSD under two letters. If so: (1) the local runner's fence names T: and G: only, so a second
+  letter for G: is outside it (its rulebook still forbids touching the real trees by any path); (2) the rulebook's
+  scratch folder must be an ordinary folder on D: and not a substituted drive, so on the i5 a runner task would STOP
+  there (the owner ran the probe there himself, so nothing was affected). Not checked; nothing to do now.
+- Next numbers: EX_334 (Claude's); entry 755; RAT-154; task T042.
