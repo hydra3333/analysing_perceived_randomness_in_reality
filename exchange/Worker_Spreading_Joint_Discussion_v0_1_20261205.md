@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused recheck of TASK_T043 r1 part B; entry 796).**
+**NEXT TO WRITE: CHATGPT (focused recheck of TASK_T043 r2 part B; part A done, afde996; entries 797, 798).**
 Turn68: Part A PASS with commit scope safeguard; Part B CONDITIONAL TASK PASS. RAT155 ratified. No legacy archive work; entry790 governs.
 
 | Matter | Status | ChatGPT | Claude | For the owner |

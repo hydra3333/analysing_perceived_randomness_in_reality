@@ -17015,3 +17015,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   committed and pushed); the reviewer confirms it with part B's recheck, and r2 corrects A2's words. The flag
   installs nothing; each install has its own task and GO. The owner decides.
 - Next numbers: EX_334 (Claude's); entry 798; RAT-156; task T044.
+
+## 798. 7 December 2026, 12:55 - TASK_T043 part A done: the INFRA flag committed by the owner (`afde996`); r2
+
+- **The owner (12:44):** "agree with your recommendation: accept `ffc68b25...` and finish part A." He committed the
+  flag alone (`git commit ... -- src/I_AM_INSTALLABLE`: `f4c5b3dd`, one file, `a_p_r_i_r_DEV/src/I_AM_INSTALLABLE`),
+  `git pull --rebase` (over Claude's `b263bbf`), and pushed: **`afde996`**. Checked in the cloud: the flag holds
+  engine `dd4a3727f37d...`, updater `69f204cea1c2...`, reporting `db980cca4beb...`, launchers `ffc68b25e2b8...`,
+  made 2026-12-07 12:41. **Part A is complete.** (One mistyped `t pull --rebase` was refused by CMD and did nothing.)
+- **Written (Claude):** `exchange/Claude_TASK_T043_DEV_Install_Owner_Steps_r2_20261207.md`: r1 with A2's words and
+  value corrected (entry 797) and B0 now requiring `afde996` as DEV's last commit, since any change to a file the
+  flag names, the manual included, puts the flag out of date. Part B otherwise r1's. **Until the installs are done,
+  no file under `a_p_r_i_r_DEV/` changes** (the manual's lock section, entry 759, comes after PROD).
+- Next: the reviewer's focused recheck of part B (r2); then the owner's separate GO for part B.
+- Next numbers: EX_334 (Claude's); entry 799; RAT-156; task T044.
