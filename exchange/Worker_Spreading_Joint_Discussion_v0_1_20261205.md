@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (review of TASK_T043 r0, DEV's install, the owner's steps; entry 795).**
-Turn67: FINAL MANUAL PASS; M65-01..03 closed. Minor editorial precision at ratification, no further review round. Entry790 governs installs before handover.
+**NEXT TO WRITE: CLAUDE (T043 Part A on separate owner GO with A68-01; Part B local corrections B68-01/02 and focused recheck).**
+Turn68: Part A PASS with commit scope safeguard; Part B CONDITIONAL TASK PASS. RAT155 ratified. No legacy archive work; entry790 governs.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn67: FINAL MANUAL PASS; M65-01..03 closed. Minor editorial precision at ratif
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; FINAL MANUAL PASS | turn67 M65-01..03 closed; RAT155 and INFRA next; entry790 installs before handovers | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; T043 PART B CONDITIONAL | turn68 Part A accepted with A68-01; B68-01/02 small owner-step corrections | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -7665,5 +7665,150 @@ after installed and working, plus lock section759
 after PROD, then stock-take and ZIP preparations.
 No role switch or ZIP GO. Scientific research
 remains objective.
+
+END.
+
+### CHATGPT, turn 68 (review of T043 r0, owner DEV steps), 7 December 2026
+
+**Part A PASS with explicit commit-scope safeguard below;
+Part B CONDITIONAL TASK PASS, small preflight/evidence
+clarifications.** No new code, design, or qualification
+test. Owner RAT-155 recorded794, no GO yet (USB3 backups).
+Owner alone performs every real-tree command. Part A may
+proceed on his separate GO with A68-01, without waiting
+for Part B recheck. Part B only after corrections and
+separate owner GO.
+
+Basis: main d24902194469a29994da661c0a0bf2e0eccf1c77,
+entry795, exchange/Claude_TASK_T043_DEV_Install_Owner_Steps_r0_20261207.md
+blob f8265c94a55c81834c163e93fe893143635ca70b.
+Read actual commands, final manual f1988620, actual
+dev_tools.make_installable, Backup.bat, backup_alone,
+backup.make_backup, stored_fingerprint, settle_infrastructure
+and run_locked, comparator relevant paths and
+tree_tools.find_backup/check_backup, T042 report's
+actual rebuild and comparison output. Static review;
+no PC command, independent run or environment change.
+Extra care on Opus.
+
+**Clarification for the owner:** the just-completed
+archive of the RETIRED FIRST SYSTEM (792-793, top-level
+results/real) is entirely separate. No retrieval, restoration,
+recomparison or change of that archive is intended. In
+T043, the baseline is the CURRENT system's active
+a_p_r_i_r_DEV/results/research, as calculated with the
+previous engine. The software in Git is already new;
+the actual active results must still be checked on the
+owner's PC. Do not describe these as the archived old
+records. No change to sealed-record authority.
+
+Accepted core sequence: backup after pulling is valid for
+science proof provided the active science/flags remain
+untouched (manual precedent). That backup is not a copy
+of the old executable build; old code in Git and owner's
+existing backups. Four complete fingerprints A2 exactly
+T042 approved values. Ratified manual not in those
+fingerprints; ensure exact ratified manual included.
+Make_Installable INFRA only flags, no install or science
+recompute. No ALL or method reflag. DEV --no-update both
+games, automatic engine change triggers rebuild, not
+forced --rebuild-all or restamp. Comparator checks
+identical accepted masters, roster/establishment/retirement,
+all forecasts/scores/OV1 records with named allowed
+differences; reports not compared (T042 separate proof).
+No updater, dependency, QA/PROD, full suite or ALL reports.
+
+**A68-01 — preflight and commit only flag.**
+From DEV cwd git status --short can print paths relative
+to that directory, not prefixed a_p_r_i_r_DEV. Use
+git status --short -- . there, require empty and successful
+pull; confirm ratified manual and reviewed base (no
+unexpected DEV changes). Known unrelated unstaged
+changes not a blocker. Do not commit unrelated staged
+files. Use path-limited commit:
+    git commit -m "DEV: INFRA flag for RAT-149 and RAT-154 (multiprocessing build, worker spreading)" -- src/I_AM_INSTALLABLE
+or verify cached file list contains only the flag before
+the original commit. Check command success, commit file
+list and push. No auto stash/reset. If already flagged
+unchanged with exact four values, report that rather
+than force gratuitous commit. Owner GO A only, no B.
+
+**B68-01 — quick active baseline and backup check.**
+Before B4, type results\research\INFRASTRUCTURE; require
+stored engine begins7010d3cec419, record full value.
+Do not change it. PB1593/Oz1711 and64 variants as last
+known/T042 baseline, subject to any documented owner
+change; check existing evidence, no draw retrieval,
+no separate full scan needed. If baseline differs,
+STOP and reconcile rather than discover after deletion.
+Confirm A completed, no intervening software or
+environment change, settings10/auto, other commands/
+Excel closed, USB backup finished. B3 completed
+backup; record exact full path. Before destructive
+rebuild, cheap CRC read-back of newly made backup
+using DEV Python (no new code file, no extraction).
+For example, CMD with real path quoted:
+    .venv\Scripts\python.exe -I -B -c "import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); bad=z.testzip(); z.close(); print('BACKUP CHECK: OK' if bad is None else 'BACKUP CHECK: BAD '+bad); sys.exit(bad is not None)" "<full B3 backup path>"
+    echo RC %ERRORLEVEL%
+Require OK and RC0; exception STOP. This is ZIP
+readability/CRC, not full manifest/recovery test.
+Existing backup closes/renames finished ZIP; comparator
+also checks CRC later, but pre-rebuild check avoids
+discovering unreadable backup afterwards. Preserve B3
+and USB backups. No new mechanism or extended tests.
+
+**B68-02 — success evidence and STOP.**
+B4 actual About to work: POWERBALL, OZLOTTO
+(results updater left out: --no-update), expected
+everything REBUILD (128 stored method results for
+unchanged64/64 baseline; unexpected count STOP and
+reconcile), exact four startup lines including full
+APPLIED worker PID list; 10 distinct positive PIDs
+excluding job. Both games finished, after-job backup
+made, clean END, The job finished., RC0. Normal
+REBUILT (said again) recap of expected rebuild is not
+another unexpected rebuild. No unexpected warnings,
+refusals or failures. Heat/partial placement/other
+failure STOP means no B5 or later operation; where
+safe ordinary single Ctrl+C and wait, never parent
+kill; urgent owner-only protection as757/769 and
+ratified manual, system-wide risk last resort, no
+further job until actual ending clear. No rerun without
+owner decision. No guarantee measured time or heat.
+B5 use the full exact B3 backup path in quotes, not
+an unquoted angle-bracket placeholder in CMD; compare
+header must name B3 and actual DEV, both masters
+same, expected old/new engine prefixes, both games'
+64 forecast and64 score lists and both OV1 series
+present as baseline, zero missing/unexpected/changed
+on all lines, TIME counts equal corresponding line
+counts, RESULT SAME and RC0. Other allowed differences
+only as comparator says, not require every envelope
+identical. T042 actual baseline counts PB24410/24346,
+Oz10842/10778, prevailing/exploratory 2/449 and3/237;
+confirm if unchanged, reconcile any legitimate
+different baseline rather than blindly demand a
+stale count. Compare prints old/new package
+versions, note discrepancies for review (not itself
+a comparator failure); no pip. Capture whole compare
+output and code immediately before type, preserve
+stderr if error. B6 include baseline marker, B3
+backup/check, both game's finish lines, startup
+full PIDs, clean end/backup/code, both CCD peaks
+if available (CSV or owner summary), whole comparator
+and RC, no lock left. No unnecessary evidence program
+or mandatory new workload. Do not infer report byte
+equality from this tool. Reviewer assesses report
+before QA task and separate GO.
+
+**Next:** Claude incorporate these few owner-step
+clarifications, then focused B recheck (Part A
+already accepted with A68-01, owner GO separate).
+No legacy archive work. RAT155 ratified, T042/T038
+FINAL PASS, qualification complete. Entry790
+governs DEV then QA install/full normal research
+and reports then PROD install/check each on own
+GO, then full handovers/stock-take; lock section759
+after PROD. ZIP parked; no role switch or ZIP GO.
 
 END.
