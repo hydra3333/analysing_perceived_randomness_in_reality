@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (judge DEV's install: T043 part B RESULT SAME at 2 workers; entry 800, exchange/T043_evidence/).**
-Turn69: independently reconciled launcher fingerprint; Part A COMPLETE; Part B r2 FINAL TASK PASS. No run GO.
+**NEXT TO WRITE: CLAUDE (record DEV scientific PASS; owner GO for short DEV explicit-settings check, then T044 QA task).**
+Turn70: T043 scientific PASS at authorised 2/auto; DEV 10/auto actual startup check outstanding. No repeat rebuild or QA GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn69: independently reconciled launcher fingerprint; Part A COMPLETE; Part B r
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; T043 A COMPLETE/B FINAL TASK PASS | turn69 fingerprint reconciled; A accepted, B r2 accepted; owner B GO next | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV SCIENTIFIC PASS | turn70 DEV rebuilt SAME; owner-requested 10/auto startup check outstanding before QA | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -7905,5 +7905,152 @@ Entry790 remains governing: DEV proof, QA install
 and full normal run, PROD install/check, then full
 handovers/stock-take and manual lock section759.
 ZIP still parked, no role switch or ZIP GO.
+
+END.
+
+### CHATGPT, turn 70 (T043 DEV installation evidence), 7 December 2026
+
+**FINAL SCIENTIFIC PASS — DEV rebuilt and installed.
+Operational check of DEV's new explicit settings remains
+outstanding.** Owner's observation is correct. Accept the
+two-worker deviation as authorised799, no repeat full
+rebuild. Recommend ONE short actual DEV launcher check
+before QA, on owner GO; no new code or qualification.
+Do not describe DEV's explicit10/auto as already tested.
+
+Basis: main65c69e9ff2ef453848082308fbce54fb23cbfb04,
+entries799-801; actual owner console files under
+exchange/T043_evidence/:
+T043_owner_console_B2_to_B6a_20261207.txt
+9275a529ed1a1ebdd4a8e3e1108684d77a18e6c0;
+T043_owner_console_B6_compare_20261207.txt
+e72006f3e6adbbb8a27514e0abcac1425ccb2c3d;
+T043_owner_console_B6_again_and_settings_20261207.txt
+9cfcc9197d71c9fd503fa62deb78b1c953195325.
+Read actual recorded lines, not merely relay; extracted
+all three successful comparison blocks and checked
+their text identical. B0 reported by owner in799.
+No direct access to PC, backup bytes, JOB_LOG or
+HWMonitor CSV; no independent execution.
+
+B2 full previous engine7010d3cec4198ff49fa12e7ae922ffa5dde1d55bb4efde26d80165624b4b3e77,
+128 variant dirs and NO LOCK. B4 exact on-demand
+DEV_20261207_125045_on_demand.zip under configured
+DEV backup folder, RC0; CRC testzip OK RC0.
+B5 actual DEV cwd and --no-update both games,
+one expected 128-directory rebuild, recap not
+second rebuild. Job5872, 24/24 LP, 12 cores,
+4 L3, no dies; two default workers, default auto,
+cores0 6, 1 0 1 0, split by die UNVERIFIED.
+APPLIED 2/2 VERIFIED PIDs6832,3652, distinct positive
+and not parent. Explicit10/auto not tested in B5;
+defaults operated as designed. Owner authorised
+continuing at2 (799), reviewer concurred in chat.
+Not an unqualified T043-as-written PASS; procedural
+deviation accepted, no need to interrupt/rerun.
+12:56-13:46 about50min, rounded console times;
+not controlled comparison with T042872s at10.
+Both games 64 methods, exact forecasts/scores
+24410/24346 and10842/10778. OV1 table counts
+2/449 and3/237. Reports13026 and5219 written
+and two Oz housekeeping removals. No failure/
+warning in recorded B5, after-job backup
+DEV_20261207_134420_after_job.zip, clean END,
+both final lines, RC0. Report inventory not
+separate byte-equality proof (T042 already qualified).
+Thermal peaks not yet supplied; record if available,
+no claim of measured DEV temperatures or thermal
+guarantee. No need new full run to obtain them.
+
+B6 initial literal placeholder refused, RC2,
+NOT COMPARED, no lock. Correct exact B4 path then
+three successful identical comparison blocks
+(two in last evidence file), all RC0 NO LOCK.
+Read-only comparator refusal caused no change
+to DEV science; corrected comparison allowed by
+owner, no new build. Correct full DEV and backup
+path in headers, old/new engine prefixes exactly
+expected; Python3.15.2 and package versions same
+as recorded in job logs, not package byte proof.
+METHODS64/64, flags byte-compared, zero missing/
+unexpected/changed. Both accepted results same
+file version8 through PB1593/Oz1711. 64 forecast
+and64 score lists/game, both OV1 series each one
+list, all counts exactly T042. TIME, COMPUTED_IN,
+RESULTS_FILE all 70376 forecast/score records;
+MADE_LATER53 Oz forecasts, AUDIT_SPLIT all691
+OV1 lines. All eight science-list summaries and
+method summary zero missing/unexpected/changed.
+RESULT SAME under named allowed differences,
+not all metadata identical. Accept science proof.
+Preserve on-demand baseline and post-job backup.
+No extra comparison or rebuild needed.
+
+Settings801: actual console move succeeded,
+new file written from example by checked two
+literal CRLF replacements, findstr role DEV,
+workers10/spread auto, actual displayed full
+file confirms correct section, comments and
+all six paths; git status clean. This verifies
+file content, not successful consumption by
+actual DEV job. Owner specifically points out
+that B5 never ran with these values.
+
+**Recommended narrow closure check (owner GO):**
+in real DEV, plain CMD, no job running, Excel
+closed, HWMonitor watching, ordinary
+    Run_Reports.bat LAST
+    echo RC %ERRORLEVEL%
+    if exist records\TREE.lock (echo LOCK PRESENT) else (echo NO LOCK)
+I re-read actual final report_job.py
+4a95499c5e5156ca33daee40679ccc753d1f2ec5:
+under its own tree lock, reads settings.worker_count,
+processor_layout.announce, Workers startup and
+say_applied BEFORE per-game report work even if
+all current (T038 p3 precedent). Same settings
+reader/settings and worker mechanism as research.
+No forecasts/scores/OV1 recalculation or updater;
+LAST may refresh any stale reports, expected
+normally no or little work after rebuild. No
+ALL, no --rebuild-all, no --no-update research
+job necessary just to show startup, no forced
+stop. Capture four startup lines, actual
+WORKERS10 (from ENVIRONMENT.ini); spread auto
+(from ENVIRONMENT.ini), same 24/24 topology,
+REQUESTED exact 10 cores0 6 3 9 1 7 4 10 2 8,
+3 2 3 2, no die records, split UNVERIFIED,
+APPLIED10/10 VERIFIED with ten distinct positive
+PIDs excluding job, normal both-game reports
+finish, END every report asked for made/current,
+RC0 NO LOCK. Keep thermal rules, report any
+unexpected output/STOP, no retries on failure.
+Record peaks of earlier B5 if owner has them
+and this check if observed. This proves actual
+DEV config and launcher startup, not another
+full-load 10-worker scientific test. T042/T038
+already proved that; no need redo. Close DEV
+operational check on this evidence before QA.
+If owner prefers another ordinary no-update
+research job, it must not force rebuild; LAST
+is lighter and sufficient for this question.
+
+T044 plan agreed in principle, not task PASS:
+QA config with full comments and its own role,
+unchanged real paths, preserve old file outside
+tree without overwriting, check new file via
+actual parser or readback before install to
+avoid B1 repeat. Note old installed QA code
+may not support new settings before install;
+inspect actual reader before prescribing
+pre-install parser, use reviewed new reader
+for read-only check if necessary. Actual child
+and subsequent QA jobs must show 10/auto from
+file, all VERIFIED. Same for PROD at its step.
+Do not infer QA's settings from DEV. Keep
+DEV tracked files/flag unchanged through
+installs; example comment correction and
+manual lock section759 after PROD, then full
+handover/stock-take entry790. No role switch
+or ZIP GO.
 
 END.
