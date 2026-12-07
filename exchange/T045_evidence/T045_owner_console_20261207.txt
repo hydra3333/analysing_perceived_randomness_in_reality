@@ -1,0 +1,336 @@
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>cd
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>git pull
+remote: Enumerating objects: 56, done.
+remote: Counting objects: 100% (56/56), done.
+remote: Compressing objects: 100% (29/29), done.
+remote: Total 50 (delta 44), reused 25 (delta 21), pack-reused 0 (from 0)
+Unpacking objects: 100% (50/50), 29.20 KiB | 17.00 KiB/s, done.
+From https://github.com/hydra3333/analysing_perceived_randomness_in_reality
+   0e66959c..02f217d0  main       -> origin/main
+Updating 0e66959c..02f217d0
+Fast-forward
+ exchange/CONTINUITY_NOW.md                         |   2 +-
+ ...SK_T045_PROD_Install_Owner_Steps_r0_20261207.md | 175 +++++++++++
+ exchange/DECISIONS/DECISION_LOG.md                 |  92 ++++++
+ .../T044_evidence/T044_owner_console_20261207.txt  | 320 +++++++++++++++++++++
+ ...ker_Spreading_Joint_Discussion_v0_1_20261205.md | 199 ++++++++++++-
+ 5 files changed, 784 insertions(+), 4 deletions(-)
+ create mode 100644 exchange/Claude_TASK_T045_PROD_Install_Owner_Steps_r0_20261207.md
+ create mode 100644 exchange/T044_evidence/T044_owner_console_20261207.txt
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>git status --short -- .
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>git log -1 --format=%h -- .
+afde996c
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist G:\a_p_r_i_r_PROD\records\TREE.lock (echo PROD LOCK PRESENT) else (echo PROD NO LOCK)
+PROD NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist records\TREE.lock (echo DEV LOCK PRESENT) else (echo DEV NO LOCK)
+DEV NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist T:\a_p_r_i_r_QA\records\TREE.lock (echo QA LOCK PRESENT) else (echo QA NO LOCK)
+QA NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>type G:\a_p_r_i_r_PROD\ENVIRONMENT.ini
+; The settings of this tree (the simple scheme v0.2, section 3.1). Written by Create_Tree.bat in DEV.
+; The same form in every tree; only the role differs. Never copy this file into another tree.
+[environment]
+role = PROD
+[DEV]
+tree_root = E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+backup_root = T:\a_p_r_i_r_backups\DEV
+[QA]
+tree_root = T:\a_p_r_i_r_QA
+backup_root = T:\a_p_r_i_r_backups\QA
+[PROD]
+tree_root = G:\a_p_r_i_r_PROD
+backup_root = T:\a_p_r_i_r_backups\PROD
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist E:\SOFTWARE-Win11\powerball\ENVIRONMENT.ini.PROD_before_T045 (echo ARCHIVE TAKEN) else (echo ARCHIVE FREE)
+ARCHIVE FREE
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>move /-Y G:\a_p_r_i_r_PROD\ENVIRONMENT.ini E:\SOFTWARE-Win11\powerball\ENVIRONMENT.ini.PROD_before_T045
+        1 file(s) moved.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist E:\SOFTWARE-Win11\powerball\ENVIRONMENT.ini.PROD_before_T045 (echo OLD KEPT) else (echo OLD MISSING)
+OLD KEPT
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist G:\a_p_r_i_r_PROD\ENVIRONMENT.ini (echo PROD FILE STILL THERE) else (echo PROD FILE GONE)
+PROD FILE GONE
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B -c "import pathlib; t=pathlib.Path('ENVIRONMENT.example.ini').read_bytes().decode('utf-8'); assert t.count('\r\nrole = DEV\r\n')==1 and t.count('; workers = 2\r\n')==1 and t.count('; spread = auto\r\n')==1; t=t.replace('\r\nrole = DEV\r\n','\r\nrole = PROD\r\n').replace('; workers = 2\r\n','workers = 10\r\n').replace('; spread = auto\r\n','spread = auto\r\n'); q=pathlib.Path(r'G:\a_p_r_i_r_PROD\ENVIRONMENT.ini'); assert not q.exists(); q.write_bytes(t.encode('utf-8')); print('PROD ENVIRONMENT.ini WRITTEN')"
+PROD ENVIRONMENT.ini WRITTEN
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>echo RC %ERRORLEVEL%
+RC 0
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>findstr /b "role workers spread tree_root backup_root" G:\a_p_r_i_r_PROD\ENVIRONMENT.ini
+role = PROD
+workers = 10
+spread = auto
+tree_root = E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+backup_root = T:\a_p_r_i_r_backups\DEV
+tree_root = T:\a_p_r_i_r_QA
+backup_root = T:\a_p_r_i_r_backups\QA
+tree_root = G:\a_p_r_i_r_PROD
+backup_root = T:\a_p_r_i_r_backups\PROD
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B -c "import sys,pathlib; sys.path[:0]=['src']; from research import settings; s=settings.read_settings(pathlib.Path(r'G:\a_p_r_i_r_PROD'), must_be='PROD'); print('PROD SETTINGS:', s.role, s.worker_count, s.spread_value, s.origins()[0], '/', s.origins()[1], s.tree_root)"
+PROD SETTINGS: PROD 10 auto from ENVIRONMENT.ini / from ENVIRONMENT.ini G:\a_p_r_i_r_PROD
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>echo RC %ERRORLEVEL%
+RC 0
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>type G:\a_p_r_i_r_PROD\ENVIRONMENT.ini
+; ENVIRONMENT.example.ini - the example of a tree's settings file (the simple scheme v0.2, section 3.1).
+;
+; The file has the same form in every tree; only the "role" line differs. Every path is the full real path.
+;
+; In DEV: copy this file to ENVIRONMENT.ini beside it. The paths below are the project owner's; on another PC,
+; put that PC's paths in the copy. Git ignores ENVIRONMENT.ini, so no pull can replace it.
+; In QA and PROD the file is written by Create_Tree.bat and is never copied from another tree.
+;
+; A command works on the folder its own launcher lies in, and first checks that folder: the role must be the
+; ending of the folder's name (a_p_r_i_r_DEV, a_p_r_i_r_QA, a_p_r_i_r_PROD), and that role's tree_root must be
+; that folder. No two trees share a folder, and no backup folder lies inside a tree.
+
+[environment]
+; This tree's role: DEV, QA or PROD.
+role = PROD
+; Optional, and this tree's own: how many worker processes its jobs use. Left out it is 2 (1 on a PC with a
+; single usable processor); 1 means no worker processes at all. The most is this Python's usable logical
+; processors, and never more than 30. The results are the same at every count; only the time and the heat differ.
+; Changing it needs no rebuild.
+;   Recommended for the project owner's PCs (decision log entry 751; measured 6 December 2026, one short run
+;   each of invented work, minutes not hours, at a fixed 4 GHz, stock cooler, fan high, an external intake fan):
+;   - Ryzen 9 3900X (12 cores): 10. One worker per physical core: 8 workers 183 s, 10 workers 146 s, 12
+;     workers 123 s for the same work; the hotter chiplet peaked at 81.0, 83.5 and 86.25 C. 12 was about 19
+;     per cent faster than 10; 10 ran cooler (its hotter chiplet's mean over the same 30 seconds of load 3.8 C
+;     lower, its peak 2.75 C lower) and leaves two physical cores without a worker (unassigned, not reserved).
+;     8 is the conservative choice for a warm room or a very long job. 12 (one worker on every core) is
+;     supported but not recommended: the smallest margin to the 90 C stop line, the fan near full speed.
+;     On the 3900X, 4, 8 and 12 put the same number of workers on each chiplet whichever way its cache groups
+;     pair; 10 puts 5 and 5 if they pair as AMD builds the part (groups 0+1), and 5 and 5 or 6 and 4 otherwise,
+;     depending on the actual pairing, which Windows does not report (the start line says UNVERIFIED).
+;   - Core i5-4670 (4 cores, no second threads): 4.
+;   A balanced placement shares the heat; it does not guarantee a temperature. Watch both chiplets the first
+;   time a tree runs at a new count, and stop at 90 C, or earlier if a reading keeps climbing.
+workers = 10
+;
+; Optional, and this tree's own: where the worker processes run (RAT-154). "auto" (also when the line is left
+; out): on a 64-bit Windows PC whose processor has two or more groups of cores that share a level-3 cache, each
+; worker is given one physical core of its own (both of its threads), dealt as evenly over the chiplets and cache
+; groups as Windows' layout and each group's cores allow (the chiplets only where Windows reports them), so that
+; two workers are not put on one core while another core has none; the start lines say what was applied, and
+; nothing here guarantees a temperature. On the 3900X at 10 workers: cores 0 6 3 9 1 7 4 10 2 8, three in two
+; cache groups and two in the other two. With more workers than cores, some cores take two workers, said at the
+; start. A processor with one level-3 cache (the i5-4670), or with cores of two kinds (Intel's performance and
+; efficiency cores), is left alone, as is any PC whose layout Windows reports inconsistently. "off": never;
+; Windows places the workers itself, as before this setting. The job says at its start what was asked and what
+; was applied. It changes where the work runs and how warm each part of the processor gets; it cannot change any
+; result. Any other word is refused before anything runs.
+spread = auto
+
+[DEV]
+tree_root = E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+backup_root = T:\a_p_r_i_r_backups\DEV
+
+[QA]
+tree_root = T:\a_p_r_i_r_QA
+backup_root = T:\a_p_r_i_r_backups\QA
+
+[PROD]
+tree_root = G:\a_p_r_i_r_PROD
+backup_root = T:\a_p_r_i_r_backups\PROD
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>type G:\a_p_r_i_r_PROD\results\research\INFRASTRUCTURE
+; Written by the research job: the fingerprint of the engine these results were made with.
+fingerprint = 7010d3cec4198ff49fa12e7ae922ffa5dde1d55bb4efde26d80165624b4b3e77
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B -c "import pathlib; print('PROD VARIANT FOLDERS:', sum(1 for p in pathlib.Path(r'G:\a_p_r_i_r_PROD\results\research').glob('*/variants/*/*') if p.is_dir()))"
+PROD VARIANT FOLDERS: 128
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>Install.bat PROD --show
+INSTALL from DEV (E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV) into the PROD tree (G:\a_p_r_i_r_PROD):
+  infrastructure: 27 files added or replaced, 0 removed. The engine differs, so the PROD tree's job makes everything again, in both games.
+--show: nothing was changed.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>echo RC %ERRORLEVEL%
+RC 0
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist G:\a_p_r_i_r_PROD\records\TREE.lock (echo PROD LOCK PRESENT) else (echo PROD NO LOCK)
+PROD NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist records\TREE.lock (echo DEV LOCK PRESENT) else (echo DEV NO LOCK)
+DEV NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>Install.bat PROD
+INSTALL from DEV (E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV) into the PROD tree (G:\a_p_r_i_r_PROD):
+  infrastructure: 27 files added or replaced, 0 removed. The engine differs, so the PROD tree's job makes everything again, in both games.
+Backup made of the PROD tree: T:\a_p_r_i_r_backups\PROD\PROD_20261207_185435_before_install.zip
+Installed into the PROD tree: 27 infrastructure files, 0 methods.
+Now the PROD tree's own research job (results updater left out), under the lock held:
+RESEARCH JOB - START - 2026-12-07 18:59 - the PROD tree at G:\a_p_r_i_r_PROD
+About to work: POWERBALL, OZLOTTO (results updater left out: --no-update)
+REBUILD: everything, in both games (128 stored method results deleted): the engine is not the one these results were made with. A game this job does not work is filled again by the next job that works it.
+WORKERS: 10 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 18684
+AVAILABLE: this Python may use 24 of 24 logical processors (the most workers: 24); 12 physical cores (12 with two or more threads) in 4 level-3 cache group(s) (3 3 3 3 cores); no die records
+REQUESTED: 10 workers on 10 physical cores: cores 0 6 3 9 1 7 4 10 2 8; per cache group 3 2 3 2; no die records; the split by die is UNVERIFIED
+APPLIED: 10 of 10 workers VERIFIED on their planned cores (processes 27016 24052 25008 26328 8636 18164 18008 28748 16580 24672)
+POWERBALL: results on file through draw 1593; 64 methods in the tree
+POWERBALL: processed target draw 1169 (results on file through 1593); so far 200 forecasts and 200 scores written
+POWERBALL: processed target draw 1194 (results on file through 1593); so far 425 forecasts and 425 scores written
+POWERBALL: processed target draw 1219 (results on file through 1593); so far 1394 forecasts and 1394 scores written
+POWERBALL: processed target draw 1244 (results on file through 1593); so far 2394 forecasts and 2394 scores written
+POWERBALL forecasts: 3503 calculated, 3490 delivered; in flight: E_004/POLY_LS_W52_D3_V1 draw 1264 0 s since handed out; E_004/POLY_MINIMAX_W52_D2_H4_V1 draw 1264 0 s since handed out; E_004/POLY_MINIMAX_W52_D3_H4_V1 draw 1264 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_149_150_V1 draw 1264 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_74_75_V1 draw 1264 0 s since handed out; E_006/BETA_BERNOULLI_FULL_MEMORY_V1 draw 1264 0 s since handed out; E_007/BETA_SHRINK_FULL_C52_V1 draw 1264 0 s since handed out; E_007/BETA_SHRINK_W104_C52_V1 draw 1264 0 s since handed out; E_007/BETA_SHRINK_W52_C52_V1 draw 1264 0 s since handed out; E_008/HIER_PERIODS_P13_V1 draw 1264 0 s since handed out; 60 s so far.
+POWERBALL: processed target draw 1269 (results on file through 1593); so far 3856 forecasts and 3856 scores written
+POWERBALL: processed target draw 1294 (results on file through 1593); so far 5381 forecasts and 5381 scores written
+POWERBALL forecasts: 6187 calculated, 6177 delivered; in flight: E_004/POLY_LS_W52_D3_V1 draw 1308 0 s since handed out; E_004/POLY_MINIMAX_W52_D2_H4_V1 draw 1308 0 s since handed out; E_004/POLY_MINIMAX_W52_D3_H4_V1 draw 1308 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_149_150_V1 draw 1308 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_74_75_V1 draw 1308 0 s since handed out; E_006/BETA_BERNOULLI_FULL_MEMORY_V1 draw 1308 0 s since handed out; E_007/BETA_SHRINK_FULL_C52_V1 draw 1308 0 s since handed out; E_007/BETA_SHRINK_W104_C52_V1 draw 1308 0 s since handed out; E_007/BETA_SHRINK_W52_C52_V1 draw 1308 0 s since handed out; E_008/HIER_PERIODS_P13_V1 draw 1308 0 s since handed out; 120 s so far.
+POWERBALL: processed target draw 1319 (results on file through 1593); so far 6906 forecasts and 6906 scores written
+POWERBALL: processed target draw 1344 (results on file through 1593); so far 8431 forecasts and 8431 scores written
+POWERBALL forecasts: 8880 calculated, 8869 delivered; in flight: E_008/HIER_PERIODS_P13_V1 draw 1352 0 s since handed out; E_008/HIER_PERIODS_P26_V1 draw 1352 0 s since handed out; E_008/HIER_PERIODS_P52_V1 draw 1352 0 s since handed out; E_009/EXP_DECAY_18_19_V1 draw 1352 0 s since handed out; E_009/EXP_DECAY_37_38_V1 draw 1352 0 s since handed out; E_009/EXP_DECAY_5_6_V1 draw 1352 0 s since handed out; E_010/CONTRAST_S13_L104_V1 draw 1352 0 s since handed out; E_010/CONTRAST_S26_L208_V1 draw 1352 0 s since handed out; E_010/CONTRAST_S52_FULL_V1 draw 1352 0 s since handed out; E_012/REGIME_W1_P3_V1 draw 1352 0 s since handed out; 180 s so far.
+POWERBALL: processed target draw 1369 (results on file through 1593); so far 10010 forecasts and 10010 scores written
+POWERBALL forecasts: 11621 calculated, 11590 delivered; in flight: E_004/POLY_LS_W52_D3_V1 draw 1395 0 s since handed out; E_004/POLY_LS_W52_D2_V1 draw 1395 0 s since handed out; E_003/POLY_MINIMAX_W52_D3_H4_V1 draw 1395 0 s since handed out; E_004/POLY_MINIMAX_W52_D2_H4_V1 draw 1395 0 s since handed out; E_004/POLY_MINIMAX_W52_D3_H4_V1 draw 1395 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_149_150_V1 draw 1395 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_74_75_V1 draw 1395 0 s since handed out; E_006/BETA_BERNOULLI_FULL_MEMORY_V1 draw 1395 0 s since handed out; E_007/BETA_SHRINK_FULL_C52_V1 draw 1395 0 s since handed out; 240 s so far.
+POWERBALL: processed target draw 1394 (results on file through 1593); so far 11610 forecasts and 11610 scores written
+POWERBALL: processed target draw 1419 (results on file through 1593); so far 13210 forecasts and 13210 scores written
+POWERBALL forecasts: 14372 calculated, 14368 delivered; in flight: E_004/POLY_LS_W52_D3_V1 draw 1438 0 s since handed out; E_004/POLY_LS_W52_D2_V1 draw 1438 0 s since handed out; E_004/POLY_MINIMAX_W52_D2_H4_V1 draw 1438 0 s since handed out; E_004/POLY_MINIMAX_W52_D3_H4_V1 draw 1438 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_149_150_V1 draw 1438 0 s since handed out; E_003/POLY_MINIMAX_W52_D3_H4_V1 draw 1438 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_74_75_V1 draw 1438 0 s since handed out; E_006/BETA_BERNOULLI_FULL_MEMORY_V1 draw 1438 0 s since handed out; E_004/POLY_LS_W104_D3_V1 draw 1438 0 s since handed out; E_007/BETA_SHRINK_FULL_C52_V1 draw 1438 0 s since handed out; 300 s so far.
+POWERBALL: processed target draw 1444 (results on file through 1593); so far 14810 forecasts and 14810 scores written
+POWERBALL: processed target draw 1469 (results on file through 1593); so far 16410 forecasts and 16410 scores written
+POWERBALL forecasts: 17114 calculated, 17086 delivered; in flight: E_018/MIX4_W104_C10_V1 draw 1480 0 s since handed out; E_003/POLY_LS_W104_D3_V1 draw 1481 0 s since handed out; E_061/DBB_LABEL_RING_K3_V1 draw 1480 0 s since handed out; E_018/MIX4_W208_C10_V1 draw 1480 0 s since handed out; E_059/DBB_PILOT_WAVE_W52_V1 draw 1480 0 s since handed out; E_059/DBB_PILOT_WAVE_W104_V1 draw 1480 0 s since handed out; E_003/POLY_MINIMAX_W52_D2_H4_V1 draw 1481 0 s since handed out; E_003/POLY_LS_W52_D3_V1 draw 1481 0 s since handed out; E_003/POLY_MINIMAX_W52_D3_H4_V1 draw 1481 0 s since handed out; E_018/MIX4_ALL_C10_V1 draw 1480 0 s since handed out; 360 s so far.
+POWERBALL: processed target draw 1494 (results on file through 1593); so far 18010 forecasts and 18010 scores written
+POWERBALL: processed target draw 1519 (results on file through 1593); so far 19610 forecasts and 19610 scores written
+POWERBALL forecasts: 19668 calculated, 19646 delivered; in flight: E_058/DBB_PILOT_WAVE_ALL_V1 draw 1520 0 s since handed out; E_061/DBB_LABEL_RING_K3_V1 draw 1520 0 s since handed out; E_059/DBB_PILOT_WAVE_W52_V1 draw 1520 0 s since handed out; E_059/DBB_PILOT_WAVE_W104_V1 draw 1520 0 s since handed out; E_018/MIX4_ALL_C10_V1 draw 1520 0 s since handed out; E_018/MIX4_W104_C10_V1 draw 1520 0 s since handed out; E_018/MIX4_W208_C10_V1 draw 1520 0 s since handed out; E_041/CTW_D12_V1 draw 1520 0 s since handed out; E_002/RECUR_MEDIAN_ALL_V1 draw 1521 0 s since handed out; E_061/DBB_LABEL_RING_K1_V1 draw 1520 0 s since handed out; 420 s so far.
+POWERBALL: processed target draw 1544 (results on file through 1593); so far 21210 forecasts and 21210 scores written
+POWERBALL forecasts: 22241 calculated, 22207 delivered; in flight: E_061/DBB_LABEL_RING_K3_V1 draw 1560 0 s since handed out; E_003/POLY_MINIMAX_W52_D2_H4_V1 draw 1561 0 s since handed out; E_003/POLY_MINIMAX_W52_D3_H4_V1 draw 1561 0 s since handed out; E_004/POLY_LS_W52_D2_V1 draw 1561 0 s since handed out; E_004/POLY_LS_W104_D3_V1 draw 1561 0 s since handed out; E_003/POLY_LS_W104_D3_V1 draw 1561 0 s since handed out; 480 s so far.
+POWERBALL: processed target draw 1569 (results on file through 1593); so far 22810 forecasts and 22810 scores written
+POWERBALL: processed target draw 1594 (results on file through 1593); so far 24410 forecasts and 24346 scores written
+POWERBALL: the methods' calculation time, summed over the calls where they ran (not the job's elapsed time): 24410 calculations (forecasts, NO_FORECASTs and failures), 2975.3 s. Slowest: E_018/MIX4_W104_C10_V1 257.1 s for 347 calls (mean 0.741 s, longest 0.83 s); E_018/MIX4_ALL_C10_V1 255.3 s for 347 calls (mean 0.736 s, longest 0.90 s); E_018/MIX4_W208_C10_V1 178.8 s for 243 calls (mean 0.736 s, longest 0.91 s); E_004/POLY_MINIMAX_W52_D3_H4_V1 173.9 s for 399 calls (mean 0.436 s, longest 0.55 s); E_003/POLY_MINIMAX_W52_D3_H4_V1 164.9 s for 399 calls (mean 0.413 s, longest 0.53 s).
+POWERBALL: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 449 tables, 133.1 s (longest 0.44 s, draw 1317).
+POWERBALL: the fair-law walks' calculation time, for the walks received, summed where they ran (not the job's elapsed time): 4 walks, 78.8 s (longest 29.8 s).
+POWERBALL: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 449 draws, 221.5 s (longest 10.3 s, draw 1593).
+POWERBALL: finished. Results on file through draw 1593; written: 24410 forecasts, 24346 scores, 2 series files, 13022 report files. prevailing OV-1: starts at draw 1594; no line yet
+OZLOTTO: results on file through draw 1711; 64 methods in the tree
+OZLOTTO: processed target draw 1499 (results on file through 1711); so far 200 forecasts and 200 scores written
+OZLOTTO: processed target draw 1524 (results on file through 1711); so far 425 forecasts and 425 scores written
+OZLOTTO: processed target draw 1549 (results on file through 1711); so far 1394 forecasts and 1394 scores written
+OZLOTTO: processed target draw 1574 (results on file through 1711); so far 2394 forecasts and 2394 scores written
+OZLOTTO forecasts: 3076 calculated, 3063 delivered; in flight: E_004/POLY_LS_W52_D3_V1 draw 1587 0 s since handed out; E_004/POLY_MINIMAX_W52_D2_H4_V1 draw 1587 0 s since handed out; E_004/POLY_MINIMAX_W52_D3_H4_V1 draw 1587 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_149_150_V1 draw 1587 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_74_75_V1 draw 1587 0 s since handed out; E_006/BETA_BERNOULLI_FULL_MEMORY_V1 draw 1587 0 s since handed out; E_007/BETA_SHRINK_FULL_C52_V1 draw 1587 0 s since handed out; E_007/BETA_SHRINK_W104_C52_V1 draw 1587 0 s since handed out; E_007/BETA_SHRINK_W52_C52_V1 draw 1587 0 s since handed out; E_008/HIER_PERIODS_P13_V1 draw 1587 0 s since handed out; 60 s so far.
+OZLOTTO: processed target draw 1599 (results on file through 1711); so far 3856 forecasts and 3856 scores written
+OZLOTTO: processed target draw 1624 (results on file through 1711); so far 5381 forecasts and 5381 scores written
+OZLOTTO forecasts: 5998 calculated, 5964 delivered; in flight: E_004/POLY_LS_W104_D3_V1 draw 1635 0 s since handed out; E_018/MIX4_ALL_C10_V1 draw 1634 0 s since handed out; E_018/MIX4_W104_C10_V1 draw 1634 0 s since handed out; E_003/POLY_MINIMAX_W52_D2_H4_V1 draw 1635 0 s since handed out; E_057/DPP_BALANCE_DYNAMIC_V1 draw 1634 0 s since handed out; E_003/POLY_MINIMAX_W52_D3_H4_V1 draw 1635 0 s since handed out; 120 s so far.
+OZLOTTO: processed target draw 1649 (results on file through 1711); so far 6906 forecasts and 6906 scores written
+OZLOTTO: processed target draw 1674 (results on file through 1711); so far 8431 forecasts and 8431 scores written
+OZLOTTO forecasts: 8749 calculated, 8736 delivered; in flight: E_004/POLY_LS_W52_D3_V1 draw 1680 0 s since handed out; E_004/POLY_MINIMAX_W52_D2_H4_V1 draw 1680 0 s since handed out; E_004/POLY_MINIMAX_W52_D3_H4_V1 draw 1680 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_149_150_V1 draw 1680 0 s since handed out; E_006/BETA_BERNOULLI_DECAY_74_75_V1 draw 1680 0 s since handed out; E_006/BETA_BERNOULLI_FULL_MEMORY_V1 draw 1680 0 s since handed out; E_007/BETA_SHRINK_FULL_C52_V1 draw 1680 0 s since handed out; E_007/BETA_SHRINK_W104_C52_V1 draw 1680 0 s since handed out; E_007/BETA_SHRINK_W52_C52_V1 draw 1680 0 s since handed out; E_008/HIER_PERIODS_P13_V1 draw 1680 0 s since handed out; 180 s so far.
+OZLOTTO: processed target draw 1699 (results on file through 1711); so far 10010 forecasts and 10010 scores written
+OZLOTTO: the methods' calculation time, summed over the calls where they ran (not the job's elapsed time): 10842 calculations (forecasts, NO_FORECASTs and failures), 949.8 s. Slowest: E_018/MIX4_W104_C10_V1 91.7 s for 135 calls (mean 0.679 s, longest 0.74 s); E_018/MIX4_ALL_C10_V1 91.2 s for 135 calls (mean 0.676 s, longest 0.72 s); E_004/POLY_MINIMAX_W52_D3_H4_V1 72.7 s for 187 calls (mean 0.389 s, longest 0.46 s); E_003/POLY_MINIMAX_W52_D3_H4_V1 68.0 s for 187 calls (mean 0.364 s, longest 0.44 s); E_057/DPP_BALANCE_DYNAMIC_V1 61.7 s for 135 calls (mean 0.457 s, longest 0.59 s).
+OZLOTTO: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 237 tables, 61.1 s (longest 0.45 s, draw 1707); prevailing 1 tables, 0.3 s (longest 0.32 s, draw 1711).
+OZLOTTO: the fair-law walks' calculation time, for the walks received, summed where they ran (not the job's elapsed time): 4 walks, 15.2 s (longest 5.5 s).
+OZLOTTO: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 237 draws, 63.5 s (longest 4.0 s, draw 1711).
+OZLOTTO: 2 report files that the records no longer give were removed
+OZLOTTO: finished. Results on file through draw 1711; written: 10842 forecasts, 10778 scores, 2 series files, 5219 report files. prevailing OV-1: lines for draws 1711 to 1711; score (numerical lower bound) 0.991323955282; reference line 40: not reached
+Backup made: T:\a_p_r_i_r_backups\PROD\PROD_20261207_191456_after_job.zip
+RESEARCH JOB - END - 2026-12-07 19:17 - the PROD tree at G:\a_p_r_i_r_PROD
+POWERBALL: finished. Results on file through draw 1593; written: 24410 forecasts, 24346 scores, 2 series files, 13022 report files. prevailing OV-1: starts at draw 1594; no line yet
+OZLOTTO: finished. Results on file through draw 1711; written: 10842 forecasts, 10778 scores, 2 series files, 5219 report files. prevailing OV-1: lines for draws 1711 to 1711; score (numerical lower bound) 0.991323955282; reference line 40: not reached
+REBUILT (said again): everything, in both games (128 stored method results deleted): the engine is not the one these results were made with. A game this job does not work is filled again by the next job that works it.
+The job finished.
+Install finished: the PROD tree has the software and its results are up to date with it.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>echo RC %ERRORLEVEL%
+RC 0
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>type G:\a_p_r_i_r_PROD\results\research\INFRASTRUCTURE
+; Written by the research job: the fingerprint of the engine these results were made with.
+fingerprint = dd4a3727f37d790e832ff4a3d2376c46366438355df859c7efc4936c3a86a6d7
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist G:\a_p_r_i_r_PROD\records\TREE.lock (echo PROD LOCK PRESENT) else (echo PROD NO LOCK)
+PROD NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist records\TREE.lock (echo DEV LOCK PRESENT) else (echo DEV NO LOCK)
+DEV NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>cd /d G:\a_p_r_i_r_PROD
+
+G:\a_p_r_i_r_PROD>cd
+G:\a_p_r_i_r_PROD
+
+G:\a_p_r_i_r_PROD>Run_Research.bat
+RESEARCH JOB - START - 2026-12-07 20:15 - the PROD tree at G:\a_p_r_i_r_PROD
+About to work: POWERBALL, OZLOTTO
+WORKERS: 10 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 18816
+AVAILABLE: this Python may use 24 of 24 logical processors (the most workers: 24); 12 physical cores (12 with two or more threads) in 4 level-3 cache group(s) (3 3 3 3 cores); no die records
+REQUESTED: 10 workers on 10 physical cores: cores 0 6 3 9 1 7 4 10 2 8; per cache group 3 2 3 2; no die records; the split by die is UNVERIFIED
+APPLIED: 10 of 10 workers VERIFIED on their planned cores (processes 20672 15548 7352 20616 26912 9272 528 25080 7688 26676)
+POWERBALL: fetching new official results with the results updater
+[MASTER] POWERBALL: checked 22 overlapping draws (all matched), added 1 (1594..1594), warnings 0
+[MASTER]   grab kept: POWERBALL_grab_draws_1572-1594_as_at_20261207_094622Z.csv; backup: POWERBALL_master_draws_1144-1593_as_at_20261207_094622Z.csv
+POWERBALL: results on file through draw 1594; 64 methods in the tree
+POWERBALL: processed target draw 1594 (results on file through 1594); so far 0 forecasts and 64 scores written
+POWERBALL: the methods' calculation time, summed over the calls where they ran (not the job's elapsed time): 64 calculations (forecasts, NO_FORECASTs and failures), 10.6 s. Slowest: E_018/MIX4_ALL_C10_V1 0.8 s for 1 calls (mean 0.784 s, longest 0.78 s); E_018/MIX4_W208_C10_V1 0.7 s for 1 calls (mean 0.731 s, longest 0.73 s); E_018/MIX4_W104_C10_V1 0.7 s for 1 calls (mean 0.721 s, longest 0.72 s); E_041/CTW_D12_V1 0.7 s for 1 calls (mean 0.687 s, longest 0.69 s); E_059/DBB_PILOT_WAVE_W104_V1 0.6 s for 1 calls (mean 0.581 s, longest 0.58 s).
+POWERBALL: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 450 tables, 132.7 s (longest 0.41 s, draw 1279); prevailing 1 tables, 0.4 s (longest 0.35 s, draw 1594).
+POWERBALL: the fair-law walks' calculation time, for the walks received, summed where they ran (not the job's elapsed time): 4 walks, 69.7 s (longest 26.2 s).
+POWERBALL: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 1 draws, 8.5 s (longest 8.5 s, draw 1594).
+POWERBALL: finished. Results on file through draw 1594; written: 64 forecasts, 64 scores, 2 series files, 38 report files. prevailing OV-1: lines for draws 1594 to 1594; score (numerical lower bound) 1.043262927009; reference line 40: not reached
+OZLOTTO: fetching new official results with the results updater
+[MASTER] OZLOTTO: checked 22 overlapping draws (all matched), added 0, warnings 0
+[MASTER]   grab kept: OZLOTTO_grab_draws_1690-1711_as_at_20261207_094759Z.csv
+OZLOTTO: results on file through draw 1711; 64 methods in the tree
+OZLOTTO: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 237 tables, 58.9 s (longest 0.36 s, draw 1579); prevailing 1 tables, 0.3 s (longest 0.32 s, draw 1711).
+OZLOTTO: finished. Results on file through draw 1711; written: 0 forecasts, 0 scores, 0 series files, 0 report files. prevailing OV-1: lines for draws 1711 to 1711; score (numerical lower bound) 0.991323955282; reference line 40: not reached
+Backup made: T:\a_p_r_i_r_backups\PROD\PROD_20261207_201811_after_job.zip
+RESEARCH JOB - END - 2026-12-07 20:20 - the PROD tree at G:\a_p_r_i_r_PROD
+POWERBALL: finished. Results on file through draw 1594; written: 64 forecasts, 64 scores, 2 series files, 38 report files. prevailing OV-1: lines for draws 1594 to 1594; score (numerical lower bound) 1.043262927009; reference line 40: not reached
+OZLOTTO: finished. Results on file through draw 1711; written: 0 forecasts, 0 scores, 0 series files, 0 report files. prevailing OV-1: lines for draws 1711 to 1711; score (numerical lower bound) 0.991323955282; reference line 40: not reached
+The job finished.
+
+G:\a_p_r_i_r_PROD>
+G:\a_p_r_i_r_PROD>echo RC %ERRORLEVEL%
+RC 0
+
+G:\a_p_r_i_r_PROD>if exist records\TREE.lock (echo PROD LOCK PRESENT) else (echo PROD NO LOCK)
+PROD NO LOCK
+
+G:\a_p_r_i_r_PROD>cd
+G:\a_p_r_i_r_PROD
+
+G:\a_p_r_i_r_PROD>Run_Reports.bat
+REPORTS - START - 2026-12-07 20:21 - the PROD tree at G:\a_p_r_i_r_PROD - LAST
+WORKERS: 10 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 25308
+AVAILABLE: this Python may use 24 of 24 logical processors (the most workers: 24); 12 physical cores (12 with two or more threads) in 4 level-3 cache group(s) (3 3 3 3 cores); no die records
+REQUESTED: 10 workers on 10 physical cores: cores 0 6 3 9 1 7 4 10 2 8; per cache group 3 2 3 2; no die records; the split by die is UNVERIFIED
+APPLIED: 10 of 10 workers VERIFIED on their planned cores (processes 30080 22540 29592 20660 22076 10720 29876 19300 27988 21840)
+POWERBALL: reports made: 0 ranking files written for 0 draws, 0 removed; 0 other report files written, 0 removed
+POWERBALL: seconds: reading 1.5, laws 0.0, tables 0.0, text 0.0, CSV 0.0, workbooks 0.0, print-outs 0.2
+OZLOTTO: reports made: 0 ranking files written for 0 draws, 0 removed; 0 other report files written, 0 removed
+OZLOTTO: seconds: reading 0.6, laws 0.0, tables 0.0, text 0.0, CSV 0.0, workbooks 0.0, print-outs 0.1
+REPORTS - END - 2026-12-07 20:21 - every report asked for is made and current.
+
+G:\a_p_r_i_r_PROD>echo RC %ERRORLEVEL%
+RC 0
+
+G:\a_p_r_i_r_PROD>if exist records\TREE.lock (echo PROD LOCK PRESENT) else (echo PROD NO LOCK)
+PROD NO LOCK
+
+G:\a_p_r_i_r_PROD>cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>cd
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>git status --short -- .
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>git log -1 --format=%h -- .
+afde996c
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist records\TREE.lock (echo DEV LOCK PRESENT) else (echo DEV NO LOCK)
+DEV NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist T:\a_p_r_i_r_QA\records\TREE.lock (echo QA LOCK PRESENT) else (echo QA NO LOCK)
+QA NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>

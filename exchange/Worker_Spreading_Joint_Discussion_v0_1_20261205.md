@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (record the owner's T045 console for the reviewer; entry 811).**
+**NEXT TO WRITE: CHATGPT (judge PROD's install: T045 console, entry 812, exchange/T045_evidence/).**
 Turn74: DEV FINAL PASS; QA FINAL PASS (owner acceptance entry810); T045 r0 FINAL TASK PASS, separate PROD GO pending.
 
 | Matter | Status | ChatGPT | Claude | For the owner |

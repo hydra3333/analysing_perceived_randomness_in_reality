@@ -17251,3 +17251,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   separate GO.
 - Next: the owner's GO for T045 r0; his console and the HWMonitor CSV (or both CCD maxima) to Claude.
 - Next numbers: EX_334 (Claude's); entry 812; RAT-156; task T046.
+
+## 812. 7 December 2026, 20:30 - TASK_T045: PROD installed; its normal run clean at 10 workers; the installs done
+
+- **The owner's GO (18:49)** for T045 r0, and his console (kept whole: `exchange/T045_evidence/T045_owner_console_
+  20261207.txt`). **Preflight P1-P7, all typed:** DEV's folder shown; pull to `02f217d`; status empty; `afde996c`;
+  `PROD NO LOCK`, `DEV NO LOCK`, `QA NO LOCK`.
+- **Q1:** the old PROD file: `role = PROD` and exactly the six paths (Create_Tree's form); `ARCHIVE FREE`; `move /-Y`
+  `1 file(s) moved.`; `OLD KEPT`, `PROD FILE GONE`; `PROD ENVIRONMENT.ini WRITTEN`, `RC 0`; `findstr` role PROD, 10,
+  auto, the six paths; `PROD SETTINGS: PROD 10 auto from ENVIRONMENT.ini / from ENVIRONMENT.ini G:\a_p_r_i_r_PROD`,
+  `RC 0`; one extra read-only `type` of the new file (the full comments). **Q2:** stored engine `7010d3cec419...`;
+  `PROD VARIANT FOLDERS: 128`; `--show`: 27 infrastructure files, 0 removed, the engine differs, no method line,
+  `RC 0`; `PROD NO LOCK`, `DEV NO LOCK`.
+- **Q3 (18:54 to 19:17):** the same plan; `PROD_20261207_185435_before_install.zip`; 27 files, 0 methods; "Now the
+  PROD tree's own research job (results updater left out), under the lock held:"; REBUILD everything (128); 10/auto
+  from ENVIRONMENT.ini, job 18684; `APPLIED: 10 of 10 workers VERIFIED` (ten different numbers, none the job's);
+  POWERBALL through 1593: 24410 forecasts, 24346 scores, 449 exploratory, 13022 report files, prevailing "starts at
+  draw 1594; no line yet"; OZLOTTO through 1711: 10842, 10778, 237 exploratory, 1 prevailing, 5219 report files,
+  the 2 housekeeping removals; no failure or warning; `PROD_20261207_191456_after_job.zip`; the one REBUILT recap;
+  `The job finished.`; `Install finished: ...`; `RC 0`; the new engine `dd4a3727f37d...` stored; no locks.
+- **Q4 (20:15 to 20:20), `cd` shown `G:\a_p_r_i_r_PROD` first:** the normal `Run_Research.bat`: 10/10 VERIFIED (job
+  18816); `[MASTER] POWERBALL: checked 22 overlapping draws (all matched), added 1 (1594..1594), warnings 0`, grab and
+  master backup kept; 64 scores and 64 forecasts, prevailing 1594 to 1594; `[MASTER] OZLOTTO: checked 22 ... added 0,
+  warnings 0`; no REBUILD; `PROD_20261207_201811_after_job.zip`; `The job finished.`; `RC 0`; `PROD NO LOCK`.
+- **Q5:** `Run_Reports.bat` (LAST): 10/10 VERIFIED (job 25308); nothing to remake; made and current; `RC 0`; `PROD NO
+  LOCK`. Back in DEV: its folder; status empty; `afde996c`; `DEV NO LOCK`; `QA NO LOCK`.
+- **Against QA:** forecasts, scores, OV-1 tables and lines, OZLOTTO's reports, Q4's addition and the prevailing
+  start draws are QA's exactly (PROD and QA both held POWERBALL through 1593 and OZLOTTO through 1711). **One
+  difference noted for the reviewer:** POWERBALL's report files written in the rebuild: PROD 13022, QA 13024, DEV
+  13026. Reports are not science and the comparison tool does not cover them; DEV's 2 more come with its longer
+  prevailing series (entry 806); QA's 2 more than PROD are not yet explained (each tree keeps its own
+  `REPORT_SETTINGS.ini` and report history; not checked). Not a STOP by T045's words.
+- **All three trees now run the new build** (entry 790's installs done): DEV through POWERBALL 1593 (its next job
+  fetches 1594), QA and PROD through 1594; OZLOTTO 1711 in all. Temperatures: the owner's readings to come.
+- Next: the reviewer judges PROD's install; then the deferred items (the manual's lock section, entry 759; the
+  example settings file's spread comment; re-flag), the full handovers and stock-take (entry 790).
+- Next numbers: EX_334 (Claude's); entry 813; RAT-156; task T046.
