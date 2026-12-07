@@ -17307,3 +17307,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   about 15 minutes, as long as Q3's rebuild). Read as: probably Q3's temperatures, not proved. Nothing stopped or
   overheated in T045 (the owner's word; the console's clean endings).
 - Next numbers: EX_334 (Claude's); entry 815; RAT-156; task T046.
+
+## 815. 7 December 2026, 20:45 - PROD FINAL TECHNICAL/OPERATIONAL PASS (turn 75): all three installs done
+
+- **The reviewer's turn 75 (ced9cc4):** PROD FINAL TECHNICAL/OPERATIONAL PASS; DEV, QA and PROD installed on the
+  3900X (entry 790's installs done). The HWMonitor CSV parsed independently: entry 813's maxima and clock range
+  confirmed; its attribution to Q3 plausible, not proved; recommends the owner accept that limitation, no rerun for
+  thermal evidence. The POWERBALL report-write counts (13022, 13024, 13026) count physical writes, not final report
+  inventories (the reviewer read the source); exact cause unverified; not a blocker; a bounded read-only comparison
+  of archives and `REPORT_SETTINGS`/`made_times` only if the owner wants it. No rebuild, test or copy between trees.
+  Next: the deferred corrections (the manual's lock section, entry 759; the example settings file's spread comment)
+  with their real fingerprint effects and a minimal propagation plan, for review and the owner's approval; then the
+  full handovers and stock-take. ZIP parked.
+- **Fingerprint effects (Claude, from the code):** `OPERATIONS_MANUAL.md` is one of `tree_parts.ROOT_FILES`, so a
+  change to it moves the launcher fingerprint (as RAT-155 did, entry 797): DEV's flag goes out of date and the
+  manual copies in QA and PROD differ from DEV's until the next install. `ENVIRONMENT.example.ini` is in no
+  fingerprint and is not installed (`infrastructure_paths`: engine, updater, reporting, `ROOT_FILES`): a DEV-only
+  file. `Install.bat` always runs the destination's own `--no-update` job; with the engine unchanged nothing is
+  rebuilt.
+- Next: the owner's acceptance of the thermal provenance limitation; the propagation choice; then the drafts.
+- Next numbers: EX_334 (Claude's); entry 816; RAT-156; task T046.

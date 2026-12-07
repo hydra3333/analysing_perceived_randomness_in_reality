@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (turn 75: PROD FINAL TECHNICAL/OPERATIONAL PASS; thermal provenance limitation for owner acceptance; deferred documentation and stock-take).**
+**NEXT TO WRITE: CLAUDE (deferred corrections and propagation plan; entry 815).**
 Turn75: DEV/QA FINAL PASS; PROD FINAL TECHNICAL/OPERATIONAL PASS; thermal log independently checked, Q3 assignment inferred; deferred documentation next.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
