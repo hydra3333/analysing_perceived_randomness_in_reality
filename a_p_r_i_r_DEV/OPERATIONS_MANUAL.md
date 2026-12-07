@@ -33,7 +33,7 @@ timing figures are measured then. **The words for worker spreading** (RAT-154: s
 lines, recommended counts and the times measured on real data in TASK_T042; the `workers` and `spread` lines written
 by hand in every tree, sections 5 and 8; the Ctrl+C advice and the Excel note of the joint proof-read, entry 780)
 **await the owner's ratification** (proposed RAT-155), after the reviewer's FINAL TECHNICAL PASS of TASK_T038
-(entry 788).
+(entry 788) and the reviewer's wording corrections M65-01 to M65-03 (entry 791).
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -169,7 +169,7 @@ so you do not have to scroll. The common ones:
 | `... served a block/challenge page; nothing was bypassed` | the website refused the automated browser: a STOP, not a transient failure | Do not retry for a while. Report it. |
 | `<GAME>: <method>: its forecast for draw N failed and no line was written` | one method's calculation failed; the others went on | Report it. That method tries again in the next job. |
 | `THE BACKUP AFTER THIS JOB WAS NOT MADE (...)` | the results stand, but there is no backup of them | Put the cause right (a full disk, the `T:` drive missing), then `Backup.bat`. |
-| `WARNING: <GAME>: THE REPORTS WERE NOT MADE (...)` | some or all of that game's reports were not made; the forecasts, scores and both OV-1 series stand. When the words in brackets begin `ReportsIncomplete`, everything else was made, and the words after `not made:` name what was not (`Is it open in Excel?` for a workbook held open) | Put the cause right (close the workbook in Excel, correct `REPORT_SETTINGS.ini`), then `Run_Reports.bat`. If it fails again, report it. |
+| `WARNING: <GAME>: THE REPORTS WERE NOT MADE (...)` | some or all of that game's reports were not made; the forecasts, scores and both OV-1 series stand. When the words in brackets begin `ReportsIncomplete`, everything else was made, and the words after `not made:` name what was not (`Is it open in Excel?` for a file Excel holds open) | Put the cause right (close Excel, correct `REPORT_SETTINGS.ini`), then run the same command again. If it fails again, report it. |
 
 The job's exit code is 0 when it finished cleanly and 1 when it finished "not cleanly" or a game stopped; 3, 4 and 5
 belong to its worker processes (section 8, "Worker processes"). Section 9 has every message.
@@ -216,7 +216,7 @@ option):
 | one earlier draw's reports, its workbook included | `Run_Reports.bat DRAW 1593 --game POWERBALL` (it keeps that draw's workbook) |
 | every scored draw's reports | `Run_Reports.bat ALL` (add `--workbooks` for every draw's workbook too: slow and large) |
 | look at a workbook while jobs may run | open a copy of it: a workbook open in Excel cannot be replaced |
-| a run says `... Is it open in Excel?`, or `made_times.csv` lists a workbook `NOT CURRENT` | close it in Excel, then `Run_Reports.bat` |
+| a run says `... Is it open in Excel?`, or `made_times.csv` lists a workbook `NOT CURRENT` | close Excel, then run the same command again |
 | change which text reports or formats are made | copy `REPORT_SETTINGS.example.ini` to `REPORT_SETTINGS.ini` beside it, change the lines, then `Run_Reports.bat` |
 | know what a column means | the workbook's Legends sheet, or the CSV's companion text `rank_<GAME>_..._csv_columns.txt` |
 | a run says `reports held are stale: ...` | nothing to do: that run makes them again (about as long as an `ALL`) |
@@ -440,12 +440,13 @@ Which workbooks are kept: the latest scored draw's, for each game, and every dra
 `ALL --workbooks`). When a newer draw becomes the latest, the previous latest draw's workbook is removed unless you
 asked for that draw.
 
-**A workbook open in Excel cannot be replaced.** The run then leaves it as it is, lists it `NOT CURRENT` in
-`made_times.csv`, makes the draw's other reports and says so (`... Is it open in Excel? ...`); `Run_Reports.bat`
-then ends incomplete, and a research job not cleanly. Close it and run the same command again: that puts it right.
-**Close Excel before a run.** While a workbook is open, Excel keeps a hidden file beginning `~$` beside it; a run
-may name that file too and end incomplete. Do not delete a `~$` file by hand: close Excel and run the same command
-again. Open a copy if you want to keep one open while jobs run.
+**A workbook open in Excel.** If Windows refuses to delete or replace a workbook because Excel holds it open, the
+run leaves it as it is, marks it `NOT CURRENT` in `made_times.csv`, goes on with the other reports where it can,
+and says so (`... Is it open in Excel? ...`); `Run_Reports.bat` then ends incomplete, and a research job not
+cleanly. **Close Excel before a run.** While a workbook is open, Excel keeps a hidden file beginning `~$` beside it;
+a run may name that file too (it need not appear in `made_times.csv`) and end incomplete. Do not delete a `~$` file
+by hand. Close Excel and run the same command again: that normally puts it right. Open a copy if you want to keep
+one open while jobs run.
 
 **Which draws have ranking reports.** Every research job ends each game's work by making that game's reports:
 the ranking reports of every draw scored since they were last brought up to date (after an ordinary draw, the new
@@ -897,14 +898,19 @@ the same order as before, so the results are the same at any number of workers.
   `spread = auto`; on the i5-4670 `workers = 4` and `spread = auto`. `Create_Tree.bat` writes neither: add them to a
   new tree's file by hand (section 5).
 - **Where the workers run (the `spread` setting; RAT-154).** `spread = auto` (also when the line is left out): on a
-  64-bit Windows PC whose processor has two or more groups of cores sharing a level-3 cache, each worker is given
-  one physical core of its own (both of its threads), dealt as evenly over the chiplets and cache groups as the
-  layout Windows reports allows, so that Windows cannot put two workers on one core while another core has none.
+  64-bit Windows PC whose processor has two or more groups of cores sharing a level-3 cache, each worker is
+  allowed to run only on the logical processors of one physical core (both of its threads), one worker to a core
+  as far as the cores this Python may use allow (beyond that, cores are shared, as the `REQUESTED:` line says),
+  dealt as evenly as the layout Windows reports allows: over the chiplets when Windows gives credible records of
+  them, and over the groups of cores sharing a level-3 cache. So Windows cannot put two workers on one core while
+  another core has none. It does not keep the core for the worker alone: the command itself, Windows and other
+  programs may still run there. A run with one worker starts none, so nothing is placed.
   A processor with one level-3 cache (the Core i5-4670), with cores of two kinds (Intel's performance and efficiency
   cores), with more than 64 logical processors, or whose layout Windows reports inconsistently is left alone, as is
   any PC that is not 64-bit Windows. `spread = off`: Windows places the workers itself, as before. Any other word
   is refused before anything runs. Placement changes where the work runs and how warm each part of the processor
-  gets; it cannot change any result. The job's own process is never placed.
+  gets; it cannot change any result. The job's own process is never placed. Changing the spread alone, like the
+  number, needs no rebuild.
 - **The start lines.** Before any work is given to the workers, a research job and `Run_Reports.bat` say four
   lines: `WORKERS:` the number and where it came from (`from ENVIRONMENT.ini`, or `the default`), the spread word
   and where it came from, and the command's own process ID; `AVAILABLE:` the logical processors this Python may use
@@ -913,24 +919,29 @@ the same order as before, so the results are the same at any number of workers.
   does not say which cache groups share a chiplet on the 3900X), or `not placed:` and why; `APPLIED:` what was
   done, for example `10 of 10 workers VERIFIED on their planned cores (processes ...)`. VERIFIED means the worker's
   allowed processors were set and read back as planned; UNVERIFIED that they were set but read back otherwise (the
-  line says what); NOT PLACED that nothing was set (the line says why). Anything but all VERIFIED is followed by a
-  line for each such worker and the words "a partial placement is not a verified balanced run"; the job carries on
-  as it would unplaced, and you may stop it with Ctrl+C. The research job's log keeps the same under
+  line says what); NOT PLACED that nothing was set (the line says why). When a placement was asked for and not
+  every worker is VERIFIED, a line for each such worker follows, with the words "a partial placement is not a
+  verified balanced run"; the job carries on with the placements actually made (none is undone), and you may stop
+  it with Ctrl+C. (With `spread = off`, one worker, or a processor that is left alone, the `APPLIED:` line says so
+  in one line instead.) The one exception, a worker's handle naming another process, stops the command with the
+  lock kept (below). The research job's log keeps the same under
   `workers_placement`; `Run_Reports.bat` only says them. The process IDs are there so that, in an emergency, a worker
   of this run can be told apart from any other `python.exe` in Task Manager.
-- **The recommended counts** (decision log entry 751; measured on 6 December 2026, one short run each of invented
-  work at a fixed 4 GHz with the stock cooler, the fan high and an external intake fan, so a guide, not a
-  guarantee): **the Ryzen 9 3900X: `workers = 10`**; the Core i5-4670: `workers = 4`. On the 3900X, one worker per
-  core: 8 workers 183 s, 10 workers 146 s, 12 workers 123 s for the same work; the hotter chiplet peaked at 81.0,
-  83.5 and 86.25 C. 12 was about 19 per cent faster than 10, but 10 ran cooler (its hotter chiplet's mean over the
-  same 30 seconds of load 3.8 C lower, its peak 2.75 C lower), with the fan slower, and leaves two cores without a
-  worker. 8 is the conservative choice for a warm room or a very long job; 12 is allowed but not recommended. **The
-  first time a tree runs at a new count, watch both chiplets in HWMonitor and stop (Ctrl+C) at 90 C, or earlier if
-  a reading keeps climbing.** **Measured on real data** (TASK_T042, 7 December 2026, the 3900X at `workers = 10`,
-  `spread = auto`, every worker VERIFIED; a rehearsal copy of DEV, the same conditions): the rebuild of both games
-  by a new engine 872 s (2003 s at 4 workers unplaced); every report with every workbook 356 s (1041 s at 4
-  unplaced, 579 s at 8 unplaced); the hotter chiplet at most 80.5 C, the other 70.2 C, the 4 GHz held throughout.
-  The science and the reports were the same as at fewer workers.
+- **The recommended counts** (decision log entry 751; measured on 6 December 2026, one short run each of invented work
+  at a fixed 4 GHz with the stock cooler, the fan high and an external intake fan, so a guide, not a guarantee): **the
+  Ryzen 9 3900X: `workers = 10`**; the Core i5-4670: `workers = 4`. On the 3900X, one worker per core: 8 workers 183 s,
+  10 workers 146 s, 12 workers 123 s for the same work; the hotter chiplet peaked at 81.0, 83.5 and 86.25 C. 12 was
+  about 19 per cent faster than 10, but 10 ran cooler (its hotter chiplet's mean over the same 30 seconds of load 3.8 C
+  lower, its peak 2.75 C lower), with the fan slower, and leaves two cores without a worker. 8 is the conservative
+  choice for a warm room or a very long job; 12 is allowed but not recommended. **The first time a tree runs at a new
+  count, watch both chiplets in HWMonitor and stop (Ctrl+C) at 90 C, or earlier if a reading keeps climbing** (the
+  advice on Ctrl+C below; never during `Install.bat`, `Copy_From_PROD.bat` or `Restore.bat`, where the overheating
+  bullet below applies instead). **Measured on real data** (TASK_T042, 7 December 2026, the 3900X at `workers = 10`,
+  `spread = auto`, every worker VERIFIED, in a rehearsal copy of DEV): the rebuild of both games by a new engine 872 s
+  elapsed, against 2003 s at 4 workers unplaced in an earlier rehearsal of the same work; every report with every
+  workbook 356 s, against 1041 s at 4 and 579 s at 8 unplaced in earlier rehearsals. These compare whole runs of the
+  same work, not placement alone. The hotter chiplet reached at most 80.5 C, the other 70.2 C, and the 4 GHz held
+  throughout. The science and the reports were the same as before, by the project's comparison rules.
 - **Task Manager** shows one `python.exe` for the command and one for each worker. Some may be idle while one works
   on a long task: that is normal.
 - **Progress.** Once a minute while a phase runs, the command says how many tasks are calculated and how many
@@ -946,31 +957,40 @@ the same order as before, so the results are the same at any number of workers.
   stands; running the same command again continues from there. A research job writes its line in the job log
   saying so, and **no backup is made** of a broken run. `Run_Reports.bat` writes no job log and makes no backup
   at any ending, as before. Exit code 3.
-- **Ctrl+C** stops the command: it ends its workers, waits until they have gone, releases the lock and ends
-  "stopped by the owner". Pressed while the games are being worked, there is no job-log line and no backup; pressed
-  after that (while the job writes its log line or makes its backup), its last line says which of the two was
-  already done. Exit code 4. **Press Ctrl+C once and wait for the command to end; do not press it again** (a second
-  press in the moment the command is starting to stop can cut its ending short). If CMD then asks `Terminate batch
-  job (Y/N)?`, answer `N`, so that the launcher finishes and returns the command's code. If it is not clear that the
-  command ended (no `END` line), look in Task Manager for a `python.exe` of that tree and whether
-  `records\TREE.lock` is still there before starting anything else; a lock left behind is removed only as this
-  manual says. Do not press Ctrl+C during `Install.bat`, `Copy_From_PROD.bat` or `Restore.bat`. (Ctrl+C was proved
-  on the owner's PC on the first build of the workers, TASK_T034; on the final build it was proof-read, not run,
-  entries 777 and 780.)
+- **Ctrl+C** during a research job or `Run_Reports.bat` normally stops the command: it ends its workers, waits
+  until they have gone, releases the lock and ends "stopped by the owner", exit code 4. Pressed while the games are
+  being worked, there is no job-log line and no backup; pressed after that (while the job writes its log line or
+  makes its backup), its last line says which of the two was already done. If a worker cannot be proved to have
+  ended, the lock is kept instead (exit code 5, below). **Press Ctrl+C once and wait for the command to end; do
+  not press it again:** a further press at the wrong moment can cut the ending short before the workers are proved
+  gone, and the lock being gone is then no proof that they are. If CMD asks `Terminate batch job (Y/N)?`, answer
+  `N`, which lets the launcher finish; then read the command's last lines and its code. **If it is not clear that
+  the command ended** (no `END` line), start nothing more in that tree until the command and its workers are gone:
+  in Task Manager's Details view, with the command line column, look for a `python.exe` of that tree (the start
+  lines give this run's process IDs), and see whether `records\TREE.lock` is still there; if in any doubt, keep the
+  last lines and ask Claude first. Never end processes by their name. Do not press Ctrl+C during `Install.bat`,
+  `Copy_From_PROD.bat` or `Restore.bat`. (Ctrl+C was proved on the owner's PC on the first build of the workers,
+  TASK_T034; on the final build it was proof-read, not run, entries 777 and 780.)
+- **If the processor overheats and you must act at once** (the owner only; decision log entries 757 and 769): end
+  one worker whose process ID you have matched in the start lines of the run in front of you, never by name; or,
+  when no worker can be matched, shut the PC down from the Start menu; holding the power button is the last resort.
+  Either way the run is over: read its last lines before starting anything, and do not wait for a reply to protect
+  the PC.
 - **If a worker cannot be proved to have ended**, the command keeps the tree's lock and marks it, says `THE TREE'S
   LOCK IS KEPT`, and ends with exit code 5. One rare case of this (RAT-154): a worker's process handle names
   another process than the worker that started. The command then sets nothing, sends nothing and ends nothing
   through that handle; it keeps and marks the lock at once, so that even a second Ctrl+C cannot release it; and its
   window may not return to the prompt by itself, because Python itself waits on that handle as it exits. In that
   case **do not remove the lock: ask Claude first**, with the command's last lines. Otherwise: look in Task Manager
-  (the Details view, with the command line column) for a `python.exe` of that tree; when none is running, delete
-  `records\TREE.lock` by hand and run the command again. An `Install.bat` or `Copy_From_PROD.bat` whose destination
-  job ends so keeps its own lock on that tree too, says so, and itself ends with exit code 1 (done, but the
-  destination's job did not finish cleanly).
+  (the Details view, with the command line column) for a `python.exe` of that tree; when you are sure none is
+  running, delete `records\TREE.lock` by hand and run the command again; if in any doubt, ask first. An `Install.bat` or
+  `Copy_From_PROD.bat` whose destination job ends so keeps its own lock on that tree too, says so, and itself ends with
+  exit code 1 (done, but the destination's job did not finish cleanly).
 - **The results do not depend on the number of workers or where they run**: the build was made so, and was proved
-  at 1, 2 and 4 workers on both games (the proof stage, C05) and, placed, at 2, 4, 8 and 10 workers on invented
-  trees and at 10 on real data (RAT-154's qualification, TASK_T042), and through the real launchers, each tree's own
-  environment and an install (TASK_T038), before any tree was rebuilt with it.
+  so, by the project's comparison rules, at 1, 2 and 4 workers on both games (the proof stage, C05) and, placed, at
+  2, 4, 8 and 10 workers on invented trees and at 10 on real data (RAT-154's qualification, TASK_T042). Its
+  operation through the real launchers, each tree's own environment and an install was shown separately (TASK_T038,
+  not a comparison of science). Both before any tree was rebuilt with it.
 
 ---
 
@@ -995,14 +1015,14 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `[MASTER] REFUSED: ...` (any other; updater exit 3) | REFUSED | a wrong option, or the tree is not right | read it; correct the command |
 | `<GAME>: <method>: its forecast for draw N failed and no line was written` | warning | one method failed; the rest went on | report; it tries again next job |
 | `THE BACKUP AFTER THIS JOB WAS NOT MADE (...)` | recoverable | results stand; no backup | fix the cause; `Backup.bat` |
-| `REFUSED: a process of this tree is running: ...TREE.lock exists` | REFUSED | another command holds the lock, or one was killed and left it | wait. Only if you are sure nothing of that tree is running, delete `records\TREE.lock` by hand |
+| `REFUSED: a process of this tree is running: ...TREE.lock exists` | REFUSED | another command holds the lock, or one was killed and left it | wait. Only if you are sure nothing of that tree is running, and it is not a lock kept by an exit code 5 that said to ask first (section 8, "Worker processes"), delete `records\TREE.lock` by hand; if in doubt, ask first |
 | `REFUSED: ...` (any other, exit 2) | REFUSED | the folder is not the tree its settings say, a settings file is wrong, the tree's Python is missing, a link instead of a folder, or a command was typed wrongly | read it; it says what to put right; nothing was changed |
 | `... is still working and its lock is kept. Waiting for it to end by itself...` | information | you pressed Ctrl+C during an install or copy; the destination's job carries on | wait for it; on Windows Ctrl+C may also reach that job, which then stops by itself, and the command keeps the lock until it has ended |
 | `A STOP is a STOP: at least one game did not finish; nothing retries by itself.` | STOP | a game could not be worked | read the warnings above |
 | `THE JOB STOPPED: its worker processes failed: ...` (exit 3) | STOP | a worker process died, could not start, or sent an answer that failed the checks; nothing more was handed out; what was written stands; no backup | run the same command again; if it recurs, report it with the words after `failed:` |
 | `REPORTS - END - ... THE RUN STOPPED: its worker processes failed: ...` (`Run_Reports`, exit 3) | STOP | the same for `Run_Reports`; the draws being made stay pending | run it again; if it recurs, report it |
-| `... - END - stopped by the owner (Ctrl+C) ...` (exit 4) | information | you pressed Ctrl+C; the workers have ended and the lock is released | run the same command again to continue |
-| `... THE TREE'S LOCK IS KEPT ...` (exit 5) | STOP | a worker process could not be proved to have ended | section 8, "Worker processes": check Task Manager, then delete `records\TREE.lock` by hand |
+| `... - END - stopped by the owner (Ctrl+C) ...` (exit 4) | information | you pressed Ctrl+C; the command's ordinary ending: the workers have ended and the lock is released | run the same command again to continue; if the end was not clear, section 8, "Worker processes" |
+| `... THE TREE'S LOCK IS KEPT ...` (exit 5) | STOP | a worker process could not be proved to have ended | section 8, "Worker processes": if the words name a handle that names another process, or you are in any doubt, do not remove the lock: ask first; otherwise check Task Manager and only then delete `records\TREE.lock` by hand |
 | `<GAME>: ... calculation time, ... summed where they ran (not the job's elapsed time): ...` | information | the time of one phase on the worker processes | nothing; note it if you are measuring |
 | `THE TREE WAS NOT CREATED (...)` | STOP | `Create_Tree` failed part way; normally the folder holds no settings file and is not a tree | follow section 5: delete the folder only after the checks it lists; if in doubt keep it and report |
 | a message in capitals from `Install`, `Retire`, `Copy_From_PROD` or `Restore` (exit 2) | STOP | the command failed, perhaps part way, leaving old and new files mixed | it says what state the tree is in and what to do; the backup it made first is named (section 3, "How an install can end") |
@@ -1010,7 +1030,7 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `WARNING: <GAME>: THE REPORTS WERE NOT MADE (...)` (in a job) | recoverable | some or all of that game's reports were not made; the science stands (section 1) | put the cause right, then `Run_Reports.bat` |
 | `REPORTS - END - ... every report asked for is made and current.` (`Run_Reports`, exit 0) | done | everything asked for is made | nothing |
 | `<GAME>: INCOMPLETE: ... not made: ...` (`Run_Reports`, exit 1) | recoverable | everything else was made; each output named was not, and is tried again at the next run | put right what it names; run `Run_Reports.bat` again; if it fails again, report it |
-| `... could not be replaced (...). Is it open in Excel? ...` | recoverable | a workbook is held open, so it was left as it was and is listed `NOT CURRENT` in `made_times.csv` | close it in Excel; `Run_Reports.bat` |
+| `... could not be replaced (...). Is it open in Excel? ...` (or `could not be removed`) | recoverable | Windows refused to replace or delete a file Excel holds open (a workbook, or Excel's own hidden `~$` file), so it was left as it was; a tracked workbook is marked `NOT CURRENT` in `made_times.csv` | close Excel; run the same command again; never delete a `~$` file by hand |
 | `<GAME>: REFUSED: ... Its existing reports cannot be certified current; nothing was written for <GAME>.` | REFUSED | `REPORT_SETTINGS.ini` is wrong, a `DRAW` is not a scored draw, the tree's accepted results cannot be read, or the tree has no record of what its science was made from (it has never run `Run_Research.bat`) | read it; it says what to put right. A cause of one game's alone leaves the other game's reports made |
 | `<GAME>: THE REPORTS WERE NOT MADE (...)` (`Run_Reports`, exit 1) | recoverable | a fault in the reporting part itself; its traceback follows | report it with the traceback |
 | `<GAME>: reports held are stale: ...` | information | `Run_Reports` found reports made from something that has since changed, and says what; it makes them again | nothing; it takes about as long as `ALL`, about 4 minutes (section 2) |

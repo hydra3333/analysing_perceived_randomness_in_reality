@@ -16894,3 +16894,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   refers to) and very likely a fresh Claude chat. Until then the decision log and CONTINUITY_NOW stay current at
   every step, and H-1 v42 (entry 782) remains the handover in force.
 - Next numbers: EX_334 (Claude's); entry 791; RAT-155; task T043.
+
+## 791. 7 December 2026, 11:30 - the manual's wording corrections M65-01 to M65-03 (proposed RAT-155)
+
+- **The reviewer's turn 65 (6b5f291):** CONDITIONAL MANUAL PASS, local wording corrections only. Claude made them
+  in `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` (sections 1, 2, 8 and 9 and the header's status sentence; no other
+  section, no code): **M65-01** Ctrl+C "normally" ends with exit 4, a worker not proved gone keeps the lock (exit
+  5); N lets the launcher finish, then read the last lines and the code; a further press can cut the ending short
+  and a missing lock is then no proof; if unclear, nothing more in that tree until the command and its workers are
+  gone (Task Manager Details, command line, the run's process IDs), in doubt ask first, never end by name; the
+  owner-only overheating rule of entries 757 and 769 (a matched worker PID; else a Start-menu shutdown; the held
+  power button last); the thermal sentence points there for Install, Copy_From_PROD and Restore; section 9's
+  lock, exit 4 and exit 5 rows agree with section 8. **M65-02** the Excel words made conditional ("If Windows
+  refuses to delete or replace ..."); the `~$` file need not have a `made_times.csv` row; "run the same command
+  again" in sections 1, 2 and 9. **M65-03** the spread's scope (one allowed core per worker as far as the allowed
+  cores go, then shared as `REQUESTED:` says; no exclusivity; chiplets by credible records, then cache groups);
+  partial placement applies to a requested placement, masks not undone, the contradiction case the exception; the
+  measured times are whole-run elapsed comparisons, not of placement alone; SAME by the project's comparison
+  rules; T042 (science) and T038 (operation) told apart; changing the spread alone needs no rebuild.
+- Checks in the cloud: the two test files that read the manual and the three file-form tests pass. Manual blob
+  c9734097. Next: the reviewer's focused confirmation, then the owner's RAT-155 and the INFRA flag on his word.
+- Next numbers: EX_334 (Claude's); entry 792; RAT-155; task T043.
