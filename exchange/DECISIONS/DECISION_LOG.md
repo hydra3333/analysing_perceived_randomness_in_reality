@@ -16998,3 +16998,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   no lock left; the evidence to paste. No new program.
 - Next: the reviewer's focused recheck of part B; part A on the owner's GO once his USB3 backups are done.
 - Next numbers: EX_334 (Claude's); entry 797; RAT-156; task T044.
+
+## 797. 7 December 2026, 12:50 - TASK_T043 part A: a STOP at A2 (the launcher fingerprint); Claude's error, explained
+
+- **The owner's GO for part A (12:40):** "finished. go part a". **At A2 (12:41) he stopped, correctly:** `RC 0`, and
+  three of the four fingerprints as written, but `launcher_fingerprint =
+  ffc68b25e2b8f6ce2ab3748b86db9ebf73d773bc919544c0004178f5ab1ccc5f`, not r1's `d509ec38322b...`. Nothing committed.
+- **The cause, proved in the cloud:** the launcher fingerprint (`deploy/tree_parts.py`, `ROOT_FILES`) covers the
+  root launchers **and `OPERATIONS_MANUAL.md`** (and `REPORT_SETTINGS.example.ini`). Of those ten files, only the
+  manual has changed since `b133e8d` (RAT-155's words). Computed from Git: at `b133e8d` `d509ec38322b...` (T042's
+  value); at the present main `ffc68b25e2b8...`, **exactly the owner's value**, so his launchers and manual are
+  Git's. T043's sentence "the manual is part of the flag's files, not of these four" (and entry 788's "the manual
+  is of no fingerprint") were wrong: Claude's error, missed in review too. The three other fingerprints, which make
+  or decide science, are as T042 qualified them; the launcher fingerprint moves no result (installing only).
+- **Claude's recommendation:** accept `ffc68b25e2b8...` as the correct value and finish part A (A3: the flag alone
+  committed and pushed); the reviewer confirms it with part B's recheck, and r2 corrects A2's words. The flag
+  installs nothing; each install has its own task and GO. The owner decides.
+- Next numbers: EX_334 (Claude's); entry 798; RAT-156; task T044.
