@@ -16935,3 +16935,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   tracks any of the files, never overwrites a ZIP, reads every file back by SHA-256, and deletes only after he
   types DELETE. Python, not tar, for that read-back check and the exact list of what is deleted.
 - Next numbers: EX_334 (Claude's); entry 793; RAT-155; task T043.
+
+## 793. 7 December 2026, 11:45 - the archive done; turn 67's wording touches made (RAT-155 next)
+
+- **Entry 792 carried out by the owner (11:39),** the script's own lines: `files to archive: 80524, 160213142 bytes;
+  Git tracks none of them`; `ZIP written and read back, every file the same:
+  E:\SOFTWARE-Win11\powerball\first_system_contract_runs_20261207.zip (101217626 bytes)`; DELETE typed;
+  `DELETED: 80524 files and 27054 folders.` The ZIP lies where the owner's regular backups take it.
+- **The reviewer's turn 67 (052d77d): FINAL MANUAL PASS,** with wording touches for the ratification text, now made
+  in `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` (blob 1c23f2fd): section 2's copy-advice row ("Excel may prevent a run
+  from replacing a workbook it holds open"); section 9's row (Excel a possible cause, not proof); the spread bullet
+  ("the available logical processors of one physical core"; the one-worker-to-a-core claim only when every worker
+  is VERIFIED and for usable cores); the partial-placement stop "as the Ctrl+C advice below says"; the
+  overheating bullet (a forced power-off can affect files anywhere on the PC; either shutdown a STOP, not a
+  completed job; confirm how the command actually ended before any further job). Two bullets rewrapped. The
+  manual-reading and file-form tests pass in the cloud. Next: the owner's RAT-155 on these words; Claude then sets
+  the header to "ratified" and records the final blob; then the INFRA flag on his word.
+- Next numbers: EX_334 (Claude's); entry 794; RAT-155; task T043.

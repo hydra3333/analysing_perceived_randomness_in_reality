@@ -215,7 +215,7 @@ option):
 | bring the reports up to date without a research job | `Run_Reports.bat` (LAST): it makes what is stale and the latest draw's |
 | one earlier draw's reports, its workbook included | `Run_Reports.bat DRAW 1593 --game POWERBALL` (it keeps that draw's workbook) |
 | every scored draw's reports | `Run_Reports.bat ALL` (add `--workbooks` for every draw's workbook too: slow and large) |
-| look at a workbook while jobs may run | open a copy of it: a workbook open in Excel cannot be replaced |
+| look at a workbook while jobs may run | open a copy of it: Excel may prevent a run from replacing a workbook it holds open |
 | a run says `... Is it open in Excel?`, or `made_times.csv` lists a workbook `NOT CURRENT` | close Excel, then run the same command again |
 | change which text reports or formats are made | copy `REPORT_SETTINGS.example.ini` to `REPORT_SETTINGS.ini` beside it, change the lines, then `Run_Reports.bat` |
 | know what a column means | the workbook's Legends sheet, or the CSV's companion text `rank_<GAME>_..._csv_columns.txt` |
@@ -898,35 +898,33 @@ the same order as before, so the results are the same at any number of workers.
   `spread = auto`; on the i5-4670 `workers = 4` and `spread = auto`. `Create_Tree.bat` writes neither: add them to a
   new tree's file by hand (section 5).
 - **Where the workers run (the `spread` setting; RAT-154).** `spread = auto` (also when the line is left out): on a
-  64-bit Windows PC whose processor has two or more groups of cores sharing a level-3 cache, each worker is
-  allowed to run only on the logical processors of one physical core (both of its threads), one worker to a core
-  as far as the cores this Python may use allow (beyond that, cores are shared, as the `REQUESTED:` line says),
-  dealt as evenly as the layout Windows reports allows: over the chiplets when Windows gives credible records of
-  them, and over the groups of cores sharing a level-3 cache. So Windows cannot put two workers on one core while
-  another core has none. It does not keep the core for the worker alone: the command itself, Windows and other
-  programs may still run there. A run with one worker starts none, so nothing is placed.
-  A processor with one level-3 cache (the Core i5-4670), with cores of two kinds (Intel's performance and efficiency
-  cores), with more than 64 logical processors, or whose layout Windows reports inconsistently is left alone, as is
-  any PC that is not 64-bit Windows. `spread = off`: Windows places the workers itself, as before. Any other word
-  is refused before anything runs. Placement changes where the work runs and how warm each part of the processor
-  gets; it cannot change any result. The job's own process is never placed. Changing the spread alone, like the
-  number, needs no rebuild.
-- **The start lines.** Before any work is given to the workers, a research job and `Run_Reports.bat` say four
-  lines: `WORKERS:` the number and where it came from (`from ENVIRONMENT.ini`, or `the default`), the spread word
-  and where it came from, and the command's own process ID; `AVAILABLE:` the logical processors this Python may use
-  and the processor's cores and cache groups; `REQUESTED:` the plan, for example `10 workers on 10 physical cores:
-  cores 0 6 3 9 1 7 4 10 2 8; per cache group 3 2 3 2; no die records; the split by die is UNVERIFIED` (Windows
-  does not say which cache groups share a chiplet on the 3900X), or `not placed:` and why; `APPLIED:` what was
-  done, for example `10 of 10 workers VERIFIED on their planned cores (processes ...)`. VERIFIED means the worker's
-  allowed processors were set and read back as planned; UNVERIFIED that they were set but read back otherwise (the
-  line says what); NOT PLACED that nothing was set (the line says why). When a placement was asked for and not
-  every worker is VERIFIED, a line for each such worker follows, with the words "a partial placement is not a
-  verified balanced run"; the job carries on with the placements actually made (none is undone), and you may stop
-  it with Ctrl+C. (With `spread = off`, one worker, or a processor that is left alone, the `APPLIED:` line says so
-  in one line instead.) The one exception, a worker's handle naming another process, stops the command with the
-  lock kept (below). The research job's log keeps the same under
-  `workers_placement`; `Run_Reports.bat` only says them. The process IDs are there so that, in an emergency, a worker
-  of this run can be told apart from any other `python.exe` in Task Manager.
+  64-bit Windows PC whose processor has two or more groups of cores sharing a level-3 cache, each worker is allowed to
+  run only on the available logical processors of one physical core, one worker to a core as far as the cores this
+  Python may use allow (beyond that, cores are shared, as the `REQUESTED:` line says), dealt as evenly as the layout
+  Windows reports allows: over the chiplets when Windows gives credible records of them, and over the groups of cores
+  sharing a level-3 cache. So, when every worker is VERIFIED, Windows cannot put two workers on one usable core while
+  another usable core has none. It does not keep the core for the worker alone: the command itself, Windows and other
+  programs may still run there. A run with one worker starts none, so nothing is placed. A processor with one level-3
+  cache (the Core i5-4670), with cores of two kinds (Intel's performance and efficiency cores), with more than 64
+  logical processors, or whose layout Windows reports inconsistently is left alone, as is any PC that is not 64-bit
+  Windows. `spread = off`: Windows places the workers itself, as before. Any other word is refused before anything runs.
+  Placement changes where the work runs and how warm each part of the processor gets; it cannot change any result. The
+  job's own process is never placed. Changing the spread alone, like the number, needs no rebuild.
+- **The start lines.** Before any work is given to the workers, a research job and `Run_Reports.bat` say four lines:
+  `WORKERS:` the number and where it came from (`from ENVIRONMENT.ini`, or `the default`), the spread word and where it
+  came from, and the command's own process ID; `AVAILABLE:` the logical processors this Python may use and the
+  processor's cores and cache groups; `REQUESTED:` the plan, for example `10 workers on 10 physical cores: cores 0 6 3 9
+  1 7 4 10 2 8; per cache group 3 2 3 2; no die records; the split by die is UNVERIFIED` (Windows does not say which
+  cache groups share a chiplet on the 3900X), or `not placed:` and why; `APPLIED:` what was done, for example `10 of 10
+  workers VERIFIED on their planned cores (processes ...)`. VERIFIED means the worker's allowed processors were set and
+  read back as planned; UNVERIFIED that they were set but read back otherwise (the line says what); NOT PLACED that
+  nothing was set (the line says why). When a placement was asked for and not every worker is VERIFIED, a line for each
+  such worker follows, with the words "a partial placement is not a verified balanced run"; the job carries on with the
+  placements actually made (none is undone), and you may stop it with Ctrl+C, as the Ctrl+C advice below says. (With
+  `spread = off`, one worker, or a processor that is left alone, the `APPLIED:` line says so in one line instead.) The
+  one exception, a worker's handle naming another process, stops the command with the lock kept (below). The research
+  job's log keeps the same under `workers_placement`; `Run_Reports.bat` only says them. The process IDs are there so
+  that, in an emergency, a worker of this run can be told apart from any other `python.exe` in Task Manager.
 - **The recommended counts** (decision log entry 751; measured on 6 December 2026, one short run each of invented work
   at a fixed 4 GHz with the stock cooler, the fan high and an external intake fan, so a guide, not a guarantee): **the
   Ryzen 9 3900X: `workers = 10`**; the Core i5-4670: `workers = 4`. On the 3900X, one worker per core: 8 workers 183 s,
@@ -974,8 +972,9 @@ the same order as before, so the results are the same at any number of workers.
 - **If the processor overheats and you must act at once** (the owner only; decision log entries 757 and 769): end
   one worker whose process ID you have matched in the start lines of the run in front of you, never by name; or,
   when no worker can be matched, shut the PC down from the Start menu; holding the power button is the last resort.
-  Either way the run is over: read its last lines before starting anything, and do not wait for a reply to protect
-  the PC.
+  A forced power-off can affect files anywhere on the PC. Either way it is a STOP, not a completed job: before any
+  further job, confirm how the command actually ended (its last lines, if any survived, and the tree's lock), and
+  do not wait for a reply to protect the PC.
 - **If a worker cannot be proved to have ended**, the command keeps the tree's lock and marks it, says `THE TREE'S
   LOCK IS KEPT`, and ends with exit code 5. One rare case of this (RAT-154): a worker's process handle names
   another process than the worker that started. The command then sets nothing, sends nothing and ends nothing
@@ -1030,7 +1029,7 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `WARNING: <GAME>: THE REPORTS WERE NOT MADE (...)` (in a job) | recoverable | some or all of that game's reports were not made; the science stands (section 1) | put the cause right, then `Run_Reports.bat` |
 | `REPORTS - END - ... every report asked for is made and current.` (`Run_Reports`, exit 0) | done | everything asked for is made | nothing |
 | `<GAME>: INCOMPLETE: ... not made: ...` (`Run_Reports`, exit 1) | recoverable | everything else was made; each output named was not, and is tried again at the next run | put right what it names; run `Run_Reports.bat` again; if it fails again, report it |
-| `... could not be replaced (...). Is it open in Excel? ...` (or `could not be removed`) | recoverable | Windows refused to replace or delete a file Excel holds open (a workbook, or Excel's own hidden `~$` file), so it was left as it was; a tracked workbook is marked `NOT CURRENT` in `made_times.csv` | close Excel; run the same command again; never delete a `~$` file by hand |
+| `... could not be replaced (...). Is it open in Excel? ...` (or `could not be removed`) | recoverable | Windows refused to replace or delete a file, perhaps because Excel holds it open (a workbook, or Excel's own hidden `~$` file; the words name a possible cause, not proof), so it was left as it was; a tracked workbook is marked `NOT CURRENT` in `made_times.csv` | close Excel; run the same command again; never delete a `~$` file by hand |
 | `<GAME>: REFUSED: ... Its existing reports cannot be certified current; nothing was written for <GAME>.` | REFUSED | `REPORT_SETTINGS.ini` is wrong, a `DRAW` is not a scored draw, the tree's accepted results cannot be read, or the tree has no record of what its science was made from (it has never run `Run_Research.bat`) | read it; it says what to put right. A cause of one game's alone leaves the other game's reports made |
 | `<GAME>: THE REPORTS WERE NOT MADE (...)` (`Run_Reports`, exit 1) | recoverable | a fault in the reporting part itself; its traceback follows | report it with the traceback |
 | `<GAME>: reports held are stale: ...` | information | `Run_Reports` found reports made from something that has since changed, and says what; it makes them again | nothing; it takes about as long as `ALL`, about 4 minutes (section 2) |
