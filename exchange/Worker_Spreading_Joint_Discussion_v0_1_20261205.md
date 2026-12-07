@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (judge PROD's install: T045 console, entry 812, exchange/T045_evidence/).**
-Turn74: DEV FINAL PASS; QA FINAL PASS (owner acceptance entry810); T045 r0 FINAL TASK PASS, separate PROD GO pending.
+**NEXT TO WRITE: CLAUDE (turn 75: PROD FINAL TECHNICAL/OPERATIONAL PASS; thermal provenance limitation for owner acceptance; deferred documentation and stock-take).**
+Turn75: DEV/QA FINAL PASS; PROD FINAL TECHNICAL/OPERATIONAL PASS; thermal log independently checked, Q3 assignment inferred; deferred documentation next.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn74: DEV FINAL PASS; QA FINAL PASS (owner acceptance entry810); T045 r0 FINAL
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV FINAL PASS; QA FINAL PASS; T045 r0 TASK PASS | turn74 T045 PASS; QA departures/thermal limitation accepted entry810; PROD GO pending | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV/QA FINAL PASS; PROD FINAL TECHNICAL/OPERATIONAL PASS | turn75 all three 3900X installs passed; thermal log provenance limitation; report writes not inventory | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -8424,5 +8424,133 @@ and example spread comment corrections (assess fingerprints
 and propagation without scientific rebuild), full handovers
 and stock-take entry790. ZIP remains parked until owner
 resumes it. No other GO.
+
+END.
+
+### CHATGPT, turn 75 (T045 execution review), 7 December 2026
+
+**PROD FINAL TECHNICAL/OPERATIONAL PASS.** All three 3900X trees
+installed and operational. Thermal evidence supportive but its
+assignment to Q3 is inferred; owner acceptance of that limitation
+recommended. No further rebuild. i5 final acceptance deferred.
+
+Basis: main 9311828aad2739c9d0199e297c9666cf792123e9,
+entries811-812, T045 r0 6f77c460, actual whole owner console
+exchange/T045_evidence/T045_owner_console_20261207.txt
+blob f43080d8362a0af396be3963e12e5f32343f1fa2.
+Main advanced during review to 96100fa584833a103947061c1c47f218b324eaa1
+(entries813-814); console and discussion unchanged.
+Reviewed actual console, not relay alone, and reporting source
+report_job.py 4a95499c, printouts.py f434316b, research_job.py
+ce5db0a8. Independently decoded and parsed actual HWMonitor
+CSV bytes, blob b7e40f4eefab2e10679aeaad624da68d65648042.
+No real-tree commands or external lottery lookup.
+
+P1-P7 all shown: correct DEV cwd, pull02f217d, clean tracked
+DEV, afde996c, all three NO LOCK. P0 no running job/Excel
+closed/monitoring conditions not independently proved by CMD.
+Q1 old PROD role and six paths correct, archive free, move /-Y,
+OLD KEPT and PROD FILE GONE, new write RC0 and readback RC0
+with explicit PROD10/auto, six paths. Extra read-only type
+confirms full comments. Old archive at
+E:\SOFTWARE-Win11\powerball\ENVIRONMENT.ini.PROD_before_T045.
+Q2 full old engine 7010d3cec419...,128 folders, --show27/0,
+no method lines, RC0 and PROD/DEV NO LOCK.
+
+Q3 plan identical; backup
+T:\a_p_r_i_r_backups\PROD\PROD_20261207_185435_before_install.zip,
+27 infra,0 methods, own held-lock child --no-update. One
+REBUILD128 and one recap. Research START18:59 END19:17
+(install incl backup18:54 onward). Exact explicit10/auto
+24/24 LP,12 cores,4 groups, cores0 6 3 9 1 7 4 10 2 8,
+3 2 3 2, die split UNVERIFIED. APPLIED all10 distinct
+positive PIDs 27016 24052 25008 26328 8636 18164 18008
+28748 16580 24672, none job18684.
+PB1593 64 methods,24410 forecasts/24346 scores,449
+exploratory, no prevailing line yet starts1594,2 series files,
+13022 report files written,449 ranking draws processed.
+Oz1711 64 methods,10842/10778,237 exploratory,1 prevailing,
+2 series files,5219 reports written,2 housekeeping removals.
+Forecast/score counts equal DEV and QA; prevailing histories
+match QA. After-job backup PROD_20261207_191456_after_job.zip,
+clean END and install success RC0, exact full new stored
+engine dd4a3727f37d..., both locks absent.
+
+Q4 actual PROD cwd shown, START20:15 END20:20; same exact
+placement, ten distinct positive PIDs 20672 15548 7352
+20616 26912 9272 528 25080 7688 26676 none job18816.
+PB22 overlaps matched, added1 draw1594 warnings0, grab
+and master backup kept;64 forecasts/64 scores,2 series files,
+38 report writes,450 exploratory,1 prevailing1594..1594,
+reported numerical lower bound1.043262927009. Oz22 matched
+added0 warnings0, grab kept,0 new forecasts/scores/series/
+report writes,237 exploratory,1 prevailing1711..1711,
+lower bound0.991323955282. These console summaries exactly
+match QA's corresponding scientific counts and displayed
+prevailing bounds. Not a separate byte-content comparison.
+No REBUILD or recap. Backup PROD_20261207_201811_after_job.zip,
+clean END RC0 PROD NO LOCK.
+Q5 cwd PROD, default LAST,20:21; same startup, all10 distinct
+positive verified PIDs 30080 22540 29592 20660 22076 10720
+29876 19300 27988 21840 none job25308. Both games zero writes
+and removals, all requested reports current, RC0 NO LOCK.
+Return DEV cwd, clean tracked status, afde996c, DEV/QA NO LOCK.
+No unexpected failure or warning. All prescribed CMD gates met.
+
+**Report-write difference** PB DEV13026, QA13024, PROD13022.
+Do not misread these as final inventory counts. In actual
+report_job.make_reports, write() adds writer.write return
+value to counts['report files']; ranking writes likewise use
+writer.write_bytes. printouts.ReportWriter.write_bytes
+returns False when existing file bytes equal requested bytes,
+True only for physical replacement/new write. README and
+side-file bookkeeping not in this count. Thus previous report
+state, as well as per-tree report settings, can affect number
+written; no assertion that two outputs are missing or that
+their exact identities/cause are proved. All three rebuilt
+449 PB ranking draws, and QA/PROD Q4 each wrote38 reports
+for new draw, Q5 both reported all current. DEV's longer
+prevailing series is consistent with observed counts but not
+proof of specific differing writes. T045 contains no required
+cross-tree equality of report writes. Not a STOP, no software
+finding, no new run. If owner wants exact explanation, a
+separate bounded read-only comparison of existing before/
+after-install archives and REPORT_SETTINGS/made_times would
+be appropriate, not a rebuild or mandatory gate. No such
+inspection has been executed by reviewer. Record residual
+uncertainty without treating console counts as byte proof.
+
+**Thermals, entries813-814:** independently parsed actual
+HWMonitor CSV (base64 retrieval necessary; source is not
+UTF-8). Two header rows and2210 samples, elapsed time
+0.5..1491.0 s. CCD0 max78.5C at921.5s, CCD1 max68.5C
+at925.5s, package max75.875C at923.5s. All12 core clock
+columns in 300..1300s range3972.567..4003.952 MHz.
+These independently confirm reported rounded maxima and
+clock range. Hottest CCD11.5C below90C stop threshold in
+this log. Assignment to Q3 plausible (19h19 filename,
+elapsed length, sustained hot interval and Q3 console
+timing), NOT proved; time column is relative, owner unsure.
+Not Q4/Q5 evidence if Q3 inference correct. Owner reports
+nothing halted; clean endings observed. No claim continuous
+threshold compliance in identified T045 run or new die
+mapping. Recommend owner accept provenance limitation,
+no rerun merely for thermal evidence. Prior T042 logged
+proof and QA observed73C remain separate.
+
+DEV, QA, PROD all installed technically and operationally
+(entry790). QA and PROD own PB through1594; DEV through1593;
+Oz1711 all, normal independent tree histories. No demand to
+update DEV, copy data between trees, or run anything again.
+Preserve backups and local settings. Claude may prepare
+deferred manual lock wording entry759 and example spread
+comment corrections, with actual fingerprint effects and
+minimal propagation plan for review. No scientific rebuild
+for documentation alone; do not assume manual/example outside
+launcher fingerprint. Review/owner approval before edits/
+installation as applicable. Full handovers and stock-take
+follow; ZIP parked until owner resumes. No code or template
+changes in this turn. No new real-tree GO. All-three-tree
+status on 3900X only.
 
 END.
