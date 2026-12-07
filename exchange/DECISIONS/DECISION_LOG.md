@@ -16883,3 +16883,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `git status` commands of TASK_T038 (a disclosed addition to the commands as written) is accepted; no rerun. With
   entry 788, TASK_T038 part A is closed. Future tasks put such a check in the literal command if it is wanted.
 - Next numbers: EX_334 (Claude's); entry 790; RAT-155; task T043.
+
+## 790. 7 December 2026, 10:45 - the owner: the full handover and the fresh chat come after the installs
+
+- **The owner's clarification (10:42), his words:** "I thought we were going to install in QA then test, then in PROD
+  and test and then do the handover?" So entry 784's "side project successfully completed" means **installed and
+  working**: the manual's words ratified (RAT-155) and the INFRA flag; DEV's own install step (backup, the
+  `--no-update` rebuild, the proof SAME: entry 757's sequence, DEV first); QA's install and a full normal run; PROD's
+  install and its check; each on its own GO. **Then** Claude's full handover update (H-1 and every document it
+  refers to) and very likely a fresh Claude chat. Until then the decision log and CONTINUITY_NOW stay current at
+  every step, and H-1 v42 (entry 782) remains the handover in force.
+- Next numbers: EX_334 (Claude's); entry 791; RAT-155; task T043.
