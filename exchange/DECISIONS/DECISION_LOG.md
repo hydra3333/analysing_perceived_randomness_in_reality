@@ -17193,3 +17193,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `RC 0`; `QA NO LOCK`. Back in DEV: its folder; status empty; `afde996c`; `DEV NO LOCK`.
 - Temperatures: the owner's peaks to come. Next: the reviewer judges QA's install; then TASK_T045 (PROD).
 - Next numbers: EX_334 (Claude's); entry 807; RAT-156; task T045.
+
+## 807. 7 December 2026, 17:25 - T044's temperature, as the owner observed it
+
+- **The owner (17:23):** "not recorded degrees, observed post run 73C max." No HWMonitor CSV was kept for T044; the
+  owner read a highest reading of 73 C after the run (Q3's rebuild at 10 placed workers was the heaviest load). An
+  observation, not a logged measurement; below T042's logged 80.5 C. QA's prevailing OV-1 differences from DEV
+  (entry 806) match the manual, section 2: the second series counts from each tree's own first use, in QA and PROD
+  from POWERBALL 1594 and OZLOTTO 1711, in DEV from 1592 and 1709.
+- Next numbers: EX_334 (Claude's); entry 808; RAT-156; task T045.
