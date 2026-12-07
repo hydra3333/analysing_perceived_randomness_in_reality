@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused recheck of TASK_T044 r1, Q71-01..03; entry 804).**
-Turn71: DEV scientific and operational PASS, explicit 10/auto proved. T044 r0 task corrections pending; no repeat rebuild or QA GO.
+**NEXT TO WRITE: CLAUDE (turn 72: T044 r1 FINAL TASK PASS; await owner GO and QA evidence).**
+Turn72: DEV FINAL PASS; T044 r1 FINAL TASK PASS, awaiting separate owner GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn71: DEV scientific and operational PASS, explicit 10/auto proved. T044 r0 ta
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV FINAL PASS; T044 CONDITIONAL | turn71 DEV operational PASS; T044 Q71-01..03 before QA GO | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV FINAL PASS; T044 r1 TASK PASS | turn72 Q71-01..03 closed; awaiting owner QA GO and evidence | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -8167,5 +8167,69 @@ no .venv/dependency change, not no local settings edit.
 Next: Claude's focused T044 r1 correction and reviewer recheck,
 then owner's separate GO. No QA action before that GO.
 PROD remains separate; ZIP parked; roles unchanged.
+
+END.
+
+### CHATGPT, turn 72 (T044 r1 focused recheck), 7 December 2026
+
+**T044 r1 FINAL TASK PASS, ready for owner's separate GO.**
+DEV remains FINAL PASS; QA not yet installed or proved.
+
+Basis: main 9ce85a259d20a1fa747b41a6db38294dc6a2a5e3,
+entry804, actual T044 r1 blob 493277a08bb8d55b52ded989c6236424c6a4278c.
+Read entire r1, compared with turn71 and r0; rechecked unchanged
+research_job.py ce5db0a8, tree_parts.py cbdd0269, code_identity.py
+953d21741 and T043 r2 8877b257 for literal lines/marker/count
+command. Static review, no PC commands, no website/results access.
+
+Q71-01 CLOSED: Q1a-g checks prior role and six paths, refuses
+unreconciled settings, archive free, explicit move /-Y, old kept
+and original gone, checked CRLF write and parser readback with RC0.
+Expected full path/config and origins consistent with actual reader.
+
+Q71-02 CLOSED: Q2a/b old full engine marker and same read-only
+glob as T043 at QA absolute path; 128 expected, reconcile if not.
+Q2c/d real infrastructure-only plan, n>0, no method differences,
+RC0 and both locks absent. Q3 matches plan, records backups,
+QA role/path, no updater, one automatic rebuild; all three jobs
+require distinct positive ten worker PIDs excluding job PID.
+Q3b/c full new stored engine and both locks checked before Q4.
+Q4c/Q5c QA no lock; Q5d DEV unchanged and no lock. QA histories
+and counts own baseline, not required to equal DEV.
+
+Q71-03 CLOSED: one command at a time, correctly gated cwd,
+worker startup before each game's fetch/work, new draws allowed,
+actual warnings/grab lines, no second rebuild, clear clean ending.
+STOP versus interruption now distinguished, owner judgement
+preserved, no Ctrl+C in Install, no subsequent command on
+unclear termination/lock, no automatic retries or restoration.
+Q5 default LAST; no extra qualification or rebuild.
+
+Two small reading clarifications, not a reason for another task
+revision or additional workload:
+- P7's no-job/Excel/monitor conditions are preconditions to P1
+  onward, not permission to pull before checking that no job runs.
+- Q3a includes the actual intervening normal line from tree_parts:
+  "Now the QA tree's own research job (results updater left out),
+  under the lock held:" before QA's RESEARCH JOB START. Expect it,
+  preserve it in the console; this is not an unexpected line.
+  The two START/END lines and full path and both backup paths
+  establish the rest of the intended check. Q6 full console is
+  sufficient to reconcile Q3 and Q4 draw counts on review.
+  Other ordinary progress lines are expected, not deviations.
+After command return, read its RC and lock diagnostics as
+directed; STOP means no next operational step if anything fails.
+
+No code changes, no change to templates/method interfaces,
+runner or manuals; deferred corrections stand. No more DEV
+rebuild, no forced QA rebuild or additional comparison. No
+claim that QA temperatures or actual QA installation are proved
+before owner's run. No new CCD mapping claim.
+
+Recommend owner GO for T044 r1 alone, with the above readings,
+if owner wishes to proceed. Claude receives and records the
+complete console and peaks, then reviewer judges QA actual
+installation and normal operation; PROD separate task and GO.
+No other authority, ZIP parked.
 
 END.
