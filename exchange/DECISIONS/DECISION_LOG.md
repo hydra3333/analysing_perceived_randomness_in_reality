@@ -17241,3 +17241,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   those". With turn 73, QA's install is closed. T045 requires P1 and P6 explicitly and asks for the HWMonitor CSV.
 - Next: the reviewer's review of T045 r0 (PROD); then the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 811; RAT-156; task T046.
+
+## 811. 7 December 2026, 18:50 - TASK_T045 r0 FINAL TASK PASS (reviewer turn 74)
+
+- **The reviewer's turn 74 (010588a):** T045 r0 FINAL TASK PASS; no finding, no revision; QA's pass and closure
+  (entries 809, 810) stand. Readings: `afde996` or a longer abbreviation of the same commit is fine; Q2c's 27 files
+  and 0 removed are the expected plan (both trees held the same build), not a proof that PROD is identical, so any
+  other plan is a STOP to reconcile; keep every backup path in the console, Q4's included. Recommends the owner's
+  separate GO.
+- Next: the owner's GO for T045 r0; his console and the HWMonitor CSV (or both CCD maxima) to Claude.
+- Next numbers: EX_334 (Claude's); entry 812; RAT-156; task T046.
