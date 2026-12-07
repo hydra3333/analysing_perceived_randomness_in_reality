@@ -16915,3 +16915,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Checks in the cloud: the two test files that read the manual and the three file-form tests pass. Manual blob
   c9734097. Next: the reviewer's focused confirmation, then the owner's RAT-155 and the INFRA flag on his word.
 - Next numbers: EX_334 (Claude's); entry 792; RAT-155; task T043.
+
+## 792. 7 December 2026, 11:20 - the owner: archive and delete the first system's bulk records; the Mode H rule lifted
+
+- **The owner's decision (11:17 to 11:20), his words:** "When would I ever use those records again in the future? I
+  foresee never." Then "option 2. lets create a specific backup zip of those now into this level
+  'E:\SOFTWARE-Win11\powerball' (which gets backed up regularly) and then delete all of them", and, asked about the
+  holdout set: "Yes, lift the rule". So the retired first system's bulk records that Git ignores, under the
+  repository's top-level `results\real\` (`development\contract_runs\`, `holdout\contract_runs\` and every
+  `attempts.jsonl` under the two `wf_batches\` folders), go into one ZIP,
+  `E:\SOFTWARE-Win11\powerball\first_system_contract_runs_20261207.zip`, and are then deleted from the disk.
+- **The hard rule "The sealed Mode H records are never altered" is lifted by the owner for this archiving:** the
+  sealed holdout contract runs live on in that ZIP, read back and checked file by file before any deletion. The
+  committed Mode H and ranking reports under `results\method_rankings\` and the other files Git tracks under
+  `results\` are not touched; the top level otherwise stays frozen.
+- **How:** the owner runs, himself, `exchange\CLAUDE_WEB_TOOLS\archive_first_system_contract_runs.py` (Claude's,
+  tested in the cloud on an invented repository: keep, refuse to overwrite, delete, and a planted tracked file
+  refused), with DEV's Python by its full path, `-I -B`, when no job or backup copy is running. It stops if Git
+  tracks any of the files, never overwrites a ZIP, reads every file back by SHA-256, and deletes only after he
+  types DELETE. Python, not tar, for that read-back check and the exact list of what is deleted.
+- Next numbers: EX_334 (Claude's); entry 793; RAT-155; task T043.
