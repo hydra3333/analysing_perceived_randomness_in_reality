@@ -17298,3 +17298,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   4004 MHz from 300 s to 1300 s (the fixed 4 GHz held). Below T042's logged 80.5 C; 11.5 C under the 90 C stop line.
 - Next: the reviewer's judgement of PROD's install (entry 812, with this).
 - Next numbers: EX_334 (Claude's); entry 814; RAT-156; task T046.
+
+## 814. 7 December 2026, 20:40 - the owner unsure which run entry 813's log covers; the fit is inferred
+
+- **The owner (20:24):** "i am unsure if that is the right one. anyway it did not halt." So entry 813's log is
+  matched to Q3 by inference only: its name (19h19, as T042's logs were named by their saving time), its length
+  (1491 s, starting about 18:54, when Q3's backup was made at 18:54:35) and its one hot stretch (309 s to 1206 s,
+  about 15 minutes, as long as Q3's rebuild). Read as: probably Q3's temperatures, not proved. Nothing stopped or
+  overheated in T045 (the owner's word; the console's clean endings).
+- Next numbers: EX_334 (Claude's); entry 815; RAT-156; task T046.
