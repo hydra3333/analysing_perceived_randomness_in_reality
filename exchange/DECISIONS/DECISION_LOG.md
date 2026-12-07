@@ -16963,3 +16963,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   ratification authorises no install or run. Next on his word: the INFRA flag in DEV; then TASK_T043 (DEV: backup,
   the `--no-update` rebuild, proof SAME, entry 757's sequence), reviewed, on its own GO.
 - Next numbers: EX_334 (Claude's); entry 795; RAT-156; task T043.
+
+## 795. 7 December 2026, 12:45 - TASK_T043 r0 written: DEV's install, the owner's steps (for review)
+
+- **The owner (12:21):** "yes please" to drafting T043 while his USB3 backups run; the reviewer (relayed 12:22):
+  the INFRA flag after the owner's GO, then its review of T043; the DEV, QA, PROD sequence unchanged.
+- **Written (Claude, on Opus):** `exchange/Claude_TASK_T043_DEV_Install_Owner_Steps_r0_20261207.md`. **The owner
+  runs every command himself;** the local runner has no part (rulebook rules 7(b), 9 and 11: never against a real
+  tree). Part A, on his GO: `Make_Installable.bat INFRA`, the four fingerprints checked against RAT-154's build
+  `b133e8d` (engine `dd4a3727f37d`, reporting `db980cca4beb`, updater `69f204cea1c2`, launchers `d509ec38322b`;
+  only the manual has changed since), the flag committed and pushed. Part B, on his GO after the reviewer's PASS:
+  `workers = 10` and `spread = auto` by hand in DEV's `ENVIRONMENT.ini`; HWMonitor logging; `Backup.bat`;
+  `Run_Research.bat --no-update` (the everything `REBUILD:` line, the four start lines with `APPLIED: 10 of 10
+  workers VERIFIED`, `The job finished.`, code 0); `compare_science_with_backup.py` with that backup (`RESULT:
+  SAME`, engine `7010d3cec419` against `dd4a3727f37d`, methods `missing 0, unexpected 0, changed 0`); the manual's
+  heat and Ctrl+C rules; any other line a STOP. No Install, no QA or PROD, no update, no environment change.
+- Next: the reviewer's review of T043 r0; the owner's GO for part A when his backups are done.
+- Next numbers: EX_334 (Claude's); entry 796; RAT-156; task T044.
