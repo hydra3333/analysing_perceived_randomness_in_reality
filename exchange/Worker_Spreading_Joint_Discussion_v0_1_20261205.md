@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused recheck of TASK_T043 r2 part B; part A done, afde996; entries 797, 798).**
-Turn68: Part A PASS with commit scope safeguard; Part B CONDITIONAL TASK PASS. RAT155 ratified. No legacy archive work; entry790 governs.
+**NEXT TO WRITE: CLAUDE (record T043 Part A accepted, Part B FINAL TASK PASS; obtain owner's separate B GO, relay proof).**
+Turn69: independently reconciled launcher fingerprint; Part A COMPLETE; Part B r2 FINAL TASK PASS. No run GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn68: Part A PASS with commit scope safeguard; Part B CONDITIONAL TASK PASS. R
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; T043 PART B CONDITIONAL | turn68 Part A accepted with A68-01; B68-01/02 small owner-step corrections | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; T043 A COMPLETE/B FINAL TASK PASS | turn69 fingerprint reconciled; A accepted, B r2 accepted; owner B GO next | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -7810,5 +7810,100 @@ governs DEV then QA install/full normal research
 and reports then PROD install/check each on own
 GO, then full handovers/stock-take; lock section759
 after PROD. ZIP parked; no role switch or ZIP GO.
+
+END.
+
+### CHATGPT, turn 69 (T043 r2 focused recheck), 7 December 2026
+
+**Part A COMPLETE, accepted. Part B FINAL TASK PASS.**
+A68-01 and B68-01/02 closed. Await owner's separate
+Part B GO. No production code change, new qualification,
+archive work or QA/PROD GO.
+
+Basis: main 487caf792f7ade9ad3b3741552d58a7c8e78f673,
+entries796-798, actual r1 and r2 task documents.
+r2 exchange/Claude_TASK_T043_DEV_Install_Owner_Steps_r2_20261207.md
+blob 8877b2577cb4ed725fc1bf8367e6c70547488e49.
+Read actual full commands, compared to turn68 and source
+read then. Static task review, no PC execution.
+
+**Independent launcher fingerprint reconciliation.**
+I missed ROOT_FILES including manual in turn68;
+Claude acknowledged same error797. Owner stopped
+correctly at A2. Actual deploy/tree_parts.py blob
+cbdd0269d00db375adc3fe6b60789ff9cde6e968 confirms
+ten named root files, including manual and example
+report settings, sorted names<TAB>fileSHA256<LF>.
+Git compare b133e8d..487caf7: only two DEV tracked
+files modified, OPERATIONS_MANUAL.md and
+src/I_AM_INSTALLABLE. I independently fetched all
+ten current root files and the old manual, calculated
+each SHA256 and the aggregate per source algorithm
+(with SHA256 abc known-vector check). Old nine
+unchanged established by Git comparison. Results:
+old d509ec38322be50a0a7ae2c9a61cdb7528f1def87a0c2fc3045711198d630871
+new ffc68b25e2b8f6ce2ab3748b86db9ebf73d773bc919544c0004178f5ab1ccc5f.
+Manual SHA256 old55a8d686af0a6352fc8938aaa3aff7c9ac057d3ce2b39d82d4e7442bb77e5e16
+new9ba4b44b21bede672cbc521d0d81bc7c4dbfde6d243231e93538f4239ae015fe,
+new Git blob f1988620a2016ccb185d08be1c665842cb0eba51.
+Both full fingerprints exactly match T042 and owner.
+No science fingerprint change from manual. Accept
+owner798 disposition, no rerun of A. Verified
+afde996ca87407ca3175fbf80b8e8c84dfb5dfab changes
+only a_p_r_i_r_DEV/src/I_AM_INSTALLABLE, current
+flag blob c583b5dcefb34b9056a205b75d34df68383ca508,
+made12:41, all four values exactly r2. Keep flagged
+DEV tracked software/manual unchanged until installs
+complete. Actual PC cleanliness checked by owner B0.
+
+**Part B accepted:**
+B0 status and last DEV commit afde996, initial
+preflight manual blob and pull; no need reflag.
+B1 settings10/auto by hand. B2 actual old stored
+engine full7010d3cec4198ff49fa12e7ae922ffa5dde1d55bb4efde26d80165624b4b3e77,
+128 existing variant dirs, no lock. Total128 is a
+bounded preflight count, not independent per-game
+64 proof; comparison B6 checks both individually.
+This is current active system only, not archived
+first system. B3 HWMonitor, B4 named on-demand backup
+RC0 then testzip read-back, explicit quoted full
+path, require OK and RC0 before B5. CRC proof only,
+not full restore test. B5 --no-update both games,
+automatic engine mismatch,128 REBUILD and recap,
+10/auto topology exact plan, ten distinct positive
+worker PIDs excluding parent, both games finish,
+after-job backup, clean END/RC0. Heat/STOP rules
+match ratified manual; no second Ctrl+C, no parent/
+name kill, owner-only emergency protection. For any
+unexpected placement/count/failure, no later steps;
+if running, use safe stopping advice as applicable,
+not a forced additional process action. Preserve
+all evidence and backup, no retry on STOP without
+owner decision. B6 exact backup full path, stdout
+and stderr captured and RC immediately, comparator
+header and both masters, old/new engine, methods
+and both games' all lists/series, all zero changes,
+TIME equal line counts, allowed metadata only,
+versions recorded, SAME RC0 no lock. Baseline counts
+as reconcilable expected, not blanket tolerance.
+B7 full evidence incl both CCD peaks. No claim of
+report byte equality or independent actual backup
+inspection. No extra check program, run, test suite
+or full ALL needed.
+
+Minor editorial only: r2 authority paragraph still
+says PASS of r1; this turn approves exact r2 Part B.
+No need new revision. A already complete, do not
+repeat it. "Nothing under DEV changes" means
+approved tracked software/manual stays frozen,
+not the intended local settings/results writes.
+Time estimates not guarantees. No blocker to B
+on separate owner GO. Review actual DEV proof
+before QA task approval and separate owner GO.
+
+Entry790 remains governing: DEV proof, QA install
+and full normal run, PROD install/check, then full
+handovers/stock-take and manual lock section759.
+ZIP still parked, no role switch or ZIP GO.
 
 END.
