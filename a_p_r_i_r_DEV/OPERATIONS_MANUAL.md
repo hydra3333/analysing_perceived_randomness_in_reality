@@ -982,11 +982,12 @@ the same order as before, so the results are the same at any number of workers.
   than the worker that started. The command then sets nothing, sends nothing and ends nothing through that handle; it
   keeps and marks the lock at once, so that even a second Ctrl+C cannot release it; and its window may not return to the
   prompt by itself, because Python itself waits on that handle as it exits. In that case **do not remove the lock: ask
-  Claude first**, with the command's last lines. Otherwise: look in Task Manager (the Details view, with the command
-  line column) for a `python.exe` of that tree; when you are sure none is running, delete `records\TREE.lock` by hand
-  (section 9, "How to manually remove a lock") and run the command again; if in any doubt, ask first. An `Install.bat`
-  or `Copy_From_PROD.bat` whose destination job ends so keeps its own lock on that tree too, says so, and itself ends
-  with exit code 1 (done, but the destination's job did not finish cleanly).
+  Claude first**, with the command's last lines. Otherwise follow section 9, "How to manually remove a lock": in Task
+  Manager (the Details view, with the command line column) the job's process and every worker's, by their numbers in the
+  start lines, must be gone before `records\TREE.lock` is deleted by hand; then what to run next is as that section
+  says; if in any doubt, ask first. An `Install.bat` or `Copy_From_PROD.bat` whose destination job ends so keeps its own
+  lock on that tree too, says so, and itself ends with exit code 1 (done, but the destination's job did not finish
+  cleanly).
 - **The results do not depend on the number of workers or where they run**: the build was made so, and was proved
   so, by the project's comparison rules, at 1, 2 and 4 workers on both games (the proof stage, C05) and, placed, at
   2, 4, 8 and 10 workers on invented trees and at 10 on real data (RAT-154's qualification, TASK_T042). Its
@@ -1050,29 +1051,58 @@ Read the message before anything else; it names any backup made first. Nothing r
 
 ### How to manually remove a lock
 
-A tree's lock is the one file `records\TREE.lock` in that tree. While it is there, every other command in that tree
-refuses (`REFUSED: a process of this tree is running: ...TREE.lock exists`). A command that ends normally removes
-its own lock; one that was killed, or ended by a forced shutdown, leaves it. No program removes another's lock:
-only you, by hand, and only once you are sure that nothing of that tree is running (decision log entry 759).
+A tree's lock is the one file `records\TREE.lock` in that tree. While it is there, every command that takes the lock
+refuses in that tree (`REFUSED: a process of this tree is running: ...TREE.lock exists`); a few take none (DEV's
+`Who_Uses.bat`, which only reads, and the environment scripts, section 0). A command that ends normally removes its
+own lock; one that was killed, or ended by a forced shutdown, leaves it. No program removes another's lock: only
+you, by hand, and only a lock you have identified as stale after the checks below. **A lock held by a command, or
+by a job it started, must never be removed while that command or job, or any worker of it, still runs** (decision
+log entry 759).
 
-1. **Ask Claude first, and remove nothing,** when the command ended with exit code 5 because a worker's handle
-   named another process (`THE TREE'S LOCK IS KEPT ... Do not remove the lock: ask Claude first`), or when you are
-   in any doubt. A lock file holding a line that begins `KEPT:` was kept on purpose (exit code 5): remove it only
-   after the checks below, and after asking if anything is unclear.
-2. **Read the lock file:** `type <the tree's folder>\records\TREE.lock`. Its first line says what took it, when,
-   and its process number, for example `research job; started 2026-12-07 18:59; process 18684; key ...`.
-3. **Check that nothing of that tree is running.** In Task Manager's Details view, with the Command line column
-   shown, look for any `python.exe` whose command line names that tree's folder, for the process number in the lock
-   file, and for the worker process numbers in the run's `APPLIED:` line. All must be gone. If one is still there,
-   wait; do not end it (the one exception is the owner-only overheating rule in section 8, "Worker processes").
-4. **A command of DEV that works on other trees holds their locks too:** `Install.bat` holds DEV's and the
-   destination's; `Copy_From_PROD.bat` DEV's, PROD's and the destination's; `Retire.bat` and `Restore.bat` those of
-   the trees they name. After one of them was killed, check each of those trees.
-5. **Delete that one file and nothing else,** then check:
-   `del <the tree's folder>\records\TREE.lock` and
-   `if exist <the tree's folder>\records\TREE.lock (echo LOCK PRESENT) else (echo NO LOCK)`.
-6. **Run the same command again.** A research job carries on from what was stored; a game it had not finished is
-   filled again.
+1. **Ask Claude first, and remove nothing,** whenever anything points to a process that could not be identified or
+   proved to have ended: the words `THE TREE'S LOCK IS KEPT`, a worker's handle naming another process, a window
+   that has not returned to the prompt, a lock file that cannot be read or looks incomplete, start lines missing or
+   incomplete (so that you cannot name every process of the run), or any doubt. This holds whatever the exit code
+   (an `Install.bat` or `Copy_From_PROD.bat` whose destination job kept its lock ends with 1, not 5) and whether or
+   not the lock file holds a `KEPT:` line: that line says the lock was kept on purpose, but its absence proves
+   nothing (writing it can fail).
+2. **Read the lock file:** go to the tree's folder and check where you are, then `type records\TREE.lock`:
+
+       cd /d T:\a_p_r_i_r_QA
+       cd
+       type records\TREE.lock
+
+   (the QA tree as an example; use the tree whose lock it is; `cd` must print that folder). Its first line says what
+   took it, when, and the process number of the command that took it, for example `research job; started
+   2026-12-07 18:59; process 18684; key ...`. For a job started by `Install.bat` or `Copy_From_PROD.bat` that number
+   is DEV's command, not the job's.
+3. **Check that every process of that run has ended.** From the run's own lines take the job's process number (the
+   `WORKERS:` line, `job process <number>`) and the worker numbers (the `APPLIED:` line, `processes ...`), with the
+   lock file's number. In Task Manager's Details view, with the Command line column shown, none of those numbers may
+   be there, and no `python.exe` whose command line names that tree's folder (a worker's command line need not name
+   the tree, so the numbers are what count). An empty or missing `APPLIED:` list is not a proof: with any number you
+   cannot account for, ask first. If one is still there, wait; never end a process to make this check pass (the one
+   exception is the owner-only overheating rule in section 8, "Worker processes").
+4. **The trees a command of DEV locks:** `Install.bat` DEV's and the destination's; `Copy_From_PROD.bat` DEV's,
+   PROD's and the destination's (one tree counted once); `Retire.bat` DEV's and every existing QA and PROD tree's,
+   whether or not it holds that method; `Restore.bat` DEV's and the destination's, if it is a tree. After one of
+   them was killed, check each of those trees by steps 1 to 3. **After an interrupted `Restore.bat`**, the
+   destination may lie under its own name, under `..._being_restored_<time>` or under `..._set_aside_<time>`, each
+   possibly with a lock: remove nothing and ask Claude first.
+5. **Delete only that one identified file,** from the tree's folder checked as in step 2 (no wildcard, nothing else
+   in `records\`, never the folder), then check:
+
+       del records\TREE.lock
+       if exist records\TREE.lock (echo LOCK PRESENT) else (echo NO LOCK)
+
+6. **What to run next depends on the command that left the lock.** For `Run_Research.bat`, `Run_Reports.bat`,
+   `Run_Results_Updater.bat` or `Backup.bat`: once the cause is put right, run the same command again (a research
+   job carries on from what was stored; a game it had not finished is filled again). For a command of DEV
+   (`Install.bat`, `Copy_From_PROD.bat`, `Retire.bat`, `Restore.bat`, `Create_Tree.bat`): follow the words it
+   printed (for example `The software is installed, but the QA tree's job did not finish cleanly ... run
+   Run_Research.bat --no-update in T:\a_p_r_i_r_QA`, or `THE INSTALL DID NOT FINISH ... run Install.bat QA again ...
+   Or put the tree back as it was: Restore.bat ...`), keep every backup it made, and if its words are missing or
+   unclear, ask Claude first before running anything again or restoring.
 
 ---
 

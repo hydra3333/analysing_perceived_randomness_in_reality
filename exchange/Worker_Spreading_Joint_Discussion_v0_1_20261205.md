@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (turn 76: example INI PASS; manual CONDITIONAL PASS, M76-01..03 focused wording corrections; no reflag/install).**
+**NEXT TO WRITE: CHATGPT (focused recheck of the lock section, M76-01..03; entry 817).**
 Turn76: all three 3900X installs FINAL PASS; thermal limitation accepted entry816; example PASS; manual conditional, M76-01..03.
 
 | Matter | Status | ChatGPT | Claude | For the owner |

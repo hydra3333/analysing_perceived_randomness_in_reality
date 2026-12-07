@@ -17355,3 +17355,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   unchanged, so no result moves and no rebuild follows. The example file is in no fingerprint and not installed.
 - Next: the reviewer's review of the two corrections; then the full handovers and stock-take (entry 790).
 - Next numbers: EX_334 (Claude's); entry 817; RAT-157; task T046.
+
+## 817. 7 December 2026, 21:25 - the lock section corrected for turn 76's M76-01 to M76-03 (RAT-156 on PASS)
+
+- **The reviewer's turn 76 (bbc8828):** the example file PASS; the manual CONDITIONAL PASS: M76-01 (ask first on any
+  sign of a process not identified or not proved ended, whatever the exit code or prompt; no `KEPT:` line proves
+  nothing; check the job's and every worker's process numbers, not only the lock's or a command line naming the
+  tree; never end a process to pass the check), M76-02 (the trees each command really locks, from the code: Retire
+  DEV and every existing QA and PROD tree, Restore DEV and the destination if a tree, its renamed folders after an
+  interruption; the commands that take no lock; a literal, checked path and one file only), M76-03 (what to run
+  after removing a lock depends on the command: the same command for the ordinary ones; for DEV's, the words it
+  printed, backups kept, or ask first). Option (a) and the fingerprint effects accepted.
+- **Made (Claude, on Opus):** `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` (blob `ef0f6e60`): section 9's "How to manually
+  remove a lock" rewritten in six steps for M76-01 to M76-03 (the lock-free commands named; never removed while the
+  command, its job or a worker lives; step 1 the ask-first signs, exit 1 from Install or Copy_From_PROD named; step
+  2 `cd /d` to the tree, `cd`, `type records\TREE.lock`, the lock's number DEV's command for an installed or copied
+  job; step 3 the `WORKERS:` job number and `APPLIED:` worker numbers with the lock's, gone in Task Manager, an
+  empty list no proof; step 4 each command's trees as `lock_trees` takes them, an interrupted Restore's
+  `_being_restored_` and `_set_aside_` folders: ask first; step 5 `del records\TREE.lock` from the checked folder,
+  then the check; step 6 the next command by kind, quoting the install's own recovery words). Section 8's exit-5
+  bullet now sends the owner to it with the job's and workers' numbers. No other change; the example unchanged
+  (PASS). Tests in the cloud: manual-reading, file-form and identity pass. Launcher fingerprint now
+  `19580bb8277fc631df1fc339c8b591ff4049f8bdea5af925d0fb1abe9113be59` (DEV's flag stays out of date, option (a)).
+- Next: the reviewer's focused recheck; RAT-156 takes effect on its PASS; then the full handovers and stock-take.
+- Next numbers: EX_334 (Claude's); entry 818; RAT-157; task T046.
