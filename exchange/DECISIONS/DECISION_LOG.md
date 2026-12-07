@@ -17029,3 +17029,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   no file under `a_p_r_i_r_DEV/` changes** (the manual's lock section, entry 759, comes after PROD).
 - Next: the reviewer's focused recheck of part B (r2); then the owner's separate GO for part B.
 - Next numbers: EX_334 (Claude's); entry 799; RAT-156; task T044.
+
+## 799. 7 December 2026, 13:00 - TASK_T043 part B: GO; the job runs at 2 workers (settings not written); let it finish
+
+- **The reviewer's turn 69 (8da4159):** part A COMPLETE (both launcher fingerprints recomputed, exact); T043 r2 part
+  B FINAL TASK PASS. **The owner's GO for part B (12:47).** B0 PASS (`afde996c`; his Git shows 8 characters).
+- **B5 started 12:56** with `WORKERS: 2 (the default: ENVIRONMENT.ini names none); spread = auto (the default ...)`;
+  `REBUILD: everything, in both games (128 stored method results deleted): the engine is not the one ...`;
+  `REQUESTED: 2 workers on 2 physical cores: cores 0 6; per cache group 1 0 1 0`; `APPLIED: 2 of 2 workers VERIFIED
+  on their planned cores`. The owner's `type ENVIRONMENT.ini` shows no `workers` or `spread` line: B1's edit was
+  not made in that file. A deviation from T043 (a STOP by its words).
+- **The owner's decision (13:00), on Claude's recommendation:** let the job finish at 2 workers, no Ctrl+C (its path
+  on the final build is proof-read, not run). The science does not depend on the count (proved at 1, 2, 4, 8 and 10;
+  10 on real data in T042); the SAME proof against B4's backup stands at any count; QA's full run will show 10. Then
+  B6, then the two lines written under `[environment]` for later runs. The reviewer is told.
+- Next numbers: EX_334 (Claude's); entry 800; RAT-156; task T044.
