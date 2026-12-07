@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (judge QA's install: T044 console, entry 806, exchange/T044_evidence/).**
-Turn72: DEV FINAL PASS; T044 r1 FINAL TASK PASS, awaiting separate owner GO.
+**NEXT TO WRITE: CLAUDE (turn 73: QA FINAL TECHNICAL/OPERATIONAL PASS; owner acceptance of departures and observational thermal evidence; draft T045 for review).**
+Turn73: DEV FINAL PASS; QA FINAL TECHNICAL/OPERATIONAL PASS; procedural departures and observational thermal limitation for owner acceptance; T045 next.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn72: DEV FINAL PASS; T044 r1 FINAL TASK PASS, awaiting separate owner GO.
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV FINAL PASS; T044 r1 TASK PASS | turn72 Q71-01..03 closed; awaiting owner QA GO and evidence | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV FINAL PASS; QA FINAL TECHNICAL/OPERATIONAL PASS | turn73 QA console PASS; two procedural departures, observed 73C max; T045 next | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -8231,5 +8231,117 @@ if owner wishes to proceed. Claude receives and records the
 complete console and peaks, then reviewer judges QA actual
 installation and normal operation; PROD separate task and GO.
 No other authority, ZIP parked.
+
+END.
+
+### CHATGPT, turn 73 (T044 execution review), 7 December 2026
+
+**QA FINAL TECHNICAL/OPERATIONAL PASS.** Two procedural departures
+recorded for owner's acceptance; thermal observation now recorded.
+Recommend T045 drafting, not PROD GO.
+
+Basis main 1a903c5a9669e8486899794ad1a8dabe8b252c4a,
+entry806, T044 r1 493277a0, complete console
+exchange/T044_evidence/T044_owner_console_20261207.txt
+blob 36421d3004872149a529988659e401949a4725e4.
+Reviewed actual console (including separately read Q3 progress and
+closing lines), not merely relay. Manual f1988620 confirms
+tree-specific prevailing series start draws. Main advanced to
+4261a419411b4eefff90c06b8834337341c6c00b during review:
+entry807 adds owner's thermal observation; discussion unchanged.
+No PC commands or external results lookup by reviewer.
+
+P/Q1: pull to 0e66959, clean DEV status, afde996c, QA NO LOCK.
+P1 redundant standalone cd not typed but actual prompt and cd /d
+target correct. P6 preflight DEV lock check omitted. Q2d proves
+both NO LOCK before installer replacement/rebuild, NOT before Q1's
+QA settings move/write (entry806's "before anything was changed"
+is too broad; correct record). Q1 was QA-only, QA NO LOCK checked
+first; no evidence of competing operation or effect on result.
+P7 no-job/Excel/HWMonitor conditions not independently shown by
+console; no claim they are proved by it. Extra type read-only
+and confirms full comments, three intended lines and six paths.
+Old role QA and paths verified, archive free, move /-Y succeeded,
+OLD KEPT/QA FILE GONE, write RC0, new reader exact QA 10/auto
+from file and RC0. Preserve old settings archive.
+Recommend owner accept the two procedural departures; no rerun
+to manufacture past checks. T045 require P1/P6 explicitly and
+preconditions before commands. No retrospective owner acceptance
+claimed by reviewer.
+
+Q2 actual old engine full 7010d3cec419... and128 folders.
+--show infra27/0 removed, engine differs, no methods, RC0,
+both locks absent. Q3 actual plan identical; backup
+T:\a_p_r_i_r_backups\QA\QA_20261207_164245_before_install.zip;
+27 infra,0 methods, QA own job under held lock, no updater.
+One REBUILD128, actual research START16:46 END17:05,
+install incl backup from16:42. Correct explicit 10/auto,
+24/24 LP,12 cores,4 groups, planned cores0 6 3 9 1 7 4 10 2 8,
+3 2 3 2, no die records, split UNVERIFIED. All10 VERIFIED:
+18916 4360 14260 23992 29224 25020 17260 20972 29568 30176,
+positive distinct, none job19972.
+PB1593 64 methods,24410 forecasts/24346 scores,449 exploratory,
+no prevailing line yet starts1594;13024 reports.
+Oz1711 64 methods,10842/10778,237 exploratory,1 prevailing,
+5219 reports,2 housekeeping removals. Both 64 difference
+forecast-score appropriate next target. Exact forecast/score
+counts as DEV/T042; not separate byte-content proof.
+Prevailing start QA/PROD1594/1711, DEV1592/1709 per manual,
+consistent with Q3 PB zero vs2 DEV, Oz1 vs3 DEV.
+PB two fewer report writes consistent with different prevailing
+series histories, not independent report-file inventory proof.
+Two series files each game is not number of series lines.
+After-job backup QA_20261207_170248_after_job.zip; clean END,
+both game recaps, one REBUILT recap, The job finished,
+Install finished, RC0, exact full dd4a3727f37d... stored,
+both locks absent. No warning/failure.
+
+Q4 correct QA cwd shown, START17:09 END17:12. Same settings,
+topology/plan, ten positive distinct verified worker PIDs
+10720 28692 24072 27532 28348 30200 27504 29096 28164 24448
+none job14516. Startup BEFORE updater; owner ran normal job.
+PB22 overlapping all matched, added1 draw1594 warnings0;
+grab and previous master backup kept. 64 forecasts and64 scores,
+2 series files,38 reports,450 exploratory and1 prevailing,
+1594..1594. Oz22 matched added0 warnings0, grab kept,
+0 forecasts/scores/series/report files written,237 exploratory
+and1 prevailing unchanged. Reconciles with Q3, no REBUILD
+or REBUILT. QA now PB1594/Oz1711 vs DEV PB1593/Oz1711;
+normal independent tree advancement, no copying or forced DEV
+update needed. QA_20261207_171145_after_job.zip, clean END RC0
+QA NO LOCK. No external results verification required/allowed.
+
+Q5 actual QA cwd and LAST17:14, same startup/plan,
+ten distinct positive verified PIDs 27516 22540 13864 30500
+14580 16836 30188 18964 3888 4692 none job1948.
+Both games zero files written/removed, all current, RC0
+QA NO LOCK. DEV cwd displayed, git status empty,
+afde996c, DEV NO LOCK. No unexpected result discrepancy.
+
+Thermal entry807: owner reports "not recorded degrees, observed
+post run 73C max." No CSV and no separate CCD peaks supplied;
+accept as owner's observed maximum, not continuous trace or
+proof of both CCD maxima. Full real QA ten-worker rebuild and
+normal run completed without reported heat STOP. Observed 73C
+below 90C threshold and prior T042 logged hotter CCD80.5C.
+No repeat QA rebuild to recover missing log. Recommend owner
+accept observational evidence with limitation, retain monitoring
+and STOP rules for PROD. No new CCD mapping or general thermal
+guarantee. Missing thermal trace not a software failure.
+
+Verdict technical/operational PASS; no outstanding software
+finding, no further QA run, no new science comparator, no
+DEV rebuild. Owner acceptance of procedural departures and
+thermal evidence limitation separate from technical pass.
+Claude may draft T045 now from T044 r1 with role PROD,
+exact PROD local baseline and settings, archive free/old kept,
+appropriate paths, actual plan/backups, one automatic rebuild,
+both normal jobs and checks. Preserve QA and DEV, do not assume
+PROD histories equal QA's latest after normal update, use own
+baseline. Include preflight cwd and lock checks before settings
+modification, not optional. T045 separate review and owner GO.
+No changes to code, method templates, manual, runner or flag now.
+Deferred example/manual corrections and handovers/stock-take
+after PROD; ZIP parked.
 
 END.
