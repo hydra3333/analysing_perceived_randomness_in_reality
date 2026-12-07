@@ -17470,3 +17470,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   about fifteen minutes). Claude raises them with the reviewer once the ZIP requirements are settled.
 - Nothing changed in `a_p_r_i_r_DEV/`; nothing is authorised on the owner's PC.
 - Next numbers: EX_334 (Claude's); entry 823; RAT-157; task T046.
+
+## 823. 7 December 2026, 23:50 - ZIP requirements v0.4: Claude's review waits for Fable (mid 8 December)
+
+- **The owner and the reviewer (23:46):** the three-way ZIP requirements discussion begins from the reviewer's
+  consolidated proposal v0.4, `exchange/ChatGPT_Two_PC_ZIP_Requirements_And_Proposal_v0_4_20261207.md` (commit
+  `1c7af42`, blob `56a08db6`; supersedes v0.3), with Claude asked for an independent, critical review, then U02 and
+  U03 to U08, unattended STOP last. Requirements only: no specification, build, install, migration or PC GO.
+- **Claude:** blob verified; only its section 11 read. Suggested Fable (High) for the review (a cold read of a
+  design). Proposed, then simplified at the owner's KISS question: one shared log
+  `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md` (entry 558 rules); the reviewer's paper the one
+  governing document; a status table of open or disputed items only (AGREED, OPEN, OWNER); Claude's turn 1 the
+  review, with a one-line pointer closing the parked parallel-runner turn 9; the owner relayed it to the reviewer.
+- **The owner (23:48):** "fable is unavailable until mid tomorrow so we'll defer further discussion until then."
+- Next numbers: EX_334 (Claude's); entry 824; RAT-157; task T046.
