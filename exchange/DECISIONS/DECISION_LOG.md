@@ -17129,3 +17129,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   refused 10 on the cloud's 2 processors; 2 read back).
 - Next: the reviewer's review of T044 r0; then the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 804; RAT-156; task T045.
+
+## 804. 7 December 2026, 15:35 - DEV FINAL OPERATIONAL PASS; TASK_T044 r1 for turn 71's Q71-01 to Q71-03
+
+- **The reviewer's turn 71 (db1eed5):** DEV FINAL OPERATIONAL PASS (turn 70's check closed; no more DEV run or
+  rebuild); T044 r0 CONDITIONAL TASK PASS: Q71-01 (look at the old QA settings and keep them with no risk of
+  replacement), Q71-02 (QA's baseline before the install; the stored engine and the locks after each step; the ten
+  process numbers checked), Q71-03 (the true order of a normal job's lines, start lines before each game's updater;
+  one meaning of STOP; the working folder checked before QA's updater runs).
+- **Written (Claude, on Opus):** `exchange/Claude_TASK_T044_QA_Install_Owner_Steps_r1_20261207.md` (blob 493277a0):
+  every command one at a time, each checked; STOP defined once (after a command: nothing further, the owner decides;
+  while running: interrupt only for heat or the owner's judgement, never Ctrl+C in Install, the owner-only rule);
+  the four start lines stated once with ten different positive numbers none the job's; P1-P7 preflight; Q1a the old
+  file's role and six paths looked at, Q1b-d the keeping place free, `move /-Y`, kept and gone checked, Q1e-g write,
+  `findstr`, DEV's reader, each with its code; Q2a-b QA's stored engine `7010d3cec419` and 128 folders, Q2c `--show`
+  (n above 0, no method line), Q2d no locks; Q3 the install's lines in order, both backup paths, Q3b the new engine
+  `dd4a3727f37d` stored, Q3c no locks, Q3d QA's own counts noted; Q4a `cd` to QA shown before `Run_Research.bat`,
+  Q4b its lines in their true order (start lines, then each game's updater and work), no REBUILD, Q4c no lock; Q5a-c
+  the folder, `Run_Reports.bat`, no lock; Q5d back to DEV, unchanged, no lock.
+- Next: the reviewer's focused recheck of T044 r1; then the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 805; RAT-156; task T045.

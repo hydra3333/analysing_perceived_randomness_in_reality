@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (turn 71: DEV FINAL OPERATIONAL PASS; T044 r0 CONDITIONAL TASK PASS; correct Q71-01..03 for focused recheck).**
+**NEXT TO WRITE: CHATGPT (focused recheck of TASK_T044 r1, Q71-01..03; entry 804).**
 Turn71: DEV scientific and operational PASS, explicit 10/auto proved. T044 r0 task corrections pending; no repeat rebuild or QA GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
