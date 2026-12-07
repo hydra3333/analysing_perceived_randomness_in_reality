@@ -17233,3 +17233,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - T045 r0 (entry 808, 4532a7d) was committed after turn 73's basis; its review is the reviewer's next.
 - Next: the owner's acceptance of the two departures and the thermal limitation; the reviewer's review of T045 r0.
 - Next numbers: EX_334 (Claude's); entry 810; RAT-156; task T046.
+
+## 810. 7 December 2026, 17:30 - the owner accepts T044's two departures and its thermal evidence, without rerun
+
+- **The owner (17:28), asked whether he accepts T044's two skipped preflight steps (P1's `cd` display, P6's first
+  `DEV NO LOCK`) and the 73 C after-run reading as QA's only temperature evidence, with no rerun:** "yes I accept
+  those". With turn 73, QA's install is closed. T045 requires P1 and P6 explicitly and asks for the HWMonitor CSV.
+- Next: the reviewer's review of T045 r0 (PROD); then the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 811; RAT-156; task T046.
