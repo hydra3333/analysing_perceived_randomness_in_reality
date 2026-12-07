@@ -17396,3 +17396,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   work parked (entry 649).
 - Next (entry 790): the full handovers and the stock-take, then a fresh Claude chat at the owner's word.
 - Next numbers: EX_334 (Claude's); entry 819; RAT-157; task T046.
+
+## 819. 7 December 2026, 21:55 - the stock-take and H-1 v43 (RAT-153); entry 790's work done
+
+- **Written (Claude, on Opus), as entry 790 set (installs first, then the full handovers and a stock-take):**
+  `exchange/Claude_Stock_Take_Multiprocessing_And_Worker_Spreading_v0_1_20261207.md`: what was asked and why, what was
+  delivered (multiprocessing RAT-140 to RAT-149, worker spreading RAT-154 to RAT-156, T042, T038, T043 to T045), what
+  it gained (the measured times and temperatures), the trees now (fingerprints, methods, draws, settings, backups),
+  what is open by design or not proved, the owner's optional housekeeping, how the process went, and what comes next.
+- **H-1 v43, RATIFIED on commit under RAT-153:** `doc/HANDOVER/Claude_Primary_Handover_H1_v43.md` (SHA-256
+  `17f93707274b9c27...`) and its blurb (SHA-256 `5c721b558f4bc5be...`): v42 with a new header, a new section 6 (the
+  state at 21:50; v42's kept as 6H) and a new section 8 item 0 (v42's kept as history); section 0's "not yet in any
+  tree" corrected; the blurb's stale path to H-1 v40 corrected. Supersedes H-1 v42. `doc/ROADMAP.md` stage 8 updated;
+  `exchange/CONTINUITY_NOW.md` points to H-1 v43.
+- Next: a fresh Claude chat at the owner's word (H-1 v43's blurb); the reviewer writes its H-2 when he asks.
+- Next numbers: EX_334 (Claude's); entry 820; RAT-157; task T046.

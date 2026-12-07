@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (closed on the 3900X, entry 818; full handovers and stock-take).**
+**NEXT TO WRITE: none (closed on the 3900X, entries 818, 819; the stock-take and H-1 v43 written).**
 Turn77: all three 3900X installs FINAL PASS; RAT-156 FINAL PASS and effective; DEV-only documentation, no reflag/install; handovers and stock-take next.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
