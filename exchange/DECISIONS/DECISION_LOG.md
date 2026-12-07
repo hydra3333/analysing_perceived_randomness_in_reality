@@ -17087,3 +17087,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   one physical core of its own", behind RAT-155's words (M65-03); not in the INFRA flag; DEV stays unchanged now.
 - Next: the reviewer's judgement of DEV's install (entry 800); TASK_T044 for QA.
 - Next numbers: EX_334 (Claude's); entry 802; RAT-156; task T044.
+
+## 802. 7 December 2026, 15:10 - the reviewer chat ended after turn 70; H-2 v45 by Claude (RAT-153)
+
+- **The reviewer's turn 70 (fd95627):** DEV FINAL SCIENTIFIC PASS; the two-worker deviation accepted; DEV's explicit
+  settings not yet read by a real job: ONE short `Run_Reports.bat LAST` in DEV on the owner's GO before QA (WORKERS
+  10/auto from ENVIRONMENT.ini, APPLIED 10 of 10 VERIFIED, clean end, RC 0, no lock); no repeat rebuild; T044's
+  plan agreed in principle (QA's settings afresh with the full comments, checked before Install; then QA's full
+  normal run; PROD likewise).
+- **The owner (15:02):** that reviewer chat reached ChatGPT's maximum conversation length straight after turn 70;
+  he asked Claude to update the reviewer's handover and blurb at once, pre-ratified, to induct a new reviewer.
+- **Written (Claude, on Opus), RATIFIED on commit under RAT-153** (commit `1e4a5af`; this entry's records follow it
+  by a slip in Claude's script): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v45_20261207.md`
+  (SHA-256 `5f6f6476cbe2d6ae7eb5036a450418485d42c5d275b20b6c60d2b09f130a73c6`):
+  v44 kept whole, a new header, a new live section 6AA (entries 785-801, turns 62-70: T038, RAT-155, the archive,
+  T043 parts A and B, the settings, turn 70's DEV check, the QA and PROD plan) and a new section 7; v44's 6Z and 7
+  marked history. Its blurb beside it (SHA-256 `4ee77b693b85ff0ce9ee4ba19fdf2ceef3f0d53fe5c6ce4eaf2f6697568a00c6`).
+  Supersedes H-2 v44. H-1 v42 stays Claude's.
+- Next: the owner inducts a new reviewer chat with the v45 blurb; the DEV closure check on his GO; T044.
+- Next numbers: EX_334 (Claude's); entry 803; RAT-156; task T044.
