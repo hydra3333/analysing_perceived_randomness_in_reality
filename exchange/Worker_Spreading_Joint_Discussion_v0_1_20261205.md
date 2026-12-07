@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (record T043 Part A accepted, Part B FINAL TASK PASS; obtain owner's separate B GO, relay proof).**
+**NEXT TO WRITE: CHATGPT (judge DEV's install: T043 part B RESULT SAME at 2 workers; entry 800, exchange/T043_evidence/).**
 Turn69: independently reconciled launcher fingerprint; Part A COMPLETE; Part B r2 FINAL TASK PASS. No run GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |

@@ -17044,3 +17044,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   10 on real data in T042); the SAME proof against B4's backup stands at any count; QA's full run will show 10. Then
   B6, then the two lines written under `[environment]` for later runs. The reviewer is told.
 - Next numbers: EX_334 (Claude's); entry 800; RAT-156; task T044.
+
+## 800. 7 December 2026, 13:55 - TASK_T043 part B: DEV rebuilt by the new engine; RESULT: SAME
+
+- **The owner's console, kept whole:** `exchange/T043_evidence/` (two files, as he pasted them; commit `3b7d2a2`
+  carried them alone, by a slip in Claude's script, and this commit the records). B2: stored engine
+  `7010d3cec4198ff4...`, `VARIANT FOLDERS: 128`, `NO LOCK`. B4:
+  `T:\a_p_r_i_r_backups\DEV\DEV_20261207_125045_on_demand.zip`, `RC 0`, `BACKUP CHECK: OK`, `RC 0`. B5 (12:56 to
+  13:46, **2 workers**, entry 799): the everything `REBUILD:` line (128 deleted); `APPLIED: 2 of 2 workers VERIFIED
+  on their planned cores (processes 6832 3652)`; POWERBALL 24410 forecasts, 24346 scores, 2 and 449 OV-1 tables,
+  13026 report files; OZLOTTO 10842, 10778, 3 and 237, 5219 report files, and "2 report files that the records no
+  longer give were removed" (the reporting part's housekeeping); no method failed, no warning; the after-job backup
+  `DEV_20261207_134420_after_job.zip`; `REBUILT (said again)` the one rebuild; `The job finished.`; `RC 0`. B6: a
+  first run with the placeholder left in by a slip was `REFUSED ... not found ... Nothing was changed. RESULT: NOT
+  COMPARED.` (`RC 2`; read-only); rerun with the path:
+- **`RESULT: SAME`, `RC 0`, `NO LOCK`.** Engines `7010d3cec419` (backup) and `dd4a3727f37d` (DEV); the same Python
+  3.15.2 and packages in both; methods 64 and 64, `missing 0, unexpected 0, changed 0`; each game's accepted results
+  the same file (version 8; POWERBALL through 1593, OZLOTTO through 1711); POWERBALL forecasts 24410 and scores
+  24346, OZLOTTO 10842 and 10778, OV-1 2, 449, 3 and 237 lines, all `missing 0, unexpected 0, changed 0`; `TIME`,
+  `COMPUTED_IN` and `RESULTS_FILE` on every forecast and score line, `AUDIT_SPLIT` on every OV-1 line, `MADE_LATER`
+  on 53 OZLOTTO forecasts (allowed: made again with the result now on file). **The counts are T042's exactly.**
+- **Deviation:** the rebuild ran at 2 workers, not 10 (B1's lines not in DEV's `ENVIRONMENT.ini`); the science is
+  count-independent (proved), so the SAME proof stands. DEV's `ENVIRONMENT.ini` is to be written afresh from the
+  example with `workers = 10` and `spread = auto` made live (the owner's direction: the full comments), the old
+  file kept outside the tree. Temperatures: the owner's peaks to come.
+- Next: the reviewer judges DEV's install; then TASK_T044 (QA: `Install.bat QA` and a full normal run), on its GO.
+- Next numbers: EX_334 (Claude's); entry 801; RAT-156; task T044.
