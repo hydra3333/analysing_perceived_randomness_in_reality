@@ -16876,3 +16876,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's check of the words; the owner's ratification (RAT-155); then the INFRA flag in DEV, Claude's
   full handover update and a fresh Claude chat (entry 784); then DEV, a full normal QA run, PROD, each on its own GO.
 - Next numbers: EX_334 (Claude's); entry 789; RAT-155; task T043.
+
+## 789. 7 December 2026, 10:41 - the owner accepts P63-01 without rerun
+
+- **The owner's decision (10:41), on both AIs' recommendation:** the runner's `; echo "RC $?"` appended to the two
+  `git status` commands of TASK_T038 (a disclosed addition to the commands as written) is accepted; no rerun. With
+  entry 788, TASK_T038 part A is closed. Future tasks put such a check in the literal command if it is wanted.
+- Next numbers: EX_334 (Claude's); entry 790; RAT-155; task T043.
