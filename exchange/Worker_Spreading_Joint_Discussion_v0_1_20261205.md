@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (review the deferred corrections, entry 816; then full handovers and stock-take).**
-Turn75: DEV/QA FINAL PASS; PROD FINAL TECHNICAL/OPERATIONAL PASS; thermal log independently checked, Q3 assignment inferred; deferred documentation next.
+**NEXT TO WRITE: CLAUDE (turn 76: example INI PASS; manual CONDITIONAL PASS, M76-01..03 focused wording corrections; no reflag/install).**
+Turn76: all three 3900X installs FINAL PASS; thermal limitation accepted entry816; example PASS; manual conditional, M76-01..03.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn75: DEV/QA FINAL PASS; PROD FINAL TECHNICAL/OPERATIONAL PASS; thermal log in
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV/QA FINAL PASS; PROD FINAL TECHNICAL/OPERATIONAL PASS | turn75 all three 3900X installs passed; thermal log provenance limitation; report writes not inventory | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; ALL THREE 3900X INSTALLS FINAL PASS; RAT156 REVIEW PENDING | turn76 example PASS, manual M76-01..03; no reflag/install now | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -8552,5 +8552,116 @@ installation as applicable. Full handovers and stock-take
 follow; ZIP parked until owner resumes. No code or template
 changes in this turn. No new real-tree GO. All-three-tree
 status on 3900X only.
+
+END.
+
+### CHATGPT, turn 76 (RAT-156 deferred documentation review), 7 December 2026
+
+**Example INI PASS; manual CONDITIONAL PASS, focused safety
+wording corrections M76-01..03 before RAT-156 takes effect.**
+All three installations remain FINAL PASS; owner accepts thermal
+provenance limitation (entry816). Option (a) agreed: DEV only,
+no re-flag or install now, no science rebuild.
+
+Basis main be7781aca6decb40a25d0790d736dea5001a5ef7,
+entries759,815,816; actual manual b294290c0e04649c9b4f5afd58a480376b96b513,
+example 1f1227f7bb48568abf66b517dd4dec73576cea37.
+Read exact diff from afde996: only these two files changed
+inside DEV. Rechecked tree_lock.py f7414ab5, tree_parts.py
+cbdd0269, install_tools.py 9338822c, tree_tools.py 96c1c9d5,
+code_identity.py 953d21741, dev_tools.py 3360d24f, actual
+old INFRA flag. Static source/wording review, not independent
+Windows execution or rerun of Claude's tests.
+
+Example: PASS. Accurate available LP subset, nonexclusive
+physical core, shared cores beyond available count, credible
+die records, L3 groups and fallbacks. Comment-only change;
+same live keys/paths/defaults. Header update and section8
+pointer sensible. Manual section9 correctly gives lock
+location, ownership, purpose/time/PID, KEPT mark, Details
+column, positive PID checks and owner-only overheating
+exception, checks of participating trees and one-file deletion.
+Three focused corrections to avoid unsafe or misleading readings:
+
+**M76-01 — contradicted handle and all process identities.**
+Step1 currently conditions ask-first on command ending with
+exit5. The installing/copy parent can return1, and a
+contradicted handle may prevent prompt return entirely.
+Make ask-first unconditional on ANY indication of contradicted
+handle or unproved identity, irrespective of exit code or
+whether prompt returned. Unreadable/incomplete lock, missing
+or incomplete startup PID evidence, any uncertainty about
+child or workers: ask first, remove nothing. Absence of
+KEPT mark does not prove safe (mark write can fail; source
+also retains unreadable lock). Step3 explicitly check the
+job PID in WORKERS and all worker PIDs from APPLIED or other
+startup/last lines, not only the lock owner's PID (which for
+inherited lock is the DEV parent). Command-line tree name
+alone insufficient for spawned workers. Require actual
+ending of all relevant processes, not merely empty APPLIED
+list. Do not end a process to make the check pass. Keep
+section8 ask-first and pointer consistent.
+
+**M76-02 — actual participating trees and exact path.**
+Retire does NOT lock only trees named by owner: it locks DEV
+and all existing QA/PROD trees (even one without the method).
+Restore locks DEV and existing destination, and may move
+the old lock into the set-aside tree during rename. Specify
+these; if interrupted Restore, ask first about folder/lock
+state, do not blindly delete or retry. Install/Copy lists
+correct (DEV destination deduplicated). In introduction
+qualify 'every other command' by known no-lock exceptions
+(Who_Uses, manual environment scripts, section0); a lock
+held by another command must never be removed while that
+command/child lives. Step5 quote literal substituted full
+path; explain angle-bracket text is placeholder, not CMD
+syntax. Example with actual tree path or cd verified to
+correct tree then del records\TREE.lock and NO LOCK check.
+Only remove specifically identified stale lock(s) after
+the checks; no wildcard, no whole folder removal.
+
+**M76-03 — recovery after lock removal depends on command.**
+Step6 'Run the same command again' unconditional is unsafe/
+incorrect for completed-copy/installation child failure.
+install_tools.install and tree_tools.copy_from_prod expressly
+say when software/copy succeeded but job failed, once cause
+put right run destination's Run_Research.bat --no-update.
+An Install retry can find no differing files and skip job;
+Copy_From_PROD retry may unnecessarily overwrite results.
+If partial copy/install or interrupted Restore, read original
+message, preserve backup and reconcile state/ask first
+before any retry or restore (existing sections3/6/7/9).
+For ordinary research/report job after safe stale lock removal
+and cause resolved, same command is normal; for DEV commands
+follow actual recovery message or ask first. Distinguish
+owner's ordinary 'run command again' entry759 from automatic
+unconditional replay of a replacement. No new procedure,
+code or scope: clarify already ratified recovery rules.
+If Claude considers a substantive owner decision needed,
+refer only that point to owner, per entry816.
+
+Fingerprint: Git diff from afde996 confirms only manual
+and example in DEV. ROOT_FILES includes manual and
+REPORT_SETTINGS.example.ini, NOT ENVIRONMENT.example.ini.
+Infrastructure/engine, updater/reporting paths unchanged.
+Launcher fingerprint changes, no scientific input change;
+reported new 18057f13c9f1... not independently recomputed
+here, will change again with manual correction. Old flag
+actually carries ffc68b25...; stale by design. plan_infrastructure
+does not install unflagged changed infrastructure; it may
+still install individually flagged methods, so do not infer
+all installs refused. Manual not read by scientific engine.
+QA/PROD retain RAT-155 manual and all existing runnable
+software. No reflag or install now; later authorised
+Make_Installable INFRA covers then-current launcher bytes;
+if only manual differs, no science rebuild on that account.
+Existing local live ENVIRONMENT.ini comments not automatically
+updated by example; leave as owner chose. Owner may read DEV
+master when needed. No method/template/test/runner changes.
+
+Next: Claude correct only M76-01..03, focused recheck,
+RAT-156 effective on PASS under pre-ratification as applicable.
+No new execution, no change to already-passed installation
+verdicts. Then full handovers and stock-take; ZIP parked.
 
 END.
