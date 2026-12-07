@@ -17218,3 +17218,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `Run_Reports.bat`; Q5d back in DEV, unchanged, no DEV or QA lock. The HWMonitor CSV asked for.
 - Next: the reviewer's judgement of QA (entry 806) and review of T045 r0; then the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 809; RAT-156; task T046.
+
+## 809. 7 December 2026, 17:45 - QA FINAL TECHNICAL/OPERATIONAL PASS (reviewer turn 73); a correction to entry 806
+
+- **The reviewer's turn 73 (bef4a2d):** QA FINAL TECHNICAL/OPERATIONAL PASS on the owner's console; entry 807's
+  temperature noted. Recommends that the owner accept T044's two procedural departures (P1's `cd` display and P6's
+  `DEV NO LOCK` not typed in the preflight) and the limitation of the thermal evidence (73 C observed after the run,
+  no CSV); no rerun to make up past checks; T045 to require P1 and P6 explicitly (r0 does).
+- **Correction to entry 806 (the reviewer's):** "Q2d later showed `DEV NO LOCK` before anything was changed" is too
+  broad: Q2d showed both trees unlocked before the install's replacement and rebuild, **not** before Q1 moved and
+  wrote QA's settings file. Q1 touched QA alone, after `QA NO LOCK` was checked; nothing suggests a competing
+  command or any effect on the result. P0/P7's conditions (no job, Excel closed, HWMonitor) are the owner's word, not
+  shown by the console.
+- T045 r0 (entry 808, 4532a7d) was committed after turn 73's basis; its review is the reviewer's next.
+- Next: the owner's acceptance of the two departures and the thermal limitation; the reviewer's review of T045 r0.
+- Next numbers: EX_334 (Claude's); entry 810; RAT-156; task T046.

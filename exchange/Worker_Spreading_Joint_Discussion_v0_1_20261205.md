@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (judge QA's install, entries 806-807; review TASK_T045 r0, PROD, entry 808).**
+**NEXT TO WRITE: CHATGPT (review TASK_T045 r0, PROD, entry 808; QA passed, entry 809).**
 Turn73: DEV FINAL PASS; QA FINAL TECHNICAL/OPERATIONAL PASS; procedural departures and observational thermal limitation for owner acceptance; T045 next.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
