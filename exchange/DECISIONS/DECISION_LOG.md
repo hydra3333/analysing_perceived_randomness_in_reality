@@ -17159,3 +17159,37 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   expected. QA's installation is judged only on the owner's console and peaks.
 - Next: the owner's GO for T044 r1; his console to Claude; the reviewer judges QA; then PROD's task.
 - Next numbers: EX_334 (Claude's); entry 806; RAT-156; task T045.
+
+## 806. 7 December 2026, 17:20 - TASK_T044: QA installed; its full normal run clean at 10 workers
+
+- **The owner's GO (16:37)** for T044 r1, and his console (kept whole: `exchange/T044_evidence/T044_owner_console_
+  20261207.txt`). **Preflight:** pull to `0e66959`; DEV's status empty; `afde996c`; `QA NO LOCK`. Two small
+  departures: P1's `cd` display and P6 (`DEV NO LOCK`) were not typed (the prompt showed DEV's folder; Q2d later
+  showed `DEV NO LOCK` before anything was changed); one extra read-only `type` of QA's new settings file.
+- **Q1:** the old QA file: `role = QA` and exactly the six paths (Create_Tree's form); `ARCHIVE FREE`; `move /-Y`
+  `1 file(s) moved.`; `OLD KEPT`, `QA FILE GONE`; `QA ENVIRONMENT.ini WRITTEN`, `RC 0`; `findstr` role QA, 10,
+  auto, the six paths; `QA SETTINGS: QA 10 auto from ENVIRONMENT.ini / from ENVIRONMENT.ini T:\a_p_r_i_r_QA`,
+  `RC 0`. **Q2:** stored engine `7010d3cec419...`; `QA VARIANT FOLDERS: 128`; `--show`: 27 infrastructure files, 0
+  removed, the engine differs, no method line, `RC 0`; no locks.
+- **Q3 (16:42 to 17:05):** the same plan; `QA_20261207_164245_before_install.zip`; 27 files, 0 methods; QA's job:
+  REBUILD everything (128); `WORKERS: 10 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini)`, job 19972;
+  the 3900X layout and plan; `APPLIED: 10 of 10 workers VERIFIED` (ten different numbers, none the job's);
+  POWERBALL through 1593: 24410 forecasts, 24346 scores, 449 exploratory OV-1 tables, 13024 report files, "prevailing
+  OV-1: starts at draw 1594; no line yet"; OZLOTTO through 1711: 10842, 10778, 237 exploratory, 1 prevailing table,
+  5219 report files, the same 2 housekeeping removals as DEV; no failure or warning;
+  `QA_20261207_170248_after_job.zip`; the one REBUILT recap; `The job finished.`; `Install finished: ...`; `RC 0`.
+  Then the new engine `dd4a3727f37d...` stored; no locks. **Counts:** forecasts and scores are DEV's exactly; QA's
+  prevailing OV-1 series are shorter than DEV's (POWERBALL none yet against 2 lines; OZLOTTO 1 against 3) and its
+  POWERBALL reports 2 fewer: the prevailing series counts each method from the tree's own establishment draws
+  (`IN_PLACE_SINCE`, per tree; the manual, section 3), and a rebuild does not change those (DEV's comparison).
+  For the reviewer to judge.
+- **Q4 (17:09 to 17:12), `cd` shown `T:\a_p_r_i_r_QA` first:** `Run_Research.bat` (normal, the updater): the four
+  start lines, 10 of 10 VERIFIED (job 14516); `[MASTER] POWERBALL: checked 22 overlapping draws (all matched), added
+  1 (1594..1594), warnings 0`; POWERBALL through 1594, 64 scores and 64 forecasts, prevailing OV-1 now 1594 to
+  1594; `[MASTER] OZLOTTO: checked 22 ... added 0, warnings 0`, nothing new; no REBUILD; the job's backup
+  `QA_20261207_171145_after_job.zip`; `The job finished.`; `RC 0`; `QA NO LOCK`. QA now holds POWERBALL draw 1594;
+  DEV still 1593 (DEV's own next job would fetch it).
+- **Q5:** `Run_Reports.bat` (LAST): 10 of 10 VERIFIED (job 1948); nothing to remake; every report made and current;
+  `RC 0`; `QA NO LOCK`. Back in DEV: its folder; status empty; `afde996c`; `DEV NO LOCK`.
+- Temperatures: the owner's peaks to come. Next: the reviewer judges QA's install; then TASK_T045 (PROD).
+- Next numbers: EX_334 (Claude's); entry 807; RAT-156; task T045.
