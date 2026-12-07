@@ -17379,3 +17379,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `19580bb8277fc631df1fc339c8b591ff4049f8bdea5af925d0fb1abe9113be59` (DEV's flag stays out of date, option (a)).
 - Next: the reviewer's focused recheck; RAT-156 takes effect on its PASS; then the full handovers and stock-take.
 - Next numbers: EX_334 (Claude's); entry 818; RAT-157; task T046.
+
+## 818. 7 December 2026, 21:35 - RAT-156 in effect (reviewer turn 77); worker spreading on the 3900X closed
+
+- **The reviewer's turn 77 (99b60aa):** FINAL MANUAL PASS; M76-01 to M76-03 CLOSED; the example file's PASS stands;
+  **RAT-156 takes effect under the owner's pre-ratification (entry 816)**; option (a) stands (DEV-only, no re-flag or
+  install now); all three 3900X installs FINAL PASS; no further technical work on worker spreading on the 3900X.
+- **The manual's header (status words only):** RAT-156 now "ratified ... on the reviewer's FINAL MANUAL PASS (turn
+  77)". Manual blob `249d3f87`; launcher fingerprint
+  `ac7575b5be0c06f98919b17f02a7d1cf64d97441822c0a6da35bfe6c79bf1266` (DEV's flag stays out of date by design:
+  the next `Make_Installable.bat INFRA` before any install carries the manual to QA and PROD; no rebuild on its
+  account).
+- **Closed:** the multiprocessing build (RAT-140 to RAT-149) and worker spreading (RAT-154 to RAT-156) are built,
+  qualified (T034 to T042, T038) and installed in DEV, QA and PROD on the 3900X (entries 800, 806, 812), at
+  `workers = 10`, `spread = auto`. Open by design: the i5-4670's final acceptance (C7, deferred); ZIP and the two-PC
+  work parked (entry 649).
+- Next (entry 790): the full handovers and the stock-take, then a fresh Claude chat at the owner's word.
+- Next numbers: EX_334 (Claude's); entry 819; RAT-157; task T046.

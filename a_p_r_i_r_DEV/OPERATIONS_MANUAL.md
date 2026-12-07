@@ -34,8 +34,8 @@ lines, recommended counts and the times measured on real data in TASK_T042; the 
 by hand in every tree, sections 5 and 8; the Ctrl+C advice and the Excel note of the joint proof-read, entry 780)
 **are ratified by the owner, RAT-155 (entry 794),** after the reviewer's FINAL TECHNICAL PASS of TASK_T038 (entry
 788) and FINAL MANUAL PASS (turn 67, entry 793). **Section 9's "How to manually remove a lock"** (entry 759) and
-its pointer in section 8 were **pre-ratified by the owner, RAT-156 (entry 816), to take effect on the reviewer's
-PASS.**
+its pointer in section 8 are **ratified by the owner, RAT-156 (entries 816 and 818),** on the reviewer's FINAL
+MANUAL PASS (turn 77).
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
