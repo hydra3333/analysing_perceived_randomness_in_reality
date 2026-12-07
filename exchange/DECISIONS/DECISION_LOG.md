@@ -17327,3 +17327,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   rebuilt.
 - Next: the owner's acceptance of the thermal provenance limitation; the propagation choice; then the drafts.
 - Next numbers: EX_334 (Claude's); entry 816; RAT-156; task T046.
+
+## 816. 7 December 2026, 21:05 - the deferred corrections made in DEV, pre-ratified as RAT-156; no propagation now
+
+- **The owner (20:44):** "yes to (a) as you recommended. pre-ratified. 1.yes 2. yes (a)". So: (1) he accepts that
+  entry 813's HWMonitor log is matched to T045's Q3 by inference only, with no rerun; (2) option (a): the two
+  corrections made in DEV only, no re-flag and no install now; QA and PROD keep the RAT-155 manual until the next
+  real install, whose `Make_Installable.bat INFRA` carries them. **RAT-156: the owner pre-ratifies the corrections'
+  words, to take effect on the reviewer's PASS** (Claude's reading of "pre-ratified"; a change of substance in
+  review goes back to him).
+- **Made (Claude, on Opus), in `a_p_r_i_r_DEV/`:**
+  `OPERATIONS_MANUAL.md` (blob `b294290c`): a new section 9 subsection "How to manually remove a lock" (entry 759):
+  what the lock is; ask first, remove nothing, for exit 5 with a handle naming another process or in any doubt; a
+  `KEPT:` line means kept on purpose; read the lock file (its purpose, start, process number); Task Manager Details
+  with the command line, the lock's process and the `APPLIED:` workers all gone, never ended but by the owner-only
+  overheating rule; DEV's commands that hold other trees' locks (Install: DEV and destination; Copy_From_PROD: DEV,
+  PROD, destination; Retire and Restore: the trees they name, from `lock_trees`); delete that one file and check;
+  run the same command again. Section 8's exit-5 bullet points to it (and was rewrapped). The header: RAT-156 named,
+  and its stale "installed in no tree until the proof stage" replaced by the installs of entries 800, 806 and 812.
+  `ENVIRONMENT.example.ini` (blob `1f1227f7`): the `spread` comment brought into line with RAT-155's words (the
+  available logical processors of one physical core, one worker to a core as far as the allowed cores go, then
+  shared; chiplets only on credible records; no exclusivity; the left-alone cases in full; the manual named).
+  Checks in the cloud: the manual-reading, file-form and settings-example tests pass.
+- **Fingerprint effects:** the launcher fingerprint (the manual is in `ROOT_FILES`) is now
+  `18057f13c9f1bccf161a7166ce7e2cd504275a6dfd1600d8cefa427f57f6bbb3`; DEV's flag (`afde996`, launchers `ffc68b25...`)
+  is out of date until the next `Make_Installable.bat INFRA`; the engine, updater and reporting fingerprints are
+  unchanged, so no result moves and no rebuild follows. The example file is in no fingerprint and not installed.
+- Next: the reviewer's review of the two corrections; then the full handovers and stock-take (entry 790).
+- Next numbers: EX_334 (Claude's); entry 817; RAT-157; task T046.

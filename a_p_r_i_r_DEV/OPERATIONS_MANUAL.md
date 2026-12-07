@@ -28,12 +28,14 @@ RAT-140 to RAT-142, slice S6: section 0's process rule, section 1's exit codes, 
 line, section 8's "Worker processes", section 9's new messages and exit codes 3 to 5, section 10's file form with
 its notes on opening the files and on the updater's exception, RAT-148, and Appendix B's `Run_Reports.bat`) are
 **ratified by the owner, RAT-149 (entry 694),** after the reviewer's FINAL PASS of slice S6 (entry 693). They
-describe the build as it passed review; it is installed in no tree until the proof stage (C05) has passed, and its
-timing figures are measured then. **The words for worker spreading** (RAT-154: section 8's `spread` setting, start
+describe the build as it passed review, installed with worker spreading in DEV, QA and PROD on 7 December 2026
+(entries 800, 806 and 812). **The words for worker spreading** (RAT-154: section 8's `spread` setting, start
 lines, recommended counts and the times measured on real data in TASK_T042; the `workers` and `spread` lines written
 by hand in every tree, sections 5 and 8; the Ctrl+C advice and the Excel note of the joint proof-read, entry 780)
 **are ratified by the owner, RAT-155 (entry 794),** after the reviewer's FINAL TECHNICAL PASS of TASK_T038 (entry
-788) and FINAL MANUAL PASS (turn 67, entry 793).
+788) and FINAL MANUAL PASS (turn 67, entry 793). **Section 9's "How to manually remove a lock"** (entry 759) and
+its pointer in section 8 were **pre-ratified by the owner, RAT-156 (entry 816), to take effect on the reviewer's
+PASS.**
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -975,16 +977,16 @@ the same order as before, so the results are the same at any number of workers.
   A forced power-off can affect files anywhere on the PC. Either way it is a STOP, not a completed job: before any
   further job, confirm how the command actually ended (its last lines, if any survived, and the tree's lock), and
   do not wait for a reply to protect the PC.
-- **If a worker cannot be proved to have ended**, the command keeps the tree's lock and marks it, says `THE TREE'S
-  LOCK IS KEPT`, and ends with exit code 5. One rare case of this (RAT-154): a worker's process handle names
-  another process than the worker that started. The command then sets nothing, sends nothing and ends nothing
-  through that handle; it keeps and marks the lock at once, so that even a second Ctrl+C cannot release it; and its
-  window may not return to the prompt by itself, because Python itself waits on that handle as it exits. In that
-  case **do not remove the lock: ask Claude first**, with the command's last lines. Otherwise: look in Task Manager
-  (the Details view, with the command line column) for a `python.exe` of that tree; when you are sure none is
-  running, delete `records\TREE.lock` by hand and run the command again; if in any doubt, ask first. An `Install.bat` or
-  `Copy_From_PROD.bat` whose destination job ends so keeps its own lock on that tree too, says so, and itself ends with
-  exit code 1 (done, but the destination's job did not finish cleanly).
+- **If a worker cannot be proved to have ended**, the command keeps the tree's lock and marks it, says `THE TREE'S LOCK
+  IS KEPT`, and ends with exit code 5. One rare case of this (RAT-154): a worker's process handle names another process
+  than the worker that started. The command then sets nothing, sends nothing and ends nothing through that handle; it
+  keeps and marks the lock at once, so that even a second Ctrl+C cannot release it; and its window may not return to the
+  prompt by itself, because Python itself waits on that handle as it exits. In that case **do not remove the lock: ask
+  Claude first**, with the command's last lines. Otherwise: look in Task Manager (the Details view, with the command
+  line column) for a `python.exe` of that tree; when you are sure none is running, delete `records\TREE.lock` by hand
+  (section 9, "How to manually remove a lock") and run the command again; if in any doubt, ask first. An `Install.bat`
+  or `Copy_From_PROD.bat` whose destination job ends so keeps its own lock on that tree too, says so, and itself ends
+  with exit code 1 (done, but the destination's job did not finish cleanly).
 - **The results do not depend on the number of workers or where they run**: the build was made so, and was proved
   so, by the project's comparison rules, at 1, 2 and 4 workers on both games (the proof stage, C05) and, placed, at
   2, 4, 8 and 10 workers on invented trees and at 10 on real data (RAT-154's qualification, TASK_T042). Its
@@ -1045,6 +1047,32 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `Run_Results_Updater.bat` | done (or nothing new) | a check failed | STOP | refused | - | - |
 | `compare_science_with_backup.py` (DEV) | SAME | DIFFERENT | not compared | - | - | - |
 | DEV's commands | done | done, but the destination's job did not finish cleanly (`Make_Installable`: not everything flagged; `Who_Uses`: no method uses that helper, not a failure) | refused, or failed part way | - | - | - |
+
+### How to manually remove a lock
+
+A tree's lock is the one file `records\TREE.lock` in that tree. While it is there, every other command in that tree
+refuses (`REFUSED: a process of this tree is running: ...TREE.lock exists`). A command that ends normally removes
+its own lock; one that was killed, or ended by a forced shutdown, leaves it. No program removes another's lock:
+only you, by hand, and only once you are sure that nothing of that tree is running (decision log entry 759).
+
+1. **Ask Claude first, and remove nothing,** when the command ended with exit code 5 because a worker's handle
+   named another process (`THE TREE'S LOCK IS KEPT ... Do not remove the lock: ask Claude first`), or when you are
+   in any doubt. A lock file holding a line that begins `KEPT:` was kept on purpose (exit code 5): remove it only
+   after the checks below, and after asking if anything is unclear.
+2. **Read the lock file:** `type <the tree's folder>\records\TREE.lock`. Its first line says what took it, when,
+   and its process number, for example `research job; started 2026-12-07 18:59; process 18684; key ...`.
+3. **Check that nothing of that tree is running.** In Task Manager's Details view, with the Command line column
+   shown, look for any `python.exe` whose command line names that tree's folder, for the process number in the lock
+   file, and for the worker process numbers in the run's `APPLIED:` line. All must be gone. If one is still there,
+   wait; do not end it (the one exception is the owner-only overheating rule in section 8, "Worker processes").
+4. **A command of DEV that works on other trees holds their locks too:** `Install.bat` holds DEV's and the
+   destination's; `Copy_From_PROD.bat` DEV's, PROD's and the destination's; `Retire.bat` and `Restore.bat` those of
+   the trees they name. After one of them was killed, check each of those trees.
+5. **Delete that one file and nothing else,** then check:
+   `del <the tree's folder>\records\TREE.lock` and
+   `if exist <the tree's folder>\records\TREE.lock (echo LOCK PRESENT) else (echo NO LOCK)`.
+6. **Run the same command again.** A research job carries on from what was stored; a game it had not finished is
+   filled again.
 
 ---
 
