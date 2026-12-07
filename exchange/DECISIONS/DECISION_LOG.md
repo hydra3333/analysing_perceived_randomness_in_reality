@@ -17431,3 +17431,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **For the new Claude chat:** H-1 v43 (entry 819) and its blurb remain Claude's handover; read the decision log from
   entry 819 on, and this entry, before the first reply. The reviewer's handover in force is H-2 v46.
 - Next numbers: EX_334 (Claude's); entry 821; RAT-157; task T046.
+
+## 821. 7 December 2026, 23:30 - the owner accepts Claude's takeover; the i5 a second, independent PROD
+
+- **The owner (23:22), after the reviewer assessed Claude's first reply favourably:** "I accept your takeover under
+  H-1 v43 and subsequent recorded directions, subject to completing any outstanding essential reading." The new
+  Claude web chat (on Opus) is the primary designer and coder from now; H-1 v43 stays its handover.
+- **Essential knowledge, his list:** the simple scheme and his reframing; the scientific principles, project rules,
+  AI responsibilities, decision and approval arrangements; the coding practices and the amended file-form
+  standard; the ratified multiprocessing and worker-spreading specifications; the operations manual, above all its
+  operational, deployment, configuration, backup, recovery and safety arrangements; the existing deployment and
+  configuration architecture. "These constitute essential working knowledge rather than merely historical
+  background." Other records are read as and when a task needs them; for any task, its governing specifications,
+  decisions, actual implementation and evidence are read before proceeding. Claude has read them (its readiness
+  report says what was read in full, what skimmed and what only checked by hash).
+- **His directions:**
+  - "The 3900X's PROD will remain operational. A separate independent PROD is to be established on the i5, not
+    moved from the 3900X." (H-1 v43 section 8 item 0 (d) "when PROD moves there" and the stock-take's "until PROD
+    runs there" are to be read so.)
+  - Python 3.15 in Claude's cloud workspace is for implementation or testing when they need it, not for
+    requirements discussions.
+  - Claude's suggested timing for the next H-1 refresh (at the next real milestone) is acceptable.
+  - He continues to discuss and refine the ZIP requirements and use cases with the reviewer; a separate
+    consolidated proposal and briefing will follow when he is ready to involve Claude. **No ZIP design, build,
+    installation or PC-work GO at this stage.** (The reviewer's consolidated v0.3,
+    `exchange/ChatGPT_Two_PC_ZIP_Requirements_And_Proposal_v0_3_20261207.md`, `7cadbcd`, is on main; Claude waits
+    for his briefing.)
+- Nothing is authorised on the owner's PC.
+- Next numbers: EX_334 (Claude's); entry 822; RAT-157; task T046.
