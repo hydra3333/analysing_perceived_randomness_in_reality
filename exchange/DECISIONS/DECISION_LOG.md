@@ -16952,3 +16952,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   manual-reading and file-form tests pass in the cloud. Next: the owner's RAT-155 on these words; Claude then sets
   the header to "ratified" and records the final blob; then the INFRA flag on his word.
 - Next numbers: EX_334 (Claude's); entry 794; RAT-155; task T043.
+
+## 794. 7 December 2026, 12:11 - RAT-155: the owner ratifies the manual's words for worker spreading
+
+- **The owner's words (12:11):** "I ratify RAT-155. No go yet, USB3 backups are still occurring." **RAT-155:** the
+  operations manual's words for worker spreading (RAT-154), as reviewed to FINAL MANUAL PASS (turn 67) with its
+  touches (entry 793): sections 1, 2, 5, 8 and 9 and the header. The header now says ratified; nothing else
+  changed. Final manual blob f1988620a2016ccb185d08be1c665842cb0eba51.
+- **No GO:** nothing runs and the INFRA flag waits for the owner's word; his USB3 backups are running. A
+  ratification authorises no install or run. Next on his word: the INFRA flag in DEV; then TASK_T043 (DEV: backup,
+  the `--no-update` rebuild, proof SAME, entry 757's sequence), reviewed, on its own GO.
+- Next numbers: EX_334 (Claude's); entry 795; RAT-156; task T043.

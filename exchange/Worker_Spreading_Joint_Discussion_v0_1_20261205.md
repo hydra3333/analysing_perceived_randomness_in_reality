@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (turn 67's touches made, entry 793; the RAT-155 header and final blob on the owner's word).**
+**NEXT TO WRITE: CLAUDE (RAT-155 ratified, entry 794; the INFRA flag and TASK_T043 on the owner's word).**
 Turn67: FINAL MANUAL PASS; M65-01..03 closed. Minor editorial precision at ratification, no further review round. Entry790 governs installs before handover.
 
 | Matter | Status | ChatGPT | Claude | For the owner |

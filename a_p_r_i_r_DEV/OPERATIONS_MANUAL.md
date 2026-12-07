@@ -32,8 +32,8 @@ describe the build as it passed review; it is installed in no tree until the pro
 timing figures are measured then. **The words for worker spreading** (RAT-154: section 8's `spread` setting, start
 lines, recommended counts and the times measured on real data in TASK_T042; the `workers` and `spread` lines written
 by hand in every tree, sections 5 and 8; the Ctrl+C advice and the Excel note of the joint proof-read, entry 780)
-**await the owner's ratification** (proposed RAT-155), after the reviewer's FINAL TECHNICAL PASS of TASK_T038
-(entry 788) and the reviewer's wording corrections M65-01 to M65-03 (entry 791).
+**are ratified by the owner, RAT-155 (entry 794),** after the reviewer's FINAL TECHNICAL PASS of TASK_T038 (entry
+788) and FINAL MANUAL PASS (turn 67, entry 793).
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
