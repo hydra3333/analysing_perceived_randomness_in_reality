@@ -16980,3 +16980,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   heat and Ctrl+C rules; any other line a STOP. No Install, no QA or PROD, no update, no environment change.
 - Next: the reviewer's review of T043 r0; the owner's GO for part A when his backups are done.
 - Next numbers: EX_334 (Claude's); entry 796; RAT-156; task T044.
+
+## 796. 7 December 2026, 13:05 - TASK_T043 r1: turn 68's A68-01, B68-01 and B68-02 folded in
+
+- **The reviewer's turn 68 (26d4df7):** part A PASS with A68-01, on the owner's GO; part B CONDITIONAL PASS
+  (B68-01, B68-02); the baseline is the current system's active DEV results, nothing to do with the archive of
+  entries 792 and 793.
+- **Written (Claude, on Opus):** `exchange/Claude_TASK_T043_DEV_Install_Owner_Steps_r1_20261207.md` (blob abe23745).
+  A68-01: the preflight `git status --short -- .` in DEV's folder, the manual's blob `f1988620`, a commit of the
+  flag alone (`git commit ... -- src/I_AM_INSTALLABLE`), its file list looked at, "already flagged, unchanged"
+  reported rather than committed. B68-01: B0 nothing moved since part A; B2 before any deletion, the stored engine
+  `7010d3cec419...` in `results\research\INFRASTRUCTURE`, 128 variant folders, no lock; B4 the backup's full path
+  and a ZIP read-back (`testzip`) with DEV's Python before the rebuild. B68-02: the expected `About to work`,
+  `REBUILD` (128), start lines with ten worker process numbers, both games' `finished` lines, the recap not a second
+  rebuild, `The job finished.`, code 0; the compare with the full quoted path, its output and code kept at once
+  (stderr included), what it must say, T042's line counts as reconcilable expectations, versions noted not failed;
+  no lock left; the evidence to paste. No new program.
+- Next: the reviewer's focused recheck of part B; part A on the owner's GO once his USB3 backups are done.
+- Next numbers: EX_334 (Claude's); entry 797; RAT-156; task T044.
