@@ -17202,3 +17202,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (entry 806) match the manual, section 2: the second series counts from each tree's own first use, in QA and PROD
   from POWERBALL 1594 and OZLOTTO 1711, in DEV from 1592 and 1709.
 - Next numbers: EX_334 (Claude's); entry 808; RAT-156; task T045.
+
+## 808. 7 December 2026, 17:40 - TASK_T045 r0 written: PROD's install, the owner's steps (for review)
+
+- **The owner (17:24):** "yes please" to drafting PROD's task while the reviewer judges QA.
+- **Written (Claude, on Opus):** `exchange/Claude_TASK_T045_PROD_Install_Owner_Steps_r0_20261207.md` (blob 6f77c460):
+  T044 r1 (FINAL TASK PASS, carried out cleanly) made for `G:\a_p_r_i_r_PROD`, with turn 72's two readings built
+  in (P0's conditions first; the install's "Now the PROD tree's own research job ..." line expected). Preflight P0-P7
+  (PROD, DEV and QA locks); Q1 PROD's old settings looked at (role PROD, the six paths) and kept outside the trees
+  (`ENVIRONMENT.ini.PROD_before_T045`, `move /-Y`), the new file from DEV's example (role PROD, 10, auto, the full
+  comments), `findstr` and DEV's reader (`must_be='PROD'`); Q2 PROD's stored engine `7010d3cec419` and 128 folders,
+  `--show` expected 27 files and 0 removed as for QA (another n or m a STOP), no method line; Q3 `Install.bat PROD`
+  (never Ctrl+C), the new engine stored, no locks, PROD's own counts and its prevailing series noted (PROD may hold
+  POWERBALL 1594 or later); Q4 `cd` shown `G:\a_p_r_i_r_PROD`, the normal `Run_Research.bat`, no REBUILD; Q5
+  `Run_Reports.bat`; Q5d back in DEV, unchanged, no DEV or QA lock. The HWMonitor CSV asked for.
+- Next: the reviewer's judgement of QA (entry 806) and review of T045 r0; then the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 809; RAT-156; task T046.
