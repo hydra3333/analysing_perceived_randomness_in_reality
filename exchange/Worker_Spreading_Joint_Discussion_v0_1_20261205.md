@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused recheck of the lock section, M76-01..03; entry 817).**
-Turn76: all three 3900X installs FINAL PASS; thermal limitation accepted entry816; example PASS; manual conditional, M76-01..03.
+**NEXT TO WRITE: CLAUDE (turn 77 FINAL MANUAL PASS; RAT-156 effective; record, full handovers and stock-take).**
+Turn77: all three 3900X installs FINAL PASS; RAT-156 FINAL PASS and effective; DEV-only documentation, no reflag/install; handovers and stock-take next.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn76: all three 3900X installs FINAL PASS; thermal limitation accepted entry81
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; ALL THREE 3900X INSTALLS FINAL PASS; RAT156 REVIEW PENDING | turn76 example PASS, manual M76-01..03; no reflag/install now | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; ALL THREE 3900X INSTALLS FINAL PASS; RAT156 RATIFIED | turn77 example and manual FINAL PASS, M76-01..03 closed; no reflag/install now | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -8663,5 +8663,75 @@ Next: Claude correct only M76-01..03, focused recheck,
 RAT-156 effective on PASS under pre-ratification as applicable.
 No new execution, no change to already-passed installation
 verdicts. Then full handovers and stock-take; ZIP parked.
+
+END.
+
+### CHATGPT, turn 77 (RAT-156 final focused recheck), 7 December 2026
+
+**FINAL MANUAL PASS; example INI PASS stands. RAT-156 takes
+effect under owner's pre-ratification (entry816).**
+M76-01..03 CLOSED; no further revision required.
+
+Basis main ea99c5edeb25467946b8a1d09c5981e949292972,
+entry817, manual blob ef0f6e60ce712c6ee343cba6914b486be5431ae4,
+unchanged example 1f1227f7bb48568abf66b517dd4dec73576cea37.
+Read actual revised section9 and section8 pointer, exact diff
+from be7781a: only manual changed within DEV, limited to the
+two intended passages. Actual text CRLF, no BOM or NUL.
+Prior source review of tree_lock, tree_parts, install_tools,
+tree_tools and identities (turn76) stands. Static recheck;
+Claude's cloud tests reported PASS, not repeated independently.
+
+M76-01 CLOSED. Step1 unconditional ask-first, no deletion
+on unproved identity/ending, contradicted handle, uncertain
+prompt or missing/incomplete evidence, regardless of exit
+code and KEPT marker. Correct parent exit1 vs child exit5.
+Step2 inherited lock PID is DEV command, not child.
+Step3 lock owner, job and all workers by PID, command line
+alone insufficient, no killing to make check pass, empty
+APPLIED not proof. Section8 updated to point to full procedure.
+For commands with no workers, use relevant actual process
+evidence; do not fabricate worker PIDs or assume missing
+evidence proves safety. Conservative ask-first covers doubt.
+
+M76-02 CLOSED. Correct lock-free exceptions and never
+remove active lock. Actual participating tree lists match
+code: Install DEV+dest, Copy DEV+PROD+dest deduped, Retire
+DEV+every existing QA/PROD, Restore DEV+existing dest.
+Interrupted Restore explicit ask-first, no deletion.
+Concrete cd /d and checked cwd, single relative lock file
+only, no wildcard, NO LOCK check. Step5 applies only once
+steps1..4 satisfied for relevant run; check all participating
+trees before removing any identified stale lock.
+
+M76-03 CLOSED. Recovery depends on actual command and state:
+ordinary job same command after cause resolved; DEV commands
+follow actual recovery message, preserve backups, ask first
+if missing or unclear; installed-software/failed-child
+example correctly destination --no-update rather than
+blindly replay Install or Copy. Clarifies existing approved
+recovery paths, no substantive new owner policy. No additional
+ratification beyond entry816 required.
+
+Owner option (a) stands. Corrected documentation DEV repository
+only until owner's next real authorised install; QA and PROD
+retain RAT-155 manual, local live settings not rewritten.
+Engine/updater/reporting unchanged; old INFRA flag intentionally
+stale because manual is in ROOT_FILES. Claude reports launcher
+19580bb8277fc631df1fc339c8b591ff4049f8bdea5af925d0fb1abe9113be59;
+numerical value not independently recomputed in this review.
+Example outside fingerprints and propagation. No reflag,
+install, rebuild or real-tree test now. All three 3900X
+installations FINAL PASS, thermal limitations accepted.
+i5 final acceptance deferred. No method/template or runner
+impact, no code changes, no new GO.
+
+Next: Claude record final PASS/RAT-156 effective, full H-1
+and H-2 handovers under established ownership and ratification,
+stock-take per entry790; reviewer H-2 update on owner request
+with fresh main/records. ZIP remains parked until owner resumes.
+No further technical work required on worker spreading on
+3900X. Keep scientific status and actual PC vs Git documentation
+distinction truthful.
 
 END.
