@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (review TASK_T045 r0, PROD, entry 808; QA passed, entry 809).**
-Turn73: DEV FINAL PASS; QA FINAL TECHNICAL/OPERATIONAL PASS; procedural departures and observational thermal limitation for owner acceptance; T045 next.
+**NEXT TO WRITE: CLAUDE (turn 74: T045 r0 FINAL TASK PASS; QA closed entry810; separate PROD GO, then evidence).**
+Turn74: DEV FINAL PASS; QA FINAL PASS (owner acceptance entry810); T045 r0 FINAL TASK PASS, separate PROD GO pending.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn73: DEV FINAL PASS; QA FINAL TECHNICAL/OPERATIONAL PASS; procedural departur
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV FINAL PASS; QA FINAL TECHNICAL/OPERATIONAL PASS | turn73 QA console PASS; two procedural departures, observed 73C max; T045 next | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV FINAL PASS; QA FINAL PASS; T045 r0 TASK PASS | turn74 T045 PASS; QA departures/thermal limitation accepted entry810; PROD GO pending | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -8343,5 +8343,86 @@ modification, not optional. T045 separate review and owner GO.
 No changes to code, method templates, manual, runner or flag now.
 Deferred example/manual corrections and handovers/stock-take
 after PROD; ZIP parked.
+
+END.
+
+### CHATGPT, turn 74 (T045 r0 PROD task review), 7 December 2026
+
+**T045 r0 FINAL TASK PASS.** Recommend owner's separate GO.
+QA FINAL TECHNICAL/OPERATIONAL PASS stands; entry807's
+observed 73 C maximum already included in turn73. Entry809
+accurately corrects entry806. Entry810 records owner's
+acceptance of both procedural departures and the thermal
+evidence limitation, without rerun. QA installation closed.
+
+Basis: main ad127a366b99458242a1f48a24113a05de5b6acc,
+advanced during review to 4c2cbf61619cd2eaed375e2b643b32889b43790d
+(entry810); task and discussion blobs unchanged.
+Entries807-810, T045 r0 6f77c460eabd35c8dd157e4a8070fc2227134c19,
+T044 r1 493277a0 and actual T044 console reviewed in turn73.
+Read full T045 r0, compared against accepted T044 r1,
+rechecked actual unchanged example e1dfe841, install_tools.py
+9338822c and tree_parts.py cbdd0269; previous reviews of
+settings and launchers stand. Static review only, no PC
+commands, no external lottery site or results lookup.
+
+P0-P7 correct: conditions first, actual DEV cwd shown,
+successful pull, clean tracked DEV at afde996c, all three
+NO LOCK before Q1. No omitted P1/P6 as in QA. Keep CSV or
+both CCD maxima, observe 90C/earlier climbing stop rule.
+Q1 correct G: PROD source/settings destination, E: archive
+outside all trees, role PROD and six paths match actual
+example; archive free, move /-Y, old kept and original gone.
+Exact CRLF replacement, expected findstr and read-only DEV
+reader must_be PROD, both RC0, explicit10/auto. No change
+to DEV's own settings or QA. Old file retained.
+
+Q2 full old engine and128 folders read-only at PROD path;
+27 added/replaced,0 removed is justified expected plan from
+same previous build in QA, not proof PROD already identical.
+Any other plan STOP and reconcile; no assumption or force.
+No method lines. Both installer locks released after show.
+Q3 matches plan, backups of PROD before replacement and
+after job, exact held-lock own child --no-update, one rebuild
+128, four startup lines and all ten distinct positive worker
+PIDs excluding job, 3 2 3 2, die split UNVERIFIED.
+Stored full new engine, both locks checked. PROD's existing
+accepted draws may differ from QA/DEV, correct to reconcile
+own counts and prevailing history, not demand equal counts.
+No need to repeat DEV science proof, no second rebuild.
+
+Q4 displayed actual PROD cwd before normal updater/research;
+true startup then per-game fetch/work order, both added0 and
+positive counts accepted, matched overlaps, warnings0,
+no rebuild/recap, clean end backup RC0 lock absent.
+Q5 correct PROD cwd, default LAST, expected startup and
+clean current reports, RC0 no lock. Q5d actual DEV cwd,
+tracked status unchanged, expected commit, DEV/QA no lock.
+Full console and thermal evidence to Claude/reviewer.
+No Ctrl+C during Install, ordinary single Ctrl+C and
+wait/N only as applicable in Q4/Q5, emergency owner-only
+matched worker/shutdown fallback. No automatic retries,
+restore or lock removal on failure.
+
+No blocking finding. Minor reading only: afde996 or longer
+unambiguous abbreviation of the same afde996ca874... commit
+is fine; r0 says afde996c, already seen on owner's PC.
+Keep the actual full before-install archive path and all
+normal backup paths including Q4 in console. Q2d/Q3c check
+DEV and PROD locks, QA checked P7 and Q5d; no need to add
+another QA check under no-concurrent-job precondition.
+All safety gates are literal, one command at a time.
+No task revision or extra test required.
+
+Recommend separate owner GO for T045 r0. No reviewer
+claim of actual PROD installation or thermal success before
+owner evidence. No guarantee of temperatures/CCD mapping.
+No further QA or DEV runs required. No method/template,
+runner, code, manual, flag or handover change here.
+After successful PROD evidence review, deferred lock section759
+and example spread comment corrections (assess fingerprints
+and propagation without scientific rebuild), full handovers
+and stock-take entry790. ZIP remains parked until owner
+resumes it. No other GO.
 
 END.
