@@ -1,0 +1,137 @@
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>type results\research\INFRASTRUCTURE
+; Written by the research job: the fingerprint of the engine these results were made with.
+fingerprint = 7010d3cec4198ff49fa12e7ae922ffa5dde1d55bb4efde26d80165624b4b3e77
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B -c "import pathlib; print('VARIANT FOLDERS:', sum(1 for p in pathlib.Path('results/research').glob('*/variants/*/*') if p.is_dir()))"
+VARIANT FOLDERS: 128
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist records\TREE.lock (echo LOCK PRESENT) else (echo NO LOCK)
+NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>Backup.bat
+Backup made of the DEV tree at E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: T:\a_p_r_i_r_backups\DEV\DEV_20261207_125045_on_demand.zip
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>echo RC %ERRORLEVEL%
+RC 0
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B -c "import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); bad=z.testzip(); z.close(); print('BACKUP CHECK: OK' if bad is None else 'BACKUP CHECK: BAD '+bad); sys.exit(bad is not None)" "T:\a_p_r_i_r_backups\DEV\DEV_20261207_125045_on_demand.zip"
+BACKUP CHECK: OK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>echo RC %ERRORLEVEL%
+RC 0
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>Run_Research.bat --no-update
+RESEARCH JOB - START - 2026-12-07 12:56 - the DEV tree at E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+About to work: POWERBALL, OZLOTTO (results updater left out: --no-update)
+REBUILD: everything, in both games (128 stored method results deleted): the engine is not the one these results were made with. A game this job does not work is filled again by the next job that works it.
+WORKERS: 2 (the default: ENVIRONMENT.ini names none); spread = auto (the default: ENVIRONMENT.ini names none); job process 5872
+AVAILABLE: this Python may use 24 of 24 logical processors (the most workers: 24); 12 physical cores (12 with two or more threads) in 4 level-3 cache group(s) (3 3 3 3 cores); no die records
+REQUESTED: 2 workers on 2 physical cores: cores 0 6; per cache group 1 0 1 0; no die records; the split by die is UNVERIFIED
+APPLIED: 2 of 2 workers VERIFIED on their planned cores (processes 6832 3652)
+POWERBALL: results on file through draw 1593; 64 methods in the tree
+POWERBALL: processed target draw 1169 (results on file through 1593); so far 200 forecasts and 200 scores written
+POWERBALL: processed target draw 1194 (results on file through 1593); so far 425 forecasts and 425 scores written
+POWERBALL: processed target draw 1219 (results on file through 1593); so far 1394 forecasts and 1394 scores written
+POWERBALL forecasts: 1434 calculated, 1434 delivered; in flight: E_001/FULL_HISTORY_RAW_COUNTS_V1 draw 1221 0 s since handed out; E_003/POLY_INTERP_W52_D4_H4_V1 draw 1221 0 s since handed out; 60 s so far.
+POWERBALL: processed target draw 1244 (results on file through 1593); so far 2394 forecasts and 2394 scores written
+POWERBALL forecasts: 2610 calculated, 2609 delivered; in flight: E_018/MIX4_ALL_C10_V1 draw 1249 0 s since handed out; E_019/PERIODIC_T2_V1 draw 1249 0 s since handed out; 120 s so far.
+POWERBALL forecasts: 3606 calculated, 3605 delivered; in flight: E_057/DPP_BALANCE_DYNAMIC_V1 draw 1265 0 s since handed out; E_058/DBB_PILOT_WAVE_ALL_V1 draw 1265 0 s since handed out; 180 s so far.
+POWERBALL: processed target draw 1269 (results on file through 1593); so far 3856 forecasts and 3856 scores written
+POWERBALL forecasts: 4562 calculated, 4561 delivered; in flight: E_018/MIX4_ALL_C10_V1 draw 1281 0 s since handed out; E_019/PERIODIC_T2_V1 draw 1281 0 s since handed out; 240 s so far.
+POWERBALL: processed target draw 1294 (results on file through 1593); so far 5381 forecasts and 5381 scores written
+POWERBALL forecasts: 5508 calculated, 5503 delivered; in flight: E_003/POLY_LS_W104_D3_V1 draw 1297 1 s since handed out; E_003/POLY_LS_W52_D2_V1 draw 1297 0 s since handed out; 301 s so far.
+POWERBALL forecasts: 6444 calculated, 6443 delivered; in flight: E_009/EXP_DECAY_5_6_V1 draw 1312 0 s since handed out; E_009/EXP_DECAY_37_38_V1 draw 1312 0 s since handed out; 361 s so far.
+POWERBALL: processed target draw 1319 (results on file through 1593); so far 6906 forecasts and 6906 scores written
+POWERBALL forecasts: 7338 calculated, 7333 delivered; in flight: E_003/POLY_LS_W104_D3_V1 draw 1327 0 s since handed out; E_003/POLY_LS_W52_D2_V1 draw 1327 0 s since handed out; 421 s so far.
+POWERBALL forecasts: 8246 calculated, 8245 delivered; in flight: E_061/DBB_LABEL_RING_K3_V1 draw 1341 0 s since handed out; E_059/DBB_PILOT_WAVE_W52_V1 draw 1341 0 s since handed out; 481 s so far.
+POWERBALL: processed target draw 1344 (results on file through 1593); so far 8431 forecasts and 8431 scores written
+POWERBALL forecasts: 9096 calculated, 9088 delivered; in flight: none; 542 s so far.
+POWERBALL forecasts: 9867 calculated, 9865 delivered; in flight: E_041/CTW_D8_V1 draw 1367 0 s since handed out; E_041/CTW_D12_V1 draw 1367 0 s since handed out; 602 s so far.
+POWERBALL: processed target draw 1369 (results on file through 1593); so far 10010 forecasts and 10010 scores written
+POWERBALL forecasts: 10648 calculated, 10647 delivered; in flight: E_059/DBB_PILOT_WAVE_W52_V1 draw 1379 0 s since handed out; E_061/DBB_LABEL_RING_K3_V1 draw 1379 0 s since handed out; 662 s so far.
+POWERBALL forecasts: 11413 calculated, 11411 delivered; in flight: E_059/DBB_PILOT_WAVE_W104_V1 draw 1391 0 s since handed out; E_058/DBB_PILOT_WAVE_ALL_V1 draw 1391 0 s since handed out; 722 s so far.
+POWERBALL: processed target draw 1394 (results on file through 1593); so far 11610 forecasts and 11610 scores written
+POWERBALL forecasts: 12159 calculated, 12158 delivered; in flight: E_018/MIX4_W104_C10_V1 draw 1403 0 s since handed out; E_018/MIX4_W208_C10_V1 draw 1403 0 s since handed out; 782 s so far.
+POWERBALL forecasts: 12901 calculated, 12899 delivered; in flight: E_003/POLY_MINIMAX_W52_D3_H4_V1 draw 1415 0 s since handed out; E_004/POLY_LS_W52_D2_V1 draw 1415 0 s since handed out; 842 s so far.
+POWERBALL: processed target draw 1419 (results on file through 1593); so far 13210 forecasts and 13210 scores written
+POWERBALL forecasts: 13653 calculated, 13651 delivered; in flight: E_059/DBB_PILOT_WAVE_W104_V1 draw 1426 0 s since handed out; E_058/DBB_PILOT_WAVE_ALL_V1 draw 1426 0 s since handed out; 902 s so far.
+POWERBALL forecasts: 14368 calculated, 14362 delivered; in flight: E_003/POLY_LS_W52_D3_V1 draw 1438 0 s since handed out; E_003/POLY_LS_W52_D2_V1 draw 1438 0 s since handed out; 962 s so far.
+POWERBALL: processed target draw 1444 (results on file through 1593); so far 14810 forecasts and 14810 scores written
+POWERBALL forecasts: 15087 calculated, 15084 delivered; in flight: E_008/HIER_PERIODS_P13_V1 draw 1449 0 s since handed out; E_007/BETA_SHRINK_W52_C52_V1 draw 1449 0 s since handed out; 1022 s so far.
+POWERBALL forecasts: 15792 calculated, 15791 delivered; in flight: E_008/HIER_PERIODS_P26_V1 draw 1460 0 s since handed out; E_008/HIER_PERIODS_P13_V1 draw 1460 0 s since handed out; 1082 s so far.
+POWERBALL: processed target draw 1469 (results on file through 1593); so far 16410 forecasts and 16410 scores written
+POWERBALL forecasts: 16485 calculated, 16483 delivered; in flight: E_004/POLY_LS_W52_D2_V1 draw 1471 0 s since handed out; E_004/POLY_LS_W104_D3_V1 draw 1471 0 s since handed out; 1142 s so far.
+POWERBALL forecasts: 17192 calculated, 17191 delivered; in flight: E_004/POLY_MINIMAX_W52_D2_H4_V1 draw 1482 0 s since handed out; E_004/POLY_MINIMAX_W52_D3_H4_V1 draw 1482 0 s since handed out; 1202 s so far.
+POWERBALL forecasts: 17894 calculated, 17893 delivered; in flight: E_004/POLY_LS_W52_D2_V1 draw 1493 0 s since handed out; E_004/POLY_LS_W52_D3_V1 draw 1493 0 s since handed out; 1262 s so far.
+POWERBALL: processed target draw 1494 (results on file through 1593); so far 18010 forecasts and 18010 scores written
+POWERBALL forecasts: 18601 calculated, 18600 delivered; in flight: E_006/BETA_BERNOULLI_DECAY_149_150_V1 draw 1504 0 s since handed out; E_004/POLY_MINIMAX_W52_D3_H4_V1 draw 1504 0 s since handed out; 1322 s so far.
+POWERBALL forecasts: 19296 calculated, 19289 delivered; in flight: E_003/POLY_LS_W52_D2_V1 draw 1515 0 s since handed out; 1382 s so far.
+POWERBALL: processed target draw 1519 (results on file through 1593); so far 19610 forecasts and 19610 scores written
+POWERBALL forecasts: 19991 calculated, 19990 delivered; in flight: E_059/DBB_PILOT_WAVE_W52_V1 draw 1525 0 s since handed out; E_061/DBB_LABEL_RING_K1_V1 draw 1525 0 s since handed out; 1443 s so far.
+POWERBALL forecasts: 20652 calculated, 20651 delivered; in flight: E_006/BETA_BERNOULLI_DECAY_74_75_V1 draw 1536 0 s since handed out; E_007/BETA_SHRINK_FULL_C52_V1 draw 1536 0 s since handed out; 1503 s so far.
+POWERBALL: processed target draw 1544 (results on file through 1593); so far 21210 forecasts and 21210 scores written
+POWERBALL forecasts: 21300 calculated, 21299 delivered; in flight: E_009/EXP_DECAY_5_6_V1 draw 1546 0 s since handed out; E_009/EXP_DECAY_37_38_V1 draw 1546 0 s since handed out; 1563 s so far.
+POWERBALL forecasts: 21935 calculated, 21932 delivered; in flight: E_008/HIER_PERIODS_P13_V1 draw 1556 0 s since handed out; E_007/BETA_SHRINK_W52_C52_V1 draw 1556 0 s since handed out; 1623 s so far.
+POWERBALL forecasts: 22567 calculated, 22567 delivered; in flight: E_004/POLY_MINIMAX_W52_D2_H4_V1 draw 1566 0 s since handed out; E_004/POLY_LS_W52_D3_V1 draw 1566 0 s since handed out; 1683 s so far.
+POWERBALL: processed target draw 1569 (results on file through 1593); so far 22810 forecasts and 22810 scores written
+POWERBALL forecasts: 23199 calculated, 23193 delivered; in flight: E_061/DBB_LABEL_RING_K3_V1 draw 1575 0 s since handed out; E_003/POLY_LS_W52_D2_V1 draw 1576 0 s since handed out; 1743 s so far.
+POWERBALL forecasts: 23816 calculated, 23808 delivered; in flight: none; 1803 s so far.
+POWERBALL: processed target draw 1594 (results on file through 1593); so far 24410 forecasts and 24346 scores written
+POWERBALL: the methods' calculation time, summed over the calls where they ran (not the job's elapsed time): 24410 calculations (forecasts, NO_FORECASTs and failures), 3012.7 s. Slowest: E_018/MIX4_ALL_C10_V1 267.6 s for 347 calls (mean 0.771 s, longest 1.03 s); E_018/MIX4_W104_C10_V1 255.1 s for 347 calls (mean 0.735 s, longest 0.98 s); E_018/MIX4_W208_C10_V1 181.3 s for 243 calls (mean 0.746 s, longest 0.89 s); E_003/POLY_MINIMAX_W52_D3_H4_V1 169.1 s for 399 calls (mean 0.424 s, longest 0.64 s); E_004/POLY_MINIMAX_W52_D3_H4_V1 167.4 s for 399 calls (mean 0.420 s, longest 0.59 s).
+POWERBALL OV-1 exploratory: 400 calculated, 399 delivered; in flight: OV-1 draw 1545 0 s since handed out; OV-1 draw 1546 0 s since handed out; 60 s so far.
+POWERBALL: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 449 tables, 136.8 s (longest 0.46 s, draw 1317); prevailing 2 tables, 0.6 s (longest 0.29 s, draw 1593).
+POWERBALL ranking reports: 228 calculated, 227 of 449 delivered; in flight: draw 1374 0 s since handed out; draw 1373 0 s since handed out; 60 s so far.
+POWERBALL ranking reports: 438 calculated, 437 of 449 delivered; in flight: draw 1583 0 s since handed out; draw 1584 0 s since handed out; 120 s so far.
+POWERBALL: the fair-law walks' calculation time, for the walks received, summed where they ran (not the job's elapsed time): 4 walks, 63.8 s (longest 25.6 s).
+POWERBALL: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 449 draws, 217.1 s (longest 9.5 s, draw 1593).
+POWERBALL: finished. Results on file through draw 1593; written: 24410 forecasts, 24346 scores, 2 series files, 13026 report files. prevailing OV-1: lines for draws 1592 to 1593; score (numerical lower bound) 0.983267352796; reference line 40: not reached
+OZLOTTO: results on file through draw 1711; 64 methods in the tree
+OZLOTTO: processed target draw 1499 (results on file through 1711); so far 200 forecasts and 200 scores written
+OZLOTTO: processed target draw 1524 (results on file through 1711); so far 425 forecasts and 425 scores written
+OZLOTTO forecasts: 1358 calculated, 1357 delivered; in flight: E_003/POLY_MINIMAX_W52_D3_H4_V1 draw 1549 0 s since handed out; E_003/POLY_MINIMAX_W52_D2_H4_V1 draw 1549 0 s since handed out; 60 s so far.
+OZLOTTO: processed target draw 1549 (results on file through 1711); so far 1394 forecasts and 1394 scores written
+OZLOTTO: processed target draw 1574 (results on file through 1711); so far 2394 forecasts and 2394 scores written
+OZLOTTO forecasts: 2671 calculated, 2670 delivered; in flight: E_018/MIX4_W104_C10_V1 draw 1580 0 s since handed out; E_019/PERIODIC_T2_V1 draw 1580 0 s since handed out; 120 s so far.
+OZLOTTO forecasts: 3745 calculated, 3743 delivered; in flight: E_003/POLY_MINIMAX_W52_D3_H4_V1 draw 1598 0 s since handed out; E_004/POLY_LS_W52_D2_V1 draw 1598 0 s since handed out; 180 s so far.
+OZLOTTO: processed target draw 1599 (results on file through 1711); so far 3856 forecasts and 3856 scores written
+OZLOTTO forecasts: 4766 calculated, 4764 delivered; in flight: E_059/DBB_PILOT_WAVE_W104_V1 draw 1614 0 s since handed out; E_058/DBB_PILOT_WAVE_ALL_V1 draw 1614 0 s since handed out; 240 s so far.
+OZLOTTO: processed target draw 1624 (results on file through 1711); so far 5381 forecasts and 5381 scores written
+OZLOTTO forecasts: 5752 calculated, 5746 delivered; in flight: E_003/POLY_LS_W104_D3_V1 draw 1631 0 s since handed out; E_003/POLY_LS_W52_D2_V1 draw 1631 0 s since handed out; 300 s so far.
+OZLOTTO forecasts: 6728 calculated, 6723 delivered; in flight: E_003/POLY_LS_W52_D2_V1 draw 1647 0 s since handed out; E_003/POLY_LS_W104_D3_V1 draw 1647 0 s since handed out; 361 s so far.
+OZLOTTO: processed target draw 1649 (results on file through 1711); so far 6906 forecasts and 6906 scores written
+OZLOTTO forecasts: 7704 calculated, 7699 delivered; in flight: E_003/POLY_LS_W52_D2_V1 draw 1663 0 s since handed out; E_003/POLY_LS_W104_D3_V1 draw 1663 0 s since handed out; 421 s so far.
+OZLOTTO: processed target draw 1674 (results on file through 1711); so far 8431 forecasts and 8431 scores written
+OZLOTTO forecasts: 8669 calculated, 8668 delivered; in flight: E_057/DPP_BALANCE_DYNAMIC_V1 draw 1678 0 s since handed out; E_058/DBB_PILOT_WAVE_ALL_V1 draw 1678 0 s since handed out; 481 s so far.
+OZLOTTO forecasts: 9515 calculated, 9513 delivered; in flight: E_006/BETA_BERNOULLI_FULL_MEMORY_V1 draw 1692 0 s since handed out; E_004/POLY_MINIMAX_W52_D3_H4_V1 draw 1692 0 s since handed out; 541 s so far.
+OZLOTTO: processed target draw 1699 (results on file through 1711); so far 10010 forecasts and 10010 scores written
+OZLOTTO forecasts: 10335 calculated, 10330 delivered; in flight: E_003/POLY_LS_W52_D2_V1 draw 1705 0 s since handed out; E_003/POLY_LS_W104_D3_V1 draw 1705 0 s since handed out; 601 s so far.
+OZLOTTO: the methods' calculation time, summed over the calls where they ran (not the job's elapsed time): 10842 calculations (forecasts, NO_FORECASTs and failures), 968.1 s. Slowest: E_018/MIX4_W104_C10_V1 95.1 s for 135 calls (mean 0.704 s, longest 0.91 s); E_018/MIX4_ALL_C10_V1 94.8 s for 135 calls (mean 0.702 s, longest 0.80 s); E_004/POLY_MINIMAX_W52_D3_H4_V1 70.6 s for 187 calls (mean 0.377 s, longest 0.53 s); E_003/POLY_MINIMAX_W52_D3_H4_V1 70.0 s for 187 calls (mean 0.374 s, longest 0.49 s); E_057/DPP_BALANCE_DYNAMIC_V1 63.6 s for 135 calls (mean 0.471 s, longest 0.58 s).
+OZLOTTO: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 237 tables, 62.4 s (longest 0.41 s, draw 1661); prevailing 3 tables, 0.9 s (longest 0.33 s, draw 1711).
+OZLOTTO: the fair-law walks' calculation time, for the walks received, summed where they ran (not the job's elapsed time): 4 walks, 14.4 s (longest 5.5 s).
+OZLOTTO: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 237 draws, 63.2 s (longest 3.8 s, draw 1711).
+OZLOTTO: 2 report files that the records no longer give were removed
+OZLOTTO: finished. Results on file through draw 1711; written: 10842 forecasts, 10778 scores, 2 series files, 5219 report files. prevailing OV-1: lines for draws 1709 to 1711; score (numerical lower bound) 0.989162791723; reference line 40: not reached
+Backup made: T:\a_p_r_i_r_backups\DEV\DEV_20261207_134420_after_job.zip
+RESEARCH JOB - END - 2026-12-07 13:46 - the DEV tree at E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+POWERBALL: finished. Results on file through draw 1593; written: 24410 forecasts, 24346 scores, 2 series files, 13026 report files. prevailing OV-1: lines for draws 1592 to 1593; score (numerical lower bound) 0.983267352796; reference line 40: not reached
+OZLOTTO: finished. Results on file through draw 1711; written: 10842 forecasts, 10778 scores, 2 series files, 5219 report files. prevailing OV-1: lines for draws 1709 to 1711; score (numerical lower bound) 0.989162791723; reference line 40: not reached
+REBUILT (said again): everything, in both games (128 stored method results deleted): the engine is not the one these results were made with. A game this job does not work is filled again by the next job that works it.
+The job finished.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>echo RC %ERRORLEVEL%
+RC 0
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py "PASTE_THE_FULL_PATH_FROM_B4_HERE" > E:\SOFTWARE-Win11\powerball\T043_compare.txt 2>&1
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>echo RC %ERRORLEVEL%
+RC 2
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>type E:\SOFTWARE-Win11\powerball\T043_compare.txt
+REFUSED: the backup "PASTE_THE_FULL_PATH_FROM_B4_HERE" was not found (looked in T:\a_p_r_i_r_backups\DEV). Give a file name from that folder, or a full path. Nothing was changed.
+RESULT: NOT COMPARED.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist records\TREE.lock (echo LOCK PRESENT) else (echo NO LOCK)
+NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>
