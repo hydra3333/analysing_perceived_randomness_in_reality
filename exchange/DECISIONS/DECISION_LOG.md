@@ -17459,3 +17459,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     for his briefing.)
 - Nothing is authorised on the owner's PC.
 - Next numbers: EX_334 (Claude's); entry 822; RAT-157; task T046.
+
+## 822. 7 December 2026, 23:35 - the owner defers the README and manual corrections until the ZIP requirements
+
+- **The owner (23:33), on Claude's readiness report (entry 821):** "lets defer any changes (eg readme) perhaps until
+  we settle the zip side-project requirements, feel free to raise it with chatgpt then. I have passed on your
+  blurb." So the stale wording Claude found stays as it is for now: DEV's `README.md` (the top level called the
+  frozen first system kept for the comparison; "QA and PROD hold 53"; `Run_Reports` exit codes 0 to 2 only) and the
+  manual's section 3 step 1 (1017 tests, about seven minutes, skips without the first system; now 1207 tests,
+  about fifteen minutes). Claude raises them with the reviewer once the ZIP requirements are settled.
+- Nothing changed in `a_p_r_i_r_DEV/`; nothing is authorised on the owner's PC.
+- Next numbers: EX_334 (Claude's); entry 823; RAT-157; task T046.
