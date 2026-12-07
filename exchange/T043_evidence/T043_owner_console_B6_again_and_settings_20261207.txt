@@ -1,0 +1,139 @@
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py "T:\a_p_r_i_r_backups\DEV\DEV_20261207_125045_on_demand.zip" > E:\SOFTWARE-Win11\powerball\T043_compare.txt 2>&1
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>echo RC %ERRORLEVEL%
+RC 0
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>type E:\SOFTWARE-Win11\powerball\T043_compare.txt
+COMPARE SCIENCE WITH BACKUP - the DEV tree at E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV - the backup T:\a_p_r_i_r_backups\DEV\DEV_20261207_125045_on_demand.zip
+Read-only: nothing is written. Every field of every record is compared exactly, by type as well as value, except these, each only as its rule says:
+  TIME: envelope.time of forecasts and scores: any value. Why: the clock time at which the line was computed: a line made again is made later. Nothing reads it.
+  COMPUTED_IN: envelope.computed_in of forecasts and scores: may become this tree's own role and folder. Why: which tree computed the line: a line made again is computed in this tree. A line the backup has from another tree (after Copy_From_PROD data DEV) may become this tree's, never another's.
+  RESULTS_FILE: envelope.results_version and envelope.results_sha256 of forecasts and scores: may change from a version the game's version ledger records to the version on file now, never to another. Why: which version of the accepted results file the line was computed with: a line made again is computed with the file as it is now, which is the same file in the backup and the tree (checked first). What a method was given is in its forecast's content (permitted_view_digest, a digest of exactly the earlier draws it saw), and what was scored is in its score's content (the numbers drawn): both are compared exactly, so a change to any draw a line depends on still shows.
+  MADE_LATER: envelope.target_result_on_file of forecasts: may change from false to true, never back, and only for a draw whose result is on file now. Why: whether the draw's result was on file when the forecast was made: a forecast made again for a draw whose result has since arrived is made with the result on file. It is bookkeeping about the tree's files, not part of the forecast; the forecast's content, which is all the method computed, is compared.
+  AUDIT_SPLIT: audit of prevailing OV-1 series and OV-1 series over all: whole counts, none negative, with the same total; counts may move from before the result to after it, and to this tree's role, never back. Why: an OV-1 line's audit counts its counted forecasts by MADE_LATER and COMPUTED_IN: it moves only as they do. The number counted, and the line's whole content, are compared exactly.
+The engine the stored results were made with: in the backup 7010d3cec419...; in the tree dd4a3727f37d....
+The Python and packages the last research job recorded (records/JOB_LOG.jsonl; no part of the result): the same in the backup and the tree: Python 3.15.2; PySocks 1.7.1; PyYAML 6.0.4; Pygments 2.21.0; annotated-types 0.8.0; ast_serialize 0.13.1; attrs 26.1.0; beautifulsoup4 4.15.0; blake3 1.0.11; brotli 1.2.1; build 1.6.1; certifi 2026.11.20; cffi 2.1.1; chardet 7.7.0; charset-normalizer 3.5.3; colorama 0.4.6; h11 0.16.0; html5lib 1.1; idna 3.20; inflate64 1.0.4; installer 1.1.0; libcst 1.9.0; librt 0.17.0; markdown-it-py 4.3.0; mdurl 0.1.2; multivolumefile 0.2.3; mypy 2.4.1; mypy_extensions 1.2.0; nab 0.0.31; nab-index 0.0.31; nab-markersets 0.0.31; nab-project 0.0.31; nab-provider 0.0.31; nab-resolver 0.0.31; numpy 2.5.5; outcome 1.3.0.post0; packaging 26.4; pandas 3.1.1; pathspec 1.1.1; pillow 13.0.0; pip 26.3; pip-review 1.3.0; pipdeptree 4.2.16; psutil 7.2.2; py7zr 1.1.4; pyahocorasick 2.3.1; pybcj 1.0.8; pycparser 3.12; pycryptodomex 3.24.2; pydantic 2.14.4; pydantic_core 2.50.5; pydub 0.25.1; pymediainfo 7.0.1; pyppmd 1.3.1; pyproject_hooks 1.3.3; pystray 0.19.5; python-dateutil 4.0.0; python-dotenv 1.2.4; python-utils 4.2.2; pytz 2026.6; pywin32 312; pywin32-ctypes 0.2.3; requests 2.34.2; rich 15.0.0; scipy 1.18.1; selenium 4.54.0; setuptools 84.2.1; six 1.17.0; sniffio 1.3.1; sockets 1.0.0; sortedcontainers 2.4.0; soupsieve 4.1.3; texttable 1.7.3; threadpoolctl 3.8.0; tomli 2.5.0; trio 0.35.0; trio-websocket 0.12.2; truststore 0.10.5; typing-inspection 0.4.5; typing_extensions 4.16.0; tzdata 2026.6; tzlocal 5.4.5; urllib3 2.8.0; wakepy 1.0.0; webencodings 0.6.1; websocket-client 1.9.2; wheel 0.48.0; wsproto 1.3.2; xlsxwriter 3.3.4.
+METHODS: 64 in the backup and 64 in the tree; the establishment (IN_PLACE_SINCE) and retirement (I_AM_RETIRED) files of the 64 in both compared byte for byte; missing 0, unexpected 0, changed 0
+POWERBALL: the accepted results are the same file in both (version 8, through draw 1593; the version ledger records 8).
+POWERBALL: forecasts: 64 lists, 24410 lines in the backup and 24410 in the tree; allowed differences used: COMPUTED_IN 24410, RESULTS_FILE 24410, TIME 24410; missing 0, unexpected 0, changed 0
+POWERBALL: scores: 64 lists, 24346 lines in the backup and 24346 in the tree; allowed differences used: COMPUTED_IN 24346, RESULTS_FILE 24346, TIME 24346; missing 0, unexpected 0, changed 0
+POWERBALL: prevailing OV-1 series: 1 lists, 2 lines in the backup and 2 in the tree; allowed differences used: AUDIT_SPLIT 2; missing 0, unexpected 0, changed 0
+POWERBALL: OV-1 series over all: 1 lists, 449 lines in the backup and 449 in the tree; allowed differences used: AUDIT_SPLIT 449; missing 0, unexpected 0, changed 0
+OZLOTTO: the accepted results are the same file in both (version 8, through draw 1711; the version ledger records 8).
+OZLOTTO: forecasts: 64 lists, 10842 lines in the backup and 10842 in the tree; allowed differences used: COMPUTED_IN 10842, MADE_LATER 53, RESULTS_FILE 10842, TIME 10842; missing 0, unexpected 0, changed 0
+OZLOTTO: scores: 64 lists, 10778 lines in the backup and 10778 in the tree; allowed differences used: COMPUTED_IN 10778, RESULTS_FILE 10778, TIME 10778; missing 0, unexpected 0, changed 0
+OZLOTTO: prevailing OV-1 series: 1 lists, 3 lines in the backup and 3 in the tree; allowed differences used: AUDIT_SPLIT 3; missing 0, unexpected 0, changed 0
+OZLOTTO: OV-1 series over all: 1 lists, 237 lines in the backup and 237 in the tree; allowed differences used: AUDIT_SPLIT 237; missing 0, unexpected 0, changed 0
+RESULT: SAME: the methods, each one's establishment and retirement, and every forecast, score and OV-1 line of the tree are the same as in the backup, but for the allowed differences listed above.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist records\TREE.lock (echo LOCK PRESENT) else (echo NO LOCK)
+NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py "T:\a_p_r_i_r_backups\DEV\DEV_20261207_125045_on_demand.zip" > E:\SOFTWARE-Win11\powerball\T043_compare.txt 2>&1
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>echo RC %ERRORLEVEL%
+RC 0
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>type E:\SOFTWARE-Win11\powerball\T043_compare.txt
+COMPARE SCIENCE WITH BACKUP - the DEV tree at E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV - the backup T:\a_p_r_i_r_backups\DEV\DEV_20261207_125045_on_demand.zip
+Read-only: nothing is written. Every field of every record is compared exactly, by type as well as value, except these, each only as its rule says:
+  TIME: envelope.time of forecasts and scores: any value. Why: the clock time at which the line was computed: a line made again is made later. Nothing reads it.
+  COMPUTED_IN: envelope.computed_in of forecasts and scores: may become this tree's own role and folder. Why: which tree computed the line: a line made again is computed in this tree. A line the backup has from another tree (after Copy_From_PROD data DEV) may become this tree's, never another's.
+  RESULTS_FILE: envelope.results_version and envelope.results_sha256 of forecasts and scores: may change from a version the game's version ledger records to the version on file now, never to another. Why: which version of the accepted results file the line was computed with: a line made again is computed with the file as it is now, which is the same file in the backup and the tree (checked first). What a method was given is in its forecast's content (permitted_view_digest, a digest of exactly the earlier draws it saw), and what was scored is in its score's content (the numbers drawn): both are compared exactly, so a change to any draw a line depends on still shows.
+  MADE_LATER: envelope.target_result_on_file of forecasts: may change from false to true, never back, and only for a draw whose result is on file now. Why: whether the draw's result was on file when the forecast was made: a forecast made again for a draw whose result has since arrived is made with the result on file. It is bookkeeping about the tree's files, not part of the forecast; the forecast's content, which is all the method computed, is compared.
+  AUDIT_SPLIT: audit of prevailing OV-1 series and OV-1 series over all: whole counts, none negative, with the same total; counts may move from before the result to after it, and to this tree's role, never back. Why: an OV-1 line's audit counts its counted forecasts by MADE_LATER and COMPUTED_IN: it moves only as they do. The number counted, and the line's whole content, are compared exactly.
+The engine the stored results were made with: in the backup 7010d3cec419...; in the tree dd4a3727f37d....
+The Python and packages the last research job recorded (records/JOB_LOG.jsonl; no part of the result): the same in the backup and the tree: Python 3.15.2; PySocks 1.7.1; PyYAML 6.0.4; Pygments 2.21.0; annotated-types 0.8.0; ast_serialize 0.13.1; attrs 26.1.0; beautifulsoup4 4.15.0; blake3 1.0.11; brotli 1.2.1; build 1.6.1; certifi 2026.11.20; cffi 2.1.1; chardet 7.7.0; charset-normalizer 3.5.3; colorama 0.4.6; h11 0.16.0; html5lib 1.1; idna 3.20; inflate64 1.0.4; installer 1.1.0; libcst 1.9.0; librt 0.17.0; markdown-it-py 4.3.0; mdurl 0.1.2; multivolumefile 0.2.3; mypy 2.4.1; mypy_extensions 1.2.0; nab 0.0.31; nab-index 0.0.31; nab-markersets 0.0.31; nab-project 0.0.31; nab-provider 0.0.31; nab-resolver 0.0.31; numpy 2.5.5; outcome 1.3.0.post0; packaging 26.4; pandas 3.1.1; pathspec 1.1.1; pillow 13.0.0; pip 26.3; pip-review 1.3.0; pipdeptree 4.2.16; psutil 7.2.2; py7zr 1.1.4; pyahocorasick 2.3.1; pybcj 1.0.8; pycparser 3.12; pycryptodomex 3.24.2; pydantic 2.14.4; pydantic_core 2.50.5; pydub 0.25.1; pymediainfo 7.0.1; pyppmd 1.3.1; pyproject_hooks 1.3.3; pystray 0.19.5; python-dateutil 4.0.0; python-dotenv 1.2.4; python-utils 4.2.2; pytz 2026.6; pywin32 312; pywin32-ctypes 0.2.3; requests 2.34.2; rich 15.0.0; scipy 1.18.1; selenium 4.54.0; setuptools 84.2.1; six 1.17.0; sniffio 1.3.1; sockets 1.0.0; sortedcontainers 2.4.0; soupsieve 4.1.3; texttable 1.7.3; threadpoolctl 3.8.0; tomli 2.5.0; trio 0.35.0; trio-websocket 0.12.2; truststore 0.10.5; typing-inspection 0.4.5; typing_extensions 4.16.0; tzdata 2026.6; tzlocal 5.4.5; urllib3 2.8.0; wakepy 1.0.0; webencodings 0.6.1; websocket-client 1.9.2; wheel 0.48.0; wsproto 1.3.2; xlsxwriter 3.3.4.
+METHODS: 64 in the backup and 64 in the tree; the establishment (IN_PLACE_SINCE) and retirement (I_AM_RETIRED) files of the 64 in both compared byte for byte; missing 0, unexpected 0, changed 0
+POWERBALL: the accepted results are the same file in both (version 8, through draw 1593; the version ledger records 8).
+POWERBALL: forecasts: 64 lists, 24410 lines in the backup and 24410 in the tree; allowed differences used: COMPUTED_IN 24410, RESULTS_FILE 24410, TIME 24410; missing 0, unexpected 0, changed 0
+POWERBALL: scores: 64 lists, 24346 lines in the backup and 24346 in the tree; allowed differences used: COMPUTED_IN 24346, RESULTS_FILE 24346, TIME 24346; missing 0, unexpected 0, changed 0
+POWERBALL: prevailing OV-1 series: 1 lists, 2 lines in the backup and 2 in the tree; allowed differences used: AUDIT_SPLIT 2; missing 0, unexpected 0, changed 0
+POWERBALL: OV-1 series over all: 1 lists, 449 lines in the backup and 449 in the tree; allowed differences used: AUDIT_SPLIT 449; missing 0, unexpected 0, changed 0
+OZLOTTO: the accepted results are the same file in both (version 8, through draw 1711; the version ledger records 8).
+OZLOTTO: forecasts: 64 lists, 10842 lines in the backup and 10842 in the tree; allowed differences used: COMPUTED_IN 10842, MADE_LATER 53, RESULTS_FILE 10842, TIME 10842; missing 0, unexpected 0, changed 0
+OZLOTTO: scores: 64 lists, 10778 lines in the backup and 10778 in the tree; allowed differences used: COMPUTED_IN 10778, RESULTS_FILE 10778, TIME 10778; missing 0, unexpected 0, changed 0
+OZLOTTO: prevailing OV-1 series: 1 lists, 3 lines in the backup and 3 in the tree; allowed differences used: AUDIT_SPLIT 3; missing 0, unexpected 0, changed 0
+OZLOTTO: OV-1 series over all: 1 lists, 237 lines in the backup and 237 in the tree; allowed differences used: AUDIT_SPLIT 237; missing 0, unexpected 0, changed 0
+RESULT: SAME: the methods, each one's establishment and retirement, and every forecast, score and OV-1 line of the tree are the same as in the backup, but for the allowed differences listed above.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>if exist records\TREE.lock (echo LOCK PRESENT) else (echo NO LOCK)
+NO LOCK
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>move ENVIRONMENT.ini E:\SOFTWARE-Win11\powerball\ENVIRONMENT.ini.DEV_before_T043
+        1 file(s) moved.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B -c "import pathlib; t=pathlib.Path('ENVIRONMENT.example.ini').read_bytes().decode('utf-8'); assert t.count('; workers = 2\r\n')==1 and t.count('; spread = auto\r\n')==1; t=t.replace('; workers = 2\r\n','workers = 10\r\n').replace('; spread = auto\r\n','spread = auto\r\n'); q=pathlib.Path('ENVIRONMENT.ini'); assert not q.exists(); q.write_bytes(t.encode('utf-8')); print('ENVIRONMENT.ini WRITTEN')"
+ENVIRONMENT.ini WRITTEN
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>findstr /b "role workers spread" ENVIRONMENT.ini
+role = DEV
+workers = 10
+spread = auto
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>git status --short -- .
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>type environment.ini
+; ENVIRONMENT.example.ini - the example of a tree's settings file (the simple scheme v0.2, section 3.1).
+;
+; The file has the same form in every tree; only the "role" line differs. Every path is the full real path.
+;
+; In DEV: copy this file to ENVIRONMENT.ini beside it. The paths below are the project owner's; on another PC,
+; put that PC's paths in the copy. Git ignores ENVIRONMENT.ini, so no pull can replace it.
+; In QA and PROD the file is written by Create_Tree.bat and is never copied from another tree.
+;
+; A command works on the folder its own launcher lies in, and first checks that folder: the role must be the
+; ending of the folder's name (a_p_r_i_r_DEV, a_p_r_i_r_QA, a_p_r_i_r_PROD), and that role's tree_root must be
+; that folder. No two trees share a folder, and no backup folder lies inside a tree.
+
+[environment]
+; This tree's role: DEV, QA or PROD.
+role = DEV
+; Optional, and this tree's own: how many worker processes its jobs use. Left out it is 2 (1 on a PC with a
+; single usable processor); 1 means no worker processes at all. The most is this Python's usable logical
+; processors, and never more than 30. The results are the same at every count; only the time and the heat differ.
+; Changing it needs no rebuild.
+;   Recommended for the project owner's PCs (decision log entry 751; measured 6 December 2026, one short run
+;   each of invented work, minutes not hours, at a fixed 4 GHz, stock cooler, fan high, an external intake fan):
+;   - Ryzen 9 3900X (12 cores): 10. One worker per physical core: 8 workers 183 s, 10 workers 146 s, 12
+;     workers 123 s for the same work; the hotter chiplet peaked at 81.0, 83.5 and 86.25 C. 12 was about 19
+;     per cent faster than 10; 10 ran cooler (its hotter chiplet's mean over the same 30 seconds of load 3.8 C
+;     lower, its peak 2.75 C lower) and leaves two physical cores without a worker (unassigned, not reserved).
+;     8 is the conservative choice for a warm room or a very long job. 12 (one worker on every core) is
+;     supported but not recommended: the smallest margin to the 90 C stop line, the fan near full speed.
+;     On the 3900X, 4, 8 and 12 put the same number of workers on each chiplet whichever way its cache groups
+;     pair; 10 puts 5 and 5 if they pair as AMD builds the part (groups 0+1), and 5 and 5 or 6 and 4 otherwise,
+;     depending on the actual pairing, which Windows does not report (the start line says UNVERIFIED).
+;   - Core i5-4670 (4 cores, no second threads): 4.
+;   A balanced placement shares the heat; it does not guarantee a temperature. Watch both chiplets the first
+;   time a tree runs at a new count, and stop at 90 C, or earlier if a reading keeps climbing.
+workers = 10
+;
+; Optional, and this tree's own: where the worker processes run (RAT-154). "auto" (also when the line is left
+; out): on a 64-bit Windows PC whose processor has two or more groups of cores that share a level-3 cache, each
+; worker is given one physical core of its own (both of its threads), dealt as evenly over the chiplets and cache
+; groups as Windows' layout and each group's cores allow (the chiplets only where Windows reports them), so that
+; two workers are not put on one core while another core has none; the start lines say what was applied, and
+; nothing here guarantees a temperature. On the 3900X at 10 workers: cores 0 6 3 9 1 7 4 10 2 8, three in two
+; cache groups and two in the other two. With more workers than cores, some cores take two workers, said at the
+; start. A processor with one level-3 cache (the i5-4670), or with cores of two kinds (Intel's performance and
+; efficiency cores), is left alone, as is any PC whose layout Windows reports inconsistently. "off": never;
+; Windows places the workers itself, as before this setting. The job says at its start what was asked and what
+; was applied. It changes where the work runs and how warm each part of the processor gets; it cannot change any
+; result. Any other word is refused before anything runs.
+spread = auto
+
+[DEV]
+tree_root = E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+backup_root = T:\a_p_r_i_r_backups\DEV
+
+[QA]
+tree_root = T:\a_p_r_i_r_QA
+backup_root = T:\a_p_r_i_r_backups\QA
+
+[PROD]
+tree_root = G:\a_p_r_i_r_PROD
+backup_root = T:\a_p_r_i_r_backups\PROD
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>

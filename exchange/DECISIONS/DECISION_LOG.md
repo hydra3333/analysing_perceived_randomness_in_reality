@@ -17070,3 +17070,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   file kept outside the tree. Temperatures: the owner's peaks to come.
 - Next: the reviewer judges DEV's install; then TASK_T044 (QA: `Install.bat QA` and a full normal run), on its GO.
 - Next numbers: EX_334 (Claude's); entry 801; RAT-156; task T044.
+
+## 801. 7 December 2026, 14:36 - DEV's settings written afresh: `workers = 10`, `spread = auto`, with the comments
+
+- **The owner's console (kept: `exchange/T043_evidence/T043_owner_console_B6_again_and_settings_20261207.txt`):** a
+  second run of B6's comparison, read-only, gave the same `RESULT: SAME`, `RC 0`, `NO LOCK`, line for line. Then, on
+  his direction that the file carry the settings' full comments: the old `ENVIRONMENT.ini` moved outside the tree
+  (`E:\SOFTWARE-Win11\powerball\ENVIRONMENT.ini.DEV_before_T043`); a new one written from `ENVIRONMENT.example.ini`
+  with `; workers = 2` and `; spread = auto` made `workers = 10` and `spread = auto` (Claude's checked one-line
+  command, tested in the cloud): `ENVIRONMENT.ini WRITTEN`; `findstr` shows `role = DEV`, `workers = 10`,
+  `spread = auto`; `git status --short -- .` empty; the whole file shown, the three trees' paths unchanged.
+- **For QA and PROD (T044 onward):** their `ENVIRONMENT.ini`, written by `Create_Tree.bat` before the two settings
+  existed, need the same two lines (entry 768); the owner wants the full comments there too, so their task writes
+  each afresh from the example with the role line set to the tree's own, the old file kept outside the tree.
+- **Noted for after the installs:** the example's `spread` comment still says "(both of its threads)" and "given
+  one physical core of its own", behind RAT-155's words (M65-03); not in the INFRA flag; DEV stays unchanged now.
+- Next: the reviewer's judgement of DEV's install (entry 800); TASK_T044 for QA.
+- Next numbers: EX_334 (Claude's); entry 802; RAT-156; task T044.
