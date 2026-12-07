@@ -17287,3 +17287,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer judges PROD's install; then the deferred items (the manual's lock section, entry 759; the
   example settings file's spread comment; re-flag), the full handovers and stock-take (entry 790).
 - Next numbers: EX_334 (Claude's); entry 813; RAT-156; task T046.
+
+## 813. 7 December 2026, 20:35 - T045's temperatures, from the owner's HWMonitor log
+
+- **The owner's HWMonitor CSV** (kept: `exchange/T045_evidence/3900X_2026_DEC_07_19h19_HWMonitor.csv`, as he sent
+  it): 2210 samples over 1491 s (about 25 minutes, about 0.67 s apart). Its name gives 19:19, so, if that is its end,
+  it covers Q3 (the install, 18:54 to 19:17), the heaviest load; not Q4 or Q5 (20:15 onward). Computed by Claude:
+  **CCD #0 at most 78.5 C, CCD #1 at most 68.5 C, the package at most 75.9 C**, the peaks about 922 s in; CCD #0 at
+  70 C or more from 309 s to 1206 s (the rebuild), at 75 C or more in 74 samples; every core's clock between 3973 and
+  4004 MHz from 300 s to 1300 s (the fixed 4 GHz held). Below T042's logged 80.5 C; 11.5 C under the 90 C stop line.
+- Next: the reviewer's judgement of PROD's install (entry 812, with this).
+- Next numbers: EX_334 (Claude's); entry 814; RAT-156; task T046.
