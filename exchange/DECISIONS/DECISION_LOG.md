@@ -17106,3 +17106,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Supersedes H-2 v44. H-1 v42 stays Claude's.
 - Next: the owner inducts a new reviewer chat with the v45 blurb; the DEV closure check on his GO; T044.
 - Next numbers: EX_334 (Claude's); entry 803; RAT-156; task T044.
+
+## 803. 7 December 2026, 15:20 - the new reviewer in post; DEV's settings proved by a real job; TASK_T044 r0
+
+- **The new reviewer chat (15:07):** verified main `ff74cd4`, H-2 v45, entries 785-802, the discussion, T043's
+  evidence, the manual and the flag; no discrepancy; DEV's 10/auto written but not yet exercised. Claude's check of
+  its reply: inducted correctly. **The owner accepted the takeover (15:08)**, on Claude's recommendation.
+- **DEV's closing check (turn 70's recommendation; the owner's GO and run, 15:06; console kept in
+  `exchange/T043_evidence/T043_owner_console_DEV_reports_check_20261207.txt`):** `Run_Reports.bat LAST`: `WORKERS: 10
+  (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini)`, job 25288; the 24/24, 12-core, 4-group layout;
+  `REQUESTED: 10 ... cores 0 6 3 9 1 7 4 10 2 8; per cache group 3 2 3 2`; `APPLIED: 10 of 10 workers VERIFIED on
+  their planned cores` (ten different process numbers, none the job's); both games nothing to remake; `every report
+  asked for is made and current`; `RC 0`; `NO LOCK`. **DEV is installed and checked.**
+- **Written (Claude, on Opus):** `exchange/Claude_TASK_T044_QA_Install_Owner_Steps_r0_20261207.md` (blob e2cbe219),
+  the owner's own steps: preflight (DEV unchanged at `afde996`, no locks); Q1 QA's `ENVIRONMENT.ini` written afresh
+  from DEV's example (role QA, `workers = 10`, `spread = auto`, the full comments; the old file kept outside the
+  trees), read back by DEV's new reader (`QA SETTINGS: QA 10 auto from ENVIRONMENT.ini ...`; QA's old reader ignores
+  unknown keys, checked at `080030a`); Q2 `Install.bat QA --show` (infrastructure only, engine differs, no method
+  line); Q3 `Install.bat QA` (backup, copy, QA's own `--no-update` job: REBUILD 128, start lines 10/auto VERIFIED,
+  both games finished, RC 0; never Ctrl+C during Install); Q4 QA's normal `Run_Research.bat` (updater included, no
+  REBUILD); Q5 `Run_Reports.bat`; no lock. Both one-liners tested in the cloud on invented paths (the reader rightly
+  refused 10 on the cloud's 2 processors; 2 read back).
+- Next: the reviewer's review of T044 r0; then the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 804; RAT-156; task T045.

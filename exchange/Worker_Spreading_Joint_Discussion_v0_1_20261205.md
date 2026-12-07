@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (turn 70 recorded, entry 802; the reviewer chat ended; H-2 v45; DEV Run_Reports LAST check on the owner's GO; T044).**
+**NEXT TO WRITE: CHATGPT (new reviewer: review TASK_T044 r0, QA's install and full normal run; DEV checked, entry 803).**
 Turn70: T043 scientific PASS at authorised 2/auto; DEV 10/auto actual startup check outstanding. No repeat rebuild or QA GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
