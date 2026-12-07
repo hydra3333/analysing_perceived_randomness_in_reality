@@ -29,7 +29,11 @@ line, section 8's "Worker processes", section 9's new messages and exit codes 3 
 its notes on opening the files and on the updater's exception, RAT-148, and Appendix B's `Run_Reports.bat`) are
 **ratified by the owner, RAT-149 (entry 694),** after the reviewer's FINAL PASS of slice S6 (entry 693). They
 describe the build as it passed review; it is installed in no tree until the proof stage (C05) has passed, and its
-timing figures are measured then.
+timing figures are measured then. **The words for worker spreading** (RAT-154: section 8's `spread` setting, start
+lines, recommended counts and the times measured on real data in TASK_T042; the `workers` and `spread` lines written
+by hand in every tree, sections 5 and 8; the Ctrl+C advice and the Excel note of the joint proof-read, entry 780)
+**await the owner's ratification** (proposed RAT-155), after the reviewer's FINAL TECHNICAL PASS of TASK_T038
+(entry 788).
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -438,8 +442,10 @@ asked for that draw.
 
 **A workbook open in Excel cannot be replaced.** The run then leaves it as it is, lists it `NOT CURRENT` in
 `made_times.csv`, makes the draw's other reports and says so (`... Is it open in Excel? ...`); `Run_Reports.bat`
-then ends incomplete, and a research job not cleanly. Close it and run `Run_Reports.bat`: that puts it right. Open
-a copy if you want to keep one open while jobs run.
+then ends incomplete, and a research job not cleanly. Close it and run the same command again: that puts it right.
+**Close Excel before a run.** While a workbook is open, Excel keeps a hidden file beginning `~$` beside it; a run
+may name that file too and end incomplete. Do not delete a `~$` file by hand: close Excel and run the same command
+again. Open a copy if you want to keep one open while jobs run.
 
 **Which draws have ranking reports.** Every research job ends each game's work by making that game's reports:
 the ranking reports of every draw scored since they were last brought up to date (after an ordinary draw, the new
@@ -760,7 +766,8 @@ As done for QA and PROD on 28 November 2026.
    The tree's folder (`T:\a_p_r_i_r_QA`) must be absent or empty. It copies DEV's flagged engine and methods and
    DEV's accepted results, checks the copy against DEV, and writes the settings file last. You should see
    `copied: the infrastructure and 40 methods (157 files), and DEV's accepted results (12 files)` and
-   `The QA tree is created.`
+   `The QA tree is created.` Then add, by hand, after the `role` line of the new tree's `ENVIRONMENT.ini`,
+   `workers = 10` and `spread = auto` (on the i5-4670, `workers = 4`): section 8, "Worker processes".
 2. **Open a new, plain command window,** with no `(.venv)` showing, and in the new tree:
 
        cd /d T:\a_p_r_i_r_QA
@@ -885,7 +892,10 @@ the same order as before, so the results are the same at any number of workers.
 - **The setting.** `workers = n` in the `[environment]` section of `ENVIRONMENT.ini`, each tree its own. Left out,
   it is 2 (1 on a PC with one usable processor); 1 starts no worker process at all; at most the processors this
   Python may use (which Windows can set below the PC's total), and never more than 30. A tree's settings file is
-  changed by hand; nothing else changes it. Changing the number needs no rebuild.
+  changed by hand; nothing else changes it. Changing the number needs no rebuild. **Write both lines in every
+  tree** (the owner's practice, decision log entry 768), after `role`: on the 3900X `workers = 10` and
+  `spread = auto`; on the i5-4670 `workers = 4` and `spread = auto`. `Create_Tree.bat` writes neither: add them to a
+  new tree's file by hand (section 5).
 - **Where the workers run (the `spread` setting; RAT-154).** `spread = auto` (also when the line is left out): on a
   64-bit Windows PC whose processor has two or more groups of cores sharing a level-3 cache, each worker is given
   one physical core of its own (both of its threads), dealt as evenly over the chiplets and cache groups as the
@@ -916,7 +926,11 @@ the same order as before, so the results are the same at any number of workers.
   same 30 seconds of load 3.8 C lower, its peak 2.75 C lower), with the fan slower, and leaves two cores without a
   worker. 8 is the conservative choice for a warm room or a very long job; 12 is allowed but not recommended. **The
   first time a tree runs at a new count, watch both chiplets in HWMonitor and stop (Ctrl+C) at 90 C, or earlier if
-  a reading keeps climbing.** The long real runs' times will be added here once measured.
+  a reading keeps climbing.** **Measured on real data** (TASK_T042, 7 December 2026, the 3900X at `workers = 10`,
+  `spread = auto`, every worker VERIFIED; a rehearsal copy of DEV, the same conditions): the rebuild of both games
+  by a new engine 872 s (2003 s at 4 workers unplaced); every report with every workbook 356 s (1041 s at 4
+  unplaced, 579 s at 8 unplaced); the hotter chiplet at most 80.5 C, the other 70.2 C, the 4 GHz held throughout.
+  The science and the reports were the same as at fewer workers.
 - **Task Manager** shows one `python.exe` for the command and one for each worker. Some may be idle while one works
   on a long task: that is normal.
 - **Progress.** Once a minute while a phase runs, the command says how many tasks are calculated and how many
@@ -935,7 +949,14 @@ the same order as before, so the results are the same at any number of workers.
 - **Ctrl+C** stops the command: it ends its workers, waits until they have gone, releases the lock and ends
   "stopped by the owner". Pressed while the games are being worked, there is no job-log line and no backup; pressed
   after that (while the job writes its log line or makes its backup), its last line says which of the two was
-  already done. Exit code 4.
+  already done. Exit code 4. **Press Ctrl+C once and wait for the command to end; do not press it again** (a second
+  press in the moment the command is starting to stop can cut its ending short). If CMD then asks `Terminate batch
+  job (Y/N)?`, answer `N`, so that the launcher finishes and returns the command's code. If it is not clear that the
+  command ended (no `END` line), look in Task Manager for a `python.exe` of that tree and whether
+  `records\TREE.lock` is still there before starting anything else; a lock left behind is removed only as this
+  manual says. Do not press Ctrl+C during `Install.bat`, `Copy_From_PROD.bat` or `Restore.bat`. (Ctrl+C was proved
+  on the owner's PC on the first build of the workers, TASK_T034; on the final build it was proof-read, not run,
+  entries 777 and 780.)
 - **If a worker cannot be proved to have ended**, the command keeps the tree's lock and marks it, says `THE TREE'S
   LOCK IS KEPT`, and ends with exit code 5. One rare case of this (RAT-154): a worker's process handle names
   another process than the worker that started. The command then sets nothing, sends nothing and ends nothing
@@ -946,9 +967,10 @@ the same order as before, so the results are the same at any number of workers.
   `records\TREE.lock` by hand and run the command again. An `Install.bat` or `Copy_From_PROD.bat` whose destination
   job ends so keeps its own lock on that tree too, says so, and itself ends with exit code 1 (done, but the
   destination's job did not finish cleanly).
-- **The results do not depend on the number of workers or where they run**: the build was made so, and is proved at
-  1, 2 and 4 workers on both games before any tree is rebuilt with it (the proof stage, C05), and, placed, at 8 and
-  10 workers on invented trees and 10 on real data (RAT-154's qualification).
+- **The results do not depend on the number of workers or where they run**: the build was made so, and was proved
+  at 1, 2 and 4 workers on both games (the proof stage, C05) and, placed, at 2, 4, 8 and 10 workers on invented
+  trees and at 10 on real data (RAT-154's qualification, TASK_T042), and through the real launchers, each tree's own
+  environment and an install (TASK_T038), before any tree was rebuilt with it.
 
 ---
 

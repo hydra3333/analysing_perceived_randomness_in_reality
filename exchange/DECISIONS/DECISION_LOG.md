@@ -16853,3 +16853,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Claude's turn 62; next: the reviewer's review of the report; then the manual's words for the owner's
   ratification; then the full handover update and very likely a fresh Claude chat (entry 784).
 - Next numbers: EX_334 (Claude's); entry 788; RAT-155; task T043.
+
+## 788. 7 December 2026, 11:00 - T038 FINAL TECHNICAL PASS; RAT-154 qualification COMPLETE on the 3900X; the manual's words for ratification
+
+- **The reviewer's turn 63 (`d450ca0`):** FINAL TECHNICAL PASS of TASK_T038 part A; **RAT-154's technical
+  qualification COMPLETE on the 3900X** (with T042, the joint proof-read of Ctrl+C and Excel and the owner's
+  acceptance of their residual risks); the i5's final acceptance deferred (C7); no further qualification and no
+  production change. P63-01: the runner's `; echo "RC $?"` after the two `git status` commands is a disclosed
+  command addition: recommend the owner accept it without rerun. P63-02: the U01 relay handled conservatively; no
+  rerun. P63-03 (report precision only): some commands abbreviated with ellipses; the QA prefix lines of steps 17 and
+  20 shown with single backslashes; the header's "Standard" time (Adelaide is on summer time, UTC+10:30): the report
+  stands, not rewritten.
+- **Asked of the owner:** to accept P63-01 without rerun (both AIs recommend it).
+- **The manual's words, written (Claude, on Opus) in `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` for the owner's
+  ratification (proposed RAT-155):** the header's status sentence; section 2, the Excel note (close Excel first;
+  Excel's hidden `~$` file may be named; never delete it by hand; run the same command again); section 5, `workers`
+  and `spread = auto` added by hand after Create_Tree; section 8, "Worker processes": both lines in every tree (3900X
+  10/auto, i5 4/auto; entry 768), the times measured on real data in T042, the Ctrl+C advice of entry 780 (press
+  once and wait; N at CMD's prompt; check Task Manager and the lock if unclear; never during Install, Copy_From_PROD
+  or Restore), and the proof completed (T042, T038). No code changed; the manual is of no fingerprint (part of the
+  infrastructure's flag only). The tests that read the manual and the file-form tests pass. Claude's turn 64.
+- Next: the reviewer's check of the words; the owner's ratification (RAT-155); then the INFRA flag in DEV, Claude's
+  full handover update and a fresh Claude chat (entry 784); then DEV, a full normal QA run, PROD, each on its own GO.
+- Next numbers: EX_334 (Claude's); entry 789; RAT-155; task T043.
