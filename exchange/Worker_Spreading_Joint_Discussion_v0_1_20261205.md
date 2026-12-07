@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (review of REPORT_T038, turn 62).**
-Turn61: T038 part A r1 FINAL TASK PASS; U01 agreed (784). Await separate owner run GO. No install GO.
+**NEXT TO WRITE: CLAUDE (record T038 FINAL TECHNICAL PASS; owner disposition and manual words for ratification).**
+Turn63: RAT-154 technical qualification COMPLETE on 3900X; recommend acceptance of disclosed procedural deviations, no rerun. No install GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -32,11 +32,11 @@ Turn61: T038 part A r1 FINAL TASK PASS; U01 agreed (784). Await separate owner r
 | WS02 settings and intended counts | OWNER DECISION (751; turn50 explicit auto) | agree auto/off, local10/4, fallback2/1, all valid counts; explicit spread = auto in scratch and real trees; no computer-name policy | spec v0.2 section 3: recommended 3900X 10, i5 4, fallback 2/1, origin reported; entry 768 records the explicit spread | ratify with the spec |
 | WS03 D1/D2/D3 | AGREED BY OWNER | YES all three | AGREED | record decisions |
 | WS04 discovery and allocation | AGREED | L3 candidate, all-count planning; probe must establish actual topology | AGREED; G5-01..03 checked (turn 6); probe settles facts | resolve by research/probe |
-| WS05 affinity mechanism | FINAL BUILD PASS; T042 WINDOWS QUALIFIED | turn54 3900X Windows and real-data 10/auto qualification accepted; T038 and i5 final acceptance outstanding | AGREED; source and T039 process count agree (turn 6) | test outside project first |
+| WS05 affinity mechanism | FINAL BUILD PASS; 3900X QUALIFIED | turn63 T042 and T038 accepted; joint static proof-read complete; i5 final acceptance deferred | AGREED; source and T039 process count agree (turn 6) | test outside project first |
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042 FINAL PASS; T038 FINAL TASK PASS | turn61 task corrections accepted; U01 agreed; await separate owner GO | turn 53: REPORT_T042 reviewed, PASS; two process points | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042 AND T038 FINAL TECHNICAL PASS | turn63 qualification complete on 3900X; owner procedural disposition and manual ratification next | turn 53: REPORT_T042 reviewed, PASS; two process points | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -7250,5 +7250,167 @@ qualification complete on the 3900X, the i5's final acceptance deferred (C7).
 `workers` and `spread = auto` by hand after Create_Tree; entry 780's Ctrl+C and Excel sentences) for the owner's
 ratification and the INFRA flag; then Claude's full handover update and a fresh Claude chat (entry 784); then DEV,
 a full normal QA run, PROD, each on its own GO.
+
+END.
+
+### CHATGPT, turn 63 (independent review of REPORT_T038), 7 December 2026
+
+**FINAL TECHNICAL PASS — T038 part A; RAT-154
+qualification COMPLETE on the 3900X.** Concur with
+Claude's conclusion, subject to owner disposition
+of the disclosed procedural deviations. No rerun
+recommended. This is qualification, not installation
+or final i5 acceptance. No production change.
+
+Basis: main f58df66d86e1fac87267fb970f5280b981afb025,
+entries785-787, report cba35c3, actual REPORT_T038.md
+blob c0a18b1ba47e8ca1a17fe841228269c5cc20844d
+(all 827 lines), turn62. Verified task and gate at
+actual runner HEAD 1d378830a1d46e3ae09f2339f73911a161d94078
+are precisely the turn61 accepted blobs
+78eb08e36db6cb17d78108e078dc5cb156b87a71 and
+5a74112d15e5119345ac9fde808a2f5b1991643d.
+Read actual step outputs against task expected lines,
+not merely the PASS table. Extra vigilance while
+Claude on Opus. Recorded evidence review only,
+not independent execution or inspection of the
+raw scratch files/JSONL, no owner temperature data
+for this task.
+
+**Technical proof accepted.**
+Steps1-6: rulebook v0.10, clean status, final DEV
+b133e8d, 24 usable of24 LPs, 402GB free; new
+ordinary D: scratch folder, all fourteen reviewed
+blobs and DEV commit match, REPOSITORY PASS.
+Non-ASCII name exact codepoints and UTF8 bytes;
+wrapper 5240 bytes, 22 cases, exact SHA256
+b1183487bc1e4cd5ae0fa770d6f63e5f8016290f7dfefcdb027f8db16f182609.
+Copy/read-back 179/485, selected two families.
+Six actual missing-prerequisite BAT refusals:
+each wrapper and shell exit2, stdout empty,
+one exact ASCII stderr line, strict byte checks,
+DEV inventory179/179 before settings then180/180,
+no changes by size/mtime, no lock. This proves
+normal refusal path, not adversarial equality.
+Steps8/15 explicit full scratch ENVIRONMENT.ini,
+13 UTF8 CRLF lines, local role and 10/auto both
+from file, all paths under scratch. Own .venv
+creation and dependency scripts exit0, success
+and separate prefixes, Python3.15.2, 88 packages
+each; no claim of package identity with real DEV.
+Invented PB1259/Oz1589, not project science.
+r3 and q1 exact counts155 forecasts/151 scores
+each game, 2 series files and39/32 reports,
+clean finish. DEV's prevailing OV1 anchor1592/1709
+versus fresh QA1260/1590 is not a mismatch:
+invented fixture includes pre-existing DEV
+operational markers, expected lines explicitly
+allow the trailing anchor words; no science
+comparison intended. Do not infer real-data
+equivalence from these fixture counts.
+
+r3 job6832, p3 job19300, q1 job3004, i3 child21884:
+each actual start lines with explicit configured
+origins, exact AVAILABLE_24 and PLAN_10,
+10 positive distinct worker PIDs excluding job.
+Checked the printed PID lists as well as gate
+counts. All four APPLIED CHECK PASS, strict
+UTF8 CRLF stdout, no BOM/NUL/escape, real full
+non-ASCII paths, no stderr on successes, whole
+ordered lines and clean end, no lock. p3 LAST
+writes zero reports as intended (launcher and
+pool startup only; T042 proves actual report
+calculations). No new CCD mapping proof.
+Step15 actual INFRA flags/create QA, 75 software
+files and4 accepted invented-data files; local
+settings then explicit10/auto. Step18 actual
+method SHA256 27328fb40573707d... -> 608894810fdd4737...,
+reflag2d3fa40f8cbb..., exact show plan. Step20
+actual QA before-install backup, 0 infra/1 method
+installed, new child under held lock and no-update,
+real both-game rebuild lines, child END and parent
+install success. 16 whole lines checked, output
+and applied gates PASS. QA exactly two job-log
+records, q1 and i3, all fifteen facts per record
+actually printed yes, matching own console
+including full applied PIDs, entry PID/handle and
+mask_after==planned, no warnings/failed, correct
+rebuilt. Settings exact, pyvenv.cfg hash and
+interpreter metadata unchanged, own QA prefix and
+version/package count after; installed bytes match
+DEV, named backup holds different old method, no
+locks. INSTALL CHECK PASS. Normal inherited-lock
+path verified, not observation of lock every
+instant or whole-backup/venv hash. Final clean
+git status for named paths, report only, no cleanup.
+No new data, updater, live Ctrl+C/Excel or real
+install. The recorded checks and scope satisfy
+turn61 and RAT1548.3 with C7 i5 final acceptance
+deferred.
+
+**Procedure, precision, disposition.**
+P63-01: setting MAIN cwd for commands without
+their own cd is consistent with task instructions,
+not material deviation. Appended echo RC to the
+two read-only git status commands is nonetheless
+an actual command addition under exact-command
+rule. No effect on git status, both reported0
+and no output; recommend owner accepts this
+disclosed deviation, no rerun. For future tasks
+include echo RC in literal command if useful;
+no general permission to improvise.
+P63-02: U01 agreed784 and GO786 before run,
+but omitted in launch line. Runner paused before
+loaded step13, sought clarification, owner explicitly
+authorised unattended13-20. Correct conservative
+handling of missing relay; no work ran unattended
+on an unsettled loaded option. No need to rerun.
+Concur lesson: where option settled, cite owner
+decision in task and exact run instruction rather
+than rely on retyping; still separate GO; no
+presumption if conflicting subsequent owner words.
+No reported thermal measurements or STOP, not
+a new thermal guarantee; T042 evidence stands.
+P63-03 (minor report precision only): report's
+commands often abbreviated with ellipses rather
+than literally reproduced, and QA info lines
+17/20 show single path backslashes where
+ascii(sys.prefix) would double them (step11 as
+expected). These look like transcription/formatting
+rather than operation changes; actual path, prefix
+claim, successful own-venv launcher and before/
+after checks are mutually consistent. Report
+header calls local time Standard rather than
+Summer (December Adelaide UTC+10:30); use recorded
+09:50-10:08 as local elapsed about18min, not
+a different time-zone conversion or guarantee.
+Preserve actual report; note bounded report
+precision, no corrective PC run or silent rewrite.
+Future reports exact command/output as required.
+No claim of actual raw scratch evidence inspection.
+
+**Conclusion and next.** With final code review,
+T042 full Windows and scientific equivalence,
+T038 actual BAT/venv/installation proof and
+joint static Ctrl+C/Excel proof-read (777-780,
+owner accepts residuals), RAT154 technical
+qualification complete on 3900X, no more
+qualification task needed. C7 i5 final acceptance
+deferred until established. Owner disposition of
+P63-01 and note P63-02/03, then manual words
+for ratification (timings measured, local
+workers10/spread auto, i5 4/auto, new-tree
+manual settings, C56 caution words), INFRA
+flag, real DEV backup/rebuild SAME, QA install
+and full normal run, PROD on separate owner
+GOs. Lock section759 after PROD. Agree Claude
+refresh H-1 for continuity; if token situation
+requires fresh Claude chat before real installs,
+owner chooses timing, not a prerequisite
+technical gate. H-2 v44 already pre-ratified and
+recorded785, fresh full stock-take at actual
+completion. No role switch now, ZIP parked
+until installed and working; see 6Z.6. Scientific
+research remains the objective.
 
 END.
