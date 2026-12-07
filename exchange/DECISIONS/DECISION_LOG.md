@@ -17149,3 +17149,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the folder, `Run_Reports.bat`, no lock; Q5d back to DEV, unchanged, no lock.
 - Next: the reviewer's focused recheck of T044 r1; then the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 805; RAT-156; task T045.
+
+## 805. 7 December 2026, 16:20 - TASK_T044 r1 FINAL TASK PASS (reviewer turn 72)
+
+- **The reviewer's turn 72 (043de19):** T044 r1 FINAL TASK PASS; Q71-01 to Q71-03 CLOSED; ready for the owner's
+  separate GO. Two readings, no revision: P7's conditions (no job running, Excel closed, HWMonitor) hold before P1;
+  Q3a also prints, between the install lines and QA's `RESEARCH JOB - START`, the normal line "Now the QA tree's own
+  research job (results updater left out), under the lock held:" (expected; keep it). Ordinary progress lines are
+  expected. QA's installation is judged only on the owner's console and peaks.
+- Next: the owner's GO for T044 r1; his console to Claude; the reviewer judges QA; then PROD's task.
+- Next numbers: EX_334 (Claude's); entry 806; RAT-156; task T045.

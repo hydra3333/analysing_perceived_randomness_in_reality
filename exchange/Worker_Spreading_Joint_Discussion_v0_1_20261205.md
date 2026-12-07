@@ -23,7 +23,7 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CLAUDE (turn 72: T044 r1 FINAL TASK PASS; await owner GO and QA evidence).**
+**NEXT TO WRITE: CLAUDE (record the owner's T044 console for the reviewer; entry 805).**
 Turn72: DEV FINAL PASS; T044 r1 FINAL TASK PASS, awaiting separate owner GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
