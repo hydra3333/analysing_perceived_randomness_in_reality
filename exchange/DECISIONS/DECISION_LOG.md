@@ -17411,3 +17411,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `exchange/CONTINUITY_NOW.md` points to H-1 v43.
 - Next: a fresh Claude chat at the owner's word (H-1 v43's blurb); the reviewer writes its H-2 when he asks.
 - Next numbers: EX_334 (Claude's); entry 820; RAT-157; task T046.
+
+## 820. 7 December 2026, 22:40 - H-2 v46 by the reviewer; the owner's next direction: ZIP requirements
+
+- **The reviewer's H-2 v46** (commit `7d822dd`, written and installed by the reviewer; RATIFIED on commit under
+  RAT-153, which the owner renewed in that chat as pre-ratified until further notice):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v46_20261207.md` (SHA-256
+  `4405f743852b86b486369dffc003b16b54ac711df5f8be231a01460abdc3ef10`) and its blurb beside it (SHA-256
+  `89f7d368c1b0a757e332ea0bba7002dcb407f9e3acf5b055e9420282ade6e869`). Supersedes H-2 v45 (entry 802), which stays at
+  its path. Its live section 6AB: all three 3900X installs FINAL PASS, no further 3900X work, no GO outstanding;
+  relays to Claude in copyable code blocks (the owner's instruction in that chat).
+- **The owner's direction recorded there (6AB.5, its section 7):** after the fresh Claude chat, discuss and agree the
+  requirements of the ZIP side project (two PCs, two independent PRODs, the owner carrying ZIPs; entries 643 to 646
+  and 649, the proposal v0.2, turn 8 of the parallel-runner comparison and the reviewer's requirement of 4 December):
+  **the owner and the reviewer first review and consolidate the earlier list, then involve Claude** (Claude's turn 9,
+  parked by entry 649, or a new jointly agreed requirements document). Exploratory requirements work only: no
+  specification, build, install or run GO. **This supersedes H-1 v43's "ZIP parked"** (sections 6 and 8): the new
+  Claude chat should read it so.
+- **For the new Claude chat:** H-1 v43 (entry 819) and its blurb remain Claude's handover; read the decision log from
+  entry 819 on, and this entry, before the first reply. The reviewer's handover in force is H-2 v46.
+- Next numbers: EX_334 (Claude's); entry 821; RAT-157; task T046.
