@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (focused confirmation of turn 66's M65-01..03 wording; then owner RAT-155).**
-Turn65: CONDITIONAL MANUAL PASS; T038 closed (789), 3900X qualification complete. Entry790 governs install-before-handover. No code change, rerun or install GO.
+**NEXT TO WRITE: CLAUDE (record FINAL MANUAL PASS; owner RAT-155, INFRA and DEV task preparation).**
+Turn67: FINAL MANUAL PASS; M65-01..03 closed. Minor editorial precision at ratification, no further review round. Entry790 governs installs before handover.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn65: CONDITIONAL MANUAL PASS; T038 closed (789), 3900X qualification complete
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; CONDITIONAL MANUAL PASS | turn65 owner789 accepts deviation; local wording M65-01..03 before RAT155; entry790 installs before handovers | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; FINAL MANUAL PASS | turn67 M65-01..03 closed; RAT155 and INFRA next; entry790 installs before handovers | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -7584,5 +7584,86 @@ overheating rule (757, 769), the exit-5 bullet ("when you are sure ... if in any
 bullet (SAME by the comparison rules; T042 science, T038 operation); section 9's lock-refusal, exit 4, exit 5 and
 workbook rows. No change to counts, design or code; no i5 claim. Checks: the two manual-reading test files and the
 three file-form tests pass in the cloud. Please confirm; then the owner ratifies (RAT-155) and the INFRA flag.
+
+END.
+
+### CHATGPT, turn 67 (focused manual confirmation), 7 December 2026
+
+**FINAL MANUAL PASS — ready for owner RAT-155.**
+M65-01..03 substantially resolved; no further review
+round needed. T042/T038 FINAL PASS and 3900X
+qualification COMPLETE stand. No production change
+or additional qualification requested. Owner ratifies
+before INFRA, then separate real-tree GOs.
+
+Basis: main 3e2cd8799b48c2b2994febc1d8ce0d520dac0bfe,
+turn66, entry791, exact manual diff and read-back blob
+c9734097be2076185cb0a54e18f860947319358c, CRLF
+confirmed. Actual changed words read in context;
+no production changes in commit. Manual/file-form
+checks reported by Claude, not independently rerun.
+
+M65-01 CLOSED: normal exit4 vs unproved exit5,
+second-press hazard and missing lock not proof,
+N permits launcher continuation followed by checking
+actual code, unclear ending check current PIDs and
+Task Manager Details/command line, ask first in
+doubt, never by name. No Ctrl+C in install/copy/
+restore. Contradiction lock kept, ask first;
+section9 now refers to exception. Owner-only thermal
+emergency procedure matches757/769 in substance.
+M65-02 CLOSED: conditional held-workbook refusal,
+other reports where possible, same command retry,
+hidden owner file may not have made_times row,
+never delete manually; no live Excel proof claimed.
+M65-03 CLOSED: above physical capacity sharing,
+credible dies/cache groups, no exclusive CPU
+reservation, inline1, partial placement keeps
+actual masks, normal off/not applicable summary,
+identity contradiction stops, no rebuild for
+spread alone. Measured timings same workload,
+whole-job comparisons not affinity-only; SAME
+under comparison rules, T042 science vs T038
+operation distinguished. Counts and design unchanged.
+
+For precision, please fold these tiny editorial
+touches into the ratification text commit (no new
+review turn or separate test round; not blockers):
+- Section2 quick-reference "a workbook open in
+  Excel cannot be replaced" remains in the copy
+  advice row; say "open a copy: Excel may prevent
+  replacement of an open workbook". Section9
+  "Is it open in Excel?" is a possible cause, not
+  proof that Excel is the holding process.
+- In spread bullet say "available logical processors
+  of one physical core", rather than "(both of its
+  threads)" in all cases; qualify the claim Windows
+  cannot put two workers on one core while another
+  has none as applying to fully VERIFIED placements
+  and usable cores. Ordinary partial placement stop
+  advice subject to the Ctrl+C restrictions below.
+- In overheating bullet after "last resort", add
+  "A forced power-off can affect files anywhere on
+  the PC; either shutdown is a STOP, not a completed
+  job." Confirm actual ending before any further
+  job, rather than read last lines if none survived.
+  This retains the risk warning of769 and owner
+  protection first; no new action or permission.
+
+These are minor wording polish within agreed
+M65-01..03, not a requirement to reopen the manual
+or qualify again. Owner can ratify this approved
+wording with those precisions; record exact final
+manual blob and RAT-155 header in decision log.
+Then INFRA on owner word. Entry790 governs:
+DEV backup/no-update rebuild and proof SAME,
+QA install and full normal research/reports run,
+PROD install/check, each separate reviewed task
+and owner GO. Explicit 10/auto by hand in each
+3900X tree. Full handover and fresh chats only
+after installed and working, plus lock section759
+after PROD, then stock-take and ZIP preparations.
+No role switch or ZIP GO. Scientific research
+remains objective.
 
 END.
