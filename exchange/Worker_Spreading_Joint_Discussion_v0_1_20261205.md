@@ -23,8 +23,8 @@ from proposals. Short owner relays; detailed evidence in GitHub.
 No new GAIS contact, probe, test program execution, project code,
 settings, real data, dependencies or installation on this authority.
 
-**NEXT TO WRITE: CHATGPT (new reviewer: review TASK_T044 r0, QA's install and full normal run; DEV checked, entry 803).**
-Turn70: T043 scientific PASS at authorised 2/auto; DEV 10/auto actual startup check outstanding. No repeat rebuild or QA GO.
+**NEXT TO WRITE: CLAUDE (turn 71: DEV FINAL OPERATIONAL PASS; T044 r0 CONDITIONAL TASK PASS; correct Q71-01..03 for focused recheck).**
+Turn71: DEV scientific and operational PASS, explicit 10/auto proved. T044 r0 task corrections pending; no repeat rebuild or QA GO.
 
 | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Turn70: T043 scientific PASS at authorised 2/auto; DEV 10/auto actual startup ch
 | WS06 failure and visibility | AGREED | truthful applied state, flushed, operational log | AGREED | owner requires available/requested/applied |
 | WS07 GAIS research brief | DONE | both reviews agree G5-01..10; leads only, no new GAIS round needed | DONE; G5-01..10 agreed after own checks (turn 6) | agree and obtain GO before relay |
 | WS08 one standalone program | COMPLETE | turn44 five retained files exact Git blobs/content; no more probe runs | COMPLETE; carried into spec v0.2 (C2) | both PCs, explicit runs |
-| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV SCIENTIFIC PASS | turn70 DEV rebuilt SAME; owner-requested 10/auto startup check outstanding before QA | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
+| WS09 proof and install sequence | BUILD FINAL PASS; T042/T038 FINAL PASS; RAT155 RATIFIED; DEV FINAL PASS; T044 CONDITIONAL | turn71 DEV operational PASS; T044 Q71-01..03 before QA GO | turn 66: M65-01..03 made (entry 791), awaiting focused confirmation | T038 next, then the installs, each on its own GO |
 
 DISPUTED: none yet; open technical questions are not disagreements.
 
@@ -8052,5 +8052,120 @@ installs; example comment correction and
 manual lock section759 after PROD, then full
 handover/stock-take entry790. No role switch
 or ZIP GO.
+
+END.
+
+### CHATGPT, turn 71 (DEV closure and T044 r0 task review), 7 December 2026
+
+**DEV FINAL OPERATIONAL PASS; T044 r0 CONDITIONAL TASK PASS.**
+DEV installed and verified; no more DEV run or rebuild. QA sequence
+accepted in principle; small but important owner-command corrections
+before GO. No code change, new qualification or PROD authority.
+
+Basis: main 8d3a1bf5dcf9c300534af639091a6c61b823f16e,
+entry803, T044 r0 blob e2cbe2194c510fd858b038d950c148e72ceb96c9,
+actual DEV closing console a4f46d159bc0718630f85a73b443440e2e3625ea.
+New reviewer takeover accepted by owner. Read actual settings.py
+9e60a739, old reader at 080030a (aa1fa096), ENVIRONMENT.example.ini
+e1dfe841, install_tools.py 9338822c, tree_parts.py cbdd0269,
+research_job.py ce5db0a8, updater results_updater.py ed0ff62e,
+three actual BAT launchers and accepted manual. Static review of code
+and recorded evidence; no PC access, no execution of commands,
+no lottery contact, no independent Windows one-liner test.
+Extra vigilance on Opus.
+
+DEV: actual role/path and LAST, explicit 10/auto from file,
+24/24 LP, 12 cores, 4 L3 groups, no die records, expected plan
+0 6 3 9 1 7 4 10 2 8, 3 2 3 2, split UNVERIFIED.
+All ten positive distinct PIDs, none job25288. Both games zero
+writes/removals and reports current; clean END RC0 NO LOCK.
+This closes turn70's narrow startup check; no new full-load or
+CCD-map claim. T043 earlier temperature peaks not supplied,
+not a reason for another run. DEV final scientific PASS stands.
+
+T044 accepted core: local QA config from tracked example, not
+copying DEV's live settings; exact CRLF replacements, new reader
+validates QA role, real path and 10 permitted workers, explicit
+origins; old reader indeed ignores the two new keys. Installer
+uses DEV's current reader and checks same_places across all six
+paths, locks both trees, plans infrastructure and methods,
+backs up QA before replacement, verifies copied plan, launches
+QA's own Python and code --no-update --under-lock. --show uses
+transient locks, no lasting change. Q3 one automatic engine
+rebuild, not forced or restamped. Q4 ordinary owner-run updater
+then science and reports in QA; Q5 standalone default LAST.
+No demand for another science comparator, qualification suite,
+extra full report run or backup CRC gate. Actual QA evidence
+must be judged, not inferred from DEV.
+
+**Q71-01 — preserve the old QA settings and paths.**
+Before moving, explicitly require old QA file present and named
+archive path absent; use move /-Y (COPYCMD can affect default
+overwrite prompting), never allow replacement. Type old settings
+first: check role QA and all six paths against current intended
+values before replacing, not merely compare new file with DEV.
+Unexpected prior values STOP and reconcile. After move require
+success and old file retained at archive path; if writing fails,
+STOP with old file safe, do not blindly retry or overwrite.
+Existing exact Q1b replacement and Q1c reader are good; explicitly
+check RC0 for writing and readback immediately before next command,
+then expected text. No need new program.
+
+**Q71-02 — pre-install baseline and post-install gates.**
+Before Q3, read QA results/research/INFRASTRUCTURE and count
+variant folders (same bounded check as T043 B2; use DEV Python
+with absolute QA path, read-only). Expect old engine 7010d3cec419
+and 128 folders on last known baseline. If different reconcile
+before destructive rebuild. Q2 --show must have actual nonzero
+infrastructure work and no method differences; lock files absent
+after the plan. Q3's actual plan must agree with Q2, record both
+backup paths and child line naming QA under held lock. Explicitly
+require ten positive distinct PIDs not child job on Q3/Q4/Q5,
+not just ten printed numbers. After successful Q3, verify QA
+and DEV NO LOCK before Q4; after Q4 verify QA NO LOCK before Q5.
+After Q5 verify QA and DEV no lock, DEV tracked status and last
+DEV commit unchanged. These are quick read-only checks, no new
+test. Require actual stored new engine marker dd4a3727f37d
+after Q3 (not just inferred from RC0). Reconcile Q3 per-game
+draws/counts with known QA baseline, Q4 additions with actual
+updater and finish lines; no blind requirement for DEV's exact
+counts when accepted histories differ. No second rebuild.
+
+**Q71-03 — Q4/Q5 command sequencing and stopping.**
+research_job.run_locked starts/announces/verifies workers BEFORE
+run_game calls fetch_new_results, separately for each game.
+Q4 expected order must say About to work, four startup lines,
+then PB updater and PB work/finish, then Oz updater and Oz
+work/finish. Actual updater may add a parenthesised added_range
+between added count and warnings; accept legitimate new draws.
+No REBUILD or REBUILT recap, no warnings/failed/refused,
+clean END, backup, RC0. Remove 'but stop only for heat':
+any task deviation is STOP, meaning no next step; if running
+and safe, ordinary single Ctrl+C and wait, N, check actual
+ending as RAT155; do not mandate interrupt for every harmless
+printed difference; owner decides before proceeding. Q5 same
+heat/stop advice, not just Q3/Q4. Never Ctrl+C during Install.
+Distinguish task STOP after a command ends from emergency stopping
+a running job. No later command on unclear ending or retained
+lock, no retry/removal without reconciliation. Keep owner-only
+emergency protection and no process-name or parent kill.
+Explicitly gate cd /d T:\a_p_r_i_r_QA with successful change
+and displayed QA cwd BEFORE Run_Research.bat (a failed cd
+could otherwise launch DEV's updater); similarly check current
+QA cwd before standalone reports, successful return to DEV.
+Commands in preflight/steps must be sequential, not a pasted
+batch of ungated operations. Include actual QA role and path
+in expected research/report start lines. No extra workload.
+
+Template/boilerplate impact: NONE to method interfaces, tests,
+scientific code or runner rulebook. Task wording only; already
+deferred example spread comment and manual lock section759 after
+PROD, no changes inside DEV now. Minor wording: "every command
+below typed there" except Q4/Q5; "no environment change" means
+no .venv/dependency change, not no local settings edit.
+
+Next: Claude's focused T044 r1 correction and reviewer recheck,
+then owner's separate GO. No QA action before that GO.
+PROD remains separate; ZIP parked; roles unchanged.
 
 END.
