@@ -18433,3 +18433,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** Claude drafts TASK_T046 (A1, A2) and TASK_T047 (A3, A4), pinned to `1948f7b1`, for the reviewer's
   independent review. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 861; RAT-160; task T046.
+
+## 861. 8 December 2026, 21:39 - TASK_T046 r0 and its program drafted, for the reviewer
+
+- **Drafted by Claude on Opus** (the plan's phase A, A1 and A2; RAT-159 with entry 857's points):
+  `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T046.md` and `.../inbox/TASK_T046_gate.py` (blob `864f25be`).
+  Pinned to DEV's commit `1948f7b1` and RAT-158's fingerprints with entry 858 (engine `0938c84ea0ed`, updater
+  `cfed122a9c44`, reporting `db980cca4beb`, launchers `f975c9a7b150`). A1: the suite on Windows, 1253 tests, none
+  skipped, timed; a gate by machine. A2: a scratch tree seeded from DEV's real data (TASK_T035's seed, unchanged; the
+  stored science must be `dd4a3727f37d`'s); the accepted results read by the new reader and kept; the rebuild at 10
+  placed workers with `REBUILD: everything`; `RESULT: SAME`; `REPORTS: SAME`; the results and ledgers unchanged; the
+  real DEV tree and the repository untouched. TASK_T035's, TASK_T042's and the helper's programs reused unchanged;
+  TASK_T042's strict placement tests and its all-reports run not repeated (their code unchanged). The new program
+  adds only the identity, the gate after A1, and the results check; tried in the cloud on a copy of DEV's software
+  and the owner's DEV results copy, with planted faults (skips, a left lock, a wrong blob, a torn ledger, a path
+  outside the scratch root).
+- **For the owner, once reviewed:** after `git pull` DEV's software is the new build; until phase B nothing is run in
+  DEV (the task file says so; step 10's seed would STOP). About 1 to 1.5 hours with HWMonitor watched.
+- Next: TASK_T047 (A3 and A4). No PC GO.
+- Next numbers: EX_334 (Claude's); entry 862; RAT-160; task T047 (T046 drafted).
