@@ -18500,3 +18500,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the words `Do inbox\TASK_T046.md. O01 AGREED.` or `... O01 NOT AGREED.`; his O01 choice is his to state in those
   words and the runner records them. Nothing else is authorised: no install, no phase C, no updater run.
 - Next numbers: EX_334 (Claude's); entry 865; RAT-160; task T047 (T046 GO given).
+
+## 865. 9 December 2026, 00:01 - TASK_T046 ran: PASS (phase A1 and A2); the manual's times from it
+
+- **The runner's report:** `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T046.md` (commit `0a54c181`, pushed by the
+  owner as `3662157d`), run 22:52 to 23:41 on 8 December at main `0d220d13`, O01 AGREED in the owner's starting
+  words. **RESULT: PASS.** A1: the fourteen blobs, DEV's commit `1948f7b1` and the four full fingerprints as
+  reviewed; **1253 tests in 1314.260 s on Windows, none failed, in error or skipped**; `GATE A: PASS`. A2, on a copy
+  of DEV's real data (POWERBALL version 8 through 1593, OZLOTTO version 8 through 1711): the seed proved the stored
+  science `dd4a3727f37d`'s, Python 3.15.2 and 88 packages the same as the stored results'; the shared last-line
+  check accepted both real pairs; `REBUILD: everything` at 10 placed workers, 913 s (872 s at T042),
+  `APPLIED CHECK: PASS`; **`RESULT: SAME`** (64 methods, every forecast, score and OV-1 line; allowed differences
+  used COMPUTED_IN and TIME only, MADE_LATER for no line); **`REPORTS: SAME`**; **`RESULTS: UNCHANGED`**; `OUTSIDE:
+  UNCHANGED`; Git clean. No warning, no stop. One deviation, harmless: an `echo` marker after step 1's read-only
+  `git status`. The scratch folder is kept until the reviewer has read the report.
+- **The owner's HWMonitor log of the run** (sent to the web chat, not committed): the highest readings over 3321 s
+  were CCD #0 75.3 C, CCD #1 65.8 C, package 71.5 C, cores 70.9 C, package power 116.8 W; nothing near 90 C.
+- **What it proves and what it does not** (as the task file and report say): the new build's science, worker
+  placement, shared ledger check, game definitions and job-made reports on Windows and real data; not the launchers,
+  the command program's own start, or `Run_Reports.bat` by itself (the suite, T047 and phase B).
+- **The manual's times, from T046 (the plan's question 4, agreed: the last wording change before B), commit
+  `14bfffff`:** section 3's suite line now "1253 tests ... took 1314 seconds (about 22 minutes; TASK_T046)"; the
+  five stale "about 49 minutes" for a full rebuild now "about 15 minutes at 10 workers (913 s, TASK_T046)". Only the
+  launchers' fingerprint changes, `f975c9a7b150` to `107a2541816a`; no recalculation. The three test files that read
+  the manual pass (89 tests). For the reviewer to read with the report. (That commit's message names this entry;
+  the entry itself is this later commit, a slip in Claude's script, which stopped on a stale anchor.)
+- Next: the reviewer's review of REPORT_T046 and of this wording; then TASK_T047 (A3, A4). No other PC GO.
+- Next numbers: EX_334 (Claude's); entry 866; RAT-160; task T047.
