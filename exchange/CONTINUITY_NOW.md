@@ -34,7 +34,8 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
 - **Next:** the consolidated operational test plan (R-033), drafted by Claude, agreed with the reviewer, then put
-  to you; self-repair is in it, MANDATORY after the installs (R-034); then, each on your own GO: the Windows qualification
+  to you; self-repair is in it, MANDATORY after the installs (R-034); then, each on your own GO: the Windows
+  qualification
   by the local runner (T046); your installs of DEV, QA and PROD; your one real first fill in a throwaway tree,
   which alone shows whether the site still serves history back to April 2018.
 - **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
@@ -93,8 +94,9 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   H-2 files to `doc/HANDOVER/`; never edit its files. On 8 December it gave the updater specification v0.2 a
   CONDITIONAL DESIGN PASS (UFV-B01 to B04, C01) and v0.3 a DESIGN PASS (four bounded clarifications, carried into
   RAT-157 as RC1 to RC4). It gave RAT-157's build a CONDITIONAL BUILD PASS (entry 845) and answered the
-  self-repair consultation (entry 848). **Open findings: R157-B01 (agreed, to be corrected), C01 and C02 (to
-  be corrected); R157-B02 is an owner-accepted limitation and C03 is waived.** The ZIP rows ZC-01 to ZC-16 await its answers when that work
+  self-repair consultation (entry 848), and gave the corrected build a BUILD PASS (entry 851). **Open
+  findings: none** (R157-B02 is an owner-accepted limitation; C03 is waived; two editorial notes wait for the
+  next edit, entry 851). The ZIP rows ZC-01 to ZC-16 await its answers when that work
   resumes.
 
 ## Mode H state
