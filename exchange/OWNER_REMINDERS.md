@@ -918,9 +918,12 @@ replaced. His governing principle, standing for all later work:
   it does not automatically establish that the newly calculated result is wrong. Apply this principle
   throughout the self-repair design and subsequent system development. Scientific correctness takes precedence
   over historical reproducibility."
-Not settled: the detailed design, the timing ((a) its own short specification after RAT-157's install, which both
-AIs recommend, or (b) an amendment before the installs), and any GO. The cases A to H and the reviewer's
+Timing decided by the owner (entry 849): its own focused specification after RAT-157's installation and the first-fill
+qualification, preferably before the ZIP design is finalised; a row of the test plan; not designed around the cost of
+recalculation at the expense of simplicity, reliability or scientific correctness. Not settled: the detailed design,
+and any GO. The cases A to H and the reviewer's
 conditions are in `exchange/Claude_Consultation_Self_Repair_And_Build_Review_Points_v0_1_20261208.md`
 and `exchange/ChatGPT_RAT157_Self_Repair_Consultation_Response_v0_1_20261208.md`.
 A design task for Fable. It is a proposed row of the test plan (R-033) and is not to be lost behind the ZIP work.
-Status: OPEN (principle settled; timing awaits the owner). Decision log entries 845, 846 and 848.
+Status: OPEN (principle and timing settled; the specification is owed after RAT-157's installs). Decision log
+entries 845, 846, 848 and 849.

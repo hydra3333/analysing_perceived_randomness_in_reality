@@ -18199,3 +18199,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Reminder R-034 added (self-repair). The continuity page's reviewer status corrected: it said "Open findings:
   none", which was stale since the conditional build pass (entry 845).
 - Next numbers: EX_334 (Claude's); entry 849; RAT-158; task T046.
+
+## 849. 8 December 2026, 17:15 - The owner: self-repair by its own specification later (a); GO for the focused corrections
+
+- **The owner (17:10), adopting the reviewer's recommendations as his own ("I agree with chatgpt recommendations
+  so yes GO per those"):**
+- **Decision 1, (a):** "Address self-repair as a separate focused specification following RAT-157 installation and
+  first-fill qualification, preferably before finalising the ZIP design. Include it in the consolidated
+  operational test plan. Avoid designing around the recalculation cost at the expense of simplicity, reliability
+  or scientific correctness."
+- **Decision 2, GO:** "GO on Fable for B01, C01, C02 and the B02 limitation wording, as jointly agreed."
+- **His governing principle (entry 848):** Claude's reading of it is correct, "except that the retired Mode H
+  system is of no interest to me and need not feature in our current system's design considerations." (Nothing
+  in the living system touches those records; they are simply left out of the design's considerations.)
+- **After the corrected build:** "obtain the reviewer's acceptance and jointly agree the consolidated operational
+  test plan for my consideration. No PC qualification or installation GO yet."
+- **So Claude builds now, on Fable 5.2:** R157-B01 (one shared check of the ledger's last line in `reader.py`,
+  used by the reader and the updater; the tests' fixtures to the real 17-column CRLF ledger); R157-C01 (the
+  updater's named folders checked as listable, a matching backup's own kind, the research path before a pair is
+  taken); R157-C02 (the manual's wrong statement about `IN_PLACE_SINCE`, and its "nothing was fetched"
+  wording); R157-B02 as a stated limitation, wording only. Nothing else; no self-repair code; C03 waived.
+- Next numbers: EX_334 (Claude's); entry 850; RAT-158; task T046.

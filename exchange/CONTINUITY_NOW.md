@@ -33,7 +33,7 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
 - **Next:** the focused corrections after the reviewer's CONDITIONAL BUILD PASS (entry 845: B01 approved, B02 a stated
-  limitation; self-repair: the principle settled in entry 848, R-034, its timing awaiting your decision), on your GO; the reviewer's recheck; the agreed test plan;
+  limitation; self-repair by its own specification after the installs, R-034), which you gave GO for in entry 849 and Claude is building; the reviewer's recheck; the agreed test plan;
   then, each on your own GO: the Windows qualification
   by the local runner (T046); your installs of DEV, QA and PROD; your one real first fill in a throwaway tree,
   which alone shows whether the site still serves history back to April 2018.
@@ -114,4 +114,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 849; RAT-158; task T046.
+Next: EX_334 (Claude's); entry 850; RAT-158; task T046.
