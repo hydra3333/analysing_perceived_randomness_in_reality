@@ -617,8 +617,8 @@ All software is written in DEV, in the Git repository, and committed there. It r
        .venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_research_*.py"
 
    All on invented draws; none needs the first system, which is retired. 1253 tests (8 December 2026), four of
-   them for Windows only. On this PC the suite as it stood on 7 December, 1207 tests, took 1232 seconds (about 21
-   minutes; TASK_T042): allow a little more now.
+   them for Windows only (on this PC they run; none is skipped). On this PC they took 1314 seconds (about 22
+   minutes; TASK_T046).
 2. **Run DEV's own job** (`Run_Research.bat --no-update` is enough) and look at its totals.
 3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`. A flag records the fingerprint of the files as they
    stand; change a file afterwards and its flag is out of date, so it will not be installed. Commit the flag files.
@@ -649,7 +649,7 @@ install is the protection.
 |---|---|---|
 | a method's own files | that method's whole history, both games | a small part of a full fill |
 | a helper shared by several methods (`_shared\`, a family's core) | every method that uses it (`Who_Uses.bat` lists them) | depends on how many |
-| the engine: anything under `src\` outside the methods, the updater and the reporting part | everything, both games | about 49 minutes |
+| the engine: anything under `src\` outside the methods, the updater and the reporting part | everything, both games | about 15 minutes at 10 workers (913 s, TASK_T046), longer with fewer |
 | the reporting part (`src\reporting\`) | no forecast or score; every ranking report held is made again (section 2) | the latest draw's alone: about 10 seconds (estimated); after `ALL`: about as long as `ALL`, about 4 minutes |
 | the updater (`src\updater\`), a launcher (`*.bat`) or this manual | nothing | none |
 | the master file of game definitions (`src\methods\_common\GAME_DEFINITIONS.json`) | everything, both games: it is an engine file | as for the engine |
@@ -710,7 +710,7 @@ and 451):** each step on your own go, in DEV, from a plain command window in DEV
 2. **Pull** the new software (`git pull`).
 3. **Flag the infrastructure:** `Make_Installable.bat INFRA`, and commit the flag file.
 4. **Make everything again:** `Run_Research.bat --no-update`. It prints a `REBUILD:` line saying the engine changed
-   and takes about 49 minutes; it ends by making the reports (`LAST`).
+   and takes about 15 minutes at 10 workers; it ends by making the reports (`LAST`).
 5. **Compare:**
 
        .venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py DEV_20261130_101500_on_demand.zip
@@ -816,9 +816,9 @@ As done for QA and PROD on 28 November 2026.
 
    The second downloads and installs 39 packages and takes a few minutes. Look for
    `No broken requirements found.` and `SUCCESS. All 39 direct requirements installed`.
-3. **The first job:** `Run_Research.bat`. It computes everything (about 49 minutes). Its totals should equal DEV's
-   for the same results. Its second OV-1 series says `starts at draw ...; no line yet`: that is right for a new
-   tree.
+3. **The first job:** `Run_Research.bat`. It computes everything (about 15 minutes at 10 workers). Its totals should
+   equal DEV's for the same results. Its second OV-1 series says `starts at draw ...; no line yet`: that is right for
+   a new tree.
 
 If `Create_Tree` prints `THE TREE WAS NOT CREATED`, read the whole message. The settings file is written last, so
 normally the folder holds none and is not a tree. Delete that folder by hand only when you have checked that it is
@@ -912,7 +912,7 @@ again. Each tree's environment is independent: the same names do not guarantee t
 2. Note the tree's current totals and OV-1 values (the last lines of its last job).
 3. Delete the tree's `.venv`; build it again with the two scripts and the new Python.
 4. **In DEV only:** run the test suite (section 3). All must pass, with the same ones skipped as before.
-5. Run `Run_Research.bat --rebuild-all --no-update`. It makes everything again (about 49 minutes).
+5. Run `Run_Research.bat --rebuild-all --no-update`. It makes everything again (about 15 minutes at 10 workers).
 6. **Compare with step 2:** the same forecast and score totals, and the same values of both OV-1 series to the
    last digit. If anything differs, stop: do not change the next tree; report it. **In DEV,** also compare every
    record with step 1's backup (section 3, "Proving that a change moved no science"): totals alone cannot show that
@@ -1328,7 +1328,7 @@ reports (`LAST`, as `Run_Reports.bat` makes them), logs the job and makes a back
 | `--game` | works one game only; default `BOTH` | every tree |
 | `--no-update` | leaves the updater out: works on the results the tree already holds | every tree; used by `Install`, `Copy_From_PROD` and `Restore` for the destination's job |
 | `--rebuild family/variant ...` | deletes those methods' results and makes them again | every tree |
-| `--rebuild-all` | deletes every stored result **of both games**, and makes again those of the games this job works (about 49 minutes for both) | every tree |
+| `--rebuild-all` | deletes every stored result **of both games**, and makes again those of the games this job works (about 15 minutes for both at 10 workers) | every tree |
 
 **`--game` with `--rebuild-all`:** `Run_Research.bat --game POWERBALL --rebuild-all --no-update` deletes the stored
 results of both games but fills only Powerball; Oz Lotto is filled by the next job that works it. The same happens
