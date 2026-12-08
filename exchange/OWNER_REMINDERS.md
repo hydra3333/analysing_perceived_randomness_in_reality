@@ -900,8 +900,8 @@ the plan before it is put to him, and it is kept up to date as the remaining ZIP
 are settled. It does not interrupt or widen the RAT-157 build.
 When: after the reviewer's code review of RAT-157's build and before RAT-157's installs (the owner, entry
 844); RAT-157's pre-install qualification, TASK_T046, is the plan's first part.
-Draft v0.2: `exchange/Claude_Consolidated_Operational_Test_Plan_v0_2_20261208.md` (entry 854; v0.1, entry
-853, was not sent), with the reviewer.
+Draft v0.3: `exchange/Claude_Consolidated_Operational_Test_Plan_v0_3_20261208.md` (entry 855; v0.1 and v0.2,
+entries 853 and 854, were not sent), with the reviewer.
 Status: OPEN. Decision log entries 842, 844 and 853.
 
 ## R-034  Self-repair of the accepted results, and the owner's governing recovery principle
@@ -933,7 +933,7 @@ to be lost behind the ZIP work.
 Status: OPEN, MANDATORY (principle and timing settled; the specification is owed after RAT-157's installs).
 Decision log entries 845, 846, 848, 849 and 851.
 
-## R-035  A pause-point: the reviewer's consolidation and gap review
+## R-035  A pause-point: the consolidation and gap review, joint, in turns
 
 Raised by the owner, 8 December 2026, 18:25 (decision log entry 853), as a MANDATORY pause-point. In his words:
   "Following RAT-157 installation, first-fill qualification and completion and qualification of mandatory
@@ -943,6 +943,9 @@ Raised by the owner, 8 December 2026, 18:25 (decision log entry 853), as a MANDA
   owner's "it just works" objective, subject to scientific correctness and reliability. Present findings and
   recommendations to the owner. Include this mandatory pause-point in the consolidated operational test plan,
   reminders and handover documents. No automatic authority to undertake additional work arising from the review."
-When: after RAT-157's installs, the real first fill and the qualified self-repair (R-034); phase E of the test
+Then, 18:32 (entry 855): "item 5:e is a joint review with turns. item 4:d includes installs of it." So both AIs
+make it together in turns in one shared document, the reviewer opening with its own independent review; and it
+comes after self-repair (R-034) is installed in DEV, QA and PROD.
+When: after RAT-157's installs, the real first fill and self-repair qualified and installed; phase E of the test
 plan (R-033). Then the owner decides what, if anything, follows.
-Status: OPEN, MANDATORY. Decision log entry 853.
+Status: OPEN, MANDATORY. Decision log entries 853 and 855.

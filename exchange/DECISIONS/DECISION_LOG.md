@@ -18326,3 +18326,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The plan, v0.2:** `exchange/Claude_Consolidated_Operational_Test_Plan_v0_2_20261208.md`; the order is now A, C,
   B, D, E, F. v0.1 (`3eabb10f`) was not sent to the reviewer. For the reviewer first; it authorises nothing.
 - Next numbers: EX_334 (Claude's); entry 855; RAT-159; task T046.
+
+## 855. 8 December 2026, 18:32 - The owner: the consolidation review is joint, in turns; self-repair includes its installs; plan v0.3
+
+- **The owner (18:32), on the paste block for v0.2, before sending it:** "item 5:e is a joint review with turns.
+  item 4:d includes installs of it."
+- **So:** phase E, the mandatory consolidation and gap review (entry 853, R-035), is made by both AIs together, in
+  turns in one shared document, before it goes to him. Claude has written that the reviewer opens it with its own
+  independent review (his direction of entry 853 named it to make that review) and Claude answers; for him to
+  correct. Phase D, mandatory self-repair, is complete only when it is installed in DEV, QA and PROD.
+- **The plan, v0.3:** `exchange/Claude_Consolidated_Operational_Test_Plan_v0_3_20261208.md`. v0.2 (`ca63e84f`) was
+  not sent. For the reviewer first; it authorises nothing.
+- Next numbers: EX_334 (Claude's); entry 856; RAT-159; task T046.
