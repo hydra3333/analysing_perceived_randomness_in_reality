@@ -17668,3 +17668,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   log's NEXT TO WRITE line stands as the reviewer left it (Claude, as the owner directs). No specification, build,
   install or PC GO.
 - Next numbers: EX_334 (Claude's); entry 832; RAT-157; task T046.
+
+## 832. 8 December 2026, 13:38 - OWNER DECIDES: the updater and the master JSON together, now; GO for the specification
+
+- **The owner (13:37), with the new reviewer chat's handover under way:** "I chose UF-08 - Option 2 both Updater and
+  JSON now. UF-01 - GO for the updater specification on Fable. YES. UF-07 - Include the deferred README/manual
+  corrections. YES." And again: "a master .json or something is indeed preferable to code for these types of
+  things and can be (re)used everywhere even if a dedicated reader and constants setter .py or something is
+  needed."
+- **So:** one focused specification covers (1) the updater: fill from nothing and catch up as far as needed
+  (entry 827; rows UF-02 to UF-06 and UF-09 as agreed in the shared log's turns 2 to 6); (2) one master JSON of the
+  fixed game definitions, read through `game_profiles.py`, used by the engine and the updater (entry 830; the
+  reviewer's conditions of turn 6); (3) the deferred corrections to DEV's README and the manual (entry 822) with
+  the updater's own documentation. Timing 1 (two steps) is not taken, so the reviewer's condition about recording
+  a deferred JSON step falls away.
+- **What option 2 costs, as told to the owner before he chose (Claude, 13:06 reply; turn 6):** the JSON is an
+  engine change, so each tree makes everything again once at its install (measured on the 3900X at 10 workers: 872
+  s for the calculation, T042; reports and backup besides), and every forecast then on file for a draw already
+  accepted is marked as made after its result; the originals stay in the backups made before the install.
+- **Authorised:** Claude writes the specification, on Fable (the owner's model rule). **Not authorised:** any code,
+  build, install or PC work; ratification follows the reviewer's independent review; the ZIP side project stays
+  parked.
+- Next numbers: EX_334 (Claude's); entry 833; RAT-157; task T046.
