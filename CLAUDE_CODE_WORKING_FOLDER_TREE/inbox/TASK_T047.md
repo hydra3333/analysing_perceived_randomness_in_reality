@@ -1,6 +1,6 @@
 # TASK_T047 - RAT-158's Windows qualification, A3 and A4: the tree commands in scratch trees; the two trees for phase C
 
-**Task ID:** T047. **Version:** r1, for the reviewer's focused recheck. **Date:** 9 December 2026. **Author:** the
+**Task ID:** T047. **Version:** r2, for the reviewer's final acceptance. **Date:** 9 December 2026. **Author:** the
 Claude web chat (on Opus). **Rulebook v0.10** (step 1 checks), including section 2A items 3, 5 and 7. **Section 2A
 applies to steps 2 to 61, in the new folder `D:\DELETE_ME\a_p_r_i_r\T047`.** r1 makes the corrections of the reviewer's
 CONDITIONAL TASK PASS of r0 (`exchange/ChatGPT_TASK_T047_r0_Review_v0_1_20261209.md`, commit `38f3efcc`): T47-B01 (the
@@ -8,7 +8,9 @@ snapshot and lock walks fail closed; the snapshot's scope stated), T47-B02 (the 
 source pairs' identity against TASK_T046's; phase C's evidence kept), T47-C01 (Retire.bat itself shown to change no
 line; the claim narrowed), T47-C02 (DEV's backup first; PROD and DEV shown as they should be after each remedy) and
 T47-C03 (section 2A to step 61; each environment recorded; `--no-update` seen in every job). r0's steps and their order
-are unchanged; checks are added inside them.
+are unchanged; checks are added inside them. r2 makes the one correction of the reviewer's focused recheck of r1
+(`exchange/ChatGPT_TASK_T047_r1_Focused_Recheck_v0_1_20261209.md`, commit `762e7870`), T47-C03a: the seven `grep`
+commands of the environment steps print an `EXIT` line, and a `grep` that cannot read its log is a STOP.
 
 **Purpose.** Phase A, parts A3 and A4, of the consolidated operational test plan (RAT-159,
 `exchange/Claude_Consolidated_Operational_Test_Plan_v0_4_20261208.md`, with the reviewer's consensus of decision log
@@ -197,18 +199,19 @@ lies under D:\DELETE_ME`, **`SETTINGS CHECK: PASS`**, `EXIT 0`.
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_DEV/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_DEV/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_2.txt"
-grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_2.txt" || echo "no line with warn or error"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_2.txt"; rc=$?; if [ "$rc" -eq 1 ]; then echo "no line with warn or error"; rc=0; fi; echo "EXIT $rc"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV"; echo "EXIT $?"
 ```
 Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
 second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
-line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
-under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
-apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
-`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
-xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
-`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
-to equal DEV's.
+line with warn or error`, then `EXIT 0` (grep's 0, lines found, and its 1, none found, both give `EXIT 0`; a grep that
+cannot read a log gives its own code, above 1, and is a STOP). The lines found are not a STOP (the scripts' exit codes
+and `SUCCESS` decide); they go into the report under Observations, as printed, with the environment's name, an expected
+notice of a package upgraded or changed kept apart from anything else. Then, by the tree's own Python [T47-C03]: `Python
+<version> at <the tree's .venv>`, `distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions
+of numpy, scipy, pandas, xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt,
+SHA-256 <...>`, `ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they
+are not claimed to equal DEV's.
 
 **8. Invented results for both games (a seeded generator; no real draw), by the tree's own Python.**
 ```
@@ -248,18 +251,19 @@ QA tree is created.`; `EXIT 0`; then `role = QA`, the same six paths as step 6, 
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_QA/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_QA/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_2.txt"
-grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_2.txt" || echo "no line with warn or error"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_2.txt"; rc=$?; if [ "$rc" -eq 1 ]; then echo "no line with warn or error"; rc=0; fi; echo "EXIT $rc"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA"; echo "EXIT $?"
 ```
 Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
 second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
-line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
-under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
-apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
-`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
-xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
-`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
-to equal DEV's.
+line with warn or error`, then `EXIT 0` (grep's 0, lines found, and its 1, none found, both give `EXIT 0`; a grep that
+cannot read a log gives its own code, above 1, and is a STOP). The lines found are not a STOP (the scripts' exit codes
+and `SUCCESS` decide); they go into the report under Observations, as printed, with the environment's name, an expected
+notice of a package upgraded or changed kept apart from anything else. Then, by the tree's own Python [T47-C03]: `Python
+<version> at <the tree's .venv>`, `distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions
+of numpy, scipy, pandas, xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt,
+SHA-256 <...>`, `ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they
+are not claimed to equal DEV's.
 
 **13. The QA tree's first research job.**
 ```
@@ -280,18 +284,19 @@ Expected: as step 11 for PROD (`... 4 methods (76 files) ...`); then `role = PRO
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_PROD/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_PROD/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_2.txt"
-grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_2.txt" || echo "no line with warn or error"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_2.txt"; rc=$?; if [ "$rc" -eq 1 ]; then echo "no line with warn or error"; rc=0; fi; echo "EXIT $rc"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD"; echo "EXIT $?"
 ```
 Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
 second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
-line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
-under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
-apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
-`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
-xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
-`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
-to equal DEV's.
+line with warn or error`, then `EXIT 0` (grep's 0, lines found, and its 1, none found, both give `EXIT 0`; a grep that
+cannot read a log gives its own code, above 1, and is a STOP). The lines found are not a STOP (the scripts' exit codes
+and `SUCCESS` decide); they go into the report under Observations, as printed, with the environment's name, an expected
+notice of a package upgraded or changed kept apart from anything else. Then, by the tree's own Python [T47-C03]: `Python
+<version> at <the tree's .venv>`, `distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions
+of numpy, scipy, pandas, xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt,
+SHA-256 <...>`, `ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they
+are not claimed to equal DEV's.
 
 **16. The PROD tree's first research job.**
 ```
@@ -617,18 +622,19 @@ role: the file says QA, but the folder it lies in is named "s_QA_set_aside_<time
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_QA/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_QA/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_2.txt"
-grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_2.txt" || echo "no line with warn or error"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_2.txt"; rc=$?; if [ "$rc" -eq 1 ]; then echo "no line with warn or error"; rc=0; fi; echo "EXIT $rc"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA"; echo "EXIT $?"
 ```
 Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
 second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
-line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
-under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
-apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
-`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
-xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
-`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
-to equal DEV's.
+line with warn or error`, then `EXIT 0` (grep's 0, lines found, and its 1, none found, both give `EXIT 0`; a grep that
+cannot read a log gives its own code, above 1, and is a STOP). The lines found are not a STOP (the scripts' exit codes
+and `SUCCESS` decide); they go into the report under Observations, as printed, with the environment's name, an expected
+notice of a package upgraded or changed kept apart from anything else. Then, by the tree's own Python [T47-C03]: `Python
+<version> at <the tree's .venv>`, `distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions
+of numpy, scipy, pandas, xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt,
+SHA-256 <...>`, `ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they
+are not claimed to equal DEV's.
 
 **45. The restored QA tree's job, and its pairs.**
 ```
@@ -694,18 +700,19 @@ EXPECTED`**, `EXIT 0`.
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_PROD/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_PROD/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_2.txt"
-grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_2.txt" || echo "no line with warn or error"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_2.txt"; rc=$?; if [ "$rc" -eq 1 ]; then echo "no line with warn or error"; rc=0; fi; echo "EXIT $rc"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD"; echo "EXIT $?"
 ```
 Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
 second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
-line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
-under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
-apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
-`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
-xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
-`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
-to equal DEV's.
+line with warn or error`, then `EXIT 0` (grep's 0, lines found, and its 1, none found, both give `EXIT 0`; a grep that
+cannot read a log gives its own code, above 1, and is a STOP). The lines found are not a STOP (the scripts' exit codes
+and `SUCCESS` decide); they go into the report under Observations, as printed, with the environment's name, an expected
+notice of a package upgraded or changed kept apart from anything else. Then, by the tree's own Python [T47-C03]: `Python
+<version> at <the tree's .venv>`, `distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions
+of numpy, scipy, pandas, xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt,
+SHA-256 <...>`, `ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they
+are not claimed to equal DEV's.
 
 **50. The restored PROD tree's job, and its pairs.**
 ```
@@ -758,18 +765,19 @@ D:\DELETE_ME\a_p_r_i_r\T047\C_empty\backups\DEV`, `...\QA`, `...\PROD`, `SETTING
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/C_empty/c_DEV/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/C_empty/c_DEV/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_2.txt"
-grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_2.txt" || echo "no line with warn or error"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_2.txt"; rc=$?; if [ "$rc" -eq 1 ]; then echo "no line with warn or error"; rc=0; fi; echo "EXIT $rc"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV"; echo "EXIT $?"
 ```
 Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
 second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
-line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
-under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
-apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
-`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
-xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
-`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
-to equal DEV's.
+line with warn or error`, then `EXIT 0` (grep's 0, lines found, and its 1, none found, both give `EXIT 0`; a grep that
+cannot read a log gives its own code, above 1, and is a STOP). The lines found are not a STOP (the scripts' exit codes
+and `SUCCESS` decide); they go into the report under Observations, as printed, with the environment's name, an expected
+notice of a package upgraded or changed kept apart from anything else. Then, by the tree's own Python [T47-C03]: `Python
+<version> at <the tree's .venv>`, `distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions
+of numpy, scipy, pandas, xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt,
+SHA-256 <...>`, `ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they
+are not claimed to equal DEV's.
 
 **56. The "empty" set holds no results, no research, no records: no sign of an earlier history.**
 ```
@@ -791,18 +799,19 @@ Expected: as step 54, with `C_behind` in every path.
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/C_behind/c_DEV/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/C_behind/c_DEV/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_2.txt"
-grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_2.txt" || echo "no line with warn or error"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_2.txt"; rc=$?; if [ "$rc" -eq 1 ]; then echo "no line with warn or error"; rc=0; fi; echo "EXIT $rc"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV"; echo "EXIT $?"
 ```
 Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
 second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
-line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
-under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
-apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
-`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
-xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
-`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
-to equal DEV's.
+line with warn or error`, then `EXIT 0` (grep's 0, lines found, and its 1, none found, both give `EXIT 0`; a grep that
+cannot read a log gives its own code, above 1, and is a STOP). The lines found are not a STOP (the scripts' exit codes
+and `SUCCESS` decide); they go into the report under Observations, as printed, with the environment's name, an expected
+notice of a package upgraded or changed kept apart from anything else. Then, by the tree's own Python [T47-C03]: `Python
+<version> at <the tree's .venv>`, `distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions
+of numpy, scipy, pandas, xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt,
+SHA-256 <...>`, `ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they
+are not claimed to equal DEV's.
 
 **59. The cut: each game's accepted results copied from the real DEV tree by reading (section 2A item 3), cut at the
 last draw dated before 1 June 2026, with a test ledger of one INIT line; the tree's own reader accepts each pair.**

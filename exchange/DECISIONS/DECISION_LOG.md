@@ -18618,3 +18618,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Tried again in the cloud with the same sequence and the added checks: every command as expected.
 - Next: the reviewer's focused recheck of r1; then the owner's GO. No other PC GO.
 - Next numbers: EX_334 (Claude's); entry 870; RAT-160; task T048.
+
+## 870. 9 December 2026, 09:26 - The reviewer's focused recheck of T047 r1; r2 makes T47-C03a
+
+- **The reviewer:** `exchange/ChatGPT_TASK_T047_r1_Focused_Recheck_v0_1_20261209.md` (commit `762e7870`): all five
+  substantive findings closed or accepted; one residual procedural correction, T47-C03a: the seven `grep` commands
+  of the environment steps had no `EXIT` line, and `|| echo` took a log that could not be read for "no match".
+- **r2** (`inbox/TASK_T047.md` only; the program unchanged, blob `1df05728`): each of the seven now ends `rc=$?; if
+  [ "$rc" -eq 1 ]; then echo "no line with warn or error"; rc=0; fi; echo "EXIT $rc"`, so lines found and none found
+  both give `EXIT 0` and an unreadable log gives grep's own code above 1, a STOP; the expected text says so. Checked
+  in a shell for the three cases. No other change; no cloud trial asked for.
+- Next: the reviewer's final acceptance of T047; then the owner's GO. No other PC GO.
+- Next numbers: EX_334 (Claude's); entry 871; RAT-160; task T048.
