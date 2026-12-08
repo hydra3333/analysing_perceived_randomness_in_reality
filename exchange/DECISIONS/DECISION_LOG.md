@@ -18113,3 +18113,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   PROD's were checked (entry 838) before the stricter reader is fixed.
 - **Nothing is decided on self-repair, and no GO is given:** the corrections wait.
 - Next numbers: EX_334 (Claude's); entry 847; RAT-158; task T046.
+
+## 847. 8 December 2026, 16:48 - DEV's and QA's source_data checked: all three trees pass the new and the proposed checks
+
+- **The owner attached copies of DEV's and QA's `source_data`** (16:47), as Claude had asked for R157-B01 (entry
+  846), and said: "lets await chatgpt before further action." Nothing of the build was touched. The copies were
+  read in the cloud workspace with the built updater's own functions and the engine's reader, with PROD's copy of
+  entry 838 beside them; counts, booleans, draw numbers and the ledgers' own bookkeeping only; no drawn number;
+  nothing written to them and nothing of them committed.
+- **Every ledger, both games, in DEV, QA and PROD:** ASCII, no NUL, CRLF only and ending with a line ending; the
+  exact 17 columns; every line of 17 fields; versions from 1 with no gap (8 lines in DEV, 9 in QA and PROD); the
+  first line version 1, INIT, 25 October 2026; lines written by updater 0.1, 0.2 and 0.3. **No legacy line form
+  is present in any tree.**
+- **Every pair:** the built updater's `Store.state` gives a pair and `load_verified_master` verifies it, with no
+  leftover temporary file; the stricter last-line check proposed for the reader (a whole line of 17 fields, a
+  version of at least 1, a SHA-256 equal to the file's, first draw, last draw and count equal to the file's)
+  would pass; the engine's reader of today accepts each.
+- **Every results file:** written again from its draws by `to_csv_bytes` it is the same bytes; no draw is dated
+  off the weekly rule. DEV holds POWERBALL through 1593 and OZLOTTO through 1711; QA and PROD POWERBALL through
+  1594 and OZLOTTO through 1711. **Every draw the three trees have in common is the same in all three.**
+- **So:** the caution of entry 846 is answered: the stricter reader of R157-B01 would stop none of the three
+  trees as they stand. Nothing else follows from it now; the reviewer's answer to the consultation is awaited.
+- Next numbers: EX_334 (Claude's); entry 848; RAT-158; task T046.
