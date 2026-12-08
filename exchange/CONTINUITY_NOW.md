@@ -35,7 +35,8 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   marked as made after (originals in the backups). Install between two draws.
 - **Next:** the consolidated operational test plan (R-033; draft v0.1, entry 853, with the reviewer), agreed by
   both AIs, then put to you; after the installs, the first fill and self-repair, the reviewer's MANDATORY
-  consolidation and gap review (R-035); self-repair is in it, MANDATORY after the installs (R-034); then, each on your own GO: the Windows
+  consolidation and gap review (R-035); self-repair is in it, MANDATORY after the installs (R-034); then, each on
+  your own GO: the Windows
   qualification
   by the local runner (T046); your installs of DEV, QA and PROD; your one real first fill in a throwaway tree,
   which alone shows whether the site still serves history back to April 2018.
