@@ -17879,3 +17879,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   next revision. The edge case behind check 2's use of recorded dates (an off-rule date) does not occur in PROD's
   files today; the check stays, as the reviewer asked, because it costs nothing and guards the overlap.
 - Next numbers: EX_334 (Claude's); entry 839; RAT-157; task T046.
+
+## 839. 8 December 2026, 14:55 - RAT-157: the updater and game-definitions specification v0.3 RATIFIED
+
+- **The reviewer's focused recheck, relayed by the owner (14:52):**
+  `exchange/ChatGPT_Updater_Fill_And_Game_Definitions_Specification_Focused_Recheck_v0_1_20261208.md`
+  (commit `753853c8`, blob `fb44cc8f`, verified): **DESIGN PASS of v0.3.** Findings UFV-B01 to B04 and UFV-C01
+  CLOSED at design level; Claude's points N1 to N6 ACCEPTED; four bounded clarifications for the build and its
+  tests, "not new design"; entry 838 welcomed as additional evidence, not the reviewer's own qualification; no
+  conflict with the owner's decisions, entry 836 included; template impact none. Claude checked the four
+  clarifications against the code and agrees with all of them; no further design round.
+- **The owner (14:55), asked to ratify v0.3 as RAT-157 with the reviewer's four clarifications and entry 838's
+  correction carried into the ratified copy:** "yes ratify RAT-157 now, I will accept the risk of not reading it
+  with a personal objective of moving this along."
+- **RATIFIED as RAT-157,** installed as
+  `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`:
+  the candidate `exchange/Claude_Updater_Fill_And_Catch_Up_And_Game_Definitions_Specification_v0_3_20261208.md`
+  (commit `2765cfa8`, blob `5dfa40fc`) with its status words changed and, marked [RC1] to [RC4] and listed in a
+  new section 12: RC1 absence means found to be absent (no link followed; only a genuine "not found"; the folders
+  above checked; hard-linked files refused; only the reader's own distinct refusal becomes the plain line); RC2
+  the last ledger line's acceptance fields valid and agreeing with the file, INIT with its UTC time and no
+  invented backup, NO_CHANGE kept, read-back after every acceptance write; RC3 the tests' wording made consistent
+  (the first game's update stands when the second stops; a pre-rename leftover warns and the run goes on; a
+  repeated job adds a NO_CHANGE ledger line and no forecast, score or series line); RC4 entry 838's evidence in
+  place of the sentence that the real ledgers had not been read. v0.1 to v0.3 in `exchange/` are its history.
+- **What RAT-157 commits to, as told to the owner:** the updater fills from nothing and catches up as far as
+  needed, from Lotterywest-GOV alone; one master JSON of the fixed game definitions, the website's names for a
+  game in it (O1 (b)); the deferred README and manual corrections. Engine files changed when built: the JSON,
+  `game_profiles.py`, `research_command.py`, `research_job.py`. One full recalculation in each tree at its
+  install (872 s and 356 s of reports at 10 workers on the 3900X, T042), no figure changing; forecasts on file
+  for draws already accepted then marked as made after; no method's fingerprint changes.
+- **Not authorised by it:** any build, install, run or PC work. The build needs the owner's separate GO (a Fable
+  task); then the reviewer's reading, the Windows qualification by the local runner, the owner's installs, and
+  his one real first fill in a throwaway tree, each on its own GO. The ZIP side project stays parked.
+- **The owner's direction of 14:52,** to follow at once: "after you see chatgpt's next response and if iterating
+  then when we finish that then please fully update your handover materials and all related/referenced docs."
+- Next numbers: EX_334 (Claude's); entry 840; RAT-158; task T046.
