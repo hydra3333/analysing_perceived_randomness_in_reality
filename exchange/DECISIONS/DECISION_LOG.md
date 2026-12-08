@@ -18054,3 +18054,41 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   plan is agreed, so that it is run as the plan's first step and not ahead of it.
 - **Now:** nothing until the reviewer's code review of commit `8d640379` comes back.
 - Next numbers: EX_334 (Claude's); entry 845; RAT-158; task T046.
+
+## 845. 8 December 2026, 16:34 - CONDITIONAL BUILD PASS of RAT-157; the owner's decisions on it; no GO yet
+
+- **The reviewer's build review, relayed by the owner (16:20):**
+  `exchange/ChatGPT_RAT157_Build_Review_v0_1_20261208.md` (commit `53a5e5de`, blob `524d06d1`, verified):
+  CONDITIONAL BUILD PASS of commit `8d640379`. Two material findings: **R157-B01** (the engine's reader accepts
+  a ledger whose last line is torn, which the updater now refuses; Claude confirmed it by reading a torn line with
+  the reader's own strict CSV call) and **R157-B02** (an engine-change rebuild deletes the method results and the
+  OV-1 series before the fetch, and with them S3 or S4 evidence where nothing else of the game is left). Three
+  notes: C01 (some path checks earlier), C02 (the manual wrongly said that moving a game's research out resets
+  from when its methods count; `IN_PLACE_SINCE` lies beside each method's code), C03 (T046 to show a real
+  Windows junction refused). All fifteen points of the covering note accepted. It concurs with entry 844 and
+  outlines the operational test plan (its section 4, phases A to E, T046 the first).
+- **The owner's decisions (16:23 to 16:32):**
+  - **B01: YES** to the narrow scope extension: `reader.py` and the test fixtures, so that the engine's reader
+    refuses a torn or malformed last ledger line as the updater does. No further recalculation: this install
+    already recalculates every tree once.
+  - **B02: accepted as a stated limitation, no code change,** as he proposed and Claude then recommended: "why
+    not simply re-calculate results and they will be the same ? I'd be fine with that - It's only me running it
+    and I'm certainly not in the business of mucking up my own research." Claude's reasons for agreeing: the
+    corner is very narrow (an engine rebuild leaves a game's science identity and its reports, either of which
+    still stops a silent refill); the refusal Claude had proposed would stop the whole job, the healthy game
+    included; nothing is lost that the missing files had not already taken. Claude's caveat, told to him: "the
+    same" holds while the website returns what the tree held, which the tree can no longer check once its own
+    copy is gone, so a restore from a backup stays the better route when files are found missing. The reviewer
+    rated B02 material; this is the owner's decision on it.
+  - **C03: not wanted:** "I am not using windows junctions, so i do not care about checking for those." The
+    check as built stays (it costs nothing); T046 is not asked to prove a junction.
+- **The owner's further idea, NOT yet a decision (16:32):** where a results file or a ledger is torn or
+  inconsistent, "we recalculate too perhaps after removing torn or \"in-the-way\" files (if we can safely emit
+  warnings then do so) and the outcomes will always be the same and \"it just works\" ... focus on research where
+  we know we can fix things to the same-as-before state and emit bold warnings (unique error numbers or something
+  eg WARN-0001-text_message)." It would reverse RAT-157's ratified rule that the updater never repairs, rolls
+  back or deletes. Claude's assessment and recommendation went to him in the chat (in short: sound where a
+  checksum survives to prove the repaired file is the accepted one; set aside, never delete; a small design of
+  its own after RAT-157 is installed, not a widening of this build); his decision is awaited.
+- **"no go yet":** the focused corrections (B01, C01, C02, the limitation's wording) wait for his GO, on Fable.
+- Next numbers: EX_334 (Claude's); entry 846; RAT-158; task T046.
