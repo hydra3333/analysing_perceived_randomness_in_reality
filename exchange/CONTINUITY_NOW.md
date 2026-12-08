@@ -11,7 +11,7 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 8 December 2026, 16:56 (entry 848: the reviewer's CONDITIONAL BUILD PASS of RAT-157 (entry 845) and its answer on self-repair; the owner's recovery principle is settled (R-034), its timing and the GO for the focused corrections are not; nothing installed).
+**Last updated:** 8 December 2026, 18:13 (entry 850: the focused corrections of RAT-157's build are made, commit `a1e63ab5`, 1253 tests OK, for the reviewer's recheck; nothing installed; self-repair by its own specification after the installs, R-034).
 
 ## For the owner: NOW
 
@@ -24,7 +24,8 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 - **The work in hand: the results updater's correction with the master JSON of game definitions, RATIFIED as
   RAT-157 (entry 839) and BUILT on GitHub (commit `8d640379`, entry 843; 1246 tests OK in the cloud; the covering
   note `exchange/Claude_RAT157_Build_Covering_Note_v0_1_20261208.md`),
-  NOT YET REVIEWED, QUALIFIED OR INSTALLED:**
+  REVIEWED (a conditional pass, entry 845) AND CORRECTED (entry 850),
+  NOT YET ACCEPTED, QUALIFIED OR INSTALLED:**
   `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`.
   The updater will fill a tree from nothing and catch up as far back as needed, from Lotterywest-GOV alone; the
   fixed game definitions, the website's names for each game included, move into one master JSON read by
@@ -33,7 +34,8 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
 - **Next:** the focused corrections after the reviewer's CONDITIONAL BUILD PASS (entry 845: B01 approved, B02 a stated
-  limitation; self-repair by its own specification after the installs, R-034), which you gave GO for in entry 849 and Claude is building; the reviewer's recheck; the agreed test plan;
+  limitation; self-repair by its own specification after the installs, R-034) are MADE (entry 850, commit `a1e63ab5`,
+  1253 tests OK in the cloud) and with the reviewer for its recheck; the reviewer's recheck; the agreed test plan;
   then, each on your own GO: the Windows qualification
   by the local runner (T046); your installs of DEV, QA and PROD; your one real first fill in a throwaway tree,
   which alone shows whether the site still serves history back to April 2018.
@@ -114,4 +116,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 850; RAT-158; task T046.
+Next: EX_334 (Claude's); entry 851; RAT-158; task T046.

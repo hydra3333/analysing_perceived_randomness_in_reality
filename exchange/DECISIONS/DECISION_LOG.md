@@ -18220,3 +18220,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   taken); R157-C02 (the manual's wrong statement about `IN_PLACE_SINCE`, and its "nothing was fetched"
   wording); R157-B02 as a stated limitation, wording only. Nothing else; no self-repair code; C03 waived.
 - Next numbers: EX_334 (Claude's); entry 850; RAT-158; task T046.
+
+## 850. 8 December 2026, 18:13 - The focused corrections of RAT-157's build are made, for the reviewer's recheck
+
+- **Built by Claude on Fable 5.2, on the owner's GO of entry 849; commit `a1e63ab5`.** Nothing ran on the
+  owner's PC; no website was reached. The covering note:
+  `exchange/Claude_RAT157_Build_Corrections_Covering_Note_v0_1_20261208.md`.
+- **R157-B01:** one check of the ledger's last line, `accepted_last_line` in `src/research/reader.py`, used by the
+  reader and by the updater: a whole line of the 17 columns, ending CRLF, no NUL, a version of at least 1, a
+  SHA-256 equal to the results file's, first draw, last draw and count equal to the file's. A ledger line cut
+  short by an interrupted update is accepted by nothing: not by the updater, a job with or without
+  `--no-update`, the reports, or the copies between trees. The tests' invented ledgers are now in the real
+  form. **R157-C01:** the folders the updater names are checked as real and listable in every state before
+  anything is fetched; something named as a backup must be an ordinary file to count as a sign. **R157-C02:** the
+  manual no longer says that moving research resets `IN_PLACE_SINCE` (a deliberate restart is "ask first"), nor
+  that nothing was fetched where a fetch may have happened; the updater's read-back failure says that the run
+  had written. **R157-B02:** the owner-accepted limitation is stated in the specification (a new section 13,
+  added to the ratified text on his decisions) and in the manual's section 9; no code. **C03:** waived, nothing
+  done.
+- **Tests, on the committed bytes, in the cloud:** 1253 tests OK (4 skipped, the Windows-only ones), 968 s.
+  7 new tests (1246 become 1253). 31 of 31 planted faults caught. The corrected updater and reader accept all
+  six pairs of the owner's copies of DEV's, QA's and PROD's `source_data` (nothing of them committed).
+- **Found on the way, and told to the reviewer:** the method template's test tool (`diagnostic_cases.py`) and one
+  set-up of the comparison tool's tests wrote ledgers in the old seven-column or LF form and were changed (the
+  first full run: 116 failures, all from those two); the second full run found one of the new tests making a
+  folder beside its temporary folder, which was corrected, and the suite was run again whole.
+- **Fingerprints:** the engine `5e5ab380648f` to `0938c84ea0ed`; the updater `cca98c3b7451` to `b8c1c4a1f929`;
+  the reporting part unchanged; the launchers `b6d99625bcee` to `7ec1774e2bdf`. No method's fingerprint changes.
+  No cost beyond the one recalculation in each tree already stated for this build.
+- **Next:** the reviewer's recheck; then its acceptance of the build and the consolidated operational test plan,
+  agreed by both AIs, for the owner, before T046 or any install (entry 849). No PC GO exists.
+- Next numbers: EX_334 (Claude's); entry 851; RAT-158; task T046.
