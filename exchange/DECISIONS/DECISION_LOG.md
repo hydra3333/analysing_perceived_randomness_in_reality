@@ -18527,3 +18527,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the entry itself is this later commit, a slip in Claude's script, which stopped on a stale anchor.)
 - Next: the reviewer's review of REPORT_T046 and of this wording; then TASK_T047 (A3, A4). No other PC GO.
 - Next numbers: EX_334 (Claude's); entry 866; RAT-160; task T047.
+
+## 866. 9 December 2026, 00:12 - The reviewer's FINAL QUALIFICATION PASS of T046 and WORDING-ONLY PASS of 14bfffff
+
+- **The reviewer:** `exchange/ChatGPT_TASK_T046_Report_And_Manual_Review_v0_1_20261209.md` (commit `a2417292`):
+  FINAL QUALIFICATION PASS of T046's A1 and A2; every acceptance criterion met; the runner's one deviation accepted;
+  the owner's thermal evidence satisfactory; no repeat testing. WORDING-ONLY PASS of the manual's times (`14bfffff`);
+  the launchers' fingerprint `107a2541816a` accepted; no recalculation. **T047 is to pin DEV `14bfffff`** and that
+  fingerprint. Phase A1 and A2 of the test plan are complete. The owner may delete `D:\DELETE_ME\a_p_r_i_r\T046`.
+- Next: TASK_T047 (A3, A4) drafted for the reviewer; the owner asked for an outline of the next steps.
+- Next numbers: EX_334 (Claude's); entry 867; RAT-160; task T047.
