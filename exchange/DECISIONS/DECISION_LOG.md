@@ -18423,3 +18423,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   lessons and numbers; v44's section 6 kept as 6H; the reading list, section 7's rows and the blurb brought up to
   date. H-1 v44 (entry 840) is history.
 - Next numbers: EX_334 (Claude's); entry 860; RAT-160; task T046.
+
+## 860. 8 December 2026, 21:34 - The reviewer's WORDING-ONLY PASS of 1948f7b1; T046 and T047 to be drafted
+
+- **The reviewer (relayed 21:34):** WORDING-ONLY PASS of commit `1948f7b1` (entry 858): the actual differences
+  reviewed; both editorial findings of entry 851 CLOSED; M65-03 confirmed done at entry 816; no functional change
+  and no recalculation; the revised fingerprints accepted (the updater `cfed122a9c44`, the launchers
+  `f975c9a7b150`). RAT-159 and H-1 v45 acknowledged; H-2 v49 stays current, read with entries 856 to 859.
+- **Next:** Claude drafts TASK_T046 (A1, A2) and TASK_T047 (A3, A4), pinned to `1948f7b1`, for the reviewer's
+  independent review. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 861; RAT-160; task T046.
