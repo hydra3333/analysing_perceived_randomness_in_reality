@@ -17559,3 +17559,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer is asked to settle this one matter first (Claude's single response, relayed by the owner);
   the shared log's NEXT TO WRITE line says so; turn 1's rows wait. No design, build or PC GO.
 - Next numbers: EX_334 (Claude's); entry 827; RAT-157; task T046.
+
+## 827. 8 December 2026, 12:07 - OWNER DECIDES the updater's requirement: fill from nothing; catch up as far as needed
+
+- **The owner (12:07), on entry 826:** "This is actually a fantastic finding, a gaping hole in the design. We
+  continue to use Lotterywest-GOV alone, it is an official site - too many hassles arose for me doing otherwise.
+  It must be able to fill from nothing. Catch-up needs to go back as far as it needs, including back to the
+  original draw for each game - doing otherwise may have had a purpose in the dim past but nowadays to do
+  otherwise would be contrary to everyone's expectation 'it just works'."
+- **So, the requirement (his decision):** (1) every update, a research job's included, fetches from the tree's last
+  accepted draw onward, as far back as needed, in searches the site allows, with no window to widen by hand; (2) a
+  tree with no results for a game has the game's whole history fetched from its approved first draw (Powerball
+  1144, Oz Lotto 1474); (3) Lotterywest-GOV alone, as now: no second source and no cross-check. Every existing
+  check, the honest-automation rules and STOP on a block page stay; only the owner runs the updater; neither AI
+  ever reaches the site.
+- **Still open, for the reviewer and then the owner:** whether it is done ahead of the ZIP work as a small separate
+  piece (Claude's recommendation: own specification, review, build, install by today's commands; the updater has
+  its own fingerprint, so no science rebuild) or folded into the first ZIP release; and the test tying the
+  updater's `ERAS` to `game_profiles.py`. Its specification is a Fable task by the owner's model rule.
+- Claude's revised paste for the reviewer replaces that of entry 826. No design, build or PC GO.
+- Next numbers: EX_334 (Claude's); entry 828; RAT-157; task T046.
