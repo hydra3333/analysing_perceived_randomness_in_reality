@@ -17787,3 +17787,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   R11 accepted, R2 conditional on B01; no owner decision asked. Claude has read it and writes v0.3, on Fable, at
   the owner's word.
 - Next numbers: EX_334 (Claude's); entry 836; RAT-157; task T046.
+
+## 836. 8 December 2026, 14:30 - OWNER: Q4 decided (a short project package list); a fresh start for the i5 preferred
+
+- **Q4, DECIDED by the owner (14:29):** "Q4 (a) \"A short project list\" is approved. we should modify the dependency
+  list but keep the safety of installing ones that install without compiling since it is very easy to miss errors
+  in the install messages; the one dependency installer script should be used universally across this project and
+  its installs and continue to do both install/update when run." So, for the ZIP requirements (row ZC-14): the
+  project's one script `install_upgrade_dependencies_into_venv.bat` stays the only way a tree's packages are
+  installed or upgraded, on every PC and for every install; its list becomes what the project and its tests use
+  (`numpy`, `scipy`, `selenium`, `xlsxwriter` and what they bring; entry 646); ready-made packages only. Claude's
+  reading, to be confirmed when it is written: with the short list the ready-made-only rule can hold on every PC,
+  the 3900X included, so the script's exception by computer name can go; the kept probe's one extra package
+  (`threadpoolctl`) is settled then. The script is a root file: changing it needs an INFRA flag and an install,
+  and no recalculation. It is ZIP work and is not added to the updater specification.
+- **Q2, the owner's view (not yet a decision):** "ok however ... I have found in past lives that a fresh install
+  tend to either work best or reveals issues earliest, both of which are nice to have." So he leans to the i5's
+  PROD beginning fresh, with no data, as entry 835 describes; Claude agrees and no longer recommends a copy.
+- **"In place since" in a fresh tree, the owner:** "i don't know choose something easy since to me it matters
+  little (the methods don't currently have a look-ahead) and I am more interested in prospective scientific
+  research findings (where a real null result is still a good result since at least it yields a real finding)."
+  Claude's choice, to be written into the requirements and checked against the code when the ZIP work resumes:
+  the easy and honest rule is today's rule unchanged: a method is in place from the last draw the tree holds when
+  the method arrives there, so the second OV-1 series counts it from the next draw; a fresh tree therefore has
+  its results filled first and its methods installed after, or the same draw is taken at its first job. (The
+  mark is not about look-ahead: it only says from which draw a method's forecasts were made before the result
+  was known in that tree, which is what a prospective finding rests on.)
+- **The updater specification v0.3 is HELD:** "Let me review chatgpt's response before commencing with the spec."
+  Claude writes nothing of it until his word.
+- Next numbers: EX_334 (Claude's); entry 837; RAT-157; task T046.
