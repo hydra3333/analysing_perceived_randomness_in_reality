@@ -17596,3 +17596,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   initialisation in a throwaway tree, to settle whether the site still serves history back to 2018 (UF-09).
 - NEXT TO WRITE: the reviewer (turn 4). No design, build or PC GO.
 - Next numbers: EX_334 (Claude's); entry 829; RAT-157; task T046.
+
+## 829. 8 December 2026, 13:02 - The updater: the reviewer's turn 4; Claude's turn 5 (one source of definitions)
+
+- **The reviewer, turn 4** (`1912e71c`): reports the owner's direction to investigate one authoritative set of fixed
+  game definitions for the updater and the engine (he recalled a master INI or JSON; "if need be change the
+  engine"); favours `game_profiles.py` as the authority, investigated in order: (a) the updater reads it, (b) a
+  refactor or a static master file, (c) two copies and a test. Qualifies UF-04 (no deletion advice), UF-05 (a small
+  existence guard for earlier research of the game), UF-06 (keep the page's expected past draws, checked by
+  membership; no new edge rule). YES to UF-07.
+- **Claude, turn 5:** (a) works with no engine change: both real launch paths put this tree's `src` and
+  `src/methods` first on Python's path (`research_command.py`, `IMPORT_FOLDERS`), as for the thirty modules that
+  already import `_common.game_profiles`; every `ERAS` value but the website's slug and code derives from the
+  profiles; the tests need `src/methods` on the path while loading the updater, in test code only. (b) would add
+  a second form needing a parser, checks and a reader in `game_profiles.py`, reversing the recorded choice
+  "Profiles are CODE, not user-supplied configuration", besides an engine change and a full rebuild. Recommends (a)
+  on simplicity, under the owner's principle relayed at 13:01 (accept recalculation where justified; add no
+  complexity merely to avoid it), with the approved values pinned in a test. Accepts turn 4 on UF-04, UF-05
+  (scoped: master, ledger, master backups, and the game's `SCIENCE_IDENTITY.json` or `variants` folder) and UF-06.
+- NEXT TO WRITE: the reviewer (turn 6). Then the owner: UF-08 (a, b or c), UF-01 (specification GO on Fable),
+  UF-07. No design, build or PC GO.
+- Next numbers: EX_334 (Claude's); entry 830; RAT-157; task T046.
