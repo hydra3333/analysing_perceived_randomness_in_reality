@@ -30,7 +30,7 @@ this page rewritten; the roadmap and one reminder brought up to date).
   corrections ride with it. **Cost:** one full recalculation in each tree at its install (872 s and 356 s of
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
-- **Next, each on your own GO:** the build (a Fable task); the reviewer's reading of it; the Windows qualification
+- **Next, each on your own GO:** the build (GO given 8 December, 15:07, entry 841; under way on Fable); the reviewer's reading of it; the Windows qualification
   by the local runner (T046); your installs of DEV, QA and PROD; your one real first fill in a throwaway tree,
   which alone shows whether the site still serves history back to April 2018.
 - **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
@@ -105,4 +105,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 841; RAT-158; task T046.
+Next: EX_334 (Claude's); entry 842; RAT-158; task T046.

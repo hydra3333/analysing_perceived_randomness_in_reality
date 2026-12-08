@@ -17949,3 +17949,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Checked by tool:** every new or changed text ASCII, CRLF, prose lines at most 120 characters; the files
   create-only where new; nothing of PROD's `source_data` committed.
 - Next numbers: EX_334 (Claude's); entry 841; RAT-158; task T046.
+
+## 841. 8 December 2026, 15:08 - OWNER: GO to build RAT-157, on Fable
+
+- **The owner (15:07), asked "Do you give the GO to build RAT-157 on Fable?" after the refresh of entry 840, the
+  session switched to Fable:** "i go with your recommendation. rat157 and GO."
+- **Authorised:** the one build slice of RAT-157 in the cloud, committed into `a_p_r_i_r_DEV/` on main by named
+  paths, with its tests, the manual's and README's corrections and a covering note; the suite on Python 3.15 in
+  the cloud. The cost was restated to him with the GO request (one full recalculation in each tree at its
+  install, no figure changing) and applies only when he installs.
+- **Not authorised:** anything on his PC; the Windows qualification (T046), the installs and his real first fill
+  each need their own GO; neither AI nor the runner ever runs the updater or reaches a lottery website.
+- **Earlier the same minute (15:05), his question whether the rewritten continuity page had dropped any current
+  ZIP consideration:** checked by script against the kept page; nothing current dropped (all ten table rows
+  present, two changed on purpose; the 3 December bullets superseded by the reviewer's v0.4 and the ZIP log; the
+  i5's hardware and trial-environment details remain in entries 632 and 646 and the kept page).
+- Next numbers: EX_334 (Claude's); entry 842; RAT-158; task T046.
