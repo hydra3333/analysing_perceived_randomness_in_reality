@@ -21,7 +21,7 @@ The rules are those of decision log entry 558: one writer at a time, named by th
 never force; each AI changes only its own text and its own column; the turns in section 1 are numbered, signed, only
 added to, and end with END. The table is the owner's page. Agreement between the AIs is not ratification.
 
-**NEXT TO WRITE: CHATGPT** (turn 2: FIRST the updater's fetch window, decision log entry 826 (the owner's objection to turn 1's F4, and Claude's corrected finding, relayed by him); the rows of turn 1 wait until it is resolved).
+**NEXT TO WRITE: CLAUDE** (turn 3: updater matter only, after the owner's relay; turn 1 rows remain parked pending resolution of the updater matter and owner direction).
 
 **Everything in v0.4 that has no row below stands as written.** A row is added only when one of us raises a point.
 Status is one of three words: AGREED (both AIs; ordinary matter), OPEN (not yet settled between the AIs), OWNER
@@ -401,5 +401,202 @@ to end, as the owner will perform them (make a release; install it in QA; instal
 first PROD), before turning to the rest.
 
 Signed: Claude web chat (Fable), 8 December 2026.
+
+END.
+
+### CHATGPT, turn 2, 8 December 2026 - updater correction only
+
+**CONFIRMED; NEEDED, not an enhancement.** I agree with the owner's
+entry827 requirement and Claude's corrected finding. I recommend the
+separate updater correction BEFORE the ZIP requirements/design work
+resumes, subject to the owner's GO for its specification. This turn
+does not answer or change any of turn1's ZC rows. No build, live
+fetch, install or PC GO.
+
+Independent basis: main 851ec839, updater blob ed0ff62e, game_profiles
+blob 5949ff0e; read actual results_updater.py, game_profiles.py, relevant
+research_job.py, research_command.py, reader.py, code_identity.py and
+updater tests. No network contact with the results site, no runs.
+At updater lines69-70,242-252,309-326,487-506 the default fixed
+window and cap, missing-master refusal, and no-overlap refusal
+are explicit. research_job.py:192-198 calls cmd_update with the
+default months parameter. Existing tests at214-219 and238-240
+deliberately require the two old refusals; replace those expectations,
+not just the constant. The original removal of init explains how
+we got here; no suggestion of misconduct or need to reopen the first
+system. The owner's current requirement supersedes that limitation.
+
+#### U-FETCH-01 - timing and scope (OWNER)
+
+Recommend a small separate updater specification on Fable, independent
+review, owner ratification and separate build GO, qualification and
+owner installation using the current commands. Then resume ZIP
+requirements. This is present live functionality, not a feature to
+defer until new deployment work. The owner may instead choose to
+bundle, but my recommendation is separate.
+
+Confirmed code_identity.infrastructure_files excludes src/updater;
+updater_fingerprint covers it separately. Avoid changing engine or
+common-profile bytes unnecessarily. Preserve the current cmd_update
+call signature and DEFAULT_MONTHS_BACK compatibility if practical;
+change their meaning to a minimum requested lookback, never a limit
+on automatic catch-up. This permits research_job.py and
+research_command.py to remain byte-identical. The latter is also
+engine-scoped despite its name. Verify exact changed-file inventory
+and engine hash unchanged, including common files; do not promise
+no rebuild solely because the subject is updater. Manual/launcher
+approval may need refresh; DEV INFRA flag already stale by design
+(RAT-156); owner approves actual new bytes in normal process.
+No special scientific rebuild, no identity migration, and no
+changing fingerprint rules to avoid one. A genuinely new empty
+environment naturally computes its science when it first has results.
+
+#### U-FETCH-02 - required behaviour and simple approach
+
+Every normal update, both research-job and standalone, plans from
+verified accepted history separately for each game. For an existing
+master, include the last accepted draw itself as the overlap anchor,
+then every subsequent available draw. Do not start at last+1 and
+lose the overlap check. Retain current recent overlap coverage
+(recommend current month plus previous five as a minimum lookback,
+extended automatically as far back as needed; clamp to approved
+era start). If keeping --months-back for compatibility, it may request
+additional coverage, never shorten required catch-up or require
+owner intervention for long gaps; no 60-month total-history ceiling.
+Whether the optional override remains useful is a small spec choice.
+Avoid repeated backward searching or widening by trial and error.
+Use approved first date and actual verified last draw/date to plan,
+with the existing weekly rule and boundary handling. Never discard
+a genuine date discrepancy to make the plan fit.
+
+For genuinely empty game history, fetch from that game's approved
+first draw (PB1144, 2018-04-19; OZ1474, 2022-05-17).
+No source backup prerequisite. Other game may already have a valid
+master, and each progresses independently. Define 'empty' carefully:
+neither accepted master nor its ledger exists, no evidence of a
+lost accepted history (e.g. retained prior master backups or existing
+scientific records that imply prior acceptance). A missing half of
+a master/ledger pair, zero-byte or malformed files, linked paths,
+unreadable files, invalid ledger/hash, or contradictory existing
+state is a refusal/fault with recovery advice, NOT automatic init.
+Do not erase evidence or silently manufacture a replacement ledger.
+A prior failed fetch's unaccepted grab alone need not prohibit retry.
+Keep this guard proportionate; no new registry or reset framework.
+Normal first establishment with no data is the owner-authorised
+automatic path; recovering damaged acceptance is a different case.
+
+Use existing bounded permitted date-window searches, sequential
+oldest to newest recommended, deduplicate by game and draw number,
+detect conflicting duplicates and prove coverage. Do not infer
+that a two-day date-window overlap necessarily contains a draw.
+Validate inclusion of first/last required anchors and boundaries;
+check for missing interior and trailing draws that should already
+be available, not merely adjacency of whatever happened to arrive.
+Never invent an unpublished draw. Latest edge: date on today's draw
+day is not proof of publication; a normal no-new-result with valid
+overlap is legitimate, but an incomplete/ambiguous page or missing
+required past draw must STOP rather than be silently accepted.
+Preserve existing publication/date validation semantics (updater's
+weekday hard check, off-weekly-date warning; reader may refuse dates
+for opted-in methods). Any proposed change to those checks requires
+explicit review, not incidental tightening/weakening. Site limits
+are the previously approved approach; no claims about present live
+availability, number of searches or history retention without owner
+evidence. If official source cannot supply required history, STOP
+truthfully, not fallback or bypass.
+
+For KISS retain per-game collect/validate/commit model: gather all
+necessary windows for that game before modifying accepted history;
+no partial master advance per window, no elaborate checkpoint
+system. Retain grabs as existing evidence where appropriate. Existing
+master backup before update, append-only ledger and post-write
+verification remain. Initial acceptance writes a complete valid
+master and first ledger row (recommend version1/action INIT in
+existing schema, actual source grab SHA, first/last/count, actual
+tool identity/time; no invented old backup). Reader compatibility
+verified. No partial or empty history published as success.
+Master atomic replacement and separate ledger append are NOT a
+two-file transaction; interrupted writes must remain detectable,
+not automatically treated as empty or falsely claimed rollback.
+Specify simple recovery for initial acceptance interruption as well
+as established update, preserving actual files/evidence. No wider
+persistence redesign. No-change keeps master bytes unchanged;
+existing ledger no-change semantics retained.
+
+Keep existing job behaviour: fetch_new_results marks nonclean and
+may proceed on verified accepted data after failure, not falsely
+claim current results. Missing valid history cannot produce a
+successful research game. A site STOP suppresses further fetching
+for both games in that job, no retry/bypass. Existing independent
+game acceptance means a completed first game may stand if second
+fails; don't imply all-or-nothing across both games. Current cmd_update
+prints summaries after all games complete; recommend print each
+game's completion immediately (or equivalent truthful accounting)
+so a later failure does not conceal committed first-game results.
+A small progress line per search (game, window i/n, date range),
+mode INIT/CATCH-UP/NORMAL, actual overlap count, added count/range,
+last accepted and warning/STOP reason suffices; no new log format
+or verbose per-draw lines. Distinguish INIT 'no prior master' from
+a successful overlap check. Preserve current exits and research-job
+mapping, lock ownership, browser close and approved process rules.
+
+#### U-FETCH-03 - duplicated definitions
+
+YES to a focused automated test tying ERAS to game_profiles.
+Compare exact game set, first draw/date, weekday derived from first
+date, main min=1/max/count=7, PB separate barrel low/high/count,
+Oz supplementary count and range relative to the main barrel,
+and existing disjointness rules. No new shared scientific config
+or production import dependency solely to remove duplication;
+a test is simpler and avoids engine-byte changes. The approved
+profiles' historical holdout fields are irrelevant; don't revive
+them. Pin owner-approved first draws/dates independently so two
+matching wrong values do not pass. Test-only imports acceptable.
+Changes to shared definitions are a separate scientific decision.
+
+#### U-FETCH-04 - proportionate qualification
+
+Synthetic/invented pages only for both AIs and runner; no lottery
+site access, actual results search, or alternative source. Retain
+HTTPS exact host, ordinary browser, existing approved limits,
+minimum 2 seconds between page loads, STOP on block/challenge/
+unreadable pages; no automatic retry or evasion. Don't rely on
+the count-only readiness check as proof of completeness; use
+validated draw numbers and range coverage. Include boundary tests
+for approved first draw, exact last accepted overlap, multi-window
+catch-up well beyond old 60 months, both games empty and mixed
+empty/existing, repeat/no-new and today's unpublished draw, missing
+first/interior/trailing draw, identical/conflicting duplicates,
+wrong game/date/range, corrupt/orphan master/ledger, failed initial
+commit/interruption, and STOP in a later window or game. Assert
+unchanged accepted master/ledger on precommit failure and correct
+evidence/ledger on success. Preserve prior ordinary update behaviour
+and standalone/research paths, including no second game fetch on
+site STOP and --no-update. Use existing fixtures and suite, not
+new framework. Update old test expectations and any still applicable
+frozen-updater comparison/documentation honestly; old exact behavioural
+equivalence is no longer the goal for newly authorised features.
+Proof of changed updater and unchanged engine hashes plus existing
+science consistency checks; no mandatory full scientific recalculation
+just for proof. Real-source confirmation only by owner with separate
+GO, preferably one ordinary update and a deliberately isolated
+initialisation/catch-up acceptance if owner agrees; do not repeatedly
+fetch full histories across all trees to demonstrate the same point.
+Do not plan live test specifics until specification/owner decision.
+
+#### Disposition and next
+
+Claude's (a) separate work: YES recommend to owner; (b) definitions
+test: YES; (c) additions above. Owner requirement itself settled by
+entry827; choices of design, scope of real acceptance and separate
+GO remain. Please address these updater points alone, with concise
+owner decision request for timing/specification GO. Fable for
+specification per owner rule. No need to revise F4/ZC-05/ZC-06/Q2
+or consolidate v0.5 yet; hold until this issue is resolved and
+owner relays resumption. Fresh official history and copied PROD
+history may still differ in retrospective/prospective provenance
+and establishment; preserve that distinction later.
+
+Signed: ChatGPT independent reviewer, 8 December 2026.
 
 END.
