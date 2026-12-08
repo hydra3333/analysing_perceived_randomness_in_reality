@@ -17690,3 +17690,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   build, install or PC work; ratification follows the reviewer's independent review; the ZIP side project stays
   parked.
 - Next numbers: EX_334 (Claude's); entry 833; RAT-157; task T046.
+
+## 833. 8 December 2026, 13:47 - the updater and game-definitions specification v0.1 written (Fable), for review
+
+- **Written on the owner's GO of entry 832, on Fable 5.2:**
+  `exchange/Claude_Updater_Fill_And_Catch_Up_And_Game_Definitions_Specification_v0_1_20261208.md`.
+  A candidate for the reviewer's independent review. It authorises no code, build, install, run or PC work.
+- **Part A, the updater:** it reads the state of a game before fetching. With accepted results it fetches from the
+  earlier of the usual start (five months back) and the last accepted draw's date, however far back. With no
+  results file, no ledger and no sign of an earlier history (the updater's own backups, an interrupted results
+  file, any file of the game's research) it makes a first fill from the game's first draw: ledger version 1,
+  action INIT. A half-present history is reported (VERIFY FAIL) and never rebuilt or deleted. Two checks are added
+  (the anchor: the last accepted draw, or the game's first draw, must be among those fetched; the top: the newest
+  draw fetched must reach the newest dated before today). Every existing check, the one source and its manners,
+  and the five things the engine uses of the updater stay. `--months-back` no longer limits a catch-up.
+- **Part B, the master file:** `src/methods/_common/GAME_DEFINITIONS.json`, with `game_profiles.py` as its strict
+  reader (no default, no fallback) keeping every public name; the updater derives its `ERAS` through
+  `get_profile`; the website's own names for a game stay in the updater (owner choice O1).
+- **Files changed when built:** three engine files (the JSON, `game_profiles.py`, `research_command.py` for a
+  plain refusal), the updater, tests, the manual and DEV's README. Not `research_job.py`, not `reader.py`, no
+  method, not the reporting part.
+- **Cost, restated:** one full recalculation in each tree at its install (872 s of calculation and 356 s of
+  reports at 10 workers on the 3900X, T042; the backup besides); forecasts on file for draws already accepted are
+  then marked as made after; no method's fingerprint changes, so every `IN_PLACE_SINCE` stays.
+- **Checked by tool in the cloud (no website reached, no browser started):** a first fill on 8 December 2026 is 10
+  searches for Powerball (draws 1144 to 1594, 451) and 5 for Oz Lotto (1474 to 1711, 238), by the updater's own
+  `split_windows` and `derived_date`; the JSON's text generated from today's `PROFILES`; 35 modules use
+  `game_profiles`; `infrastructure_files` takes every file under `src/methods/_common`; what a job writes before
+  fetching. **Not known to either AI:** whether the official search still serves results back to April 2018; the
+  owner's own first fill in a throwaway tree settles it (section 7 step 4), on a later GO.
+- **Corrections to earlier statements:** the old refusal row of the manual is in its section 9 (Messages), not
+  Appendix B; continuity's numbers line said entry 832 where 833 was next.
+- **For the owner:** choice O1 (recommended: the website's names stay in the updater); nothing else needs him
+  until the reviewer has reviewed. **For the reviewer:** points R1 to R10 of section 8. H-2 v47 predates entry 832:
+  the new reviewer chat reads entries 832 and 833 with it.
+- Next numbers: EX_334 (Claude's); entry 834; RAT-157; task T046.
