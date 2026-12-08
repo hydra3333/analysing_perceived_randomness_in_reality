@@ -17915,3 +17915,37 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner's direction of 14:52,** to follow at once: "after you see chatgpt's next response and if iterating
   then when we finish that then please fully update your handover materials and all related/referenced docs."
 - Next numbers: EX_334 (Claude's); entry 840; RAT-158; task T046.
+
+## 840. 8 December 2026, 15:02 - the full handover refresh after RAT-157: H-1 v44; the continuity page rewritten
+
+- **The owner's direction (14:52):** "after you see chatgpt's next response and if iterating then when we finish
+  that then please fully update your handover materials and all related/referenced docs." The reviewer's DESIGN
+  PASS ended the iteration; RAT-157 followed (entry 839).
+- **H-1 v44** (written by Claude on Fable; ratified as committed under RAT-153):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v44.md`
+  (SHA-256 `a898d4d7746c0bef0833a4f5840fdb7cde7a51e3d446220e7b9915fcc0dabbb6`) and
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v44_introductory_blurb.md`
+  (SHA-256 `057a00e28e23abd9371fce9e4fc51085e5444c1c8196f28c24052aeed8c32f1f`). v43's text is kept
+  where it still holds; new: the header; section 0 (the manual's and README's statements out of date until
+  RAT-157 is built; the entries to read, 820 to 840; item 17, the ZIP side project; item 18, RAT-157 and what to
+  read before building); section 1 (the reviewer under H-2 v47; no open findings; T046 next); section 5's line on
+  the updater; **section 6, where things stand** (the owner's PC unchanged; RAT-157 in full; the ZIP work parked
+  with the owner's views and his Q4 decision; his principles of 8 December; the cloud workspace had Python 3.13
+  only), v43's section 6 kept as 6H; section 7's rows; **section 8 item 0** (the build of RAT-157 on his GO, a
+  Fable task; T046; the installs; his first fill; then the ZIP work; the reviewer's own refresh), v43's item 0 kept
+  as history; section 9 (what 8 December taught; numbers). The blurb adds 8 December's paragraph and a new NOW.
+- **The continuity page rewritten:** the page as it stood is kept whole in
+  `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.md`
+  (SHA-256 `97462bf502590bd8dbbc9caff30387ab08144d37180daf591713ce614a5c4605`).
+  The new page has a short "Last updated" line, a current NOW section, the live obligations (the updater-comment
+  row folded into a row for RAT-157's build; a row for the parked ZIP work; the rebuild-marks row noted), the
+  handovers in force with their hashes, the reviewer's status, and the rest unchanged.
+- **Also brought up to date:** `doc/ROADMAP.md` stage 8's status (the ZIP side project opened and parked behind
+  RAT-157; Claude keeps the Status column); `exchange/OWNER_REMINDERS.md` (a progress line on the rebuild marks).
+- **Not changed, and why:** H-2 v47 (committed and ratified; the reviewer chat in post writes its own refresh when
+  the owner asks; the paste blocks told it of entries 832 to 838); the operations manual and DEV's README
+  (corrected by RAT-157's build, as ratified); the ratification register (`doc/RATIFICATION_REGISTER_v0_33.md`,
+  not refreshed since RAT-53; the decision log is the authority for every later RAT, as before).
+- **Checked by tool:** every new or changed text ASCII, CRLF, prose lines at most 120 characters; the files
+  create-only where new; nothing of PROD's `source_data` committed.
+- Next numbers: EX_334 (Claude's); entry 841; RAT-158; task T046.

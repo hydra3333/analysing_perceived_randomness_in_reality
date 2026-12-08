@@ -837,6 +837,10 @@ Nothing is deleted. PROPOSED means Claude's suggestion, waiting for your word.
 - A rebuild marks every earlier forecast as made after its result (Claude, 28 November 2026; decision log entries
   412 and 414): the record of forecasts made before a result lasts only until the next change to the engine. Kept
   for a later discussion, with the four deferred ones, before the engine is changed again after the reporting work.
+  Progress (8 December 2026): before the owner chose RAT-157, an engine change, Claude told him that each tree
+  then makes everything again once and that every forecast on file for a draw already accepted is marked as made
+  after its result, the originals kept in the backups; he chose it knowing that (decision log entries 832, 839).
+  The point stands for every later engine change: say it before the change.
 - The reporting work, standing points until phase 1 is installed (28 November 2026; decision log entries 428 to
   431; `doc/ROADMAP.md` stage 1): the owner does not pull and run `a_p_r_i_r_DEV` until all five slices have
   passed review, then once (one rebuild a tree); Claude owes the read-only proof tool
