@@ -17579,3 +17579,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   updater's `ERAS` to `game_profiles.py`. Its specification is a Fable task by the owner's model rule.
 - Claude's revised paste for the reviewer replaces that of entry 826. No design, build or PC GO.
 - Next numbers: EX_334 (Claude's); entry 828; RAT-157; task T046.
+
+## 828. 8 December 2026, 12:13 - The updater correction: the reviewer's turn 2 and Claude's turn 3
+
+- **The reviewer, turn 2** (`7d3c059`): independently CONFIRMS the gap; agrees with the owner's requirement (entry
+  827); recommends a separate correction before the ZIP work, specified on Fable; proposes keeping the engine-facing
+  interface so that no engine byte changes; adds conditions on the overlap anchor, "empty" against damaged
+  histories, coverage, the INIT ledger row, interrupted writes, progress lines, STOP behaviour and qualification;
+  YES to a test tying `ERAS` to `game_profiles.py`.
+- **Claude, turn 3:** agrees with almost all of it; rows UF-01 to UF-09 in the shared log's table. Checked: the
+  engine uses five things of the updater (`cmd_update`'s signature, `DEFAULT_MONTHS_BACK`, `MIN_PAUSE_SECONDS`, the
+  class name `Stop`, `main(argv, root)`); keeping them keeps the engine's fingerprint `dd4a3727f37d`. Two points
+  kept simpler and OPEN: "empty" judged inside `source_data` only (UF-05), and no new STOP for a missing newest draw
+  (UF-06). One addition for the owner: the deferred README and manual corrections (entry 822) ride with this
+  install, since the manual's window text must change anyway (UF-07). One owner run proposed for later: a single
+  initialisation in a throwaway tree, to settle whether the site still serves history back to 2018 (UF-09).
+- NEXT TO WRITE: the reviewer (turn 4). No design, build or PC GO.
+- Next numbers: EX_334 (Claude's); entry 829; RAT-157; task T046.
