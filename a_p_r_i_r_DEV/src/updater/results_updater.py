@@ -42,7 +42,10 @@ What this file is for
     tool was retired at the tidy of 1 December 2026). For that reason the names and the layout of those
     statements are the reviewed program's, not this project's later style (the one exception to the coding
     practices in this file). What RAT-157 added (the state of a game, the dates asked for, the three checks of
-    coverage, the first fill, the check of the ledger's last line) is in the project's own style.
+    coverage, the first fill) is in the project's own style. The check that the ledger's last line is a whole
+    line naming the results file is not written here: it is the research engine's reader's
+    (research.reader.accepted_last_line), so that the updater and everything that reads the accepted results
+    apply one and the same check (the build review's R157-B01).
 
     The games' fixed definitions are not written here: they are read from the master file of game definitions
     through _common.game_profiles (ERAS below is derived from it when this file is loaded), the website's two
@@ -61,6 +64,8 @@ Which part of the scheme it carries out
 Which of the project's own modules it uses
     _common.game_profiles    get_profile, get_source_names: each game's fixed definitions and its two names at
                              the official source
+    research.reader          LEDGER_COLUMNS, LedgerFault, accepted_last_line, WHERE_TO_READ: the ledger's
+                             columns and the one check of its last line, shared with the reader
     research.variant_lists   RESEARCH_FOLDER, VARIANTS_FOLDER: where a tree keeps a game's research, looked at
                              (never opened or changed) for signs of an earlier history
     and the standard library, and selenium for the browser (loaded only when a real fetch starts).
@@ -88,6 +93,7 @@ from datetime import date, datetime, timedelta, timezone
 from types import MappingProxyType
 
 from _common.game_profiles import get_profile, get_source_names
+from research.reader import LEDGER_COLUMNS, WHERE_TO_READ, LedgerFault, accepted_last_line
 from research.variant_lists import RESEARCH_FOLDER, VARIANTS_FOLDER
 
 # The version this program writes into each ledger line it adds (0.2 was the first system's updater; 0.3 the
@@ -103,10 +109,6 @@ MAX_MONTHS_BACK = 60               # the most overlap --months-back may ask for 
 MIN_PAUSE_SECONDS = 2.0            # the least time between two page loads; --pause may only lengthen it
 PAGE_WAIT_SECONDS = 15.0           # how long a page may take to show the results asked for
 WAIT_POLL_SECONDS = 0.5            # how often the page is looked at while waiting
-# The columns of a ledger line, in order. The first six are what the research engine's reader uses.
-LEDGER_COLUMNS = ("version", "utc", "action", "master_sha256", "first_draw", "last_draw", "draw_count",
-                  "added_count", "added_first", "added_last", "grab_file", "grab_sha256",
-                  "backup_file", "backup_sha256", "tool_version", "tool_sha256", "note")
 # The games, in the order they are worked when none is named.
 GAMES = ("POWERBALL", "OZLOTTO")
 # The results file has seven columns of main numbers (Drawn_1 to Drawn_7): header, validate_draw and
@@ -117,8 +119,6 @@ MAIN_NUMBERS = 7
 MAIN_BARREL = "MAIN"
 # What the ledger's column "action" says of a line: a first fill, an update that added draws, one that added none.
 ACTION_INIT, ACTION_UPDATE, ACTION_NO_CHANGE = "INIT", "UPDATE", "NO_CHANGE"
-# The form of a SHA-256 in the ledger.
-SHA_FORM = re.compile(r"[0-9a-f]{64}")
 # How the updater's own files are named: a results file being written is "<results file>.part-<process number>";
 # a backup of a results file is "<GAME>_master_draws_..."; a grab is "<GAME>_grab_draws_...".
 TEMPORARY_MARK = ".part-"
@@ -383,14 +383,17 @@ def kind_of(path: Path) -> str:
     raise VerifyFail(f"{path} is neither an ordinary file nor a folder. Nothing was fetched or changed.")
 
 
-def real_folder_or_absent(path: Path) -> bool:
-    """True if a real folder lies at a path, False if nothing does. Raises VerifyFail if a file lies where
-    the folder must be (and as kind_of does)."""
+def names_if_folder(path: Path) -> list[str] | None:
+    """The names in the folder at a path, sorted, or None if nothing lies there; for example [] for an empty
+    folder and ["backups", "grabs", "POWERBALL_results_master.csv", ...] for source_data.
+    A folder the updater relies on must be a real folder whose content can be seen (RAT-157 section 2.1): raises
+    VerifyFail if a file lies where the folder must be, for a link, a junction or a path that cannot be examined
+    (kind_of), and for a folder that cannot be listed (names_in)."""
     kind = kind_of(path)
     if kind == FILE:
         raise VerifyFail(f"{path} is a file where a folder of the tree must be. Nothing was fetched or changed. "
                          "Find out how it came to be there before running again.")
-    return kind == FOLDER
+    return names_in(path) if kind == FOLDER else None
 
 
 def names_in(folder: Path) -> list[str]:
@@ -455,9 +458,7 @@ class Store:
     def temporary_leftovers(self) -> list[Path]:
         """The results files of this game whose writing was interrupted: every "<results file>.part-<number>"
         in source_data, sorted ([] if there is none). Raises VerifyFail if one is not an ordinary file."""
-        if not real_folder_or_absent(self.dir):
-            return []
-        found = [self.dir / name for name in names_in(self.dir)
+        found = [self.dir / name for name in names_if_folder(self.dir) or []
                  if name.startswith(self.master.name + TEMPORARY_MARK)]
         for path in found:
             if kind_of(path) != FILE:
@@ -465,24 +466,36 @@ class Store:
                                  "be. Nothing was fetched or changed. Find out how it came to be there.")
         return found
 
+    def research_folder(self) -> Path | None:
+        """The game's research folder, <tree>/results/research/<GAME>, or None if it is not there.
+        Every folder on the way down to it that is there (results, results/research, the game's own) must be a
+        real folder that can be listed: raises VerifyFail otherwise (names_if_folder). Nothing below the game's
+        folder is looked at here."""
+        folder = self.root
+        for part in (*Path(RESEARCH_FOLDER).parts, self.game):
+            folder = folder / part
+            if names_if_folder(folder) is None:
+                return None
+        return folder
+
     def signs_of_earlier_history(self) -> list[Path]:
         """The signs that this tree has held this game before, looked for by existence only (nothing is opened):
         the updater's own backup of an earlier results file; a results file whose writing was interrupted; any
         file of the game's research, or a method's results folder. At most one of each is given, the first in
         sorted order; [] if there is none. A grab is not a sign: one is written before anything is accepted, so
         a first fill that failed leaves one, and running again must be allowed.
-        Raises VerifyFail on a link, a junction or anything unreadable on the way (kind_of, names_in)."""
-        signs = []
-        if real_folder_or_absent(self.dir) and real_folder_or_absent(self.backups):
-            signs += [self.backups / name for name in names_in(self.backups)
-                      if name.startswith(self.game + BACKUP_MARK)][:1]
-        signs += self.temporary_leftovers()[:1]
-        research = self.root
-        for part in (*Path(RESEARCH_FOLDER).parts, self.game):
-            research = research / part
-            if not real_folder_or_absent(research):
-                return signs
-        found = first_sign_under(research)
+        Raises VerifyFail on a link, a junction or anything unreadable on the way (kind_of, names_in), and if
+        something named as a backup of this game's results file is not an ordinary file: what is to count as
+        evidence of an earlier history must be what its name says."""
+        backups = [self.backups / name for name in names_if_folder(self.backups) or []
+                   if name.startswith(self.game + BACKUP_MARK)]
+        for path in backups:
+            if kind_of(path) != FILE:
+                raise VerifyFail(f"{path} is a folder where only the updater's backup of a results file could "
+                                 "be. Nothing was fetched or changed. Find out how it came to be there.")
+        signs = backups[:1] + self.temporary_leftovers()[:1]
+        research = self.research_folder()
+        found = first_sign_under(research) if research is not None else None
         return signs + ([found] if found is not None else [])
 
     def state(self) -> str:
@@ -494,8 +507,12 @@ class Store:
         Refuses (Refused) if neither is there but something shows an earlier history: the updater does not
         rebuild a lost history. Raises VerifyFail if one of the two is there without the other, if either has a
         second name (a hard link), or if a link, a junction, a file in a folder's place or an unreadable path is
-        met. In none of these cases is anything fetched, written, repaired or deleted."""
-        folder_there = real_folder_or_absent(self.dir)
+        met. In none of these cases is anything fetched, written, repaired or deleted.
+        The folders the updater names are checked in every state, a pair included, before anything is fetched:
+        source_data, its backups and grabs, and the folders down to the game's research must each, where it is
+        there, be a real folder that can be listed. With a pair nothing below the game's research folder is
+        looked at: the search for signs is made only when there is no results file and no ledger."""
+        folder_there = names_if_folder(self.dir) is not None
         kinds = {}
         for path in (self.master, self.ledger):
             kinds[path] = kind_of(path) if folder_there else ABSENT
@@ -508,7 +525,8 @@ class Store:
                                  "file and its ledger must each be an ordinary file of this tree alone.")
         if folder_there:
             for folder in (self.backups, self.grabs):
-                real_folder_or_absent(folder)
+                names_if_folder(folder)
+        self.research_folder()
         if kinds[self.master] == FILE and kinds[self.ledger] == FILE:
             return PAIR
         if kinds[self.master] != kinds[self.ledger]:
@@ -526,35 +544,6 @@ class Store:
                           "this game afresh on purpose, first move what was found out of the tree (see "
                           "OPERATIONS_MANUAL.md section 9). Nothing was fetched or changed.")
         return EMPTY
-
-    def ledger_rows(self) -> list[dict]:
-        """The ledger's lines as records, oldest first ([] if there is no ledger, or only its header line).
-
-        The ledger is read strictly where acceptance rests on it (RAT-157 section 2.3): its bytes must be ASCII;
-        it must end with a line ending (CRLF), so that a line cut short is never taken for a whole one and a new
-        line is never joined to it; its first line must be exactly LEDGER_COLUMNS; its last line must have
-        exactly as many fields. Earlier lines are not examined again: this is not a check of the ledger's whole
-        history. Raises VerifyFail, naming the file and the fault, never a fault of reading; nothing is repaired."""
-        if kind_of(self.ledger) == ABSENT:
-            return []
-        data, name = self.ledger.read_bytes(), self.ledger.name
-        advice = ("Nothing was fetched or changed, and the ledger is not repaired for you: see "
-                  "OPERATIONS_MANUAL.md section 9.")
-        if not data.isascii():
-            raise VerifyFail(f"{name}: it holds a byte that is not ASCII. {advice}")
-        if not data.endswith(b"\r\n"):
-            raise VerifyFail(f"{name}: it does not end with a complete line (its last line is cut short, or "
-                             f"lacks its line ending). {advice}")
-        try:
-            rows = list(csv.reader(io.StringIO(data.decode("ascii"), newline=""), strict=True))
-        except csv.Error as fault:
-            raise VerifyFail(f"{name}: it cannot be read as the ledger ({fault}). {advice}") from None
-        if tuple(rows[0]) != LEDGER_COLUMNS:
-            raise VerifyFail(f"{name}: unexpected columns in its first line. {advice}")
-        if len(rows) > 1 and len(rows[-1]) != len(LEDGER_COLUMNS):
-            raise VerifyFail(f"{name}: its last line has {len(rows[-1])} fields, not {len(LEDGER_COLUMNS)}. "
-                             f"{advice}")
-        return [dict(zip(LEDGER_COLUMNS, row)) for row in rows[1:]]
 
     def create_ledger(self, row: dict) -> None:
         """Write a new ledger: its header line and its first line, in one write, create-only and durable.
@@ -574,39 +563,33 @@ class Store:
             fh.flush()
             os.fsync(fh.fileno())
 
-    def load_verified_master(self) -> tuple[list[Draw], bytes, dict]:
-        """Read the results file and check it: it must be the file its ledger's last line names (by SHA-256),
-        hold consecutive valid draws from the game's first, and agree with that line's first draw, last draw
-        and count; and that line's own fields must be well formed (a version of at least 1, a SHA-256, whole
-        numbers).
+    def load_verified_master(self, read_back: bool = False) -> tuple[list[Draw], bytes, dict]:
+        """Read the results file and its ledger and check them as a pair.
+
+        read_back: True when this run has just written to the pair and is reading it back; the message of a
+        failure then says so, and does not say that nothing was changed.
+        The ledger's last line must be a whole line that names the results file: its exact columns, its line
+        ending, its version, its SHA-256 equal to the file's, its first draw, last draw and count equal to the
+        file's. That check is research.reader.accepted_last_line, the one the engine's reader applies too, so
+        that the two never differ about what is accepted. Then the file must hold consecutive valid draws from
+        the game's first (validate_series, this program's own check of every draw). Earlier ledger lines are not
+        examined again, and nothing is repaired.
         Returns (the draws, the file's bytes, the ledger's last line), for example ([Draw("POWERBALL", 1144,
         ...), ...], b"Draw_Number,...", {"version": "9", "action": "UPDATE", ...}). Raises VerifyFail on any
         disagreement, and if either file is not there (Store.state says so first, in its own words)."""
-        if kind_of(self.master) != FILE:
-            raise VerifyFail(f"{self.master.name} is not there to be verified. Nothing was fetched or changed.")
+        unchanged = ("This run has just written to these files and is reading them back: keep them as they are."
+                     if read_back else "Nothing was fetched or changed.")
+        for path in (self.master, self.ledger):
+            if kind_of(path) != FILE:
+                raise VerifyFail(f"{path.name} is not there to be verified. {unchanged}")
         data = self.master.read_bytes()
-        rows = self.ledger_rows()
-        if not rows:
-            raise VerifyFail(f"{self.ledger.name} missing or empty")
-        last = rows[-1]
         try:
-            version, first_draw = int(last["version"]), int(last["first_draw"])
-            last_draw, draw_count = int(last["last_draw"]), int(last["draw_count"])
-        except ValueError:
-            raise VerifyFail(f"{self.ledger.name}: its last line does not hold whole numbers for the version, the "
-                             "first draw, the last draw and the count. Nothing was fetched or changed, and the "
-                             "ledger is not repaired for you: see OPERATIONS_MANUAL.md section 9.") from None
-        if version < 1 or not SHA_FORM.fullmatch(last["master_sha256"]):
-            raise VerifyFail(f"{self.ledger.name}: its last line does not hold a version of at least 1 and a "
-                             "SHA-256 of 64 hexadecimal characters. Nothing was fetched or changed, and the "
-                             "ledger is not repaired for you: see OPERATIONS_MANUAL.md section 9.")
-        if sha(data) != last["master_sha256"]:
-            raise VerifyFail(f"{self.master.name} does not match the last ledger entry (edited outside the tool, "
-                             "or an update was interrupted: see source_data/backups and the ledger)")
+            last = accepted_last_line(self.ledger.read_bytes(), data)
+        except LedgerFault as fault:
+            raise VerifyFail(f"{self.ledger.name}: {fault}. {unchanged} Nothing is repaired for you: see "
+                             f"{WHERE_TO_READ}.") from None
         draws = from_csv_bytes(self.game, data)
         validate_series(self.game, draws)
-        if len(draws) != draw_count or draws[-1].number != last_draw or draws[0].number != first_draw:
-            raise VerifyFail(f"{self.master.name} disagrees with its ledger counts")
         return draws, data, last
 
 
@@ -838,7 +821,7 @@ def first_fill(st: Store, grab: list[Draw], grab_name: str, grab_sha: str) -> di
         raise VerifyFail(f"{st.ledger} appeared while the first fill was being made; nothing was added to it. "
                          f"The results file {st.master.name} was written and has no ledger line: see "
                          "OPERATIONS_MANUAL.md section 9 before doing anything.") from None
-    st.load_verified_master()
+    st.load_verified_master(read_back=True)
     return {"game": game, "mode": FIRST_FILL, "checked": 0, "added": len(grab),
             "added_range": f"{grab[0].number}..{grab[-1].number}", "warnings": warns, "grab": grab_name,
             "master_sha256": digest}
@@ -923,7 +906,7 @@ def update_game(root: Path, game: str, fetcher, months_back: int, today: date) -
         row.update({"action": ACTION_NO_CHANGE, "master_sha256": last["master_sha256"], "last_draw": master[-1].number,
                     "draw_count": len(master), "added_count": 0, "note": f"{len(overlap)} overlapping draws matched"})
         st.append_ledger(row)
-        st.load_verified_master()
+        st.load_verified_master(read_back=True)
         return {"game": game, "mode": mode, "checked": len(overlap), "added": 0, "warnings": warns,
                 "grab": grab_path.name}
     backup = st.backups / f"{game}{BACKUP_MARK}{master[0].number}-{master[-1].number}_as_at_{stamp}.csv"
@@ -936,7 +919,7 @@ def update_game(root: Path, game: str, fetcher, months_back: int, today: date) -
                 "backup_file": backup.name, "backup_sha256": backup_sha,
                 "note": f"{len(overlap)} overlapping draws matched; {len(warns)} date warnings"})
     st.append_ledger(row)
-    st.load_verified_master()
+    st.load_verified_master(read_back=True)
     return {"game": game, "mode": mode, "checked": len(overlap), "added": len(new),
             "added_range": f"{new[0].number}..{new[-1].number}", "warnings": warns, "grab": grab_path.name,
             "backup": backup.name}

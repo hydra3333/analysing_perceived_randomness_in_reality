@@ -38,7 +38,7 @@ class ResultsOnFile(unittest.TestCase):
 
     def test_a_results_file_changed_outside_the_updater_refuses(self):
         self.master.write_bytes(fixtures.results_bytes('POWERBALL', 1200, reseed_from=1190))
-        with self.assertRaisesRegex(reader.ResultsRefused, 'not the one its ledger'):
+        with self.assertRaisesRegex(reader.ResultsRefused, 'does not match the last ledger entry'):
             reader.results_on_file(self.tree, 'POWERBALL')
 
     def test_a_missing_draw_a_blank_line_and_a_wrong_header_each_refuse(self):
@@ -48,6 +48,69 @@ class ResultsOnFile(unittest.TestCase):
             self.master.write_bytes(b'\n'.join(damaged))
             with self.assertRaisesRegex(reader.ResultsRefused, message):
                 reader.results_on_file(self.tree, 'POWERBALL')
+
+    def test_the_ledgers_columns_are_the_updaters_seventeen_and_the_whole_last_line_is_returned(self):
+        self.assertEqual(reader.LEDGER_COLUMNS,
+                         ('version', 'utc', 'action', 'master_sha256', 'first_draw', 'last_draw', 'draw_count',
+                          'added_count', 'added_first', 'added_last', 'grab_file', 'grab_sha256',
+                          'backup_file', 'backup_sha256', 'tool_version', 'tool_sha256', 'note'))
+        raw = self.master.read_bytes()
+        for version, action in ((1, 'INIT'), (2, 'UPDATE')):
+            line = reader.accepted_last_line(fixtures.ledger_bytes('POWERBALL', raw, 1200, version), raw)
+            self.assertEqual(tuple(line), reader.LEDGER_COLUMNS)
+            self.assertEqual((line['version'], line['action'], line['first_draw'], line['last_draw'], line['draw_count']),
+                             (str(version), action, '1144', '1200', '57'))
+
+    def test_a_ledger_whose_last_line_is_not_a_whole_line_naming_the_results_file_refuses(self):
+        # The build review's R157-B01: the updater writes a ledger line last, so a line that is not whole means an
+        # update was interrupted, however much of the line is there. The first fault planted is the one the old
+        # reader accepted: the first six fields, which name the file's SHA-256 and last draw, and nothing after.
+        ledger = self.tree / 'source_data' / 'POWERBALL_results_master_ledger.csv'
+        good = ledger.read_bytes()
+        header, first, last = good.decode('ascii').split('\r\n')[:3]
+        fields = last.split(',')
+
+        def with_field(column: str, value: str) -> bytes:
+            """The ledger with one field of its last line changed."""
+            changed = list(fields)
+            changed[reader.LEDGER_COLUMNS.index(column)] = value
+            return '\r\n'.join([header, first, ','.join(changed), '']).encode('ascii')
+
+        six = '\r\n'.join([header, first, ','.join(fields[:6])]).encode('ascii')
+        seven_columns = '\n'.join([','.join(reader.LEDGER_COLUMNS[:7]), ','.join(fields[:7]), '']).encode('ascii')
+        for bad, said in ((six, 'does not end with a complete line'),
+                          (six + b'\r\n', 'its last line has 6 fields, not 17'),
+                          (good[:-2], 'does not end with a complete line'),
+                          (good[:-2] + b'\n', 'does not end with a complete line'),
+                          (good + b'\r\n', 'its last line has 0 fields, not 17'),
+                          (good[:-2] + b',extra\r\n', 'its last line has 18 fields, not 17'),
+                          (good[:-2] + b'\x00\r\n', 'holds a byte that is not ASCII text'),
+                          (good.replace(b'UPDATE', b'UPD\xc3\x84TE'), 'holds a byte that is not ASCII text'),
+                          (good.replace(b'UPDATE', b'"UPDATE'), 'cannot be read as the ledger'),
+                          (good.replace(b'version,', b'Version,'), 'unexpected columns in its first line'),
+                          (seven_columns, 'does not end with a complete line'),
+                          (seven_columns.replace(b'\n', b'\r\n'), 'unexpected columns in its first line'),
+                          ((header + '\r\n').encode('ascii'), 'it is empty: it holds no line after its first'),
+                          (b'', 'does not end with a complete line'),
+                          (with_field('version', '0'), 'a version of at least 1'),
+                          (with_field('version', 'two'), 'does not hold whole numbers'),
+                          (with_field('version', '+2'), 'does not hold whole numbers'),
+                          (with_field('version', '02'), 'does not hold whole numbers'),
+                          (with_field('draw_count', ''), 'does not hold whole numbers'),
+                          (with_field('master_sha256', fields[3].upper()), 'a SHA-256 of 64 hexadecimal characters'),
+                          (with_field('master_sha256', fields[3][:-1]), 'a SHA-256 of 64 hexadecimal characters'),
+                          (with_field('master_sha256', 'f' * 64), 'does not match the last ledger entry'),
+                          (with_field('first_draw', '1145'), 'disagrees with its ledger counts'),
+                          (with_field('last_draw', '1199'), 'disagrees with its ledger counts'),
+                          (with_field('draw_count', '56'), 'disagrees with its ledger counts')):
+            ledger.write_bytes(bad)
+            with self.assertRaises(reader.ResultsRefused, msg=said) as refused:
+                reader.results_on_file(self.tree, 'POWERBALL')
+            self.assertIn(said, str(refused.exception))
+            self.assertIn('nothing is repaired for you: see OPERATIONS_MANUAL.md section 9', str(refused.exception))
+            self.assertEqual(ledger.read_bytes(), bad, 'the reader never writes')
+        ledger.write_bytes(good)
+        self.assertEqual(reader.results_on_file(self.tree, 'POWERBALL').version, 2)
 
     def test_a_missing_file_or_ledger_refuses(self):
         (self.tree / 'source_data' / 'POWERBALL_results_master_ledger.csv').unlink()

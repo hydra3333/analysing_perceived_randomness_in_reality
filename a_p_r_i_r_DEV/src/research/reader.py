@@ -6,6 +6,11 @@ What this file is for
     else. A method receives only that view. Nothing from draw T or later, and nothing about the file as a whole,
     is in the view or in its digest.
 
+    It also holds the one check of acceptance that the results updater shares with it (accepted_last_line): the
+    ledger's last line must be a whole line, of the ledger's exact columns, that names the results file beside
+    it. The updater writes that line last, so a line cut short means an update was interrupted, and neither
+    program then takes the results as accepted. The ledger's columns are defined here, once, for both.
+
     The view class (DrawView), the prefix parser and the safe file read are the old reader's code, copied
     character for character from the first system's src/methods/_common/game_draws_reader.py (a test of the
     frozen engine, at the top level of the repository, compares the two). They are between the two marked lines
@@ -15,7 +20,9 @@ What this file is for
 Which part of the specification it carries out
     doc/Predictive_Randomness_System_Specification_v0_6.md section 6 (earlier draws only), section 5.4 (the
     permitted view's digest; the results file's version and SHA-256 for the envelope) and section 7.1 (the
-    results on file).
+    results on file); and
+    doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md (RAT-157) section 2.3,
+    the check of the ledger's last line, with its section 13 (the build review's R157-B01).
 
 Which of the project's own modules it uses
     _common.game_profiles        get_profile: each game's first draw, barrels and draw dates
@@ -23,7 +30,8 @@ Which of the project's own modules it uses
 
 What uses it
     research/forecast_engine.py (the view), research/scoring.py and research/research_job.py (the results on
-    file), and the engine's tests.
+    file), reporting/report_inputs.py and the deploy tools (the results on file), updater/results_updater.py
+    (LEDGER_COLUMNS, LedgerFault, accepted_last_line), and the engine's tests.
 """
 from __future__ import annotations
 
@@ -230,13 +238,31 @@ def _parse_prefix(raw: bytes, game_id: str, target: int, *, include_dates: bool)
 SOURCE_FOLDER = 'source_data'
 MASTER_NAME = '{game_id}_results_master.csv'
 LEDGER_NAME = '{game_id}_results_master_ledger.csv'
-# The first columns of the version ledger that this reader uses (the updater writes more after them).
-LEDGER_FIRST_COLUMNS = ('version', 'utc', 'action', 'master_sha256', 'first_draw', 'last_draw')
+# The columns of a version ledger's line, in order. The results updater writes every line; it and this reader
+# both take the columns from here, so that the form is defined once.
+LEDGER_COLUMNS = ('version', 'utc', 'action', 'master_sha256', 'first_draw', 'last_draw', 'draw_count',
+                  'added_count', 'added_first', 'added_last', 'grab_file', 'grab_sha256',
+                  'backup_file', 'backup_sha256', 'tool_version', 'tool_sha256', 'note')
+# The columns of a ledger's last line that acceptance rests on and that must hold whole numbers.
+LEDGER_NUMBER_COLUMNS = ('version', 'first_draw', 'last_draw', 'draw_count')
+# The form of a whole number and of a SHA-256 in a ledger line: no sign, space or leading zero; 64 lower-case
+# hexadecimal characters.
+WHOLE_NUMBER_FORM = re.compile(r'0|[1-9][0-9]*', re.ASCII)
+SHA256_FORM = re.compile(r'[0-9a-f]{64}', re.ASCII)
+# What both programs tell the owner to read when the results file and its ledger do not agree.
+WHERE_TO_READ = 'OPERATIONS_MANUAL.md section 9'
 
 
 class ResultsRefused(ValueError):
     """The accepted results on file cannot be used. The message names the file, says what was found and what to
     do."""
+
+
+class LedgerFault(ValueError):
+    """A version ledger's last line is not a whole line that names the results file beside it. The message is
+    the fault alone, without the file's name and without advice (for example "it does not end with a complete
+    line (its last line is cut short, or lacks its line ending)"): each caller puts the ledger's name before it
+    and its own advice after it, in its own kind of refusal."""
 
 
 @dataclass(frozen=True)
@@ -302,14 +328,82 @@ def check_results_bytes(raw: bytes, game_id: str, where: str) -> int:
     return profile.first_draw + len(lines) - 2
 
 
+def accepted_last_line(ledger_raw: bytes, master_raw: bytes) -> dict:
+    """A version ledger's last line, once it is shown to be a whole line that names these results bytes.
+
+    ledger_raw: the ledger's bytes.  master_raw: the bytes of the results file beside it.
+    This is the one check of acceptance that the results updater and this reader share (RAT-157 section 2.3 and
+    the build review's R157-B01). The updater writes a ledger line last, after the results file is in place, so
+    a line that is not whole means an update was interrupted: the results are then not accepted by either
+    program, however much of the line survived. In order: the ledger must be ASCII text without a NUL; it must
+    end with a line ending (CRLF), so that a line cut short is never taken for a whole one; its first line must
+    be exactly LEDGER_COLUMNS; it must hold a line after that; its last line must have exactly as many fields;
+    that line's version, first draw, last draw and count must be whole numbers in their plain form, the version
+    at least 1, and its SHA-256 64 lower-case hexadecimal characters; that SHA-256 must be the results bytes';
+    and the first draw, the last draw and the count must be those of the results bytes (the number that begins
+    their first line of draws, the number that begins their last, and how many such lines there are).
+    Returns the last line as {column: text}, for example {'version': '9', 'utc': '2026-12-03T10:41:07+00:00',
+    'action': 'UPDATE', 'master_sha256': 'e4f2...', 'first_draw': '1144', 'last_draw': '1594', 'draw_count':
+    '451', ..., 'note': '21 overlapping draws matched; 0 date warnings'}.
+    Refuses (LedgerFault) each fault above, saying which. Nothing is repaired and nothing is written.
+    Earlier lines are not examined: this is not a check of the ledger's history. That the lines of the results
+    bytes are valid draws running upward by one from the game's first is each caller's own check
+    (check_results_bytes here; the updater's validate_series).
+    """
+    odd = next(((number, byte) for number, byte in enumerate(ledger_raw, start=1) if byte == 0 or byte > 127), None)
+    if odd is not None:
+        raise LedgerFault(f'it holds a byte that is not ASCII text (byte {odd[0]} is {odd[1]:#04x})')
+    if not ledger_raw.endswith(b'\r\n'):
+        raise LedgerFault('it does not end with a complete line (its last line is cut short, or lacks its line '
+                          'ending)')
+    try:
+        rows = list(csv.reader(io.StringIO(ledger_raw.decode('ascii'), newline=''), strict=True))
+    except csv.Error as fault:
+        raise LedgerFault(f'it cannot be read as the ledger ({fault})') from None
+    if tuple(rows[0]) != LEDGER_COLUMNS:
+        raise LedgerFault('unexpected columns in its first line')
+    if len(rows) < 2:
+        raise LedgerFault('it is empty: it holds no line after its first')
+    if len(rows[-1]) != len(LEDGER_COLUMNS):
+        raise LedgerFault(f'its last line has {len(rows[-1])} fields, not {len(LEDGER_COLUMNS)}')
+    line = dict(zip(LEDGER_COLUMNS, rows[-1]))
+    if not all(WHOLE_NUMBER_FORM.fullmatch(line[column]) for column in LEDGER_NUMBER_COLUMNS):
+        raise LedgerFault('its last line does not hold whole numbers for the version, the first draw, the last '
+                          'draw and the count')
+    if int(line['version']) < 1 or not SHA256_FORM.fullmatch(line['master_sha256']):
+        raise LedgerFault('its last line does not hold a version of at least 1 and a SHA-256 of 64 hexadecimal '
+                          'characters')
+    digest = hashlib.sha256(master_raw).hexdigest()
+    if line['master_sha256'] != digest:
+        raise LedgerFault(f'the results file does not match the last ledger entry: that line names SHA-256 '
+                          f'{line["master_sha256"][:12]}... and the file on disk has {digest[:12]}... (the '
+                          f'results were changed outside the updater or the checked copy, or an update was '
+                          f'interrupted)')
+    held = master_raw.split(b'\n')[1:]
+    if held and held[-1] == b'':
+        held.pop()
+    ends = [row.split(b',', 1)[0] for row in held[:1] + held[-1:]]
+    if not held or not all(_DIGIT.fullmatch(end) for end in ends):
+        raise LedgerFault('the results file holds no draw, or its first or last line does not begin with a draw '
+                          'number')
+    on_file = (int(ends[0]), int(ends[-1]), len(held))
+    named = (int(line['first_draw']), int(line['last_draw']), int(line['draw_count']))
+    if on_file != named:
+        raise LedgerFault(f'the results file disagrees with its ledger counts: the last ledger line gives first '
+                          f'draw {named[0]}, last draw {named[1]} and {named[2]} draws, and the file holds first '
+                          f'draw {on_file[0]}, last draw {on_file[1]} and {on_file[2]} lines of draws')
+    return line
+
+
 def results_on_file(tree_root: Path, game_id: str) -> ResultsOnFile:
     """Read a game's accepted results from a tree, with the version its ledger gives them.
 
     tree_root: the tree's folder.  game_id: the game.
     Returns the ResultsOnFile, for example ResultsOnFile('POWERBALL', b'...', 'e4f2...', 1144, 1591, 2).
-    Refuses (ResultsRefused): a missing, linked or changing file; a file that fails check_results_bytes; a ledger
-    that cannot be read; or a ledger whose last row does not name this file's SHA-256 and last draw (the results
-    file was changed by something other than the updater or the checked copy).
+    Refuses (ResultsRefused): a missing, linked or changing file; a file that fails check_results_bytes; or a
+    ledger whose last line is not a whole line that names this file (accepted_last_line: a ledger cut short by
+    an interrupted update, another form, or a results file changed by something other than the updater or the
+    checked copy). Nothing is repaired: this reader never writes.
     """
     master_path, ledger_path = results_paths(tree_root, game_id)
     try:
@@ -319,24 +413,15 @@ def results_on_file(tree_root: Path, game_id: str) -> ResultsOnFile:
         raise ResultsRefused(f'{master_path} or its ledger {ledger_path.name}: {error}. Both files must be ordinary '
                              f'files in this tree; restore them from a backup.') from None
     last_draw = check_results_bytes(raw, game_id, str(master_path))
-    refuse_unless_ascii_text(ledger_raw, str(ledger_path), ResultsRefused)
-    digest = hashlib.sha256(raw).hexdigest()
     try:
-        rows = list(csv.reader(io.StringIO(ledger_raw.decode('ascii'), newline=''), strict=True))
-        columns, last_row = tuple(rows[0][:len(LEDGER_FIRST_COLUMNS)]), dict(zip(rows[0], rows[-1]))
-        if columns != LEDGER_FIRST_COLUMNS or len(rows) < 2:
-            raise ValueError('its columns are not the version ledger\'s, or it has no row')
-        version, ledger_sha, ledger_last = int(last_row['version']), last_row['master_sha256'], int(last_row['last_draw'])
-    except (ValueError, IndexError, KeyError, csv.Error, UnicodeDecodeError) as error:
-        raise ResultsRefused(f'{ledger_path}: the version ledger cannot be read ({error}). Restore it from a '
-                             f'backup.') from None
-    if ledger_sha != digest or ledger_last != last_draw:
-        raise ResultsRefused(f'{master_path}: the file on disk (SHA-256 {digest[:12]}..., last draw {last_draw}) is '
-                             f'not the one its ledger\'s last row names ({ledger_sha[:12]}..., last draw '
-                             f'{ledger_last}). The results were changed outside the updater or the checked copy; '
-                             f'restore both files from a backup.')
-    return ResultsOnFile(game_id=game_id, raw=raw, sha256=digest, first_draw=get_profile(game_id).first_draw,
-                         last_draw=last_draw, version=version)
+        line = accepted_last_line(ledger_raw, raw)
+    except LedgerFault as fault:
+        raise ResultsRefused(f'{ledger_path}: {fault}. So {master_path.name} is not taken as the accepted '
+                             f'results, and nothing is repaired for you: see {WHERE_TO_READ} ("When the results '
+                             f'updater says the results files do not agree") before doing anything.') from None
+    return ResultsOnFile(game_id=game_id, raw=raw, sha256=line['master_sha256'],
+                         first_draw=get_profile(game_id).first_draw, last_draw=last_draw,
+                         version=int(line['version']))
 
 
 def first_target(game_id: str, minimum_earlier_draws: int) -> int:

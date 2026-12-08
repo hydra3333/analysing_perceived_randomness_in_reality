@@ -135,9 +135,11 @@ class MadeLater(ProofCase):
     def setUp(self):
         super().setUp()
         ledger = self.dev / 'source_data' / f'{fx.GAME}_results_master_ledger.csv'
-        first = ledger.read_text(encoding='ascii').splitlines()[1].split(',')[3]
+        first = ledger.read_bytes().split(b'\r\n')[1].split(b',')[3]
         fx.write_results(self.dev, fx.GAME, fx.LAST_AT_START + 1, version=2)   # its forecast was made before it
-        ledger.write_text(ledger.read_text(encoding='ascii').replace('0' * 64, first), encoding='ascii')
+        lines = ledger.read_bytes().split(b'\r\n')                  # version 1's line names the earlier file
+        lines[1] = b','.join(cell if place != 3 else first for place, cell in enumerate(lines[1].split(b',')))
+        ledger.write_bytes(b'\r\n'.join(lines))
         self.assertEqual(fx.run_job(self.dev)[0], 0)
         self.made = self.back_up()
         self.assertFalse(fx.list_lines(self.dev, 'E_901', 'TOY_A_V1')[-2]['envelope']['target_result_on_file'])

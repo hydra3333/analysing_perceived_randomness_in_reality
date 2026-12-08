@@ -24,7 +24,7 @@ import research_command
 import research_fixtures as fx
 import updater_fixtures as ufx
 from research import code_identity, research_job, science_identity, tree_lock
-from research.reader import results_on_file
+from research.reader import ResultsRefused, results_on_file
 
 # The updater under test, loaded from its file with its real fetcher replaced by one that refuses.
 updater = ufx.load(ufx.NEW_FILE, 'updater_under_test')
@@ -96,7 +96,7 @@ class WithATree(unittest.TestCase):
     def held(self, game: str) -> tuple:
         """(the results file's bytes, the ledger's lines) of a game in the tree."""
         store = updater.Store(self.tree, game)
-        return store.master.read_bytes(), store.ledger_rows()
+        return store.master.read_bytes(), ufx.ledger_lines(store.ledger)
 
 
 class TheRules(unittest.TestCase):
@@ -242,7 +242,7 @@ class AnUpdate(WithATree):
         self.assertEqual(update(self.tree / 'current', games=('POWERBALL',)), 0)
         store = updater.Store(self.tree / 'current', 'POWERBALL')
         self.assertEqual(store.master.read_bytes(), before)
-        self.assertEqual([row['action'] for row in store.ledger_rows()], ['INIT', 'NO_CHANGE'])
+        self.assertEqual([row['action'] for row in ufx.ledger_lines(store.ledger)], ['INIT', 'NO_CHANGE'])
         self.assertFalse(store.backups.exists())
 
     def test_each_fault_changes_neither_the_results_file_nor_the_ledger_and_says_why(self):
@@ -288,7 +288,7 @@ class AnUpdate(WithATree):
         store = updater.Store(behind, 'POWERBALL')
         draws, data, last = store.load_verified_master()
         self.assertEqual(data, expected_bytes('POWERBALL', LATEST['POWERBALL']))
-        self.assertEqual([row['action'] for row in store.ledger_rows()], ['INIT', 'UPDATE'])
+        self.assertEqual([row['action'] for row in ufx.ledger_lines(store.ledger)], ['INIT', 'UPDATE'])
         self.assertEqual((last['added_first'], last['added_last'], last['note']),
                          ('1201', str(LATEST['POWERBALL']), '1 overlapping draws matched; 0 date warnings'))
         # A fault in a later search, at a seam between two searches, or at the top changes nothing accepted.
@@ -417,6 +417,65 @@ class AnUpdate(WithATree):
             update(self.tree, games=('OZLOTTO',))
         self.assertFalse(store.grabs.exists(), 'nothing was fetched')
 
+    def test_with_a_pair_the_folders_the_updater_names_are_still_checked_before_anything_is_fetched(self):
+        # The build review's R157-C01. A tree that holds a results file and its ledger: the folders the updater
+        # names (source_data, its backups and grabs, and the folders down to the game's research) must still be
+        # real folders that can be listed, found out before the fetch and not when a write fails after it.
+        research = self.tree / 'results' / 'research' / 'POWERBALL'
+        (research / 'variants' / 'E_002' / 'A_V1').mkdir(parents=True)
+        for folder in ('backups', 'grabs'):
+            (self.tree / 'source_data' / folder).mkdir()
+        before = everything_in(self.tree)
+        real_lstat, real_listdir = os.lstat, os.listdir
+
+        def refusing(real, unreadable):
+            """The system's own function, but refusing one path as a drive or a permission would."""
+            def asked(path, *others, **more):
+                if Path(path) == unreadable:
+                    raise PermissionError(13, 'Access is denied', str(path))
+                return real(path, *others, **more)
+            return asked
+
+        for function, real, unreadable, said in (
+                ('listdir', real_listdir, self.tree / 'source_data', 'cannot be listed .PermissionError'),
+                ('listdir', real_listdir, self.tree / 'source_data' / 'backups', 'cannot be listed .PermissionError'),
+                ('listdir', real_listdir, self.tree / 'source_data' / 'grabs', 'cannot be listed .PermissionError'),
+                ('listdir', real_listdir, self.tree / 'results', 'cannot be listed .PermissionError'),
+                ('listdir', real_listdir, self.tree / 'results' / 'research', 'cannot be listed .PermissionError'),
+                ('listdir', real_listdir, research, 'cannot be listed .PermissionError'),
+                ('lstat', real_lstat, self.tree / 'source_data' / 'grabs', 'cannot be examined .PermissionError'),
+                ('lstat', real_lstat, research, 'cannot be examined .PermissionError')):
+            with mock.patch.object(updater.os, function, refusing(real, unreadable)):
+                ended, printed, asked = watched_update(self.tree, games=('POWERBALL',))
+            self.assertIsInstance(ended, updater.VerifyFail, (function, unreadable))
+            self.assertRegex(str(ended), said)
+            self.assertIn(str(unreadable), str(ended))
+            self.assertEqual((asked, everything_in(self.tree)), ([], before), 'nothing was fetched or written')
+        # A file, or a name that stands for another place, where one of those folders must be. (That other
+        # place is a temporary folder of its own: this class's tree is itself the temporary folder, so nothing
+        # may be made beside it.)
+        other_place = tempfile.TemporaryDirectory()
+        self.addCleanup(other_place.cleanup)
+        elsewhere = Path(other_place.name).resolve()
+        for position, (name, link) in enumerate((('results/research/OZLOTTO', False), ('source_data/grabs', False),
+                                                 ('results/research/OZLOTTO', True), ('source_data/grabs', True))):
+            tree = ufx.make_tree(updater, self.tree / f'case_{position}', HELD, frozen=False)
+            path = tree / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not link:
+                path.write_bytes(b'x')
+            elif fx.make_folder_link(path, elsewhere) is None:
+                continue                    # this machine allows no such link to be made; the plain cases stand
+            kept = everything_in(tree)
+            ended, printed, asked = watched_update(tree, games=('OZLOTTO',))
+            self.assertIsInstance(ended, updater.VerifyFail, name)
+            self.assertIn('symbolic link or a junction' if link else 'is a file where a folder', str(ended))
+            self.assertIn(str(path), str(ended))
+            self.assertEqual((asked, everything_in(tree)), ([], kept), name)
+        # With a pair, nothing below the game's research folder is looked at: its science is not searched.
+        with mock.patch.object(updater.os, 'listdir', refusing(real_listdir, research / 'variants')):
+            self.assertEqual(watched_update(self.tree, games=('POWERBALL',))[0], 0)
+
     def test_a_grab_or_a_backup_is_never_written_over_and_the_updater_has_no_lock_of_its_own(self):
         self.assertFalse(hasattr(updater, 'Lock'), 'the tree\'s one lock, held by whoever starts an update, stands in '
                                                    'its place')
@@ -452,7 +511,7 @@ class AFirstFill(unittest.TestCase):
             store = updater.Store(self.tree, game)
             draws, data, last = store.load_verified_master()
             self.assertEqual(data, expected_bytes(game, LATEST[game]))
-            rows = store.ledger_rows()
+            rows = ufx.ledger_lines(store.ledger)
             self.assertEqual(len(rows), 1)
             count = LATEST[game] - era.first_draw + 1
             self.assertEqual({key: rows[0][key] for key in ('version', 'action', 'master_sha256', 'first_draw',
@@ -482,14 +541,14 @@ class AFirstFill(unittest.TestCase):
         ended, printed, asked = watched_update(self.tree)
         self.assertEqual(ended, 0, ended)
         for game in updater.ERAS:
-            self.assertEqual([row['action'] for row in updater.Store(self.tree, game).ledger_rows()],
+            self.assertEqual([row['action'] for row in ufx.ledger_lines(updater.Store(self.tree, game).ledger)],
                              ['INIT', 'NO_CHANGE'])
 
     def test_one_game_is_filled_while_the_other_is_updated(self):
         ufx.make_tree(updater, self.tree, {'OZLOTTO': HELD['OZLOTTO']}, frozen=False)
         ended, printed, asked = watched_update(self.tree)
         self.assertEqual(ended, 0, ended)
-        self.assertEqual([updater.Store(self.tree, game).ledger_rows()[-1]['action'] for game in updater.ERAS],
+        self.assertEqual([ufx.ledger_lines(updater.Store(self.tree, game).ledger)[-1]['action'] for game in updater.ERAS],
                          ['INIT', 'UPDATE'])
         self.assertTrue(any(line.startswith('[MASTER] OZLOTTO: UPDATE: fetching from 2026-08-01') for line in printed))
 
@@ -503,7 +562,7 @@ class AFirstFill(unittest.TestCase):
         ended, printed, asked = watched_update(self.tree, games=('POWERBALL',))
         self.assertEqual(ended, 0, 'another game\'s backup, another game\'s method folder, the engine\'s fingerprint '
                                    'above the games and empty folders are no sign for this game')
-        self.assertEqual(updater.Store(self.tree, 'POWERBALL').ledger_rows()[0]['action'], 'INIT')
+        self.assertEqual(ufx.ledger_lines(updater.Store(self.tree, 'POWERBALL').ledger)[0]['action'], 'INIT')
 
     def test_each_sign_of_an_earlier_history_refuses_the_fill_and_nothing_is_fetched_or_changed(self):
         for sign, is_folder in (('source_data/backups/POWERBALL_master_draws_1144-1590_as_at_x.csv', False),
@@ -585,6 +644,37 @@ class AFirstFill(unittest.TestCase):
             self.assertIsInstance(ended, updater.VerifyFail, which)
             self.assertIn(f'{getattr(store, which)} has a second name (a hard link)', str(ended))
             self.assertEqual(asked, [])
+
+    def test_what_is_named_as_a_backup_of_the_results_file_must_be_an_ordinary_file_to_count_as_a_sign(self):
+        # The build review's R157-C01: with no results file and no ledger, a file named as the updater's backup
+        # is a sign of an earlier history (REFUSED). Something of that name that is not an ordinary file is not
+        # evidence of anything: it is a named VERIFY FAIL, and nothing is fetched.
+        elsewhere = self.tree.parent / 'elsewhere'
+        elsewhere.mkdir()
+        (elsewhere / 'file.csv').write_bytes(b'x\r\n')
+        name = 'POWERBALL_master_draws_1144-1590_as_at_x.csv'
+        made = 0
+        for position, (put, said) in enumerate((
+                (lambda path: path.mkdir(), 'is a folder where only the updater\'s backup of a results file could be'),
+                (lambda path: os.symlink(elsewhere / 'file.csv', path), 'symbolic link or a junction'),
+                (lambda path: os.symlink(elsewhere / 'nothing_there.csv', path), 'symbolic link or a junction'))):
+            tree = self.tree / f'backup_{position}'
+            path = tree / 'source_data' / 'backups' / name
+            path.parent.mkdir(parents=True)
+            try:
+                put(path)
+            except (OSError, NotImplementedError):
+                continue                    # this machine does not allow that link to be made
+            made += 1
+            before = everything_in(tree)
+            ended, printed, asked = watched_update(tree, games=('POWERBALL',))
+            self.assertIsInstance(ended, updater.VerifyFail, said)
+            self.assertIn(said, str(ended))
+            self.assertIn(str(path), str(ended))
+            self.assertEqual((asked, everything_in(tree)), ([], before), said)
+            # Another game's backups are not this game's evidence: the other game is filled.
+            self.assertEqual(watched_update(tree, games=('OZLOTTO',))[0], 0, said)
+        self.assertGreaterEqual(made, 1, 'at least the case that needs no link was made')
 
     def test_a_path_that_cannot_be_examined_or_a_folder_that_cannot_be_listed_is_never_taken_as_absent(self):
         research = self.tree / 'results' / 'research' / 'POWERBALL'
@@ -732,9 +822,22 @@ class AnInterruption(WithATree):
             self.assertEqual(getattr(store, appears).read_bytes(), b'put here by something else\r\n')
 
 
+def first_six_fields_only(real_ledger_line):
+    """In place of the updater's ledger_line: the line an update leaves if the PC stops while it is being
+    written, with only its first six fields on the disk (the version, the time, the action, the results file's
+    SHA-256, the first draw and the last draw: all that the engine's reader used to look at) and no line
+    ending. A ledger's first line, written with its header, is left whole."""
+    def cut(row, with_header=False):
+        whole = real_ledger_line(row, with_header)
+        return whole if with_header else b','.join(whole.split(b',')[:6])
+    return cut
+
+
 class TheLedgerCheck(WithATree):
     """RAT-157 section 2.3: the ledger's first line, its last line and its end are read strictly before anything
-    is fetched or added; a fault is a named VERIFY FAIL, never a fault of reading, and nothing is repaired."""
+    is fetched or added; a fault is a named VERIFY FAIL, never a fault of reading, and nothing is repaired. The
+    build review's R157-B01: the check is one function, the engine's reader's, and the reader refuses every
+    ledger the updater refuses, for the same reason."""
 
     def test_a_ledger_whose_last_line_is_not_whole_and_valid_stops_the_update_before_anything_is_fetched(self):
         store = updater.Store(self.tree, 'POWERBALL')
@@ -748,16 +851,23 @@ class TheLedgerCheck(WithATree):
             changed[updater.LEDGER_COLUMNS.index(column)] = value
             return (header + '\r\n' + ','.join(changed) + '\r\n').encode('ascii')
 
+        six = (header + '\r\n' + ','.join(fields[:6])).encode('ascii')
         for bad, said in ((good[:-2], 'does not end with a complete line'),
                           (good[:-40], 'does not end with a complete line'),
                           (good[:-2] + b'\n', 'does not end with a complete line'),
+                          (six, 'does not end with a complete line'),
+                          (six + b'\r\n', 'its last line has 6 fields, not 17'),
+                          (good[:-2] + b'\x00\r\n', 'holds a byte that is not ASCII text'),
+                          (with_field('version', '+1'), 'does not hold whole numbers'),
+                          (with_field('version', ' 1'), 'does not hold whole numbers'),
+                          (with_field('last_draw', '01590'), 'does not hold whole numbers'),
                           (good[:-2] + b',extra\r\n', 'its last line has 18 fields, not 17'),
                           ((header + '\r\n' + ','.join(fields[:-1]) + '\r\n').encode('ascii'),
                            'its last line has 16 fields, not 17'),
                           (good.replace(b'INIT', b'IN\xc3\x89T'), 'holds a byte that is not ASCII'),
                           (good.replace(b'INIT', b'"INIT'), 'cannot be read as the ledger'),
                           (good.replace(b'version,', b'Version,'), 'unexpected columns'),
-                          ((header + '\r\n').encode('ascii'), 'missing or empty'),
+                          ((header + '\r\n').encode('ascii'), 'it is empty: it holds no line after its first'),
                           (with_field('version', '0'), 'a version of at least 1'),
                           (with_field('version', 'one'), 'does not hold whole numbers'),
                           (with_field('draw_count', ''), 'does not hold whole numbers'),
@@ -773,8 +883,41 @@ class TheLedgerCheck(WithATree):
             self.assertIsInstance(ended, updater.VerifyFail, said)
             self.assertIn(said, str(ended))
             self.assertEqual((asked, everything_in(self.tree)), ([], before), said)
+            # R157-B01: what the updater does not accept, the engine's reader does not accept either.
+            with self.assertRaises(ResultsRefused, msg=said) as refused:
+                results_on_file(self.tree, 'POWERBALL')
+            self.assertIn(said, str(refused.exception))
+            self.assertEqual(everything_in(self.tree), before, 'the reader repairs nothing')
         store.ledger.write_bytes(good)
+        self.assertEqual(results_on_file(self.tree, 'POWERBALL').last_draw, HELD['POWERBALL'])
         self.assertEqual(watched_update(self.tree, games=('POWERBALL',))[0], 0)
+        self.assertEqual(results_on_file(self.tree, 'POWERBALL').last_draw, LATEST['POWERBALL'])
+
+    def test_an_update_cut_off_while_writing_its_ledger_line_is_accepted_by_neither_the_updater_nor_the_reader(self):
+        # The build review's R157-B01. The PC stops while the ledger line is being written, after the new results
+        # file is in place: the line's first six fields, which name the new file's SHA-256 and last draw, are on
+        # the disk; the rest and the line ending are not. Tried for an update that added draws (UPDATE) and for
+        # one that added none (NO_CHANGE).
+        current = ufx.make_tree(updater, self.tree / 'current', LATEST, frozen=False)
+        for tree, action, last in ((self.tree, 'UPDATE', LATEST['POWERBALL']), (current, 'NO_CHANGE', LATEST['POWERBALL'])):
+            store = updater.Store(tree, 'POWERBALL')
+            with mock.patch.object(updater, 'ledger_line', first_six_fields_only(updater.ledger_line)):
+                ended, printed, asked = watched_update(tree, games=('POWERBALL',))
+            self.assertIsInstance(ended, updater.VerifyFail, f'{action}: found in the same run, by the reading back')
+            self.assertIn('does not end with a complete line', str(ended))
+            self.assertIn('This run has just written to these files and is reading them back', str(ended))
+            self.assertNotIn('Nothing was fetched or changed', str(ended), 'that would not be true here')
+            torn = store.ledger.read_bytes().split(b'\r\n')[-1].decode('ascii').split(',')
+            self.assertEqual(torn[2:], [action, updater.sha(store.master.read_bytes()), '1144', str(last)],
+                             'the cut line names the file that is on the disk: its SHA-256 and its last draw')
+            self.assertEqual(store.master.read_bytes(), expected_bytes('POWERBALL', last))
+            after = everything_in(tree)
+            with self.assertRaisesRegex(ResultsRefused, 'does not end with a complete line'):
+                results_on_file(tree, 'POWERBALL')
+            ended, printed, asked = watched_update(tree, games=('POWERBALL',))
+            self.assertIsInstance(ended, updater.VerifyFail, action)
+            self.assertIn('Nothing was fetched or changed', str(ended))
+            self.assertEqual((asked, everything_in(tree)), ([], after), 'nothing fetched, added, repaired or deleted')
 
     def test_the_pair_is_read_back_after_every_line_added_a_no_change_line_included(self):
         current = ufx.make_tree(updater, self.tree / 'current', LATEST, frozen=False)
@@ -1051,6 +1194,36 @@ class TheJobFetchesFirst(fx.JobCase):
             self.assertFalse(store.master.exists() or store.ledger.exists(), 'nothing was filled')
         self.assertEqual(asked, [], 'neither job fetched')
 
+    def test_a_job_takes_no_results_whose_ledger_line_was_cut_short_and_changes_nothing_of_the_game(self):
+        # The build review's R157-B01, through the job. The tree has worked the game through the draws it held.
+        # An update then puts a new results file in place and is cut off while writing its ledger line. Neither
+        # a job with --no-update nor an ordinary job (whose updater refuses, and which then goes on to read the
+        # results) may compute anything from the new file, and neither removes or repairs anything.
+        tree = self.tree_of_both()
+        self.assertEqual(fx.run_job(tree)[0], 0)
+        with mock.patch.object(updater, 'ledger_line', first_six_fields_only(updater.ledger_line)):
+            ended, printed, asked = watched_update(tree, games=('POWERBALL',))
+        self.assertIsInstance(ended, updater.VerifyFail)
+        store = updater.Store(tree, 'POWERBALL')
+        self.assertEqual(store.master.read_bytes(), expected_bytes('POWERBALL', LATEST['POWERBALL']),
+                         'the new results file is in place')
+        after = everything_in(tree)
+        research = {name: data for name, data in after.items() if name.startswith('results/research/POWERBALL/')}
+        self.assertTrue(any(name.endswith('SCIENCE_IDENTITY.json') for name in research))
+        fetch, asked = self.counting_stand_in()
+        for label, arguments in (('--no-update', {}), ('an ordinary job', {'no_update': False, 'update': fetch})):
+            code, said = fx.run_job(tree, **arguments)
+            self.assertEqual(code, 1, (label, said))
+            self.assertTrue(any(line.startswith('POWERBALL: STOPPED') and 'does not end with a complete line' in line
+                                for line in said), (label, said))
+            now = everything_in(tree)
+            self.assertEqual({name: data for name, data in now.items() if name.startswith('results/research/POWERBALL/')},
+                             research, f'{label}: no forecast, score, series line or identity was made, changed or removed')
+            self.assertEqual({name: data for name, data in now.items() if name.startswith('source_data/')},
+                             {name: data for name, data in after.items() if name.startswith('source_data/')},
+                             f'{label}: the results file, its torn ledger and the backup are kept as they were')
+        self.assertEqual(asked, [], 'the ordinary job\'s updater fetched nothing')
+
     def test_with_readable_results_the_identity_is_removed_before_the_job_changes_anything_and_written_again(self):
         tree = self.tree_of_both()
         self.assertEqual(fx.run_job(tree)[0], 0)
@@ -1079,7 +1252,7 @@ class TheJobFetchesFirst(fx.JobCase):
         searches = updater.split_windows(updater.ERAS['POWERBALL'].first_date, TODAY)
         self.assertEqual(asked, [('POWERBALL', a, b) for a, b in searches], 'a first fill, inside the job')
         store = updater.Store(tree, 'POWERBALL')
-        self.assertEqual([row['action'] for row in store.ledger_rows()], ['INIT'])
+        self.assertEqual([row['action'] for row in ufx.ledger_lines(store.ledger)], ['INIT'])
         self.assertTrue(any(f'results on file through draw {LATEST["POWERBALL"]}' in line for line in said), said)
         forecasts = fx.list_lines(tree, 'E_901', 'TOY_A_V1')
         scores = fx.list_lines(tree, 'E_901', 'TOY_A_V1', which='scores')
@@ -1091,7 +1264,7 @@ class TheJobFetchesFirst(fx.JobCase):
         # forecast, score or series line is written.
         code, said = fx.run_job(tree, no_update=False, update=fetch)
         self.assertEqual(code, 0, said)
-        self.assertEqual([row['action'] for row in store.ledger_rows()], ['INIT', 'NO_CHANGE'])
+        self.assertEqual([row['action'] for row in ufx.ledger_lines(store.ledger)], ['INIT', 'NO_CHANGE'])
         self.assertEqual((fx.list_lines(tree, 'E_901', 'TOY_A_V1'), fx.list_lines(tree, 'E_901', 'TOY_A_V1', which='scores')),
                          (forecasts, scores))
         self.assertEqual((len(fx.ledger_lines(tree)), len(fx.ledger_lines(tree, which='exploratory'))), series)
@@ -1104,7 +1277,7 @@ class TheJobFetchesFirst(fx.JobCase):
         code, said = fx.run_job(tree, games=('POWERBALL', 'OZLOTTO'), no_update=False, update=fetch)
         self.assertEqual(code, 0, said)
         for game in ('POWERBALL', 'OZLOTTO'):
-            self.assertEqual([row['action'] for row in updater.Store(tree, game).ledger_rows()], ['INIT'], game)
+            self.assertEqual([row['action'] for row in ufx.ledger_lines(updater.Store(tree, game).ledger)], ['INIT'], game)
             self.assertTrue(any(f'{game}: results on file through draw {LATEST[game]}' in line for line in said), said)
             self.assertTrue(science_identity.identity_path(tree, game).is_file(), game)
         self.assertEqual(len(asked), sum(len(updater.split_windows(era.first_date, TODAY))

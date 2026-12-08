@@ -25,7 +25,7 @@ Which part of the design it carries out
     2 to 4, with the two implementation readings of decision log entry 520.
 
 Which of the project's own modules it uses
-    research_fixtures (tests/)  make_tree, run_job, write_results, list_lines, LEDGER_COLUMNS: invented trees and
+    research_fixtures (tests/)  make_tree, run_job, write_results, list_lines, ledger_bytes: invented trees and
                                 the research job run in them
     research.forecast_engine    compute_target: one variant's forecast for one target, as the job makes it;
                                 read_out (watched, never changed): the readout's call
@@ -44,7 +44,6 @@ What uses it
 """
 from __future__ import annotations
 
-import hashlib
 import importlib
 import json
 import math
@@ -240,7 +239,8 @@ def living_subject(family: str, variants, methods_root: Path = LIVING_METHODS) -
 
 def write_rows(tree: Path, game_id: str, rows) -> None:
     """Write a game's invented results file, draw by draw from the game's first, with a version ledger of one
-    line; nothing else of the fixtures' generator is used, so the draws are exactly the ones given.
+    line in the results updater's own form (the fixtures' ledger_bytes: the engine's reader accepts no other);
+    nothing else of the fixtures' generator is used, so the draws are exactly the ones given.
 
     tree: the invented tree.  rows: (main numbers, other numbers) for each draw, as KnownAnswers.rows holds them.
     Returns nothing.
@@ -256,10 +256,7 @@ def write_rows(tree: Path, game_id: str, rows) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f'{game_id}_results_master.csv').write_bytes(raw)
     last = profile.first_draw + len(rows) - 1
-    ledger = [','.join(fx.LEDGER_COLUMNS), ','.join(['1', '2026-01-01T00:00:00+00:00', 'INIT',
-                                                     hashlib.sha256(raw).hexdigest(), str(profile.first_draw),
-                                                     str(last), str(len(rows))])]
-    (folder / f'{game_id}_results_master_ledger.csv').write_bytes(('\n'.join(ledger) + '\n').encode('ascii'))
+    (folder / f'{game_id}_results_master_ledger.csv').write_bytes(fx.ledger_bytes(game_id, raw, last))
 
 
 def make_fixture_tree(workdir: Path, name: str, subject: Subject, rows_by_game: dict | None = None) -> Path:

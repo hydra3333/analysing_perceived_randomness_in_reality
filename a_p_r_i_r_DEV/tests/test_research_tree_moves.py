@@ -277,6 +277,14 @@ class CopyFromProd(ThreeTrees):
             with self.assertRaisesRegex(CommandRefused, f'the PROD tree\'s accepted results for {GAME} cannot be used'):
                 self.command(tree_tools.copy_from_prod, what, role)
         master.write_bytes(whole)
+        # R157-B01: a ledger line cut short by an interrupted update (its first six fields are there).
+        ledger = prod / 'source_data' / f'{GAME}_results_master_ledger.csv'
+        lines = ledger.read_bytes().split(b'\r\n')
+        ledger.write_bytes(b'\r\n'.join(lines[:-2] + [b','.join(lines[-2].split(b',')[:6])]))
+        with self.assertRaisesRegex(CommandRefused, f'the PROD tree\'s accepted results for {GAME} cannot be used'
+                                                    '.*does not end with a complete line'):
+            self.command(tree_tools.copy_from_prod, 'data', 'QA')
+        ledger.write_bytes(b'\r\n'.join(lines))
         (prod / 'source_data' / f'{OTHER_GAME}_results_master.csv').unlink()
         with self.assertRaisesRegex(CommandRefused, f'accepted results for {OTHER_GAME} cannot be used'):
             self.command(tree_tools.copy_from_prod, 'data', 'QA')

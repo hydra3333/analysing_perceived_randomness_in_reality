@@ -14,7 +14,9 @@ commit `753853c8`, blob `fb44cc8f`). As the owner ratified it, this text is the 
 (`exchange/`, commit `2765cfa8`, blob `5dfa40fc`) with the status words changed, the reviewer's four bounded
 clarifications of that recheck carried in, and one sentence corrected from the evidence of entry 838; each such
 change is marked **[RC1]** to **[RC4]** and section 12 lists them. It authorises no code, build, install, run or
-PC work by itself.** Basis: the owner's decisions (entries 827, 830, 832, 834); the requirements
+PC work by itself.** **Section 13 was added afterwards, on the owner's decisions and GO of 8 December 2026 (decision
+log entries 845 and 849): the corrections that followed the reviewer's review of the build.** Basis: the
+owner's decisions (entries 827, 830, 832, 834); the requirements
 both AIs agreed in `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`, turns 2 to 7 (rows UF-01 to UF-09);
 the code at main `bc97b124`, read in full for this paper: `src/updater/results_updater.py`,
 `src/methods/_common/game_profiles.py` and every use of its names, `src/research/research_job.py` (the fetch step,
@@ -133,7 +135,8 @@ not remove the evidence: today it can, and 2.8 corrects that [B02].**
 **The limit of the guard [B02].** If a tree has lost its results files, its backups of them and every trace of the
 game's research, nothing is left to tell it from a new tree, and the updater will make a first fill. That cannot
 be avoided, and it is a limitation, not proof that a fresh history is right for such a tree. The printed FIRST
-FILL lines and the ledger's INIT line say plainly what was done.
+FILL lines and the ledger's INIT line say plainly what was done. (Section 13, BR-B02, states one more case of
+this limit, which the owner has accepted: an engine rebuild can remove the last sign before the updater looks.)
 
 What the owner is told, for example:
 
@@ -522,7 +525,8 @@ its read-only `ERAS` once, when it is loaded:
 | `OPERATIONS_MANUAL.md` | section 5 | a root file |
 | `README.md` | section 5 | DEV only |
 
-- **Not changed:** `reader.py`, `science_identity.py`, `backup.py`, every other engine file, every method and
+- **Not changed** (for `reader.py` see section 13, BR-B01, which replaces this for that file): `reader.py`,
+  `science_identity.py`, `backup.py`, every other engine file, every method and
   shared helper, the reporting part, `deploy/`, every launcher, the settings, the method template (its use of
   `get_profile` is untouched: impact assessed, none), the local runner's rulebook.
 - **Fingerprints afterwards:** the engine's changes (so every tree makes everything again once); the updater's
@@ -754,5 +758,25 @@ its tests, not new design. They bind the build as the rest of this text does.
 | RC4 | Entry 838's evidence from a copy of PROD's files replaces the candidate's sentence that the real ledgers had not been read; it is evidence from Claude's reading, not the reviewer's own qualification; the owner's real first fill stays the only test of the website; no production source data is committed | 2.4; 7 step 4 |
 
 Nothing else differs from the candidate v0.3. A build needs the owner's separate GO.
+
+## 13. Corrections after the review of the build [BR]
+
+Added on 8 December 2026 on the owner's decisions and GO (decision log entries 845 and 849), after the reviewer's
+CONDITIONAL BUILD PASS of the build of this specification
+(`exchange/ChatGPT_RAT157_Build_Review_v0_1_20261208.md`, commit `53a5e5de`) and its answer to the consultation
+(`exchange/ChatGPT_RAT157_Self_Repair_Consultation_Response_v0_1_20261208.md`, commit `12865c90`). Where this
+section and an earlier one differ, this section holds. Nothing else of the text above is changed.
+
+| Mark | Finding | What is corrected |
+|---|---|---|
+| BR-B01 | R157-B01: the engine's reader accepted a ledger whose last line was cut short after its first six fields, which the updater refuses | **The check of the ledger's last line (2.3) is one function, held in `src/research/reader.py` (`accepted_last_line`) and applied by the updater and by the reader alike.** So everything that reads the accepted results (the research job with or without `--no-update`, the reports, the copies between trees) refuses exactly what the updater refuses, in the same words, and repairs nothing. The check is 2.3's, with two things made explicit: a NUL is refused as a byte above 127 is, and the four whole numbers must be in their plain form (no sign, space or leading zero). The ledger's 17 columns are defined once, in `reader.py`. The results file's first draw, last draw and count are taken from its bytes (the number beginning its first line of draws, the number beginning its last, the number of such lines); that the lines are valid draws running upward by one stays each caller's own check. **This replaces section 4's "Not changed: `reader.py`" for that file and for the tests' fixtures:** `tests/research_fixtures.py` now writes the ledger in the updater's real form (17 columns, CRLF). No ledger of DEV, QA or PROD is refused by it (entry 847: every one is ASCII, CRLF, 17 fields on every line). No scientific value, view or digest changes. No cost beyond the one recalculation section 4 already states: the engine was already changed by this build |
+| BR-B02 | R157-B02: an engine rebuild can delete the last sign (S3, S4) that a tree has held a game, before the updater looks | **An owner-accepted limitation; no code is changed** (the owner, entry 845: "why not simply re-calculate results and they will be the same"). It replaces the last sentence of 2.1's "Why S3 is any file" and widens "The limit of the guard": on an engine rebuild (a changed engine, `--rebuild-all`, or no recorded engine fingerprint while methods' folders exist) the job may discard the methods' lists and OV-1 files of **both** games before the updater runs, the game not worked included. If a game's results file, its ledger, the updater's backups and leftovers and every other sign of that game (its science identity and reports included) are already absent, those lists or folders could have been its last evidence. The updater can then treat that game as empty, in that job or a later one, and make a first fill, announced as FIRST FILL. The owner accepts this and the recalculation that follows. It cannot be shown that the new history equals a lost accepted one, and the times at which the deleted lists were first computed are not recreated. The scientific values are reproducible from the same official draws, methods, settings and establishment and retirement boundaries; valid method flags stay; no known accepted draw is silently replaced. The job's REBUILD line and the updater's FIRST FILL lines make the actions visible. This is a stated limitation, not a correction and not a passed test |
+| BR-C01 | R157-C01: with a pair the named folders were checked for their kind but not that they can be listed, and the research path was not looked at; a matching backup's own kind was not checked | 2.1's "The paths first" is applied in every state, a pair included, before anything is fetched: `source_data`, its `backups` and `grabs`, and `results`, `results/research` and `results/research/<GAME>` must each, where it exists, be a real folder that can be listed. With a pair nothing below the game's research folder is looked at. Something named as the updater's backup of the game's results file (S1) that is not an ordinary file is VERIFY FAIL, not a sign |
+| BR-C02 | R157-C02: the manual's section 9 said that moving a game's research out of a tree makes the tree count its methods from that day; said "nothing was fetched" of failures that can follow a fetch | The manual is corrected. A method's `IN_PLACE_SINCE` flag lies beside the method's software and is not reset by moving research; a deliberate restart of a game in a tree that has held it is "ask first", and no flag is edited by hand. A failure of the reading back, or a file that appeared during a first fill, says that the run had already written, and no longer that nothing was fetched or changed (`load_verified_master` says which) |
+| BR-C03 | R157-C03: a real Windows junction is not shown to be refused by the suite on a PC where a symbolic link can be made | Waived by the owner (entry 845: he uses no junctions). The check stays as built and its tests stay; T046 makes no junction proof, and it is not claimed that the refusal of a real Windows junction was proved |
+
+**Not in this specification:** the owner's self-repair of the accepted results (decision log entries 845, 846, 848
+and 849; reminder R-034). Its principle is settled; it has its own focused specification after this one's
+installs and the first-fill qualification. Until then a pair that does not agree stops, as written above.
 
 END.

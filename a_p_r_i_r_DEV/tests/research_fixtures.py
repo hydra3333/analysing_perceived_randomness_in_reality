@@ -42,8 +42,13 @@ LAST_AT_START = 1160
 LAST_AFTER_NEW = 1166
 # The one file every invented tree holds as "the engine": changing it changes the infrastructure's fingerprint.
 ENGINE_FILE = 'toy_engine.py'
-# The version ledger's columns as the fixtures write them (the reader uses the first six).
-LEDGER_COLUMNS = ('version', 'utc', 'action', 'master_sha256', 'first_draw', 'last_draw', 'draw_count')
+# The version ledger's columns, written out here and not taken from the software, so that the invented ledgers
+# pin the form: the 17 columns of the results updater, each line ending CRLF (R157-B01).
+LEDGER_COLUMNS = ('version', 'utc', 'action', 'master_sha256', 'first_draw', 'last_draw', 'draw_count',
+                  'added_count', 'added_first', 'added_last', 'grab_file', 'grab_sha256',
+                  'backup_file', 'backup_sha256', 'tool_version', 'tool_sha256', 'note')
+# A SHA-256 that names nothing: for an invented ledger's earlier lines and for files the fixtures do not make.
+NO_SHA = '0' * 64
 # The toy method every toy variant uses; BEHAVIOUR is replaced by the planted behaviour of each variant.
 TOY_METHOD = '''"""A toy method for the engine's tests: it scores each number by how often it was drawn before the target."""
 from _common.contract_forecast import BarrelOutput, MethodOutput, ScoredRanking
@@ -136,6 +141,26 @@ def results_bytes(game_id: str, last_draw: int, seed=1, reseed_from: int | None 
     return ('\n'.join(rows) + '\n').encode('ascii')
 
 
+def ledger_bytes(game_id: str, raw: bytes, last_draw: int, version: int = 1) -> bytes:
+    """The bytes of an invented version ledger in the updater's own form: its 17 columns, one line a version
+    from 1 to `version`, every line ending CRLF. The last line names the results bytes `raw` (their SHA-256,
+    first draw, last draw and count); an earlier line names no file (NO_SHA), as if the file had been another.
+    Version 1 is an INIT line with no backup; a later one an UPDATE line that added one draw."""
+    first = get_profile(game_id).first_draw
+    count = last_draw - first + 1
+    lines = [','.join(LEDGER_COLUMNS)]
+    for v in range(1, version + 1):
+        added = [str(count), str(first), str(last_draw)] if v == 1 else ['1', str(last_draw), str(last_draw)]
+        backup = (['', ''] if v == 1 else
+                  [f'{game_id}_master_draws_{first}-{last_draw - 1}_as_at_invented.csv', NO_SHA])
+        lines.append(','.join(
+            [str(v), '2026-01-01T00:00:00+00:00', 'INIT' if v == 1 else 'UPDATE',
+             hashlib.sha256(raw).hexdigest() if v == version else NO_SHA, str(first), str(last_draw), str(count)]
+            + added + [f'{game_id}_grab_draws_{first}-{last_draw}_as_at_invented.csv', NO_SHA] + backup
+            + ['0.4', NO_SHA, 'an invented line for a test']))
+    return ('\r\n'.join(lines) + '\r\n').encode('ascii')
+
+
 def write_results(tree: Path, game_id: str, last_draw: int, version: int = 1, **generator) -> bytes:
     """Write an invented results file and its version ledger into a tree; return the results bytes.
 
@@ -146,13 +171,7 @@ def write_results(tree: Path, game_id: str, last_draw: int, version: int = 1, **
     folder = tree / 'source_data'
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f'{game_id}_results_master.csv').write_bytes(raw)
-    profile = get_profile(game_id)
-    ledger = [','.join(LEDGER_COLUMNS)]
-    for v in range(1, version + 1):
-        sha = hashlib.sha256(raw).hexdigest() if v == version else '0' * 64
-        ledger.append(','.join([str(v), '2026-01-01T00:00:00+00:00', 'INIT' if v == 1 else 'UPDATE', sha,
-                                str(profile.first_draw), str(last_draw), str(last_draw - profile.first_draw + 1)]))
-    (folder / f'{game_id}_results_master_ledger.csv').write_bytes(('\n'.join(ledger) + '\n').encode('ascii'))
+    (folder / f'{game_id}_results_master_ledger.csv').write_bytes(ledger_bytes(game_id, raw, last_draw, version))
     return raw
 
 

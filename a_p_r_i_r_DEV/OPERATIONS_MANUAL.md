@@ -40,7 +40,12 @@ game definitions** (RAT-157, decision log entry 839: section 0's line on officia
 up", section 3's test count and its table of what a change makes again, section 9's updater messages and "When
 the results updater says the results files do not agree", section 10's note on the updater, Appendix A's line for
 the master file and Appendix B's `Run_Results_Updater.bat`) were written with that build; they follow the
-ratified specification and describe software that is in a tree only once it has been installed there.
+ratified specification and describe software that is in a tree only once it has been installed there. **They were
+corrected after the reviewer's review of that build** (decision log entries 845 and 849; the specification's
+section 13): the engine's reader and the updater now apply one check of the ledger's last line; the recipe for
+starting a game afresh by moving files was wrong about the methods' `IN_PLACE_SINCE` flags and is replaced by
+"ask Claude first"; the messages no longer say that nothing was fetched where something may have been; and one
+limit of the guard against filling a tree that has lost its results is stated, as the owner accepted it.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -149,7 +154,9 @@ A first fill has nothing of the tree's own to compare with. To check one, compar
 `master_sha256` in another of your trees' ledgers for the same last draw: a results file follows from its draws
 alone, so the two must be equal. If the website no longer shows a game's whole history the fill stops and says so;
 nothing is accepted. **A tree that has held a game and lost its results files is never filled again by itself:**
-the updater refuses and says what it found (section 9).
+the updater refuses and says what it found (section 9). That holds as long as something of the game is left in
+the tree to show it; section 9 states the one case where an engine rebuild removes the last sign first ("A stated
+limit of that guard").
 
 Nothing is ever missing silently: before anything is accepted, what was fetched must include the tree's last
 accepted draw (or begin at the game's first), include every accepted draw dated in the days asked for, run upward
@@ -609,7 +616,7 @@ All software is written in DEV, in the Git repository, and committed there. It r
        set PYTHONPATH=src;src\methods;tests
        .venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_research_*.py"
 
-   All on invented draws; none needs the first system, which is retired. 1246 tests (8 December 2026), four of
+   All on invented draws; none needs the first system, which is retired. 1253 tests (8 December 2026), four of
    them for Windows only. On this PC the suite as it stood on 7 December, 1207 tests, took 1232 seconds (about 21
    minutes; TASK_T042): allow a little more now.
 2. **Run DEV's own job** (`Run_Research.bat --no-update` is enough) and look at its totals.
@@ -1045,7 +1052,8 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `[MASTER] STOP: ... the searches ... did not return draw N ..., the last accepted draw`, `... did not return K accepted draw(s) dated in that range`, `... did not return draw(s) ..., which the weekly rule dates before ...` (updater exit 2) | STOP | what the website returned does not cover what it must: the tree's last accepted draw, an accepted draw in the days asked for, or the newest draw due before today. No accepted file was changed; what was fetched is kept in `source_data\grabs` | run again later (a draw may not be published yet); if it happens again, report it with the message |
 | `[MASTER] STOP: ... a first fill must begin at draw N ...` (updater exit 2) | STOP | a tree with no results was being filled and the website did not return the game's first draw: it may no longer show the whole history. Nothing was accepted | report it. A new tree can instead be given the results by `Copy_From_PROD.bat` (section 6) or `Restore.bat` |
 | `[MASTER] REFUSED: ... this tree holds no results file and no ledger, but it has held this game before (found: ...)` (updater exit 3) | REFUSED | the results file and its ledger are gone but something of the game is still in the tree. The updater does not rebuild a lost history. Nothing was fetched or changed | "When the results updater says the results files do not agree", below |
-| `[MASTER] VERIFY FAIL: ... is there but ... is not`, `... does not end with a complete line`, `... its last line ...`, `... does not match the last ledger entry`, `... appeared while the first fill was being made` (updater exit 1) | STOP | the results file and its ledger are not a pair that agrees: usually an update or a first fill was interrupted. Nothing was fetched; nothing is repaired or deleted for you | the same section, below. Do not delete anything first |
+| `[MASTER] VERIFY FAIL: ... is there but ... is not`, `... does not end with a complete line`, `... its last line ...`, `... does not match the last ledger entry`, `... disagrees with its ledger counts`, `... appeared while the first fill was being made` (updater exit 1) | STOP | the results file and its ledger are not a pair that agrees: usually an update or a first fill was interrupted. **Read which of two things the message says.** `Nothing was fetched or changed`: the check was made before the fetch, and the tree is as it was. `This run has just written to these files and is reading them back`, or `appeared while the first fill was being made`: this run had already fetched (its grab is kept in `source_data\grabs`) and had written a results file or a ledger line, which did not read back as a whole pair; the files are left as they are. In neither case is anything repaired, rolled back or deleted for you, and a game that the same run had already finished stands | the same section, below. Do not delete anything first |
+| `<GAME>: STOPPED: ...<GAME>_results_master_ledger.csv: ... So <GAME>_results_master.csv is not taken as the accepted results, and nothing is repaired for you ...` (`Run_Research`, exit 1; the same words after `REFUSED` from `Run_Reports` and `Copy_From_PROD.bat`) | STOP | the same check of the pair, made by everything that reads the accepted results: the ledger's last line is not a whole line naming the results file (it was cut short by an interrupted update, or a file was changed). It is one piece of code, the updater's too, so a job with `--no-update` stops that game as the updater would. Nothing of that game is computed, changed or removed; the other game is worked | the same section, below. Do not delete anything first |
 | `[MASTER] VERIFY FAIL: ... is a symbolic link or a junction`, `... cannot be examined`, `... cannot be listed`, `... has a second name (a hard link)`, `... is a file where a folder ...` (updater exit 1) | STOP | something in the tree is not an ordinary file or folder of the tree, or cannot be read. The updater never takes that for "nothing there". Nothing was fetched or changed | find out how it came about (a drive not ready, permissions, a tool that made a link); report it if unsure |
 | `[MASTER] WARNING: <GAME>: ...part-<number> was left by an interrupted update ...` | warning | an earlier update stopped before it replaced the results file. The accepted results are whole (they were just verified) and the update goes on. The warning repeats on every run until the file is gone | look at the file if you wish, then delete it yourself; the updater never deletes it |
 | `[MASTER] VERIFY FAIL: ...part-<number> is already there ...` (updater exit 1) | STOP, harmless | the same leftover happens to carry the process number this run needs, so the run would not write over it. The results file is unchanged | delete that leftover yourself and run again |
@@ -1094,8 +1102,11 @@ A game's accepted results are two files that go together in `source_data`: `<GAM
 `<GAME>_results_master_ledger.csv`, whose last line names the results file by its SHA-256. The updater checks the
 pair before it fetches anything. When they are not a pair that agrees it stops, names the paths, and changes
 nothing: it never repairs, rolls back or deletes. **Every file is evidence until you have decided; do not delete,
-rename or edit anything first.** The other game is not affected. The research job makes its own check when it
-reads the results, and stops that game if the results file is not the one the ledger's last line names.
+rename or edit anything first.** The other game is not affected, and if its update was done earlier in the same
+run it stands. The research job, the reports and the copies between trees read the results through the engine's
+reader, which makes the very same check of the ledger's last line (one piece of code, used by both): what the
+updater does not accept, none of them accepts. So a ledger line cut short by an interrupted update stops that game
+in a job run with `--no-update` too, and nothing is computed from the results file beside it.
 
 1. **Make a backup now:** `Backup.bat`. It keeps `source_data` as it is, the odd files included.
 2. **Read the message and look in `source_data`.** What you find says what most likely happened:
@@ -1117,10 +1128,12 @@ reads the results, and stops that game if the results file is not the one the le
    - **A tree that was being filled for the first time, and has never had results of this game:** move the
      results file that was left (and a ledger cut short, if there is one) out of the tree into a folder of your
      own, keep them, and run again; the fill starts afresh.
-   - **To start a game afresh on purpose in a tree that has held it:** move what the message names, and that
-     game's folder under `results\research`, out of the tree, then run the job. It fills the game from its first
-     draw; everything of that game is calculated again, every forecast for a draw already drawn is marked as
-     made after its result, and the tree counts its methods from that day. Do this only if that is what you want.
+   - **To start a game afresh on purpose in a tree that has held it: ask Claude first.** Moving files out of the
+     tree is not a clean restart, for two reasons. The message names only the first thing of each kind that it
+     found; more saved copies and leftovers may be there. And each method's `IN_PLACE_SINCE` flag lies beside the
+     method's software, not under `results\research`, so moving the research does **not** reset it: the second
+     OV-1 series would go on counting each method from the draw at which it was first used in this tree, not
+     from the new start. Never edit or delete those flags by hand.
 4. **If what you find is none of these, or two of them at once, or you are not sure which, ask Claude first,**
    with the message and a listing of `source_data`. Nothing is lost by waiting: the tree's backups in
    `T:\a_p_r_i_r_backups` are not touched by any of this.
@@ -1128,6 +1141,27 @@ reads the results, and stops that game if the results file is not the one the le
 A file named `<GAME>_results_master.csv.part-<number>` is something else: an update stopped before it replaced the
 results file, the accepted pair is whole, and the updater only warns (the table above). Delete it when you have
 looked at it.
+
+**A stated limit of that guard (the owner's decision of 8 December 2026, decision log entry 845).** The updater
+refuses to fill a game afresh while anything in the tree shows that the tree has held it. One thing can remove the
+last such sign before the updater looks. When the engine has changed, when `--rebuild-all` is given, or when
+nothing says which engine made the stored results, the job deletes the methods' lists and the OV-1 files of
+**both** games before it fetches (`--game` does not narrow this: the game not worked loses them too). If a game's
+results file, its ledger, the updater's saved copies and leftovers, and everything else of that game's research
+(its science identity and its reports included) were already gone, those lists and folders were the last sign.
+The updater then finds none, in that job or a later one, and makes a first fill, which it announces as
+`FIRST FILL`. The owner accepts this, and the calculation again that follows. What it means:
+
+- the figures are the same as before, given the same official draws, methods, settings and each method's
+  establishment and retirement draws (the `IN_PLACE_SINCE` and `I_AM_RETIRED` flags lie beside the methods'
+  software and stay as they are);
+- it cannot be shown that the new results file is equal to the one that was lost, and the times at which the
+  deleted lists were first made are not made again: a forecast for a draw already drawn is marked as made after
+  its result;
+- no known accepted draw is ever replaced silently: where a results file and its ledger are there, they are
+  checked before anything else;
+- the job's line `REBUILD: everything, in both games ...` and the updater's `FIRST FILL` lines show what was
+  done.
 
 ### How to manually remove a lock
 

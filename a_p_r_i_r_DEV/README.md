@@ -251,6 +251,13 @@ it against the real site;** every test reads invented pages.
   link or an unreadable path): it stops, names the paths, and fetches nothing. It never repairs, rolls back or
   deletes; `OPERATIONS_MANUAL.md` section 9 says what the owner may do.
 
+**One check of what is accepted.** A game's results are accepted only if the ledger's last line is a whole line
+(its 17 columns, ending CRLF) that names the results file: its SHA-256, first draw, last draw and count. That
+check is one function, `accepted_last_line` in `src/research/reader.py`, used by the updater and by the engine's
+reader alike, so the research job (with or without `--no-update`), the reports and the copies between trees
+refuse exactly what the updater refuses. A ledger line cut short by an interrupted update is accepted by none of
+them, however much of it is on the disk.
+
 Before anything is accepted, what was fetched must include the tree's last accepted draw (or begin at the game's
 first draw), include every accepted draw whose recorded date lies in the days asked for, run upward by one with no
 gap, and reach the newest draw that the weekly rule dates before today (never a draw dated today). What was

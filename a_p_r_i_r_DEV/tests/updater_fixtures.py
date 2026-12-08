@@ -22,6 +22,7 @@ What uses it
 """
 from __future__ import annotations
 
+import csv
 import importlib.util
 import json
 import sys
@@ -52,6 +53,14 @@ def load(path: Path, name: str):
 
     module.BrowserFetcher = NoBrowser
     return module
+
+
+def ledger_lines(ledger: Path) -> list[dict]:
+    """A ledger's lines as records, oldest first, for example [{'version': '1', 'action': 'INIT', ...}]: read
+    plainly, for a test's own assertions about what the updater wrote. (The software's check of a ledger is
+    research.reader.accepted_last_line; this helper checks nothing.)"""
+    with ledger.open(newline='', encoding='ascii') as stream:
+        return list(csv.DictReader(stream))
 
 
 def invented_draw(game: str, number: int) -> tuple:

@@ -246,6 +246,26 @@ class TheScienceIdentity(fx.JobCase):
         self.assertEqual(code, report_job.EXIT_REFUSED, said)
         self.assertEqual(report_and_series_files(tree), before, 'no report was made or certified from the kept identity')
 
+    def test_results_whose_ledger_line_was_cut_short_stop_the_job_and_the_reports_and_change_nothing(self):
+        # The build review's R157-B01: a ledger line cut short by an interrupted update (its first six fields
+        # are there, and name the results file's SHA-256 and last draw) is accepted by nothing that reads the
+        # accepted results: not by the job, and not by the reports.
+        tree = self.tree()
+        fx.run_job(tree)
+        kept = science_identity.identity_path(tree, fx.GAME).read_bytes()
+        before = report_and_series_files(tree)
+        ledger = tree / 'source_data' / f'{fx.GAME}_results_master_ledger.csv'
+        lines = ledger.read_bytes().split(b'\r\n')
+        ledger.write_bytes(b'\r\n'.join(lines[:-2] + [b','.join(lines[-2].split(b',')[:6])]))
+        code, said = fx.run_job(tree)
+        self.assertEqual(code, 1, said)
+        self.assertTrue(any('STOPPED' in line and 'does not end with a complete line' in line for line in said), said)
+        self.assertEqual(science_identity.identity_path(tree, fx.GAME).read_bytes(), kept)
+        code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_REFUSED, said)
+        self.assertTrue(any('does not end with a complete line' in line for line in said), said)
+        self.assertEqual(report_and_series_files(tree), before, 'no report or series line was made from them')
+
     def test_a_corrected_supplementary_number_is_refused_until_the_job_has_run(self):
         tree = fx.make_tree(self.root / 'oz')
         fx.write_results(tree, 'OZLOTTO', 1490)
