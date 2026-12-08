@@ -11,7 +11,7 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 8 December 2026, 18:26 (entry 853: the test plan's draft v0.1 for the reviewer; the owner's mandatory consolidation review, R-035; nothing installed).
+**Last updated:** 8 December 2026, 18:48 (entry 857: the test plan v0.4 agreed and accepted, RAT-159; H-2 v49; the wording-only commit next, then T046 drafted; nothing installed).
 
 ## For the owner: NOW
 
@@ -33,8 +33,8 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   corrections ride with it. **Cost:** one full recalculation in each tree at its install (872 s and 356 s of
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
-- **Next:** the consolidated operational test plan (R-033; draft v0.4, entry 856, with the reviewer), agreed by
-  both AIs, then put to you; after the installs, the first fill and self-repair, both AIs' MANDATORY
+- **Next:** the consolidated operational test plan (R-033; v0.4 AGREED by both AIs and ACCEPTED by you, RAT-159, entry 857),
+  phase by phase, each on your own GO; after the installs, the first fill and self-repair, both AIs' MANDATORY
   consolidation and gap review, in turns (R-035); self-repair is in it, MANDATORY after the installs (R-034); then, each on
   your own GO: the Windows
   qualification
@@ -78,12 +78,12 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   (SHA-256 `a898d4d7746c0bef0833a4f5840fdb7cde7a51e3d446220e7b9915fcc0dabbb6`) and its blurb beside it
   (SHA-256 `057a00e28e23abd9371fce9e4fc51085e5444c1c8196f28c24052aeed8c32f1f`).
   H-1 v43 (entry 819) and earlier are history.
-- **For the reviewer: H-2 v48** (written by the reviewer at the owner's request, ratified as committed under
-  RAT-153; on main at `e88eda21`, after entry 841):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v48_20261208.md`
-  (SHA-256 `a762c8678c34af2d8c8af54807dfccebcaffab0a023410dbb5f770829a8b3e64`) and its blurb beside it
-  (SHA-256 `6b11589ad4d477bc58419ee0059890f9886433be14bc0765aacf2c05f7a4c3b4`).
-  H-2 v47 (entry 831) is history, kept unchanged.
+- **For the reviewer: H-2 v49** (written by the reviewer at the owner's request, ratified as committed under
+  RAT-153; on main at `66cff9d4`, entry 857):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v49_20261208.md`
+  (SHA-256 `f0680777c0d52d327089cf34826a27c265e51a91102154dbe3a9063bce3ba2ab`) and its blurb beside it
+  (SHA-256 `411a4944b16b98f60096e7f74fc194f6e5a3ccf9509fbda0031226c18117ea53`).
+  H-2 v48 (entry 841) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -91,7 +91,7 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 ## Reviewer status
 
 - A ChatGPT chat, new since 13:34 on 8 December 2026 (the previous one reached its length limit after its turn 6
-  of the ZIP log); it wrote its own H-2 v48 after entry 841. It reads each
+  of the ZIP log); it wrote its own H-2 v48 after entry 841 and H-2 v49 at entry 857. It reads each
   commit from GitHub and runs nothing; its reviews are static. It commits its own papers to `exchange/` and its
   H-2 files to `doc/HANDOVER/`; never edit its files. On 8 December it gave the updater specification v0.2 a
   CONDITIONAL DESIGN PASS (UFV-B01 to B04, C01) and v0.3 a DESIGN PASS (four bounded clarifications, carried into
@@ -118,4 +118,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 857; RAT-159; task T046.
+Next: EX_334 (Claude's); entry 858; RAT-160; task T046.

@@ -18357,3 +18357,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   method and a missing flag; the marks S and W; D's gate by its real fingerprints; E's contents.
 - Next: the reviewer's focused consensus on v0.4; then the agreed plan, with the six questions, to the owner.
 - Next numbers: EX_334 (Claude's); entry 857; RAT-159; task T046.
+
+## 857. 8 December 2026, 18:48 - Consensus on the test plan v0.4; RAT-159: the owner accepts it; the GO for the wording-only commit
+
+- **The reviewer's focused consensus:**
+  `exchange/ChatGPT_Consolidated_Operational_Test_Plan_Focused_Consensus_v0_1_20261208.md` (commit `774b20c0`, blob
+  `d1497e52`): TEST-PLAN PASS, consensus on v0.4 (`6b477cb4`); OP-B01 to OP-B03 CLOSED, OP-C01 to OP-C03 ACCEPTED;
+  F11a's earlier evidence sufficient; all six recommendations to the owner agreed. **Two task-level points, for the
+  task files and not a new plan round:** (1) at B, QA's and PROD's counts are checked against each tree's own
+  expected counts (forecasts and scores where the methods and boundaries match, exploratory OV-1 as applicable),
+  not equal to DEV's prevailing OV-1 counts, which depend on each tree's own establishment and retirement draws
+  (entries 800, 806, 812); report files written are not report files held; (2) DEV's recovery: putting DEV back
+  exactly from its own backup, with Git's software, is a rollback; `Copy_From_PROD.bat data DEV` is a reseed,
+  chosen as such, which can change its horizon, records and audit data. Also at task review: no skipped Windows
+  test expected in A1 without an explained reason; A3's flag before `Create_Tree`; D's evidence fitted to what it
+  changes. Claude agrees with all of it.
+- **H-2 v49** was written by the reviewer at the owner's request (commits `d3519156`, `66cff9d4`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v49_20261208.md` (SHA-256
+  `f0680777c0d52d327089cf34826a27c265e51a91102154dbe3a9063bce3ba2ab`) and its blurb (SHA-256
+  `411a4944b16b98f60096e7f74fc194f6e5a3ccf9509fbda0031226c18117ea53`); ratified as committed (RAT-153). Its cutoff
+  was the conditional review; this log supersedes its status.
+- **RAT-159. The owner (18:47): "if you agree with chatgpt then I accept it and you can start the next task if you
+  are able, while I am out."** Claude agrees. So the consolidated operational test plan v0.4
+  (`exchange/Claude_Consolidated_Operational_Test_Plan_v0_4_20261208.md`), with the reviewer's two task-level
+  points, is accepted, with both AIs' answers to its six questions: two tasks (T046 = A1 and A2; T047 = A3 and A4);
+  the stale-lock exercise owner-only and optional (A5, his to take up or waive); no live refusal check after C; the
+  wording-only commit before A; the USB backup's restore outside the plan; C before B. **It authorises no run,
+  install or PC work:** T046 and every later phase each need his own GO.
+- **His GO for "the next task":** the wording-only commit of question 4, which Claude makes now in the cloud and
+  the reviewer reads before T046. Of its three items, the example settings file's comment (M65-03) proves already
+  done (entry 816, commit `be7781ac`); the plan's wording was stale there. The two left: the updater's lost-history
+  message (ask first, not "first move what was found"), and the manual's, README's and section 13's "none of them
+  accepts" narrowed to the ledger check.
+- Next: the wording-only commit and its suite; H-1 refreshed; TASK_T046 drafted for the reviewer. The owner is out
+  this evening (an Oz Lotto draw, 1712, tonight); nothing runs on his PC.
+- Next numbers: EX_334 (Claude's); entry 858; RAT-160; task T046.
