@@ -17851,3 +17851,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   in the text:** the real ledgers (not on GitHub); whether the site serves history back to April 2018.
 - No code, build, install or PC work is authorised. The ZIP side project stays parked.
 - Next numbers: EX_334 (Claude's); entry 838; RAT-157; task T046.
+
+## 838. 8 December 2026, 14:50 - PROD's source_data checked against specification v0.3: everything it relies on holds
+
+- **What was checked:** the owner attached a copy of PROD's `source_data` (14:49; both results files, both ledgers,
+  the 14 grabs in `grabs`), so that the one statement of v0.3 that rested on the tests' invented trees could be
+  checked on real files. Claude read them in the cloud workspace with the updater's own functions
+  (`from_csv_bytes`, `to_csv_bytes`, `validate_series`, `derived_date`, `month_window`); nothing was written to them
+  and nothing of them is committed. Only counts, booleans, draw numbers and dates of ledger lines were looked at in
+  the output; no drawn number.
+- **The ledgers (both games):** ASCII, CRLF only, ending with a line ending; the first line exactly the updater's 17
+  columns; 9 lines each, every one of 17 fields; versions 1 to 9 with no gap. **The first line is version 1,
+  action INIT** (25 October 2026, updater 0.1, no grab, no backup), as v0.3's first fill writes. Then UPDATE and
+  NO_CHANGE lines by updater 0.2 and 0.3. So v0.3's ledger check passes PROD as it stands.
+- **The results files:** Powerball 451 draws 1144..1594, Oz Lotto 238 draws 1474..1711; each passes
+  `validate_series` with 0 date warnings; **no draw's recorded date is off the weekly rule** in either game; each
+  ledger's last line names its file's SHA-256, last draw and count. **`to_csv_bytes(from_csv_bytes(file))` gives
+  each file byte for byte**, so the SHA-256 comparison of the owner's real first fill with PROD's ledger (v0.3
+  section 7 step 4) is sound.
+- **v0.3's three new checks replayed on PROD's real fetches:** for each of the 12 grabs on file (all but the two of
+  15 and 16 November, which are not in this folder), with the start and today v0.3 would use (today taken as the
+  Adelaide date of the grab's time stamp), the anchor, the accepted draws in range (21 to 26 each, none missing)
+  and the top all pass; every grab's SHA-256 is its ledger line's, each is reproduced byte for byte by
+  `to_csv_bytes`, and every draw in it equals the master's. No grab lies in the folder that no ledger line names.
+- **So nothing in v0.3 changes.** v0.3 is left untouched (its hashes are those relayed to the reviewer); its
+  sentence in 2.4 that "the real ledgers ... were not read for this paper" is to be replaced by these facts in the
+  next revision. The edge case behind check 2's use of recorded dates (an off-rule date) does not occur in PROD's
+  files today; the check stays, as the reviewer asked, because it costs nothing and guards the overlap.
+- Next numbers: EX_334 (Claude's); entry 839; RAT-157; task T046.
