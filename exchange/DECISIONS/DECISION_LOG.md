@@ -18475,3 +18475,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   interpreter for A1 and A2 (as T042; no environment built) in place of the plan's own-environment wording, and of
   `Run_Reports.bat` by itself being shown in phase B and not in A2; and O01 stated in the words that start the task.
 - Next numbers: EX_334 (Claude's); entry 863; RAT-160; task T047 (T046 r1 with the reviewer).
+
+## 863. 8 December 2026, 22:38 - The reviewer's FINAL TASK PASS of T046 r1; the owner's acceptances and GO are asked
+
+- **The reviewer's focused recheck:** `exchange/ChatGPT_TASK_T046_r1_Focused_Recheck_v0_1_20261208.md` (commit
+  `04e41874`, blob `dd433b27`): FINAL TASK PASS of TASK_T046 r1 (`1c43b6ea`; task blob `0a2fd0ee`, program blob
+  `66df2a8d`); T46-B01 and B02 CLOSED, C01 to C03 ACCEPTED; no further finding; every command line unchanged from
+  r0. It recommends that the owner accept both stated departures from the plan (DEV's borrowed interpreter for A1
+  and A2; `Run_Reports.bat` by itself shown at phase B, not in A2) and state O01 AGREED. The pass is no GO.
+- **Asked of the owner by Claude, not yet answered:** those two acceptances in so many words; and his GO to run
+  TASK_T046, which he starts himself in a new Claude Code conversation with the words
+  `Do inbox\TASK_T046.md. O01 AGREED.` (or `O01 NOT AGREED.`), after a `git pull`, HWMonitor logging, nothing of
+  the project running, and nothing run in DEV since the pull of 22:23.
+- Next numbers: EX_334 (Claude's); entry 864; RAT-160; task T047 (T046 r1 passed, awaiting the owner's GO).
