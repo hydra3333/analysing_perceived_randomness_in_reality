@@ -18452,3 +18452,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   DEV (the task file says so; step 10's seed would STOP). About 1 to 1.5 hours with HWMonitor watched.
 - Next: TASK_T047 (A3 and A4). No PC GO.
 - Next numbers: EX_334 (Claude's); entry 862; RAT-160; task T047 (T046 drafted).
+
+## 862. 8 December 2026, 22:29 - The reviewer's CONDITIONAL TASK PASS of T046 r0; r1 for its focused recheck
+
+- **The owner (22:23):** `git pull` done. DEV's software on his PC is now the new build; nothing is to be run in
+  DEV until phase B (told to him twice; the task file says so).
+- **The reviewer's review of r0:** `exchange/ChatGPT_TASK_T046_r0_Review_v0_1_20261208.md` (commit `ee6b25e3`):
+  CONDITIONAL TASK PASS; the scientific approach accepted, the reuse and the tests not repeated accepted. T46-B01:
+  r0 wrongly said TASK_T035's program runs the same `research_command.py` as the launcher; it starts
+  `research.research_job.main` directly (checked in its `child()`; true), so A2 does not exercise the launcher or
+  the command program; and borrowing DEV's interpreter departs from the plan's "its own Python" wording, to be
+  accepted by the owner in so many words. T46-B02: O01 in full, with the held power button as the last resort
+  (entry 769), and the words that carry it to the runner (entry 772's lesson). T46-C01: the true scope of the
+  reports comparison; `Run_Reports.bat` by itself is phase B's. T46-C02: the results check is the shared last-line
+  check, not the whole reader. T46-C03: 872 s was T042's scratch rebuild, not T043's; EXIT lines; the file count.
+- **Claude accepts all of it; r1, written on Fable:** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T046.md` (blob
+  `0a2fd0ee`) and `TASK_T046_gate.py` (blob `66df2a8d`; only its words and one printed line changed: the ledger's
+  SHA-256 in full, "the ledger's last line names this file (the shared check)"). Steps and order unchanged. Also
+  checked: every name the reused programs call in the tree's software still exists at `1948f7b1`, and of the
+  folders they call only `reader.py` and `research_job.py` changed since they last ran.
+- **For the owner, with the GO for T046 (not yet asked):** his acceptance, in so many words, of the borrowed DEV
+  interpreter for A1 and A2 (as T042; no environment built) in place of the plan's own-environment wording, and of
+  `Run_Reports.bat` by itself being shown in phase B and not in A2; and O01 stated in the words that start the task.
+- Next numbers: EX_334 (Claude's); entry 863; RAT-160; task T047 (T046 r1 with the reviewer).

@@ -10,11 +10,13 @@ What this file is for
     - the four full fingerprints of the software copied, against RAT-158's with entry 858 (FINGERPRINTS);
     - the gate between A1 and A2, which checks the kept outputs line by line (the repository's blobs and DEV's last
       commit, the fingerprints, the suite's total with nothing skipped, no lock);
-    - each game's accepted results as the scratch tree holds them, before and after the rebuild, read by the
-      tree's own reader (research.reader.accepted_last_line: the one check of the ledger's last line that RAT-158
+    - each game's accepted results as the scratch tree holds them, before and after the rebuild, put to the
+      tree's own check of the ledger's last line (research.reader.accepted_last_line: the one check that RAT-158
       shares between the reader and the updater): the results file's SHA-256 and size, the ledger's SHA-256, and
       the last line's version, first draw, last draw and count. A rebuild with --no-update must leave them all
-      unchanged.
+      unchanged. This is that one check and the files' bytes, not the reader's whole reading of a results file
+      (results_on_file: its pinned reading and its check of every line), which the seed, the job and the
+      comparison make themselves (the reviewer's T46-C02).
     It prints counts, draw numbers that bound a range, versions and SHA-256s only: never a draw's drawn numbers, a
     forecast or a score. It writes only under D:\\DELETE_ME\\ (the files named on its command line; any account of
     a fault in gate_errors.txt in the working folder).
@@ -25,8 +27,8 @@ How it is run (TASK_T046.md gives each command in full; always <DEV's python.exe
     gate-a <task folder>                 the gate between A1 and A2, from the kept outputs: repository.txt,
                                          identity.txt and suite.txt exactly as required, and no lock in any folder
                                          of the task folder
-    results <tree> <file>                each game's accepted results in a scratch tree, read by the tree's own
-                                         reader, kept in <file>
+    results <tree> <file>                each game's accepted results in a scratch tree, put to the tree's own
+                                         check of the ledger's last line, kept in <file>
     results <tree> <file> --against <earlier file>
                                          the same, then compared with what an earlier run kept: RESULTS: UNCHANGED
                                          or RESULTS: CHANGED
@@ -201,12 +203,12 @@ def gate_a(task_folder: Path) -> None:
 
 
 def accepted_results(tree: Path) -> dict:
-    """{game: {...}} for each game's accepted results in a scratch tree, read by the tree's own reader:
-    results_sha256, results_bytes, ledger_sha256, version, first_draw, last_draw, draw_count (the last ledger line's
-    text, which accepted_last_line has shown to name the results file). For example {'POWERBALL': {'results_sha256':
-    'e4f2...', 'results_bytes': 30214, 'ledger_sha256': '9a1c...', 'version': '12', 'first_draw': '1144',
-    'last_draw': '1594', 'draw_count': '451'}, 'OZLOTTO': {...}}. Raises NotAsExpected if a file is missing or the
-    reader refuses the pair (its LedgerFault, as printed)."""
+    """{game: {...}} for each game's accepted results in a scratch tree, put to the tree's own check of the
+    ledger's last line: results_sha256, results_bytes, ledger_sha256, version, first_draw, last_draw, draw_count
+    (the last ledger line's text, which accepted_last_line has shown to name the results file). For example
+    {'POWERBALL': {'results_sha256': 'e4f2...', 'results_bytes': 30214, 'ledger_sha256': '9a1c...', 'version': '12',
+    'first_draw': '1144', 'last_draw': '1594', 'draw_count': '451'}, 'OZLOTTO': {...}}. Raises NotAsExpected if a
+    file is missing or the check refuses the pair (its LedgerFault, as printed)."""
     sys.path[:0] = [str(tree / 'src'), str(tree / 'src' / 'methods')]
     from research.reader import LedgerFault, accepted_last_line
     found = {}
@@ -219,7 +221,8 @@ def accepted_results(tree: Path) -> dict:
         try:
             line = accepted_last_line(ledger_raw, results_raw)
         except LedgerFault as fault:
-            raise NotAsExpected(f'{game}: the tree\'s reader refuses the pair: {ledger.name}: {fault}') from None
+            raise NotAsExpected(f'{game}: the check of the ledger\'s last line refuses the pair: {ledger.name}: '
+                                f'{fault}') from None
         found[game] = {'results_sha256': hashlib.sha256(results_raw).hexdigest(), 'results_bytes': len(results_raw),
                        'ledger_sha256': hashlib.sha256(ledger_raw).hexdigest(), 'version': line['version'],
                        'first_draw': line['first_draw'], 'last_draw': line['last_draw'],
@@ -235,8 +238,8 @@ def results(tree: Path, output: Path, against: Path | None) -> None:
     found = accepted_results(tree)
     for game, held in found.items():
         print(f'{game}: results {held["results_sha256"]} ({held["results_bytes"]} bytes); ledger '
-              f'{held["ledger_sha256"][:12]}...; accepted by the tree\'s reader: version {held["version"]}, draws '
-              f'{held["first_draw"]} to {held["last_draw"]}, {held["draw_count"]} draws')
+              f'{held["ledger_sha256"]}; the ledger\'s last line names this file (the shared check): version '
+              f'{held["version"]}, draws {held["first_draw"]} to {held["last_draw"]}, {held["draw_count"]} draws')
     output.write_text(json.dumps(found, sort_keys=True) + '\n', encoding='utf-8')
     print(f'kept: {output}')
     if against is None:
