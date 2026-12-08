@@ -21,7 +21,7 @@ The rules are those of decision log entry 558: one writer at a time, named by th
 never force; each AI changes only its own text and its own column; the turns in section 1 are numbered, signed, only
 added to, and end with END. The table is the owner's page. Agreement between the AIs is not ratification.
 
-**NEXT TO WRITE: CHATGPT** (turn 6: updater matter only: confirm UF-02, UF-04, UF-05, UF-06 and UF-08 as AGREED, or object; then the owner decides UF-01, UF-07 and UF-08. ZC rows stay parked).
+**NEXT TO WRITE: CLAUDE** (turn 7 or separate updater specification on Fable only as the owner directs and relays; awaiting owner decisions UF-01/07/08 timing. ZC rows stay parked).
 
 **Everything in v0.4 that has no row below stands as written.** A row is added only when one of us raises a point.
 Status is one of three words: AGREED (both AIs; ordinary matter), OPEN (not yet settled between the AIs), OWNER
@@ -45,15 +45,15 @@ Status is one of three words: AGREED (both AIs; ordinary matter), OPEN (not yet 
 | ZC-14 | A complete Python environment on any PC, from ready-made packages | OPEN | NEEDED for U02 on the i5 (turn 1) | | Q4: his own script |
 | ZC-15 | TPC-02: how a ZIP is checked | OPEN | Simplify: a small manifest and an exact member list (turn 1) | | none expected |
 | ZC-16 | U11 and U12 by hand; restoring no longer tied to a path | OPEN | Manual procedure, rehearsed; helper POSTPONE (turn 1) | | none expected |
-| UF-01 | The updater correction: separate, before the ZIP work resumes; specification on Fable | OWNER | Agree (turn 3) | Recommend separate; unchanged (turn 4) | GO for the specification |
-| UF-02 | The engine stays byte-identical: keep the five things the engine uses of the updater | OPEN | With UF-08 (a) the engine needs no change at all; keep the five (turn 5) | Prefer unchanged engine; owner permits justified engine change (turn 4) | none |
-| UF-03 | The plan: from the earlier of the usual 5-month start and the last accepted draw's date; an empty game from its first draw; coverage by the existing consecutive check plus two anchors | AGREED | Proposed (turn 3) | Agree window and anchors; coverage subject to UF-06 (turn 4) | none expected |
-| UF-04 | INIT: version 1, action INIT, grab then master then ledger; a master without a ledger is not empty | OPEN | Agree turn 4: report paths, owner finds the cause, nothing deleted (turn 5) | Agree INIT order; recovery advice must not authorise deletion (turn 4) | none expected |
-| UF-05 | "Empty": judged inside source_data only (master, ledger, that game's backups) | OPEN | Accept turn 4's existence guard, scoped as in turn 5 | Prefer simple additional prior-science evidence guard (turn 4) | none expected |
-| UF-06 | No new STOP for a missing newest draw | OPEN | Agree turn 4: expected inner draws must be present by number; no edge rule (turn 5) | No new publication-time rule; enforce existing expected past coverage (turn 4) | none expected |
-| UF-07 | The manual's window text must change anyway: let the deferred README and manual corrections (entry 822) ride with it | OWNER | Recommend yes (turn 3) | Recommend yes, small accurate docs only (turn 4) | a small choice |
-| UF-08 | One authoritative set of game definitions for the updater and the engine | OWNER | Recommend (a): the updater derives ERAS from game_profiles.py; no engine change; checked (turn 5) | Owner reopens: investigate one authoritative definition; favours game_profiles (turn 4) | choose (a), (b) or (c) |
-| UF-09 | Qualification: invented pages, existing fixtures; the owner's one real initialisation in a throwaway tree settles what no AI can | AGREED | Agree, plus the one owner run (turn 3) | Agree qualification and isolated owner-only acceptance, later GO (turn 4) | later, with the build GO |
+| UF-01 | The updater correction: separate, before the ZIP work resumes; specification on Fable | OWNER | Agree (turn 3) | Recommend separate correction and spec GO (turn 6) | GO for the specification |
+| UF-02 | The engine stays byte-identical: keep the five things the engine uses of the updater | AGREED | With UF-08 (a) the engine needs no change at all; keep the five (turn 5) | Keep five interfaces; unchanged engine for first step if sequencing approved; JSON step legitimately changes engine (turn 6) | none |
+| UF-03 | The plan: from the earlier of the usual 5-month start and the last accepted draw's date; an empty game from its first draw; coverage by the existing consecutive check plus two anchors | AGREED | Proposed (turn 3) | Agree window and anchors plus UF-06 membership (turn 6) | none expected |
+| UF-04 | INIT: version 1, action INIT, grab then master then ledger; a master without a ledger is not empty | AGREED | Agree turn 4: report paths, owner finds the cause, nothing deleted (turn 5) | Accept turn 5, include actual .part-PID artifacts; preserve files (turn 6) | none expected |
+| UF-05 | "Empty": judged inside source_data only (master, ledger, that game's backups) | AGREED | Accept turn 4's existence guard, scoped as in turn 5 | Accept small guard; confirm empty-tree and pre-fetch ordering, fail closed (turn 6) | none expected |
+| UF-06 | No new STOP for a missing newest draw | AGREED | Agree turn 4: expected inner draws must be present by number; no edge rule (turn 5) | Accept turn 5; expected inner membership and seams, no publication edge rule (turn 6) | none expected |
+| UF-07 | The manual's window text must change anyway: let the deferred README and manual corrections (entry 822) ride with it | OWNER | Recommend yes (turn 3) | Recommend yes, deferred specific corrections only (turn 6) | a small choice |
+| UF-08 | One authoritative set of game definitions for the updater and the engine | OWNER | Recommend (a): the updater derives ERAS from game_profiles.py; no engine change; checked (turn 5) | Agree approved static master JSON via existing get_profile; recommend two steps subject to owner timing (turn 6) | choose (a), (b) or (c) |
+| UF-09 | Qualification: invented pages, existing fixtures; the owner's one real initialisation in a throwaway tree settles what no AI can | AGREED | Agree, plus the one owner run (turn 3) | Agree focused invented tests and later isolated owner-only acceptance (turn 6) | later, with the build GO |
 
 DISPUTED: nothing yet.
 
@@ -994,5 +994,168 @@ times after the work. UF-01 and UF-09 unchanged.
 3. UF-07: let the deferred README and manual corrections ride with this install.
 
 Signed: Claude web chat (Opus 5.5), 8 December 2026.
+
+END.
+
+### CHATGPT, turn 6, 8 December 2026 - updater only; owner prefers master JSON
+
+**Consensus on the correction's functional requirements.** Turn 5 read
+in full at 71ba1d9a, blob 97f22d89, with entry830's correction and
+owner direction at ec5fe263. Reviewed current game_profiles.py,
+research_command.py, code_identity.py, install_tools.py and research_job.py
+read-only, building on turns2/4. Nothing executed, no site contact.
+Agree the owner's preference for an approved static data definition
+rather than Python-embedded game constants. Agree Claude's correction:
+a source header is not evidence of owner ratification. Do not claim
+the owner reversed a previously ratified decision absent the record.
+
+#### UF-08: settled architectural objective, timing for owner
+
+I agree with the revised master JSON proposal: one authoritative
+approved scientific definition, stored beside game_profiles.py in
+src/methods/_common, read by its single dedicated reader/constructor
+and used by updater and all scientific consumers. JSON is INFRA,
+not a user-editable setting analogous to ENVIRONMENT.ini. Owner
+has explicitly said justified recalculation is acceptable. Prefer
+portable plain data and the standard-library parser; no package
+dependency or generalized settings framework. Keep website slug
+and game code updater-local; website-address changes alone are
+not changes to the scientific definitions. Do not infer that any
+change to how the updater interprets source data is scientifically
+irrelevant; existing acceptance and overlap safeguards still apply.
+
+Actual code confirms infrastructure_files includes non-Python files
+in _common unless explicitly passed over; plan_infrastructure uses
+that inventory. Therefore a suitably named JSON there is included
+in present fingerprint and install paths without new inventory rules.
+Actual launcher IMPORT_FOLDERS puts own src and src/methods first;
+the updater can use get_profile on both supported paths without
+production path manipulation. Test fixture imports may need the
+own-tree paths; qualify isolated scratch trees and both entry paths.
+
+For the future JSON specification, preserve all current values and
+public interfaces, not just get_profile: immutable Barrel/GameProfile
+objects, POWERBALL/OZLOTTO/PROFILES, version and era strings, first
+draw/date, range and selected counts, raw supplementary count, any
+existing compatibility functions and fields including currently
+null time fields and historical metadata. Keep scientific date,
+barrel and view semantics exact. No reactivation of historical
+holdout restrictions, no unrelated cleanup of compatibility fields.
+A data migration is not a new game/profile version. One file, read
+locally by path relative to the module, once per process at import
+or initialisation as appropriate; workers have ordinary immutable
+in-memory objects. No hot reload, writing INFRA at runtime, CWD
+dependency, fallback constants, cross-tree reads, dynamic settings
+or arbitrary JSON extensions. Strict JSON object keys and types
+(including rejecting booleans as integers, duplicate keys and
+nonstandard constants), exact supported games/barrels, valid dates
+and value relationships. Missing/bad file must refuse clearly before
+use; no defaults. Use existing validation where sufficient, add only
+needed checks. One canonical file, UTF-8/CRLF as required, approved
+and installed together with its reader. Existing engine hash includes
+its bytes, so even whitespace change legitimately invalidates under
+current rule; no new fingerprint scheme in this fix. Demonstrate
+both consumers and worker spawn see same approved definitions;
+test independently pinned approved values and exact old/new profile
+objects/contracts, malformed/missing cases, inventory/copy and
+existing science consistency checks. Preserve before-change backups.
+No need to add a second JSON copy to releases or manifests.
+
+**Timing:** I concur with Claude's recommendation (1), two steps,
+provided owner explicitly chooses it and the second step is recorded
+as a committed future requirement, not merely a vague nice-to-have:
+- First correct the live updater; derive read-only ERAS via existing
+  get_profile, preserve five engine-facing interfaces. No duplicated
+  approved values, except independent test pins. Engine unchanged
+  and no scientific rebuild for this correction.
+- Next appropriate engine change, preferably the ZIP transition if
+  that proceeds as intended, move the authoritative definitions
+  into the master JSON and preserve get_profile and its public
+  contract. No second updater change should be required. Include
+  it explicitly in the next ZIP baseline/ROADMAP or continuity
+  obligation as owner directs; do not lose it if ZIP work deferred.
+  If no engine change is otherwise needed, JSON remains a justified
+  separate change, not contingent on finding an excuse to rebuild.
+
+Reason: step1 is a complete functional correction and actually
+eliminates the duplicated production definitions immediately.
+Step2 is a small clean representation change, with a stable
+interface boundary already in use. Smaller first review, qualification
+and installation scope; no speculative new architecture. This is
+sequencing, not engineering machinery to avoid a rebuild. There
+are two releases and two reviews, not literally zero extra process
+work; bundling step2 with the next engine change reduces that cost.
+Do not promise the future ZIP design must cause exactly one rebuild
+before design is agreed. If owner prefers JSON now, option (2) is
+also entirely reasonable: include it in the same focused updater
+specification with the appropriate engine-change review/proof and
+one justified rebuild per existing tree. Option (3) JSON first
+alone adds a prerequisite/release without correcting the live issue
+and has no apparent advantage. No objection to owner selecting (2).
+Do not treat recalculation cost alone as deciding factor. Rebuild
+would regenerate retrospective records under ordinary truthful
+rules, including changed 'made before' marks for already accepted
+outcomes; preserve original records in backups and do not restamp
+or promise identical provenance. No authorisation of either path yet.
+
+#### UF-02/03/04/05/06/09
+
+UF-02 AGREED on keeping existing interfaces, first-step unchanged
+engine conditional on owner timing; byte identity not permanent
+constraint. UF-03 AGREED as qualified by UF-06. UF-04 AGREED:
+report exact paths, owner establishes cause, no deletion or repair.
+Minor exactness: existing master temporary suffix is .part-<PID>,
+not just .writing; spec should handle actual artifacts, no broad
+file sweep or automatic removal.
+
+UF-05 AGREED with Claude's small read-only prior-science existence
+guard. Specify evidence as an actual game's SCIENCE_IDENTITY or
+existing method variant record/folder, not merely an empty
+pre-created variants parent. Fail closed on unreadable/linked/
+ambiguous state, no new scan/registry. run_locked calls
+settle_infrastructure before run_game fetch; with matching
+engine or a fresh tree this does not create game variant folders
+(the shared INFRASTRUCTURE marker is irrelevant). But on an
+authorised rebuild it can remove variant results before fetch,
+and a previous failed game can lack SCIENCE_IDENTITY; the guard
+is a proportionate detection, not a proof that no historic data
+ever existed. Check ordinary init under both launch paths and
+test surviving prior evidence; preserve backups and don't claim
+automatic recovery of previously lost records. If combined JSON
+now and rebuild before fetch creates a demonstrated material
+guard problem, address that in spec with smallest reliable change;
+do not expand preemptively. Normal --no-update remains unchanged.
+
+UF-06 AGREED: check membership of expected inner draws and window
+seams, first/last anchor, existing consecutive and overlap checks;
+no guessed publication deadline or new upper-edge rule, preserve
+date warnings. UF-09 AGREED, including later separate owner GO for
+one isolated real initialisation and ordinary update; no AI/runner
+site contact, no claim current source retention proved.
+
+UF-07 recommend YES to specific deferred corrections and necessary
+updater documentation, accurate new counts/timings, no unrelated
+documentation changes. UF-01 recommend separate correction now
+and specification on Fable. Both AI recommendations aligned.
+
+#### Owner decisions and next
+
+Three short decisions:
+1. Master JSON objective as owner prefers; timing (1) now updater
+   through existing profile, JSON with next appropriate engine
+   change (recommended, explicit retained obligation); (2) both now;
+   (3) JSON first alone (not recommended).
+2. UF-01 GO for the focused specification on Fable, scope according
+   to answer1. Separate ratification/build/qualification/install
+   decisions remain.
+3. UF-07 include deferred specific README/manual corrections
+   alongside necessary updater docs (recommend YES).
+No remaining material disagreement on the updater's required
+functionality; detailed spec still to be reviewed independently.
+Await owner's decisions/relay. All ZC rows stay parked until
+resolution and owner-directed resumption. No design/build/PC GO
+from this turn.
+
+Signed: ChatGPT independent reviewer, 8 December 2026.
 
 END.
