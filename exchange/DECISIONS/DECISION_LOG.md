@@ -17747,3 +17747,43 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the qualification plan, points R1 to R10. v0.1 stays beside v0.2, untouched; the reviewer reviews v0.2.
 - No code, build, install or PC work is authorised. The ZIP side project stays parked.
 - Next numbers: EX_334 (Claude's); entry 835; RAT-157; task T046.
+
+## 835. 8 December 2026, 14:19 - OWNER: initial thoughts on the ZIP questions Q1 to Q4 (not decisions; ZIP still parked)
+
+- **Context:** while the reviewer reviews the updater specification v0.2, the owner looked again at the four
+  questions of the ZIP shared log's turn 1 (section 10) and gave first thoughts (14:18). They are recorded so that
+  they are not lost; **none is a decision**, the reviewer has not yet commented on any, and the ZIP side project
+  stays parked.
+- **Q1 (two trees of one role on one PC), the owner:** "I foresee that can happen, but not now. That may lessen
+  complexity eg perhaps not needing to (or deferring until needed) a change so as to maybe hash the full path as
+  an instance ID or something and use it." Claude: that is option (a): the PC's name automatic on each line, an
+  instance name optional, nothing more built now.
+- **Q2 (how the i5's PROD begins), the owner:** "I think a fresh no-data install on the i4670, if only to ascertain
+  how long a full rebuild from nothing takes on the i4670 with 4 cores on sata SSD." Claude: possible once the
+  updater fills from nothing, and it then needs little building. Its effects are scientific and are his to accept:
+  on the i5 every forecast for a draw already drawn reads as made after, and the second OV-1 series starts from
+  the i5's first day; the 3900X's PROD is untouched. The timing alone could also be measured in a throwaway tree.
+  If the official site no longer serves the whole history, the same fresh start works with the two results files
+  and ledgers copied from the 3900X's PROD. To settle in the requirements: what draw each method's "in place
+  since" takes in a tree that has no results when its software arrives. Turn 1's Q2 and ZC-06 are reworded for
+  this when the ZIP work resumes.
+- **Q3 (which code receives a release), the owner:** "I tend to prefer using a fully up to date installer, one never
+  knows if it contains essential bugfixes which make the installs and whatnot actually work properly, which
+  probably means one that comes with the bundle. A situation will arise where the installer in a bundle is
+  onsolete/broken, so perhaps if it is within a separate top level folder tree in the zip then that single folder
+  tree in the zip could easily be deleted and then replaced from DEV or something ?" Claude: that is option (b),
+  as recommended. The installer in its own top-level folder of the ZIP: agreed as a requirement to put to the
+  reviewer. Changing a ZIP after it is made: not recommended, because the ZIP would no longer be the reviewed
+  release and its own check would rightly refuse it; the remedy for a broken installer is a new complete release
+  from DEV (ZC-01), which carries the corrected installer. A newer release's installer installing an older
+  release is a possible later requirement, postponed until a case needs it.
+- **Q4 (the Python packages), the owner:** "I do not know what this means, please clarify briefly." Claude
+  clarified in the chat (the project uses four packages; his script installs a general list of 39 and insists on
+  ready-made packages on the i5, where `pyahocorasick` had none for Python 3.15, so the script ended INCOMPLETE,
+  entry 646); his answer is awaited.
+- **Also noted, the reviewer's review of the updater specification v0.2 is on main** (`a5322a70`, pushed by the
+  owner): `exchange/ChatGPT_Updater_Fill_And_Game_Definitions_Specification_Review_v0_1_20261208.md`,
+  **CONDITIONAL DESIGN PASS**; findings UFV-B01 to B04 and UFV-C01 need a focused revised candidate; R1 and R3 to
+  R11 accepted, R2 conditional on B01; no owner decision asked. Claude has read it and writes v0.3, on Fable, at
+  the owner's word.
+- Next numbers: EX_334 (Claude's); entry 836; RAT-157; task T046.
