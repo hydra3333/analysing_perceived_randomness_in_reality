@@ -12,7 +12,10 @@ Which part of the scheme it carries out
     RAT-74 Part B section 3 (Run_Reports.bat).
 
     Before any command it makes the tree's first step (the folder is the tree its settings say; its working
-    folders are its own) and checks that the Python running it is the tree's own environment.
+    folders are its own) and checks that the Python running it is the tree's own environment. Before a research
+    job, the reports or the updater it also loads the master file of game definitions, so that a missing or
+    faulty file is refused in one plain line and not by a traceback (RAT-157 section 3.2). A backup does not
+    need that file and is never held up by it: a backup is how a tree in trouble is preserved.
 
 Which of the project's own modules it uses
     research.tree_lock         enter_tree: the first step; the tree's lock, for an update or a backup by itself
@@ -20,10 +23,12 @@ Which of the project's own modules it uses
     reporting.report_job       main: the reports, without a research job
     research.backup            make_backup: a backup now
     updater.results_updater    main: the results updater
+    _common.game_profiles      loaded before a command that needs the game definitions, for its refusal
 
 What uses it
     Run_Research.bat, Run_Reports.bat, Run_Results_Updater.bat and Backup.bat.
 """
+import importlib
 import os
 import sys
 from datetime import datetime
@@ -38,6 +43,29 @@ IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods')
 COMMANDS = ('research', 'reports', 'update', 'backup')
 # The exit code when the program refuses before a command runs: an unknown command, bad settings, a foreign Python.
 EXIT_BAD_COMMAND = 2
+# The one command that does not need the master file of game definitions (it must work when that file is faulty).
+COMMAND_WITHOUT_DEFINITIONS = 'backup'
+# The module that reads the master file, and the name of the refusal it raises. The refusal is known by these two
+# names because its class cannot be imported when the module itself fails to load.
+DEFINITIONS_MODULE = '_common.game_profiles'
+DEFINITIONS_REFUSAL = 'DefinitionsRefused'
+
+
+def definitions_refusal() -> str | None:
+    """Load the master file of game definitions, as every command but a backup will.
+
+    Returns None if it loads, or the refusal's own words if the file is missing or faulty, for example
+    '<tree>\\src\\methods\\_common\\GAME_DEFINITIONS.json: games.OZLOTTO.barrels[0].high: must be a whole
+    number of at least 1. ...'. Only the reader's own refusal is returned so; any other fault is a fault and
+    passes through as it is.
+    """
+    try:
+        importlib.import_module(DEFINITIONS_MODULE)
+    except Exception as fault:
+        if type(fault).__name__ == DEFINITIONS_REFUSAL and type(fault).__module__ == DEFINITIONS_MODULE:
+            return str(fault)
+        raise
+    return None
 
 
 def run_command(arguments) -> int:
@@ -62,6 +90,11 @@ def run_command(arguments) -> int:
         print(f'REFUSED: the Python running is {sys.prefix}, but this tree\'s own environment is '
               f'{settings.venv_dir}. Start the command with the launcher in the tree\'s own folder.')
         return EXIT_BAD_COMMAND
+    if arguments[0] != COMMAND_WITHOUT_DEFINITIONS:
+        refusal = definitions_refusal()
+        if refusal is not None:
+            print(f'REFUSED: {refusal}')
+            return EXIT_BAD_COMMAND
     if arguments[0] == 'update':
         return update_alone(settings, arguments[1:])
     if arguments[0] == 'backup':
@@ -109,8 +142,10 @@ def update_alone(settings, arguments) -> int:
     except LaunchRefused as refusal:
         print(f'REFUSED: {refusal}')
         return EXIT_BAD_COMMAND
-    print('RESULTS UPDATER - END - ' + ('done.' if code == 0 else f'it did not finish (exit code {code}); see above. '
-                                        f'The results file is as it was unless an update was reported.'))
+    print('RESULTS UPDATER - END - ' + ('done.' if code == 0 else
+                                        f'it did not finish (exit code {code}); see above. Do not assume the '
+                                        f'results files are unchanged: the next run checks each against its '
+                                        f'ledger before anything else and says what it finds.'))
     return code
 
 

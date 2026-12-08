@@ -214,15 +214,37 @@ class TheScienceIdentity(fx.JobCase):
         self.assertEqual(code, report_job.EXIT_REFUSED, said)
         self.assertTrue(any('no usable record of what its stored science was made from' in line for line in said))
 
-    def test_a_game_that_stops_leaves_no_identity(self):
+    def test_a_game_that_stops_once_its_results_were_read_leaves_no_identity(self):
         tree = self.tree()
         fx.run_job(tree)
         self.assertIsNotNone(science_identity.read_identity(tree, fx.GAME))
+        from research import research_job
+        with mock.patch.object(research_job, 'complete_draw', side_effect=RuntimeError('a fault in the game\'s work')):
+            code, said = fx.run_job(tree)
+        self.assertEqual(code, 1, said)
+        self.assertTrue(any('STOPPED' in line for line in said), said)
+        self.assertIsNone(science_identity.read_identity(tree, fx.GAME),
+                          'removed when the results were read, and written again only when all is done')
+        code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_REFUSED, said)
+        self.assertTrue(any('no usable record of what its stored science was made from' in line for line in said))
+
+    def test_a_game_whose_results_cannot_be_read_keeps_its_identity_and_the_reports_are_refused_all_the_same(self):
+        # RAT-157 section 2.8: when the results cannot be read the job changes nothing of the game's science, and
+        # the identity stays: it is the evidence, for the results updater, that this tree has worked the game.
+        # Leaving it is safe: the reports read the results before they look at the identity.
+        tree = self.tree()
+        fx.run_job(tree)
+        kept = science_identity.identity_path(tree, fx.GAME).read_bytes()
+        before = report_and_series_files(tree)
         (tree / 'source_data' / f'{fx.GAME}_results_master.csv').write_bytes(b'not a results file\n')
         code, said = fx.run_job(tree)
         self.assertEqual(code, 1, said)
         self.assertTrue(any('STOPPED' in line for line in said), said)
-        self.assertIsNone(science_identity.read_identity(tree, fx.GAME))
+        self.assertEqual(science_identity.identity_path(tree, fx.GAME).read_bytes(), kept)
+        code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_REFUSED, said)
+        self.assertEqual(report_and_series_files(tree), before, 'no report was made or certified from the kept identity')
 
     def test_a_corrected_supplementary_number_is_refused_until_the_job_has_run(self):
         tree = fx.make_tree(self.root / 'oz')

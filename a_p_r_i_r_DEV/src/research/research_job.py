@@ -354,9 +354,16 @@ def open_game(job: Job, game_id: str) -> GameRecords:
     Returns the game's records in memory. Stops the game (ResultsRefused) only if the results on file cannot be
     read. A method whose I_AM_RETIRED cannot be read is reported and passed over (whether it is retired must be
     known); its IN_PLACE_SINCE is bookkeeping and never stops it.
+
+    The game's science identity is removed here, as soon as the results have been read and before anything of
+    the game's stored science is changed; it is written again only when all is done. If the results cannot be
+    read the identity stays: it is then the evidence that this tree has worked the game, which the results
+    updater looks for before it would fill a tree from nothing (RAT-157 section 2.8). Leaving it is safe: the
+    reports read the results before they look at the identity, and refuse when the results cannot be read.
     """
     tree_root = job.settings.tree_root
     results = results_on_file(tree_root, game_id)
+    science_identity.remove_identity(tree_root, game_id)
     records = GameRecords(game_id=game_id, tree_root=tree_root, role=job.settings.role, results=results,
                           states=[], foreign=[])
     in_tree = set()
@@ -838,8 +845,7 @@ def run_game(job: Job, game_id: str) -> str:
     """
     job.counts[game_id] = Counter()
     fetch_new_results(job, game_id)
-    science_identity.remove_identity(job.settings.tree_root, game_id)      # written again only when all is done
-    records = open_game(job, game_id)
+    records = open_game(job, game_id)       # removes the game's science identity once the results are read
     last_draw = records.results.last_draw
     job.say(f'{game_id}: results on file through draw {last_draw}; {len(records.states)} methods in the tree')
     lowest = min((state.first_target for state in records.workable), default=last_draw + 1)

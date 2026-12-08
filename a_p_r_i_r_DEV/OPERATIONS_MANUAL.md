@@ -35,7 +35,12 @@ by hand in every tree, sections 5 and 8; the Ctrl+C advice and the Excel note of
 **are ratified by the owner, RAT-155 (entry 794),** after the reviewer's FINAL TECHNICAL PASS of TASK_T038 (entry
 788) and FINAL MANUAL PASS (turn 67, entry 793). **Section 9's "How to manually remove a lock"** (entry 759) and
 its pointer in section 8 are **ratified by the owner, RAT-156 (entries 816 and 818),** on the reviewer's FINAL
-MANUAL PASS (turn 77).
+MANUAL PASS (turn 77). **The words for the results updater's first fill and catch-up and for the master file of
+game definitions** (RAT-157, decision log entry 839: section 0's line on official results, section 1's "Catching
+up", section 3's test count and its table of what a change makes again, section 9's updater messages and "When
+the results updater says the results files do not agree", section 10's note on the updater, Appendix A's line for
+the master file and Appendix B's `Run_Results_Updater.bat`) were written with that build; they follow the
+ratified specification and describe software that is in a tree only once it has been installed there.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
 installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
@@ -85,7 +90,7 @@ Backups go to `T:\a_p_r_i_r_backups\DEV`, `\QA` and `\PROD`.
 | software (engine, updater, reporting part, methods, launchers, this manual) | DEV to QA, DEV to PROD | `Install.bat`, `Create_Tree.bat` (section 3, 5) |
 | results and research data | PROD to QA, PROD to DEV | `Copy_From_PROD.bat` (section 6) |
 | software | PROD to QA | `Copy_From_PROD.bat software QA` |
-| official results | the website to each tree | each tree's own updater, inside its own job |
+| official results | the website to each tree | each tree's own updater, inside its own job; a tree that holds no results is filled from each game's first draw (section 1) |
 
 Nothing is ever copied into PROD except software, by `Install.bat` (and, once, DEV's accepted results when
 `Create_Tree.bat PROD` made it). Settings files (`ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`) are never copied.
@@ -121,12 +126,35 @@ Powerball is drawn on Thursdays and Oz Lotto on Tuesdays. After either, in PROD:
 
 It takes about four minutes when only a draw or two is new.
 
-**Catching up.** Once results are on file, catching up is automatic: the job forecasts and scores every draw that
-has no forecast or score, however many. Fetching is not unlimited: by default the updater asks the website for this
-month and the five before. After a longer absence its fetch may not overlap what the tree holds, and it then
-refuses rather than leave a gap (`the grab does not overlap the master (gap risk); widen --months-back`). Run it by
-itself with a wider window, for example `Run_Results_Updater.bat --months-back 11` (up to 60), then
-`Run_Research.bat --no-update`.
+**Catching up.** Catching up is automatic, however long the absence. The job forecasts and scores every draw that
+has no forecast or score, however many. The updater ordinarily asks the website for this month and the five
+before, and checks every draw it gets against the tree's own. If the tree's last accepted draw is older than
+that, it asks from that draw's date instead, in searches of about a year each, at least two seconds apart, and
+says so:
+
+    [MASTER] OZLOTTO: CATCH-UP: the last accepted draw, 1650 (2025-09-30), is before the usual window; fetching from it in 2 searches
+    [MASTER] OZLOTTO: search 1 of 2: 2025-09-29 to 2026-09-01
+
+**A tree with no results at all** (a new tree, a new PC) is filled the same way, from each game's first draw
+(Powerball 1144, Oz Lotto 1474): about ten searches for Powerball and five for Oz Lotto. The updater does that
+only when the tree shows no sign of ever having held the game: no results file, no ledger, none of its own saved
+copies in `source_data\backups`, and nothing of that game under `results\research`. It says `FIRST FILL`, writes
+the results file and a new ledger whose one line is version 1, `INIT`, and prints the new file's SHA-256:
+
+    [MASTER] POWERBALL: FIRST FILL: this tree holds no results; fetching from draw 1144 (2018-04-19) in 10 searches
+    [MASTER] POWERBALL: FIRST FILL done: draws 1144..1594 (451 draws), no earlier results to compare, warnings 0
+    [MASTER]   results file SHA-256: ...
+
+A first fill has nothing of the tree's own to compare with. To check one, compare that SHA-256 with the
+`master_sha256` in another of your trees' ledgers for the same last draw: a results file follows from its draws
+alone, so the two must be equal. If the website no longer shows a game's whole history the fill stops and says so;
+nothing is accepted. **A tree that has held a game and lost its results files is never filled again by itself:**
+the updater refuses and says what it found (section 9).
+
+Nothing is ever missing silently: before anything is accepted, what was fetched must include the tree's last
+accepted draw (or begin at the game's first), include every accepted draw dated in the days asked for, run upward
+by one with no gap, and reach the newest draw due before today. A draw dated today is never required. Each game's
+result is printed as soon as that game is done.
 
 **What good output looks like.** PROD's first job, 28 November 2026 (a first fill, so it wrote everything; the
 progress lines are left out):
@@ -581,8 +609,9 @@ All software is written in DEV, in the Git repository, and committed there. It r
        set PYTHONPATH=src;src\methods;tests
        .venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_research_*.py"
 
-   About seven minutes in the cloud, all on invented draws: 1017 pass there (3 December 2026). A few need the
-   frozen first system beside the tree and are skipped where it is absent.
+   All on invented draws; none needs the first system, which is retired. 1246 tests (8 December 2026), four of
+   them for Windows only. On this PC the suite as it stood on 7 December, 1207 tests, took 1232 seconds (about 21
+   minutes; TASK_T042): allow a little more now.
 2. **Run DEV's own job** (`Run_Research.bat --no-update` is enough) and look at its totals.
 3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`. A flag records the fingerprint of the files as they
    stand; change a file afterwards and its flag is out of date, so it will not be installed. Commit the flag files.
@@ -616,6 +645,7 @@ install is the protection.
 | the engine: anything under `src\` outside the methods, the updater and the reporting part | everything, both games | about 49 minutes |
 | the reporting part (`src\reporting\`) | no forecast or score; every ranking report held is made again (section 2) | the latest draw's alone: about 10 seconds (estimated); after `ALL`: about as long as `ALL`, about 4 minutes |
 | the updater (`src\updater\`), a launcher (`*.bat`) or this manual | nothing | none |
+| the master file of game definitions (`src\methods\_common\GAME_DEFINITIONS.json`) | everything, both games: it is an engine file | as for the engine |
 
 A rebuild prints one `REBUILD:` line saying why. An engine change deletes the stored results of **both games**,
 even in a job run with `--game` for one: the other game is filled by the next job that works it (Appendix B,
@@ -1012,7 +1042,16 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `WARNING: <GAME>: THE RESULTS UPDATER DID NOT FINISH NORMALLY (Stop: results ... did not appear ...)` | recoverable, transient | the website did not show the results in time; nothing written for that game; no more fetching in that job | retry once, by itself, a while later; then `Run_Research.bat --no-update` if it added draws; if it recurs, stop fetching and report |
 | `[MASTER] STOP: ... block/challenge page ...` (updater exit 2) | STOP | the website refused the browser; nothing bypassed or written | do not retry for a while; report |
 | `[MASTER] VERIFY FAIL: ...` (updater exit 1) | STOP | a check failed: usually a fetched draw disagrees with the tree's file, or new draws are not consecutive | do not retry; report. For those two checks the master is unchanged and the grab may have been kept; a check after the new master was put in place may leave it replaced |
-| `[MASTER] REFUSED: ... the grab does not overlap the master (gap risk); widen --months-back` | REFUSED | the tree is further behind than the fetch window | run the updater by itself with a wider `--months-back` (section 1) |
+| `[MASTER] STOP: ... the searches ... did not return draw N ..., the last accepted draw`, `... did not return K accepted draw(s) dated in that range`, `... did not return draw(s) ..., which the weekly rule dates before ...` (updater exit 2) | STOP | what the website returned does not cover what it must: the tree's last accepted draw, an accepted draw in the days asked for, or the newest draw due before today. No accepted file was changed; what was fetched is kept in `source_data\grabs` | run again later (a draw may not be published yet); if it happens again, report it with the message |
+| `[MASTER] STOP: ... a first fill must begin at draw N ...` (updater exit 2) | STOP | a tree with no results was being filled and the website did not return the game's first draw: it may no longer show the whole history. Nothing was accepted | report it. A new tree can instead be given the results by `Copy_From_PROD.bat` (section 6) or `Restore.bat` |
+| `[MASTER] REFUSED: ... this tree holds no results file and no ledger, but it has held this game before (found: ...)` (updater exit 3) | REFUSED | the results file and its ledger are gone but something of the game is still in the tree. The updater does not rebuild a lost history. Nothing was fetched or changed | "When the results updater says the results files do not agree", below |
+| `[MASTER] VERIFY FAIL: ... is there but ... is not`, `... does not end with a complete line`, `... its last line ...`, `... does not match the last ledger entry`, `... appeared while the first fill was being made` (updater exit 1) | STOP | the results file and its ledger are not a pair that agrees: usually an update or a first fill was interrupted. Nothing was fetched; nothing is repaired or deleted for you | the same section, below. Do not delete anything first |
+| `[MASTER] VERIFY FAIL: ... is a symbolic link or a junction`, `... cannot be examined`, `... cannot be listed`, `... has a second name (a hard link)`, `... is a file where a folder ...` (updater exit 1) | STOP | something in the tree is not an ordinary file or folder of the tree, or cannot be read. The updater never takes that for "nothing there". Nothing was fetched or changed | find out how it came about (a drive not ready, permissions, a tool that made a link); report it if unsure |
+| `[MASTER] WARNING: <GAME>: ...part-<number> was left by an interrupted update ...` | warning | an earlier update stopped before it replaced the results file. The accepted results are whole (they were just verified) and the update goes on. The warning repeats on every run until the file is gone | look at the file if you wish, then delete it yourself; the updater never deletes it |
+| `[MASTER] VERIFY FAIL: ...part-<number> is already there ...` (updater exit 1) | STOP, harmless | the same leftover happens to carry the process number this run needs, so the run would not write over it. The results file is unchanged | delete that leftover yourself and run again |
+| `[MASTER] REFUSED: ... the last accepted draw, N, is dated ..., which is after this PC's date ...` (updater exit 3) | REFUSED | the tree's newest draw is dated in the future by this PC's clock. Nothing was fetched or changed | check the PC's date yourself (nothing in this system ever changes it); report it if the date is right |
+| `RESULTS UPDATER - END - it did not finish (exit code N) ... Do not assume the results files are unchanged ...` | information | the last line of `Run_Results_Updater.bat` after any failure. A failure before anything was accepted changes nothing; one after the new results file was put in place can leave it without its ledger line | read the `[MASTER]` line above it; the next run checks each results file against its ledger before anything else and says what it finds |
+| `REFUSED: ...GAME_DEFINITIONS.json: ...` (`Run_Research`, `Run_Reports`, `Run_Results_Updater`; exit 2) | REFUSED | the master file of game definitions is missing or faulty; the message names the place in it. Nothing was started. `Backup.bat` still works | the file is installed software and is never edited in a tree: make a backup if you wish, then install again from DEV (`Install.bat`); in DEV, restore the file from Git |
 | `[MASTER] FILE ERROR: ... (is a file open in another program?)` | recoverable, but check first | a results file could not be written. It may have happened after the master was replaced and before its ledger line was added | do not simply retry: read the message, look at the master, its ledger and the saved copy in `source_data\backups`, and if they do not agree, report it before anything else runs. The other game's update, if done, stands |
 | `[MASTER] REFUSED: ...` (any other; updater exit 3) | REFUSED | a wrong option, or the tree is not right | read it; correct the command |
 | `<GAME>: <method>: its forecast for draw N failed and no line was written` | warning | one method failed; the rest went on | report; it tries again next job |
@@ -1048,6 +1087,47 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `Run_Results_Updater.bat` | done (or nothing new) | a check failed | STOP | refused | - | - |
 | `compare_science_with_backup.py` (DEV) | SAME | DIFFERENT | not compared | - | - | - |
 | DEV's commands | done | done, but the destination's job did not finish cleanly (`Make_Installable`: not everything flagged; `Who_Uses`: no method uses that helper, not a failure) | refused, or failed part way | - | - | - |
+
+### When the results updater says the results files do not agree
+
+A game's accepted results are two files that go together in `source_data`: `<GAME>_results_master.csv` and
+`<GAME>_results_master_ledger.csv`, whose last line names the results file by its SHA-256. The updater checks the
+pair before it fetches anything. When they are not a pair that agrees it stops, names the paths, and changes
+nothing: it never repairs, rolls back or deletes. **Every file is evidence until you have decided; do not delete,
+rename or edit anything first.** The other game is not affected. The research job makes its own check when it
+reads the results, and stops that game if the results file is not the one the ledger's last line names.
+
+1. **Make a backup now:** `Backup.bat`. It keeps `source_data` as it is, the odd files included.
+2. **Read the message and look in `source_data`.** What you find says what most likely happened:
+
+| What is there | What happened, most likely |
+|---|---|
+| the results file and its ledger, the message `does not match the last ledger entry`, and a recent `<GAME>_master_draws_...` in `source_data\backups` | an update put the new results file in place and stopped before it added the ledger's line. The file as it was is that saved copy |
+| the results file but no ledger, in a tree that was being filled for the first time | a first fill stopped between the two files, or part way through the first |
+| a ledger whose `last line` is at fault, or that `does not end with a complete line` | the ledger's last line was cut short while it was being written, or the file was edited |
+| a ledger but no results file | the results file was lost or moved |
+| neither file, and the message `it has held this game before (found: ...)` | the results files were lost, moved or never copied in, while something of the game's research is still in the tree |
+
+3. **Put the tree right by one of the ordinary ways,** each of which keeps a backup first and checks what it
+   puts in place:
+   - **PROD:** `Restore.bat PROD <backup>` with the newest backup made after a job that finished (section 7);
+     then its job fetches again whatever is newer and checks it.
+   - **QA or DEV:** `Copy_From_PROD.bat data QA` or `Copy_From_PROD.bat data DEV` (section 6), which makes that
+     tree's results and research PROD's.
+   - **A tree that was being filled for the first time, and has never had results of this game:** move the
+     results file that was left (and a ledger cut short, if there is one) out of the tree into a folder of your
+     own, keep them, and run again; the fill starts afresh.
+   - **To start a game afresh on purpose in a tree that has held it:** move what the message names, and that
+     game's folder under `results\research`, out of the tree, then run the job. It fills the game from its first
+     draw; everything of that game is calculated again, every forecast for a draw already drawn is marked as
+     made after its result, and the tree counts its methods from that day. Do this only if that is what you want.
+4. **If what you find is none of these, or two of them at once, or you are not sure which, ask Claude first,**
+   with the message and a listing of `source_data`. Nothing is lost by waiting: the tree's backups in
+   `T:\a_p_r_i_r_backups` are not touched by any of this.
+
+A file named `<GAME>_results_master.csv.part-<number>` is something else: an update stopped before it replaced the
+results file, the accepted pair is whole, and the updater only warns (the table above). Delete it when you have
+looked at it.
 
 ### How to manually remove a lock
 
@@ -1119,10 +1199,11 @@ log entry 759).
   code page or other setting of the PC; what the console, CMD, PowerShell or another program does to that output
   is outside what is promised. The launchers and the environment scripts print only fixed ASCII messages, naming
   files beside themselves; Python prints the real paths. **One exception (the owner, RAT-148):** the results
-  updater is left as it is, and its own reading of the ledger does not look for a NUL; the guard is the system's
-  reader, through which every research job and every `Run_Reports.bat` read the results file and its ledger, and
-  which refuses a NUL or any byte outside ASCII anywhere in either, naming the file and the byte. The updater alone
-  would not notice such damage; nothing made from the results can pass it.
+  updater keeps its own way of reading and writing its files. Since RAT-157 it refuses a ledger that holds a byte
+  outside ASCII, does not end with a whole line, or whose last line is not whole and valid; it still does not
+  look for a NUL. The guard for that is the system's reader, through which every research job and every
+  `Run_Reports.bat` read the results file and its ledger, and which refuses a NUL or any byte outside ASCII
+  anywhere in either, naming the file and the byte; nothing made from the results can pass it.
   **Opening the files.** Notepad++ and Windows Notepad read them as UTF-8 (a file of plain ASCII may show "ANSI" in
   Notepad++'s status bar: it reads the same). If a character ever shows as `Ã©` instead of `é`, choose Encoding,
   UTF-8 to read it right; when saving by hand, keep "UTF-8", never "UTF-8-BOM" (a file that begins with a
@@ -1153,6 +1234,7 @@ log entry 759).
 | `src\research\` | the engine: reading results, the permitted view, forecasting, scoring, OV-1, the job | yes |
 | `src\reporting\` | the reporting part: the ranking reports, the workbooks, the next-draw and OV-1 print-outs | yes |
 | `src\updater\` | the results updater | yes |
+| `src\methods\_common\GAME_DEFINITIONS.json` | the master file of the two games' fixed definitions (below) | yes |
 | `src\methods\` | the 64 methods in 24 families (57 in 21 before E_12, E_28 and E_31; 53 in 19 before E_46 and E_48; 51 in 18 before E_57; 45 in 15 before E_22, E_41 and E_61; 42 in 13 before E_58 and E_59), `_shared\` helpers, `_common\` (the methods' shared code) | yes |
 | `src\I_AM_INSTALLABLE` | the infrastructure's flag | yes |
 | `source_data\` | the accepted results: `<GAME>_results_master.csv`, its ledger, `grabs\`, `backups\` | no |
@@ -1173,6 +1255,19 @@ log entry 759).
   what may be installed. They make nothing again. So an edit of this manual needs `Make_Installable.bat INFRA`
   and an install to reach QA and PROD; the install still runs the destination's ordinary job, which finds
   nothing to make again. A purely editorial edit can wait for the next ordinary install.
+
+**The master file of game definitions.** `src\methods\_common\GAME_DEFINITIONS.json` holds what is fixed about
+each game since its present rules began: its first draw and that draw's date, the highest number of each barrel,
+the names of its profile, and the two names the official website uses for the game in the address of its results
+search (`page_name` and `game_filter_code`). The engine, the reporting part, every method and the updater read
+it through one reader (`game_profiles.py` beside it), once, when a program starts; there is no second copy and no
+default. **It is not a setting.** It is the same in every tree, is part of the engine's fingerprint, and is never
+edited in a tree. Changing a value in it (for example if the website renames a game's page) is done in DEV, is
+reviewed, and reaches a tree by `Install.bat`; like any engine change it makes every tree calculate everything
+again once, and marks the forecasts on file for draws already drawn as made after their results. The shape of a
+game (which barrels, seven main numbers, three supplementary numbers for Oz Lotto) is not in the file's gift: the
+results files and the checks are built on it, and a file that says otherwise is refused. A change to a game's
+numbers would be a new era of that game: a decision of its own, and new code.
 
 **The job, in order:** take the lock; check the tree is the tree its settings say; fetch with the updater (unless
 `--no-update`); find what is out of date and make that again; forecast every draw that has no forecast, the next
@@ -1213,14 +1308,18 @@ type it.
     Run_Results_Updater.bat [--games {POWERBALL | OZLOTTO | POWERBALL,OZLOTTO}] [--months-back n]
                             [--browser {chrome | firefox}] [--pause seconds]
 
-Fetches the last few months of official results from `www.lotterywest.wa.gov.au`, requires every draw the tree
-already holds to agree, and appends the new draws to this tree's `source_data`. Keeps what it fetched in
-`source_data\grabs` and the file as it was in `source_data\backups`, and adds a line to the game's ledger.
+Fetches official results from `www.lotterywest.wa.gov.au` and nowhere else: ordinarily this month and the five
+before; from the tree's last accepted draw if that is older, however old; from each game's first draw if the tree
+holds no results and shows no sign of having held any (section 1). It requires every draw the tree already holds
+to agree, and appends the new draws to this tree's `source_data`. It keeps what it fetched in `source_data\grabs`
+and, when it replaces a results file, the file as it was in `source_data\backups`, and adds a line to the game's
+ledger. Each game's result is printed when that game is done. It never deletes, repairs or rolls back anything
+(section 9).
 
 | Option | What it does | Default |
 |---|---|---|
 | `--games` | which games | both |
-| `--months-back n` | how many months before this one to fetch, 0 to 60; widen it after a long absence (section 1) | 5 |
+| `--months-back n` | the least number of months before this one to fetch and check, 0 to 60. It asks for more overlap with what the tree holds; it is never needed to catch up and never limits one | 5 |
 | `--browser` | which installed browser it drives, headless | `chrome` |
 | `--pause seconds` | the least time between two pages; may only lengthen it | 2 |
 

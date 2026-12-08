@@ -1,0 +1,59 @@
+{
+  "format": "GAME_DEFINITIONS_V1",
+  "games": {
+    "POWERBALL": {
+      "version": "POWERBALL_PROFILE_V1",
+      "era_id": "POWERBALL_CURRENT_2018",
+      "first_draw": 1144,
+      "first_date": "2018-04-19",
+      "barrels": [
+        {
+          "barrel_id": "MAIN",
+          "low": 1,
+          "high": 35,
+          "selected": 7
+        },
+        {
+          "barrel_id": "POWERBALL",
+          "low": 1,
+          "high": 20,
+          "selected": 1
+        }
+      ],
+      "raw_supplementary_count": 0,
+      "holdout_first": 1577,
+      "holdout_last": 1586,
+      "nominal_draw_time": null,
+      "timezone": null,
+      "closing_time_utc": null,
+      "lotterywest_gov": {
+        "page_name": "powerball",
+        "game_filter_code": 5132
+      }
+    },
+    "OZLOTTO": {
+      "version": "OZLOTTO_PROFILE_V2_FIXED_HOLDOUT",
+      "era_id": "OZLOTTO_CURRENT_2022",
+      "first_draw": 1474,
+      "first_date": "2022-05-17",
+      "barrels": [
+        {
+          "barrel_id": "MAIN",
+          "low": 1,
+          "high": 47,
+          "selected": 7
+        }
+      ],
+      "raw_supplementary_count": 3,
+      "holdout_first": 1694,
+      "holdout_last": 1703,
+      "nominal_draw_time": null,
+      "timezone": null,
+      "closing_time_utc": null,
+      "lotterywest_gov": {
+        "page_name": "oz-lotto",
+        "game_filter_code": 5130
+      }
+    }
+  }
+}

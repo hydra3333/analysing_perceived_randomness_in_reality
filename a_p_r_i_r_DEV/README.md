@@ -3,8 +3,9 @@
 This folder is the DEV tree of the research system as the simple scheme describes it
 (`exchange/Claude_The_Simple_Scheme_v0_2_20261126.md`, agreed by the project owner on 26 November 2026). It has the
 same shape as the QA tree (`T:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_PROD`), plus `deploy\` and
-`tests\`. Everything outside this folder, at the top of the repository, is the first system and the engine as it
-was reviewed, frozen: it is the reference for the comparison of the scheme's section 9.
+`tests\`. The first system, which this one replaced and was compared with, was retired at the tidy of 1 December
+2026 (RAT-108): it is no longer at the top of the repository, and can be read from the Git tag
+`before_tidy_20261201`. Where the steps below speak of "the frozen engine", they mean that system as it was then.
 
 ## Where the work stands
 
@@ -58,8 +59,14 @@ was reviewed, frozen: it is the reference for the comparison of the scheme's sec
 - **E_12, E_28 and E_31 (RAT-132 to RAT-134):** hidden regimes in a direct, exact spectral form (no fitted model),
   Markov transitions of three draw summaries, and the first method on the drawn order (the exit order carried to
   the next draw, on the owner's assumption that the published sequence is the drawn order), `src\methods\E_012\`,
-  `E_028\` and `E_031\`, seven variants (3 December 2026), for the reviewer's reading. DEV holds 64 methods in 24
-  families; QA and PROD hold 53 until the later ones are installed there.
+  `E_028\` and `E_031\`, seven variants, reviewed (FINAL PASS, 3 December 2026). DEV, QA and PROD all hold 64
+  methods in 24 families (installed on 3 December 2026).
+- **The research job and the reports on several worker processes (RAT-140 to RAT-149), each placed on its own
+  processor core (RAT-154):** built, proved to change no figure, and installed in DEV, QA and PROD on 7 December
+  2026. `OPERATIONS_MANUAL.md` section 8 has the settings (`workers`, `spread`) and the measured times.
+- **The results updater fills a tree from nothing and catches up as far as needed, and the games' fixed
+  definitions are in one master file (RAT-157, 8 December 2026):** below, under "The results updater" and "The
+  master file of game definitions". In a tree once it has been installed there.
 
 ## The settings file, and how a tree knows which tree it is
 
@@ -130,7 +137,9 @@ once Excel lets go.
 The reporting part has its own fingerprint, outside the engine's: a change to it makes the reports again and no
 forecast or score. Exit codes of `Run_Reports.bat`: 0 every report asked for is made and current; 1 incomplete:
 some output asked for was not made or is not current, or one game was refused while the other was worked; 2
-refused, nothing written. How to read the reports: `OPERATIONS_MANUAL.md` section 2.
+refused, nothing written; 3 its worker processes failed; 4 stopped by the owner (Ctrl+C); 5 a worker process was
+not proved to have ended, and the tree's lock is kept (`OPERATIONS_MANUAL.md` section 9 has all of them, and
+section 8 says what to do after a 5). How to read the reports: `OPERATIONS_MANUAL.md` section 2.
 
 ## New methods (`method_template\`)
 
@@ -220,19 +229,58 @@ changed, or failed part way (the message, in capitals, says what state the tree 
 
 `Run_Results_Updater.bat [--games POWERBALL,OZLOTTO] [--months-back 5] [--browser chrome|firefox] [--pause 2]`
 
-It fetches the results of the last few months from the one official source (Lotterywest's own results search on
+It fetches results from the one official source (Lotterywest's own results search on
 `www.lotterywest.wa.gov.au`, https, a headless real browser, at least 2 seconds between pages, a block page means
 STOP), requires every fetched draw the tree already holds to agree with the tree's file, and appends the new
-draws to this tree's `source_data` only. It keeps what it fetched (`source_data\grabs`) and the file as it was
-(`source_data\backups`), and adds one line to the game's ledger. Started by itself it holds the tree's lock, so
-it never runs while a research job does. **Only the project owner ever runs it against the real site;** every
-test reads invented pages.
+draws to this tree's `source_data` only. It keeps what it fetched (`source_data\grabs`) and, when it replaces a
+results file, the file as it was (`source_data\backups`), and adds one line to the game's ledger. Started by
+itself it holds the tree's lock, so it never runs while a research job does. **Only the project owner ever runs
+it against the real site;** every test reads invented pages.
 
-It is not part of the engine's fingerprint: a change to the updater makes no research again. That it is the
-reviewed updater with its Mode H states out was shown definition by definition, and by running both on the same
-invented pages (decision log entry 357: SAME). The tool that showed it, `deploy\compare_updater_with_frozen.py`,
-was retired at the tidy of 1 December 2026 (RAT-108); it can be read from the tag `before_tidy_20261201`. Its
-helpers for the updater's tests are in `tests\updater_fixtures.py`.
+**How far back it asks (RAT-157).** It first looks at what the tree holds for the game:
+
+- **results on file:** it asks from the earlier of the usual start (the first day of the month five months back)
+  and the date of the tree's last accepted draw, however far back that is, in searches of about a year each. So a
+  tree that is behind catches up by itself; `--months-back` (0 to 60) only asks for more overlap to be checked and
+  never limits a catch-up;
+- **no results file, no ledger, and no sign of an earlier history** (none of its own saved copies in
+  `source_data\backups`, no interrupted results file, nothing of the game under `results\research`): **a first
+  fill**, from the game's first draw. The results file and a new ledger (version 1, `INIT`) are written
+  create-only, and the new file's SHA-256 is printed;
+- **anything else** (one of the two files without the other, a sign of an earlier history without the files, a
+  link or an unreadable path): it stops, names the paths, and fetches nothing. It never repairs, rolls back or
+  deletes; `OPERATIONS_MANUAL.md` section 9 says what the owner may do.
+
+Before anything is accepted, what was fetched must include the tree's last accepted draw (or begin at the game's
+first draw), include every accepted draw whose recorded date lies in the days asked for, run upward by one with no
+gap, and reach the newest draw that the weekly rule dates before today (never a draw dated today). What was
+fetched is kept as a grab before those checks are made. Each game is fetched and checked whole before its results
+file is touched, and its result is printed as soon as it is done.
+
+It is not part of the engine's fingerprint: a change to the updater makes no research again. Since RAT-157 it
+takes the games' definitions from the master file below, through the engine's own reader. That it began as the
+first system's reviewed updater with its Mode H states out was shown definition by definition, and by running
+both on the same invented pages (decision log entry 357: SAME), with a tool retired at the tidy of 1 December
+2026 (RAT-108; readable from the tag `before_tidy_20261201`). Its tests' helpers are in
+`tests\updater_fixtures.py`.
+
+## The master file of game definitions (`src\methods\_common\GAME_DEFINITIONS.json`)
+
+What is fixed about each game since its present rules began is in this one file: its first draw and that draw's
+date, each barrel's lowest and highest number and how many are drawn, how many supplementary numbers, the names
+of its profile (written into every forecast's record), the fields carried from the first system, and the two
+names the official website uses for the game in the address of its results search. `game_profiles.py`, beside it,
+is its only reader: it reads the file once, when a program starts, checks it strictly (exact keys, exact types, no
+key twice, real dates), and gives every other program the same unchangeable objects as before (`get_profile`, and
+`get_source_names` for the website's names). There is no default and no second copy: a missing or faulty file is
+refused with its path, the place in it and the reason, in one plain line from `Run_Research.bat`,
+`Run_Reports.bat` and `Run_Results_Updater.bat`. `Backup.bat` does not need the file.
+
+The file is **infrastructure, not a setting**: it is in the engine's fingerprint, the same in every tree, and
+never edited in a tree. A change to any value in it is made here in DEV, reviewed, and installed; like every
+engine change it makes each tree calculate everything again once. The shape of a game (its barrels and how many
+numbers are drawn from each) is fixed in the reader's code, because the results files and the checks are built
+on it: a file of another shape is refused.
 
 ## Tests
 
