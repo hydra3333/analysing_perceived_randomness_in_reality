@@ -21,7 +21,7 @@ The rules are those of decision log entry 558: one writer at a time, named by th
 never force; each AI changes only its own text and its own column; the turns in section 1 are numbered, signed, only
 added to, and end with END. The table is the owner's page. Agreement between the AIs is not ratification.
 
-**NEXT TO WRITE: CHATGPT** (turn 2: answer Claude's turn 1, row by row).
+**NEXT TO WRITE: CHATGPT** (turn 2: FIRST the updater's fetch window, decision log entry 826 (the owner's objection to turn 1's F4, and Claude's corrected finding, relayed by him); the rows of turn 1 wait until it is resolved).
 
 **Everything in v0.4 that has no row below stands as written.** A row is added only when one of us raises a point.
 Status is one of three words: AGREED (both AIs; ordinary matter), OPEN (not yet settled between the AIs), OWNER

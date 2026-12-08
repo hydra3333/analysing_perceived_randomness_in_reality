@@ -17530,3 +17530,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   was run on Windows and nothing on the i5 has been measured.
 - The parked parallel-runner turn 9 is closed by a pointer in that document (its NEXT TO WRITE line now says none).
 - Next numbers: EX_334 (Claude's); entry 826; RAT-157; task T046.
+
+## 826. 8 December 2026, 11:59 - OWNER: the updater's fetch window departs from his intent; to be resolved first
+
+- **The owner (11:56), before relaying turn 1:** "'The updater fetches only the last few months' is a glaring
+  omission and a grave departure from my original intent. I thought I had approved fetching a window of few months
+  at a time if required, but going back as far as necessary (to the last known draw +1) and even back to the
+  original approved draw number for a game if required. Please double check the finding and if necessary that gets
+  fixed first." He asked for the finding as a single response to the reviewer, the rest of turn 1 to follow once
+  it is resolved.
+- **Claude's check (read only; nothing run):** turn 1's F4 was imprecise; its substance stands. In
+  `a_p_r_i_r_DEV/src/updater/results_updater.py`: the window is the current month plus `DEFAULT_MONTHS_BACK = 5`,
+  and a research job always uses that default (`research_job.py`, `update_with_the_trees_updater`); by hand,
+  `Run_Results_Updater.bat --months-back n` widens it to at most `MAX_MONTHS_BACK = 60`; the window is split into
+  searches of about 12 months. Every draw missing since the last on file is added when the window reaches back to
+  overlap the file; otherwise it refuses ("the grab does not overlap the master (gap risk); widen --months-back").
+  With no results file it refuses ("they are copied in when the tree is created"). Powerball's first draw (1144,
+  19 April 2018) is 104 months back; Oz Lotto's (1474, 17 May 2022) 55. So no tree can be filled from nothing,
+  and Powerball's history cannot be fetched again even by hand.
+- **Where it came from:** the first system's history was built once by a separate history build from Lotterywest-GOV
+  (cross-checked then against a second site, now prohibited) and loaded by the updater's one-off `init`
+  (`before_tidy_20261201:src/results_master_v0_2.py`, read only). Dropping `init` was agreed at entry 356; the simple
+  scheme v0.2 section 8 (RAT-66) carried the updater "with nothing else changed". Claude found no record of the
+  approval the owner recalls; his stock-take (`doc/owner_stocktake_v1_0.txt`) says the fetch takes "the last (6 or
+  12 months, I do not recall ...)" and adds "those draws missing since the last one recorded".
+- **Also found:** the updater keeps its own copy of each game's first draw, date and number ranges (`ERAS`), beside
+  the engine's (`game_profiles.py`); they agree today, and no test ties them.
+- **Next:** the reviewer is asked to settle this one matter first (Claude's single response, relayed by the owner);
+  the shared log's NEXT TO WRITE line says so; turn 1's rows wait. No design, build or PC GO.
+- Next numbers: EX_334 (Claude's); entry 827; RAT-157; task T046.
