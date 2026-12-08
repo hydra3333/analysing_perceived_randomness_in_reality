@@ -33,7 +33,7 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   corrections ride with it. **Cost:** one full recalculation in each tree at its install (872 s and 356 s of
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
-- **Next:** the consolidated operational test plan (R-033; draft v0.1, entry 853, with the reviewer), agreed by
+- **Next:** the consolidated operational test plan (R-033; draft v0.2, entry 854, with the reviewer), agreed by
   both AIs, then put to you; after the installs, the first fill and self-repair, the reviewer's MANDATORY
   consolidation and gap review (R-035); self-repair is in it, MANDATORY after the installs (R-034); then, each on
   your own GO: the Windows
@@ -118,4 +118,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 854; RAT-159; task T046.
+Next: EX_334 (Claude's); entry 855; RAT-159; task T046.

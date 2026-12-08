@@ -18312,3 +18312,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   mandatory), E (the consolidation review, mandatory), F (the ZIP work, parked); five questions for the owner,
   after the two AIs agree. For the reviewer first; it authorises nothing.
 - Next numbers: EX_334 (Claude's); entry 854; RAT-159; task T046.
+
+## 854. 8 December 2026, 18:31 - The owner's question: the real updater runs before the installs, the catch-up shown for real; plan v0.2
+
+- **The owner (18:29), before sending v0.1 to the reviewer:** "does C go before B (under DELETE_ME) and at the same
+  time address [the catch-up that cannot be tested for real yet]? or even address that in A?"
+- **Claude's answer:** yes to C before B: C needs no real tree installed, and it shows whether today's site still
+  gives the whole history and whether the new updater reads today's pages before any real tree has the new
+  software. Yes to the catch-up: a second throwaway tree holding the real results cut off before June 2026, with a
+  one-line ledger naming the cut file, is to the updater a tree left idle for six months; the owner's run there
+  must catch up, and its files must then be byte for byte those of the first fill made in the same session. Not in
+  A: the runner may never run the updater; A only prepares the two trees (A4).
+- **The plan, v0.2:** `exchange/Claude_Consolidated_Operational_Test_Plan_v0_2_20261208.md`; the order is now A, C,
+  B, D, E, F. v0.1 (`3eabb10f`) was not sent to the reviewer. For the reviewer first; it authorises nothing.
+- Next numbers: EX_334 (Claude's); entry 855; RAT-159; task T046.
