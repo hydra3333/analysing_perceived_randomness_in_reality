@@ -18537,3 +18537,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   fingerprint. Phase A1 and A2 of the test plan are complete. The owner may delete `D:\DELETE_ME\a_p_r_i_r\T046`.
 - Next: TASK_T047 (A3, A4) drafted for the reviewer; the owner asked for an outline of the next steps.
 - Next numbers: EX_334 (Claude's); entry 867; RAT-160; task T047.
+
+## 867. 9 December 2026, 08:34 - THE OWNER: heat is no longer an issue to be monitored
+
+- **The owner (08:33):** "I think now after several hard runs, we can discard heat as an issue to be monitored."
+- **The evidence behind it:** at 10 placed workers on the 3900X, TASK_T042's scratch rebuild, the three installs of
+  7 December and TASK_T046 (whose HWMonitor log the owner sent: the highest reading CCD #0 75.3 C, package 71.5 C,
+  over 3321 s), nothing came near the 90 C stop line.
+- **So, from now:** task files and owner's steps no longer require HWMonitor to be open or logging, no longer ask for
+  a `READY` or `THERMAL GO` for heat, and no longer carry the heat rules or option O01. **What stays, because it is
+  not about heat monitoring:** the owner may always stop or shut down his own PC, at once and without asking anyone;
+  any stop or power-off during a task is a STOP of that task, never retried; the runner never ends a process,
+  presses Ctrl+C or removes a lock; a job ends only the workers it started itself (the standing rule). **Claude's
+  note, for the owner to weigh, not a condition:** the evidence is for 10 workers on the 3900X at its fixed 4 GHz
+  setting; a run at more workers, a changed cooling or clock setting, or the i5-4670 is new ground, and a single
+  look at the temperatures then would be cheap.
+- TASK_T047 is drafted accordingly.
+- Next numbers: EX_334 (Claude's); entry 868; RAT-160; task T047.
