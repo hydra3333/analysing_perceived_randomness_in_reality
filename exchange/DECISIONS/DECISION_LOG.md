@@ -18488,3 +18488,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `Do inbox\TASK_T046.md. O01 AGREED.` (or `O01 NOT AGREED.`), after a `git pull`, HWMonitor logging, nothing of
   the project running, and nothing run in DEV since the pull of 22:23.
 - Next numbers: EX_334 (Claude's); entry 864; RAT-160; task T047 (T046 r1 passed, awaiting the owner's GO).
+
+## 864. 8 December 2026, 22:39 - THE OWNER: both departures accepted; GO for TASK_T046
+
+- **The owner (22:39), to Claude's two questions of entry 863:** "decision 1 : Yes. Go."
+- **Decision 1, accepted:** (a) TASK_T046's A1 and A2 borrow the real DEV tree's interpreter, as an interpreter
+  only (rulebook 2A item 7(b), as TASK_T042), in place of the test plan's "its own Python environment" wording; (b)
+  `Run_Reports.bat` started by itself is shown at phase B, on the real trees, not in A2 (the plan's row F10).
+- **GO for TASK_T046 r1** as the reviewer passed it (`1c43b6ea`; task blob `0a2fd0ee`, program blob `66df2a8d`;
+  FINAL TASK PASS `04e41874`). The owner runs it himself, when he chooses, in a new Claude Code conversation, with
+  the words `Do inbox\TASK_T046.md. O01 AGREED.` or `... O01 NOT AGREED.`; his O01 choice is his to state in those
+  words and the runner records them. Nothing else is authorised: no install, no phase C, no updater run.
+- Next numbers: EX_334 (Claude's); entry 865; RAT-160; task T047 (T046 GO given).
