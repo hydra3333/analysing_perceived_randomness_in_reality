@@ -18274,3 +18274,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   if he ratifies). Then the consolidated operational test plan, drafted by Claude, agreed with the reviewer, put
   to the owner before T046 or any install. Then a handover refresh. No PC GO exists.
 - Next numbers: EX_334 (Claude's); entry 852; RAT-158; task T046.
+
+## 852. 8 December 2026, 18:23 - RAT-158: the owner accepts the corrected RAT-157 build and the specification's section 13
+
+- **RAT-158. The owner (18:22): "accepted."** Asked, after the reviewer's BUILD PASS (entry 851), whether he
+  accepts the corrected RAT-157 build (commit `a1e63ab5`) and the specification's section 13, as RAT-158.
+- **What is ratified:** the build of RAT-157 as corrected (code at `a1e63ab5`; fingerprints: the engine
+  `0938c84ea0ed`, the updater `b8c1c4a1f929`, the reporting part `db980cca4beb`, the launchers `7ec1774e2bdf`);
+  section 13 of `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md` (BR-B01,
+  BR-B02 as an owner-accepted limitation, BR-C01, BR-C02, BR-C03 waived); and the manual's and README's words
+  that came with them. Its status line now says so.
+- **What it does not authorise:** any install, run or PC work. T046, the installs and the real first fill each
+  need his own GO, after the consolidated operational test plan has been agreed by both AIs and put to him.
+- **Next:** Claude drafts the test plan (R-033) in `exchange/`, on Opus; the reviewer reviews it; both agree it
+  before it goes to the owner. Self-repair (R-034) is in it as a mandatory item after the installs. The two
+  editorial notes of entry 851 wait for the next edit of those files. The handovers are refreshed when the plan
+  goes to the owner.
+- Next numbers: EX_334 (Claude's); entry 853; RAT-159; task T046.

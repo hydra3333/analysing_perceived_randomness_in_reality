@@ -11,7 +11,7 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 8 December 2026, 18:21 (entry 851: the reviewer's BUILD PASS of RAT-157's corrections, commit `a1e63ab5`; awaiting the owner's acceptance; then the test plan; self-repair MANDATORY after the installs, R-034; nothing installed).
+**Last updated:** 8 December 2026, 18:23 (entry 852: RAT-158, the owner accepts the corrected RAT-157 build and its specification's section 13; next the test plan; nothing installed).
 
 ## For the owner: NOW
 
@@ -24,8 +24,8 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 - **The work in hand: the results updater's correction with the master JSON of game definitions, RATIFIED as
   RAT-157 (entry 839) and BUILT on GitHub (commit `8d640379`, entry 843; 1246 tests OK in the cloud; the covering
   note `exchange/Claude_RAT157_Build_Covering_Note_v0_1_20261208.md`),
-  REVIEWED (a conditional pass, entry 845) AND CORRECTED (entry 850),
-  NOT YET ACCEPTED, QUALIFIED OR INSTALLED:**
+  REVIEWED, CORRECTED (commit `a1e63ab5`, 1253 tests OK) AND ACCEPTED BY YOU AS RAT-158 (entries 850 to 852),
+  NOT YET QUALIFIED OR INSTALLED:**
   `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`.
   The updater will fill a tree from nothing and catch up as far back as needed, from Lotterywest-GOV alone; the
   fixed game definitions, the website's names for each game included, move into one master JSON read by
@@ -33,10 +33,8 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   corrections ride with it. **Cost:** one full recalculation in each tree at its install (872 s and 356 s of
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
-- **Next:** the focused corrections after the reviewer's CONDITIONAL BUILD PASS (entry 845: B01 approved, B02 a stated
-  limitation; self-repair by its own specification after the installs, R-034) are MADE (entry 850, commit `a1e63ab5`,
-  1253 tests OK in the cloud) and with the reviewer for its recheck; the reviewer's recheck; the agreed test plan;
-  then, each on your own GO: the Windows qualification
+- **Next:** the consolidated operational test plan (R-033), drafted by Claude, agreed with the reviewer, then put
+  to you; self-repair is in it, MANDATORY after the installs (R-034); then, each on your own GO: the Windows qualification
   by the local runner (T046); your installs of DEV, QA and PROD; your one real first fill in a throwaway tree,
   which alone shows whether the site still serves history back to April 2018.
 - **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
@@ -116,4 +114,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 852; RAT-158; task T046.
+Next: EX_334 (Claude's); entry 853; RAT-159; task T046.

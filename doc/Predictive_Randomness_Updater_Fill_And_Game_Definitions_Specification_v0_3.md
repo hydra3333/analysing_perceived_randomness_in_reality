@@ -15,7 +15,9 @@ commit `753853c8`, blob `fb44cc8f`). As the owner ratified it, this text is the 
 clarifications of that recheck carried in, and one sentence corrected from the evidence of entry 838; each such
 change is marked **[RC1]** to **[RC4]** and section 12 lists them. It authorises no code, build, install, run or
 PC work by itself.** **Section 13 was added afterwards, on the owner's decisions and GO of 8 December 2026 (decision
-log entries 845 and 849): the corrections that followed the reviewer's review of the build.** Basis: the
+log entries 845 and 849): the corrections that followed the reviewer's review of the build. After the
+reviewer's BUILD PASS of them (entry 851), the owner accepted the corrected build and section 13: RAT-158
+(entry 852).** Basis: the
 owner's decisions (entries 827, 830, 832, 834); the requirements
 both AIs agreed in `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`, turns 2 to 7 (rows UF-01 to UF-09);
 the code at main `bc97b124`, read in full for this paper: `src/updater/results_updater.py`,
