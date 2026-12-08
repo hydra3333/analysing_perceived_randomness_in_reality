@@ -11,7 +11,7 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 8 December 2026, 16:02 (entry 843: RAT-157 is BUILT on GitHub, commit `8d640379`, 1246 tests OK, for the reviewer's code review; nothing installed; entry 842: the owner's pause-point, a consolidated operational test plan after RAT-157).
+**Last updated:** 8 December 2026, 16:56 (entry 848: the reviewer's CONDITIONAL BUILD PASS of RAT-157 (entry 845) and its answer on self-repair; the owner's recovery principle is settled (R-034), its timing and the GO for the focused corrections are not; nothing installed).
 
 ## For the owner: NOW
 
@@ -33,7 +33,7 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
 - **Next:** the focused corrections after the reviewer's CONDITIONAL BUILD PASS (entry 845: B01 approved, B02 a stated
-  limitation, your self-repair idea awaiting your decision), on your GO; the reviewer's recheck; the agreed test plan;
+  limitation; self-repair: the principle settled in entry 848, R-034, its timing awaiting your decision), on your GO; the reviewer's recheck; the agreed test plan;
   then, each on your own GO: the Windows qualification
   by the local runner (T046); your installs of DEV, QA and PROD; your one real first fill in a throwaway tree,
   which alone shows whether the site still serves history back to April 2018.
@@ -57,6 +57,7 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 | Before the engine is next changed after stage 1: a rebuild marks every earlier forecast as made after its result (a discussion owed) | `exchange/OWNER_REMINDERS.md`; the roadmap The owner was told again before RAT-157 and chose the change with that cost (entries 832, 839). |
 | **The build of RAT-157** (the updater fills from nothing and catches up as far as needed; the master JSON of the game definitions with the website's names; the research job keeps the evidence; the deferred README and manual corrections, entries 822 and 832; the updater's comment naming the retired comparison tool, entry 541), then its Windows qualification T046, the owner's installs and his one real first fill, each on his GO | `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`; H-1 v44 section 8, item 0 |
 | **A pause-point the owner asked for (entry 842): a consolidated operational test plan** of every agreed function, in use and proposed, the two-PC ZIP requirements included; each marked already qualified, needing regression, or new; manual procedures too; agreed by both AIs before it is put to him; kept up to date as the ZIP work is settled. After the reviewer's code review of RAT-157 and before its installs; T046 is its first part (entry 844) | `exchange/OWNER_REMINDERS.md` R-033; entry 842 |
+| **Self-repair of the accepted results, and the owner's governing recovery principle** (stored records are not an infallible oracle; scientific correctness takes precedence over historical reproducibility; a discrepancy is investigated; a checksum is not required for recovery; proved restoration and a baseline established again are told apart by numbered warnings; no conflicting known accepted draw silently replaced). Principle settled; design, timing and GO not | `exchange/OWNER_REMINDERS.md` R-034; entries 845, 846, 848 |
 | **The ZIP side project, PARKED behind RAT-157:** Claude's turn 1 (ZC-01 to ZC-16, Q1 to Q4) unanswered; the owner's views on Q1 to Q3 and his decision on Q4 (a short project package list, one installer script, ready-made packages only); the i5-4670's own, independent PROD, begun fresh as he leans | `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`; entries 821, 824, 835, 836; H-1 v44 section 6 |
 | Known and accepted: `GameRecords.cutoff` is always None under the simple scheme (do not revive it); the proof tool needs no further work (entry 455) | H-1 section 8 |
 
@@ -91,7 +92,9 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   commit from GitHub and runs nothing; its reviews are static. It commits its own papers to `exchange/` and its
   H-2 files to `doc/HANDOVER/`; never edit its files. On 8 December it gave the updater specification v0.2 a
   CONDITIONAL DESIGN PASS (UFV-B01 to B04, C01) and v0.3 a DESIGN PASS (four bounded clarifications, carried into
-  RAT-157 as RC1 to RC4). **Open findings: none.** The ZIP rows ZC-01 to ZC-16 await its answers when that work
+  RAT-157 as RC1 to RC4). It gave RAT-157's build a CONDITIONAL BUILD PASS (entry 845) and answered the
+  self-repair consultation (entry 848). **Open findings: R157-B01 (agreed, to be corrected), C01 and C02 (to
+  be corrected); R157-B02 is an owner-accepted limitation and C03 is waived.** The ZIP rows ZC-01 to ZC-16 await its answers when that work
   resumes.
 
 ## Mode H state
@@ -111,4 +114,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 848; RAT-158; task T046.
+Next: EX_334 (Claude's); entry 849; RAT-158; task T046.

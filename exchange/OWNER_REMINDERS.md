@@ -901,3 +901,26 @@ are settled. It does not interrupt or widen the RAT-157 build.
 When: after the reviewer's code review of RAT-157's build and before RAT-157's installs (the owner, entry
 844); RAT-157's pre-install qualification, TASK_T046, is the plan's first part.
 Status: OPEN. Decision log entries 842 and 844.
+
+## R-034  Self-repair of the accepted results, and the owner's governing recovery principle
+
+Raised by the owner, 8 December 2026 (16:32), after the RAT-157 build review: where the system can put its accepted
+results back safely it should do so and say so loudly with numbered warnings, "it just works", rather than stop
+and wait for him. The principle is settled (entry 848): a surviving checksum is not required; a complete,
+validated history from Lotterywest-GOV may establish a valid baseline again and everything is recalculated as
+needed; a proved restoration and a baseline established again are told apart by prominent numbered warnings;
+method establishment and retirement boundaries are kept; a conflicting known accepted draw is never silently
+replaced. His governing principle, standing for all later work:
+  "Previously stored records are not an infallible oracle of truth. We independently review, cross-verify,
+  test and then trust our software. If it subsequently proves defective, we correct it and recalculate as
+  necessary to produce scientifically valid results. Agreement with previous records is useful evidence where
+  equivalence is expected, not an overriding requirement for correctness. A discrepancy warrants investigation;
+  it does not automatically establish that the newly calculated result is wrong. Apply this principle
+  throughout the self-repair design and subsequent system development. Scientific correctness takes precedence
+  over historical reproducibility."
+Not settled: the detailed design, the timing ((a) its own short specification after RAT-157's install, which both
+AIs recommend, or (b) an amendment before the installs), and any GO. The cases A to H and the reviewer's
+conditions are in `exchange/Claude_Consultation_Self_Repair_And_Build_Review_Points_v0_1_20261208.md`
+and `exchange/ChatGPT_RAT157_Self_Repair_Consultation_Response_v0_1_20261208.md`.
+A design task for Fable. It is a proposed row of the test plan (R-033) and is not to be lost behind the ZIP work.
+Status: OPEN (principle settled; timing awaits the owner). Decision log entries 845, 846 and 848.

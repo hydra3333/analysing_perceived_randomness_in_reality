@@ -18135,3 +18135,67 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **So:** the caution of entry 846 is answered: the stricter reader of R157-B01 would stop none of the three
   trees as they stand. Nothing else follows from it now; the reviewer's answer to the consultation is awaited.
 - Next numbers: EX_334 (Claude's); entry 848; RAT-158; task T046.
+
+## 848. 8 December 2026, 16:56 - Self-repair: the reviewer's answer; the owner decides case G and states the governing principle
+
+- **The reviewer answered the consultation of entry 846** (relayed 16:53):
+  `exchange/ChatGPT_RAT157_Self_Repair_Consultation_Response_v0_1_20261208.md`
+  (commit `12865c90`, blob `1e29c900`), a consultation response, not a specification or a GO. Read in full from
+  GitHub.
+- **Self-repair is supported.** Cases A to F accepted, each with its qualification (A: restore the updater's
+  saved copy that the last whole ledger line names, never roll back a newer verified pair; B: a clean ledger made
+  from the whole lines, the original kept; C: a first fill really interrupted, not an old tree with one sign
+  missing; D and F: rebuild through the trusted last accepted draw and compare with the trusted digest; E: the
+  science identity proves that snapshot only, and the recovered ledger says truthfully what it is). **H stays a
+  STOP:** a fetched draw that disagrees with trustworthy accepted history is never replaced automatically.
+- **Case G, the reviewer's proposal:** where neither a digest nor a verified copy survives, a complete and valid
+  official history may be taken as a NEW accepted baseline, loudly warned as not proved equal to what was lost,
+  if no credible surviving accepted record conflicts. Scientific reproducibility is one thing and provenance
+  another.
+- **THE OWNER DECIDES case G (relayed 16:53), in his words:** "A surviving checksum is NOT a mandatory
+  prerequisite for automatic recovery. Where complete, validated historical results can be obtained from
+  Lotterywest-GOV, the system may re-establish a scientifically valid baseline and recalculate as necessary,
+  even where exact equality to the lost history cannot be demonstrated. Distinguish proven restoration from
+  re-establishment of a valid baseline through prominent numbered warnings. The governing principle is to
+  accommodate whatever reasonably contributes to "it just works", provided it is scientifically valid. Preserve
+  existing method establishment and retirement boundaries. Do not silently replace conflicting known accepted
+  draw values. This settles the recovery principle, not its detailed design, implementation timing or build GO."
+- **THE OWNER'S GOVERNING RECOVERY PRINCIPLE (16:55), in his words, standing from now:**
+  "Previously stored records are not an infallible oracle of truth. We independently review, cross-verify,
+  test and then trust our software. If it subsequently proves defective, we correct it and recalculate as
+  necessary to produce scientifically valid results. Agreement with previous records is useful evidence where
+  equivalence is expected, not an overriding requirement for correctness. A discrepancy warrants investigation;
+  it does not automatically establish that the newly calculated result is wrong. Apply this principle
+  throughout the self-repair design and subsequent system development. Scientific correctness takes precedence
+  over historical reproducibility."
+- **How Claude reads it beside the standing rules (told to the owner, for him to correct):** it says what counts
+  as correct, and it changes what a disagreement means: neither the stored record nor the new figure is presumed
+  right, and the disagreement is looked into. It does not make a conflicting accepted draw replaceable without
+  him (his own words above; case H stays a stop for investigation), it does not touch the sealed Mode H records
+  (a recalculation makes new records and edits none), and a forecast remade after its result is still marked as
+  made after. A STOP in a task is still a STOP for the local runner.
+- **The reviewer's conditions, accepted by Claude for the later design:** affected originals set aside, never
+  deleted; only the updater's own files; the tree's lock kept; a candidate checked whole before anything accepted
+  is replaced; numbered plain-text warnings (WARN-0001 style) that say whether the restoration was proved or a
+  baseline was established again; `IN_PLACE_SINCE` and retirement kept; no method made to rebuild merely because
+  a ledger was repaired; the reader stays strict and `--no-update` repairs nothing; no search of outside backups
+  or other trees; no contingency design for the site withdrawing its history.
+- **One statement of the reviewer's checked against the code and confirmed:** `science_identity.well_formed`
+  checks only that `results` is a dict, not the form or the values inside it; cases E and F must check those
+  fields themselves before using the identity as an anchor. The identity is the last science completed, not
+  necessarily the newest results accepted.
+- **Timing: the reviewer recommends (a)**, its own short specification after RAT-157's correction is accepted and
+  installed, with (b), an amendment now, reasonable if the owner wants self-repair before the installs. Claude
+  recommends (a) too, with one more reason: the owner's one real first fill shows whether the site still serves
+  the history back to April 2018, which every route but A and B depends on. **The owner has not decided.**
+- **The build review's points, as they now stand:** R157-B01 the one shared last-line check in `reader.py`
+  AGREED (scope by entry 845; entry 847 settles compatibility; the fixtures to the real 17-column CRLF form);
+  R157-B02 an OWNER-ACCEPTED LIMITATION, no code, with the reviewer's recommended wording for the manual and the
+  specification (its section 4); C01 and C02 agreed; C03 waived by the owner (no junction proof in T046, and no
+  claim that Windows junctions were proved refused). The reviewer recommends the focused corrections on Fable
+  when the owner gives GO.
+- **Not done, and no GO:** no code changed; the corrections wait for the owner's GO; no self-repair code; the
+  test plan comes before T046 and the installs and gains self-repair as a proposed row; ZIP stays parked.
+- Reminder R-034 added (self-repair). The continuity page's reviewer status corrected: it said "Open findings:
+  none", which was stale since the conditional build pass (entry 845).
+- Next numbers: EX_334 (Claude's); entry 849; RAT-158; task T046.
