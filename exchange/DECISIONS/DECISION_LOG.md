@@ -17816,3 +17816,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The updater specification v0.3 is HELD:** "Let me review chatgpt's response before commencing with the spec."
   Claude writes nothing of it until his word.
 - Next numbers: EX_334 (Claude's); entry 837; RAT-157; task T046.
+
+## 837. 8 December 2026, 14:38 - the reviewer's CONDITIONAL DESIGN PASS of v0.2; specification v0.3 answers it (Fable)
+
+- **The reviewer's review, relayed by the owner (14:32):**
+  `exchange/ChatGPT_Updater_Fill_And_Game_Definitions_Specification_Review_v0_1_20261208.md`
+  (commit `a5322a70`, blob `ae8d87fd`, verified): CONDITIONAL DESIGN PASS of v0.2. Four material findings and one
+  smaller: UFV-B01 (the whole overlap asked for must be verified), UFV-B02 (the research job can remove the very
+  evidence the new empty-tree guard relies on), UFV-B03 (interrupted writes, the ledger's last line, honest
+  endings), UFV-B04 (the strict reading must match what the programs are written for), UFV-C01 (`Backup.bat`
+  independent of the master file; the tests' and the qualification's wording). R1 and R3 to R11 accepted, R2
+  conditional on B01. The owner's decisions 832 to 834 accepted without reopening. No owner decision asked.
+- **The owner's instruction with it:** "if/where it conflicts with recent decisions then table it for review with
+  me before proceeding." **Claude's check: no conflict** with entries 824, 827, 830, 832, 834 or 836. Two places
+  where a finding touches the owner's words are resolved in v0.3 and told to him: "it just works" (a leftover
+  temporary file beside results that verify gives a warning each run and does not block an update; point N1) and
+  "easy to change" (after B04 the master file's values are easy to edit, but the shape of a game is fixed in the
+  programs and a file that says otherwise is refused).
+- **All five findings checked against the code and accepted.** B02 is a real fault in today's `run_game`: the
+  fetch step lets the job go on after the updater refuses, the game's science identity is then removed without
+  condition, and only then are the results read. Claude's v0.2 had read those lines and missed the consequence.
+- **Specification v0.3, written on Fable 5.2, for the reviewer's focused recheck:**
+  `exchange/Claude_Updater_Fill_And_Catch_Up_And_Game_Definitions_Specification_v0_3_20261208.md`.
+  Changes, each marked by its finding, section 11 listing them: a third check (every accepted draw in the dates
+  asked for, by its recorded date, must be fetched); the science identity is removed only after the results have
+  been read (`research_job.py` joins the engine files changed; no extra cost); sign S4 (a method's folder); the
+  paths checked for links and junctions first; a ledger check (first line, last line, the file's end); exactly
+  one grab; a first fill writes create-only and replaces nothing; what remains after an interruption stated
+  truthfully; the updater's last line no longer says the results file is as it was; every field typed and the
+  two games' shapes fixed in the reader; the website's names full-matched and distinct; `backup` works with the
+  master file bad or missing (checked: `research.settings`, `research.tree_lock` and `research.backup` load none
+  of the definitions today); new tests 5a, 7a, 7b, 7c; SAME defined; the Windows suite time measured there.
+- **Claude's choices in it for the reviewer:** N1 to N6 of section 8. **Not verifiable in the cloud, and said so
+  in the text:** the real ledgers (not on GitHub); whether the site serves history back to April 2018.
+- No code, build, install or PC work is authorised. The ZIP side project stays parked.
+- Next numbers: EX_334 (Claude's); entry 838; RAT-157; task T046.
