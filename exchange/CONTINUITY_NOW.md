@@ -73,11 +73,11 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v44** (ratified under RAT-153 as committed, entry 840; written on Fable):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v44.md`
-  (SHA-256 `a898d4d7746c0bef0833a4f5840fdb7cde7a51e3d446220e7b9915fcc0dabbb6`) and its blurb beside it
-  (SHA-256 `057a00e28e23abd9371fce9e4fc51085e5444c1c8196f28c24052aeed8c32f1f`).
-  H-1 v43 (entry 819) and earlier are history.
+- **For Claude: H-1 v45** (ratified under RAT-153 as committed, entry 859; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v45.md`
+  (SHA-256 `0caee321589f56d522a0e0e5eaad1ba33a50a73e4659721f5f7086dca286ea6d`) and its blurb beside it
+  (SHA-256 `0b7470ce4b043fa259bb808ee603e803f7f7cbc26f42d78ac4edf6d6273cd6b4`).
+  H-1 v44 (entry 840) and earlier are history.
 - **For the reviewer: H-2 v49** (written by the reviewer at the owner's request, ratified as committed under
   RAT-153; on main at `66cff9d4`, entry 857):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v49_20261208.md`
@@ -118,4 +118,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 859; RAT-160; task T046.
+Next: EX_334 (Claude's); entry 860; RAT-160; task T046.

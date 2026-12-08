@@ -18409,3 +18409,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **For the reviewer to read before T046** (with the drafts of T046 and T047). DEV's software for phase A is then
   pinned at this commit.
 - Next numbers: EX_334 (Claude's); entry 859; RAT-160; task T046.
+
+## 859. 8 December 2026, 19:06 - H-1 v45 installed (RAT-153), written on Opus
+
+- **Claude's handover refreshed** at the milestone both AIs named (the build accepted, the test plan agreed):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v45.md`
+  (SHA-256 `0caee321589f56d522a0e0e5eaad1ba33a50a73e4659721f5f7086dca286ea6d`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v45_introductory_blurb.md`
+  (SHA-256 `0b7470ce4b043fa259bb808ee603e803f7f7cbc26f42d78ac4edf6d6273cd6b4`).
+  Ratified as committed (RAT-153). New: the header, section 6 (where things stand, the owner's governing
+  recovery principle, the
+  mandatory self-repair and joint review, the test plan in brief), section 8 item 0 (the test plan's phases), the
+  lessons and numbers; v44's section 6 kept as 6H; the reading list, section 7's rows and the blurb brought up to
+  date. H-1 v44 (entry 840) is history.
+- Next numbers: EX_334 (Claude's); entry 860; RAT-160; task T046.
