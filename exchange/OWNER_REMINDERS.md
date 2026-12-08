@@ -924,6 +924,9 @@ recalculation at the expense of simplicity, reliability or scientific correctnes
 and any GO. The cases A to H and the reviewer's
 conditions are in `exchange/Claude_Consultation_Self_Repair_And_Build_Review_Points_v0_1_20261208.md`
 and `exchange/ChatGPT_RAT157_Self_Repair_Consultation_Response_v0_1_20261208.md`.
-A design task for Fable. It is a proposed row of the test plan (R-033) and is not to be lost behind the ZIP work.
-Status: OPEN (principle and timing settled; the specification is owed after RAT-157's installs). Decision log
-entries 845, 846, 848 and 849.
+**MANDATORY after the installs (the owner, entry 851: "as long as we do not forget it, it is mandatory after
+installs").** Until it is built, the updater refuses a tree that has lost its results, and the owner puts it
+right with `Restore.bat` or `Copy_From_PROD.bat`. A design task for Fable. A row of the test plan (R-033); not
+to be lost behind the ZIP work.
+Status: OPEN, MANDATORY (principle and timing settled; the specification is owed after RAT-157's installs).
+Decision log entries 845, 846, 848, 849 and 851.

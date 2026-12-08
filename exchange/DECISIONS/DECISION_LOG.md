@@ -18251,3 +18251,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's recheck; then its acceptance of the build and the consolidated operational test plan,
   agreed by both AIs, for the owner, before T046 or any install (entry 849). No PC GO exists.
 - Next numbers: EX_334 (Claude's); entry 851; RAT-158; task T046.
+
+## 851. 8 December 2026, 18:21 - The reviewer's BUILD PASS of RAT-157's corrections; self-repair is MANDATORY after the installs
+
+- **The reviewer's focused recheck:** `exchange/ChatGPT_RAT157_Build_Corrections_Focused_Recheck_v0_1_20261208.md`
+  (commit `2e4f8c04`, blob `db0a38f8`): **BUILD PASS**, recommending the owner's acceptance of the corrected cloud
+  build and of the specification's section 13. R157-B01 CLOSED; R157-C01 CLOSED; R157-C02 ACCEPTED; R157-B02 an
+  OWNER-ACCEPTED LIMITATION, wording accepted; R157-C03 WAIVED. All thirteen points of the covering note's
+  section 4 accepted. Static review; Windows qualification and the real first fill remain unproved.
+- **Two editorial notes, not blocking and not a new cycle:** the updater's lost-history REFUSED message still
+  says "first move what was found out of the tree", where the manual now says ask first; and "what the updater
+  does not accept, none of them accepts" (manual, README, section 13) means the shared ledger check only, not
+  every check of the updater. Both to be narrowed at the next edit of those files.
+- **Template impact, recorded as the reviewer asks:** YES, in the template's test tool only
+  (`method_template/diagnostic_cases.py`); not the method-facing interface, any method or any fingerprint.
+- **THE OWNER (18:21), on self-repair:** "as long as we do not forget it, it is mandatory after installs." So
+  the self-repair work of R-034 is no longer optional: its own focused specification follows RAT-157's installs
+  and the first-fill qualification, and is built. It replaces the updater's present refusal of a tree that has
+  lost its results with recovery as the owner's principle of entry 848 sets it. (He had asked, 18:20, why the
+  refusal was still there; Claude explained that it holds the place until then, as he decided in entry 849.)
+- **Open:** the owner's acceptance of the corrected build and of section 13 (the reviewer recommends it; RAT-158
+  if he ratifies). Then the consolidated operational test plan, drafted by Claude, agreed with the reviewer, put
+  to the owner before T046 or any install. Then a handover refresh. No PC GO exists.
+- Next numbers: EX_334 (Claude's); entry 852; RAT-158; task T046.
