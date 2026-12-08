@@ -18092,3 +18092,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   its own after RAT-157 is installed, not a widening of this build); his decision is awaited.
 - **"no go yet":** the focused corrections (B01, C01, C02, the limitation's wording) wait for his GO, on Fable.
 - Next numbers: EX_334 (Claude's); entry 846; RAT-158; task T046.
+
+## 846. 8 December 2026, 16:42 - OWNER: consult the reviewer on the self-repair idea and its timing; no GO yet
+
+- **The owner (16:40), on Claude's two timing options for his self-repair idea of entry 845:** "re (a) lets see
+  what chatgpt says first so outline it well in a blurb along with other things you think are worth raising, (b)
+  same consultation approach as (a) for now. no go yet."
+- **Written for the reviewer:** `exchange/Claude_Consultation_Self_Repair_And_Build_Review_Points_v0_1_20261208.md`.
+  It gives his idea in his words; Claude's assessment (sound where a checksum the tree already holds proves the
+  repaired file is the accepted one; cases A to H; conditions: proved or not done, set aside and never delete,
+  only the updater's own files, said loudly with a number, the same figures are not always the same provenance,
+  the reader stays strict); the two timings ((a) after RAT-157's install as a small specification of its own,
+  Claude's recommendation; (b) now, as an amendment); and the other points after the build review: B01 approved,
+  with one shared last-line check in `reader.py` proposed; B02 the owner's decision; C01 and C02 accepted; C03
+  not wanted; numbered messages; the test plan's structure agreed. Six questions are put to the reviewer.
+- **Also told to the owner (16:36 reply):** not to run DEV's job or `Make_Installable.bat` on the unaccepted build
+  (a pull alone is harmless); PROD is unaffected and is run as usual; the E_68 study's ratified forward starts
+  (POWERBALL 1594, OZLOTTO 1712) are passing with the study unbuilt, to revisit when he takes E_68 up.
+- **A request to the owner, for B01:** copies of DEV's and QA's two ledgers and results files, to check them as
+  PROD's were checked (entry 838) before the stricter reader is fixed.
+- **Nothing is decided on self-repair, and no GO is given:** the corrections wait.
+- Next numbers: EX_334 (Claude's); entry 847; RAT-158; task T046.
