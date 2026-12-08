@@ -18554,3 +18554,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   look at the temperatures then would be cheap.
 - TASK_T047 is drafted accordingly.
 - Next numbers: EX_334 (Claude's); entry 868; RAT-160; task T047.
+
+## 868. 9 December 2026 - TASK_T047 r0 (A3 and A4) drafted for the reviewer; the reviewer supports entry 867
+
+- **The reviewer (08:35, relayed):** entry 867 acknowledged and supported: no thermal monitoring, THERMAL GO or O01 in
+  T047 and later tasks; every STOP, process-ownership and lock safeguard kept; thermal qualification reconsidered only
+  for materially different hardware or operating conditions; carried into future handovers. No PC GO; ZIP parked.
+- **Drafted:** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T047.md` (r0) and its program `inbox/TASK_T047_gate.py`
+  (new), pinned to DEV `14bfffff` and the four fingerprints (launchers `107a2541816a`). 63 steps, about 1 to 1.5
+  hours, no answer asked of the owner. **A3:** three scratch trees with invented results, each with its own Python;
+  Make_Installable, Install (and --show; a changed method not flagged again left out), Create_Tree QA and PROD (the
+  flag made first), Copy_From_PROD software, data and both into QA and data into DEV (the trees made to differ before
+  each copy; after it, part by part and byte by byte: the scope's parts PROD's, the rest the destination's own, PROD
+  unchanged, no lock), Retire (each tree's flag at its own next draw; each job drops the one forecast from there on
+  and keeps every earlier line; the next draw gets nothing), Backup, the manual's section 9 remedies on ledger lines
+  cut short on purpose (QA and DEV by Copy_From_PROD data, PROD by Restore from the newest after-job backup), Restore
+  of QA and of PROD (content exactly as the backup; own Python made again; job; pairs accepted), Who_Uses and
+  diagnose.py. **A4:** the "empty" and "behind" sets for phase C, left in place; the cut at the last draw dated
+  before 1 June 2026, shown to be the exact first lines of DEV's file, with a one-line INIT ledger marked as made for
+  the test and the tree's own reader accepting it.
+- **Choices for the reviewer to weigh:** (1) the planted faults are made and shown by the task's own program, and no
+  command of the system is run on one, so none refuses; the only planted refusal is the rulebook's kind (ii), the
+  tree set aside; T030's two other planted refusals (a restored tree without its Python; Create_Tree into a folder
+  that holds something) are not repeated, as neither is of the two kinds v0.10 allows. (2) Seven environments are
+  built (three trees, two restored trees, the two phase C trees), as the plan's "own Python" asks, with one package
+  cache. (3) The reports are compared only where no job ran between, as every job makes them again (their made-at
+  marks); after a copy, the science is compared. (4) Step 59 gives the cut lines and SHA-256s the cloud trial gave on
+  the owner's copies of 8 December; a difference is a STOP to look into, not a verdict on either file.
+- **Tried in the cloud** on this build with the same sequence (the programs the launchers start, run directly; the
+  trees sharing the cloud's Python): every command as expected, the one planted refusal as expected. Separately, on
+  invented data, the updater's own checks before any fetch (`Store.state` and `load_verified_master`, as the suite
+  calls them; nothing fetched) accepted a pair whose ledger is one INIT line with the updater's, grab and backup
+  fields empty: the form A4 writes.
+- **Observed, not acted on:** a copy's job, though it computes nothing, makes every report again; not a fault (the
+  reports are certified by what they were made from), noted for phase E.
+- Next: the reviewer's review of T047 r0; then the owner's GO. No other PC GO.
+- Next numbers: EX_334 (Claude's); entry 869; RAT-160; task T048.

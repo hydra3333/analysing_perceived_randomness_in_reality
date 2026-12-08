@@ -11,7 +11,8 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 8 December 2026, 18:48 (entry 857: the test plan v0.4 agreed and accepted, RAT-159; H-2 v49; the wording-only commit next, then T046 drafted; nothing installed).
+**Last updated:** 9 December 2026 (entry 868: phase A1 and A2 PASSED, TASK_T046, entries 865 and 866; heat no
+longer monitored, entry 867; TASK_T047 r0, A3 and A4, with the reviewer; nothing installed).
 
 ## For the owner: NOW
 
@@ -38,7 +39,8 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   consolidation and gap review, in turns (R-035); self-repair is in it, MANDATORY after the installs (R-034); then, each on
   your own GO: the Windows
   qualification
-  by the local runner (T046); your installs of DEV, QA and PROD; your one real first fill in a throwaway tree,
+  by the local runner (A1 and A2 PASSED in T046; A3 and A4 in T047, r0 with the reviewer); your installs of DEV,
+  QA and PROD; your one real first fill in a throwaway tree,
   which alone shows whether the site still serves history back to April 2018.
 - **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
   `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`
@@ -118,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 868; RAT-160; task T047 (A1 and A2 complete; heat no longer monitored, entry 867).
+Next: EX_334 (Claude's); entry 869; RAT-160; task T048 (T047 r0 with the reviewer, entry 868; heat unmonitored, 867).
