@@ -17484,3 +17484,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   review, with a one-line pointer closing the parked parallel-runner turn 9; the owner relayed it to the reviewer.
 - **The owner (23:48):** "fable is unavailable until mid tomorrow so we'll defer further discussion until then."
 - Next numbers: EX_334 (Claude's); entry 824; RAT-157; task T046.
+
+## 824. 8 December 2026, 11:40 - OWNER DIRECTION: the guiding principle for the ZIP side project
+
+- **The owner (11:34), in his words:** "Keep it simple, but not unduly so at the expense of reliability, necessary
+  functionality or scientific correctness. Identify what actually needs doing and focus on those requirements.
+  Assess additional proposed functionality and 'nice to haves' on their merits, considering practical benefit,
+  complexity, reliability, implementation effort and ongoing maintenance. Include worthwhile enhancements where
+  justified; otherwise postpone them. Do not confuse simplicity with minimal functionality, or reliability with
+  excessive engineering. Apply this principle throughout our requirements discussions and subsequent design."
+- It governs the ZIP side project's requirements discussion and any later design. Each item Claude or the reviewer
+  raises is to say which it is: needed, a worthwhile enhancement (with its benefit and its cost), or postponed.
+- The owner: "we are nearly ready to begin (claude first)". Claude (now on Fable) waits for his go before the
+  independent review of v0.4 (entry 823). No specification, build, install or PC GO.
+- Next numbers: EX_334 (Claude's); entry 825; RAT-157; task T046.
