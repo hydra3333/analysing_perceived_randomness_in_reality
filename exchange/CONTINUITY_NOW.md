@@ -11,8 +11,7 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 8 December 2026, 15:02 (entry 840: the full handover refresh after RAT-157: H-1 v44 and its blurb;
-this page rewritten; the roadmap and one reminder brought up to date).
+**Last updated:** 8 December 2026, 16:02 (entry 843: RAT-157 is BUILT on GitHub, commit `8d640379`, 1246 tests OK, for the reviewer's code review; nothing installed; entry 842: the owner's pause-point, a consolidated operational test plan after RAT-157).
 
 ## For the owner: NOW
 
@@ -23,14 +22,17 @@ this page rewritten; the roadmap and one reminder brought up to date).
   December). DEV's INFRA flag is out of date by design (entry 816): the next install begins with
   `Make_Installable.bat INFRA`.
 - **The work in hand: the results updater's correction with the master JSON of game definitions, RATIFIED as
-  RAT-157 (entry 839), NOT BUILT:** `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`.
+  RAT-157 (entry 839) and BUILT on GitHub (commit `8d640379`, entry 843; 1246 tests OK in the cloud; the covering
+  note `exchange/Claude_RAT157_Build_Covering_Note_v0_1_20261208.md`),
+  NOT YET REVIEWED, QUALIFIED OR INSTALLED:**
+  `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`.
   The updater will fill a tree from nothing and catch up as far back as needed, from Lotterywest-GOV alone; the
   fixed game definitions, the website's names for each game included, move into one master JSON read by
   `game_profiles.py`; the research job keeps the evidence its new guard relies on; the deferred README and manual
   corrections ride with it. **Cost:** one full recalculation in each tree at its install (872 s and 356 s of
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
-- **Next, each on your own GO:** the build (GO given 8 December, 15:07, entry 841; under way on Fable); the reviewer's reading of it; the Windows qualification
+- **Next:** the reviewer's code review of the build; then, each on your own GO: the Windows qualification
   by the local runner (T046); your installs of DEV, QA and PROD; your one real first fill in a throwaway tree,
   which alone shows whether the site still serves history back to April 2018.
 - **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
@@ -60,8 +62,8 @@ this page rewritten; the roadmap and one reminder brought up to date).
 
 - **Claude chat ended, or a new one is started:** the blurb of the H-1 in force (below); the new chat reads it and
   what its section 0 lists, then the decision log from the entry it names.
-- **ChatGPT reviewer chat ended:** the blurb of the H-2 in force (below), then the decision log from entry 832
-  (H-2 v47 predates it; this page and H-1 v44 section 6 say where things stand).
+- **ChatGPT reviewer chat ended:** the blurb of the H-2 in force (below), then the decision log from the entry
+  it names.
 
 ## Installed handovers (authoritative)
 
@@ -70,11 +72,12 @@ this page rewritten; the roadmap and one reminder brought up to date).
   (SHA-256 `a898d4d7746c0bef0833a4f5840fdb7cde7a51e3d446220e7b9915fcc0dabbb6`) and its blurb beside it
   (SHA-256 `057a00e28e23abd9371fce9e4fc51085e5444c1c8196f28c24052aeed8c32f1f`).
   H-1 v43 (entry 819) and earlier are history.
-- **For the reviewer: H-2 v47** (written by Claude at the owner's request when the reviewer's chat ended, ratified
-  as committed under RAT-153, entry 831): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v47_20261208.md` (SHA-256
-  `2ee097710287eb5e0a3e663cab82af2b536918d86ac53c0b780513e1f8ba2d2a`) and its blurb beside it (SHA-256
-  `d7c91033f47df62d7e84d8cc73b4dc87354e64b95de9acc904d0fd064da8a8f3`). **It predates entries 832 to 840;** the
-  reviewer chat in post writes its own refresh when the owner asks. H-2 v46 (entry 820) is history.
+- **For the reviewer: H-2 v48** (written by the reviewer at the owner's request, ratified as committed under
+  RAT-153; on main at `e88eda21`, after entry 841):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v48_20261208.md`
+  (SHA-256 `a762c8678c34af2d8c8af54807dfccebcaffab0a023410dbb5f770829a8b3e64`) and its blurb beside it
+  (SHA-256 `6b11589ad4d477bc58419ee0059890f9886433be14bc0765aacf2c05f7a4c3b4`).
+  H-2 v47 (entry 831) is history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -82,7 +85,7 @@ this page rewritten; the roadmap and one reminder brought up to date).
 ## Reviewer status
 
 - A ChatGPT chat, new since 13:34 on 8 December 2026 (the previous one reached its length limit after its turn 6
-  of the ZIP log), working from H-2 v47 and the paste blocks Claude wrote for entries 832 to 838. It reads each
+  of the ZIP log); it wrote its own H-2 v48 after entry 841. It reads each
   commit from GitHub and runs nothing; its reviews are static. It commits its own papers to `exchange/` and its
   H-2 files to `doc/HANDOVER/`; never edit its files. On 8 December it gave the updater specification v0.2 a
   CONDITIONAL DESIGN PASS (UFV-B01 to B04, C01) and v0.3 a DESIGN PASS (four bounded clarifications, carried into
@@ -106,4 +109,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 843; RAT-158; task T046.
+Next: EX_334 (Claude's); entry 844; RAT-158; task T046.

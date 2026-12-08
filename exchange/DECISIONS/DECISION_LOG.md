@@ -17996,3 +17996,45 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   6 and 7) are not held up by the plan and will appear in it as evidence.
 - **Kept as** reminder R-033 in `exchange/OWNER_REMINDERS.md` and a row of the continuity page.
 - Next numbers: EX_334 (Claude's); entry 843; RAT-158; task T046.
+
+## 843. 8 December 2026, 16:02 - RAT-157 BUILT (Fable): commit `8d640379`; suite 1246 OK; for the reviewer's code review
+
+- **Built on the owner's GO of entry 841, on Fable 5.2, in the cloud:** commit `8d640379` into `a_p_r_i_r_DEV/`
+  on main, eleven named files; the covering note `exchange/Claude_RAT157_Build_Covering_Note_v0_1_20261208.md`
+  says where each rule of the specification is in the code and which test proves it. Nothing ran on the owner's
+  PC; no website was reached; no browser was started. **Coding practices met** (the updater's carried
+  statements keep the first system's layout, its standing exception).
+- **The engine (four files):** `src/methods/_common/GAME_DEFINITIONS.json` (new; the ratified text character for
+  character, generated from the old code's values); `game_profiles.py` its strict reader (the old and the new
+  profiles compared equal field by field before the old code went); `research_command.py` (one plain REFUSED
+  line for `research`, `reports` and `update`; a backup never needs the file; the updater's honest last line);
+  `research_job.py` (the science identity removed in `open_game` once the results are read: the reviewer's B02).
+- **The updater** (`results_updater.py`, version 0.4): the state of a game read first; the catch-up from the last
+  accepted draw's date; the first fill, create-only, version 1 INIT; the three checks of coverage after the one
+  grab; the ledger check; each game's result printed when it is done; `ERAS` derived from the master file.
+- **Tests:** `test_research_updater.py` 25 to 49; new `test_research_game_definitions.py`, 14;
+  `test_research_reporting_job.py` one replaced by two. **The whole suite on Python 3.15.0b4 in the cloud: 1246
+  tests OK, 4 skipped (Windows only), 772 seconds** (1207 in 786 seconds before the build, same environment).
+  **57 of 57 planted faults caught.** `pyflakes` clean. File form: 0 faults in the eleven files.
+- **Fingerprints (the project's own functions, on the committed bytes):** engine `dd4a3727f37d` to
+  `5e5ab380648f` (32 files); updater `69f204cea1c2` to `cca98c3b7451`; reporting `db980cca4beb` unchanged;
+  launchers `ac7575b5be0c` to `b6d99625bcee`. No method's fingerprint changes.
+- **Found in the build, for the reviewer (covering note section 4):** an existing test of the reporting job
+  required the identity to be gone when the results cannot be read, the very case section 2.8 keeps it; it is
+  replaced by two tests, one of which proves that keeping it is safe (the reports are refused all the same and no
+  report file changes). Fifteen points in all, none changing the design.
+- **Documents:** the manual (sections 0, 1, 3, 9 with a new "When the results updater says the results files do
+  not agree", 10, Appendices A and B) and DEV's README, as the specification's section 5 lists, the deferred
+  corrections of entry 822 among them. **Left for a later editorial pass:** the manual's five mentions of "about
+  49 minutes" for a full recalculation (November's serial time).
+- **Process notes:** the cloud workspace was given Python 3.15.0b4 with `uv`. A first full run in the background
+  showed two failures in tests of Ctrl+C that were the background shell's doing (it starts jobs with that signal
+  ignored); they pass when the signal is at its default, which the later runs set. One record commit (entry 842)
+  was made while GitHub had moved (the reviewer's H-2 v48); the push was refused, the local commit was undone,
+  the clone fast-forwarded, and the commit made again: nothing of anyone's was overwritten. The check for "GitHub
+  has moved" now stops the commit.
+- **The reviewer's own handover, H-2 v48,** is on main (`690cad3e`, `e88eda21`; ratified as committed under
+  RAT-153): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v48_20261208.md`. It supersedes H-2 v47.
+- **Not authorised:** anything on the owner's PC. Next: the reviewer's code review; then, each on his GO,
+  TASK_T046, the installs, his real first fill; and his pause-point of entry 842.
+- Next numbers: EX_334 (Claude's); entry 844; RAT-158; task T046.
