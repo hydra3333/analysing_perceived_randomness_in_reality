@@ -17634,3 +17634,37 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (`forecast_engine.py`, `reader.py`, `contract_forecast.py`), so the JSON must reproduce today's values exactly.
 - Turn 5's rows stand until the reviewer answers (NEXT TO WRITE: the reviewer, turn 6). No design, build or PC GO.
 - Next numbers: EX_334 (Claude's); entry 831; RAT-157; task T046.
+
+## 831. 8 December 2026, 13:26 - The reviewer's turn 6 (consensus on the updater); its chat ended; H-2 v47 by Claude
+
+- **The reviewer, turn 6** (`063b28eb`, blob `01126b76`): AGREED on UF-02, UF-03, UF-04, UF-05, UF-06 and UF-09 with
+  small qualifications (the master's temporary suffix is `.part-<PID>`; "research evidence" is an actual
+  `SCIENCE_IDENTITY.json` or method variant folder, not an empty parent; fail closed). AGREED with the owner's
+  preference for one approved static master JSON of fixed scientific definitions, INFRA, beside `game_profiles.py`
+  and read through its existing interface, with conditions for that future specification. Concurs with timing
+  (1), two steps, **provided the JSON step is recorded as a committed future requirement and is not lost if the
+  ZIP work is deferred**; no objection to (2), both now; (3) not recommended. "No remaining material disagreement
+  on the updater's functional requirements." Three owner decisions requested: UF-08's timing; UF-01, the
+  specification GO on Fable; UF-07, the deferred documentation corrections.
+- **The owner (13:23):** "do not action anything yet. To note chatgpt's response which we will consider after a new
+  chatgpt undergoes handover." The reviewer's chat had ended ("You've reached the maximum length for this
+  conversation") before it could update its handover. He asked Claude to update the reviewer's blurb and documents
+  and the related records, "all pre-ratified", so that a new reviewer chat knows where things stand, what is being
+  done before the ZIP side project, and that the ZIP side project recommences after it.
+- **H-2 v47, written by Claude, RATIFIED on commit under RAT-153** (the owner's word above):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v47_20261208.md` (SHA-256
+  `2ee097710287eb5e0a3e663cab82af2b536918d86ac53c0b780513e1f8ba2d2a`) and its blurb beside it (SHA-256
+  `d7c91033f47df62d7e84d8cc73b4dc87354e64b95de9acc904d0fd064da8a8f3`).
+  Built as earlier editions were: a new header, a new live section 6AC (entries 821 to 831: the takeover, the
+  guiding principle, the ZIP discussion and its parked rows, the
+  updater gap and the owner's decision, the agreed requirements UF-01 to UF-09, the master JSON and its timing,
+  the reviewer's last relay quoted) and a new live section 7; **everything of H-2 v46 from its first live section
+  on is kept byte for byte, except two headings now marked Historical** (checked by the writing script). It says
+  plainly that Claude wrote it and that its live section is to be verified, not taken as the reviewer's own
+  finding. H-2 v46 (entry 820) stays at its path.
+- **A correction by Claude:** 35 modules of `src/` import `_common.game_profiles`, not the "thirty" of turn 5 (a
+  count made again by a search today). The handover says 35. Nothing rests on the number.
+- **Waiting, not actioned:** the owner's three decisions, after the new reviewer chat has taken over. The shared
+  log's NEXT TO WRITE line stands as the reviewer left it (Claude, as the owner directs). No specification, build,
+  install or PC GO.
+- Next numbers: EX_334 (Claude's); entry 832; RAT-157; task T046.
