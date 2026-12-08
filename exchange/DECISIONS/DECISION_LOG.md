@@ -17725,3 +17725,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   until the reviewer has reviewed. **For the reviewer:** points R1 to R10 of section 8. H-2 v47 predates entry 832:
   the new reviewer chat reads entries 832 and 833 with it.
 - Next numbers: EX_334 (Claude's); entry 834; RAT-157; task T046.
+
+## 834. 8 December 2026, 14:00 - OWNER DECIDES O1: the website's names go in the master JSON; specification v0.2
+
+- **The owner (13:58), on choice O1 of the specification v0.1 (entry 833):** "O1 option (b) put them in the master
+  json so they are easy to change if needs be."
+- **Told to him before he chose (v0.1 section 8, and Claude's reply to him):** the master file is an engine file,
+  so a later change to either name changes the engine's fingerprint and makes every tree recalculate once. Claude
+  had recommended (a), in the updater, for that reason. The owner chose (b).
+- **Specification v0.2 written on Fable 5.2, for the reviewer:**
+  `exchange/Claude_Updater_Fill_And_Catch_Up_And_Game_Definitions_Specification_v0_2_20261208.md`.
+  It is v0.1 with that one decision, each change marked [O1], section 10 listing them: each game in
+  `GAME_DEFINITIONS.json` gains `lotterywest_gov` with `page_name` (`powerball`, `oz-lotto`) and `game_filter_code`
+  (5132, 5130), today's values; the reader checks them strictly (a page name can only be one step of an address)
+  and gives them by three new public names (`SourceNames`, `SOURCE_NAMES`, `get_source_names`); `GameProfile` is
+  unchanged, and the names enter no forecast, score or record; the updater keeps no copy.
+- **Claude's choice within it, for the reviewer (R11):** the host (`https` on exactly `www.lotterywest.wa.gov.au`)
+  and the pattern of the address stay in the updater's code. The host is the one authorised source: changing it is
+  a change of source, the owner's decision and a reviewed code change, not an edit of a data file.
+- **Unchanged from v0.1:** Part A (the updater's rule and checks), the files that change, the cost of the install,
+  the qualification plan, points R1 to R10. v0.1 stays beside v0.2, untouched; the reviewer reviews v0.2.
+- No code, build, install or PC work is authorised. The ZIP side project stays parked.
+- Next numbers: EX_334 (Claude's); entry 835; RAT-157; task T046.
