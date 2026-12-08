@@ -900,7 +900,9 @@ the plan before it is put to him, and it is kept up to date as the remaining ZIP
 are settled. It does not interrupt or widen the RAT-157 build.
 When: after the reviewer's code review of RAT-157's build and before RAT-157's installs (the owner, entry
 844); RAT-157's pre-install qualification, TASK_T046, is the plan's first part.
-Status: OPEN. Decision log entries 842 and 844.
+Draft v0.1: `exchange/Claude_Consolidated_Operational_Test_Plan_v0_1_20261208.md` (entry 853), with the
+reviewer.
+Status: OPEN. Decision log entries 842, 844 and 853.
 
 ## R-034  Self-repair of the accepted results, and the owner's governing recovery principle
 
@@ -930,3 +932,17 @@ right with `Restore.bat` or `Copy_From_PROD.bat`. A design task for Fable. A row
 to be lost behind the ZIP work.
 Status: OPEN, MANDATORY (principle and timing settled; the specification is owed after RAT-157's installs).
 Decision log entries 845, 846, 848, 849 and 851.
+
+## R-035  A pause-point: the reviewer's consolidation and gap review
+
+Raised by the owner, 8 December 2026, 18:25 (decision log entry 853), as a MANDATORY pause-point. In his words:
+  "Following RAT-157 installation, first-fill qualification and completion and qualification of mandatory
+  self-repair, ChatGPT is to undertake an independent consolidation and gap review. Compare actual achievements
+  against the aims, decisions and agreements from our recent discussions. Identify omissions, shortcomings,
+  unintended consequences, remaining limitations and opportunities for simplification. Assess achievement of the
+  owner's "it just works" objective, subject to scientific correctness and reliability. Present findings and
+  recommendations to the owner. Include this mandatory pause-point in the consolidated operational test plan,
+  reminders and handover documents. No automatic authority to undertake additional work arising from the review."
+When: after RAT-157's installs, the real first fill and the qualified self-repair (R-034); phase E of the test
+plan (R-033). Then the owner decides what, if anything, follows.
+Status: OPEN, MANDATORY. Decision log entry 853.

@@ -11,7 +11,7 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 8 December 2026, 18:23 (entry 852: RAT-158, the owner accepts the corrected RAT-157 build and its specification's section 13; next the test plan; nothing installed).
+**Last updated:** 8 December 2026, 18:26 (entry 853: the test plan's draft v0.1 for the reviewer; the owner's mandatory consolidation review, R-035; nothing installed).
 
 ## For the owner: NOW
 
@@ -33,8 +33,9 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
   corrections ride with it. **Cost:** one full recalculation in each tree at its install (872 s and 356 s of
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
-- **Next:** the consolidated operational test plan (R-033), drafted by Claude, agreed with the reviewer, then put
-  to you; self-repair is in it, MANDATORY after the installs (R-034); then, each on your own GO: the Windows
+- **Next:** the consolidated operational test plan (R-033; draft v0.1, entry 853, with the reviewer), agreed by
+  both AIs, then put to you; after the installs, the first fill and self-repair, the reviewer's MANDATORY
+  consolidation and gap review (R-035); self-repair is in it, MANDATORY after the installs (R-034); then, each on your own GO: the Windows
   qualification
   by the local runner (T046); your installs of DEV, QA and PROD; your one real first fill in a throwaway tree,
   which alone shows whether the site still serves history back to April 2018.
@@ -116,4 +117,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 853; RAT-159; task T046.
+Next: EX_334 (Claude's); entry 854; RAT-159; task T046.

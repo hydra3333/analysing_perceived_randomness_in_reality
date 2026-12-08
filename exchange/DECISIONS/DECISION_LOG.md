@@ -18291,3 +18291,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   editorial notes of entry 851 wait for the next edit of those files. The handovers are refreshed when the plan
   goes to the owner.
 - Next numbers: EX_334 (Claude's); entry 853; RAT-159; task T046.
+
+## 853. 8 December 2026, 18:26 - OWNER DIRECTION: a mandatory consolidation review; the test plan's draft v0.1
+
+- **THE OWNER (18:25), "MANDATORY CONSOLIDATION REVIEW", in his words:**
+  "Following RAT-157 installation, first-fill qualification and completion and qualification of mandatory
+  self-repair, ChatGPT is to undertake an independent consolidation and gap review. Compare actual achievements
+  against the aims, decisions and agreements from our recent discussions. Identify omissions, shortcomings,
+  unintended consequences, remaining limitations and opportunities for simplification. Assess achievement of the
+  owner's "it just works" objective, subject to scientific correctness and reliability. Present findings and
+  recommendations to the owner. Include this mandatory pause-point in the consolidated operational test plan,
+  reminders and handover documents. No automatic authority to undertake additional work arising from the review."
+- **Where it is kept:** the test plan's phase E (after phases B, C and D: the installs, the real first fill and
+  self-repair); reminder R-035; the handovers at their next refresh (H-1 by Claude; H-2 is the reviewer's to write,
+  and this entry is its source).
+- **The consolidated operational test plan, draft v0.1** (R-033), written by Claude on Opus:
+  `exchange/Claude_Consolidated_Operational_Test_Plan_v0_1_20261208.md`. 28 functions marked qualified,
+  regression, new, mandatory or not settled, with their evidence and what is still to be shown; the phases A (T046,
+  the Windows qualification in scratch), B (the installs), C (the owner's real first fill), D (self-repair,
+  mandatory), E (the consolidation review, mandatory), F (the ZIP work, parked); five questions for the owner,
+  after the two AIs agree. For the reviewer first; it authorises nothing.
+- Next numbers: EX_334 (Claude's); entry 854; RAT-159; task T046.
