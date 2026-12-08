@@ -887,3 +887,17 @@ now: the draw-only name is what the reports' planning, staleness, made-times, th
 task gates rest on, so the change would be a reporting change with its tests, manual and a review round, before the
 installs, for a convenience seldom needed. When: only if open workbooks become a real nuisance in use.
 Status: PARKED. Decision log entry 779.
+
+## R-033  A pause-point: the consolidated operational test plan
+
+Raised by the owner, 8 December 2026, 15:28, during the RAT-157 build: once RAT-157 is complete and accepted, he
+wants to review one consolidated operational test plan of every agreed function of the system, those in use and
+those proposed, the two-PC ZIP requirements included (his examples: a fresh install, a restore from a backup, a
+manual process, making a release, an infrastructure update, a software update that adds or retires methods).
+Each function is marked as already qualified (with its evidence), needing a regression test, or new and needing
+qualification. Manual procedures are included. Successful testing is not repeated without need. Both AIs agree
+the plan before it is put to him, and it is kept up to date as the remaining ZIP requirements and their design
+are settled. It does not interrupt or widen the RAT-157 build.
+When: after RAT-157's build has the reviewer's pass and the owner's acceptance, before the ZIP side project
+resumes; Claude asks him then whether he wants it before or after RAT-157's own qualification and installs.
+Status: OPEN. Decision log entry 842.

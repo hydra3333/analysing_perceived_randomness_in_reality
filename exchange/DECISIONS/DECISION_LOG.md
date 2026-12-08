@@ -17965,3 +17965,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   present, two changed on purpose; the 3 December bullets superseded by the reviewer's v0.4 and the ZIP log; the
   i5's hardware and trial-environment details remain in entries 632 and 646 and the kept page).
 - Next numbers: EX_334 (Claude's); entry 842; RAT-158; task T046.
+
+## 842. 8 December 2026, 15:30 - OWNER DIRECTION: a future pause-point, a consolidated operational test plan
+
+- **The owner (15:28), while the RAT-157 build was under way:** "OWNER DIRECTION - Record a future pause-point.
+  Following completion and acceptance of RAT-157, I want to review a consolidated operational test plan covering
+  all existing and proposed agreed system functions, including the two-PC ZIP requirements. Distinguish
+  previously qualified functionality, functionality requiring regression testing, and new functionality requiring
+  qualification. Include manual procedures as well as software functions. Avoid unnecessary repetition of
+  successful testing. Both AIs should agree the plan before presenting it to me. Update it as the remaining ZIP
+  requirements and design are settled. Do not interrupt or expand the current RAT-157 build."
+- **And (15:29), his own words to the reviewer, which he passed on:** "claude is coding now by the looks. Once
+  coding is completed and ratified, I will be interested as a pause-point to see the test plan for the list of
+  agreed functions (fresh install, restore from backup (a manual process IIRC), make_updateable or equivalent,
+  infra update, software update eg add new methods and retire methods I suppose, etc."
+- **Recorded as a pause-point, not started.** The build of RAT-157 goes on unchanged and is not widened by this.
+  When RAT-157 is complete and accepted, and before the ZIP side project resumes, the two AIs agree one plan and
+  then put it to him. What it must hold, from his words:
+  - every agreed function of the system, those in use and those proposed, the two-PC ZIP requirements included;
+    his examples: a fresh install, a restore from a backup, making a release ("make_updateable or equivalent"),
+    an infrastructure update, a software update (new methods, retiring methods);
+  - each marked as one of three: already qualified (with where the evidence is, so that it is not done again);
+    needing a regression test (because something under it has changed); new, needing qualification;
+  - manual procedures as well as programs (a restore, removing a lock, an install by step sheet);
+  - no repetition of testing that has already succeeded;
+  - a living plan: brought up to date as the remaining ZIP requirements and their design are settled.
+- **Claude's reading, to confirm with him when the time comes:** "completion and acceptance of RAT-157" is taken
+  as the build passed by the reviewer and accepted by him; whether the plan is wanted before or after RAT-157's
+  own Windows qualification and installs is his to say then. RAT-157's own tests and qualification (its sections
+  6 and 7) are not held up by the plan and will appear in it as evidence.
+- **Kept as** reminder R-033 in `exchange/OWNER_REMINDERS.md` and a row of the continuity page.
+- Next numbers: EX_334 (Claude's); entry 843; RAT-158; task T046.

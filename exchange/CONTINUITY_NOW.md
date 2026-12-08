@@ -52,6 +52,7 @@ this page rewritten; the roadmap and one reminder brought up to date).
 | Reporting postponed, optional: P2-S5 the charts; the Worth inspecting sheet; the tan pointers; blue's second condition; the 5, 10 and 15 counts | the roadmap's stage 1 |
 | Before the engine is next changed after stage 1: a rebuild marks every earlier forecast as made after its result (a discussion owed) | `exchange/OWNER_REMINDERS.md`; the roadmap The owner was told again before RAT-157 and chose the change with that cost (entries 832, 839). |
 | **The build of RAT-157** (the updater fills from nothing and catches up as far as needed; the master JSON of the game definitions with the website's names; the research job keeps the evidence; the deferred README and manual corrections, entries 822 and 832; the updater's comment naming the retired comparison tool, entry 541), then its Windows qualification T046, the owner's installs and his one real first fill, each on his GO | `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`; H-1 v44 section 8, item 0 |
+| **A pause-point the owner asked for (entry 842): a consolidated operational test plan** of every agreed function, in use and proposed, the two-PC ZIP requirements included; each marked already qualified, needing regression, or new; manual procedures too; agreed by both AIs before it is put to him; kept up to date as the ZIP work is settled. After RAT-157 is complete and accepted, before the ZIP side project resumes | `exchange/OWNER_REMINDERS.md` R-033; entry 842 |
 | **The ZIP side project, PARKED behind RAT-157:** Claude's turn 1 (ZC-01 to ZC-16, Q1 to Q4) unanswered; the owner's views on Q1 to Q3 and his decision on Q4 (a short project package list, one installer script, ready-made packages only); the i5-4670's own, independent PROD, begun fresh as he leans | `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`; entries 821, 824, 835, 836; H-1 v44 section 6 |
 | Known and accepted: `GameRecords.cutoff` is always None under the simple scheme (do not revive it); the proof tool needs no further work (entry 455) | H-1 section 8 |
 
@@ -105,4 +106,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 842; RAT-158; task T046.
+Next: EX_334 (Claude's); entry 843; RAT-158; task T046.
