@@ -18338,3 +18338,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The plan, v0.3:** `exchange/Claude_Consolidated_Operational_Test_Plan_v0_3_20261208.md`. v0.2 (`ca63e84f`) was
   not sent. For the reviewer first; it authorises nothing.
 - Next numbers: EX_334 (Claude's); entry 856; RAT-159; task T046.
+
+## 856. 8 December 2026, 18:42 - The reviewer's CONDITIONAL TEST-PLAN PASS of v0.3; the plan v0.4 for focused consensus
+
+- **The reviewer's review:** `exchange/ChatGPT_Consolidated_Operational_Test_Plan_Review_v0_1_20261208.md` (commit
+  `4e0651d2`, blob `4e106535`): CONDITIONAL TEST-PLAN PASS. The structure and the order A, C, B, D, E, F agreed; D
+  with its installs and E joint in turns, the reviewer opening, agreed. Three blockers: OP-B01 (the stale-lock
+  rehearsal is outside the runner's rulebook), OP-B02 (the comparison tool is DEV's only and `Restore.bat` refuses
+  DEV), OP-B03 (the preparation and acceptance of the trees of phase C). Three refinements: OP-C01 to OP-C03. All
+  six owner questions answered.
+- **Claude accepts every point** and checked OP-B02 against the code (`tree_tools.restore` refuses DEV; the comparison
+  enters DEV only). **The plan, v0.4:** `exchange/Claude_Consolidated_Operational_Test_Plan_v0_4_20261208.md`: the
+  stale-lock procedure becomes owner-only and optional (A5); QA's and PROD's installs are checked by counts and
+  records as T044 and T045 were, said to be weaker than DEV's direct SAME; recovery of DEV by its own owner's steps;
+  installs run under `--no-update`, the ordinary run after; scratch trees named by role, one coherent snapshot, the
+  test's ledger marked as made for the test; C in a stable window between draws, a failed game alone unaccepted; A2's
+  reports compared like for like; A3 on its own invented trees with an acceptance per command; new rows for a new
+  method and a missing flag; the marks S and W; D's gate by its real fingerprints; E's contents.
+- Next: the reviewer's focused consensus on v0.4; then the agreed plan, with the six questions, to the owner.
+- Next numbers: EX_334 (Claude's); entry 857; RAT-159; task T046.

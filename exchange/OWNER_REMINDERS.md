@@ -900,8 +900,8 @@ the plan before it is put to him, and it is kept up to date as the remaining ZIP
 are settled. It does not interrupt or widen the RAT-157 build.
 When: after the reviewer's code review of RAT-157's build and before RAT-157's installs (the owner, entry
 844); RAT-157's pre-install qualification, TASK_T046, is the plan's first part.
-Draft v0.3: `exchange/Claude_Consolidated_Operational_Test_Plan_v0_3_20261208.md` (entry 855; v0.1 and v0.2,
-entries 853 and 854, were not sent), with the reviewer.
+Draft v0.4: `exchange/Claude_Consolidated_Operational_Test_Plan_v0_4_20261208.md` (entry 856), after the
+reviewer's CONDITIONAL TEST-PLAN PASS of v0.3; for its focused consensus.
 Status: OPEN. Decision log entries 842, 844 and 853.
 
 ## R-034  Self-repair of the accepted results, and the owner's governing recovery principle
