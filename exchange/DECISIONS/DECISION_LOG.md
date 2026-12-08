@@ -17617,3 +17617,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - NEXT TO WRITE: the reviewer (turn 6). Then the owner: UF-08 (a, b or c), UF-01 (specification GO on Fable),
   UF-07. No design, build or PC GO.
 - Next numbers: EX_334 (Claude's); entry 830; RAT-157; task T046.
+
+## 830. 8 December 2026, 13:07 - OWNER: a master JSON for the fixed game definitions is preferable to code
+
+- **The owner (13:06), on turn 5's UF-08:** "I must have been wrong in the original specification ... since a master
+  .json or something is indeed preferable to code for these types of things and can be (re)used everywhere even if
+  a dedicated reader and constants setter .py is needed." With his principle relayed at 13:01 (accept
+  recalculation where justified by functionality, reliability, correctness or simpler architecture), this leans
+  UF-08 to option (b); his decision is still to be made on the AIs' answer.
+- **Claude's correction to turn 5:** "Profiles are CODE, not user-supplied configuration" is only the header comment
+  of `src/methods/_common/game_profiles.py` (marked "Package-2 candidate"); no decision log entry or document
+  records it as a ratified choice. Turn 5 was wrong to call it "an earlier owner-ratified choice".
+- **Facts for the requirement (checked read-only):** every file under `src/methods/_common/`, not only `.py`, is in
+  the engine's inventory (`code_identity.infrastructure_files`), so a JSON file there is fingerprinted and installed
+  with no inventory change; `profile_version` and `era_id` are written into every forecast's record
+  (`forecast_engine.py`, `reader.py`, `contract_forecast.py`), so the JSON must reproduce today's values exactly.
+- Turn 5's rows stand until the reviewer answers (NEXT TO WRITE: the reviewer, turn 6). No design, build or PC GO.
+- Next numbers: EX_334 (Claude's); entry 831; RAT-157; task T046.
