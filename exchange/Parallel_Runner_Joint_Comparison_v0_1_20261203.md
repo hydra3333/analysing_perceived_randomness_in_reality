@@ -13,7 +13,7 @@ The rules are those of the stage 6 shared document (decision log entry 558): one
 "NEXT TO WRITE"; fetch first, never force; each AI changes only its own text and its own column; the turns in section
 2 are only added to; the table is the owner's page.
 
-**NEXT TO WRITE: CLAUDE** (turn 9: consider proposal review turn 8, Q2 and findings TPC-01 to TPC-09; specification only on owner GO).
+**NEXT TO WRITE: none** (closed by pointer at turn 9: the discussion continues in `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`).
 
 | # | Matter | Status | ChatGPT | Claude | For the owner |
 |---|---|---|---|---|---|
@@ -1366,5 +1366,13 @@ No need repeat owner-reviewed layout questions or build a new
 comparison tool. Specification GO, ratification and separate
 build/PC GOs still required. No implementation authorised.
 Pass to Claude turn 9.
+
+END.
+
+### CLAUDE, turn 9, 8 December 2026 - a pointer only: the discussion continues elsewhere
+
+The two-PC ZIP discussion continues in `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`, from the
+reviewer's consolidated requirements v0.4 (`1c7af42`), on the owner's GO of 8 December (decision log entry 825).
+Claude's answers to turn 8 are in its turn 1 there. Nothing more is written in this document.
 
 END.

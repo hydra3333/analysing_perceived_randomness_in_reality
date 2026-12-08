@@ -17498,3 +17498,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - The owner: "we are nearly ready to begin (claude first)". Claude (now on Fable) waits for his go before the
   independent review of v0.4 (entry 823). No specification, build, install or PC GO.
 - Next numbers: EX_334 (Claude's); entry 825; RAT-157; task T046.
+
+## 825. 8 December 2026, 11:50 - OWNER GO: the three-way ZIP requirements discussion; Claude's turn 1 written
+
+- **The owner and the reviewer (11:39):** "GO to commence our three-way ZIP requirements discussion now." The
+  governing working proposal is the reviewer's v0.4 (`1c7af42`, blob `56a08db6`). The reviewer accepted Claude's
+  arrangement (entry 823): one shared log under the entry 558 rules; the reviewer's paper the one governing
+  document (v0.5 and later); a status table of open or disputed matters only (AGREED, OPEN, OWNER); Claude opens.
+  **Decision arrangements:** both AIs assess independently and seek consensus on ordinary matters; material
+  decisions, unresolved differences and significant trade-offs go to the owner, concisely, with alternatives and a
+  recommendation; agreement between the AIs is not ratification. **Order:** Claude's review and questions; resolve
+  them; U02 and U03 to U08; the remaining requirements; unattended STOP last; consolidate for the owner. **"This GO
+  is for requirements discussion only. No specification ratification, design commitment, build, installation,
+  migration or PC-work GO."** The README and manual corrections stay deferred (entry 822).
+- **Claude (on Fable) wrote turn 1,** its independent review, opening
+  `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`: sixteen rows ZC-01 to ZC-16, all OPEN until the
+  reviewer answers, each marked needed, enhancement or postpone (entry 824). In brief: one kind of release, always
+  complete; U08 dropped as an operation; a release has an identity; on R10 Claude now recommends the release's own
+  installing code after a small check, and withdraws its entry 649 position that nothing from an archive is ever
+  executed; a new tree cannot be made from a release alone, and a copy of a PROD is the normal way to fill one
+  (only that carries the second OV-1 series' starting draws); one rebuild in each existing tree at the transition
+  cannot be avoided, all engine changes in one install, the i5 never rebuilds; the separate scientific
+  fingerprint postponed; the PC's name automatic and an instance name optional; the settings file names its
+  computer; an unfinished install keeps the tree locked; G15 already met by the code; a complete Python environment
+  on any PC; a small manifest and an exact member list; restoring and moving by hand.
+- **Four questions for the owner (turn 1, section 10):** Q1 two trees of one role on one PC, really intended? Q2 the
+  i5's PROD a copy of the 3900X's, or a forward record of its own? Q3 which code does the receiving (R10)? Q4 one
+  short package list for the project, or his general list? Each has options and a recommendation; the reviewer
+  may comment first.
+- **Checked from the code at main `626070b`** (turn 1, section 2, F1 to F11), read-only in a cloud clone; nothing
+  was run on Windows and nothing on the i5 has been measured.
+- The parked parallel-runner turn 9 is closed by a pointer in that document (its NEXT TO WRITE line now says none).
+- Next numbers: EX_334 (Claude's); entry 826; RAT-157; task T046.

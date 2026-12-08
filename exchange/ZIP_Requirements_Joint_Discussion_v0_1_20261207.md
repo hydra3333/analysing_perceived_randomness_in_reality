@@ -1,0 +1,405 @@
+# ZIP side project: the requirements - joint discussion (a shared document)
+
+Opened by the Claude web chat (on Fable) on 8 December 2026, on the owner's GO of 11:39 (decision log entry 825),
+under the arrangement the reviewer accepted (entries 823 and 825). **A discussion of requirements only. Nothing here
+is ratified, and it authorises no specification, design commitment, code, install, migration, run or PC work.**
+
+- **The one governing working proposal is the reviewer's paper:**
+  `exchange/ChatGPT_Two_PC_ZIP_Requirements_And_Proposal_v0_4_20261207.md` (commit `1c7af42`, blob `56a08db6`). It
+  is the baseline and is not edited. The reviewer folds what is agreed here into v0.5 and later versions.
+- **The owner's guiding principle (entry 824) governs every row:** keep it simple, but not at the expense of
+  reliability, necessary functionality or scientific correctness; include worthwhile enhancements where justified,
+  otherwise postpone them. Each of Claude's points says which it is: **NEEDED**, **ENHANCEMENT** (benefit against
+  cost) or **POSTPONE**.
+- **Order (the owner's):** Claude's review and questions; resolve them; then U02 and U03 to U08 (fresh establishment
+  and software distribution); then the remaining requirements and use cases; unattended STOP last; then the
+  reviewer consolidates for the owner.
+
+## 0. Rules and status
+
+The rules are those of decision log entry 558: one writer at a time, named by the line "NEXT TO WRITE"; fetch first,
+never force; each AI changes only its own text and its own column; the turns in section 1 are numbered, signed, only
+added to, and end with END. The table is the owner's page. Agreement between the AIs is not ratification.
+
+**NEXT TO WRITE: CHATGPT** (turn 2: answer Claude's turn 1, row by row).
+
+**Everything in v0.4 that has no row below stands as written.** A row is added only when one of us raises a point.
+Status is one of three words: AGREED (both AIs; ordinary matter), OPEN (not yet settled between the AIs), OWNER
+(a material choice, put to him with options and a recommendation).
+
+| Row | Matter (v0.4 reference) | Status | Claude | ChatGPT | For the owner |
+|---|---|---|---|---|---|
+| ZC-01 | One kind of software release, always complete; no incremental releases (section 4; U03 to U07) | OPEN | NEEDED. Recommend (turn 1) | | none expected |
+| ZC-02 | U08, matching an exact standard, is not a separate operation | OPEN | Drop as an operation; U02 and U10 cover it (turn 1) | | none expected |
+| ZC-03 | A release has an identity; a tree says which release it holds; an older release needs the owner's word | OPEN | ENHANCEMENT, small; recommend (turn 1) | | none expected |
+| ZC-04 | R10: which code does the receiving | OPEN | Recommend: the release's own, after a small check; never a backup's. Withdraws Claude's entry 649 position (turn 1) | | Q3: a material choice |
+| ZC-05 | U02: what a PC needs before a first tree; whole-tree work starts outside the tree | OPEN | NEEDED: Python and the ZIPs only; no separately kept helper (turn 1) | | with Q3 |
+| ZC-06 | U02: the two ways of filling a new tree differ scientifically; section 3 needs an establishment row | OPEN | NEEDED. Recommend a copy of a PROD as the normal way (turn 1) | | Q2: a material choice |
+| ZC-07 | Today's backups must be readable once as a PROD source (section 8) | OPEN | NEEDED for the transition (turn 1) | | none expected |
+| ZC-08 | One rebuild in each existing tree at the transition cannot be avoided; all engine changes in one install; the i5 never rebuilds | OPEN | NEEDED as a planning rule (turn 1) | | to note: the "made before" marks |
+| ZC-09 | Section 7: a separate scientific fingerprint | OPEN | POSTPONE; give the new receiving code a part of its own instead (turn 1) | | only if the AIs differ |
+| ZC-10 | G10: identity of an environment | OPEN | PC name automatic; instance name optional; each line gains the PC name only (turn 1) | | Q1: a question of fact |
+| ZC-11 | The settings file names the computer it was written for | OPEN | ENHANCEMENT, small; recommend (turn 1) | | none expected |
+| ZC-12 | U14: an install or copy that began and did not finish keeps the tree locked | OPEN | NEEDED before any Scheduled Task (turn 1) | | none expected |
+| ZC-13 | G15 is already met by the code | OPEN | Keep it so; nothing to build (turn 1) | | none |
+| ZC-14 | A complete Python environment on any PC, from ready-made packages | OPEN | NEEDED for U02 on the i5 (turn 1) | | Q4: his own script |
+| ZC-15 | TPC-02: how a ZIP is checked | OPEN | Simplify: a small manifest and an exact member list (turn 1) | | none expected |
+| ZC-16 | U11 and U12 by hand; restoring no longer tied to a path | OPEN | Manual procedure, rehearsed; helper POSTPONE (turn 1) | | none expected |
+
+DISPUTED: nothing yet.
+
+## 1. Turns
+
+### CLAUDE, turn 1, 8 December 2026 - the independent review of v0.4
+
+**What this rests on.** Read in full: v0.4; my own proposal v0.2; the reviewer's turn 8 (TPC-01 to TPC-09); decision
+log entry 649; the relocation note of 4 December. Read again in the code at main `626070b`: `settings.py`,
+`code_identity.py`, `science_identity.py`, `method_flags.py`, `backup.py`, `tree_lock.py` (its opening), the parts of
+`research_job.py` that settle the engine and stamp a line, `game_profiles.py`, the updater's opening, all of
+`deploy/tree_parts.py` and `deploy/install_tools.py`, the copy and restore parts of `deploy/tree_tools.py`, and the two
+environment scripts. I ran three read-only things in a cloud clone: the list of the engine's files, Git's history of
+them, and a search of what the software imports. **Not done:** no install from a ZIP was run; nothing was tried on
+Windows; nothing on the i5 has been measured. What I say about Windows behaviour is reasoning, to be rehearsed.
+
+#### 1. The short answer
+
+v0.4 is a sound statement of what is wanted, and I agree with most of it as written (section 3 below). My main
+points:
+
+1. **One kind of release is enough, and it should always be complete.** The receiving tree works out the difference,
+   as Install does today. Incremental releases add ordering problems and save about a megabyte (ZC-01).
+2. **I have changed my mind on R10, towards the owner's instinct.** The receiving code should be the release's own,
+   run after a small check, because that is the one pairing DEV can test. My entry 649 position (never run anything
+   from an archive) protects less than I thought: a tree runs the release's engine minutes after installing it
+   (ZC-04).
+3. **A new tree cannot be made from a release alone.** The updater fetches only the last few months, so accepted
+   results must come from a PROD backup. And how a new tree is filled is a scientific choice, not only a practical
+   one: only a copy of a PROD carries the second OV-1 series' starting draws (ZC-06).
+4. **One rebuild in each existing tree cannot be avoided at the transition**, whatever is decided about
+   fingerprints. So I would postpone the separate scientific fingerprint: on the evidence it would not have saved one
+   rebuild so far, and the i5 can be spared rebuilds another way (ZC-08, ZC-09).
+5. **G15 needs nothing built.** The fixed game definitions are already engine code, inside the engine's fingerprint
+   (ZC-13).
+6. **Two gaps in protection once trees stop knowing each other:** settings that travel to another PC inside a ZIP or
+   a moved folder (ZC-11), and a half-finished install that an unattended job could run on (ZC-12).
+
+There are four questions for the owner, in section 7.
+
+#### 2. Facts from the code that the requirements must take in
+
+Each was read in the source today; the file is named.
+
+- **F1. Where a tree's establishment and retirement are kept.** `IN_PLACE_SINCE` and `I_AM_RETIRED` lie beside each
+  method, under `src/methods/` (`method_flags.py`). They are part of no fingerprint. A method counts in the second
+  OV-1 series from the draw after its `IN_PLACE_SINCE`. The file is rewritten only when the method's own fingerprint
+  changes or the file is missing; an engine change leaves it alone. Install copies none of the small files;
+  Copy_From_PROD `software` carries both. **So a copy of "data" alone does not carry a tree's establishment or
+  retirement state: they travel with the software.**
+- **F2. What an engine change does** (`research_job.py`, `settle_infrastructure`). When the engine's fingerprint is
+  not the one kept beside the results, every stored forecast, score and series is deleted, in both games, and made
+  again. A forecast made again for a draw already on file is marked as made after its result. The originals remain
+  only in the backups.
+- **F3. The engine's fingerprint covers 31 files today**, among them `settings.py`, `tree_lock.py`, `backup.py` and
+  `src/methods/_common/game_profiles.py`. The updater (`src/updater`) and the reporting part (`src/reporting`) each
+  have a fingerprint of their own already: a change to either installs without any recalculation. `deploy/` and
+  `tests/` exist in DEV only; a QA or a PROD holds no installing code at all.
+- **F4. The updater cannot build a history.** It fetches "the results of the last few months" and appends what is
+  new (`results_updater.py`). A tree's accepted results therefore always begin as a copy from another tree.
+  Create_Tree today copies DEV's.
+- **F5. A line's origin today is the role and the tree's folder** (`research_job.py`, `computed_in`). The science
+  identity file holds no path and no role. So by the code, moving a tree makes nothing again; and adding the PC's
+  name to each line means changing `research_job.py`, an engine file.
+- **F6. A backup is the whole tree less `.venv`, the lock and Python's caches** (`backup.py`). So it holds that
+  tree's `ENVIRONMENT.ini`. Restore today accepts a backup only if the settings file inside names the same role
+  **and the same folder** as the tree being restored (`tree_tools.py`, `check_backup`).
+- **F7. What happens when an install does not finish** (`install_tools.py`, `tree_lock.py`). If the installing
+  command is killed, its lock file stays and nothing runs in the tree until the owner removes it. If it fails with
+  an error after the copy began, the lock is released and the message says to run the install again; the tree may
+  then hold a mix of old and new files, unlocked.
+- **F8. The install planner takes two folders** (`plan_install(dev, target)`), so it can work from a release
+  unpacked into a folder. It already lists methods the destination has and DEV does not ("left alone"), never
+  removes them, and never adds a method that is retired in DEV to a tree that lacks it. A method whose bytes are
+  the same is passed by, so a retirement alone does not travel by install today: TPC-04's "first-class plan
+  action" is right.
+- **F9. The Python environment.** `create_venv.bat` uses whichever `python` is on the PATH.
+  `install_upgrade_dependencies_into_venv.bat` installs a general list of 39 packages and allows building from source
+  only on the PC named 3900X. By a scan of every import statement, the living system and its tests import four
+  packages that are not Python's own: numpy, scipy, selenium and xlsxwriter (the standalone processor probe also
+  uses threadpoolctl). On the i5 the script ended INCOMPLETE on a package nothing here uses (entry 646).
+- **F10. Git's history of the engine since 28 November.** Engine files changed on 28 November and on 4 to 6
+  December only (the multiprocessing and spreading work, installed once, on 7 December). `settings.py` and
+  `tree_lock.py` changed only on 4 to 6 December, the same days as `research_job.py`; `backup.py` not at all.
+  **No change to plumbing alone has yet made a tree recalculate.**
+- **F11. `ENVIRONMENT.example.ini` is not among the root files an install carries** (`tree_parts.py`, `ROOT_FILES`).
+  A tree on a PC with no DEV would have no example to write its settings from.
+
+#### 3. What I agree with as written (no row)
+
+G01 to G04, G06 to G09, G11, G12, G14 and G16; the transfer directions of section 3 for existing trees; U01, U09 to
+U13 and U15; TPC-03, TPC-04 and TPC-05 as carried into section 6, including that two PRODs are never pooled and that
+"made before its result" means before the result was on file in that tree; TPC-08 (ordinary acceptance of the i5, no
+special comparison); section 9 last; every invariant of section 10. I also agree with the owner's preference in
+section 8 to rename the present QA and PROD aside and make fresh ones: it is the acceptance test of U02 done on
+the real thing, and nothing is lost if the fresh trees are filled as ZC-06 says.
+
+G02 ("any number of QA or PROD, on the same PC too") I accept as far as it costs nothing; see ZC-10 and Q1.
+
+#### 4. Software releases (U03 to U08)
+
+**ZC-01. One kind of release, always complete. NEEDED.** A release is the whole of DEV's software as it stands,
+with its flags and retirement intent: exactly what Install reads from DEV's folder today. The receiving tree's plan
+then finds what differs (F8): add, replace, retire, pass over, leave alone. This answers section 4's questions
+together:
+
+- *Initial install or update?* The same release serves both; only the destination differs (empty, or a tree).
+- *Incremental releases?* No. An incremental release is right only for a destination in one particular state, so
+  releases would have to be applied in order and none skipped. With several PRODs updated at different times that
+  is the fragile case. A complete release is about a megabyte and can be applied to any tree at any earlier state.
+- *U03 to U06 as separate selections?* Not needed. They are kinds of difference the plan finds, as v0.4 says of U07.
+- *Bytes present but not approved?* As today: a part is installed only if its flag matches its bytes. DEV's
+  unflagged work travels in the ZIP and is passed over, with a line saying so.
+- One tightening I recommend, for the reviewer to challenge: **a release is made only when the flagging ended
+  cleanly and the infrastructure is flagged as it stands.** Today methods can be installed while the infrastructure's
+  flag is out of date; then new methods meet an older engine, a mix DEV never ran. With DEV in reach that is seen
+  at once; on a PC with no DEV it is not. Cost: the owner flags INFRA before making a release (he does at every
+  install now).
+
+**ZC-02. U08 is not a separate operation.** I can find no case it serves that the others do not. A new tree gets
+exactly the approved standard by U02. A PROD is made exactly like another by U10. An ordinary install already names
+every method the tree has and the release does not, and leaves it alone (F8). Removing a method that is still
+wanted nowhere is a retirement. I recommend dropping U08 and keeping the "left alone" lines.
+
+**ZC-03. A release has an identity, and a tree says which release it holds. ENHANCEMENT, small.** Benefit: G05
+("the same release tested in QA and applied to the chosen PRODs") becomes something the owner can see: QA's install
+and each PROD's install print the same release name and one fingerprint of its contents; each job's start line and
+each backup say which release the tree last installed. It also gives the downgrade check something to compare:
+releases come from one DEV with one clock, so "made earlier than the release this tree holds" is well defined, and
+such an install is refused unless the owner says so on the command line. Cost: one small record in the tree and a
+few printed lines. Without it, "which release is on the i5?" is answered only by comparing fingerprints by eye.
+
+#### 5. Receiving and establishment (R10, U02)
+
+**ZC-04. Which code does the receiving. A material choice: Q3.** The three options of section 5, case by case:
+
+| Case | 1. The tree's installed installer | 2. The release's own installer, after a check | 3. A separately kept helper |
+|---|---|---|---|
+| Ordinary update (U07) | Works while the old installer understands the new release. An old installer meeting a newer release is a pairing DEV never tested, and each tree that is a different number of releases behind is another such pairing. | DEV tests one pairing: this installer with this release. The destination's state is what varies, and the plan has always handled that. | Not needed. |
+| First tree on a PC (U02) | Nothing is installed, so it cannot start. | Works: the owner unpacks the release and starts its one named program with the PC's Python. | Works, but it is one more thing to carry, keep in step and approve. |
+| The transition from today's trees | Today's QA and PROD hold no installing code (F3), so it cannot start there either. | Works, the same way as U02. | Works, same remark. |
+| A fault in the installer itself | Can be mended only by the faulty installer installing its own repair, or by hand. | Mended by the next release. | Mended by replacing the helper by hand. |
+| Whole-tree work (new tree, U11) | A program inside a folder cannot rename that folder. | Runs from the unpacked release, outside the tree. | Runs outside the tree. |
+
+My recommendation is option 2, as **one path for every case**, with two rules:
+
+- **Code is run from a release, never from a backup.** A release is approved software (its flags are judged against
+  its bytes before anything runs). A backup is another environment's state, perhaps older; it is only ever read.
+- **A small fixed check comes first, by code that is already trusted** (the tree's own launcher for an update; for
+  a first tree, the owner's own unpacking and Python's standard ZIP reader): the ZIP is whole, it is a release, its
+  member list is exactly what its manifest says, and its flags match its bytes. Only then is the release's one
+  installing program started, deliberately, by name.
+
+Why I have moved from entry 649 ("nothing from an archive is ever executed"). I had treated running the release's
+installer as a risk of its own. It is not a separate risk: installing a release means the tree runs that release's
+engine and updater minutes later, with the same rights. If a release is not to be trusted, it must not be installed
+at all. What matters is that the check comes before the running, and that the pairing is one DEV has tested. Option
+1 fails in exactly the two cases the owner named (no destination yet; an obsolete installer), and those cases need
+something like option 2 anyway, so option 1 would mean two paths where one will do.
+
+What option 2 leaves to prove on Windows, on scratch, before any real tree: a launcher replacing itself during an
+install; the installing program running from the transfer folder with the tree's own Python; the new job running
+the installed code and not modules already loaded. v0.4 lists these under TPC-02 and I agree.
+
+**ZC-05. What a PC needs before its first tree. NEEDED.** A supported Python, the release ZIP, and a PROD backup ZIP
+for the data (ZC-06). Nothing else of the project. Whole-tree work (making a tree, and putting one back if a program
+is used for that at all, ZC-16) starts from outside the tree, by the code of an unpacked release. No bootstrap
+artefact is kept, versioned or approved separately: the release is the bootstrap. The settings file is written by
+the owner from the example, which must therefore travel with every release and lie in every tree (F11): a small
+NEEDED item.
+
+**ZC-06. The two ways of filling a new tree differ scientifically. NEEDED, and Q2.** v0.4 leaves "release plus
+permitted source data, or a coherent PROD backup" open. They are not equivalent (F1, F2, F4):
+
+| | A. A copy of a PROD: its backup ZIP, software and data together; then the release, if it is newer | B. The release, with the accepted results alone taken from a PROD backup |
+|---|---|---|
+| What the new tree calculates | Only what a newer release changes | Everything, on that PC (on the i5 at 4 workers: not measured) |
+| "Made before its result" marks | As the source PROD's | Every forecast for a past draw reads "after" |
+| Second OV-1 series, each method's starting draw | As the source PROD's (the small files come with the software) | Starts at this tree's own establishment |
+| What old lines say of their origin | The source PROD, truthfully | This tree |
+
+- **A is the right normal way,** for the i5's PROD, for the 3900X's fresh PROD and for any QA (a QA is by definition
+  PROD's software and data with new releases installed on top). For the 3900X's PROD it is more than convenient:
+  filled by B, its second OV-1 series would start again from the day of the transition.
+- **B is today's Create_Tree** in substance, and worth keeping only if the owner wants a PROD whose forward record
+  is wholly its own from its first day (Q2). If kept, section 3 needs one more line: accepted results alone, from a
+  PROD backup, into a tree being established and into nothing else.
+- **In neither way does anything come from a DEV or a QA into a PROD.** That retires what Create_Tree does today
+  (DEV's accepted results into a new PROD), which I think is what section 3 intends; please confirm.
+- A case I would POSTPONE: every PROD and every PROD backup lost at once. Then accepted results exist only in DEV
+  or QA. The owner's own full backups are the answer; a project mechanism for it would be an exception to the
+  section 3 rule built for a case that his backups already cover.
+
+**ZC-07. Today's backups must be readable once as a PROD source. NEEDED for the transition.** The fresh 3900X PROD
+is filled from the last backup of today's PROD, which has the six-path settings file, no PC name and no manifest.
+The copy operation must accept it, knowing it by the role in the settings file inside, with its PC and instance
+given as "not recorded", as v0.4 already says of old lines. One such reading path; no general conversion tool.
+
+#### 6. Recalculation and fingerprints (section 7, TPC-01)
+
+**ZC-08. One rebuild in each existing tree at the transition cannot be avoided. NEEDED as a planning rule.** The
+settings reader must change, and it is an engine file (F3). If each line is to name its PC, as the owner answered
+on 3 December, `research_job.py` must change, which is scientific code under any rule (F5). And introducing a
+separate scientific fingerprint would itself change the identity code, with v0.4's own rule that old identities are
+not silently translated. So every variant of the plan includes one rebuild of DEV, QA and PROD on the 3900X. Three
+consequences:
+
+- **Put every engine change of this project into one install.** Measured on the 3900X at 10 workers: 872 s for the
+  rebuild (T042), reports and backup besides. That is a small price once; it should not be paid twice.
+- **The i5 never needs to rebuild.** Its PROD is established afterwards, by way A, from the new 3900X PROD's backup.
+- **For the owner to note:** at that rebuild every forecast then on file is made again and reads "after" (F2). PROD's
+  present "made before" marks date from the install of 7 December. Each draw before the transition adds a draw's
+  worth to what is turned. The originals stay in the backup made before the change. Nothing is asked here; it is
+  the same cost he accepted for multiprocessing.
+
+**ZC-09. The separate scientific fingerprint: POSTPONE.** v0.4 says the owner agrees in principle, conditional on a
+simple reliable design, and the reviewer's turn 8 gave a careful one. I recommend not building it in this project:
+
+- **It would not have saved a rebuild so far** (F10), and it cannot save the transition's (ZC-08).
+- **Its own cost is real:** a second identity with a version, a migration of the old one, and the fault tests turn 8
+  rightly asks for (a planted bug in each excluded file). And turn 8's own warning stands: a fault in settings, lock
+  or backup code can spoil science, so excluding them is a judgement that has to be kept true at every later change.
+- **The new code this project adds can be kept out of the engine by the pattern that already exists.** The updater
+  and the reporting part each have a fingerprint of their own (F3). The receiving and installing code would be a
+  part of the same kind: vouched for by the infrastructure's flag, changing nothing scientific. That gives the main
+  practical benefit (a change to the installer never recalculates) with no new idea.
+- **The i5 is protected another way.** After an engine change, or when long-running methods make a rebuild costly,
+  the rebuild is done once on the 3900X and the i5's PROD takes the result by U10 (software and data from the
+  3900X PROD's backup). Its job then finds nothing to make again. The lines say where they were computed, which is
+  true. Requirement to keep: **a tree reuses computed science it receives when the software and the accepted
+  results match; its job makes only what is missing.**
+
+If a change to plumbing alone is ever wanted while trees hold a long forward record, the question can be reopened
+then, with turn 8's design as the starting point. If the reviewer disagrees, this goes to the owner as a trade-off.
+
+#### 7. Identity and settings (G08, G10, TPC-05, TPC-07)
+
+**ZC-10. Identity. Q1.** What identity is for: a ZIP's name and manifest say where it came from; a line says where
+it was computed; a backup is put back only into the environment it was made of. My recommendation:
+
+- **The PC's name is taken from Windows** (the `COMPUTERNAME` the owner's own script already uses). No setting.
+- **An instance name is the owner's, optional, one short word in the settings file.** It is needed only where two
+  trees of one role share a PC or a backup folder. Absent: `PROD_3900X_20261210_203000_after_job.zip`. Present:
+  `PROD_3900X_TEST2_20261210_203000_after_job.zip`. I prefer this to a generated identifier (unreadable, and a
+  hand-copied tree would carry it anyway) and to identity by path (changes on every move). **No scheme can tell a
+  moved tree from a copied one by itself;** only the owner knows, and a name he writes is the plain way to say it.
+- **Each line gains the PC's name and nothing else.** Role and folder stay as they are; the instance name goes in
+  the ZIP's name, its manifest and the job log, not in every line. Old lines read as "PC not recorded".
+- **A tree's backup folder is its own.** Two trees must not share one unless their names differ; and a backup is
+  never written over even then (v0.4's point about two backups of one name at one moment stands; an exclusive
+  create of the unfinished file closes it).
+
+**ZC-11. The settings file names the computer it was written for. ENHANCEMENT, small.** Today a tree refuses to run
+if its settings file does not name the folder it lies in. That guard goes with the path map, and v0.4 rightly keeps
+only the role ending. But a new accident becomes possible: settings that travel. A backup holds its tree's
+`ENVIRONMENT.ini` (F6), and a moved folder keeps its own. A PROD unpacked or moved onto the i5 would start with the
+3900X's `workers = 10` and the 3900X's backup folder unless the owner remembers to rewrite the file first. One line,
+`computer = 3900X`, checked against Windows at every start, turns that into a plain refusal: "this settings file was
+written for 3900X and this is another PC; write it again from the example." It also reminds him to rebuild `.venv`
+after a move between PCs. Cost: one line and one check in the settings reader, which is being rewritten anyway. It does
+not catch a copy made on the same PC; nothing simple does (ZC-10).
+
+#### 8. Reliability (U13, U14, TPC-02)
+
+**ZC-12. An install or copy that began and did not finish keeps the tree locked. NEEDED before any Scheduled Task.**
+v0.4's U14 asks to "identify incomplete operation". The lock already does that when the command is killed (F7). But
+when an install fails with an error after copying has begun, the lock is released today, and the advice printed is
+to run the install again. With a person at the keyboard that is fine. With a Scheduled Task it is not: the next
+unattended job could run on a mix of old and new software, and might make everything again with it. Requirement: once a
+receiving operation has changed anything in a tree, the tree's lock stays until that operation has finished or the
+owner has put the tree back; the lock file's line says which operation. The means exist (the lock is already kept
+on purpose in other cases). Running the same install again remains the ordinary repair, because the plan is the
+difference that is left; that also answers U13.
+
+**ZC-15. Checking a ZIP: a small manifest and an exact member list.** TPC-02 lists many name hazards to test for
+(aliases, reserved device names, trailing dots, streams, links). For ZIPs the project writes itself, one rule is
+both simpler and stronger: every release and every new backup carries a small manifest (what it is, role, PC,
+instance, when made, the release it holds, each game's last draw, and its member list), and a reader refuses any
+ZIP whose members are not exactly that list, each a plain relative path (today's check, F6). Anything odd is then
+refused for being unlisted, without a catalogue of odd cases. CRC and the flags do the rest, as v0.4 says. The
+manifest is also what lets a backup be recognised without its settings file (ZC-16) and what ZC-03 prints.
+
+#### 9. Other points
+
+**ZC-13. G15 is already met.** The first draw of each game and the other fixed definitions are in
+`src/methods/_common/game_profiles.py`, an engine file inside the engine's fingerprint (F3). They travel with every
+install, and a change to them makes everything again. Nothing is "represented as data", and nothing needs building.
+I suggest G15 becomes a rule to keep: fixed scientific definitions stay in engine code; they are never moved into
+`source_data`, a settings file or a ZIP's data.
+
+**ZC-14. A complete environment on any PC. NEEDED for U02 on the i5, and Q4.** Establishment must be able to end
+with a complete Python environment from ready-made packages alone. Today it cannot on the i5 (F9). The script is the
+owner's own general one, so the choice is his.
+
+**ZC-16. Restoring and moving by hand. Manual procedure, rehearsed; a helper POSTPONED.** I agree with the owner's
+preference for U12 and would apply it to U11 as well. Putting a QA or PROD back is: rename the damaged folder aside,
+unpack its backup into a folder of the right name, rebuild `.venv`, run the job without fetching. Nothing in that is
+destructive, and the tree's own first job checks the results and the software. What is NEEDED is only that nothing
+ties a backup to a path any more: today's check refuses a backup whose settings name another folder (F6), which
+would refuse every restore after a move. The manifest's role and names take its place. A helper that makes those
+few steps for him can be added later if the rehearsal shows the steps are error-prone.
+
+**Small points, with no row unless the reviewer wants one:**
+
+- Bringing a retired method back: POSTPONE. It stays what it is today, the owner deleting `I_AM_RETIRED` by hand in
+  a tree, and he removes the retirement in DEV as well so that a later release does not retire it again.
+- Package versions are not pinned between PCs: POSTPONE. Forecasts and scores use exact arithmetic; the job log
+  already records the versions; v0.4 promises no equality of reports across versions.
+- A fresh PC's own prerequisites belong in the manual's establishment steps, not in a mechanism: the same Python
+  line as the other trees, Chrome for the updater, and the owner's first fetch there done by hand.
+- Section 8, step 3 says "only necessary scientific recalculation on the 3900X". With ZC-08 that is one full
+  rebuild in each of its three trees; v0.5 should say so plainly.
+
+#### 10. Questions for the owner
+
+Four, in the order I think they matter. The reviewer may wish to comment on each before he answers.
+
+**Q1. Do you actually intend two trees of the same role on one PC (for example two PRODs on the 3900X)?**
+Why it matters: it decides whether an instance name is something every tree must have, or an optional word for a
+rare case (ZC-10). Recommendation: say what you really foresee. If the answer is "not now", the name is optional
+and nothing more is built for that case; a second PROD on one PC still works whenever you want one, by giving it a
+name and its own backup folder. Options: (a) not now: optional name; (b) yes, soon: every tree is named.
+
+**Q2. Should the i5's PROD begin as a copy of the 3900X's PROD, or with a forward record wholly its own?**
+Why it matters: it is a scientific choice (ZC-06). As a copy (way A) it starts with the same second OV-1 series
+and the same "made before" marks as the 3900X's PROD, calculates almost nothing on the i5, and its old lines say
+they were computed on the 3900X. Begun on its own (way B) it calculates everything on the i5, every past forecast
+reads "after", and its second series starts from its first day there. Recommendation: (a) a copy. The two PRODs are
+the same science on the same draws in either case and are never pooled, so a separate start buys no extra evidence
+and costs a full calculation on the slow PC. Options: (a) a copy, and way B is not built; (b) its own start, and
+way B is built as well.
+
+**Q3. Which code should do the receiving (R10, which you reopened)?**
+Why it matters: reliability when a PC has no DEV, no tree yet, or an old installer. Recommendation: (b) below,
+your own suggestion, for the reasons in ZC-04. Options: (a) only the installer already in the tree; (b) the
+installer that comes with the release, started after a small fixed check, the same way for a first tree and for
+every update; (c) a separate small helper kept beside the ZIPs.
+
+**Q4. The Python packages: one short list for the project, or your general list?**
+Why it matters: on the i5 your script cannot finish today, because it insists on ready-made packages there and one
+package in its list of 39 had none when it was tried (entry 646); the project itself uses four (F9).
+Recommendation: (a). Options: (a) the project's trees install only what the project and its tests use, from
+ready-made packages on every PC; your other tools are installed your own way where you want them; (b) keep one
+general list, and remove from it whatever has no ready-made form; (c) leave the script as it is and allow
+building from source on the i5 too, which needs Microsoft's compilers there.
+
+#### 11. Next
+
+For the reviewer, turn 2: an answer to each row (AGREED, or OPEN with the objection), and any row of its own. I
+have tried to keep to requirements; where a row names a mechanism (a manifest, a `computer` line, a kept lock) it
+is to make the requirement concrete, and the mechanism itself is for the specification. When rows ZC-01 to ZC-07
+are settled, U02 and U03 to U08 are largely settled with them, and I suggest we then walk those use cases once, end
+to end, as the owner will perform them (make a release; install it in QA; install it in a PROD; make the i5's
+first PROD), before turning to the rest.
+
+Signed: Claude web chat (Fable), 8 December 2026.
+
+END.
