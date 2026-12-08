@@ -18038,3 +18038,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Not authorised:** anything on the owner's PC. Next: the reviewer's code review; then, each on his GO,
   TASK_T046, the installs, his real first fill; and his pause-point of entry 842.
 - Next numbers: EX_334 (Claude's); entry 844; RAT-158; task T046.
+
+## 844. 8 December 2026, 16:15 - OWNER: the test plan comes before the installs; waiting for the reviewer
+
+- **The owner (16:14), on Claude's reading of entry 842's timing:** "I meant before the installs (which would form
+  an initial part of any test plan unless there are a range of pre-install qualification tests which are then
+  the initial part of a test plan) ? lets wait for chatgpt."
+- **So:** the consolidated operational test plan is agreed by both AIs and put to him **after the reviewer's code
+  review of the RAT-157 build and before RAT-157's installs.** There are pre-install qualification tests, so they
+  form the plan's first part: TASK_T046 on Windows by the local runner (the suite, timed; a scratch copy of
+  DEV's results made again in full and compared, science SAME and reports SAME). Then the installs of DEV, QA
+  and PROD; then his real first fill in a throwaway tree; then the functions already in use (with their earlier
+  evidence) and the ZIP requirements as they are settled.
+- **Claude's reading, to confirm with him when the plan is drafted:** T046 is therefore not asked for until the
+  plan is agreed, so that it is run as the plan's first step and not ahead of it.
+- **Now:** nothing until the reviewer's code review of commit `8d640379` comes back.
+- Next numbers: EX_334 (Claude's); entry 845; RAT-158; task T046.

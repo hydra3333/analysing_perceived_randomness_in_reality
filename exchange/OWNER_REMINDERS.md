@@ -898,6 +898,6 @@ Each function is marked as already qualified (with its evidence), needing a regr
 qualification. Manual procedures are included. Successful testing is not repeated without need. Both AIs agree
 the plan before it is put to him, and it is kept up to date as the remaining ZIP requirements and their design
 are settled. It does not interrupt or widen the RAT-157 build.
-When: after RAT-157's build has the reviewer's pass and the owner's acceptance, before the ZIP side project
-resumes; Claude asks him then whether he wants it before or after RAT-157's own qualification and installs.
-Status: OPEN. Decision log entry 842.
+When: after the reviewer's code review of RAT-157's build and before RAT-157's installs (the owner, entry
+844); RAT-157's pre-install qualification, TASK_T046, is the plan's first part.
+Status: OPEN. Decision log entries 842 and 844.
