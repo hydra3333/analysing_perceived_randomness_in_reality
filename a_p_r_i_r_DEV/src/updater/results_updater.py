@@ -540,9 +540,10 @@ class Store:
         if signs:
             raise Refused(f"{self.game}: this tree holds no results file and no ledger, but it has held this "
                           f"game before (found: {', '.join(str(sign) for sign in signs)}). The updater does not "
-                          "rebuild a lost history by itself. Restore source_data from a backup; or, to start "
-                          "this game afresh on purpose, first move what was found out of the tree (see "
-                          "OPERATIONS_MANUAL.md section 9). Nothing was fetched or changed.")
+                          "rebuild a lost history by itself. Restore source_data from a backup, or put the "
+                          "tree right as OPERATIONS_MANUAL.md section 9 says; to start this game afresh on "
+                          "purpose, ask first (the list above names only the first sign of each kind). "
+                          "Nothing was fetched or changed.")
         return EMPTY
 
     def create_ledger(self, row: dict) -> None:

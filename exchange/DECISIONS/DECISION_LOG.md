@@ -18392,3 +18392,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the wording-only commit and its suite; H-1 refreshed; TASK_T046 drafted for the reviewer. The owner is out
   this evening (an Oz Lotto draw, 1712, tonight); nothing runs on his PC.
 - Next numbers: EX_334 (Claude's); entry 858; RAT-160; task T046.
+
+## 858. 8 December 2026, 19:05 - The wording-only commit before phase A (the owner's GO, entry 857)
+
+- **Made in the cloud on Opus, on the owner's GO for "the next task" (entry 857; the test plan's question 4).**
+  Wording only; no behaviour changed. (1) The updater's REFUSED message for a tree that has lost its results: no
+  longer "first move what was found out of the tree", but put the tree right as the manual's section 9 says, and
+  ask first before starting a game afresh on purpose, since the list names only the first sign of each kind. (2)
+  The manual's section 9, DEV's README and the specification's section 13 (BR-B01): "none of them accepts" and
+  "refuses exactly what the updater refuses" narrowed to the shared check of the ledger's last line; the updater's
+  other checks are its own. The third item of question 4, the example settings file's comment (M65-03), was
+  already done (entry 816).
+- **Tests:** 1253 OK (4 skipped, Windows-only), 948 s in the cloud, on these bytes. **Fingerprints:** the engine
+  unchanged `0938c84ea0ed`; the updater `b8c1c4a1f929` to `cfed122a9c44`; the reporting part unchanged; the
+  launchers `7ec1774e2bdf` to `f975c9a7b150`. No recalculation follows from it. Coding practices met.
+- **For the reviewer to read before T046** (with the drafts of T046 and T047). DEV's software for phase A is then
+  pinned at this commit.
+- Next numbers: EX_334 (Claude's); entry 859; RAT-160; task T046.

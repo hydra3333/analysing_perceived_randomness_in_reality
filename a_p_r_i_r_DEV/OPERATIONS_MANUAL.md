@@ -1104,9 +1104,10 @@ pair before it fetches anything. When they are not a pair that agrees it stops, 
 nothing: it never repairs, rolls back or deletes. **Every file is evidence until you have decided; do not delete,
 rename or edit anything first.** The other game is not affected, and if its update was done earlier in the same
 run it stands. The research job, the reports and the copies between trees read the results through the engine's
-reader, which makes the very same check of the ledger's last line (one piece of code, used by both): what the
-updater does not accept, none of them accepts. So a ledger line cut short by an interrupted update stops that game
-in a job run with `--no-update` too, and nothing is computed from the results file beside it.
+reader, which makes the very same check of the ledger's last line (one piece of code, used by both): a ledger
+the updater refuses for its last line, none of them accepts. (The updater's other checks, of its folders, of what
+it fetched and of every draw in the series, are its own.) So a ledger line cut short by an interrupted update stops
+that game in a job run with `--no-update` too, and nothing is computed from the results file beside it.
 
 1. **Make a backup now:** `Backup.bat`. It keeps `source_data` as it is, the odd files included.
 2. **Read the message and look in `source_data`.** What you find says what most likely happened:
