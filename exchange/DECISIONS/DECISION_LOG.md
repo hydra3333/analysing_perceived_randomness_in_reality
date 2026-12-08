@@ -18590,3 +18590,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   reports are certified by what they were made from), noted for phase E.
 - Next: the reviewer's review of T047 r0; then the owner's GO. No other PC GO.
 - Next numbers: EX_334 (Claude's); entry 869; RAT-160; task T048.
+
+## 869. 9 December 2026, 09:11 - The reviewer's CONDITIONAL TASK PASS of T047 r0; r1 made
+
+- **The reviewer:** `exchange/ChatGPT_TASK_T047_r0_Review_v0_1_20261209.md` (commit `38f3efcc`): CONDITIONAL TASK
+  PASS; the four choices of entry 868 accepted; entry 867 implemented correctly; a focused r1 asked: T47-B01, B02,
+  C01, C02, C03. No PC GO; ZIP parked.
+- **r1** (`inbox/TASK_T047.md` and `inbox/TASK_T047_gate.py`; r0's steps and order unchanged, checks added inside
+  them):
+  - T47-B01: the program's snapshot and lock walks fail closed (os.walk with onerror, as the backup's); the
+    snapshot's scope stated (all but .venv, caches and the lock; transitory_data included).
+  - T47-B02: the cut is one contiguous prefix, checked literally (0 < kept < all; every kept draw before the day,
+    every one left out on or after it; upward by one; the last before the usual start); step 59 expects the two
+    source pairs exactly as REPORT_T046 step 12 gave them, ledgers included, a difference a STOP for review; step 60
+    checks the "empty" set again; `C_empty`, `C_behind` and `kept` are kept until phase C is done and reviewed, only
+    `A3` may go after this review.
+  - T47-C01: a new check (`flagged`) shows Retire.bat itself writing each flag at the last draw + 1 and changing no
+    forecast or score line; the claim is narrowed: the three trees share their last draws, so each tree's own
+    boundary rests on the suite's tree-moves test that passed on Windows in T046.
+  - T47-C02: step 46 makes DEV's backup first, as the manual says; after the remedies of steps 40 and 46, PROD is
+    shown unchanged against step 37 in every part, DEV's software, I_AM_INSTALLABLE flags, settings and other files
+    as before, no lock; the copies are called re-seeding, not rollback; claims narrowed to the parts named.
+  - T47-C03: section 2A runs to step 61; each of the seven environments is recorded by its own Python (a new
+    command, `packages`: version, distributions and the SHA-256 of their list, key packages, the script's own
+    package list) and its logs' warn and error lines shown for Observations; every job, own or a command's, must
+    show its `--no-update` line.
+- Tried again in the cloud with the same sequence and the added checks: every command as expected.
+- Next: the reviewer's focused recheck of r1; then the owner's GO. No other PC GO.
+- Next numbers: EX_334 (Claude's); entry 870; RAT-160; task T048.

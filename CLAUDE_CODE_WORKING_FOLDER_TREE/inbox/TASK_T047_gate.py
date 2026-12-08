@@ -8,12 +8,15 @@ What this file is for
     - identity: the four full fingerprints of a scratch copy of DEV's software, against FINGERPRINTS;
     - settings: a scratch tree's settings file names its role and six places, all under D:\\DELETE_ME, in the form
       the scratch trees use (rulebook v0.10 section 2A item 5);
+    - packages: the record of a scratch tree's own Python environment, run by that Python;
     - snapshot and compare: what a tree holds, part by part (PARTS: its software; the methods' flags IN_PLACE_SINCE
       and I_AM_RETIRED; the flags I_AM_INSTALLABLE that mean something in DEV only; its accepted results; its
       computed science; its reports; its settings; its records; anything else), as the SHA-256 of every file, so
       that a copy, a restore or a job can be shown to have changed exactly what it should. The reports are a part
       of their own because every job makes them again (their made-at marks), so a copy's job changes them even when
-      it computes nothing;
+      it computes nothing. A snapshot takes every file of the tree but its .venv, Python's caches and the lock
+      (records\\TREE.lock, looked at apart), transitory_data included, as a backup does; a folder it cannot list
+      stops it (os.walk with onerror), as it stops a backup;
     - invented: invented results (the fixtures' seeded generator; never a real draw) written into a scratch tree
       that has no tests of its own (QA or PROD), by the code of the scratch DEV tree;
     - method-files and retired: a retired method's forecast and score lines in a tree, before and after a job, so
@@ -25,8 +28,9 @@ What this file is for
     - newest: the newest backup in a backup folder whose name ends as given;
     - no-lock: no TREE.lock anywhere in the task's folder;
     - fresh: what A4's two trees hold (no results, research or records; the "behind" set its two pairs alone);
-    - cut: A4's "behind" set: each game's accepted results copied by reading from the real DEV tree, cut at the last
-      draw dated before a given day, shown to be the exact first lines of DEV's file, and given a ledger of one INIT
+    - cut: A4's "behind" set: each game's accepted results copied by reading from the real DEV tree, cut before the
+      first draw dated on or after a given day (one contiguous prefix: every draw kept dated before that day, every
+      draw left out on or after it), shown to be the exact first lines of DEV's file, and given a ledger of one INIT
       line marked plainly as made for this test; then the tree's own reader is shown to accept each pair.
     It prints counts, draw numbers, dates and SHA-256s only: never a draw's drawn numbers, a forecast or a score. It
     writes only under D:\\DELETE_ME\\ (the files and trees named on its command line; any account of a fault in
@@ -40,9 +44,14 @@ How it is run (TASK_T047.md gives each command in full; always <DEV's python.exe
                                                 each part named (comma-separated) compared between two snapshots
     invented <software> <tree> <draws>          invented results through each game's first draw + <draws>
     method-files <tree> <family/variant> <file> a method's forecast and score lines in each game, kept in <file>
+    flagged <file before> <file after>          Retire.bat itself: the flag at the tree's own next draw, every
+                                                forecast and score line as it was
     retired <file before> <file after> <dropped>
                                                 the retirement applied: the forecasts kept are the first lines of
                                                 those before, <dropped> fewer; the scores as they were
+    packages <tree>                             (run by the tree's own Python) the environment it is: version,
+                                                distributions and their list's SHA-256, key packages, the
+                                                environment script's own package list
     pairs <tree> [--fault GAME]                 each game's pair accepted, but for the game named, whose last line is
                                                 expected to be at fault
     cut-ledger <tree> <game>                    cut the ledger's last line short (a fault planted on purpose)
@@ -120,6 +129,12 @@ USUAL_MONTHS_BACK = 5
 
 class NotAsExpected(Exception):
     """A check that did not hold: exit code 1."""
+
+
+def not_listed(fault: OSError):
+    """os.walk passes over a folder it cannot list unless told otherwise: raise the fault instead, so that a snapshot
+    or a search for locks never silently lacks part of a tree (as research.backup.files_to_back_up does)."""
+    raise fault
 
 
 def sha256(data: bytes) -> str:
@@ -223,7 +238,7 @@ def snapshot(tree: Path, output: Path) -> None:
     if not tree.is_dir():
         raise NotAsExpected(f'{tree} is not a folder.')
     parts = {name: {} for name in PARTS}
-    for folder, folders, files in os.walk(tree):
+    for folder, folders, files in os.walk(tree, onerror=not_listed):
         folders[:] = sorted(name for name in folders if name not in LEFT_OUT)
         for name in sorted(files):
             relative = (Path(folder) / name).relative_to(tree).as_posix()
@@ -334,6 +349,58 @@ def retired(before: Path, after: Path, dropped: int) -> None:
     print('RETIREMENT CHECK: PASS')
 
 
+def flagged(before: Path, after: Path) -> None:
+    """Retire.bat itself, from two kept method-files: before it the method was not retired; after it, in each game,
+    it is retired from that tree's own next draw (the last draw on file + 1) and its forecast and score lines are
+    exactly as they were (Retire.bat writes the flag and changes nothing else of them). Prints each game's lines,
+    then FLAG CHECK: PASS, or FLAG CHECK: FAIL (NotAsExpected)."""
+    one = json.loads(helper.inside_scratch(before).read_text(encoding='utf-8'))
+    two = json.loads(helper.inside_scratch(after).read_text(encoding='utf-8'))
+    problems = []
+    for game_id in GAMES:
+        a, b = one['games'][game_id], two['games'][game_id]
+        want = a['last_draw'] + 1
+        same = a['forecasts'] == b['forecasts'] and a['scores'] == b['scores']
+        print(f'{game_id}: last draw on file {a["last_draw"]}; retired from draw {b["retired_from"]} (want {want}); '
+              f'forecast and score lines unchanged: {"yes" if same else "NO"}')
+        if a['retired_from'] is not None or b['retired_from'] != want or b['last_draw'] != a['last_draw']:
+            problems.append(f'{game_id}: not retired from the tree\'s own next draw by this command')
+        if not same:
+            problems.append(f'{game_id}: the forecast or score lines changed')
+    if problems:
+        print('FLAG CHECK: FAIL')
+        raise NotAsExpected('; '.join(problems))
+    print('FLAG CHECK: PASS')
+
+
+def packages(tree: Path) -> None:
+    """Record the Python environment that runs this command, which must be the scratch tree's own: its version and
+    prefix, how many distributions it holds, the SHA-256 of their sorted name==version list, the versions of the
+    packages the science and the reports use, and the newest package list the tree's own environment script wrote
+    (transitory_data\\dependency_snapshots\\environment_*.txt: its name and SHA-256). Reads only; installs nothing.
+    Prints ENVIRONMENT RECORDED, or STOP if this Python is not the tree's own."""
+    import importlib.metadata as metadata
+    tree = helper.inside_scratch(tree)
+    if os.path.normcase(os.path.realpath(sys.prefix)) != os.path.normcase(os.path.realpath(tree / '.venv')):
+        raise NotAsExpected(f'this Python ({sys.prefix}) is not the tree\'s own ({tree / ".venv"})')
+    found = sorted(f'{(item.metadata["Name"] or "").lower()}=={item.version}' for item in metadata.distributions())
+    print(f'Python {sys.version.split()[0]} at {sys.prefix}')
+    print(f'distributions: {len(found)}; SHA-256 of their sorted name==version list '
+          f'{sha256(chr(10).join(found).encode("utf-8"))}')
+    versions = []
+    for name in ('numpy', 'scipy', 'pandas', 'xlsxwriter', 'psutil', 'pywin32'):
+        try:
+            versions.append(f'{name} {metadata.version(name)}')
+        except metadata.PackageNotFoundError:
+            versions.append(f'{name} absent')
+    print('; '.join(versions))
+    folder = tree / 'transitory_data' / 'dependency_snapshots'
+    lists = sorted(folder.glob('environment_*.txt')) if folder.is_dir() else []
+    print(f'the environment script\'s package list: ' + (f'{lists[-1].name}, SHA-256 {sha256(lists[-1].read_bytes())}'
+                                                       if lists else 'none found'))
+    print('ENVIRONMENT RECORDED')
+
+
 def pairs(tree: Path, fault: str | None) -> None:
     """Put each game's results file and ledger in a scratch tree to the tree's own check of the ledger's last line
     (research.reader.accepted_last_line, of the tree's own src). Prints each game's result; then PAIRS: AS EXPECTED
@@ -395,7 +462,7 @@ def no_lock(task_folder: Path) -> None:
     """Every TREE.lock in any folder of the task folder (.venv and caches left out): none, then NO LOCK: PASS."""
     task_folder = helper.inside_scratch(task_folder)
     found = []
-    for folder, folders, files in os.walk(task_folder):
+    for folder, folders, files in os.walk(task_folder, onerror=not_listed):
         folders[:] = sorted(name for name in folders if name not in LEFT_OUT)
         found += [str(Path(folder) / name) for name in files if name == 'TREE.lock']
     print(f'locks in {task_folder}: {found}')
@@ -462,32 +529,33 @@ def cut(real_dev: Path, tree: Path, before: str) -> None:
         ledger = (Path(real_dev) / 'source_data' / LEDGER_NAME.format(game=game_id)).read_bytes()
         dev_line = accepted_last_line(ledger, raw)
         print(f'{game_id}: DEV\'s accepted results: draws {dev_line["first_draw"]} to {dev_line["last_draw"]}, '
-              f'{dev_line["draw_count"]} draws, version {dev_line["version"]}, SHA-256 {sha256(raw)}')
+              f'{dev_line["draw_count"]} draws, version {dev_line["version"]}, SHA-256 {sha256(raw)}; its ledger\'s '
+              f'SHA-256 {sha256(ledger)}')
         lines = raw.split(b'\r\n')
         if lines[-1] != b'' or not lines[0].startswith(b'Draw_Number,Date,'):
             raise NotAsExpected(f'{game_id}: DEV\'s results file is not CRLF lines under its header')
         rows = [line.split(b',') for line in lines[1:-1]]
-        kept = [row for row in rows if datetime.date.fromisoformat(row[1].decode('ascii')) < cutoff]
-        count = len(kept)
+        dates = [datetime.date.fromisoformat(row[1].decode('ascii')) for row in rows]
+        # The cut is one contiguous prefix: the rows before the first row dated on or after the cut day.
+        count = next((index for index, day in enumerate(dates) if day >= cutoff), len(rows))
         cut_raw = b'\r\n'.join(lines[:1 + count]) + b'\r\n'
         target = tree / 'source_data' / RESULTS_NAME.format(game=game_id)
         target.write_bytes(cut_raw)
         back = target.read_bytes()
-        numbers = [int(row[0]) for row in kept]
-        last_date = datetime.date.fromisoformat(kept[-1][1].decode('ascii')) if kept else None
+        numbers = [int(row[0]) for row in rows[:count]]
+        last_date = dates[count - 1] if count else None
+        first = get_profile(game_id).first_draw
         checks = {'read back as written': back == cut_raw,
                   'exactly the first lines of DEV\'s file': raw.startswith(back),
-                  'not empty': count > 0,
-                  'upward by one from the game\'s first draw': numbers == list(range(get_profile(game_id).first_draw,
-                                                                                    get_profile(game_id).first_draw
-                                                                                    + count)),
-                  'the next draw of DEV\'s file is dated on or after the cut day':
-                      count == len(rows) or datetime.date.fromisoformat(rows[count][1].decode('ascii')) >= cutoff,
-                  f'its last draw dated before {cutoff}': last_date is not None and last_date < cutoff,
+                  'some draws kept and some left out (0 < kept < all)': 0 < count < len(rows),
+                  f'every draw kept dated before {cutoff}': all(day < cutoff for day in dates[:count]),
+                  f'every draw left out dated on or after {cutoff}': all(day >= cutoff for day in dates[count:]),
+                  'the draws kept run upward by one from the game\'s first draw':
+                      numbers == list(range(first, first + count)),
                   f'its last draw dated before the usual start {start}': last_date is not None and last_date < start}
         print(f'{game_id}: the cut file: draws {numbers[0] if numbers else None} to {numbers[-1] if numbers else None}'
-              f', {count} draws, the last dated {last_date}; {len(rows) - count} of DEV\'s draws left out; SHA-256 '
-              f'{sha256(back)}')
+              f', {count} draws, the last dated {last_date}; {len(rows) - count} of DEV\'s draws left out, the first '
+              f'of them dated {dates[count] if count < len(rows) else None}; SHA-256 {sha256(back)}')
         for name, held in checks.items():
             print(f'{game_id}:   {name}: {"yes" if held else "NO"}')
         if not all(checks.values()):
@@ -541,6 +609,10 @@ def main(arguments) -> int:
     command.add_argument('before', type=Path)
     command.add_argument('after', type=Path)
     command.add_argument('dropped', type=int)
+    command = commands.add_parser('flagged')
+    command.add_argument('before', type=Path)
+    command.add_argument('after', type=Path)
+    commands.add_parser('packages').add_argument('tree', type=Path)
     command = commands.add_parser('pairs')
     command.add_argument('tree', type=Path)
     command.add_argument('--fault', choices=GAMES, default=None)
@@ -574,6 +646,10 @@ def main(arguments) -> int:
             method_files(given.tree, given.method, given.file)
         elif given.command == 'retired':
             retired(given.before, given.after, given.dropped)
+        elif given.command == 'flagged':
+            flagged(given.before, given.after)
+        elif given.command == 'packages':
+            packages(given.tree)
         elif given.command == 'pairs':
             pairs(given.tree, given.fault)
         elif given.command == 'cut-ledger':

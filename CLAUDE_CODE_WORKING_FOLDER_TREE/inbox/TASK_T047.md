@@ -1,8 +1,14 @@
 # TASK_T047 - RAT-158's Windows qualification, A3 and A4: the tree commands in scratch trees; the two trees for phase C
 
-**Task ID:** T047. **Version:** r0, for the reviewer. **Date:** 9 December 2026. **Author:** the Claude web chat (on
-Opus). **Rulebook v0.10** (step 1 checks), including section 2A items 3, 5 and 7. **Section 2A applies to steps 2 to 60,
-in the new folder `D:\DELETE_ME\a_p_r_i_r\T047`.**
+**Task ID:** T047. **Version:** r1, for the reviewer's focused recheck. **Date:** 9 December 2026. **Author:** the
+Claude web chat (on Opus). **Rulebook v0.10** (step 1 checks), including section 2A items 3, 5 and 7. **Section 2A
+applies to steps 2 to 61, in the new folder `D:\DELETE_ME\a_p_r_i_r\T047`.** r1 makes the corrections of the reviewer's
+CONDITIONAL TASK PASS of r0 (`exchange/ChatGPT_TASK_T047_r0_Review_v0_1_20261209.md`, commit `38f3efcc`): T47-B01 (the
+snapshot and lock walks fail closed; the snapshot's scope stated), T47-B02 (the cut a literal contiguous prefix; the
+source pairs' identity against TASK_T046's; phase C's evidence kept), T47-C01 (Retire.bat itself shown to change no
+line; the claim narrowed), T47-C02 (DEV's backup first; PROD and DEV shown as they should be after each remedy) and
+T47-C03 (section 2A to step 61; each environment recorded; `--no-update` seen in every job). r0's steps and their order
+are unchanged; checks are added inside them.
 
 **Purpose.** Phase A, parts A3 and A4, of the consolidated operational test plan (RAT-159,
 `exchange/Claude_Consolidated_Operational_Test_Plan_v0_4_20261208.md`, with the reviewer's consensus of decision log
@@ -14,8 +20,15 @@ and 865: DEV's last commit `14bfffff`, launchers `107a2541816a`. A1 and A2 passe
   `Copy_From_PROD.bat` software, data and both into QA and data into DEV, `Retire.bat`, `Backup.bat`, `Restore.bat` of
   QA and of PROD, `Who_Uses.bat`, `diagnose.py` once, and the remedies of the manual's section 9 ("When the results
   updater says the results files do not agree") as they are written. Before each copy the trees are made to differ, so
-  that the copy must replace something; after it a program shows, part by part and byte by byte, that what the scope
-  names is now PROD's, that the rest is the destination's own, and that PROD is unchanged.
+  that the copy must replace something; after it a program shows, part by part and byte by byte, that the parts the
+  scope names are now PROD's, that the other parts named at that step are the destination's own, and that PROD is
+  unchanged. (A job remakes reports and records and may set flags, so only the parts named are claimed.) **The
+  retirement's claim is bounded [T47-C01]:** the three trees here share the same last draws, so this run cannot tell
+  each tree's own next draw from a common one. That each tree retires from its own next draw rests on the suite's
+  `test_a_method_is_retired_in_every_tree_that_has_it_from_that_trees_own_next_draw_after_a_backup_of_each`
+  (`tests/test_research_tree_moves.py`; QA two draws ahead of DEV), which passed on Windows in TASK_T046. This task
+  shows Retire.bat writing each flag at the last draw + 1 and changing no line, and each job dropping only what lies
+  from there on.
 - **A4, the two throwaway trees for phase C** (the owner's own runs of the results updater, later, on his word): the
   "empty" set (DEV's pinned software, its own settings and Python, and nothing else) and the "behind" set (the same,
   with each game's real accepted results copied from the real DEV tree by reading and cut at its last draw dated before
@@ -40,10 +53,12 @@ lock** (rulebook 2A item 6); the commands start and end their own workers.
 
 **Faults planted on purpose, and the one planted refusal.** Steps 39, 46 and 47 cut a ledger's last line short in a
 scratch tree, as an update stopped while writing it would leave it; this task's program shows the fault and, after the
-manual's remedy, that it is gone. **No command of the system is run on a planted fault**, so none refuses: the remedies
-(`Backup.bat`, `Copy_From_PROD.bat`, `Restore.bat`) do not read the faulty pair of the tree they put right. The one
-refusal planted on purpose is at step 43, of the second kind the rulebook allows (section 2A item 5 (ii)): a launcher in
-a tree set aside by a restore, whose folder name no longer ends with its role.
+manual's remedy, that it is gone. **No research, report or update command is launched to consume a damaged pair.** The
+recovery commands (`Backup.bat`, `Copy_From_PROD.bat` from a sound PROD, `Restore.bat`) run against the damaged tree and
+are expected to succeed: they back it up as it is or replace its pair, and never accept the damaged one. The copy into
+QA or DEV re-seeds that tree from PROD; it is not a rollback to the tree's own earlier state. The one refusal planted on
+purpose is at step 43, of the second kind the rulebook allows (section 2A item 5 (ii)): a launcher in a tree set aside
+by a restore, whose folder name no longer ends with its role.
 
 **Programs.** The scratch trees' own launchers, each with its tree's own Python; `diagnose.py` with the scratch DEV
 tree's own Python; and, with DEV's Python as the interpreter only (section 2A item 7(b), `-I -B`, every working folder,
@@ -88,7 +103,10 @@ never ends it, and starts nothing else of this task while it runs.
 (`snapshot`, `compare`): `software` (`src` but its flags, and the launchers, environment scripts and manual at the
 root), `flags` (`IN_PLACE_SINCE`, `I_AM_RETIRED`), `installable` (`I_AM_INSTALLABLE`, DEV's alone), `source_data`,
 `science` (`results\research` but its reports), `reports` (made again by every job: their made-at marks), `settings`,
-`records` (the lock apart), `other`. "ALL" below is
+`records` (the lock apart), `other` (`transitory_data` among it, where the environment scripts keep their package
+lists). **The snapshot's scope [T47-B01]:** every file of the tree but its `.venv`, Python's caches and
+`records\TREE.lock` (looked for apart, by `no-lock`), as a backup takes them; a folder that cannot be listed stops it
+(and `no-lock`) with a fault, as it stops a backup, never a silent omission. "ALL" below is
 `software,flags,installable,source_data,science,reports,settings,records,other`.
 
 Run each command in Git Bash exactly as written, starting from MAIN. **One command at a time:** in a step with more than
@@ -100,11 +118,15 @@ above; `<time>` stands for a date and time and `<n>` for a number. **These lines
 beginning `STOP:`, `REFUSED` (but at step 43), `THE JOB STOPPED`, `THE RUN STOPPED`, `THE TREE WAS NOT CREATED`, `THE
 COPY DID NOT FINISH`, `A STOP is a STOP` or `WARNING`; the lines `IDENTITY: DIFFERENT`, `SETTINGS CHECK: FAIL`,
 `COMPARE: NOT AS EXPECTED`, `RETIREMENT CHECK: FAIL`, `PAIRS: NOT AS EXPECTED`, `NO LOCK: FAIL`, `FRESH CHECK: FAIL`,
-`OUTSIDE: CHANGED`; any exit code but 0 (but at step 43). On a STOP: leave the scratch folder exactly as it is, run
-nothing more, and go to step 62 (the report). Nothing is run again.
+`FLAG CHECK: FAIL`, `OUTSIDE: CHANGED`; any exit code but 0 (but at step 43). **Every research job, a tree's own or one
+a command starts, must print `About to work: POWERBALL, OZLOTTO (results updater left out: --no-update)`** [T47-C03]: a
+job without that line is a STOP. On a STOP: leave the scratch folder exactly as it is, run nothing more, and go to step
+62 (the report). Nothing is run again.
 
 - **What goes into the report:** every step's command, exit code and whole output, exactly as printed, but for the
-  environment steps (the lines `tail` shows). The files stay in the scratch folder.
+  environment scripts' own output (the lines `tail` and `grep` show; the whole logs stay in `kept`). The report does not
+  claim that every warning of an environment script was seen beyond what `grep` shows. The files stay in the scratch
+  folder.
 
 ## Steps
 
@@ -121,7 +143,7 @@ git log --format=%H -1 -- a_p_r_i_r_DEV
 Expected: `1`; one commit hash (record it); no output from `git status`; then these four lines, in this order:
 `cff66cf905ced8e8ecc011a8b870c1d39ef00b58` (the helper, unchanged); `9b7dfc9dcb1631d23c0b416564a8b0e3fc985de0`
 (TASK_T035's program, unchanged); `40cad7c5a9c31e1f98e6a2a7f4fef330642a9a74` (TASK_T042's program, unchanged);
-`3f5db3da183d3b6eddc7af0db907425862d1ddc9` (this task's program, r0, as the reviewer read it); then
+`1df05728a3fe5f39a9010a6ad4a49ac4a9356c58` (this task's program, r1, as the reviewer read it); then
 `14bfffffdc347361dab6af91c64ce9a090227033` (the living system as RAT-158 with entries 858 and 865). Anything else: STOP.
 
 **2. The scratch folder is an ordinary folder on D:, and this task's folder is new.**
@@ -175,9 +197,18 @@ lies under D:\DELETE_ME`, **`SETTINGS CHECK: PASS`**, `EXIT 0`.
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_DEV/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_DEV/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_2.txt"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_DEV_2.txt" || echo "no line with warn or error"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV"; echo "EXIT $?"
 ```
-Expected, for each: `EXIT 0`; the first script's last line says the environment was made and checked, and the second's
-last lines include `[DEPS] SUCCESS. ...`. A notice from `pip` is not a STOP: it goes into Observations.
+Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
+second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
+line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
+under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
+apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
+`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
+xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
+`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
+to equal DEV's.
 
 **8. Invented results for both games (a seeded generator; no real draw), by the tree's own Python.**
 ```
@@ -217,9 +248,18 @@ QA tree is created.`; `EXIT 0`; then `role = QA`, the same six paths as step 6, 
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_QA/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_QA/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_2.txt"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_2.txt" || echo "no line with warn or error"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA"; echo "EXIT $?"
 ```
-Expected, for each: `EXIT 0`; the first script's last line says the environment was made and checked, and the second's
-last lines include `[DEPS] SUCCESS. ...`. A notice from `pip` is not a STOP: it goes into Observations.
+Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
+second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
+line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
+under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
+apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
+`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
+xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
+`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
+to equal DEV's.
 
 **13. The QA tree's first research job.**
 ```
@@ -240,9 +280,18 @@ Expected: as step 11 for PROD (`... 4 methods (76 files) ...`); then `role = PRO
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_PROD/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_PROD/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_2.txt"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_2.txt" || echo "no line with warn or error"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD"; echo "EXIT $?"
 ```
-Expected, for each: `EXIT 0`; the first script's last line says the environment was made and checked, and the second's
-last lines include `[DEPS] SUCCESS. ...`. A notice from `pip` is not a STOP: it goes into Observations.
+Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
+second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
+line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
+under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
+apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
+`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
+xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
+`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
+to equal DEV's.
 
 **16. The PROD tree's first research job.**
 ```
@@ -442,14 +491,19 @@ the DEV tree: ...\DEV_<time>_before_retire.zip` (then QA, then PROD); three line
 retired from POWERBALL draw 1265, OZLOTTO draw 1595. ...` (then `  QA:`, `  PROD:`, the same draws: each tree's own next
 draw); the last line beginning `Retired: E_002/RECUR_MEAN_LAST8_V1 (rehearsal of a retirement).`; `EXIT 0`.
 
-**34. Each tree's flag.**
+**34. Each tree's flag, and Retire.bat itself changed no forecast or score line [T47-C01].**
 ```
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" method-files "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV" E_002/RECUR_MEAN_LAST8_V1 "D:\DELETE_ME\a_p_r_i_r\T047\kept\mr_DEV_1.json"; echo "EXIT $?"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" method-files "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA" E_002/RECUR_MEAN_LAST8_V1 "D:\DELETE_ME\a_p_r_i_r\T047\kept\mr_QA_1.json"; echo "EXIT $?"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" method-files "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD" E_002/RECUR_MEAN_LAST8_V1 "D:\DELETE_ME\a_p_r_i_r\T047\kept\mr_PROD_1.json"; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" flagged "D:\DELETE_ME\a_p_r_i_r\T047\kept\mr_DEV_0.json" "D:\DELETE_ME\a_p_r_i_r\T047\kept\mr_DEV_1.json"; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" flagged "D:\DELETE_ME\a_p_r_i_r\T047\kept\mr_QA_0.json" "D:\DELETE_ME\a_p_r_i_r\T047\kept\mr_QA_1.json"; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" flagged "D:\DELETE_ME\a_p_r_i_r\T047\kept\mr_PROD_0.json" "D:\DELETE_ME\a_p_r_i_r\T047\kept\mr_PROD_1.json"; echo "EXIT $?"
 ```
 Expected, for each tree: the same counts as step 33, `last draw on file 1264; retired from draw 1265` and `last draw on
-file 1594; retired from draw 1595`, `METHOD FILES KEPT: ...`, `EXIT 0`.
+file 1594; retired from draw 1595`, `METHOD FILES KEPT: ...`, `EXIT 0`. Then, for each tree: `POWERBALL: last draw on
+file 1264; retired from draw 1265 (want 1265); forecast and score lines unchanged: yes`, the same for `OZLOTTO` (1594,
+1595), **`FLAG CHECK: PASS`**, `EXIT 0`.
 
 **35. Each tree's job applies the retirement.**
 ```
@@ -518,11 +572,16 @@ cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" pairs "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA"; echo "EXIT $?"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" snapshot "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA" "D:\DELETE_ME\a_p_r_i_r\T047\kept\qaF.json"; echo "EXIT $?"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" compare "D:\DELETE_ME\a_p_r_i_r\T047\kept\qaF.json" "D:\DELETE_ME\a_p_r_i_r\T047\kept\prodJ.json" source_data,science --expect same; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" snapshot "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD" "D:\DELETE_ME\a_p_r_i_r\T047\kept\prod5.json"; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" compare "D:\DELETE_ME\a_p_r_i_r\T047\kept\prodJ.json" "D:\DELETE_ME\a_p_r_i_r\T047\kept\prod5.json" software,flags,installable,source_data,science,reports,settings,records,other --expect same; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" no-lock "D:\DELETE_ME\a_p_r_i_r\T047\A3"; echo "EXIT $?"
 ```
 Expected: `Backup made of the QA tree at ...: ...\QA_<time>_on_demand.zip`, `EXIT 0`; then the copy as step 26, through
 draws 1265 and 1595, with `written: 0 forecasts, 0 scores` in each game, `Copy finished: ...`, `EXIT 0`; then both games
 `accepted` (draws 1144 to 1265 and 1474 to 1595), `expected: both accepted`, **`PAIRS: AS EXPECTED`**, `EXIT 0`; the
-snapshot kept; both parts `same`, **`COMPARE: AS EXPECTED`**, `EXIT 0`.
+snapshot kept; both parts `same`, **`COMPARE: AS EXPECTED`**, `EXIT 0`; then PROD's snapshot kept and every part `same`
+as at step 37 (the source unchanged by the remedy), **`COMPARE: AS EXPECTED`**, `EXIT 0`; **`NO LOCK: PASS`**, `EXIT 0`.
+(QA is re-seeded from PROD here, not rolled back.)
 
 **41. Restore QA from the backup of step 38: the backup checked first; the tree renamed aside, never deleted.**
 ```
@@ -558,9 +617,18 @@ role: the file says QA, but the folder it lies in is named "s_QA_set_aside_<time
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_QA/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_QA/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_2.txt"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_QA_restored_2.txt" || echo "no line with warn or error"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_QA"; echo "EXIT $?"
 ```
-Expected, for each: `EXIT 0`; the first script's last line says the environment was made and checked, and the second's
-last lines include `[DEPS] SUCCESS. ...`. A notice from `pip` is not a STOP: it goes into Observations.
+Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
+second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
+line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
+under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
+apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
+`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
+xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
+`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
+to equal DEV's.
 
 **45. The restored QA tree's job, and its pairs.**
 ```
@@ -570,17 +638,31 @@ cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='
 Expected: the QA job through draws 1264 and 1594 (as the backup holds them), `written: 0 forecasts, 0 scores` in each
 game, `The job finished.`, `EXIT 0`; then both games `accepted`, **`PAIRS: AS EXPECTED`**, `EXIT 0`.
 
-**46. (A fault planted on purpose.) DEV's OZLOTTO ledger line cut short; the manual's remedy for DEV,
-`Copy_From_PROD.bat data DEV`; the pair accepted again.**
+**46. (A fault planted on purpose.) DEV's OZLOTTO ledger line cut short; the manual's remedy for DEV as written (first
+`Backup.bat`, then `Copy_From_PROD.bat data DEV`) [T47-C02]; the pair accepted again; DEV's own parts and PROD as they
+should be.**
 ```
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" snapshot "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV" "D:\DELETE_ME\a_p_r_i_r\T047\kept\dev2.json"; echo "EXIT $?"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" cut-ledger "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV" OZLOTTO; echo "EXIT $?"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" pairs "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV" --fault OZLOTTO; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_DEV/Backup.bat"; echo "EXIT $?"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_DEV/Copy_From_PROD.bat" data DEV; echo "EXIT $?"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" pairs "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV"; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" snapshot "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV" "D:\DELETE_ME\a_p_r_i_r\T047\kept\dev3.json"; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" compare "D:\DELETE_ME\a_p_r_i_r\T047\kept\dev2.json" "D:\DELETE_ME\a_p_r_i_r\T047\kept\dev3.json" software,installable,settings,other --expect same; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" compare "D:\DELETE_ME\a_p_r_i_r\T047\kept\dev3.json" "D:\DELETE_ME\a_p_r_i_r\T047\kept\prodJ.json" source_data --expect same; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" snapshot "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD" "D:\DELETE_ME\a_p_r_i_r\T047\kept\prod6.json"; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" compare "D:\DELETE_ME\a_p_r_i_r\T047\kept\prodJ.json" "D:\DELETE_ME\a_p_r_i_r\T047\kept\prod6.json" software,flags,installable,source_data,science,reports,settings,records,other --expect same; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" no-lock "D:\DELETE_ME\a_p_r_i_r\T047\A3"; echo "EXIT $?"
 ```
-Expected: `LEDGER CUT SHORT`, `EXIT 0`; `POWERBALL: accepted ...`, `OZLOTTO: its ledger's last line is at fault: ...`,
-`expected: OZLOTTO at fault, the other accepted`, **`PAIRS: AS EXPECTED`**, `EXIT 0`; the copy as step 31, through draws
-1265 and 1595, `Copy finished: ...`, `EXIT 0`; both games `accepted`, **`PAIRS: AS EXPECTED`**, `EXIT 0`.
+Expected: the snapshot kept, `EXIT 0`; `LEDGER CUT SHORT`, `EXIT 0`; `POWERBALL: accepted ...`, `OZLOTTO: its ledger's
+last line is at fault: ...`, `expected: OZLOTTO at fault, the other accepted`, **`PAIRS: AS EXPECTED`**, `EXIT 0`;
+`Backup made of the DEV tree at D:\DELETE_ME\a_p_r_i_r\T047\A3\s_DEV: ...\DEV_<time>_on_demand.zip`, `EXIT 0`; the copy
+as step 31, through draws 1265 and 1595, `Copy finished: ...`, `EXIT 0`; both games `accepted`, **`PAIRS: AS
+EXPECTED`**, `EXIT 0`; the snapshot kept; DEV's software, flags I_AM_INSTALLABLE, settings and other files `same` as
+before the fault, **`COMPARE: AS EXPECTED`**, `EXIT 0`; DEV's accepted results `same` as PROD's, **`COMPARE: AS
+EXPECTED`**, `EXIT 0`; PROD's snapshot kept and every part `same` as at step 37, **`COMPARE: AS EXPECTED`**, `EXIT 0`;
+**`NO LOCK: PASS`**, `EXIT 0`. (DEV is re-seeded from PROD, not rolled back.)
 
 **47. (A fault planted on purpose.) PROD's POWERBALL ledger line cut short; the manual's first step, a backup; and the
 newest backup made after a job that finished.**
@@ -612,9 +694,18 @@ EXPECTED`**, `EXIT 0`.
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_PROD/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/A3/s_PROD/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_2.txt"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_A3_PROD_restored_2.txt" || echo "no line with warn or error"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\A3\s_PROD"; echo "EXIT $?"
 ```
-Expected, for each: `EXIT 0`; the first script's last line says the environment was made and checked, and the second's
-last lines include `[DEPS] SUCCESS. ...`. A notice from `pip` is not a STOP: it goes into Observations.
+Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
+second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
+line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
+under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
+apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
+`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
+xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
+`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
+to equal DEV's.
 
 **50. The restored PROD tree's job, and its pairs.**
 ```
@@ -667,9 +758,18 @@ D:\DELETE_ME\a_p_r_i_r\T047\C_empty\backups\DEV`, `...\QA`, `...\PROD`, `SETTING
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/C_empty/c_DEV/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/C_empty/c_DEV/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_2.txt"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_empty_2.txt" || echo "no line with warn or error"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV"; echo "EXIT $?"
 ```
-Expected, for each: `EXIT 0`; the first script's last line says the environment was made and checked, and the second's
-last lines include `[DEPS] SUCCESS. ...`. A notice from `pip` is not a STOP: it goes into Observations.
+Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
+second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
+line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
+under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
+apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
+`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
+xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
+`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
+to equal DEV's.
 
 **56. The "empty" set holds no results, no research, no records: no sign of an earlier history.**
 ```
@@ -691,9 +791,18 @@ Expected: as step 54, with `C_behind` in every path.
 ```
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/C_behind/c_DEV/create_venv.bat" > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_1.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_1.txt"
 ( unset VIRTUAL_ENV; TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp_env' PIP_CACHE_DIR='D:\DELETE_ME\a_p_r_i_r\T047\pip_cache' "D:/DELETE_ME/a_p_r_i_r/T047/C_behind/c_DEV/install_upgrade_dependencies_into_venv.bat" INSTALL > "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_2.txt" 2>&1 ); echo "EXIT $?"; tail -n 2 "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_2.txt"
+grep -n -i -E "warn|error" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_1.txt" "D:/DELETE_ME/a_p_r_i_r/T047/kept/venv_C_behind_2.txt" || echo "no line with warn or error"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" packages "D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV"; echo "EXIT $?"
 ```
-Expected, for each: `EXIT 0`; the first script's last line says the environment was made and checked, and the second's
-last lines include `[DEPS] SUCCESS. ...`. A notice from `pip` is not a STOP: it goes into Observations.
+Expected: for each script `EXIT 0`; the first script's last line says the environment was made and checked, and the
+second's last lines include `[DEPS] SUCCESS. ...`. Then the lines of either log with "warn" or "error" in them, or `no
+line with warn or error`: these are not a STOP (the scripts' exit codes and `SUCCESS` decide); they go into the report
+under Observations, as printed, with the environment's name, an expected notice of a package upgraded or changed kept
+apart from anything else. Then, by the tree's own Python [T47-C03]: `Python <version> at <the tree's .venv>`,
+`distributions: <n>; SHA-256 of their sorted name==version list <...>`, the versions of numpy, scipy, pandas,
+xlsxwriter, psutil and pywin32, `the environment script's package list: environment_<time>.txt, SHA-256 <...>`,
+`ENVIRONMENT RECORDED`, `EXIT 0`. The environments are built from the packages current on the day: they are not claimed
+to equal DEV's.
 
 **59. The cut: each game's accepted results copied from the real DEV tree by reading (section 2A item 3), cut at the
 last draw dated before 1 June 2026, with a test ledger of one INIT line; the tree's own reader accepts each pair.**
@@ -702,27 +811,37 @@ cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='
 ```
 Expected: `this PC's date <date>; the usual start <date> (the first day of the month 5 months back); the cut: the last
 draw dated before 2026-06-01` (the usual start on or after 2026-06-01: the program refuses otherwise). Then, for each
-game: DEV's accepted results (draws, count, version, SHA-256); the cut file's line, **which the cloud trial on the
-owner's copies of 8 December gave as** `POWERBALL: the cut file: draws 1144 to 1567, 424 draws, the last dated
-2026-05-28; ...; SHA-256 0ab708c6857bbf7dd3aaff81c6e8b5099af0b3d6911f119011b6683d7ec9e1d7` and `OZLOTTO: the cut file:
-draws 1474 to 1684, 211 draws, the last dated 2026-05-26; ...; SHA-256
+game, DEV's accepted results, **which must be the pairs TASK_T046 copied and reported** [T47-B02] (nothing has been run
+in DEV since): `POWERBALL: DEV's accepted results: draws 1144 to 1593, 450 draws, version 8, SHA-256
+eb203a2737d59ebdd630d9862b7b4c0848d35b70d068529557bd2b76c4c8dd03; its ledger's SHA-256
+3673c21f41785a79e5cb0bbf0077b1fca630dae374c1788cc8c48f1cbb40e9a4` and `OZLOTTO: DEV's accepted results: draws 1474 to
+1711, 238 draws, version 8, SHA-256 97660cb8cc51a0e657846a5469f0f6adccc4d43b980c70cdc8b22ff0586331c6; its ledger's
+SHA-256 2580d1e4d03a133325ae1f48c9b15fd48644dfe6d58d8414083b232a1621b875` (REPORT_T046 step 12); any other value is a
+STOP for review, not a verdict that either is wrong. Then the cut file's line, **which the cloud trial on the owner's
+copies of 8 December gave as** `POWERBALL: the cut file: draws 1144 to 1567, 424 draws, the last dated 2026-05-28; 26 of
+DEV's draws left out, the first of them dated <date>; SHA-256
+0ab708c6857bbf7dd3aaff81c6e8b5099af0b3d6911f119011b6683d7ec9e1d7` and `OZLOTTO: the cut file: draws 1474 to 1684, 211
+draws, the last dated 2026-05-26; 27 of DEV's draws left out, the first of them dated <date>; SHA-256
 e2a044e009d0082a71c2f9b09062bff88722cf9c93964785108200aae3301fa0` (a draw history is never rewritten, so the same lines
 are expected here; a difference is a STOP for the web chat to look into, not a verdict on either file); the seven checks
-each `yes`; the test ledger's line (`one INIT line, written <time>, version 1, ...; its note: MADE BY TASK_T047 FOR THE
-CATCH-UP TEST OF PHASE C; NOT WRITTEN BY THE RESULTS UPDATER; ...`); `... the tree's own reader accepts the pair: ...`.
-Then **`CUT: PASS`**, `EXIT 0`.
+each `yes` (read back; the exact first lines; 0 < kept < all; every draw kept dated before 2026-06-01; every draw left
+out on or after it; the draws kept upward by one from the first; the last before the usual start); the test ledger's
+line (`one INIT line, written <time>, version 1, ...; its note: MADE BY TASK_T047 FOR THE CATCH-UP TEST OF PHASE C; NOT
+WRITTEN BY THE RESULTS UPDATER; ...`); `... the tree's own reader accepts the pair: ...`. Then **`CUT: PASS`**, `EXIT
+0`.
 
-**60. The "behind" set holds its two pairs and nothing else of a history; both pairs accepted; no lock anywhere in the
-task's folder.**
+**60. The "behind" set holds its two pairs and nothing else of a history; both pairs accepted; the "empty" set still as
+step 56 left it; no lock anywhere in the task's folder.**
 ```
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" fresh "D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV" --results; echo "EXIT $?"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" pairs "D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV"; echo "EXIT $?"
+cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" fresh "D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV"; echo "EXIT $?"
 cd "D:/DELETE_ME/a_p_r_i_r/T047" && TMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T047\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T047_gate.py" no-lock "D:\DELETE_ME\a_p_r_i_r\T047"; echo "EXIT $?"
 ```
 Expected: `... source_data ['OZLOTTO_results_master.csv', 'OZLOTTO_results_master_ledger.csv',
 'POWERBALL_results_master.csv', 'POWERBALL_results_master_ledger.csv']; results absent; records absent`, **`FRESH CHECK:
 PASS`**, `EXIT 0`; both games `accepted` (draws 1144 to 1567 and 1474 to 1684, as step 59), **`PAIRS: AS EXPECTED`**,
-`EXIT 0`; **`NO LOCK: PASS`**, `EXIT 0`.
+`EXIT 0`; the "empty" set as step 56, **`FRESH CHECK: PASS`**, `EXIT 0`; **`NO LOCK: PASS`**, `EXIT 0`.
 
 **61. The real DEV tree untouched, and the repository untouched (only after every step before has passed).**
 ```
@@ -740,10 +859,13 @@ no output from `git status`. Anything else: STOP.
 goes into the report" says; and what this task created under `D:\DELETE_ME\` (`D:\DELETE_ME\a_p_r_i_r\T047`, with `A3`
 (its three trees, the two trees set aside, their backups), `C_empty`, `C_behind`, `kept`, `tmp`, `tmp_env`, `pip_cache`,
 and `gate_errors.txt` if a fault was kept), saying that nothing was removed: the runner removes nothing of it, pass or
-STOP. **`C_empty` and `C_behind` are kept for phase C**; the owner deletes the rest when the reviewer has read the
-report. On a STOP, also say at which step and command, and that the scratch folder and every output were left as they
-were. In **Observations**, any notice from `pip`, and the Python version and package lines of step 3. No draw's drawn
-numbers, forecast or score goes into the report.
+STOP. **What is kept for phase C [T47-B02]:** `C_empty`, `C_behind` and `kept` (the cut's evidence, the environments'
+logs and records) stay until phase C is done and its evidence reviewed; only `A3` (with `tmp`, `tmp_env` and
+`pip_cache`) may be deleted by the owner once the reviewer has read this report. Nothing of the scratch folder is ever
+copied into a real tree, and phase C has its own GO. On a STOP, also say at which step and command, and that the scratch
+folder and every output were left as they were. In **Observations**: the environment steps' `warn` and `error` lines as
+printed, by environment; the Python version and package lines of step 3; and the seven environment records. No draw's
+drawn numbers, forecast or score goes into the report.
 
 **63. Finish.** Commit the report:
 ```
