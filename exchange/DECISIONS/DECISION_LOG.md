@@ -19407,3 +19407,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the release-carried retirements; e.1 stands. Five questions to the reviewer; phase E's place asked of both.
 - Next: the reviewer's turn; turns until both concur on D1 and D2; the joint recommendation; the owner decides.
 - Next numbers: EX_334 (Claude's); entry 911; RAT-160; task T048.
+
+## 911. 10 December 2026, 10:50 - H-1 v49 installed (RAT-153), written on Fable
+
+- **Claude's handover refreshed** at the owner's word (09:46, "First yes please update handover now"; the model was
+  on Fable at his choice): `doc/HANDOVER/Claude_Primary_Handover_H1_v49.md`
+  (SHA-256 `849f09babead762690f1ddff1ae21534b97a1f1aa8c1c3e2e14ea01e25621b4a`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v49_introductory_blurb.md`
+  (SHA-256 `3b920ed59859bea4052384a7f7731876d1f9de963780f5f88fe60be1044ff7f5`).
+  Ratified as committed (RAT-153). New: the header, section 0's reading list, section 6 (the register to v0.5; the
+  owner's four decisions; the reviewer's conditional concurrence; D1 and D2; the owner's points (a) to (e) and
+  Claude's turn; what is open), section 7's handovers row, section 8 item 0, the lessons and numbers; v48's section
+  6 kept as 6H; the blurb. H-1 v48 (entry 902) is history.
+- Next: the reviewer's turn on entry 910; the joint recommendation; the owner's decision. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 912; RAT-160; task T048.
