@@ -19461,3 +19461,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   reinstated method's missed draws are filled and labelled.
 - Next: the owner's agreement or changes; then the turn v0.3 and one complete block for the reviewer.
 - Next numbers: EX_334 (Claude's); entry 914; RAT-160; task T048.
+
+## 914. 10 December 2026, 10:07 to 10:09 - The owner: the stock-take and research AFTER the ZIP work; turn v0.3
+
+- **The owner (10:07):** "'exactly how a reinstated method's missed draws are filled in and labelled' presumably
+  detected as holes in calcs/reporting and self-fix applies? 'Finish agreeing the list of risks' and the things
+  and fixes we raised along the way ... draw holes, holes, retires/reinstates, self-fixing etc etc, lets not lose
+  any of our working proposals which we worked very hard to arrive at. steps 3 and 4 come after step 5."
+- **THE OWNER'S DECISION on the order:** phase E (the joint stock-take) and research come AFTER the ZIP work. The
+  order is now: the register and working proposals agreed; self-repair inside one tree (D1); the ZIP work (phase
+  F) carrying self-repair for installs (D2); phase E, then the prompt about Python 3.15.3 (R-036); research.
+  **Still open, for the joint recommendation:** whether D1 is built before the ZIP work or the two are designed
+  together. Claude told him one argument for D1 first has gone (research no longer comes sooner by it) and still
+  leans to the split, less strongly.
+- **His question answered from the code** (`src/research/research_job.py`): yes, and with no new mechanism: a
+  retired method's lists are cut at its retirement draw and every job walks every method that is not retired
+  from its next draw to the latest, so a reinstated method is simply behind; the workbook already labels such a
+  forecast as made after its result (retrospective).
+- **So that no working proposal is lost:** `exchange/Claude_PhaseD_Owner_Points_A_to_E_Turn_v0_3_20261210.md`
+  (replaces v0.2): section 4 (retire and reinstate: two commands in every tree; DEV has the last word at an
+  install; the order as decided), **section 5 (the 22 working proposals in one list, each with whose it is, where
+  it is recorded and its status)**, section 6 (five questions to the reviewer). The register v0.6 is to carry all
+  22. The retire and reinstate rule of entry 913 stands as put (the owner raised no change).
+- Next: the owner pastes the block; the reviewer's turn; turns until both concur; the register v0.6; the joint
+  recommendation on building D1 before the ZIP work or with it.
+- Next numbers: EX_334 (Claude's); entry 915; RAT-160; task T048.
