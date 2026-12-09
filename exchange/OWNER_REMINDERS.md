@@ -950,3 +950,23 @@ comes after self-repair (R-034) is installed in DEV, QA and PROD.
 When: after RAT-157's installs, the real first fill and self-repair qualified and installed; phase E of the test
 plan (R-033). Then the owner decides what, if anything, follows.
 Status: OPEN, MANDATORY. Decision log entries 853 and 855.
+
+## R-036  Changing to Python 3.15.3 in DEV, QA and PROD: after phase B
+
+Raised by the owner, 9 December 2026, 12:52 (decision log entry 874): he was about to install Python 3.15.3
+(per-user), uninstall 3.15.2 and rebuild the `.venv` of DEV, QA and PROD. On Claude's advice he chose to wait ("ok
+option (a) and please remember to prompt me to do it at the right time", 14:59).
+Why wait: DEV holds the RAT-158 build (pulled 8 December, not yet run) while QA and PROD run the 7 December build, so
+a comparison made now would mix the Python change with the build change (and would run DEV before phase B); the
+Windows suite evidence of TASK_T046 is for 3.15.2.
+When Claude prompts: as soon as phase B is complete (all three trees on the same qualified build), before phase D
+begins, and never across a draw evening.
+How: the manual's section 8, "Changing Python versions", in full: the reviewer's view and the owner's GO first; then
+one tree at a time, DEV first: a full-project backup and a `Backup.bat`; note the totals and OV-1 values; rebuild
+`.venv` with the new Python; in DEV the test suite; `Run_Research.bat --rebuild-all --no-update`; compare to the last
+digit (DEV: every record against the backup); then QA, then PROD. Keep 3.15.2 installed until every environment built
+from it that is still wanted has been rebuilt and checked (a Windows `.venv` needs the Python it was built from;
+uninstalling 3.15.2 breaks them all, the scratch trees under `D:\DELETE_ME` included), then uninstall it last.
+Note: TASK_T047's environments hold xlsxwriter 3.3.5 where the real DEV environment holds 3.3.4 (entry 873); a
+rebuild brings each tree to the packages of its day, which the comparison covers.
+Status: OPEN. Decision log entry 874.

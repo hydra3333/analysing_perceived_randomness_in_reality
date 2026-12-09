@@ -18665,3 +18665,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's reading of REPORT_T047; then phase C (the owner's first fill and catch-up in those two trees,
   on a non-draw day), its steps to be written and reviewed first; its own GO. No other PC GO.
 - Next numbers: EX_334 (Claude's); entry 874; RAT-160; task T048.
+
+## 874. 9 December 2026, 12:52 to 14:59 - The reviewer's FINAL QUALIFICATION PASS of A3 and A4; errata to entry
+873; the owner's Python 3.15.3 change deferred until after phase B (R-036)
+
+- **The reviewer:** `exchange/ChatGPT_TASK_T047_Report_Review_v0_1_20261209.md` (commit `988f28c1`): FINAL
+  QUALIFICATION PASS of RAT-159 phases A3 and A4; no new finding on production code; no further test runs; phase C's
+  owner steps may be drafted (their own GO). A5 is the owner's own and optional: his choice to take it up or waive
+  it is to be recorded (no runner planted refusal in a valid tree).
+- **Errata to entry 873 (the raw report unchanged):** the comparisons were 23 `compare` commands, every one AS
+  EXPECTED (entry 873's "35" counted the report's summary table as well); the retirement checks were 4 (three at step
+  36 and one at step 37) and the flag checks 3. The report's statement that each of the seven installs outlasted the
+  ten minutes a foreground command may run does not agree with the task's 34 minutes in all: starting them in the
+  background and waiting was allowed by the task; the statement of their length is wrong as written, nothing else.
+- **The owner (12:52):** about to install Python 3.15.3, uninstall 3.15.2 and rebuild the three trees' `.venv`.
+  Claude's advice: wait until after phase B, then follow the manual's section 8 in full (reasons: a comparison now
+  would mix the Python change with the RAT-158 build that DEV holds, and run DEV before phase B; T046's Windows suite
+  evidence is for 3.15.2; uninstalling 3.15.2 breaks every `.venv` built from it, phase C's two trees included; a
+  draw on Thursday). **The owner (14:59): "ok option (a) and please remember to prompt me to do it at the right
+  time."** Recorded as R-036: Claude prompts as soon as phase B is complete, before phase D.
+- Next: the owner's phase C steps, drafted on his word; the owner's choice on A5. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 875; RAT-160; task T048.

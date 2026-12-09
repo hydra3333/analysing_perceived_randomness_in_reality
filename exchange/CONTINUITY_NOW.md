@@ -11,7 +11,7 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 9 December 2026 (entry 873: phase A1 and A2 PASSED, TASK_T046, entries 865 and 866; heat no
+**Last updated:** 9 December 2026 (entry 874: phase A1 and A2 PASSED, TASK_T046, entries 865 and 866; heat no
 longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; nothing installed).
 
 ## For the owner: NOW
@@ -63,6 +63,7 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; nothing installed).
 | **The build of RAT-157** (the updater fills from nothing and catches up as far as needed; the master JSON of the game definitions with the website's names; the research job keeps the evidence; the deferred README and manual corrections, entries 822 and 832; the updater's comment naming the retired comparison tool, entry 541), then its Windows qualification T046, the owner's installs and his one real first fill, each on his GO | `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`; H-1 v44 section 8, item 0 |
 | **A pause-point the owner asked for (entry 842): a consolidated operational test plan** of every agreed function, in use and proposed, the two-PC ZIP requirements included; each marked already qualified, needing regression, or new; manual procedures too; agreed by both AIs before it is put to him; kept up to date as the ZIP work is settled. After the reviewer's code review of RAT-157 and before its installs; T046 is its first part (entry 844) | `exchange/OWNER_REMINDERS.md` R-033; entry 842 |
 | **Self-repair of the accepted results, and the owner's governing recovery principle** (stored records are not an infallible oracle; scientific correctness takes precedence over historical reproducibility; a discrepancy is investigated; a checksum is not required for recovery; proved restoration and a baseline established again are told apart by numbered warnings; no conflicting known accepted draw silently replaced). Principle and timing settled; **MANDATORY after the installs** (entry 851); design and GO not | `exchange/OWNER_REMINDERS.md` R-034; entries 845, 846, 848 |
+| **Changing to Python 3.15.3 in DEV, QA and PROD, after phase B** (the owner's choice, entry 874): Claude prompts him when phase B is complete, before phase D; the manual's section 8 in full; keep 3.15.2 until every wanted `.venv` is rebuilt | `exchange/OWNER_REMINDERS.md` R-036 |
 | **The ZIP side project, PARKED behind RAT-157:** Claude's turn 1 (ZC-01 to ZC-16, Q1 to Q4) unanswered; the owner's views on Q1 to Q3 and his decision on Q4 (a short project package list, one installer script, ready-made packages only); the i5-4670's own, independent PROD, begun fresh as he leans | `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`; entries 821, 824, 835, 836; H-1 v44 section 6 |
 | Known and accepted: `GameRecords.cutoff` is always None under the simple scheme (do not revive it); the proof tool needs no further work (entry 455) | H-1 section 8 |
 
@@ -120,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 874; RAT-160; task T048 (phase A done: T046, T047 PASSED, 873; no heat checks, 867).
+Next: EX_334 (Claude's); entry 875; RAT-160; task T048 (phase A done, 873-874; Python 3.15.3 after B, R-036).
