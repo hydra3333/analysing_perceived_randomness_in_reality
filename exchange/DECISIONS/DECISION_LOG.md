@@ -18809,3 +18809,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     wrong added count, a changed grab, LF line ends): each caught.
 - Next: the reviewer's focused recheck of r1; then the owner's GO. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 881; RAT-160; task T048.
+
+## 881. 9 December 2026, 15:45 - The reviewer's FINAL PROCEDURE PASS of phase C r1
+
+- **The reviewer:** `exchange/ChatGPT_PHASE_C_Owner_Steps_r1_Focused_Recheck_v0_1_20261209.md` (commit `2068972d`):
+  FINAL PROCEDURE PASS of `exchange/Claude_PHASE_C_Owner_Steps_r1_20261209.md` (blob `724c89e7`) with its check
+  program (blob `d44a7299`); C-B01 and C-B02 closed, C-C01 and C-C02 accepted; the owner's GO for phase C on 9
+  December recommended. One non-blocking observation: P2's Git checks and P5's `--version` have no `EXIT` line,
+  unlike P4; their expected output and the general STOP suffice, and the owner may echo `%ERRORLEVEL%` there too.
+  Phase B remains separately authorised; the normal roles in force.
+- Next: the owner's GO (or not) for phase C, today. No other PC GO.
+- Next numbers: EX_334 (Claude's); entry 882; RAT-160; task T048.
