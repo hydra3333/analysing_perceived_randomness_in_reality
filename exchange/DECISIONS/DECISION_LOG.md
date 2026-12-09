@@ -19353,3 +19353,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's check of v0.4 (above all the retirement recommendation); the owner's reading; when all
   three concur, the design specification on Fable.
 - Next numbers: EX_334 (Claude's); entry 909; RAT-160; task T048.
+
+## 909. 10 December 2026, 00:44 to 01:50 - The reviewer's conditional concurrence; register v0.5; the sequencing
+
+- **The reviewer** (`exchange/ChatGPT_Self_Repair_Risk_Register_v0_4_Review_v0_1_20261210.md`, commit `9530617c`):
+  CONDITIONAL CONCURRENCE; the owner's decisions judged good and proportionate (he had asked whether they are
+  good, not only recorded); the uniform full-game remake endorsed; no PAR2 or blockchain. Three blocking
+  corrections: **D4-B01** v0.4 wrongly said Copy_From_PROD never copies start and retirement files (a software
+  copy to QA does, by design; a data copy brings the other tree's job's record); **D4-B02** deliberate deletion
+  must never get round a known conflict or another safeguard; the principles and warning intent to be restated;
+  **D4-B03** a known unresolved retirement must be prevented from resurrecting (the method skipped run after run
+  until resolved), not merely warned; no new cross-tree reads. Also: Create_Tree.bat copies DEV's approved
+  software and DEV's results (not a first fill); Restore.bat needs the .venv made again.
+- **Then, relayed by the owner at 00:44 before he went to bed:** the reviewer proposes reconsidering phase D and
+  the parked ZIP work together (the owner's concern: doing and undoing work): finish the register, resume and
+  finish the ZIP requirements, reconcile, one coordinated design on Fable, staged builds, phase E's timing
+  reconsidered. It asked Claude for an independent assessment.
+- **Written by Claude:** the register v0.5 (`exchange/Claude_Self_Repair_Risk_Register_v0_5_20261210.md` and
+  `exchange/Self_Repair_Risk_Register_v0_5_20261210.xlsx`, one script, one table): D4-B01 to B03 and the
+  non-blocking points applied (rows 2, 3 to 6, 10, 15, 17, 18, 20 to 23, 31, 38 to 40, 51, 55, 57; the glossary;
+  the corrected answers; a principles section; the warning intent), and a column "Where": 23 rows within one tree
+  (D1), 5 rows with the ZIP work (D2: 33, 35, 44, 53, 55), row 40 split, 28 needing no new work. And
+  `exchange/Claude_PhaseD_ZIP_Sequencing_Assessment_v0_1_20261210.md`: agrees with the concern; recommends **D1
+  now** (design on Fable, build, qualify, install), **phase E after it, research after E** (the owner's call),
+  and **D2 joining the ZIP work** for one coordinated design: nothing built twice, D1's value soon; checked that
+  D1 depends on no ZIP decision (G03 and G16 already met; G10 only a format change).
+- Next: the reviewer's recheck of v0.5 and its view of the sequencing; the owner's two choices in the morning.
+- Next numbers: EX_334 (Claude's); entry 910; RAT-160; task T048.
