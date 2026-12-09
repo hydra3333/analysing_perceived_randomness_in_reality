@@ -18879,3 +18879,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the owner's confirmation of phase C's P0 to P5; the reviewer's review of phase B r0; then the owner's GO,
   part by part. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 885; RAT-160; task T048.
+
+## 885. 9 December 2026, 16:40 - The owner confirms phase C's preflight (P0 to P5) ran as written
+
+- The reviewer asked (8d69473e) for the owner's confirmation of phase C's P0 to P5, or that console, before any
+  phase B GO. The owner confirms they ran as expected (the pull, the pinned files, the T047 checks, `PREFLIGHT:
+  PASS`, the two `Python 3.15.2` lines). That console window was closed and its text is not kept; the owner's
+  word stands in its place. C1 to C3's console is kept in `exchange/PHASE_C_evidence/`.
+- Next: the reviewer's review of phase B r0; then the owner's GO, part by part. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 886; RAT-160; task T048.
