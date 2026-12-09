@@ -19250,3 +19250,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   categories. v0.1's question 2 answered in group 6.
 - Next: the owner's choices; the reviewer's one-line confirmation; then the design on Fable.
 - Next numbers: EX_334 (Claude's); entry 904; RAT-160; task T048.
+
+## 904. 9 December 2026, 21:44 - The owner: further three-way turns until all concur; the register as a workbook
+
+- **The owner (21:44):** the eight groups are fine as a start; he will look at them first. He managed the IT risk
+  register processes of a large enterprise for about ten years. He likes "a single cheap check closes most of
+  those gaps" and proposes **at least one or a few more turns of three-way review, each party free to object to
+  or amend the proposals and fixes and the register itself, until all three concur.** He asked for the register
+  as an Excel workbook to download and review.
+- **Made:** `exchange/Self_Repair_Risk_Register_v0_3_20261209.xlsx`, the owner's working copy of the v0.3
+  register (the `.md` file stays the record): Read me (keys, an example), Register (57 rows; layer, today,
+  likelihood, impact, response, message intent; yellow columns for his choice and comments), Groups (the eight
+  choices and 4b, 4c, with counts by formula), Summary (counts by formula), Principles. Recalculated: 26
+  formulas, no error. Built from the `.md` table by a script, so the two cannot differ.
+- Next: the owner reviews; then the three-way turns until all concur; then the design on Fable.
+- Next numbers: EX_334 (Claude's); entry 905; RAT-160; task T048.
