@@ -11,22 +11,22 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 9 December 2026 (entry 875: phase A1 and A2 PASSED, TASK_T046, entries 865 and 866; heat no
-longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; nothing installed).
+**Last updated:** 9 December 2026 (entry 876: phase A1 and A2 PASSED, TASK_T046, entries 865 and 866; heat no
+longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; nothing installed).
 
 ## For the owner: NOW
 
-- **Your PC:** nothing is in progress and nothing is authorised. DEV, QA and PROD on the 3900X run the
-  multiprocessing build and worker spreading at `workers = 10`, `spread = auto`, as installed on 7 December; 64
-  methods a game in 24 families; PROD's results through POWERBALL 1594 and OZLOTTO 1711 (its ledgers, entry 838).
-  After each draw, as usual: PROD's `Run_Research.bat` (OZLOTTO 1712 is drawn on 8 December, POWERBALL 1595 on 10
-  December). DEV's INFRA flag is out of date by design (entry 816): the next install begins with
-  `Make_Installable.bat INFRA`.
+- **Your PC:** nothing is in progress and nothing is authorised. QA and PROD on the 3900X run the build of 7
+  December (`workers = 10`, `spread = auto`; 64 methods a game in 24 families). **DEV holds the RAT-158 build** (you
+  pulled it at 22:23 on 8 December); nothing is run in DEV until phase B. After each draw, as usual: PROD's
+  `Run_Research.bat` (POWERBALL 1595 is drawn on 10 December). **Kept on D: for phase C:**
+  `D:\DELETE_ME\a_p_r_i_r\T047\C_empty`, `C_behind` and `kept`; `A3`, `tmp`, `tmp_env`, `pip_cache` and the folder
+  `...\T046` may be deleted. Your Python stays 3.15.2 until after phase B (R-036).
 - **The work in hand: the results updater's correction with the master JSON of game definitions, RATIFIED as
   RAT-157 (entry 839) and BUILT on GitHub (commit `8d640379`, entry 843; 1246 tests OK in the cloud; the covering
   note `exchange/Claude_RAT157_Build_Covering_Note_v0_1_20261208.md`),
   REVIEWED, CORRECTED (commit `a1e63ab5`, 1253 tests OK) AND ACCEPTED BY YOU AS RAT-158 (entries 850 to 852),
-  NOT YET QUALIFIED OR INSTALLED:**
+  QUALIFIED IN SCRATCH (phase A, T046 and T047), NOT YET INSTALLED:**
   `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`.
   The updater will fill a tree from nothing and catch up as far back as needed, from Lotterywest-GOV alone; the
   fixed game definitions, the website's names for each game included, move into one master JSON read by
@@ -34,14 +34,12 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; nothing installed).
   corrections ride with it. **Cost:** one full recalculation in each tree at its install (872 s and 356 s of
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
-- **Next:** the consolidated operational test plan (R-033; v0.4 AGREED by both AIs and ACCEPTED by you, RAT-159, entry 857),
-  phase by phase, each on your own GO; after the installs, the first fill and self-repair, both AIs' MANDATORY
-  consolidation and gap review, in turns (R-035); self-repair is in it, MANDATORY after the installs (R-034); then, each on
-  your own GO: the Windows
-  qualification
-  by the local runner (A1 and A2 PASSED in T046; A3 and A4 PASSED in T047; phase C next); your installs of DEV,
-  QA and PROD; your one real first fill in a throwaway tree,
-  which alone shows whether the site still serves history back to April 2018.
+- **Next:** the consolidated operational test plan (R-033; RAT-159, entry 857), each phase on your own GO.
+  **Phase A is complete** (T046 and T047 PASSED; A5 waived). **Next, phase C:** your real first fill (in `C_empty`)
+  and catch-up (in `C_behind`), on a day without a draw, by steps Claude drafts for the reviewer; it alone shows
+  whether the site still serves history back to April 2018. **Then phase B:** your installs of DEV, QA and PROD.
+  **Then Claude prompts you for Python 3.15.3 (R-036).** **Then phase D:** self-repair, MANDATORY, with its installs
+  (R-034); **phase E:** both AIs' MANDATORY joint consolidation and gap review, in turns (R-035).
 - **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
   `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`
   is unanswered; your views on Q1 to Q3 and your decision on Q4 are recorded (H-1 v44 section 6).
@@ -77,11 +75,11 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; nothing installed).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v45** (ratified under RAT-153 as committed, entry 859; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v45.md`
-  (SHA-256 `0caee321589f56d522a0e0e5eaad1ba33a50a73e4659721f5f7086dca286ea6d`) and its blurb beside it
-  (SHA-256 `0b7470ce4b043fa259bb808ee603e803f7f7cbc26f42d78ac4edf6d6273cd6b4`).
-  H-1 v44 (entry 840) and earlier are history.
+- **For Claude: H-1 v46** (ratified under RAT-153 as committed, entry 876; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v46.md`
+  (SHA-256 `8bff8b3d78e03f0c2df2c55451253ba04136641041c5915b15b51d14ca14a858`) and its blurb beside it
+  (SHA-256 `78cd7fd22b0f24a945d431efd37ecac12f7cf02d607b439e2b5d4890c0f8612f`).
+  H-1 v45 (entry 859) and earlier are history.
 - **For the reviewer: H-2 v49** (written by the reviewer at the owner's request, ratified as committed under
   RAT-153; on main at `66cff9d4`, entry 857):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v49_20261208.md`
@@ -122,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 875; RAT-160; task T048 (phase A done, A5 waived, 875; Python 3.15.3 after B, R-036).
+Next: EX_334 (Claude's); entry 877; RAT-160; task T048 (phase A done, A5 waived, 875; H-1 v46, 876; R-036, R-037).

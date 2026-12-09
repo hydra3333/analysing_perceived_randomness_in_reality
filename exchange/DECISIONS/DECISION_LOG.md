@@ -18726,3 +18726,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   when it sees its allowance running low (Contingency A's trigger), so that the owner can decide.
 - Next: the owner's phase C steps, drafted on his word. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 876; RAT-160; task T048.
+
+## 876. 9 December 2026, 15:20 - H-1 v46 installed (RAT-153), written on Opus
+
+- **Claude's handover refreshed** at the owner's request ("please refresh your handover now ensuring all docs eg
+  decisions, continuity etc are up to date"), phase A being complete:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v46.md`
+  (SHA-256 `8bff8b3d78e03f0c2df2c55451253ba04136641041c5915b15b51d14ca14a858`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v46_introductory_blurb.md`
+  (SHA-256 `78cd7fd22b0f24a945d431efd37ecac12f7cf02d607b439e2b5d4890c0f8612f`).
+  Ratified as committed (RAT-153). New: the header, section 1 (the reviewer under H-2 v49; the contingency
+  arrangements, R-037; the runner's last tasks), section 6 (phase A complete; the PC and GitHub; the phase C trees on
+  D:; no heat monitoring; Python 3.15.3 after phase B, R-036), section 8 item 0, the lessons and numbers; v45's
+  section 6 kept as 6H; the reading list, section 7's rows and the blurb brought up to date (the blurb's path to the
+  handover, which named v44's file, corrected). H-1 v45 (entry 859) is history.
+- Next: the owner's phase C steps, drafted on his word. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 877; RAT-160; task T048.
