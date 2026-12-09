@@ -18783,3 +18783,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   is accepted by the new check, as DEV's was in T046).
 - Next: the reviewer's review of the phase C steps; then the owner's GO, on a day without a draw. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 880; RAT-160; task T048.
+
+## 880. 9 December 2026, 15:27 - The reviewer's CONDITIONAL PROCEDURE PASS of phase C r0; r1 made
+
+- **The reviewer:** `exchange/ChatGPT_PHASE_C_Owner_Steps_r0_Review_v0_1_20261209.md` (commit `a96af315`): the
+  approach accepted; four points for a focused r1; no production software change; no repeat qualification run.
+- **r1:** `exchange/Claude_PHASE_C_Owner_Steps_r1_20261209.md` and the check program r1
+  (`exchange/CLAUDE_WEB_TOOLS/phaseC/phase_c_check.py`, commit `34fbc38c`, blob `d44a7299`):
+  - C-B01: P pins the exact files (TASK_T047's program and helper and the check program by their Git blobs; DEV's
+    commit `14bfffff`; `git status` clean) and, by a new read-only `preflight`, C_behind's two pairs by TASK_T047's
+    full SHA-256s, before either real run; each check with an `EXIT` line; "nothing written" qualified (the one
+    write is P1's `git pull`, checked first).
+  - C-B02: every results file is put to the reader's own `check_results_bytes` (header; draws upward by one, so no
+    gap and no repeat) before anything else; the two new files must be CRLF; the common draws then run from the
+    game's first; no claim of an independent audit.
+  - C-C01: the INIT line's added and backup fields, the UPDATE line's added count, both updater notes for a clean
+    run, and the grab and backup files by the SHA-256s their ledger lines record (the first fill's grab the same
+    bytes as its results file); the first fill's SHA-256 compared with C1's console; warnings expected 0, and a
+    count above 0 a PAUSE for both AIs, apart from a STOP.
+  - C-C02: C1 and C2 on the same day, 9 December as planned, the numbers worked out for it (another day: refreshed
+    first); a different last draw between C1 and C2 a STOP for review; nothing else of the project runs from P0 to
+    C3; the whole console kept; no claim of the newest official draw beyond the updater's own coverage; the owner's
+    own stop or shutdown always allowed.
+  - Tried in the cloud on simulated trees (PASS) and invented faults (a repeated draw, a gap, a wrong header, a
+    wrong added count, a changed grab, LF line ends): each caught.
+- Next: the reviewer's focused recheck of r1; then the owner's GO. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 881; RAT-160; task T048.
