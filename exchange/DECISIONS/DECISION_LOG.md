@@ -18855,3 +18855,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Phase C is complete.** Next: phase B, the installs of DEV, QA and PROD: Claude drafts the three owner sheets
   together for one review round (commands at the left edge); between two draws; the owner's GO. No other PC GO.
 - Next numbers: EX_334 (Claude's); entry 884; RAT-160; task T048.
+
+## 884. 9 December 2026, 16:03 to 16:40 - The reviewer's qualification pass of phase C; phase B r0 drafted
+
+- **The reviewer (16:03):** `exchange/ChatGPT_PHASE_C_Qualification_Review_v0_1_20261209.md` (commit `8d69473e`):
+  PHASE C FUNCTIONAL QUALIFICATION PASS; every C1 to C3 criterion met. It asks for the owner's confirmation that
+  P0 to P5 (the preflight) ran as written, or their console, before the phase B GO; no repeat testing. The owner's
+  directions on the END line's time and on commands at the left edge acknowledged.
+- **Drafted for one review round:** `exchange/Claude_PHASE_B_Owner_Steps_r0_20261209.md`, three parts (1 DEV: the
+  INFRA flag committed and pushed by the owner, the baseline, a backup, the rebuild with `--no-update`,
+  `compare_science_with_backup.py` `RESULT: SAME`, the reports; 2 QA and 3 PROD: counts before, `Install.bat
+  --show`, `Install.bat`, counts after compared, the normal run with the updater, the reports), each part on its own
+  GO; every command at the left edge. Its program `exchange/CLAUDE_WEB_TOOLS/phaseB/tree_counts.py` (blob
+  `d1d02976`; reads only; the accepted results by the reader's own check, the engine, the method folders, forecast,
+  score and OV-1 lines, the flags; before and after compared; weaker than DEV's direct proof, and said so).
+- **Rehearsed in the cloud** (an old-build DEV and QA of `afde996c` with the owner's real DEV results of 8 December,
+  E_001 and E_002 only; the pull to `14bfffff` simulated): `Make_Installable.bat ALL INFRA` flags the new
+  infrastructure (the methods already flagged); DEV's rebuild `REBUILD: everything`, `RESULT: SAME`; `Install.bat
+  QA --show` and `Install.bat QA`: `7 files added or replaced, 0 removed`, `Install finished`; the counts SAME. Also
+  checked: the owner's DEV, QA and PROD pairs of 8 December are all accepted by the new ledger check. A first try
+  with invented results written by the old build's fixtures was refused by the new check (their old ledger form): a
+  rehearsal artifact only; the real trees' ledgers are accepted.
+- Next: the owner's confirmation of phase C's P0 to P5; the reviewer's review of phase B r0; then the owner's GO,
+  part by part. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 885; RAT-160; task T048.

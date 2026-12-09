@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 881; RAT-160; task T048 (PHASE C PASSED, 883; phase B next; research after E).
+Next: EX_334 (Claude's); entry 881; RAT-160; task T048 (PHASE C PASSED, 883; phase B r0 with the reviewer, 884; research after E).
