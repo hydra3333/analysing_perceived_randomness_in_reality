@@ -19380,3 +19380,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   D1 depends on no ZIP decision (G03 and G16 already met; G10 only a format change).
 - Next: the reviewer's recheck of v0.5 and its view of the sequencing; the owner's two choices in the morning.
 - Next numbers: EX_334 (Claude's); entry 910; RAT-160; task T048.
+
+## 910. 10 December 2026, 09:46 to 10:40 - The owner's points (a) to (e) on register v0.5; Claude's turn (Fable)
+
+- **The owner (09:46)**, before sending anything to the reviewer, asked to discuss the overnight findings openly,
+  switched Claude to Fable for it, and asked for the handover to be refreshed. His points, in his words in
+  `exchange/Claude_PhaseD_Owner_Points_A_to_E_Turn_v0_1_20261210.md` section 1: (a) what Install copies; (b)
+  **deleting a file should be an ideal, simple way round a known conflict**, self-repair then fixing everything;
+  which results file is meant; (c) if a lost retirement cannot be recovered, how is it known to be retired at
+  all; a resurrected method is no disaster; the v0.5 retirement answer looks complex; **why not a safe retire
+  command, as infrastructure, that works inside whatever tree it is run in**; (d) does a new tree get DEV's
+  results, and what of methods under development; (e) e.1 (D1 now, D2 with the ZIP work) sounds best at face
+  value; the two AIs to take turns, concur on the contents of D1 and D2, then recommend jointly.
+- **Claude's turn (same file, section 2):** (a) Install copies the software and leaves the tree's own start,
+  retirement and approval files alone; a software copy from PROD brings PROD's; no gap. (b) **Claude now agrees
+  with the owner** and thinks D4-B02 as written into v0.5 was too strict: a deletion after a STOP is the owner's
+  explicit decision; what the rule protects is "silently", so the STOP stays while the file stands, deletion is
+  the supported way to take the website's draws, and the remake says in a numbered warning which draws changed
+  against whatever the tree still holds. (c) Both his points hold: by cases, the job's record puts a deleted
+  retirement back, a garbled file skips the method as today (the file is itself the memory), total loss is
+  undetectable and accepted; Claude withdraws v0.5's chain (backups, a skipped-until-resolved state, DEV as
+  witness in today's Install). **His tree-local retire command is supported strongly: the ZIP requirements (G03,
+  G11) need exactly that mechanism, so it is built once**; an install does not reinstate a method retired in a
+  tree. (d) A new tree gets DEV's approved software and DEV's official draw results, not its calculations; the
+  installable mark is the gate. (e) D1 becomes simpler and gains one small command; D2 keeps its five rows and
+  the release-carried retirements; e.1 stands. Five questions to the reviewer; phase E's place asked of both.
+- Next: the reviewer's turn; turns until both concur on D1 and D2; the joint recommendation; the owner decides.
+- Next numbers: EX_334 (Claude's); entry 911; RAT-160; task T048.
