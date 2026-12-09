@@ -18995,3 +18995,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   report files held 13063 and 5251.
 - Next: both AIs judge part 2's evidence; then the owner's GO for part 3 (PROD).
 - Next numbers: EX_334 (Claude's); entry 891; RAT-160; task T048.
+
+## 891. 9 December 2026, 18:58 to 19:15 - Part 3 (PROD) as one batch file, at the owner's request
+
+- **The owner** (18:58) asked for part 3 as a batch file with echo on, because pasting into the Command Prompt
+  loses characters (parts 1 and 2). **Written:** `exchange/CLAUDE_WEB_TOOLS/phaseB/part3_PROD.bat` (SHA-256
+  `23afc983dffe...`): the r1 sheet's 3P1 to 3N4 with the same commands and expected values, each check made by
+  the file and a STOP at the first that does not hold: HEAD `93d84dfa...`, the program's folder clean, its blob,
+  the flag's four lines, no locks, no evidence file already there; PROD's nine settings lines exactly; the count
+  before, then every baseline figure checked by a short Python check against the sheet's (a mismatch stops before
+  anything changes); `--show` captured and its three lines required; a pause; `Install.bat PROD` shown live, exit
+  0; `install` COUNTS: SAME; `reports` QA_after against PROD_after; a pause; PROD's folder checked, the normal
+  run captured and shown, exit 0, no line beginning REBUILD; reports, no lock; the count after and `run` AS
+  EXPECTED. The launchers are started with `call` and echo is set on again after each.
+- **Not rehearsed on Windows** (no Windows here); the embedded baseline check was tried on a matching and a
+  mismatching count (AS EXPECTED, exit 0; NOT AS EXPECTED, exit 1). The owner saves the file outside the
+  repository (the evidence folder) without a pull, and checks its SHA-256 with `certutil` before running it.
+- Next: the reviewer's acceptance of part 2 and its read of this file; then the owner's GO for part 3.
+- Next numbers: EX_334 (Claude's); entry 892; RAT-160; task T048.
