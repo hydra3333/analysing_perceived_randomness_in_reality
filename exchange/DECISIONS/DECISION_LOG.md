@@ -19438,3 +19438,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   does not know of it: this entry is its supplement. Lesson: read the clock before writing a time.
 - Next: the reviewer's turn on v0.2's five questions; turns until both concur; the joint recommendation.
 - Next numbers: EX_334 (Claude's); entry 913; RAT-160; task T048.
+
+## 913. 10 December 2026, 10:00 to 10:02 - The owner: an install SHOULD reinstate; a reinstate command; plain words
+
+- **The owner (10:00)**, on Claude's "an install would not reinstate a method you forgot to retire in DEV": "it
+  probably should reinstate. it's the easy fix to a mistaken retire in prod/qa, although how to reinstate in DEV
+  is a good question deserving of a fix and probably also worthy of working in all 3 trees like the retire bat."
+  On (d): "OK only the official draw results and not calculated results/reports, great, no issue." He asked for
+  the proposed ordering in plain English, each step's code beside its description: "we have had so very many
+  codes in this project that they become blended". **The blurb is not to go to the reviewer until he and Claude
+  agree.**
+- **Claude** had misread his point (c) of entry 910: the reinstatement at the next install was his intended
+  behaviour, not a worry. Checked: nothing in the living system reinstates a method today (no command, no
+  procedure in the manual). Put to him for agreement (nothing sent to the reviewer): **DEV has the last word:** a
+  retire or reinstate done in QA or PROD is a local fix that lasts until the next install, which makes the tree
+  agree with DEV (retired in DEV only: retired in the tree from its next draw; retired in the tree only:
+  reinstated; the same in both: untouched), naming each. **Two commands in every tree, each acting only on the
+  tree it is run in: retire a method, reinstate a method.** Consequences named: a retirement file deleted by hand
+  is still put back from the job's record (the reinstate command is the deliberate way and must leave the record
+  straight); the local retire says "this tree only"; the install names what it reinstates. Placement proposed:
+  the two commands with the within-one-tree part; the install rule with the ZIP work. To verify at design: how a
+  reinstated method's missed draws are filled and labelled.
+- Next: the owner's agreement or changes; then the turn v0.3 and one complete block for the reviewer.
+- Next numbers: EX_334 (Claude's); entry 914; RAT-160; task T048.
