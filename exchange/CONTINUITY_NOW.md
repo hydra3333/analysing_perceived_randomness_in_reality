@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 901; RAT-160; task T048 (phase D: requirements analysis; inventory v0.2, 900).
+Next: EX_334 (Claude's); entry 902; RAT-160; task T048 (phase D: a risk register first; inventory v0.2, 901).
