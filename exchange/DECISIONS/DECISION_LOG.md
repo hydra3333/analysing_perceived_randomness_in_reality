@@ -19346,6 +19346,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   differ: the decisions and answers, the corrected glossary, the eight groups with his decisions, and all 57 rows
   each with what it is, how it arises, what happens today, what we would do and what cannot be recovered, in
   words, not letters; a yellow column for his comments. Recalculated: 24 formulas, no error.
+- **Row 30 reworded at the owner's query (00:29, "item 30 mentions datetimes still .. not draw numbers which is our
+  timeline?"):** `made_times.csv` is the reports' status file: for each report file, current or NOT CURRENT and
+  why, and when it was written, like Windows' "date modified"; not a timeline. It sits beside the reports so that
+  the same calculations always give byte-identical reports. Both files regenerated (commit after 2ee62faa).
 - Next: the reviewer's check of v0.4 (above all the retirement recommendation); the owner's reading; when all
   three concur, the design specification on Fable.
 - Next numbers: EX_334 (Claude's); entry 909; RAT-160; task T048.
