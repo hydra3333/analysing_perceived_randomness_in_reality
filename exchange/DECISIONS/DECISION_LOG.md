@@ -18686,3 +18686,43 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   time."** Recorded as R-036: Claude prompts as soon as phase B is complete, before phase D.
 - Next: the owner's phase C steps, drafted on his word; the owner's choice on A5. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 875; RAT-160; task T048.
+
+## 875. 9 December 2026, 15:04 - A5 waived; the owner's and ChatGPT's agreed contingency arrangements for the roles
+
+- **A5 (the stale-lock rehearsal, owner-only, optional): waived** by the owner ("skip A5"). Phase A is complete.
+- **Contingency arrangements, agreed by the owner and ChatGPT and approved by the owner in principle** (relayed by the
+  owner, in full; recorded as R-037 and to be carried in every later handover of both AIs):
+  > NORMAL ARRANGEMENT: Claude remains primary designer/coder. ChatGPT remains independent reviewer.
+  > CONTINGENCY A - CLAUDE APPROACHING ITS USAGE LIMIT: Temporarily swap the roles: ChatGPT (GPT-6.2) becomes
+  > primary designer/coder; Claude becomes independent reviewer. This should conserve Claude's remaining allowance
+  > while retaining the benefits of two different AI models and independent review.
+  > CONTINGENCY B - CLAUDE'S ALLOWANCE EXHAUSTED: ChatGPT continues as primary designer/coder. A separate ChatGPT
+  > conversation becomes the independent reviewer. Although both may use the same underlying model, independent
+  > reasoning and separate review remain worthwhile. The reduced model diversity is recognised as a limitation.
+  > IMPORTANT CONTINUITY REQUIREMENTS: ChatGPT conversations sometimes reach their length limit unexpectedly,
+  > without an opportunity to update handovers. Before Contingency B commences, ChatGPT is to devise, explain to the
+  > owner, and implement an agreed safe working practice that mitigates this risk. The agreed principles include:
+  > 1. Incrementally update and commit handover information at meaningful work milestones, rather than relying on an
+  > end-of-conversation handover.
+  > 2. Record outstanding work, partial implementations, unresolved findings, exact commits and the next authorised
+  > action before commencing substantial work.
+  > 3. Establish separate, purpose-specific Designer/Coder and Independent Reviewer handover documents and
+  > introductory blurbs. These must reflect the temporary arrangements, rather than simply reuse ChatGPT's existing
+  > reviewer handover.
+  > 4. Preserve genuine review independence. The second ChatGPT conversation should independently examine the
+  > requirements, specifications, code and evidence rather than inherit the designer's conclusions.
+  > 5. Establish a recovery procedure whereby a replacement conversation can reconcile the latest handover against
+  > subsequent GitHub commits and decision records without needing access to the terminated conversation.
+  > 6. Prefer extending existing project documentation and mechanisms rather than creating unnecessary complexity.
+  > RETURN TO NORMAL ARRANGEMENT: When Claude's allowance permits, resume the normal roles at a suitable project
+  > boundary. Undertake targeted additional independent review where warranted, rather than automatically repeating
+  > all work completed during Claude's absence.
+  > GENERAL: All existing scientific principles, review requirements, testing standards, owner authority,
+  > ratification and operational safeguards remain in force. The objective is to maintain useful progress without
+  > sacrificing scientific correctness or engineering rigour.
+  > The owner has approved this contingency strategy in principle. The precise timing and mechanics of each role
+  > transition will be agreed closer to the time. No role transition has yet been authorised.
+- No role transition is authorised; the timing and mechanics of each are agreed closer to the time. Claude says so
+  when it sees its allowance running low (Contingency A's trigger), so that the owner can decide.
+- Next: the owner's phase C steps, drafted on his word. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 876; RAT-160; task T048.

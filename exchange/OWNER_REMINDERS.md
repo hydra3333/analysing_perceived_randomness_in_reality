@@ -970,3 +970,20 @@ uninstalling 3.15.2 breaks them all, the scratch trees under `D:\DELETE_ME` incl
 Note: TASK_T047's environments hold xlsxwriter 3.3.5 where the real DEV environment holds 3.3.4 (entry 873); a
 rebuild brings each tree to the packages of its day, which the comparison covers.
 Status: OPEN. Decision log entry 874.
+
+## R-037  Contingency arrangements for the AIs' roles (Claude's usage limits)
+
+Agreed by the owner and ChatGPT, approved by the owner in principle, 9 December 2026, 15:04 (decision log entry 875,
+which holds the full text). In short: NORMAL, Claude designs and codes, ChatGPT reviews. CONTINGENCY A (Claude near
+its usage limit): the roles swap for a time, ChatGPT designing and coding and Claude reviewing. CONTINGENCY B (Claude's
+allowance exhausted): ChatGPT designs and codes and a separate ChatGPT conversation reviews; before B begins, ChatGPT
+devises, explains to the owner and puts in place a safe working practice against a conversation ending unexpectedly
+(incremental handover commits at milestones; outstanding work and the next authorised action recorded before
+substantial work; separate designer/coder and reviewer handovers and blurbs; genuine review independence; a recovery
+procedure from the latest handover, later commits and the decision records; existing mechanisms extended rather
+than new ones made). RETURN: the normal roles at a suitable boundary, with targeted extra review where warranted.
+Every existing principle, review requirement, testing standard, safeguard and the owner's authority stay in force.
+No role transition is authorised; each one's timing and mechanics are agreed closer to the time.
+For Claude: say so when the allowance looks to be running low; carry this into every H-1; keep the handover current
+enough for a swap at short notice.
+Status: OPEN, STANDING. Decision log entry 875.
