@@ -19154,3 +19154,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   settings; a retirement file; an install failed part way) and five marked `?` for the two AIs.
 - Next: the reviewer's review of the inventory; the two AIs agree the list; it goes to the owner; then design.
 - Next numbers: EX_334 (Claude's); entry 899; RAT-160; task T048.
+
+## 899. 9 December 2026, 20:44 to 21:10 - The owner's four corrections of the inventory; v0.2
+
+- **The owner (20:44), before the inventory went to the reviewer:** why does the PC's date matter, when the
+  timeline is draw numbers ("are some context or rules or agreements or design decisions going astray?"); he
+  does not use links or junctions ("forget about them"); QA's software can be imported from PROD too; why is a
+  method's retirement file a showstopper; and is the earlier draft document being tabled for updating.
+- **Checked against the code, and `exchange/Claude_Self_Repair_Scope_Inventory_v0_2_20261209.md` written:**
+  no rule has gone astray: the PC's date is used only by the updater to ask the website (its search is by dates)
+  and a wrong date skips the fetch with a warning while the job goes on (row 12, now ALREADY); row 13 (links)
+  withdrawn; row 33 names `Copy_From_PROD.bat software QA` beside `Install.bat`; **rows 21 and 22 were wrongly
+  classed:** an unreadable `I_AM_RETIRED` passes over one method only, and both small files can be put back from
+  the science identity, which records each method's `retired_from`, `retired_reason` and `counted_from` (today an
+  unreadable `IN_PLACE_SINCE` is written afresh and the method counts from now: a gain to be had). Section 6
+  names the earlier documents (the consultation of 8 December and the reviewer's response stay as history; the
+  test plan's table and the manual's section 9 are updated once the list is agreed and built) and proposes the
+  inventory as the one working list. v0.1 of the inventory was not sent.
+- Next: the owner's word that v0.2 reads right; then the reviewer's review. No design, no code.
+- Next numbers: EX_334 (Claude's); entry 900; RAT-160; task T048.
