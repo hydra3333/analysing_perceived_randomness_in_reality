@@ -18925,3 +18925,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   part 3's evidence. Recommends the owner's GO for part 1 (DEV) only, on 9 December, subject to its preflight.
 - Next: the owner's GO for part 1 (DEV); parts 2 and 3 each after both AIs accept the part before. No PC GO yet.
 - Next numbers: EX_334 (Claude's); entry 888; RAT-160; task T048.
+
+## 888. 9 December 2026, 16:59 to 17:48 - PHASE B PART 1 (DEV): done as the sheet expects, one slip resumed
+
+- **The owner's GO (16:59)** for part 1 of `exchange/Claude_PHASE_B_Owner_Steps_r1_20261209.md`. His console, in
+  four pastes, kept whole: `exchange/PHASE_B_evidence/phase_B_part1_DEV_owner_console_20261209.txt`.
+- **1P1 to 1B1:** the pull already up to date; DEV `14bfffff`; the count program `272aa82d`; no locks; DEV's
+  settings and six paths; 64 `already flagged, unchanged` and the infrastructure flagged (`0938c84ea0ed...`,
+  `cfed122a9c44...`, `107a2541816a...`), the four values exact; the flag committed alone and pushed: **`<F>` =
+  `93d84dfa`, `<F full>` = `93d84dfa7b7a554b527f169f387f8c43b11c5f34`**. Two pasted lines lost their first
+  letters (`t rev-parse`, `t push`: refused by cmd, 9009, nothing ran; retyped; `git rev-parse HEAD` ran before
+  the push instead of after it, the same value).
+- **1B2, 1B2a:** `dd4a3727...`, 128 folders; DEV_before every figure as the sheet (PB 1593 `eb203a27` v8
+  `3673c21f`, 24410/24346, OV-1 449 (1145-1593) and 2 (1592-1593); OZ 1711 `97660cb8` v8 `2580d1e4`,
+  10842/10778, 237 (1475-1711) and 3 (1709-1711); report files held 13034 and 5227).
+- **1B3:** `T:\a_p_r_i_r_backups\DEV\DEV_20261209_171131_on_demand.zip`, EXIT 0; its ZIP check was typed with
+  the placeholder left in (FileNotFoundError, EXIT 1; read-only): a STOP. The reviewer agreed a limited
+  resumption (the check alone again with the real path, then 1B4 on); the owner's go; `BACKUP CHECK: OK`, EXIT 0.
+- **1B4 (17:21 to 17:45):** REBUILD everything (128), `--no-update`, 10 of 10 VERIFIED (job 20448); PB through
+  1593, 24410/24346, 13022 report files written; OZ through 1711, 10842/10778, 5215 written; the after-job backup
+  `DEV_20261209_174230_after_job.zip`; the recap; `The job finished.`; EXIT 0.
+- **1B5: `RESULT: SAME`**, EXIT 0 (`part1_DEV_compare.txt`): 64 methods and flags; PB 24410, 24346, OV-1 2 and
+  449; OZ 10842, 10778, 3 and 237; missing, unexpected and changed 0; only TIME used.
+- **1B5a: `COUNTS: SAME`**, EXIT 0: every line yes (both ledgers and results files unchanged; the RAT-158 four
+  in the tree; stored engine old to new). **1B6:** reports nothing to remake, current, EXIT 0; `DEV NO LOCK`;
+  `git status` empty.
+- **Observations for the reviewer (not STOPs):** (1) the comparison's environment lines: DEV's packages at this
+  job differ from its last job's in five (blake3 1.0.11 to 1.0.12, pandas 3.1.1 to 3.1.2, pipdeptree, python-utils
+  4.2.2 to 5.0.0, xlsxwriter 3.3.4 to 3.3.5); the science is the same regardless; when they changed is asked of
+  the owner. (2) Report files written in a full rebuild: now PB 13022, OZ 5215; on 7 December DEV 13026 and 5219
+  (QA 13024, PROD 13022; entries 806 and 812); held unchanged (13034, 5227). With B-C02, for phase E.
+- Next: both AIs judge part 1's evidence; then the owner's GO for part 2 (QA). DEV stays at PB 1593, OZ 1711.
+- Next numbers: EX_334 (Claude's); entry 889; RAT-160; task T048.
