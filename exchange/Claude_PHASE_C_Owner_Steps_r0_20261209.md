@@ -31,11 +31,12 @@ trees' environments were built from it; R-036, entry 877).
 runs, and one tree at a time (never both updaters at once). About 15 to 25 minutes in all, most of it C1's 15
 searches with their pauses.
 
-**STOP.** If anything is printed that is not as written here, above all a line with `REFUSED`, `STOP`, `VERIFY
-FAIL`, `FILE ERROR` or `[MASTER] WARNING` (a leftover of an interrupted update), or `RESULTS UPDATER - END - it did not finish`, or an exit code other than the one
-written: run nothing further, change nothing (no file, no lock, nothing deleted), and paste the lines to Claude. The
-updater is never run again in either tree without Claude's and the reviewer's word and the owner's own. Never press
-Ctrl+C while the updater runs; if the PC must stop, a Start-menu shutdown, and that is a STOP too.
+**STOP.** If anything is printed that is not as written here, above all a line with `REFUSED`, `STOP`, `VERIFY FAIL`,
+`FILE ERROR` or `[MASTER] WARNING` (a leftover of an interrupted update), or `RESULTS UPDATER - END - it did not
+finish`, or an exit code other than the one written: run nothing further, change nothing (no file, no lock, nothing
+deleted), and paste the lines to Claude. The updater is never run again in either tree without Claude's and the
+reviewer's word and the owner's own. Never press Ctrl+C while the updater runs; if the PC must stop, a Start-menu
+shutdown, and that is a STOP too.
 
 **Keep the evidence.** After each step, select everything in the window and paste it into the chat with Claude (or
 into a text file under `D:\DELETE_ME\a_p_r_i_r\T047\kept\`, named `phase_C_console.txt`).
