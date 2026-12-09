@@ -19085,3 +19085,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Claude accepts part 3. **Phase B is complete once the reviewer accepts it too;** then the owner may pull.
 - Next: the reviewer's judgement of part 3; then phase D's specification on Fable, once the owner has switched.
 - Next numbers: EX_334 (Claude's); entry 896; RAT-160; task T048.
+
+## 896. 9 December 2026, 20:06 - PHASE B COMPLETE; the owner's go for phase D (the self-repair specification)
+
+- **The reviewer's chat ended at its length limit** (about 20:00) just after it had written H-2 v51; a new
+  reviewer chat took over from H-2 v51 (the owner, 20:00 and 20:06).
+- **The reviewer** (`exchange/ChatGPT_PHASE_B_Part3_PROD_Qualification_Review_v0_1_20261209.md`, commit
+  `96f2f80c`): FINAL QUALIFICATION PASS of part 3 (PROD); all five gates and the substantive criteria met; no
+  blocking finding. **Both AIs accept: PHASE B IS COMPLETE.** All three trees run the RAT-158 build (DEV at PB
+  1593 and OZ 1711; QA and PROD at PB 1594 and OZ 1712). The owner may pull as usual again. Phase B's evidence
+  and backups and phase C's scratch trees are kept; the observations go to phase E.
+- **The owner (20:06): "go phase D"**, having switched Claude to Fable: the self-repair specification (R-034) is
+  begun. A specification only: no code, PC run or install is authorised by it.
+- Next: Claude's specification for the reviewer; then the owner's ratification.
+- Next numbers: EX_334 (Claude's); entry 897; RAT-160; task T048.
