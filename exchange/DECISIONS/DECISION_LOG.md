@@ -19284,3 +19284,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   questions answered; changes proposed for v0.4; questions to the reviewer and then to him.
 - Next: the reviewer's turn on the analysis; then the owner's; then v0.4.
 - Next numbers: EX_334 (Claude's); entry 906; RAT-160; task T048.
+
+## 906. 9 December 2026, 23:13 - The owner: a deleted results file means recalculate and re-report, no proof sought
+
+- **The owner (23:13)**, on the analysis's 3.1 ("if the fetched file is the same as before, nothing needs
+  recalculating"): "therein lies the rub ... if it is deleted how can you be assured it was the same? In any case
+  it would likely have been deleted for a good reason so go ahead and recalculate and re-report etc."
+- **Claude agrees** and withdraws that clarification: sameness could be shown only from a surviving checksum, the
+  very dependence he has asked us to avoid. **Proposed rule, added to the analysis as 3.1a:** a deleted results
+  file, deliberate or accidental, is fetched again in full, and that game's science and reports are recalculated
+  and re-reported in full; cost about 10 minutes a game, already accepted; forecasts made again are marked as
+  made after their results, as at any full rebuild.
+- Next: the reviewer's turn on the analysis, 3.1a included.
+- Next numbers: EX_334 (Claude's); entry 907; RAT-160; task T048.

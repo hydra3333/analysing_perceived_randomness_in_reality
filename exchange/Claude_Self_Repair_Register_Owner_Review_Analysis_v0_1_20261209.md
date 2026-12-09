@@ -89,6 +89,17 @@ missing report for a draw is made again. What it does not catch is a report that
 adopt "draw hole" as the term, and state the rule plainly in the design: every draw hole, at every level, is
 filled by making again.
 
+**3.1a The owner's reply (23:13), which settles 3.1:** "'the fetched file is the same as before' and therein lies the
+rub of that ... if it is deleted how can you be assured it was the same? In any case it would likely have been
+deleted for a good reason so go ahead and recalculate and re-report etc." **Claude agrees, and withdraws the
+clarification above.** Sameness could be shown only from a surviving record of the file's SHA-256 (the ledger or the
+job's record), which is the checksum-led thinking he has asked us not to depend on. **Proposed rule: a deleted
+results file (deliberate or accidental) is fetched again in full, and that game's science and reports are
+recalculated and re-reported in full** (`--rebuild-all` for that game, in effect). One rule, no proof needed; the cost
+is one full recalculation of one game (about 10 minutes at 10 workers), already accepted. Its one consequence to
+state plainly: forecasts made again after their draws' results are on file are marked as made after (as at any full
+rebuild, an engine change included).
+
 ## 4. His row questions, answered briefly
 
 | Row | His question | Answer |
