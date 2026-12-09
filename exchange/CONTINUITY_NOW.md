@@ -37,7 +37,7 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
 - **Next:** the consolidated operational test plan (R-033; RAT-159, entry 857), each phase on your own GO.
   **Phase A is complete** (T046 and T047 PASSED; A5 waived). **Phase C PASSED** (entry 883: the real first fill
   and catch-up; the site serves the whole history; the results match PROD's). **Next, phase B:** your installs of
-  DEV, QA and PROD: **DEV and QA PASSED (entries 888 to 890); PROD running (entry 893).**
+  DEV, QA and PROD: **DEV and QA PASSED (entries 888 to 890); PROD done (entry 895), the reviewer to judge.**
   **Then phase D:** self-repair, MANDATORY, with its installs (R-034); **phase E:** both AIs' MANDATORY joint
   consolidation and gap review, in turns (R-035). **Then Claude prompts you for Python 3.15.3 (R-036).**
 - **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 895; RAT-160; task T048 (B parts 1, 2 PASSED; PROD running, 893; H-1 v47, 894).
+Next: EX_334 (Claude's); entry 896; RAT-160; task T048 (B parts 1, 2 PASSED; part 3 PROD done, 895; H-1 v47).

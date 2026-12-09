@@ -19055,3 +19055,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   section 6 kept as 6H; the blurb brought up to date (with the copy-paste rule). H-1 v46 (entry 876) is history.
 - Next: part 3's console; then phase D's specification on Fable, once the owner has switched. No other PC GO.
 - Next numbers: EX_334 (Claude's); entry 895; RAT-160; task T048.
+
+## 895. 9 December 2026, 19:10 to 19:56 - PHASE B PART 3 (PROD): installed and its normal run as expected
+
+- **The owner's console**, kept whole: `exchange/PHASE_B_evidence/phase_B_part3_PROD_owner_console_20261209.txt`.
+  `certutil` first showed `23afc983...` (the batch file's r0, saved earlier); the owner replaced it and `certutil`
+  showed **`f79cf7b27976...` (r1)** before he ran it; only r1 ran.
+- **3P1 to 3P4, all automated, all held:** HEAD `93d84dfa...`; status file empty; blob `272aa82d`; the flag's four
+  lines; no locks; PROD's nine settings lines exactly; PROD_before with **BASELINE: AS EXPECTED** (the old four;
+  PB 1594 `7664ffc3` v9 `71d178a0`, 24474/24410, OV-1 450 and 1; OZ 1711 `97660cb8` v9 `c6a84c43`, 10842/10778,
+  237 and 1; report files held 13065 and 5227); `--show` its three lines exactly. **Gate 1: G.**
+- **3I1:** `PROD_20261209_191433_before_install.zip`; 7 files, 0 methods; the job 19:17 to 19:36, `--no-update`,
+  REBUILD 128, 10 of 10 VERIFIED (job 12000); PB 1594 24474/24410, the 2 report files no longer given removed,
+  13055 written; OZ 1711 10842/10778, 5215 written; `PROD_20261209_193336_after_job.zip`; `Install finished`;
+  exit 0. **Gate 2: G.** **3I2: `COUNTS: SAME`**, every line yes (held PB 13065 to 13063); no lock.
+- **3I3, QA's and PROD's reports side by side** (both at PB 1594 and OZ 1711, just after their installs): both
+  without REPORT_SETTINGS.ini; PB 13063 and 13063, OZ 5227 and 5227; **none in one only**. The held inventories
+  are the same (the written counts of 7 December, entry 812, differed by 2; now both rebuilds wrote 13055).
+  **Gate 3: G.**
+- **3N1 to 3N3:** `G:\a_p_r_i_r_PROD` checked; the normal run 19:44 to 19:47: 10 of 10 VERIFIED; PB `UPDATE:
+  fetching from 2026-07-01 in 1 search`, 23 checked, all matched, added 0, warnings 0; OZ 22 checked, all matched,
+  added 1 (1712..1712), warnings 0; OZ 64 forecasts and scores, prevailing 1711-1712; `PROD_20261209_194613_
+  after_job.zip`; exit 0; no line beginning REBUILD. **Gate 4: G.** Reports 19:49, nothing to remake, current,
+  exit 0, no lock. **Gate 5: G.**
+- **3N4: `NORMAL RUN: AS EXPECTED`**: PB v10 NO_CHANGE (`dc0f6ad4`), results phase C's at 1594; OZ 1712
+  `268404ab` (phase C's) v10 UPDATE (`feba9bd7`), every method one more, OV-1 238 (1475-1712) and 2 (1711-1712);
+  no lock. The batch file ended `PART 3 (PROD): every automated check held and the owner passed all five gates`.
+- **All three trees now run the RAT-158 build:** DEV at PB 1593, OZ 1711; QA and PROD at PB 1594, OZ 1712.
+  Claude accepts part 3. **Phase B is complete once the reviewer accepts it too;** then the owner may pull.
+- Next: the reviewer's judgement of part 3; then phase D's specification on Fable, once the owner has switched.
+- Next numbers: EX_334 (Claude's); entry 896; RAT-160; task T048.
