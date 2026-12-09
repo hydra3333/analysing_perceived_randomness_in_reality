@@ -18742,3 +18742,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   handover, which named v44's file, corrected). H-1 v45 (entry 859) is history.
 - Next: the owner's phase C steps, drafted on his word. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 877; RAT-160; task T048.
+
+## 877. 9 December 2026, 15:11 - Python 3.15.3 moved to after phase E
+
+- **The owner:** "can we please do python 3.15.3 after E". R-036 changed: Claude prompts him once phase E (the joint
+  consolidation and gap review) is complete, not after phase B; the way stays the manual's section 8 in full, and
+  3.15.2 stays installed until then (phases C, B and D, D's installs included, run on 3.15.2). This supersedes
+  H-1 v46's section 6 and section 8 item 0 (c), which said after phase B, before phase D.
+- Next: the owner's answer on drafting the phase C steps and on research alongside phase D. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 878; RAT-160; task T048.

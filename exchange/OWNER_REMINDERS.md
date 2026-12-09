@@ -959,8 +959,9 @@ option (a) and please remember to prompt me to do it at the right time", 14:59).
 Why wait: DEV holds the RAT-158 build (pulled 8 December, not yet run) while QA and PROD run the 7 December build, so
 a comparison made now would mix the Python change with the build change (and would run DEV before phase B); the
 Windows suite evidence of TASK_T046 is for 3.15.2.
-When Claude prompts: as soon as phase B is complete (all three trees on the same qualified build), before phase D
-begins, and never across a draw evening.
+When Claude prompts: after phase E (the joint review) is complete; never across a draw evening. (First set as
+"after phase B, before phase D"; moved by the owner at 15:11 on 9 December, entry 877: "can we please do python
+3.15.3 after E".)
 How: the manual's section 8, "Changing Python versions", in full: the reviewer's view and the owner's GO first; then
 one tree at a time, DEV first: a full-project backup and a `Backup.bat`; note the totals and OV-1 values; rebuild
 `.venv` with the new Python; in DEV the test suite; `Run_Research.bat --rebuild-all --no-update`; compare to the last
@@ -969,7 +970,7 @@ from it that is still wanted has been rebuilt and checked (a Windows `.venv` nee
 uninstalling 3.15.2 breaks them all, the scratch trees under `D:\DELETE_ME` included), then uninstall it last.
 Note: TASK_T047's environments hold xlsxwriter 3.3.5 where the real DEV environment holds 3.3.4 (entry 873); a
 rebuild brings each tree to the packages of its day, which the comparison covers.
-Status: OPEN. Decision log entry 874.
+Status: OPEN. Decision log entries 874 and 877.
 
 ## R-037  Contingency arrangements for the AIs' roles (Claude's usage limits)
 
