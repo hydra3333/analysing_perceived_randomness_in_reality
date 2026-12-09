@@ -83,9 +83,9 @@ P2. The exact files used, and that nothing of them is changed on the PC:
         git log -1 --format=%H -- a_p_r_i_r_DEV
 
     Expected: nothing from `git status`; then, in order, `1df05728a3fe5f39a9010a6ad4a49ac4a9356c58` (TASK_T047's
-    program, r2), `cff66cf905ced8e8ecc011a8b870c1d39ef00b58` (its helper), `d44a7299e313b78f7fa3c8764ba7e8f02ddcc7b4` (this
-    sheet's check program, as the reviewer read it) and `14bfffffdc347361dab6af91c64ce9a090227033` (DEV's software,
-    which the two trees hold). Any other value: STOP (for review; it does not by itself mean anything is wrong).
+    program, r2), `cff66cf905ced8e8ecc011a8b870c1d39ef00b58` (its helper),
+    `d44a7299e313b78f7fa3c8764ba7e8f02ddcc7b4` (this sheet's check program, as the reviewer read it) and
+    `14bfffffdc347361dab6af91c64ce9a090227033` (DEV's software, which the two trees hold). Any other value: STOP (for review; it does not by itself mean anything is wrong).
 
 P3. Name the three programs used below (these lines only set names; they print nothing), and go to the evidence
     folder:
@@ -110,8 +110,8 @@ P4. The two trees are as TASK_T047 left them. Type each line, then `echo EXIT %E
 
     Expected, in order, each followed by `EXIT 0`: `IDENTITY: PASS` twice (each after four lines `... (as
     expected)`, the launchers `107a2541816a...`); `SETTINGS CHECK: PASS` twice; `FRESH CHECK: PASS` twice;
-    `POWERBALL: accepted (version 1, draws 1144 to 1567, 424 draws, ...)`, `OZLOTTO: accepted (version 1, draws 1474
-    to 1684, 211 draws, ...)` and `PAIRS: AS EXPECTED`; then four lines ending `byte for byte (SHA-256 ...): yes`
+    `POWERBALL: accepted (version 1, draws 1144 to 1567, 424 draws, ...)`, `OZLOTTO: accepted (version 1, draws
+    1474 to 1684, 211 draws, ...)` and `PAIRS: AS EXPECTED`; then four lines ending `byte for byte (SHA-256 ...): yes`
     (each game's cut results file and test ledger, against TASK_T047's full SHA-256s) and `PREFLIGHT: PASS`.
 
 P5. Each tree's own Python is there and is 3.15.2:
