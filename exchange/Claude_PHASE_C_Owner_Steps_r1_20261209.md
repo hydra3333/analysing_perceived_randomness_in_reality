@@ -85,7 +85,8 @@ P2. The exact files used, and that nothing of them is changed on the PC:
     Expected: nothing from `git status`; then, in order, `1df05728a3fe5f39a9010a6ad4a49ac4a9356c58` (TASK_T047's
     program, r2), `cff66cf905ced8e8ecc011a8b870c1d39ef00b58` (its helper),
     `d44a7299e313b78f7fa3c8764ba7e8f02ddcc7b4` (this sheet's check program, as the reviewer read it) and
-    `14bfffffdc347361dab6af91c64ce9a090227033` (DEV's software, which the two trees hold). Any other value: STOP (for review; it does not by itself mean anything is wrong).
+    `14bfffffdc347361dab6af91c64ce9a090227033` (DEV's software, which the two trees hold).
+    Any other value: STOP (for review; it does not by itself mean anything is wrong).
 
 P3. Name the three programs used below (these lines only set names; they print nothing), and go to the evidence
     folder:
