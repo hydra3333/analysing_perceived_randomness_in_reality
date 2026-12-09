@@ -18914,3 +18914,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   EXPECTED, NOT AS EXPECTED and LOOK each produced as intended).
 - Next: the reviewer's focused review of r1; then the owner's GO for part 1. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 887; RAT-160; task T048.
+
+## 887. 9 December 2026, 16:59 - The reviewer's FINAL PROCEDURE PASS of phase B r1
+
+- **The reviewer** (`exchange/ChatGPT_PHASE_B_Owner_Steps_r1_Focused_Recheck_v0_1_20261209.md`, commit
+  `8574ff96`): FINAL PROCEDURE PASS of `exchange/Claude_PHASE_B_Owner_Steps_r1_20261209.md` (blob `28afd458`) with
+  `tree_counts.py` r1 (blob `272aa82d`), all three parts; B-B01 and B-B02 closed, B-C01 and B-C02 accepted; no
+  further revision. One harmless wording slip noted: 1B2a's "nothing has been changed yet" means the science is
+  not yet rebuilt (the INFRA flag is by then committed and pushed). Phase B is complete only once both AIs judge
+  part 3's evidence. Recommends the owner's GO for part 1 (DEV) only, on 9 December, subject to its preflight.
+- Next: the owner's GO for part 1 (DEV); parts 2 and 3 each after both AIs accept the part before. No PC GO yet.
+- Next numbers: EX_334 (Claude's); entry 888; RAT-160; task T048.
