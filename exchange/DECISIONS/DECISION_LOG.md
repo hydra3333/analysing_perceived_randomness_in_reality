@@ -18645,3 +18645,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   on his PC. The GO covers T047 alone: phase C, the installs and everything after need their own GO.
 - Next: the owner starts `Do inbox\TASK_T047.md` in a new Claude Code conversation; then the report.
 - Next numbers: EX_334 (Claude's); entry 873; RAT-160; task T048.
+
+## 873. 9 December 2026, 12:39 - TASK_T047 PASSED: phase A3 and A4 done
+
+- **The runner's report** `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T047.md` (commit `4ec89725`, pushed by the
+  owner): **RESULT: PASS**, steps 1 to 61 as expected, 11:33 to 12:07 (34 minutes). Read by Claude: 35 comparisons
+  AS EXPECTED and none otherwise; FLAG CHECK and RETIREMENT CHECK PASS in all three trees; the three planted ledger
+  faults shown and gone after the manual's remedies; the one planted refusal (step 43) as expected; step 47's newest
+  after-job backup the one step 37 made; step 59's DEV pairs equal to REPORT_T046's and both cut files equal to the
+  cloud trial's (POWERBALL 1144 to 1567, 424 draws; OZLOTTO 1474 to 1684, 211 draws; usual start 2026-07-01);
+  OUTSIDE: UNCHANGED; every job's `--no-update` line seen; the updater never run.
+- **Observations, plain facts:** each environment's install printed one line `[DEPS] WARNING: package versions
+  changed. Re-run compatibility checks before research.` and ended `[DEPS] SUCCESS.`; the seven environments are alike
+  (Python 3.15.2, 88 distributions, one list SHA-256); they hold xlsxwriter 3.3.5 where the real DEV environment
+  holds 3.3.4 (to be weighed when the real trees' environments are next touched, phase B or E; nothing follows now).
+- **Phase A:** A1, A2 (T046), A3 and A4 (T047) PASSED; A5, the stale-lock check, stays the owner's own and optional.
+- **On disk:** `D:\DELETE_ME\a_p_r_i_r\T047\C_empty`, `C_behind` and `kept` are kept for phase C; `A3`, `tmp`,
+  `tmp_env` and `pip_cache` may be deleted by the owner once the reviewer has read the report.
+- Next: the reviewer's reading of REPORT_T047; then phase C (the owner's first fill and catch-up in those two trees,
+  on a non-draw day), its steps to be written and reviewed first; its own GO. No other PC GO.
+- Next numbers: EX_334 (Claude's); entry 874; RAT-160; task T048.
