@@ -18761,3 +18761,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   kept lean (the smallest self-repair that meets the owner's principle).
 - Next: the phase C steps, drafted on the owner's word. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 879; RAT-160; task T048.
+
+## 879. 9 December 2026, 15:14 to 15:40 - H-2 v50 installed by the reviewer; the phase C steps r0 for its review
+
+- **The owner (15:14):** "yes i am willing to spend hours today progressing stuff": the go to draft the phase C
+  steps now.
+- **The reviewer (15:17, relayed):** H-2 v50 refreshed and ratified under RAT-153, current through entry 878 (R-036
+  and R-037 in full; H-1 v46 acknowledged; the normal roles in force):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v50_20261209.md` (commit `d0bf2d0d`, SHA-256
+  `4bf62f97fc97d965b1ea8127e6ad9fbf22de42c7108d9f47131ab7956f62df42`) and its blurb (commit `89596194`, SHA-256
+  `ca9bb49f59a7d7fbe24f697a4fe3a30dce630139b36b4faee6870d9bc6be6c78`). H-2 v49 is history. The continuity page's
+  pointer updated.
+- **Drafted for the reviewer:** `exchange/Claude_PHASE_C_Owner_Steps_r0_20261209.md` (the owner's steps: P
+  preflight with TASK_T047's own reviewed checks; C1 the first fill in `C_empty`; C2 the catch-up in `C_behind`; C3
+  the check) and its program `exchange/CLAUDE_WEB_TOOLS/phaseC/phase_c_check.py` (commit `b918d83e`; reads only;
+  each tree's pair and PROD's accepted by the new check of the ledger's last line; the first fill's ledger one INIT
+  line; the catch-up's ledger the test line unchanged, by its SHA-256, then one UPDATE line of version 2 whose backup
+  is the cut; the catch-up's file begins with the cut; the two trees' results files the same byte for byte; PROD's
+  lines the same over every draw both hold; ledgers not compared as wholes, as the reviewer directed). Tried in the
+  cloud on simulated trees built from the owner's copies of 8 December (a PASS; the owner's PROD pair of 8 December
+  is accepted by the new check, as DEV's was in T046).
+- Next: the reviewer's review of the phase C steps; then the owner's GO, on a day without a draw. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 880; RAT-160; task T048.
