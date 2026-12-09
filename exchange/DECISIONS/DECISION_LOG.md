@@ -19321,3 +19321,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   distinguishing ledger-only repairs: fewer branches, rare events, an accepted cost).
 - Next: the owner's answers; then the register v0.4 (both turns and his answers) for a last three-way check.
 - Next numbers: EX_334 (Claude's); entry 908; RAT-160; task T048.
+
+## 908. 10 December 2026, 00:03 to 00:40 - The owner's four decisions on the register; v0.4 with each risk explained
+
+- **The owner's decisions (00:03), in his words in the register v0.4, section 1:** (1) yes: every draw hole is
+  filled, recomputed and re-reported, original surviving reports may be deleted; **any repair of a game's results
+  file or ledger means a full remake of that game** (Claude's uniform rule, over the reviewer's ledger-only
+  distinction); (2) accept the small residual risk if every trace of a retirement is lost, with a warning that
+  retirements should be reinstated from DEV; he asked how retirement works, whether it can be re-run, whether an
+  install re-applies it, the same for a lost method, and suggested stopping and recovering from the last backup
+  and rolling forward; he leaves the recommendation to the two AIs; (3) yes (reports); (4) yes (software, stops),
+  with the last resort a new tree made from scratch. He asked for an updated workbook in which every risk says
+  what it is and how it arises.
+- **His questions answered from the code** (`deploy/tree_tools.retire`, `deploy/install_tools`): Retire.bat (DEV
+  only) writes I_AM_RETIRED in every tree at once from each tree's next draw; re-running it retires a tree that
+  has lost the file from its next draw, a later boundary; installs never copy start or retirement files; Install
+  puts back a lost method not retired in DEV, its start draw written afresh. **Claude's recommendation for the
+  reviewer:** put back from the job's record, else one file from a credible backup (read only); Install.bat and
+  Copy_From_PROD.bat check every DEV retirement is present in the tree; if the draw still cannot be known, skip the
+  method with a BIG warning naming Restore.bat-and-roll-forward (his suggestion) or Retire.bat again (a later
+  boundary); last resort Create_Tree.bat.
+- **Written:** `exchange/Claude_Self_Repair_Risk_Register_v0_4_20261210.md` and its workbook
+  `exchange/Self_Repair_Risk_Register_v0_4_20261210.xlsx`, both made by one script from one table, so they cannot
+  differ: the decisions and answers, the corrected glossary, the eight groups with his decisions, and all 57 rows
+  each with what it is, how it arises, what happens today, what we would do and what cannot be recovered, in
+  words, not letters; a yellow column for his comments. Recalculated: 24 formulas, no error.
+- Next: the reviewer's check of v0.4 (above all the retirement recommendation); the owner's reading; when all
+  three concur, the design specification on Fable.
+- Next numbers: EX_334 (Claude's); entry 909; RAT-160; task T048.
