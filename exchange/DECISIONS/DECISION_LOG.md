@@ -18751,3 +18751,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   H-1 v46's section 6 and section 8 item 0 (c), which said after phase B, before phase D.
 - Next: the owner's answer on drafting the phase C steps and on research alongside phase D. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 878; RAT-160; task T048.
+
+## 878. 9 December 2026, 15:12 - Research resumes only after self-repair and the joint review
+
+- **The owner,** to Claude's proposal of research alongside phase D: "i would not start research until after
+  self-repair and joint review, even though I am keen." So the order stays C, B, D, E; research (roadmap stage 6
+  and on) resumes after phase E; Python 3.15.3 after E too (entry 877). The faster path agreed otherwise: the phase C
+  steps drafted for one review; the three phase B install sheets drafted together for one review round; phase D
+  kept lean (the smallest self-repair that meets the owner's principle).
+- Next: the phase C steps, drafted on the owner's word. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 879; RAT-160; task T048.
