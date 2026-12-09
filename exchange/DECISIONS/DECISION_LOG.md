@@ -19227,3 +19227,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   history.
 - Next: the reviewer's answer on the inventory; the register v0.3; the owner's choices. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 903; RAT-160; task T048.
+
+## 903. 9 December 2026, 21:31 to 22:00 - The reviewer's risk review; the register v0.3 for the owner's choices
+
+- **The reviewer** (`exchange/ChatGPT_Self_Repair_Risk_Register_Review_v0_1_20261209.md`, commit `64f7a817`): the
+  owner's reframing endorsed; the aims and principles as one list; all 36 rows rated (likelihood, impact,
+  detection, response, message intent) and 21 rows added (37 to 57: whole-folder deletions at each layer, faults
+  not noticed today, install ZIPs, a repair itself interrupted); one register kept by Claude agreed; the owner's
+  live exercises on OZLOTTO only agreed, both games offline in the suite; the install-ZIP requirement to phase F;
+  no backup-ZIP work.
+- **Its code findings, checked by Claude and accepted:** a damaged list is already rebuilt, not a stop (v0.2's row
+  17 was wrong); a missing list is already handled; **a deleted `I_AM_RETIRED` silently brings a retired method
+  back** (only an unreadable one is passed over); the identity's `counted_from` is the establishment draw plus
+  one; a well-formed but wrongly edited record can survive a job, which removes the last identity before reading
+  the lists; a lost report inventory silently shrinks ALL to LAST; a lost method folder drops out unremarked.
+- **Written:** `exchange/Claude_Self_Repair_Risk_Register_v0_3_20261209.md`: the agreed aims and principles; the
+  corrections; Claude's one addition (compare the tree with the last science identity at the start of every job,
+  before anything changes: closes rows 15, 21, 22, 33, 39, 40 and 44 with a record the job already writes); 57
+  rows; the owner's choices as eight groups (1 accepted results, 2 science, 3 method flags, 4 reports, 5 software
+  and settings, 6 true stops, 7 not a concern, 8 install ZIPs to phase F) with recommendations, and two report
+  choices (4b lost coverage: remake ALL; 4c a damaged report under its own name: accept); about six warning
+  categories. v0.1's question 2 answered in group 6.
+- Next: the owner's choices; the reviewer's one-line confirmation; then the design on Fable.
+- Next numbers: EX_334 (Claude's); entry 904; RAT-160; task T048.
