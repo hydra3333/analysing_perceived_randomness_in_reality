@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 872; RAT-160; task T048 (T047 r2 FINAL PASS, entry 871, awaits GO; heat unmonitored, 867).
+Next: EX_334 (Claude's); entry 872; RAT-160; task T048 (T047 r2 FINAL PASS, entry 871, awaits GO; no heat checks, 867).
