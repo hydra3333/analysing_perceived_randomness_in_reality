@@ -18888,3 +18888,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   word stands in its place. C1 to C3's console is kept in `exchange/PHASE_C_evidence/`.
 - Next: the reviewer's review of phase B r0; then the owner's GO, part by part. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 886; RAT-160; task T048.
+
+## 886. 9 December 2026, 16:45 to 17:40 - The reviewer's conditional pass of phase B r0; r1 drafted
+
+- **The reviewer** (`exchange/ChatGPT_PHASE_B_Owner_Steps_r0_Review_v0_1_20261209.md`, commit `e77b27c9`):
+  CONDITIONAL PROCEDURE PASS of phase B r0, the approach accepted; B-B01 (gates and identities at each part),
+  B-B02 (QA and PROD: the installed fingerprints, both files of each pair, each method and OV-1 series against
+  what is expected), B-C01 (the normal runs checked beyond the updater's lines; DEV's ordinary run made plain),
+  B-C02 (QA's two extra POWERBALL report files of entry 812 looked at; the evidence kept). One focused r1.
+- **r1:** `exchange/Claude_PHASE_B_Owner_Steps_r1_20261209.md` with `exchange/CLAUDE_WEB_TOOLS/phaseB/
+  tree_counts.py` r1 (blob `272aa82d`). The program now counts with the project's own functions (code_identity's
+  three fingerprints and tree_parts' launcher fingerprint of the files actually in the tree; check_results_bytes
+  and accepted_last_line; game_profiles' first draw); keeps both SHA-256s of each pair, each method's forecast and
+  score records and each OV-1 series' records and first and last draw, and the report files held; refuses a roster
+  or series that is not whole, a lock, a file inside the tree, or a count file that exists. Its commands:
+  `install` (the RAT-158 four after, the stored engine old to new, everything counted unchanged), `run` (the
+  ledger one version on, UPDATE or NO_CHANGE, the results phase C's at 1594 and 1712, each method and series k
+  more; LOOK at another draw) and `reports` (an observation). The sheet: preflights check the program's folder
+  too, and parts 2 and 3 check HEAD, the program's blob and the flag's four values again; each part needs both
+  AIs' acceptance of the last; another day means refreshed figures first; DEV's six paths shown; DEV counted
+  before and after its rebuild; QA's and PROD's baselines given figure by figure (entries 806 and 812, the owner's
+  copies of 8 December); each normal run counted and checked; QA's and PROD's reports set side by side after
+  both installs (for phase E); DEV gets no normal run in phase B (its next, in ordinary use, fetches the draws
+  since). Rehearsed in the cloud on the earlier copies: count, install SAME, refusals, and run (simulated: AS
+  EXPECTED, NOT AS EXPECTED and LOOK each produced as intended).
+- Next: the reviewer's focused review of r1; then the owner's GO for part 1. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 887; RAT-160; task T048.
