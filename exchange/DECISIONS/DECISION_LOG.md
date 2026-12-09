@@ -19212,3 +19212,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   response, and its warning; one round each, then the owner decides, so that the phase stays small.
 - Next: the reviewer's review of the inventory v0.2 in this frame; Claude's register v0.3; the owner's choices.
 - Next numbers: EX_334 (Claude's); entry 902; RAT-160; task T048.
+
+## 902. 9 December 2026, 21:30 - H-1 v48 installed (RAT-153), written on Opus
+
+- **Claude's handover refreshed** at the owner's word (21:16, "yes to handover update now"; the model switched back
+  to Opus): `doc/HANDOVER/Claude_Primary_Handover_H1_v48.md`
+  (SHA-256 `c651b0fa09cc820a0ff031a6d45bc4543bfb3276eee96b7587aeb0e78e61cfdd`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v48_introductory_blurb.md`
+  (SHA-256 `6a73f4c235f63817852e7e4a327d9cc9165d8b8d1fa43a9e1cc8fd5c15b97e5e`).
+  Ratified as committed (RAT-153). New: the header, section 0's reading list, section 6 (phase B complete; the
+  reviewer's new chat; phase D a requirements analysis run as a risk register, the specification v0.1 on hold, the
+  inventory v0.2, the owner's steers, the proposed setup, the blurb handed to the owner), section 7's handovers
+  row, section 8 item 0, the lessons and numbers; v47's section 6 kept as 6H; the blurb. H-1 v47 (entry 894) is
+  history.
+- Next: the reviewer's answer on the inventory; the register v0.3; the owner's choices. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 903; RAT-160; task T048.

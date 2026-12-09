@@ -38,7 +38,7 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
   **Phase A is complete** (T046 and T047 PASSED; A5 waived). **Phase C PASSED** (entry 883: the real first fill
   and catch-up; the site serves the whole history; the results match PROD's). **Next, phase B:** your installs of
   DEV, QA and PROD: **PHASE B COMPLETE (entry 896): all three trees run the RAT-158 build.**
-  **Then phase D:** self-repair, MANDATORY, with its installs (R-034); **phase E:** both AIs' MANDATORY joint
+  **Now phase D:** self-repair, MANDATORY, with its installs (R-034); **phase E:** both AIs' MANDATORY joint
   consolidation and gap review, in turns (R-035). **Then Claude prompts you for Python 3.15.3 (R-036).**
 - **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
   `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`
@@ -75,11 +75,11 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v47** (ratified under RAT-153 as committed, entry 894; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v47.md`
-  (SHA-256 `ca588e26815d8c02a14862e359ef9e1ecb898d9ca1cf678794932fb67fac8179`) and its blurb beside it
-  (SHA-256 `d7d3d45d94d95434ae45b576c96c5de33000c5f42905efc975b6fb355cda287f`).
-  H-1 v46 (entry 876) and earlier are history.
+- **For Claude: H-1 v48** (ratified under RAT-153 as committed, entry 902; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v48.md`
+  (SHA-256 `c651b0fa09cc820a0ff031a6d45bc4543bfb3276eee96b7587aeb0e78e61cfdd`) and its blurb beside it
+  (SHA-256 `6a73f4c235f63817852e7e4a327d9cc9165d8b8d1fa43a9e1cc8fd5c15b97e5e`).
+  H-1 v47 (entry 894) and earlier are history.
 - **For the reviewer: H-2 v51** (written by the reviewer, ratified as committed under RAT-153; on main at
   `8306d91e` and `8903cd31`, entry 893):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v51_20261209.md`
@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 902; RAT-160; task T048 (phase D: a risk register first; inventory v0.2, 901).
+Next: EX_334 (Claude's); entry 903; RAT-160; task T048 (phase D: risk register, 901; H-1 v48, 902).
