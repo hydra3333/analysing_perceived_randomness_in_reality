@@ -19130,3 +19130,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   manual); 3 the live exercises: four repairs on OZLOTTO only, in copies of phase C's trees, about 16 page loads.
 - Next: the reviewer's review; then the owner's answers and ratification. No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 898; RAT-160; task T048.
+
+## 898. 9 December 2026, 20:35 to 21:00 - The owner widens self-repair's scope; v0.1 on hold; an inventory first
+
+- **The owner (20:35), before the specification v0.1 went to the reviewer** (his words in full in the inventory's
+  section 1): its rule "only when a game's results file and ledger are not a verified pair" does not align with
+  the intent. The principle is "it just works": whatever is detected as wrong or missing is put right if it can
+  be, by recalculating, reporting again and fixing ledgers for the broken part; checksums, ledgers and anchors
+  are fine where they help but must not become the perspective (over-engineering); recalculation after an engine
+  or infrastructure change is an accepted cost. Question 2 of v0.1 (no new command after a FAIL): undecided, to
+  follow the recommendations; question 3 (live exercises on OZLOTTO): yes if the reviewer agrees. **He asks that
+  the reviewer review the list of things, and that the two AIs identify what can and cannot be addressed, before
+  any design: "I am not yet confident we are on the same page."**
+- **So the specification v0.1 (entry 897) is ON HOLD and not for review.** It covered one layer only.
+- **Written instead, for the reviewer:** `exchange/Claude_Self_Repair_Scope_Inventory_v0_1_20261209.md`: one
+  proposed rule (everything is derived in a chain, the official source to the accepted results to the science to
+  the reports; whatever is wrong or missing is set aside and made again from the link before it, with a numbered
+  warning; a surviving checksum only adds "proved the same"), and an inventory of 36 things that can be wrong,
+  each with what happens today and a class: ALREADY (the system puts it right now: catch-up, first fill, new or
+  changed methods, an engine change, changed results, a list's cut last line, series, identity, reports, a
+  failed method tried again), CAN (the results file and ledger cases; a leftover; a list damaged in its middle),
+  CANNOT (a fetched draw against an accepted one; the website; the PC's date; links; the installed software;
+  settings; a retirement file; an install failed part way) and five marked `?` for the two AIs.
+- Next: the reviewer's review of the inventory; the two AIs agree the list; it goes to the owner; then design.
+- Next numbers: EX_334 (Claude's); entry 899; RAT-160; task T048.
