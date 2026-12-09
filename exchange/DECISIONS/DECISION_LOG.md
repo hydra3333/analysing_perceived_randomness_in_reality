@@ -19173,3 +19173,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   inventory as the one working list. v0.1 of the inventory was not sent.
 - Next: the owner's word that v0.2 reads right; then the reviewer's review. No design, no code.
 - Next numbers: EX_334 (Claude's); entry 900; RAT-160; task T048.
+
+## 900. 9 December 2026, 20:54 - The owner names the stage: a requirements analysis, whose output feeds the design
+
+- **The owner (20:54):** the consultation of 8 December "stays as history to be read and used as informing this
+  current exploration (this process used to be called a requirements analysis phase in the old days) of what our
+  aims and principles are, what reasonably be foreseen as could go wrong, and what can and cannot be detected,
+  initial thoughts about warnings and perhaps thoughts on how to fix aligning with our aims and principles, to
+  arrive at the inputs to a design spec. I assumed most reasonably foreseen things could be repaired usually
+  involving recalc/re-report and whatnot, with some (along the lines you identified) which are 'stop'."
+- **Claude agrees, and reads it so:** the inventory (v0.2, entry 899) is that analysis's working document. Against
+  his frame it still lacks three things, to be added in v0.3 with the reviewer's review: the aims and principles
+  stated in one place (his words of entries 848 and 898); what is NOT detected today (every row so far is
+  something the system already notices); and a first list of the warnings. No design until the three agree it.
+- Next: the reviewer's review of v0.2 in that frame; Claude's v0.3; the owner's agreement; then the design.
+- Next numbers: EX_334 (Claude's); entry 901; RAT-160; task T048.
