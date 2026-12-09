@@ -19099,3 +19099,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   begun. A specification only: no code, PC run or install is authorised by it.
 - Next: Claude's specification for the reviewer; then the owner's ratification.
 - Next numbers: EX_334 (Claude's); entry 897; RAT-160; task T048.
+
+## 897. 9 December 2026, 20:06 to 20:50 - Phase D: the self-repair specification v0.1, written on Fable, for review
+
+- **Written on Fable 5.2** (the owner switched the model; "go phase D"):
+  `exchange/Claude_Self_Repair_Specification_v0_1_20261209.md` (commit `5a92b5cd`, blob `497d2ff6`;
+  SHA-256 `fb309d27b3cc140531058d002eb3733b08c422a20133c314c9a2460f9c27bdd4`).
+  A proposal: nothing built, nothing authorised. (Its commit carries the file alone; this entry follows it.)
+- **Its rule in one paragraph.** A pair that verifies and a tree with nothing are as today. Anything else is a
+  repair: the updater finds an **anchor** (the ledger's last whole line, else the science identity's `results`
+  part, checked by the updater itself, else none). **WARN-0001**: a local copy (the results file, or the updater's
+  saved copy) has exactly the anchor's SHA-256 and is put back; no website. **WARN-0002**: the official history
+  is fetched and, through the anchor's last draw, has exactly the anchor's SHA-256. **WARN-0003**: no anchor; the
+  history is accepted as a baseline established again, not proved equal (the owner's case G, entry 848).
+  **WARN-0004**: the same in a tree that shows only its own interrupted first fill. **FAIL-0001** (an anchor the
+  history does not reproduce) and **FAIL-0002** (a draw the tree still holds, beyond the anchor, disagrees with
+  the history) replace nothing and stop for the owner to look into. Every replaced file is first copied into
+  `source_data\set_aside\<GAME>_<UTC>\`; nothing is deleted; only the results file and its ledger are written, in
+  an order that an interruption leaves repeatable; the ledger gets one truthful line (`RESTORE`, `NEW_BASELINE`
+  or `INIT`), no earlier line or time invented. Path faults, the source's manners, case H, the strict reader and
+  `--no-update` (repairs nothing) are unchanged; the flags and the research are never touched.
+- **Engine changes proposed with it (question 1):** the job says each repair warning again at its end; the
+  updater's END line gets its time (the owner, entry 883: it is printed by `research_command.py`, an engine
+  file); `accepted_last_line` split to share the form check, accepting exactly what it accepts now. Cost: one
+  recalculation per tree at the install, as in phase B. The other option (the updater alone, no recalculation)
+  is set out.
+- **Checked while writing:** in the owner's three trees' ledgers of 8 December, all 17 UPDATE lines record a saved
+  copy whose SHA-256 is the line before's (case A's premise); the reader does not read the action word.
+- **Questions for the owner:** 1 the engine changes; 2 no new command after a FAIL (he acts by hand, by the
+  manual); 3 the live exercises: four repairs on OZLOTTO only, in copies of phase C's trees, about 16 page loads.
+- Next: the reviewer's review; then the owner's answers and ratification. No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 898; RAT-160; task T048.
