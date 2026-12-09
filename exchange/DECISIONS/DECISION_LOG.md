@@ -18638,3 +18638,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   no outstanding findings; the owner's GO for T047 (A3 and A4) recommended. Phase C needs its own approval; ZIP parked.
 - Next: the owner's GO (or not) for T047. No other PC GO.
 - Next numbers: EX_334 (Claude's); entry 872; RAT-160; task T048.
+
+## 872. 9 December 2026, 11:31 - The owner's GO for TASK_T047
+
+- **The owner:** "gp" (read as "go"), in answer to the question whether he gives his GO to run TASK_T047 r2 (A3 and A4)
+  on his PC. The GO covers T047 alone: phase C, the installs and everything after need their own GO.
+- Next: the owner starts `Do inbox\TASK_T047.md` in a new Claude Code conversation; then the report.
+- Next numbers: EX_334 (Claude's); entry 873; RAT-160; task T048.
