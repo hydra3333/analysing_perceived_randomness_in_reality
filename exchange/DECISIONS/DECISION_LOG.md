@@ -19297,3 +19297,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   made after their results, as at any full rebuild.
 - Next: the reviewer's turn on the analysis, 3.1a included.
 - Next numbers: EX_334 (Claude's); entry 907; RAT-160; task T048.
+
+## 907. 9 December 2026, 23:38 to 23:55 - The reviewer's second turn; four grouped decisions put to the owner
+
+- **The reviewer** (`exchange/ChatGPT_Self_Repair_Register_Owner_Review_Response_v0_1_20261209.md`, commit
+  `009918d4`), having read the owner's workbook itself: broad agreement with Claude's analysis, qualified; a
+  corrected glossary (the ledger records every updater run, NO_CHANGE included; the establishment draw is the
+  last draw held, counting starts the draw after; draw hole defined against what should exist, not a legitimate
+  NO_FORECAST or an unrequested report; make again, put back and re-establish told apart); deliberate deletion and
+  draw holes adopted; 3.1a adopted, but **game-local**: `--rebuild-all` deletes both games' science (checked by
+  Claude in `settle_infrastructure`: true), so it is not the mechanism; the three-copy fallback for a method's
+  retirement qualified (copies made from the same flags can repeat an unnoticed fault; use credible evidence, not
+  the newest backup blindly; a residual risk remains if every trace is lost); no PAR2 (it protects bytes, not which
+  status is right); ALL as the fallback coverage; `Run_Reports.bat` stays reports-only; rows 30, 42, 43 to be put
+  to the owner, not assumed. Four grouped decisions proposed for him.
+- **Claude's error, found by the reviewer:** Claude read the owner's two longest Groups comments cut at 300
+  characters, and so missed his idea that each process could begin with **a pass looking for draw holes, perhaps
+  with a transitory flag file forcing the refetch, recalculation and re-report**, and the end of his PAR2 question.
+  The reviewer read them whole and made the idea a requirement: work owed after a repair must not be forgotten if
+  the PC stops or only the updater is run, until it is truly done.
+- **Put to the owner** (Claude's message, 23:55): the four decisions, with Claude's one difference from the
+  reviewer (a uniform full remake of the game after any repair of its results file or ledger, rather than
+  distinguishing ledger-only repairs: fewer branches, rare events, an accepted cost).
+- Next: the owner's answers; then the register v0.4 (both turns and his answers) for a last three-way check.
+- Next numbers: EX_334 (Claude's); entry 908; RAT-160; task T048.
