@@ -19421,3 +19421,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   6 kept as 6H; the blurb. H-1 v48 (entry 902) is history.
 - Next: the reviewer's turn on entry 910; the joint recommendation; the owner's decision. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 912; RAT-160; task T048.
+
+## 912. 10 December 2026, 09:52 to 09:58 - The owner corrects one sentence of point (d); turn v0.2; wrong times
+
+- **The owner (09:52)** corrected one sentence of his point (d): "... there may be results in DEV having software
+  which are still under development and **not** marked as installable and thus probably should not make it into
+  QA/PROD?" (entry 910's turn document quoted it without the "not", as he had first sent it).
+- **Claude:** the answer to (d) is unchanged and fits the corrected sentence directly: a method not marked
+  installable reaches no other tree, by Create_Tree or by Install, and no command copies DEV's calculations to
+  another tree; a new tree gets DEV's approved software and DEV's official draw results only. The turn is
+  reissued as `exchange/Claude_PhaseD_Owner_Points_A_to_E_Turn_v0_2_20261210.md` (his corrected words; one added
+  sentence in (d); nothing else changed); v0.1 is history. **The reviewer is to read v0.2.**
+- **Claude's error, recorded:** entries 910 and 911, the turn v0.1 and H-1 v49 (its header and section 6) carry
+  times of 10:30 to 10:50. They are wrong: Claude estimated them instead of reading the clock. The work of entries
+  910 and 911 was done between 09:47 and 09:52 on 10 December, BEFORE the owner's correction above, so H-1 v49
+  does not know of it: this entry is its supplement. Lesson: read the clock before writing a time.
+- Next: the reviewer's turn on v0.2's five questions; turns until both concur; the joint recommendation.
+- Next numbers: EX_334 (Claude's); entry 913; RAT-160; task T048.
