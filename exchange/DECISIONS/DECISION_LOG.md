@@ -19029,3 +19029,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   for REBUILD must return exactly 1 (no match); `type` failing is a STOP. Nothing else changed.
 - Next: the reviewer's focused recheck; then the owner's GO for part 3.
 - Next numbers: EX_334 (Claude's); entry 893; RAT-160; task T048.
+
+## 893. 9 December 2026, 19:10 - The reviewer's pass of the PROD batch file r1; H-2 v51; the owner's GO for part 3
+
+- **The reviewer** (`exchange/ChatGPT_PHASE_B_Part3_PROD_Batch_r1_Focused_Recheck_v0_1_20261209.md`, commit
+  `8b1cf123`): FINAL PROCEDURE PASS of `part3_PROD.bat` r1 (blob `30f5be2a`); P3-B01 and P3-B02 closed; the five
+  gates accepted; the Git checks fail closed; the owner's GO recommended, subject to the SHA-256 check first.
+- **The reviewer's H-2 v51** (commits `8306d91e`, `8903cd31`; ratified as committed, RAT-153):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v51_20261209.md`
+  (SHA-256 `9eacbc09d94013763b120b84f2cc021b433b85727e1d45868ef3019aebd114d0`) and its blurb
+  (SHA-256 `0838a02c04a6aa1184d0030ed47ec11e09b3531d3597ea5add769cf16fca0f35`). H-2 v50 (entry 879) is history.
+- **The owner's GO (19:10)** for part 3 (PROD), by the batch file, after its SHA-256 check.
+- Next: the owner's part 3 console; both AIs judge it.
+
+## 894. 9 December 2026, 19:58 - H-1 v47 installed (RAT-153), written on Opus
+
+- **Claude's handover refreshed** at the owner's word (19:49: "yes to 1", before the switch to Fable for phase D),
+  while part 3 (PROD) runs: `doc/HANDOVER/Claude_Primary_Handover_H1_v47.md`
+  (SHA-256 `ca588e26815d8c02a14862e359ef9e1ecb898d9ca1cf678794932fb67fac8179`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v47_introductory_blurb.md`
+  (SHA-256 `d7d3d45d94d95434ae45b576c96c5de33000c5f42905efc975b6fb355cda287f`).
+  Ratified as committed (RAT-153). New: the header, section 0's reading list, section 1 (the reviewer under H-2
+  v51), section 6 (phase C PASSED; phase B parts 1 and 2 PASSED, part 3 running; `<F>`; the observations for phase
+  E; the owner's decisions of the day), section 7's handovers row, section 8 item 0, the lessons and numbers; v46's
+  section 6 kept as 6H; the blurb brought up to date (with the copy-paste rule). H-1 v46 (entry 876) is history.
+- Next: part 3's console; then phase D's specification on Fable, once the owner has switched. No other PC GO.
+- Next numbers: EX_334 (Claude's); entry 895; RAT-160; task T048.

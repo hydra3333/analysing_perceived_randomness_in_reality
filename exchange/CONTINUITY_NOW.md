@@ -37,7 +37,7 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
 - **Next:** the consolidated operational test plan (R-033; RAT-159, entry 857), each phase on your own GO.
   **Phase A is complete** (T046 and T047 PASSED; A5 waived). **Phase C PASSED** (entry 883: the real first fill
   and catch-up; the site serves the whole history; the results match PROD's). **Next, phase B:** your installs of
-  DEV, QA and PROD.
+  DEV, QA and PROD: **DEV and QA PASSED (entries 888 to 890); PROD running (entry 893).**
   **Then phase D:** self-repair, MANDATORY, with its installs (R-034); **phase E:** both AIs' MANDATORY joint
   consolidation and gap review, in turns (R-035). **Then Claude prompts you for Python 3.15.3 (R-036).**
 - **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
@@ -75,17 +75,17 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v46** (ratified under RAT-153 as committed, entry 876; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v46.md`
-  (SHA-256 `8bff8b3d78e03f0c2df2c55451253ba04136641041c5915b15b51d14ca14a858`) and its blurb beside it
-  (SHA-256 `78cd7fd22b0f24a945d431efd37ecac12f7cf02d607b439e2b5d4890c0f8612f`).
-  H-1 v45 (entry 859) and earlier are history.
-- **For the reviewer: H-2 v50** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `d0bf2d0d` and `89596194`, entry 879; current through entry 878):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v50_20261209.md`
-  (SHA-256 `4bf62f97fc97d965b1ea8127e6ad9fbf22de42c7108d9f47131ab7956f62df42`) and its blurb beside it
-  (SHA-256 `ca9bb49f59a7d7fbe24f697a4fe3a30dce630139b36b4faee6870d9bc6be6c78`).
-  H-2 v49 (entry 857) and earlier are history, kept unchanged.
+- **For Claude: H-1 v47** (ratified under RAT-153 as committed, entry 894; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v47.md`
+  (SHA-256 `ca588e26815d8c02a14862e359ef9e1ecb898d9ca1cf678794932fb67fac8179`) and its blurb beside it
+  (SHA-256 `d7d3d45d94d95434ae45b576c96c5de33000c5f42905efc975b6fb355cda287f`).
+  H-1 v46 (entry 876) and earlier are history.
+- **For the reviewer: H-2 v51** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `8306d91e` and `8903cd31`, entry 893):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v51_20261209.md`
+  (SHA-256 `9eacbc09d94013763b120b84f2cc021b433b85727e1d45868ef3019aebd114d0`) and its blurb beside it
+  (SHA-256 `0838a02c04a6aa1184d0030ed47ec11e09b3531d3597ea5add769cf16fca0f35`).
+  H-2 v50 (entry 879) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 889; RAT-160; task T048 (phase B parts 1 DEV and 2 QA PASSED, 888-890; PROD batch r1 at review, 892).
+Next: EX_334 (Claude's); entry 895; RAT-160; task T048 (B parts 1, 2 PASSED; PROD running, 893; H-1 v47, 894).
