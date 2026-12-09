@@ -18630,3 +18630,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   in a shell for the three cases. No other change; no cloud trial asked for.
 - Next: the reviewer's final acceptance of T047; then the owner's GO. No other PC GO.
 - Next numbers: EX_334 (Claude's); entry 871; RAT-160; task T048.
+
+## 871. 9 December 2026, 11:12 - The reviewer's FINAL TASK PASS of T047 r2
+
+- **The reviewer:** `exchange/ChatGPT_TASK_T047_r2_Final_Acceptance_v0_1_20261209.md` (commit `d271486d`): FINAL TASK
+  PASS of T047 r2 (`inbox/TASK_T047.md` blob `381d45f8`, `inbox/TASK_T047_gate.py` blob `1df05728`); T47-C03a closed;
+  no outstanding findings; the owner's GO for T047 (A3 and A4) recommended. Phase C needs its own approval; ZIP parked.
+- Next: the owner's GO (or not) for T047. No other PC GO.
+- Next numbers: EX_334 (Claude's); entry 872; RAT-160; task T048.
