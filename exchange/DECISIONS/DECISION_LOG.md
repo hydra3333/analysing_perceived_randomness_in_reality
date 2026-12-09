@@ -19013,3 +19013,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   repository (the evidence folder) without a pull, and checks its SHA-256 with `certutil` before running it.
 - Next: the reviewer's acceptance of part 2 and its read of this file; then the owner's GO for part 3.
 - Next numbers: EX_334 (Claude's); entry 892; RAT-160; task T048.
+
+## 892. 9 December 2026, 19:03 to 19:20 - The reviewer's conditional pass of the PROD batch file; r1
+
+- **The reviewer** passed part 2 (QA) (`4ddbe1a2`) and gave a CONDITIONAL PASS of the batch file
+  (`exchange/ChatGPT_PHASE_B_Part3_PROD_Batch_Review_v0_1_20261209.md`, commit `4019e3b6`): P3-B01 keep the
+  owner's look at the install's, the normal run's and the reports' lines (worker placement, warnings, the
+  expected lines), with an explicit go before each next step; P3-B02 Git checks fail closed, and explicit G/S
+  choices at the pauses.
+- **r1** of `exchange/CLAUDE_WEB_TOOLS/phaseB/part3_PROD.bat` (SHA-256 `f79cf7b27976...`): automated checks PLUS
+  the owner's checks at five gates (before the install; after the install; before the normal run; after the
+  normal run, before the reports; after the reports), each printing the lines to look for and taking `choice
+  /c GS`, anything but G a STOP. Git: HEAD, status and the blob written to new evidence files, each exit code
+  checked, the status file required empty, the variables cleared first and read back with `for /f`; `findstr`
+  for REBUILD must return exactly 1 (no match); `type` failing is a STOP. Nothing else changed.
+- Next: the reviewer's focused recheck; then the owner's GO for part 3.
+- Next numbers: EX_334 (Claude's); entry 893; RAT-160; task T048.
