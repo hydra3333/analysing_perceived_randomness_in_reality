@@ -18820,3 +18820,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Phase B remains separately authorised; the normal roles in force.
 - Next: the owner's GO (or not) for phase C, today. No other PC GO.
 - Next numbers: EX_334 (Claude's); entry 882; RAT-160; task T048.
+
+## 882. 9 December 2026, 15:46 - The owner's GO for phase C
+
+- **The owner:** "go", in answer to whether he gives his GO to run phase C on his PC today
+  (`exchange/Claude_PHASE_C_Owner_Steps_r1_20261209.md`, blob `724c89e7`, FINAL PROCEDURE PASS, entry 881). The GO
+  covers phase C alone; phase B and everything after need their own GO.
+- Next: the owner runs P0 to C3.2 and pastes the console. No other PC GO.
+- Next numbers: EX_334 (Claude's); entry 883; RAT-160; task T048.
