@@ -19265,3 +19265,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   formulas, no error. Built from the `.md` table by a script, so the two cannot differ.
 - Next: the owner reviews; then the three-way turns until all concur; then the design on Fable.
 - Next numbers: EX_334 (Claude's); entry 905; RAT-160; task T048.
+
+## 905. 9 December 2026, 23:07 to 23:40 - The owner's annotated register; Claude's first turn on it
+
+- **The owner (23:07)** sent the v0.3 workbook with his comments: "there is a fair bit in the register .xlsx
+  which I do not get"; his ideas in the Groups sheet are "possible approaches to potentially consider and provide
+  joint advice on (rejection is fine)"; Claude to take the first turn and give analysis and advice to the
+  reviewer, with his workbook as reference, "including where I have been silly or gone astray". Kept as
+  `exchange/Self_Repair_Risk_Register_v0_3_owner_annotated_20261209.xlsx` (its "last modified by" field, which
+  held a personal name, replaced by the account name; nothing else changed).
+- **Written:** `exchange/Claude_Self_Repair_Register_Owner_Review_Analysis_v0_1_20261209.md`. Its findings: most
+  of the confusion is the register's wording (about 20 of some 50 comments ask what a term means; one letter, A,
+  meant both "already automatic" and "accept"), not the owner's thinking; a glossary in his terms; his ideas
+  taken up: deliberate deletion of a derived file or folder as a supported way to have it made again (and the
+  existing `Run_Research.bat --rebuild-all` for every method); "draw holes" filled at every level; a third copy
+  of a method's retirement in the after-job backups (no PAR2-like mechanism needed); reports regenerated as ALL
+  if the record of coverage is lost; software noticed and the owner's own commands named. Each of his row
+  questions answered; changes proposed for v0.4; questions to the reviewer and then to him.
+- Next: the reviewer's turn on the analysis; then the owner's; then v0.4.
+- Next numbers: EX_334 (Claude's); entry 906; RAT-160; task T048.
