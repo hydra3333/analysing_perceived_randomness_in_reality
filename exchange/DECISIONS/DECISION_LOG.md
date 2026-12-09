@@ -18967,3 +18967,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner's GO (18:00)** for part 2 (QA) of the r1 sheet; PROD stays separately gated.
 - Next: the owner runs part 2; both AIs judge its evidence; then his GO for part 3 (PROD).
 - Next numbers: EX_334 (Claude's); entry 890; RAT-160; task T048.
+
+## 890. 9 December 2026, 18:00 to 18:56 - PHASE B PART 2 (QA): installed and its normal run as expected
+
+- **The owner's console** (one paste, then three read-only lines asked for after it), kept whole:
+  `exchange/PHASE_B_evidence/phase_B_part2_QA_owner_console_20261209.txt`.
+- **2P1:** DEV's folder; HEAD `93d84dfa7b7a...` (F full); the program's blob `272aa82d`; the flag's four values;
+  no locks. **Departure 1:** the status line was pasted clipped (`...\CLAUDE_WEB_TOOLS\phase`, its `B` lost), so
+  it named no folder and printed nothing. **Departure 2:** 2P2 (QA's settings) was not typed. **Afterwards**
+  (18:56, read-only): `git status --short -- ..\exchange\CLAUDE_WEB_TOOLS\phaseB` nothing; HEAD `93d84dfa...`;
+  QA's settings `role = QA`, 10, auto, the six paths (one clipped `findstr` without its file printed nothing
+  first). The job lines had shown QA, 10 workers from ENVIRONMENT.ini, and QA's backup folder.
+- **2P3:** every figure as the sheet (old four; PB 1594 `7664ffc3` v9 `c9177f5b`, 24474/24410, OV-1 450
+  (1145-1594), 1 (1594); OZ 1711 `97660cb8` v9 `e4cf5fc6`, 10842/10778, 237 (1475-1711), 1 (1711)); report files
+  held 13065 and 5227.
+- **2P4, 2I1:** 7 files, 0 removed; `QA_20261209_180654_before_install.zip`; 7 files, 0 methods; the job 18:10
+  to 18:28, REBUILD 128, `--no-update`, 10 of 10 VERIFIED (job 13532); PB 1594 24474/24410, 2 report files no
+  longer given removed, 13055 written; OZ 1711 10842/10778, 5215 written; `QA_20261209_182538_after_job.zip`;
+  `Install finished`; EXIT 0. **2I2: `COUNTS: SAME`**, every line yes, EXIT 0 (report files held PB 13065 to
+  13063); `QA NO LOCK`.
+- **2N1 to 2N3:** `T:\a_p_r_i_r_QA` shown; the normal run (18:49 to 18:52): PB `UPDATE: fetching from
+  2026-07-01 in 1 search`, 23 checked, all matched, added 0, warnings 0; OZ 22 checked, all matched, added 1
+  (1712..1712), warnings 0, grab and master backup kept; no REBUILD; OZ 64 forecasts and scores, prevailing
+  1711-1712; EXIT 0. Reports current; `QA NO LOCK`.
+- **2N4: `NORMAL RUN: AS EXPECTED`**, EXIT 0: PB v10 NO_CHANGE `0b781da8`, results phase C's at 1594; OZ 1712
+  `268404ab` (phase C's), v10 UPDATE `feb798cb`, every method one more, OV-1 238 (1475-1712) and 2 (1711-1712);
+  report files held 13063 and 5251.
+- Next: both AIs judge part 2's evidence; then the owner's GO for part 3 (PROD).
+- Next numbers: EX_334 (Claude's); entry 891; RAT-160; task T048.
