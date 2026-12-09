@@ -1,0 +1,125 @@
+(C1.2 and C2.2, as the owner pasted them into the chat at 16:00 on 9 December 2026)
+
+D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV>Run_Results_Updater.bat
+RESULTS UPDATER - START - 2026-12-09 15:53 - the DEV tree at D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV
+[MASTER] POWERBALL: FIRST FILL: this tree holds no results; fetching from draw 1144 (2018-04-19) in 10 searches
+[MASTER] POWERBALL: search 1 of 10: 2018-04-18 to 2019-04-01
+[MASTER] POWERBALL: search 2 of 10: 2019-03-30 to 2020-03-01
+[MASTER] POWERBALL: search 3 of 10: 2020-02-28 to 2021-02-01
+[MASTER] POWERBALL: search 4 of 10: 2021-01-30 to 2022-01-01
+[MASTER] POWERBALL: search 5 of 10: 2021-12-30 to 2022-12-01
+[MASTER] POWERBALL: search 6 of 10: 2022-11-29 to 2023-11-01
+[MASTER] POWERBALL: search 7 of 10: 2023-10-30 to 2024-10-01
+[MASTER] POWERBALL: search 8 of 10: 2024-09-29 to 2025-09-01
+[MASTER] POWERBALL: search 9 of 10: 2025-08-30 to 2026-08-01
+[MASTER] POWERBALL: search 10 of 10: 2026-07-30 to 2026-12-09
+[MASTER] POWERBALL: FIRST FILL done: draws 1144..1594 (451 draws), no earlier results to compare, warnings 0
+[MASTER]   results file SHA-256: 7664ffc3561577f03049da68d3ac27c08ef01bb0c9fd40d66b515bb041286643
+[MASTER]   grab kept: POWERBALL_grab_draws_1144-1594_as_at_20261209_052607Z.csv
+[MASTER] OZLOTTO: FIRST FILL: this tree holds no results; fetching from draw 1474 (2022-05-17) in 5 searches
+[MASTER] OZLOTTO: search 1 of 5: 2022-05-16 to 2023-05-01
+[MASTER] OZLOTTO: search 2 of 5: 2023-04-29 to 2024-04-01
+[MASTER] OZLOTTO: search 3 of 5: 2024-03-30 to 2025-03-01
+[MASTER] OZLOTTO: search 4 of 5: 2025-02-27 to 2026-02-01
+[MASTER] OZLOTTO: search 5 of 5: 2026-01-30 to 2026-12-09
+[MASTER] OZLOTTO: FIRST FILL done: draws 1474..1712 (239 draws), no earlier results to compare, warnings 0
+[MASTER]   results file SHA-256: 268404ab18755ca356b78880553e4de851474246686c7b2990dec72dcbbaa1ca
+[MASTER]   grab kept: OZLOTTO_grab_draws_1474-1712_as_at_20261209_052632Z.csv
+RESULTS UPDATER - END - done.
+
+D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV>echo EXIT %ERRORLEVEL%
+EXIT 0
+
+D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV>cd /d D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV
+
+D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV>cd
+D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV
+
+D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV>Run_Results_Updater.bat
+RESULTS UPDATER - START - 2026-12-09 15:57 - the DEV tree at D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV
+[MASTER] POWERBALL: CATCH-UP: the last accepted draw, 1567 (2026-05-28), is before the usual window; fetching from it in 1 search
+[MASTER] POWERBALL: search 1 of 1: 2026-05-27 to 2026-12-09
+[MASTER] POWERBALL: checked 1 overlapping draws (all matched), added 27 (1568..1594), warnings 0
+[MASTER]   grab kept: POWERBALL_grab_draws_1567-1594_as_at_20261209_052800Z.csv; backup: POWERBALL_master_draws_1144-1567_as_at_20261209_052800Z.csv
+[MASTER] OZLOTTO: CATCH-UP: the last accepted draw, 1684 (2026-05-26), is before the usual window; fetching from it in 1 search
+[MASTER] OZLOTTO: search 1 of 1: 2026-05-25 to 2026-12-09
+[MASTER] OZLOTTO: checked 1 overlapping draws (all matched), added 28 (1685..1712), warnings 0
+[MASTER]   grab kept: OZLOTTO_grab_draws_1684-1712_as_at_20261209_052822Z.csv; backup: OZLOTTO_master_draws_1474-1684_as_at_20261209_052822Z.csv
+RESULTS UPDATER - END - done.
+
+D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV>echo EXIT %ERRORLEVEL%
+EXIT 0
+
+(C3.1 and C3.2, as the owner attached them at 16:01)
+
+D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV>cd /d D:\DELETE_ME\a_p_r_i_r\T047\kept
+
+D:\DELETE_ME\a_p_r_i_r\T047\kept>"%PY%" -I -B "%CHECK%" after D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV G:\a_p_r_i_r_PROD
+POWERBALL:   the first fill results file is a whole file of the game (its header; draws upward by one from 1144, no gap, no repeat): yes
+POWERBALL:   the first fill results file ends every line with CRLF: yes
+POWERBALL: first fill (D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV): draws 1144 to 1594, 451 draws, ledger version 1, results SHA-256 7664ffc3561577f03049da68d3ac27c08ef01bb0c9fd40d66b515bb041286643
+POWERBALL:   the first fill pair is accepted by the check of the ledger's last line: yes
+POWERBALL:   the catch-up results file is a whole file of the game (its header; draws upward by one from 1144, no gap, no repeat): yes
+POWERBALL:   the catch-up results file ends every line with CRLF: yes
+POWERBALL: catch-up (D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV): draws 1144 to 1594, 451 draws, ledger version 2, results SHA-256 7664ffc3561577f03049da68d3ac27c08ef01bb0c9fd40d66b515bb041286643
+POWERBALL:   the catch-up pair is accepted by the check of the ledger's last line: yes
+POWERBALL:   the PROD results file is a whole file of the game (its header; draws upward by one from 1144, no gap, no repeat): yes
+POWERBALL: PROD (G:\a_p_r_i_r_PROD): draws 1144 to 1594, 451 draws, ledger version 9, results SHA-256 7664ffc3561577f03049da68d3ac27c08ef01bb0c9fd40d66b515bb041286643
+POWERBALL:   the PROD pair is accepted by the check of the ledger's last line: yes
+POWERBALL: the first fill's ledger: 1 line(s): version 1 INIT
+POWERBALL:   the first fill's ledger is one line: yes
+POWERBALL:   that line is version 1, INIT, adding draws 1144 to 1594 (451 draws), with no backup: yes
+POWERBALL:   its note is the updater's for a clean first fill ("first fill from the official source; no earlier results to compare; 0 date warnings"): yes
+POWERBALL:   its grab file is there with the SHA-256 the ledger records, the same bytes as the results file: yes
+POWERBALL: the catch-up's ledger: 2 line(s): version 1 INIT; version 2 UPDATE
+POWERBALL:   the catch-up's ledger is two lines: yes
+POWERBALL:   its first line is TASK_T047's test line, unchanged (the header and that line as written then, by their SHA-256): yes
+POWERBALL:   its second line is version 2, UPDATE, adding draws 1568 to 1594 (27 draws): yes
+POWERBALL:   its note is the updater's for a clean catch-up ("1 overlapping draws matched; 0 date warnings"): yes
+POWERBALL:   its backup is the cut itself, with the SHA-256 the ledger records: yes
+POWERBALL:   its grab file is there with the SHA-256 the ledger records: yes
+POWERBALL:   the catch-up's results file begins with the cut, byte for byte: yes
+POWERBALL:   the first fill's and the catch-up's results files are the same, byte for byte (draws 1144 to 1594 and 1144 to 1594): yes
+POWERBALL: PROD holds draws 1144 to 1594; the first fill 1144 to 1594; 451 draws in common, 0 of them with a different line
+POWERBALL:   over every draw both hold, PROD's lines are the first fill's, byte for byte: yes
+POWERBALL:   PROD's last draw is the first fill's, and the two results files are the same, byte for byte: yes
+OZLOTTO:   the first fill results file is a whole file of the game (its header; draws upward by one from 1474, no gap, no repeat): yes
+OZLOTTO:   the first fill results file ends every line with CRLF: yes
+OZLOTTO: first fill (D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV): draws 1474 to 1712, 239 draws, ledger version 1, results SHA-256 268404ab18755ca356b78880553e4de851474246686c7b2990dec72dcbbaa1ca
+OZLOTTO:   the first fill pair is accepted by the check of the ledger's last line: yes
+OZLOTTO:   the catch-up results file is a whole file of the game (its header; draws upward by one from 1474, no gap, no repeat): yes
+OZLOTTO:   the catch-up results file ends every line with CRLF: yes
+OZLOTTO: catch-up (D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV): draws 1474 to 1712, 239 draws, ledger version 2, results SHA-256 268404ab18755ca356b78880553e4de851474246686c7b2990dec72dcbbaa1ca
+OZLOTTO:   the catch-up pair is accepted by the check of the ledger's last line: yes
+OZLOTTO:   the PROD results file is a whole file of the game (its header; draws upward by one from 1474, no gap, no repeat): yes
+OZLOTTO: PROD (G:\a_p_r_i_r_PROD): draws 1474 to 1711, 238 draws, ledger version 9, results SHA-256 97660cb8cc51a0e657846a5469f0f6adccc4d43b980c70cdc8b22ff0586331c6
+OZLOTTO:   the PROD pair is accepted by the check of the ledger's last line: yes
+OZLOTTO: the first fill's ledger: 1 line(s): version 1 INIT
+OZLOTTO:   the first fill's ledger is one line: yes
+OZLOTTO:   that line is version 1, INIT, adding draws 1474 to 1712 (239 draws), with no backup: yes
+OZLOTTO:   its note is the updater's for a clean first fill ("first fill from the official source; no earlier results to compare; 0 date warnings"): yes
+OZLOTTO:   its grab file is there with the SHA-256 the ledger records, the same bytes as the results file: yes
+OZLOTTO: the catch-up's ledger: 2 line(s): version 1 INIT; version 2 UPDATE
+OZLOTTO:   the catch-up's ledger is two lines: yes
+OZLOTTO:   its first line is TASK_T047's test line, unchanged (the header and that line as written then, by their SHA-256): yes
+OZLOTTO:   its second line is version 2, UPDATE, adding draws 1685 to 1712 (28 draws): yes
+OZLOTTO:   its note is the updater's for a clean catch-up ("1 overlapping draws matched; 0 date warnings"): yes
+OZLOTTO:   its backup is the cut itself, with the SHA-256 the ledger records: yes
+OZLOTTO:   its grab file is there with the SHA-256 the ledger records: yes
+OZLOTTO:   the catch-up's results file begins with the cut, byte for byte: yes
+OZLOTTO:   the first fill's and the catch-up's results files are the same, byte for byte (draws 1474 to 1712 and 1474 to 1712): yes
+OZLOTTO: PROD holds draws 1474 to 1711; the first fill 1474 to 1712; 238 draws in common, 0 of them with a different line
+OZLOTTO:   over every draw both hold, PROD's lines are the first fill's, byte for byte: yes
+OZLOTTO: PROD's last draw (1711) is not the first fill's (1712): the whole files are not compared (they cover different draws); the draws in common above are
+PHASE C CHECK: PASS
+
+D:\DELETE_ME\a_p_r_i_r\T047\kept>echo EXIT %ERRORLEVEL%
+EXIT 0
+
+D:\DELETE_ME\a_p_r_i_r\T047\kept>if exist D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV\records\TREE.lock (echo EMPTY LOCK PRESENT) else (echo EMPTY NO LOCK)
+EMPTY NO LOCK
+
+D:\DELETE_ME\a_p_r_i_r\T047\kept>if exist D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV\records\TREE.lock (echo BEHIND LOCK PRESENT) else (echo BEHIND NO LOCK)
+BEHIND NO LOCK
+
+D:\DELETE_ME\a_p_r_i_r\T047\kept>

@@ -35,9 +35,9 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
   reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
   marked as made after (originals in the backups). Install between two draws.
 - **Next:** the consolidated operational test plan (R-033; RAT-159, entry 857), each phase on your own GO.
-  **Phase A is complete** (T046 and T047 PASSED; A5 waived). **Next, phase C:** your real first fill (in `C_empty`)
-  and catch-up (in `C_behind`), on a day without a draw, by steps Claude drafts for the reviewer; it alone shows
-  whether the site still serves history back to April 2018. **Then phase B:** your installs of DEV, QA and PROD.
+  **Phase A is complete** (T046 and T047 PASSED; A5 waived). **Phase C PASSED** (entry 883: the real first fill
+  and catch-up; the site serves the whole history; the results match PROD's). **Next, phase B:** your installs of
+  DEV, QA and PROD.
   **Then phase D:** self-repair, MANDATORY, with its installs (R-034); **phase E:** both AIs' MANDATORY joint
   consolidation and gap review, in turns (R-035). **Then Claude prompts you for Python 3.15.3 (R-036).**
 - **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 881; RAT-160; task T048 (phase C r1 passed, 881; the owner's GO, 882; research after E).
+Next: EX_334 (Claude's); entry 881; RAT-160; task T048 (PHASE C PASSED, 883; phase B next; research after E).

@@ -18828,3 +18828,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   covers phase C alone; phase B and everything after need their own GO.
 - Next: the owner runs P0 to C3.2 and pastes the console. No other PC GO.
 - Next numbers: EX_334 (Claude's); entry 883; RAT-160; task T048.
+
+## 883. 9 December 2026, 15:49 to 16:01 - PHASE C PASSED: the real first fill and the real catch-up
+
+- **A copy-and-paste friendly sheet (15:49):** the owner found the .md's indented commands hard to copy in
+  Notepad++. `exchange/Claude_PHASE_C_Owner_Commands_r1_20261209.txt` (commit `848aae42`) holds the same commands,
+  checked by program to be identical and in the same order, each at the left edge (P4's `echo EXIT` lines written
+  out). **Lesson, standing:** owner step sheets put every command at the left edge, one per line, no markdown in
+  command lines.
+- **The run (15:53 to about 16:01), the owner's own; console kept in
+  `exchange/PHASE_C_evidence/phase_C_owner_console_20261209.txt`:**
+  - **C1, the first fill in `C_empty`:** POWERBALL 1144..1594 (451 draws) in 10 searches, OZLOTTO 1474..1712 (239
+    draws) in 5, warnings 0, `END - done.`, EXIT 0, in about three minutes. **The website still serves the whole
+    history back to 19 April 2018.**
+  - **C2, the catch-up in `C_behind` (more than five months behind):** POWERBALL from 1567, 1 overlap matched, 27
+    added (1568..1594); OZLOTTO from 1684, 1 overlap matched, 28 added (1685..1712); warnings 0; a backup and grab
+    each; EXIT 0; the same last draws as C1.
+  - **C3, the check:** **PHASE C CHECK: PASS**, EXIT 0, every line `yes`; both locks absent. The two trees' results
+    files are the same byte for byte (POWERBALL `7664ffc3...`, OZLOTTO `268404ab...`); each ledger as the updater
+    should write it (one INIT; the test line unchanged then one UPDATE whose backup is the cut); grabs and backups
+    by their SHA-256s; **PROD's POWERBALL file is the same file, byte for byte** (1144..1594); PROD's OZLOTTO
+    (1474..1711, not yet run after the draw of 8 December) has the same lines over all 238 draws in common.
+- **The owner (16:00): "pls fold it into the next change"** - the updater's `RESULTS UPDATER - END` line prints no
+  time (its START line does); a time is added to the END line in the next updater change (phase D's build), no
+  code changed now.
+- **Phase C is complete.** Next: phase B, the installs of DEV, QA and PROD: Claude drafts the three owner sheets
+  together for one review round (commands at the left edge); between two draws; the owner's GO. No other PC GO.
+- Next numbers: EX_334 (Claude's); entry 884; RAT-160; task T048.
