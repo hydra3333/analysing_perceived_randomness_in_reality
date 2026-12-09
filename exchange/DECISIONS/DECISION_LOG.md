@@ -19486,3 +19486,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the owner pastes the block; the reviewer's turn; turns until both concur; the register v0.6; the joint
   recommendation on building D1 before the ZIP work or with it.
 - Next numbers: EX_334 (Claude's); entry 915; RAT-160; task T048.
+
+## 915. 10 December 2026, 10:16 to 10:16 - The owner: what the joint recommendation must be
+
+- **The owner (10:16):** "ok good to 'working proposal into one list: 22 of them' ... when considering the results
+  and recommendations of your and chatgpt consideration of all the risks and D1/D2 splits (or even if you decide
+  you recombine them into zip work to minimise risk involved in separate competing (re)designs - a non-trivial
+  risk) and steps, I will want to see a doc of the 22 with your clarifying joint recommendations on each which
+  gives me the chance to spot gaps."
+- **So the joint recommendation is one document for the owner:** the 22 working proposals of the turn v0.3,
+  section 5 (and any the reviewer adds), each with what it means in plain words, the two AIs' joint recommendation
+  on it and where it is built; then the steps. **Recombining both parts of self-repair into the ZIP work is an
+  open option, and the risk he names (two separate designs that compete, or a redesign) is to be weighed in it.**
+  The turn v0.3 stands; the block for the reviewer says this.
+- Next: the owner pastes the block; the reviewer's turn; turns until both concur; then that document.
+- Next numbers: EX_334 (Claude's); entry 916; RAT-160; task T048.
