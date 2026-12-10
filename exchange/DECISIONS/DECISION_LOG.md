@@ -21316,3 +21316,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v76 is history.
 - Next numbers: EX_334 (Claude's); entry 1003; RAT-165; task T048.
+
+## 1003. 11 December 2026, 10:05 - the reviewer's focused recheck of batch 1; B1-B03-R1 made (8fc7fe43)
+
+- **The reviewer's recheck** (its commit `9a125d9f`, relayed 09:30):
+  `exchange/ChatGPT_B1_Batch_1_Corrections_Focused_Recheck_20261211.md`
+  (SHA-256 `55bff7f0dd763f754bc6d8a5dfd63133519e6f95da72b4a67de0cbba9a3490a2`).
+  B1-B01, B1-B02, B1-B04, B1-B05, B1-B06 PASS; the restored assertions verified; S4 item 3 accepted in substance;
+  all five choices accepted, with qualifications (choice 1: the updater's acceptance implies the reader's shared
+  checks pass, not full two-way equivalence; the reader still parses draws as it needs them). One remainder,
+  B1-B03-R1: an inventory's forecast and score descriptors get the same plain-kind check as its results field.
+  A reading for batch 2 (not blocking): a missing status file with known earlier reporting warns W4 even when every
+  file is dated again by the run, from evidence already at hand; a first run never warns.
+- **Claude's assessment, against over-engineering:** the remainder is the same field check one level down, no new
+  mechanism; accepted. The batch 2 reading is taken with S1/S3's warning form.
+- **Commit `8fc7fe43`:** `inventory.lists_of` refuses an entry without both lists or a descriptor that is not
+  `[size, sha256]` or null (one shared helper with the results field); one subcase added to the existing
+  malformed-inventory test (a descriptor of 7: read as lost, warning, ALL). Whole suite in the cloud workspace:
+  1301 tests OK, 7 skipped (Linux, Python 3.13.18). Not run on the owner's PC.
+- **The reviewer's handover H-2 v67** (its commits `3b0d74f9`, `0612e2d0`) is recorded on the continuity page.
+- **Next:** the reviewer closes batch 1; then the owner decides on the local runner's run of the suite in the
+  scratch folder. No PC GO exists.
+- Next numbers: EX_334 (Claude's); entry 1004; RAT-165; task T048.
