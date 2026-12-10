@@ -19832,3 +19832,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   versions"). No two-PC item remains postponed.
 - **Written:** `exchange/Claude_ZIP_Requirements_Consolidated_Candidate_v0_8_20261210.md` (replaces v0.7).
 - Next numbers: EX_334 (Claude's); entry 931; RAT-160; task T048.
+
+## 931. 10 December 2026, 15:48 to 15:48 - OWNER DECIDES: the 3900X's QA and PROD start fresh at the transition
+
+- **The owner (15:48):** "it is about first install of zip stuff ? how about we keep it simplest ... rename old
+  prod, make a new one afresh, tell it \"go\" to populate from nothing ? (QA first of course)." Yes, Z09 is the first
+  install of the ZIP system on the 3900X. **Decided: QA first, then PROD, each renamed aside (kept, tasks off) and
+  replaced by a fresh tree that fills itself from the official source, exactly as the i5's PROD (Z08).** One
+  procedure for every new tree; no reading of today's backups and no conversion (ZC-07 dropped).
+- **Consequences, stated plainly (Claude):** each fresh tree's methods count from the draw after its first history,
+  so the second OV-1 series starts anew; forecasts for past draws read as made after their results (which the
+  engine change would have caused anyway); retirements come from the release's statuses at each tree's next draw;
+  the old trees and backups remain as the record and a fallback. Cost: a whole-history fetch per game per fresh
+  tree, and one full calculation; Z08's option of taking the results files from a PROD's backup remains if he
+  prefers fewer fetches.
+- **Written:** `exchange/Claude_ZIP_Requirements_Consolidated_Candidate_v0_9_20261210.md` (replaces v0.8).
+- Next numbers: EX_334 (Claude's); entry 932; RAT-160; task T048.
