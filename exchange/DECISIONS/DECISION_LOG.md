@@ -20992,3 +20992,61 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v70 is history.
 - Next numbers: EX_334 (Claude's); entry 988; RAT-163; task T048.
+
+## 988. 11 December 2026, 00:10 - the focused review (WD-B07 to WD-B10) and Claude's check of every existing command
+
+- **The owner (10 December, 23:43 to 23:57)** asked what "ALL cannot know which historical workbooks you once asked
+  for" meant, and whether workbooks are not a fundamental part of reporting. Claude read the reports code: the
+  existing command `Run_Reports ALL --workbooks` makes a workbook for every scored draw, so nothing was
+  unrecoverable; both AIs had missed it. He then relayed the reviewer's focused review and directed: "it looks like
+  there have been oversights and omissions which fortunately our joint review processes are catching ... please also
+  re-review checking things in any way you choose (but not over the top silly cost-wise) to ensure we get a reliable
+  system which hopefully just works."
+- **The reviewer's focused review** (its commit `c282d6f9`):
+  `exchange/ChatGPT_Whole_Design_Focused_Review_And_Command_Check_20261210.md`. CONDITIONAL CONCURRENCE: WD-B01 to
+  WD-B06 pass; four more, WD-B07 (an engine-wide deletion must be all or nothing), WD-B08 (the engine's marker goes
+  with copied data), WD-B09 (a retirement in a tree with no results is still made), WD-B10 (the reports warning names
+  `ALL --workbooks`). It asked Claude to check the ordinary existing commands independently.
+- **Claude's check:** today's operations manual read as the list of things to account for (sections 0, 1, 3 to 10,
+  Appendices A and B) with the code behind each doubtful point; nothing run. All four of the reviewer's findings
+  accepted, each confirmed in the code. Twelve more points found, X-01 to X-12. The chief: **X-01** the project's
+  proof that a change of the engine moved no science (`deploy\compare_science_with_backup.py` and the manual's
+  standing order) was in no requirement and no section: kept, adapted, and made the acceptance of the new engine in
+  DEV; **X-02** the package list is the owner's short list of entry 836, not DEV's whole environment (as worded,
+  the first `.venv` rebuild could have failed); **X-03** a retirement's reason travels with its status in a
+  release; **X-04** `workers` and `spread` written in every tree's settings (entry 768); X-05 the receiver waits
+  for its job and never ends it; X-06 the manual and example files are outside the check at the start of a command;
+  X-07 to X-12 existing options and by-hand ways said to stay.
+- **None of the sixteen corrections adds a record, a state, a mechanism or a command.** One text value is added to
+  `RELEASE.json` (a retired method's reason).
+- **Committed (new files; nothing overwritten):**
+  - `exchange/Claude_Focused_Review_Response_And_Command_Check_v0_1_20261211.md`
+    (SHA-256 `2b567a0c97869c73a8ed7a428b40bb932779e2ee3d8f29ba7b36e85cc6cbf181`)
+  - `exchange/Claude_Integrated_Design_S1_Start_And_Installed_Record_v0_4_20261211.md`
+    (SHA-256 `2c473b06cc01f2583552427e01b3c0f65e05bf4794c13393adcfff0a8523f715`)
+  - `exchange/Claude_Integrated_Design_S2_The_Results_Updater_v0_5_20261211.md`
+    (SHA-256 `aff6decd18f81ecbcaff9ce6c0527b2778aba1f5dff3241670d4319cf1189c3b`)
+  - `exchange/Claude_Integrated_Design_S3_The_Research_Job_v0_4_20261211.md`
+    (SHA-256 `b2e80c083c7037a589745aa960706e837906cce2fb79cae6bdf5312bf4d19960`)
+  - `exchange/Claude_Integrated_Design_S4_The_Reports_v0_4_20261211.md`
+    (SHA-256 `47aeabeade55884dcd780924a840612af02d5ea884eec32e8d835c03bd483196`)
+  - `exchange/Claude_Integrated_Design_S5_Retire_And_Reinstate_v0_3_20261211.md`
+    (SHA-256 `a54beafaf6b5b93e230c4dc2f37247917f4f5d49951fd75a12e4e94e70516ee1`)
+  - `exchange/Claude_Integrated_Design_S6_Settings_Names_Backups_Environment_v0_3_20261211.md`
+    (SHA-256 `e40c74935187de23c3a5236e9aa6227619866f17db956c233dd071e009610a30`)
+  - `exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_4_20261211.md`
+    (SHA-256 `02330291296c254b22cf0076b3fdbfc6e8208400866db5f5162bf8b4f42a6677`)
+  - `exchange/Claude_Integrated_Design_S8_Messages_First_Install_Build_Tests_v0_4_20261211.md`
+    (SHA-256 `b007822bfcf5cb784abdfb9d46b451c60ac57868b3194271469af06d81ba7d19`)
+  - `exchange/Claude_Integrated_Design_Final_Cross_Check_v0_3_20261211.md`
+    (SHA-256 `c8ed67e6625ae4eaab45559b4ef676d8ac32951b3528daad7dca9d6aa2a84c4e`)
+- **THE DESIGN IS NOW:** the frame v0.6; S1 v0.4; S2 v0.5; S3 v0.4; S4 v0.4; S5 v0.3; S6 v0.3; S7 v0.4; S8 v0.4;
+  the cross-check v0.3. Earlier versions are history.
+- **For the owner with RAT-163:** one acceptance (the reports limit, reworded: nothing is lost that cannot be made
+  again; only his former selection of historical workbooks is not known; it is today's behaviour); and two readings
+  for his awareness (REQ-17: the reason travels with the status; REQ-22: documents are not software that runs).
+- **The reviewer's handover H-2 v61** (its commits `b1e66971`, `6ba83db7`) is recorded on the continuity page; H-2
+  v60 and earlier are history.
+- **Next:** the reviewer's confirmation of the exact changes; then the owner's ratification. No code is written;
+  nothing is authorised on any PC.
+- Next numbers: EX_334 (Claude's); entry 989; RAT-163; task T048.
