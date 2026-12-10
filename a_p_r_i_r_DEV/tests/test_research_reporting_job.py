@@ -508,16 +508,19 @@ class WhichDrawsAreReported(fx.JobCase):
         self.assertEqual(held(tree).held, {1152, fx.LAST_AT_START})
         self.assertEqual(ranked_draws(tree), [1152, fx.LAST_AT_START])
 
-    def test_a_damaged_inventory_is_said_and_the_reports_start_again_with_last(self):
+    def test_a_damaged_inventory_is_said_and_with_reports_on_disk_every_ranking_report_is_made(self):
+        # Changed by the integrated design (S4 v0.4 section 2, REQ-12, RAT-163): today's LAST became ALL, with the
+        # workbooks found on disk, when earlier reports show the game was reported (test_research_reporting_recovery).
         tree = self.tree()
         fx.run_job(tree)
         command(tree, 'DRAW', '1152', '--game', fx.GAME)
         inventory.inventory_path(reports_folder(tree)).write_bytes(b'{"format": "something else"}\r\n')
         code, said = run_reports(tree, (fx.GAME,))
         self.assertEqual(code, report_job.EXIT_DONE, said)
-        self.assertTrue(any('the inventory cannot be read' in line and 'start again with LAST' in line
+        self.assertTrue(any('the inventory cannot be read' in line and 'every ranking report is made (ALL)' in line
                             for line in said), said)
-        self.assertEqual(ranked_draws(tree), [fx.LAST_AT_START])
+        self.assertEqual(held(tree).workbooks_asked, {1152})
+        self.assertGreater(len(ranked_draws(tree)), 2)
 
 
 class TheSummaryLines(fx.JobCase):
@@ -658,7 +661,7 @@ class KeepingReportsCurrent(fx.JobCase):
         csv_path.write_bytes(csv_path.read_bytes().replace(str(tree).encode('ascii'), b'G:\\a_p_r_i_r_PROD'))
         code, said = run_reports(tree, (fx.GAME,))
         self.assertEqual(code, report_job.EXIT_DONE, said)
-        self.assertTrue(any('reports held are stale: the tree changed' in line for line in said), said)
+        self.assertTrue(any('reports held are stale: the tree\'s role changed' in line for line in said), said)
         self.assertIn(str(tree), csv_path.read_text())
         self.assertNotIn('a_p_r_i_r_PROD', csv_path.read_text())
 

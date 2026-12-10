@@ -100,6 +100,8 @@ LAST, DRAW, ALL = 'LAST', 'DRAW', 'ALL'
 # MEASURE run in DEV, decision log entry 460.)
 TABLE_ROWS_SECONDS = 'seconds table rows'
 OTHER_FILES_WRITTEN = 'other report files'
+# How a workbook's file name ends (ranking_reports.workbook_name), to find the workbooks on disk.
+WORKBOOK_SUFFIX = '.xlsx'
 # Why a workbook on disk is not current, for made_times.csv; and what the run says to do about it.
 HELD_OPEN = 'it could not be replaced or removed; is it open in Excel?'
 HELD_OPEN_WORDS = ('Is it open in Excel? It is left as it is and listed NOT CURRENT in made_times.csv; close it and '
@@ -256,6 +258,16 @@ def scored_draws(table: TrackTable, records) -> list:
     return draws
 
 
+def coverage_words(request: Request) -> str:
+    """What a run makes, in a few words, for a message; for example 'the ordinary LAST reports', 'every ranking
+    report (ALL) with a workbook for every scored draw', 'the reports of draw 1580'."""
+    if request.mode == ALL:
+        return 'every ranking report (ALL)' + (' with a workbook for every scored draw' if request.workbooks else '')
+    if request.mode == DRAW:
+        return f'the reports of draw {request.draw}'
+    return 'the ordinary LAST reports'
+
+
 def check_request(game_id: str, request: Request, scored: list) -> None:
     """Refuse (RequestRefused) a DRAW that is not a scored draw of the game, saying which draws are."""
     if request.mode == DRAW and request.draw not in set(scored):
@@ -283,11 +295,11 @@ class RankingPlan:
         self.identity = identity              # shared with the workers, which must read exactly this (S5)
         self.now = inventory.new_inventory(records, identity, reporting_fingerprint, settings.text_digest())
         self.notes = []
+        lost_record = None
         try:
             noted = inventory.read_inventory(self.reports_folder)
         except inventory.InventoryFault as fault:
-            noted = None
-            self.notes.append(f'{game_id}: {fault} The reports start again with LAST.')
+            noted, lost_record = None, str(fault)
         self.noted = noted
         self.stale = inventory.staleness(noted, self.now, records) if noted is not None else None
         if self.stale is not None and self.stale.reasons:
@@ -299,6 +311,8 @@ class RankingPlan:
         reported_to = noted.reported_to if noted else None
         complete = noted.complete if noted else False
         asked = noted.workbooks_asked & scored_set if noted else set()
+        if noted is None:
+            complete, asked = self.without_a_record(request, scored_set, lost_record)
         latest = scored[-1] if scored else None
         if request.mode == ALL:
             new, complete = set(scored), True
@@ -340,6 +354,41 @@ class RankingPlan:
                                           held=set(self.wanted), reported_to=reported_to, complete=complete,
                                           workbooks_asked=asked, pending=pending | set(self.make))
         self.after_reported_to = new_reported_to
+
+    def without_a_record(self, request: Request, scored_set: set, lost_record: str | None) -> tuple:
+        """What a run makes of a game whose record of what was asked for (its inventory) is missing or cannot be
+        read (the integrated design, S4 v0.4 section 2; REQ-12).
+
+        If anything on disk shows that the game was reported before in this tree (a ranking report, a workbook,
+        or the status file), every ranking report is made (ALL), and a workbook again for every draw that has one
+        on disk: the only evidence left of which were asked for. If nothing does, a game never reported and a
+        reports folder deleted whole look the same, and nothing is built to tell them apart: what was asked for
+        is made, and the run says how to bring back the rest. Either way it is said.
+        request: what the run asks.  scored_set: the scored draws.  lost_record: the fault, if the inventory was
+        there but could not be read; None if it was missing.
+        Returns (complete, asked): whether complete coverage is to be made and kept, and the workbook draws known
+        to have been asked for, for example (True, {1580, 1593}).
+        """
+        game_id = self.game_id
+        on_disk = ranking_files_on_disk(self.reports_folder)
+        workbooks_on_disk = {draw_of_name(name) for name in on_disk if name.endswith(WORKBOOK_SUFFIX)}
+        evidence = bool(on_disk) or (self.reports_folder / printouts.MADE_TIMES_NAME).is_file()
+        what = f'{game_id}: ' + (f'{lost_record} ' if lost_record else '')
+        if evidence:
+            latest = max(scored_set) if scored_set else None    # its workbook is made anyway; never 'asked'
+            asked = (workbooks_on_disk & scored_set) - {latest}
+            self.notes.append(f'{what}The record of which reports were asked for ({inventory.INVENTORY_NAME}) is '
+                              f'{"unreadable" if lost_record else "missing"}, but earlier reports are on disk: every '
+                              f'ranking report is made (ALL), with a workbook again for each of the {len(asked)} '
+                              f'draw(s) that had one on disk, and the latest draw\'s if workbooks are on.')
+            return True, asked
+        self.notes.append(f'{what}No earlier report record and no earlier reports were found; '
+                          f'{coverage_words(request)} {"is" if request.mode != ALL else "are"} being made. If '
+                          f'earlier reports were deleted: Run_Reports.bat ALL --game {game_id} makes every ranking '
+                          f'report again; Run_Reports.bat '
+                          f'ALL --workbooks --game {game_id} makes a workbook for every scored draw as well (with the '
+                          f'workbook format switched on); Run_Reports.bat DRAW n --game {game_id} makes one draw\'s.')
+        return False, set()
 
     def finished(self, failed: set) -> inventory.Inventory:
         """The inventory to keep once the making is over: failed, the draws whose making failed (still pending)."""

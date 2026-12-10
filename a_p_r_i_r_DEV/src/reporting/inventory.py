@@ -8,9 +8,11 @@ What this file is for
     survives an engine rebuild, a stopped job and a one-game job; a reports folder the owner deletes starts again.
 
     At the start of every run the check compares what the reports were made from with the records now:
-      - a different tree, reporting part, engine, set of methods (a fingerprint, a first target, an establishment
+      - a different role, reporting part, engine, set of methods (a fingerprint, a first target, an establishment
         draw, a retirement), list of foreign methods, or results file whose earlier bytes changed, or a list
-        file whose earlier bytes changed or that is shorter: every draw held is stale;
+        file whose earlier bytes changed or that is shorter: every draw held is stale. The tree's folder is
+        noted but is not compared: a tree that was moved does not make its reports again (the integrated
+        design, S4 v0.4 section 2, RAT-163);
       - otherwise lines were only added at the ends of lists. The earliest draw among the added lines is found,
         and every report through that draw or a later one is stale; in ordinary running it is after the last
         draw reported, so nothing held is stale.
@@ -201,6 +203,14 @@ def added_targets(path: Path, noted) -> list | None:
     return found
 
 
+def role_of(made_from: dict) -> str | None:
+    """The role of the tree the reports were made in, from what an inventory notes ('tree': [role, folder]); for
+    example 'PROD'. None if it is not noted in that form. The folder beside it is a record of where the reports
+    were made, not a reason to make them again."""
+    tree = made_from.get('tree')
+    return tree[0] if isinstance(tree, list) and tree else None
+
+
 def staleness(noted: Inventory, now: Inventory, records) -> Staleness:
     """Which of the reports held are stale, comparing what they were made from with what is so now.
 
@@ -209,7 +219,9 @@ def staleness(noted: Inventory, now: Inventory, records) -> Staleness:
     """
     tree_root, game_id = records.tree_root, records.game_id
     reasons = []
-    for key, words in (('tree', 'the tree'), ('reporting', 'the reporting part'), ('engine', 'the engine'),
+    if role_of(noted.made_from) != role_of(now.made_from):
+        reasons.append('the tree\'s role changed')
+    for key, words in (('reporting', 'the reporting part'), ('engine', 'the engine'),
                        ('methods', 'the methods, a fingerprint, a first target, an establishment draw or a '
                                    'retirement'),
                        ('not_installed', 'the foreign lists'), ('held_methods', 'the methods held'),
