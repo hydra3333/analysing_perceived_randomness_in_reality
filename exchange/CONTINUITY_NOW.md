@@ -80,12 +80,12 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
   (SHA-256 `2cd4af3f42bed0bc13bcf1b4d3fa342d7106527cb81b0d78002e03a90d907265`) and its blurb beside it
   (SHA-256 `5900b205fe0817e32890fa91756469b5350f0b578603eb526a71bddafadac23d`).
   H-1 v51 (entry 922) and earlier are history.
-- **For the reviewer: H-2 v54** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `03b09c24` and `baa47306`, recorded by Claude in entry 935):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v54_20261210.md`
-  (SHA-256 `6ac12d3294f091ebdc7def6cec40482ef92ed4c8efdf7cc231dfd1c2d2d0b56e`) and its blurb beside it
-  (SHA-256 `5033d20dd7da12f56f6ba116b0a988273f473635e50d3b0abbec3e006c954bf3`).
-  H-2 v53 (entry 926) and earlier are history, kept unchanged.
+- **For the reviewer: H-2 v55** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `15d0b941` and `4d73cfe5`, recorded by Claude in entry 940):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v55_20261210.md`
+  (SHA-256 `ce56a07dbe738faf1b87f9ec2bb92811050667ccd7de0c879d139364d867676b`) and its blurb beside it
+  (SHA-256 `39d7d8bc66c21a85cef925cd87855bcfd4c6e2fc5eb59c15111079a20c0406a7`).
+  H-2 v54 (entry 935) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 940; RAT-160; task T048 (STEP 3: baseline candidate v0.2 at reviewer, 939).
+Next: EX_334 (Claude's); entry 941; RAT-160; task T048 (STEP 3: AIs concur on baseline v0.2, 940; owner next).

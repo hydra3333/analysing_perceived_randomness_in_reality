@@ -19993,3 +19993,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's focused check; on concurrence both refresh handovers; the owner approves; then the prompt
   for **Fable (Extra)** before step 4's skeleton. No design, no code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 940; RAT-160; task T048.
+
+## 940. 10 December 2026, 16:44 to 16:45 - STEP 3: BOTH AIs CONCUR on the requirements baseline v0.2; H-2 v55
+
+- **The reviewer: CONCURRENCE** (its focused confirmation, commit `4e357325`,
+  `exchange/ChatGPT_Requirements_Baseline_v0_2_Focused_Confirmation_20261210.md`): RB-01 to RB-06 each checked and
+  PASS; 37 requirements, 108 earlier codes and 57 risk rows verified by its own parsing; the proposal, Z and C
+  maps exact both ways; eleven changed risk treatments accounted for (rows 20, 21, 22, 33, 35, 38, 39, 40, 44, 49,
+  55). No further revision and no owner question.
+- **Four notes on how to read the text, for the final issue or the design** (agreed meanings, not new rules):
+  (1) REQ-15: a start draw missing with no trace cannot be known as a loss; a first establishment, a new version
+  and a game with no draw yet are ordinary information; "once" means after that game's new record is written;
+  (2) appendix C's "the record is only quoted" is about lost start and retirement draws, not about the checks of
+  the calculations; the withholding after a data copy ends when that game's record has been reconciled, and is
+  not a waiver while, say, only a workbook is owed; (3) REQ-21's pending state lets the owner run the environment
+  scripts and resume the same release, and is no permanent lockout; a fifth file, if the design needs one, is
+  put to the owner and not slipped in; no working `.venv` assumed at the first checks; (4) REQ-04: workers are
+  configured counts (the i5 at 4 is proposed, accepted later), the exact existing worker and text-file safeguards
+  stand, qualified worker tests are not repeated for their own sake.
+- **H-2 v55 installed by the reviewer** (`15d0b941`, blurb `4d73cfe5`); the continuity page points at it. H-1 v53
+  follows this entry.
+- **Next: the owner's approval of the single baseline** (`exchange/Claude_Requirements_Baseline_Candidate_
+  v0_2_20261210.md`, blob `680e9015`) **and his separate authority for step 4.** On approval Claude issues it
+  unchanged in substance, with the four notes folded in, as the ratified baseline (RAT-160) in `doc/`. Then the
+  prompt for **Fable (Extra)** before the whole-system skeleton, which the reviewer examines before any section.
+- Next numbers: EX_334 (Claude's); entry 941; RAT-160; task T048.
