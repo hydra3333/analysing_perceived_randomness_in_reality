@@ -26,6 +26,7 @@ Which of the project's own modules it uses
 What uses it
     The test suite.
 """
+import json
 import shutil
 import unittest
 from unittest import mock
@@ -173,10 +174,21 @@ class ALostRecord(fx.JobCase):
         as lost, with the warning, not a crash later in the run (planted)."""
         tree = self.history()
         path = inventory.inventory_path(reports_folder(tree))
-        path.write_bytes(path.read_bytes().replace(b'"made_from": {', b'"made_from": null, "x": {', 1))
+        good = path.read_bytes()
+        path.write_bytes(good.replace(b'"made_from": {', b'"made_from": null, "x": {', 1))
         code, said = run_reports(tree, (fx.GAME,))
         self.assertEqual(code, report_job.EXIT_DONE, said)
         self.assertTrue(any('"made_from" is not a dict' in line and 'is unreadable' in line for line in said), said)
+        self.assertTrue(held(tree).complete)
+        # A list's descriptor of the wrong kind (a number where [size, sha256] or null belongs): the same
+        # (the reviewer's B1-B03-R1).
+        document = json.loads(good)
+        identity = sorted(document['lists'])[0]
+        document['lists'][identity]['forecasts'] = 7
+        path.write_bytes(json.dumps(document).encode('ascii'))
+        code, said = run_reports(tree, (fx.GAME,))
+        self.assertEqual(code, report_job.EXIT_DONE, said)
+        self.assertTrue(any('"lists" is not a map' in line and 'is unreadable' in line for line in said), said)
         self.assertTrue(held(tree).complete)
 
     def test_an_inventory_that_cannot_be_reached_is_never_rewritten(self):

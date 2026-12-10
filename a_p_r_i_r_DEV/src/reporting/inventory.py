@@ -203,16 +203,26 @@ def draw_or_none(document: dict, key: str) -> int | None:
 def results_of(document: dict) -> list:
     """The results file's [size, sha256]; refused (ValueError) in any other form."""
     value = of_kind(document, 'results', list)
-    if len(value) != 2 or type(value[0]) is not int or type(value[1]) is not str:
+    if not is_file_identity(value):
         raise ValueError('"results" is not [size, sha256]')
     return value
 
 
+def is_file_identity(value) -> bool:
+    """Whether a value is [size, sha256] in its plain kinds (a whole number, then text), as file_identity_of
+    gives it."""
+    return type(value) is list and len(value) == 2 and type(value[0]) is int and type(value[1]) is str
+
+
 def lists_of(document: dict) -> dict:
-    """{method identity: {'forecasts': ..., 'scores': ...}}; refused (ValueError) unless each entry is such a map."""
+    """{method identity: {'forecasts': [size, sha256] or None, 'scores': ...}}, as lists_now gives it; refused
+    (ValueError) unless each entry is such a map, with both lists, each None or [size, sha256]."""
     value = of_kind(document, 'lists', dict)
-    if not all(type(entry) is dict for entry in value.values()):
-        raise ValueError('"lists" is not a map of each method to its lists')
+    for entry in value.values():
+        if type(entry) is not dict or not all(key in entry and (entry[key] is None or is_file_identity(entry[key]))
+                                              for key in LIST_KEYS):
+            raise ValueError('"lists" is not a map of each method to its forecasts and scores, each [size, sha256] '
+                             'or null')
     return value
 
 
