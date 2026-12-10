@@ -20438,3 +20438,44 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   lean, as REQ-05 is worded). Claude accepts B's mechanism if he chooses B.
 - Next: the reviewer's turn 3; the owner's answer; then the short frame. Skeleton v0.3, S1, S2 stay on hold.
 - Next numbers: EX_334 (Claude's); entry 959; RAT-162; task T048.
+
+## 959. 10 December 2026, 21:01 to 21:23 - THE OWNER ON HOLES, ON THIN SKELETONS AND ON FORECASTS; TURNS 3 AND 4
+
+- **The owner, thinking aloud on the one open decision (21:01):** "a draw repair it is effectively a draw hole or
+  holes if multiple. If we can discern which are the holes then the principle is to recalculate/re-report the
+  holes (perhaps even remove the reports or whatnot to force it to be a real hole which gets dealt with in the
+  normal way) and if we cannot discern which where repaired then perhaps they are all draw holes."
+- **Claude answered by pointing at today's code; the owner corrected it (21:03):** "never mind what it currently
+  does, we previously spent a lot of time discussing draw holes and result holes and how to deal with them in the
+  new design, presumably reflected in the skeleton and if not that needs to be revisited." Claude confirmed that
+  skeleton v0.3 had reflected the agreed hole principle (REQ-08; entry 908) only thinly, by reference to what the
+  job does today, and sent the reviewer a block at his request (21:10).
+- **THE OWNER'S REMINDER TO BOTH AIs (21:08, 21:21), a standing direction:** decided approaches and logic from
+  prior discussions must not be lost via a "thin" skeleton, which is not to be treated as a complete description
+  of what was previously discussed, decided or leant on; "in reviews etc we should not rely on skeleton as a
+  'complete description' and instead also review decisions and approaches etc formed during discussions about zip
+  and repair etc so we do not miss anything obvious and already dealt with."
+- **The owner on forecasts (21:21),** rejecting a claim both AIs had made that forecasts made before their draws
+  have scientific value worth preserving: "is there really ? We have had this discussion a few times in the
+  course of this project and it is crystal clear that the methods have no 'look forward' which means that
+  calculations will always deliver the same forecasts provided that the draw results do not change (they are
+  government official and will not, if they do then we toss prod and start afresh)." Both AIs withdrew the claim.
+- **The reviewer's turn 3, as amended,** `exchange/ChatGPT_Proportionality_Reexamination_Turn_3_20261210.md`
+  (commits `66c921bb`, `55567d2f`; blob `aa4fdb8e`): agrees the review method must change (read the baseline, the
+  joint proposals, the risk rows, the ZIP discussion and the decisions; state decided logic as design); agrees the
+  five points on holes with refinements; withdraws its lean for forced "ALL" reports; says a full remake is
+  equally valid science and that nothing is to be engineered to preserve calculation times; three qualifications
+  on Claude's turn 2 (the pause; a copy's source checked before the destination; the seed by hand).
+- **Claude's turn 4 (Fable 5.2, High):** `exchange/Claude_Proportionality_Reexamination_Turn_4_20261210.md`
+  (SHA-256 `12682ce48c8ca89e06ce1e6221fe9835c308d1158870c865f91ed944ccdd2eeb`).
+  It withdraws Claude's "scientific advantage" claim and its answer from the code; adopts the review method; and
+  proposes the design's statement on holes and repair: one check deals with every hole (stored work is checked
+  against the results at every run and whatever they no longer support, or is missing, is made again; a whole
+  method where it cannot be trusted); a repair only puts back a lost or damaged copy of the official results and
+  nothing is owed merely because it happened; the conflict STOP tells the owner if the official results differ,
+  his remedy for a PROD being a fresh tree, with deleting the results file (entry 910) still available. It accepts
+  the reviewer's three qualifications. **One decision for the owner** (it changes entries 906, 908 and REQ-05):
+  after a repair, make again only what the results no longer support, or keep "a repair always remakes the whole
+  game"; **then one "yes"** to five consequences.
+- Next: Claude's handover refreshed (entry 960); the reviewer's turn 5; the owner's answer; the short frame.
+- Next numbers: EX_334 (Claude's); entry 960; RAT-162; task T048.
