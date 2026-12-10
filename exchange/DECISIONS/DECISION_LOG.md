@@ -21115,3 +21115,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v72 is history.
 - Next numbers: EX_334 (Claude's); entry 992; RAT-163; task T048.
+
+## 992. 11 December 2026, 00:29 - BOTH AIs CONCUR ON THE ONE INTEGRATED DESIGN; the owner is asked to ratify (RAT-163)
+
+- **The reviewer's final concurrence** (its commit `1e8c9f56`, relayed by the owner at 00:29):
+  `exchange/ChatGPT_Integrated_Design_Final_Concurrence_20261211.md`. **CONCURRENCE.** WD-B11 and WD-B12 PASS; all
+  of WD-B01 to WD-B12 resolved; X-01 to X-12 accepted as qualified; its binding readings preserved; no further
+  mechanism and no material scope creep found. It recommends RAT-163, and no further broad design round: later
+  reviews examine actual build and qualification evidence at the agreed stages.
+- **THE DESIGN BOTH AIs RECOMMEND, exactly these documents in `exchange/`:** the frame
+  `Claude_Integrated_Design_Simple_Frame_v0_6_20261210.md`; and, each named
+  `Claude_Integrated_Design_<section>_<version>_20261211.md`: S1 v0.5 (start and installed record); S2 v0.5 (the
+  results updater); S3 v0.5 (the research job); S4 v0.4 (the reports); S5 v0.4 (retire and reinstate); S6 v0.3
+  (settings, names, backups, environment); S7 v0.5 (release, receiver, checklists); S8 v0.5 (messages, first
+  install, build, tests); with the cross-check `Claude_Integrated_Design_Final_Cross_Check_v0_4_20261211.md`. Git
+  blobs: frame `5222a973`; S1 `6a74c0c9`; S2 `312a672f`; S3 `7d1f740e`; S4 `beab01ac`; S5 `d533454f`; S6
+  `d635a343`; S7 `1558d65d`; S8 `4d679611`; cross-check `10834bca`. It rests on the baseline v1.2.
+- **Binding on the build, not separate gates:** the reviewer's reading notes SF-C01 to SF-C06 and WD-C01 to WD-C03,
+  and the readings in its reviews of 10 and 11 December (its confirmation review's sections 2 and 3 above all).
+- **Put to the owner (RAT-163):** ratify the design, and with it accept one limit: after a whole reports folder is
+  deleted, the next run makes LAST (or what he asked for) and names `Run_Reports ALL`, `ALL --workbooks` and `DRAW
+  n`; his former selection of historical workbooks is not known; every workbook can be made again. Two readings
+  for his awareness: a retired method's reason travels with its status in a release and is used only when an
+  install itself retires; the check at the start of a command covers what runs, and documents stay under DEV's
+  approval of every release.
+- **The reviewer's handover H-2 v63** (its commits `e9c93def`, `bbbd8e16`) is recorded on the continuity page; H-2
+  v62 and earlier are history.
+- **A ratified design authorises no build, install or run.** Next after RAT-163: build stage B1 on Opus 5.5
+  (High), on the owner's separate GO. No code is written; nothing is authorised on any PC.
+- Next numbers: EX_334 (Claude's); entry 993; RAT-163; task T048.
