@@ -20204,3 +20204,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Model:** the session's last recorded model is Opus 5.5; the reviewer asks that Fable (High) be kept for the
   frame. Claude recorded this, and holds for the owner's switch before writing v0.3. No owner question otherwise.
 - Next numbers: EX_334 (Claude's); entry 949; RAT-161; task T048.
+
+## 949. 10 December 2026, 19:08 to 19:12 - SKELETON v0.3: THE SIX INTERFACE POINTS SETTLED
+
+- **The owner (19:08): "GO"**, having switched the session to Fable 5.2 (confirmed to him before starting).
+- **Written (Fable 5.2, High):** `exchange/Claude_Integrated_Design_Skeleton_v0_3_20261210.md`
+  (SHA-256 `65bc260fcd4769d8a9035fad3e2d5e8a280edac323d128b5d1dd0b0476bb2566`).
+  It replaces v0.2 (a new file; v0.1 and v0.2 stay as the record). Made from v0.2 by named replacements only: the
+  architecture, the three record files, the six rules and the ten sections are as the reviewer accepted them; no
+  mechanism and no file is added. Its section 0A says where each of FS-01 to FS-06 is settled.
+- **All six accepted.** In short: (1) readiness is judged by what is arriving: only an install or a copy that
+  brings software can pause and put in the four environment BAT and Python pairs; a copy of data or of results
+  alone changes nothing but data, and is refused beforehand if the target cannot run its own job; the receiving
+  program checks and backs up with its own code; (2) the start program needs only a Python it supports; a
+  check-only use of the same validator serves restores; a transfer source holding a marker is refused; the package
+  list is read as data from verified bytes; (3) an `on_purpose` entry describes the exact change expected and
+  excuses nothing else; none is written after a copy of both; the job compares before it invalidates; (4) only a
+  validated accepted pair is the basis of a hand-over; a source of data needs a current record that agrees with
+  its files; the receiving tree's debts are stated carrier by carrier; (5) a pause only after the four pairs are
+  proved in place; no second backup on a resume; a take-over plans from the old record and the new release, never
+  from the disk; unknown extra methods end an install "finished, not clean"; the installed record covers what is
+  in the tree, not the release's own programs; (6) table, map and six short counterexamples.
+- **Kept as ratified, by both AIs:** an update cut off between the results file and its ledger line is a repair
+  and the game is made again. **The REQ-18 words are agreed by both AIs** and are recorded, with the baseline
+  reissued, when the reviewer confirms this frame. Nothing is open for the owner.
+- Next: the reviewer's confirmation of the frame; then the REQ-18 record, both handovers, and section S1 on Fable
+  (High). No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 950; RAT-161; task T048.
