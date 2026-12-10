@@ -20745,3 +20745,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   10, 12, 26, 28, 29, 33 as amended; SK-07. One point for the final cross-check (P7).
 - Next: the handover (entry 975); then S5, retire and reinstate, on Opus (High). No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 975; RAT-163; task T048.
+
+## 975. 10 December 2026, 22:50 - H-1 v65 installed (RAT-153), after a design section
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v65.md`
+  (SHA-256 `d013c2692e3f4ba2cbccd980a5498f2e3f692241401620c9334e794dd1622b45`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v65_introductory_blurb.md`
+  (SHA-256 `e8c79f89393660f4c55ce598c981a6d788f8e50c2c41da0ee1662bb249c0be3d`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
+  happens next), the handovers row, the numbers. H-1 v64 is history.
+- Next numbers: EX_334 (Claude's); entry 976; RAT-163; task T048.
