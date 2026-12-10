@@ -20787,3 +20787,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v65 is history.
 - Next numbers: EX_334 (Claude's); entry 978; RAT-163; task T048.
+
+## 978. 10 December 2026, 22:53 to 22:55 - SECTION S6 WRITTEN: SETTINGS, NAMES, BACKUPS, THE ENVIRONMENT
+
+- **The owner (22:53): "go".** Written on Opus 5.5 (High), as planned:
+  `exchange/Claude_Integrated_Design_S6_Settings_Names_Backups_Environment_v0_1_20261210.md`
+  (SHA-256 `3854e21bf98a4f2be73ea3d2af2abd2ddd13445b247fb26c84e51e99b95b2bc8`).
+  Not approved alone.
+- **What it fixes, in short:** the settings file's new form (role, backup folder, optional transfer folder,
+  workers, spread, optional instance word, the PC written for; no tree's folder; the root from the entry point; the
+  role suffix; folders outside the tree; another PC warned; today's form refused with the remedy, the one-off step
+  for DEV); the PC's name from Windows; backup names with role, PC, instance word and time; backups as today's whole
+  tree, written under a temporary name and published by a rename that never replaces a file; a backup's facts read
+  from its contents and name, unknown where unreadable; the four environment pairs; the one package list as a literal
+  in the dependency script's Python program, read as data; exact versions, ready-made only, a mismatch after install
+  a failure; deliberate upgrades; nothing installed unattended.
+- **Checked against the prior decisions** (its sections 0 and 6): Z01, Z03, Z12, Z13, Z15; entries 930, 934, 945,
+  946; R-036; REQ-04, 16, 18, 21, 24, 29, 30 as amended; SF-C04, SF-C05. One point for the final cross-check (P9).
+- Next: the handover (entry 979); then S7, the release, the receiver and the manual's checklists, on Opus (High).
+- Next numbers: EX_334 (Claude's); entry 979; RAT-163; task T048.
