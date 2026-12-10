@@ -43,7 +43,8 @@ from research.tree_lock import enter_tree, tree_lock
 # the operations manual (its one master is DEV's; owner, decision log entry 402). They go with the infrastructure
 # and are part of what its flag vouches for, but of no fingerprint a result depends on. (DEV's own launchers,
 # deploy\ and tests\ stay in DEV.)
-ROOT_FILES = ('Run_Research.bat', 'Run_Reports.bat', 'Run_Results_Updater.bat', 'Backup.bat', 'create_venv.bat',
+ROOT_FILES = ('Run_Research.bat', 'Run_Reports.bat', 'Run_Results_Updater.bat', 'Backup.bat', 'Retire_Method.bat',
+              'Reinstate_Method.bat', 'create_venv.bat',
               'install_upgrade_dependencies_into_venv.bat', 'activate_venv.bat', 'deactivate_venv.bat',
               'OPERATIONS_MANUAL.md', 'REPORT_SETTINGS.example.ini')
 # Where a tree keeps its methods, its accepted results and what it computes, from the tree root.

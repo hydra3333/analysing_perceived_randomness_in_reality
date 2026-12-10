@@ -1,5 +1,5 @@
-"""The one program behind the launchers every tree has: Run_Research.bat, Run_Reports.bat, Run_Results_Updater.bat
-and Backup.bat.
+"""The one program behind the launchers every tree has: Run_Research.bat, Run_Reports.bat, Run_Results_Updater.bat,
+Backup.bat, Retire_Method.bat and Reinstate_Method.bat.
 
 What this file is for
     A launcher starts this file with the tree's own Python and the name of a command. It puts this tree's two
@@ -22,11 +22,13 @@ Which of the project's own modules it uses
     research.research_job      main: the research job
     reporting.report_job       main: the reports, without a research job
     research.backup            make_backup: a backup now
+    research.method_status     main: retire or reinstate a method in this tree
     updater.results_updater    main: the results updater
     _common.game_profiles      loaded before a command that needs the game definitions, for its refusal
 
 What uses it
-    Run_Research.bat, Run_Reports.bat, Run_Results_Updater.bat and Backup.bat.
+    Run_Research.bat, Run_Reports.bat, Run_Results_Updater.bat, Backup.bat, Retire_Method.bat and
+    Reinstate_Method.bat.
 """
 import importlib
 import os
@@ -40,7 +42,7 @@ TREE_ROOT = Path(__file__).resolve().parents[1]
 # and the updater; and the methods.
 IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods')
 # The commands, by the word the launcher gives.
-COMMANDS = ('research', 'reports', 'update', 'backup')
+COMMANDS = ('research', 'reports', 'update', 'backup', 'retire', 'reinstate')
 # The exit code when the program refuses before a command runs: an unknown command, bad settings, a foreign Python.
 EXIT_BAD_COMMAND = 2
 # The one command that does not need the master file of game definitions (it must work when that file is faulty).
@@ -99,6 +101,9 @@ def run_command(arguments) -> int:
         return update_alone(settings, arguments[1:])
     if arguments[0] == 'backup':
         return backup_alone(settings)
+    if arguments[0] in ('retire', 'reinstate'):
+        from research.method_status import main as status_main
+        return status_main(arguments[1:], settings, arguments[0] == 'retire', datetime.now().astimezone())
     if arguments[0] == 'reports':
         from reporting.report_job import main as reports_main
         return reports_main(arguments[1:], TREE_ROOT)
