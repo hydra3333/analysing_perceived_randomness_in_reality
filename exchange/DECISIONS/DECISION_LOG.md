@@ -19967,3 +19967,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's turn on the candidate; turns to concurrence; both handovers; the owner approves. Then step
   4, the skeleton, needs **Fable (Extra)**: Claude prompts first. No design yet, no code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 939; RAT-160; task T048.
+
+## 939. 10 December 2026, 16:33 to 16:36 - The reviewer's review of the baseline v0.1; all six corrections; v0.2
+
+- **The reviewer** (commit `3d5501da`,
+  `exchange/ChatGPT_Requirements_Baseline_Candidate_v0_1_Review_v0_1_20261210.md`): CONDITIONAL CONCURRENCE. It
+  parsed the candidate itself: 37 requirements, all 108 earlier codes and all 57 risk rows present, none missing.
+  Six corrections: RB-01 a first fill and a repair share the fetch but a repair owes more (all of that game's
+  ranking reports and applicable workbooks), and the conflict STOP holds even when only the ledger is lost; RB-02
+  a deliberate change excuses only its own scope: after a data copy only the inference about start and retirement
+  draws is withheld, and unrelated damage is still found; a hand restore writes no note; RB-03 the pause for the
+  environment accepted, made safe against interruption and usable without a working `.venv`; RB-04 the receiving
+  checks of C1 and ZB-03 to ZB-05 restored; RB-05 the standing rules written out, fault scopes kept, "nothing is
+  deleted" made exact, the seven conditions and the continuity process restated; RB-06 targeted repairs to the
+  maps, the accepted risks and the glossary. All seven of Claude's reconciliation findings assessed and agreed in
+  substance; the common per-tree note is worth exploring in the skeleton, not decided. No owner question.
+- **Claude (Fable, High) accepts all six.** Its v0.1 had overstated two of its own findings ("only the message";
+  "takes the tree as it now stands"); the reviewer's narrower forms are right and are now the text.
+- **Written:** `exchange/Claude_Requirements_Baseline_Candidate_v0_2_20261210.md` (replaces v0.1; still REQ-01 to
+  REQ-37): REQ-03 to 06, 08, 10, 14, 15, 20 to 22, 24, 25, 27, 28, 30, 32, 33 and 36 revised; "From" now generated
+  from the maps (every proposal, Z and C code that maps to the requirement); section 3 gains eight accepted risks;
+  section 4 restates the seven conditions and the continuity process, with joint v1.1 governing; appendix A (C1,
+  C2, C4, Z07) and appendix B (29 rows set by hand, row 38 added to the changed treatments) corrected; glossary
+  corrected. Same script and table (`/home/claude/xl/make_baseline.py`, `baseline_data.py`).
+- Next: the reviewer's focused check; on concurrence both refresh handovers; the owner approves; then the prompt
+  for **Fable (Extra)** before step 4's skeleton. No design, no code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 940; RAT-160; task T048.
