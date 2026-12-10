@@ -21288,3 +21288,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner (08:35):** "when finished with this diversion lets return to where we were at and proceed." The
   pause ends: the corrections of B1 batch 1 (B1-B01 to B1-B06, S4 item 3) follow, on Opus 5.5.
 - Next numbers: EX_334 (Claude's); entry 1001; RAT-165; task T048.
+
+## 1001. 11 December 2026, 09:10 - B1 batch 1 corrected (B1-B01 to B1-B06, S4 item 3); for the reviewer's recheck
+
+- **The owner (08:35)** ended his pause: "when finished with this diversion lets return to where we were at and
+  proceed". The corrections were made on Opus 5.5, under his GO for writing and committing code only.
+- **Commit `6afdd6e1`** (code and tests, `a_p_r_i_r_DEV/`): the six findings of the reviewer's review of batch 1
+  (`2811897a`), the assertions of its section 3 restored, and S4 item 3 as agreed (an unreadable or missing
+  `made_times.csv` written afresh, kept files dated "unknown", warning W4; the RAT-142 test changed for this one
+  derived file). No new record, mechanism or campaign. Five small choices are named for the reviewer.
+- **The note:** `exchange/Claude_Build_B1_Batch_1_Corrections_v0_1_20261211.md`
+  (SHA-256 `3ab59b5aae6859abbf5f9333a97ea6078f3f9e21f134fa0393c803b78f76592b`).
+- **Tests, cloud workspace only (Linux, Python 3.13.18):** the whole suite passed, 1301 tests, 7 skipped. Not run on
+  the owner's PC or on Python 3.15.2.
+- **Next:** the reviewer's focused recheck; then the owner decides on the local runner's run of the suite in the
+  scratch folder (his GO). Nothing is authorised on his PC by this entry.
+- Next numbers: EX_334 (Claude's); entry 1002; RAT-165; task T048.
