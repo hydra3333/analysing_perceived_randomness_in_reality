@@ -1,0 +1,2221 @@
+# H-2 v57 - ChatGPT independent reviewer handover
+
+10 December 2026, step4 whole-system skeleton v0.3 concurrence checkpoint.
+Owner RATIFIED on commit under RAT-153 (entries705,712). Supersedes H-2 v56.
+Project hydra3333/analysing_perceived_randomness_in_reality.
+Repository evidence cutoff 0a9f1ab41c76144e4ae514cd31e2b5f5a00dbb76; fetch actual HEAD and later decisions first.
+H-1 v54 entry944, Claude to refresh at frame consensus.
+A/B/C and steps1-3 COMPLETE, baseline RAT160 approved942.
+Step4 design GO942, skeleton v0.3 CONCURRED; S1 may commence
+after Claude records REQ18 amendment and updates handover/continuity.
+No detailed design part ratified. No build, code, tests, installation,
+migration or PC GO.
+
+**Read 6AG.0, 6AG.9 and 7 FIRST, then 6AG.8, 6AG.4/.7 and other
+live 6AG, 0A and standing rules 1-5.** Actual requirements and
+current skeleton govern, not handover shorthand. Later decisions prevail.
+Previous H-2 v56 e5f748c7 blob67a6fac603f725e7c5c281defe44c13b51fd60ae;
+blurb b29fe347 blob82a63030994f9f6d4ca833cc7fe86ed83e4f6f5b.
+Prior handovers retained. Section6AF historical, NOT live.
+
+## 6AG. LIVE - A/B/C and steps1-3 complete; step4 agreed skeleton, detailed design next
+
+### 6AG.0 Takeover and immediate next action
+
+Fetch actual main, decision log entries893-949 and later, H-1 v54 or
+newer, exchange/CONTINUITY_NOW.md, exchange/OWNER_REMINDERS.md
+R033..037, doc/ROADMAP.md. Later decisions override older sequence.
+RAT160 baseline approved and step4 GO942. Owner unwell, approved
+unread, may raise later points through normal amendments.
+Read actual doc/Predictive_Randomness_Integrated_Requirements_Baseline_v1_0.md
+or formally amended v1.1 when issued (only REQ18 words change).
+Skeleton v0.1 review615f7bfd SK01..08 all accepted, BAT/Python
+rule945/946, v0.2 review0230fcbb FS01..06 all accepted949.
+CURRENT skeleton v0.3, focused reviewer CONCURRENCE0a9f1ab4,
+see6AG.9. No further frame revision cycle or owner question.
+Claude records REQ18 amendment/v1.1, refreshes H1 and continuity;
+H2 refreshed at this checkpoint. S1 on Fable High under existing
+design GO. Sections S1..S10, one integrated design. No section
+ratified alone; whole Extra cross-check and independent whole
+review/owner ratification before build. Shared changes revisit ALL
+affected previous sections/map, actual text committed and handovers
+refreshed each section. Minimal input, realistic likelihood and
+consequence, proportionality, KISS, scientific correctness.
+No code/build/PC GO. Ordinary owner jobs unaffected; don't infer
+live draw or PC state from repository evidence.
+
+### 6AG.1 Completed work - phase B closed, A/C also closed
+
+RAT-157 updater/master JSON and RAT-158 corrections installed and qualified
+all three (entry896 BOTH AIs PASS). A/C as previously recorded 6AF.2/3/3A;
+A5 waived entry875. T046 Windows 1253 tests zero skipped and direct SAME.
+T047 operational recovery PASS. C first fill PB1144..1594 (451 draws),
+OZ1474..1712 (239), 10/5 searches; catch-up 27/28, warnings0; master equality,
+common PROD records exact; review8d69473e. P0-P5 confirmed owner entry885,
+missing preflight console accepted. Keep C scratch D:\DELETE_ME\a_p_r_i_r\T047\C_empty,
+C_behind, kept; B evidence/backups through subsequent work; no promotion.
+
+DEV B1 PASS b444bff8 entry889 console0c3d7026, direct RESULT SAME except
+TIME/allowed COMPUTED_IN, counts and reports same; 70376 forecast/score
+records, 691 OV1, no lock. Backup DEV_20261209_171131_on_demand.zip.
+Backup-check placeholder STOP, limited resume accepted. DEV package
+versions blake3 1.0.11->1.0.12, pandas3.1.1->3.1.2, pipdeptree4.2.16->4.2.18,
+python-utils4.2.2->5.0.0, xlsxwriter3.3.4->3.3.5, timing unknown.
+Held reports13034/5227 wrote13022/5215; E stock-take.
+QA B2 PASS4ddbe1a2 entry890 console6d5a8a9a, clipped preflight settings
+omission accepted specific deviation. Count proof weaker than DEV direct SAME.
+
+PROD B3 independent PASS commit96f2f80c06aaed618d013852d9c263b485711dff,
+exchange/ChatGPT_PHASE_B_Part3_PROD_Qualification_Review_v0_1_20261209.md
+blob56998efb649a37fbfa976dffd23776f35b992988. Both PASS entry896.
+Evidence exchange/PHASE_B_evidence/phase_B_part3_PROD_owner_console_20261209.txt
+blob1fe9a6aa6f822fc4cfeb3a92338aa1c2dd384c7b commit830f0109.
+PROD procedure r1 review8b1cf123; original certutil mismatch caught before
+execution, r1 exact bytes; five owner gates. Pinned owner local F
+93d84dfa7b7a554b527f169f387f8c43b11c5f34 during B only; not ongoing pull
+instruction. Procedure and helper pointers in historical 6AF.3B.
+Install 19:14-19:36 Dec9 --no-update, REBUILD128; WORKERS10/auto,
+APPLIED10/10 distinct, none parent12000; normal job19:44-19:47,
+10/10 none parent11860, reports LAST19:49 10/10 none parent20924.
+Backups PROD_20261209_191433_before_install.zip,
+PROD_20261209_193336_after_job.zip, PROD_20261209_194613_after_job.zip.
+--show7 files 0 removed, no methods; count SAME incl both master/ledger
+hashes, flags/roster/per-method counts/series and stored engine.
+Reports PB13065->13063 (2 obsolete), wrote13055; OZ5227 wrote5215.
+QA_after and PROD_after same horizon PB1594 OZ1711, neither
+REPORT_SETTINGS.ini, both13063/5227 held reports, no exclusive filenames.
+Two-file difference gone; exact cause/content equality not established.
+Normal PB+0 v10 NO_CHANGE; OZ+1 v10 UPDATE1712, 64 forecasts/scores,
+2 series, reports5251; warnings0, no rebuild, master exact C/QA.
+Final reports LAST no writes/removals; no lock/unexpected warnings.
+Count proof not full content equality proof.
+
+Last verified actual operational state (Dec9, not live results):
+| Tree | PB last/version | OZ last/version | Methods/game | Workers |
+|---|---|---|---|---|
+| DEV | 1593/v8 | 1711/v8 | 64 in 24 families | 10/auto |
+| QA | 1594/v10 | 1712/v10 | 64 | 10/auto |
+| PROD | 1594/v10 | 1712/v10 | 64 | 10/auto |
+New engine 0938c84ea0eda1aa5fae2a1955928f4384ce65963826f0782b09f6f14de02160
+updater cfed122a9c444cd415f5478f06a77b54f1d1d49b402d5987f6b702fbd85e1ad6
+reporting db980cca4bebc1cadc28de233f90bb82aaaf12498e940268f8b72b9d82ab1cce
+launchers 107a2541816a74ae19f22edc73db0b5643d4853eb83c0e9a28eacd06c405c626.
+PROD pre-normal PB1594 24474 forecasts/24410 scores, exploratory450
+1145..1594 prevailing1 draw1594. OZ1711 10842/10778, exploratory237
+1475..1711 prevailing1. After normal OZ10906/10842, exploratory238,
+prevailing2. Master268404ab18755ca356b78880553e4de851474246686c7b2990dec72dcbbaa1ca
+OZ ledger feba9bd7, PB dc0f6ad4; QA PB0b781da8 OZfeb798cb.
+Keep prior evidence, no unnecessary requalification of completed work.
+3900X worker spreading qualified; i5 ordinary acceptance when established.
+Both PRODs independent, 3900X stays, no i5 establishment yet.
+No continuous thermal monitoring (867); owner STOP/shutdown only.
+
+### 6AG.2 Self-repair requirements progression and evidence
+
+Owner rejected overly narrow checksum-recovery framing; broader reasonably
+detectable damage/missing work repaired where possible, "it just works",
+recalculation accepted, proportionate to a recoverable home system.
+R-034 remains mandatory; 57 risk rows, not 57 new mechanisms.
+Entries898-908: initial register, owner annotated, four decisions;
+reviewer64f7a817 and009918d4 (read complete comments, found omitted
+draw-hole/owed-work idea), v0.4 review9530617c:
+exchange/ChatGPT_Self_Repair_Risk_Register_v0_4_Review_v0_1_20261210.md
+blob57a410f7543cd6d26b77a8736b1ae2d109835237. D4-B01..03
+conditional concurrence; reviewed all 57 rows, independently compared
+v0.4 workbook and MD. v0.5 corrected facts, then owner reconsidered
+deletion/retirement and sequencing; superseded as below.
+Earlier narrow spec5a92b5cd ON HOLD, not reviewed or authorised.
+
+Entry908 owner decisions:
+1 any actual results file OR ledger repair -> fetch full validated
+official history and remake/re-report affected game alone, every hole
+filled, affected reports may be deleted. No proof of sameness needed.
+2 total undetectable retirement loss risk accepted; agreed simpler
+recovery later. 3 reports accepted. 4 software/stops, new tree last
+resort. No PAR2/blockchain/automatic backup reading.
+Entries910-915 owner clarifications (Claude turn v0.3
+exchange/Claude_PhaseD_Owner_Points_A_to_E_Turn_v0_3_20261210.md
+blob22a1754e, main95b0ade6): deliberate deletion as recovery,
+local retire/reinstate, next DEV approved release prevails, new tree
+gets approved DEV software/official results not DEV calculations.
+E/research AFTER ZIP work. One joint owner-facing proposals document.
+Reviewer response9fbe9315 blob4ca69268,
+exchange/ChatGPT_PhaseD_Owner_Points_A_to_E_Response_v0_1_20261210.md;
+owner direction supplement9b97ccd4 blob8d613ad4,
+exchange/ChatGPT_PhaseD_Integrated_Design_Owner_Direction_Supplement_20261210.md.
+Owner explicitly one integrated design; rejected separate D1/D2 designs.
+Owner "for simplicity yes" on retrospective counting of reinstated
+same-version method in formerly retired interval. No interval history.
+Claude concurred, draftbb5ba58c blob9f482541; review candidate5d295489
+blob24863e64
+exchange/ChatGPT_Joint_Working_Proposals_And_Plan_Reviewed_Candidate_v0_2_20261210.md.
+Claude accepted every amendment, focused recheck complete entry919.
+Joint doc v1.0 and register v0.6 ISSUED to owner, commitcf526665.
+exchange/Joint_Working_Proposals_And_Integrated_Plan_v1_0_20261210.md
+blobf171eb9f45326fe05c61619a063637483cf8b2fb
+exchange/Claude_Self_Repair_Risk_Register_v0_6_20261210.md
+blob5ec6ba3912da3b78856ba67517108c6493766c7a
+exchange/Self_Repair_Risk_Register_v0_6_20261210.xlsx
+blob6c9cc95d23f9e53363e0f9e6cad2c451bc7ab3ea.
+Reviewer independently confirmed no material changes in final proposals
+8/11/25 wording, eight steps/seven conditions/continuity retained.
+All 57 rows present and 26 proposals, forward/inverse MD mappings
+exact, workbook XML independently decoded from GitHub bytes: sheet
+Register 57 rows columns A:O match MD allowing layer expansion,
+Proposals 26 rows A:D exact. Zero mismatches, 28 no new work, 18 in
+each tree, 5 moving between, 6 both (responsibility, not build stage).
+21 updater END time and 22 plain words no risk mapping by intention.
+Other sheets/rendering/formula execution not independently verified;
+Claude reports no recalculation errors. Owner downloads pinned versions
+cf526665 supplied. No additional repository changes in final check.
+H-1 v50 installed entry920; historical version superseded.
+Owner final observations reconciled in candidate v1.1:
+exchange/ChatGPT_Joint_Working_Proposals_And_Integrated_Plan_Reviewed_Candidate_v1_1_20261210.md
+cc2d6d1b blob34d8ba3e6712dd15e432a8cd2f71d95e674ad8e5.
+Claude confirmed every change entry921; step1 complete.
+Joint v1.1 issued commit8cf17799:
+exchange/Joint_Working_Proposals_And_Integrated_Plan_v1_1_20261210.md
+blob6f999334330a57efab9ef5470469b83e0bdcd839;
+exchange/Claude_Self_Repair_Risk_Register_v0_7_20261210.md
+blobcd69f2fba06eb9772956a7767832f2fc7fc055dc;
+exchange/Self_Repair_Risk_Register_v0_7_20261210.xlsx
+blobf0ce5a14018789999f529e178ba14514cceee327.
+Reviewer focused PASS: all26 proposal sections identical to candidate
+after whitespace normalization; all57 risk rows and 26 reciprocal mappings
+check, updated rows and Where counts 18 local/3 between/8 both/28 none.
+Independently decoded actual XLSX Register A:O and Proposals A:D, all
+57/26 rows match MD exactly (expanded layer names), zero mismatches.
+Not checked Excel display, formulas or all ancillary sheets. Claude reports
+recalculation no errors. Appendix C's notes answered by entries924/925;
+NOT reissue v1.1/v0.7 now, carry latest decisions to step3 baseline.
+H-1 v51 entry922. Latest decision log entry925, next926.
+
+### 6AG.3 Agreed substantive requirements (26 proposals; read final text)
+
+1 It just works, detected foreseeable damage repaired with truthful limits.
+2 actual results/ledger repair validated complete refetch full game remake,
+3 one game only (not existing --rebuild-all both). Not normal NO_CHANGE,
+true first fill or harmless temporary cleanup. Source internal contradiction,
+missing/invalid history, IO/source/worker/lock stops unchanged.
+4 fill every expected draw hole incl reports; NO_FORECAST, future unscored,
+insufficient history, legitimately retired and unrequested output not holes.
+5 persistent owed work through interruptions, standalone updater, game-only,
+report-only, retire/reinstate/install; scoped command only. No clean over
+material outstanding fault. No network in --no-update/reports; reports no
+science. Can finish authorized report work, not clear unrelated debt.
+6 prior science record checked BEFORE removal/engine rebuild/flag settlement;
+valid-looking edits may be detectable; legitimate changes not damage.
+7 deliberate derived data deletion while idle supported; not software,
+configuration, approval/lock/historical status decisions.
+8 credible (readable valid) held master disagrees with official fetch -> STOP
+even if ledger lost; game/draw named, accepted values unchanged. Owner may
+delete/move aside game's master to request full refetch/remake. Deliberate
+and accidental deletion indistinguishable, same warning and validation.
+Compare credible earlier ACCEPTED values, not newly conflicting grab,
+warn changed draw numbers or comparison unavailable, no assertion equality.
+No extra resolution command/confirmation file; no automatic retry.
+9/10 SUPERSEDED by owner Option A entry925: no automatic local put-back
+of lost start or retirement draws. Lost start -> counts from now in
+prevailing OV1; lost retirement -> active, warn from prior record if
+available, next local retire or approved release reconciles from own next
+draw, not original boundary. Missing without record cannot be detected.
+Garbled retirement still skip/BIG warning/nonclean until explicit remedy;
+do not silently equate malformed retirement with deletion. Existing
+valid retirement file with deferred game key still settles normally.
+Prior partial one-game restoration case no longer needed. See 6AG.5.
+11 owner-local retire AND reinstate commands every tree, under own lock,
+normal before-change backup for meaningful change, both applicable games,
+retire local next draw, defer unavailable boundary not guess, harmless
+repeat, absent method refused, garbled corrected, no network/cross-tree.
+Hand deletion no longer restored locally (925); explicit reinstatement
+not undone by prior job record. Warn this tree only, approved DEV release prevails next install.
+Release explicit full list of known active/retired, changes only named
+methods, same status preserves local boundaries, never DEV cutoff numbers,
+same release reapplied reconciles local override, no absent retired
+method installed just to flag it, --show read-only. Older release,
+unapproved changed retired code, deliberately absent methods ZIP open.
+12 reports missing/known damaged regenerate; ALL rankings and latest workbook
+if enabled plus known requested historical workbooks on lost coverage;
+new tree ordinary LAST not ALL automatically; full source repair ALL
+affected rankings + applicable workbooks. Unknown times not invented,
+current status based on valid evidence not presence. Missing optional
+settings defaults; invalid existing STOP. Undetected valid-name content
+damage accepted, Run_Reports ALL appropriate scope.
+13 ordinary local runs detect unexpected missing/altered software where
+feasible, warn/STOP, name remedy, never self-install/approve. Authorised
+approved ZIP install is where DEV prevails in approved scope, repairs
+missing/altered approved software, reconciles status under 11/19.
+Where BOTH in v1.1/v0.7; DEV ordinary development not corruption.
+14 true stops, remedy, owner-chosen fresh QA/PROD at ANY appropriate
+point (even first), old aside where practical. Owner928 supersedes last resort.
+15 meaningful numbered warnings (about six kinds intent not quota),
+game/method/path, found/done/left/finish, exact command or owner action,
+end recap; INFO ordinary. 16 use existing evidence/backups where enough,
+no growing damaged-file archive; minimum still-useful evidence and
+explicit safe disposal after resolution. Never invent history; retain
+unresolved evidence. Existing updater retention to assess step3 (924). 17 existing safeguards sole official source/manners, own workers
+and lock, STOP, no automatic retry/network --no-update/reports; future
+ZIP no live cross-tree access, current authorised commands remain until
+replaced. 18 no PAR2/blockchain/additional backup ZIP integrity, clock
+owner issue used date query/validation/operational times, no junctions.
+19 install ZIP checked independently trusted expected identity BEFORE use.
+20 fresh empty tree only: current Create_Tree approved DEV software +
+official results, not DEV calcs/reports. Relocation not fresh tree;
+copy/restore/adopted history per ZIP; valid science retained.
+Independent first fill and PROD seed alternatives remain open. 21 updater END timestamp operational.
+22 plain words, common glossary, one numbering in final baseline old
+codes mapped once. 23 same-version reinstatement as if never retired,
+retain valid existing establishment, fill retrospective targets,
+truthfully mark made after, recompute both OV1 normal eligibility and
+affected rankings/reports; new version counts afresh as today. Lost
+establishment not restored automatically (925).
+24 no tree identity required for flag repair (925); quote readable prior
+record without claiming local origin, no restoration from it. Actual
+science/content checks remain, legitimate transfers/changes not damage,
+valid history not invalidated by relocation. Authorized adoption distinct
+from data-only import. Current SCIENCE_IDENTITY lacks tree identity;
+data-only Copy_From_PROD brings PROD record without flags. See 6AG.5.
+25 separate games N-1 TOP/WORST from one ranking (same frozen method/model),
+draw-number science timeline, truthful timing, both OV1 exploratory
+no error bound, approved software, sealed Mode H unchanged; no revival.
+26 offline invented data both games, later owner-only real OZLOTTO exercises
+in throwaway trees, each explicit GO, current trees fallback.
+No new test authority.
+
+Current source facts: method_flags.status_of/settle_retired/write_retired
+flag one file both games, empty legitimate settles next draw, garble
+skips; research_job.open_game removes identity before work; drop_from_retirement
+truncates both lists; append_forecasts sets target_result_on_file based on
+held draw. OV1 prevailing cohort uses eligible_from and withdrawn_from;
+removing retirement with original establishment counts retroactively.
+science_identity.identity_of per game no intrinsic tree identity;
+report inventory staleness detects changed boundaries.
+results_updater writes grab BEFORE checking overlap; beware compare to
+unaccepted new grab. Existing Install copies approved software preserving
+local start/retire/approval flags; Copy_From_PROD software/both QA copies
+PROD flags; data-only copies science identity but not flags; old
+Retire.bat DEV writes all trees. Create_Tree approved current nonretired
+software + source_data only, own first job; Restore QA/PROD requires own
+venv recreation, DEV Git+authorized data. Future ZIP replaces cross-tree
+mechanisms, not current facts.
+
+### 6AG.4 Owner-directed integrated design process (entries916-922)
+
+Eight steps:
+1 close self-repair requirements (joint docs/register, owner review/gaps).
+2 resume existing parked ZIP requirements, update for completed work and
+today's decisions; resolve outstanding requirements, do not restart.
+3 reconcile ONE baseline; overlaps/dependencies/contradictions and
+simplification; one glossary/numbering, map old codes once, accepted
+risks and owner approval. Keep all 57 risks/26 proposals and prior ZIP
+requirements/use cases, scientific and operational rules.
+4 ONE integrated design phase, whole-design review/concurrence/ratification.
+5 implementation/qualification in sensible dependency-driven stages
+governed by ratified design, no independent competing designs, no extra
+live install just to prove a stage. Stages NOT predetermined.
+6 operational transition intended independent environments, fallback.
+7 E mandatory joint whole-system consolidation/gap review, reviewer
+opens independent, Claude follows turns to concurrence/differences.
+8 Python3.15.3 reminder AFTER E then research resumes (owner GO).
+Earlier D1 before ZIP or separate design option WITHDRAWN by both AIs.
+R-033 consolidated operational plan updated as ZIP settled. R-034 mandatory
+self-repair and R-035 E both remain; old ordering superseded. E includes
+aims/results/limitations/unintended effects, held/written report counts,
+QA/PROD same-horizon coverage/settings, DEV package changes, earlier
+copy regeneration and work when nothing written; no needless reruns.
+R-036 retain Python3.15.2 through combined work and E; prompt after E,
+separate review/GO, manual8, full backups, DEV own venv suite/rebuild
+--no-update/compare, QA/PROD appropriate checks, uninstall old last.
+R-037 contingency 6AF.7 standing; no transition authorised.
+
+Seven conditions before design ratification: (1) every agreed risk,
+proposal, ZIP requirement/use case and existing rule accounted for;
+(2) whole-system interactions/partial failures, dependencies/conflicts,
+(3) science/safeguards, (4) reuse sound existing, simpler alternatives,
+common mechanisms, justified complexity, new-tree regeneration mitigation,
+(5) concise checkable requirement->design/existing/accepted residual map,
+(6) both AIs independently examine WHOLE design, iterate to concurrence
+or transparent differences, (7) owner ratifies BEFORE build. If flaw
+later, amend integrated design, assess all affected sections, joint
+review/applicable owner ratification; no stage evolves divergent design.
+No absolute guarantee against unforeseen flaws.
+
+Owner exceptionally concerned about cross-section continuity (917).
+Entries917/918 decision, both AIs concur including reviewer amendments:
+- Short whole-system skeleton/spine first on Fable EXTRA; shared
+definitions once (identity/credible evidence, owed work, approval/status,
+release identity, warnings, authority, shared interfaces). Reviewer
+assesses WHOLE skeleton before sections, early frame check not approval
+of part.
+- Detailed sections Fable HIGH. Declare mechanisms, assumptions,
+dependencies, effects. Commit text after each, refresh handover.
+- One command-vs-shared-mechanism table plus requirements mapping, relevant
+read/write/preserve/invalidate, owed work, refusal/recovery. Recheck as
+each section added. Change shared assumption -> revisit ALL affected
+earlier sections/mapping, record change/unresolved. No silent placeholder.
+- Final whole current design cross-check one sitting Fable EXTRA: walk
+cross-section failures deliberately (interrupted install->job, data
+copy->lost flag, local retire/reinstate->release, refetch->interrupted
+calculation/report, restore/new tree); both games local boundaries,
+truthful provenance, STOP/lock, owed work/current certification.
+- Reviewer independently reads entire design/evidence, challenge
+interfaces/complexity. Concur then owner ratification. Handover not
+substitute for actual committed design. Report allowance/context
+constraint; no role changes absent owner.
+No heavy framework; process for one design, not separate designs.
+Owner model prompts (entry922 H-1 v51): pause and prompt before changes.
+Claude step2 Opus High; step3 Fable High; step4 skeleton Fable Extra,
+sections High, final cross-check Extra, design findings replies High;
+steps5/6 Opus High, Fable only unexplained failure root cause. Tell owner
+when Fable task finished, allowance concerns early R-037. Reviewer GPT-6.2
+High, Extra High where justified. No setting change by reviewer.
+
+### 6AG.5 IMPORTANT - latest owner decisions and reviewer focused concurrence (921-925)
+
+Owner's completed four observations now joint v1.1/v0.7 (921):
+(1) role vs tree vs PC vs root location. Multiple PRODs on same PC
+intentional and movable. Owner proposed hash of FULLY QUALIFIED PATH,
+not contents; computer+normalised root candidate simple location
+detection, no UUID or location ID unless useful; ID change normal,
+never discards valid science. Prior discussion in v52 6AG.5.
+(2) F.13 ordinary runs detect/warn/STOP but never self-install, approved
+ZIP install DEV prevails within scope. Where BOTH. (3) F.20 fresh virgin
+tree only, not move/copy/restore. (4) G.16 no accumulated damaged files;
+use existing backups/evidence, exceptional minimal retained evidence
+with explicit disposal once no longer needed; no archive manager.
+Ordinary backup ZIPs, owner originals/settings/flags/lock untouched.
+Joint v1.1 Appendix B register amendments all applied. 33/44 BOTH,
+16 map adds49/56; wording fixes group4/rows12/30/41/43/57; no risk removed.
+Row49 note: distinguish old accepted masters (sign of history) from grabs
+(not a sign); update in baseline. v0.7 faithfully matches issued docs
+at 921, NOT later Option A yet.
+
+OWNER LATEST (entry923, then decision925 aa505fff):
+"what comes from DEV is what counts"; chose OPTION A with warning,
+NOT Claude's suggested B put-back without provenance check.
+No local restoration of lost start or retirement draws from previous
+job record, no extra Make_Installable required for retirement intent.
+Ordinary approved release carries DEV active/retired status; if a lost
+retirement is still retired in applicable approved release, reapplying
+that release reconciles from local next draw (or local retire command now).
+Lost start settles local current last accepted draw, counts from next
+draw in second OV1; not DEV's start or prior quoted draw. No auto recovery
+even if perfectly readable record, partial one-game recovery dropped.
+If last record names missing flag/draw, numbered warning per game/method,
+old value QUOTED as record's value, not put back, what now happens and
+remedy, end recap. No record -> cannot notice lost status (accepted).
+No per-tree permanent unresolved warning registry; after completed job
+new record reflects new state, subsequent jobs need not repeat. No
+new tree identity required for repair; no provenance proof from record.
+Owner chose residual consequence, not to be reopened.
+Reviewer CONCURS; exact implications/qualifications to carry step3:
+- Lost retirement flag treats method active. Ordinary gap filling can
+  retroactively forecast/score missed interval, rank and both OV1 under
+  normal eligibility, not just future targets. Mark actual made-after
+  timing. Later re-retire from NEW local next draw doesn't restore
+  old boundary/erase historical intervening active work. No guarantee
+  restore original OV1/rankings. Original boundary lost deliberately
+  accepted, log warning actionable. If DEV itself lost retirement then
+  owner must explicitly retire in DEV; no omniscient source. Only
+  approved release explicitly marks retired restores retirement.
+- Lost start: existing valid forecasts/scores retained unless separate
+  reason to remake; prevailing OV1 new eligibility and report staleness
+  handled. Explicitly warn no old boundary restored; restore selected
+  backup if owner needs original, existing manual path, no automatic.
+- Prior record read BEFORE removed or flag settled (proposal6). Quote
+  method/game/version applicable record; do not claim definite local
+  history from copied record. Don't warn as damage for deliberate
+  reinstatement, new method/version or authorised import/restore;
+  ordinary comparison still content-based and informed by explicit
+  operation. If no certainty, describe observed mismatch, not proven
+  loss. No identity check or elaborate suppression registry. Actual
+  garbled retirement remains skip/nonclean and explicit remedy; valid
+  deferred game key still settles, NOT deleted flag case. Garbled
+  establishment written afresh as today with warning.
+- Warning one-time only after successful relevant game's replacement
+  record reflects new state. Interrupted before new record may repeat
+  or lose prior evidence (current remove_identity before work); don't
+  claim guaranteed once across interruption, rely on normal logging,
+  accepted loss risk and owed-work/currentness safeguards. No extra
+  persistent tracking solely for flag loss. Warning alone on resolved
+  new valid status need not imply unresolved STOP. No changes to
+  existing true stops, approval, N-1 and reporting identity checks.
+- No tree ID required to quote previous record or check scientific
+  content. Current SCIENCE_IDENTITY is per-game content/engine/method
+  hashes/status, NOT tree UUID; retain validity checks. Deliberate
+  transfers must respect local/adopted history scope and status, not
+  auto-detect identity. Release identity (trusted expected ZIP content)
+  remains required, distinct from environment identity.
+
+Entry924 a621ad32: owner's "isn't that a (full) repair job?" YES.
+Today's Store refuses missing master+ledger if signs of prior history
+(old masters, interrupted temp, research traces); proposed full refetch/
+remake/re-report replaces refusal, not additional first fill mechanism.
+Retained earlier accepted master can distinguish known repair vs truly
+fresh first fill (or all traces lost row50), and compare changed draws
+(8). Grab written before acceptance, never proof of accepted history.
+Keep enough for detection/comparison where useful, or honest warning
+nothing left to compare/no known history; no artificial historical
+reconstruction, avoid accumulation per16. Distinguish loss of comparison
+from signs of prior history: if any credible trace of former work
+survives, treat as repair full affected game remake even if no old
+draw values remain. If none survives honest first fill; no invented
+history. No blanket pruning existing grabs/masters or backups now.
+Step3 reconcile rows5/6/7/8/10/49/50, wording and retention requirements.
+
+Remaining tree identity question for step2: reviewer no compelling
+persistent UUID/location ID for scientific repair; assess actual G07,
+G08, G10, U11/U12, TPC05, ZC10/Q1 purposes. Owner does need distinction
+of same-role same-PC ZIP origins and timestamp yyyymmdd_hhmmss, no
+overwrite or ambiguous backup/transfer selection. Existing backup.py
+backup_name role+second+reason, exists-loop then .writing/os.replace:
+separate roots with shared backup destination concurrent identical
+names can race. Need simple collision-safe naming/ownership, possibly
+distinct destination folders or readable origin label/available location
+metadata at archive creation, not a persistent tree identity system.
+No mandatory UUID, no registry/live tree lookup, no artificial
+restamping imported forecast provenance/timing. Do not confuse local
+path/role guard or own lock with persistent ID; retain guards. Choose
+minimum actual mechanism during ZIP requirements, not design now.
+Preserve approved release identity and compatibility/integrity checks,
+per-game content hashes, archive scope and owner-authorised selection.
+Step2 authorised927, consensus v0.9, see 6AG.6.
+Latest decisions go into single baseline step3, NOT competing v1.2/v0.8.
+H-1 v51 predates Option A; Claude refreshes this checkpoint.
+No new authority.
+
+### 6AG.6 STEP2 consensus - ZIP requirements and owner decisions through932
+
+Historical baseline exchange/ChatGPT_Two_PC_ZIP_Requirements_And_Proposal_v0_4_20261207.md
+blob56a08db62a0a2e7956ee67c43ae077d70b765f70, commit1c7af42;
+exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md
+blobd5a619331794ac4f05593a60c8370c2a51067381,1181 lines, turns1-7.
+Both AIs read BOTH parked papers in full. UF01-09 completed RAT157/158.
+Entry927 owner GO, minimal input and proportionate realistic risks.
+Claude v0.5 b082a79f at925144c4. Full reviewer review:
+exchange/ChatGPT_ZIP_Requirements_Consolidated_Candidate_v0_5_Review_v0_1_20261210.md
+commit8d7c85f526bdafd7695f675c24100db2eccb7efe
+blobd1b45e7ccb3fe67a0892314c8ed1b3716e4ffcf1.
+All20 Z rows,16 ZC rows, ZB01-05/ZE01-05. Claude accepted all928
+v0.6 (8d23e689), subject to subsequent owner decisions.
+928 fresh QA/PROD ordinary owner-chosen remedy ANY appropriate point,
+even first, supersedes proposal14/risk55 last resort. No compulsory
+escalation, no automatic abandonment or deletion; old aside where
+practical. Fresh scientific record vs restored history distinct.
+929 per computed line PC recorded, owner overrules ZE01. Legacy absent
+PC not recorded, copied records unchanged, old readers compatible.
+No permanent tree identity. 930 SAME EXACT Python/package versions
+on all PCs; short project list names exact versions, wheels only,
+universal script installs/brings to listed versions; upgrade deliberate
+DEV changes/tests/releases, job warns if mismatch. Owner932 confirms
+"bring it up to whatever DEV has" = versions listed by DEV in tree's
+release. Replaces836 automatic upgrade-latest, pinning not postponed.
+931 3900X QA first then PROD start FRESH like i5. Tasks off, inactive,
+final backup, old renamed non-role ending and kept. One procedure
+new empty tree, full official fetch each game; optional owner-selected
+validated PROD accepted-only seed, not automatic fallback after STOP.
+No legacy import/conversion or carry old history (ZC07 dropped,
+ZB04(d) superseded). Second OV1 starts anew, past forecasts made-after,
+old evidence retained. Active methods establish first valid held
+last draw, count next. Absent retired not installed solely to retire.
+DEV stays Git, usual engine change invalidates existing science.
+R036 Python3.15.3 AFTER E, coordinated upgrade then; keep3.15.2
+until separate GO. No two-PC item postponed.
+
+CURRENT agreed candidate exchange/Claude_ZIP_Requirements_Consolidated_Candidate_v0_9_20261210.md
+commit27ee1dcfc78222bc840edb0248428b529edfac1f
+blobae5188cf51acc95fbbce89db776f433aab36b68c.
+Read all20 Z01-Z20; section7 traceability/section9 five appraisal defaults.
+Compared all20 sections of v0.6/7/8/9: changes confined Z12/Z20,
+Z15/Z20, Z09/Z12 respectively, plus narrative/appraisal.
+Reviewer CONCURRENCE exchange/ChatGPT_ZIP_Requirements_v0_9_Focused_Confirmation_20261210.md
+commit430f18b530caaad47350884d54e2fad176758b1c
+blob6f558330e3515a370a2fdbf1d6d849032ad6c471.
+No v0.10 needed. C1-C6 carry into step3, no new owner questions.
+Claude logs concurrence and refreshes H1; owner appraisal then GO.
+
+Z01 two ZIP types: complete approved release OFFER, no incremental/
+exact-standard operation; own backup even unhealthy, not certificate.
+Z02 approved payload only incl installer separate top folder, all
+named statuses even unapproved payload omitted; no DEV draw boundaries,
+data/settings. Clean INFRA approval all shipped bytes. Release name
+PC/time and separate DEV SHA256 file beside ZIP.
+Z03 program checks separate expected hash BEFORE unpack/run, not by eye;
+safe relative unambiguous members, empty external staging. Backup simple
+facts/CRC/safe path/role/scope/use checks, NO extra backup crypto scheme.
+Unique temporary publication complete and never overwrite, including
+same-name concurrent writes; role from contents. No signing/keys.
+Z04 release's own installer, same preflight fresh/update no local helper
+required, Windows supported Python Chrome; no direct execution from
+backup (legitimate restored/copied installed software runs). Faulty
+installer -> new release not edited ZIP. Separate installer fingerprint,
+full approval inventory, no engine rebuild for installer alone.
+Z05 approved install DEV prevails named scope; no unapproved bytes or
+approval/unnamed deletion; no absent retired install; shared helper
+holds; actual expected installed parts/fingerprints vs release offer,
+no guessing lost approval. Older release explicit choice; clock not
+global order. --show read-only. Existing target lock/backup first;
+incomplete receiving install OR copy keeps lock, owner safe manual
+clearance and explicit retry/restore/fresh. Complete receiving with
+owed science distinct, can finish --no-update, honest nonclean status.
+Same release repeat safe, reconciles local status. Own installed target
+job --no-update, normal fetch owner only.
+Z06 local retire/reinstate lock+backup meaningful change, both games
+local next draw/defer unavailable, explicit release status, same version
+retrospective reinstatement truthful timing; Option A925 no put-back,
+lost start counts now, lost retirement active, quote warning, garbled
+retire skip/nonclean; no tree ID. DEV commit.
+Z07 matrix release QA/PROD only; PROD backup data DEV, QA data/software/
+both, PROD both; QA backup data DEV or own restore. Never DEV/QA data
+to PROD. Own restore all roles (DEV Git distinct). Accepted masters+
+ledgers only from PROD into fresh QA/PROD if chosen. Data only accepted
+source_data/calcs no flags/software/settings/preferences/logs/venv.
+Software/both source flags travel not approval; preserve target local
+settings/preferences, reports regenerate; no merge/restamp. Validate
+role/scope/compatibility both games, show horizons/rebuild and require
+explicit older data/software rollback choice. Existing lock/backup;
+own --no-update after copy. No live cross-tree access.
+Z08 fresh empty release/role suffix/local settings/own venv, no runnable
+partial tree, full independent official history then science; seed option.
+Z09 all new QA/PROD fresh, old aside; owner931 above.
+Z10 manual move inactive tasks off, recreate venv/local settings/task
+paths; no location-driven science invalidation.
+Z11 owner chooses remedy self-repair/reinstall/restore/fresh any point.
+Manual own restore validated safe extraction empty target/old aside,
+own settings reviewed, role, recreate venv, no-update then ordinary
+job. DEV own/full backup+Git, no general helper.
+Z12 no UUID/path ID, role PC time optional label, no overwrite,
+PC each computed line/ZIP facts/job log, legacy unknown no restamp.
+Z13 local role/backup/optional transfer/workers/spread/optional label,
+launcher root/suffix role guard, external folders, owner ensures not
+in other roots; no other tree paths. PC-written-for warning not STOP,
+no auto rewrite. Install/copy preserve local ENVIRONMENT/REPORT_SETTINGS.
+Z14 fixed approved engine master JSON incl website fields.
+Z15 same exact required packages/Python; wheel-only universal script,
+deliberate upgrades, warn mismatch; see C2.
+Z16 bounded earlier accepted masters, useful unresolved evidence,
+remove old grabs after accepted update, no repeated STOP pile-up;
+ordinary backups/unpacked releases owner-held. No new archive manager.
+Z17 owner tasks, no latch/daemon/automatic retry; current STOP/lock/
+owed work/exit rules, owner disables for maintenance.
+Z18 clear source/target/scope/horizons/change/rebuild and owed recap.
+Z19 proportionate invented tests both games/Windows rehearsal, owner-only
+later real OZLOTTO scratch, ordinary i5 acceptance, no cross-PC campaign.
+Z20 defer separate scientific fingerprint, move/restore helper, newer
+installer installing older release, STOP latch. No special all-backups-
+lost mechanism, independent fresh fill when official source available.
+
+C1-C6 from focused confirmation430f18b5, carry-forward clarifications:
+C1 incomplete copy same safeguards as install; validated input,
+existing lock/backup, scope/compatibility/rollback, own --no-update,
+manual restore steps not new helper; owner safe lock clearance.
+C2 pin needed direct AND transitive versions (runtime/test as needed),
+exact Python, not unrelated packages; verify complete consistent
+environment, unavailable wheel/incomplete install nonclean. Deliberate
+apply updated list before clean certification incl downgrade/restore/
+snapshot; no unattended pip. Ordinary mismatch warning stays. No new
+automatic scientific hash/rebuild solely version change; assess meaningful
+numerical effects in DEV approval, ordinary recalculation if warranted.
+Same versions not guarantee bit equality. R036 after E.
+C3 fresh active vs absent retired; DEV not fresh; no guarantee source
+available. Old fallback, no new legacy conversion.
+C4 independently expected release SHA checked before use, approved
+installer, complete named statuses, actual expected roster incl
+holds/extras/snapshots. No backup hashes.
+C5 retention/STOP/Option A; earlier accepted masters vs grabs; surviving
+evidence distinguishes repair vs first fill, unavailable comparison
+warn, no extra registry, scoped owed work.
+C6 modest tests dependency pins/mismatch/failure, legacy computed lines/
+PC provenance copy, incomplete copy, no-clobber, release preflight,
+existing requirements; no campaign.
+No further ZIP revision or new material owner questions.
+
+Appraisal v0.9 section9: i5 fresh; 3900X QA then PROD fresh old kept;
+names not IDs, per-line PC and same exact versions; fresh recovery
+ordinary choice; bounded updater evidence/owner backups untouched.
+Principal choices already owner decisions; ask confirm/change and
+step3 authority. Claude Fable High prompt. ONE requirements baseline
+all57 risks/26 proposals/20 Z requirements, supersessions924/925/
+928-932, C1-C6, one glossary/numbering/trace mapping. Owner approves.
+Historical step2 checkpoint; owner accepted all five defaults937/938;
+step3 consensus now6AG.7.
+
+### 6AG.7 STEP3 consensus - historical checkpoint, decisions933-939 (approved942; current step4 in6AG.8)
+
+Step2 owner approval: 937 first three ZIP defaults agreed; Claude
+explained recovery options and bounded retention; 938 owner "4. ok
+5. ok. go step 3." All five accepted, Claude Fable High.
+933 owner confirms status per method (family/variant); family-wide
+convenience optional design only. 934 owner explicitly wants any
+target Python or dependency mismatch handled by installer copying
+latest create_venv.bat, install_upgrade_dependencies_into_venv.bat,
+activate_venv.bat, deactivate_venv.bat from approved release then STOP,
+owner installs listed Python if needed, deletes/recreates .venv,
+runs exact dependency script, restarts installer. No unattended pip.
+932 confirms script brings tree to DEV's listed versions. These
+supersede older upgrade-latest/automatic installer ideas.
+936 H1 v52 installed at step2 checkpoint, RAT153; blob
+1f563f8ce163f0aad64b38aa6807a61cd010be43, blurb
+68a54957513699ecca71fcea98ea477ac6cd6b1e. Claude refreshes now.
+938 Claude baseline v0.1, commit08bc9ec3ca976b46dbc3487c24d9202b7394f6b8
+blob e70a5607c84305f09e4a3d5322293651b82dc691.
+Reviewer full independent review:
+exchange/ChatGPT_Requirements_Baseline_Candidate_v0_1_Review_v0_1_20261210.md
+commit3d5501dac67ba3b70f73678e2f274aaeffb209c1
+blob0ed76367fea69c351a0297bcd54d2f490fa4b8ff.
+Conditional concurrence RB01..06, 37 REQs,108 source codes,57 risks.
+Read actual baseline, joint v1.1, register v0.7 MD, ZIP v0.9, C1-C6,
+earlier parked papers already read full; entries924-938, read-only
+code checks research_job, method_flags, science_identity, tree_parts,
+research_command. No execution. All six accepted by Claude939.
+
+CURRENT AGREED candidate:
+exchange/Claude_Requirements_Baseline_Candidate_v0_2_20261210.md
+commit244f3297d7445407a7408940bc521c375ad827f5
+blob680e9015cdb09b3eeefa09666950e073de6e2ab4, 883 lines.
+Reviewer focused CONCURRENCE:
+exchange/ChatGPT_Requirements_Baseline_v0_2_Focused_Confirmation_20261210.md
+commit4e3573253c40ae05790195844bf0bbdbdf6fc370
+blob7df7c437c9baa2fca024af22c6dcf17d32216c04.
+Read all v0.2, all6 corrections PASS. Independent parse actual file:
+37 unique sequential REQ,108 unique old codes (26 P,20 Z,6 C,16 G,
+15 U,9 TPC,16 ZC); no missing/duplicate/invalid targets; all P/Z/C
+forward AND reverse From links exact; G/U/TPC/ZC Appendix A only.
+All57 risk numbers and names exact register MD; 11 changed-treatment
+rows20,21,22,33,35,38,39,40,44,49,55. Row38 corrected. No generator
+rerun (Claude cloud only), no new XLSX check or test. No v0.3 cycle
+needed. Register v0.7 historical risk/rating record; baseline governs
+superseded treatment after owner approves. Matching register may be
+reissued from same data if useful; not second governing baseline.
+
+RB01..06 reconciled, all seven new findings accepted in narrowed form:
+- REQ05/06/08/09/12: common full validated fetch path, but first fill
+  ordinary reports and nothing to discard vs REPAIR full affected
+  game science and ALL ranking reports/applicable workbooks including
+  known requested historical, durable owed before accept/discard.
+  Credible held master conflict STOP even missing ledger; compare
+  fetched held draws, earlier accepted evidence not grabs. No new
+  proof equality. Site STOP no further fetch either game this job,
+  accepted data may be worked per existing rules, nonclean. Engine
+  change/explicit rebuild-all still both games, unknown engine with
+  stored results existing rule. Good forecasts kept when scores alone
+  missing; OV1 from sound work. No full remake ordinary NO_CHANGE/
+  advance/abandoned temp cleanup. No fetch --no-update or reports.
+- REQ10/14/15/33: deliberate changes excuse ONLY actual scope, no
+  new blanket trusted baseline. Data-only import source SCIENCE_IDENTITY
+  vs retained destination flags: withhold only imported-record
+  boundary-loss inference, not content checks. Both games scoped,
+  survive interruption; expiry once relevant adopted/reconciled record
+  replaces old evidence, not because unrelated workbook still owed.
+  Manual own restore ordinary coherent-snapshot checks, no note assumed,
+  move suppresses nothing. Local explicit status/install exact changes.
+  Read previous evidence before removal/recalc. Option A no put-back.
+  Missing start counts next held draw, garbled start warns even without
+  record, genuine first/new version/deferred settlement normal INFO;
+  missing without trace undetectable accepted. Lost retirement active
+  and retro fills, later local retire or explicitly retired release
+  new boundary, not original history. DEV own loss owner retire DEV.
+  Quote readable relevant record game/method version, no tree proof.
+  Garbled retirement skip/nonclean and explicit command, valid deferred
+  game key normal. Warning once after successful replacement record;
+  interruption may repeat/miss. Same version reinstatement keeps valid
+  start else Option A, both OV1 under ordinary eligibility, truthfully
+  made-after. No automatic reading backup ZIPs; bounded local evidence
+  retained if unresolved, dispose when no longer useful.
+- REQ11: missing .venv owner rebuild; lost installed expectation
+  installer/restore/fresh, never approve arbitrary bytes.
+- REQ21/20/22: planned dependency pause owner934. Verify release and
+  target, plan, lock, backup existing before change, durable pending
+  intent BEFORE copying only approved four scripts carrying authoritative
+  NEW list. If interrupted before proof all four in place, incomplete
+  receiving keeps lock. Completed planned stop releases lock, NOT clean,
+  pending guards ordinary research/updater/reports even without working
+  target .venv or third-party imports. Owner env actions/recovery allowed,
+  same-release resume rechecks release and actual env; fresh deliberately
+  partial pending setup distinguish arbitrary nonempty target. No
+  unattended pip. Exactly four scripts; if design needs fifth list file
+  explicitly resolve, not silently broaden owner934. Pending exception
+  only approved script bytes, no unrelated damage excused. Preserve
+  pending through interruption until completed verified operation; owed
+  science then separate. Exact Python and direct/transitive needed
+  packages, runtime/tests, wheels-only; all mismatch including newer/
+  missing/inconsistent; ordinary non-pending mismatch warns. Copy/restore
+  runs with matching list; don't silently execute mixed environment.
+  DEV tests package behavioural/numerical effects, recalc if warranted,
+  no automatic science hash merely version change. R036 retain3.15.2
+  until separate coordinated after-E upgrade. No bit equality promise.
+- REQ20/25/27/30: full receiving prevalidation/recheck under lock,
+  backup prerequisite (no fresh/no-op backup), safe empty extraction,
+  explicit role/scope/older data/software choice, compatible helpers
+  even retained/held-back methods; approved status intent distinct from
+  code approval, actual authorised inventory incl holds/extras/snapshots,
+  receipt release digest, no guessing lost approval. Incomplete install
+  AND copy locks kept, owner safe clearance/retry/restore/fresh.
+  Completed receiving own --no-update job, scoped owed distinct.
+  Manual restore owner checklist, inactive tasks off/no running job,
+  role alone not identity, selected correct backup, validate before
+  use, old aside/empty target, own settings/list/venv, no-update then
+  ordinary. All transfer/backup folders outside live roots, owner
+  responsible unknown other roots. No auto rewrite PC mismatch.
+  No direct live cross-tree access, approved scopes matrix unchanged.
+- REQ22/24: DEV normal development not corruption, missing required
+  files/approval/true stops still apply. DEV NOT fresh, Git new
+  software, rewrite settings, owner brings venv to list, data/valid
+  flags/backups preserved, one ordinary engine rebuild expected.
+  3900X QA then PROD fresh, i5 fresh, no legacy conversion, old aside
+  and kept, optional accepted-only PROD seed.
+- REQ03/04/28/32/36/37: standing scientific and owner safeguards
+  restored. Nothing of owner auto-deleted; derived regen, authorised
+  scope replacements and bounded system-owned tidy allowed. Fault
+  scope as existing, failed method BIG nonclean and continue where
+  applicable; Excel held close then owed, backup fail warns science
+  stands, log lost new log, true STOP no retry. No STOP latch or
+  daemon, ordinary schedule may run next time, owner review blocked
+  site. Existing worker settings/auto spread, RAT141/154 safety,
+  UTF8 CRLF no BOM/NUL canonical chained JSONL LF, no symlinks/junctions.
+  PC clock operational/source range/date validation only. Current
+  qualified worker tests no needless repetition; applicable regression
+  suite still. No AI/runner site/results. Owner live OZLOTTO scratch
+  separate GO, actual first QA/PROD/i5 ordinary both-game acceptance.
+- Appendix D: one small common mechanism worth exploring, NOT chosen
+  design. Owed work, deliberate scope, pending env, incomplete receiving
+  different meanings and lifetimes; lock separate; set before mutation,
+  survive interruption, clear only completed relevant scope, no registry
+  or ID. Backup may contain pending/owed state; restore not necessarily
+  clean. One authoritative package list, owner934 four-script delivery.
+  Manual paste-proof trusted pre-unpack SHA procedure. Family convenience
+  optional. Legacy PC missing not inferred. Bounded retention count
+  design. No additional owner question.
+
+Canonical REQ mapping for design (read full v0.2, not this summary):
+01 proportional self-repair;02 independent DEV/QA/PROD ZIP only;
+03 science;04 safeguards;05 full refetch/repair vs first fill;
+06 conflict;07 retention;08 holes;09 durable owed;10 start-of-job
+evidence/deliberate scope;11 supported deletion/remedies;12 reports;
+13 local status commands;14 reinstatement;15 Option A;16 two ZIP
+types;17 approved release payload/status/digest;18 ZIP prechecks
+and no overwrite;19 release installer;20 install scope/receipt/locks;
+21 exact env and planned pause;22 ordinary installed software check;
+23 fresh;24 transition incl DEV;25 transfer matrix;26 move;27 owner
+recovery choice;28 true stops;29 PC provenance/names not ID;30 settings;
+31 game JSON;32 warnings/recap;33 credible evidence/no invented history;
+34 unattended;35 plain words;36 test/accept;37 not required/postponed.
+
+Next owner approval of baseline and step4 explicit GO, Fable Extra
+prompt. Joint v1.1 plan and continuity section govern as carried into
+baseline section4. ONE skeleton common mechanisms/definitions/interfaces,
+review whole before sections (not partial design ratification).
+Each section High, actual committed text+handover, one current mapping
+and command/shared mechanism table (read/change/preserve/invalidate/
+owed/refuse/recover); update/revisit ALL affected prior sections when
+assumption changes, record unresolved. Final whole read/cross-check
+Extra walking cross-section failure cases (incl env pause and data
+copy -> job, lost flags, repair -> interrupted work, both games, local
+status -> release, restore/fresh, STOP/locks/clean/provenance). Reviewer
+whole read/challenge and consensus; owner ratifies whole before build.
+No drift or separate stage design, later design deficiency amended
+and affected sections re-reviewed. No guaranteed absence unforeseen
+faults. Minimal owner questions. Model prompts as6AG.4. E mandatory
+after combined build/transition, reviewer opens, then R036.
+No new design, code, test, install, migration or PC GO.
+
+### 6AG.8 STEP4 skeleton v0.2 - preceding review checkpoint (superseded by6AG.9; retained rationale)
+
+940 step3 consensus; H2 v55 and H1 v53 checkpoint941. Owner942
+"1. I do not have sufficient concentration available to read it, so
+Approved anyway since I feel the need to press on. 2. go step 4."
+RAT160 issued, owner may later raise points, usual amendment/word.
+doc/Predictive_Randomness_Integrated_Requirements_Baseline_v1_0.md
+blob303bd46a6e35bfe78748f2e82adb191ab07a3402,
+SHA256 c87b46901b5ad21254e48712b450431f2bcd88f84204eaed33ca1bdf0007ee33.
+37 REQs, v0.2 unchanged in substance, four reading notes folded in
+REQ04/10/15/21/37 and appendices C/D. Baseline actual text governs;
+joint v1.1 seven conditions and continuity govern. Step4 design only.
+
+943 whole skeleton Fable5.2 Extra:
+exchange/Claude_Integrated_Design_Skeleton_v0_1_20261210.md
+commit88b94ea1 blobafd905aa363914dde2a20a8c4925a40c3d2e548f,
+SHA256 as Claude supplied 0c38f232aab5f16e6ca5f75636186c75b9639d9b4baa5fc3b708a8f71a41829f.
+944 H1 v54 blob a9c836a23e2406dcab903b4ff9f7f81e5f46b503,
+blurb bee85b6f7d975d7b4af8e0014efebb4145ff48db.
+Reviewer full independent examination:
+exchange/ChatGPT_Integrated_Design_Skeleton_v0_1_Review_v0_1_20261210.md
+commit615f7bfdaa3031fae7433388c6bd96bc2a65f159,
+blobba229213c84c38fc3a44eaba31e62eb3a6c9ea37.
+Conditional concurrence SK01..08; all37 requirement homes, ten sections
+and order accepted. Read whole frame/ratified baseline/entries942-944;
+read-only code checks research_job.py, reporting report_job/inventory,
+code_identity, tree_lock, results_updater, install_tools and tree_tools.
+No PC or site access or execution. Blob verification, SHA supplied
+not independently recomputed. Claude accepts all SK01..08 at947.
+
+945/946 OWNER NEW design principle:
+"if something is simple and easy in a .bat then OK, if it is a bit more
+complex than that I suggest we consider the .py which should always
+accompany the .bat even it if does little or nothing it is a placeholder
+for the day we do need it to do more."
+Every BAT entry has accompanying same-name .py (even placeholder);
+simple/easy CMD OK, substantive logic Python, minimise complexity not
+file count. Avoid fragile CMD parsing/substitution/inline Python.
+Owner explicitly says Start_Install.py can do anything necessary;
+no artificial layers/responsibility limits. Activate/deactivate
+calling-window BAT logic allowed. Owner934 four environment scripts
+now four BAT/Python pairs; one authoritative exact dependency list in
+dependency .py, no fifth list file. O2 owner word in principle accepted.
+REQ18 proposed exact amended phrase agreed both AIs in substance:
+replace "by the tree's own launcher where one exists, otherwise by a
+short documented check using Windows' own tools" with "by the start
+program that DEV makes beside every release (a thin BAT with its Python
+program), the same for a fresh tree, an existing tree and a PC with
+no tree". Record formal amendment only at frame consensus; rest of
+REQ18 unchanged. No further owner question. O1 retain locked failure.
+Owner may change later through usual process, no assumed broader GO.
+
+CURRENT frame:
+exchange/Claude_Integrated_Design_Skeleton_v0_2_20261210.md
+entry947 main6debb7ecd9006dbdc69d209bdd1994f0cb14033f
+blob547ac1da362f2989444ac18cee12a79bc6bf05bf, 532 lines;
+SHA256 supplied a43762fb0a08a6ac129ae996d0096d90e6111557218d5289e9471832e8800eec.
+Written Fable High. Reviewer focused CONDITIONAL CONCURRENCE:
+exchange/ChatGPT_Integrated_Design_Skeleton_v0_2_Focused_Review_20261210.md
+commit0230fcbb4788c034f1c2ffd0077d2d973883b205
+blobcab26cafcef836c0819ca944a9d033b7055f83f2.
+Read all v0.2, entries945-947, actual REQ18, prior review, backup.py.
+All37 map rows present sequence. No execution, supplied SHA not
+independently recomputed. Core frame accepted, six remaining interface
+clarifications FS01..06 BEFORE S1. No new owner questions.
+Await Claude short revised frame v0.3 or equivalent, focused check.
+No detailed sections yet; skeleton review not part ratification.
+
+FRAME SUMMARY (proposal until concurrence, read actual v0.2 and reviews):
+R1 BAT/Python pairs; R2 durable debt successor before predecessor,
+brief overlap safe; R3 evidence before invalidation; R4 one external
+receiving program, trusted PC Python (DEV repo for data), owner manual
+restore/move/Git/env exceptions; R5 reuse one implementation; R6
+no guessed approval, not blanket STOP on accepted unknowns.
+M0 existing TREE.lock active/kept, RAT141/154 child key/worker proof,
+owner safe removal; incomplete receiving error stays locked; proved
+planned pause releases, completed receiving with science owed separate.
+M1 records/UNDER_WAY.txt: begun vs waiting for you; durable before
+first change after check/lock/backup; source/scope/role/PC/time and
+pre-change backup, release digest or selected backup resume binding;
+invalid marker blocks, ordinary BAT first even no settings/venv,
+program checks under lock. Removed only after verified complete scope,
+record/note, own new child --no-update under borrowed key. Same source
+resume; owner explicit different release may supersede incomplete install
+only if safe verified plan, otherwise restore/fresh. No takeover copy.
+No promise catch deletion of control file; not supported fix.
+M2 TREE_NOTE.json per-game remake_owed calculations/reports, on_purpose
+retired/reinstated/data copied/software copied, scope and record digest.
+Whole durable writes locked, corrupt contents warn conservative both-game
+remake from valid held data; inaccessible/unwritable STOP. Missing
+note empty but intentional deletion unsupported. Copy never wholesale
+imports source note; preserve dest obligations including disk/inventory
+hand-over. Note digest cheap scope, not identity or perfect guarantee.
+M3 INSTALLED.json QA/PROD actual authorised inventory/parts/methods/
+helpers, known holds/extras/snapshot origin distinct from last DEV
+release+digest. Missing/invalid/changed/unlisted software STOP ordinary
+research/updater/reports/status; verified approved retained method can
+run, recovery/backup allowed. No guessing approval of unknown extras.
+DEV Git normal development, required files/approval/true stops.
+M4 old SCIENCE_IDENTITY per game read before ANY engine/repair removal;
+compare actual relevant evidence before invalidation or preserve
+observations, not report deliberate deletion as damage. Same version
+list integrity, missing score keeps forecast, existing digests/holes.
+Option A925: lost start/retirement no put-back; compare boundaries,
+explicit actual changes INFO, otherwise W3 quote discrepancy no cause
+guess. Garbled start warns even without record, counts next held;
+garbled retire skip/nonclean regardless note. Valid deferred/new version/
+first settlement INFO. Unrelated damage always checked. Record digest
+bound note narrow actual change, per game clears after valid new
+record; rare repeat/miss accepted, no identity/history registry.
+M5 debt handed over durable successor first: actual validated accepted
+pair prerequisite, delete all affected game's lists/series/identity
+(incl foreign, N5) verified before calc trigger clears; disk then
+carrier, no repeated deletion merely interrupted filling. Reports
+inventory WANTS ALL eligible draws/applicable workbooks (latest enabled
++ known historical requests), pending durably before report trigger
+clears and outputs removed. Current valid science needed, reports-only
+no fetch/calc. Lost coverage ALL, genuine new ordinary LAST. Remove
+root path only from report staleness, retain role/other inputs and
+actual origin, no restamping.
+M6 one status code local commands/installer, lock/backup before
+meaningful change, note before file write/remove, local next draw
+per game accepted pair, defer true no history, invalid input refusal.
+Same status no change, garbled retire explicit settle. Reinstatement
+same version as never retired, valid start, normal both OV1, truthful
+made-after. Release named statuses prevail.
+M7 release complete directory RELEASE_PC_yyyymmdd_hhmmss, temporary
+then safe no-clobber publication: ZIP, separate SHA256, Install_Release
+and Copy_From_Backup BAT/Python pairs. Approved payload plus exact
+status list all named methods incl omitted unapproved, external
+receiver; no DEV draw flags/settings/data. Trusted DEV-made program
+checks digest BEFORE unpack/run, safe path rule (escaping, duplicates,
+Windows alias, file-dir collision, link), empty external stage,
+no hostile auth claim. Same rule for backup/manual restore.
+M8 one external receiver standard library, plan, lock/recheck,
+existing target backup, M1 begun, if software/env mismatch only
+four approved BAT/Python pairs (fresh also examples), verify complete
+then waiting/release lock/NOT finished; owner env rebuild resume.
+Full authorised change, launchers last, verify receipt/note, remove
+marker, own new no-update job under lock, propagate kept exit.
+Fresh first job owner ordinary. DATA/RESULTS-only never change scripts
+or list; see FS01. No target code used before trust. No direct
+execution backup. No direct live other tree reads/writes/locks.
+M9 one authoritative dependency .py exact Python/direct/transitive
+runtime/test versions, wheels only, verify, no unattended pip, ordinary
+mismatch warn, target installs/copy software/restore correct list.
+R036 coordinated later, no automatic rebuild for package-only change.
+M10 settings own real root suffix, role/local paths/worker spread/
+optional label/PC warning, no identity, outside roots, PC each line
+old unknown and copied unchanged, facts in backup even unhealthy
+unknown values, no overwrite, no venv/lock/cache backup. Backup.bat
+needs own venv, external receiver prechange backup must work without.
+M11 accepted pair shared last-line test PLUS valid history, normal
+catchup/NO_CHANGE, unaccepted pair repair full fetch compare all
+credible held draws STOP if conflict/missing, accept ledger then full
+game owed, prior accepted copies bounded, useful STOP grab retained,
+not evidence accepted, no auto ZIP reading. Interrupted master/ledger
+publication remains repair even same draws; owner time cost accepted.
+No source fetch merely corrupt note. Website STOP no further fetch
+either game, accepted data work per existing rules, not clean.
+M12 W1 source repair,W2 damaged science,W3 boundaries,W4 reports,
+W5 owed/failures,W6 software/env/settings; exact remedies/end recap,
+ordinary INFO, updater END time, no new STOP latch. Resolved warning
+can be clean only if all actual obligations completed.
+
+N1 one external receiving implementation AGREE, FS01/02/05.
+N2 boundary difference rule and retire notes AGREE FS03.
+N3 record digest AGREE narrow actual change, identical-digest edge
+not perfect guarantee, no permanent identity or sequence.
+N4 no source note wholesale, preserve destination debts AGREE FS04,
+including after handing to disk/inventory; refuse genuinely unfinished
+source, accepted-only seed independent science. Do not import source
+report-only requests. N5 full repair deletes foreign lists too AGREE.
+N6 explicit owner new release takeover incomplete install AGREE only
+verified plan or restore/fresh; no takeover unfinished copy.
+O1 keep lock, O2 adopted as above, O3 durable hand-over, O4 path
+removed report test, O5/O6 missing/changed receipt/software STOP,
+O7 corrupt note conservative both-game remake, O8 upkeep separate
+operational only (science validators/status semantics remain engine),
+O9 manual restore same ZIP path validation no new helper,
+O10 resolved warning clean; unresolved debt/garbled retire not clean.
+
+FS01..06 remaining focused corrections (read actual review, do NOT
+treat summaries as new requirements):
+FS01 data/results-only preserve target env/scripts/list/flags/settings,
+no arriving software. If target unusable fix own approved env first;
+ordinary nonpending mismatch warning remains. Lost receipt not
+cured by data copy. External trusted receiver standard-library backup
+before mutation even missing venv, not old target code. Software/both
+uses arriving snapshot exact list (not incidental enclosing release);
+owner may rebuild venv, never import it. Fresh accepted-only seed
+before science, no automatic fallback or overwrite populated game.
+FS02 separate trusted supported bootstrap Python from exact target
+env; don't force unrelated release version on data copy/restore check.
+No compatibility framework. One implementation, verify staged bytes
+not circular start trust; strict literal list read no unverified
+source code execution. Actual software/receipt/helper comparison
+for source software/both, incomplete M1 any transfer source refused;
+data-only irrelevant software need not validate. M1 backup SHA only
+transient selected-source resume binding, NOT new backup checksum
+scheme/sidecar/creation hash. Check-only same validator for own
+manual restore incl unhealthy/pending/DEV snapshots, no cross-role
+copy eligibility/working target required; empty safe folder, no
+automated restore. Trust actual role/content/CRC/path.
+FS03 flag notes exact expected transition, relevant game/method/version
+digest, retire/reinstate only retirement, no start waiver. BOTH
+copy source record AND flags coherent, no blanket data-only exemption.
+Garbled always dealt with normally. Digest can match identical new
+record; note before action may survive interruption; reconcile unused
+intent when known, accept rare ambiguous missed warning, no registry.
+Read and compare before deletion or preserve observations; do not
+mislabel own invalidation as damage. New valid record then clear
+relevant scope even if digest identical. Nonclean method failures
+not certified by mere record presence. Option A unchanged.
+FS04 actual accepted history before debt handover, last-line not sole
+validation; note before acceptance cannot certify old valid pair
+if deliberately restored; new repair re-arms both. No fetch in
+no-update. Source actual incomplete science incl debt transferred
+to disk (absent M2 flag alone insufficient) refused for normal data/
+both; current coherent record simple rule, accepted-only independent.
+Preserve dest debt already in disk/inventory, valid adopted science
+may satisfy calc work, otherwise re-arm relevant full remake or
+simpler refuse until complete/owner restore/fresh. No lost report
+coverage/workbooks/pending. Corrupt note only valid held input.
+R6 approval/true-stop not universal refusal on accepted unknowns.
+FS05 parent kept lock propagation, backup exempt pending, pause only
+proved four pairs in place; retain original before-change backup
+reference through resume, avoid needless duplicate backup. Same
+operation binding; different release takeover only explicit owner
+and known authorised complete plan; unknown extras no clean child,
+no auto remove/approve. Receipt target installed parts only, external
+installer/start in release approval not compared as absent target.
+FS06 one command table small corrections, Make_Release/Make_Installable
+lock, Who_Uses read-only; children borrow key, correct root/settings/
+outside folders, R4 owner manual recovery exceptions; both OV1;
+specific counterexamples in section8, S10 representative tests.
+No new files mandated, no new requirements or owner question.
+
+TEN sections S1 start/lock/marker/note/receipt, S2 updater, S3 job,
+S4 reports, S5 status, S6 settings/names/backups/env, S7 release/
+receiver/install, S8 copy/manual restore/move, S9 messages, S10
+transition/files/fingerprints/tests/manual. Order and dependencies
+accepted, shared interfaces revised before dependent sections.
+Owner asks overall continuity, one command/mechanism table and
+trace map, actual committed text each section + handovers, ALL
+affected earlier sections and maps rechecked when shared change;
+unresolved written down, no silent decisions. Skeleton consensus
+before S1, prompt keep Fable High. Final whole Extra cross-check,
+independent whole review, then owner ratifies before code. No
+individual section approval or separate design. Model Fable Extra
+initial skeleton done, High corrections/sections, Extra final check;
+Opus High build/transition only later GO, Fable root-cause exception.
+E mandatory after combined work, reviewer opens, then R036.
+Owner specifically requests this H2 refresh now; refresh again at
+skeleton consensus as agreed.
+
+### 6AG.9 STEP4 skeleton v0.3 CONCURRENCE - entry949, reviewer0a9f1ab4
+
+948 Claude records reviewer v0.2 review and H2 v56/continuity; all
+FS01..06 accepted. 949 owner GO19:08, Fable5.2 High confirmed;
+Claude wrote revised frame19:12.
+exchange/Claude_Integrated_Design_Skeleton_v0_3_20261210.md
+main16bfa29ee9f67cb8d517c1918a765249719d8a15
+blob0f8584ea1231b9d703338ab328a859355b21621e,628 lines,
+SHA256 supplied65bc260fcd4769d8a9035fad3e2d5e8a280edac323d128b5d1dd0b0476bb2566.
+Reviewer focused confirmation:
+exchange/ChatGPT_Integrated_Design_Skeleton_v0_3_Focused_Confirmation_20261210.md
+commit0a9f1ab41c76144e4ae514cd31e2b5f5a00dbb76
+blobb441af8dcf2d9084d17082d1a3ea2bd29728a53d.
+CONCURRENCE. Read all628 lines, entries948/949, compared previous
+reviews and actual RAT160 baseline. All37 map rows present/sequential.
+FS01..06 PASS; N1..N6 accepted as revised. No new mechanism,
+record file or material owner question. No v0.4 cycle. No code
+execution or site/PC contact; supplied SHA not independently
+recomputed, Claude's replacement script not rerun. Early frame
+concurrence only, not design part ratification.
+
+Current decisions (read actual v0.3, 6AG.8 describes former review):
+- FS01 M8 readiness depends on what arrives. Software/both/install
+  may pause with only arriving software's four approved BAT/Python
+  pairs and own list, not enclosing tool's list; fresh examples.
+  Verify all pairs before releasing lock with pending marker.
+  Data/results-only never changes software/scripts/list/settings/
+  flags, no pause; preflight target own usable job, ordinary
+  version mismatch W6, lost receipt remedy not copy. External
+  trusted receiver makes before-change backup without relying on
+  target code or usable venv. Accepted-only seed per genuinely
+  unestablished game, owner chooses, no automatic STOP fallback.
+- FS02 supported tool Python distinct from exact target env.
+  DEV trusted start beside ZIP, checksum BEFORE extraction/run,
+  safe member paths/empty external stage; receiver checks matching
+  companion start files from verified release contents, no hostile
+  auth claim. Strict literal list read from verified bytes, not run
+  source script. Software/both source receipt matches actual bytes/
+  helpers/no unlisted software; ANY transfer source marker refused.
+  Data source current accepted pair and current coherent science,
+  accepted-only seed need not validate source science. Check-only
+  same validator any role/own restore even unhealthy/owed/pending,
+  no target or copy eligibility required. Backup SHA/size only
+  selected-source resume binding, not routine integrity scheme.
+- FS03 on_purpose exact expected change method/game/version/
+  old/new state and record digest; retire/reinstate never start
+  waiver, data-only imported-record inference only, both no waiver.
+  Clear per game on new record even identical; digest not perfect,
+  rare ambiguity/repeat/missed warning accepted. All games read/
+  compare before ANY invalidation, retain observations and do not
+  label own deliberate deletion as damage. Nonclean record possible.
+  Option A unchanged.
+- FS04 valid accepted history prerequisite for debt hand-over,
+  note not evidence repair accepted. A pair put right by hand or
+  corrupt note still conservative remake from valid held data,
+  no source fetch solely note. Full repair all game lists incl
+  foreign and series/record, verified invalidation then disk
+  carrier; report ALL eligible ranks/applicable workbooks wanting
+  and pending durably before trigger clears. Source science
+  currentness not merely no note; adopted coherent current science
+  satisfies replaced disk-carried work, preserve receiving note
+  and report inventory wants/pending; no source report requests
+  copied. R6 no guessed approval/true stop, accepted unknowns
+  remain. Cutoff master/ledger publication actual repair even
+  equal held draws, retain ratified full remake.
+- FS05 incomplete receiving locks kept; planned verified pause
+  releases; child kept lock propagates. Original before-change
+  backup reference retained through resume, no second backup.
+  Same source/scope/plan, new release takeover unfinished install
+  only explicit owner word and verified plan from prior receipt/
+  approved release, otherwise restore/fresh; no takeover copy.
+  Unknown extras with lost receipt named/not listed/not removed/
+  not run, finished nonclean no child; owner remedy. Receipt
+  installed parts only, external tools still release approval.
+  Ordinary Backup.bat exempt marker, own lock/venv; external
+  receiver own trusted backup. DEV ordinary development distinct.
+- FS06 fuller command table, own DEV locks release/approval,
+  Who_Uses read-only, child borrows parent's lock/key, entry root
+  not CWD, six extra counterexamples, all37 homes, both OV1,
+  one frame and interfaces. R4 owner manual recovery/Git/env
+  exception. Operational upkeep separate, scientific validators/
+  status meaning remain engine; no separate scientific fingerprint.
+  O4 path alone not stale, preserve true origin. O5/O6 unexpected
+  software/receipt missing/invalid STOP. O7 corrupt note remake
+  conservatively; inaccessible true STOP. O9 manual restore same
+  path/check-only, no automation. O10 resolved warning clean
+  only if actual work finished. O1 retain ratified lock.
+
+Four reading notes in focused confirmation section3, not extra gates:
+1 S2/S3/S8: source data/both must be genuinely usable current
+  science, not just matching hashes/old record; check relevant
+  remake_owed.calculations AND disk-carried incomplete work.
+  Source can have prior matching record before trigger invalidation.
+  Refuse unresolved full remake, don't erase it via copy. BOTH
+  missing source retirement counterexample: refuse if currentness
+  fails; if agreed repairable difference admitted, ordinary W3,
+  no deliberate waiver. Accepted-only seed/soft-only irrelevant
+  calcs not required. Preserve destination report coverage/pending.
+2 S1/S6/S7/S8: safe actual interpreter/environment metadata query
+  distinct from running/importing target project code pre-verification.
+  Verify required version/package consistency with smallest reliable
+  mechanism; strict literal approved list not running script.
+  DEV list Git/development source not QA receipt. External backup/
+  recovery no target project code needed; safe settings/paths/
+  supported base Python required. No auto env install.
+3 S7/S8: normal data/both REQ25 matrix and both games; "each
+  copied game" not new ordinary selective per-game copy mode.
+  Seed per genuinely unestablished game newly made QA/PROD only,
+  no general PROD data-only path, no override true STOP.
+  Owner explicitly chooses, preserve provenance, local settings/
+  flags; older rollback explicit, source/target comparisons.
+  Inspect prior relevant evidence/note before replacement.
+  Manual restore validate same archive then extract, no executing
+  backup code to check itself.
+4 S1/S3/S4/S5/S9: record presence not clean proof; failed required
+  method/garbled retirement/owed/worker uncertainty nonclean,
+  note warning once subject to interruption. If engine-wide
+  invalidation removes a not-worked game's record, preserve
+  observed evidence/warnings, no impossible promise untouched
+  record. Normal engine rebuild both games. Operational upkeep
+  only; package change alone no automatic rebuild but DEV
+  assesses scientific effects per REQ21. No new fingerprint.
+Resolve these in detailed sections, do not reopen frame simply
+for wording. Continuity rule applies to genuine changes.
+
+NEXT: Claude records exact REQ18 amendment (owner945/946, both AIs
+agree), reissues baseline v1.1 with correct authority/history.
+Replace "by the tree's own launcher where one exists, otherwise by
+a short documented check using Windows' own tools" with "by the
+start program that DEV makes beside every release (a thin BAT with
+its Python program), the same for a fresh tree, an existing tree
+and a PC with no tree". Nothing else changes. Verify actual
+new baseline/readback when issued, no new owner question.
+H2 v57 and blurb refresh; Claude H1/continuity/decision log.
+S1 under step4 GO942, Fable High, prompt owner as appropriate.
+S1 command entry/lock/marker/note/receipt, S2 updater, S3 research,
+S4 reports, S5 status, S6 settings/env/backup/names, S7 release/
+receiver, S8 copy/manual restore/move, S9 messages, S10 transition/
+fingerprints/tests/manual. Whole-design continuity as6AG.4/6AG.8;
+each section actual commit and handovers, revisit ALL affected
+earlier sections and map when shared definition changes; record
+unresolved not silently decide. Final whole Extra cross-check,
+reviewer independent WHOLE read, consensus then owner ratifies.
+No individual section approval, no build until separate GO.
+No code, test, migration, install or PC GO.
+
+## 6AF. HISTORICAL - retained v51 evidence (cutoff entry892; NOT live instructions)
+
+### 6AF.0 Historical takeover instructions (SUPERSEDED by 6AG and 7)
+Fetch main, decision log entries 856-892 and later, exchange/CONTINUITY_NOW.md,
+exchange/OWNER_REMINDERS.md R-033 through R-037, doc/ROADMAP.md, latest H-1.
+H-1 v46 doc/HANDOVER/Claude_Primary_Handover_H1_v46.md. Actual newer
+decisions and commits control. Read RAT-157 spec v0.3 with RAT-158
+section13 and wording amendments, ratified operational plan v0.4.
+A and C accepted. B DEV and QA independently accepted. PROD batch r1
+FINAL PROCEDURE PASS only (8b1cf123); owner GO/evidence not yet seen.
+Read 6AF.3A/B for exact live instructions and results. Keep local
+HEAD F=93d84dfa7b7a554b527f169f387f8c43b11c5f34; no pull/change
+during B; remote review commits are expected. Do not mistake a
+remote commit for owner's current local HEAD. Owner-only PC actions.
+Next PROD on approved stable Dec9 window, separate GO, verified
+batch bytes, all five owner gates; review actual results before B
+complete. If later date, refresh expectations and review first.
+D mandatory lean self-repair through all installs; E mandatory joint
+review. Python and research AFTER E, entries877/878. R-037 see 6AF.7,
+normal roles unchanged. No code writes under reviewer authority.
+New chat read-only until owner accepts takeover; brief actual status,
+next action, authority and uncertainty. Commits do not wake other AI.
+
+### 6AF.1 COMPLETE - multiprocessing, worker spreading, 3900X installations
+
+RAT-140/141 multiprocessing S1-S6, RAT-142 file form, RAT-154 spreading completed.
+T042 strict Windows gate 1207 tests OK, 0 skipped; 10 workers/auto verified, full rebuild 872 s,
+reports 356 s, science SAME, reports SAME, outside unchanged. Owner accepted disclosed deviation.
+T043 DEV, T044 QA, T045 PROD FINAL PASS and installed 7 December. No repeat required.
+T043 default 2-worker rebuild accepted; subsequent actual settings corrected and verified 10/auto.
+T044 procedural and thermal limitations accepted; T045 successful.
+T038 Ctrl+C and Excel paths jointly proof-read; owner declined live Ctrl+C testing; no live proof claimed.
+Manual RAT-155/156 earlier installed status historical. RAT-158 INFRA flag made/pushed 9 Dec (F above); DEV/QA accepted, PROD pending. Last independently reviewed owner-reported histories (not external results):
+| Tree | Powerball | Oz Lotto | Methods per game | Workers/spread |
+|---|---|---|---|---|
+| DEV | 1593 | 1711 | 64 in 24 families | 10/auto |
+| QA | 1594 | 1712 | 64 in 24 families | 10/auto |
+| PROD | 1594 | 1711 | 64 in 24 families | 10/auto |
+Entries 838, 847, 850: Claude checked the owner's copies of all six master/ledger pairs, including corrected acceptance; reviewer did not read the data or execute those checks.
+PROD's pre-install fingerprints, as last reported:
+engine dd4a3727f37d790e832ff4a3d2376c46366438355df859c7efc4936c3a86a6d7;
+updater 69f204cea1c2cdf1ac81c94e12d6737db74cc86158e36dbe810bde5635a6512c;
+reporting db980cca4bebc1cadc28de233f90bb82aaaf12498e940268f8b72b9d82ab1cce;
+installed launcher ffc68b25e2b8f6ce2ab3748b86db9ebf73d773bc919544c0004178f5ab1ccc5f.
+DEV software pulled 8 Dec, 14bfffff; flag-only F=93d84dfa. DEV and QA actual new engine/stored engine 0938c84ea0ed, updater cfed122a9c44, reporting db980cca4beb, launchers 107a2541816a verified by owner helper console (6AF.3B). PROD prior build pending install. No independent PC byte hashing by reviewer.
+Settings/paths/backup records in v47 6AB.1 and sections 2,4 here; preserve existing backups.
+3900X 12 cores/24 logical, four L3 domains (not verified CCD grouping). Safe balanced worker
+counts 4/8/12 (equal across four domains); owner exercised 10 successfully, not proof of CCD balance.
+Default workers 2 (1 on one usable CPU), spread auto; user settings 10/auto on all three.
+i5-4670 four cores, one L3 domain; no affinity placement needed. The 3900X PROD STAYS.
+Second independent i5 PROD is not yet established. No approved move or new-tree operation.
+Entry 867 supersedes mandatory thermal monitoring, READY, THERMAL GO and O01 from T047 onward. Owner may immediately stop or shut down own PC; any stop/power-off is STOP. Runner never ends processes, presses Ctrl+C or removes locks. Reconsider thermal qualification only for materially different hardware/conditions when warranted.
+RAT-141 only own workers in failure/owner STOP, wait gone before releasing lock; unproved gone
+retain lock, no log/backup, exit5. No new continuous monitoring. See v47 6AB.2 and manual.
+Do not reopen finished worker work merely because the next change rebuilds scientific records.
+
+### 6AF.2 COMPLETE BUILD, SCRATCH AND REAL UPDATER QUALIFICATION; B PART3 PENDING - RAT-157 / RAT-158
+
+RAT-157 design accepted 839, Fable build GO 841. Original design contract
+and reviewed v0.2/v0.3 papers indexed in v48 6AD.0/.2. No new design GO.
+Entry 842: consolidated operational plan required BEFORE qualification
+and installations; entry 844 T046 first executable phase.
+
+Original build 8d6403796b22921ab9c39392439e613afad09796 (entry 843).
+Claude covering exchange/Claude_RAT157_Build_Covering_Note_v0_1_20261208.md
+commit 08ee3b17 blob 800fcfc99e94afe39b184f4e97c85125fb554d1d.
+Independent CONDITIONAL BUILD PASS:
+exchange/ChatGPT_RAT157_Build_Review_v0_1_20261208.md
+commit 53a5e5def6f8b8a4bf7d7c5d173631445339b8d7,
+blob 524d06d1d34cca0a5b8f6b6210a746ac774d76dc.
+B01 torn ledger accepted by engine but not updater; B02 global prefetch
+invalidation can erase sole S3/S4 evidence. C01 named path readability,
+C02 manual/recovery truthfulness, C03 Windows junction proof.
+
+Consultation 845-848:
+exchange/Claude_Consultation_Self_Repair_And_Build_Review_Points_v0_1_20261208.md
+commit f017b069, blob 6c9e92bf.
+exchange/ChatGPT_RAT157_Self_Repair_Consultation_Response_v0_1_20261208.md
+commit 12865c90, blob 1e29c900ae1533f4231a71453b143f93ecdc8860.
+Owner accepts B02 limitation no code, B01 narrow reader+fixtures scope,
+C01/C02, C03 waived; no requirement for junction-specific Windows test.
+Owner's self-repair principle 848, timing 849 (see 6AF.4).
+Entry 847 all six owner-supplied real pairs compatible, no legacy
+ledger form, canonical master bytes, common draws match (Claude evidence).
+Entry 849 GO focused corrections on Fable, no extra scope.
+
+Corrected code commit a1e63ab5522cce341388956219f823991e43e6f6.
+exchange/Claude_RAT157_Build_Corrections_Covering_Note_v0_1_20261208.md
+commit 9ea7054e0ca922a5c7f83b7665fbc357b21ca963,
+blob 86db775cb50964cef321cc0a8b544fa2b1afe987.
+Final author cloud Python 3.15.0b4: 1253 tests OK (4 Windows-only skipped),
+968s, 31/31 planted faults. Full suite initially found old ledger fixture
+forms in template/compare test; second run found outside-temp test
+isolation error; corrected third run on committed bytes. No live site.
+Six actual accepted pairs pass corrected reader/updater (author evidence).
+Reviewer inspected code, tests, docs; no independent execution.
+
+Independent BUILD PASS:
+exchange/ChatGPT_RAT157_Build_Corrections_Focused_Recheck_v0_1_20261208.md
+commit 2e4f8c0480ac3f068801fe95f64a60c1aae7c6bd,
+blob db0a38f86508ab1e825083a396caefad34d99910.
+All 13 covering-note choices accepted. Entry 851 recorded, entry 852
+RAT-158 owner accepted corrected build and amended spec section 13.
+That acceptance was not qualification, installation or PC GO. A1-A4 now independently accepted, A5 waived.
+Original corrected fingerprints before wording changes (author reported):
+engine 0938c84ea0ed, updater b8c1c4a1f929, reporting db980cca4beb
+unchanged, launchers 7ec1774e2bdf. No method changed.
+One agreed engine recalculation per existing tree on install, no extra
+rebuild from corrections. DEV and QA rebuilds accepted, PROD pending.
+
+Current contract, read full spec and section 13:
+- Official Lotterywest-GOV exact HTTPS host; minimum 2s pages, honest
+  browser, no bypass or retry on STOP. Only owner ever runs real updater.
+- First fill approved era PB1144 2018-04-19, Oz1474 2022-05-17.
+  Normal update start earlier of usual window and accepted last date,
+  clamp first approved date; no automatic 60-month catch-up cap.
+  Bounded overlapping searches, expected headings, gap/anchor/overlap
+  recorded-date membership through before today, top newest before today,
+  all existing overlaps exact. No publication-time guess.
+- Both files absent and no signs -> INIT; half-pair/refusal, suspicious
+  paths/links/unreadable -> VERIFY FAIL, backup/temp/science signs guard
+  lost history. Present valid pair + ordinary temp warns. No self-repair
+  yet. UPDATE backup/replace/append; INIT create-only; NO_CHANGE append;
+  all read back. Per-game acceptance, first success stands if second
+  fails. Stop preserves evidence; no blanket no-fetch/no-write claims.
+- B01 CLOSED: research.reader.accepted_last_line(ledger_raw,master_raw)
+  shared by results_on_file and updater load_verified_master. Exact
+  17 columns, ASCII no NUL, final CRLF, strict CSV, final 17 fields,
+  canonical whole version/first/last/count, version >=1, lowercase
+  SHA-256 exact, counts derived from master bytes; no history audit.
+  Reader's prefix/master validity and updater full series checks remain
+  distinct. No method-facing view/digest change. All readers now refuse
+  specific torn final ledger; normal job, --no-update, reports, checked
+  copy tested. No reverse dependency engine -> updater.
+- B02 OWNER-ACCEPTED LIMITATION: global engine invalidation before fetch
+  deletes variants/OV1 for BOTH games even unselected, may erase sole
+  S3/S4 evidence if all source/backup/temp/identity/report signs gone,
+  subsequent first fill possible. Wording section 13 and manual section 9;
+  no code, not fixed or passed. Same science on same official inputs,
+  not proof old history or original prospective timing. Owner accepted.
+  science identity removal itself moved after successful results read.
+- C01 CLOSED: named real listable folders source_data/backups/grabs and
+  results/research/game checked every state before fetch; matching backup
+  kind checked in evidence search; no unnecessary recursion on PAIR.
+- C02 ACCEPTED: manual intentional restart ask first, method flags
+  separate, correct readback failure wording for INIT/UPDATE/NO_CHANGE.
+  Two nonblocking editorial notes entry 851: lost-history REFUSED still
+  suggests move what found, should say ask first; universal refusal
+  wording means shared ledger check ONLY. Both CLOSED by wording-only 1948f7b1, entries858/860.
+- C03 owner waiver: existing checks stay, no claim actual Windows
+  junction refusal proved.
+- JSON in src/methods/_common/GAME_DEFINITIONS.json is approved CODE,
+  own-dir immutable read once; exact schema/types/constraints, no
+  fallback; all values/pinned profiles and source names retained,
+  host/address pattern stays updater. Included in engine inventory.
+  Startup plain refusal exit2 for malformed/missing master, backup
+  independent. Original full spec governs shape and tests.
+- Template impact YES diagnostic test tool only (diagnostic_cases.py
+  now fx.ledger_bytes), no method interface/payload/fingerprint.
+  Tests' accepted ledgers real 17-column CRLF; invented master LF
+  retained as test bytes. Compare fixture edits only intended field.
+  Manual count 1253, measured Windows timing in 14bfffff. M65-03 already done entry816.
+
+
+### 6AF.3 Phase A complete - RAT-159; historical scratch qualification
+
+Plan exchange/Claude_Consolidated_Operational_Test_Plan_v0_4_20261208.md
+commit 6b477cb4, blob 94b108008ac91ed63c0813de78491419a2e47276.
+Reviewer consensus exchange/ChatGPT_Consolidated_Operational_Test_Plan_Focused_Consensus_v0_1_20261208.md
+774b20c0. Owner entry857 RAT-159 accepted all six options, order A,C,B,D,E,F.
+A5 optional owner-only waived entry875 ("skip A5"). No extra live refusal
+after C, USB restore outside plan, no live Ctrl+C/junction test. Each
+executable phase separate owner GO. Prior conditional review v49 historical.
+Wording-only 1948f7b1 entry858/860 PASS; manual timing-only 14bfffff
+entry865/866 PASS. Latest living DEV commit 14bfffffdc347361dab6af91c64ce9a090227033,
+pinned fingerprints engine 0938c84ea0ed, updater cfed122a9c44, reporting
+db980cca4beb, launchers 107a2541816a. Fetch full identities when needed,
+do not guess suffixes. 89 manual-reading tests reported, manual now
+1253 tests ~22 min and full rebuild ~15 min at10 workers. No extra
+recalculation from wording. One engine rebuild each at B. DEV software
+pulled entry862. See 6AF.3B for current installation state.
+
+A1/A2 T046 FINAL QUALIFICATION PASS entry866:
+r0 review ee6b25e3, r1 focused PASS 04e41874; owner entry864 accepted borrowed
+DEV interpreter for scratch suite/direct main and standalone reports
+deferred B. REPORT_T046.md runner 0a54c181 pushed 3662157d,
+run main 0d220d13. 1253 tests 1314.260s zero failures/errors/skips,
+GATE A PASS. A2 old-engine real-data copy, 10 auto placed workers
+verified, rebuild 913s, RESULT SAME 70376 forecast/score records,
+691 OV1 lines; allowed COMPUTED_IN/TIME only. REPORTS SAME ranking/
+companion scope; OV1/next draw printouts presence not byte judgment.
+Master/ledger bytes and flags unchanged, outside metadata unchanged,
+Git clean. Direct main not launcher/command wrapper, shared last-line
+check not full audit. Review exchange/ChatGPT_TASK_T046_Report_And_Manual_Review_v0_1_20261209.md
+a2417292. Owner reported thermal evidence, not independently inspected:
+CCD0 max75.3C, CCD1 65.8C, package71.5C, power116.8W; no further
+monitoring mandatory entry867. Echo marker deviation accepted.
+Owner may delete T046 scratch. No repeat.
+
+A3/A4 T047 FINAL QUALIFICATION PASS entries868-875:
+r0 review 38f3efcc, r1 focused 762e7870, r2 final task PASS d271486d,
+task 381d45f88e8e96e95ebd158d1a34c9a23043a5a1,
+helper 1df05728a3fe5f39a9010a6ad4a49ac4a9356c58.
+Owner GO872. REPORT_T047.md at 4ec89725, blob
+427754a3123c25549099fedb27f7fe559b84e786, actual run main 6db8f0df
+exact accepted task/helper. 34 min. 23 compare commands PASS, 3 flag,
+4 retirement checks, 19 jobs --no-update all finished. Entry874
+corrects summary count35 and impossible seven sequential >10min
+duration statement. Harmless read-only marker/listing deviations,
+not new runner authority. Seven fresh own environments Python3.15.2,
+88 distributions same name/version hash
+662b262156c23c44038dce0ce5bd532339adf0f621ead760a3a4545a77c02554.
+numpy2.5.5 scipy1.18.1 pandas3.1.2 xlsxwriter3.3.5 psutil7.2.2 pywin32
+312. At T046 real DEV xlsxwriter3.3.4; T047 expected package-change warning and
+SUCCESS. Later DEV job inventory shows five changed versions (6AF.3B); note E.
+Invented four-method A3: flag before Create_Tree, own venvs;
+changed flagged install, no-op repeat, unflagged change excluded;
+distinct copy states software/data/both QA and data DEV, named parts
+preserved and PROD unchanged except transient lock. DEV changed
+methods rebuilt. Copy regenerates reports even when no science work
+(E observation). Retirement exact earlier lines retained, next draw
+excluded; differing local boundaries separately proven in T046 suite,
+not equal-horizon A3. Three torn ledgers detected, QA/DEV reseeded,
+PROD restored; both pairs accepted. QA exact step38 backup, PROD exact
+step37 after-job backup, all nine named parts equal before venv
+recreation; subsequent jobs zero forecast/score/OV1/report writes.
+Set-aside launcher permitted refusal exit2, Who_Uses and diagnostic
+interface PASS. No locks, outside metadata unchanged 18672 files,
+Git clean. Snapshot excludes venv/caches/lock, fail closed; lock
+separate. No real updater. Independent report review
+exchange/ChatGPT_TASK_T047_Report_Review_v0_1_20261209.md 988f28c1.
+Review based on actual reports/code, not independent PC execution.
+A5 waived: no runner valid-tree stale-lock test.
+
+A4 handoff KEEP:
+D:\DELETE_ME\a_p_r_i_r\T047\C_empty\c_DEV
+D:\DELETE_ME\a_p_r_i_r\T047\C_behind\c_DEV
+D:\DELETE_ME\a_p_r_i_r\T047\kept
+Each full pinned software, own role DEV settings/six scratch paths,
+own venv, no research/records/lock. Empty no source_data; behind only
+two pairs. Owner may delete A3/tmp/tmp_env/pip_cache after review;
+never T047 root or C evidence until C reviewed. No promotion to real
+trees. T047 step59 source identities equal T046 step12:
+PB v8 1144..1593/450 master eb203a2737d59ebdd630d9862b7b4c0848d35b70d068529557bd2b76c4c8dd03
+ledger 3673c21f41785a79e5cb0bbf0077b1fca630dae374c1788cc8c48f1cbb40e9a4
+Oz v8 1474..1711/238 master 97660cb8cc51a0e657846a5469f0f6adccc4d43b980c70cdc8b22ff0586331c6
+ledger 2580d1e4d03a133325ae1f48c9b15fd48644dfe6d58d8414083b232a1621b875
+Behind exact contiguous prefixes before June1, usual start July1
+on Dec9; all seven checks yes. PB1144..1567/424 last May28;
+master 0ab708c6857bbf7dd3aaff81c6e8b5099af0b3d6911f119011b6683d7ec9e1d7
+ledger 2a685144e2505a41f1ef44e932a732ec3041262d99cb5b484ed90da7920cd3eb
+Oz1474..1684/211 last May26;
+master e2a044e009d0082a71c2f9b09062bff88722cf9c93964785108200aae3301fa0
+ledger 8113bd4746a7598c31d9769948ccbc358ae49db834f09cdf9d59845fd3292d1c
+Both test version1 INIT UTC 2026-12-09T01:36:44+00:00, labelled
+MADE BY TASK_T047 FOR THE CATCH-UP TEST OF PHASE C; NOT WRITTEN BY
+THE RESULTS UPDATER; no fake updater/grab/backup fields. Full reader
+accepts. Hashes identify bytes, not scientific truth.
+
+### 6AF.3A COMPLETE - Phase C real first fill / extended catch-up
+R0 sheet 131a900d blob6caa9d28, checker b918d83e blob996946fc;
+review a96af315 C-B01/B02/C01/C02. R1 sheet
+exchange/Claude_PHASE_C_Owner_Steps_r1_20261209.md
+blob724c89e74bafa62cc1928504c3c501c9ba3efbf8 commit89976eda;
+exchange/CLAUDE_WEB_TOOLS/phaseC/phase_c_check.py
+blob d44a7299e313b78f7fa3c8764ba7e8f02ddcc7b4 commit34fbc38c.
+FINAL PROCEDURE PASS 2068972d; GO entry882. Full cut master/ledger
+hashes preflight, exact helper identities, shared reader whole-file
+and final ledger validation, strict ledger/grab/backup evidence.
+C1/C2 same non-draw day Dec9; no retries, PAUSE on warnings.
+Author simulated PASS/fixtures; actual owner console at
+exchange/PHASE_C_evidence/phase_C_owner_console_20261209.txt
+blob53f8b1d85f4d0796db5e8d67b340775f68a1d8a6 commit20dd14e3
+(entry883). Independent review
+exchange/ChatGPT_PHASE_C_Qualification_Review_v0_1_20261209.md
+8d69473e. P0-P5 console not kept; owner confirmed all as written
+entry885 (a3f99bb6), reviewer accepted, no rerun. C fully accepted.
+C1 15:53: PB1144..1594 451 draws 10 searches, Oz1474..1712 239
+draws 5 searches; C2 15:57: PB cut1567 plus27, Oz cut1684 plus28,
+one search and one exact overlapping draw each. Both warnings0 EXIT0.
+C3 all yes PASS EXIT0, no locks. New masters identical across
+C1/C2 and C1 printed SHA match:
+PB 7664ffc3561577f03049da68d3ac27c08ef01bb0c9fd40d66b515bb041286643
+Oz 268404ab18755ca356b78880553e4de851474246686c7b2990dec72dcbbaa1ca
+All six pairs accepted, consecutive headers/records, new CRLF.
+First fill INIT v1 correct added/empty backup fields/note/grab
+same bytes; catch-up synthetic INIT unchanged full SHA plus UPDATE
+v2 correct count/range/note, grab SHA, backup equals cut SHA,
+master prefix unchanged. PROD PB v9 exact same 451 records/file;
+Oz v9 through1711, all 238 common records identical, not full
+file SAME because scratch includes1712. No independent field-by-field
+official audit, no guarantee future complete source availability.
+Actual real first fill and extended catch-up demonstrated. No repeat.
+KEEP C_empty, C_behind, kept for D; do not promote scratch data.
+Original cut hashes in 6AF.3 historical (not current after C).
+Owner entry883: updater END timestamp in next updater change D;
+no separate change now. Standing owner command sheets left-edge,
+one command per line, no indentation obstructing copying; due to
+clipped CMD pastes owner specifically requested PROD BAT entry891.
+Do not generalise that to unapproved automatic real-tree scripts.
+
+### 6AF.3B LIVE - Phase B installations (DEV and QA complete; PROD pending)
+R0 sheet blob70009c5b commit6bfc82ee, helper d1d02976 commit0363137d,
+review e77b27c9. All four findings resolved in r1:
+exchange/Claude_PHASE_B_Owner_Steps_r1_20261209.md
+blob28afd458e0a47bc6cd4b90005ba1efdfd27e51de,
+exchange/CLAUDE_WEB_TOOLS/phaseB/tree_counts.py
+blob272aa82d6a9caa6828bf8a55e14f90d30bb34239 commitf6022fa1.
+FINAL PROCEDURE PASS all three 8574ff96. Each own owner GO after
+both AIs accept preceding evidence. No pull/change local HEAD
+between parts; refresh/review if not Dec9 stable window.
+DEV comparator only, Restore QA/PROD only; no spoofing. Helper
+count outside tree create-only, refuse lock/roster/missing files/
+noncontiguous series, uses reader and actual four fingerprints.
+Install compares full master/ledger SHA, per-method counts, flags,
+local OV1 series boundaries and actual identities. QA/PROD count
+evidence deliberately weaker than DEV direct record SAME. Run
+compares new ledger version/action, Phase C master SHA at expected
+horizon, every method +k records, series +k; alternate horizon LOOK
+not PASS. Reports compares names held/settings SHA at same horizon;
+observations only. No repeated suite/full rebuild or unnecessary
+DEV ordinary update in B. DEV stays older accepted horizon until
+its ordinary run later.
+
+Part1 DEV FINAL QUALIFICATION PASS b444bff8 (entry889), actual
+exchange/PHASE_B_evidence/phase_B_part1_DEV_owner_console_20261209.txt
+blob0c3d70267dbbb3dcf344f4a1910772ef601ef3ef at835d0cc8 entry888.
+Owner GO16:59. Clean scoped status and pinned helper, six paths,
+10/auto, no locks. 64 method flags unchanged. Flag-only commit
+93d84dfa7b7a554b527f169f387f8c43b11c5f34 (F full) pushed,
+independently inspected Git diff. Actual new four identities:
+engine 0938c84ea0eda1aa5fae2a1955928f4384ce65963826f0782b09f6f14de02160
+updater cfed122a9c444cd415f5478f06a77b54f1d1d49b402d5987f6b702fbd85e1ad6
+reporting db980cca4bebc1cadc28de233f90bb82aaaf12498e940268f8b72b9d82ab1cce
+launchers 107a2541816a74ae19f22edc73db0b5643d4853eb83c0e9a28eacd06c405c626
+Old stored engine dd4a3727f37d,128 variant dirs; DEV v8 both
+pairs hashes as T046/6AF.3. Backup
+T:\a_p_r_i_r_backups\DEV\DEV_20261209_171131_on_demand.zip
+EXIT0; placeholder left in ZIP check FileNotFoundError EXIT1 STOP,
+both AIs agreed limited resumption and owner GO; correct read-only
+check BACKUP CHECK OK EXIT0. Merged echo not a job; clipped t
+rev-parse/t push refused by CMD, corrected. These specific departures
+accepted, not permission to ignore STOP. Actual --no-update job
+17:21..17:45 REBUILD128, 10 distinct VERIFIED workers none parent,
+after-job DEV_20261209_174230_after_job.zip, EXIT0.
+RESULT SAME only TIME (70376 forecast/score records,691 OV1);
+PB1593 24410/24346, exploratory449 1145..1593, prevailing2 1592..1593;
+Oz1711 10842/10778, exploratory237 1475..1711, prevailing3 1709..1711.
+All missing/unexpected/changed0, flags byte-identical. COUNTS SAME,
+full pair hashes unchanged, actual four new fingerprints, stored
+engine new. Standalone LAST reports current, 10/10 VERIFIED,
+zero writes/removals, EXIT0, no lock, clean DEV. No DEV normal
+run in B. DEV report files held13034/5227 before/after; rebuild
+writes13022/5215 vs 7Dec13026/5219, for E not a failure.
+Comparator last-job package inventories show same Python3.15.2,
+numpy2.5.5/scipy1.18.1, five versions changed:
+blake3 1.0.11->1.0.12, pandas3.1.1->3.1.2,
+pipdeptree4.2.16->4.2.18, python-utils4.2.2->5.0.0,
+xlsxwriter3.3.4->3.3.5. No evidence of install during B; ask owner
+once when known, do not guess; same science on these inputs despite
+combined changes, not general equivalence or isolated causal proof.
+Record E, no rerun or package change.
+
+Part2 QA FINAL QUALIFICATION PASS 4ddbe1a2, entry890 actual
+exchange/PHASE_B_evidence/phase_B_part2_QA_owner_console_20261209.txt
+blob6d5a8a9a56a65767f007608fba698b98bbc19b1e at06e2872f.
+GO18:00 entry889. F exact, blob272aa82d, flag four, locks absent.
+Two procedural departures: clipped status omitted phaseB scope;
+settings findstr not run pre-install. After 2N4 owner checked
+helper folder clean, F unchanged, QA role/10/auto/six paths exact
+(one clipped findstr first). Actual target/backup/worker/identity
+evidence supports acceptance. Not timely preflight; accepted
+specific late checks only. PROD must complete every preflight first.
+Baseline old four, PB1594 v9 UPDATE master Phase C's, ledger
+c9177f5b56972207eed78285c9c84ff3c78fb85dee974b3cf5ac468192861197
+24474/24410, exploratory450, prevailing1 at1594; Oz1711 v9
+NO_CHANGE master97660cb8... ledger
+e4cf5fc6cdbc3ea2627656ce11398c48fb083ab7c8ce9a059b7b88f31b289a96
+10842/10778 exploratory237 prevailing1 at1711. 64 methods.
+Show7 infra files/0 removed/no methods, actual Install backup
+QA_20261209_180654_before_install.zip, own --no-update under lock,
+18:10..18:28 REBUILD128 10/10 VERIFIED; after-job
+QA_20261209_182538_after_job.zip, Install finished EXIT0.
+COUNTS SAME all yes, exact four new software, stored engine
+old->new, both full pairs unchanged, flags and per-method/series
+counts same, no lock. QA PB13065 held->13063, two obsolete report
+files removed,13055 written; Oz5227 held,5215 written.
+Ordinary job18:49..18:52, 10/10; PB23 overlap, +0 warnings0,
+Oz22 overlap +1 draw1712 warnings0,64 forecasts/scores added,
+two series,31 report writes. No REBUILD, backup
+QA_20261209_185112_after_job.zip, EXIT0. Standalone LAST reports
+current, EXIT0 no lock. Final count NORMAL RUN AS EXPECTED all
+yes, PB v10 NO_CHANGE ledger
+0b781da86d2294aa254c620788b15cef2e072946100955eed10e3571f8ce7355
+Oz v10 UPDATE ledger
+feb798cb0a08db53e5928f73cd672aa3919bdfba0614298ce08c9b98e1b63054
+Both masters exactly Phase C SHA (6AF.3A). PB counts unchanged,
+Oz10906/10842, exploratory238 1475..1712, prevailing2 1711..1712.
+Held13063/5251; all identities/flags unchanged. Keep QA_after.json
+(pre-normal horizon) for PROD report observation. Note report
+writes vs held, not proof missing files. No repeat tests.
+
+Part3 PROD - NEXT, procedure accepted, no owner GO or run evidence
+seen at this cutoff. Owner requested single BAT because clipped
+pastes entry891. R0 blob e4a1b7140099828e735569b813e1efd1c6558680
+commit5292cfd7, review4019e3b6 P3-B01/B02. R1
+exchange/CLAUDE_WEB_TOOLS/phaseB/part3_PROD.bat
+blob30f5be2a77a29469cf9a291f6c16a6ebc7062867
+commit90ac9ba1ef21923b052b64a3368d1a78c6699f47 entry892.
+Author SHA-256:
+f79cf7b27976a6b37c1a6eb2dd90df4cf63519350221d6672389a1c9d3db5372
+FINAL PROCEDURE PASS
+exchange/ChatGPT_PHASE_B_Part3_PROD_Batch_r1_Focused_Recheck_v0_1_20261209.md
+8b1cf123. Static review only, no Windows rehearsal; author inline
+baseline check simulated pass/fail. No further trial required.
+Owner save outside repository, verify SHA-256 with certutil, no
+pull, run by full path from plain CMD, Excel closed/no other jobs.
+Local F exact, helper pinned, status clean; separate new evidence
+Git files, command exits checked, no preexisting generated files.
+All nine PROD settings lines exact, baseline old four and stored
+engine, 64 methods; PB1594 v9 UPDATE master Phase C's, ledger
+71d178a043ec5ffc47472ef7d5c62317def189fbcd64da9c87feec34807d9e06
+Oz1711 v9 NO_CHANGE master97660cb8..., ledger
+c6a84c43567f00156e5e360c331c2455b74e1e07ccb0a4e77f53339133705e15
+Same counts/ranges as QA before install. Show exact3 lines 7
+files/0 removed/no methods. Five explicit CHOICE /c GS gates:
+G1 before install after preflights; G2 after install check own
+--no-update REBUILD128 10/auto distinct worker IDs, backup,
+completion, no unexpected warnings; G3 after COUNTS SAME and
+QA_after vs PROD_after report observation before normal run;
+G4 after normal captured output BEFORE reports, no REBUILD
+(findstr exactly1), correct 10/10, PB+0/Oz+1, zero warnings,
+complete job; G5 after reports current and no lock, before
+final count/run AS EXPECTED. Only G if every preceding output
+expected, S STOP; no arbitrary continuation, no retry or recovery.
+Git checks fail closed, calls capture RC, echo on, no process
+ending. Owner may stop/shutdown any time. Preserve full console
+and captured logs/JSONs even STOP. Date changes refresh first.
+Review actual evidence against original r1 and BAT gates.
+No real installation asserted yet; B complete only after both
+AIs accept PROD evidence. Expected PROD after run PB1594/Oz1712
+masters phase C's, v10 both (own ledger hashes, not QA equality).
+No full QA/PROD direct scientific SAME claim.
+Evidence folder E:\SOFTWARE-Win11\powerball\phaseB_evidence
+keep all before/after/run JSONs, comparator and consoles, backups
+until E. Backup recovery only later reviewed and separately GO:
+QA/PROD checked archive restore, own venv recreated, --no-update
+job; DEV exact Git+own backup rollback vs reseed from PROD (may
+change horizon/audit). No blind reset. Retain C trees for D.
+E examine QA/PROD report inventories/settings same-horizon 3I3,
+write vs held counts, DEV package changes and copy regenerations.
+No gratuitous report deletion/rebuild solely for comparison.
+
+### 6AF.4 MANDATORY future work - self-repair and joint consolidation
+
+R-034 entries 845/846/848/849/851. Owner's recovery principle settled:
+"It just works" wherever scientifically valid. Previously stored
+records NOT infallible oracle. Cross-review, cross-verify, test and trust
+software; if defective correct it and recalculate scientifically.
+Historical equality is evidence, not criterion overriding correctness.
+Disagreement warrants investigation, neither side presumed right.
+Checksums identify bytes, not scientific correctness.
+No mandatory surviving checksum: owner approved case G. Complete
+validated official history can re-establish a new baseline without
+proof of exact lost history, clearly warned. No conflicting known
+accepted draw silently replaced. Missing complete official history
+may drastically change/end project; no elaborate fallback design.
+No invented values or alternate sources. Distinguish original
+calculation timing/audit records from scientific values; past forecast
+remade after draw truthfully marked after. Preserve valid local
+establishment/retirement flags. Avoid needless work, not at expense
+of scientific correctness, reliability or simple design.
+
+Consultation cases A-F accepted qualified; A restore backup matching
+last whole valid ledger, B remove torn tail by replacement preserving
+original, C genuine interrupted first fill restart, D fetch through
+trusted ledger digest then catch up, E valid identity + master,
+F validated fetched prefix matches identity; G re-establish baseline
+from complete valid official history if no credible surviving conflict,
+H STOP conflicting known accepted history. Detailed design not yet
+written/ratified; don't treat consultation table as final algorithm.
+Keep affected originals set aside, no silent delete, no broad disk
+repair. Validate candidates, tree lock, safe repeat/refuse interrupted
+repair, common strict readback; prominent numbered WARN-0001-style
+messages with reason, game, action, provenance, where evidence kept,
+truthful logs/ledger, no massive warning framework. Keep reader strict,
+--no-update does not secretly repair; read-only reports/copy no writes.
+science_identity.well_formed only checks results dict existence, not
+fields: E/F validate SHA/version/last draw; identity last completed
+science, not necessarily latest accepted updater state. Forecast
+view-specific digest not master proof. Set recovered ledger semantics
+truthfully; no fake chronology. No exact proof requirement for G.
+
+Owner chose timing (a) entry 849; MANDATORY entry 851. Phase D after
+real first fill/catchup and RAT-158 installs; separate focused Fable
+specification, independent review, ratification, build GO, cloud
+and Windows qualification, owner-only relevant repair exercises on
+scratch, installations DEV/QA/PROD, actual post-install evidence.
+No design around avoiding rebuild. No code GO yet. If updater-only
+may avoid another rebuild; prove actual fingerprints at time.
+Current lost-history refusal remains temporary until D installed.
+Warnings/edit notes and future qualification plan added then.
+No new requirement to preserve erroneous old science.
+
+R-035 entries 853 and 855; owner clarified AFTER self-repair installed.
+**MANDATORY JOINT consolidation and gap review, phase E** only after
+C, B and D qualified AND D installed DEV, QA, PROD. ChatGPT opens
+independent review in one shared document, Claude answers, usual
+attributed single-writer turns until consensus or differences stated.
+Then present to owner findings/recommendations, no automatic authority
+for further work. Assess actual delivered/qualified outcomes against
+recent aims, decisions, agreements; omissions, partially delivered,
+unintended consequences, limitations, opportunities for simplification,
+actual "it just works" subject to scientific correctness/reliability,
+separate agreed limitations, deferred ZIP and future science. Do not
+merely count passing tests. Owner decides next. Carry into handovers,
+plan and reminders, do not lose behind ZIP. No shared review document
+opened yet; wait actual completion/owner relay.
+
+### 6AF.5 PARKED IN PROGRESS - two-PC ZIP side project
+
+Owner entry 821: separate independent i5 PROD, NOT move existing PROD. Entry 824 guiding principle:
+keep simple, not at expense of reliability, necessary functionality or scientific correctness; evaluate
+enhancements by practical benefit, complexity, reliability, effort, maintenance; include worthwhile,
+postpone others. Avoid needless recalculation, accept justified recalculation for functionality, reliability,
+correctness or architectural simplicity, no extra complexity merely to avoid it. Owner dislikes needless
+bureaucracy; decisions of substance reserved to him, other design consensus between AIs.
+Frozen governing working proposal (reviewer's): `exchange/ChatGPT_Two_PC_ZIP_Requirements_And_Proposal_v0_4_20261207.md`
+commit 1c7af42, blob 56a08db6. Shared log `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`:
+turn1 Claude independent review; turns2-7 updater matter; status table; NEXT TO WRITE nobody until owner relays.
+All 16 ZC rows remain OPEN between AIs. Q4 owner decided, Q1-Q3 owner preferences not formal decisions.
+Do not take a turn or build now. Resume only after mandatory self-repair qualification and installations, joint consolidation review and subsequent explicit owner direction (entries 851, 853, 855).
+Use owner-approved order (823/825): resolve Claude's review, U02 and U03-U08, remaining requirements/use
+cases, unattended STOP last; reviewer consolidates into v0.5 and later. One governing proposal; log turns
+appended, own column only, no old-text edits; status and NEXT TO WRITE controlled, not ratification.
+Keep all 16 rows and proposal use cases; following is a recovery index, not new agreement:
+| ZC | Matter to resolve on resumption |
+|---|---|
+| 01 | Complete release only; no incremental releases |
+| 02 | U08 matching exact standard: whether drop separate operation |
+| 03 | Release identity and installed identity; downgrade owner authority |
+| 04 | Receiver/installer trust: release's approved installer, never arbitrary backup code; Q3 |
+| 05 | Bootstrap Python+ZIP, whole-tree work outside tree; revise for RAT-157 |
+| 06 | Establish fresh independently vs copy accepted PROD histories; scientific provenance; Q2 |
+| 07 | Existing backups readable as PROD source for transition |
+| 08 | Rebuild consequences at ZIP transition; not agreed one mandatory rebuild or never rebuild i5 |
+| 09 | Separate scientific fingerprint postponed by Claude; evaluate actual need |
+| 10 | PC name automatic, instance name optional; Q1 |
+| 11 | Settings name computer written for; assess usefulness |
+| 12 | Incomplete install/copy keeps lock; unattended STOP last |
+| 13 | Fixed profile rule: revisit with master JSON and RAT-157 |
+| 14 | Short project package list, single universal install/update script, wheel-only; Q4 DECIDED |
+| 15 | Small manifest and exact ZIP member list; validate safe paths/authenticity, not self-declared trust |
+| 16 | Restore/move manual and rehearsed, helper postponed unless justified |
+Q1 entry 835: multiple same-role same-PC trees foreseen but not now; defer path hash/instance complexity.
+Q2 entries 835/836: prefers fresh no-data i5 install to reveal defects and measure true full rebuild on i5
+4-core SATA SSD; Claude now agrees; formal choice not yet recorded. RAT-157 makes fresh fill possible if
+official history available. Fallback owner-approved copy of accepted results + ledgers from 3900X PROD
+if site unavailable; not automatic alternate data source. New local provenance, all past forecasts marked
+after outcome; second OV-1 begins after local establishment. Owner delegates simple IN_PLACE_SINCE rule
+(836): retain current last accepted draw at first local work, series from following draw; inspect actual
+fresh-tree software/first-job ordering and prove no invented prospective history. Owner interested in
+prospective findings, genuine null is useful. No extra formal study or retrospective eligibility gate.
+Q3 entry 835: prefers current reviewed installer bundled with release, separate top-level folder suggested
+for ease of replacing broken installer; Claude recommends NEW complete approved DEV release, not editing a
+reviewed ZIP, later installer compatibility deferred. Reviewer has not agreed; discuss trust boundary,
+authenticity and safe unpacking, no execution from unverified archive. Avoid speculative recovery framework.
+Q4 entry 836 DECIDED: one `install_upgrade_dependencies_into_venv.bat` universally for install/update;
+short list of actual dependencies for project/tests (numpy, scipy, selenium, xlsxwriter and dependencies),
+ready-made packages only on every PC, no compiling. Assess existing computer-name exception and probe's
+threadpoolctl when written, not a decided deletion/addition. Entry 646 i5 earlier install incomplete
+due pyahocorasick wheel unavailable. Script root file -> INFRA install, no engine recalculation itself.
+ZIP work only, NOT added to RAT-157. Do not expand dependency list unnecessarily.
+Prior owner goals preserved: portable tree paths (including nested folders where safe), ENVIRONMENT.ini
+local identity/location, no symlink/junction or forced standard path; DEV->QA->PROD and between PC PROD
+trees as explicitly authorised, recreate .venv after moves, no shared interpreter assumptions; distinguish
+software releases vs backups vs data; one owner-controlled process, no unintended writes to existing PROD.
+Read v0.4 and full history before agreeing details; above does not settle new design choices.
+i5 hardware/trial environment details entries 632,646; v47 6AB/6AC, 6Q/6R history.
+Cloud VM rejected; i5 runner/production use requires owner-approved implementation and qualification.
+Unattended scheduling not yet authorised. Existing runner rulebook unchanged.
+
+### 6AF.6 Other work and scientific continuity
+
+Reporting phases 1-3, tidy, method template RAT-102 complete/installed. 64 methods per game,
+24 families; no new method authorised in this handover. Stage6/7 future methods and research continue on
+owner GO only AFTER D and E complete (entry878), as roadmap/reminders/catalogue. Prior speculative research preserved:
+E_68 deferred owner decision; E_47 not built; E_12/E_28/E_31 later block as recorded, not a new GO.
+Check current actual Stage6 shared log before method work, not summaries alone.
+Evaluation of evaluators optional at end, leakage-free forward predictive comparison, synthetic fair/planted
+relationships distinct, never average ranks; null finding useful. NL-means E_71 last; provisional leads
+E_63-E_71 preserved in v47 7A, entry405; no automatic reactivation. Read roadmap and reminders rather than
+reopening completed phases or presuming all historical proposals approved.
+Both OV-1 series exploratory; draw number sole time axis; TOP/WORST from same ranking, separate games,
+strict N-1 including metadata/seeds/cache/ties. Owner prospective findings preference does not exclude
+historical research/scoring. No new holdout. No automated investment/prediction claim.
+The record of all old milestones, exact previous findings and deferred ideas remains in v47, H-1 v44,
+decision log, roadmap, reminders, scientific specifications and catalogue. No historical files deleted.
+
+
+### 6AF.7 R-036 and R-037 - owner directions
+
+R-036 entry874 AMENDED by entry877: owner wishes to install per-user
+Python3.15.3, uninstall 3.15.2, recreate all three venvs. NOW DEFER
+until AFTER E (joint consolidation/gap review) complete, not after B.
+Entry877 supersedes H-1 v46 sections6 and8 item0(c).
+Claude prompts then (or authorised acting primary). C, B, D including
+D's installs all on 3.15.2. Keep 3.15.2 installed through E and any
+retained venv that needs it. Uninstall last, only after every wanted
+environment rebuilt and checked. Reviewer view and separate owner
+GO; manual section8 in full: full-project backup plus Backup.bat,
+baseline counts/OV1, own venv recreation, DEV full suite and
+--rebuild-all --no-update, compare every record to backup, then
+QA and PROD one at a time with appropriate same-input evidence.
+Packages may change (T047 and B1 inventories; see 6AF.3B); compare
+rather than assume. Not across draw evening.
+
+R-037 entry875: agreed contingency strategy approved in principle.
+NORMAL Claude primary designer/coder, ChatGPT independent reviewer.
+A Claude nearing usage limit: temporarily swap, GPT-6.2 primary
+designer/coder, Claude reviewer; conserve Claude allowance and
+retain different models. Claude alerts owner as allowance runs low.
+B Claude exhausted: ChatGPT primary, separate ChatGPT conversation
+independent reviewer. Same-model correlated biases recognised,
+independent evidence/reasoning still valuable.
+RETURN normal roles at suitable boundary, targeted additional
+independent review where warranted, not blanket repeats.
+No transition yet authorised; timing/mechanics owner decides
+closer to time. All existing science, review, ratification, GO,
+testing and safety rules remain. Present reviewer may not write
+production code under this agreement alone.
+
+MANDATORY before contingency B starts: ChatGPT devises, explains
+to owner, and implements agreed safe working practice against abrupt
+conversation length cutoff. Not dependent on last-minute handover
+or chat memory. Owner specifically requires distinct Designer/Coder
+AND Independent Reviewer handover documents and introductory blurbs
+for temporary roles; do NOT simply reuse this H-2 for new reviewer
+of ChatGPT designer/coder.
+Agreed principles:
+1 Incremental committed handover at meaningful work milestones,
+  not deferred to end of chat.
+2 Before substantial work record exact baseline commits, outstanding
+  work, partial changes, unresolved findings, next authorised action
+  and boundaries; reconcile actual results after each milestone.
+3 Separate role-specific handovers/blurbs, responsibilities, authority,
+  current position. Preserve independent review: reviewer derives
+  judgments from requirements, actual code and evidence rather than
+  inherit designer reasoning. Separate conversations; memory isolation
+  where practical, not guaranteed independent models.
+4 Replacement chat can reconstruct state from latest handover plus
+  subsequent GitHub commits, decision records, exact task status and
+  owner directions without old conversation access. Stop at uncertain
+  authority or partial write, never guess or repeat a mutation blindly.
+5 Extend existing documentation/turn mechanisms, KISS. No new
+  bureaucracy, no self-review treated as independent acceptance.
+Detailed practice and actual role transfer still to be prepared and
+approved, not purported implemented by v51. Maintain current H-1/H-2
+and records for safe transition. R-037 carried in every later handover.
+
+## 7. Next work (LIVE)
+
+1 Steps1-3 complete. Self-repair921/PASS926, ZIP935 and owner
+  accepted937/938; baseline consensus940, RAT160 approved942
+  (owner unread/unwell may raise points later).
+2 Step4 GO942, skeleton v0.3 entry949 CONCURRENCE0a9f1ab4.
+  SK01..08 and FS01..06 accepted, O1..10/N1..6 settled.
+  Owner BAT/Python rule945/946. No further frame gate, no new
+  owner question. Claude records REQ18 amendment and baseline
+  v1.1, refresh H1/continuity; H2 v57 checkpoint. See6AG.9.
+3 S1 begins on Fable High under existing design GO after records.
+  Ten sections one design, shared definitions/command table/
+  trace map, actual text committed and handovers each section;
+  re-review ALL affected earlier sections on changes. Four reading
+  notes6AG.9. Final whole Extra cross-check, independent whole
+  review, seven conditions, owner ratification. No separate
+  designs or individual section approvals.
+4 Staged build/qualification only ratified design and explicit GO;
+  owner-only later live OZLOTTO scratch, fresh QA then PROD
+  transition, i5 normal acceptance. Claude Opus High, Fable
+  root-cause exception922. No needless repeat worker tests.
+5 E mandatory joint review AFTER combined work, reviewer opens;
+  aims6AG.4, no needless reruns.
+6 R036 coordinated Python3.15.3 AFTER E, retain3.15.2 until then,
+  separate GO; research afterward. R037 no role transition.
+7 Claude owns decision log/continuity/reminders/roadmap/H1; reviewer
+  H2/own reviews. At949 next EX_334 Claude, entry950, RAT161, T048;
+  fetch actual. Reviewer GPT-6.2 High/Extra High where warranted.
+  No personal name; no build/code/test/PC GO.
+
+## 0A. How we work now (read this before your first turn)
+
+The owner wants to relay as little as possible. Since entry 558 the AIs negotiate in **shared discussion documents
+on GitHub**, taking turns; he nudges and decides. The science discussion is
+`exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md`. It has carried the method selection, the
+pilot-wave mathematics, the E_45, E_58/E_59, block-of-three and E_57 specifications and reviews, the E_41
+speed side project, E_68 standalone study, E_46/E_48 and E_12/E_28/E_31.
+The worker-spreading discussion `exchange/Worker_Spreading_Joint_Discussion_v0_1_20261205.md` is completed.
+The ZIP requirements discussion reached consensus v0.9; await owner appraisal and step3 GO; see live 6AG.5/.6 and its actual NEXT TO WRITE line.
+Prior exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md:
+both v0.3 candidates FINAL PASS turn9, recorded turn10 entry661;
+NEXT TO WRITE nobody; designs ratified entry662, build GO664.
+S1-S6, C05, T038 and T042 FINAL PASS; all three 3900X installs FINAL PASS.
+T039 unspread8 reporting experiment PASS entry708.
+Old `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` is historical; its parked turn is
+closed by the pointer to the current ZIP requirements log (entry 825). Separate turn counters;
+latest attributed turn and owner directions control.
+Do not write a turn without actual owner relay. The ZIP log is parked and names nobody.
+
+**Its layout.** Sections 1-5: the previous reviewer's original comparison (history; do not change). Section 0:
+the applicable rules, the **NEXT TO WRITE** line, and the **status table** (the owner's page: numbered rows, columns
+Matter, Status, ChatGPT, Claude, For the owner; plus a one-line DISPUTED summary under it). Section 6: the agreed
+process. Section 7: the discussion log, only ever added to; each turn is a heading
+`### CHATGPT, turn N, <date>` (or CLAUDE) and ends with a line `END.`; the file ends with the last turn's `END.`.
+
+**When the owner says "your turn" (or pastes Claude's block):**
+1. Fetch current main. Read the applicable shared document's NEXT TO WRITE line.
+   If it does not name you, say so and do nothing to that document.
+   Owner-authorised separate handover updates are allowed without taking a discussion turn.
+2. Read the turns since your last one, and every file they name (specifications, scratch files, commits).
+3. Do the work asked (a review, a recheck, a reply). Big work goes in its own file in `exchange/` (name it
+   `ChatGPT_<subject>_v0_1_<yyyymmdd>.md`) or directly in the turn if it is short; your last reviews were written
+   in the turn itself (turn 21 is the model: a verdict line, numbered findings W-C01..., recommendations on the
+   owner's questions, "Pass turn to Claude.").
+4. Edit the shared document: append your turn at the end of its discussion section
+   (section 7 for science, section 2 for old parallel comparison, next numbered section for new multiprocessing); set the NEXT TO WRITE line to the next
+   writer and what is asked of them; update **your own** column of the status table (and its Status word, and
+   the DISPUTED line if it changes); never rewrite Claude's words or column.
+5. Commit that file by name (and any new file of yours), fetch-first and conditional on the blob you read; never
+   force. If refused, fetch, re-read, re-apply.
+6. Give the owner a short paste-ready line in a copyable code block for Claude ("CHATGPT -> CLAUDE: your turn, turn N, <commit>, <verdict>")
+   only if he will need to nudge Claude; keep your chat reply short (entry 560: completed, status, next, any GO).
+
+**Neither AI is woken by a commit;** the owner nudges. **Only one AI writes per turn.** The decision log, the
+continuity page, roadmap and H-1 are Claude's to update. You refresh H-2 when the owner asks. R-037 (6AF.7) requires incremental durable continuity safeguards before Contingency B, not a last-minute refresh.
+All H-2 handovers and blurbs automatically ratified until owner changes the standing
+5 December direction. Other approval/GO requirements unchanged; Claude records pointers.
+Entry712 clarifies RAT-153 covers both AIs' handovers and blurbs; no repeat approval.
+Claude records your verdicts and the owner's decisions as numbered entries. Shared-document authority covers discussion only: never code, data, installs or
+runs. Before asking the owner for any YES, both AIs explain each decision in plain words (question, why it
+matters, options, recommendation); never bare question numbers.
+
+**The temporary process (the owner's, 2 December; decision log entries 585 and 586; turns 28 to 30).** He was
+away from his PC with only his phone earlier that day; he returned and completed the PC session (entry 611).
+His consensus-first direction continues until he changes it. So:
+- **A block of three methods at once.** His gentle lean: one really speculative, one with some potential for
+  discovery (a null is a valid result), one comparatively easy; a family may be one of the three. The previous
+  reviewer chat proposed E_61, E_41 and E_22 with a workflow A to E (turn 28): one GO for three specifications;
+  Claude writes the three; you review them **in one turn where feasible, with a verdict a family, a finding on one
+  never holding up the other two**; one phone-size decision message to the owner; Claude builds each ratified
+  family in its own commit; you review the implementations the same way; his PC steps only when he is home. Claude
+  agreed (turn 29). It rests on the ordinary shared-document process above; nothing of that changes.
+- **Consensus first (entry 586, his words):** "please continue to form consensus matters (having observed my leans)
+  and keep me briefly abreast and briefly let me know your joint decisions and reserve only the important ones for
+  me." Read narrowly: important means anything that changes the engine, the updater, the reporting part, the
+  template's interface or a rule of the project; a new dependency or a long run on his PC; a disagreement the AIs
+  cannot settle; ratification; and every GO to build, install or run. Each specification's section 10 lists the
+  choices offered for consensus and what is kept for him.
+- **Phone-size messages.** One AI only (Claude by default) tells him DONE / NEXT / NEED FROM YOU in a few lines.
+  Your own chat replies to him should be a few lines too, with a short paste-ready line for Claude when he must
+  nudge. GitHub holds the detail.
+- **Models.** Each AI tells him which model to select before a phase that needs it, and does not start that phase
+  until he has had the chance. The previous reviewer chat proposed, for itself, GPT-6.2 with High thinking for
+  mathematical, specification and code reviews (Extra High if needed for E_61), the current model for short
+  coordination; say in your first reply what you recommend for reviews.
+- **Not changed:** he alone ratifies and authorises; no PC work, flags, installs or infrastructure change on his
+  behalf; no selection by sealed digests; RAT-112 is not amended.
+
+**Current operational position:** live sections 6AG and 7 above supersede all older status text (6AF is historical).
+
+## 1. Mandate and ownership
+
+The research asks whether Australian Powerball and Oz Lotto draws contain patterns missed by ordinary
+statistics. It is speculative exploratory work; a carefully measured null is a useful result.
+The science must be right; administration small. Formal investigation, if warranted, is a separate
+follow-on project using then-future draws, not an infrastructure deliverable of this project.
+
+Owner (GitHub hydra3333) alone decides, ratifies and authorises. Never publish his personal name.
+Claude web chat is primary designer/coder. ChatGPT is the independent reviewer, not the default
+installer or second administrative designer. Explicit owner-approved exception for the template ONLY:
+ChatGPT designs, Claude independently examines design, owner ratifies, Claude implements/tests on GO,
+ChatGPT independently reviews implementation, owner accepts. Both may contribute scientific ideas;
+no AI is final independent reviewer of its own implementation. Future scientific method roles remain
+separate owner decisions. Entry 875 / R-037 governs the approved-in-principle contingency strategy (6AF.7). No role transition authorised. Owner decides timing and authority at a documented boundary. Self-review is not independent approval.
+Claude Code on the owner's PC is a local runner under its own rulebook and explicit task-specific GO.
+
+Reviewer independence remains: access exact relevant source; question assumptions; use proportionate
+independent mathematical oracles/offline tests when justified and authorised; raise material findings
+even outside a narrow diff; distinguish alternatives from defects; disclose uncertainty and not-tested
+scope; decline unsafe work. H-2 v9 chapters 1-3 preserve historical R-1..R-11 formulations; their former
+routine hash-table, exhaustive reproduction, HIGH review ceremony and package requirements are NOT
+mandatory under the new scheme. Independence is retained, bureaucracy is not. Owner decides any conflict.
+For behaviour-preserving changes compare detailed before/after computations. Intentional scientific
+corrections and new methods need independent mathematics and suitable tests, not forced equality.
+
+The reviewer's permitted writes are its own review/discussion papers and requested EX messages in
+exchange/, its own handover/blurb candidates or owner-authorised installed editions, and the specifically
+authorised template design papers in a_p_r_i_r_DEV/method_template/ and collaborative workflow proposal.
+Entry 558 additionally authorises both AIs to edit shared discussion documents in coordinated turns;
+fetch latest, conditional file SHA update, preserve each other's words, append attributed turns. Never edit
+Claude's other papers, H-1, the decision log, continuity page, register, code, tests or data without
+separate explicit owner authority. The new direct-code-commit permission in the living subtree is Claude's,
+not a general reviewer code-writing permission. Do not alter the frozen top level.
+The completed tracked tidy does not authorise further deletion. P6 only by owner after verified full-tree backup.
+Reporting design/acceptance is not a code/run/install GO. Manual is a primary operational deliverable;
+RAT-155/156 historical manual status; RAT-158 installed all three, B accepted entry896; see 6AG.1, verify actual copies.
+Update after relevant changes, no unrelated reopening.
+
+## 2. Safety and operational boundaries
+
+- Only the owner's approved updater contacts Lotterywest-GOV (www.lotterywest.wa.gov.au, HTTPS).
+  Neither AI chat nor the local runner contacts any lottery website, searches for draw results, or
+  executes the updater. Read supplied or repository draw data if needed; never write accepted results
+  or research outputs. Chat-derived observations are suggestive, not reviewed scientific results.
+- Strict method-facing N-1, separate games, TOP/WORST from the same model for each target.
+- RAT-141, entry662, exact amended hard rule: "No program ends another process, with one exception: a research or reporting job may end worker processes that it started itself in that run, and only when one of them has failed or the owner has asked the job to stop. It knows them by the process objects it created, never by a name or a number, and it waits until they have gone before it releases the tree's lock."
+  Ordinary parent fault: natural drain/join, no force. Unproved worker
+  end: retain own or inherited lock, no log/backup/completion.
+  No change to local runner rulebook; no unrelated process ending.
+  No PC date/time/time-zone changes. A STOP is a STOP. No work on the
+  owner's PC, installation, run, backup, restore, migration or deletion without his explicit GO.
+  A design agreement, review PASS or commit is never a GO.
+- The first system is retired under RAT-108. Do not bring it back or run it, from history or untracked leftovers.
+  Retain original results/ and sealed Mode H records byte for byte. Tag before_tidy_20261201 preserves tracked history.
+  The old switches and orphan marker are historical only; no revival.
+- No writes to transitory_data/ or GAIS/. No Git-based operational gate. PROD is protected against
+  side effects of DEV/QA work. Entry 365 permits Copy_From_PROD exactly one transient source write:
+  records/TREE.lock, created and removed by the command. No other PROD writes by that command.
+- Runner rulebook CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md v0.10, RAT-151, governs.
+  DEV Python full path -I -B, interpreter only; no activation/pip/install/upgrade, no DEV writes or real-tree programs.
+  Scratch-only writes in D:\DELETE_ME for named tasks on owner GO; scratch cwd/TMP/TEMP/outputs, operational
+  scratch trees own environments. Real updater forbidden everywhere; invented-page tests only in authorised suite.
+  Read-only copying from DEV only as task names. T031 exception ended. Settings deny Edit(/a_p_r_i_r_DEV/**);
+  setup template synchronised. Permissions are second fence, not a filesystem sandbox. No real-tree commands by runner.
+
+## 3. Scientific rules that remain
+
+Read the scientific portions of doc/Predictive_Randomness_System_Specification_v0_6.md, sections
+1.2, 3.4, 6, 8, 9, 10, and the underlying R1/R2/R3 and method/readout contracts it references as
+needed. Section 9 and related reporting wording are amended by RAT-74 A1 v0.5 (see historical v47 section 6A).
+Its obsolete administrative provisions and the old deployment design v0.12 are superseded
+by simple scheme v0.2 sections 2 and 11. Later decisions control. Do not resurrect Mode H rules.
+
+For target T, train/compute only from permitted earlier draws, including all method-facing metadata,
+seeds, cache keys and tie order. Test suffix isolation when scientifically relevant. Preserve
+permitted-view digest: it participates in deterministic tie ordering. Keep deterministic seeds where
+applicable; the current methods are deterministic. TOP and WORST are produced by the same model,
+with valid outputs; score against the proper game/outcome; no pooling. Preserve ranking measures,
+divisions, minimum history, draw-order views and OV-1 numerical arithmetic.
+
+Whether historical outcomes were previously known to designers is NOT an eligibility concern.
+Try reasonably not to let such knowledge influence design, but do not disqualify an idea or create
+an unseen-results check. Full historical walk-forward and normal scoring/ranking are legitimate.
+The latest accepted results and actual local starting draws are used; no new holdout or formal
+evidence-preservation regime is required. A potential follow-on investigation is separate.
+
+Both OV-1 series are exploratory: all available scored history; and one combined series per game
+with each method contributing after its recorded establishment draw, no earlier than its first target,
+and strictly before retirement. Establishment numbers are local bookkeeping, not proof of what
+designers knew or eligibility to run. Retain OV-1 arithmetic (six lambda components, threshold 40,
+the conditional fair-draw/nonanticipation mathematics); 40 is an investigative reference, not a
+certified false-positive guarantee for this exploratory selection. No automatic formal claim or
+trigger. No new formal hashing/provenance regime. Existing updater ledger comparison retained
+by owner entry 335. Corrected historical draws require corrected scores at T and affected later forecasts. Owner principle entry 848: stored outputs are not an oracle of truth; scientific correctness takes precedence over historical reproducibility. Investigate disagreement; do not silently replace known conflicting accepted draws. See 6AF.4.
+
+## 4. Simple scheme in force
+
+Three independent trees, one shape, one local job and one updater, no implicit PROD copy:
+DEV = E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+QA = T:\a_p_r_i_r_QA; PROD = G:\a_p_r_i_r_PROD; backups T:\a_p_r_i_r_backups\{DEV,QA,PROD}.
+DEV has deploy/ and tests/; each tree has its own .venv, settings, software, accepted results and research.
+The top-level first system was retired at RAT-108. Frozen top level now includes .claude/, .vscode/,
+root files and original results/ (owner-specific changes only). History under before_tidy_20261201.
+QA can equal or be ahead of PROD. QA is not a gate. See historical v47 section 6I.2.
+
+Settings: identical form, role line differs; role sections specify tree_root and backup_root.
+Local root comes from launcher, not current directory or configured path; role suffix and actual
+real absolute Windows path must agree. Validate both ends of copies; create only absent/empty tree.
+Current installed rule: no duplicate/nested tree roots; no backup root equal to or inside ANY tree.
+Future ZIP location requirements are under discussion, not a current rule change. Never copy settings
+between trees. One records/TREE.lock per tree; lock all participating existing trees, including sources and --show.
+Who_Uses is the read-only exception. Child job uses its own Python, --no-update and --under-lock key;
+parent waits without killing child and keeps lock until child ends. Windows Ctrl+C may reach the child itself.
+RAT-140/141 as built S2: own lock retained on WorkersNotGone; inherited
+child marks lock before diagnostic and exit5 also keeps it; unreadable
+lock conservatively retained. Manual stale-lock removal only
+when owner has verified relevant tree processes gone (Task Manager command line, NOT Who_Uses). No elaborate process inspection or recovery machinery.
+
+I_AM_INSTALLABLE identifies marked software; stale mark reported, no deployment of unmarked bytes.
+INFRA flag holds engine, updater and root-file (launcher) fingerprints; updater/root-file-only changes do not
+trigger scientific rebuilding. ROOT_FILES includes OPERATIONS_MANUAL.md (entry 402, commit 5812b70);
+Create_Tree, Install and Copy_From_PROD software carry it; backup/restore preserve the installed edition.
+The one master is DEV's root OPERATIONS_MANUAL.md, with a pointer in doc/. Do not edit tree copies.
+A manual change requires Make_Installable INFRA and ordinary install, not an engine rebuild. Shared helper changes must include all affected destination methods,
+including readable declarations of refused methods; otherwise hold back and report.
+I_AM_RETIRED has game-specific retirement boundaries and reason. IN_PLACE_SINCE is per game plus
+method fingerprint, local establishment bookkeeping. Entry 352: all THREE files tracked in DEV Git.
+Exclude flags and caches from fingerprints. Compare producer fingerprints to software: a difference
+means replace/rebuild, not refuse (research/producer fingerprints, not invalid settings/results).
+Method change rebuilds that method; engine change or --rebuild-all invalidates
+all derived results in both games, even if --game works only one; the other fills on its next job. Recompute incomplete/outdated records. Retirement keeps earlier results, rebuilds
+up to but excluding retirement draw; forecasts AND scores from retirement draw onward removed
+(entry 353 amends RAT-61 choice 3). Restore/rebuild not a formal evidence operation.
+
+Run_Research: local updater unless --no-update. Pre-RAT-157 updater uses current month plus five prior;
+standalone --months-back 0..60. RAT-157/158 uncapped automatic extension and first fill; see 6AF.2. C and B passed; all three installed. Self-repair mandatory in combined ZIP work, see 6AG.
+Never bypass overlap checks. Rebuild stale data, fill/catch up, forecast next draw,
+score, both OV-1 series, science identity, separate reporting part, job log, backup.
+RAT-140 build installed on 3900X: one owned pool per job; parent-only writes; fatal worker exit3 log/no backup, owner stop exit4 no log/backup during games, unproved exit5 keep lock/no log/backup; ordinary handled endings as before, late-stop status accurate. Standalone reports neither job log nor backup.
+--rebuild <method>, --rebuild-all. RAT-74 phase 1 is now installed in all three trees; league
+replaced. Run_Reports.bat is standalone read-only science reporting, under the existing lock.
+Commands: Run_Results_Updater, Backup in every tree; DEV Make_Installable, Who_Uses, Create_Tree,
+Install (including --show), Retire, Copy_From_PROD, Restore. Create_Tree copies flagged infrastructure,
+flagged non-retired methods and accepted results, checks copy and writes settings last. Install preserves
+local flags; existing retired methods may be replaced but never added. Retire computes each tree's next
+local draw, backs up all affected trees first, writes flags; no job until next ordinary run. No typed
+confirmation. Copy_From_PROD software/data/both QA or data DEV; both saves an intermediate rebuild.
+Software copy includes retirement and establishment flags (not installable); no flags copied by
+Install/Create_Tree. Data copy checks both PROD games with existing reader and nonempty source before
+replacement; accepted-results preflight applies to data/both, not software alone. Only temporary source lock in PROD.
+Install/Copy invoke destination's own no-update job; no-op Install makes no backup and runs no job.
+If software/copy succeeds but job fails, correct cause and run destination job --no-update, not a no-op Install.
+If replacement fails partway, follow its recovery message; partial files possible. Do not blindly retry STOPs.
+Backup before replacement or retirement, after jobs and on demand: ZIP level 9, omit .venv, lock and
+caches, never overwrite. Directory-listing errors fail backup. Failure stops replacement; after job it
+warns twice, notes failure in log, returns 1; results stand. Log line precedes backup.
+RAT-140 pool-fatal and owner stop during games make no after-job backup;
+unproved worker exit keeps lock, no log/backup. Existing/pre-install
+backups and ordinary endings unchanged. Restore (QA/PROD ONLY) checks ZIP
+and settings, unpacks fresh before renaming old tree aside, then renames fresh into place; rebuild venv.
+DEV recovery is Git software plus owner-approved manual restoration of needed backup data, not Restore DEV.
+compare_science_with_backup.py is DEV-only; no direct QA/PROD SAME CLI. Do not spoof roles.
+Never deletes old tree; unreadable settings require manual rename-aside. No mixing. Do not demand
+additional backup hashes, readback proofs or recovery kits.
+
+## 5. Review and coding standards
+
+Review where science is: actual method mathematics, N-1, numerical behaviour, scoring, OV-1, correct
+rebuild and meaningful equivalence. Admin scripts: one proportionate reading for whether they can
+destroy something not reproducible, or silently invalidate results. Raise concrete consequences with
+simplest remedy. No speculative edge-case programmes, routine mutation campaigns for admin code,
+hash tables, package overlays or repeated correction/recheck rounds. A named Git commit identifies
+the bytes. Verify relevant claims, distinguish inspected vs author-tested vs independently executed.
+No testing of real PC or real scientific data by the reviewer without proper authority. Do not claim
+a run from a static reading. Evidence precision: only state independent execution when a tool actually
+returned the calculation; an intended, interrupted or unexecuted call is not evidence. See historical v47 section 6P.6. No demand to repeat unaffected tests solely for completeness.
+
+Binding coding practices doc/CODING_PRACTICES_v0_1.md: each Python file header explains purpose,
+design reference, imports and callers; constants documented near top; meaningful names; function
+comments explain inputs, return example, refusals; clear errors say what/where/why/remedy; deterministic
+behaviour, shared tasks implemented once; no swallowed failures; purposeful named tests and planted
+faults in proportion to risk. Each code commit and accompanying paper says "coding practices met"
+or explains exceptions. Reviewer checks these by eye in ordinary review, not a new approval gate.
+Under the new scheme: cite scheme for administration, "held/not current" becomes rebuild reporting,
+installed software may change. Review standards together before new methods; no preemptive rewrite.
+
+File form doc/FILE_FORM_STANDARD_v0_2.md as amended by scheme and
+RAT-142 doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md: controlled
+living text strict UTF-8 without BOM/NUL, CRLF including JSONL,
+Linux .sh LF, native binary. Explicit encoding/read/write endings,
+Git converts nothing. Canonical ASCII-escaped LF bytes hashed in
+memory unchanged; physical JSONL CRLF; no migration. UTF8 stdout/
+stderr and strict framed text pipes; binary worker pipes. Fixed ASCII
+BAT text, Unicode path handling in Python; no global code page.
+No blanket conversion, raw/frozen/external/GAIS untouched. S6 implemented and qualified.
+RAT-148 updater exception and RAT-157 approved updater scope apply; inspect affected readers/writers.
+Intentional LF bytes in synthetic fixtures are test inputs, not a change to the living-file standard.
+a_p_r_i_r_DEV/deploy/file_form.py is checker. Historical bytes remain in Git. Decision log and
+continuity page converted to CRLF in entry 548; historical continuity preserved unchanged.
+Cloud shell helpers outside living Windows system.
+Python 3.15 only. Do not apply old file-form migration procedure to new work.
+
+Owner expressly reiterated before S2 (after S1 review): be very diligent in successive reviews;
+check rules, coding practices, minimum software administrative overhead, every recent consensus,
+and any other material scientific issue. Owner's later sufficient-correctness direction (29 Nov,
+entry 455): infrequent support tools must be fit for purpose, not fancy or perfect; do not
+withhold PASS for optional refinements. Read actual implementation, not just Claude's account or
+handover. Independent maths and numerical checks where needed; do not turn these into an admin
+framework. Minimum admin is a governing principle. Use existing mechanisms and simple remedies;
+no redundant validation, speculative safeguards, repeated tests or review cycles without material
+reason. Do not reopen settled choices merely for preference. Do not weaken scientific correctness.
+Entry 467 H-1 v24 records practical lessons: test owner-facing summary lines where material;
+check commands given to the owner as carefully as code (CMD expansion in timing example).
+Keep tests proportionate, no blanket retrospective test campaign.
+Standing owner direction (entry 531 and subsequent proposals): every proposal and implementation review
+briefly assesses impact on relevant boilerplate/templates, including interfaces, assumptions, examples,
+documentation, diagnostics and tests. State NONE, modification recommended or required, with reason and
+proportionate action. No speculative extension. Runner setup settings template was a real finding (RB-C03).
+Owner working preference: plain English, question/why/recommendation/options, disclose uncertainty,
+short milestone process note. Every response says what owner should do next. Discuss before EX;
+issue numbered EX only when asked. Paste-ready short relay block when useful. Fresh fetch before
+review or write, do not race owner pull-to-push interval; only named paths, no overwrite of history.
+No routine hash table; normal exact readback for own publication is enough. Shared EX numbering
+highest existing + 1, EX_334 (Claude's) next at entry 925, subject to fresh fetch. Owner record of
+decision is authoritative; do not silently change choices. Claude's Fable (High) model rule is
+Claude's; do not claim to select Claude's model or change user's model setting.
+
+END.
