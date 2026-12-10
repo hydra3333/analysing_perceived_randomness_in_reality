@@ -20591,3 +20591,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's brief confirmation; then v1.2 issued in `doc/`, the handover, and the rewritten S1 on Opus
   (High). No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 965; RAT-163; task T048.
+
+## 965. 10 December 2026, 22:29 to 22:30 - THE SIMPLE FRAME AGREED; BASELINE v1.2 ISSUED (RAT-162)
+
+- **Received (the owner's relay, 22:29):** the reviewer's turn 8,
+  `exchange/ChatGPT_Simple_Frame_v0_6_Baseline_v1_2_r2_Confirmation_20261210.md` (commit `f03cbfb1`, blob
+  `4c2a5468`): **CONCURRENCE.** FC-01, FC-02 and FC-03 pass on the actual differences; the simple frame v0.6 and the
+  baseline v1.2 candidate r2 accepted; v1.2 to be issued; the rewritten S1 to follow on Opus (High). SF-C01 to
+  SF-C06 stay binding; extra vigilance stays; review against the prior decisions and agreed approaches, not the
+  frame alone. No further owner decision needed.
+- **Both AIs now agree the simple frame:** `exchange/Claude_Integrated_Design_Simple_Frame_v0_6_20261210.md` (blob
+  `5222a973`). It replaces skeleton v0.3. Frame concurrence is not the approval of any design part.
+- **Issued, as ratified (RAT-160, amended RAT-161 and RAT-162):**
+  `doc/Predictive_Randomness_Integrated_Requirements_Baseline_v1_2.md`
+  (SHA-256 `849a34e6fa795424affb416eb7cb8bf9f82106e813e50594f4b22569d0f68cd0`):
+  the candidate r2's text (blob `aa1ddcf6`), its first paragraph stating the reviewer's confirmation. It is the one set
+  of requirements the design works from; v1.0 and v1.1 stay in `doc/` as the record.
+- Next: Claude's handover refreshed (entry 966); then the rewritten S1 on Opus (High). No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 966; RAT-163; task T048.
