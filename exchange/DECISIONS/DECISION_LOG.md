@@ -20031,3 +20031,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   handovers row, section 8 item 0, lessons, numbers; v52's section 6 kept as 6H; the blurb. H-1 v52 is history.
 - Next: the owner's approval of the baseline and his word for step 4; then the prompt for Fable (Extra). No PC GO.
 - Next numbers: EX_334 (Claude's); entry 942; RAT-160; task T048.
+
+## 942. 10 December 2026, 16:50 to 16:52 - RAT-160: THE OWNER APPROVES THE REQUIREMENTS BASELINE; GO STEP 4
+
+- **The owner (16:50):** "1. I do not have sufficient concentration available to read it, so Approved anyway since
+  I feel the need to press on. 2. go step 4." **RAT-160: the one requirements baseline is approved**, on the two
+  AIs' concurrence (entries 939, 940), by an owner who is unwell and has said he has not read it. So, plainly: he
+  may raise any point on it later, and it is then amended by the usual turns and his word; the design's own review
+  and his ratification of the design are still to come. **Step 4 (the one integrated design) has his GO.**
+- **Issued as ratified:** `doc/Predictive_Randomness_Integrated_Requirements_Baseline_v1_0.md`
+  (SHA-256 `c87b46901b5ad21254e48712b450431f2bcd88f84204eaed33ca1bdf0007ee33`): the candidate v0.2
+  unchanged in substance, with the reviewer's four reading notes (entry 940) folded into REQ-04, REQ-10, REQ-15,
+  REQ-21, REQ-37 and appendices C and D. 37 requirements, REQ-01 to REQ-37. Made by the same script and table
+  (cloud workspace only; a later change edits the `.md`). The joint document v1.1, the register v0.7 and the ZIP
+  requirements v0.9 remain as the record; the baseline governs.
+- **Step 4 begins with the whole-system skeleton** (Fable at extra effort: this turn's effort setting rose, which
+  matches the owner having switched; he was told and asked to say if he had not). The reviewer examines the
+  skeleton before any section is written. No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 943; RAT-161; task T048.
