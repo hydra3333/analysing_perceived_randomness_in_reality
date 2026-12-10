@@ -19653,3 +19653,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: both AIs refresh their handovers (the owner's request); the reviewer's focused verification of v1.1 and
   v0.7; the owner decides when step 2 (the ZIP requirements, resumed) begins. No design, no code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 922; RAT-160; task T048.
+
+## 922. 10 December 2026, 14:08 - H-1 v51 installed (RAT-153), at the owner's request
+
+- **Claude's handover refreshed** on consensus, as the owner asked both AIs (14:04):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v51.md`
+  (SHA-256 `0aed19e634fba1d0072a9830d372ee0cd86ce624dc80aee7e8236596af37e1c7`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v51_introductory_blurb.md`
+  (SHA-256 `886c1f463658ecb3dfc2c9df8a6bdc029b6af618141162fe1985ffeaf246391d`).
+  Ratified as committed (RAT-153). New: the header, section 0's reading list, section 6 (step 1 complete; the
+  joint document v1.1 and the register v0.7; the owner's last observations; what step 2 must answer; **which model
+  at which point**, at the owner's request to be prompted), section 7's handovers row, section 8 item 0, lessons,
+  numbers; v50's section 6 kept as 6H; the blurb. H-1 v50 (entry 920) is history.
+- Next: the reviewer's focused verification and its own refreshed handover; the owner's word on step 2. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 923; RAT-160; task T048.

@@ -75,17 +75,17 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v50** (ratified under RAT-153 as committed, entry 920; written on Fable):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v50.md`
-  (SHA-256 `e456409f68642c54990a62717f307ba6517f834934f6046fc3058d75549b8635`) and its blurb beside it
-  (SHA-256 `cb96f0cb4c6a3f73c0585b152c4b1831462f6ee46f9cf13f3faa02e90330fcb6`).
-  H-1 v49 (entry 911) and earlier are history.
-- **For the reviewer: H-2 v51** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `8306d91e` and `8903cd31`, entry 893):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v51_20261209.md`
-  (SHA-256 `9eacbc09d94013763b120b84f2cc021b433b85727e1d45868ef3019aebd114d0`) and its blurb beside it
-  (SHA-256 `0838a02c04a6aa1184d0030ed47ec11e09b3531d3597ea5add769cf16fca0f35`).
-  H-2 v50 (entry 879) and earlier are history, kept unchanged.
+- **For Claude: H-1 v51** (ratified under RAT-153 as committed, entry 922; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v51.md`
+  (SHA-256 `0aed19e634fba1d0072a9830d372ee0cd86ce624dc80aee7e8236596af37e1c7`) and its blurb beside it
+  (SHA-256 `886c1f463658ecb3dfc2c9df8a6bdc029b6af618141162fe1985ffeaf246391d`).
+  H-1 v50 (entry 920) and earlier are history.
+- **For the reviewer: H-2 v52** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `77ea06e4` and `114f9e93`, recorded by Claude in entry 922; the reviewer may refresh it again on consensus):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v52_20261210.md`
+  (SHA-256 `36035077781f0f602e2c6043f51ea150b1719b952dfff2a9172ad6e50122203f`) and its blurb beside it
+  (SHA-256 `27b8d55223f71f81b2bef40521503222dd74c938def836b6825bcea948ac74de`).
+  H-2 v51 (entry 893) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 922; RAT-160; task T048 (step 1 done: joint v1.1, register v0.7, 921).
+Next: EX_334 (Claude's); entry 923; RAT-160; task T048 (step 1 done, 921; step 2 ZIP at owner's word; v51).
