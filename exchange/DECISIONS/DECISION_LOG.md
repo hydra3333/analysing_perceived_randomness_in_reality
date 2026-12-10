@@ -20694,3 +20694,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v62 is history.
 - Next numbers: EX_334 (Claude's); entry 972; RAT-163; task T048.
+
+## 972. 10 December 2026, 22:46 to 22:48 - SECTION S3 WRITTEN TO THE SIMPLE FRAME: THE RESEARCH JOB
+
+- **The owner (22:46): "go".** Written on Opus 5.5 (High), as planned:
+  `exchange/Claude_Integrated_Design_S3_The_Research_Job_v0_1_20261210.md`
+  (SHA-256 `f82ee9e011c494f59c0b882e997b0b30db72b40a3da4b36e632c413b7c73891f`).
+  Not approved alone.
+- **What it fixes, in short:** what stays exactly as today (the science, the workers, the readers, the engine rule,
+  the explicit rebuilds, the series, the record, the log, the backup, the exit codes); the order of a job, with a new
+  step that LOOKS before anything is changed (the record, the start and retirement files and the lists' identities,
+  for every game, before the engine rule or any rebuild); what each finding leads to (a list changed outside a job:
+  the method made again whole, with a warning; a deleted list: made again, said; a start or retirement that differs:
+  a plain notice, no cause claimed, nothing put back, the files governing; a garbled retirement: passed over, not
+  clean; a garbled start: warned, written afresh, lists kept); the one check that deals with every hole (what the
+  results still support, by each forecast's view digest and each score worked out again; a retirement's later lines;
+  what is missing; a whole method where the work cannot be followed); after a repair, that check alone; the PC on
+  each new line, old lines still read.
+- **Checked against the prior decisions** (its sections 0 and 7): proposals 4, 6, 7, 23, 24, 25; entries 916, 925,
+  929, 959, 961; REQ-03, 05, 08, 09, 10, 11, 14, 15, 29 as amended; SF-C01 to SF-C03. Two points for the final
+  cross-check (P5, P6).
+- Next: the handover (entry 973); then S4, the reports, on Opus (High). No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 973; RAT-163; task T048.
