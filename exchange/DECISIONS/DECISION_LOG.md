@@ -20934,3 +20934,49 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v69 is history.
 - Next numbers: EX_334 (Claude's); entry 986; RAT-163; task T048.
+
+## 986. 10 December 2026, 23:37 - the reviewer's whole-design review (CONDITIONAL CONCURRENCE); six corrections made
+
+- **The owner posted the request (23:19) and relayed the reviewer's answer (23:29),** asking that it be examined, like
+  the design, against the project's aims and the earlier discussions and decisions.
+- **The reviewer's whole-design review** (its commit `d285f93b`):
+  `exchange/ChatGPT_Integrated_Whole_Design_Review_v0_1_20261210.md`. The architecture is accepted. Six bounded
+  blocking findings, WD-B01 to WD-B06, and three reading notes, WD-C01 to WD-C03. It answered the seven judgments
+  put to it (all accepted, some with a qualifier) and qualified the cross-check's walks, map and count.
+- **Claude's assessment: all six accepted,** each weighed against the aims, the requirement or decision it rests on,
+  simplicity, and the science rules. None adds a record, a state, a mechanism or a command; none reopens a settled
+  decision; several say plainly what today's code already does. In short: the look before change covers every game
+  whose work may be deleted, and a file that cannot be reached stops its game before any deletion (WD-B01); a score
+  is made again with its forecast, and a failure is never stored as a declined draw (WD-B01); a record goes with the
+  work it describes (WD-B01); a ledger is continued only on a sound last line, and reports are a trace of a game
+  (WD-B02); a valid retirement boundary is never moved, a family has one backup, a release calls the status code as
+  a function (WD-B03); `--check` says which checks it made and whether each pair in a backup is accepted, the seed
+  uses it, and a software copy checks the source's pairs too (WD-B04); a completed install or copy passes on its
+  job's own result (WD-B05); the reports' lost record, with its plain warning (WD-B06).
+- **The session showed Fable 5.2 while this was done;** the owner was told at once.
+- **Committed (new files; nothing overwritten):**
+  - `exchange/Claude_Whole_Design_Review_Response_v0_1_20261210.md`
+    (SHA-256 `e5f735b76a2d40926f7193642435275fdc69a1944a012a7d24bc5fa85025fb80`)
+  - `exchange/Claude_Integrated_Design_S2_The_Results_Updater_v0_4_20261210.md`
+    (SHA-256 `556586b588afaa2f97bcf4c917fdce5351c41424e001702c4a17266f46024a33`)
+  - `exchange/Claude_Integrated_Design_S3_The_Research_Job_v0_3_20261210.md`
+    (SHA-256 `2ac2309e55448374defa6e861093c805ab000390821f45d8ee163ebbba4ab6ee`)
+  - `exchange/Claude_Integrated_Design_S4_The_Reports_v0_3_20261210.md`
+    (SHA-256 `4dfbc739114f363227ebea842760ba299581af2674f7c9cb3dbc502555779d9c`)
+  - `exchange/Claude_Integrated_Design_S5_Retire_And_Reinstate_v0_2_20261210.md`
+    (SHA-256 `7f46925688bef3965594b430d152ac0767a56b971729d9d8e11445451b0557b6`)
+  - `exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_3_20261210.md`
+    (SHA-256 `bcf471a497945b48d1cff9407be0acd774af6c129c1c2dcaa3ff3ad8d0e2521d`)
+  - `exchange/Claude_Integrated_Design_S8_Messages_First_Install_Build_Tests_v0_3_20261210.md`
+    (SHA-256 `204b40c0075861ef028408d4d79b3ca8effa56e8dd50c3618edc34679696db8e`)
+  - `exchange/Claude_Integrated_Design_Final_Cross_Check_v0_2_20261210.md`
+    (SHA-256 `7d2bd368290d8c45fef6eae8c1fe2d1efcab16dfe97478fb57a5779f5cd417d3`)
+- **THE DESIGN IS NOW:** the frame v0.6; S1 v0.3; S2 v0.4; S3 v0.3; S4 v0.3; S5 v0.2; S6 v0.2; S7 v0.3; S8 v0.3;
+  the cross-check v0.2. Earlier versions are history.
+- **One matter is the owner's, to be accepted with the ratification (RAT-163 is free):** a reports folder deleted
+  whole comes back as LAST, with a warning naming `Run_Reports ALL`. Both AIs recommend YES.
+- **The reviewer's handover H-2 v60** (its commits `cd509ea5`, `c94996a8`) is recorded on the continuity page; H-2
+  v58 and v59 are history.
+- **Next:** the reviewer's focused review of the changed versions; then the owner's ratification. No code is
+  written; nothing is authorised on any PC.
+- Next numbers: EX_334 (Claude's); entry 987; RAT-163; task T048.
