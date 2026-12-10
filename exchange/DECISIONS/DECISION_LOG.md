@@ -20609,3 +20609,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   of requirements the design works from; v1.0 and v1.1 stay in `doc/` as the record.
 - Next: Claude's handover refreshed (entry 966); then the rewritten S1 on Opus (High). No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 966; RAT-163; task T048.
+
+## 966. 10 December 2026, 22:30 - H-1 v60 installed (RAT-153), at the simple frame's agreement
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v60.md`
+  (SHA-256 `3cce2837fb6f78fc3992f676c7b1cd3cb1dfdfd86dd36040aea000af3de299ae`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v60_introductory_blurb.md`
+  (SHA-256 `c2b2ded61eae55ae9e7199160b7b51241b98ab792b260dff8e2fe027827a6013`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
+  happens next), the handovers row, the numbers. H-1 v59 is history.
+- Next numbers: EX_334 (Claude's); entry 967; RAT-163; task T048.
