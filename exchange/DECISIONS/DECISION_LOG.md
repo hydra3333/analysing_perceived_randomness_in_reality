@@ -20728,3 +20728,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v63 is history.
 - Next numbers: EX_334 (Claude's); entry 974; RAT-163; task T048.
+
+## 974. 10 December 2026, 22:49 to 22:50 - SECTION S4 WRITTEN TO THE SIMPLE FRAME: THE REPORTS
+
+- **The owner (22:49): "go".** Written on Opus 5.5 (High), as planned:
+  `exchange/Claude_Integrated_Design_S4_The_Reports_v0_1_20261210.md`
+  (SHA-256 `1d61fcb587ed023d12e0d6f96c0e021d4e2272127157063550c1949176261092`).
+  Not approved alone. `report_job.py` and `inventory.py` were read again for it (the plan of which draws are made;
+  the inventory; what happens when it cannot be read); nothing was run or changed.
+- **What it fixes, in short:** what stays exactly as today (the modes, the workbooks, the inventory, the staleness
+  rule, pending after a failure, missing files remade, the status file, the refusal without current science); four
+  changes: the folder path leaves the staleness test (the origin stays recorded); a lost inventory gives ALL and the
+  workbooks found on disk where the game had been reported, LAST where it had not (today: LAST in both); a lost
+  status file is written afresh with unknown times, currency decided by the inventory; nothing forced after a repair.
+- **Checked against the prior decisions** (its sections 0 and 6): proposals 4, 5, 12; entry 961; REQ-05, 08, 09,
+  10, 12, 26, 28, 29, 33 as amended; SK-07. One point for the final cross-check (P7).
+- Next: the handover (entry 975); then S5, retire and reinstate, on Opus (High). No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 975; RAT-163; task T048.
