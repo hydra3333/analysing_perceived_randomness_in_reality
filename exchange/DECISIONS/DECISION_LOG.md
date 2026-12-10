@@ -19724,3 +19724,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   identity is needed for this purpose.** Whether anything else in the ZIP work needs one is for step 2.
 - Next: the reviewer's view, its verification of v1.1 and v0.7, its handover; then step 2 at the owner's word.
 - Next numbers: EX_334 (Claude's); entry 926; RAT-160; task T048.
+
+## 926. 10 December 2026, 14:39 to 14:39 - The reviewer's FINAL PASS on v1.1 and v0.7; step 1 complete; H-2 v53
+
+- **The reviewer: FINAL PASS.** Joint document v1.1 and register v0.7 independently verified: all 26 proposals
+  match its candidate; all 57 risks kept; the mappings correct both ways; the workbook's Register (A to O) and
+  Proposals (A to D) sheets match the Markdown with no discrepancy; counts 18 / 3 / 8 / 28 confirmed.
+- **It concurs with option A (entry 925)**, and asks that these consequences go into the step-3 baseline: a lost
+  retirement lets the method fill its missed forecasts and scores and change the rankings and both OV-1 series;
+  a later retirement sets a new local boundary, not the original; a lost start draw sets a new OV-1 eligibility
+  without discarding valid calculations; the warning quotes the old record's draw without claiming it was this
+  tree's own (no automatic putting back, no identity check); deliberate reinstatement and other authorised changes
+  are not damage; a garbled retirement file still skips the method with a warning and an unclean finish; the
+  one-time warning assumes that game's new record is written; no persistent registry of warnings.
+- **It agrees entry 924:** earlier accepted results files may tell a repair from a first fill and support the
+  comparison; downloads (grabs) are not evidence of acceptance; keep only useful evidence (proposal 16).
+- **Tree identity:** it sees no compelling remaining need for a persistent tree identity. Still practical needs
+  for step 2: naming ZIP files, telling same-role trees on one PC apart, preventing collisions; simpler means may
+  do. A RELEASE's identity remains distinct and necessary.
+- **H-2 v53 installed** by the reviewer (`75daf367`, blurb `59742833`, RAT-153); the continuity page now points
+  at it. H-1 v51's reading list ("every entry after 922") already brings entries 923 to 926 to a new Claude;
+  the next H-1 refresh writes them in.
+- **STEP 1 COMPLETE (both AIs).** Step 2 (the ZIP requirements, resumed) waits for the owner's word, on
+  Opus (High).
+- Next numbers: EX_334 (Claude's); entry 927; RAT-160; task T048.
