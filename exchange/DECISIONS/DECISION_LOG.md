@@ -20871,3 +20871,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the handover (entry 983); then the final cross-check of the whole design on Fable (the owner is asked to
   switch first); then the reviewer's whole-design review; then the owner's ratification. No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 983; RAT-163; task T048.
+
+## 983. 10 December 2026, 23:04 - H-1 v69 installed (RAT-153), after a design section
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v69.md`
+  (SHA-256 `19f0dca28e43a75c1706582f7047567559182ce4b45231922e16dd1c6febf67c`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v69_introductory_blurb.md`
+  (SHA-256 `fd5516e8bdbfc1df7a5c27b6f03c810fcc060cb8ffea0f6acc1568e904668217`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
+  happens next), the handovers row, the numbers. H-1 v68 is history.
+- Next numbers: EX_334 (Claude's); entry 984; RAT-163; task T048.
