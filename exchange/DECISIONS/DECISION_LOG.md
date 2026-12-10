@@ -21164,3 +21164,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the new engine moved no science.
 - The Fable work is finished: the owner is told, so that he can return the session to Opus.
 - Next numbers: EX_334 (Claude's); entry 994; RAT-164; task T048.
+
+## 994. 11 December 2026, 00:33 - H-1 v74 installed (RAT-153), after the ratification of the design
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v74.md`
+  (SHA-256 `9979db5f35697d4dc9f69cb4b1b01eb6867f4a9d88d4a1267781b16227fed114`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v74_introductory_blurb.md`
+  (SHA-256 `1d07e0afd5621782bc77bfd8a15dcfc054fefbab1bd5a0d36886552fa16ff7a8`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v73 is history.
+- Next numbers: EX_334 (Claude's); entry 995; RAT-164; task T048.
