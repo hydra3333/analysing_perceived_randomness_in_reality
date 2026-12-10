@@ -21304,3 +21304,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused recheck; then the owner decides on the local runner's run of the suite in the
   scratch folder (his GO). Nothing is authorised on his PC by this entry.
 - Next numbers: EX_334 (Claude's); entry 1002; RAT-165; task T048.
+
+## 1002. 11 December 2026, 09:20 - H-1 v77 installed (RAT-153), after RAT-164 and the batch 1 corrections
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v77.md`
+  (SHA-256 `ae6bf77e00d07a62a2012b8c2297a813d5d9de0408a0c54f2c6de83b654ab6ff`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v77_introductory_blurb.md`
+  (SHA-256 `3e4eec40d8291d7b95af20c667dc9c7829227a0942f18789da63a7ac6ff3bc11`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v76 is history.
+- Next numbers: EX_334 (Claude's); entry 1003; RAT-165; task T048.
