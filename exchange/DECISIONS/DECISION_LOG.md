@@ -20682,3 +20682,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   REQ-04, 05, 06, 07, 28, 32, 33 as amended; SF-C01, SF-C02; RAT-162. Two points for the final cross-check (P3, P4).
 - Next: the handover (entry 971); then S3, the research job, on Opus (High). No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 971; RAT-163; task T048.
+
+## 971. 10 December 2026, 22:38 - H-1 v63 installed (RAT-153), after a design section
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v63.md`
+  (SHA-256 `4ffb38f9c1a1f67636d446d10e01f59711d7eb89c4f0c20cfc5167241228bb9b`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v63_introductory_blurb.md`
+  (SHA-256 `e9420799c736be59012658efed1f9a2a537dc789604d18a16381f796897d4042`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
+  happens next), the handovers row, the numbers. H-1 v62 is history.
+- Next numbers: EX_334 (Claude's); entry 972; RAT-163; task T048.
