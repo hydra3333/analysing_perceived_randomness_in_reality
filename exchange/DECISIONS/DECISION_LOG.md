@@ -20345,3 +20345,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Ratified as committed (RAT-153). New: the header, the reading list, the block "THE SECTIONS WRITTEN SO FAR" at
   the head of section 6, the handovers row, the numbers. All else is H-1 v56's. H-1 v56 is history.
 - Next numbers: EX_334 (Claude's); entry 956; RAT-162; task T048.
+
+## 956. 10 December 2026, 19:56 to 19:58 - THE OWNER: TOO MUCH ENGINEERING FOR THE UNLIKELY; SIMPLIFY
+
+- **The owner (19:56), on Claude's summary of section S1** ("the three new record files: their fields, who may
+  write each, and what state the tree is in if power fails at any point"): this "does not fill me with confidence
+  about the design ... engineering for something so unlikely where a restore form backup or even a new fresh tree
+  would do". **With the reviewer's advice, which he relayed as his direction:** "Apply this principle from S2
+  onwards, but also revisit S1 wherever appropriate. Do not retain complexity merely because it has already been
+  designed or reviewed. Please consider whether simpler arrangements would adequately achieve our objectives,
+  given the readily available recovery options."
+- **Claude's reading:** he is right. The frame and sections S1 and S2 were built so that every interruption
+  resumes gracefully. With a restore, a fresh tree and "run it again" always to hand, the test should be only:
+  safe to run again, and never silently wrong. Sections S1 and S2 as written (entries 952, 954) are therefore not
+  to be built on as they stand.
+- **Claude's proposal to him (not yet agreed; it changes the agreed frame and touches REQ-05, REQ-09, REQ-10,
+  REQ-20, REQ-21 and REQ-25, so it needs his word and the reviewer's check):** (1) no note file: at a repair the
+  updater itself deletes that game's stored calculations before it accepts the repaired history, so the disk
+  shows what is owed, and a start or retirement that differs from the job's last record is always reported as a
+  plain notice, with no register of deliberate changes; (2) no marker file: a paused or failed install or copy
+  leaves the tree's one lock in place, whose text says why; (3) after a repair the reports the tree holds are
+  made again, without newly making reports for every past draw; (4) a copy from a backup brings data only; (5) no
+  take-over and no special resume: run it again, else restore, else a fresh tree. Kept: files written whole, the
+  lock, the installed record and its STOP, the checks of a ZIP, the updater's repair, the job's comparison with
+  its last record. One new file per tree instead of three.
+- Next: his word on the proposal; then a shorter frame (skeleton v0.4), sections S1 and S2 rewritten shorter, and
+  one block for the reviewer. No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 957; RAT-162; task T048.
