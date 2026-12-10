@@ -20334,3 +20334,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   again after the updater has run for a game.
 - Next: Claude's handover refreshed (entry 955); then section S3, the research job. No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 955; RAT-162; task T048.
+
+## 955. 10 December 2026, 19:55 - H-1 v57 installed (RAT-153), after design section S2
+
+- **Claude's handover refreshed** after section S2, as the agreed process asks:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v57.md`
+  (SHA-256 `9d591ceedd8a19e4ec8be94b8c0ca0a7c497b2acf290ef71e5040f7282766069`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v57_introductory_blurb.md`
+  (SHA-256 `e918b6f28091e280c157d65bf39a7bd137e3b7fbd501bdc6df5d196e16cebe01`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the block "THE SECTIONS WRITTEN SO FAR" at
+  the head of section 6, the handovers row, the numbers. All else is H-1 v56's. H-1 v56 is history.
+- Next numbers: EX_334 (Claude's); entry 956; RAT-162; task T048.
