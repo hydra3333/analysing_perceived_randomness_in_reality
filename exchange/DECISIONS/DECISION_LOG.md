@@ -20541,3 +20541,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v58 is history.
 - Next numbers: EX_334 (Claude's); entry 963; RAT-163; task T048.
+
+## 963. 10 December 2026, 21:48 to 22:01 - THE MODEL PLAN; THE REVIEWER'S CHECK OF THE SIMPLE FRAME; v0.5 AND v1.2
+
+- **The owner (21:48):** "looks like we are probably going to run out of fable before the design is completed."
+  Claude suggested writing the sections on Opus (High) and keeping Fable for the final cross-check of the whole
+  design, where it earns its cost; Fable again only if a section meets a genuine new design problem. **The owner
+  (21:50): "ok to your suggestion - after chatgpt replies, in the next blurb to chatgpt also let them know what we
+  are going to do."** The reviewer is told, and asked to be extra vigilant on work written on Opus.
+- **Received (21:58):** the reviewer's turn 6,
+  `exchange/ChatGPT_Integrated_Design_Simple_Frame_v0_4_Review_20261210.md` (commit `4592652d`, blob `665aa8c2`):
+  CONDITIONAL CONCURRENCE, checked against the baseline, RAT-162, the joint proposals, the ZIP requirements, all 57
+  risk treatments and the owner's decisions. The simpler architecture is accepted in principle; the three
+  departures of the frame's section 5 are accepted (the pause as a RAT-162 change). Four corrections: SF-B01 a
+  fresh tree is distinguished from an established one (no automatic job in a fresh tree; the seed after the install
+  and before the first job); SF-B02 the installer keeps the fingerprint of its own (REQ-19), and the installed
+  record never blesses the disk; SF-B03 the ordinary receiving safeguards agreed before are stated as one contract;
+  SF-B04 the exact scope of the v1.2 amendments, REQ-33 included. Reading notes SF-C01 to SF-C06 bind the sections.
+- **Written (Opus 5.5, High), all four corrections made:**
+  `exchange/Claude_Integrated_Design_Simple_Frame_v0_5_20261210.md`
+  (SHA-256 `d13097b927853c95b2ae9e38f97b13f8af6101181ac120be0b3496cd6db0c78d`), and
+  `exchange/Claude_Requirements_Baseline_v1_2_Candidate_20261210.md`
+  (SHA-256 `0b16c3cf801c255c6afb0be840e3808fe1c8143ce638fc3f872323a288f777d3`):
+  v1.1 with every RAT-162 change marked in place (REQ-05, 06, 07, 09, 10, 15, 18, 20, 21, 23, 27, 33, 34, 36; section
+  1; four accepted risks; the owner's decisions; the glossary; appendix B rows 3 to 6 and 57; appendix C; appendix
+  D note 1 withdrawn). It is issued in `doc/` as v1.2 when the reviewer confirms it.
+- Next: the reviewer's confirmation of v0.5 and the v1.2 candidate; then v1.2 in `doc/`, the handover, and the
+  rewritten S1 on Opus (High). No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 964; RAT-163; task T048.

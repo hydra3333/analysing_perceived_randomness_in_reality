@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 963; RAT-163; task T048 (simple frame v0.4 with the reviewer, 961; H-1 v59).
+Next: EX_334 (Claude's); entry 964; RAT-163; task T048 (frame v0.5 + v1.2 candidate with the reviewer, 963).
