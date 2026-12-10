@@ -21221,3 +21221,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   pieces (S1, the rest of S3, S6, then S7) are left until the reviewer has read this batch, so that a correction
   to the first pieces is not built upon.
 - Next numbers: EX_334 (Claude's); entry 998; RAT-164; task T048.
+
+## 998. 11 December 2026, 01:47 - H-1 v76 installed (RAT-153), after build B1 batch 1
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v76.md`
+  (SHA-256 `5f1c1ad0cff9265615baa5cf0b6b689e36f1dbc11a3393b220715f8635c7c267`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v76_introductory_blurb.md`
+  (SHA-256 `71c6b24750313d94b57e8997534db2a21bb3e35f7e1910579e8e59b59ec2456e`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v75 is history.
+- Next numbers: EX_334 (Claude's); entry 999; RAT-164; task T048.
