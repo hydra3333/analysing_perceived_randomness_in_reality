@@ -20093,3 +20093,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the blurb. H-1 v53 is history.
 - Next: the reviewer's examination of the skeleton; then, on Fable (High), the reply and the sections. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 945; RAT-161; task T048.
+
+## 945. 10 December 2026, 17:32 to 17:33 - THE REVIEWER'S EXAMINATION OF THE SKELETON; THE OWNER ON BAT FILES
+
+- **Received (the owner's relay, 17:32):** the reviewer's independent examination of skeleton v0.1,
+  `exchange/ChatGPT_Integrated_Design_Skeleton_v0_1_Review_v0_1_20261210.md` (commit `615f7bfd`, blob `ba229213`):
+  **CONDITIONAL CONCURRENCE.** Every requirement has a home; the ten sections and their order are accepted; the
+  three small files are a sensible candidate. Read in full by Claude; not yet answered.
+- **Eight findings to settle in a skeleton v0.2 before any section, SK-01 to SK-08:** (1) the hand-over of owed
+  work must never lose it: the successor is written before the predecessor is cleared; a repair noted but not yet
+  accepted; ALL ranking reports after a repair, not only those held; (2) the check at the start of a game must come
+  before every invalidation, its table needs more exact cases, and a copy must not silently drop the receiving
+  tree's own debts; (3) the start order, the pause and the copy command must work without a usable `.venv`, and the
+  installed record does not catch every deleted marker; (4) what the installed record must cover, and which code
+  may sit outside the engine's fingerprint; (5) a ZIP's paths are checked by trusted code before anything of it
+  runs, and the copy's scopes are set out in full; (6) the updater's states stated exactly; (7) a moved tree and the
+  reports, and the same safe-path rule for a restore by hand; (8) a fuller command table and requirement map, and
+  more of the short cross-mechanism sequences.
+- **The reviewer on the open points:** O1 keep the lock as ratified (no question for the owner); O2 agreed, to go
+  to the owner; O3 agreed subject to SK-01; O4 agreed; O5 a STOP, not a warning; O6 a STOP for infrastructure and,
+  by its lean, for an unexpectedly changed method too; O7 agreed (an unreadable note is the worst case; a note that
+  cannot be reached is a STOP); O8 agreed for plumbing only, the status reader stays in the engine; O9 no helper,
+  but the same safe-path rule; O10 agreed once the new state is valid and the work done.
+- **The owner's direction, relayed in the same block (a design principle for the whole design, not only O2):**
+  keep substantive logic out of BAT files, from long adverse experience of their fragility; thin BAT entry points
+  that start Python wherever practical; for O2 the accompanying Python program may do whatever the job needs, with
+  no artificial division of its work and no extra layers; the two AIs settle the simplest sensible arrangement,
+  keeping the agreed approval, integrity and operational safeguards; minimise complexity, not the number of files;
+  prefer Python that can be tested; reuse what exists; avoid elaborate CMD parsing and substitution.
+- **Claude reads that direction as the owner's word for O2 in principle** (one DEV-made way to start every
+  release, a thin BAT with a Python program beside it) and has asked him to say if that is not what he meant;
+  REQ-18's words are amended on record only when skeleton v0.2 states the arrangement and both AIs agree it.
+- **Model:** the session was set to Opus 5.5 after the skeleton. Amending the skeleton is design work, for which
+  Fable (High) was agreed; Claude has flagged this and holds for the owner's word before amending it.
+- Next: on the owner's word, skeleton v0.2 answering SK-01 to SK-08; the reviewer checks it before any section.
+  No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 946; RAT-161; task T048.
