@@ -19939,3 +19939,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the change it deletes downloads once a later update of that game is accepted (keeping one behind an unresolved
   STOP), keeps only the last few earlier results files per game, and never touches backup ZIPs. Answers awaited.
 - Next numbers: EX_334 (Claude's); entry 938; RAT-160; task T048.
+
+## 938. 10 December 2026, 16:19 to 16:25 - OWNER: the appraisal complete; GO step 3; the baseline candidate (Fable)
+
+- **The owner (16:19), having switched the model to Fable:** "4. ok 5. ok. go step 3." With entry 937, **all five
+  defaults of the ZIP requirements v0.9 are accepted** (the i5's PROD fresh; the 3900X's QA then PROD fresh; names
+  not identities, the PC on each line, the same package versions; a fresh tree an ordinary recovery choice;
+  tidying), **and step 3 has his GO.**
+- **Claude (Fable 5.2, High) wrote the one requirements baseline, as a candidate:**
+  `exchange/Claude_Requirements_Baseline_Candidate_v0_1_20261210.md`: **37 requirements, REQ-01 to REQ-37**, in
+  eight groups, each with what is required, where it is dealt with, its status and the older codes it comes from;
+  the accepted risks; how the design will be made; the owner's decisions in his words; one glossary; appendix A
+  (every proposal, ZIP requirement, reviewer's note and earlier G, U, TPC and ZC code mapped once); appendix B (all
+  57 risk rows with their requirements, and the ten rows whose treatment in register v0.7 a later decision
+  replaced); appendix C (earlier statements superseded); appendix D (notes for the design's skeleton).
+  **Made by one script from one table** (`/home/claude/xl/make_baseline.py`, `baseline_data.py`, cloud workspace
+  only), which refuses to write unless every older code is mapped and every requirement's sources map back.
+- **What the reconciliation found (section 1 of the candidate; each marked NEW for the owner's eye):** (REQ-05)
+  whether a game had a history changes only the message, never what is done; (REQ-10) after a copy, restore or
+  install the first job takes the tree as it stands, else a copy of PROD's data into QA could raise false "lost
+  retirement" warnings, since the data brings PROD's record; (REQ-11) a deleted `.venv` and a lost record of what
+  the tree holds named with remedies; (REQ-21) while an install waits for the owner to rebuild `.venv`, the four
+  new scripts are not called altered software (they are launcher files under the infrastructure's approval) and
+  an ordinary job says the install is pending instead of running old software on a new environment, replacing
+  Claude's remark in entry 934; (REQ-22) the software check and DEV; (REQ-24) DEV at the first install; and, for
+  the design, one small note per tree may serve four needs.
+- Next: the reviewer's turn on the candidate; turns to concurrence; both handovers; the owner approves. Then step
+  4, the skeleton, needs **Fable (Extra)**: Claude prompts first. No design yet, no code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 939; RAT-160; task T048.
