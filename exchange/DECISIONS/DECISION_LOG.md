@@ -20309,3 +20309,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Ratified as committed (RAT-153). New: the header, the reading list, the block "THE SECTIONS WRITTEN SO FAR" at
   the head of section 6, the handovers row, the numbers. All else is H-1 v55's. H-1 v55 is history.
 - Next numbers: EX_334 (Claude's); entry 954; RAT-162; task T048.
+
+## 954. 10 December 2026, 19:52 to 19:55 - DESIGN SECTION S2 WRITTEN: THE RESULTS UPDATER
+
+- **The owner (19:52): "go"** (the session on Fable 5.2).
+- **Written (Fable 5.2, High):** `exchange/Claude_Integrated_Design_S2_The_Results_Updater_v0_1_20261210.md`
+  (SHA-256 `f40b3bb57dab08d89ef0d2db6fc441c1010173eba94f43f214b052f7b01b3b94`).
+  The second section; inside the frame (M11, M2, M5, R2, R3) and baseline v1.1; neither changed. Not approved
+  alone. `results_updater.py` was read again in full for it (its states, the first fill, the update, what it
+  keeps); nothing was run or changed.
+- **What it fixes:** five states of a game's results file and ledger, read in order (a true stop, as today;
+  accepted; a repair with a credible results file held; a repair with none; empty); the ordinary update
+  unchanged; one fetch path for the first fill and every repair; a repair in nine steps with what holds if it
+  stops at each, the remake armed in the note before the results file and the ledger line (action `REPAIR`) are
+  written; with a credible file held, every held draw is compared and a missing or differing one STOPS; with
+  none, the accepted history is compared with the newest credible kept file and the warning names the draws that
+  differ and those that could not be compared, never "nothing changed"; five earlier accepted files kept per
+  game, one accepted download, the newest unaccepted download and the newest conflict download; a half-written
+  file cleared after acceptance; exit codes unchanged.
+- **Decided in it, within the frame:** a half-written results file alone is no longer a trace of an accepted
+  history (an interrupted first fill is a first fill again); a results file that is present but not credible is
+  itself a trace; a ledger that cannot be continued is replaced, with the `REPAIR` line saying so.
+- **Three points noted for the final cross-check** (P4 to P6), one of them an interface: S3 must read the note
+  again after the updater has run for a game.
+- Next: Claude's handover refreshed (entry 955); then section S3, the research job. No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 955; RAT-162; task T048.
