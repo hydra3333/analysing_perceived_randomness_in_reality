@@ -21207,3 +21207,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v74 is history.
 - Next numbers: EX_334 (Claude's); entry 997; RAT-164; task T048.
+
+## 997. 11 December 2026, 01:47 - B1 batch 1: a fourth commit (the PC on each line); one question held for the reviewer
+
+- **`f092b1c2` S3 section 5:** each new computed line, and the job log, records the PC (`research.settings.pc_name`);
+  DEV's comparison tool lets a line made again gain this PC beside this tree's role and folder, its other
+  allowances unchanged (the reviewer's reading of X-01). Whole suite 1286 OK here.
+- **Held back with a question:** S4 item 3 says an unreadable status file is written afresh; the UTF-8 amendment
+  (RAT-142, S6-C03) makes today's reports refuse it. Claude leans to S4's words but waits for the reviewer's view.
+- **The note, v0.2 (replaces v0.1):** `exchange/Claude_Build_B1_Batch_1_Note_v0_2_20261211.md`
+  (SHA-256 `4e571177d2501a7bd4b3dd694dcfecc04b3aad92b6cec745b9ee599b712734d6`).
+- **Batch 1 is complete for tonight:** four code commits (`848ed8f6`, `e17c0cc2`, `6ca3c129`, `f092b1c2`). The larger
+  pieces (S1, the rest of S3, S6, then S7) are left until the reviewer has read this batch, so that a correction
+  to the first pieces is not built upon.
+- Next numbers: EX_334 (Claude's); entry 998; RAT-164; task T048.
