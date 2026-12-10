@@ -19603,3 +19603,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the owner reads both and names any gap; then step 2 (the ZIP requirements resumed). H-1 v50 follows this
   entry. No design, no code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 920; RAT-160; task T048.
+
+## 920. 10 December 2026, 11:58 - H-1 v50 installed (RAT-153), written on Fable
+
+- **Claude's handover refreshed,** because the plan changed fundamentally after H-1 v49 (one integrated design,
+  entry 916) and the owner's standing wish is that no knowledge be lost if a chat ends:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v50.md`
+  (SHA-256 `e456409f68642c54990a62717f307ba6517f834934f6046fc3058d75549b8635`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v50_introductory_blurb.md`
+  (SHA-256 `cb96f0cb4c6a3f73c0585b152c4b1831462f6ee46f9cf13f3faa02e90330fcb6`).
+  Ratified as committed (RAT-153). New: the header, section 0's reading list, section 6 (the one design; the eight
+  steps; the joint document v1.0 and the register v0.6 with the owner; his decisions of 10 December; how the design
+  is written; step 2 next), section 7's handovers row, section 8 item 0, the lessons and numbers; v49's section 6
+  kept as 6H; the blurb. H-1 v49 (entry 911) is history.
+- Next: the owner reads the joint document and the register; then step 2 (the ZIP requirements). No PC GO.
+- Next numbers: EX_334 (Claude's); entry 921; RAT-160; task T048.
