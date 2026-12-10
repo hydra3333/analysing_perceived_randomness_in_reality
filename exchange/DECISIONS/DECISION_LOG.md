@@ -20275,3 +20275,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the blurb (the BAT rule; RAT-161). Written on Opus 5.5 (records work). H-1 v54 is history.
 - Next: section S1, on Fable (High), on the owner's word. No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 952; RAT-162; task T048.
+
+## 952. 10 December 2026, 19:32 to 19:36 - DESIGN SECTION S1 WRITTEN: THE START OF EVERY COMMAND
+
+- **The owner (19:32): "go"**, having switched the session to Fable 5.2 (confirmed to him before starting).
+- **Written (Fable 5.2, High):** `exchange/Claude_Integrated_Design_S1_Start_Of_Every_Command_v0_1_20261210.md`
+  (SHA-256 `3a7705dec5eab8dc8ac308d0873221244552049e7d9689f74bb8e2cae6259c06`).
+  The first of the ten sections; inside the agreed frame (skeleton v0.3) and baseline v1.1; neither changed. Not
+  approved alone. The code it rests on was read again (`research_command.py`, `tree_lock.py`, `method_flags.py`,
+  `variant_folders.py`); nothing was run or changed.
+- **What it fixes:** the entry points of a tree, each BAT with its Python program, and the few lines an ordinary
+  launcher BAT holds (two "does this file exist" tests, one start); the start order in two halves, before the
+  lock and under it, in the upkeep part; the lock's four states and who clears each; the marker's keys, its life
+  in four steps and what holds at each interruption; the note's form and its six operations, each one whole
+  write, which are the only way any section touches it; the installed record's form and its check, made with
+  `find_variants`, which loads no method's code; what each later section relies on.
+- **Found in the code and used:** a method's fingerprint already covers the helper files it lists, so the
+  installed record needs no separate list of helpers; the updater and the reporting part run inside the job and
+  its lock, so only a job started by the receiving program borrows a lock by key; today's refusals before a
+  command return exit code 2, which the new refusals and STOPs at the start follow.
+- **Three points noted for the final cross-check** (its section 8): the two new command names are S5's to fix;
+  S9 confirms the table of exit codes; the note is kept as a file even when empty.
+- Next: Claude's handover refreshed (entry 953); then section S2, the updater. No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 953; RAT-162; task T048.
