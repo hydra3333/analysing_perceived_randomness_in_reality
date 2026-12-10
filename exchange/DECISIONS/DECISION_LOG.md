@@ -20491,3 +20491,41 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his four reminders; what the two AIs have agreed to cut and keep; the one decision put to
   him; what happens next), the handovers row, the numbers, and the blurb's "NOW" paragraph. H-1 v57 is history.
 - Next numbers: EX_334 (Claude's); entry 961; RAT-162; task T048.
+
+## 961. 10 December 2026, 21:30 to 21:33 - RAT-162: THE OWNER'S YES; THE SIMPLE FRAME (SKELETON v0.4)
+
+- **RAT-162. The owner (21:30):** "YES to Claude's proposed change, and YES to the five accompanying
+  consequences." As he put it to the reviewer: "YES to the proposed change to REQ-05: use the ordinary draw-hole
+  and unsupported-work reconciliation approach following a results repair, rather than automatically
+  recalculating the entire game. Whole-method or whole-game recalculation remains entirely acceptable wherever it
+  is the simpler sound remedy. YES to the five accompanying consequences." It changes his entries 906 and 908 and
+  REQ-05, with REQ-06, 07, 09, 10, 15, 18, 21, 23, 27, 34 and 36 worded to match. **He directed:** proceed with the
+  simpler skeleton, "observing my earlier directions concerning simplicity and the preservation of previously
+  agreed approaches and logic. The skeleton is not a substitute for examining those previous discussions and
+  decisions. Simplicity FIRST. Complexity only where warranted."
+- **The reviewer's turn 5,** `exchange/ChatGPT_Proportionality_Reexamination_Turn_5_20261210.md` (commit
+  `b300acd0`, blob `7c41df2c`): CONCURRENCE with Claude's turn 4, with reading notes ("nothing is made again"
+  means surviving work has passed the ordinary checks; a website discrepancy is a STOP, not proof that the
+  official results changed; Scheduled Tasks off during receiving maintenance; no mandatory recovery ladder).
+- **The owner asked whether S1 and S2 had been revisited with the reviewer in the light of his direction.
+  Claude's answer: not yet.** They are withdrawn as written and are rewritten after the simple frame, each
+  checked against the baseline and the prior decisions.
+- **Written (Fable 5.2, High), after re-reading in full the joint proposals v1.1, the ZIP requirements v0.9 and
+  the baseline's requirements, accepted risks and standing rules:**
+  `exchange/Claude_Integrated_Design_Simple_Frame_v0_4_20261210.md`
+  (SHA-256 `1765bf2dfb00d01045a642815e22cde5333be089839da8b74d122b60bef4da6f`).
+  It replaces skeleton v0.3 and says of itself that it is not a complete description of what was decided. Its
+  section 2 restates every decided approach, REQ-01 to REQ-37, in a sentence or two, marking what the owner
+  changed on 10 December; section 3 is the design in ten points: thin BATs with their Python programs; one start
+  for every ordinary command; the updater's repair; the job's comparison with its last record and the one check
+  that deals with every hole; the reports; retire and reinstate; a release as one folder; one receiver, outside
+  the tree, for installs and copies; checklists in the manual. **One new file per tree
+  (`records\INSTALLED.json`); no note file, no marker file, no new part of the code.** Section 5 names three
+  departures from earlier agreed approaches (the copy runs from a release folder; a backup's facts are read from
+  its contents; the pause keeps no state); section 6 the ratified words that change; section 7 eight short
+  sections in place of ten.
+- **Baseline v1.2** is issued when the reviewer has checked the changed words (the frame's section 6).
+- **A correction:** Claude had told the owner a full remake "costs hours"; the measured figure on the 3900X is
+  872 seconds at 10 workers (ZIP requirements, Z09). The decision did not rest on time.
+- Next: the reviewer checks the simple frame against the baseline and the prior decisions; then v1.2; then S1.
+- Next numbers: EX_334 (Claude's); entry 962; RAT-163; task T048.
