@@ -19815,3 +19815,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Written:** `exchange/Claude_ZIP_Requirements_Consolidated_Candidate_v0_7_20261210.md` (replaces v0.6; differs
   only in Z12, Z20, sections 7 and 9).
 - Next numbers: EX_334 (Claude's); entry 930; RAT-160; task T048.
+
+## 930. 10 December 2026, 15:44 to 15:46 - The transition explained; OWNER DECIDES: the same package versions on every PC
+
+- **The owner (15:44)** asked what "each 3900X tree carries its own history forward from its own backup, with the
+  final release installed before its first job" means. Claude explained it in five plain steps (a last backup; the
+  old folder renamed aside, its tasks off, nothing deleted; a new folder filled from that tree's own backup; the
+  new release installed; only then its first job, with one recalculation), why (PROD's record and OV-1 series kept;
+  the old tree as a fallback; no QA data in PROD), and the alternatives (install in place; start fresh).
+- **The owner (15:46):** "would you mind if i said 2-PC stuff was in from the start ?" **Decided: package versions
+  are pinned, the same on every PC.** Claude's reading, written into Z15: the short list names an exact version of
+  each package and the Python version it was made for; it travels in every release; the one script installs exactly
+  those versions (or brings a tree back to them); upgrading is deliberate, by DEV changing the list and releasing it
+  (no recalculation unless the engine changes); a job warns if its Python or a package differs. This replaces the
+  script's "upgrade to the latest" (entry 836's "install and update" becomes "install or bring to the listed
+  versions"). No two-PC item remains postponed.
+- **Written:** `exchange/Claude_ZIP_Requirements_Consolidated_Candidate_v0_8_20261210.md` (replaces v0.7).
+- Next numbers: EX_334 (Claude's); entry 931; RAT-160; task T048.
