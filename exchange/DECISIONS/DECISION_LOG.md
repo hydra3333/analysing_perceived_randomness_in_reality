@@ -20663,3 +20663,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v61 is history.
 - Next numbers: EX_334 (Claude's); entry 970; RAT-163; task T048.
+
+## 970. 10 December 2026, 22:36 to 22:38 - SECTION S2 REWRITTEN TO THE SIMPLE FRAME: THE RESULTS UPDATER
+
+- **The owner (22:36): "go".** Written on Opus 5.5 (High), as planned:
+  `exchange/Claude_Integrated_Design_S2_The_Results_Updater_v0_2_20261210.md`
+  (SHA-256 `b83280ab3952e0d6219d8f57a779fcd59c0a90a7b193e6541895bd5309bfc21c`).
+  It replaces the withdrawn S2 v0.1 (entry 954). Not approved alone.
+- **What it fixes, in short:** what stays exactly as today; five states of a game's results file and ledger (a true
+  stop; accepted: the ordinary update; a credible file held with its ledger lost, cut short or naming other bytes: a
+  repair comparing every held draw, a difference STOPS, agreement is accepted; no credible file but a trace: a
+  repair; nothing and no trace: the first fill); what a trace and "credible" mean (a `.part-` file or a download is
+  no trace); a repair in six steps with a ledger line `REPAIR` and nothing made up; nothing remade or noted for the
+  repair itself; what the conflict STOP and the repair warning say (the basis of comparison and its limit, never a
+  download, never "nothing changed"; the fresh-PROD remedy named); five earlier accepted files and the newest
+  download kept; exit codes and scope unchanged.
+- **Checked against the prior decisions** (its sections 0 and 9): proposals 2, 3, 8, 16, 21; entries 906, 910, 959;
+  REQ-04, 05, 06, 07, 28, 32, 33 as amended; SF-C01, SF-C02; RAT-162. Two points for the final cross-check (P3, P4).
+- Next: the handover (entry 971); then S3, the research job, on Opus (High). No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 971; RAT-163; task T048.
