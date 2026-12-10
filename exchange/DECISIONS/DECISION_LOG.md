@@ -20144,3 +20144,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Opus 5.5, made after the skeleton reply, and nothing since says otherwise; Claude cannot see the owner's settings
   screen. Claude told him so, asked him to select Fable (High) again, and holds: skeleton v0.2 is not begun.
 - Next numbers: EX_334 (Claude's); entry 947; RAT-161; task T048.
+
+## 947. 10 December 2026, 17:46 to 17:52 - SKELETON v0.2: THE REVIEWER'S EIGHT FINDINGS AND THE BAT RULE ANSWERED
+
+- **The model:** the session showed Fable 5.2 again from 17:46 (the owner switched and asked Claude to confirm);
+  written on Fable 5.2 (High). The owner also said his usage screen has shown no Fable usage for about a week;
+  Claude cannot see his account and pointed him to the Usage page and to support.
+- **Written:** `exchange/Claude_Integrated_Design_Skeleton_v0_2_20261210.md`
+  (SHA-256 `a43762fb0a08a6ac129ae996d0096d90e6111557218d5289e9471832e8800eec`).
+  It replaces v0.1 (a new file; v0.1 stays as the record). All eight findings accepted; section 0 of it says where
+  each is answered.
+- **What changed, in short:** six rules for the whole design (R1 the owner's BAT rule: every BAT has a Python
+  program beside it and holds only what is simple and easy; R2 owed work is always durably written, the successor
+  before the predecessor is cleared; R3 evidence is read before anything is invalidated; R4 a tree is changed from
+  outside only by one receiving program, run from a release with the PC's own Python; R5 one implementation of
+  each thing; R6 what cannot be verified is never approved or guessed). Install and copy become that one
+  receiving program. A release is one complete folder: the ZIP, its checksum, and the start programs
+  (`Install_Release` and `Copy_From_Backup`, each a BAT with its Python program), and trusted DEV-made code checks
+  the checksum and every path before anything of the ZIP is unpacked or run. A missing installed record, or any
+  difference from it, is a STOP. After a repair the reports' inventory must want ALL of that game's ranking
+  reports before the debt is cleared. The job reads every record before any invalidation. The package list sits
+  in the dependency script's Python program. The folder path leaves the reports' staleness test.
+- **The open points:** O1 withdrawn (the lock stays, as ratified; no question for the owner). O2 adopted on the
+  owner's word (entries 945, 946), with the words to amend in REQ-18 set out for both AIs to agree before they are
+  recorded. O5 and O6 changed to the reviewer's STOP. O3, O4, O7, O8, O9, O10 adopted with its qualifications.
+- **Six points new in v0.2 for the reviewer (N1 to N6):** one receiving program run from a release folder; one
+  rule for every start or retirement difference (so retire leaves an entry too); each `on_purpose` entry bound to
+  the record it explains; a copy never touches the receiving tree's `remake_owed`; a remake deletes every stored
+  list of the game; a different release may take over an unfinished install only on the owner's word.
+- **Checked against the code for it:** the job and the updater share one test of an accepted pair
+  (`accepted_last_line`), so a job cannot work a game whose repair is not accepted; a retired method is
+  recalculated up to its retirement.
+- Next: the reviewer checks v0.2 before any section. Handovers are refreshed at skeleton consensus. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 948; RAT-161; task T048.
