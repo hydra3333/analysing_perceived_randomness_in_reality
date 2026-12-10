@@ -328,27 +328,20 @@ def check_results_bytes(raw: bytes, game_id: str, where: str) -> int:
     return profile.first_draw + len(lines) - 2
 
 
-def accepted_last_line(ledger_raw: bytes, master_raw: bytes) -> dict:
-    """A version ledger's last line, once it is shown to be a whole line that names these results bytes.
+def sound_last_line(ledger_raw: bytes) -> dict:
+    """A version ledger's last line, once the ledger is shown to be in form and its last line whole and sound,
+    whatever results bytes that line names.
 
-    ledger_raw: the ledger's bytes.  master_raw: the bytes of the results file beside it.
-    This is the one check of acceptance that the results updater and this reader share (RAT-157 section 2.3 and
-    the build review's R157-B01). The updater writes a ledger line last, after the results file is in place, so
-    a line that is not whole means an update was interrupted: the results are then not accepted by either
-    program, however much of the line survived. In order: the ledger must be ASCII text without a NUL; it must
-    end with a line ending (CRLF), so that a line cut short is never taken for a whole one; its first line must
-    be exactly LEDGER_COLUMNS; it must hold a line after that; its last line must have exactly as many fields;
-    that line's version, first draw, last draw and count must be whole numbers in their plain form, the version
-    at least 1, and its SHA-256 64 lower-case hexadecimal characters; that SHA-256 must be the results bytes';
-    and the first draw, the last draw and the count must be those of the results bytes (the number that begins
-    their first line of draws, the number that begins their last, and how many such lines there are).
-    Returns the last line as {column: text}, for example {'version': '9', 'utc': '2026-12-03T10:41:07+00:00',
-    'action': 'UPDATE', 'master_sha256': 'e4f2...', 'first_draw': '1144', 'last_draw': '1594', 'draw_count':
-    '451', ..., 'note': '21 overlapping draws matched; 0 date warnings'}.
-    Refuses (LedgerFault) each fault above, saying which. Nothing is repaired and nothing is written.
-    Earlier lines are not examined: this is not a check of the ledger's history. That the lines of the results
-    bytes are valid draws running upward by one from the game's first is each caller's own check
-    (check_results_bytes here; the updater's validate_series).
+    ledger_raw: the ledger's bytes.
+    The structural part of the shared check of acceptance (accepted_last_line uses it first): the ledger must be
+    ASCII text without a NUL; it must end with a line ending (CRLF), so that a line cut short is never taken for
+    a whole one; its first line must be exactly LEDGER_COLUMNS; it must hold a line after that; its last line
+    must have exactly as many fields; that line's version, first draw, last draw and count must be whole numbers
+    in their plain form, the version at least 1, and its SHA-256 64 lower-case hexadecimal characters. The
+    results updater's repair continues a ledger only if it passes this (the integrated design, S2 v0.5 section
+    4 step 4, RAT-163); otherwise it replaces the ledger.
+    Returns the last line as {column: text}, as accepted_last_line does. Refuses (LedgerFault) each fault above,
+    saying which. Earlier lines are not examined.
     """
     odd = next(((number, byte) for number, byte in enumerate(ledger_raw, start=1) if byte == 0 or byte > 127), None)
     if odd is not None:
@@ -373,6 +366,29 @@ def accepted_last_line(ledger_raw: bytes, master_raw: bytes) -> dict:
     if int(line['version']) < 1 or not SHA256_FORM.fullmatch(line['master_sha256']):
         raise LedgerFault('its last line does not hold a version of at least 1 and a SHA-256 of 64 hexadecimal '
                           'characters')
+    return line
+
+
+def accepted_last_line(ledger_raw: bytes, master_raw: bytes) -> dict:
+    """A version ledger's last line, once it is shown to be a whole line that names these results bytes.
+
+    ledger_raw: the ledger's bytes.  master_raw: the bytes of the results file beside it.
+    This is the one check of acceptance that the results updater and this reader share (RAT-157 section 2.3 and
+    the build review's R157-B01). The updater writes a ledger line last, after the results file is in place, so
+    a line that is not whole means an update was interrupted: the results are then not accepted by either
+    program, however much of the line survived. First the ledger must pass sound_last_line (its form, and its
+    last line's); then that line's SHA-256 must be the results bytes'; and its first draw, last draw and count
+    must be those of the results bytes (the number that begins their first line of draws, the number that
+    begins their last, and how many such lines there are).
+    Returns the last line as {column: text}, for example {'version': '9', 'utc': '2026-12-03T10:41:07+00:00',
+    'action': 'UPDATE', 'master_sha256': 'e4f2...', 'first_draw': '1144', 'last_draw': '1594', 'draw_count':
+    '451', ..., 'note': '21 overlapping draws matched; 0 date warnings'}.
+    Refuses (LedgerFault) each fault, saying which. Nothing is repaired and nothing is written.
+    Earlier lines are not examined: this is not a check of the ledger's history. That the lines of the results
+    bytes are valid draws running upward by one from the game's first is each caller's own check
+    (check_results_bytes here; the updater's validate_series).
+    """
+    line = sound_last_line(ledger_raw)
     digest = hashlib.sha256(master_raw).hexdigest()
     if line['master_sha256'] != digest:
         raise LedgerFault(f'the results file does not match the last ledger entry: that line names SHA-256 '

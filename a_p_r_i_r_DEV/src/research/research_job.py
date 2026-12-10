@@ -189,13 +189,17 @@ class Job:
         return [state for state in records.workable if state.failed is None]
 
 
-def update_with_the_trees_updater(tree_root: Path, game_id: str) -> None:
+def update_with_the_trees_updater(tree_root: Path, game_id: str) -> list:
     """Fetch new official results for one game into the tree with the tree's own updater, with its default
     window, browser and pause. The updater is loaded here and nowhere else in the engine: a job with
-    --no-update loads nothing of it. Raises whatever the updater raises when it does not finish."""
+    --no-update loads nothing of it. Returns what the updater did, one dict a game (a repair's carries its
+    warning W1, which the job says again at its end); raises whatever the updater raises when it does not
+    finish."""
     from updater import results_updater
+    results = []
     results_updater.cmd_update(Path(tree_root), [game_id], results_updater.DEFAULT_MONTHS_BACK, 'chrome',
-                               results_updater.MIN_PAUSE_SECONDS)
+                               results_updater.MIN_PAUSE_SECONDS, results=results)
+    return results
 
 
 def fetch_new_results(job: Job, game_id: str) -> None:
@@ -213,7 +217,10 @@ def fetch_new_results(job: Job, game_id: str) -> None:
         return
     job.say(f'{game_id}: fetching new official results with the results updater')
     try:
-        job.update(job.settings.tree_root, game_id)
+        done = job.update(job.settings.tree_root, game_id)
+        for result in done or []:
+            if isinstance(result, dict) and result.get('repair_warning'):
+                job.warnings.append(result['repair_warning'])     # said once by the updater; again at the end
     except Exception as fault:                  # whatever stopped the updater must not stop the research
         text = f'{type(fault).__name__}: {fault}'
         job.failed.append(f'{game_id}: the results updater did not finish normally: {text}')
