@@ -19501,3 +19501,40 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   The turn v0.3 stands; the block for the reviewer says this.
 - Next: the owner pastes the block; the reviewer's turn; turns until both concur; then that document.
 - Next numbers: EX_334 (Claude's); entry 916; RAT-160; task T048.
+
+## 916. 10 December 2026, 10:38 to 10:42 - ONE integrated design (the owner); reinstatement decided; the joint draft
+
+- **The reviewer's independent turn** (`exchange/ChatGPT_PhaseD_Owner_Points_A_to_E_Response_v0_1_20261210.md`,
+  commit `9fbe9315`): all 22 working proposals agreed, each with its placement; deletion after a conflict
+  accepted as the owner's recovery instruction; backup reading and the persistent retirement protection dropped;
+  the local retire and reinstate commands agreed, DEV's last word being through an APPROVED RELEASE; additions
+  23 to 26; three qualifications for Claude (a ledger lost while a disputed results file stands; credible
+  recovery evidence, the job's record carrying no tree identity and arriving by a data copy from PROD; the scope
+  of a release's status authority).
+- **THE OWNER'S DECISION (during that turn), on whether a reinstated method counts during the period it was
+  retired: "for simplicity yes."** Same-version reinstatement rescinds the retirement: the original start draw
+  kept, missed draws filled and truthfully labelled as made after the result, both OV-1 series and the affected
+  reports regenerated as if it had not been retired. No history of active intervals. Not to be asked again.
+- **THE OWNER'S DIRECTION (the reviewer's supplement, commit `9b97ccd4`):** "I have become extremely
+  uncomfortable with any concept of separate design phases and wish for one single design phase which takes all
+  of the factors into account and ensure these work well together ...". **ONE integrated design phase for
+  self-repair and the ZIP work; separate D1 and D2 designs are no longer an option** (they remain names for
+  where a responsibility lies). He endorsed the reviewer's seven design acceptance conditions and eight steps:
+  self-repair requirements closed; ZIP requirements finished; one requirements baseline; one design on Fable,
+  reviewed whole and ratified; staged build governed by it; transition; phase E; Python 3.15.3 and research.
+  This supersedes entry 909's proposal (D1 now) and the open question of entries 914 and 915.
+- **Claude (on Fable, at the owner's switch) concurs,** and withdraws its lean to building the in-tree part
+  first: its assessment of entry 909 said nothing in the ZIP work blocked that part, which was wrong in one
+  respect the reviewer found (the job's record does not say which tree made it). On the three qualifications:
+  (1) agreed, as one rule: the STOP depends on the results file alone, whatever the ledger's state; (2) agreed,
+  with one sentence of the reviewer's that Claude cannot place without the dropped bookkeeping (a known
+  retirement, no boundary, no file): the reviewer is asked to name the case or drop it; (3) agreed: a full list
+  in an approved release, only named methods changed, never DEV's draw numbers.
+- **The owner's document, as a draft for the reviewer's concurrence:**
+  `exchange/Claude_Joint_Working_Proposals_And_Plan_Draft_v0_1_20261210.md`: the 26 proposals grouped by
+  subject, each with what it means, the advice, where it is dealt with and its status; the eight steps; the seven
+  conditions; what is not in the list; an appendix for the reviewer. Claude's additions: one numbering in the
+  baseline; the design written in sections with the handover refreshed between them.
+- Next: the reviewer concurs or amends; the document goes to the owner as joint; the register v0.6 (each of the
+  57 rows pointing at a proposal); H-1 v50 at that point (v49's section 8 item 0 is superseded by this entry).
+- Next numbers: EX_334 (Claude's); entry 917; RAT-160; task T048.
