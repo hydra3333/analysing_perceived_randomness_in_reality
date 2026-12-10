@@ -20883,3 +20883,42 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v68 is history.
 - Next numbers: EX_334 (Claude's); entry 984; RAT-163; task T048.
+
+## 984. 10 December 2026, 23:11 - the final cross-check of the whole design (on Fable 5.2); seven sections reissued
+
+- **The owner's "go" (23:05), the session on Fable 5.2,** as his model plan set aside (entry 963). The baseline v1.2,
+  the joint proposals v1.1, the ZIP requirements v0.9, his decisions, the reviewer's reading notes, the frame v0.6
+  and all eight sections were read together; twelve sequences that cross sections were walked; every requirement
+  REQ-01 to REQ-37 was traced to the sections that meet it.
+- **Sixteen findings (C-01 to C-16), none changing the architecture, adding a mechanism or needing a decision from
+  the owner,** each corrected by a new version of the section concerned. The larger ones: the installed record names
+  the backup that software came from by a copy (REQ-20); a list that cannot be reached because of the disk or
+  permissions is a true stop, not damage; an install checks every planned change of status before it changes
+  anything; the start programs need a Python they support, not the release's exact version; a backup's instance
+  word is read from the settings inside it; a replaced ledger starts at version 1 (a simplification); the tests the
+  baseline lists that S8 had not gathered (a restore, a move, the PC kept through a copy, two trees of one role).
+- **The points P1 to P13 are settled** in the cross-check's section 5. One small limit is recorded: a reports folder
+  deleted whole, its record with it, comes back as LAST (`Run_Reports ALL` restores the rest).
+- **Committed (new files; nothing overwritten):**
+  - `exchange/Claude_Integrated_Design_Final_Cross_Check_v0_1_20261210.md`
+    (SHA-256 `cab173ff317cb22debf71b8cb12531fa5177122c6cda12d33290ce1b272b4072`)
+  - `exchange/Claude_Integrated_Design_S1_Start_And_Installed_Record_v0_3_20261210.md`
+    (SHA-256 `1c2721dbff73bfb7440b97528c871c5a4305d31a4ff2a26729ea877e72074c64`)
+  - `exchange/Claude_Integrated_Design_S2_The_Results_Updater_v0_3_20261210.md`
+    (SHA-256 `5f27a5e687dafc9dd5eec3867bca6e74279e55f95d266b030a3aeceb8b035c17`)
+  - `exchange/Claude_Integrated_Design_S3_The_Research_Job_v0_2_20261210.md`
+    (SHA-256 `1cc0efe4c3016a0bf4cd0f52f78be596a74a51404b93506a506c8bb34469afc7`)
+  - `exchange/Claude_Integrated_Design_S4_The_Reports_v0_2_20261210.md`
+    (SHA-256 `5d496e49903ec520f5f3568167593c57528acbf114c2fc952a650cf4d879b514`)
+  - `exchange/Claude_Integrated_Design_S6_Settings_Names_Backups_Environment_v0_2_20261210.md`
+    (SHA-256 `715c40d6b84787aedc262b3c060dda7a15847a05935efbc55a8bf4d73f8f5288`)
+  - `exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_2_20261210.md`
+    (SHA-256 `07e5d1d969d86abf54ed5744b653f061187d72b0c517bbcd8e2cf5605bfa835c`)
+  - `exchange/Claude_Integrated_Design_S8_Messages_First_Install_Build_Tests_v0_2_20261210.md`
+    (SHA-256 `c4a9ce84b1bc9d90b7658a64610791ec9574ad829b69a523ba0ff2462a70b4cd`)
+- **THE DESIGN IS NOW:** the frame v0.6; S1 v0.3; S2 v0.3; S3 v0.2; S4 v0.2; S5 v0.1; S6 v0.2; S7 v0.2; S8 v0.2.
+  The earlier versions of the reissued sections (entries 968 to 982) are history. S5 is unchanged.
+- **Not yet reviewed by the reviewer. Next:** its whole-design review, against the baseline and the prior decisions
+  and not the frame alone; then the owner is asked to ratify (RAT-163 is free) before any build. No code is
+  written; nothing is authorised on any PC. The Fable task is finished: the build returns to Opus (High).
+- Next numbers: EX_334 (Claude's); entry 985; RAT-163; task T048.
