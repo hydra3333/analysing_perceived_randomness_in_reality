@@ -20633,3 +20633,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v60 is history.
 - Next numbers: EX_334 (Claude's); entry 968; RAT-163; task T048.
+
+## 968. 10 December 2026, 22:31 - SECTION S1 REWRITTEN TO THE SIMPLE FRAME: THE START OF EVERY COMMAND
+
+- **Written (Opus 5.5, High, as planned):**
+  `exchange/Claude_Integrated_Design_S1_Start_And_Installed_Record_v0_2_20261210.md`
+  (SHA-256 `ae4a649edf1607464f0fdea280f9d502ad2be1a4183f1b559fa747e3ca1ee483`).
+  It replaces the withdrawn S1 v0.1 (entry 952). Not approved alone.
+- **What it fixes, in short:** the entry points (each BAT with its Python program; a launcher BAT only finds the
+  tree's Python, starts its program and passes the exit code on); the start of every ordinary command in six steps
+  (settings, own Python, the lock, the installed software against its record, the environment, the game
+  definitions; a backup makes the first three); the lock unchanged; the installed record (what it holds; only the
+  receiver writes it; the check, made without loading any method's code, is a STOP if it is missing or anything
+  differs; DEV keeps today's checks); the true stops and what is never deleted.
+- **Checked against the prior decisions** (its sections 0 and 7): the owner's BAT rule; proposals 7, 13, 14 and 17;
+  Z05; REQ-04, 11, 20, 21, 22, 28, 29, 30; SF-C01; RAT-162 (no note, marker or pending state). Its section 6 says
+  what the other sections rely on; section 8 two points for the final cross-check.
+- Next: the handover (entry 969); then S2, the updater, on Opus (High). No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 969; RAT-163; task T048.
