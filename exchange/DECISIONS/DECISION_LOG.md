@@ -20298,3 +20298,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   S9 confirms the table of exit codes; the note is kept as a file even when empty.
 - Next: Claude's handover refreshed (entry 953); then section S2, the updater. No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 953; RAT-162; task T048.
+
+## 953. 10 December 2026, 19:36 - H-1 v56 installed (RAT-153), after design section S1
+
+- **Claude's handover refreshed** after section S1, as the agreed process asks:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v56.md`
+  (SHA-256 `37aa60320387ee78b605fce8d9cf86f8485baa7e9b2a5c2f038a7cf5225081f9`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v56_introductory_blurb.md`
+  (SHA-256 `33a161ba8661cc0bd93c7d8853fd5c20075fa449c727a2c9afa88435675e0df3`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the block "THE SECTIONS WRITTEN SO FAR" at
+  the head of section 6, the handovers row, the numbers. All else is H-1 v55's. H-1 v55 is history.
+- Next numbers: EX_334 (Claude's); entry 954; RAT-162; task T048.
