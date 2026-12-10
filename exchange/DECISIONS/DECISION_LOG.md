@@ -19855,3 +19855,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   has." Confirmed as written in Z15 (entry 930): running the one dependency script installs, or brings a tree to,
   the exact versions in DEV's list as carried by the tree's release. No change to the candidate v0.9.
 - Next numbers: EX_334 (Claude's); entry 933; RAT-160; task T048.
+
+## 933. 10 December 2026, 15:56 to 15:58 - How an update works, explained; status per method (variant) confirmed
+
+- **The owner (15:56)** asked whether updating is "as simple as installer in zip from DEV checks everything in the
+  zip to see if it's a version allowed to be installed and then checks the target and then installs". Claude: yes;
+  in order: approve and make the release in DEV; check the ZIP against its separate checksum, then unpack it outside
+  every tree; start its installer for one target; it checks approvals against bytes, then the target (kind, lock,
+  last release), shows the plan, takes the lock, backs up, installs, reconciles statuses, records what the tree
+  holds; the tree's own job runs without fetching; a half-finished install leaves the tree locked (Z02 to Z06).
+- **The owner (15:57):** status kept per method (family/variant) "is fine by me". A whole family may be offered
+  as a convenience in the design.
+- **Noted for the design:** when a release brings a changed package list, the installer either runs the dependency
+  script itself (Claude's lean: one step fewer for the owner) or tells the owner to run it.
+- Next numbers: EX_334 (Claude's); entry 934; RAT-160; task T048.
