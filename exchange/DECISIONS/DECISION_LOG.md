@@ -21103,3 +21103,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused confirmation of these changes; then the owner is asked to ratify (RAT-163), with
   the one acceptance and the two readings. No code is written; nothing is authorised on any PC.
 - Next numbers: EX_334 (Claude's); entry 991; RAT-163; task T048.
+
+## 991. 11 December 2026, 00:24 - H-1 v73 installed (RAT-153), after the confirmation review
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v73.md`
+  (SHA-256 `e3523fe03b61dabad38eca546eda6d4866fd42818c427068175e4bdd67bb3db1`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v73_introductory_blurb.md`
+  (SHA-256 `81bb6bfa083b28e0ccddd6c9de7f98cbb47f3f214616fbd297fcc0484ed1ebf1`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v72 is history.
+- Next numbers: EX_334 (Claude's); entry 992; RAT-163; task T048.
