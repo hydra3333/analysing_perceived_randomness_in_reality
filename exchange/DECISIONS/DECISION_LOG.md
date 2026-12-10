@@ -20757,3 +20757,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v64 is history.
 - Next numbers: EX_334 (Claude's); entry 976; RAT-163; task T048.
+
+## 976. 10 December 2026, 22:51 to 22:52 - SECTION S5 WRITTEN TO THE SIMPLE FRAME: RETIRE AND REINSTATE
+
+- **The owner (22:51): "go".** Written on Opus 5.5 (High), as planned:
+  `exchange/Claude_Integrated_Design_S5_Retire_And_Reinstate_v0_1_20261210.md`
+  (SHA-256 `b47e2f2f059ed5aa8032425fc4f985ec0358c2a85deed0e481783a8f88203e24`).
+  Not approved alone.
+- **What it fixes, in short:** `Retire_Method` and `Reinstate_Method` in every tree, each a thin BAT with its Python
+  program, naming a method or a family, with `--show`; retire: installed methods only, each game's next draw, a game
+  with no results deferred, unreadable results refused, an unchanged valid state kept, otherwise a backup then the
+  file written whole (a garbled file settled); reinstate: a backup then the file removed, the start untouched; the
+  closing words (this tree only; the next release may change it; what the next job will do; in DEV, commit); the
+  status files outside every fingerprint; the next job and a release doing the rest, a release through the same code.
+- **Checked against the prior decisions** (its sections 0 and 4): proposals 11, 23; entries 910, 913, 916, 933;
+  Z06; REQ-13, 14, 15, 20 as amended; SF-C03; the baseline's appendix D note 5. One point for the final cross-check
+  (P8).
+- Next: the handover (entry 977); then S6, settings, names, backups and the environment, on Opus (High).
+- Next numbers: EX_334 (Claude's); entry 977; RAT-163; task T048.
