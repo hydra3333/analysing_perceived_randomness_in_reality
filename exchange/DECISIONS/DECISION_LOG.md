@@ -19538,3 +19538,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer concurs or amends; the document goes to the owner as joint; the register v0.6 (each of the
   57 rows pointing at a proposal); H-1 v50 at that point (v49's section 8 item 0 is superseded by this entry).
 - Next numbers: EX_334 (Claude's); entry 917; RAT-160; task T048.
+
+## 917. 10 December 2026, 11:32 to 11:32 - The owner: the design in sections, with overarching continuity
+
+- **The owner (11:32)** on the joint draft: "really good." **Yes to writing the integrated design in sections
+  with the handover refreshed between them, "as long as there is exceptionally good overarching continuity
+  across all sections, one of the high risks is one part of design not properly taking into account another part
+  of the design."** He is considering Fable at its extra effort setting for the design, regardless of usage, and
+  asked Claude's view. He will read the joint document and the register after the reviewer has had its say.
+- **Claude's answer (a process proposal for step 4, not yet agreed with the reviewer):** continuity comes from
+  structure more than from the effort setting. (1) A short whole-system spine written first: every shared
+  mechanism defined once (how a tree knows its own record; the note of owed work; the list of methods active or
+  retired; a release's identity; the warnings), with the rules every section obeys. (2) Each section says which
+  shared mechanisms it uses and what it assumes of the others. (3) One table of every command against every
+  shared mechanism, re-checked whenever a section is added, beside the requirements table. (4) A last pass that
+  reads the whole in one sitting and walks faults that cross sections on purpose (an install interrupted, then a
+  job; a data copy, then a lost flag; a local retire, then a release). (5) The design text itself committed
+  after each section, so the next session reads the text and not a summary. (6) The reviewer's whole-design
+  review. The extra setting: worth it for the spine and the last pass above all; the owner may use it throughout.
+- Next: the owner pastes entry 916's block to the reviewer, unchanged.
+- Next numbers: EX_334 (Claude's); entry 918; RAT-160; task T048.
