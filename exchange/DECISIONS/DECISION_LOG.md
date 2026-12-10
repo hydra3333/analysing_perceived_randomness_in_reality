@@ -20716,3 +20716,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   cross-check (P5, P6).
 - Next: the handover (entry 973); then S4, the reports, on Opus (High). No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 973; RAT-163; task T048.
+
+## 973. 10 December 2026, 22:48 - H-1 v64 installed (RAT-153), after a design section
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v64.md`
+  (SHA-256 `b79c5d202abe33575ae8b5649e389bccbe6acea682105bd8731e83f79b0112ed`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v64_introductory_blurb.md`
+  (SHA-256 `3e99ac7f3f2557b01a1fa55e3f57dde6342e343b6da816aaf0b5fb46722699fe`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
+  happens next), the handovers row, the numbers. H-1 v63 is history.
+- Next numbers: EX_334 (Claude's); entry 974; RAT-163; task T048.
