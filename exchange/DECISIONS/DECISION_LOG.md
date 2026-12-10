@@ -19925,3 +19925,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   handovers row, section 8 item 0, lessons, numbers; v51's section 6 kept as 6H; the blurb. H-1 v51 is history.
 - Next: the owner's appraisal and GO for step 3; then the prompt for Fable (High). No PC GO.
 - Next numbers: EX_334 (Claude's); entry 937; RAT-160; task T048.
+
+## 937. 10 December 2026, 16:16 - The owner's appraisal of the ZIP defaults: 1 to 3 agreed; 4 and 5 explained
+
+- **The owner (16:16):** "1 agreed 2 agreed 3 agreed" (ZIP v0.9 section 9: the i5's PROD fresh; the 3900X's QA
+  and PROD fresh; names not identities, the PC on each computed line, the same package versions). On 4: "if do not
+  understand, is some sort of recovery not from backup or do you mean recovery from a broken install in which case
+  yes or even revert using a backup ?" On 5: "what does it mean in practise ?"
+- **Claude explained:** 4 covers any unhealthy tree, whatever the cause; every remedy stays open (self-repair, the
+  same release again, reverting to the tree's own backup), and a brand-new empty tree that fills itself is one more
+  choice that may be taken first, with no obligation to try the others before it. 5: the updater keeps every
+  download (`source_data\grabs`) and every pre-update results file (`source_data\backups`) for ever today; after
+  the change it deletes downloads once a later update of that game is accepted (keeping one behind an unresolved
+  STOP), keeps only the last few earlier results files per game, and never touches backup ZIPs. Answers awaited.
+- Next numbers: EX_334 (Claude's); entry 938; RAT-160; task T048.
