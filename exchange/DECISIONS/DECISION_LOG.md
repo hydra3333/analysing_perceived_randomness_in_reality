@@ -19618,3 +19618,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   kept as 6H; the blurb. H-1 v49 (entry 911) is history.
 - Next: the owner reads the joint document and the register; then step 2 (the ZIP requirements). No PC GO.
 - Next numbers: EX_334 (Claude's); entry 921; RAT-160; task T048.
+
+## 921. 10 December 2026, 14:04 to 14:07 - The owner's last observations; joint document v1.1; register v0.7
+
+- **The owner read the joint document v1.0 and the register v0.6** (with the reviewer, after entry 920; its record
+  in H-2 v52 section 6AG.5, commit `77ea06e4`, blurb `114f9e93`) and gave his LAST observations: (1) a tree is
+  not its role: several independent trees may share a role, even on one PC, and may be moved; he would consider
+  the computer name and the normalised full root path as a location, with a common check for a change; in his
+  words: "ID changing is normal and no reason to discard perfectly good calcs and reports" and "There is little
+  point maintaining a separate permanent identity merely because we can, if it serves no worthwhile purpose"
+  (for a UUID and for a location identifier alike); the choice is for the ZIP requirements; (2) an ordinary run
+  notices missing or changed software and never installs; his authorised install of an approved release from DEV
+  is exactly where DEV prevails (proposal 13 now "both"); (3) proposal 20 concerns a fresh, empty tree only, not
+  a moved, copied or restored one; (4) damaged or conflicting files kept aside must not pile up unexamined.
+- **The reviewer's candidate v1.1** (commit `cc2d6d1b`,
+  `exchange/ChatGPT_Joint_Working_Proposals_And_Integrated_Plan_Reviewed_Candidate_v1_1_20261210.md`) took these
+  in (proposals 6, 13, 16, 20, 24; a paragraph on role, tree and location) and listed the register amendments
+  (its appendix B): proposal 16 = no accumulating archive of damaged files, existing backups and the updater's
+  saved files used where sufficient, minimal evidence for an unresolved fault with an explicit end to its keeping.
+- **Claude (Opus 5.5) confirmed every change; consensus.** Two notes added for the requirements still to come
+  (joint v1.1, appendix C): (1) proposal 24: on today's evidence the only thing that asks whether a record is this
+  tree's own is putting back a lost start or retirement draw (proposals 9, 10), so a location change might need to
+  do no more than make that one step warn until a job has run at the new location; (2) proposal 16: the updater's
+  earlier results files (`source_data\backups`) are also its sign that a tree has a history (a first fill is
+  refused when one exists without a results file), so any simpler keeping of them must keep such a sign or drop
+  it plainly. Checked in `src/updater/results_updater.py`: every download and every pre-update results file is
+  kept and never written over; a grab is not a sign of history.
+- **ISSUED:** `exchange/Joint_Working_Proposals_And_Integrated_Plan_v1_1_20261210.md` (replaces v1.0) and the
+  register v0.7 (`exchange/Claude_Self_Repair_Risk_Register_v0_7_20261210.md` and its `.xlsx`, one script,
+  `/home/claude/xl/make_v07.py` on `reg_v07_data.py`): all 57 rows and 26 proposals kept; proposal 16 now also
+  answers rows 49 and 56; rows 33 and 44 "both"; counts derived from the data: in each tree 18, moving between
+  trees 3, both 8, no new work 28; no row without a proposal; the workbook recalculated with no errors; the owner's
+  name in no metadata. **Step 1 of the eight steps is complete.**
+- Next: both AIs refresh their handovers (the owner's request); the reviewer's focused verification of v1.1 and
+  v0.7; the owner decides when step 2 (the ZIP requirements, resumed) begins. No design, no code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 922; RAT-160; task T048.
