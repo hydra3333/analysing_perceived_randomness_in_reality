@@ -20851,3 +20851,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v67 is history.
 - Next numbers: EX_334 (Claude's); entry 982; RAT-163; task T048.
+
+## 982. 10 December 2026, 23:02 to 23:04 - SECTION S8 WRITTEN; ALL EIGHT SECTIONS OF THE DESIGN WRITTEN
+
+- **The owner (23:02): "go".** Written on Opus 5.5 (High), as planned:
+  `exchange/Claude_Integrated_Design_S8_Messages_First_Install_Build_Tests_v0_1_20261210.md`
+  (SHA-256 `0035c954eea6e325623c64c651520407658d2b5981721042230ca31725ad1ced`).
+  Not approved alone.
+- **What it fixes, in short:** six kinds of numbered warning and which make a run not clean; the exit codes (today's
+  kept; the receiver's 0, 2, 5 and the new 6, paused, and 7, failed after a change); the first install step by step
+  (DEV from Git with its settings rewritten and one recalculation; `Make_Release`; the 3900X's QA, then PROD, and the
+  i5's PROD, each fresh, the old trees renamed aside and kept); what changes in which files; three build stages (B1
+  in each tree, B2 between trees, B3 the owner's live OZLOTTO exercise); the tests gathered from every section; the
+  manual's contents; what is not required and what is postponed.
+- **Checked against the prior decisions** (its sections 0 and 7): proposals 15, 21, 22, 26; Z09, Z18, Z19, Z20;
+  entries 931, 937, 938; REQ-24, 32, 35, 36, 37 as amended; SF-C06; the plan's step 5. Two points for the final
+  cross-check (P12, P13).
+- **All eight sections are now written** (S1 entry 968, S2 970, S3 972, S4 974, S5 976, S6 978, S7 980, S8 982).
+- Next: the handover (entry 983); then the final cross-check of the whole design on Fable (the owner is asked to
+  switch first); then the reviewer's whole-design review; then the owner's ratification. No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 983; RAT-163; task T048.
