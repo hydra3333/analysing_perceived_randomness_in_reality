@@ -21062,3 +21062,44 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v71 is history.
 - Next numbers: EX_334 (Claude's); entry 990; RAT-163; task T048.
+
+## 990. 11 December 2026, 00:24 - the reviewer's confirmation review; WD-B11 and WD-B12 made
+
+- **The reviewer's confirmation and proportionality check** (its commit `9710aa88`, relayed by the owner at 00:21):
+  `exchange/ChatGPT_Design_Confirmation_And_Proportionality_Check_20261211.md`. CONDITIONAL CONCURRENCE. WD-B07 to
+  WD-B10 PASS. Claude's X-01 and X-02 accepted after its own examination of the code, the manual and the earlier
+  decisions; X-04, X-05 and X-07 to X-12 accepted; X-03 and X-06 accepted subject to two wording corrections. Its
+  further check of command continuity and of scope creep found no further lost command and no material
+  unnecessary complexity. It recommends bounded corrections and a focused confirmation, not another broad round.
+- **WD-B11, accepted (entry 913 settles it: "the same in both: untouched"):** a release's reason is used only where
+  an install itself makes a retirement or settles a garbled file; a method validly retired in both keeps its
+  boundaries in every game and its own reason; no install changes a reason alone. The claim "the same reason in
+  every tree" is removed.
+- **WD-B12, accepted (entry 402, REQ-17):** two scopes, one fingerprint code. DEV's approval covers every root file a
+  release ships, the manual and the example settings files included, and a release is checked against it before
+  anything is applied; the check at the start of a command covers what runs. No second mark and no further record.
+- **Three of the reviewer's readings written into the sections:** the engine-wide refusal is a check beforehand, not a
+  transaction; the comparison tool's five allowances stay as they are; the proof passes only by the manual's
+  criteria in full, and no allowance is widened to obtain SAME.
+- **Committed (new files; nothing overwritten):**
+  - `exchange/Claude_Confirmation_Response_WD_B11_B12_v0_1_20261211.md`
+    (SHA-256 `c1bcd0467ebdb18a32f18db63ee58f524f755f4ebd098663928a98819ddddebb`)
+  - `exchange/Claude_Integrated_Design_S1_Start_And_Installed_Record_v0_5_20261211.md`
+    (SHA-256 `dd500c99be4f12b9ee0db4097e92db37b968dbf29708d0e1baf83204e91c395e`)
+  - `exchange/Claude_Integrated_Design_S3_The_Research_Job_v0_5_20261211.md`
+    (SHA-256 `7aff16b90131a69f136c4436d29fdebf3d32eecb3219c8e33a871db282947831`)
+  - `exchange/Claude_Integrated_Design_S5_Retire_And_Reinstate_v0_4_20261211.md`
+    (SHA-256 `d532a10287878557672b9d16be6fef8fa3f418749065e131a34e36e87259c727`)
+  - `exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_5_20261211.md`
+    (SHA-256 `894506e76db744a6043294522b778bf6bedaf091bf3ecece694af0580cc20307`)
+  - `exchange/Claude_Integrated_Design_S8_Messages_First_Install_Build_Tests_v0_5_20261211.md`
+    (SHA-256 `2fc01b11c11393c2830072042bee36ddfafdd6198c88e95ddcc911af423dc117`)
+  - `exchange/Claude_Integrated_Design_Final_Cross_Check_v0_4_20261211.md`
+    (SHA-256 `2a9c2fc4cabc42a5d6c1156614abd5944d7a6c8c257bee5e54e9ceb8c7ac9a21`)
+- **THE DESIGN IS NOW:** the frame v0.6; S1 v0.5; S2 v0.5; S3 v0.5; S4 v0.4; S5 v0.4; S6 v0.3; S7 v0.5; S8 v0.5;
+  the cross-check v0.4. Earlier versions are history.
+- **The reviewer's handover H-2 v62** (its commits `5293e3e5`, `18526ba3`) is recorded on the continuity page; H-2
+  v61 and earlier are history.
+- **Next:** the reviewer's focused confirmation of these changes; then the owner is asked to ratify (RAT-163), with
+  the one acceptance and the two readings. No code is written; nothing is authorised on any PC.
+- Next numbers: EX_334 (Claude's); entry 991; RAT-163; task T048.
