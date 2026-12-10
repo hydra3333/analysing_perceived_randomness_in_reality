@@ -20018,3 +20018,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   unchanged in substance, with the four notes folded in, as the ratified baseline (RAT-160) in `doc/`. Then the
   prompt for **Fable (Extra)** before the whole-system skeleton, which the reviewer examines before any section.
 - Next numbers: EX_334 (Claude's); entry 941; RAT-160; task T048.
+
+## 941. 10 December 2026, 16:46 - H-1 v53 installed (RAT-153), at the step-3 checkpoint
+
+- **Claude's handover refreshed** at the checkpoint, as the owner asked both AIs:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v53.md`
+  (SHA-256 `43308af06259756c3e41e814bbf2a0c85101ffef76d83fb24257499002664b4e`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v53_introductory_blurb.md`
+  (SHA-256 `2528b0864c735f9de24942af51b4dfa3ba909208dbd5240471e13e676a17fb41`).
+  Ratified as committed (RAT-153). New: the header, section 0's reading list, section 6 (the baseline agreed by
+  both AIs and awaiting the owner; what the merging found; how step 4 begins; the model prompts), section 7's
+  handovers row, section 8 item 0, lessons, numbers; v52's section 6 kept as 6H; the blurb. H-1 v52 is history.
+- Next: the owner's approval of the baseline and his word for step 4; then the prompt for Fable (Extra). No PC GO.
+- Next numbers: EX_334 (Claude's); entry 942; RAT-160; task T048.
