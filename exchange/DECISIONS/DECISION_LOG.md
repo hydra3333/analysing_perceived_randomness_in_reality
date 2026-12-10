@@ -19558,3 +19558,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   review. The extra setting: worth it for the spine and the last pass above all; the owner may use it throughout.
 - Next: the owner pastes entry 916's block to the reviewer, unchanged.
 - Next numbers: EX_334 (Claude's); entry 918; RAT-160; task T048.
+
+## 918. 10 December 2026, 11:35 to 11:35 - The owner decides how the integrated design is to be written
+
+- **THE OWNER'S DECISIONS (11:35), for step 4 (the one integrated design):** (1) Fable at its extra effort
+  setting for **the opening skeleton and the final cross-check**; Fable (High) for the sections between.
+  (2) **Yes to the reviewer looking at the skeleton before the sections are written:** "an early check of the
+  whole design's frame, not approval of one part". With entry 917: the design is written in sections, the
+  handover refreshed between them, under the continuity measures of entry 917 (the skeleton first; each section
+  declaring what it uses and assumes; one table of commands against shared mechanisms; a last pass in one
+  sitting walking faults that cross sections; the text committed after each section; the whole-design review).
+- The reviewer is told in the block of this entry, and asked to concur with the process or improve it.
+- Next: the owner pastes the block; the reviewer's turn on the joint draft (entry 916) and on this process.
+- Next numbers: EX_334 (Claude's); entry 919; RAT-160; task T048.
