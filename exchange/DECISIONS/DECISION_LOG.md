@@ -20079,3 +20079,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer examines the skeleton before any section is written; then the sections, on Fable (High),
   committed one by one. The Fable (Extra) task is finished. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 944; RAT-161; task T048.
+
+## 944. 10 December 2026, 17:13 - H-1 v54 installed (RAT-153), after the design skeleton
+
+- **Claude's handover refreshed** after the skeleton, as the agreed process asks:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v54.md`
+  (SHA-256 `d64caa5ae2c7ba5118790019ffa2acfbc642efc20bdbac84f506d9a0c31b062b`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v54_introductory_blurb.md`
+  (SHA-256 `ff9508b73b66c14161b6647b30cfc14919a4f095d2dc52fbd0cc3ae80c5275e6`).
+  Ratified as committed (RAT-153). New: the header, section 0's reading list, section 6 (the baseline ratified,
+  RAT-160; the skeleton, its shape, the code facts it rests on, its two points for the owner, what happens next,
+  the model prompts), section 7's handovers row, section 8 item 0, lessons, numbers; v53's section 6 kept as 6H;
+  the blurb. H-1 v53 is history.
+- Next: the reviewer's examination of the skeleton; then, on Fable (High), the reply and the sections. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 945; RAT-161; task T048.
