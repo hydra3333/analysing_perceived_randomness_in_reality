@@ -21176,3 +21176,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v73 is history.
 - Next numbers: EX_334 (Claude's); entry 995; RAT-164; task T048.
+
+## 995. 11 December 2026, 01:25 - BUILD B1 BEGUN ON THE OWNER'S GO: batch 1 (S5, S4, S2) committed for review
+
+- **The owner (00:36):** "can you get as much coding as is reasonably possible tonight so that when I arise in the
+  morning a decent size chunk or more of it is done that can be reviewed by chatgpt ?"; (00:38) "if there is more
+  coding after B1 please feel free to commence them as well." His GO for writing and committing code only: nothing
+  is run on his PC, no lottery website is contacted, nothing is installed. Written on Opus 5.5 (High).
+- **Three commits into `a_p_r_i_r_DEV/` on main, each with its own tests:** `848ed8f6` S5 retire and reinstate
+  (`Retire_Method.bat`, `Reinstate_Method.bat`, `src/research/method_status.py`); `e17c0cc2` S4 items 1 and 2 (a
+  moved tree's ranking reports stay current; a lost record of what was asked for); `6ca3c129` S2 the updater's
+  repair (five states, the comparison and its STOP, the ledger continued or written afresh, warning W1, the
+  tidying; `research.reader.sound_last_line` split out of the shared check). The whole suite passed here after S5
+  (1272) and after S2 (1283), on Python 3.13 in the cloud workspace; not yet on the owner's PC.
+- **The note for the reviewer:** `exchange/Claude_Build_B1_Batch_1_Note_v0_1_20261211.md`
+  (SHA-256 `923aeb2eeeae3c9da1ba7f9e7b24aa1bc6184724ee4b586d24843be5861c05df`):
+  how the work was shaped, nine choices made while coding, the 13 existing tests changed to the ratified behaviour
+  and why, and what is not yet done (S4 item 3, S1, S3, S6, S7, the manual).
+- **The reviewer's handover H-2 v64** (its commits `f8b7c783`, `9b13da1d`) is recorded on the continuity page.
+- Next numbers: EX_334 (Claude's); entry 996; RAT-164; task T048.
