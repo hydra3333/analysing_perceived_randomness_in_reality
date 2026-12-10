@@ -48,6 +48,7 @@ Which of the project's own modules it uses
     research.reader           results_on_file, results_paths: the accepted results' version and last draw now,
                               and the version ledger
     research.research_job     GAMES, JOB_LOG
+    research.settings         pc_name: this PC's name, which a line made again here records
     research.settings         SettingsRefused
     research.tree_lock        enter_tree (the folder is the DEV tree its settings say), LOCK_NAME, RECORDS_FOLDER
     research.variant_folders  how a method's folder is known (its declaration or its method.py)
@@ -84,9 +85,11 @@ FORECASTS, SCORES, PREVAILING, EXPLORATORY = 'forecasts', 'scores', 'prevailing 
 ALLOWED_DIFFERENCES = (
     ('TIME', (FORECASTS, SCORES), 'envelope.time', 'any value',
      'the clock time at which the line was computed: a line made again is made later. Nothing reads it.'),
-    ('COMPUTED_IN', (FORECASTS, SCORES), 'envelope.computed_in', "may become this tree's own role and folder",
-     'which tree computed the line: a line made again is computed in this tree. A line the backup has from '
-     'another tree (after Copy_From_PROD data DEV) may become this tree\'s, never another\'s.'),
+    ('COMPUTED_IN', (FORECASTS, SCORES), 'envelope.computed_in',
+     "may become this tree's own role, folder and PC",
+     'which tree and PC computed the line: a line made again is computed in this tree, on this PC (the PC was '
+     'added by the integrated design, S3 v0.5, RAT-163; nothing else about the line may differ). A line the '
+     'backup has from another tree (after Copy_From_PROD data DEV) may become this tree\'s, never another\'s.'),
     ('RESULTS_FILE', (FORECASTS, SCORES), 'envelope.results_version and envelope.results_sha256',
      'may change from a version the game\'s version ledger records to the version on file now, never to another',
      'which version of the accepted results file the line was computed with: a line made again is computed with '
@@ -123,7 +126,8 @@ class ThisTree:
     """What the allowed differences of one game are judged against.
 
     computed_in: this tree's own, as a line computed here records it, for example {'role': 'DEV', 'tree_root':
-    'E:\\...\\a_p_r_i_r_DEV'}.  results_now: (version, SHA-256) of the game's accepted results on file now.
+    'E:\\...\\a_p_r_i_r_DEV', 'pc': '3900X'}.
+    results_now: (version, SHA-256) of the game's accepted results on file now.
     results_known: every (version, SHA-256) the game's version ledger records, the one now included.
     last_draw: the last draw of the accepted results on file now.
     """
@@ -561,6 +565,7 @@ def compare(tree_root: Path, backup_name: str, say=None) -> int:
     Returns EXIT_SAME, EXIT_DIFFERENT or EXIT_REFUSED.
     """
     from research.research_job import GAMES, JOB_LOG
+    from research.settings import pc_name
     from research.windows_text import say_line
     say = say or say_line
     from research.settings import SettingsRefused
@@ -574,7 +579,7 @@ def compare(tree_root: Path, backup_name: str, say=None) -> int:
                           f'this comparison when it has finished.')
         path = tree_tools.find_backup(settings, 'DEV', backup_name)
         names = set(tree_tools.check_backup(path, settings, 'DEV'))
-        computed_here = {'role': settings.role, 'tree_root': str(root)}
+        computed_here = {'role': settings.role, 'tree_root': str(root), 'pc': pc_name()}
         say(f'COMPARE SCIENCE WITH BACKUP - the DEV tree at {root} - the backup {path}')
         say('Read-only: nothing is written. Every field of every record is compared exactly, by type as well as '
             'value, except these, each only as its rule says:')

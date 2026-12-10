@@ -7,6 +7,7 @@ the reviewer's PROOF-C01 to PROOF-C03.)
 """
 import contextlib
 import io
+import tempfile
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -215,6 +216,49 @@ class ComputedIn(ProofCase):
         fx.alter_list_line(list_path(self.dev, 'forecasts'), 2, lambda line: line['envelope'].update(
             computed_in={'role': 'DEV', 'tree_root': 'X:\\elsewhere_DEV'}))
         self.assert_different(made, 'envelope.computed_in')
+
+
+class ThePC(unittest.TestCase):
+    """The PC on each line (the integrated design, S3 v0.5 section 5; the reviewer's reading of X-01): a line made
+    again may gain this PC beside this tree's role and folder; nothing else about it may differ."""
+
+    HERE = proof.ThisTree({'role': 'DEV', 'tree_root': 'E:\\DEV', 'pc': '3900X'}, (1, 'a' * 64),
+                          frozenset({(1, 'a' * 64)}), last_draw=1600)
+
+    @staticmethod
+    def score(computed_in: dict) -> dict:
+        """An invented score line whose envelope names where it was computed."""
+        return {'line': 'SCORE', 'content': {'target': 1600}, 'content_digest': 'd' * 64,
+                'envelope': {'results_version': 1, 'results_sha256': 'a' * 64, 'computed_in': computed_in,
+                             'time': '2026-11-28T01:00:00Z'}}
+
+    def test_an_old_line_made_again_gains_this_pc(self):
+        old = self.score({'role': 'DEV', 'tree_root': 'E:\\DEV'})
+        new = self.score({'role': 'DEV', 'tree_root': 'E:\\DEV', 'pc': '3900X'})
+        self.assertEqual(proof.differences(proof.SCORES, old, new, self.HERE), ([], ['COMPUTED_IN']))
+
+    def test_another_pc_is_a_difference(self):
+        old = self.score({'role': 'DEV', 'tree_root': 'E:\\DEV'})
+        new = self.score({'role': 'DEV', 'tree_root': 'E:\\DEV', 'pc': 'I5-4670'})
+        self.assertEqual(proof.differences(proof.SCORES, old, new, self.HERE)[0], ['envelope.computed_in.pc'])
+
+    def test_a_line_computed_in_a_job_records_the_pc_and_old_lines_are_still_read(self):
+        from research.settings import pc_name
+        from research.variant_lists import variant_list_paths
+        with tempfile.TemporaryDirectory() as folder:
+            case = fx.JobCase()
+            case.root = Path(folder).resolve()
+            tree = case.tree()
+            self.assertEqual(fx.run_job(tree)[0], 0)
+            line = fx.list_lines(tree, 'E_901', 'TOY_A_V1', 'scores')[-1]
+            self.assertEqual(line['envelope']['computed_in']['pc'], pc_name())
+            for position in range(len(fx.list_lines(tree, 'E_901', 'TOY_A_V1', 'scores'))):
+                fx.alter_list_line(variant_list_paths(tree, fx.GAME, 'E_901', 'TOY_A_V1')[1], position,
+                                   lambda each: each['envelope']['computed_in'].pop('pc'))
+            code, said = fx.run_job(tree)
+            self.assertEqual(code, 0, said)
+            self.assertFalse(any('REBUILD' in text and 'TOY_A_V1' in text for text in said),
+                             'nothing is made again because of a PC')
 
 
 class EverythingElseIsCompared(ProofCase):

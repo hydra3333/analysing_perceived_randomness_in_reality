@@ -83,7 +83,7 @@ from research import processor_layout
 from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
 from research.reader import ResultsRefused, results_on_file
 from research.scoring import score_content
-from research.settings import SettingsRefused, TreeSettings
+from research.settings import SettingsRefused, TreeSettings, pc_name
 from research.variant_folders import VariantRefused, find_variants, load_method
 from research.windows_text import say_line
 from research.work_pool import MOST_WORKERS, PoolFatal, Task, Workers, WorkersNotGone
@@ -175,8 +175,10 @@ class Job:
         return self.now().astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
     def computed_in(self) -> dict:
-        """Where a line is computed, for its envelope, for example {'role': 'PROD', 'tree_root': 'G:\\...'}."""
-        return {'role': self.settings.role, 'tree_root': str(self.settings.tree_root)}
+        """Where a line is computed, for its envelope, for example {'role': 'PROD', 'tree_root': 'G:\\...', 'pc':
+        'I5-4670'}. The PC was added by the integrated design (S3 v0.5 section 5, RAT-163); older lines without it
+        are read as they are ("PC not recorded"), and a line copied with data keeps the PC it was computed on."""
+        return {'role': self.settings.role, 'tree_root': str(self.settings.tree_root), 'pc': pc_name()}
 
     def method_of(self, variant):
         """A method's imported method.py, imported once in a job."""

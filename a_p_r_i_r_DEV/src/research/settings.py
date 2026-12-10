@@ -43,10 +43,20 @@ from __future__ import annotations
 
 import configparser
 import os
+import platform
 from dataclasses import dataclass
 from pathlib import Path
 
 from research.windows_text import TextRefused, text_of
+
+
+def pc_name() -> str:
+    """This PC's name, as each computed line, the job log and (later) every ZIP's name record it: Windows' own
+    COMPUTERNAME, read when it is needed; on another system (the tests' cloud workspace) the host's name. For
+    example 'I5-4670'. Nothing is ever refused or made again because of it (the integrated design, S3 v0.5
+    section 5 and S6 v0.3 section 2, RAT-163)."""
+    return os.environ.get('COMPUTERNAME') or platform.node() or 'unknown'
+
 
 # The settings file's name, at the root of every tree, and the tracked example it is made from in DEV.
 SETTINGS_FILE_NAME = 'ENVIRONMENT.ini'
