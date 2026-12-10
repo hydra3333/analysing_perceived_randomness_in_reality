@@ -1,0 +1,190 @@
+# The one integrated design, section S7: the release, the receiver, and the manual's checklists (v0.1)
+
+10 December 2026, 22:57. Written by the Claude web chat on **Opus 5.5 (High)** (the owner's plan, entry 963; the
+reviewer applies extra vigilance). The seventh of the eight sections of the agreed simple frame
+(`exchange/Claude_Integrated_Design_Simple_Frame_v0_6_20261210.md`, points 7 to 10). It is not approved alone. No
+code is written and nothing is authorised on any PC.
+
+## 0. What this section implements, and from where
+
+| Decided approach (in plain words) | Source |
+|---|---|
+| One DEV; independent trees; no command of one tree reads, changes, locks or runs anything in another; software and data move only as ZIP files the owner carries | REQ-02; proposal 17 |
+| Two kinds of ZIP: a release (DEV's approved software, always complete, a complete offer each tree takes what applies to it from) and a backup | REQ-16; Z01 |
+| A release holds only approved software (the infrastructure approved as it stands, the installer, the launchers, the environment scripts with the list, the manual, the example settings, each method approved as it stands); every method's status by name, its software included or not; never DEV's draw numbers, start or retirement files, settings or data; its identity (RELEASE, DEV's PC, the local time); the installer in a top-level folder of its own; the ZIP's SHA-256 in a small file beside it | REQ-17; Z02; SF-C04 |
+| A release is checked against its SHA-256 by the start program DEV makes beside it, before it is unpacked or anything in it runs; its paths are checked as safe; it is unpacked into an empty folder outside every tree | REQ-18 (RAT-161) |
+| One way to install: the release's own installer, never run from a backup; a faulty installer is mended by a new release; it has a fingerprint of its own | REQ-19; Z04 |
+| An install is where DEV prevails, within what the release offers and the tree can take; it never approves, never removes or changes a method the release does not name, never installs an absent retired method, holds back and names what it cannot take; the tree records what it now holds; an older release is refused unless the owner says so; a failure after a change keeps the lock; the same release again is safe and reconciles local retires and reinstates; then, in an established tree, the tree's own job without fetching; a fresh tree gets no job | REQ-20 (RAT-162); proposals 11, 13; Z05 |
+| A Python or package difference: the four environment scripts put in, "not finished", the owner rebuilds `.venv` and runs it again; no pending state; tasks off meanwhile | REQ-21 (RAT-162); entry 934 |
+| A fresh tree: made into an empty folder whose name ends in its role; nothing runnable until complete; its first ordinary job fetches each game's whole history; its methods count from the draw after it; no retired methods; never another tree's calculations; a seed of the two results files, by hand, at the owner's choice | REQ-23 (RAT-162); Z08 |
+| Which ZIP may go where; what data, software and both bring; what the receiving tree always keeps; the source checked before anything is replaced; both games' last draws shown on each side; older data or software needs the owner's word; a copy replaces its scope and never merges; every line keeps its origin | REQ-25; Z07; SF-B03 |
+| A move, a restore, and recovery, by hand, by the owner's choice in no required order | REQ-26, REQ-27; Z10, Z11; entry 928 |
+
+## 1. Making a release (DEV)
+
+`Make_Release`, a thin BAT with its Python program, in DEV only, under DEV's lock. It refuses unless the
+infrastructure is approved as it stands (today's `Make_Installable` marks, checked against the bytes) and DEV's
+environment matches DEV's list (S6). It writes, under a temporary name in the folder the owner names, then renames
+when whole (never over an existing name), one folder `RELEASE_<PC>_<yyyymmdd>_<hhmmss>` holding:
+
+- **the ZIP:** `installer\` (the receiver and the start programs' own code, standard library only); the software as
+  it lies in a tree, each approved part and each approved method with its approval mark; `RELEASE.json` (the name,
+  DEV's PC, the time; each part's fingerprint, the installer's included; every method by name with its status in DEV,
+  active or retired, and whether its software is included);
+- **the ZIP's SHA-256**, in a small file;
+- **the two start programs:** `Install_Release` and `Copy_From_Backup`, each a thin BAT with its Python program.
+
+A method not approved as it stands is left out, its status still listed. `Make_Installable` and `Who_Uses` stay as
+today. The cross-tree commands `Install.bat`, `Create_Tree.bat`, `Copy_From_PROD.bat`, `Retire.bat` and `Restore.bat`
+go.
+
+## 2. The start programs, and the one path-and-CRC check
+
+The owner runs `Install_Release` or `Copy_From_Backup` from the release folder, naming the target folder (and, for a
+copy, the backup ZIP and the scope). With the PC's own Python and the standard library only, before anything of
+the ZIP is unpacked or run, the start program:
+1. confirms that it is running on a Python it supports (the release's Python version); otherwise it says which is
+   needed and touches nothing;
+2. confirms that the release folder is complete (the ZIP, its SHA-256 file, both start programs);
+3. compares the ZIP's SHA-256 with the small file: a difference refuses;
+4. applies **the one path-and-CRC check** to the ZIP: every member a plain relative path, nothing absolute or
+   escaping, no duplicate, no two names Windows would treat as one, no name both a file and a folder, no link; and
+   Python's own CRC test. A ZIP that fails is refused whole; names are never "cleaned up";
+5. unpacks it into a new empty folder beside it (outside every tree) and starts the receiver from there.
+
+**Check-only:** either start program given `--check` and any ZIP (a release or a backup) applies the same check, says
+what the ZIP is (its kind, its role read from inside it, its facts as S6 reads them, and whether it holds an
+installed record), and changes nothing. It needs no target and asks nothing of the ZIP's science. The restore
+checklist uses it (section 6).
+
+## 3. The receiver: the common contract
+
+The receiver runs from the unpacked release, with the PC's Python, standard library only; it never runs inside the
+tree it changes, needs nothing of the target's `.venv`, and never runs code from a backup. In order:
+
+1. **Check, changing nothing** (section 4 for an install, section 5 for a copy): the source; the target; the scope.
+   The target is one of: an empty folder whose name ends in a role; a fresh folder left paused on purpose (holding
+   only what the pause put in, and the `.venv` and settings the owner then made); an established tree of that role.
+   Anything else is refused. A locked target is refused.
+2. **Show the plan:** source, target, both games' last draws on each side, any draw that differs, what will change,
+   what will be calculated again. `--show` ends here and writes nothing.
+3. **Lock the target, check again, back up** an established tree before a meaningful change (by its own copy of
+   S6's backup code; a failed backup stops it, nothing changed). An empty or paused fresh folder needs no backup.
+4. **The environment** (software arriving only): if the target's Python or packages differ from the list that
+   belongs to the arriving software, or there is no `.venv`, or a fresh folder has no settings file: put in only that
+   software's four environment pairs (and, in a fresh folder, the two example settings files), check that they are
+   in place, end "not finished" with exact instructions, release the lock. The owner keeps the tree's tasks off,
+   writes the settings if needed, runs `create_venv` and the dependency script, and runs the same start program
+   again. Pairs only partly put in are a failed operation: the lock stays.
+5. **Act within the scope only;** keep the target's settings, report settings, logs and `.venv`; every line keeps its
+   origin; launchers last.
+6. **Verify** the result against the plan; **write the installed record** (an install, a copy of software or both).
+   A failure after a change keeps the lock and names the backup made in step 3.
+7. **Then:** an established tree (or a tree that now holds copied data): its own research job **without fetching**,
+   as a new process of the tree's own Python, borrowing the lock by its key; if that job ends with the lock kept
+   (workers not proved gone), the receiver keeps it too. A fresh tree with no history: no job; the owner's first
+   ordinary run. Work the job leaves owed is ordinary owed work, not a half-install.
+
+No retry, no take-over, no website access. If anything is interrupted, the owner chooses: run it again, restore, or
+start afresh.
+
+## 4. Installing a release
+
+- **The checks of step 1:** each part and method in the unpacked release against its approval and its bytes (the
+  installer's included); the target's installed record if it has one; the release the target last applied: an older
+  one (by the times in their names) is refused unless the owner adds `--older`; where the order cannot be told, both
+  are shown and `--older` is asked for.
+- **The plan** is today's planner (`deploy/install_tools.py`, moved into the receiver): put back missing approved
+  software; replace altered or older; add approved methods; hold back, and name, a method whose shared helper would
+  change another method behind its back, or which the tree cannot take as it stands; leave alone, and name, a method
+  the release does not name; never install an absent retired method merely to retire it; in a fresh tree, install no
+  retired method.
+- **Statuses:** each method the release names is made to agree with it by S5's code (retired from the tree's own next
+  draw; reinstated as S5 says); a status that already agrees keeps its boundary; a local retire or reinstate done
+  since the last install is reconciled the same way.
+- **The installed record** lists every method the tree is now authorised to hold: installed, held back at an earlier
+  approved version, or left alone. A held or extra method whose approval cannot be established makes the install
+  refuse, naming it; nothing is deleted; the remedies are named (a release that names it; a restore; a fresh tree).
+- The same release run again does only what is left.
+
+## 5. Copying from a backup
+
+| Source | Scope | Into | What the source must show (checked in the unpacked copy) |
+|---|---|---|---|
+| a PROD's or a QA's backup | `data` | DEV | for both games, an accepted pair and a record that agrees with the stored work (current science) |
+| a PROD's backup | `data` | a QA | the same |
+| a PROD's backup | `software` | a QA | an installed record that its software matches byte for byte, nothing unlisted |
+| a PROD's backup | `both` | a QA, or a PROD (a replacement, into the old tree or an empty `_PROD` folder) | both of the above |
+
+- **Never:** DEV's or a QA's data into a PROD; software into DEV; a merge of forecasts; a restamp of any line's origin.
+- **Data** brings both games' accepted pairs and the calculations (the methods' lists, the summary series, the job's
+  record). It never brings software, start or retirement files, settings, report settings, logs, `.venv`, the
+  updater's kept files or downloads, or the reports. The target must already be able to run its own job (its
+  installed record matches; its `.venv` exists with the listed Python): refused otherwise, touching nothing.
+- **Software** brings the software with its start and retirement files, its four environment pairs and its installed
+  record (the backup's origin noted; the last DEV release it held kept). It is a trusted snapshot, not an approval:
+  DEV's next release has the last word. Its own list decides the environment pause.
+- **Both** brings both together.
+- **Shown before acting:** both games' last draws on each side and any same-draw difference; older data (either game)
+  or older software needs `--older`. A backup that holds a fault (a lock, settings it cannot read) is described
+  plainly; an unusable source is refused before anything of the target is touched.
+- **The receiving tree keeps** its settings, report settings and logs, and its reports and inventory, whose own test
+  then decides what is made again (S4). After a copy of data the arriving record is the source's, so the next job's
+  notices about starts and retirements are expected (S3).
+- **The seed** (results alone into a fresh tree) is not a copy command: it is a checklist (section 6).
+
+## 6. The manual's checklists (no program of their own)
+
+- **Maintenance:** before an install or a copy, switch the tree's Scheduled Tasks off and make sure no job of it is
+  running; switch them on when it has finished.
+- **A fresh tree:** make an empty folder whose name ends in its role; run `Install_Release`; at its pause write
+  `ENVIRONMENT.ini` from the example, run `create_venv` and the dependency script; run `Install_Release` again; then
+  your first ordinary `Run_Research` (it fetches both games' whole history).
+- **A seed, if you choose it** (after that install, before the first run): check a PROD's backup with `--check`;
+  copy its two results files and two ledgers into the fresh tree's `source_data`; the first run then catches up as an
+  ordinary update.
+- **A restore:** tasks off, no job running; choose the backup (its role alone does not prove it is this tree's);
+  check it with `--check`; rename the tree aside; unpack the backup into an empty folder of the tree's name, never
+  over a live tree; build `.venv` to the list in the restored dependency script; review the settings (another PC:
+  adjust them); run `Run_Research --no-update`; then the ordinary run. A damaged backup: use another, or start fresh.
+  DEV's recovery stays the owner's: his full backup or DEV's own backup, then Git.
+- **A move:** tasks off, no job running; move the folder; delete and rebuild `.venv`; adjust the settings (the PC, the
+  backup folder) and the tasks; run. Nothing is made again because of the move.
+- **A left or kept lock:** make sure no process of the tree is running; delete `records\TREE.lock`; then run again,
+  restore, or start fresh, as you choose.
+
+## 7. What the other sections rely on from here
+
+| Section | Relies on |
+|---|---|
+| S1 | only the receiver writes the installed record; it takes the same lock in the same form; its job borrows it by key |
+| S3 | the receiver's job runs without fetching on the new code; after a copy of data notices are expected |
+| S4 | a copy never brings reports or an inventory; the receiving tree's own test decides |
+| S5 | the receiver changes statuses only through S5's code |
+| S6 | the backup code, the settings rules, the package list as data, the names |
+| S8 the first install, tests, the manual | sections 1 to 6; tests in the scratch folder: a damaged, a wrong and an unsafe ZIP refused; check-only; a fresh tree through its pause; an update, a repeat, an older release refused and accepted with `--older`; a method held back with its helper; an unlisted method with no approval refused; statuses by release; a failed install keeping the lock (one representative); each copy scope, its refusals and an older-data refusal; no ZIP written over; no command reaching another tree; on Windows, launchers replaced and the job after an install using the new code |
+
+## 8. Checked against the prior decisions
+
+- Proposal 17, REQ-02: nothing reaches another tree; ZIPs only.
+- Z01, Z02, REQ-16, REQ-17, SF-C04: section 1; a complete offer; statuses for every method; nothing of DEV's data.
+- REQ-18 as amended by RAT-161: section 2; the check before unpacking, by the DEV-made start program; the one
+  path-and-CRC check, used for releases, copies and check-only.
+- Z04, REQ-19: one installer; never from a backup; its own fingerprint (in `RELEASE.json` and the approval).
+- Proposals 11 and 13, Z05, REQ-20 as amended, SF-B01, SF-B02: sections 3 and 4; DEV prevails within scope; the
+  planner's hold-back; nothing unnamed changed; no absent retired method installed; the record of what is authorised;
+  older refused; a failure keeps the lock; the established tree's job without fetching, the fresh tree's none.
+- Entry 934, REQ-21 as amended: section 3 step 4; the pause, with no state.
+- Z08, REQ-23 as amended: sections 3 and 6; the fresh tree; the seed by hand.
+- Z07, REQ-25, SF-B03: sections 3 and 5; every scope of the table; checks before the target is touched; what is
+  kept; no merge; origins kept.
+- Z10, Z11, REQ-26, REQ-27, entry 928: section 6; by hand; the owner's choice in no required order.
+
+## 9. Points for the final cross-check
+
+- **P10.** A replacement PROD by a copy of both into an empty `_PROD` folder goes through the fresh folder's pause
+  first (settings, `.venv`), then the copy; the copied history means its job then runs without fetching.
+- **P11.** "Older" is judged by the times in the release names; a release made on a PC with a wrong clock may be
+  misjudged, which is why `--older` exists (accepted, REQ-20).
+
+END.

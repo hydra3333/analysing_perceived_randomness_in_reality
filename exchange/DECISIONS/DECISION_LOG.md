@@ -20818,3 +20818,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v66 is history.
 - Next numbers: EX_334 (Claude's); entry 980; RAT-163; task T048.
+
+## 980. 10 December 2026, 22:55 to 22:57 - SECTION S7 WRITTEN: THE RELEASE, THE RECEIVER, THE CHECKLISTS
+
+- **The owner (22:55): "go".** Written on Opus 5.5 (High), as planned:
+  `exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_1_20261210.md`
+  (SHA-256 `bc1a36e555c5d68a176042f99d58fc77b079f004a18e7df9f8541e7f86435d53`).
+  Not approved alone.
+- **What it fixes, in short:** `Make_Release` in DEV (approval and environment checked; one release folder with
+  the ZIP, its SHA-256 and the two start programs; every method's status listed); the start programs (a supported
+  Python, the folder complete, the checksum, the one path-and-CRC check, unpacked outside every tree; `--check` for
+  any ZIP); the receiver's common contract in seven steps (check; show; lock, recheck, back up; the environment
+  pause; act within scope; verify and write the installed record; the established tree's job without fetching, a
+  fresh tree none); installing (today's planner moved into the receiver; statuses by S5's code; older refused
+  without `--older`); copying by the ratified table, the source checked in the unpacked copy before the target is
+  touched; the manual's checklists for maintenance, a fresh tree, a seed, a restore, a move and a left lock. The
+  cross-tree DEV commands go.
+- **Checked against the prior decisions** (its sections 0 and 8): proposals 11, 13, 17; Z01, Z02, Z04, Z05, Z07,
+  Z08, Z10, Z11; entries 928, 934; REQ-02, 16 to 21, 23, 25 to 27 as amended; SF-B01 to SF-B03; SF-C04. Two points
+  for the final cross-check (P10, P11).
+- Next: the handover (entry 981); then S8, the last section, on Opus (High).
+- Next numbers: EX_334 (Claude's); entry 981; RAT-163; task T048.
