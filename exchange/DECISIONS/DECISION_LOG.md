@@ -19799,3 +19799,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's focused check; on concurrence both refresh their handovers; the owner's appraisal; then the
   prompt for Fable (High) before step 3.
 - Next numbers: EX_334 (Claude's); entry 929; RAT-160; task T048.
+
+## 929. 10 December 2026, 15:43 to 15:44 - OWNER DECIDES: each computed line records its PC, from the start; v0.7
+
+- **The owner (15:43),** on dropping the PC name from each computed line (ZE-01): "may I suggest otherwise ... one
+  of the reasons for the zip thing in the first place was to take into account 2 PCs ... so lets incorporate all
+  that type of stuff from the start." **Decided: each computed line records the PC it was computed on.** It rides
+  the one recalculation of Z09; old lines read "PC not recorded"; copied lines keep the PC they were computed on;
+  readers keep reading old lines. The reviewer's ZE-01 is overruled by the owner.
+- **The other two-PC matters, already in the candidate:** the PC in every ZIP's name and facts and in the job log;
+  the settings file's PC and the warning on another PC; the optional instance word; one dependency script with
+  ready-made packages on both PCs; the i5's fresh PROD; no cross-tree reach between PCs. **Still postponed, by
+  Claude's recommendation:** pinning package versions between the PCs (the job log records them, and one short
+  list of ready-made packages upgraded together keeps them close); the owner may bring it in at his appraisal.
+- **Written:** `exchange/Claude_ZIP_Requirements_Consolidated_Candidate_v0_7_20261210.md` (replaces v0.6; differs
+  only in Z12, Z20, sections 7 and 9).
+- Next numbers: EX_334 (Claude's); entry 930; RAT-160; task T048.
