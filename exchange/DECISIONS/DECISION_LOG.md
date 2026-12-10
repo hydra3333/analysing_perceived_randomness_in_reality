@@ -19704,3 +19704,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   leave enough for (a) and (b), or accept plainly that the warning then says "nothing left to compare". No change
   to the agreed documents; the point goes to the requirements baseline (step 3).
 - Next numbers: EX_334 (Claude's); entry 925; RAT-160; task T048.
+
+## 925. 10 December 2026, 14:28 to 14:29 - THE OWNER CHOOSES OPTION A: a lost start or retirement draw is warned of
+
+- **The owner (14:28):** "'Option A: do nothing locally' looks good with a warn ?" **Decided: option A of entry
+  923, with a warning.** Nothing is put back locally. What comes from DEV counts: a lost retirement comes back
+  with the owner's next install of an approved release (from that tree's next draw), or at once with the local
+  retire command; a lost start draw means the method counts from now.
+- **What the warning rests on (Claude):** the job already reads its last record at the start (proposal 6); if
+  that record names a retirement or a start draw whose file is now missing, the job says so in a numbered
+  warning, repeated at its end: the game, the method, the draw the record named, "not put back; the method
+  runs again from now" (or "counts from now"), and the remedies (the local retire command, or an install from
+  DEV). No check of which tree made the record: it is only quoted. Plainly: the warning is given by the job that
+  notices the loss; that job's new record then holds the method as active, so later jobs do not repeat it. A
+  loss with no record at all is not noticed (already an accepted risk, decision 2).
+- **What it simplifies (to be carried into the requirements baseline, step 3; joint v1.1 is not reissued):**
+  proposals 9 and 10 lose their putting back, and with it the partial one-game case of proposal 10; proposal 24
+  no longer needs a record to be "this tree's own" for any repair; Claude's note 1 is answered: **no tree
+  identity is needed for this purpose.** Whether anything else in the ZIP work needs one is for step 2.
+- Next: the reviewer's view, its verification of v1.1 and v0.7, its handover; then step 2 at the owner's word.
+- Next numbers: EX_334 (Claude's); entry 926; RAT-160; task T048.
