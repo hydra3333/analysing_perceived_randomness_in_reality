@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 957; RAT-162; task T048 (owner: simplify, 956; S1, S2 NOT to be built on as is).
+Next: EX_334 (Claude's); entry 958; RAT-162; task T048 (proportionality review, 957; frame v0.3, S1, S2 ON HOLD).

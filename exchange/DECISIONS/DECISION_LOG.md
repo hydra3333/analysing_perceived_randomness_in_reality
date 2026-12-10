@@ -20372,3 +20372,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: his word on the proposal; then a shorter frame (skeleton v0.4), sections S1 and S2 rewritten shorter, and
   one block for the reviewer. No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 957; RAT-162; task T048.
+
+## 957. 10 December 2026, 20:11 to 20:14 - THE OWNER'S NOTE; A PROPORTIONALITY REVIEW OF THE FRAME, S1 AND S2
+
+- **The owner's note (20:11), in his words:** "I think we appear to have have drastically over-engineered and/or
+  misinterpreted the objectives and perhaps engineered for even the most unlikely of scenarios. Something appears
+  to have gone badly wrong ... and a power interruption has never occurred unless temps were very high ... My
+  goodness, what will the rest of the design be like ? Whatever became of my direction for simplicity and to
+  avoid this sort of thing ... the answer in a number of these things was start afresh or restore from backup not
+  to over engineer for very remote possibilities. ... Simpliciry first with complexity only where warranted was
+  the mantra and that appears to have been cast to the 4 winds. Subject to clarification, I am severely
+  disappointed. I suggest you and chatgpt re-examine the skeleton."
+- **The reviewer, relayed with it:** it accepts some responsibility (its reviews stressed interruption cases);
+  recommends a proportionality review before S3; priorities: scientific correctness rigorous; ordinary operations
+  simple; common recoverable faults self-repaired; unusual failures a safe refusal with instructions; extremely
+  unlikely failures accepted, with a restore or a fresh tree. "KISS must be a design criterion, not just an
+  aspiration in the introductory paragraphs."
+- **Claude's clarification to the owner:** the fault is the two AIs', not his. Power cuts are in the risk register
+  (rows 3, 25, 32, 35, 57) with modest treatments ("the next run continues"; "stops: you act"); the excess came
+  from the wording of REQ-09 and REQ-21 (approved unread while he was unwell), from Claude's skeleton, and from
+  two rounds of review that each added interruption cases.
+- **Written (Fable 5.2, High):** `exchange/Claude_Proportionality_Review_Of_Frame_S1_S2_v0_1_20261210.md`
+  (SHA-256 `e8262f153d555ee14ba0cd9e5909f0e1356f4bda09b7b48cc8429870a6bc08af`).
+  It proposes and decides nothing. One question decides each mechanism: would its absence let the system produce
+  wrong science without saying so? **Fifteen things cut, shrunk or postponed,** among them: the note file and
+  its hand-over rules; the register of deliberate changes; the marker file; every table of what holds at each
+  interruption and its tests; reports newly made for every past draw after a repair; copies of software from a
+  backup; the results-only seed; take-over; the check-only use; a facts file in each backup. **One new file per
+  tree instead of three; three rules instead of six.** Kept: the updater's repair and its comparison; the job's
+  comparison with its last record; retire and reinstate; the release folder and its installer; the installed
+  record and its STOP; the pause for `.venv` as the owner set it; pinned packages; the PC on each line. Its
+  section 6 lists the ratified words that would change (REQ-05, 09, 10, 15, 18, 20, 21, 23, 25, 27, 36).
+- **Sections S1 and S2 (entries 952, 954) and skeleton v0.3 are not to be built on** until this is settled.
+- Next: the reviewer's independent view; the owner's word; then a shorter frame, S1 and S2 rewritten to it, and
+  baseline v1.2. No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 958; RAT-162; task T048.
