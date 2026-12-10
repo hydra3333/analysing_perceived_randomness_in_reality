@@ -19688,3 +19688,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   10 and 24 and may leave no use for a tree identity at all; to be settled in step 2 with the reviewer.
 - Next: the owner chooses (A) or (B), or leaves it to step 2; the block to the reviewer carries it.
 - Next numbers: EX_334 (Claude's); entry 924; RAT-160; task T048.
+
+## 924. 10 December 2026, 14:26 to 14:27 - The owner: a refused first fill is a full repair; note 2 restated
+
+- **The owner (14:26)**, on Claude's note 2 (joint v1.1, appendix C): "re 'if a results file is missing but one of
+  those exists, a first fill is refused' - isn't that perhaps considered a (full) repair job ?"
+- **Claude: yes, and it is already agreed.** The refusal is TODAY's behaviour (`results_updater.py`, Store,
+  "this tree holds no results file and no ledger, but it has held this ..."); register rows 5 and 6 record it as
+  "refuses and waits for you", and the agreed treatment (proposal 2; decision 1; entry 906) replaces the refusal
+  with the full repair: the game's whole history fetched again and that game remade and re-reported. Note 2 is
+  restated accordingly: the earlier results files are no longer a reason to refuse but (a) the sign that this is
+  a REPAIR of a game that had a history (so its calculations and reports are remade and the warning says so),
+  rather than an honest first fill (row 50), and (b) the credible earlier values that proposal 8's warning
+  compares against to say which draws changed. So any simpler keeping of those files (proposal 16) must still
+  leave enough for (a) and (b), or accept plainly that the warning then says "nothing left to compare". No change
+  to the agreed documents; the point goes to the requirements baseline (step 3).
+- Next numbers: EX_334 (Claude's); entry 925; RAT-160; task T048.
