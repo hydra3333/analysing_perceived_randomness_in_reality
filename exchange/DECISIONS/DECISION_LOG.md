@@ -20569,3 +20569,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's confirmation of v0.5 and the v1.2 candidate; then v1.2 in `doc/`, the handover, and the
   rewritten S1 on Opus (High). No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 964; RAT-163; task T048.
+
+## 964. 10 December 2026, 22:18 to 22:19 - THE REVIEWER'S TURN 7; FRAME v0.6 AND THE v1.2 CANDIDATE r2
+
+- **Received (the owner's relay, 22:18):** the reviewer's turn 7,
+  `exchange/ChatGPT_Simple_Frame_v0_5_Baseline_v1_2_Focused_Review_20261210.md` (commit `698d994e`, blob `7d005192`):
+  CONCURRENCE with the architecture and SF-B01 to SF-B03; the v1.2 candidate compared line by line with v1.1; three
+  bounded textual corrections: FC-01 (REQ-20's last bullet for an established tree only; REQ-21's sentence on
+  resuming a fresh folder paused on purpose restored); FC-02 (REQ-05 "nothing solely because of the repair"; REQ-09
+  scoped to each command's own work, with recovery as the owner's choice in no required order; the frame's point 3
+  and section 5); FC-03 (the remaining superseded risk treatments and appendix references). The owner's model plan
+  acknowledged; extra vigilance applied to work on Opus.
+- **Written (Opus 5.5, High), all three made as bounded text edits by named replacements:**
+  `exchange/Claude_Integrated_Design_Simple_Frame_v0_6_20261210.md`
+  (SHA-256 `2b23c612ce02e1a3a00cf9c81dc26d94a21c970b26621d80c02b9419526ad2b0`), and
+  `exchange/Claude_Requirements_Baseline_v1_2_Candidate_r2_20261210.md`
+  (SHA-256 `2399198538ea3324c76d07cf2eedd66c24582e997dee4de5cf92c5d228c18c3d`).
+  The candidate r2 changes REQ-05, 09, 20, 21, one accepted risk, appendix B rows 9, 10, 15, 26, 35, 37, 39, 48, 49
+  and 51, appendix C (three rows) and appendix D notes 4 and 6; a diff against the first candidate shows exactly
+  that. No mechanism changed.
+- Next: the reviewer's brief confirmation; then v1.2 issued in `doc/`, the handover, and the rewritten S1 on Opus
+  (High). No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 965; RAT-163; task T048.
