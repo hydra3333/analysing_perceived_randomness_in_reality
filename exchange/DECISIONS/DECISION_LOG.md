@@ -20261,3 +20261,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   The continuity page now points to it; H-2 v56 is history.
 - Next: Claude's handover refreshed (entry 951); then section S1 on Fable (High). No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 951; RAT-162; task T048.
+
+## 951. 10 December 2026, 19:31 - H-1 v55 installed (RAT-153), at the frame consensus
+
+- **Claude's handover refreshed** at the frame consensus, as the agreed process asks:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v55.md`
+  (SHA-256 `8bdc35b812488578356c6a437280fda798617144070c3deb1aa3359bb19a3325`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v55_introductory_blurb.md`
+  (SHA-256 `e53d4b8e2261d92cbb88aa1aa5c8d8574f09344124ff807f95c6e3cad61d7417`).
+  Ratified as committed (RAT-153). New: the header, section 0's reading list, section 6 (baseline v1.1, the
+  agreed frame v0.3 and its six rules and shape, the reviewer's four reading notes, how the sections are written,
+  the model prompts), section 7's handovers row, section 8 item 0, lessons, numbers; v54's section 6 kept as 6H;
+  the blurb (the BAT rule; RAT-161). Written on Opus 5.5 (records work). H-1 v54 is history.
+- Next: section S1, on Fable (High), on the owner's word. No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 952; RAT-162; task T048.

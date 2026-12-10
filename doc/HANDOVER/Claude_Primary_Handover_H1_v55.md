@@ -1,0 +1,1582 @@
+# H-1 v55 - the Claude web chat's handover (short form)
+
+Version v55, 10 December 2026, 19:31. Written by the Claude web chat **on Opus 5.5**, at the frame consensus, as
+the agreed process asks. It replaces H-1 v54 (entry 944). **What changed since v54 (entries 945 to 951):** the
+reviewer examined the skeleton twice (SK-01 to SK-08, then FS-01 to FS-06) and **CONCURS with skeleton v0.3: the
+whole-system frame is agreed by both AIs** (entry 950); the owner set his **BAT rule** (every BAT has a Python
+program beside it; a BAT holds only what is simple and easy); **RAT-161 amends REQ-18** and the baseline is
+reissued as **v1.1**. **Next: section S1 on Fable (High).**
+**The header, sections 0, 6, 8 (item 0) and 9 (lessons, numbers) are new; v54's section 6 follows as 6H; where any
+older line here disagrees, the new sections and the decision log win.** **Status: RATIFIED under RAT-153** (every
+handover Claude writes is ratified when committed into `doc/HANDOVER/`, until the owner changes it).
+
+## 0. What this is, and what to read
+
+This is the short handover of the simple scheme. **The decision log is the full record; this document is an index
+to it, not a substitute.** H-1 v18 and every earlier handover stay in Git as history; read them only to answer a
+question about the past; those removed from the tree by the tidy are under the tag `before_tidy_20261201`
+(`ARCHIVE_INDEX.md` says how to read them). H-1 v54 differs from this one in its header, sections 0, 6, 7 (handovers row), 8 (item 0)
+and 9 (lessons, numbers).
+
+Read, in this order, and check what you read against the repository:
+
+1. This document.
+2. **The operations manual,** `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` (edition 3, RAT-84; its proof section effective on
+   the reviewer's final pass, entries 452 and 455; section 2's words on the Rankings sheet's layout ratified as
+   RAT-90, entry 476; **section 2's words for phase 2 ratified as RAT-97, entry 509, and the headline Z's as RAT-98,
+   entry 512**; **the words for the worker processes, exit codes 3 to 5 and the UTF-8 file form ratified as RAT-149,
+   entry 694**, in every tree since 7 December): how the system is run, what every command and message means, and (Appendices C
+   and D) every method and research lead. **Its section 3, "Proving that a change moved no science", gives the steps
+   for any change of the engine, as the owner made them on 29 November.** All three trees hold it since phase 2's
+   install (entries 514, 519), and phase 3's words since its install with E_45 (entry 578). **Every tree's copy, and
+   DEV's on GitHub, lists 64 methods in 24 families** (E_46, E_48, E_12, E_28, E_31 installed on the evening of 3
+   December, entry 648). It does not yet treat E_68 as a study (its catalogue line is corrected at the next refresh
+   that changes the manual anyway). **DEV's copy on GitHub is RAT-157's and RAT-158's** (the updater's first fill and
+   catch-up, section 9's new rows and "When the results updater says the results files do not agree", its stated
+   limit of the guard, section 3's count of 1253 tests); **the three trees on the owner's PC still hold the copy of
+   7 December** until phase B of the test plan installs the new one. DEV's `README.md` was corrected with RAT-157.
+3. **The design in force:** `exchange/Claude_The_Simple_Scheme_v0_2_20261126.md`
+   (SHA-256 `15f52cabb54068860f439cb69a8480067a8e688b3c85107988743ecba38a1a77`; agreed by the owner, entry 344).
+   Its work order was replaced by the owner's of entry 365, now done to its end (section 6).
+   **The work in hand has its own design in force:** `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md`
+   (RAT-140), the process rule as amended (RAT-141) and `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md` (RAT-142);
+   section 5 sums them up, section 6 says how far the build has got. **Worker spreading, built on it (section
+   5, item 0 of section 8):** `doc/Predictive_Randomness_Worker_Spreading_Specification_v0_4.md` (RAT-154), the
+   joint discussion `exchange/Worker_Spreading_Joint_Discussion_v0_1_20261205.md` (turns 1 to 54; its owner
+   directions) and entries 707 to 774.
+   **The work in hand:** RAT-157 and its section 13 (RAT-158), built and accepted, not yet qualified or
+   installed: `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md` (sections 2, 3
+   and 13 above all); and **the consolidated operational test plan, RAT-159, which now orders all the work:**
+   `exchange/Claude_Consolidated_Operational_Test_Plan_v0_4_20261208.md`, with the reviewer's review and consensus
+   beside it (`exchange/ChatGPT_Consolidated_Operational_Test_Plan_Review_v0_1_20261208.md`,
+   `..._Focused_Consensus_v0_1_20261208.md`) and the two task-level points of entry 857.
+4. **The owner's reframing**, which is why the scheme exists:
+   `exchange/Claude_Comment_On_The_Owners_Reframing_Back_To_The_Research_v0_1_20261126.md` (it carries his words).
+5. **The decision log from entry 330** (`exchange/DECISIONS/DECISION_LOG.md`, the pause) to the last entry. Entries
+   514 to 525 are the work since H-1 v27 (section 6 lists them); read them all, and entries 516, 519, 520, 523 and
+   525 above all: the template's direction and roles, QA's copy and the backups the owner cleared, the two
+   implementation readings, the reviewer's corrections, and the acceptance. For phase 2, entries 496, 502, 505 and
+   510 still matter most. **Entries 526 to 532 are the work since H-1 v28:** read them all, and 528 to 532 above
+   all (phase 3 reconsidered for value, reduced to two measures, its amendment and its ratification). **Entries 533
+   to 548 are the work before H-1 v30:** 537 (phase 3 accepted; the owner's temporary direction), 538 to 541 (the
+   tidy), 545 (the rulebook v0.9) and 546 (P5) above all. **Entries 549 to 569 are the work since H-1 v30, stage 6:
+   read them all,** and 551 and 553 (the two independent selections), 554 to 557 (the selection process), 558 to
+   560 (shared documents; brief updates), 561, 565 (the decisions on E_45), 568 and 569 (E_45 passed; the
+   selection round paused) above all. **Entries 570 to 582 are the work since H-1 v31:** 573 and 574 (E_58 with
+   E_59 chosen; the owner's relay for later rounds), 576 (a new reviewer chat on H-2 v29), 577, 579, 580 and 582
+   (the E_58/E_59 specification passed and ratified, RAT-117; built; passed), 578 and 581 (the owner's PC: P6, E_45
+   and phase 3 in all trees, the post-tidy backup) above all. **Entries 583 to 602 are the work since H-1 v32:** 585 and
+   586 (the owner's temporary process: a block of three, consensus first), 590 and 591 (E_22, E_41, E_61 ratified),
+   592 and 593 (built; passed; E_41's run time accepted), 594 to 598 (the E_41 speed side project; E_57 chosen),
+   599 to 602 (E_57: the owner's question, two variants, RAT-124, built, passed) above all. **Entries 603 to 611 are
+   the work since H-1 v33:** 604 (E_68 chosen), 606 to 610 (E_68's design note, the middle way, the owner's scope,
+   the study specification, RAT-127) and 611 (the owner's PC session; the GMP trial) above all. **Entries 612 to 629
+   are the work since H-1 v34** (section 6 lists them): 616 and 617 (the chaos bunch chosen; E_47 not built), 620
+   and 623 (E_46, E_48 ratified and passed), 622 (GMP closed), 624 (the next three chosen), 626 (the parked runner
+   proposal), 628 and 629 (E_12, E_28, E_31 ratified and built) above all. **Entries 630 to 653 are the work since
+   H-1 v35** (section 6 lists them): 642, 647 and 648 (the eleven installed: 64 methods in all three trees), 643 to
+   646 (the owner restarts the two-PC question; Claude's proposal v0.1 and v0.2; his review; the i5's environment;
+   what of entries 633 to 642 is superseded), 649 (the two-PC work postponed; Claude's positions on the reviewer's
+   turn 8, parked), 650 and 651 (the multiprocessing GO; step 1 measured), 652 and 653 above all. **Entries 654 to
+   677 are the work since H-1 v36** (section 6 lists them): 655 to 662 (the multiprocessing design: the owner's
+   choices D1 to D3, the candidates, the reviews, the ratification), 664 and 665 (the GO to build; timing in S2),
+   666 to 672 (S1: corrections, Windows gate, complete), 673 to 676 (S2) above all. **Entries 678 to 684 are the
+   work since H-1 v37** (section 6 lists them): 679 (S2 FINAL PASS; H-2 v38), 681 (the owner: every phase on the
+   workers is timed) and 683 (S4) above all. **Entries 685 to 698 are the work since H-1 v38** (section 6 lists
+   them): 688 (S5 FINAL PASS; H-2 v39), 691 (RAT-148: the updater left as it is), 693 (all six slices passed), 694
+   (the manual's words, RAT-149), 695 (C05 reduced, RAT-150), 696 to 698 (the rulebook v0.10, T035 corrected, the
+   GO) above all. **Entries 699 to 751 are the work since then:** 699 to 704 (C05's real-data part: T035's STOP and
+   gate correction, T036, T037, FINAL PASS; H-1 after the installs), 705 (RAT-152, H-2 v40; RAT-153, handovers
+   ratified as committed), 707 to 709 (TASK_T039 at 8 workers; spreading agreed; the installs wait for it; 8 and 4
+   workers then), 710 to 716 (the joint discussion; the owner's OQ1 to OQ3; GAIS as leads only; the GO for one
+   standalone program), 717 to 744 (probe v0.1 to v0.4 on Opus; the reviewer's turns 8 to 30; P, S, A, B, S_core;
+   the owner's directions 719, 726, 728, 735, 737), 745 to 751 (C8, C10, C12; the owner's decision) above all.
+   **Entries 752 to 774 are the work since H-1 v40:** 753 to 761 (the production specification v0.2 to v0.4; the
+   owner's route for the qualification, 757; RAT-154 and the build GO), 762 to 767 (the build, the reviewer's turns
+   44, 46, 48; H-2 v43 and the new reviewer chat, 763 and 764; FINAL BUILD PASS), 768 (`spread = auto` explicit),
+   769 (O01, the owner's safe shutdown), 771 to 774 (T042's GO, PASS, temperatures, the reviewer's final pass and the
+   owner's acceptance of one deviation) above all; **776 to 781** (the T038 outline; no live Ctrl+C or Excel, a
+   joint proof-read instead, 777, 778, 780; R-032, 779; T038 part A r0, 781). **Entries 782 to 819 are 7
+   December's work** (section 6H's table). **Entries 820 to 840 are the work since H-1 v43; read them all** (section
+   6 lists them), and 821 (the takeover; the i5's own PROD), 824 (the owner's guiding principle), 826 and 827 (the
+   updater's gap; his decision), 830 and 832 (the master JSON; both now), 834 (the website's names), 835 and 836
+   (his views on the ZIP questions), 837 to 839 (the reviews, PROD's evidence, RAT-157) above all.
+   **Entries 841 to 911 are the work before H-1 v49:** 848 (the owner's governing principle for self-repair), 857
+   (RAT-159, the test plan), 877 and 878 (Python 3.15.3 and research after phase E), 883 (phase C PASSED; the
+   copy-paste rule), 896 (PHASE B COMPLETE), 898 to 901 (self-repair's scope: "it just works"; a risk register),
+   906 to 909 (the deletion rule; the owner's four decisions; register v0.5) above all. **Entries 912 to 920 are
+   the work since H-1 v49; read them all**, and 913 (an install SHOULD reinstate), 914 and 915 (the order; the
+   document the owner asked for), **916 (ONE integrated design; reinstatement decided)**, 917 and 918 (how the
+   design is written), 919 (the joint document v1.0; the register v0.6) and **921 (the owner's last observations;
+   the joint document v1.1 and the register v0.7; step 1 complete)** above all. **Entries 923 to 936 are the work
+   since H-1 v51; read them all**, and 925 (option A), 927 (step 2 begun; the owner unwell, minimal input), 928 to
+   931 (the reviewer's ZIP review; the owner's fresh-recovery direction; PC on each line; pinned versions; the
+   3900X trees fresh), 934 (the venv rule) and **935 (STEP 2 COMPLETE)** above all. **Entries 937 to 941 are the
+   work since H-1 v52; read them all:** 937 and 938 (the appraisal complete; GO step 3; the baseline candidate and
+   what the merging found), 939 (the reviewer's six corrections, all accepted; v0.2) and **940 (BOTH AIs CONCUR on
+   the baseline; four notes on reading it)**. **Entries 942 to 944 are the work since H-1 v53; read them all:**
+   942 (RAT-160: the owner approves the baseline; GO step 4) and **943 (THE DESIGN SKELETON: its mechanisms, what
+   the check against the code corrected, its ten open points)**. **Entries 945 to 951 are the work since H-1
+   v54; read them all:** 945 (the reviewer's SK-01 to SK-08; the owner's direction on BAT files), 946 (**THE
+   OWNER'S BAT RULE, in his words**), 947 (skeleton v0.2), 948 (the reviewer's FS-01 to FS-06; H-2 v56), 949
+   (skeleton v0.3) and **950 (THE FRAME AGREED; RAT-161; baseline v1.1; four reading notes for the sections)**.
+   **Then read every entry after 951.**
+6. `exchange/CONTINUITY_NOW.md`, all of it (cut down at the tidy, entry 548, and kept current since); its table of
+   live obligations and ideas says where each is kept. Its history is in `exchange/CONTINUITY_HISTORY/`.
+7. **The coding standards, binding on every line of code you write:** `doc/CODING_PRACTICES_v0_1.md` (RAT-40) and
+   `doc/FILE_FORM_STANDARD_v0_2.md` (RAT-49) as the scheme changed it. Section 9 says how they apply now.
+8. `a_p_r_i_r_DEV/README.md`, then the code in `a_p_r_i_r_DEV/src/research/` and `a_p_r_i_r_DEV/deploy/`.
+9. **The roadmap,** `doc/ROADMAP.md` (RAT-77): the agreed order of all the remaining work, stages 0 to 9 (stage
+   9, the evaluation of the evaluators, optional, added at entry 496). It is the owner's, endorsed by both AIs.
+   You keep its Status column up to date as milestones are completed.
+10. **Phase 2 of the reporting part, complete (section 8, item 1).** Read:
+    - the governing document, RAT-74,
+      `doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md`
+      (Part A the design, Part B amendment A1; A13 is phases 2 and 3); and its supplementary addition, RAT-80,
+      `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`;
+    - **the phase 2 design, RAT-92 (entry 488): `doc/Predictive_Randomness_Reporting_Phase_2_Addition_v0_3.md`,**
+      **read with its amendment A1, RAT-95 (entry 498):**
+      `doc/Predictive_Randomness_Reporting_Phase_2_Amendment_A1_v0_2.md` (the consensus of entry 496, with the
+      reviewer's one editorial correction; its candidates v0.1 and v0.2 in `exchange/`). The amendment replaces
+      RAT-92's sections 4.1, 5, 5.7 and 6 and its slice list; the measures, tables, files and yardsticks of
+      RAT-92 stand;
+    - **phase 2 as committed, each with its corrections and the reviewer's FINAL PASS:** P2-S1 (MR16, the hit rates)
+      `06f7cab`, `e99d814`; P2-S2 (the method table) `73b5de1`, `f46ff1f`; P2-S3 (the Draw detail sheets) `862c1c6`;
+      P2-S4 (the shading, At a glance) `f3aacec`, `637dfa3`; P2-S6 (the manual, the READMEs) `f856938`, `68746f3`,
+      `78b976e`; the headline Z `9ddd9ad`, `7dc375f`, revised `e062a88`, `078bf92`. **Read each commit's message:**
+      it says where each rule is in the code and which test proves it;
+    - phase 1 as committed, for what later work must keep (section 8 lists what the slices settled): S1 `8da4330`,
+      `875e6eb`; S2 `9413a82`, `a7c096b`; S3 `638f0df`, `28b0b26`; S4 `b007c88`, `45d40c0`; S5 `d434ef9`,
+      `e5f92a4`; the proof tool `18f8495`, `0c0f959`; the summary lines `e9be34c`; the presentation slice
+      `8333f83`, `e05743e`, `a44b74e`, `203f3e1`. The code is `a_p_r_i_r_DEV/src/reporting/` with
+      `deploy/compare_science_with_backup.py`, and their tests;
+    - R3 v0.5 section 17 (`doc/Predictive_Randomness_Evaluation_and_Reporting_Specifications_R3_v0_5.md`), the
+      source of every measure's definition, MR8's and MR12's among them;
+    - **the phase 3 amendment, RAT-105 (entry 532): `doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md`**
+      (its candidates v0.1 and v0.2 in `exchange/`): phase 3 is MR12 (main barrel) and MR8, the rest deferred;
+      **built and accepted (RAT-107): P3-S1 `d5bb551`, P3-S2 `ca9c50f`, P3-S3 `14772ee`** (section 8, item 1);
+    - the reviewer's handover of that time, H-2 v26 (RAT-104, entry 527), on phase 2;
+    - Claude's reply to the three proposals (`03c02cc`), with decisions D1 to D5:
+      `exchange/Claude_Reply_To_The_Three_Proposals_Phase_2_Simplification_v0_1_20261130.md`.
+11. **The tidy, stage 3, done on GitHub (RAT-108):**
+    `exchange/Claude_Tree_Tidy_Inventory_And_Procedure_v0_3_20261201.md` with its list and script, `ARCHIVE_INDEX.md`,
+    the P6 list `exchange/Claude_Tree_Tidy_P6_Leftovers_v0_1_20261201.md`, and entries 538 to 548 (section 8, item 3).
+12. `exchange/OWNER_REMINDERS.md`: the four deferred discussions, R-001 and R-002, and what you have promised.
+13. **Stage 6, method selection (section 8, item 5):** the shared document
+    `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md` (its section 0 has the rules and the status table;
+    its section 7 the attributed turns); `doc/Method_Selection_Process_v1_0.md` (RAT-112); Claude's independent
+    selection `exchange/Claude_Stage6_Independent_Method_Selection_v0_1_20261201.md`; the pilot-wave mathematics:
+    `exchange/Claude_Pilot_Wave_Mathematics_v0_1_20261201.md`,
+    `exchange/ChatGPT_Pilot_Wave_Mathematics_v0_1_20261201.md`, the reviewer's comparison
+    `exchange/ChatGPT_Stage6_Turn5_E45_Review_and_Pilot_Wave_Comparison_v0_1_20261201.md` and Claude's reply
+    `exchange/Claude_Pilot_Wave_Mathematics_Reply_v0_1_20261201.md`.
+14. **E_45, the first new method (RAT-113):** `doc/Predictive_Randomness_E45_Method_Specification_v0_2.md`; the code
+    `a_p_r_i_r_DEV/src/methods/E_045/` and `a_p_r_i_r_DEV/tests/test_research_method_E_045.py` (`87795a7`; read its
+    commit message). Installed in DEV, PROD and QA (entry 578).
+14a. **E_58 and E_59, the second (RAT-117):** `doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md`
+    (candidates v0.1 and v0.2 in `exchange/`; the reviewer's turns 21, 23 and 26 in the shared document); the code
+    `a_p_r_i_r_DEV/src/methods/_shared/wave_fit_v1.py`, `src/methods/E_058/`, `src/methods/E_059/` and
+    `tests/test_research_method_E_058_E_059.py` (`0a99c00`; read its commit message and entry 580); the scratch
+    checks in `exchange/CLAUDE_WEB_TOOLS/e58_e59/` (invented draws only).
+14b. **The block of three and E_57 (RAT-121 to RAT-124):** `doc/Predictive_Randomness_E22_`, `_E41_`, `_E61_` and
+    `_E57_Method_Specification_v0_2.md` (candidates and scratch in `exchange/` and `exchange/CLAUDE_WEB_TOOLS/block3/`,
+    `e61/`, `e57/`); the code `src/methods/E_022/` (`d99e177`), `E_041/` (`516ec80`), `E_061/` (`3b63771`),
+    `E_057/` (`14a0234`) and their tests; the shared document's turns 28 to 53. **E_41's speed side project:**
+    `exchange/CLAUDE_WEB_TOOLS/e41_speed/` (the trial, its README and pinned requirements; entries 593 to 598; the
+    owner's run, entry 611). **All of these, with E_58 and E_59, are installed in DEV, PROD and QA (entry 611).**
+14c. **The E_68 study (RAT-127), not a method:** `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`, its
+    section 15 above all (the forward test's first draws, Powerball 1594 and Oz Lotto 1712; the reviewer's three
+    implementation clarifications); the design note `exchange/Claude_E68_Design_Note_v0_1_20261202.md` and the
+    candidates v0.1 and v0.2 beside it; the scratch `exchange/CLAUDE_WEB_TOOLS/e68/`; the shared document's turns 56
+    to 64 (the reviewer's parity counterexample, turn 58; its S68-C01 to C04, turn 61; FINAL PASS, turn 63).
+14d. **The chaos pair E_46 and E_48 (RAT-130, RAT-131):**
+    `doc/Predictive_Randomness_E46_E48_Method_Specification_v0_2.md` (its section 4: why E_47 is not built; candidates
+    v0.1 and v0.2 in `exchange/`; scratch `exchange/CLAUDE_WEB_TOOLS/chaos/`); the code `src/methods/E_046/`,
+    `E_048/` and their tests (`a551001`, comments `8a14cd0`); the shared document's turns 68 to 76.
+14e. **E_12, E_28 and E_31 (RAT-132 to RAT-134):**
+    `doc/Predictive_Randomness_E12_E28_E31_Method_Specification_v0_2.md` (section 2.4: the direct form against a
+    fitted hidden Markov model, with its four qualifications; section 4.2: why the constant-strength Plackett-Luce
+    model is frequency in disguise; section 4.7: E_31's own versions of the view-bound cases); candidates v0.1 and
+    v0.2 in `exchange/`; the scratch and exploratory tools with their outputs `exchange/CLAUDE_WEB_TOOLS/next3/`;
+    the code `src/methods/E_012/`, `E_028/`, `E_031/` and their tests (`01fd20f`; read its commit message); the
+    shared document's turns 77 to 85.
+15. **The method template, ACCEPTED (RAT-102; section 8, item 2):** `a_p_r_i_r_DEV/method_template/README.md`
+    first; then the design and ledger v0.3 there (RAT-101); Claude's examination,
+    `exchange/Claude_Method_Template_Design_Examination_v0_1_20261130.md`; and the messages of `71aa954` and
+    `ffb92b7`. Every new method since E_45 has been made from it.
+16. **Multiprocessing, the work in hand (section 8, item 0):** the shared document
+    `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (its status table; turns 1 to 4 agree the parallel
+    engine's design: work in ordered windows, the parent passes its own snapshot of the results and alone writes, in
+    draw order, a worker is never ended, the serial path kept as the reference, the same bytes as a serial run;
+    turns 5 to 8 are the two-PC question); the reviewer's proposal
+    `exchange/ChatGPT_Parallel_Research_Runner_Joint_Investigation_Proposal_v0_1_20261203.md`; the two independent
+    views `exchange/Claude_Parallel_Runner_Independent_View_v0_1_20261203.md` and the reviewer's beside it; the
+    measurements in `exchange/CLAUDE_WEB_TOOLS/parallel/`: `measure_parallel_seams.py` with `outputs_20261203.txt`
+    (one draw's cost, the curve, a pool of two) and **`measure_job_time.py` with
+    `measure_job_time_output_20261204.txt` (where a job's time goes: entry 651, the basis of the design).**
+    **The build and its proof (section 5; section 8, item 0):** the slices' covering notes and corrections
+    `exchange/Claude_Multiprocessing_S1_*` to `_S6_*` and the reviews `exchange/ChatGPT_Multiprocessing_S1_*` to
+    `_S6_*`; **C05:** `exchange/Claude_Multiprocessing_C05_Task_T035_Covering_Note_v0_1_20261205.md`, the corrections
+    `..._C05_T035_Corrections_v0_1_20261205.md` and `_v0_2_`, the reviews `exchange/ChatGPT_Multiprocessing_C05_T035_*`
+    (Review, Focused_Recheck, Round2_Recheck), the task `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T035.md` (r2) and
+    its program `TASK_T035_gate.py`.
+16a. **C05's real-data proof (done):** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T036.md`, `TASK_T037.md`,
+    `TASK_T039.md` and their reports `outbox/REPORT_T035.md` to `REPORT_T039.md`; the notes and reviews
+    `exchange/*_Multiprocessing_C05_T03*`.
+16b. **Worker spreading (decided; the production specification next):** the joint discussion
+    `exchange/Worker_Spreading_Joint_Discussion_v0_1_20261205.md` (section 0's status table; turns 1 to 36; the
+    reviewer's turns 22, 24, 32, 34 and 36 above all); Claude's first specification
+    `exchange/Claude_Worker_Spreading_Specification_v0_1_20261205.md` (whole-CCX dealing; superseded by per-core,
+    entries 737 and 751, but its layout reading, settings and comments plan stand as input); the GAIS response
+    `doc/GAIS_CCD_RESPONSE_01_2026.12.05.txt` (leads only); **the probe** `exchange/CLAUDE_WEB_TOOLS/worker_spreading/`
+    (`worker_spreading_probe.py` v0.4, its offline tests, the v0.3 plan baseline and its maker, the CSV summary
+    script, the evidence folder with every console, record, screenshot and HWMonitor log); the covering notes
+    `exchange/Claude_Worker_Spreading_Probe_Covering_Note_v0_1` to `_v0_4_20261206.md`; the command files
+    `exchange/Claude_Worker_Spreading_*_Commands_*.md`.
+17. **The ZIP side project (the two-PC work), PARKED behind the updater correction (entries 825, 827):** the
+    governing working proposal is the reviewer's
+    `exchange/ChatGPT_Two_PC_ZIP_Requirements_And_Proposal_v0_4_20261207.md` (commit `1c7af42`; never edit it); the
+    shared log `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`
+    (its section 0: the rules and the status table; **turn 1 is Claude's independent review of v0.4: findings F1
+    to F11, rows ZC-01 to ZC-16, all OPEN and unanswered, and questions Q1 to Q4 for the owner**; turns 2 to 7 are
+    the updater matter only, rows UF-01 to UF-09, all settled). The owner's guiding principle is entry 824; his
+    first views on Q1 to Q3 and his decision on Q4 are entries 835 and 836 (section 6). History: Claude's proposal
+    `exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`, the reviewer's turn 8 (TPC-01 to TPC-09,
+    carried into its v0.4) in `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md` (closed with a turn-9
+    pointer), entries 643 to 649. The SUBST designs and J1 to J8 are superseded (entry 646).
+18. **The updater correction and the master JSON of game definitions (RAT-157; ratified, not built):** the
+    specification `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`;
+    its candidates v0.1 to v0.3 in `exchange/Claude_Updater_Fill_And_Catch_Up_And_Game_Definitions_Specification_*`;
+    the reviewer's two papers `exchange/ChatGPT_Updater_Fill_And_Game_Definitions_Specification_Review_v0_1_20261208.md`
+    (CONDITIONAL PASS of v0.2: UFV-B01 to B04, C01) and `..._Focused_Recheck_v0_1_20261208.md` (DESIGN PASS of
+    v0.3; four bounded clarifications, carried into the ratified text as [RC1] to [RC4]); entries 826 to 839.
+    **Before building, read in full:** `a_p_r_i_r_DEV/src/updater/results_updater.py`,
+    `src/methods/_common/game_profiles.py`, `src/research_command.py`, and in `src/research/research_job.py` the
+    functions `fetch_new_results`, `settle_infrastructure`, `open_game` and `run_game`; the tests
+    `tests/test_research_updater.py` and `tests/updater_fixtures.py`.
+
+## 1. The project and the roles
+
+The question: do Australian Powerball and Oz Lotto results hold patterns that conventional statistics missed? The
+expected outcome is a carefully measured null. It is speculative research, and the owner wants it run as research:
+**the science must be right; the administration small** (his reframing of 26 November 2026, entry 330).
+
+- **The project owner** (GitHub `hydra3333`): sole decider and authoriser. **Never write his personal name in
+  anything committed.** He relays between the two AI chats.
+- **The Claude web chat (you):** the primary designer and coder.
+- **The ChatGPT chat:** the independent reviewer. Its chat has ended at its length limit several times; each time a
+  new chat took over from the H-2 in force. **Now: H-2 v51**
+  (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v51_20261209.md` and its blurb beside it, commits `8306d91e` and
+  `8903cd31`, entry 893). It reviewed RAT-157 and RAT-158, the test plan, T046 and T047 and their reports, phase C's
+  steps and evidence, phase B's sheet (r0, r1), its count program, each of its parts' evidence and the PROD batch
+  file (r0, r1), each to a final pass. Earlier it reviewed every method, the multiprocessing design and its build, worker spreading
+  and the C05 tasks. **For the method template alone** (entry 516) the roles were turned round. It commits its own
+  files; never edit them unless the owner asks for that one change, **except shared discussion documents** (entry
+  558), which both AIs edit in turn (section 9). It reads each commit from GitHub and runs nothing. Open reviewer
+  findings: none.
+- **Contingency arrangements for the roles (entry 875, R-037; agreed by the owner and ChatGPT, approved by the
+  owner in principle; NO transition authorised):** NORMAL, Claude designs and codes, ChatGPT reviews. **A**, Claude
+  near its usage limit: the roles swap for a time (ChatGPT designs and codes, Claude reviews). **B**, Claude's
+  allowance exhausted: ChatGPT designs and codes and a separate ChatGPT conversation reviews; before B, ChatGPT
+  devises, explains and puts in place a safe working practice against a chat ending unexpectedly (incremental
+  handover commits at milestones; outstanding work and the next authorised action recorded first; separate
+  designer and reviewer handovers and blurbs; genuine independence; recovery from the latest handover, later commits
+  and the decision records; existing mechanisms extended). **Return** at a suitable boundary, with targeted extra
+  review where warranted. Every principle, standard and safeguard stays in force. **Claude's part:** tell the owner
+  when its allowance looks to be running low (A's trigger); keep this handover current enough for a swap at short
+  notice; carry the arrangements into every later H-1. The full text is entry 875.
+- **Claude Code on the owner's PC:** a local runner only, under its rulebook **v0.10** (RAT-151) and the permission
+  settings installed with it (they deny editing `a_p_r_i_r_DEV`, `rm`, and any command naming the updater's file or
+  the `T:` or `G:` drives). It never works in a real tree and never runs the results updater, anywhere. Its Python
+  is DEV's, by full path with `-I -B`, an interpreter only. Its last tasks were **T046 (A1, A2) and T047 (A3, A4),
+  both PASSED** (entries 866, 873). T041 was withdrawn; the owner runs short PC experiments himself. **Since entry
+  867 task files carry no heat monitoring, THERMAL GO or O01;** they keep every STOP, process and lock safeguard
+  (the owner may stop or shut down his PC at any moment; any stop is a STOP; the runner never ends a process, never
+  presses Ctrl+C, never removes a lock). No task is authorised now; the next number is T048.
+
+## 2. The hard rules (binding)
+
+- The one production results source is Lotterywest-GOV (`www.lotterywest.wa.gov.au`, HTTPS), reached only by the
+  owner's approved tools. You never contact any lottery website, and you never search for lottery results.
+- **Only the owner runs the results updater,** in any tree. Neither AI nor the runner ever runs it or lets it reach
+  the site. Every test and tool uses invented pages, and replaces the real-browser class with one that refuses.
+  It has fetched from the real site in all three trees (entries 386, 387, 399, 400, 402).
+- You may read draw values, `source_data/` and `results/`. You never write there. Anything you work out in the chat
+  from draw values is labelled "suggestive"; results count only from the reviewed programs. Keep draw values out of
+  the decision log and the other records.
+- Method-facing N-1 isolation is never weakened (a method sees only the draws before its target). Games are never
+  pooled. TOP and WORST come from one ranking. The sealed Mode H records of the first system are never altered.
+- **The game's draw number is the only scientific time axis** (MRD-12; R3 17.3.1). Every order, window, gap,
+  endpoint, grouping and chart axis is by draw number, never by date; the two games' draws are never aligned. Clock
+  times record only when something was made. On 28 November both AIs wrote "dates" for report endpoints and the
+  owner caught it (entry 413): write "draw" and "draw-number endpoint".
+- **No program ends another process, with one exception (RAT-141, entry 662):** a research or reporting job may end
+  worker processes that it started itself in that run, and only when one of them has failed or the owner has asked
+  the job to stop. It knows them by the process objects it created, never by a name or a number, and it waits until
+  they have gone before it releases the tree's lock.
+  **The first system is retired (the tidy, RAT-108):** nothing of it is brought
+  back or run, from the tag `before_tidy_20261201` or from a leftover on the owner's disk; its switches and orphan
+  marker went with it, and the new trees never had the marker (entry 353).
+- Nothing runs on the owner's PC without his go. No install, run, backup, restore, migration or deletion without his
+  separate approval. Nothing ever changes his PC's date, time or time zone. A STOP is a STOP.
+- **Commits.** You commit and push documents and records yourself (named paths only; fetch and look at
+  `git status -sb` and `git log HEAD..origin/main` first; nothing deleted or overwritten): under `exchange/` and
+  `CLAUDE_CODE_WORKING_FOLDER_TREE/` freely, into `doc/` only once ratified. **Code: you commit the living system's
+  code directly into `a_p_r_i_r_DEV/` on `main`** (entry 342), named paths only; the reviewer reads the commit; the
+  owner pulls. The top level (now `.claude/`, `.vscode/`, the root files, `results/`) is frozen: never change it
+  unless the owner asks for that one change. You never write under `transitory_data/` or `GAIS/`.
+- A PASS or an agreed design authorises no install or run.
+
+## 3. How the owner works
+
+- Plain step-by-step English. Decisions as: the question, why it matters, your recommendation, the options.
+- Verify, don't assert: compute hashes, counts and comparisons with a tool. Show your reasoning, alternatives and
+  uncertainties; he sometimes spots something important from them.
+- **At every point, say what you think he should do next** (entry 335; he asks the reviewer the same).
+- End anything to be relayed with a short paste-ready block for the reviewer chat.
+- Discuss his queries with him first; issue an EX message only when he asks. When he relays the reviewer's
+  recommendations without words of his own, they are not yet his decision: ask him. When he relays decisions he
+  made in the reviewer's chat, record them as relayed.
+- **Do not over-engineer.** Tell him the simplest safe route first. Admin that does not serve the science or
+  recoverability is not wanted. This is not a request for shorter reporting.
+- A short "how the process went" note at milestones.
+- **He prefers one governing document to several** (entry 416), and he reads each paper before he relays it.
+- **The roadmap is the order of work, not an approval process** (RAT-77): each stage still needs only the go the
+  work itself needs.
+- **A design question for all three is settled by a ledger** (entries 412 to 414): each item one row with a status
+  word (AGREED, AGREED+, PARTLY, OWNER, MEASURE); the next paper answers only the rows not agreed; an agreed row is
+  not reopened without a stated reason; the file name's version number rises with each paper, whoever writes it.
+- **Tell him before any run or wait longer than a few minutes** what is running and about how long; when he runs
+  something long himself, tell him when to expect its end.
+- **He reads output himself and spots what is odd** (the progress line of entry 387). Read the code before you
+  answer such a finding. When he stops a step of yours, stop and wait for his word.
+- **Model rule:** before designing a new subsystem or a major change, a statistical validity question, the root
+  cause of an unexplained STOP, or a cold read of a design, say "Suggest switching to Fable (High) for this" and wait
+  for his go. Tell him when a Fable task is finished. Save Fable for the hard parts; everything else runs on Opus.
+- Watch the chat's length: say when a handover update is due, before the chat runs out.
+- **A very brief update at each milestone or approval point** (entry 560): completed; current status; next step;
+  decision or GO required. One AI gives it, not both. Never go past an approval point without his authority.
+- **Explain each decision in plain words before asking for his YES** (the reviewer, entry 568): never ask him to
+  approve question numbers or a blanket list he has not had explained.
+- **He minimises copying and pasting:** the two AIs negotiate in shared documents on GitHub (entry 558); his part
+  is a short "your turn" to whoever the document's turn line names, and his decisions.
+
+## 4. How we got here (one paragraph)
+
+The first system (the coordinator, method contracts, Mode H's sealed holdout) was replaced by a redesign ratified on
+22 November 2026 (RAT-40). On 26 November 2026 the owner found that design had outgrown the research and paused
+everything (entry 330); owner, reviewer and Claude agreed **the simple scheme v0.2** the same day (entry 344). On 26
+and 27 November its steps 1 to 4 were built in `a_p_r_i_r_DEV/`, each read once by the reviewer and corrected; on
+the evening of 27 November the runner rehearsed it on the owner's PC. **On 28 November the owner filled DEV, the
+comparison with the frozen engine was repeated on his PC (SAME), he made the first real fetch, a misleading
+progress line was corrected, and QA and PROD were made: all three trees give the same results. The system is in
+production.** The operations manual was written and ratified the same day, and now travels with the software.
+Reviewing PROD's league tables that day, the owner found his ranking decisions had never been built; the reporting
+design was agreed and ratified (RAT-74), a code plan of five slices passed, and **on 28 and 29 November all five
+slices and the read-only proof tool were written, corrected and passed, and the manual's edition 3 was ratified
+(RAT-84). On the evening of 29 November the owner rebuilt DEV with it, the proof tool said SAME against his
+backup, he measured the reports, and he installed PROD and then QA by route B: all three trees run it.** That
+night the owner began his review of the reports (stage 1.5, entry 469); his first eight observations (entry 470)
+became a presentation slice of the reporting part, agreed with the reviewer before any code, passed, and
+installed in all three trees early on 30 November (entries 471 to 480), with no rebuild. **The same morning the
+owner gave his go for phase 2 (entry 481);** its design was agreed in two rounds and ratified (RAT-92, entry 488);
+the slices P2-S1 (MR16, the hit rates) and P2-S2 (the method table) were written, corrected and passed (entries
+489 to 496); the reviewer's chat ended at its maximum length and a new one took over under H-2 v23 (RAT-93); and
+the three of us agreed a simpler end to phase 2: one shading rule in place of most of P2-S4, the charts postponed
+(entry 496; amendment A1, RAT-95).
+**The rest of 30 November:** P2-S3 (the Draw detail sheets), P2-S4 (the shading and At a glance) and P2-S6 (the
+manual) were written, corrected and passed (entries 499 to 504); the owner measured phase 2 in DEV (entry 505: `ALL`
+about 4 minutes, 920 MB) and, looking at the workbook, asked for one number that says how each track compares with
+luck, made to stand out: a headline Z shown by its text colour, first in purples (too close to black on screen),
+then in dark red and dark blue, moved together on At a glance (entries 505 to 513). He ratified the manual's words
+(RAT-97, RAT-98), flagged INFRA (`b648dc5`) and installed PROD that evening, and QA by its copy from PROD
+(entries 514, 519): **phase 2 runs in all three trees.** Then, as the owner directed, a diversion: **the method
+template** (entry 516). ChatGPT's design v0.2 was examined by Claude on Fable (simplified: no child process, no
+staging folder; the existing fixtures carry the proof); ChatGPT consolidated v0.3, ratified (RAT-101); Claude built
+and proved it on Opus (`71aa954`), the reviewer asked for seven corrections, made (`ffb92b7`); FINAL PASS; the owner
+ran its two commands in DEV on Windows, both PASS; accepted (RAT-102, entry 525). **Then phase 3 of the reporting
+part was reconsidered for value** (the owner, with the reviewer: "a dilemma of saturation of measures"): Claude's
+independent assessment found that every measure reported, and MR12 and MR13 too, gives the same figure if a track's
+draws are shuffled, so MR8 was taken and MR13 deferred. Nine measures became two (entries 528 to 531), the
+amendment was ratified (RAT-105) and the implementation GO given, to take effect after this refresh (entry 532).
+**1 and 2 December:** phase 3 built and accepted (RAT-107); the tidy (RAT-108); stage 6 began, and E_45 (RAT-113),
+E_58 and E_59 (RAT-117), E_22, E_41, E_61 (RAT-121 to RAT-123) and E_57 (RAT-124) were specified, reviewed, built
+and passed, and on the night of 2 December installed in all three trees (entry 611). E_68 became a separate study
+measured by evidence in bits, ratified (RAT-127; build on the owner's GO). **3 December,** the owner on his phone:
+E_68's build put off; the chaos pair E_46 and E_48 (E_47 not built) and then E_12, E_28 and E_31 specified,
+reviewed, ratified (RAT-130 to RAT-134) and built in DEV; 64 methods in 24 families there. **That afternoon** the
+owner asked how to run PROD on his old four-core i5-4670 (long-running methods to come; "the 3900X is starting to get
+tired"); after several readings (SUBST, one PROD, a toolbox) he restated it plainly and Claude wrote a proposal for
+his review with examples: any tree on either PC, two PRODs each running by itself, trees exchanging ZIPs, a three-line
+settings file (v0.2 after his review; the reviewer's CONDITIONAL PASS). **That evening** he installed the eleven in all
+three trees (64 methods; every count as predicted), then postponed the two-PC work for multiprocessing (entry 649) and
+gave a GO for its design investigation, not implementation (entry 650); its step 1 measured where a job's time goes
+(entry 651): on a draw night the backup, the OV-1 series and the reports' fair laws, not the methods.
+**4 to 6 December:** the multiprocessing design was ratified (RAT-140 to RAT-142) and built in six slices, each
+reviewed and passed (4 and 5 December); the proof C05, reduced by the owner to one real rebuild at 4 workers
+(RAT-150), passed its real-data part on his PC (T035 to T037: science SAME, reports SAME, every workbook only added,
+the suite on Windows). Watching his 3900X during the reports' run at 4 and then 8 workers (T039: 1.8 times faster,
+every report the same), he saw Windows pack every worker onto CCD #0 (to 99 C at 4 workers before the fan went to
+high; 88 C at 8). He put the installs on hold until the workers are spread (entry 709). A standalone probe, written
+on Opus when Fable's allowance ran out, reviewed through four versions, read each PC's layout (P), proved placement
+and its readbacks (S), and measured on the 3900X: unplaced 8 workers (A) piled two to a core on CCX #1 (275.8 s, CCD
+#0 86 C); one CCX each (B) 235.2 s, 81.8 C; **one physical core each (C8) 183.2 s, 81.0 C**; C10 145.8 s, 83.5 C;
+C12 122.6 s, 86.25 C; the answers identical throughout. On 6 December the owner decided: production `spread = auto`
+places one worker per physical core; 10 workers on the 3900X, 4 on the i5 (entry 751).
+
+## 5. The design in force, in brief
+
+The operations manual says how it is used; the scheme and the README say how it works. Its spine, as built:
+
+- **Kept from specification v0.6, unchanged:** N-1; TOP and WORST from the same model for a target; games never
+  pooled; the methods, readout and tie order; scoring and divisions; the league measures; the OV-1 arithmetic.
+- **Principles:** what a tree does follows from the software in it, not its name; everything a tree computes can be
+  made again, so nothing is sealed or chained. **A difference in what was computed never refuses**: a changed
+  method or engine fingerprint, or a corrected result, means "make that again". What still refuses is what cannot
+  be made again or would be wrong to use: a settings file that is invalid or not this tree's, a working folder that
+  is not the tree's own, accepted results the reader cannot use, a lock already held.
+- **Three trees, one shape, the role as the end of the folder name:** DEV =
+  `E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`; QA = `T:\a_p_r_i_r_QA`;
+  PROD = `G:\a_p_r_i_r_PROD`; backups in `T:\a_p_r_i_r_backups\DEV`, `\QA` and `\PROD`. **All three exist and hold
+  the same software and results.**
+- **The settings file** (`ENVIRONMENT.ini`, the same form in every tree) and **the four identity rules**
+  (`src/research/settings.py`). A tree's `.venv` is `<tree>\.venv`, built from a plain window with no environment
+  active. DEV's settings, `.venv`, `source_data`, `results` and `records` are not in Git.
+- **One lock per tree,** `records\TREE.lock` (`src/research/tree_lock.py`); `Who_Uses` and the environment scripts
+  take none. A command of DEV that runs another tree's job starts it with `--under-lock <key>`.
+- **Three small files beside each method,** all in Git in DEV: `I_AM_INSTALLABLE` (all 41 flags committed;
+  the 40 methods' in `5498e5a`, the infrastructure's last by the owner in `3a18e21`), `I_AM_RETIRED` (none yet),
+  `IN_PLACE_SINCE` (DEV's 40 say Powerball 1591 and Oz Lotto 1708; QA's and PROD's say 1593 and 1710, written by
+  their first fills; the proof showed DEV's unchanged by the rebuild). None is copied by `Create_Tree` or `Install`;
+  `Copy_From_PROD.bat both QA` gave QA PROD's.
+- **Fingerprints.** The engine's covers every file under `src\` outside the method families, `src\updater` and,
+  since slice S1, `src\reporting`; **any change to an engine file, a message included, makes every tree that holds
+  results rebuild everything** at its next job (about 49 minutes a tree), and deletes both games' stored results
+  even in a one-game job (but, since S1, never the reports folder). A method's covers its own files and the
+  helpers its `VARIANT.json` names. The updater's, the reporting part's and the root files' decide only what may be
+  installed; a changed reporting part makes reports again and nothing else.
+- **The research job** (`Run_Research.bat`): lock; check the tree; the updater per game unless `--no-update`; delete
+  what is out of date; catch up, the next draw included; both OV-1 series; one job-log line; a backup. Its progress
+  line reads "processed target draw N (results on file through M)" (`8fce853`).
+- **The state of the software.** DEV's source and its INFRA flag (`b648dc5`, 30 November, entry 513): engine
+  `7010d3cec419...` (unchanged since S1), updater `69f204cea1c2...`, reporting `1182cb62c466...`, launchers
+  `88fd605a4612...`. PROD has run it since 19:52 on 30 November (entry 514), QA since 20:14 (entry 519); before that the
+  trees ran reporting `ba1594fe6bde` (phase 1 and its presentation slice). Section 6 and the decision log after
+  entry 513 say what was confirmed. All printing is in the reporting part, `src/reporting/`. At the end of each
+  game's work the
+  job writes `results/research/<GAME>/SCIENCE_IDENTITY.json` and then starts the reporting part (LAST), which
+  makes the ranking reports of each newly scored draw and always the latest (one text file a sort switched on, the
+  CSV, and the workbook for the latest draw and each draw asked for), the next-draw and OV-1 print-outs, and keeps
+  `REPORT_INVENTORY.json`; the league is gone. `Run_Reports.bat [LAST | DRAW <n> | ALL [--workbooks]] [--game
+  ...]` makes reports without a job; `REPORT_SETTINGS.ini` (from `REPORT_SETTINGS.example.ini`; no tree has one,
+  so the defaults apply) chooses formats and text sorts, never a computation.
+- **The layout of the CSV and the workbook (the presentation slice, entries 470 to 478):** one shared list,
+  `ranking_reports.column_definitions(laws)`, gives each column its name, group (the file and the track, or the
+  measure it belongs to), kind (words, count, figure, rate, chance, logarithm, sigma) and words; the CSV's header,
+  its companion text (every column by its own name), the Rankings sheet and the Legends are all made from it. The
+  CSV's columns stand in groups (the core columns, then each measure's own values, tails and Z, then each of its
+  sorts' rank and tags); its rows stay in method order; **read a CSV by column name, never by position.** The
+  Rankings sheet: numbers shown by their column's kind (a chance `0.000E+00`, a logarithm `0.000`, a sigma or Z
+  `0.00`, a count whole), the cell holding the full value; each measure's columns shaded as a group in two pale
+  shades by turns; **MR1-T, the owner's own measure, bright yellow;** the rank columns of the **agreed sorts** in
+  three oranges (Powerball MR7.MAIN.Z, MR1.Z, MR7.PB.Z; Oz Lotto MR7.MAIN.Z, MR1.Z, MR4.ANY.Z) and MR17.EQ.Z pink
+  in Powerball; the rows open in the order of MR1-T.rank alone, ties in method order, unranked last. The Legends
+  open with what a rank is (the sheet's own count of tracks, 80 now), the opening order, and the colours, labelled
+  "AGREED SORTS - preferred for detecting potential predictive advantages" with the agreed cautions (independent
+  initial choices, then agreement; no claim that a track ranked high has an edge, nor that any sort is the most
+  sensitive). The Fair reference's divisions are a table, a chance written out with twelve decimals (the owner:
+  E notation there "is too hard for many humans"; the Rankings keep E notation, since tails go down to 1e-290).
+  A prize on the numbers sheet is shaded gold. **No value, rank, tie or tag changed.**
+- **Phase 2, complete** (RAT-92 read with amendment A1, RAT-95; reporting `1182cb62c466`; engine and updater
+  unchanged, so no rebuild when it is installed):
+  - **The track table** gains MR16.M2, M3 and M4 (draws with at least 2, 3, 4 main hits, exact binomial tests):
+    **26 distinct tests a track (Powerball), 19 (Oz Lotto).** `TrackRow.main_hit_counts` counts each track's
+    scored draws by their main hits.
+  - **The hit-rate table** (`hit_rates.py`, MR16): one row for each track and kind of success (14 events
+    Powerball, 11 Oz Lotto); any prize, each division and the Powerball reuse the track table's own tests (counted
+    once). Clopper-Pearson 95 per cent interval, k_3, powers at 1.5 and 2 times the fair rate. Its CSV
+    `rank_<GAME>_d<draw>_hit_rates.csv`, companion text, Hit rates sheet.
+  - **The method table** (`method_table.py`, `method_reports.py`): one row a method, from each method's stored
+    forecast list **read again, read only** (`MethodHistory`: each line's recorded digest checked against the
+    records and its score; the count of scored draws against the TOP track's; a ranking refused unless it is
+    every number once, in score order, with TOP and WORST its two ends). MR5 (mean mid-rank of the numbers
+    drawn; approximate), **MR5.FROZEN** (mean frozen place; exact, `fair_laws.places_one_draw` and
+    `answer_places`, low total favourable), MR10 and MR10.BOTTOM (gains at the top and foot; luck from the
+    method's own ties; approximate; a flat ranking gives exactly no excess and no spread), MR11 (TOP against
+    WORST, an exact sign test, ties left out, Z 0 when all tied). **10 tests a method (Powerball), 5 (Oz
+    Lotto)**, 6 and 3 of them approximate. Exact running totals (fractions), so a report draw is a look-up. Its
+    CSV `rank_<GAME>_d<draw>_methods.csv`, companion text, METHOD RANKING text reports (7 and 5 sorts on by
+    default), Methods sheet; luck of MR5 and MR11 on the Fair reference.
+  - **The method sorts use the track table's own ordering** (`measures.placings_of`, `measures.Key`): a bound of
+    an exact law (a tail below 1e-290) is placed by its provisional key, tagged, and tied only with the same
+    request; both ends of each tail and of Z are kept in the CSV.
+  - **The yardsticks count every test of the game,** the tracks' and the methods' (2480 and 1720 with all forty
+    methods), and every yardstick says how many of them are approximate and that a line crossed by one is a
+    description (`ranking_reports.approximate_words`).
+  - **The Draw detail sheets** (`draw_detail.py`, P2-S3): one row for each scored draw of each track (the draw, its
+    block of 50 named by its range, `1550-1599`, made before or after the result, the hits, the division, and the
+    running totals of hits above luck, barrels apart, at the track's own scored draws only), and one for each scored
+    draw of each method (where the numbers drawn stood in its ranking and frozen order, the MR10 gains with luck's,
+    TOP's hits less WORST's); three worked examples in the Legends. No pivot, no chart, no CSV.
+  - **The shading** (`shading.py`, P2-S4, amendment A1): one rule on every Z of the Rankings, Methods and At a
+    glance sheets: pale tan from 2, tan from 2.5, deep tan and bold from 3, blue and bold for an exact law's figure
+    wholly beyond the game's yardstick, grid as declared; magnitude taken conservatively (a bracket or bound by its
+    end nearer nought; across nought is nought), on unrounded figures; approximate figures italic, never blue,
+    unshaded below 30 scored draws; each figure counted once. Under each table: the key, the counts beside an
+    ideal-normal reference "for scale" (never a calibrated expectation), up to ten bold or blue figures in words by
+    their measure's direction. In DEV the owner saw 23 of 2,080 shaded, none bold or blue.
+  - **At a glance** (the first sheet): every track, fixed columns copied from the Rankings sheet, the headline Z
+    together just before `MR0.W1`, the agreed sorts' ranks with their Z, and two counts of the track's tests at +2
+    or more and -2 or less.
+  - **The headline Z** (entries 505 to 512; RAT-98): a text colour on the At a glance and Rankings sheets only, on
+    the Z_low and Z_high cells and their headings, not bold, every fill and shade unchanged: **dark red `#AA2200`
+    the headline** (Powerball `MR17.EQ.Z`, Oz Lotto `MR7.MAIN.Z`), **dark blue `#005B94` Powerball's main-barrel
+    cross-check** `MR7.MAIN.Z`. Under both tables the reading in those colours, with the reviewer's wording of entry
+    506 (the 1 in 22 and 1 in 370 are ideal references for scale, not calibrated expectations; TOP positive with
+    WORST negative "a particularly interesting potential predictive pattern", the reverse a potential
+    inverse-predictive one; MR17.EQ gives each barrel an equal share of the fair-draw variance, so a main-only
+    advantage may look weaker there). Under At a glance the key: dark red text is not an adverse result; blue text
+    is not the blue fill (the rare alarm). In `workbook.py`: `HEADLINE_Z`, `HEADLINE_COLOURS`, `headline_fonts`,
+    `headline_lines`, `colour_key_lines`, `NOT_ADVERSE_WORDS`. The CSVs and text reports carry no colour.
+  - **The workbook's nine sheets:** At a glance, Rankings, Methods, Hit rates, Legends, Fair reference, the game's
+    numbers sheet, Draw detail, Draw detail (methods).
+- **Phase 3, accepted** (RAT-105 built; RAT-107; reporting `a421106cd98c`, launchers `9cedd771e333`; engine and
+  updater unchanged, so no rebuild when it is installed): **MR12** (main barrel), the information total U of
+  u = -log2 P0(at least m main hits) a draw, its fair chance an exact BRACKET (sort `MR12.Z`), and **MR8** (h = 3),
+  the longest run at consecutive scored draw numbers, both tails exact over the track's own stretches, its luck the
+  fair mean longest run for those stretches (sort `MR8.Z`; fixed columns `MR8.run_first_draw`, `MR8.run_last_draw`,
+  `MR8.stretches`). **28 tests a track (Powerball), 21 (Oz Lotto);** At a glance's counts take them in; nothing else
+  of phases 1 and 2 changed.
+- **What the trees keep (the owner, entry 461):** every draw's text and CSV ranking reports and the latest draw's
+  workbook; `ALL` was run in each, so **each tree keeps every draw's reports current**, and any change that makes
+  everything stale (the engine, the reporting part, a method, a retirement, a corrected earlier draw, a data copy
+  from another tree) remakes them all: **about 4 minutes** with phase 2 (measured in DEV, entry 505: Powerball 449
+  draws and 192 s, Oz Lotto 236 and 53 s). **About 920 MB a tree** (710 + 210 MB, 16,869 files); a workbook about
+  3.2 MB and 5 s. A backup is estimated at about 180 MB (the manual says it is an estimate): replace it with the
+  first measured after-job backup **at the next ordinary install, not before** (an edit of the manual changes the
+  launcher fingerprint).
+- **The INFRA flag:** flagged and committed by the owner at `b648dc5` (30 November) for phase 2's install. Any later
+  edit of the reporting part, the manual or a root file makes it out of date: the owner flags INFRA before the next
+  install.
+- **The two OV-1 series** are both exploratory; neither claims an error bound; 40 is a reference line. The second
+  counts each method from the draw after its establishment draw in that tree: DEV from 1592 and 1709, QA and PROD
+  from 1594 and 1711. The manual's section 2 has the agreed plain-English account (the reviewer's wording).
+- **The updater** (`src/updater/results_updater.py`): the first system's reviewed updater with every Mode H state
+  removed. Defaults: both games, this month and the five before (up to 60 with `--months-back`), Chrome. **As
+  installed today it refuses a tree with no results file, and refuses when nothing fetched overlaps what the tree
+  holds: it cannot fill from nothing, nor catch up beyond its window. RAT-157 (ratified, not built) corrects
+  that** and moves the fixed game definitions into `src/methods/_common/GAME_DEFINITIONS.json`, read by
+  `game_profiles.py` (section 6).
+- **Backups:** one plain ZIP at maximum compression per tree, without `.venv`, the lock and caches; after every job,
+  before every replacement, and on demand. Never written over or deleted by the system.
+- **DEV's commands:** `Make_Installable`, `Who_Uses`, `Create_Tree`, `Install [--show]`, `Retire`,
+  `Copy_From_PROD`, `Restore`. Appendix B of the manual is the full reference.
+- **The proof with the frozen engine (scheme section 9):** made and passed (entries 348, 357, 384, 385); its two
+  tools and their 8 tests were retired at the tidy with the frozen top level (P3, `2cd6e3e`; under the tag).
+- **The proof that a rebuild moved no science (permanent; DEV only; read-only):**
+  `deploy/compare_science_with_backup.py <backup>`, run with DEV's own Python (`-I -B`). It compares DEV with one
+  of DEV's backups: the methods (the roster, and each one's `IN_PLACE_SINCE` and `I_AM_RETIRED`, byte for byte),
+  and for each game every forecast list, score list and both OV-1 series, header and line by line, every value
+  by type as well as value. It names each thing missing, unexpected or changed; exit 0 SAME, 1 DIFFERENT, 2 not
+  compared. **Five allowed differences, each one-directional and named in its table `ALLOWED_DIFFERENCES`:**
+  TIME, COMPUTED_IN (to this tree only), RESULTS_FILE (from a version the ledger records to the version now),
+  MADE_LATER (false to true, for a draw now on file), AUDIT_SPLIT (whole counts, same total, forward and home).
+  It prints the Python and package versions the last job recorded in the backup and the tree (A12's record; no
+  part of the result). It refuses unless the accepted results are the same file in both (so the rebuild runs
+  with `--no-update`), while the lock exists, and for a list whose lines do not ascend by draw.
+
+- **E_45, Delay-Embedded Nearest-Analogue Forecast** (RAT-113; the first family made from the template): for one
+  barrel at one target, the likeness of each past situation (the last E draws) to the present is the numbers shared
+  draw against draw at the same lag; every past position at or above the k-th largest likeness votes, its weight
+  doubling for each further shared number, for the numbers of the draw that followed it. Whole numbers, no
+  probability, nothing random. Variants `ANALOG_E2_K3_V1` (E = 2, k = 3) and `ANALOG_E3_K4_V1` (E = 3, k = 4), both
+  games, 52 earlier draws needed. Installed in DEV, PROD and QA (entry 578).
+- **E_58 and E_59, the Coupled Latent-Wave Field (de Broglie-Bohm pilot-wave inspired)** (RAT-117). A rank-one
+  coupled wave makes each number's weight a constant plus one sinusoid at a frequency shared by the barrel, zero-sum;
+  the reviewer's product-weight law makes ranking by weight ranking by chance. The method is the first-order fit:
+  for each number, least squares of its 0/1 history on a constant, a cosine and a sine at one grid step m (frequency
+  pi m / 256; a frozen table of 1,000,000 cos(pi j / 256), SHA-256 pinned); the step that explains most over the
+  whole history, within the band m >= ceiling(1024 / span), lowest on a tie; the score is the fitted wave at the
+  target with the constant left out (E_1's question kept out), an exact fraction rounded once to a float. E_58
+  `DBB_PILOT_WAVE_ALL_V1` fits every number's timing from all earlier draws; E_59 `DBB_PILOT_WAVE_W104_V1` (primary)
+  and `DBB_PILOT_WAVE_W52_V1` from the latest 104 or 52 (finite-window re-estimation). All need 104 earlier draws,
+  so they share their targets; E_58 against E_59 is a paired description differing in two things (coefficient
+  memory and which rhythms the band allows), not a clean single-factor test. Two exact routes in
+  `_shared/wave_fit_v1.py` (centred sums; bit masks and elimination in fractions). In DEV only until the owner
+  installs them. Kept for later (specification section 9): the reviewer's residual map and a Bayesian mixture as
+  E_59 forms, the full non-linear complex fit, more rhythms, a common-band diagnostic.
+- **E_22, E_41, E_61, E_57** (RAT-121 to RAT-124): lagged event-trigger matrices; context-tree weighting; a guided
+  particle on the ring of the numbers; the fixed-size determinantal seven-set model (one dynamic, predictive variant;
+  one static test of rival groups). Each specification says its form.
+- **E_46 and E_48** (RAT-130, RAT-131; the chaos pair). E_46: a restricted likeness-coordinate S-map-inspired regression
+  (how like the present each past situation of the last 2 draws was; a ridge fit read at "exactly like now"; GLOBAL and
+  LOCAL weights). E_48: cross-mapping-inspired, inside one barrel: for every other number, the earlier times its own
+  recent pattern was as now; the excess rate after them, shrunk by 52 pretend occasions, added over the other numbers
+  (patterns of 2 and 3 draws). Exact fractions; two routes each.
+- **E_12** (RAT-132): hidden regimes in a direct, exact spectral form, no fitted model: the link matrix C between the
+  departures (drawn less each number's own rate) in the W draws before each library position and at it, both directions
+  added, the last W draws left out of the library; the score C applied three times to the present evidence; whole
+  numbers, one division. W = 1 and W = 8. A Baum-Welch fit did somewhat better on strong persisting planted regimes
+  (exploratory, with four stated qualifications); the owner chose the direct form now (Q1), the fit a later lead.
+- **E_28** (RAT-133): each draw in one of three bands (fair-law thirds) of an additive summary (SUM, EDGE: twice the
+  distance from the middle, ODD); the next band's excess chance after the present band, over its usual rate, decoded
+  exactly by the fair chance a number is drawn given the band. Uses the numbers' values (its tickets are blocks, ends or
+  one parity).
+- **E_31** (RAT-134): the first method on the drawn order (`OPERATOR_DRAWN_ORDER`, I-09). A ball's class is its exit
+  position in the previous draw (PREV) or at its latest appearance (LAST); each class's rate of being in the next draw,
+  less the rate of all classified balls together; silent on the one-ball barrel. The constant-strength Plackett-Luce
+  model is not built: at equal strengths the order carries 0.42 per cent of the local information (a finding,
+  specification section 4.2). It refuses a view without the reader's order status.
+
+### The multiprocessing design (RAT-140, RAT-141, RAT-142; entry 662), as built (all six slices passed)
+
+- **The workers** (`src/research/work_pool.py`, slice S1): spawned processes the job owns, one two-way pipe each,
+  one task at a time each, at most four tasks a worker ahead; answers taken back strictly in the order a
+  one-process job makes them. A worker writes nothing; the parent writes every file. One worker starts no process:
+  the same function runs in the job, the reference path for every equality test. `PoolFatal` (a `BaseException`)
+  for any failure of the mechanism; `WorkersNotGone` when an end cannot be proved (the lock is then kept). The
+  setting `workers` in `ENVIRONMENT.ini` is optional: two by default, one on a one-processor PC, at most the usable
+  processors and never more than 30.
+- **The forecasts on the workers** (slice S2): `forecast_engine.forecast_task` is the one forecast function;
+  `research_job.ForecastFeed` makes the tasks in serial order and `append_forecasts` uses the answers one at a time,
+  each checked (schema, method, target, a per-share snapshot token, fingerprint, the exact TARGET shape, and at more
+  than one worker the view digest) before anything is written. **The design's window of eight draws was dropped by
+  the owner (entry 674, KISS):** the workers' own bound suffices. Job exit codes: 0, 1, 2 as before; **3** the
+  workers failed (a job-log line, no backup: "no use backing up a broken run", entry 660); **4** the owner's Ctrl+C;
+  **5** a worker not proved ended: the lock is kept and marked, and an Install or Copy_From_PROD keeps its lock on
+  that tree too. Each calculation is timed where it runs; the slowest methods are said per game and logged (never in
+  a line or a digest).
+- **OV-1 on the workers** (slice S3): `ov1_ledger.draw_line` is three steps, its arithmetic unchanged:
+  `prepare_line` (the job), `factors` (a worker: the kernel's exact table read at X, or its refusal described) and
+  `finish_line` (the job, in draw order); `series_lines` makes either series lazily in order; faults keep the
+  one-process order (an earlier kernel refusal first, as itself). `factors_reply` checks the draw first, then "exactly
+  1" only for weights of zero variance and a table only with the weights' own positive variance (the kernel's
+  `variance`); anything else is PoolFatal. Planting seam `ov1_ledger.FACTORS_TASK`. No cache.
+- **Every phase on the workers is timed (the owner, entry 681):** each task times itself where it runs and the job
+  sums what it received ("summed where they ran (not the job's elapsed time)"): the methods (`method_seconds`),
+  OV-1 (S3a: `ov1_seconds`, the tables accepted, a refused table's time apart), the fair laws (S4:
+  `fair_law_seconds`), and the reports (S5: `report_seconds`). A time is never in a line, a digest or a report.
+- **The fair laws on the workers** (slice S4, FINAL PASS `9fa3392`): MR1's and MR12's tails are three steps, the
+  arithmetic and its order unchanged: `fair_laws.prepare_bit_totals` (the job), `walk` (a worker: one rounding's
+  `RarityTails`, checked at the same n, its tails read at the (n, place) points; a check fault returned with its
+  words, its n and the points before it) and `finish_bit_totals` (the job, today's order). `answer` runs the four
+  walks in one phase and raises every `LawFault` in the one-process order. Planting seam `fair_laws.WALK_TASK`. No
+  cache (the owner chose C1, entry 658).
+- **The ranking reports on the workers** (slice S5, FINAL PASS `d6738d5`, entry 688): `reporting/report_draws.py`
+  makes one draw's files as bytes in a worker (`make_draw`, `draw_task`; the worker reads the game itself and must
+  find exactly the stored science identity the job shared); the job writes them in draw order (`draw_replies`,
+  `check_draw_reply`); a single draw or one worker is made in the job. **`Run_Reports.bat` has its own workers and
+  the same endings as the job: exit 3 the workers failed, 4 the owner's Ctrl+C, 5 the lock kept.** Timed
+  (`report_seconds`; the `seconds:` line). Planting seam `report_draws.DRAW_TASK`.
+- **The UTF-8 file form** (slice S6, FINAL PASS `0fa0374`, entry 693; RAT-142): `research/windows_text.py`
+  (`text_bytes`: UTF-8, CRLF, no signature, no NUL; `text_of`: strict, refusing a signature, a NUL or invalid UTF-8
+  with the file and byte; `set_up_standard_streams`; `say_line`). Every project text reader and writer uses it; the
+  files ASCII by definition stay ASCII (the results master and its ledger are checked in every byte by the reader,
+  `reader.refuse_unless_ascii_text`). **RAT-148 (entry 691): the results updater is left as it is** (the owner's
+  option (b); the reader is the guard). The launchers and the four environment scripts print fixed ASCII and set
+  both streams to UTF-8 in every inline Python. The manual is now UTF-8.
+- **C05, the proof (RAT-150): its real-data part PASSED** (FINAL PASS `344ff3d`, entry 704): T035 the rebuild by the
+  new engine at 4 workers against DEV's stored results, `RESULT: SAME` (2003 s); T036 the reports compared by name
+  and bytes, `REPORTS: SAME`, OZLOTTO draw 1711's 53 "made after" marks judged exactly; T037 `ALL --workbooks` at 4
+  workers (1041 s), `AFTER ALL: PASS` (only coverage added), the suite 1148 OK on Windows with its 1, 2 and 4 worker
+  equality tests; T039 at 8 workers 579 s, all 18,945 report files byte for byte the 4-worker ones. **Still owed
+  before C05's overall PASS: TASK_T038** (the real launchers in a scratch tree with its own `.venv`, a non-ASCII
+  folder, CMD's redirected bytes, the owner's own Ctrl+C in the methods' and reports' phases, a workbook held open
+  in Excel, the Windows entry-point and inherited-lock proof on a small invented tree). It now
+  comes on the final build of worker spreading (T042 has qualified the mechanism; T038 is the real launchers' and
+  the owner's gate).
+- **Worker spreading (RAT-154; built, FINAL BUILD PASS `b133e8d`; Windows and real-data qualified by T042):**
+  - **As built:** `src/research/processor_layout.py` (the layout read by five Windows calls, the fail-closed checks,
+    the plan: physical cores first in two global phases, credible-die then far-apart domain ties, least-loaded core,
+    lowest mask; the start lines WORKERS, AVAILABLE, REQUESTED, APPLIED; the `workers_placement` job-log record);
+    `work_pool.Workers(..., placement, record, on_unproved)` places each worker after every greeting and before any
+    message, proves identity by GetProcessId on the sentinel, and on a contradiction marks the worker suspect (never
+    read, joined or ended again), latches the tree's lock (`tree_lock.Unproved`, kept, exit 5) and stops; the jobs
+    say the APPLIED line on every ending, startup failures included; `settings.spread` (`auto|off`, absent =
+    `auto`) with its origin. Verdicts VERIFIED, UNVERIFIED, NOT PLACED, NOT REACHED. Nothing placed for `off`,
+    inline, off 64-bit Windows, untrusted layouts, hybrids (D1) or one L3 (the i5). Full fingerprints at `b133e8d`:
+    engine `dd4a3727f37d...`, reporting `db980cca4beb...`, updater `69f204cea1c2...` (unchanged), launchers
+    `d509ec38322b...`. Suite 1207 tests (1203 in the cloud, 4 Windows-only). The manual's "Worker processes" words
+    await the owner's ratification.
+  - **The 3900X at 10 workers:** cores 0 6 3 9 1 7 4 10 2 8, per cache group 3 2 3 2, masks 0x3, 0x3000, 0xC0,
+    0xC0000, 0xC, 0xC000, 0x300, 0x300000, 0x30, 0x30000; Windows gives no die records, so the split by die is
+    UNVERIFIED (5/5 if groups 0+1 or 0+3 share a die).
+  - **The owner's decisions:** entry 751 (one worker per physical core; 3900X 10, i5 4; fallback 2/1; all counts
+    supported) and **entry 768: every tree names `spread = auto` explicitly in its ENVIRONMENT.ini** (absent still
+    means auto; settings never copied between trees; changing the count or spread alone needs no rebuild).
+  - **The rules proved by the probe** (`exchange/CLAUDE_WEB_TOOLS/worker_spreading/worker_spreading_probe.py` v0.4;
+    the design to carry them into the living system): the layout read with `ctypes`
+    `GetLogicalProcessorInformationEx(RelationAll)`, fail-closed checks (one processor group; cores, level-3 caches
+    and packages cover it without overlap; dies credible only if two or more holding whole caches; system and
+    process masks consistent); domains = level-3 caches; dealing physical-first by least-assigned die then domain
+    (far-apart ties), then **the least-assigned eligible core with capacity, ties by ascending mask**; no core
+    shared while one is free; the mask set on the worker's own CreateProcess handle (the sentinel) only after its
+    identity triple (handle PID, recorded PID, reported PID) agrees, read back through the handle and by the worker
+    before and after its imports, and again at its end; nothing placed with one cache group (the i5), two efficiency
+    classes (Intel hybrids, D1), several processor groups, or off Windows; the parent never placed (D2). Results
+    cannot change: only placement (the probe's answers were identical across every placement and both PCs).
+  - **Measured on the 3900X (the same 2,800 invented tasks):** see section 6's table. The chip held 4,000 MHz to 86
+    C (fixed all-core clock: no gentle thermal slowing; the PC has switched itself off under long loads before). CCD
+    #0's cores draw about 20 % more power than CCD #1's for the same work, so CCD #0 runs hotter whatever the
+    placement.
+- **Then one rebuild a tree, in DEV, then a trial install into QA, then PROD, each on the owner's word** (entry 664;
+  he expects QA may need files deleted by hand), with `workers = 10` (3900X) or `4` (i5) and `spread = auto` written
+  by hand into each tree's `ENVIRONMENT.ini` (entries 751, 768).
+
+## 6. Where things stand (10 December 2026, 19:31)
+
+- **The owner is unwell** and asks for sensible, proportionate assessments with minimal input from him (entry 927):
+  a non-critical, recoverable home research system. Settle ordinary matters jointly with stated defaults; bring him
+  only what is his. One complete block for the reviewer at each relay; while he is only asking questions, give a
+  block when he says "blurb now" or a relay is plainly next.
+- **The trees:** all three run the RAT-158 build. DEV at POWERBALL 1593 and OZLOTTO 1711; QA and PROD at 1594 and
+  1712 when last verified. Nothing is authorised on his PC.
+- **THE PLAN, eight steps:** (1) to (3) complete; **(4) ONE design: the frame is agreed; the sections S1 to S10
+  are next**; (5) build and test in stages; (6) bring into use; (7) phase E; (8) R-036, then research.
+- **THE BASELINE: `doc/Predictive_Randomness_Integrated_Requirements_Baseline_v1_1.md`** (blob `eb9cc73a`; entry
+  950): v1.0 (RAT-160) with REQ-18's first point amended (RAT-161): a release is checked "by the start program that
+  DEV makes beside every release (a thin BAT with its Python program), the same for a fresh tree, an existing tree
+  and a PC with no tree". Read it in full before design work. v1.0 is the record. The owner approved v1.0 unread;
+  he may raise a point later, amended by the usual turns and his word.
+- **THE FRAME (agreed by both AIs): `exchange/Claude_Integrated_Design_Skeleton_v0_3_20261210.md`** (blob
+  `0f8584ea`; entries 949, 950). **Read it in full: every section must use its definitions.** It holds: the
+  facts of today's code (F1 to F12); **six rules (R1 thin BATs, each with its Python program; R2 owed work always
+  durably written, successor before predecessor; R3 evidence read before anything is invalidated; R4 a tree is
+  changed from outside only by one receiving program, run from a release with the PC's Python; R5 one
+  implementation of each thing; R6 nothing approved and no true stop passed on a guess)**; the shared mechanisms
+  M0 to M12; the start order of every command (section 5); one command table (section 6); the copy's scopes
+  (section 7); seven sequences and six counterexamples (section 8); the map REQ-01 to REQ-37 (section 9); the
+  sections, their interfaces and the continuity rule (section 10); what may sit outside the engine's fingerprint
+  (section 11). v0.1 and v0.2 are the record.
+- **Its shape:** three small files in `records`: `UNDER_WAY.txt` (M1, an unfinished install or copy; every
+  launcher BAT tests for it first and refuses), `TREE_NOTE.json` (M2: `remake_owed` per game in two parts;
+  `on_purpose` entries each describing the exact change expected, bound to the record they explain),
+  `INSTALLED.json` (M3: what the tree is authorised to hold; missing, invalid or any difference is a STOP). A
+  release is one complete folder (the ZIP, its checksum, `Install_Release` and `Copy_From_Backup`, each a BAT
+  with its Python program); one receiving program installs and copies, from outside the tree, with the PC's own
+  Python, and has a check-only use for restores. A copy of data alone never changes software or environment.
+  The package list sits in the dependency script's Python program and is read as data. The upkeep part
+  (`src\upkeep`) holds operational code only; science stays in the engine.
+- **The reviewer's four reading notes for the sections (entry 950; not gates):** (1) S2, S3, S8: a source of data
+  needs usable current science, checked against `remake_owed.calculations` too; a copy never erases an unfinished
+  remake; (2) S1, S6, S7, S8: readiness may query an interpreter and its packages by safe means, never by importing
+  or running the target's project code or the dependency script; (3) S7, S8: no new per-game ordinary copy mode;
+  the results-only seed stays narrow; (4) S1, S3, S4, S5, S9: a record's existence never certifies a clean run.
+- **HOW THE SECTIONS ARE WRITTEN (agreed):** S1 to S10 in order, on **Fable (High)**, each in a new file under
+  `exchange/`, declaring what it uses and assumes; each committed when written, with this handover refreshed after
+  each. The skeleton is the one place shared things are defined and section 6 the one command table: if a section
+  needs a definition changed, change the skeleton first (a new version), then revisit every earlier section that
+  relies on it and the map. Nothing open is settled silently. No section is approved alone: after S10, the final
+  cross-check on **Fable (Extra)**, the reviewer's whole-design review, the owner's ratification.
+- **Whether the reviewer sees each section as it is written** has not been settled; the agreed process says the
+  reviewer reviews the whole. Claude's lean: commit each section and tell the owner, relaying a short note to the
+  reviewer only when a section changes the frame.
+- **MODEL PROMPTS (ask, and wait):** sections **Fable (High)**; final cross-check **Fable (Extra)**; steps 5 and
+  6 **Opus (High)**. Tell him when a Fable task is finished. Say early if the allowance runs low (R-037). He
+  reports that his usage screen has shown no Fable usage for about a week: Claude cannot see his account.
+- **The reviewer** is a ChatGPT chat under H-2 v57 (`68a8f92e`, blurb `a5aeec23`); no open finding.
+- **Authorised:** step 4 on paper (the design), records, this handover. **Not authorised:** any code, build, test
+  or PC action. No PC GO exists.
+- **The cloud workspace does not carry over.**
+
+| Entry | What |
+|---|---|
+| 945, 946 | the reviewer's SK-01 to SK-08; the owner's BAT rule |
+| 947 | skeleton v0.2 |
+| 948 | the reviewer's FS-01 to FS-06; H-2 v56 |
+| 949 | skeleton v0.3 |
+| 950 | THE FRAME AGREED; RAT-161; baseline v1.1; H-2 v57 |
+| 951 | this handover |
+
+## 6H. History: where things stood at 17:13 on 10 December (H-1 v54's section 6)
+
+H-1 v53's section 6 (16:46) is in H-1 v53. Below, skeleton v0.1 was with the reviewer; the frame is now agreed as
+v0.3 (section 6).
+
+- **The owner is unwell** and asks for sensible, proportionate assessments with minimal input from him (entry 927):
+  a non-critical, recoverable home research system; realistic likelihood and consequence decide how much protection
+  a risk gets. Settle ordinary matters jointly with stated defaults; bring him only what is his. One complete block
+  for the reviewer at each relay.
+- **The trees:** all three run the RAT-158 build. DEV at POWERBALL 1593 and OZLOTTO 1711; QA and PROD at 1594 and
+  1712 when last verified. Nothing is authorised on his PC.
+- **THE PLAN: ONE integrated design for self-repair and the ZIP work**, eight steps: (1) self-repair requirements,
+  complete; (2) ZIP requirements, complete; (3) ONE requirements baseline, **complete and ratified (RAT-160)**;
+  (4) ONE design, **under way: the skeleton is with the reviewer**; (5) build and test in stages; (6) bring into
+  use; (7) phase E; (8) the Python 3.15.3 reminder (R-036), then research.
+- **THE BASELINE (ratified): `doc/Predictive_Randomness_Integrated_Requirements_Baseline_v1_0.md`** (blob
+  `303bd46a`; entry 942): 37 requirements, REQ-01 to REQ-37, in eight groups, with the accepted risks, how the
+  design is made (joint v1.1 governs), the owner's decisions in his words, a glossary and four appendices (every
+  older code mapped; the 57 risk rows; superseded statements; notes for the skeleton). **It is the one document
+  the design works from. Read it in full before any design work.** The owner approved it unread ("Approved anyway
+  since I feel the need to press on"): if he raises a point later it is amended by the usual turns and his word. A
+  change edits the `.md` directly (its script was in the cloud workspace only).
+- **THE SKELETON: `exchange/Claude_Integrated_Design_Skeleton_v0_1_20261210.md`** (blob `afd905aa`; entry 943).
+  **Read it in full: it is the frame every section must use.** It holds: twelve facts of today's code (F1 to F12);
+  the shared mechanisms, each defined once (M0 to M12); one order of checks at the start of every command; one
+  table of every command against every mechanism; refusals, owed work and recovery; five sequences across
+  mechanisms; the map from REQ-01 to REQ-37; the sections to come (S1 to S10); where the code lives; ten open
+  points (O1 to O10), each with a lean.
+- **The skeleton's shape.** Three small files are added to a tree's `records` folder, and no others:
+  `UNDER_WAY.txt` (M1: exists only while an install or a copy is unfinished; every ordinary launcher looks for it
+  before it looks for `.venv`, prints it and refuses; phases `begun` and `waiting for you`); `TREE_NOTE.json` (M2:
+  `remake_owed` per game in two parts, `calculations` and `reports`, set by the updater before it accepts a
+  repaired history and handed over to the disk and to the reports' inventory; and `on_purpose`: `reinstated`,
+  `data copied`, `software copied`, which turn only the "lost start or retirement" readings into information);
+  `INSTALLED.json` (M3: what software the tree was given; ordinary runs check against it). Everything else reuses
+  what the job, the updater and the reports already work out from the files. The new plumbing is "the upkeep
+  part", `src\upkeep`, with a fingerprint of its own; the installer runs with the PC's own Python from the
+  unpacked release; the package list stays inside the dependency script; the updater repairs instead of refusing.
+- **Code facts the skeleton rests on (each checked; check again before relying on one):** `IN_PLACE_SINCE` governs
+  only from which draw a method counts in the second OV-1 series, never its lists (`first_target` comes from the
+  method's declared need of earlier draws); the job removes `SCIENCE_IDENTITY.json` as soon as a game's results are
+  read (`open_game`), and `science_identity.differences` already names what differs; the reports' inventory tests
+  the tree's folder path (`made_from['tree']`), keeps each list's size and SHA-256, and has a `pending` set; the
+  updater's `signs_of_earlier_history` already tells a repair from a first fill; a command may run a job under its
+  own lock by a key (`HeldLock`); each line carries `target_result_on_file`; the modules an installer needs import
+  only the standard library; `create_venv.bat` uses the Python on PATH.
+- **Two open points need the owner's word if adopted** (the skeleton stands as ratified without them): **O1**, an
+  installer or copy that ends with an error releases the lock, because the marker does the blocking (REQ-20 and
+  REQ-25 say the lock stays); **O2**, one start file written by DEV beside each release checks the checksum and
+  starts the installer in every case (REQ-18 says "by the tree's own launcher where one exists"). Put both to him
+  ONCE, briefly, with both AIs' recommendation, after the reviewer has given its view.
+- **What happens next.** The reviewer examines the skeleton (an early check of the frame, not approval of a
+  part). Answer on **Fable (High)**; if anything changes, issue skeleton v0.2 as a new file. Then the sections S1 to
+  S10 on **Fable (High)**, each declaring what it uses and assumes, each committed when written, with the skeleton,
+  its command table and this handover kept current; if a shared definition changes, revisit every section that
+  uses it. Then the final cross-check on **Fable (Extra)**, the reviewer's whole-design review, and the owner's
+  ratification before any build.
+- **MODEL PROMPTS (ask, and wait):** sections and replies to the reviewer on the design **Fable (High)**; the final
+  cross-check **Fable (Extra)**; steps 5 and 6 **Opus (High)**. The skeleton's Fable (Extra) task is finished and
+  the owner has been told. Tell him when a Fable task is finished. Say early if the allowance runs low (R-037).
+- **The reviewer** is a ChatGPT chat under H-2 v55 (`15d0b941`, blurb `4d73cfe5`); no open finding.
+- **Authorised:** step 4 on paper (the design), records, this handover. **Not authorised:** any code, build, test
+  or PC action. No PC GO exists.
+- **The cloud workspace does not carry over.**
+
+| Entry | What |
+|---|---|
+| 942 | RAT-160: the owner approves the baseline (v1.0 in `doc/`); GO step 4 |
+| 943 | the whole-system design skeleton v0.1, for the reviewer's examination |
+| 944 | this handover |
+
+## 7. Where everything is
+
+| What | Where |
+|---|---|
+| The living system (DEV tree) | `a_p_r_i_r_DEV/` (`src/research/` engine; `src/updater/`; `src/methods/` 64 methods in 24 families, as in the owner's trees; `deploy/`; `tests/`; the launchers and `OPERATIONS_MANUAL.md` at its root) |
+| The operations manual | `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` (the master, edition 3, RAT-84, with the layout words of RAT-90, phase 2's words of RAT-97 with the measured times of entry 505, and the headline Z of RAT-98); a pointer in `doc/OPERATIONS_MANUAL.md`; its candidates and reviews in `exchange/` |
+| The proof tool (permanent) | `a_p_r_i_r_DEV/deploy/compare_science_with_backup.py`; its tests `tests/test_research_compare_science.py` (57); its first run on real history is entry 459 |
+| The owner's backups | `T:\a_p_r_i_r_backups\<TREE>\`: one on-demand backup of each tree made after phase 2's install, and those his jobs, installs and copies have made since (a PROD ZIP is about 290 MB; his listing, entry 645); the earlier ones are gone (entry 519). "Backups stay as is" (the owner, 4 December) |
+| The comparison tools (retired) | under the tag `before_tidy_20261201`; the updater tests' helpers moved to `a_p_r_i_r_DEV/tests/updater_fixtures.py` |
+| The file-form checker | `a_p_r_i_r_DEV/deploy/file_form.py`: `faults_of_files(root, relative_paths)` |
+| The first system (retired) | under the tag `before_tidy_20261201` (`36daa67`); `ARCHIVE_INDEX.md` says how to read a file (`git show`) and that restoring one (`git checkout`) needs the owner's approval; its results in `results/`, unchanged |
+| The runner | `CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md` (v0.10, RAT-151), `.claude/settings.json` (v0.9's, unchanged; its setup template `root_files/.claude/settings.json` the same bytes), `inbox/` (last T047 and `TASK_T047_gate.py`, T046 and `TASK_T046_gate.py`, T042 and `TASK_T042_gate.py`; T041 withdrawn; `REHEARSAL_HELPER.py`, `TASK_T035_gate.py`), `outbox/` (reports to T047); the v0.9 candidates in `exchange/CLAUDE_WEB_TOOLS/rulebook_v0_9/` |
+| Decisions | `exchange/DECISIONS/DECISION_LOG.md` (CRLF from entry 548; appended as bytes) |
+| The continuity page | `exchange/CONTINUITY_NOW.md` (CRLF; cut down at entry 548, all current); its history `exchange/CONTINUITY_HISTORY/` |
+| Standing reminders | `exchange/OWNER_REMINDERS.md` (CRLF) |
+| Handovers | in force in `doc/HANDOVER/` (H-1 v55, H-2 v57); this one's working script is not kept (the cloud workspace does not carry over); earlier: Claude's earlier candidates in `exchange/HANDOVER_2026_11_28/` to `exchange/HANDOVER_2026_12_05/` (the never-ratified v39); H-1 v40's and H-2 v43's working copies `exchange/HANDOVER_2026_12_06/`; this one's `exchange/HANDOVER_2026_12_07/` |
+| The tidy | `exchange/Claude_Tree_Tidy_Inventory_And_Procedure_v0_3_20261201.md` (RAT-108), its list `..._Removal_List_P1_v0_3_20261201.txt` and script `exchange/CLAUDE_WEB_TOOLS/tidy2/make_p1_v0_3.py`; the P6 list `exchange/Claude_Tree_Tidy_P6_Leftovers_v0_1_20261201.md`; v0.1, v0.2 and the reviewer's agreement beside them; `ARCHIVE_INDEX.md` |
+| The reporting and rankings work | the governing document `doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md` (RAT-74); its candidates v0.3 to v0.5 in `exchange/`; its two sources `exchange/Claude_Reporting_Part_And_Rankings_Proposal_v0_2_20261128.md` and `exchange/Claude_Specification_Amendment_A1_Reporting_CANDIDATE_v0_1_20261128.md`; the discussion `exchange/*_Reporting_And_Rankings_Discussion_v0_1` to `_v0_4`; the first proposal `exchange/Claude_Reporting_Part_And_Rankings_Proposal_v0_1_20261128.md` |
+| The numbers worksheets (RAT-80), built in S4 | `doc/Predictive_Randomness_Reporting_Numbers_Worksheets_Addition_v0_4.md`; the owner's v0.2 with Claude's readings as first agreed, `exchange/Claude_Reporting_Numbers_Worksheets_Addition_v0_3_20261129.md` |
+| The roadmap | `doc/ROADMAP.md` (RAT-77); you keep its Status column |
+| The reporting code plan | `exchange/Claude_Reporting_Code_Plan_v0_2_20261128.md` (v0.1 beside it); the reviewer's qualifications in entries 426, 428, 430 |
+| The reporting part as built (S1 to S5) | `a_p_r_i_r_DEV/src/reporting/`: `report_job.py` (a run for one game; `Run_Reports.bat`'s command line), `report_inputs.py` (read-only loading and checks), `report_settings.py`, `inventory.py`, `ranking_reports.py` (text, CSV, the CSV's companion text, the shared column definitions `column_definitions` with each column's group and kind, and the typed row `table_values`), `workbook.py` (the four sheets, XlsxWriter in memory, no formula; the display formats, fills, agreed sorts and opening order of the presentation slice), `fair_laws.py`, `measures.py`, `track_table.py`, `printouts.py` (next-draw and OV-1 print-outs, the writer, `made_times.csv`, the README); `src/research/science_identity.py`; `Run_Reports.bat`; `REPORT_SETTINGS.example.ini` (a root file; made by `report_settings.example_text()`, and a test holds them together) |
+| Phase 3 (accepted, RAT-107) | the governing amendment `doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md` (RAT-105); the code in `src/reporting/`: `fair_laws.py` (`answer_bit_totals`, `answer_information` for MR12; `RunTables`, `longest_run_tails`, `answer_longest_runs` for MR8), `measures.py` (MR12, MR8, their sorts), `track_table.py` (the stretches and the longest run in the one pass); tests `test_research_reporting_information.py` (15), `_runs.py` (15), `benchmark_mr12_grid.py` |
+| Phase 2 | `src/reporting/hit_rates.py` (MR16), `method_table.py` (the method table's figures and ranks), `method_reports.py` (its CSV, companion text, text reports), `draw_detail.py` (the two Draw detail sheets), `shading.py` (the shading and the lines under each table); `workbook.py` (the nine sheets, At a glance, the headline Z); `fair_laws.py` (`places_one_draw`, `answer_places`); `measures.py` (the method registry, `placings_of`, `Key`, `approximate_method_tests`); the design RAT-92 and amendment A1 (section 0, item 10) |
+| Stage 6 | the shared document `exchange/Stage6_Method_Selection_Comparison_v0_1_20261201.md`; `doc/Method_Selection_Process_v1_0.md` (RAT-112); Claude's independent selection, its consensus records v0.1 and v0.2, and the mathematics notes in `exchange/` (section 0, item 13) |
+| E_45 (RAT-113) | `doc/Predictive_Randomness_E45_Method_Specification_v0_2.md` (candidates v0.1, v0.2 in `exchange/`); `a_p_r_i_r_DEV/src/methods/E_045/`; `tests/test_research_method_E_045.py` (33) |
+| E_58 and E_59 (RAT-117) | `doc/Predictive_Randomness_E58_E59_Method_Specification_v0_2.md` (candidates v0.1, v0.2 in `exchange/`); `a_p_r_i_r_DEV/src/methods/_shared/wave_fit_v1.py`, `src/methods/E_058/`, `src/methods/E_059/`; `tests/test_research_method_E_058_E_059.py` (31); scratch checks `exchange/CLAUDE_WEB_TOOLS/e58_e59/` |
+| E_22, E_41, E_61 (RAT-121 to RAT-123) | `doc/Predictive_Randomness_E22_`, `_E41_`, `_E61_Method_Specification_v0_2.md`; `src/methods/E_022/`, `E_041/`, `E_061/` (E_61 uses `_shared/wave_fit_v1.py`'s table and band, unchanged); tests `test_research_method_E_022.py` (20), `_E_041.py` (27), `_E_061.py` (27); scratch `exchange/CLAUDE_WEB_TOOLS/block3/`, `e61/` |
+| E_57 (RAT-124) | `doc/Predictive_Randomness_E57_Method_Specification_v0_2.md`; `src/methods/E_057/`; `tests/test_research_method_E_057.py` (34); scratch `exchange/CLAUDE_WEB_TOOLS/e57/` |
+| E_46 and E_48 (RAT-130, RAT-131) | `doc/Predictive_Randomness_E46_E48_Method_Specification_v0_2.md`; `src/methods/E_046/`, `E_048/`; tests `test_research_method_E_046.py` (29), `_E_048.py` (28); scratch `exchange/CLAUDE_WEB_TOOLS/chaos/` |
+| E_12, E_28, E_31 (RAT-132 to RAT-134) | `doc/Predictive_Randomness_E12_E28_E31_Method_Specification_v0_2.md`; `src/methods/E_012/`, `E_028/`, `E_031/`; tests `test_research_method_E_012.py` (23), `_E_028.py` (30), `_E_031.py` (37); tools and outputs `exchange/CLAUDE_WEB_TOOLS/next3/` (`scratch_e12_e28_e31.py answers` asserts every known answer; `outputs_20261203.txt`) |
+| Multiprocessing (built; its proof C05 under way) | the design `doc/Predictive_Randomness_Multiprocessing_Design_v0_3.md` (RAT-140), `doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md` (RAT-142), their shared document `exchange/Multiprocessing_And_File_Form_Joint_Discussion_v0_1_20261204.md`; the code `src/research/work_pool.py` (S1, then RAT-154's placement; blob `9e03b0a2` at `b133e8d`, Windows-qualified by T042), `forecast_engine.forecast_task`, `research_job.ForecastFeed` (S2), `ov1_ledger.prepare_line`, `factors`, `finish_line`, `series_lines` (S3), `fair_laws.prepare_bit_totals`, `walk`, `run_walks`, `finish_bit_totals` (S4), `reporting/report_draws.py` and `report_job.draw_replies` (S5), `research/windows_text.py` (S6), tests `test_research_work_pool.py`, `test_research_job_workers.py`, `test_research_ov1_workers.py`, `test_research_fair_law_workers.py`, `test_research_report_workers.py` and `test_research_file_form_utf8.py`; the notes `exchange/Claude_Multiprocessing_S1_*` to `_S6_*` (covering notes and corrections) and the C05 notes; the reviews `exchange/ChatGPT_Multiprocessing_S1_*` to `_S6_*` and `_C05_T035_*`; the proof task `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T035.md` (r2) and `TASK_T035_gate.py`; the Windows gate `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T033.md`, `TASK_T034.md`, `TASK_T032_gate.py` and their reports in `outbox/`; the step-1 measurements `exchange/CLAUDE_WEB_TOOLS/parallel/` |
+| Worker spreading (RAT-154, built, qualified on the 3900X) | the specification `doc/Predictive_Randomness_Worker_Spreading_Specification_v0_4.md` (candidates v0.2 to v0.4 in `exchange/`); the code `src/research/processor_layout.py`, `work_pool.py`, `tree_lock.py` (`keep_now`, `Unproved`), `settings.py` (`spread`), `research_job.py`, `reporting/report_job.py`; tests `test_research_processor_layout.py` (28), `test_research_worker_placement.py` (28, 2 Windows-only), `processor_layout_frozen_plans.json`, and the 8/10 Windows-only equality tests; the build tools and planted faults `exchange/CLAUDE_WEB_TOOLS/worker_spreading_build/` (with T042's offline gate checks); the build notes `exchange/Claude_Worker_Spreading_Build_*`; the qualification `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T042.md`, `TASK_T042_gate.py`, `outbox/REPORT_T042.md`; the joint discussion `exchange/Worker_Spreading_Joint_Discussion_v0_1_20261205.md`; the probe and its evidence `exchange/CLAUDE_WEB_TOOLS/worker_spreading/` and `cpu_topology_tester/` in DEV |
+| Multiprocessing, the first readings (history) | the shared document `exchange/Parallel_Runner_Joint_Comparison_v0_1_20261203.md`; the reviewer's proposal `exchange/ChatGPT_Parallel_Research_Runner_Joint_Investigation_Proposal_v0_1_20261203.md`; the independent views `exchange/Claude_Parallel_Runner_Independent_View_v0_1_20261203.md` and `exchange/ChatGPT_Parallel_Runner_Independent_View_v0_1_20261203.md`; tools and outputs `exchange/CLAUDE_WEB_TOOLS/parallel/` (`measure_parallel_seams.py`, `measure_job_time.py`, their outputs; `trial_install_from_unpacked_zip.py`) |
+| The updater correction and the master JSON (RAT-157 and its section 13, RAT-158: built, accepted, not installed) | `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`; candidates v0.1 to v0.3 `exchange/Claude_Updater_Fill_And_Catch_Up_And_Game_Definitions_Specification_v0_*_20261208.md`; the reviews `exchange/ChatGPT_Updater_Fill_And_Game_Definitions_Specification_Review_v0_1_20261208.md` and `..._Focused_Recheck_v0_1_20261208.md`; the code it changes: `src/updater/results_updater.py`, `src/methods/_common/game_profiles.py`, `src/research_command.py`, `src/research/research_job.py`; entries 826 to 839 |
+| The ZIP side project (parked behind RAT-157) | the reviewer's `exchange/ChatGPT_Two_PC_ZIP_Requirements_And_Proposal_v0_4_20261207.md`; the shared log `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`; entries 821 to 836. History: `exchange/Claude_Two_PC_One_ZIP_Mechanism_Proposal_v0_2_20261203.md`, entries 643 to 649 |
+| E_41's speed side project (CLOSED, entry 622) | `exchange/CLAUDE_WEB_TOOLS/e41_speed/`: `e41_gmp_trial.py`, `README_E41_GMP_TRIAL.md`, `requirements_e41_gmp_trial_win_cp315.txt`, `scratch_e41_integer_weights.py` (an idea that was slower); the owner's run, entry 611 (SAME; 1.38 times as fast) |
+| The E_68 study (RAT-127; not yet built) | `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md`; the design note and candidates `exchange/Claude_E68_*`; scratch `exchange/CLAUDE_WEB_TOOLS/e68/` (`scratch_e68_study_law.py`: the exact counts, the law against listing every set, the invented worlds of section 9.2); to be built in `a_p_r_i_r_DEV/studies/E_068/` with `tests/test_research_study_E_068.py`; its record `exchange/E68_STUDY/E68_Study_Record.md` (to be made) |
+| The method template (ACCEPTED, RAT-102) | `a_p_r_i_r_DEV/method_template/`: `README.md` (how to use it), `payload/E_990/` (seven inert `.txt` files: two demonstration variants), `diagnostic_cases.py` (13 cases, 9 generic; the named interface check), `diagnose.py` (`template` or `<family>/<variant>`; exits 0, 1, 2), `METHOD_SPECIFICATION_TEMPLATE.md`; the design and ledger v0.3 (RAT-101; the reviewer's files) and their history v0.1, v0.2; the test `tests/test_research_method_template.py` (50: the proof, planted faults, the permanent marker guard over `src/`) |
+| The reporting tests | `tests/test_research_reporting_laws.py` (40), `_measures.py` (48), `_reports.py` (33), `_job.py` (47), `_workbook.py` (33, `ThePresentation` among them), `_hit_rates.py` (18, P2-S1), `_method_table.py` (31, P2-S2), `_draw_detail.py` (11, P2-S3), `_shading.py` (14, P2-S4), `_headline.py` (12, the headline Z, with a contrast check of its colours on every Z-cell fill); `tests/xlsx_read.py` reads a workbook with zipfile and the XML (fills, boldness, italics, text colours, number formats, merged ranges, row heights, column widths) |
+| The MR1 prototype (history; S2 was checked against it) | `exchange/Claude_MR1_Bracket_Prototype_v0_1_20261128.py` |
+| The exact fair-draw chances | `a_p_r_i_r_DEV/src/evaluation/divisions.py` (an engine file; read it, do not change it) |
+| The owner's ranking decisions | R3 v0.5 section 17 in `doc/Predictive_Randomness_Evaluation_and_Reporting_Specifications_R3_v0_5.md`; the one past implementation, the first system's `src/evaluation/Method_Rankings_Report.py`, under the tag |
+| Science kept | `doc/Predictive_Randomness_System_Specification_v0_6.md` (its science sections); R1, R2, R3 and the method designs in `doc/` |
+| Coding standards (binding) | `doc/CODING_PRACTICES_v0_1.md`; `doc/FILE_FORM_STANDARD_v0_2.md` as the scheme changed it |
+
+**Running the tests** (in `a_p_r_i_r_DEV`): `PYTHONPATH=src:src/methods:tests python -B -m unittest discover -s tests
+-p "test_research_*.py"` (on Windows `set PYTHONPATH=src;src\methods;tests`). About sixteen minutes in the cloud (1253
+tests, 4 of them Windows-only and skipped there); all on invented draws; no test lets the real updater run. Tell
+the owner before you run it. (T042 measured it on Windows: 1207 tests, none failed or skipped, 1232 s.)
+Invented trees use one worker unless a test asks for more (`research_fixtures.with_workers`).
+
+**The cloud workspace does not carry over between chats.** Clone `main`; use Python 3.15 with the packages of
+`requirements.txt`, pyflakes and `XlsxWriter` (this chat used Python 3.15.0b4 in a virtual environment, NumPy
+2.5.5, SciPy 1.18.1, pandas 3.1.1, XlsxWriter 3.3.4). Give the test command a timeout well above seven minutes, or
+run it in the background and wait for it.
+No results file is tracked in the tree any more (the first system's `source_data` stubs went at the tidy); the
+trees' results are on the owner's PC only.
+
+**The updater file** was made by scripted exact removals from the frozen updater; edit
+`src/updater/results_updater.py` directly. Its header was brought up to date by RAT-157's build; the check of the
+ledger's last line is the reader's (`accepted_last_line`), not the updater's own.
+ Its untouched statements keep the first system's layout.
+
+**What the rehearsals taught, for the next task file** (see also section 9, 4 December): a backslash before `*` breaks a
+permission rule, and `:*` at a rule's end means "a space, then anything", so use forms like `*T:*a_p_r_i_r*`; the
+guard refuses any shell command whose text holds the updater's file name; the runner's shell may have a virtual
+environment active (start environment scripts inside `( unset VIRTUAL_ENV; ... )`); a test fixture that appends in
+text mode writes CRLF on Windows, so write bytes.
+
+## 8. What comes next
+
+**The order of all remaining work is `doc/ROADMAP.md` (RAT-77):** 1 reporting (in hand); 1.5 the owner's review of
+reporting; 2 backups; 3 the tidy; 4 backups; 5 the methods template; 6 future methods' priorities and working
+arrangements; 7 the research; 8 performance engineering, deferred; 9 the evaluation of the evaluators, optional
+(the owner's direction, entry 496: synthetic fair and planted-effect studies first; no design or code until the
+end of the project).
+
+**0. Next, each needing the owner's word (the eight steps of the joint document v1.1):**
+
+- **(a) Step 4, the sections, on his GO (entry 942).** **Ask him to switch to Fable (High), and wait.** S1 to S10
+  in order, committed one by one, this handover refreshed after each. Then **ask him to switch to Fable (Extra),
+  and wait,** for the final cross-check; the reviewer's whole-design review; he ratifies.
+- **(b) Step 5** on **Opus (High)**: build, suite, scratch qualification, his live OZLOTTO exercises, each on its
+  own GO.
+- **(c) Steps 6 to 8:** the first install (the 3900X's QA, then PROD, fresh; the i5's PROD fresh; DEV from Git);
+  phase E; the Python 3.15.3 prompt (R-036); research.
+- **(d) After each draw (the owner, as usual):** PROD's `Run_Research.bat`.
+- **At any time:** if Claude's allowance runs low, say so (R-037).
+
+**History: v54's item 0 (17:13 on 10 December):** its (a), the reviewer's examination of the skeleton and the
+owner's two points, is done: the frame is agreed (entry 950), O1 was withdrawn and O2 became RAT-161; the rest
+stands as above.
+
+**History: v53's item 0 (16:46 on 10 December):** its (a), the owner's approval of the baseline, is given (RAT-160,
+entry 942); its (b), step 4, has begun with the skeleton (entry 943); the rest stands as above.
+
+**History: v52's item 0 (16:07 on 10 December):** its (a), the appraisal, and (b), the baseline, are done (entries
+938 to 940), bar the owner's approval; the rest stands as above.
+
+**History: v51's item 0 (14:08 on 10 December):** its (a), step 2, is complete (entry 935); its (b) to (e) stand
+as above.
+
+**History: v50's item 0 (11:58 on 10 December):** its (a), the owner's reading, is done (entry 921: v1.1, v0.7);
+its (b) to (f) stand as above.
+
+**History: v49's item 0 (the morning of 10 December):** its (a), the turns on the owner's points, ended in the
+joint document; its (b), a design of "whatever he chooses to go first", is replaced by the one design of step 4;
+its (c) to (g) stand in the order above.
+
+**History: v48's item 0 (21:30 on 9 December):** its (a), the register, reached v0.5 with the owner's four
+decisions; its (b), the design, still waits; its (c) to (g) stand, as re-ordered above.
+
+**History: v47's item 0 (19:58 on 9 December):** its (a), part 3, PASSED: phase B is complete; its (b), phase D, is
+now (a) and (b) above; its (c) to (g) stand as (c) to (g).
+
+**History: v46's item 0 (15:20 on 9 December):** its (a), phase C, PASSED; its (b), phase B, has parts 1 and 2
+PASSED and part 3 running; its (c), Python 3.15.3, moved to after phase E (entry 877); its (d) to (h) stand as (b),
+(c) and (e) to (g) above.
+
+**History: v45's item 0 (19:06 on 8 December):** its (a), T046 and T047, is done (both PASSED); its (b), A5, was
+waived; its (c) to (i) stand as (a), (b) and (d) to (h) above.
+
+**History: v44's item 0 (15:02 on 8 December):** its (a), the build of RAT-157, is done and accepted (RAT-158); its
+(b) to (d) are now phases A, B and C of the test plan; its (e) to (h) stand as (g) to (i) above.
+
+**History: v43's item 0 (21:50 on 7 December).** Its (a), a fresh Claude chat, is done (entry 821); its "Parked:
+the two-PC and ZIP work" was overtaken by the owner's direction of entry 820. v42's item 0 is in H-1 v42.
+
+
+- **(a) A fresh Claude chat** at the owner's word (entry 790), from this handover and its blurb; the reviewer's own
+  H-2 when he asks it.
+- **(b) After each draw (the owner, as usual):** in PROD `Run_Research.bat`; then, if he wants, `Copy_From_PROD.bat
+  both QA` and `Copy_From_PROD.bat data DEV` from DEV (or DEV's own `Run_Research.bat`).
+- **(c) The next install of anything** begins with `Make_Installable.bat INFRA` in DEV (the flag is out of date by
+  RAT-156's manual) and checks `--show` before installing.
+- **(d) The science, as the owner chooses (roadmap):** stage 6's further methods; E_68's study build on his GO
+  (RAT-127); stage 1.5, his review of the reports; stage 7, the research. Parked: the two-PC and ZIP work (entry 649),
+  R-032. The i5-4670's acceptance (C7) when PROD moves there.
+  Routine building is Opus work; a root cause or a design question is Fable by his rule.
+
+**DONE on 2 December (entry 611): the owner's PC session,** led by Claude step by step with the expected counts
+written down before each step: the pull, DEV's suite, DEV's job, `Make_Installable.bat ALL INFRA` and its commit,
+`Install.bat PROD --show` and `Install.bat PROD`, PROD's `Run_Research.bat` (Oz Lotto 1711), `Copy_From_PROD.bat
+data DEV`, `Copy_From_PROD.bat both QA`, and the GMP trial in a second window. Check each command's exact form in
+the manual before giving it to him, and his output line by line against what you told him to expect.
+
+**1. The reporting part and the rankings (roadmap stage 1; the owner, entry 410).** Reviewing PROD's league tables
+on 28 November the owner found that his ranking decisions of 26 October (MRD-01 to MRD-24; R3 v0.5 section 17) were
+never built in the living system: the league is ordered by the TOP ticket's main-barrel hits alone. The three of us
+agreed a design the same day, by a ledger of positions; it is ratified.
+
+- **The governing document, RAT-74:**
+  `doc/Predictive_Randomness_Reporting_Design_And_Specification_Amendment_A1_v0_5.md`.
+  Part A is the design, Part B the amendment of specification v0.6 section 9 and of the simple scheme. The
+  decisions most easily forgotten: draw numbers are the only time axis; each method's TOP and WORST ticket is a
+  track of its own and all tracks are ranked together, both ends read; every measure is always computed and the
+  settings switch only sort files and formats; yardsticks are reference lines, never error bounds; the first
+  migration makes LAST only, the owner measures in DEV and then runs ALL once in each tree, and the end state is
+  reports for every scored draw kept current; a report is stale only when something it shows would now differ,
+  read by its own draw endpoint; the engine never deletes the reports folder.
+- **The code plan, passed by the reviewer:** `exchange/Claude_Reporting_Code_Plan_v0_2_20261128.md`.
+  Five slices, one commit each for the reviewer's reading; only S1 touches the engine; **the owner pulls and runs
+  in DEV only after all five have passed: one rebuild a tree.** All five, and the proof tool, have passed:
+
+| Slice | What | State |
+|---|---|---|
+| S1 | The move: all printing out of the engine with the same bytes; `SCIENCE_IDENTITY.json`; `Run_Reports.bat`; deploy carries the reporting part | `8da4330`, `875e6eb`; FINAL PASS (entry 431) |
+| S2 | The exact laws and tails, the registry of measures and sorts, the track table through a draw | `9413a82`, `a7c096b`; FINAL PASS (entry 439) |
+| S3 | The ranking reports in text and CSV; `REPORT_SETTINGS.ini`; LAST, DRAW n, ALL; the inventory, staleness, failures; timings; the CSV's companion text | `638f0df`, `28b0b26`; FINAL PASS (entry 443) |
+| S4 | The workbook (Rankings, Legends, Fair reference, RAT-80's numbers worksheet); workbook currency; the file Excel holds open | `b007c88`, `45d40c0`; FINAL PASS (entry 448) |
+| S5 | The manual's edition 3 (section 2 rewritten; the Oz Lotto figure corrected) and the READMEs | `d434ef9`, `e5f92a4`; FINAL PASS (entry 451); RAT-84 |
+| Proof tool | `deploy/compare_science_with_backup.py`, read-only, with its manual section | `18f8495`, `0c0f959`; FINAL PASS (entry 455) |
+
+- **What the slices settled, that later work must keep** (each is in the commit messages and tests):
+  - **The same request gives the same answer to the last bit,** whatever else was asked (S2-C01).
+  - **A shared rank only for a true tie,** decided on exact figures, never by a tolerance (S2-C02).
+  - **"Too little history" inside the declared grid is missing and sets "selection unverified"** (S2-C03).
+  - **A tail below 1e-290 is a bound** ("<1e-290" in text; the kept bound and its logarithm in the CSV); a
+    positive chance below a float's normal range is "-" in a chance column, its logarithm kept (S2-C04, S3-C01, S4).
+  - **One typed row** (`ranking_reports.table_values`) is written by the CSV and by the Rankings sheet, so the two
+    cannot differ; the Legends come from the same definitions. No formula anywhere; XlsxWriter writes 16
+    significant digits, said in the Legends with why sorting a column by hand is not the rank (S4-C01).
+  - **The Fair reference's rules are derived from `evaluation/divisions.py`**, never written by hand (S4-C02).
+  - **Any ordinary failure to write a workbook** goes through the failure return; one Excel holds open stays,
+    listed NOT CURRENT, and the next run puts it right (S4-C03).
+  - **An accepted limit (entry 443):** inside a research job the informational notes are not printed. Failures are
+    said in both paths. **Do not change the engine for this.**
+  - **Extreme invented histories are slow, and that is test overhead** (two updater tests run with the ranking
+    formats off). No accuracy was reduced. Optimisation waits for MEASURE.
+  - **After ALL, any change that makes everything stale remakes every held draw's reports** (A10; the manual's
+    section 2 says so, and how to give the complete set up).
+- **DONE on 29 November (entries 457 to 466): the owner's DEV steps and route B,** in the order of the manual's
+  section 3: backup, pull, flag INFRA, the `--no-update` rebuild, the proof (SAME), MEASURE; then `Install.bat
+  PROD`, `Run_Reports.bat ALL` in PROD, `Copy_From_PROD.bat both QA`. That order, and the proof tool, are now the
+  way of every later change of the engine (A12; the manual's section 3). If a later proof says DIFFERENT or NOT
+  COMPARED it is a STOP: ask for the whole output, distinguish a dependency effect (the versions it prints) from
+  the change, and suggest Fable for the root cause.
+- **DONE on 30 November (entries 469 to 480): the presentation slice of stage 1.5,** installed (H-1 v25 section 6
+  tells it); the owner's item 7 (marking the most interesting sorts) became phase 2's shading (amendment A1).
+- **DONE on 30 November: phase 2 of the reporting part** (RAT-92 read with amendment A1): P2-S1 to P2-S4 and P2-S6,
+  the measurement in DEV, the headline Z, the manual's words ratified (RAT-97, RAT-98), INFRA flagged, PROD
+  installed (entry 514), QA copied from PROD (entry 519). Section 5 says what it holds.
+- **Postponed, optional (roadmap stage 1's list):** P2-S5 the charts; the Worth inspecting sheet; the tan pointers;
+  blue's second condition; the 5, 10 and 15 counts.
+- **DONE: phase 3, as RAT-105 sets out; built (entries 534 to 536), ACCEPTED, RAT-107 (entry 537), and installed
+  in DEV, PROD and QA with E_45 (entry 578).** Reduced for value from nine measures to two (entries 528 to 531). What it
+  settled, which later work must keep:
+  - **MR12 (main barrel only):** u = -log2 P0(M >= m) a draw, U their total. Its fair-draw chance is a BRACKET
+    through MR1's `RarityTails` and `answer_rarity`, generalised so that weights and chances are arguments. **The
+    weights come from the cumulative chances of at least m hits; the outcome chances are the masses of exactly m
+    hits;** no hit is MR1's "no prize"; the own-profile term is the multinomial of the masses. **MR1's answers
+    must stay the same to the last bit,** and request independence must hold. A grid of its own, provisionally
+    1,000 steps a bit (`MR12_STEPS_PER_BIT`), fixed by `tests/benchmark_mr12_grid.py`: the widest Z bracket 0.0334
+    at 600 Powerball draws, inside the 0.05 target; about 9 s a run for Powerball and 2.5 s for Oz Lotto. The fair
+    mean and sd of u per draw: 0.911756 and 1.138676 (Powerball), 0.879151 and 1.143974 (Oz Lotto). The
+    Powerball-barrel form is not built (it repeats MR7.PB).
+  - **MR8:** h = 3; the longest run of draws with at least three main hits at consecutive draw numbers; an
+    unscored draw ends a run. **Both tails exact** by R3's dynamic programme over the track's own stretches,
+    P_lo as the unabsorbed mass, never one minus a tail; a low end is a short run, not inverse skill. Its "luck"
+    column is the fair mean longest run for the actual stretch lengths, worked once a structure and shared.
+  - **P3-5:** one sort each, `MR12.Z` and `MR8.Z`, each with a text file by default. Two tests more a track: 28
+    Powerball, 21 Oz Lotto; At a glance's counts take them in; nothing else of phases 1 and 2 changes.
+  - **Built as P3-S1 MR12 (`d5bb551`), P3-S2 MR8 (`ca9c50f`), P3-S3 the manual's section 2, its section 4 on the
+    method template, Appendix B's `diagnose.py`, a backup's size and the READMEs (`14772ee`).** MR1's answers are
+    the same to the last bit (`answer_bit_totals` serves both). In scope: 2,640 and 1,880 tests; yardstick lines
+    4.28 and 4.20; 38 and 27 sorts, 19 and 14 text sorts by default.
+  - **What is left:** the owner's focused review of what phases 2 and 3 added, with his look in Excel (stage 1.5,
+    entry 469).
+  - **Deferred, definitions kept in R3:** MR2, MR3, MR9, MR13 (a candidate for the final write-up), MR15, MR12's
+    Powerball form, MR6 and MR14 (they need the engine to store probability vectors: one rebuild).
+  - **The principle for any later reporting addition** (RAT-105 section 2): a new measure must see a different
+    kind of relationship, read the evidence in a substantially different way, or save effort; another valid
+    ranking is not enough. **Each proposal carries a short method template impact assessment** (the owner's
+    direction, entry 531).
+- **Phases 2 and 3 change the reporting part alone.** The in-sample mode and the other uses of N1 stay in R3, not
+  scheduled.
+- **Known and accepted:** `GameRecords.cutoff` is always None under the simple scheme; do not revive it. A rebuild
+  marks every earlier forecast as made after its result (kept for a later discussion, before the engine is next
+  changed after stage 1). The owner and the reviewer agree that the proof tool is fit for purpose and needs no
+  further work: "Our objective is scientific research, not perfecting supporting software" (entry 455).
+
+**2. DONE: the method template, the owner's diversion (entries 502, 516 to 525; RAT-101, RAT-102).** Roadmap
+stage 5's template work, done early. What a later chat must know:
+
+- **Its use:** a new method is specified first, then copied from `payload/E_990/` into DEV's `src/methods/E_0nn/`
+  (drop `.txt`), adapted at its `KEEP`, `ADAPT` and `REMOVE AND REPLACE` marks, given its own test copied from
+  `tests/test_research_method_template.py`, checked with the suite and `diagnose.py E_0nn/<VARIANT>`, and committed
+  on `main` for the review (no staging folder, O1). `METHOD_ID` is the folder's number without its zero padding
+  (`E_020` is method `E_20`). The README says it all.
+- **What it proves and what it does not:** the generic cases and the named check prove a method's interface with
+  the real engine (today's: scores for every number, an optional probability vector, `UNORDERED_SET` without dates,
+  deterministic, both games), never its science. A method with another view is `NOT CHECKED`. The drawn-order and
+  paired views, seeds, dates, joint selections, stored probabilities and diagnostics are documented, not built:
+  each is designed and proved in the first real method that needs it.
+- **Guards:** the suite fails while any file under `src/` holds a mark of the demonstration (`TEMPLATE_DEMO_ONLY`,
+  `E_990`, a demonstration variant's name, in a line or a path, or a `.py.txt` or `.json.txt` file). The payload
+  refuses a view not built for its task (MT-S01). The proof sets aside and restores the family's and the declared
+  helpers' modules, and checks where each was loaded from before and after computing (MT-S02).
+- **Its evidence:** in the cloud 13 of 13, the named check PASS on all 40 living variants, 41 faults planted in the
+  proof's own code with 37 caught (the 4 not caught explained in its README: three engine-side guards and one
+  unreachable backstop); on the owner's PC both commands PASS.
+- **When the engine's interface changes,** the template's test fails in the suite; read the template's comments
+  again too, as the README says.
+- **The manual's template guidance and the backup size (D6, D19)** are in phase 3's manual words; they reach QA and
+  PROD with its install.
+
+**3. The one tree tidy (the scheme's step 7): DONE, P6 included (entry 578), with the backups of stages 2 and 4
+(entries 578, 581).** RAT-108 (entry
+540): `exchange/Claude_Tree_Tidy_Inventory_And_Procedure_v0_3_20261201.md` and its exact list of 2,613 paths.
+
+- **Done (entries 541 to 548):** the tag `before_tidy_20261201`, made and pushed by the owner (this session's
+  permissions refuse a tag push; a commit push to `main` works); P3, DEV's two comparison tools and their 8 tests
+  retired, the helpers moved unchanged to `tests/updater_fixtures.py` (706 to 698 tests; DEV/src the tag's tree, so
+  no fingerprint moved); P4, the removal, `ARCHIVE_INDEX.md`, the root `README.md`, `.vscode`'s two paths (the
+  reviewer's FINAL PASS); the owner's pull and P5's job, PASS; P4a, the rulebook v0.9 (RAT-109); P7's continuity cut
+  and CRLF.
+- **Kept, among what a reader might look for:** every written file of `exchange/`; every standalone script there;
+  five scientific scripts kept by name (T-C01; the list's header names them); `results/`; the science, the
+  standards, the reporting designs, the AI-roles papers and the stocktake in `doc/`.
+- **P6, done (entry 578):** the nine untracked leftovers deleted by the owner after his backup; `review\` holds
+  only its four tracked files; the ignored old run records under `results\` were left alone on purpose (a
+  deletion there would need its own decision).
+- **What the tidy changed for the work:** nothing of the first system can be run or compared with any more; the
+  frozen top level that remains is `.claude/`, `.vscode/`, the root files and `results/`.
+
+**4. The rest of step 7: DONE** (the continuity page cut down; the decision log and the page in CRLF; entry 548).
+
+**5. Stage 6 and the research (roadmap stages 6 and 7).** The four deferred discussions of
+`exchange/OWNER_REMINDERS.md`: future method priorities (done in the form of stage 6's selection: entries 551 to
+557); the roles of the two AIs and a reversal trial (292; still to discuss; the reviewer's workflow paper of 30
+November and the AI-roles papers in `doc/`); minimal coding-practice improvements (299; still to discuss); the
+template's relation to the manual (398; done in phase 3's words).
+
+- **Now:** the multiprocessing design investigation (item 0). Then, when
+  the owner chooses: E_68's build, or the next methods (on 2 and 3 December he let the two AIs choose by consensus and
+  compared their choice with his own votes; otherwise RAT-112 **with his relay**, entry 574: each AI gives him its
+  independent choice and he relays; no sealed digests, which failed twice in the reviewer's environment); stage 1.5,
+  his report review; the roles and coding-practice discussions. **His standing word (entry 607):** if an idea cannot
+  usefully be measured, record that and move on; no pressure to build any particular one.
+- **Candidates for the next round:** E_37 and E_62 (the owner keeps them for later), E_52, E_61's hidden-place and
+  uneven forms, E_57's later forms (likelihood fit, more attributes), E_59's other forms (the reviewer's residual
+  map, a Bayesian mixture), E_12's fitted hidden Markov model, E_29, E_30 and E_32 on the drawn order, E_26 (the
+  standing counterpart of E_28), E_47's leads (instability-matched analogues, class-wise transitions, a staking
+  study). Each needs a deterministic fit per origin to keep the template's interface; seeds are not built.
+- **E_68's later leads (study specification section 11):** marked groups with a phase contrast (the reviewer's
+  parity counterexample), phases fitted per number, an interacting Hamiltonian, a soft update on the last draw, a
+  product-law or E_57 reference bet, an engine interface for set laws (route B) if a study earns it.
+- **Settled mathematics both AIs accept:** a law on seven-sets is the law of some wave, so the content is the wave
+  family, its evolution and what a draw does; number rankings cannot identify a joint law, but a collective law can
+  move number chances (the reviewer's parity example, turn 58), and the ring law of E_68 hardly does;
+  a general fixed-size L-ensemble can be written as a mixture of projection laws (a rank-k projection is one
+  Slater determinant); no unitary gives a
+  fair collapse chain for interior k (the reviewer's proof); mixed-state inclusion chances move exactly at the
+  eigenphase differences; near-fair marginals of the equal-modulus coherent family are an example, not a theorem.
+- **E_45's leftovers, kept for later:** the forbidden ordinal patterns diagnostic (B2), the scalar skill curves (B1),
+  E = 4 and the other weightings as later variants (specification section 9).
+- **The research catalogue:** R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); **NL-means (E_71) last**.
+
+## 9. Working practices
+
+- **The coding practices** (`doc/CODING_PRACTICES_v0_1.md`, RAT-40) apply to all code: a plain-English header on every
+  `.py` file; constants at the top with a comment; a comment on every function saying what it does, each
+  parameter, what it returns with an example, and what makes it refuse; names that say what a thing is; messages
+  that say what happened, where, why and what to do; nothing swallowed; one shared piece of code per shared task;
+  each test named for the rule it proves, with a planted fault. **Every code commit says "coding practices met" or
+  lists the exceptions with reasons.** Under the scheme, read three items this way until the owner ratifies a
+  revision: a header names the scheme's section where the part is administrative; "held or not current" becomes
+  "rebuilt"; and "a variant's files can never change once installed" no longer holds. Lines of code at most 120
+  characters (tests 140; a file that came from the first system keeps its own long lines).
+- **Proving a change:** plant each fault the change guards against and show the tests catch it. Run pyflakes, the
+  file-form checker over every tracked file of `a_p_r_i_r_DEV`, and the whole suite before each code commit. Before
+  a change to an engine file, say what its fingerprint change costs. A behaviour-preserving change is checked by
+  equal totals and OV-1 values, and detailed results where it matters; a scientific change by its own mathematics
+  and tests.
+- **The file form (RAT-142, in force with S6):** every text file of the living system is UTF-8 without a
+  signature, holds no NUL and ends its lines CRLF (`windows_text.text_bytes` writes it; `text_of` reads it strictly);
+  files ASCII by definition (the results master and ledger, fingerprints) stay ASCII; the manual is UTF-8. The
+  frozen top level (`.claude/`, `.vscode/`, the root files, `results/`) is not changed.
+- **An edit of the manual** makes the INFRA flag out of date: the owner then runs `Make_Installable.bat INFRA`,
+  commits the flag, and installs; each install runs the tree's ordinary job, which finds nothing to make again.
+  Batch editorial edits with the next ordinary install.
+- **Editing code and records by script:** make each change as an exact replacement that must match once, check
+  line widths before writing, and look at the result. **Never put a writing step and the commit that depends on it
+  in one command or one batch of commands:** on 28 November a record or a file stopped on a check six times while
+  the commit beside it went ahead. Write; look; then commit as a separate step.
+- **The decision log:** record every owner decision at once, in his words. **Write each record in a command of its
+  own, with its checks (the time read from `TZ=Australia/Adelaide date`, line widths, the expected last line), and
+  commit only after it has succeeded.** Four times on 28 November a record's line-length check stopped it after the
+  commit beside it had already gone out; a shell's stop-on-error does not cover a command inside an `&&` chain
+  followed by more lines, so give the writing command `|| exit 1` and commit in a separate step. Each entry ends
+  "Next numbers: ...".
+- **The continuity page:** a new bullet at the top of "For the owner: NOW" and the "Last updated" line, at each
+  milestone; its "If a chat ends" and "Installed handovers" sections at each ratification of a handover. **When a
+  script replaces a bullet there, have it check the order of the two places it cuts between and count the
+  bullets afterwards:** on 29 November a cut made in the wrong order listed one bullet twice (entry 440's record;
+  put right in `b505b2a`).
+- **Planted faults, as done for S2 and S3:** a small script holds a list of (name, file, tests, old text, new
+  text); for each it plants the fault, runs the tests that should catch it, says "caught" or "NOT CAUGHT", and puts
+  the file's bytes back (the files are CRLF: read and write bytes). A fault that is not caught means a test passes
+  for the wrong reason: strengthen the test, then plant it again. It takes ten to twenty-five minutes: tell the
+  owner first.
+- **The owner's model rule in practice:** S2 and the proof tool's corrections were done on Fable; S3, S4, S5, the
+  first proof tool, the records and the handovers on Opus. The presentation slice was written while the session
+  happened to be on Fable; it is Opus work. Reading the owner's output needs only Opus; an unexplained DIFFERENT,
+  the statistics of a new measure, and a design weighing cost against use (as entry 494's) are for Fable. On 30
+  November the phase 2 design and the reply to the three proposals were Fable; the slices, their corrections, the
+  headline Z, the records and the handovers Opus. The template's examination was Fable; its build, its corrections,
+  the records and the handovers Opus. Phase 3's assessment and its amendment v0.1 were Fable; v0.2, the records and
+  the handovers Opus; its build was Opus work. On 1 December E_45's specification and the E_58/E_59 specification
+  v0.1 were Fable; their v0.2, both builds, the records and the handovers Opus. Say when a Fable task is finished,
+  and say which model a coming step needs. On 3 December the chaos pair's specification v0.1 and the E_12/E_28/E_31
+  specification v0.1 (the mathematics and the exploratory runs) were Fable; their v0.2, the builds, the records and
+  H-1 v35 Opus. On the afternoon and evening of 3 December the two-PC readings, the proposal v0.1 and v0.2 and the
+  reading of the reviewer's turn 8 were Fable; step 1 of the multiprocessing investigation (a measurement), the
+  records and H-1 v36 Opus. On 4 and 5 December S1 to S6, their corrections and the records were Opus; the C05
+  design and TASK_T035 (the gate, its rehearsal) were Fable; T035's corrections, the records and this handover
+  Opus.
+- **What 29 November taught:**
+  - **Every line a run prints for the owner needs a test of its own.** Two summary lines of `Run_Reports.bat` had
+    none and were wrong (one counter printed under two names; one count that included another). He found both by
+    reading his own output.
+  - **Check a command you give him as carefully as code.** `echo %time% & ... & echo %time%` prints the start
+    time twice, because CMD expands `%time%` once a line; the form that works is
+    `cmd /v:on /c "echo !time! & ... & echo !time!"`. The runs' own START and END lines were enough.
+  - **He runs ahead when a step is plainly safe** (he deleted DEV's `reports` folders before the reviewer's
+    pass): say at once whether it matters, and what order avoids doing work twice.
+  - **Give him what to expect before each step, and what to send back after it;** read every line he sends
+    against that before saying it is right.
+- **What 30 November taught:**
+  - **Agree a presentation change's details with the reviewer before coding.** The slice's proposal named every
+    format, colour and order; the reviewer's qualifications came before the code, and the review that followed
+    found only three small corrections. The owner settled one point himself (no tie-breaker that a single
+    drop-down sort could not reproduce): consistency matters to him more than cleverness.
+  - **Neither AI sees a workbook on screen.** XML readback checks values, formats and fills, not how a sheet reads;
+    the owner's look in Excel in DEV before PROD found what readback could not (the Fair reference was hard to
+    read). Keep that look as a step of every workbook change, and say plainly that the checks were by readback.
+  - **Promise only what the code does.** A draft said "each sort replaces the one before it" of Excel's
+    drop-downs, and another "click it to see every digit": both claims about Excel, not about our code; the
+    reviewer asked for neither to be promised. Describe what the workbook holds; leave Excel's behaviour as
+    Excel's.
+  - **Before answering "is this wrong?", check it.** The owner's numbers-sheet question was answered from the code
+    and then shown on an invented tree, with two checks he could make in a minute on his own data.
+  - **A column's kind follows its values:** an observed total of hits is a count and is shown whole; an
+    expectation keeps its decimals (P-C01). The tests now hold that a column is a count exactly when its values
+    are whole numbers.
+- **What 30 November's phase 2 taught:**
+  - **Floating point can fake a figure.** A flat ranking's MR10 spread came out 4e-33, not nought, and gave a Z of
+    3.3; a six-number test rounded cleanly and missed it. Where a quantity is nought by construction, set it
+    exactly; test at the real sizes (35, 47, 20), not only a toy one.
+  - **Follow every path of a new figure to its end:** a bounded tail broke the sort key, the CSV, the text and
+    the worked example in four different ways. Reuse the shared machinery (`placings_of`, `tail_luck`,
+    `chance_and_log`) rather than a near copy, and test a known answer above and below the reporting limit.
+  - **A planted-fault run is honest only if the suite passes unplanted first:** two failing tests once hid three
+    real misses.
+  - **Before agreeing with a finding, reproduce it** (the reviewer's -3.332 and +3.243 were reproduced here
+    before the fix).
+  - **Read the clock for every record** (`TZ=Australia/Adelaide date`): entries 495 and 496 carried typed times,
+    corrected in entry 497.
+  - **Value for money:** the owner and the reviewer would rather have sufficient reporting soon than elaborate
+    reporting later. When a slice grows intricate, say what it costs against what it gives, and offer the simpler
+    version (the consensus of entry 496 came from such a question).
+- **What 30 November's evening taught:**
+  - **A text colour dark enough to read looks almost black,** and two shades of one hue cannot be told apart in a
+    sheet of numbers (the owner: the dark purple and plum were "too close" and "difficult to distinguish from
+    black"). What helped: swatches drawn inline on the workbook's real backgrounds with their contrast ratios, then
+    the research palettes (Okabe-Ito, Tol, ColorBrewer Dark2), and the owner choosing by eye; then the tests pin the
+    chosen colours' contrast. Keep his look in Excel as the last step of any colour change.
+  - **DEV's commands run in DEV** (`Make_Installable`, `Install`, `Copy_From_PROD`, `Who_Uses`, `Create_Tree`,
+    `Retire`, `Restore`): give `cd /d` to DEV, never to the tree they act on.
+  - **The manual is one of the root files of the launcher fingerprint:** edit it before the owner flags INFRA, never
+    between the flag and the install; batch later editorial edits for the next install.
+  - **A planted fault can be a word:** a stale colour name in At a glance's words was missed at first; test the
+    words that name a choice as well as the choice.
+  - **Keep a record's heading short:** two headings over 120 characters stopped their records (the check worked;
+    nothing went out).
+- **What the method template taught (30 November, late):**
+  - **An independent examination of the other AI's design paid for itself:** it removed a child process and a
+    staging folder that Git would have ignored, and the build then needed no engine change.
+  - **A new guard can hide an older test.** Adding the view-against-task check made three earlier planted faults
+    pass unnoticed, because the case paired each wrong task with the original view; only rerunning every planted
+    fault showed it. After adding any guard, plant again everything near it.
+  - **Prove isolation with a planted copy:** the shared-helper test imports DEV's helper first, plants a marker in
+    the tree's copy, and shows the copy is the one used and the earlier one restored.
+  - **Run a new check over every living case, not one:** the named check ran on all 40 variants before it was
+    offered.
+  - **A miss can be honest:** a backstop that cannot fire while its function is right is reported as such, and its
+    function's values are tested directly.
+- **What phase 3's reconsideration taught (30 November, late):**
+  - **Ask what kind of evidence a measure sees, not only whether it is valid.** The decisive observation was that
+    every reported measure is invariant to the order of the draws; that settled MR8 against MR13 at once.
+  - **Measure before choosing an approximation.** Claude first leaned to MR12's labelled normal figure; timing the
+    exact route and reading the code (no approximate figure exists in the track table) reversed it in minutes.
+  - **The owner and the reviewer prefer sufficient reporting soon** to elaborate reporting later: the value
+    principle of RAT-105 section 2 is now the test for any addition.
+- **Shared discussion documents (entry 558):** one writer at a time, named by the document's "NEXT TO WRITE" line;
+  fetch first, never force; change only your own text (your column of the status table, your log turns); the log
+  is only added to; the status table is the owner's page (agreed, outstanding, disputed, his decisions). Neither AI
+  is woken by a commit: the owner nudges.
+- **RAT-112's rounds now start from the owner's relay** (entry 574). **Sealed statements, if ever used again:**
+  write the exact text (ASCII, CRLF, line 1 who and which round, line 2 a fresh 128-bit nonce in hex, then the
+  statement, a final CRLF) to a file in the workspace, compute SHA-256 on those bytes with a tool, check it, commit
+  only the digest; reveal the exact bytes later and check the other's. A workspace lasts one chat: if it is lost,
+  say so; never invent a matching text.
+- **Git:** fetch, then look at `git status -sb` and `git log HEAD..origin/main` before each commit (the reviewer and
+  the owner commit too; take their commits in first). Look at `git diff --cached --stat` before committing. Never
+  type a hash: compute it.
+- **Documents:** the records (`exchange/`, `doc/`, the runner's task files) CRLF and ASCII; the decision log and the
+  continuity page are CRLF since entry 548 (append to the log as bytes, CRLF). Lines of documents at most 120
+  characters (tables apart). The runner's rulebook is LF with long lines: keep its form when editing it.
+- **Commit trailer:** the attribution lines the session gives you.
+- **What 1 and 2 December taught:**
+  - **A reviewer chat can end without warning** (its length limit). Its work survived because it had committed its
+    turn first. When it happens, write its next handover from the record (H-2 v29: section 0A, how the shared
+    document works, and where the turn stands), have the owner pre-ratify it, and let the new chat read its own
+    last turn as its record.
+  - **The decision log is about 1.2 MB:** the reviewer's connector returned it empty and it read the entries from
+    their commits (entry 577). Point the reviewer at entry numbers and commits. Splitting the log is a possible
+    later tidy, not urgent.
+  - **Read the clock for every record** (`TZ=Australia/Adelaide date`), again: entries 573 and 575 to 577 carry times
+    ahead of the clock and 580 a guessed one; the order of entries is the order of events.
+  - **A test that compares a fixed test moment with the real clock fails on a later day:** the install test assumed
+    the job's backup name sorted first (`0a99c00` checks each name instead). Look for that pattern in any test that
+    mixes the two.
+  - **Prototype the second route's cost before writing it:** the scratch second route was six times the first;
+    inverting the normal equations once a step and summing over a common denominator made it three times, which
+    kept the owner's first run near five extra minutes.
+  - **When the owner asks a question in the middle of a decision, answer it plainly before asking for the YES**
+    (why E_59 does not use all draws; how much harder the residual map is; whether the methods are de Broglie-Bohm
+    related): his question 6 answer, the `DBB_` names, came out of the last one.
+  - **What the owner says he has done is not what another AI recommends:** a pasted reviewer message recommending
+    YES is not his answer; say so kindly and ask for his own.
+  - **(2 December, evening) "The last draw on file plus one" is not "the first draw not yet drawn":** Oz Lotto 1711
+    had been drawn but was not yet on file. Check by the game profiles' weekly arithmetic (no lottery site), and
+    let the owner confirm.
+  - **Say up front which commands lock which trees** before he asks to run two at once (every `Copy_From_PROD` and
+    `Install` holds DEV's and PROD's locks for its whole run).
+  - **Write the expected counts down before each PC step:** it made every check of the evening a glance.
+  - **Edit the decision log as bytes** (it holds one old non-ASCII byte): a script that decoded it as ASCII stopped
+    and let a commit go out without its record (entry 606); do every check before writing, and commit as a
+    separate step.
+- **What 3 December taught:**
+  - **Check a claim with a run before it goes to the reviewer, and write what the run says.** The first draft of E_12
+    said the direct form found regimes "as well as" a fitted model; more seeds showed the fit ahead in its home case,
+    and the specification and the owner's question were rewritten to say so. The reviewer then found the comparison
+    script mixed two iterates; that was stated, not hidden.
+  - **A planted fault must be one a test can catch.** Two planned faults (ODD counting even numbers; exit positions
+    reversed everywhere) only relabelled the same partition or renamed the classes, so no test could fail; the reviewer
+    caught both. Before planting, ask whether the change alters any quantity the score uses.
+  - **Time both routes from nothing.** The scratch had cached E_28's tables between calls inside its world runs; the
+    specification's cost line had to be re-measured with nothing kept between calls (the methods keep nothing).
+  - **Read the template's generic cases for hidden assumptions before using a new view:** the specification named two
+    cases bound to the unordered view; the build found three.
+  - **A rewrapping helper must keep a record's final line ending:** entry 626 was written without its last CRLF; entry
+    627's script put it back. Check the end bytes after every append.
+  - **The owner on his phone:** short messages; one paste block a turn; a single "Yes to 1 2 3 4 5" settles a round when
+    each item was explained first.
+- **What the evening of 3 December taught:**
+  - **When a question keeps changing shape, stop and ask the owner to state the need, then write it back to him in
+    plain words with examples before designing.** The two-PC question went through SUBST, one PROD and a toolbox in
+    one afternoon; a human-readable draft with "what I understand you want" lines (U1 to U10) caught his corrections
+    in one review.
+  - **Measure where the time goes before designing a speed-up.** A job that calculated nothing took twelve minutes on
+    his PC; the measurement showed the backup, the OV-1 series and the reports, not the methods.
+  - **The engine's fingerprint also covers plumbing** (the settings reader, the lock, the backup code), so a plumbing
+    change costs a full recalculation; the reviewer's conservative boundary (TPC-01) is the agreed way to change that,
+    when it is taken up.
+  - **Pull before writing, not only before pushing.** Entry 651's commit was made while main had two new commits (the
+    reviewer's H-2 v36); a rebase was clean only because no file overlapped.
+  - **Record "on his word" until the output is seen;** he pasted the whole session later and every count was checked.
+- **What 4 December taught:**
+  - **A local-runner task names every file by its full path,** outputs included: the permission settings judge a
+    relative `> file` against the repository's folder, not the folder the command changed to (TASK_T032 stopped
+    there). The runner's foreground commands are cut off after ten minutes: say in a long step that it may run
+    detached. `rm` is refused: a scratch folder is left for the owner to delete.
+  - **An owner step in a task must say "wait for this line" and "reply only after that line":** he replied `done`
+    before his rounds had begun (TASK_T033), and VS Code's terminal is not the separate CMD window the step needs.
+  - **A test that depends on worker timing is not a test:** prove the property directly on the function (the
+    `sync_touched` test), and run new multiprocess tests three times before committing.
+  - **Question a ratified design detail when it is built and turns out to add nothing** (the eight-draw window): say
+    so plainly, take it out on the owner's word, and keep the qualified code byte-identical where possible.
+  - **Write every record's checks before its first write** (entry 667 wrote the log before a check failed; fixed in
+    two small commits).
+  - **The boundaries of the worker mechanism are where reviews find faults:** startup, the last message before an
+    exit, a stop while syncing, the last lines of a job. Look there first.
+  - **Splitting a calculation across processes is three steps, the old function's two halves kept word for word**
+    (prepare in the job; the heavy part in a worker; finish in the job in the old order), and the old function kept
+    as their composition, so its callers and tests stay. The reply carries only what the finish needs and is checked
+    by exact type; anything else is PoolFatal. **A fault reply still carries what was computed before the fault**
+    (S4: the requests of earlier n are answered before the fault is raised); check that before the tests do.
+  - **A scratch script that starts workers needs `if __name__ == '__main__':`**: spawn imports the main module again
+    in each worker (a probe without it ran unittest in the worker, which exited 5 at start).
+  - **The reports name the tree's folder:** an equality test of reports from two runs must make both in the same
+    folder (copy a pristine tree back), as the S2 equality test does.
+  - **A time summed over workers is "summed where they ran (not the job's elapsed time)",** never "of which":
+    with workers it can exceed the elapsed time of the part it belongs to.
+- **What 5 December taught:**
+  - **A proof task's reference must be proved before it is used:** the reviewer asked (C05-T01 to T03, R01) that
+    the copied stored results be shown genuine and whole by the system's own rules (load_game with the engine taken
+    as the stored one, the inventory exactly what the system would note now, the expected file names), that report
+    output be compared by name as well as bytes, and that a run meant to change nothing be checked against a
+    manifest. Rehearse every such check on an invented tree with planted faults before sending the task.
+  - **A report names the tree that made it** (the "Made by" line, the rank CSV's tree column, and the width of that
+    column in a workbook, fitted to the text): compare across trees by putting one folder for the other, and set
+    aside only the widths of the columns that hold it.
+  - **A command line must not name the updater's file** (the permission settings refuse it): name its folder.
+  - **Git Bash's `grep` on CRLF output:** a pattern ending `$` misses every line; leave the anchor off.
+  - **The runner's rulebook limits what a task may copy:** check it before writing a step (DEV's job log needed
+    RAT-151).
+  - **The owner's PC has switched itself off under long load:** say so in any long task, ask him to watch it early
+    on, and treat a power-off as a STOP.
+  - **When the owner asks a question mid-task, answer it at once** (SendUserMessage) and carry on.
+- **What 5 and 6 December taught (C05, worker spreading):**
+  - **A rebuild's "made after" marks reach the reports:** a report comparison after a rebuild must put the backup's
+    marks back in memory and remake those draws, then require the backup's bytes (T035's STOP, entry 699).
+  - **Heat is a real constraint on the 3900X:** the stock cooler, a fixed 4 GHz all-core clock (no gentle thermal
+    slowing below the chip's limit), past power-offs under long load. Every long or loaded run: tell the owner
+    first, ask him to watch both CCDs, stop at 90 C. To stop a runner-run job: end one worker positively identified
+    by `--multiprocessing-fork` (never the job or python.exe wholesale; T037-O01); to stop the probe in his own
+    window: Ctrl+C.
+  - **Windows packs work onto its preferred cores and fills both hyperthreads of a core before waking idle ones**,
+    across the chip (spread off) and inside a CCX (CCX masks); per-core masks remove it, with near-ideal scaling to
+    12 workers. HWMonitor's own CCD and per-core readings and its CSV log (every 0.5 s: temperatures, power, clocks,
+    utilisation per logical processor) are the measuring instrument; peaks are single-sample spikes, plateaus settle
+    in 60 to 90 s; compare runs at matched elapsed windows.
+  - **Short experiments on the owner's PCs run best in his own plain Command Prompt, one command at a time,** each
+    result checked before the next, the evidence (window text, records, CSVs, screenshots) committed at once by
+    Claude. Ask him to keep copies of records (one was lost by accident).
+  - **A standalone probe before production code paid off:** placement rules, fail-closed layout checks and a
+    byte-exact answer digest proved on both PCs before any change to the living system; the reviewer reconstructed
+    plans and checked every digest independently. Keep the offline lifecycle harness separate from the program (no
+    fault hooks in delivered code).
+  - **Fable's allowance can run out mid-work:** carry on in Opus and tell the reviewer so that it is extra vigilant
+    (the owner's rule, entry 709).
+  - **Write the runner's reports with its editor tool, in CRLF;** the permission settings refuse shell
+    here-documents and `rm`.
+- **What 6 and 7 December taught (worker spreading's build and qualification):**
+  - **Verify a script's success before the commit that depends on it,** even for records: twice a script stopped
+    mid-way and the chained commit carried part of a change (`2db2903`, `a6f3b7f`); read and write the joint
+    discussion as UTF-8 (the reviewer writes non-ASCII).
+  - **A qualification task's evidence must be machine-checked from kept outputs**, line by line, never from PASS
+    words alone: T042's gate checks the blobs (its own by its bytes), the fingerprints, the suite's total, every
+    strict evidence line, and each run's four start lines with 10 distinct PIDs. A strict harness wrapping the
+    test fixtures (not the test sources) forced VERIFIED at every count; it fails in the cloud, as it should.
+  - **Planted faults need hang handling** (one removed SIG_IGN hung the suite): kill the run's own process group,
+    count it as caught, disclose it.
+  - **Owner options and confirmations:** give the owner the exact line to type for the runner, carrying settled
+    options (O01 was lost in relay, P54-02); a confirmation step may allow one clarification of an unrecognised
+    reply while nothing starts (P54-01).
+  - **HWMonitor's CSV is not strictly 0.5 s:** use its timestamps for durations (entry 774).
+- **What 7 December's morning taught:** agree a task's shape with the owner and the reviewer before writing it (the
+  owner then dropped the parts he would not use: Ctrl+C, Excel); a cloud dry run of a task's sequence, with the
+  launchers emulated by their Python commands, gives the expected lines and catches the helper's limits (its
+  settings writer is ASCII only: T038's program writes UTF-8 settings itself).
+- **What 8 December taught:**
+  - **Check a finding against the code before it reaches the owner in strong words, and count with a tool.**
+    Turn 1's F4 said the updater "fetches only the last few months"; the owner called the gap grave, and the
+    re-check made the finding exact (five months by default, 60 by hand, a refusal with no results or no overlap).
+    "Thirty modules" import `game_profiles` was a guess; the count is 35.
+  - **A comment in a file's header is not a ratified decision.** "Profiles are CODE" was called the owner's choice;
+    it was only a comment, and he prefers a master JSON (entry 830).
+  - **Follow a failure one step further than the function you are reading.** v0.2 read `run_game` and missed that
+    it removes the science identity after the updater's refusal (the reviewer's B02).
+  - **When you simplify a check, say what it no longer covers.** v0.2's completeness check dropped the overlap
+    below the last accepted draw to avoid an edge case; the reviewer restored it with recorded dates (B01), which
+    removed the edge case too.
+  - **When a statement rests on invented fixtures, ask the owner for the real files.** He sent PROD's `source_data`
+    within minutes (entry 838). Read them with the project's own functions, print counts and pass/fail only,
+    write nothing to them, commit nothing of them.
+  - **Keep a discussion's apparatus small.** The owner asked "did you keep an eye to KISS in that?" of a 44-row
+    table with six status words: the shared log now lists open and disputed rows only, with three words (AGREED,
+    OPEN, OWNER).
+  - **Record the owner's first thoughts as views, not decisions,** in his words, and say which are which.
+  - **A decision that overrides your recommendation is carried out, with its cost on the record** (O1 (b); both
+    together, now).
+  - **While the reviewer's chat is alive its handover is its own to write;** Claude writes an H-2 only when the
+    chat has ended and the owner asks (entry 831).
+  - **Form checks apply to the text you add:** the decision log holds one old quotation that is not ASCII, so a
+    whole-file check stops; check the new bytes, the anchors and the read-back.
+  - **A candidate, once its hashes are relayed, is not edited:** a correction waits for the next revision or the
+    ratified copy (v0.3's sentence on the real ledgers, corrected in the ratified text as [RC4]).
+- **8 December's lessons (H-1 v45):** run the whole suite, not only the files touched: it found the method
+  template's test tool writing an old ledger form, and a new test of Claude's own writing outside its temporary
+  folder. Fetch before every commit and stop if GitHub has moved (the reviewer pushes too). A paste block sent to
+  the reviewer must name the version it was given; a draft not yet sent can be replaced by a new version file.
+  When the owner asks what a change achieves, answer from his aims, and say when a refusal is a placeholder.
+- **9 December's lessons (H-1 v46):** rehearse a task's whole sequence in the cloud before the PC (it found two
+  of the task program's own comparison mistakes); compare a tree's science, not its reports, wherever a job ran
+  between (every job remakes the reports); give every command in a task file an `EXIT` line, and never let `||`
+  hide a read error; a fault planted by the task's own program, with no command of the system run on it, is not a
+  planted refusal; count commands, not mentions, in a summary (entry 874's errata); a cut of real results is one
+  literal contiguous prefix, checked as such.
+- **9 December's evening lessons (H-1 v47):** owner step sheets put every command at the left edge, one per line,
+  no markdown in command lines (the owner's rule, entry 883); never leave a placeholder in a command the owner
+  pastes: give it again with the real value from his console (1B3); pasting into a Command Prompt can drop the
+  first letters or the last of a line, or join two lines (Git for Windows resets the console as it exits): paste one
+  line, wait for the prompt, look before Enter; for a long sequence a reviewed batch file is better, with every
+  check failing closed (a command's exit code and output both checked; variables cleared first) and the owner's
+  look kept at G/S gates; anchor before-and-after counts to the figures expected from the records, not only to each
+  other (B-B02); push nothing between the owner's pull and his own push (part 1's flag commit).
+- **9 December's late lessons (H-1 v48):** before writing a specification, check that its frame is the owner's:
+  v0.1 answered a narrower question than he was asking ("it just works" across the whole system, not repair of
+  one pair of files), and was caught before it went out; for a requirement of this kind, list and agree the
+  ground first (what can go wrong, what is noticed, what is fixed, what stops), then design. Classify against the
+  code, not memory: two of v0.1's "cannot" were wrong (the retirement file passes over one method only, and both
+  flags are recorded in the science identity).
+- **10 December's lessons (H-1 v49):** write for the owner in his terms: about 20 of his 50 comments on the
+  register asked what a word meant, and one letter had two meanings; use words, a glossary he corrects, and say
+  for every risk what it is and how it arises. Read every long cell or comment whole (Claude read two of his
+  comments cut at 300 characters and missed an idea the reviewer caught). When he questions a safeguard, test it
+  against its purpose before defending it: "never silently replaced" is met by not being silent, and his simpler
+  rule (delete it; the system remakes it and says what changed) was the better one. His ideas from the user's
+  side tend to be the design's shortest path (deliberate deletion, draw holes, the owed-work marker, the tree-local
+  retire command). Generate a document and its workbook from one table by one script.
+- **10 December's later lessons (H-1 v50):** before calling a part "free of dependencies", trace where its
+  evidence comes from and how that evidence travels (Claude said nothing in the ZIP work blocked the in-tree part;
+  the job's record, copied between trees, did). When the owner states what he expects to happen, check whether it
+  is his intention before treating it as a worry (the reinstatement at the next install was his design). When a
+  reviewer's sentence cannot be placed, ask for the real case; there was one. Read the clock before writing a time
+  (`TZ=Australia/Adelaide date`). Give every code a plain name beside it; he reads many codes as one blur. Give a
+  complete paste block each time, never a patch to an earlier one.
+- **10 December's afternoon lessons (H-1 v51):** when the owner says a thing should be simple, look for the narrow
+  purpose before building a general mechanism (an identity for a tree may only need to guard one step). When two
+  parts are agreed separately, check what else depends on the files one of them would change (the updater's earlier
+  results files are also its sign of history). Derive counts from the data, never type them.
+- **10 December's late-afternoon lessons (H-1 v52):** when the owner proposes the simpler way, test it against
+  what it really costs before defending the more elaborate one (the 3900X trees fresh; the installer stopping for
+  the owner to rebuild `.venv`): twice today his way was better. When he says "from the start" about a whole kind of
+  matter (two PCs), check every postponed item of that kind, not only the one he named. When he is unwell, write
+  defaults and ask only what is his.
+- **The step-3 lessons (H-1 v53):** merging agreed things is where the contradictions show: look for what each
+  requirement's files and records are also used for by another (the data copy and the job's record; the environment
+  scripts and the software approval). State a finding at its true size: Claude overstated two of its own ("only the
+  message"; "takes the tree as it now stands") and the reviewer cut them to what was right. Generate a document and
+  its maps from one table, and let the script refuse to write if any code is unmapped.
+- **The skeleton lessons (H-1 v54):** read the governing text again before writing against it, and read the
+  code before saying what it does. The skeleton's first draft was written from notes of an earlier reading; a second
+  pass against the baseline and the code, before issue, found that it had a start draw governing a method's lists
+  (it governs only counting in the second series), kept an invalid results file as evidence (REQ-07 keeps none), had
+  the installer start a tree command that its own marker would have refused, and proposed a start file without
+  saying that it departs from REQ-18's words. Where a lean changes a ratified word, say so plainly, keep the
+  default as ratified, and take it to the owner once.
+- **The frame lessons (H-1 v55):** an owner direction relayed by the reviewer is still his word: record it in his
+  terms and check its exact meaning with him once (the BAT rule became exact only when he restated it). When a
+  review returns many findings, answer each in a table that says where it is settled, and build the next version
+  from the last by named replacements, so nothing agreed is lost by rewriting. Say plainly when a lean would change
+  a ratified word, and keep the ratified default until both AIs and the owner agree.
+- **Numbers at this writing:** next EX is EX_334 (Claude's); next decision log entry 952 (951 is this
+  handover's record); the next free RAT is RAT-162; the next local-runner task is T048; the open reminders are
+  R-033 to R-037. The decision log's last line is the authority.
+
+## 10. Taking over
+
+1. Add the repository (push access; the clone needs enough history to read the commits named here) and read
+   section 0's list. Check this document's statements against the
+   repository; do not take summaries on trust.
+2. Give the owner your first reply: what you understand the state to be, what is and is not authorised, the next
+   deliverable, and anything unclear or inconsistent. Build and commit nothing yet.
+3. The owner decides whether to accept the takeover. He may ask the reviewer to put a few questions to you first.
+
+END.
