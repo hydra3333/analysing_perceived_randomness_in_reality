@@ -19888,3 +19888,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `.venv`, run `create_venv.bat`, run the dependency script, run the installer again. A fresh tree takes the same
   path naturally (it has no `.venv` yet).
 - Next numbers: EX_334 (Claude's); entry 935; RAT-160; task T048.
+
+## 935. 10 December 2026, 16:05 to 16:06 - STEP 2 COMPLETE: consensus on the ZIP requirements v0.9; H-2 v54
+
+- **The reviewer: CONCURRENCE** on all twenty requirements of the ZIP candidate v0.9 (its focused confirmation,
+  commit `430f18b5`, `exchange/ChatGPT_ZIP_Requirements_v0_9_Focused_Confirmation_20261210.md`): the owner's
+  decisions of entries 928 to 931 accepted without reopening; all twenty sections compared across v0.6 to v0.9; no
+  further ZIP revision and no material owner question. Six consistency notes C1 to C6 go into the step-3 baseline:
+  C1 an incomplete copy keeps the lock as an incomplete install does, with ZB-04 and ZB-05's checks; C2 the exact
+  package list includes what the packages bring with them, Python 3.15.2 kept until R-036's GO after phase E, no
+  unattended package install, a package change approved in DEV with a recalculation only where warranted; C3 a
+  fresh tree generally omits retired methods, and "every tree starts fresh" means QA and PROD, not DEV; C4 the
+  release and its separate checksum checked before unpacking, the full status list kept even where unapproved
+  payload is left out; C5 bounded evidence and option A as agreed; C6 the extra tests.
+- **Owner points since v0.9, for the baseline:** status kept per method, family/variant (entry 933); an
+  out-of-date Python or package set stops the install first, the four environment scripts put in, the lock
+  released, and the owner rebuilds `.venv` and runs the installer again (entry 934; consistent with C2's "no
+  unattended package install").
+- **H-2 v54 installed by the reviewer** (`03b09c24`, blurb `baa47306`); the continuity page points at it. H-1 v52
+  follows this entry.
+- **STEP 2 COMPLETE.** Next: the owner's appraisal of the five defaults (v0.9, section 9) and his GO for step 3;
+  then Claude asks him to switch to **Fable (High)** before step 3 (one requirements baseline: the 57 risks, the
+  26 proposals, the 20 ZIP requirements, entries 924, 925 and 928 to 934 and C1 to C6; one numbering, one
+  glossary, every older code mapped once; both AIs concur; the owner approves).
+- Next numbers: EX_334 (Claude's); entry 936; RAT-160; task T048.
