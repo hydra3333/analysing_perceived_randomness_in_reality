@@ -75,11 +75,11 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v57** (ratified under RAT-153 as committed, entry 955; written on Fable):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v57.md`
-  (SHA-256 `9d591ceedd8a19e4ec8be94b8c0ca0a7c497b2acf290ef71e5040f7282766069`) and its blurb beside it
-  (SHA-256 `e918b6f28091e280c157d65bf39a7bd137e3b7fbd501bdc6df5d196e16cebe01`).
-  H-1 v56 (entry 953) and earlier are history.
+- **For Claude: H-1 v58** (ratified under RAT-153 as committed, entry 960; written on Fable):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v58.md`
+  (SHA-256 `a0ed8be0046643a30a71b21a7c5b7be37e19eb241e97984e6ebfe51bba046667`) and its blurb beside it
+  (SHA-256 `22cd497720844cdce495cfd1c4892d72a1f64feb2ce26379ffb0867b75c8fbe8`).
+  H-1 v57 (entry 955) and earlier are history.
 - **For the reviewer: H-2 v58** (written by the reviewer, ratified as committed under RAT-153; on main at
   `61489cea` and `97237045`, recorded by Claude in entry 958):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v58_20261210.md`
@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 959; RAT-162; task T048 (re-examination turn 2, 958; v0.3, S1, S2 ON HOLD).
+Next: EX_334 (Claude's); entry 961; RAT-162; task T048 (simplifying: turn 4, 959; H-1 v58; v0.3, S1, S2 ON HOLD).

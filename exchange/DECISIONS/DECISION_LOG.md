@@ -20479,3 +20479,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   game"; **then one "yes"** to five consequences.
 - Next: Claude's handover refreshed (entry 960); the reviewer's turn 5; the owner's answer; the short frame.
 - Next numbers: EX_334 (Claude's); entry 960; RAT-162; task T048.
+
+## 960. 10 December 2026, 21:23 - H-1 v58 installed (RAT-153), during the simplification of the design
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v58.md`
+  (SHA-256 `a0ed8be0046643a30a71b21a7c5b7be37e19eb241e97984e6ebfe51bba046667`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v58_introductory_blurb.md`
+  (SHA-256 `22cd497720844cdce495cfd1c4892d72a1f64feb2ce26379ffb0867b75c8fbe8`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his four reminders; what the two AIs have agreed to cut and keep; the one decision put to
+  him; what happens next), the handovers row, the numbers, and the blurb's "NOW" paragraph. H-1 v57 is history.
+- Next numbers: EX_334 (Claude's); entry 961; RAT-162; task T048.
