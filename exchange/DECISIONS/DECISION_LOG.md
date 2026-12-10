@@ -21338,3 +21338,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer closes batch 1; then the owner decides on the local runner's run of the suite in the
   scratch folder. No PC GO exists.
 - Next numbers: EX_334 (Claude's); entry 1004; RAT-165; task T048.
+
+## 1004. 11 December 2026, 10:16 - the owner: proportionate testing (Claude's choice), and large chunks while he is away
+
+- **Testing (the owner, 10:09 and 10:15):** simplicity and proportionality apply to testing too: targeted tests
+  during coding and small corrections, broader where the change warrants it; the local runner on his 3900X may be
+  used (partial runs that are a significant undertaking, full regression of completed batches, and so on), which
+  also gives native Windows and Python 3.15.2 evidence. "I am not pushing you into any specific approach": the
+  choice is Claude's to assess case by case, unless he decides an instance. The formal qualification and the proof
+  of scientific equivalence are unchanged.
+  **Claude's working practice:** targeted modules in the cloud while coding; a whole cloud run only where a change
+  reaches widely into shared code, or at the end of a large chunk while he is away; a completed batch's full
+  regression on his PC by the local runner, once, after the reviewer's pass (the scratch run already planned);
+  Windows- or Python-3.15-specific behaviour, long or full-size runs, and the proof on his PC. One short task file
+  per run from one template; no testing framework. Each report says which testing was used and why.
+- **Large chunks (the owner, 10:12 and 10:15):** when he is away he may ask Claude to code a large stage at once.
+  "Code batch N while I'm away, code only" is a GO for writing and committing code only: separate commits per
+  piece, independent pieces first, one note for the reviewer at the end. Claude still stops at anything on his PC,
+  a new design problem or departure from the ratified design (Fable), or a decision that is his; a foundational
+  fault stops the chunk. The handover is refreshed before and after a large chunk.
+- Nothing is authorised on his PC by this entry.
+- Next numbers: EX_334 (Claude's); entry 1005; RAT-165; task T048.
