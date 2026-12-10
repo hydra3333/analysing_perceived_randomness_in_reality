@@ -19748,3 +19748,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **STEP 1 COMPLETE (both AIs).** Step 2 (the ZIP requirements, resumed) waits for the owner's word, on
   Opus (High).
 - Next numbers: EX_334 (Claude's); entry 927; RAT-160; task T048.
+
+## 927. 10 December 2026, 14:55 to 14:57 - OWNER GO: step 2, the ZIP requirements; Claude's consolidated candidate
+
+- **The owner (14:55):** he is unwell and relies on the two AIs "to make sensible assessments whilst minimising my
+  input for this step and possibly others"; they know the shape of the project and of the ZIP work with
+  self-repair, the likely use cases, issues and edge cases "without going overboard", and his preference for
+  reliability and simplicity. He asks them to iterate by turns to consensus on "a likely final set of zip
+  requirements for my appraisal, without expecting much input from me"; that the reviewer knows this and refreshes
+  its handovers at important checkpoints; that both read the parked papers in full; that Claude prompts him to
+  change model or effort at the right points; **"go step 2".**
+- **Claude (Opus 5.5) read in full** the reviewer's v0.4, the joint discussion (turn 1, ZC-01 to ZC-16, and the
+  updater turns), entries 824, 825, 835 and 836, and checked the code again (settings still six paths; the
+  dependency script still the general list; GAME_DEFINITIONS.json in the engine; the updater's first fill exists).
+- **Written:** `exchange/Claude_ZIP_Requirements_Consolidated_Candidate_v0_5_20261210.md`: twenty requirements
+  Z01 to Z20 (numbered for this step only), each traced to the earlier codes and marked needed, enhancement or
+  postponed; what changed since 8 December; today's commands and what becomes of them; where the ZIP work and
+  self-repair meet; six use cases walked; **every ordinary matter settled by a stated default**, and five defaults
+  for the owner to confirm or change at his appraisal (nothing asked of him now): the i5's PROD fresh; the 3900X's
+  QA and PROD renamed aside and refilled from their last backups, one recalculation each; an optional instance
+  word; the PC's name on each computed line; older downloads tidied, a few earlier results files kept. The
+  owner's earlier views (entries 835, 836) are taken as those defaults.
+- **Process:** turns with the reviewer until both concur; both refresh their handovers at each checkpoint (this
+  candidate agreed; before step 3). Model: step 2 stays on Opus (High); step 3 needs Fable (High), prompted first.
+- Next numbers: EX_334 (Claude's); entry 928; RAT-160; task T048.
