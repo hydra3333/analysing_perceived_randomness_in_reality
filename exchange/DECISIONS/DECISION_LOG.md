@@ -20529,3 +20529,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   872 seconds at 10 workers (ZIP requirements, Z09). The decision did not rest on time.
 - Next: the reviewer checks the simple frame against the baseline and the prior decisions; then v1.2; then S1.
 - Next numbers: EX_334 (Claude's); entry 962; RAT-163; task T048.
+
+## 962. 10 December 2026, 21:33 - H-1 v59 installed (RAT-153), during the simplification of the design
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v59.md`
+  (SHA-256 `273baa1941cd27987541e9286047a2d17980aa2c398cfcb2995ee843da8992d2`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v59_introductory_blurb.md`
+  (SHA-256 `7df55401488d18a54c9bf76418ce9e4ac73307a8d8fa60c065ef5746efabfa2a`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
+  happens next), the handovers row, the numbers. H-1 v58 is history.
+- Next numbers: EX_334 (Claude's); entry 963; RAT-163; task T048.
