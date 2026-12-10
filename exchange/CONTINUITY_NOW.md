@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 993; RAT-163; task T048 (both AIs concur, 992; THE OWNER IS ASKED TO RATIFY).
+Next: EX_334 (Claude's); entry 994; RAT-164; task T048 (DESIGN RATIFIED, RAT-163, 993; B1 awaits the owner's GO).

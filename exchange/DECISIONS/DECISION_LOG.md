@@ -21144,3 +21144,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **A ratified design authorises no build, install or run.** Next after RAT-163: build stage B1 on Opus 5.5
   (High), on the owner's separate GO. No code is written; nothing is authorised on any PC.
 - Next numbers: EX_334 (Claude's); entry 993; RAT-163; task T048.
+
+## 993. 11 December 2026, 00:33 - RAT-163: THE OWNER RATIFIES THE ONE INTEGRATED DESIGN, with the reports limit
+
+- **RAT-163, the owner (00:31):** "YES I ratify the integrated design, including the reports limit (RAT-163)".
+- **Ratified:** the design both AIs recommended in entry 992, exactly the documents and Git blobs named there (the
+  frame v0.6; S1 v0.5; S2 v0.5; S3 v0.5; S4 v0.4; S5 v0.4; S6 v0.3; S7 v0.5; S8 v0.5; the cross-check v0.4), on the
+  baseline v1.2. **Accepted with it:** after a whole reports folder is deleted the next run makes LAST (or what was
+  asked for) and names `Run_Reports ALL`, `ALL --workbooks` and `DRAW n`; his former selection of historical
+  workbooks is not known; every workbook can be made again. He was told of the two readings (REQ-17, REQ-22).
+- **The index of the ratified design, in `doc/` now that it is ratified:**
+  `doc/Predictive_Randomness_Integrated_Design_RATIFIED_RAT163_Index.md`
+  (SHA-256 `84ea31835d5b88645dc4b41c696e69efc4b2a090d4bce12eb99726a88f803567`). It names each file with its Git blob
+  and SHA-256, the limit, the readings, and what binds the build. The design's text stays where it was reviewed, in
+  `exchange/`, unchanged.
+- **Steps 1 to 4 of the plan are done** (requirements; the one design). **Ratifying authorised no build, install,
+  test or run.** Next: build stage B1 (S1 to S6), on Opus 5.5 (High), only on the owner's separate GO; the reviewer
+  reads each commit; the local runner tests on the owner's PC on his GO; B1 is accepted in DEV by the proof that
+  the new engine moved no science.
+- The Fable work is finished: the owner is told, so that he can return the session to Opus.
+- Next numbers: EX_334 (Claude's); entry 994; RAT-164; task T048.
