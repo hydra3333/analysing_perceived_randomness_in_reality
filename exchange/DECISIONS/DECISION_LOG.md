@@ -20231,3 +20231,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's confirmation of the frame; then the REQ-18 record, both handovers, and section S1 on Fable
   (High). No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 950; RAT-161; task T048.
+
+## 950. 10 December 2026, 19:29 to 19:29 - THE FRAME AGREED; RAT-161: REQ-18 AMENDED, BASELINE v1.1; H-2 v57
+
+- **Received (the owner's relay, 19:29):** the reviewer's confirmation of skeleton v0.3,
+  `exchange/ChatGPT_Integrated_Design_Skeleton_v0_3_Focused_Confirmation_20261210.md` (commit `0a9f1ab4`, blob
+  `b441af8d`): **CONCURRENCE.** FS-01 to FS-06 independently checked and passed; every requirement has a home; N1 to
+  N6 accepted as revised; the frame is coherent enough to begin S1; no further skeleton cycle and no owner question.
+  **Both AIs now agree the whole-system frame:** `exchange/Claude_Integrated_Design_Skeleton_v0_3_20261210.md`
+  (blob `0f8584ea`). Frame concurrence is not the approval of any design part.
+- **Four reading notes for the sections (not gates), kept for them:** (1) S2, S3, S8: a source of data must hold
+  usable current science, checked against any `remake_owed.calculations` as well as disk-carried work; a copy must
+  never erase an unfinished remake; (2) S1, S6, S7, S8: readiness may query an interpreter and its packages by safe
+  means, without importing or running the target's project code or the dependency script; (3) S7, S8: "each copied
+  game" adds no new per-game ordinary copy mode; the results-only seed stays the narrow agreed option; (4) S1, S3,
+  S4, S5, S9: a record's existence never certifies a clean run; the engine/upkeep boundary is operational only.
+- **RAT-161: REQ-18's first point is amended,** on the owner's word (entries 945, 946) with the words agreed by
+  both AIs: a release is checked "by the start program that DEV makes beside every release (a thin BAT with its
+  Python program), the same for a fresh tree, an existing tree and a PC with no tree", in place of "by the tree's
+  own launcher where one exists, otherwise by a short documented check using Windows' own tools". Nothing else
+  changes. **Issued:** `doc/Predictive_Randomness_Integrated_Requirements_Baseline_v1_1.md`
+  (SHA-256 `3af9590d9665bebbdb1b998d23dffb1f4dee6e1f7d6d4407051a3c3f88f5d5fc`):
+  v1.0 with that point, a new header, REQ-18's status line and two rows of the owner's words (945, 946). v1.0
+  stays as the record; v1.1 is what the design works from.
+- **The reviewer's handover refreshed at the frame consensus:** H-2 v57,
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v57_20261210.md` (commit `68a8f92e`, blob `0fe07db9`,
+  SHA-256 `0809637bf757fde0f45b9a59936cc18d1f665c4321c4088e4386456c736dcba3`) and its blurb
+  (commit `a5aeec23`, blob `996702cd`, SHA-256 `9a2bcb59674d406b095cecceec5851b02e38c4ebfc421372d3ebdd11f73a3a38`).
+  The continuity page now points to it; H-2 v56 is history.
+- Next: Claude's handover refreshed (entry 951); then section S1 on Fable (High). No code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 951; RAT-162; task T048.
