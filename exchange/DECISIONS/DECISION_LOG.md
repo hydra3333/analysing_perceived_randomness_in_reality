@@ -19869,3 +19869,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Noted for the design:** when a release brings a changed package list, the installer either runs the dependency
   script itself (Claude's lean: one step fewer for the owner) or tells the owner to run it.
 - Next numbers: EX_334 (Claude's); entry 934; RAT-160; task T048.
+
+## 934. 10 December 2026, 15:58 to 16:04 - OWNER DECIDES: an out-of-date Python or packages stops the install first
+
+- **The owner (16:03),** on who runs the dependency script when a release's package list changes: "numpy and
+  whatnot are python dependencies and python has a version number too. I tend to lean to: if those are out of date
+  in the target then (a) copy latest create_venv.bat and install_upgrade_dependencies_into_venv.bat and
+  activate_venv.bat and deactivate_venv.bat from the zip overwriting any existing ones, then (b) stop and tell the
+  user (b.1) to delete .venv and re-create the venv using create_venv.bat and then re-install python dependencies
+  using install_upgrade_dependencies_into_venv.bat ? (b.2) restart the installer".
+- **Claude agrees, and prefers it to its own lean** (the installer running the script itself): the installer runs
+  with the tree's own Python, which cannot delete and rebuild the `.venv` it is running from; a new Python version
+  needs a new `.venv` anyway; a clean rebuild leaves nothing stale. Additions for the requirements (to Z15, at the
+  next version): the installer compares the tree's Python version and packages with the release's list before it
+  changes anything else; if they differ it puts in only the four environment scripts, changes nothing more,
+  RELEASES the lock (a planned stop, not a half-install: the tree still holds its old software and old `.venv`
+  and stays runnable), and says exactly what to do: install the named Python version first if it differs, delete
+  `.venv`, run `create_venv.bat`, run the dependency script, run the installer again. A fresh tree takes the same
+  path naturally (it has no `.venv` yet).
+- Next numbers: EX_334 (Claude's); entry 935; RAT-160; task T048.
