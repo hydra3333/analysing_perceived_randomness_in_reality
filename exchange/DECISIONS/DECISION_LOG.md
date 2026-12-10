@@ -21195,3 +21195,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and why, and what is not yet done (S4 item 3, S1, S3, S6, S7, the manual).
 - **The reviewer's handover H-2 v64** (its commits `f8b7c783`, `9b13da1d`) is recorded on the continuity page.
 - Next numbers: EX_334 (Claude's); entry 996; RAT-164; task T048.
+
+## 996. 11 December 2026, 01:26 - H-1 v75 installed (RAT-153), after build B1 batch 1
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v75.md`
+  (SHA-256 `da4f6acd1fe758c0da93c1433f1589ecb75e10faf4551e6b6f9fa8308459516c`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v75_introductory_blurb.md`
+  (SHA-256 `cb8e856005d894703cd006c1290f8a4f3823933275111dc61abea3869d8304eb`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v74 is history.
+- Next numbers: EX_334 (Claude's); entry 997; RAT-164; task T048.
