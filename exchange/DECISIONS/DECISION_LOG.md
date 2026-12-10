@@ -19772,3 +19772,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Process:** turns with the reviewer until both concur; both refresh their handovers at each checkpoint (this
   candidate agreed; before step 3). Model: step 2 stays on Opus (High); step 3 needs Fable (High), prompted first.
 - Next numbers: EX_334 (Claude's); entry 928; RAT-160; task T048.
+
+## 928. 10 December 2026, 15:28 to 15:30 - The reviewer's review of ZIP v0.5; the owner on fresh recovery; v0.6
+
+- **The reviewer** (commit `8d7c85f5`,
+  `exchange/ChatGPT_ZIP_Requirements_Consolidated_Candidate_v0_5_Review_v0_1_20261210.md`): both parked papers read
+  in full, every Z row and every ZC row answered; CONDITIONAL CONCURRENCE, with five corrections (ZB-01 a release's
+  identity recorded apart from it and checked before unpacking; ZB-02 no release-grade checksum scheme for backups;
+  ZB-03 a release is a complete offer, status by name, the tree records what it actually holds; ZB-04 the scope of
+  each copy, each 3900X tree from its own backup with the final release first; ZB-05 a half-installed tree stays
+  locked, without deadlock) and five recommendations (ZE-01 no per-line PC field; ZE-02 the settings PC warning;
+  ZE-03 keeping files; ZE-04 no STOP latch; ZE-05 the rehearsal list). No owner question.
+- **THE OWNER'S DIRECTION during that review:** "safe recovery may be start a new prod (or QA) afresh, if need be."
+  "it may even be mid level resort or if need be a first level resort for something unhealthy occurring". **A
+  fresh QA or PROD is an ordinary owner-chosen recovery option at any point, even the first; no required order.**
+  It supersedes "the last resort" in joint proposal 14 and risk row 55; carried into step 3 (no reissue now). He
+  also stressed sensibility, realistic likelihood and consequence, and that this is a non-critical research system.
+- **Claude (Opus 5.5) accepts all ten points.** Choices made within them: unapproved work is left out of a release
+  (simplest); the release's SHA-256 file is checked by a program, never by eye (the owner's pasting drops
+  characters); a left lock is cleared by the manual's existing procedure, then the same release, a restore or a
+  fresh tree. The PC name on every computed line is withdrawn (postponed) as the reviewer advised.
+- **Written:** `exchange/Claude_ZIP_Requirements_Consolidated_Candidate_v0_6_20261210.md` (replaces v0.5):
+  Z01 to Z20 revised; Z11 now "recovering an unhealthy tree: the owner's choice"; section 7 shows where each review
+  point landed; five appraisal defaults (the i5 fresh; each 3900X tree carries its own history forward, one
+  recalculation each; names not identities; a fresh tree as an ordinary recovery choice; tidying).
+- Next: the reviewer's focused check; on concurrence both refresh their handovers; the owner's appraisal; then the
+  prompt for Fable (High) before step 3.
+- Next numbers: EX_334 (Claude's); entry 929; RAT-160; task T048.
