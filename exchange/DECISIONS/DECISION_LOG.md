@@ -19912,3 +19912,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   26 proposals, the 20 ZIP requirements, entries 924, 925 and 928 to 934 and C1 to C6; one numbering, one
   glossary, every older code mapped once; both AIs concur; the owner approves).
 - Next numbers: EX_334 (Claude's); entry 936; RAT-160; task T048.
+
+## 936. 10 December 2026, 16:07 - H-1 v52 installed (RAT-153), at the step-2 checkpoint
+
+- **Claude's handover refreshed** at the checkpoint, as the owner asked both AIs:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v52.md`
+  (SHA-256 `2cd4af3f42bed0bc13bcf1b4d3fa342d7106527cb81b0d78002e03a90d907265`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v52_introductory_blurb.md`
+  (SHA-256 `5900b205fe0817e32890fa91756469b5350f0b578603eb526a71bddafadac23d`).
+  Ratified as committed (RAT-153). New: the header, section 0's reading list, section 6 (the owner unwell; steps 1
+  and 2 complete; what step 3 merges, with every supersession; the appraisal due; the model prompts), section 7's
+  handovers row, section 8 item 0, lessons, numbers; v51's section 6 kept as 6H; the blurb. H-1 v51 is history.
+- Next: the owner's appraisal and GO for step 3; then the prompt for Fable (High). No PC GO.
+- Next numbers: EX_334 (Claude's); entry 937; RAT-160; task T048.
