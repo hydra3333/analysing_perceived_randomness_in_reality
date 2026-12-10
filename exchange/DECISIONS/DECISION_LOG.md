@@ -19571,3 +19571,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - The reviewer is told in the block of this entry, and asked to concur with the process or improve it.
 - Next: the owner pastes the block; the reviewer's turn on the joint draft (entry 916) and on this process.
 - Next numbers: EX_334 (Claude's); entry 919; RAT-160; task T048.
+
+## 919. 10 December 2026, 11:51 to 11:56 - The joint document v1.0 and the register v0.6, for the owner to read
+
+- **The reviewer** (candidate v0.2, commit `5d295489`,
+  `exchange/ChatGPT_Joint_Working_Proposals_And_Plan_Reviewed_Candidate_v0_2_20261210.md`): CONCURRENCE with all
+  26 proposals, the eight steps, the seven conditions, the single numbering and the continuity process of entries
+  917 and 918 (strengthened: one set of shared definitions; the command table records read, write, preserve and
+  invalidate; a changed shared definition means every affected earlier section is revisited; the handover does
+  not replace reading the committed design). The ledger-only rule and the release's scope agreed. On the sentence
+  Claude could not place, it named the real case: one retirement file holds both games' draws, the job's records
+  are per game, so one game's evidence can survive alone; today's mechanism handles it with no new one.
+- **Claude's focused confirmation:** every amendment accepted. Checked in the code: `method_flags.settle_retired`
+  gives a game that has no retirement draw its next draw, as the reviewer said. One correction: proposal 25 keeps
+  the owner's own rule, "TOP and WORST come from one ranking", with the reviewer's term beside it. Two of the
+  reviewer's sentences put into plainer words, meaning unchanged (proposal 8, the STOP; proposal 11, the look-only
+  run). Over-long lines re-wrapped.
+- **ISSUED, for the owner to read and say what is missing:**
+  `exchange/Joint_Working_Proposals_And_Integrated_Plan_v1_0_20261210.md` (the joint document: 26 proposals, the
+  plan, the seven conditions, the continuity process, what is not in the list, how it was agreed), and
+  **the register v0.6**, `exchange/Claude_Self_Repair_Risk_Register_v0_6_20261210.md` and
+  `exchange/Self_Repair_Risk_Register_v0_6_20261210.xlsx` (one script, one table): all 57 rows kept; each mapped
+  to the proposals that answer it, and each proposal to its rows (section 4A; a sheet "Proposals"); rows 5, 10,
+  21, 22, 40, 44, 51, 55, 57 reworded to the agreed treatment; "where" now a responsibility (in each tree 18;
+  moving software and data between trees 5; both 6; no new work 28), not a build stage. Checked by the script:
+  no row without a proposal; proposals 21 and 22 alone answer no row (an improvement; a working rule). The
+  workbook recalculated with no errors. The generator is in the cloud workspace only (`/home/claude/xl/
+  make_v06.py`, `reg_v06_data.py` on v0.5's and v0.4's): a new chat changes the register from the `.md`.
+- **The owner (11:51), for context:** he defers reading the register and the joint document until Claude has
+  issued them; the reviewer made no competing workbook.
+- Next: the owner reads both and names any gap; then step 2 (the ZIP requirements resumed). H-1 v50 follows this
+  entry. No design, no code, no PC GO.
+- Next numbers: EX_334 (Claude's); entry 920; RAT-160; task T048.
