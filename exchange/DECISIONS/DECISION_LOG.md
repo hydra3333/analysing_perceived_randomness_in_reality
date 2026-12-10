@@ -20129,3 +20129,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: on the owner's word, skeleton v0.2 answering SK-01 to SK-08; the reviewer checks it before any section.
   No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 946; RAT-161; task T048.
+
+## 946. 10 December 2026, 17:43 to 17:43 - THE OWNER MAKES HIS BAT-FILE PRINCIPLE EXACT; THE MODEL CHECKED
+
+- **The owner (17:43), on Claude's reading of his direction (entry 945):** "I meant if something is simple and easy
+  in a .bat then OK, if it is a bit more complex than that I suggest we consider the .py which should always
+  accompany the .bat even it if does little or nothing it is a placeholder for the day we do need it to do more."
+- **So, for the whole design:** every BAT entry point has a Python program beside it, always, even where that
+  program does little or nothing yet; what is simple and easy may stay in the BAT; anything more goes into the
+  Python. For a release this means the start BAT and its Python program travel together beside the ZIP. Claude
+  takes this, with entry 945, as his word in principle for one DEV-made way to start every release (O2); REQ-18's
+  words are amended on record when skeleton v0.2 states the arrangement and both AIs agree it.
+- **The model.** The owner's settings show Fable (High). The last thing this session was told is a model change to
+  Opus 5.5, made after the skeleton reply, and nothing since says otherwise; Claude cannot see the owner's settings
+  screen. Claude told him so, asked him to select Fable (High) again, and holds: skeleton v0.2 is not begun.
+- Next numbers: EX_334 (Claude's); entry 947; RAT-161; task T048.
