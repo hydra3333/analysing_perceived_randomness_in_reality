@@ -21260,3 +21260,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The reviewer's handover H-2 v65** (its commits `94ca3890`, `4c105206`) is recorded on the continuity page.
 - Nothing is changed by this entry: no code, no design in force, nothing on any PC.
 - Next numbers: EX_334 (Claude's); entry 1000; RAT-164; task T048.
+
+## 1000. 11 December 2026, 08:40 - RAT-164: a release is one ZIP, and its separate SHA-256 file goes (CP-1)
+
+- **The reviewer's review of CP-1** (its commit `9500769e`, relayed 08:35):
+  `exchange/ChatGPT_CP1_Single_Release_ZIP_Review_20261211.md`
+  (SHA-256 `0f323f9860f02c9339f9d2998e15024ed0c4c74ffecb44051f88bd7b555404da`).
+  CONDITIONAL CONCURRENCE; recommends YES to both points, with three bounded qualifications:
+  CP1-B01 (say truthfully what is lost and what is checked: the unpacked release's membership and fingerprints
+  against the release's list and DEV's approval, reusing the existing fingerprints; `Install_Release --check`
+  checks the unpacked release and says the original ZIP's own SHA-256 and paths are not checked; no claim that
+  the new check is stronger overall); CP1-B02 (unpack whole into a new short folder outside every tree, stop and
+  unpack again on any error; one check that the release folder and the target do not contain each other; the
+  fresh tree uses the ratified pause only); CP1-B03 (the affected documents reissued as new versions, tests
+  reusing cases already planned for B2).
+- **Claude's assessment, against over-engineering (owner, 08:16):** all three accepted. Each declines machinery
+  (no checksum list, prepare option, extractor, signing or security scheme); the one new check is a single
+  comparison of two folders. CP1-B01 corrects Claude's wording fairly: the change is a different risk choice
+  (the check of the whole ZIP before unpacking is given up), not a stronger check.
+- **The owner (08:35): RAT-164, both points YES:** "1. yes to A release is one ZIP, unpacked by you.
+  2. yes to The separate SHA-256 file goes." This amends RAT-161 and REQ-17 and REQ-18 as CP-1 says,
+  with CP1-B01 to CP1-B03. The backups' own checks stand unchanged.
+- **When the documents follow:** the baseline (v1.3, into `doc/`), the frame, S6, S7, S8, the cross-check and
+  the index are reissued as new versions before B2's coding begins (S7 is B2's), and the reviewer reads only
+  that change. Nothing built in B1 is affected.
+- **The reviewer's handover H-2 v66** (its commits `c4dd1708`, `c7dcd9d5`) is recorded on the continuity page.
+- **The owner (08:35):** "when finished with this diversion lets return to where we were at and proceed." The
+  pause ends: the corrections of B1 batch 1 (B1-B01 to B1-B06, S4 item 3) follow, on Opus 5.5.
+- Next numbers: EX_334 (Claude's); entry 1001; RAT-165; task T048.
