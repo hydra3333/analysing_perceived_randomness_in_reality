@@ -40,6 +40,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import stat
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -146,22 +147,73 @@ def new_inventory(records, identity: dict, reporting_fingerprint: str, text_dige
 def read_inventory(reports_folder: Path) -> Inventory | None:
     """A game's inventory, or None if there is none.
 
-    Refuses (InventoryFault) a file that is not an inventory of this form; the run then treats the game as
-    having none (it starts again with LAST) and says so.
+    Only a file that is not there at all is "none". Refuses (InventoryFault) a file that is read but is not an
+    inventory of this form, its fields of the plain kinds the form gives them; the run then treats the game as
+    having none (S4 v0.4 section 2) and says so. A path that is there but is not an ordinary file, or a file that
+    cannot be reached (the disk, permissions), raises OSError: that is a fault to put right, never a reason to
+    write the inventory afresh. (Python's own is_file is not used for this: from Python 3.14 it answers False,
+    as if there were no file, when a file cannot be reached.)
     """
     path = inventory_path(reports_folder)
-    if not path.is_file():
-        return None
     try:
-        document = json.loads(text_of(path.read_bytes(), str(path)))
+        mode = os.lstat(path).st_mode
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISREG(mode):
+        raise OSError(f'{path} is there but is not an ordinary file. Remove what is there; the next run writes the '
+                      f'inventory afresh.')
+    raw = path.read_bytes()
+    try:
+        document = json.loads(text_of(raw, str(path)))
         if type(document) is not dict or document.get('format') != INVENTORY_FORMAT:
             raise ValueError(f'not an inventory of the form {INVENTORY_FORMAT}')
-        return Inventory(made_from=document['made_from'], lists=document['lists'], results=document['results'],
-                         text_sorts=document['text_sorts'], held=set(document['held']),
-                         reported_to=document['reported_to'], complete=bool(document['complete']),
-                         workbooks_asked=set(document['workbooks_asked']), pending=set(document['pending']))
-    except (ValueError, KeyError, TypeError, UnicodeDecodeError) as fault:
+        return Inventory(made_from=of_kind(document, 'made_from', dict), lists=lists_of(document),
+                         results=results_of(document), text_sorts=of_kind(document, 'text_sorts', str),
+                         held=draws_of(document, 'held'), reported_to=draw_or_none(document, 'reported_to'),
+                         complete=of_kind(document, 'complete', bool),
+                         workbooks_asked=draws_of(document, 'workbooks_asked'), pending=draws_of(document, 'pending'))
+    except (ValueError, KeyError, TypeError) as fault:
         raise InventoryFault(f'{path}: the inventory cannot be read ({fault}).') from None
+
+
+def of_kind(document: dict, key: str, kind: type):
+    """One field of an inventory, refused (ValueError) unless it is of the plain kind its form gives it."""
+    value = document[key]
+    if type(value) is not kind:
+        raise ValueError(f'"{key}" is not a {kind.__name__}')
+    return value
+
+
+def draws_of(document: dict, key: str) -> set:
+    """A field that lists draws, as a set; refused (ValueError) unless every member is a whole number."""
+    value = of_kind(document, key, list)
+    if not all(type(draw) is int for draw in value):
+        raise ValueError(f'"{key}" is not a list of draws')
+    return set(value)
+
+
+def draw_or_none(document: dict, key: str) -> int | None:
+    """A field that holds one draw or nothing; refused (ValueError) otherwise."""
+    value = document[key]
+    if value is not None and type(value) is not int:
+        raise ValueError(f'"{key}" is not a draw')
+    return value
+
+
+def results_of(document: dict) -> list:
+    """The results file's [size, sha256]; refused (ValueError) in any other form."""
+    value = of_kind(document, 'results', list)
+    if len(value) != 2 or type(value[0]) is not int or type(value[1]) is not str:
+        raise ValueError('"results" is not [size, sha256]')
+    return value
+
+
+def lists_of(document: dict) -> dict:
+    """{method identity: {'forecasts': ..., 'scores': ...}}; refused (ValueError) unless each entry is such a map."""
+    value = of_kind(document, 'lists', dict)
+    if not all(type(entry) is dict for entry in value.values()):
+        raise ValueError('"lists" is not a map of each method to its lists')
+    return value
 
 
 def write_inventory(reports_folder: Path, inventory: Inventory) -> None:

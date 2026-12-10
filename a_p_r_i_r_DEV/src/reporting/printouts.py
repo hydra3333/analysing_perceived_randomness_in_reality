@@ -39,6 +39,7 @@ from __future__ import annotations
 import csv
 import io
 import os
+import stat
 import textwrap
 from collections import Counter
 from fractions import Fraction
@@ -49,7 +50,7 @@ from research import ov1_numeric as kernel
 from research.game_state import GameRecords
 from research.ov1_ledger import prevailing_status_line
 from research.variant_lists import RESEARCH_FOLDER
-from research.windows_text import LINE_ENDING, TEXT_ENCODING, text_bytes, text_of
+from research.windows_text import LINE_ENDING, TEXT_ENCODING, TextRefused, text_bytes, text_of
 
 # The folders and files of specification section 9, under results/research/<GAME>/.
 REPORTS_FOLDER = 'reports'
@@ -72,6 +73,14 @@ PREVAILING_CLAIM = (
 CLAIM_LINE_WIDTH = 110
 # What made_times.csv says of a file that is current; a file that is not says NOT CURRENT and why (RAT-74 A8.1).
 CURRENT = 'current'
+# The making time made_times.csv gives a report file kept from an earlier run once the file's own record of it was
+# lost (S4 v0.4 item 3, RAT-163); the first line of made_times.csv; and the files of a reports folder that are not
+# reports (the side file itself, the reports' inventory), with what begins or ends a file that is not one either
+# (a file being written; Excel's own lock file beside a workbook it holds open).
+UNKNOWN_TIME = 'unknown'
+TIMES_HEADER = 'file,made,status'
+NOT_REPORTS = (MADE_TIMES_NAME, 'REPORT_INVENTORY.json')
+NOT_A_REPORT_START, NOT_A_REPORT_END = '~$', '.writing'
 
 
 def reports_root(tree_root: Path, game_id: str) -> Path:
@@ -117,9 +126,66 @@ class ReportWriter:
     def __init__(self, tree_root: Path, game_id: str, made: str):
         """tree_root, game_id: whose reports.  made: the time of making, for example '2026-12-01 20:10'."""
         self.root = reports_root(tree_root, game_id)
+        self.game_id = game_id
         self.made = made
         self.written = []
-        self.times_checked = False          # the side file of making times is read once before it is added to
+        self.times = None                   # {name: time}, once the side file has been read (read_times)
+        self.times_lost = ''                # why the side file's record was lost: '' (it was not), or the reason
+        self.times_note = ''                # the warning W4 when the side file was written afresh; '' otherwise
+
+    def read_times(self) -> None:
+        """Read the side file of making times once, before it is first added to or put in order (S4 v0.4 item 3).
+
+        A side file that is missing, or whose text or rows cannot be read, is not refused: its readable rows are
+        kept, and if any could not be read it is written afresh at once, so that nothing is ever added to text
+        that was not read; tidy_times then lists the report files it no longer dates with the time 'unknown' and
+        sets times_note, the warning W4. A path that is there but is not an ordinary file, or a side file that
+        cannot be reached (the disk, permissions), is a fault to put right: the OSError passes to the caller
+        before anything is written.
+        """
+        if self.times is not None:
+            return
+        path = self.root / MADE_TIMES_NAME
+        try:
+            mode = os.lstat(path).st_mode
+        except FileNotFoundError:
+            self.times, self.times_lost = {}, 'was missing'
+            return
+        if not stat.S_ISREG(mode):
+            raise OSError(f'{path} is there but is not an ordinary file. Remove what is there; the next run writes it '
+                          f'afresh.')
+        raw = path.read_bytes()
+        times, fault = {}, ''
+        try:
+            rows = list(csv.reader(io.StringIO(text_of(raw, str(path)))))
+        except (TextRefused, csv.Error) as refusal:
+            rows, fault = [], str(refusal)
+        for row in rows:
+            if row == TIMES_HEADER.split(','):
+                continue
+            if len(row) in (2, 3) and row[0] and row[1]:
+                times[row[0]] = row[1]
+            elif not fault:
+                fault = f'a row is not "file,made,status": {",".join(row)[:60]}'
+        self.times = times
+        if fault:
+            self.times_lost = f'could not be read ({fault})'
+            self.put_times(''.join(f'{name},{when}\n' for name, when in sorted(times.items())))
+
+    def put_times(self, rows: str) -> None:
+        """Write the side file whole, from its rows ('name,time,status' lines), unless it already holds exactly
+        these bytes: beside its place under another name, then put in place."""
+        path = self.root / MADE_TIMES_NAME
+        data = text_bytes(TIMES_HEADER + '\n' + rows)
+        try:
+            if path.read_bytes() == data:
+                return
+        except FileNotFoundError:
+            pass
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_name(path.name + NOT_A_REPORT_END)
+        temporary.write_bytes(data)
+        os.replace(temporary, path)
 
     def write(self, name: str, text: str) -> bool:
         """Write one report file unless the file on disk already holds exactly these bytes.
@@ -135,13 +201,10 @@ class ReportWriter:
         """Write one report file from its bytes (a workbook, say) unless the file on disk already holds exactly
         them. Returns True if it was written. If the bytes cannot be written or put in place (Windows refuses
         while Excel holds a workbook open; the disk is full) the OSError passes to the caller, the file on disk
-        stays as it was, and the temporary file is removed. The first call refuses (TextRefused) a side file of
-        making times that is not project text, before anything is written."""
-        if not self.times_checked:          # a side file that is not project text is refused before anything is
-            times = self.root / MADE_TIMES_NAME     # written or added to it (RAT-142, S6-C03)
-            if times.is_file():
-                text_of(times.read_bytes(), str(times))
-            self.times_checked = True
+        stays as it was, and the temporary file is removed. The first call reads the side file of making times
+        (read_times), before anything is written: one that is not project text is written afresh, never added to
+        (RAT-142 as S4 v0.4 item 3 applies it to this file, which the reports derive)."""
+        self.read_times()
         path = self.root / name
         if path.is_file() and path.read_bytes() == data:
             return False
@@ -159,6 +222,7 @@ class ReportWriter:
         # recorded when it made each file; tidy_times puts the side file in order at the end of the job.
         with open(self.root / MADE_TIMES_NAME, 'a', encoding=TEXT_ENCODING, newline=LINE_ENDING) as stream:
             stream.write(f'{name},{self.made}\n')
+        self.times[name] = self.made
         return True
 
     def tidy_times(self, not_current: dict | None = None) -> None:
@@ -167,24 +231,37 @@ class ReportWriter:
 
         not_current: {name: why} for files that are on disk but not current (a workbook Excel holds open, for
         example); every other file is current.
+        If the side file's record was lost (missing while earlier reports are on disk, or not readable), each
+        report file it no longer dates is listed with the time 'unknown', and times_note says so (W4); a reports
+        folder with no side file and no earlier report file (a game's first run) is not a loss.
         """
-        path = self.root / MADE_TIMES_NAME
-        if not path.is_file():
-            return
+        self.read_times()
         not_current = not_current or {}
-        times = {}
-        for row in csv.reader(io.StringIO(text_of(path.read_bytes(), str(path)))):
-            if len(row) in (2, 3) and row[0] != 'file':
-                times[row[0]] = row[1]
-        text = 'file,made,status\n' + ''.join(
+        times = {name: when for name, when in self.times.items() if (self.root / name).is_file()}
+        if self.times_lost:
+            undated = sorted(set(self.report_files()) - set(times))
+            times.update((name, UNKNOWN_TIME) for name in undated)
+            if undated or self.times_lost != 'was missing':
+                self.times_note = (
+                    f'WARNING W4: {self.game_id}: the reports\' status file {MADE_TIMES_NAME} {self.times_lost}; it '
+                    f'is written afresh: {len(undated)} report file{"" if len(undated) == 1 else "s"} kept from '
+                    f'earlier runs {"is" if len(undated) == 1 else "are"} listed with the making time '
+                    f'"{UNKNOWN_TIME}", each current or not as this run found it.')
+        if not times and not (self.root / MADE_TIMES_NAME).is_file():
+            return                          # nothing written and nothing held: no side file is made
+        # Written as bytes compared, so that a side file in another form is put right as well as one in another order.
+        self.put_times(''.join(
             f'{name},{when},{("NOT CURRENT: " + not_current[name]) if name in not_current else CURRENT}\n'
-            for name, when in sorted(times.items()) if (self.root / name).is_file())
-        data = text_bytes(text)
-        # Compared as bytes, so that a side file in another form is put right as well as one in another order.
-        if path.read_bytes() != data:
-            temporary = path.with_name(path.name + '.writing')
-            temporary.write_bytes(data)
-            os.replace(temporary, path)
+            for name, when in sorted(times.items())))
+
+    def report_files(self) -> list:
+        """Every report file in the game's reports folder, from the folder with forward slashes: every ordinary
+        file but the side file, the inventory, a file being written and Excel's own lock file."""
+        if not self.root.is_dir():
+            return []
+        return [path.relative_to(self.root).as_posix() for path in self.root.rglob('*')
+                if path.is_file() and path.relative_to(self.root).as_posix() not in NOT_REPORTS
+                and not path.name.startswith(NOT_A_REPORT_START) and not path.name.endswith(NOT_A_REPORT_END)]
 
 
 def foreign_lists(records: GameRecords) -> list:

@@ -157,19 +157,26 @@ class WhatIsWrittenAndRead(unittest.TestCase):
         with self.assertRaises(method_flags.FlagFault):
             method_flags.write_retired(self.root, {GAME: 1601}, 'a' + chr(0) + 'b')
 
-    def test_a_side_file_that_is_not_project_text_is_refused_before_anything_is_written(self):
+    def test_a_side_file_that_is_not_project_text_is_written_afresh_never_added_to(self):
+        """The side file of making times is derived by the reports: one that is not project text is never read as
+        valid and never added to; it is written afresh in the standard form, the kept file's time "unknown", with
+        the warning W4 (S4 v0.4 item 3, RAT-163, replacing this file's refusal under RAT-142). Other files that
+        are not project text are still refused (the tests above and below)."""
         writer = printouts.ReportWriter(self.root, GAME, '2026-12-01 20:10')
         writer.root.mkdir(parents=True)
         times = writer.root / printouts.MADE_TIMES_NAME
+        (writer.root / 'kept.txt').write_bytes(b'kept\r\n')
         for data, words in NOT_TEXT.values():
             with self.subTest(words):
                 times.write_bytes(data)
+                (writer.root / 'a.txt').unlink(missing_ok=True)
                 writer = printouts.ReportWriter(self.root, GAME, '2026-12-01 20:10')
-                with self.assertRaises(TextRefused) as refused:
-                    writer.write('a.txt', 'one\n')
-                self.assertIn(words, str(refused.exception))
-                self.assertEqual(times.read_bytes(), data)
-                self.assertFalse((writer.root / 'a.txt').exists())
+                self.assertTrue(writer.write('a.txt', 'one\n'))
+                writer.tidy_times()
+                self.assertIn(words, writer.times_note)
+                self.assertTrue(writer.times_note.startswith(f'WARNING W4: {GAME}: '), writer.times_note)
+                self.assertEqual(times.read_bytes(), b'file,made,status\r\na.txt,2026-12-01 20:10,current\r\n'
+                                                     b'kept.txt,unknown,current\r\n')
 
     def test_the_results_master_and_its_ledger_are_ascii_text_in_every_byte(self):
         tree = fx.make_tree(self.root / 'results')

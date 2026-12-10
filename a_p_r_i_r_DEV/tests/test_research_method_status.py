@@ -26,6 +26,7 @@ import os
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
 import research_fixtures as fx
 from research import method_flags, method_status
@@ -127,6 +128,19 @@ class RetireTest(StatusCase):
                                                'retired_from_OZLOTTO': str(OZLOTTO_LAST + 1),
                                                'reason': 'the first reason'})
 
+    def test_a_valid_file_without_a_reason_stays_without_one(self):
+        """A valid file with no reason, or an empty one, keeps exactly that when its other game's draw is added: the
+        reason typed now is for a new retirement only (B1-B02, WD-B11, entry 913)."""
+        for own, expected in (('', None), ('reason = \n', '')):
+            with self.subTest(own=own):
+                self.write_retired_file(f'; retired\nretired_from_POWERBALL = 1150\n{own}')
+                code, said = self.run_command('E_901/TOY_A_V1', 'a', 'new', 'reason')
+                self.assertEqual(code, EXIT_DONE, said)
+                found = self.retired_file()
+                self.assertEqual(found['retired_from_POWERBALL'], '1150')
+                self.assertEqual(found['retired_from_OZLOTTO'], str(OZLOTTO_LAST + 1))
+                self.assertEqual(found.get('reason'), expected)
+
     def test_a_repeat_changes_nothing(self):
         """Retiring a method already validly retired in every game changes nothing and makes no backup."""
         self.run_command('E_901/TOY_A_V1', 'old')
@@ -158,6 +172,52 @@ class RetireTest(StatusCase):
         self.assertEqual(code, EXIT_REFUSED, said)
         self.assertIn('cannot be read', said[-1])
 
+    def test_a_file_that_cannot_be_reached_is_never_taken_as_absent(self):
+        """A retirement file whose reading fails with a permission fault (mocked, on any system) is refused before
+        anything is changed, by retire and by reinstate; a folder where the file should be is refused too (B1-B01:
+        from Python 3.14 exists and is_file answer False for such a file)."""
+        path = self.write_retired_file('; retired\nretired_from_POWERBALL = 1150\n')
+        real_lstat = os.lstat
+
+        def lstat(target, *arguments, **keywords):
+            """The real lstat, except for the retirement file, which cannot be reached."""
+            if Path(target) == path:
+                raise PermissionError(13, 'Permission denied', str(target))
+            return real_lstat(target, *arguments, **keywords)
+
+        for retiring in (True, False):
+            with self.subTest(retiring=retiring), mock.patch.object(method_status.os, 'lstat', lstat):
+                code, said = self.run_command('E_901/TOY_A_V1', retiring=retiring)
+                self.assertEqual(code, EXIT_REFUSED, said)
+                self.assertIn('cannot be reached', said[-1])
+        self.assertEqual(self.retired_file(), {'retired_from_POWERBALL': '1150'}, 'left as it was')
+        self.assertEqual(self.backups, [])
+        path.unlink()
+        path.mkdir()
+        code, said = self.run_command('E_901/TOY_A_V1')
+        self.assertEqual(code, EXIT_REFUSED, said)
+        self.assertIn('not an ordinary file', said[-1])
+        self.assertTrue(path.is_dir(), 'left as it was')
+
+    def test_results_that_cannot_be_reached_are_never_taken_as_absent(self):
+        """A game whose results cannot be read, and whose files cannot even be looked at (mocked permission fault),
+        is refused, not taken as a game with no results yet (B1-B01)."""
+        master = self.tree_root / 'source_data' / 'OZLOTTO_results_master.csv'
+        real_lstat = os.lstat
+
+        def lstat(target, *arguments, **keywords):
+            """The real lstat, except for Oz Lotto's results file, which cannot be reached."""
+            if Path(target) == master:
+                raise PermissionError(13, 'Permission denied', str(target))
+            return real_lstat(target, *arguments, **keywords)
+
+        (self.tree_root / 'source_data' / 'OZLOTTO_results_master_ledger.csv').unlink()
+        with mock.patch.object(method_status.os, 'lstat', lstat):
+            code, said = self.run_command('E_901/TOY_A_V1')
+        self.assertEqual(code, EXIT_REFUSED, said)
+        self.assertIn('cannot be reached', said[-1])
+        self.assertEqual(self.retired_file(), {})
+
     def test_a_family_is_planned_whole_with_one_backup(self):
         """Every method of a family is retired, with one backup; a family with a refused member is refused whole."""
         code, said = self.run_command('E_901', 'family retired')
@@ -175,6 +235,23 @@ class RetireTest(StatusCase):
         self.assertEqual(code, EXIT_REFUSED, said)
         self.assertEqual(self.retired_file('TOY_A_V1'), {})
         self.assertEqual(self.retired_file('TOY_B_V1'), {'retired_from_OZLOTTO': '1400'})
+
+    def test_a_family_with_a_member_that_fails_its_checks_is_refused_whole(self):
+        """A family whose one member is valid and whose other fails its checks (its declaration is not readable)
+        is refused whole, naming the broken member, for retire and reinstate: never the valid member alone (B1-B01).
+        Naming the valid member alone still works: a broken variant outside the request is no gate."""
+        declaration = fx.method_folder(self.tree_root, 'E_901', 'TOY_B_V1') / 'VARIANT.json'
+        declaration.write_bytes(b'not a declaration')
+        for retiring in (True, False):
+            with self.subTest(retiring=retiring):
+                code, said = self.run_command('E_901', retiring=retiring)
+                self.assertEqual(code, EXIT_REFUSED, said)
+                self.assertIn('E_901/TOY_B_V1 fails its checks', said[-1])
+                self.assertEqual(self.retired_file('TOY_A_V1'), {})
+        self.assertEqual(self.backups, [])
+        code, said = self.run_command('E_901/TOY_A_V1', 'alone')
+        self.assertEqual(code, EXIT_DONE, said)
+        self.assertEqual(self.retired_file('TOY_A_V1')['reason'], 'alone')
 
     def test_show_writes_nothing(self):
         """--show says what would be done and writes nothing."""

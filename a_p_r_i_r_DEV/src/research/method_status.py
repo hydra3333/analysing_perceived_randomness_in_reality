@@ -36,7 +36,9 @@ What uses it
 """
 from __future__ import annotations
 
+import os
 import re
+import stat
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -112,18 +114,56 @@ def methods_named(tree_root: Path, named: str) -> list:
     tree_root: the tree's folder.  named: 'family/variant' or 'family'.
     Returns [(identity, folder), ...] in (family, variant) order, for example
     [('E_002/RECUR_MEAN_ALL_V1', Path('.../src/methods/E_002/RECUR_MEAN_ALL_V1'))].
-    Refuses (StatusRefused): a name that is neither form; a method or family this tree does not hold.
+    Refuses (StatusRefused): a name that is neither form; a method or family this tree does not hold; a named
+    method, or any member of a named family, whose folder is there but fails its checks (the whole family is
+    refused, as S5 section 1 says); a methods folder that cannot be read.
     """
     if not (METHOD_PATTERN.match(named) or FAMILY_PATTERN.match(named)):
         raise StatusRefused(f'"{named}" is not a method or a family. Give a method as family/variant, for example '
                             f'E_002/RECUR_MEAN_ALL_V1, or a whole family, for example E_002. Nothing was changed.')
-    variants, _ = find_variants(Path(tree_root) / METHODS_FOLDER)
+    methods_root = Path(tree_root) / METHODS_FOLDER
+    try:
+        variants, refused = find_variants(methods_root)
+    except OSError as fault:
+        raise StatusRefused(f'{methods_root} cannot be read ({type(fault).__name__}: {fault}). Put the drive or its '
+                            f'permissions right, then run the command again. Nothing was changed.') from None
+    broken = [(identity, why) for identity, why in refused
+              if identity == named or identity.split('/')[0] == named]
+    if broken:
+        raise StatusRefused(f'{named}: ' + '; '.join(f'{identity} fails its checks ({why})' for identity, why in broken)
+                            + '. A family is changed whole or not at all. Put the method right or remove it, then '
+                              'run the command again. Nothing was changed.')
     found = [(variant.identity, Path(tree_root) / METHODS_FOLDER / variant.family / variant.variant)
              for variant in variants if variant.identity == named or variant.family == named]
     if not found:
         raise StatusRefused(f'this tree holds no method {named} (a method is refused unless it is installed here). '
                             f'Nothing was changed.')
     return found
+
+
+def bytes_if_there(path: Path) -> bytes | None:
+    """A file's bytes, or None if there is no such file.
+
+    Only a file that is not there at all counts as absent. Refuses (StatusRefused) a path that is there but is
+    not an ordinary file (a folder, a link), or that cannot be reached (the disk, permissions): nothing may be
+    decided about it, so nothing is changed. (Python's own exists and is_file are not used for this: from
+    Python 3.14 they answer False, as if there were no file, when a file cannot be reached.)
+    """
+    try:
+        mode = os.lstat(path).st_mode
+    except FileNotFoundError:
+        return None
+    except OSError as fault:
+        raise StatusRefused(f'{path} cannot be reached ({type(fault).__name__}: {fault}). Put the drive or its '
+                            f'permissions right, then run the command again. Nothing was changed.') from None
+    if not stat.S_ISREG(mode):
+        raise StatusRefused(f'{path} is there but is not an ordinary file. Remove what is there, or put the file '
+                            f'right, then run the command again. Nothing was changed.')
+    try:
+        return path.read_bytes()
+    except OSError as fault:
+        raise StatusRefused(f'{path} is there but cannot be read ({type(fault).__name__}: {fault}). Put the drive or '
+                            f'its permissions right, then run the command again. Nothing was changed.') from None
 
 
 def read_retirement(folder: Path) -> tuple:
@@ -133,19 +173,17 @@ def read_retirement(folder: Path) -> tuple:
     Returns (state, pairs): ('none', {}) if there is no file; ('valid', {key: value}) for a file whose every
     game draw is a whole number, for example ('valid', {'retired_from_POWERBALL': '1601', 'reason': 'old'});
     ('garbled', {}) for a file that is read but is not a valid retirement file (its boundaries cannot be known).
-    Refuses (StatusRefused) a file that is there but cannot be reached (the disk, permissions): that is neither
-    a missing file nor a garbled one, and nothing may be decided about it.
+    Refuses (StatusRefused) a file that is there but cannot be reached (the disk, permissions), or a path that
+    is not an ordinary file: that is neither a missing file nor a garbled one, and nothing may be decided about it.
     """
     path = folder / method_flags.RETIRED_NAME
+    raw = bytes_if_there(path)
+    if raw is None:
+        return 'none', {}
     try:
-        if not path.exists():
-            return 'none', {}
-        pairs = method_flags.read_flag(path)
+        pairs = method_flags.flag_of_bytes(raw, str(path))
     except method_flags.FlagFault:
         return 'garbled', {}
-    except OSError as fault:
-        raise StatusRefused(f'{path} is there but cannot be read ({type(fault).__name__}: {fault}). Put the drive or '
-                            f'its permissions right, then run the command again. Nothing was changed.') from None
     draws_valid = all(value.isdigit() for key, value in pairs.items() if key.startswith('retired_from_'))
     return ('valid', pairs) if draws_valid else ('garbled', {})
 
@@ -155,13 +193,13 @@ def next_draw(tree_root: Path, game_id: str) -> int | None:
 
     Returns that draw, for example 1602; or None if the tree holds no results of the game at all (neither the
     results file nor its ledger): the research job gives the game its draw when it first has accepted results.
-    Refuses (StatusRefused) a game whose results are there but cannot be read as an accepted pair: a draw is
-    never guessed.
+    Refuses (StatusRefused) a game whose results are there but cannot be read as an accepted pair, or cannot be
+    reached: a draw is never guessed.
     """
     try:
         return results_on_file(tree_root, game_id).last_draw + 1
     except ResultsRefused as refusal:
-        if not any(path.exists() for path in results_paths(tree_root, game_id)):
+        if not any(is_there(path) for path in results_paths(tree_root, game_id)):
             return None
         raise StatusRefused(f'{game_id}: the results this tree holds cannot be read as an accepted pair, so the draw '
                             f'a retirement would start from cannot be known, and is never guessed ({refusal}). '
@@ -169,11 +207,24 @@ def next_draw(tree_root: Path, game_id: str) -> int | None:
                             f'results file or ledger).') from None
 
 
+def is_there(path: Path) -> bool:
+    """Whether anything is at a path. Only a path that is not there at all is False; one that cannot be reached
+    is refused (StatusRefused), never taken as absent."""
+    try:
+        os.lstat(path)
+    except FileNotFoundError:
+        return False
+    except OSError as fault:
+        raise StatusRefused(f'{path} cannot be reached ({type(fault).__name__}: {fault}). Put the drive or its '
+                            f'permissions right, then run the command again. Nothing was changed.') from None
+    return True
+
+
 def plan_retire(tree_root: Path, named: str, reason: str = '') -> Plan:
     """Work out what retiring a method or a family would change in this tree. Writes nothing.
 
     tree_root: the tree's folder.  named: 'family/variant' or 'family'.  reason: the owner's words for a new
-    retirement ('' for none; a reason already in a valid file is kept, never replaced).
+    retirement ('' for none; a valid file's own reason, or its having none, is kept exactly, never replaced).
     Returns the Plan, for example Plan(changes=[Change('E_002/X_V1', ..., WRITE, {'retired_from_POWERBALL':
     '1602', 'retired_from_OZLOTTO': '1715', 'reason': 'superseded'}, ...)], unchanged=[]).
     Refuses (StatusRefused) before anything is changed: a bad name or reason; a method not held; a retirement
@@ -200,9 +251,11 @@ def plan_retire(tree_root: Path, named: str, reason: str = '') -> Plan:
             continue
         content = {DRAW_KEY.format(game_id=game_id): (kept.get(game_id) or added[game_id])
                    for game_id in GAMES if game_id in kept or game_id in added}
-        own_reason = pairs.get(REASON_KEY, '') if state == 'valid' else ''
-        if own_reason or reason:
-            content[REASON_KEY] = own_reason or reason
+        if state == 'valid':
+            if REASON_KEY in pairs:                         # a valid file's own reason is kept exactly, even empty;
+                content[REASON_KEY] = pairs[REASON_KEY]     # a valid file without one stays without one
+        elif reason:
+            content[REASON_KEY] = reason
         plan.changes.append(Change(identity, folder, WRITE, content, retirement_words(identity, state, kept, added)))
     return plan
 

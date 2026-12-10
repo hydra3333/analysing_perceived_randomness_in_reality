@@ -94,8 +94,18 @@ def read_flag(path: Path) -> dict:
     """
     if not path.is_file():
         return {}
+    return flag_of_bytes(path.read_bytes(), str(path))
+
+
+def flag_of_bytes(raw: bytes, where: str) -> dict:
+    """The pairs of one small file whose bytes have already been read (as read_flag reads them).
+
+    raw: the file's bytes.  where: the file, for messages.
+    Returns {key: value text} in the file's order, for example {'retired_from_POWERBALL': '1602'}.
+    Refuses (FlagFault) bytes that are not project text, or a line without " = ".
+    """
     try:
-        text = text_of(path.read_bytes(), str(path))
+        text = text_of(raw, where)
     except TextRefused as refusal:
         raise FlagFault(f'{refusal} Correct the file or delete it.') from None
     found = {}
@@ -104,7 +114,7 @@ def read_flag(path: Path) -> dict:
             continue
         key, separator, value = line.partition(' = ')
         if not separator or not key.strip():
-            raise FlagFault(f'{path} line {number}: not "key = value". Correct the file or delete it.')
+            raise FlagFault(f'{where} line {number}: not "key = value". Correct the file or delete it.')
         found[key.strip()] = value.strip()
     return found
 

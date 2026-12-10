@@ -247,7 +247,10 @@ class AnUpdate(WithATree):
 
     def test_each_fault_changes_neither_the_results_file_nor_the_ledger_and_says_why(self):
         for plant, games, refusal, said in (
-                (('differs', 1585), ('POWERBALL',), updater.VerifyFail, '1 overlapping draw.s. disagree with the master .draws 1585.'),
+                (('differs', 1585), ('POWERBALL',), updater.VerifyFail,
+                 '1 held draw.s. disagree with the official history fetched now: draw 1585: held 1585,.*; fetched '
+                 '1585,.*This is not proof that the official results changed. Nothing was replaced; the download is '
+                 'kept as POWERBALL_grab_draws_.*Your choices'),
                 (('skipped', 1595), ('POWERBALL',), updater.Stop, 'the grab has a gap in draw numbers; nothing written'),
                 (('skipped', 1591), ('POWERBALL',), updater.Stop, 'the grab has a gap'),
                 (('repeated', 1593), ('POWERBALL',), updater.Stop, 'draw 1593: main numbers invalid'),
@@ -443,6 +446,41 @@ class AnUpdate(WithATree):
         self.assertTrue(other_game.exists(), 'another game\'s files are never touched')
         self.assertTrue(any(line.startswith('[MASTER] removed an older download') for line in printed), printed)
 
+    def test_only_the_updaters_own_files_by_their_whole_names_are_tidied_and_a_tidy_never_fails_an_update(self):
+        # The reviewer's B1-B05: a name that only begins like one of the updater's, or that is not an ordinary
+        # file, is left alone; a file that cannot be removed is said and left, and the update stands; a ledger
+        # left half-written is tidied as a results file is.
+        store = updater.Store(self.tree, 'POWERBALL')
+        store.backups.mkdir(parents=True, exist_ok=True)
+        store.grabs.mkdir(parents=True, exist_ok=True)
+        not_ours = [store.dir / f'{store.master.name}.part-notes', store.grabs / 'POWERBALL_grab_draws_my_notes.csv',
+                    store.backups / 'POWERBALL_master_draws_notes.csv']
+        for path in not_ours:
+            path.write_bytes(b'the owner\'s own\r\n')
+        (store.backups / 'POWERBALL_master_draws_1144-1400_as_at_20250101_000000Z.csv').mkdir()
+        ledger_leftover = store.dir / f'{store.ledger.name}.part-77'
+        ledger_leftover.write_bytes(b'half\r\n')
+        stuck = store.dir / f'{store.master.name}.part-78'
+        stuck.write_bytes(b'half\r\n')
+        real_unlink = Path.unlink
+
+        def unlink(path, *arguments, **keywords):
+            """The real unlink, except for one leftover, which another program holds open."""
+            if path == stuck:
+                raise PermissionError(13, 'held open by another program', str(path))
+            return real_unlink(path, *arguments, **keywords)
+
+        with mock.patch.object(Path, 'unlink', unlink):
+            ended, printed, asked = watched_update(self.tree, games=('POWERBALL',))
+        self.assertEqual(ended, 0, ended)
+        self.assertEqual(ufx.ledger_lines(store.ledger)[-1]['action'], 'UPDATE', 'the update stands')
+        for path in not_ours:
+            self.assertEqual(path.read_bytes(), b'the owner\'s own\r\n', path.name)
+        self.assertTrue((store.backups / 'POWERBALL_master_draws_1144-1400_as_at_20250101_000000Z.csv').is_dir())
+        self.assertFalse(ledger_leftover.exists())
+        self.assertTrue(stuck.exists())
+        self.assertTrue(any('could not be removed' in line and stuck.name in line for line in printed), printed)
+
     def test_a_results_file_edited_outside_the_updater_is_compared_with_the_official_history(self):
         # Changed by the integrated design (S2 v0.5 row 3, RAT-163): the pair is not accepted, so the whole history
         # is fetched; the edited (still credible) file is compared draw by draw, and its difference STOPS.
@@ -625,7 +663,7 @@ class AFirstFill(unittest.TestCase):
             store = updater.Store(tree, 'POWERBALL')
             self.assertEqual([row['action'] for row in ufx.ledger_lines(store.ledger)], ['REPAIR'], sign)
             warning = next(line for line in printed if 'RESULTS REPAIRED (W1)' in line)
-            self.assertIn(str(path), warning, 'the warning names what it found')
+            self.assertIn(str(path.relative_to(tree)), warning, 'the warning names what it found')
             self.assertIn('no earlier accepted results file', warning, 'a file that is not credible is never compared')
             self.assertEqual(store.master.read_bytes(), expected_bytes('POWERBALL', LATEST['POWERBALL']))
             self.assertTrue(path.exists(), 'the updater touches no research or report file')
@@ -633,12 +671,16 @@ class AFirstFill(unittest.TestCase):
         leftover = tree / 'source_data' / 'POWERBALL_results_master.csv.part-4242'
         leftover.parent.mkdir(parents=True)
         leftover.write_bytes(b'left from before\r\n')
+        other_game = tree / 'source_data' / 'OZLOTTO_results_master.csv.part-4242'
+        other_game.write_bytes(b'left from before\r\n')
         ended, printed, asked = watched_update(tree, games=('POWERBALL',))
         self.assertEqual(ended, 0, ended)
         self.assertEqual([row['action'] for row in ufx.ledger_lines(updater.Store(tree, 'POWERBALL').ledger)], ['INIT'])
         self.assertFalse(leftover.exists(), 'removed once a line of the game is accepted, and said')
-        self.assertTrue(any('removed a results file left half-written by an interrupted update' in line
+        self.assertTrue(any('removed a file left half-written by an interrupted update' in line
                             for line in printed), printed)
+        self.assertEqual(other_game.read_bytes(), b'left from before\r\n', 'another game\'s file is never touched')
+        self.assertFalse(updater.Store(tree, 'OZLOTTO').master.exists(), 'nor is another game filled')
 
     def test_a_results_file_without_its_ledger_or_a_ledger_without_its_file_is_repaired(self):
         # Changed by the integrated design (S2 v0.5 rows 3 and 4, RAT-163): no longer reported and left alone.
@@ -663,6 +705,67 @@ class AFirstFill(unittest.TestCase):
             else:
                 self.assertEqual(rows[-1]['version'], str(int(versions[-1]) + 1), 'a sound ledger is continued')
                 self.assertIn('no earlier accepted results file', warning)
+
+    def test_a_ledger_that_cannot_be_read_stops_before_anything_is_fetched_or_written(self):
+        # The reviewer's B1-B04: the files that are there are read before anything is decided; a ledger that
+        # cannot be read (mocked permission fault), beside a missing results file, is a stop before the fetch.
+        tree = ufx.make_tree(updater, self.tree / 'unreadable', HELD, frozen=False)
+        store = updater.Store(tree, 'POWERBALL')
+        store.master.unlink()
+        ledger = store.ledger.read_bytes()
+        real_read = Path.read_bytes
+
+        def read_bytes(path):
+            """The real read, except for the ledger, which cannot be reached."""
+            if path == store.ledger:
+                raise PermissionError(13, 'Permission denied', str(path))
+            return real_read(path)
+
+        with mock.patch.object(Path, 'read_bytes', read_bytes):
+            ended, printed, asked = watched_update(tree, games=('POWERBALL',))
+        self.assertIsInstance(ended, updater.VerifyFail)
+        self.assertIn('cannot be read (PermissionError', str(ended))
+        self.assertEqual(asked, [], 'nothing was fetched')
+        self.assertFalse(store.master.exists(), 'nothing was written')
+        self.assertEqual(store.ledger.read_bytes(), ledger)
+
+    def test_a_held_file_that_agrees_but_is_not_in_the_standard_form_is_written_again_in_it(self):
+        # The reviewer's B1-B04 and B1-B06: a held file whose draws all agree, one written with a leading zero
+        # (credible to this program, not to the engine's reader), is kept as an earlier accepted file with its
+        # digest in the ledger, and the standard bytes are put in place, so that the pair is accepted by both.
+        tree = ufx.make_tree(updater, self.tree / 'zero', LATEST, frozen=False)
+        store = updater.Store(tree, 'POWERBALL')
+        store.ledger.unlink()
+        odd = store.master.read_bytes().replace(b'\r\n1500,', b'\r\n01500,', 1)
+        self.assertNotEqual(odd, store.master.read_bytes())
+        store.master.write_bytes(odd)
+        ended, printed, asked = watched_update(tree, games=('POWERBALL',))
+        self.assertEqual(ended, 0, ended)
+        self.assertEqual(store.master.read_bytes(), expected_bytes('POWERBALL', LATEST['POWERBALL']))
+        last = ufx.ledger_lines(store.ledger)[-1]
+        self.assertEqual(last['action'], 'REPAIR')
+        backup = store.backups / last['backup_file']
+        self.assertEqual(backup.read_bytes(), odd)
+        self.assertEqual(last['backup_sha256'], updater.sha(odd))
+        self.assertIn('written again in the standard form', last['note'])
+        self.assertEqual(results_on_file(tree, 'POWERBALL').last_draw, LATEST['POWERBALL'])
+
+    def test_a_repair_whose_trace_has_a_name_beyond_ascii_keeps_the_ledger_ascii(self):
+        # The reviewer's B1-B06: what a repair found goes into the ledger's note as ASCII (a character beyond it
+        # escaped), and is named from the tree, so that a folder's name never stops the ledger being written.
+        tree = self.tree / 'tr\u00e9e'
+        sign = tree / 'results' / 'research' / 'POWERBALL' / 'notes_\u00e9t\u00e9.txt'
+        sign.parent.mkdir(parents=True)
+        sign.write_bytes(b'left from before\r\n')
+        ended, printed, asked = watched_update(tree, games=('POWERBALL',))
+        self.assertEqual(ended, 0, ended)
+        ledger = updater.Store(tree, 'POWERBALL').ledger.read_bytes()
+        self.assertTrue(ledger.isascii(), ledger)
+        self.assertIn(b'notes_\\xe9t\\xe9.txt', ledger)
+        self.assertNotIn(str(tree).encode('ascii', 'backslashreplace'), ledger, 'named from the tree')
+        self.assertIn('ledger was missing: it starts again at version 1, and its earlier lines are not available',
+                      ufx.ledger_lines(updater.Store(tree, 'POWERBALL').ledger)[-1]['note'])
+        self.assertTrue(sign.exists())
 
     def test_a_held_draw_that_differs_from_the_official_history_stops_the_repair(self):
         # S2 v0.5 section 4 step 2: a credible held file is compared draw by draw; a difference STOPS and nothing
@@ -833,8 +936,7 @@ class AnInterruption(WithATree):
         self.assertEqual(ended, 0, ended)
         self.assertEqual(store.load_verified_master()[0][-1].number, LATEST['POWERBALL'])
         self.assertFalse(kept.exists())
-        self.assertIn(f'[MASTER] removed a results file left half-written by an interrupted update: {kept.name}',
-                      printed)
+        self.assertIn(f'[MASTER] removed a file left half-written by an interrupted update: {kept.name}', printed)
         linked = store.dir / f'{store.master.name}.part-2'
         linked.mkdir()
         self.assertEqual(watched_update(self.tree, games=('POWERBALL',))[0], 0, 'a folder of that name is not ours')
@@ -845,11 +947,15 @@ class AnInterruption(WithATree):
         # old one; the next run fetches the whole history, finds every held draw agrees, and adds a REPAIR line.
         store = updater.Store(self.tree, 'POWERBALL')
         version = ufx.ledger_lines(store.ledger)[-1]['version']
+        old_file, old_ledger = store.master.read_bytes(), store.ledger.read_bytes()
         with mock.patch.object(updater.Store, 'append_ledger', side_effect=OSError('the PC stopped here')):
             ended, printed, asked = watched_update(self.tree, games=('POWERBALL',))
         self.assertIsInstance(ended, OSError)
         new_file = store.master.read_bytes()
         self.assertEqual(new_file, expected_bytes('POWERBALL', LATEST['POWERBALL']), 'the new file was put in place')
+        self.assertEqual(store.ledger.read_bytes(), old_ledger, 'the old ledger is unchanged')
+        self.assertEqual([path.read_bytes() for path in store.earlier_accepted_files()], [old_file],
+                         'the old accepted file was kept first')
         ended, printed, asked = watched_update(self.tree, games=('POWERBALL',))
         self.assertEqual(ended, 0, ended)
         self.assertEqual(store.master.read_bytes(), new_file, 'a held file with nothing new is left as it is')
@@ -998,6 +1104,8 @@ class TheLedgerCheck(WithATree):
             torn = store.ledger.read_bytes().split(b'\r\n')[-1].decode('ascii').split(',')
             self.assertEqual(torn[2:], [action, updater.sha(store.master.read_bytes()), '1144', str(last)],
                              'the cut line names the file that is on the disk: its SHA-256 and its last draw')
+            self.assertEqual(store.master.read_bytes(), expected_bytes('POWERBALL', last),
+                             'the new file is in place: the reader refuses it for the cut ledger line alone')
             with self.assertRaisesRegex(ResultsRefused, 'does not end with a complete line'):
                 results_on_file(tree, 'POWERBALL')
             ended, printed, asked = watched_update(tree, games=('POWERBALL',))
@@ -1269,6 +1377,19 @@ class TheJobFetchesFirst(fx.JobCase):
         for path in sorted(identity.parent.iterdir()):
             if path != identity:
                 shutil.rmtree(path) if path.is_dir() else path.unlink()
+        trace, stopped = identity.read_bytes(), []
+
+        def blocked(tree_root, game_id):
+            """The website serves a block page when the repair fetches."""
+            stopped.append(game_id)
+            raise updater.Stop('www.lotterywest.wa.gov.au served a block/challenge page; nothing was bypassed')
+
+        code, said = fx.run_job(tree, games=('POWERBALL', 'OZLOTTO'), no_update=False, update=blocked)
+        self.assertEqual(code, 1, said)
+        self.assertEqual(stopped, ['POWERBALL'], 'nothing more is fetched once the website has stopped the updater')
+        self.assertEqual(identity.read_bytes(), trace, 'the trace of the earlier history is kept')
+        self.assertFalse(store.master.exists() or store.ledger.exists(), 'no results are made up')
+        self.assertFalse(any(line.startswith('POWERBALL: finished') for line in said), said)
         fetch, asked = self.counting_stand_in()
         code, said = fx.run_job(tree, no_update=False, update=fetch)
         self.assertEqual(code, 0, said)
@@ -1292,6 +1413,9 @@ class TheJobFetchesFirst(fx.JobCase):
         with mock.patch.object(updater, 'ledger_line', first_six_fields_only(updater.ledger_line)):
             ended, printed, asked = watched_update(tree, games=('POWERBALL',))
         self.assertIsInstance(ended, updater.VerifyFail)
+        self.assertEqual(updater.Store(tree, 'POWERBALL').master.read_bytes(),
+                         expected_bytes('POWERBALL', LATEST['POWERBALL']),
+                         'the new file is in place: the job refuses it for the cut ledger line alone')
         after = everything_in(tree)
         research = {name: data for name, data in after.items() if name.startswith('results/research/POWERBALL/')}
         code, said = fx.run_job(tree)

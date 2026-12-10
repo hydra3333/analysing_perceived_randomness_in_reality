@@ -100,8 +100,9 @@ LAST, DRAW, ALL = 'LAST', 'DRAW', 'ALL'
 # MEASURE run in DEV, decision log entry 460.)
 TABLE_ROWS_SECONDS = 'seconds table rows'
 OTHER_FILES_WRITTEN = 'other report files'
-# How a workbook's file name ends (ranking_reports.workbook_name), to find the workbooks on disk.
-WORKBOOK_SUFFIX = '.xlsx'
+# How the warning begins that a game's reports' record or status was rebuilt, or that no record and no earlier
+# reports were found (S8 v0.5 section 1, the kind W4).
+W4 = 'WARNING W4: '
 # Why a workbook on disk is not current, for made_times.csv; and what the run says to do about it.
 HELD_OPEN = 'it could not be replaced or removed; is it open in Excel?'
 HELD_OPEN_WORDS = ('Is it open in Excel? It is left as it is and listed NOT CURRENT in made_times.csv; close it and '
@@ -360,10 +361,11 @@ class RankingPlan:
         read (the integrated design, S4 v0.4 section 2; REQ-12).
 
         If anything on disk shows that the game was reported before in this tree (a ranking report, a workbook,
-        or the status file), every ranking report is made (ALL), and a workbook again for every draw that has one
-        on disk: the only evidence left of which were asked for. If nothing does, a game never reported and a
-        reports folder deleted whole look the same, and nothing is built to tell them apart: what was asked for
-        is made, and the run says how to bring back the rest. Either way it is said.
+        or the status file), every ranking report is made (ALL), and a workbook again for every scored draw whose
+        workbook, by its exact name, is on disk: the only evidence left of which were asked for (any other file
+        is not taken as evidence of a draw). If nothing does, a game never reported and a reports folder deleted
+        whole look the same, and nothing is built to tell them apart: what was asked for is made, and the run says
+        how to bring back the rest. Either way it is said, as the warning W4.
         request: what the run asks.  scored_set: the scored draws.  lost_record: the fault, if the inventory was
         there but could not be read; None if it was missing.
         Returns (complete, asked): whether complete coverage is to be made and kept, and the workbook draws known
@@ -371,21 +373,29 @@ class RankingPlan:
         """
         game_id = self.game_id
         on_disk = ranking_files_on_disk(self.reports_folder)
-        workbooks_on_disk = {draw_of_name(name) for name in on_disk if name.endswith(WORKBOOK_SUFFIX)}
-        evidence = bool(on_disk) or (self.reports_folder / printouts.MADE_TIMES_NAME).is_file()
-        what = f'{game_id}: ' + (f'{lost_record} ' if lost_record else '')
-        if evidence:
-            latest = max(scored_set) if scored_set else None    # its workbook is made anyway; never 'asked'
-            asked = (workbooks_on_disk & scored_set) - {latest}
-            self.notes.append(f'{what}The record of which reports were asked for ({inventory.INVENTORY_NAME}) is '
-                              f'{"unreadable" if lost_record else "missing"}, but earlier reports are on disk: every '
-                              f'ranking report is made (ALL), with a workbook again for each of the {len(asked)} '
-                              f'draw(s) that had one on disk, and the latest draw\'s if workbooks are on.')
+        latest = max(scored_set) if scored_set else None        # its workbook is made anyway; never 'asked'
+        asked = {draw for draw in scored_set - {latest} if ranking_reports.workbook_name(game_id, draw) in on_disk}
+        status_file = (self.reports_folder / printouts.MADE_TIMES_NAME).is_file()
+        what = f'{W4}{game_id}: ' + (f'{lost_record} ' if lost_record else '')
+        record = (f'The record of which reports were asked for ({inventory.INVENTORY_NAME}) is '
+                  f'{"unreadable" if lost_record else "missing"}')
+        if on_disk or status_file:
+            found = ('earlier ranking reports are on disk' if on_disk
+                     else f'the reports\' status file ({printouts.MADE_TIMES_NAME}) shows the game was reported before')
+            if not self.settings.wants(report_settings.WORKBOOK):
+                workbooks = 'no workbook is made (the workbook format is switched off)'
+            elif asked:
+                workbooks = (f'with a workbook again for the {len(asked)} earlier draw'
+                             f'{"" if len(asked) == 1 else "s"} whose workbook is on disk, and for the latest draw')
+            else:
+                workbooks = 'with a workbook for the latest draw'
+            self.notes.append(f'{what}{record}, but {found}: every ranking report is made (ALL), {workbooks}. '
+                              f'Run_Reports.bat ALL --workbooks --game {game_id} makes a workbook for every scored '
+                              f'draw.')
             return True, asked
-        self.notes.append(f'{what}No earlier report record and no earlier reports were found; '
-                          f'{coverage_words(request)} {"is" if request.mode != ALL else "are"} being made. If '
-                          f'earlier reports were deleted: Run_Reports.bat ALL --game {game_id} makes every ranking '
-                          f'report again; Run_Reports.bat '
+        self.notes.append(f'{what}{record}, and no earlier reports were found: {coverage_words(request)} '
+                          f'{"is" if request.mode == ALL else "are"} being made. If earlier reports were deleted: '
+                          f'Run_Reports.bat ALL --game {game_id} makes every ranking report again; Run_Reports.bat '
                           f'ALL --workbooks --game {game_id} makes a workbook for every scored draw as well (with the '
                           f'workbook format switched on); Run_Reports.bat DRAW n --game {game_id} makes one draw\'s.')
         return False, set()
@@ -683,6 +693,7 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
     check_request(game_id, request, scored)
     counts = ReportCounts()
     writer = printouts.ReportWriter(records.tree_root, game_id, made_at)
+    writer.read_times()                 # before anything is written: a side file that cannot be reached stops here
     made = set()
 
     def write(name: str, content: str) -> None:
@@ -725,6 +736,8 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
             (writer.root / explainer).unlink()
             counts['reports removed'] += 1
     writer.tidy_times(counts.not_current)
+    if writer.times_note:
+        counts.notes.append(writer.times_note)
     counts['seconds print-outs'] += time.perf_counter() - started
     if failures:
         raise ReportsIncomplete(f'{game_id}: the reports are incomplete; not made: ' + '; '.join(failures)

@@ -26,8 +26,9 @@ What this file is for
       - a link, a junction or an unreadable path where one of the files or one of the folders should be: a true
         stop. Nothing is fetched, repaired or deleted.
     It keeps the newest five earlier accepted results files of a game and the newest download; it removes the
-    older ones, and a results file left half-written by an interrupted update, when a line of that game is
-    accepted (S2 v0.5 section 6).
+    older ones, and a results file or ledger left half-written by an interrupted update, when a line of that game
+    is accepted (S2 v0.5 section 6); only its own files, each by its whole name, and a file it cannot remove is
+    said and left, never failing the update.
     What was fetched is kept as a grab before anything else is decided. Then nothing is accepted unless the
     draws fetched include the last accepted draw (or, for a first fill, begin at the game's first draw), include
     every accepted draw whose recorded date lies in the dates asked for, run upward by one with no gap, and reach
@@ -102,7 +103,8 @@ from datetime import date, datetime, timedelta, timezone
 from types import MappingProxyType
 
 from _common.game_profiles import get_profile, get_source_names
-from research.reader import LEDGER_COLUMNS, WHERE_TO_READ, LedgerFault, accepted_last_line, sound_last_line
+from research.reader import (LEDGER_COLUMNS, WHERE_TO_READ, LedgerFault, ResultsRefused, accepted_last_line,
+                             check_results_bytes, sound_last_line)
 from research.variant_lists import RESEARCH_FOLDER, VARIANTS_FOLDER
 
 # The version this program writes into each ledger line it adds (0.2 was the first system's updater; 0.3 the
@@ -136,6 +138,12 @@ BACKUP_MARK = "_master_draws_"
 GRAB_MARK = "_grab_draws_"
 # What comes before the UTC time in the name of a backup or a grab: "..._as_at_20270120_093015Z.csv".
 AS_AT_MARK = "_as_at_"
+# The whole names the updater gives its own files beside the results (S2 v0.5 section 6; the reviewer's B1-B05):
+# a file being written, "<results file or ledger>.part-<process number>"; a backup, "<GAME>_master_draws_<first>-
+# <last>_as_at_<yyyymmdd_hhmmss>Z.csv"; a grab, the same with "_grab_draws_" and "none" for an empty span. Only a
+# file whose whole name has its form is the updater's own, to be tidied; anything else is left alone.
+TEMPORARY_FORM = r"\d+"
+SPAN_FORM, AS_AT_FORM = r"\d+-\d+", r"\d{8}_\d{6}Z\.csv"
 # How many earlier accepted results files of a game are kept (the one number REQ-07 left to the design).
 EARLIER_KEPT = 5
 # What kind_of says lies at a path.
@@ -448,13 +456,30 @@ def first_sign_under(folder: Path, below_game: tuple = ()) -> Path | None:
 
 def ledger_line(row: dict, with_header: bool = False) -> bytes:
     """The bytes of one ledger line, ending CRLF (after the header line, if asked for).
-    row: {column: value}; columns not given are left empty."""
+    row: {column: value}; columns not given are left empty. Each value is written as ledger_text gives it, so
+    that the ledger stays one line of ASCII a row whatever a note holds (a path, a fault's words)."""
     line = io.StringIO()
     w = csv.DictWriter(line, fieldnames=LEDGER_COLUMNS, lineterminator="\r\n")
     if with_header:
         w.writeheader()
-    w.writerow({k: row.get(k, "") for k in LEDGER_COLUMNS})
+    w.writerow({k: ledger_text(str(row.get(k, ""))) for k in LEDGER_COLUMNS})
     return line.getvalue().encode("ascii")
+
+
+def ledger_text(text: str) -> str:
+    """Text as it goes into a ledger: one line of ASCII, any other character written as its escape (for example
+    "\\xe9"), so that a ledger stays ASCII text (RAT-142 rule 5) whatever a folder's name or a fault holds."""
+    return " ".join(text.split()).encode("ascii", "backslashreplace").decode("ascii")
+
+
+def read_file(path: Path) -> bytes:
+    """The bytes of a file that kind_of has found to be an ordinary file. Raises VerifyFail if they cannot be
+    read (the disk, permissions): such a file is never taken as missing or as damaged."""
+    try:
+        return path.read_bytes()
+    except OSError as fault:
+        raise VerifyFail(f"{path} cannot be read ({type(fault).__name__}: {fault}). Nothing was fetched or "
+                         "changed. Find out why (the drive, the file's permissions) before running again.") from None
 
 
 # ---------------------------------------------------------------------------
@@ -467,13 +492,15 @@ class Condition:
     kind: PAIR, REPAIR_HELD, REPAIR_NOTHING_HELD or EMPTY.  draws: the accepted draws (PAIR) or the credible held
     draws (REPAIR_HELD); [] otherwise.  data: the results file's bytes for those two; b"" otherwise.  last: the
     ledger's last line for PAIR; None otherwise.  found: for a repair, what was found, in plain words, for
-    example "the ledger is missing"; "" otherwise.
+    example "the ledger is missing"; "" otherwise.  ledger_raw: the ledger's bytes as read then, or None if
+    there was no ledger (a repair decides from them whether the ledger can be continued, before it writes).
     """
     kind: str
     draws: list
     data: bytes
     last: dict | None
     found: str
+    ledger_raw: bytes | None = None
 
 
 def credible_draws(game: str, data: bytes) -> list | None:
@@ -507,12 +534,26 @@ class Store:
         self.backups = self.dir / "backups"
         self.grabs = self.dir / "grabs"
 
+    def own_files(self, folder: Path, form: str) -> list[Path]:
+        """The updater's own files in a folder: each ordinary file whose whole name has the form given (a regular
+        expression), sorted by name ([] if the folder is not there). A name of another form, or of this form but
+        not an ordinary file (a folder, a link), is not the updater's own and is left alone. Raises VerifyFail
+        if the folder cannot be examined or listed (names_if_folder)."""
+        found = []
+        for name in names_if_folder(folder) or []:
+            if re.fullmatch(form, name):
+                try:
+                    if stat.S_ISREG(os.lstat(folder / name).st_mode):
+                        found.append(folder / name)
+                except OSError:
+                    pass                            # not known to be an ordinary file: left alone
+        return found
+
     def temporary_leftovers(self) -> list[Path]:
-        """The results files of this game whose writing was interrupted: every ordinary file named
-        "<results file>.part-<number>" in source_data, sorted ([] if there is none). Something of that name that
-        is not an ordinary file is not the updater's own, and is left alone (S2 v0.5 section 6)."""
-        return [self.dir / name for name in names_if_folder(self.dir) or []
-                if name.startswith(self.master.name + TEMPORARY_MARK) and kind_of(self.dir / name) == FILE]
+        """The results file and ledger of this game whose writing was interrupted: every ordinary file named
+        "<results file or ledger>.part-<process number>" in source_data, sorted ([] if there is none)."""
+        return self.own_files(self.dir, rf"(?:{re.escape(self.master.name)}|{re.escape(self.ledger.name)})"
+                                        rf"{re.escape(TEMPORARY_MARK)}{TEMPORARY_FORM}")
 
     def research_folder(self) -> Path | None:
         """The game's research folder, <tree>/results/research/<GAME>, or None if it is not there.
@@ -579,10 +620,12 @@ class Store:
                 names_if_folder(folder)
         self.research_folder()
         master_there, ledger_there = kinds[self.master] == FILE, kinds[self.ledger] == FILE
+        data = read_file(self.master) if master_there else b""          # both read before anything is decided
+        ledger_raw = read_file(self.ledger) if ledger_there else None
         if master_there and ledger_there:
             try:
-                draws, data, last = self.load_verified_master()
-                return Condition(PAIR, draws, data, last, "")
+                draws, last = self.verify_pair(data, ledger_raw)
+                return Condition(PAIR, draws, data, last, "", ledger_raw)
             except VerifyFail as fault:
                 why = f"the results file and its ledger are not an accepted pair ({fault})"
         elif master_there:
@@ -592,32 +635,32 @@ class Store:
         else:
             why = "the results file and its ledger are both missing"
         if master_there:
-            data = self.master.read_bytes()
             draws = credible_draws(self.game, data)
             if draws is not None:
-                return Condition(REPAIR_HELD, draws, data, None, why)
+                return Condition(REPAIR_HELD, draws, data, None, why, ledger_raw)
             why += "; the results file is not a valid series from the game's first draw, so it is not credible"
         if master_there or ledger_there:
-            return Condition(REPAIR_NOTHING_HELD, [], b"", None, why)
+            return Condition(REPAIR_NOTHING_HELD, [], b"", None, why, ledger_raw)
         signs = self.signs_of_earlier_history()
         if signs:
             return Condition(REPAIR_NOTHING_HELD, [], b"", None,
                              f"{why}, but the tree has held this game before (found: "
-                             f"{', '.join(str(sign) for sign in signs)})")
+                             f"{', '.join(str(sign.relative_to(self.root)) for sign in signs)})")
         return Condition(EMPTY, [], b"", None, "")
 
     def earlier_accepted_files(self) -> list[Path]:
-        """The earlier accepted results files of this game the updater keeps (an ordinary file named as its
-        backup of a results file), newest first by the UTC time in its name, for example
+        """The earlier accepted results files of this game the updater keeps (an ordinary file whose whole name is
+        that of its backup of a results file), newest first by the UTC time in its name, for example
         [<tree>/source_data/backups/POWERBALL_master_draws_1144-1600_as_at_20270120_093015Z.csv, ...]."""
-        found = [self.backups / name for name in names_if_folder(self.backups) or []
-                 if name.startswith(self.game + BACKUP_MARK) and kind_of(self.backups / name) == FILE]
+        found = self.own_files(self.backups, rf"{re.escape(self.game + BACKUP_MARK)}{SPAN_FORM}"
+                                             rf"{re.escape(AS_AT_MARK)}{AS_AT_FORM}")
         return sorted(found, key=lambda path: time_in_name(path.name), reverse=True)
 
     def downloads(self) -> list[Path]:
-        """The downloads (grabs) of this game, newest first by the UTC time in their names."""
-        found = [self.grabs / name for name in names_if_folder(self.grabs) or []
-                 if name.startswith(self.game + GRAB_MARK) and kind_of(self.grabs / name) == FILE]
+        """The downloads (grabs) of this game (an ordinary file whose whole name is that of a grab), newest first
+        by the UTC time in their names."""
+        found = self.own_files(self.grabs, rf"{re.escape(self.game + GRAB_MARK)}(?:{SPAN_FORM}|none)"
+                                           rf"{re.escape(AS_AT_MARK)}{AS_AT_FORM}")
         return sorted(found, key=lambda path: time_in_name(path.name), reverse=True)
 
     def create_ledger(self, row: dict) -> None:
@@ -631,10 +674,15 @@ class Store:
         row: {column: value}; columns not given are left empty. The caller has just verified the ledger
         (load_verified_master), so its last line is whole. Raises VerifyFail if there is no ledger: only
         create_ledger makes one."""
+        self.append_line(ledger_line(row))
+
+    def append_line(self, line: bytes) -> None:
+        """Add one ledger line already formed (ledger_line) to the end of the ledger that is there, durably.
+        Raises VerifyFail if there is no ledger."""
         if kind_of(self.ledger) != FILE:
             raise VerifyFail(f"{self.ledger.name} is not there to be added to. Nothing was added.")
         with self.ledger.open("ab") as fh:
-            fh.write(ledger_line(row))
+            fh.write(line)
             fh.flush()
             os.fsync(fh.fileno())
 
@@ -645,27 +693,42 @@ class Store:
         failure then says so, and does not say that nothing was changed.
         The ledger's last line must be a whole line that names the results file: its exact columns, its line
         ending, its version, its SHA-256 equal to the file's, its first draw, last draw and count equal to the
-        file's. That check is research.reader.accepted_last_line, the one the engine's reader applies too, so
-        that the two never differ about what is accepted. Then the file must hold consecutive valid draws from
-        the game's first (validate_series, this program's own check of every draw). Earlier ledger lines are not
-        examined again, and nothing is repaired.
+        file's (verify_pair). Earlier ledger lines are not examined again, and nothing is repaired here.
         Returns (the draws, the file's bytes, the ledger's last line), for example ([Draw("POWERBALL", 1144,
         ...), ...], b"Draw_Number,...", {"version": "9", "action": "UPDATE", ...}). Raises VerifyFail on any
-        disagreement, and if either file is not there (Store.state says so first, in its own words)."""
+        disagreement, and if either file is not there or cannot be read (Store.condition finds these first,
+        before anything is fetched)."""
         unchanged = ("This run has just written to these files and is reading them back: keep them as they are."
                      if read_back else "Nothing was fetched or changed.")
         for path in (self.master, self.ledger):
             if kind_of(path) != FILE:
                 raise VerifyFail(f"{path.name} is not there to be verified. {unchanged}")
-        data = self.master.read_bytes()
+        data = read_file(self.master)
         try:
-            last = accepted_last_line(self.ledger.read_bytes(), data)
+            draws, last = self.verify_pair(data, read_file(self.ledger))
+        except VerifyFail as fault:
+            raise VerifyFail(f"{fault}. {unchanged} The next run of the updater repairs the pair: it fetches the "
+                             f"whole history again and compares it first (see {WHERE_TO_READ}).") from None
+        return draws, data, last
+
+    def verify_pair(self, data: bytes, ledger_raw: bytes) -> tuple[list[Draw], dict]:
+        """Check a results file's bytes and its ledger's bytes, already read, as an accepted pair: the one check
+        of acceptance the engine's reader shares (research.reader.accepted_last_line, then check_results_bytes:
+        the ledger's last line whole and naming these bytes, and the file ASCII text whose draw numbers run in
+        their plain form from the game's first), then this program's own check of every draw (from_csv_bytes,
+        validate_series). Returns (the draws, the ledger's last line). Raises VerifyFail, saying what was found;
+        a file that is not ASCII text is refused here, never left to fail as an error later."""
+        try:
+            last = accepted_last_line(ledger_raw, data)
         except LedgerFault as fault:
-            raise VerifyFail(f"{self.ledger.name}: {fault}. {unchanged} Nothing is repaired for you: see "
-                             f"{WHERE_TO_READ}.") from None
+            raise VerifyFail(f"{self.ledger.name}: {fault}") from None
+        try:
+            check_results_bytes(data, self.game, self.master.name)
+        except ResultsRefused as fault:
+            raise VerifyFail(str(fault)) from None
         draws = from_csv_bytes(self.game, data)
         validate_series(self.game, draws)
-        return draws, data, last
+        return draws, last
 
 
 def tool_sha() -> str:
@@ -913,11 +976,14 @@ def repair(st: Store, condition: Condition, grab: list[Draw], grab_name: str, gr
     the newest draw due.  grab_name, grab_sha: the download's file and SHA-256.  stamp: its UTC time.
     1. A held credible file: each of its draws must be among those fetched and equal to it; a missing or
        differing draw STOPS (VerifyFail, conflict_words) and nothing is replaced.
-    2. The results file: a held file with nothing new is left as it is; a held file with new draws is first
-       kept as an earlier accepted file, then replaced; otherwise the file is written (a file that was not
-       credible is replaced and not kept).
-    3. The ledger, action REPAIR: continued with one line if its last line is sound (sound_last_line); created
-       if missing; otherwise replaced, at version 1. No earlier line is rewritten or made up.
+    2. The results file: a held file with nothing new, already in the standard form, is left as it is; a held
+       file with new draws, or whose agreeing draws are written in another form (a leading zero, a space), is
+       first kept as an earlier accepted file, then replaced by the standard bytes of the history fetched;
+       otherwise the file is written (a file that was not credible is replaced and not kept).
+    3. The ledger, action REPAIR: continued with one line if its last line, as read before anything was
+       fetched, is sound (sound_last_line); created if missing; otherwise replaced, at version 1. No earlier line
+       is rewritten or made up. Whether it is continued, and the line itself, are settled before anything is
+       written.
     4. The pair is read back and verified, as for any update.
     Returns, for example, {"game": "POWERBALL", "mode": "REPAIR", "checked": 450, "added": 1, "added_range":
     "1594..1594", "warnings": [], "grab": "<file name>", "backup": "<file name>" or None, "version": 58,
@@ -931,19 +997,13 @@ def repair(st: Store, condition: Condition, grab: list[Draw], grab_name: str, gr
         if differing:
             raise VerifyFail(conflict_words(game, differing, fetched, grab_name))
     new = grab[len(held):]
-    backup_name = None
-    if condition.kind == REPAIR_HELD and not new:
-        digest = sha(condition.data)
-    else:
-        if condition.kind == REPAIR_HELD:
-            backup = st.backups / f"{game}{BACKUP_MARK}{held[0].number}-{held[-1].number}{AS_AT_MARK}{stamp}.csv"
-            write_new(backup, condition.data)
-            backup_name = backup.name
-        data = to_csv_bytes(game, grab)
-        digest = replace_atomically(st.master, data) if kind_of(st.master) == FILE else write_new(st.master, data)
+    data = to_csv_bytes(game, grab)
+    held_kept = condition.kind == REPAIR_HELD and not new and condition.data == data
+    backup = (st.backups / f"{game}{BACKUP_MARK}{held[0].number}-{held[-1].number}{AS_AT_MARK}{stamp}.csv"
+              if condition.kind == REPAIR_HELD and not held_kept else None)
     basis = (f"the results file found without a sound ledger: all {len(held)} of its draws agreed with the official "
              f"history fetched now" if condition.kind == REPAIR_HELD else compared_with_earlier(st, grab))
-    ledger_raw = st.ledger.read_bytes() if kind_of(st.ledger) == FILE else None
+    ledger_raw = condition.ledger_raw
     version, continued = 1, False
     if ledger_raw is not None:
         try:
@@ -951,37 +1011,58 @@ def repair(st: Store, condition: Condition, grab: list[Draw], grab_name: str, gr
         except LedgerFault:
             pass
     replaced = ledger_raw is not None and not continued
+    ledger_words = ("the old ledger could not be continued and was replaced: its earlier lines are not kept"
+                    if replaced else "the ledger was missing: it starts again at version 1, and its earlier lines are "
+                    "not available" if ledger_raw is None else "")
+    form_words = ("the results file held was written again in the standard form"
+                  if condition.kind == REPAIR_HELD and not new and not held_kept else "")
     row = {"version": version, "utc": datetime.now(timezone.utc).isoformat(), "action": ACTION_REPAIR,
-           "master_sha256": digest, "first_draw": grab[0].number, "last_draw": grab[-1].number,
+           "master_sha256": sha(data), "first_draw": grab[0].number, "last_draw": grab[-1].number,
            "draw_count": len(grab), "added_count": len(new), "added_first": new[0].number if new else "",
            "added_last": new[-1].number if new else "", "grab_file": grab_name, "grab_sha256": grab_sha,
-           "backup_file": backup_name or "", "tool_version": TOOL_VERSION, "tool_sha256": tool_sha(),
+           "backup_file": backup.name if backup else "",
+           "backup_sha256": sha(condition.data) if backup else "", "tool_version": TOOL_VERSION,
+           "tool_sha256": tool_sha(),
            "note": f"repaired: {condition.found}; compared with {basis}"
-                   + ("; the old ledger could not be continued and was replaced: its earlier lines are not kept"
-                      if replaced else "") + f"; {len(warns)} date warnings"}
+                   + "".join(f"; {words}" for words in (ledger_words, form_words) if words)
+                   + f"; {len(warns)} date warnings"}
+    line = ledger_line(row, with_header=not continued)      # formed before anything is written
+    if backup is not None:
+        write_new(backup, condition.data)
+    if not held_kept:
+        if kind_of(st.master) == FILE:
+            replace_atomically(st.master, data)
+        else:
+            write_new(st.master, data)
     if continued:
-        st.append_ledger(row)
+        st.append_line(line)
     elif replaced:
-        replace_atomically(st.ledger, ledger_line(row, with_header=True))
+        replace_atomically(st.ledger, line)
     else:
-        st.create_ledger(row)
+        try:
+            write_new(st.ledger, line)
+        except FileExistsError:
+            raise VerifyFail(f"{st.ledger} appeared while the repair was being made; nothing was added to it. The "
+                             f"results file {st.master.name} was written and has no ledger line: run again, and "
+                             "the repair is made again.") from None
     st.load_verified_master(read_back=True)
     warning = (f"{game}: RESULTS REPAIRED (W1). Found: {condition.found}. The whole history was fetched again "
                f"from the official source and accepted as ledger version {version}"
-               + (" (the old ledger could not be continued and was replaced; its earlier lines are not kept)"
-                  if replaced else "")
+               + "".join(f" ({words})" for words in (ledger_words, form_words) if words)
                + f". Compared with {basis}"
                + (f"; new draws {new[0].number}..{new[-1].number}" if new and condition.kind == REPAIR_HELD else "")
                + ". The research job checks its stored work against the accepted results at its next run.")
     return {"game": game, "mode": REPAIR, "checked": len(held), "added": len(new),
             "added_range": f"{new[0].number}..{new[-1].number}" if new else None, "warnings": warns,
-            "grab": grab_name, "backup": backup_name, "version": version, "repair_warning": warning}
+            "grab": grab_name, "backup": backup.name if backup else None, "version": version,
+            "repair_warning": warning}
 
 
 def conflict_words(game: str, differing: list[Draw], fetched: dict, grab_name: str) -> str:
-    """The message of a conflict found by a repair: each held draw that is missing from, or differs from, the
-    official history fetched now (held value and fetched value), what it is not proof of, and the choices
-    (S2 v0.5 section 5). For example "POWERBALL: 1 held draw(s) disagree with the official history fetched now:
+    """The message of a conflict, found by an ordinary update or by a repair: each held draw that is missing
+    from, or differs from, the official history fetched now (held value and fetched value), what it is not
+    proof of, and the choices (S2 v0.5 section 5).
+    For example "POWERBALL: 1 held draw(s) disagree with the official history fetched now:
     draw 1590: held 1590,2026-11-05,...; fetched 1590,2026-11-05,..."."""
     shown = []
     for d in differing[:MOST_NAMED]:
@@ -1008,10 +1089,11 @@ def compared_with_earlier(st: Store, grab: list[Draw]) -> str:
 
     Returns for example "POWERBALL_master_draws_1144-1600_as_at_20270120_093015Z.csv, the newest credible earlier
     accepted results file kept, over its draws 1144..1600: none of the compared draws differs; draws 1601..1602
-    could not be compared (after that file's last draw)"; or "no earlier accepted results file, as none was left
-    to compare with"."""
+    could not be compared (after that file's last draw)"; "no credible earlier accepted results file was available
+    (2 kept, none of them readable as a valid series)"; or "no earlier accepted results file, as none was kept"."""
     fetched = {d.number: d for d in grab}
-    for path in st.earlier_accepted_files():
+    kept = st.earlier_accepted_files()
+    for path in kept:
         try:
             draws = credible_draws(st.game, path.read_bytes())
         except OSError:
@@ -1027,7 +1109,22 @@ def compared_with_earlier(st: Store, grab: list[Draw]) -> str:
             text += (f"; draws {draws[-1].number + 1}..{grab[-1].number} could not be compared (after that file's "
                      "last draw)")
         return text
-    return "no earlier accepted results file, as none was left to compare with"
+    if kept:
+        return (f"no credible earlier accepted results file was available ({len(kept)} kept, none of them readable as "
+                f"a valid series)")
+    return "no earlier accepted results file, as none was kept"
+
+
+def tidy_older(find, what: str) -> list[str]:
+    """Remove the updater's own older files of one kind (remove_older), and say so; never fails a run (S2 v0.5
+    section 6). find: gives the files to remove (a folder that cannot be listed raises VerifyFail, which is said
+    and left: nothing of that kind is removed, and it is looked for again next time)."""
+    try:
+        paths = find()
+    except VerifyFail as fault:
+        return [f"[MASTER] {what}s could not be looked for ({fault}); none was removed, and they are looked for "
+                "again next time"]
+    return remove_older(paths, what)
 
 
 def remove_older(paths: list[Path], what: str) -> list[str]:
@@ -1047,11 +1144,12 @@ def remove_older(paths: list[Path], what: str) -> list[str]:
 
 def accepted(st: Store, result: dict) -> dict:
     """The tidying after a line of a game is accepted (S2 v0.5 section 6), under the tree's lock: the earlier
-    accepted results files beyond the newest EARLIER_KEPT, and every results file left half-written by an
-    interrupted update, are removed. result: what the update returned; the lines said are added to it under
-    "tidied". Returns result."""
-    tidied = remove_older(st.earlier_accepted_files()[EARLIER_KEPT:], "an older earlier accepted results file")
-    tidied += remove_older(st.temporary_leftovers(), "a results file left half-written by an interrupted update")
+    accepted results files beyond the newest EARLIER_KEPT, and every results file or ledger left half-written by
+    an interrupted update, each only by its whole name (Store.own_files), are removed. What cannot be removed or
+    looked for is said and left, and never fails the update that was accepted. result: what the update returned;
+    the lines said are added to it under "tidied". Returns result."""
+    tidied = tidy_older(lambda: st.earlier_accepted_files()[EARLIER_KEPT:], "an older earlier accepted results file")
+    tidied += tidy_older(st.temporary_leftovers, "a file left half-written by an interrupted update")
     result["tidied"] = tidied
     return result
 
@@ -1061,7 +1159,8 @@ def update_game(root: Path, game: str, fetcher, months_back: int, today: date) -
 
     root: the tree.  fetcher: gives the draws the source shows for a game and two dates (fetch(game, a, b)).
     months_back, today: the least overlap asked for (month_window) and the last date asked for.
-    The tree's state is read first (Store.state). With accepted results the dates asked for run from the earlier
+    The tree's condition is read first (Store.condition): a pair that is not accepted is repaired (repair).
+    With accepted results the dates asked for run from the earlier
     of the usual start and the last accepted draw's date, never before the game's first date; with none, from
     the game's first date. What was fetched is kept as a grab; then the three checks of coverage are made
     (check_coverage). For an update every fetched draw the tree already holds must equal the tree's and the
@@ -1070,9 +1169,9 @@ def update_game(root: Path, game: str, fetcher, months_back: int, today: date) -
     file is read back and checked. A first fill is first_fill's.
     Returns, for example, {"game": "POWERBALL", "mode": "UPDATE", "checked": 20, "added": 2, "added_range":
     "1601..1602", "warnings": [], "grab": "<file name>", "backup": "<file name>"}.
-    Raises Refused (a lost history; a last accepted draw dated after today), Stop (the searches disagree; a gap
-    in what was fetched; a draw that must be there was not returned) or VerifyFail (the tree's files are not a
-    verified pair; a fetched draw disagrees with the tree's; new draws not consecutive)."""
+    Raises Refused (a last accepted draw dated after today), Stop (the searches disagree; a gap in what was
+    fetched; a draw that must be there was not returned) or VerifyFail (a path that cannot be relied on; a
+    fetched draw disagrees with one held, conflict_words; new draws not consecutive)."""
     st = Store(root, game)
     e = ERAS[game]
     usual_start, _ = month_window(today, months_back)
@@ -1112,7 +1211,7 @@ def update_game(root: Path, game: str, fetcher, months_back: int, today: date) -
     span = f"{grab[0].number}-{grab[-1].number}" if grab else "none"
     grab_path = st.grabs / f"{game}{GRAB_MARK}{span}_as_at_{stamp}.csv"
     grab_sha = write_new(grab_path, to_csv_bytes(game, grab))
-    for line in remove_older(st.downloads()[1:], "an older download"):
+    for line in tidy_older(lambda: st.downloads()[1:], "an older download"):
         print(line)
     check_coverage(game, master, grab, start, today, grab_path.name, "a repair" if mode == REPAIR else "a first fill")
     if mode == FIRST_FILL:
@@ -1121,10 +1220,9 @@ def update_game(root: Path, game: str, fetcher, months_back: int, today: date) -
         return accepted(st, repair(st, condition, grab, grab_path.name, grab_sha, stamp))
     by_no = {d.number: d for d in master}
     overlap = [d for d in grab if d.number in by_no]
-    bad = [d.number for d in overlap if by_no[d.number] != d]
+    bad = [by_no[d.number] for d in overlap if by_no[d.number] != d]
     if bad:
-        raise VerifyFail(f"{game}: {len(bad)} overlapping draw(s) disagree with the master "
-                         f"(draws {', '.join(map(str, bad[:10]))}); master unchanged; grab kept as {grab_path.name}")
+        raise VerifyFail(conflict_words(game, bad, {d.number: d for d in grab}, grab_path.name))
     new = [d for d in grab if d.number > master[-1].number]
     expect = master[-1].number + 1
     for d in new:
