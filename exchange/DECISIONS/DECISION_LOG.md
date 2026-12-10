@@ -20922,3 +20922,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and not the frame alone; then the owner is asked to ratify (RAT-163 is free) before any build. No code is
   written; nothing is authorised on any PC. The Fable task is finished: the build returns to Opus (High).
 - Next numbers: EX_334 (Claude's); entry 985; RAT-163; task T048.
+
+## 985. 10 December 2026, 23:12 - H-1 v70 installed (RAT-153), after the final cross-check
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v70.md`
+  (SHA-256 `aaadb67b696a3dde857a34c71e20c91d38e284223d6142dd89c348ab39a5b6ad`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v70_introductory_blurb.md`
+  (SHA-256 `4f7a6266cf6e076c87d46e835982d1e3053f7938afe279fcd334bcd5384e19a5`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v69 is history.
+- Next numbers: EX_334 (Claude's); entry 986; RAT-163; task T048.
