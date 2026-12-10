@@ -20177,3 +20177,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   recalculated up to its retirement.
 - Next: the reviewer checks v0.2 before any section. Handovers are refreshed at skeleton consensus. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 948; RAT-161; task T048.
+
+## 948. 10 December 2026, 19:07 to 19:07 - THE REVIEWER ON SKELETON v0.2: SIX INTERFACE POINTS; H-2 v56
+
+- **Received (the owner's relay, 19:07):** the reviewer's focused review of skeleton v0.2,
+  `exchange/ChatGPT_Integrated_Design_Skeleton_v0_2_Focused_Review_20261210.md` (commit `0230fcbb`, blob
+  `cab26caf`): **CONDITIONAL CONCURRENCE.** Accepted: the overall architecture, the three record files, the six
+  rules, the ten sections and their order; N1 to N6 in principle; **the REQ-18 amendment wording** (to be
+  recorded at frame consensus); the owner's BAT rule as incorporated, the four environment scripts being four BAT
+  and Python pairs; keeping the ratified full remake after an update cut off between results file and ledger.
+- **Six interface points to settle in a focused skeleton v0.3 before S1, FS-01 to FS-06:** (1) a copy of data
+  alone never changes software or environment scripts, and the receiving program makes its own backup without the
+  target's Python; (2) the start program needs a supported Python, not the arriving software's exact list, to copy
+  data or check a backup; a check-only use of the same validator for restores; a transfer source with a marker is
+  refused; (3) each `on_purpose` entry excuses only the exact change it describes, written before the change, with
+  no claim that a digest catches every stale entry; the comparisons are made before anything is invalidated; (4)
+  owed work held by the disk or the inventory survives a copy, and a source is judged by a current record, not by
+  the absence of a note; (5) a pause only after the four pairs are proved in place; the installed record excludes
+  the release's own start and receiving code; a reinstall with unknown extras ends not clean; (6) small table and
+  sequence corrections (the DEV commands take the lock; a child borrows its parent's lock).
+- **The reviewer's handover refreshed at the owner's request:** H-2 v56,
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v56_20261210.md` (commit `e5f748c7`, blob `67a6fac6`,
+  SHA-256 `d994da29d30c5613599bfdcd3cc8d8f54ee3a731e933e2742eb2c6fb71b818be`) and its blurb
+  (commit `b29fe347`, blob `82a63030`, SHA-256 `7df614dcf93b549c21ce623fa7299406d8a38f3c47011263f579f231fa8c5b05`).
+  The continuity page now points to it; H-2 v55 is history.
+- **Model:** the session's last recorded model is Opus 5.5; the reviewer asks that Fable (High) be kept for the
+  frame. Claude recorded this, and holds for the owner's switch before writing v0.3. No owner question otherwise.
+- Next numbers: EX_334 (Claude's); entry 949; RAT-161; task T048.
