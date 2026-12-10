@@ -19848,3 +19848,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   prefers fewer fetches.
 - **Written:** `exchange/Claude_ZIP_Requirements_Consolidated_Candidate_v0_9_20261210.md` (replaces v0.8).
 - Next numbers: EX_334 (Claude's); entry 932; RAT-160; task T048.
+
+## 932. 10 December 2026, 15:53 - The owner confirms Z15's meaning: the script brings a tree to DEV's versions
+
+- **The owner (15:53):** "Yes it means bring it up to whatever DEV has which is what I think you interpreted it
+  has." Confirmed as written in Z15 (entry 930): running the one dependency script installs, or brings a tree to,
+  the exact versions in DEV's list as carried by the tree's release. No change to the candidate v0.9.
+- Next numbers: EX_334 (Claude's); entry 933; RAT-160; task T048.
