@@ -19667,3 +19667,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   numbers; v50's section 6 kept as 6H; the blurb. H-1 v50 (entry 920) is history.
 - Next: the reviewer's focused verification and its own refreshed handover; the owner's word on step 2. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 923; RAT-160; task T048.
+
+## 923. 10 December 2026, 14:24 to 14:25 - The owner: a lost start or retirement draw; DEV is what counts
+
+- **The owner (14:24)**, on Claude's note 1 (joint v1.1, appendix C): "in a sense we do not care, what comes from
+  DEV is what counts, if a start or retirement gets lost and the user cares enough then they do a make_installable
+  infra or something and refresh that tree with an install infra or something ?"
+- **Claude's answer (put to him; not yet decided):** for a RETIREMENT he is right and nothing extra is needed: the
+  approved release already carries every method's active or retired status (proposal 11), so his ordinary install
+  from DEV puts a lost retirement back (from that tree's next draw, not the original draw); no Make_Installable
+  step is needed for it, as approval is about software, not status. A START draw cannot come from DEV (each tree's
+  start draws are its own; a release never copies DEV's draw numbers), so a lost start draw means the method counts
+  from now, with a warning (today's behaviour, made loud). Either way **no tree identity is needed for this
+  purpose.** Two options for the one cheap local step that remains: (A) no putting back at all: a lost retirement
+  waits for the next install (the method runs again meanwhile), a lost start draw counts from now; (B) put back
+  from the job's record that is in the tree, with NO check of which tree made it, the warning saying where the
+  draw came from; an install from DEV still has the last word. Claude recommends (B): nearly free, right in the
+  common case (an accidental deletion in place), and keeps "it just works"; the rare wrong case (a record copied
+  from another tree) gives a nearby draw and is named in the warning. Either option would simplify proposals 9,
+  10 and 24 and may leave no use for a tree identity at all; to be settled in step 2 with the reviewer.
+- Next: the owner chooses (A) or (B), or leaves it to step 2; the block to the reviewer carries it.
+- Next numbers: EX_334 (Claude's); entry 924; RAT-160; task T048.
