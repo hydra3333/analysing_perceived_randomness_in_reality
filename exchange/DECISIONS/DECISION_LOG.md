@@ -20407,3 +20407,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's independent view; the owner's word; then a shorter frame, S1 and S2 rewritten to it, and
   baseline v1.2. No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 958; RAT-162; task T048.
+
+## 958. 10 December 2026, 20:42 to 20:44 - THE PROPORTIONALITY RE-EXAMINATION: REVIEWER'S TURN 1, CLAUDE'S TURN 2
+
+- **Received (the owner's relay, 20:42):** the reviewer's turn 1,
+  `exchange/ChatGPT_Proportionality_Reexamination_Turn_1_20261210.md` (commit `2c572805`, blob `d0b694a4`). It
+  withdraws its earlier demands for engineering around rare interruption points; agrees to cut the register of
+  deliberate changes, the marker file, special resume and take-over, and exhaustive interruption tests; adds a
+  cut of its own (no separate upkeep part or fingerprint); and would keep, as wanted ordinary function, the
+  copies of software from a backup, the results-only seed, the forced "ALL" reports after a repair (with one tiny
+  two-bit note per game in place of the updater deleting calculations), a real no-overwrite for ZIPs, and one
+  reusable path check. **Its handover H-2 v58** was refreshed first, at the owner's direction:
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v58_20261210.md` (commit `61489cea`, blob `0b5e4c3d`, SHA-256
+  `762539229ff28a8c000abdf38c20d3775f758374d7d892990e5c48223c51c377`) and its blurb (commit `97237045`, blob
+  `0c4797d5`, SHA-256 `56b0edfdffd7f17018f2859b2fa94d663e3a0b85b8a9a360e0545395c06610b8`). The continuity page
+  points to it; H-2 v57 is history.
+- **Claude's turn 2 (Fable 5.2, High):** `exchange/Claude_Proportionality_Reexamination_Turn_2_20261210.md`
+  (SHA-256 `8e334059172df1dc94a227b421eee83b42a537355b82763d31c4a8bbc41f1ed1`).
+  Agreed with the reviewer: its criterion; no upkeep part; the software check once at entry; one path-and-CRC
+  function with a check-only call for restores; no facts file (read from the backup's contents); a real
+  no-overwrite in a few lines; the newest download per game; a plain installed record; copies of software from a
+  PROD's backup kept, as a plain replacement of the whole scope with the installed record coming across. Answered:
+  the pause for `.venv` needs neither a marker nor a lock left behind (the four environment pairs are in the
+  launchers' fingerprint, so the installed record stops the tree until the installer finishes; the lock is
+  released as ratified); the seed is kept as a paragraph of the manual with no code.
+- **The one real question, for the owner (REQ-05):** after a repair, (A) make again the reports the tree already
+  holds, with the updater deleting that game's stored calculations and no note file (Claude's recommendation;
+  checked in the code: a recalculated list never has the old bytes, so every held report goes stale by the
+  reports' own test); or (B) also create a report for every past draw, which needs the reviewer's tiny note (its
+  lean, as REQ-05 is worded). Claude accepts B's mechanism if he chooses B.
+- Next: the reviewer's turn 3; the owner's answer; then the short frame. Skeleton v0.3, S1, S2 stay on hold.
+- Next numbers: EX_334 (Claude's); entry 959; RAT-162; task T048.
