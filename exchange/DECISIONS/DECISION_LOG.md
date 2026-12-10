@@ -20049,3 +20049,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   matches the owner having switched; he was told and asked to say if he had not). The reviewer examines the
   skeleton before any section is written. No code, no PC GO.
 - Next numbers: EX_334 (Claude's); entry 943; RAT-161; task T048.
+
+## 943. 10 December 2026, 16:52 to 17:11 - STEP 4: THE WHOLE-SYSTEM DESIGN SKELETON v0.1, FOR THE REVIEWER
+
+- **Written (Fable 5.2, extra effort):** `exchange/Claude_Integrated_Design_Skeleton_v0_1_20261210.md`
+  (SHA-256 `0c38f232aab5f16e6ca5f75636186c75b9639d9b4baa5fc3b708a8f71a41829f`).
+  The skeleton only: no section, no code. The baseline (RAT-160) was read again in full for it, and the code at
+  main `dbdf8e54` was read (nothing run, nothing changed).
+- **What it sets out:** twelve facts of today's code (F1 to F12); the shared mechanisms, each defined once (M0 the
+  lock, unchanged; M1 the under-way marker; M2 the tree's note; M3 the installed record; M4 the job's record and
+  the check at the start of each game; M5 work owed and its carriers; M6 method status; M7 a release; M8 the
+  installer; M9 the package list; M10 settings, names and the PC; M11 the updater's states and what it keeps; M12
+  the warnings); one order of checks at the start of every command; one table of every command against every
+  mechanism; what each command refuses, may leave owed, and its recovery; five sequences that cross mechanisms;
+  every requirement REQ-01 to REQ-37 with its mechanism and section; the ten sections to come (S1 to S10); where
+  the code lives and what changes once.
+- **Its shape in one line:** three small files are added to a tree's `records` folder and no others (the marker
+  of an unfinished install or copy, which blocks ordinary commands even with no `.venv`; the note of what the disk
+  cannot show; the record of what software the tree was given); everything else reuses what the job, the updater
+  and the reports already work out from the files; the new plumbing has a fingerprint of its own.
+- **Found while checking against the code, and corrected before issue:** a method's start draw
+  (`IN_PLACE_SINCE`) governs only from which draw it counts in the second OV-1 series, never its lists; the
+  reports' inventory tests the tree's folder path, so today a move makes every report stale (open point O4); the
+  job removes its record as soon as a game's results are read, so the new check must read it first.
+- **Ten open points for the reviewer (O1 to O10), each with a lean.** Two would change words of a ratified
+  requirement and so need the owner's word if adopted: O1 (an installer that ends with an error releases the lock,
+  since the marker does the blocking: REQ-20, REQ-25) and O2 (one start file written by DEV beside each release, in
+  place of "the tree's own launcher where one exists": REQ-18). The skeleton stands as ratified without them.
+- Next: the reviewer examines the skeleton before any section is written; then the sections, on Fable (High),
+  committed one by one. The Fable (Extra) task is finished. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 944; RAT-161; task T048.
