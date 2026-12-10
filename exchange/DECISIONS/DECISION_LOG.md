@@ -20621,3 +20621,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
   happens next), the handovers row, the numbers. H-1 v59 is history.
 - Next numbers: EX_334 (Claude's); entry 967; RAT-163; task T048.
+
+## 967. 10 December 2026, 22:30 - H-1 v61 installed (RAT-153), at the simple frame's agreement
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v61.md`
+  (SHA-256 `4344329f31ef70d93690e413b5a85dcfb008a7e7763ae54c336b04359c0608c2`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v61_introductory_blurb.md`
+  (SHA-256 `f922f70ad512fe11370899ab47e6b129e013a14bbf4769cdcd7033596df17d41`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the simple frame v0.4; what
+  happens next), the handovers row, the numbers. H-1 v60 is history.
+- Next numbers: EX_334 (Claude's); entry 968; RAT-163; task T048.
