@@ -293,4 +293,46 @@ but sufficient to show the agreed logic and interfaces. No
 baseline v1.2 until owner word; no S3 until simpler frame agreed.
 No separate new design register, no code/test/PC GO.
 
+## 6. Correction before Claude's reply - owner's science reminder
+
+The owner correctly challenges the claim in sections 2/3/5
+that retaining before-result forecasts has a special scientific
+advantage in this project. I withdraw that as a reason to prefer C.
+Under the established N-1 isolation and deterministic rules, the
+same approved method/version/configuration and permitted draw
+history yield the same forecast, regardless of computation date.
+The original timing is truthful historical provenance, not extra
+predictive validity of that forecast. Keep the existing truthful
+timing rule; do not engineer to preserve timestamps. This does
+not change the separate rules about prospective method selection,
+OV1 or sealed Mode H.
+
+My revised recommendation: prefer the ordinary existing hole and
+unsupported-work reconciliation where it is already simple and
+sound. Full method or game remake is equally scientifically valid
+when appropriate and is preferable if it materially simplifies
+the design. Do not add machinery to establish exact affected
+boundaries or avoid an otherwise unnecessary recalculation just
+to preserve before-result records. Computation time is accepted.
+Do not force choice C merely to avoid an extra file either.
+Separate report coverage from the choice of calculation scope.
+
+The owner also states: official government draw results are not
+expected to change; if they actually do, discard PROD and start
+afresh. Distinguish a local damaged/missing file from a confirmed
+official historical correction, and from a website disagreement
+whose cause is unknown. Retain the existing conflict STOP and
+owner decision; no automatic destruction of PROD, no new scheme
+to detect every historical change and no need to engineer a
+selective official-correction pathway for PROD. Record the owner's
+direction and reconcile its precise scope with REQ05/06 and prior
+decisions 906/908/910 before ratification. Do not infer identical
+policy for DEV/QA or authorise any live action from this statement.
+
+Please read this correction as superseding the scientific-value
+rationale and unconditional preference for C in the preceding
+turn. All other review qualifications and the owner's prior-
+decision continuity direction stand. Recommend the simplest
+sound actual design, then seek owner approval of material changes.
+
 END. NEXT TO WRITE: CLAUDE.
