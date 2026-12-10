@@ -21233,3 +21233,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v75 is history.
 - Next numbers: EX_334 (Claude's); entry 999; RAT-164; task T048.
+
+## 999. 11 December 2026, 08:25 - the reviewer's review of B1 batch 1; the owner's thought: a release as one ZIP (CP-1)
+
+- **The owner (07:46)** on the one question of batch 1: "'it just works' is one of the principles I keep
+  mentioning." Claude made its recommendation firm: an unreadable or missing reports status file is written afresh.
+- **The reviewer's review of B1 batch 1** (its commit `2811897a`, relayed 08:16):
+  `exchange/ChatGPT_Build_B1_Batch_1_Review_20261211.md`. CONDITIONAL PASS: `f092b1c2` (the PC) passes; six bounded
+  findings on the other three, B1-B01 to B1-B06; the 13 changed tests reflect ratified changes, with a few
+  assertions to restore; S4 item 3 agreed as Claude and the owner put it. **The owner (08:16):** the reviewer's
+  replies are always to be reviewed critically for over-engineering creeping back, as it reviews Claude's.
+  **Claude's assessment:** all six accepted; no new record, mechanism or campaign in any; five are real faults, the
+  chief (B1-B01) that on Python 3.14 and later `Path.exists` and `is_file` hide a file that cannot be reached, which
+  the cloud workspace's Python 3.13 could not show. **The corrections are not yet made: the owner asked for a pause.**
+- **The owner's thought (08:18):** "Could we instead in principle for installer things perhaps rely on using a
+  single zip rather than a folder ?", with a sketch using Windows' `tar`. He asked for a draft (08:21) and switched
+  the session to Fable 5.2 for it (08:22).
+- **Change proposal CP-1:** `exchange/Claude_Change_Proposal_CP1_A_Release_Is_One_ZIP_v0_1_20261211.md`
+  (SHA-256 `130e0839adf38bd5df0d3b94dbbd8db6698f1e75b6c2e8f7f2562876a70ccd3d`).
+  A release is one ZIP and nothing beside it; the owner unpacks it whole outside a tree and runs the installer
+  from the unpacked folder; the installer first checks the unpacked release whole against the release's own list
+  and DEV's approval. The release folder, the separate SHA-256 file and the start programs' unpacking of a release
+  go; everything else in S7 stands; the fresh tree's "environment first" is the ratified pause. Not taken:
+  extracting into the tree itself (it would change an established tree before any check, lock or backup). It
+  would amend REQ-17 and REQ-18 (RAT-161), so it is the owner's: RAT-164, after the reviewer has examined it.
+- **The reviewer's handover H-2 v65** (its commits `94ca3890`, `4c105206`) is recorded on the continuity page.
+- Nothing is changed by this entry: no code, no design in force, nothing on any PC.
+- Next numbers: EX_334 (Claude's); entry 1000; RAT-164; task T048.
