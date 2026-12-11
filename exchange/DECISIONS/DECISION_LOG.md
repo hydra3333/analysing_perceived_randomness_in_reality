@@ -21428,3 +21428,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   3 only. Choice for the reviewer: steps 4 and 5 run before the command takes its own lock (each command takes it as
   today); a command that meets a receiver at work is refused at the lock. An unreadable list is a W6, not a refusal.
 - Next numbers: EX_334 (Claude's); entry 1010; RAT-165; task T049.
+
+## 1010. 11 December 2026, 14:00 - TASK_T048 reported (a STOP on Claude's wording; the suite clean); piece 5 committed
+
+- **TASK_T048's report** (the local runner's commit `796a30e1`, pushed by the owner, 13:54):
+  `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T048.md`
+  (SHA-256 `0ef40a6baadf2f4827ef6b56a715d882e5b1042121937dd02b2f55c9e1c4fe6f`).
+  `RESULT: STOP at step 5`. **The suite itself was clean** on Windows 11 with DEV's Python 3.15.2: `Ran 1301 tests
+  in 1392.518s`; `TESTS RUN 1301; FAILURES 0; ERRORS 0; SKIPPED 1`, the one skip the POSIX-only test the task file
+  names; `OK (skipped=1)`; exit code 0. **The STOP is Claude's error in the task file:** its expected last three
+  lines were TASK_T046's, made when nothing was skipped; with one skip the helper ends with `OK (skipped=1)`, the
+  summary and the `SKIPPED:` line. The runner was right to stop on it, and ran nothing again.
+- **Claude's assessment:** the evidence of the suite is complete and unambiguous; the STOP concerns only the task
+  file's expected wording. Claude recommends that the reviewer and the owner accept it as batch 1's Windows
+  regression without running it again (proportionality, entry 1004). The scratch folder stays until the reviewer
+  has read the report. Lesson for task files: expected closing lines follow the helper's output with any skips.
+- **Batch 2, piece 5 (S3 sections 2 and 3), `34b91174` and `b3377405`:** `research.look_first` and the job's step 2:
+  before anything is changed it reads each game's record, the start and retirement files and the lists' identities;
+  a list changed outside a job is made again whole (W2); a start or retirement that differs from the record is a
+  plain notice (W3) that puts nothing back and leaves the run clean; a file that cannot be reached stops its game
+  with nothing of it changed; when the whole tree's work is to be deleted, such a file refuses the whole job and the
+  engine's marker is left (WD-B07); a game's record is removed with the work it describes; `Job.warn` gives the
+  numbered kind (`WARNING W3: ...`). Three older tests of the readers now remove the record first (with one, a list
+  changed outside a job is made again whole). Interim, for the reviewer: until S7 replaces them (B2), today's
+  Install and Copy_From_PROD write the destination's installed record before its job, from the software they have
+  just put in place after checking DEV's approval. Whole suite in the cloud before the last two test fixes: 1319,
+  2 failures, both fixed and their modules rerun.
+- Next numbers: EX_334 (Claude's); entry 1011; RAT-165; task T049.
