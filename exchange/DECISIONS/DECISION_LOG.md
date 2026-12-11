@@ -21558,3 +21558,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v79 is history.
 - Next numbers: EX_334 (Claude's); entry 1018; RAT-165; task T050.
+
+## 1018. 11 December 2026, 15:30 - the reviewer's batch 2 review: CONDITIONAL PASS; H-2 v70 recorded
+
+- **The reviewer (its commit `ef76aeb5`, relayed 15:22):** `exchange/ChatGPT_Build_B1_Batch_2_Review_20261211.md`
+  (SHA-256 `9fcfbef6ffec4563ef6144192854b6b4debe9ce0d744a751b234093837705646`). CONDITIONAL PASS; the launcher
+  pairs PASS; eight findings B2-B01 to B2-B08 (here "B2" means batch 2 of B1, not build stage B2). Choice 1 is to
+  be corrected (the installed-software check under the lock, in the ratified order, B2-B01); the other seven are
+  accepted as qualified. The early removal of the cross-tree commands is accepted (no compatibility layer; S7
+  brings back the applicable safeguards and tests). Targeted testing for the corrections (entry 1004); TASK_T049
+  is repinned after the corrections and a focused recheck. No PC GO.
+- **The reviewer's handover H-2 v70** (its commits `28521fd5`, `1387734b`) is recorded on the continuity page.
+- **Claude's reading of the findings (the owner's direction to review the reviewer critically):** none adds a new
+  mechanism; each asks the code or the manual to do what the ratified design already says. B2-B01 corrects a
+  deviation of Claude's own; B2-B08 is a manual passage Claude missed (batch 1's self-repair). Claude corrects all
+  eight, each the simplest way the design allows.
+- Next numbers: EX_334 (Claude's); entry 1019; RAT-165; task T050.
