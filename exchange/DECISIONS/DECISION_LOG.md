@@ -21410,3 +21410,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   program cannot be read; the six ordinary programs added to the root files (the launchers' fingerprint). Tests: the
   pairs' contents; the hand-over and the plain refusal; the launcher, file-form, install and tree tests (109) pass.
 - Next numbers: EX_334 (Claude's); entry 1009; RAT-165; task T049.
+
+## 1009. 11 December 2026, 14:10 - batch 2, pieces 2 to 4 committed (code only)
+
+- **Piece 2 (S6 section 4), `4da167ec`:** the four environment pairs; `install_upgrade_dependencies_into_venv.py`
+  holds THE_LIST (Python 3.15.2; numpy, scipy, selenium, xlsxwriter and threadpoolctl, with what they bring in, at
+  the versions DEV's job log recorded on 9 December), installs it ready-made only on every PC, reports each
+  difference as a failure, VERIFY checks only, and writes its record as before; `create_venv.py` refuses, making
+  nothing, unless this PC's Python is the listed version; `research.package_list` reads the list as data. The old
+  tests of the BATs' inline Python give way to `tests/test_research_environment_scripts.py`. Not verified: that the
+  list's brought-in packages are exactly selenium 4.54.0's (pip says so when DEV's .venv is rebuilt to the list).
+- **Piece 3 (S1 section 4), `e3d6a7cb`:** `research.installed_record`: the record's form, what the receiver writes
+  (record_of, write_record) and the check (a STOP naming what differs); `code_identity.LAUNCHER_FILES` and
+  `launchers_fingerprint` over the root files that run (the manual and examples excluded).
+- **Piece 4 (S1 section 2), `ee74d7fa`:** the start in order: settings, own Python, installed software (QA and PROD,
+  a STOP), environment warnings W6 (said at once and again at the end), game definitions; a backup makes steps 1 to
+  3 only. Choice for the reviewer: steps 4 and 5 run before the command takes its own lock (each command takes it as
+  today); a command that meets a receiver at work is refused at the lock. An unreadable list is a W6, not a refusal.
+- Next numbers: EX_334 (Claude's); entry 1010; RAT-165; task T049.
