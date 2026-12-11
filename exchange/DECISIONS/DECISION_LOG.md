@@ -21482,3 +21482,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   batch 1's full regression on his PC; its STOP was the task file's expected wording alone (Claude's error). The
   scratch folder `D:\DELETE_ME\a_p_r_i_r\T048` may be deleted by him once the reviewer has read the report.
 - Next numbers: EX_334 (Claude's); entry 1013; RAT-165; task T049.
+
+## 1013. 11 December 2026, 14:45 - batch 2, piece 6 committed: the settings form, backups, the PC; cross-tree removed
+
+- **Commits `b5f6192e` and `d5619aa3` (`a_p_r_i_r_DEV/`):** `research/settings.py` in the new form (role,
+  backup_root, optional transfer_root, workers, spread, instance; pc required; the tree is the folder of the entry
+  point; the folder's name ends in the role; backup and transfer folders outside the tree; the earlier form refused
+  with its remedy; `other_pc()` a W6 warning at the start of every command, a backup included, said again at the
+  end; `role_of_text` reads a role from either form). `ENVIRONMENT.example.ini` in the new form (pc = 3900X).
+  `research/backup.py`: `<ROLE>_<PC>[_<instance>]_<date>_<time>_<why>.zip`, written under a temporary name and put in
+  place by a rename that never writes over a file (a number added if taken); a PC name a file name cannot carry
+  refuses plainly (P9). `deploy/compare_science_with_backup.py` keeps its own finding and checking of a backup and
+  reads its role from either form (no tree identity is compared).
+- **Removed, as entry 1011 planned:** `Create_Tree.bat`, `Install.bat`, `Retire.bat`, `Copy_From_PROD.bat`,
+  `Restore.bat`; `deploy/tree_tools.py`; the command parts of `deploy/install_tools.py` (the planner is kept for S7);
+  the three-tree parts of `deploy/tree_parts.py` and the interim installed record (entry 1010); their tests
+  (`tests/test_research_install.py`, `tests/test_research_tree_moves.py`, `tests/tree_fixtures.py`). The waiting for a
+  tree's job and a job under another command's lock keep their tests (`tests/test_research_job_under_lock.py`); the
+  planner's tests return with S7. A copied tree whose folder still ends in its role is now simply that tree.
+- **Tests:** whole suite in the cloud: 1256 tests (fewer, the cross-tree tests gone), 1 failure (the copied-tree
+  test, changed to the new rule) and a new PC-warning test, both now passing in their modules. Not run on Windows.
+- **Left in batch 2:** the manual's words for everything built (piece 7); the W4 batch 2 reading (a missing status
+  file with known earlier reporting); the note for the reviewer; the batch's full regression on the owner's PC.
+- Next numbers: EX_334 (Claude's); entry 1014; RAT-165; task T049.
+
+## 1014. 11 December 2026, 14:50 - H-1 v79 installed (RAT-153), batch 2 pieces 1 to 6 done
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v79.md`
+  (SHA-256 `cca304c9e91e99de30eee41d29f387ddb544187876708d979b2fd19d438058ae`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v79_introductory_blurb.md`
+  (SHA-256 `5a35c5dffadc6b1c56096c2c6598e3e1c1d4b73d3c8ed28aef83c5420d24e862`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v78 is history.
+- Next numbers: EX_334 (Claude's); entry 1015; RAT-165; task T049.
