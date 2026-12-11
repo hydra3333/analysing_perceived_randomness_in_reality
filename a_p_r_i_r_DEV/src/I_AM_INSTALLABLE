@@ -1,6 +1,6 @@
 ; This version may be installed (written by Make_Installable.bat in DEV). It is out of date once the files it names change.
-fingerprint = 0938c84ea0eda1aa5fae2a1955928f4384ce65963826f0782b09f6f14de02160
-updater_fingerprint = cfed122a9c444cd415f5478f06a77b54f1d1d49b402d5987f6b702fbd85e1ad6
-reporting_fingerprint = db980cca4bebc1cadc28de233f90bb82aaaf12498e940268f8b72b9d82ab1cce
-launcher_fingerprint = 107a2541816a74ae19f22edc73db0b5643d4853eb83c0e9a28eacd06c405c626
-made = 2026-12-09 17:05
+fingerprint = c02ca8802078835cb8ccfc255ad86c1bfb83e7d0704d4e7592c8445215fdba65
+updater_fingerprint = 643fb965d5b30060f8cf57de0255bfdb56f97ad32c482234c94b9e4dd3d0bb05
+reporting_fingerprint = 27c95da6a47633a2e2fe9c8ae8556a30ce9bcb903538f2c805868d2eb201fe67
+launcher_fingerprint = c8796af694c2dd98f4f3f4481ae220451eb83eb78d6070264c5caf8f816244bf
+made = 2026-12-12 00:58
