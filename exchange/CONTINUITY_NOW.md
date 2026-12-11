@@ -30,8 +30,9 @@ the owner's GO; H-1 v81 in force).
     change, the new settings file, the old cross-tree commands removed): built (entries 1008 to 1016), reviewed
     CONDITIONAL PASS (B2-B01 to B2-B08, entry 1018), corrected (entries 1019, 1020), focused recheck (entry 1022):
     B2-B01/02/03/05/07 PASS; the remainders made (entry 1023); **REVIEW PASS, batch 2 CLOSED** (entry 1024; W2-N01
-    made); **TASK_T049 r3 PASSED** (entry 1026: 1268 tests on Windows, Python 3.15.2); for the reviewer's
-    acceptance; then the full DEV SAME proof is still owed before B1's acceptance.
+    made); **TASK_T049 r3 PASSED** (entry 1026: 1268 tests on Windows, Python 3.15.2) and accepted (entry 1027);
+    batch 2's testing complete. Next: the RAT-164 documents (Claude); then the full DEV SAME proof, on your GO,
+    from DEV as it now is (entry 1027); then B1's acceptance.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -77,12 +78,12 @@ the owner's GO; H-1 v81 in force).
   (SHA-256 `2e25e4a341a0573474efaa1ea958da7593aae94db3f7fba1dc37f5456138e6a6`) and its blurb beside it
   (SHA-256 `abd36f4ce3de270dfcdf1308845d74e29fb6eb6a9a56bd4a22e38b05cc521a99`).
   H-1 v80 (entry 1017) and earlier are history.
-- **For the reviewer: H-2 v72** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `814fdde5` and `2a931cad`, recorded by Claude in entry 1024):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v72_20261211.md`
-  (SHA-256 `8cdfdb170dbb56ccf0bb3ef92f18a7a2586ca05bb5acc0c6c45153ae90fd3fce`) and its blurb beside it
-  (SHA-256 `9177d952733c8ac18f0d184dd83810b20ccefdc65728f55122ff81bb9b8d06ba`).
-  H-2 v71 (entry 1022) and earlier are history, kept unchanged.
+- **For the reviewer: H-2 v73** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `4e170233` and `63f5335a`, recorded by Claude in entry 1027):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v73_20261211.md`
+  (SHA-256 `4a923e3e7dec01195392d1b1a20a6dd041d047d3190a7aebb711a92506c57691`) and its blurb beside it
+  (SHA-256 `abb3804cd92910719b0fcecec00b4e7ff59cf7f212609c7bddc5768a69d41855`).
+  H-2 v72 (entry 1024) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -117,4 +118,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1027; RAT-166; task T050 (T049 r3 PASSED, 1026; for the reviewer).
+Next: EX_334 (Claude's); entry 1028; RAT-166; task T050 (T049 accepted, 1027; the RAT-164 documents next).

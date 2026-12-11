@@ -21699,3 +21699,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Still owed before B1's acceptance (the reviewer, entry 1024):** the full DEV SAME proof (manual section 6.3,
   and section 10 step 1), done by the owner on his own GO; and before stage B2's coding, the RAT-164 documents.
 - Next numbers: EX_334 (Claude's); entry 1027; RAT-166; task T050.
+
+## 1027. 11 December 2026, 21:30 - the reviewer accepts T049; batch 2's testing complete; H-2 v73; the order next
+
+- **The reviewer (its commit `4fa45573`, relayed 21:21):**
+  `exchange/ChatGPT_T049_Windows_Regression_Review_20261211.md`
+  (SHA-256 `7f0420fba657304234e2fbfd782cf1ca4b9dba0f3c6031a5401cef0510f1d682`). T049 r3 WINDOWS REGRESSION PASS;
+  batch 2's testing complete; W2-N01 closed; no rerun. It concurs with Claude's order (the RAT-164 documents, then
+  the owner's full DEV SAME proof, then B1's acceptance, B2, B3, the first installs), with two points:
+  1. **DEV's actual state first.** T048 and T049 needed the owner to pull: DEV's tracked software is already B1's
+     (`c39c9798`). No "old Backup.bat, then pull" instruction; establish the state, the last pre-B1 backup and that
+     no new research ran; the simplest safe baseline (an existing matching backup, or a backup now of the still-old
+     stored research, settings remedied if needed, not claiming old software is in it); nothing overwritten.
+  2. **S8 section 3 has a scratch SAME before the real DEV SAME.** It recommends the owner agree to one full, backed-up
+     DEV SAME instead (criteria and allowances unchanged; MEASURE kept where the reporting part changed, or deferred
+     by the owner explicitly). Not inferred: the owner's decision, recorded in S8 and the log before B1's acceptance.
+  Also: proceed with the RAT-164 documents, including RAT-165's manual rule and a truthful installed release identity
+  (no claim to the original ZIP's hash).
+- **The reviewer's handover H-2 v73** (its commits `4e170233`, `63f5335a`) is recorded on the continuity page.
+- **Claude's reading:** both points are right; point 1 corrects the steps Claude listed (entry 1026's blurb). DEV's
+  stored research is still the RAT-158 engine's (nothing has run in DEV since the pull); its settings are in the
+  earlier form, which every new command refuses, so the new `ENVIRONMENT.ini` comes first, then `Backup.bat`.
+- Next numbers: EX_334 (Claude's); entry 1028; RAT-166; task T050.
