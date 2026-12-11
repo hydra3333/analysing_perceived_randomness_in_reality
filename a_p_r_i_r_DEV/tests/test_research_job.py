@@ -751,7 +751,7 @@ class TheCommandProgram(fx.JobCase):
         finally:
             sys.path[:] = path_before
             fx.ImportPath._forget()
-        said = printed.getvalue().splitlines()
+        said = [line for line in printed.getvalue().splitlines() if not line.startswith(research_command.W6)]
         self.assertEqual(code, 0, said)
         self.assertIn(f'the DEV tree at {tree}', said[0])
         self.assertEqual(said[-1], 'The job finished.')

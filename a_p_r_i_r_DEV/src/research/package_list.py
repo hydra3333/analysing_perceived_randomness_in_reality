@@ -64,7 +64,7 @@ def installed() -> dict:
 
 def differences(the_list: dict, found: dict | None = None, python: str | None = None) -> list:
     """Each way in which an environment differs from the list, in plain words, for example
-    ['numpy 2.5.5: 2.5.3 is installed', 'selenium 4.54.0: not installed']; [] if none. A package installed but not
+    ['numpy 2.5.5: 2.5.3 is installed', 'scipy 1.18.1: not installed']; [] if none. A package installed but not
     on the list is not a difference. found: {canonical name: version} (default: the Python running now).
     python: its version (default: the Python running now)."""
     found = installed() if found is None else found

@@ -379,7 +379,9 @@ class BothProgramsAndTheCommands(unittest.TestCase):
                 code = research_command.run_command([command])
         finally:
             sys.path[:] = path_before
-        return code, printed.getvalue().splitlines()
+        # The start's environment warnings (W6) are not this file's subject: an invented tree has no list.
+        return code, [line for line in printed.getvalue().splitlines()
+                      if not line.startswith(research_command.W6)]
 
     def test_the_three_commands_that_need_the_file_refuse_in_one_plain_line_and_a_backup_is_still_made(self):
         # The copy of the reader with the faulty file, importable under a name of its own.

@@ -1225,7 +1225,8 @@ class TheCommandLine(WithATree):
                         mock.patch('updater.results_updater.main', lambda arguments, root, code=code: code), \
                         contextlib.redirect_stdout(printed):
                     self.assertEqual(research_command.run_command(['update']), code)
-                self.assertEqual(printed.getvalue().splitlines()[-1], expected)
+                said = [line for line in printed.getvalue().splitlines() if not line.startswith(research_command.W6)]
+                self.assertEqual(said[-1], expected)
                 self.assertNotIn('as it was', printed.getvalue())
         finally:
             sys.path[:] = path_before

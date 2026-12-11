@@ -11,14 +11,22 @@ Which part of the scheme it carries out
     own launcher lies in) and section 6 (the commands; the others arrive with step 4 of the work order); and
     RAT-74 Part B section 3 (Run_Reports.bat).
 
-    Before any command it makes the tree's first step (the folder is the tree its settings say; its working
-    folders are its own) and checks that the Python running it is the tree's own environment. Before a research
-    job, the reports or the updater it also loads the master file of game definitions, so that a missing or
-    faulty file is refused in one plain line and not by a traceback (RAT-157 section 3.2). A backup does not
-    need that file and is never held up by it: a backup is how a tree in trouble is preserved.
+    The start of every command (the integrated design, S1 section 2), in this order, before any work of the
+    command's own: 1, the settings (the tree's first step: the folder is the tree its settings say; its working
+    folders are its own); 2, the Python running is the tree's own environment; 3, the lock, which each command
+    takes as today; 4, in a QA or a PROD, the installed software against its record (a STOP if it differs; in
+    DEV, today's checks); 5, the environment against the one exact list in the tree's own dependency script, each
+    difference a warning (W6); 6, the master file of game definitions, so that a missing or faulty file is refused
+    in one plain line and not by a traceback (RAT-157 section 3.2). A refusal or a STOP ends the command with exit
+    code 2 before any work of its own; the warnings are said at once and again at the end of the run. A backup
+    makes steps 1 to 3 only: a fault in the software, the environment or the definitions never prevents one, since
+    a backup is how a tree in trouble is preserved. (Steps 4 and 5 are made before the command takes its own lock;
+    a command that meets a receiver at work is refused at the lock, as today.)
 
 Which of the project's own modules it uses
     research.tree_lock         enter_tree: the first step; the tree's lock, for an update or a backup by itself
+    research.installed_record  check: step 4, in a QA or a PROD
+    research.package_list      read_list, differences: step 5
     research.research_job      main: the research job
     reporting.report_job       main: the reports, without a research job
     research.backup            make_backup: a backup now
@@ -51,6 +59,44 @@ COMMAND_WITHOUT_DEFINITIONS = 'backup'
 # names because its class cannot be imported when the module itself fails to load.
 DEFINITIONS_MODULE = '_common.game_profiles'
 DEFINITIONS_REFUSAL = 'DefinitionsRefused'
+# How a warning of the start begins: the numbered kind of an environment or settings warning (S8 v0.5 section 1).
+W6 = 'WARNING W6: '
+
+
+def is_definitions_refusal(fault: Exception) -> bool:
+    """Whether a fault is the reader of game definitions refusing its master file (known by name: see above)."""
+    return type(fault).__name__ == DEFINITIONS_REFUSAL and type(fault).__module__ == DEFINITIONS_MODULE
+
+
+def installed_refusal(role: str) -> str | None:
+    """S1 step 4: in a QA or a PROD, the installed software against its record. Returns None if it is as recorded
+    (or the tree is DEV), or the STOP's words. Reading the methods' declarations loads the game definitions: if
+    those are refused, that refusal's words are returned instead, as step 6 would give them."""
+    if role == 'DEV':
+        return None
+    try:
+        from research.installed_record import check
+        check(TREE_ROOT)
+    except Exception as fault:
+        if is_definitions_refusal(fault):
+            return f'REFUSED: {fault}'
+        if type(fault).__name__ == 'SoftwareDiffers':
+            return f'STOP: {fault}'
+        raise
+    return None
+
+
+def environment_warnings() -> list:
+    """S1 step 5: this Python and its packages against the one exact list in the tree's own dependency script,
+    read as data. Returns the warnings (W6), one for each difference, or one naming a list that cannot be read; []
+    if the environment is exactly the list's."""
+    from research.package_list import LIST_FILE_NAME, ListUnreadable, differences, read_list
+    try:
+        the_list = read_list(TREE_ROOT / LIST_FILE_NAME)
+    except ListUnreadable as fault:
+        return [f'{W6}the environment was not checked: {fault}']
+    return [f'{W6}the environment differs from the list in {LIST_FILE_NAME}: {line}. Bring it to the list with '
+            f'install_upgrade_dependencies_into_venv.bat.' for line in differences(the_list)]
 
 
 def definitions_refusal() -> str | None:
@@ -64,7 +110,7 @@ def definitions_refusal() -> str | None:
     try:
         importlib.import_module(DEFINITIONS_MODULE)
     except Exception as fault:
-        if type(fault).__name__ == DEFINITIONS_REFUSAL and type(fault).__module__ == DEFINITIONS_MODULE:
+        if is_definitions_refusal(fault):
             return str(fault)
         raise
     return None
@@ -92,11 +138,27 @@ def run_command(arguments) -> int:
         print(f'REFUSED: the Python running is {sys.prefix}, but this tree\'s own environment is '
               f'{settings.venv_dir}. Start the command with the launcher in the tree\'s own folder.')
         return EXIT_BAD_COMMAND
-    if arguments[0] != COMMAND_WITHOUT_DEFINITIONS:
+    warnings = []
+    if arguments[0] != COMMAND_WITHOUT_DEFINITIONS:         # a backup makes steps 1 to 3 only
+        refusal = installed_refusal(settings.role)
+        if refusal is not None:
+            print(refusal)
+            return EXIT_BAD_COMMAND
+        warnings = environment_warnings()
+        for line in warnings:
+            print(line)
         refusal = definitions_refusal()
         if refusal is not None:
             print(f'REFUSED: {refusal}')
             return EXIT_BAD_COMMAND
+    code = the_command(arguments, settings)
+    for line in warnings:                                   # said at once, and again at the end of the run
+        print(line)
+    return code
+
+
+def the_command(arguments, settings) -> int:
+    """Hand over to the command's own program, once the start has passed. Returns its exit code."""
     if arguments[0] == 'update':
         return update_alone(settings, arguments[1:])
     if arguments[0] == 'backup':
