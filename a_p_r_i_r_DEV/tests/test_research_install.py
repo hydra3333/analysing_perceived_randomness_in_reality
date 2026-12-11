@@ -711,7 +711,8 @@ class TheDestinationsOwnJobInItsOwnProcess(tf.TreesCase):
         self.assertEqual(Path(command[4]), qa / 'src' / 'research_command.py', 'the destination\'s own copy')
         self.assertIn('RESEARCH JOB - START', child.stdout)
         self.assertIn(f'the QA tree at {qa}', child.stdout)
-        self.assertEqual(child.stdout.strip().splitlines()[-1], 'The job finished.')
+        said = [line for line in child.stdout.strip().splitlines() if not line.startswith('WARNING W6: ')]
+        self.assertEqual(said[-1], 'The job finished.', 'the environment\'s warnings (W6) aside')
         for game_id in ('POWERBALL', 'OZLOTTO'):
             self.assertEqual(len(fx.list_lines(qa, 'E_901', 'TOY_A_V1', game_id=game_id)), 15, game_id)
         log = [json.loads(line) for line in (qa / 'records' / 'JOB_LOG.jsonl').read_text(encoding='ascii').splitlines()]

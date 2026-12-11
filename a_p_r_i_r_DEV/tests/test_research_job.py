@@ -22,7 +22,7 @@ import research_command
 import research_fixtures as fx
 from reporting import measures, printouts as reports, ranking_reports
 from reporting.fair_laws import laws_of_game
-from research import code_identity, method_flags, research_job, tree_lock
+from research import code_identity, method_flags, research_job, science_identity, tree_lock
 
 GAME = fx.GAME
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
@@ -118,10 +118,14 @@ class Records(fx.JobCase):
             self.assertTrue(any(line.startswith(f'REBUILD: {GAME}: E_901/TOY_A_V1:') for line in said), said)
             self.assertFalse(any(line.startswith(f'REBUILD: {GAME}: E_901/TOY_B_V1') for line in said), said)
             self.assertEqual(fx.files_under(tree), whole)
+        # With no record to compare with (an interrupted job, a lost record), the readers alone judge the lists
+        # (S3 sections 2 and 4); with a record, a list changed outside a job is made again whole (TheLookFirst).
+        science_identity.remove_identity(tree, GAME)
         path.write_bytes(b'')                                               # an empty file is simply begun again
         code, said = fx.run_job(tree)
         self.assertTrue(any('0 forecasts, 14 scores' in line for line in said), said)
         self.assertEqual(fx.files_under(tree), whole)
+        science_identity.remove_identity(tree, GAME)
         list_path(tree, 'TOY_A_V1').unlink()                                # scores without their forecasts
         code, said = fx.run_job(tree)
         self.assertTrue(any('a score list without its forecast list' in line for line in said), said)
@@ -135,6 +139,7 @@ class Records(fx.JobCase):
         self.assertEqual(len(stored), 4, stored)
         for name in stored:
             (tree / name).write_bytes(whole[name][:-40])                    # a crash while the last line was written
+        science_identity.remove_identity(tree, GAME)                        # so the job ended without its record
         code, said = fx.run_job(tree)
         self.assertEqual(code, 0, said)
         self.assertFalse(any(line.startswith('REBUILD') for line in said), said)
@@ -334,6 +339,7 @@ class WhatIsOutOfDateIsMadeAgain(fx.JobCase):
             record['content']['matches']['MAIN']['top'] += 1
 
         fx.alter_list_line(list_path(tree, 'TOY_A_V1', 'scores'), 5, spoil)
+        science_identity.remove_identity(tree, GAME)                        # the readers alone judge (S3 section 4)
         code, said = fx.run_job(tree)
         self.assertEqual(code, 0, said)
         self.assertTrue(any('0 forecasts (from draw None)' in line and f'scores (from draw {fx.FIRST_TOY_TARGET + 5})'

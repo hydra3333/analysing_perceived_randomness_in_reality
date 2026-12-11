@@ -15,7 +15,7 @@ from pathlib import Path
 import research_fixtures as fx
 import tree_fixtures as tf                                  # puts deploy on the import path; MOMENT
 import compare_science_with_backup as proof                 # noqa: E402
-from research import backup, method_flags, research_job     # noqa: E402
+from research import backup, method_flags, research_job, science_identity     # noqa: E402
 from research.settings import read_settings                 # noqa: E402
 
 # A time after the fixed time of fx.run_job, for a job that makes everything again later.
@@ -255,6 +255,7 @@ class ThePC(unittest.TestCase):
             for position in range(len(fx.list_lines(tree, 'E_901', 'TOY_A_V1', 'scores'))):
                 fx.alter_list_line(variant_list_paths(tree, fx.GAME, 'E_901', 'TOY_A_V1')[1], position,
                                    lambda each: each['envelope']['computed_in'].pop('pc'))
+            science_identity.remove_identity(tree, fx.GAME)     # lines from an older job, before any record of them
             code, said = fx.run_job(tree)
             self.assertEqual(code, 0, said)
             self.assertFalse(any('REBUILD' in text and 'TOY_A_V1' in text for text in said),

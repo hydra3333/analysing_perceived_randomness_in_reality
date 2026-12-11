@@ -81,6 +81,7 @@ from research.game_state import (MAIN_BARREL, GameRecords, VariantState, lists_o
                                  load_variant_state, summarise_target_line)
 from research import processor_layout
 from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
+from research.look_first import StoredWorkUnreachable, look
 from research.reader import ResultsRefused, results_on_file
 from research.scoring import score_content
 from research.settings import SettingsRefused, TreeSettings, pc_name
@@ -106,7 +107,7 @@ EXIT_FINISHED, EXIT_GAME_STOPPED, EXIT_REFUSED, EXIT_WORKERS_FAILED, EXIT_STOPPE
 # How many of a game's slowest methods are named at the end of its work.
 SLOWEST_SHOWN = 5
 # The stops of one game that are understood: said in one line, with no traceback.
-GAME_REFUSALS = (ResultsRefused, LaunchRefused)
+GAME_REFUSALS = (ResultsRefused, LaunchRefused, StoredWorkUnreachable)
 
 
 class StoppedLate(KeyboardInterrupt):
@@ -155,11 +156,13 @@ class Job:
     timings: dict = field(default_factory=dict)
     placement: dict = field(default_factory=dict)
     unproved: object = None
+    findings: dict = field(default_factory=dict)
 
-    def warn(self, text: str) -> None:
-        """Say a warning now and keep it to be said again at the end of the job."""
-        self.warnings.append(text)
-        self.say(f'WARNING: {text}')
+    def warn(self, text: str, kind: str = '') -> None:
+        """Say a warning now and keep it to be said again at the end of the job. kind: its numbered kind, for
+        example 'W3' (S8 v0.5 section 1), or '' for one of no numbered kind."""
+        self.warnings.append(f'{kind}: {text}' if kind else text)
+        self.say(f'WARNING{" " + kind if kind else ""}: {text}')
 
     def note_rebuild(self, text: str) -> None:
         """Say what is being made again and why, and keep it for the job log."""
@@ -255,14 +258,10 @@ def settle_infrastructure(job: Job, rebuild_all: bool) -> None:
     current = code_identity.infrastructure_fingerprint(tree_root)
     stored = code_identity.stored_fingerprint(tree_root)
     research = tree_root / lists.RESEARCH_FOLDER
-    with_results = [folder for game_id in GAMES
-                    for folder in sorted((research / game_id / lists.VARIANTS_FOLDER).glob('*/*')) if folder.is_dir()]
-    why = ('--rebuild-all was given' if rebuild_all
-           else None if stored == current
-           else 'the engine is not the one these results were made with' if stored is not None
-           else 'nothing says which engine made these results' if with_results else None)
+    why, with_results = whole_tree_rebuild(tree_root, rebuild_all)
     if why is not None:
         for game_id in GAMES:
+            science_identity.remove_identity(tree_root, game_id)   # a game's record goes with the work it describes
             for folder in (lists.VARIANTS_FOLDER, 'ov1'):          # never the reports: they are the reporting part's
                 if (research / game_id / folder).is_dir():
                     shutil.rmtree(research / game_id / folder)
@@ -270,6 +269,45 @@ def settle_infrastructure(job: Job, rebuild_all: bool) -> None:
                          f'A game this job does not work is filled again by the next job that works it.')
     if stored != current:
         code_identity.store_fingerprint(tree_root, current)
+
+
+def whole_tree_rebuild(tree_root: Path, rebuild_all: bool) -> tuple:
+    """Whether the whole tree's stored work is to be deleted (S3 step 3), and why: (why or None, the stored method
+    results found). Writes nothing."""
+    current = code_identity.infrastructure_fingerprint(tree_root)
+    stored = code_identity.stored_fingerprint(tree_root)
+    research = tree_root / lists.RESEARCH_FOLDER
+    with_results = [folder for game_id in GAMES
+                    for folder in sorted((research / game_id / lists.VARIANTS_FOLDER).glob('*/*')) if folder.is_dir()]
+    why = ('--rebuild-all was given' if rebuild_all
+           else None if stored == current
+           else 'the engine is not the one these results were made with' if stored is not None
+           else 'nothing says which engine made these results' if with_results else None)
+    return why, with_results
+
+
+def look_before_change(job: Job, games, rebuild_all: bool) -> None:
+    """S3 step 2: before anything is changed, look at every game whose stored work this job may change or delete
+    (the games it works; both when the whole tree's work is to be deleted), keep the findings, and say the notices
+    (W3) and information. Refuses the whole job (StoredWorkUnreachable) if the whole tree's work is to be deleted and
+    a file of either game cannot be reached: nothing is deleted, no game is worked, the engine's marker is left."""
+    tree_root = job.settings.tree_root
+    whole, _ = whole_tree_rebuild(tree_root, rebuild_all)
+    for game_id in (GAMES if whole else games):
+        job.findings[game_id] = look(tree_root, game_id, job.variants)
+    blocked = [findings for findings in job.findings.values() if findings.unreachable]
+    if whole and blocked:
+        raise StoredWorkUnreachable(
+            f'the whole tree\'s stored work is to be deleted ({whole}), but {"; ".join(f.refusal() for f in blocked)} '
+            f'So that old work is never left under a new engine\'s marker, nothing was deleted, no game was worked '
+            f'and the engine\'s marker is left as it is.')
+    for findings in job.findings.values():
+        if whole:                                           # deleted on purpose: never reported as changed outside
+            findings.changed.clear()
+        for line in findings.information:
+            job.say(line)
+        for line in findings.notices:
+            job.warn(line, 'W3')
 
 
 def drop_what_results_no_longer_support(job: Job, records: GameRecords, state: VariantState) -> bool:
@@ -389,6 +427,11 @@ def open_game(job: Job, game_id: str) -> GameRecords:
             job.failed.append(f'{game_id}: {variant.identity}: passed over: {fault}')
             continue
         state, stale = load_variant_state(tree_root, game_id, variant, status)
+        changed = job.findings[game_id].changed.get(variant.identity) if game_id in job.findings else None
+        if changed and not stale and variant.identity not in job.rebuild:
+            stale = f'its {" and ".join(changed)} list{"s were" if len(changed) > 1 else " was"} changed outside a job'
+            job.warn(f'{game_id}: {variant.identity}: {stale} (it differs from the last record): its work for this '
+                     f'game is made again whole.', 'W2')
         if variant.identity in job.rebuild and (state.targets or stale):
             stale = '--rebuild names it'
         if stale:
@@ -853,6 +896,9 @@ def run_game(job: Job, game_id: str) -> str:
     written before it stays, and the same command continues from there.
     """
     job.counts[game_id] = Counter()
+    findings = job.findings.get(game_id)
+    if findings is not None and findings.unreachable:   # the true stop of S3 step 2: nothing of the game is changed
+        raise StoredWorkUnreachable(findings.refusal())
     fetch_new_results(job, game_id)
     records = open_game(job, game_id)       # removes the game's science identity once the results are read
     last_draw = records.results.last_draw
@@ -1032,7 +1078,7 @@ def run(tree_root: Path, games, *, no_update: bool = False, rebuild=(), rebuild_
         if unproved.words:                      # cannot be reached without an exception; kept as a backstop
             return end_unproved(say, unproved)
         return code
-    except (SettingsRefused, LaunchRefused, VariantRefused) as refusal:
+    except (SettingsRefused, LaunchRefused, VariantRefused, StoredWorkUnreachable) as refusal:
         if unproved.words:                      # no refusal can follow a contradiction; checked all the same
             return end_unproved(say, unproved)
         say(f'REFUSED: {refusal}')
@@ -1142,6 +1188,7 @@ def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_
     for name, why in refused:
         job.warn(f'the method folder {name} fails its checks and is passed over: {why}')
         job.failed.append(f'{name}: passed over: {why}')
+    look_before_change(job, games, rebuild_all)
     settle_infrastructure(job, rebuild_all)
     endings, stopped = [], False
     count, record = settings.worker_count, []           # the count is read once (RAT-154 section 3)

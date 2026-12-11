@@ -35,7 +35,7 @@ import subprocess
 from pathlib import Path
 
 from research import backup as backups
-from research import code_identity
+from research import code_identity, installed_record
 from research.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, TreeSettings, same_places
 from research.tree_lock import enter_tree, tree_lock
 
@@ -196,6 +196,13 @@ def run_job_of(settings: TreeSettings, key: str, say) -> int:
     settings: the tree.  key: the key of the lock held on it (research/tree_lock.py).  say: prints one line.
     What the job prints appears as it runs. Returns the job's exit code (0 finished, 1 not cleanly, 2 refused).
     """
+    if settings.role in installed_record.ROLES_WITH_A_RECORD:
+        # Until S7's receiver replaces Install.bat and Copy_From_PROD.bat (build stage B2), these commands write the
+        # installed record S1 section 4 checks, from the software they have just put in place, each part of which
+        # they checked against DEV's approval first; otherwise the tree's own job would stop at its start.
+        installed_record.write_record(settings.tree_root, installed_record.record_of(
+            settings.tree_root, f'{settings.role} software put in place by today\'s cross-tree command', '',
+            installed_record.methods_now(settings.tree_root)))
     command = [str(settings.python), '-I', '-B', '-u', str(settings.tree_root / 'src' / 'research_command.py'),
                'research', '--no-update', '--under-lock', key]
     say(f'Now the {settings.role} tree\'s own research job (results updater left out), under the lock held:')
