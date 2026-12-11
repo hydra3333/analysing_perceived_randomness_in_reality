@@ -21359,3 +21359,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   fault stops the chunk. The handover is refreshed before and after a large chunk.
 - Nothing is authorised on his PC by this entry.
 - Next numbers: EX_334 (Claude's); entry 1005; RAT-165; task T048.
+
+## 1005. 11 December 2026, 12:30 - B1 batch 1 closed by the reviewer; TASK_T048 drafted (the suite on Windows)
+
+- **The reviewer's closure** (its commit `b6f3eb38`, relayed 12:28): `exchange/ChatGPT_B1_Batch_1_Closure_20261211.md`
+  (SHA-256 `ec2e7f90136ca3569e7c81df3c1df0948d537d50e5c0eb798a4ada14fd34450e`). B1-B03-R1 PASS; B1-B01 to B1-B06
+  closed; no remaining blocking finding; batch 1 may stand. It recommends no further cloud regression before the
+  owner's Windows scratch run (agreed: entry 1004).
+- **The reviewer's handover H-2 v68** (its commits `568ccc01`, `0bdca45a`) is recorded on the continuity page.
+- **TASK_T048 drafted:** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T048.md`
+  (SHA-256 `9679b512fb61b658bc1aa76c5b7244224242f8efb7856d6e9884f6d0bd6c88e3`): DEV's whole suite at `8fc7fe43` on
+  Windows with DEV's Python 3.15.2 borrowed as an interpreter (section 2A item 7(b)), in `D:\DELETE_ME\a_p_r_i_r\T048`;
+  only TASK_T046's reviewed helper commands; about 25 minutes; expected 1301 tests, the one POSIX-only test skipped.
+  Not B1's acceptance (the science proof comes at B1's end). It runs only on the owner's GO, which also accepts the
+  borrowed interpreter, as for TASK_T046; it carries option O01 in its starting words.
+- Next numbers: EX_334 (Claude's); entry 1006; RAT-165; task T049.
