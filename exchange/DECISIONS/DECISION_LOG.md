@@ -21374,3 +21374,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Not B1's acceptance (the science proof comes at B1's end). It runs only on the owner's GO, which also accepts the
   borrowed interpreter, as for TASK_T046; it carries option O01 in its starting words.
 - Next numbers: EX_334 (Claude's); entry 1006; RAT-165; task T049.
+
+## 1006. 11 December 2026, 13:15 - the owner's GO: TASK_T048 on his PC (the borrowed interpreter accepted); batch 2 begun
+
+- **The owner (13:12): "go"**, in answer to Claude's two questions of 12:30, read by Claude as yes to both:
+  (1) **GO for TASK_T048** on his PC, in `D:\DELETE_ME\a_p_r_i_r\T048`, **including the real DEV tree's Python
+  borrowed as an interpreter only** (section 2A item 7(b)), as he accepted for TASK_T046; option O01 is stated in
+  the words that start it; (2) **batch 2 of B1 begun: writing and committing code only**, nothing on his PC
+  (S1, the rest of S3, S6, the manual's words; entry 997's list).
+- Claude's handover is refreshed before batch 2 (entry 1004: before a large chunk).
+- Next numbers: EX_334 (Claude's); entry 1007; RAT-165; task T049.
