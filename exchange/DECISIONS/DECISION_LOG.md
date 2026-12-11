@@ -21455,3 +21455,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   just put in place after checking DEV's approval. Whole suite in the cloud before the last two test fixes: 1319,
   2 failures, both fixed and their modules rerun.
 - Next numbers: EX_334 (Claude's); entry 1011; RAT-165; task T049.
+
+## 1011. 11 December 2026, 14:10 - batch 2, piece 6: its plan (the settings form, backups, the PC; cross-tree removal)
+
+- **What piece 6 does (S6 sections 1 to 3; S1 step 1; S8 section 3's table):** `research/settings.py` reads the new
+  form (`[environment]`: role, backup_root, optional transfer_root, optional workers and spread, optional instance,
+  pc); the tree is the folder the entry point lies in; the folder's name must end in the role; backup_root and
+  transfer_root real local folders outside the tree; a file of today's form (with [DEV], [QA], [PROD]) is refused,
+  saying to write it afresh from `ENVIRONMENT.example.ini`; another PC than `pc` is a W6 warning at the start, never
+  a refusal; `ENVIRONMENT.example.ini` in the new form. `research/backup.py`: names
+  `<ROLE>_<PC>[_<instance>]_<yyyymmdd>_<hhmmss>_<why>.zip`, written under a temporary name and given the final name
+  by a rename that never writes over a ZIP (a number added if taken). `deploy/compare_science_with_backup.py` reads
+  a backup's role from either form of the settings inside it.
+- **What goes with it (pulled forward from S7, B2; the owner was told at 13:16 and did not object):** the
+  cross-tree commands that need today's form: `Create_Tree`, `Install`, `Retire`, `Copy_From_PROD`, `Restore` (their
+  BATs, their words in `deploy/dev_command.py`, `deploy/tree_tools.py`, the command parts of
+  `deploy/install_tools.py`) and their tests; `tree_parts.run_job_of`'s interim record goes with them. Today's
+  planner of an install is kept where S7 reuses it, or its removal is said in the note. Every test fixture that
+  writes a settings file follows the new form.
+- Next numbers: EX_334 (Claude's); entry 1012; RAT-165; task T049.
