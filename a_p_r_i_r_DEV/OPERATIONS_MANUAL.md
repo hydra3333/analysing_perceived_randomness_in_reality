@@ -49,7 +49,8 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 - Software: DEV to QA or PROD, only by a release and its receiver (stage B2, section 11).
 - Results and research data: between trees, by the same (stage B2).
 - Official results: the website to each tree, by each tree's own updater.
-- Settings files (`ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`) are never copied, installed over or written by a program.
+- Settings files (`ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`) are never copied, installed over or written by a program
+  (you may put back a tree's own settings from its own backup by hand).
 
 **The rules that matter.**
 
@@ -106,10 +107,15 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 - **is not a setting:** the same in every tree, part of the engine's fingerprint, never edited in a tree; a change is
   made in DEV, reviewed, and released, and makes everything again once.
 
-**The research job, in order:** the start checks (section 9.1), with the lock; fetch with the updater (unless
-`--no-update`); look before changing anything (section 9.2, W2 and W3); make again what is out of date; forecast
-every draw without a forecast, the next draw included; score every forecast whose result is on file; make both OV-1
-series; make the reports (`LAST`); add a line to `JOB_LOG.jsonl`; make a backup; release the lock.
+**The research job, in order:**
+
+1. the start checks, with the lock (section 9.1);
+2. look at the stored work it may change, before changing anything (W2, W3; section 9.2);
+3. the whole tree's work deleted if the engine changed or `--rebuild-all` was given (both games);
+4. then each game in turn: fetch with the updater (unless `--no-update`) and read the accepted results; make again
+   what is out of date; forecast every draw without a forecast, the next draw included; score every forecast whose
+   result is on file; make both OV-1 series; make the reports (`LAST`);
+5. a line in `JOB_LOG.jsonl`; a backup; the lock released.
 
 ---
 
@@ -136,7 +142,7 @@ Section 9 has every message. The common ones:
 | `WARNING W5: <GAME>: THE RESULTS UPDATER DID NOT FINISH NORMALLY (Stop: results ... did not appear ...)` | the results page did not show the draws in time; nothing written for that game; no more fetching in that job; the job went on with the results it had | retry once, a while later: `Run_Results_Updater.bat`; if it adds draws, `Run_Research.bat --no-update`; if it stops the same way again, stop fetching and report it |
 | `... (VERIFY FAIL: ...)` | a check failed (section 9.4) | do not retry; read section 9.4 |
 | `... served a block/challenge page; nothing was bypassed` | the website refused the browser: a STOP | do not retry for a while; report it |
-| `WARNING W1: <GAME>: RESULTS REPAIRED (W1) ...` | the updater found the results pair damaged or missing and rebuilt it from the official history (section 9.4) | nothing; the job checks its stored work against the accepted results |
+| `[MASTER] WARNING: <GAME>: RESULTS REPAIRED (W1). ...` (said again at the end: `WARNING (said again): <GAME>: RESULTS REPAIRED (W1). ...`) | the updater found the results pair damaged or missing and rebuilt it from the official history (section 9.4) | nothing; the job checks its stored work against the accepted results |
 | `WARNING W5: <GAME>: <method>: its forecast for draw N failed ...` | one method failed; the rest went on | report it; it tries again next job |
 | `WARNING W5: THE BACKUP AFTER THIS JOB WAS NOT MADE (...)` | the results stand; no backup | put the cause right (a full disk, the drive missing), then `Backup.bat` |
 | `WARNING W5: <GAME>: THE REPORTS WERE NOT MADE (...)` | some or all of that game's reports were not made; the science stands. `ReportsIncomplete` names what was not (`Is it open in Excel?`) | close Excel or correct `REPORT_SETTINGS.ini`; then `Run_Reports.bat` |
@@ -494,7 +500,8 @@ workers or where they run** (proved by the project's comparison rules at 1, 2, 4
 - **Progress** once a minute: tasks calculated and delivered, and how long each task in flight has been out.
   Nothing is ever ended for being slow.
 - **Times:** each phase says its calculation time summed where its tasks ran (not elapsed time); the job log keeps
-  them. No time is ever in a forecast, a score, a series line or a report.
+  them. No calculation time is ever in a forecast, a score, a series line or a report (a line's `time` is only when
+  it was computed: the proof's `TIME`).
 - **Measured** (the 3900X, 10 workers, spread auto, real data, 7 December 2026): a rebuild of both games 872 s; every
   report with every workbook 356 s.
 - **If a worker fails** (dies, cannot start, or sends an answer that fails the checks), the command stops at once,
@@ -591,7 +598,7 @@ STOP:** nothing is released or installed; keep the backup; report the whole outp
 | `COMPUTED_IN` | a forecast's or score's `computed_in` | to this tree's own role, folder and PC only | a line made again is computed here, on this PC |
 | `RESULTS_FILE` | `results_version`, `results_sha256` | from a version the game's ledger records to the version on file now only | the results file it was computed with; what the method saw and what was scored are compared exactly |
 | `MADE_LATER` | a forecast's `target_result_on_file` | false to true only, for a draw whose result is on file now | bookkeeping, not part of the forecast |
-| `AUDIT_SPLIT` | an OV-1 line's `audit` | whole counts, same total, only from before to after the result and to this tree | the line's content is compared exactly |
+| `AUDIT_SPLIT` | an OV-1 line's `audit` | whole counts, none negative, same total, only from before to after the result and to this tree | the line's content is compared exactly |
 
 - A list whose lines do not ascend by draw is not compared. The reports are not compared (they are print-outs).
 - It prints how often each rule was used, the engine fingerprints in the backup and in DEV, and the Python and
@@ -622,8 +629,8 @@ STOP:** nothing is released or installed; keep the backup; report the whole outp
   taken); never deleted by the system: delete old ones yourself.
 - A backup needs only the settings, the tree's own Python and the lock: it works when the software, the environment
   or the definitions are in trouble. It holds no `.venv`. If `.venv` cannot run, copy the tree's folder by hand.
-- **DEV is not restored from a tree backup:** its software is in Git; its results come back by its job, or from your
-  full-project backup.
+- **DEV is not restored from a tree backup:** its software is in Git; its results come back by its job, from your
+  full-project backup, or (stage B2) by a copy of data only from a PROD backup.
 - Run your full-project backup and copying script with the trees idle (it refuses while DEV's lock exists).
 
 ---
@@ -754,7 +761,7 @@ A game's first run says "no earlier reports were found" as information, not W4: 
 |---|---|---|---|
 | `The job finished.` | done | everything finished | nothing |
 | `REBUILD: ...` | information | something is made again, and why | nothing; expect a longer job |
-| `The job finished, but not cleanly ...` (exit 1) | warning | something unsettled | read the warnings said again above it |
+| `The job finished, but not cleanly: work is owed (W5: ...)` (exit 1) | warning | something unsettled | read the warnings said again above it |
 | `A STOP is a STOP: at least one game did not finish ...` | STOP | a game could not be worked | read the lines above |
 | `<GAME>: STOPPED: <GAME>: stored work cannot be reached ...` | STOP | a stored file is there but cannot be read; nothing of that game was changed | put the drive or permissions right; run again |
 | `REFUSED: the whole tree's stored work is to be deleted ..., but ...` | REFUSED | an engine change or `--rebuild-all`, and a file to be deleted cannot be read: nothing deleted, the engine's marker left | put it right; run again |
@@ -769,7 +776,7 @@ A game's first run says "no earlier reports were found" as information, not W4: 
 | `... THE TREE'S LOCK IS KEPT ...` (exit 5) | STOP | a worker not proved ended | section 8.2 |
 | `<GAME>: ... calculation time ... (not the job's elapsed time)` | information | a phase's time on the workers | nothing |
 | `REPORTS - END - ... every report asked for is made and current.` (exit 0) | done | | nothing |
-| `<GAME>: INCOMPLETE: ... not made: ...` (exit 1) | recoverable | each output named was not made; it is tried again next run | put it right; run again; if it fails again, report it |
+| `WARNING W5: <GAME>: INCOMPLETE: ... not made: ...` (exit 1; said again at the end) | recoverable | each output named was not made; it is tried again next run | put it right; run again; if it fails again, report it |
 | `... could not be replaced (...). Is it open in Excel? ...` | recoverable | Windows refused to replace a file (perhaps Excel holds it); marked `NOT CURRENT` | close Excel; run again; never delete a `~$` file |
 | `<GAME>: REFUSED: ... Its existing reports cannot be certified current ...` | REFUSED | `REPORT_SETTINGS.ini` wrong, a `DRAW` not scored, the results unreadable, or no record of the science (never run `Run_Research.bat`) | read it; the other game's reports are still made |
 | `<GAME>: THE REPORTS WERE NOT MADE (...)` (`Run_Reports`, exit 1) | recoverable | a fault in the reporting part; its traceback follows | report it with the traceback |
@@ -786,7 +793,7 @@ A game's first run says "no earlier reports were found" as information, not W4: 
 | `Run_Results_Updater.bat` | done, or nothing new | a check failed, or a conflict | STOP | refused | - | - |
 | `Backup.bat` | made | - | refused, or not made | - | - | - |
 | `Retire_Method.bat`, `Reinstate_Method.bat` | done, or nothing to do | part done (named) | refused, nothing changed | - | - | - |
-| `create_venv.bat` | made, or already there | - | refused (also 3, 8 or 9: the message says why) | - | - | - |
+| `create_venv.bat` | made, or already there | - | an incomplete `.venv` there (also 3, 5 to 9: Appendix A) | - | - | - |
 | `install_upgrade_dependencies_into_venv.bat` | exactly at the list | not at the list | refused | - | - | - |
 | `compare_science_with_backup.py` | SAME | DIFFERENT | not compared | - | - | - |
 | `Make_Installable.bat` | done | not everything flagged | refused | - | - | - |
@@ -810,7 +817,8 @@ decides:
 | 4 | no results file, or one not credible, and a **trace** of the game (an earlier accepted file kept, a ledger, any file of the game's research or reports) | **a repair, with nothing held to compare** |
 | 5 | no results file, no ledger, no trace | **the first fill** (`FIRST FILL`) |
 
-A download or a half-written file (`.part-`) is not a trace: an interrupted first fill is a first fill again.
+A download or a half-written file (`.part-`) is not a trace: an interrupted first fill is simply a first fill again
+at the next run; nothing needs deleting by hand.
 
 **The ordinary update:** fetches from the usual window or the last accepted draw's date; every fetched draw the tree
 holds must equal the tree's: **a difference STOPS that game** (a conflict, below) and replaces nothing; new draws
@@ -823,10 +831,15 @@ must follow on; then one ledger line (`NO_CHANGE` or `UPDATE`), read back and ch
    conflict); nothing is replaced.
 3. The results file is written and the ledger continued with one `REPAIR` line if its last line is sound, otherwise
    written afresh at version 1; nothing earlier is rewritten or made up. Read back and verified.
-4. **`WARNING W1: <GAME>: RESULTS REPAIRED (W1). Found: ...`**, said at once and again at the end: what was found,
-   that the whole history was fetched again and accepted as ledger version n, and what it was compared with (the
-   held file; or the newest earlier accepted file kept, naming the draws that differ or could not be compared; or
-   that none was left). Never compared with a download.
+4. **`[MASTER] WARNING: <GAME>: RESULTS REPAIRED (W1). Found: ...`**, said at once and again at the end
+   (`... said again: WARNING: ...` by the updater alone; `WARNING (said again): ...` in a job): what was found, that
+   the whole history was fetched again and accepted as ledger version n, and what it was compared with (the held
+   file; or the newest earlier accepted file kept, naming the draws that differ or could not be compared; or that
+   none was left). Never compared with a download.
+   - When the ledger is written afresh at version 1, the earlier ledger's history is no longer available, and a
+     comparison may be impossible even though an earlier file that could not be used is still there.
+   - A repair gives no assurance that the file now equals the one that was lost: only that it is the whole official
+     history, fetched and verified now.
 5. Nothing is made again because of the repair: the job checks its stored work against the accepted results at its
    next run, as always. The ledger's version number is a count of accepted lines, not science.
 
@@ -874,7 +887,7 @@ the fresh-tree checklist arrive with stage B2 (section 11); these steps are fixe
    2. Take the new software from Git.
    3. Write `ENVIRONMENT.ini` afresh from the new example, with `workers` and `spread` (section 5).
    4. Rebuild `.venv` to the list (`create_venv.bat`, then the installer; section 5).
-   5. `Make_Installable.bat INFRA`.
+   5. `Make_Installable.bat INFRA`; commit the flag file.
    6. `Run_Research.bat --no-update` (both games calculated again once, about 15 minutes at 10 workers).
    7. **The proof:** `compare_science_with_backup.py` with step i's backup, passing every criterion of section 6.3.
       Anything else is a STOP: nothing released or installed; the whole output reported; no allowance widened.
@@ -912,7 +925,8 @@ Until the first install, QA and PROD keep their own installed edition, with its 
 
 - **The science that never changes:** method-facing N-1 (a method sees only the draws before its target); games never
   pooled; TOP and WORST from one ranking; the draw number the only scientific time axis.
-- **File form:** every text file is UTF-8 without a byte-order mark, lines ending CRLF; text that is ASCII by
+- **File form:** every text file is UTF-8 without a byte-order mark, lines ending CRLF, the `.jsonl` lists and the
+  job log included (the UTF-8 amendment, RAT-142, replaced the earlier LF exception for them); text that is ASCII by
   definition (the lists' records, the results files) stays ASCII. A reader refuses a file that is not UTF-8, begins
   with a byte-order mark or holds a NUL, naming the file and the byte. Git converts nothing. Standards:
   `doc\FILE_FORM_STANDARD_v0_2.md` and `doc\FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`; DEV's checker
@@ -1044,8 +1058,11 @@ install_upgrade_dependencies_into_venv.bat [{INSTALL_UPGRADE | INSTALL | UPGRADE
 
   create_venv.bat    Makes this tree's .venv with this PC's Python, only if it is the version the list
                      names. Never overwrites, deletes or repairs one; refuses while another environment
-                     is active. Exit 0 made or already there; otherwise refused, nothing made (the
-                     message says why).
+                     is active. Exit 0 made, or already there and complete; 2 an incomplete .venv is
+                     there; 3 another environment is active; 8 a wrong word; 9 not the listed Python
+                     (2, 3, 8, 9: nothing made). 5 making failed, 6 the new Python does not report
+                     itself as this .venv, 7 pip missing: a .venv, perhaps partial, is left: look, delete
+                     it yourself, and run again (it is never written over).
   INSTALL_UPGRADE    Default; INSTALL and UPGRADE are the same. Installs exactly the list, ready-made
                      packages only, then checks it. Exit 0 only if exactly at the list.
   VERIFY             Installs nothing; checks. Exit 0 at the list, 1 not.
