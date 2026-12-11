@@ -21574,3 +21574,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   deviation of Claude's own; B2-B08 is a manual passage Claude missed (batch 1's self-repair). Claude corrects all
   eight, each the simplest way the design allows.
 - Next numbers: EX_334 (Claude's); entry 1019; RAT-165; task T050.
+
+## 1019. 11 December 2026, 16:20 - batch 2 corrections B2-B01 to B2-B07 made; RAT-165, a concise manual
+
+- **Corrections committed and pushed:** `a716f6f4` B2-B01 (the lock taken first; the checks and the command
+  under it; --under-lock borrows; EXIT_LOCK_KEPT keeps it); `90e4123a` B2-B02, B2-B03, B2-B07 (the exact list
+  exact, pip aside; software that cannot be read is the STOP; ENVIRONMENT.example.ini a root file; settings faults
+  and folder settings refused plainly); `46764186` B2-B04, B2-B05 (the whole deletion's scope read first; the
+  record's values checked; flags validated, no reason added); `522ced13` B2-B06 (the reports' notes in the job;
+  every warning numbered; recaps; the updater's END time). Targeted tests for each; the whole cloud suite at
+  `522ced13`: 1267 tests, OK, 7 skipped.
+- **RAT-165 (the owner, 16:02): the operations manual is made concise (option A), in place of B2-B08's patching.**
+  It changes S8 v0.5 section 5 ("revised, not written anew"). Key sections in brief points; a command reference
+  in the manner of Microsoft's command-line help (syntax, options, examples); the families and methods in full, as
+  numbered points with brief, meaningful explanations; each binding procedure kept whole in its own clearly titled
+  section (the proof that a change moved no science and its criteria; the left lock and Ctrl+C; the first
+  install's steps; what to do when the updater stops). The owner (15:53) asked for it; Claude proposed the timing.
+- **The reviewer (relayed 16:06):** supports option A; B2-B08's "no full manual rewrite" is superseded once this
+  is ratified, its substantive correctness requirements remain; rationale stays in the specifications, the log and
+  Git; it offered to draft the manual and left the division of work to the two AIs.
+- **Claude's view on who drafts:** Claude drafts (it wrote the code being described, and the reviewer then reads the
+  manual independently against the code); the reviewer reviews. To be agreed with the reviewer.
+- Next numbers: EX_334 (Claude's); entry 1020; RAT-166; task T050.
