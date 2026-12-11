@@ -30,8 +30,8 @@ the owner's GO; H-1 v81 in force).
     change, the new settings file, the old cross-tree commands removed): built (entries 1008 to 1016), reviewed
     CONDITIONAL PASS (B2-B01 to B2-B08, entry 1018), corrected (entries 1019, 1020), focused recheck (entry 1022):
     B2-B01/02/03/05/07 PASS; the remainders made (entry 1023); **REVIEW PASS, batch 2 CLOSED** (entry 1024; W2-N01
-    made); **next: TASK_T049 r3** (DEV's whole suite on Windows at `c39c9798`) **on your GO**; then the full DEV SAME
-    proof is still owed before B1's acceptance.
+    made); **TASK_T049 r3 PASSED** (entry 1026: 1268 tests on Windows, Python 3.15.2); for the reviewer's
+    acceptance; then the full DEV SAME proof is still owed before B1's acceptance.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -117,4 +117,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1026; RAT-166; task T050 (the owner's GO for T049 r3, 1025; its report awaited).
+Next: EX_334 (Claude's); entry 1027; RAT-166; task T050 (T049 r3 PASSED, 1026; for the reviewer).

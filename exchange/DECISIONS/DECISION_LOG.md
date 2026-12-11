@@ -21685,3 +21685,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   PC with DEV's Python borrowed as an interpreter, pinned to `c39c9798` (503 files, 1268 tests, one POSIX-only
   skip). It authorises that task alone; no other run, install or change.
 - Next numbers: EX_334 (Claude's); entry 1026; RAT-166; task T050.
+
+## 1026. 11 December 2026, 21:00 - TASK_T049 r3 PASSED: batch 2's whole suite on Windows
+
+- **The local runner's report** (`803a611b`, pushed by the owner):
+  `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T049.md`
+  (SHA-256 `b400fa91dd25353ca1a32b2a94abb6892f3df7dc052e3eda126c6f6bd499cabc`). RESULT: PASS, every step as
+  expected: rulebook v0.10; DEV at `c39c9798`; the helper's blob `cff66cf9`; the scratch check; Python 3.15.2; 503
+  files copied and read back; **1268 tests, OK, the one POSIX-only skip, in 1205.636 s** (T048: 1301 in 1392 s).
+  The closing lines as T048 printed them (this time expected). `D:\DELETE_ME\a_p_r_i_r\T049` left in place.
+- **Claude's reading:** the report is clean and complete; batch 2's code passes natively on Windows and Python
+  3.15.2. For the reviewer's acceptance. The T048 and T049 scratch folders may be deleted by the owner.
+- **Still owed before B1's acceptance (the reviewer, entry 1024):** the full DEV SAME proof (manual section 6.3,
+  and section 10 step 1), done by the owner on his own GO; and before stage B2's coding, the RAT-164 documents.
+- Next numbers: EX_334 (Claude's); entry 1027; RAT-166; task T050.
