@@ -10,6 +10,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import research_fixtures as fixtures
 from research import code_identity, method_flags, settings, variant_folders
@@ -98,6 +99,17 @@ class SettingsFile(unittest.TestCase):
     def test_a_relative_path_refuses(self):
         self.write(backup_root='backups')
         self.refused(r'backup_root: "backups" is not an absolute path')
+
+    def test_a_file_or_a_network_place_as_a_folder_and_a_settings_file_that_cannot_be_read_refuse(self):
+        a_file = self.tree.parent / 'a_file'
+        a_file.write_text('x', encoding='ascii')
+        self.write(backup_root=a_file)
+        self.refused(r'backup_root: ".*a_file" is a file, not a folder')
+        self.write(transfer_root='//server/share/releases')
+        self.refused(r'transfer_root: "//server/share/releases" is a network location')
+        self.write()
+        with mock.patch.object(Path, 'read_bytes', mock.Mock(side_effect=PermissionError(13, 'Permission denied'))):
+            self.refused(r'ENVIRONMENT.ini: cannot be read \(PermissionError')
 
     def test_a_path_through_a_link_refuses(self):
         link = self.tree.parent / 'link_place'

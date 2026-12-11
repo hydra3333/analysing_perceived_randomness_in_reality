@@ -97,13 +97,16 @@ def environment_warnings() -> list:
     """S1 step 5: this Python and its packages against the one exact list in the tree's own dependency script,
     read as data. Returns the warnings (W6), one for each difference, or one naming a list that cannot be read; []
     if the environment is exactly the list's."""
-    from research.package_list import LIST_FILE_NAME, ListUnreadable, differences, read_list
+    from research.package_list import LIST_FILE_NAME, NOT_ON_LIST, ListUnreadable, differences, read_list
     try:
         the_list = read_list(TREE_ROOT / LIST_FILE_NAME)
     except ListUnreadable as fault:
         return [f'{W6}the environment was not checked: {fault}']
-    return [f'{W6}the environment differs from the list in {LIST_FILE_NAME}: {line}. Bring it to the list with '
-            f'install_upgrade_dependencies_into_venv.bat.' for line in differences(the_list)]
+    return [f'{W6}the environment differs from the list in {LIST_FILE_NAME}: {line}. '
+            + ('Only making .venv again removes it (delete the .venv folder, then create_venv.bat and '
+               'install_upgrade_dependencies_into_venv.bat).' if line.endswith(NOT_ON_LIST) else
+               'Bring it to the list with install_upgrade_dependencies_into_venv.bat.')
+            for line in differences(the_list)]
 
 
 def definitions_refusal() -> str | None:

@@ -101,7 +101,8 @@ class TheStart(fx.JobCase):
         (tree / package_list.LIST_FILE_NAME).write_text(
             f"THE_LIST = {{'python': '{sys.version.split()[0]}', 'packages': {{'no-such-package-zz': '1.0'}}}}\n",
             encoding='ascii')
-        code, said, started = self.run_command(tree, 'update')
+        with mock.patch.object(package_list, 'installed', lambda: {'pip': '26.0'}):
+            code, said, started = self.run_command(tree, 'update')
         self.assertEqual(code, 0, said)
         self.assertEqual(len(started), 1)
         warning = ('WARNING W6: the environment differs from the list in install_upgrade_dependencies_into_venv.py: '
@@ -109,6 +110,13 @@ class TheStart(fx.JobCase):
                    'install_upgrade_dependencies_into_venv.bat.')
         self.assertEqual((said[0], said[-1]), (warning, warning), said)
         self.assertEqual(said.count(warning), 2)
+        with mock.patch.object(package_list, 'installed', lambda: {'pip': '26.0', 'no-such-package-zz': '1.0',
+                                                                    'pandas': '3.1.1'}):
+            code, said, started = self.run_command(tree, 'update')
+        self.assertEqual(code, 0, said)
+        self.assertTrue(said[0].startswith('WARNING W6: the environment differs from the list in '
+                                           'install_upgrade_dependencies_into_venv.py: pandas 3.1.1: installed, not '
+                                           'on the list. Only making .venv again removes it'), said)
         (tree / package_list.LIST_FILE_NAME).unlink()
         code, said, started = self.run_command(tree, 'update')
         self.assertEqual(code, 0, said)

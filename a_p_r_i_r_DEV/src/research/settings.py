@@ -144,6 +144,15 @@ def _real_absolute_path(text: str, where: str) -> Path:
     path = Path(text)
     if not text or not path.is_absolute():
         raise SettingsRefused(f'{where}: "{text}" is not an absolute path. Type the full path of the folder.')
+    if text.startswith(('\\\\', '//')):
+        raise SettingsRefused(f'{where}: "{text}" is a network location. Type the path of a folder on this PC.')
+    try:
+        if not os.path.isdir(path) and os.stat(path):
+            raise SettingsRefused(f'{where}: "{text}" is a file, not a folder. Type the path of a folder.')
+    except FileNotFoundError:
+        pass                                # a folder not made yet: the first backup makes it
+    except OSError as fault:
+        raise SettingsRefused(f'{where}: "{text}" cannot be reached ({type(fault).__name__}: {fault}).') from None
     real = Path(os.path.realpath(path))
     if not same_folder(real, path):
         raise SettingsRefused(f'{where}: "{text}" is not its own real path (it resolves to "{real}"): a link, a '
@@ -243,11 +252,14 @@ def read_settings(tree_folder: Path, must_be: str | None = None) -> TreeSettings
     """
     folder = Path(tree_folder)
     file_path = folder / SETTINGS_FILE_NAME
-    if not file_path.is_file():
-        raise SettingsRefused(f'{file_path}: there is no settings file here, so this folder is not a tree. Write '
-                              f'{SETTINGS_FILE_NAME} from {EXAMPLE_FILE_NAME} beside it.')
     try:
         text = text_of(file_path.read_bytes(), str(file_path))
+    except FileNotFoundError:
+        raise SettingsRefused(f'{file_path}: there is no settings file here, so this folder is not a tree. Write '
+                              f'{SETTINGS_FILE_NAME} from {EXAMPLE_FILE_NAME} beside it.') from None
+    except OSError as error:
+        raise SettingsRefused(f'{file_path}: cannot be read ({type(error).__name__}: {error}). Nothing is done; see '
+                              f'that the file is an ordinary file this account may read.') from None
     except TextRefused as error:
         raise SettingsRefused(f'{file_path}: not a readable settings file ({error}). Correct the file by '
                               f'hand.') from None

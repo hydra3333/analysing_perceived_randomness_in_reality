@@ -139,6 +139,11 @@ def check(tree_root: Path) -> None:
     """S1 step 4, in a QA or a PROD: the tree's software against its installed record. Raises SoftwareDiffers (the
     STOP) naming what differs; returns None if nothing does."""
     record = read_record(tree_root)
-    found = differences(tree_root, record)
+    try:
+        found = differences(tree_root, record)
+    except OSError as fault:                # a part or a method that cannot be read: the same STOP, named
+        raise SoftwareDiffers(remedy(Path(tree_root) / RECORD, [
+            f'the software could not be read ({getattr(fault, "filename", None) or "a file of the tree"}: '
+            f'{type(fault).__name__}: {fault.strerror or fault})'])) from None
     if found:
         raise SoftwareDiffers(remedy(Path(tree_root) / RECORD, found))

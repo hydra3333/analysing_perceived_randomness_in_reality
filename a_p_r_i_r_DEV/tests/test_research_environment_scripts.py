@@ -71,12 +71,13 @@ class TheList(unittest.TestCase):
     def test_each_difference_is_named(self):
         the_list = {'python': '3.15.2', 'packages': {'numpy': '2.5.5', 'typing_extensions': '4.16.0',
                                                      'selenium': '4.54.0'}}
-        found = {'numpy': '2.5.3', 'typing-extensions': '4.16.0', 'pandas': '3.1.1'}
-        self.assertEqual(package_list.differences(the_list, found, '3.13.1'),
-                         ['Python 3.15.2: this environment runs 3.13.1', 'numpy 2.5.5: 2.5.3 is installed',
-                          'selenium 4.54.0: not installed'])
-        self.assertEqual(package_list.differences(the_list, {**found, 'numpy': '2.5.5', 'selenium': '4.54.0'},
-                                                  '3.15.2'), [], 'a package not on the list is no difference')
+        found = {'numpy': '2.5.3', 'typing-extensions': '4.16.0', 'pandas': '3.1.1', 'pip': '26.0'}
+        expected = ['Python 3.15.2: this environment runs 3.13.1', 'numpy 2.5.5: 2.5.3 is installed',
+                    'selenium 4.54.0: not installed', 'pandas 3.1.1: installed, not on the list']
+        self.assertEqual(package_list.differences(the_list, found, '3.13.1'), expected)
+        self.assertEqual(loaded(LIST_FILE).differences(the_list, found, '3.13.1'), expected, 'the installer\'s own')
+        exact = {'numpy': '2.5.5', 'typing-extensions': '4.16.0', 'selenium': '4.54.0', 'pip': '26.0'}
+        self.assertEqual(package_list.differences(the_list, exact, '3.15.2'), [], 'pip alone may be off the list')
 
 
 class CreateVenv(unittest.TestCase):

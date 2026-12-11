@@ -66,8 +66,9 @@ THE_LIST = {
 }
 # The words: those that bring the tree to the list (today's three names for one operation), and the check alone.
 WORDS_INSTALL, WORD_VERIFY = ('INSTALL_UPGRADE', 'INSTALL', 'UPGRADE'), 'VERIFY'
-# Installing tools pip brings with it: neither on the list nor counted as a difference.
-TOOLING = ('pip', 'setuptools', 'wheel')
+# The one package a new .venv brings with it that is neither on the list nor a difference: pip itself (Python's
+# venv installs only pip). Anything else installed and not on the list is a difference.
+TOOLING = ('pip',)
 # The tree: the folder this file lies in; its environment; where each run's record is written.
 TREE = Path(__file__).resolve().parent
 VENV = TREE / '.venv'
@@ -94,7 +95,8 @@ def installed() -> dict:
 
 def differences(the_list: dict, found: dict, python: str) -> list:
     """Each way in which an environment differs from the list, in plain words, for example
-    ['numpy 2.5.5: 2.5.3 is installed', 'selenium 4.54.0: not installed']; [] if none.
+    ['numpy 2.5.5: 2.5.3 is installed', 'selenium 4.54.0: not installed', 'pandas 3.1.1: installed, not on the
+    list']; [] if none.
     found: {canonical name: version}, as installed() gives it.  python: the version running, for example '3.15.2'."""
     lines = [] if python == the_list['python'] else [f'Python {the_list["python"]}: this environment runs {python}']
     for name, version in sorted(the_list['packages'].items(), key=lambda item: canonical(item[0])):
@@ -103,13 +105,9 @@ def differences(the_list: dict, found: dict, python: str) -> list:
             lines.append(f'{name} {version}: not installed')
         elif have != version:
             lines.append(f'{name} {version}: {have} is installed')
-    return lines
-
-
-def not_listed(the_list: dict, found: dict) -> list:
-    """The packages installed that the list does not name (pip's own tools aside), by name; said, not a failure."""
     listed = {canonical(name) for name in the_list['packages']} | set(TOOLING)
-    return sorted(name for name in found if name not in listed)
+    lines += [f'{name} {found[name]}: installed, not on the list' for name in sorted(found) if name not in listed]
+    return lines
 
 
 def same_folder(one, other) -> bool:
@@ -164,18 +162,22 @@ def main(arguments: list) -> int:
         failed += [f'inconsistent: {line}' for line in check.stdout.splitlines() if line.strip()] or [
             f'pip check ended with exit code {check.returncode}']
     freeze = subprocess.run([sys.executable, '-m', 'pip', 'freeze', '--all'], capture_output=True, text=True)
+    if freeze.returncode or not freeze.stdout.strip():
+        failed.append(f'pip freeze ended with exit code {freeze.returncode} and listed nothing: what is installed '
+                      f'could not be recorded')
     try:
         record = write_record(mode, freeze.stdout)
         say(f'Record of what is installed: {record.relative_to(TREE)}')
     except OSError as fault:
         failed.append(f'the record of what is installed could not be written ({type(fault).__name__}: {fault})')
-    for name in not_listed(THE_LIST, found):
-        say(f'also installed, not on the list: {name}')
     for line in failed:
         say(f'DIFFERENT: {line}')
     if failed:
         say(f'NOT AT THE LIST: {len(failed)} difference(s), named above. This is a failure, not done. Run this '
             f'script again (without VERIFY) to bring the tree to the list.')
+        if any(line.endswith('installed, not on the list') for line in failed):
+            say('A package not on the list is not removed by running this script again: delete the .venv folder, '
+                'then run create_venv.bat and this script.')
         return EXIT_NOT_AT_LIST
     say('SUCCESS: this .venv holds exactly the list.')
     return EXIT_AT_LIST

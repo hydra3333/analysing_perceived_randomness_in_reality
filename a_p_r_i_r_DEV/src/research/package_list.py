@@ -15,6 +15,11 @@ import re
 from importlib import metadata
 from pathlib import Path
 
+# The one package a new .venv brings with it that is neither on the list nor a difference: pip itself (Python's
+# venv installs only pip; the reviewer's B2-B02). Kept the same in the installer's own copy of this check.
+TOOLING = ('pip',)
+# The words that end the line of an installed package the list does not name.
+NOT_ON_LIST = 'installed, not on the list'
 # The file at a tree's root whose THE_LIST is the list, and the name of the literal in it.
 LIST_FILE_NAME = 'install_upgrade_dependencies_into_venv.py'
 LIST_NAME = 'THE_LIST'
@@ -64,8 +69,8 @@ def installed() -> dict:
 
 def differences(the_list: dict, found: dict | None = None, python: str | None = None) -> list:
     """Each way in which an environment differs from the list, in plain words, for example
-    ['numpy 2.5.5: 2.5.3 is installed', 'scipy 1.18.1: not installed']; [] if none. A package installed but not
-    on the list is not a difference. found: {canonical name: version} (default: the Python running now).
+    ['numpy 2.5.5: 2.5.3 is installed', 'scipy 1.18.1: not installed', 'pandas 3.1.1: installed, not on the
+    list']; [] if none. Only pip may be installed without being on the list (TOOLING). found: {canonical name: version} (default: the Python running now).
     python: its version (default: the Python running now)."""
     found = installed() if found is None else found
     python = platform.python_version() if python is None else python
@@ -76,4 +81,6 @@ def differences(the_list: dict, found: dict | None = None, python: str | None = 
             lines.append(f'{name} {version}: not installed')
         elif have != version:
             lines.append(f'{name} {version}: {have} is installed')
+    listed = {canonical(name) for name in the_list['packages']} | set(TOOLING)
+    lines += [f'{name} {found[name]}: {NOT_ON_LIST}' for name in sorted(found) if name not in listed]
     return lines

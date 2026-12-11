@@ -8,6 +8,7 @@ import json
 import shutil
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import research_fixtures as fx
 from research import code_identity, installed_record
@@ -45,6 +46,19 @@ class TheInstalledRecord(fx.JobCase):
         self.assertEqual(sorted(record['methods']), ['E_901/TOY_A_V1', 'E_901/TOY_B_V1'])
         self.assertEqual(record['release'], {'name': 'RELEASE_3900X_20261214_101500', 'zip_sha256': 'ab' * 32})
         self.assertTrue((tree / installed_record.RECORD).read_bytes().endswith(b'}\r\n'))
+
+    def test_software_that_cannot_be_read_is_the_same_stop_naming_it(self):
+        tree = self.recorded_tree()
+        fault = PermissionError(13, 'Permission denied', str(tree / 'src' / 'research' / 'job.py'))
+        with mock.patch.object(installed_record, 'parts_now', mock.Mock(side_effect=fault)):
+            text = self.stopped(tree)
+        self.assertIn('the software could not be read', text)
+        self.assertIn('job.py: PermissionError: Permission denied', text)
+
+    def test_the_example_settings_file_is_shipped_and_approved_but_never_the_trees_own_settings(self):
+        from tree_parts import ROOT_FILES
+        self.assertIn('ENVIRONMENT.example.ini', ROOT_FILES)
+        self.assertNotIn('ENVIRONMENT.ini', ROOT_FILES)
 
     def test_a_record_missing_or_unreadable_is_a_stop(self):
         tree = self.recorded_tree()
