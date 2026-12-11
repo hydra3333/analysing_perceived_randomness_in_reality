@@ -21721,3 +21721,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stored research is still the RAT-158 engine's (nothing has run in DEV since the pull); its settings are in the
   earlier form, which every new command refuses, so the new `ENVIRONMENT.ini` comes first, then `Backup.bat`.
 - Next numbers: EX_334 (Claude's); entry 1028; RAT-166; task T050.
+
+## 1028. 11 December 2026, 21:40 - RAT-166: one full DEV SAME proof; MEASURE kept; DEV untouched since the pull
+
+- **RAT-166 (the owner, 21:40): one full, backed-up DEV SAME proof replaces S8 v0.5 section 3's scratch SAME
+  followed by the DEV SAME.** Every criterion and the five allowances are unchanged; nothing is widened. Asked by
+  Claude on the reviewer's recommendation (entry 1027). S8's reissue (with the RAT-164 documents) says so.
+- **MEASURE kept (the owner, 21:40):** the reporting part changed in B1, so manual 6.3 step 6 is done after the
+  proof, the same day; it decides nothing.
+- **DEV's state (the owner, 21:40):** nothing has run in the real DEV tree since he pulled for T048 and T049: its
+  tracked software is B1's (`c39c9798`), its stored research, results and records are as the RAT-158 build's last
+  job left them, its `ENVIRONMENT.ini` is in the earlier form and its `.venv` the old installer's.
+- **So the proof's baseline (Claude):** a new `ENVIRONMENT.ini` first (every new command refuses the earlier form),
+  then `Backup.bat` (it needs only the settings, DEV's Python and the lock), which backs up the still-old stored
+  research; it does not claim to hold the old software (that is in Git). Existing backups are kept, untouched. Then
+  `.venv` rebuilt to THE_LIST, `Make_Installable.bat INFRA` (flag committed), the job, the comparison, MEASURE.
+  The steps are given to the owner one at a time, each on his GO, after the RAT-164 documents.
+- Next numbers: EX_334 (Claude's); entry 1029; RAT-167; task T050.

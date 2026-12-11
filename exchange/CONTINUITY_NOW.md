@@ -118,4 +118,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1028; RAT-166; task T050 (T049 accepted, 1027; the RAT-164 documents next).
+Next: EX_334 (Claude's); entry 1029; RAT-167; task T050 (RAT-166 one DEV proof, 1028; the RAT-164 documents next).
