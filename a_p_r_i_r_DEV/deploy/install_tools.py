@@ -1,59 +1,41 @@
-"""DEV's commands that put software into another tree: "create tree" and "install".
+"""The plan of an install: what differs between DEV's approved software and a destination's.
 
 What this file is for
-    Create_Tree.bat QA|PROD
-        makes a new tree in a folder that is absent or empty: copies DEV's flagged software (the infrastructure
-        and every method that is flagged and not retired) and DEV's accepted results, and writes the new tree's
-        settings file last, so that a half-made folder is not a tree and runs nothing. The owner then builds
-        the new tree's Python environment and runs its research job.
-    Install.bat QA|PROD [--show]
-        works out what differs between DEV's flagged software and the destination's (the plan), backs the
-        destination up, replaces the infrastructure if it is flagged and differs, replaces or adds every flagged
-        method that differs or is missing, and then runs the destination's own research job (results updater
-        left out) under the lock it already holds; that job makes again whatever the new software changes.
-        A method the destination has and DEV does not is left alone. --show prints the plan and changes nothing.
+    plan_install works out what differs between DEV's flagged software and a destination's (the plan): the
+    infrastructure if it is flagged and differs; every flagged method that differs or is missing. A flag
+    (I_AM_INSTALLABLE) that is missing or older than its files installs nothing: the part is named and left alone.
+    A helper file several methods share is brought only if every method of the destination that uses it is
+    installed with it; otherwise the methods that need the changed file are named and not installed, so that no
+    method ever ends up as a mix of files that was never flagged. A method the destination has and DEV does not is
+    left alone. None of the three small files beside a method is copied. describe says the plan; apply_plan carries
+    it out.
 
-    A flag (I_AM_INSTALLABLE) that is missing or older than its files installs nothing: the part is named and
-    left alone. A helper file several methods share is brought only if every method of the destination that
-    uses it is installed with it; otherwise the methods that need the changed file are named and not installed,
-    so that no method ever ends up as a mix of files that was never flagged (a method folder of the destination
-    that fails its checks there is looked at too, by its declaration). None of the three small files
-    beside a method is copied: the destination's own stay, and its job writes its own IN_PLACE_SINCE.
-
-Which part of the scheme it carries out
-    exchange/Claude_The_Simple_Scheme_v0_2_20261126.md sections 3, 3.1 rule 3, 4 and 6 (Create_Tree, Install).
+    The commands that used it (Create_Tree.bat and Install.bat) were removed with the settings form of the
+    integrated design (S6 v0.3 section 1: a tree's settings no longer name the other trees). The planner is kept
+    for the release and its receiver (S7, build stage B2), which move it into the installer folder.
 
 Which of the project's own modules it uses
-    tree_parts                 files, copying, the other tree's identity, locks, the backup first, the job
+    tree_parts                 files, copying, the paths of the infrastructure and of a method
     dev_tools                  infrastructure_fingerprints: what the infrastructure's flag vouches for
     research.variant_folders   find_variants: methods, their declarations and fingerprints
     research.method_flags      the flags' state; the names of the three small files
     research.code_identity     the engine's and the updater's files and fingerprints
-    research.settings          settings_text, read_settings
-    research.windows_text      windows_lines: the settings file is written with CRLF line ends
 
 What uses it
-    deploy/dev_command.py (the program behind Create_Tree.bat and Install.bat), and the tests.
+    The tests; the receiver (S7).
 """
 from __future__ import annotations
 
-import contextlib
 import json
-import os
 import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import tree_parts
 from dev_tools import infrastructure_fingerprints
-from research import backup as backups
 from research import code_identity, method_flags
-from research.settings import SETTINGS_FILE_NAME, read_settings, settings_text
-from research.tree_lock import EXIT_LOCK_KEPT
-from research.variant_folders import DECLARATION_NAME, VariantRefused, find_variants
-from research.windows_text import say_line, text_of, windows_lines
-from tree_parts import (EXIT_DONE, EXIT_NOT_CLEAN, METHODS_FOLDER, SOURCE_DATA, CommandFailed, CommandRefused,
-                        copy_file, differing, files_under, infrastructure_paths, method_paths)
+from research.variant_folders import DECLARATION_NAME, find_variants
+from research.windows_text import text_of
+from tree_parts import METHODS_FOLDER, copy_file, differing, infrastructure_paths, method_paths
 
 # The roles a tree made by Create_Tree, or installed into, can have. (DEV is where they are made from.)
 OTHER_ROLES = ('QA', 'PROD')
@@ -253,158 +235,3 @@ def apply_plan(dev: Path, target: Path, plan: Plan) -> None:
                 item.unlink()
         for relative in differing(dev, target, method_paths(step.variant)):
             copy_file(dev, target, relative)
-
-
-def install(settings, role: str, *, show: bool, moment, say=say_line, run_job=tree_parts.run_job_of,
-            backup=backups.make_backup) -> int:
-    """Install.bat: install DEV's flagged software into another tree, then run that tree's own job.
-
-    settings: DEV's settings.  role: 'QA' or 'PROD'.  show: print the plan and change nothing.
-    moment: the present time on the PC's clock.  say: prints one line.
-    run_job, backup: the destination's job and the backup before the install (a test passes its own).
-    Returns EXIT_DONE; EXIT_NOT_CLEAN if the software was installed but the destination's job did not finish
-    cleanly. Refuses (CommandRefused, SettingsRefused, LaunchRefused) before anything is changed; raises
-    CommandFailed if the copy itself did not finish.
-    """
-    if role not in OTHER_ROLES:
-        raise CommandRefused(f'Install.bat installs into QA or PROD; "{role}" is neither. For example: Install.bat QA')
-    theirs = tree_parts.other_tree(settings, role)
-    dev, target = settings.tree_root, theirs.tree_root
-    with contextlib.ExitStack() as stack:
-        locks = tree_parts.lock_trees(stack, (settings, theirs), 'install --show' if show else 'install',
-                                      moment.strftime('%Y-%m-%d %H:%M'))
-        plan = plan_install(dev, target)
-        say(f'INSTALL from DEV ({dev}) into the {role} tree ({target}):')
-        for line in describe(plan, role):
-            say(line)
-        if show:
-            say('--show: nothing was changed.')
-            return EXIT_DONE
-        if not plan.anything:
-            return EXIT_DONE
-        tree_parts.require_python(theirs)
-        made = tree_parts.back_up_first(theirs, 'before install', moment, say, backup)
-        try:
-            apply_plan(dev, target, plan)
-            if plan_install(dev, target).anything:
-                raise CommandFailed('after the copy the destination still differs from what was to be installed')
-        except (OSError, CommandFailed) as fault:
-            raise CommandFailed(
-                f'THE INSTALL DID NOT FINISH ({type(fault).__name__}: {fault}). The {role} tree may hold some new '
-                f'files and some old ones, and its job was not run. When the cause is put right, run Install.bat '
-                f'{role} again: it copies whatever still differs. Or put the tree back as it was: Restore.bat '
-                f'{role} {made.name}') from None
-        say(f'Installed into the {role} tree: {len(plan.infrastructure)} infrastructure files, '
-            f'{len(plan.steps)} methods.')
-        code = run_job(theirs, locks[role].key, say)
-        if code == EXIT_LOCK_KEPT:
-            locks[role].keep()
-            say(f'The {role} tree\'s job could not prove that its worker processes ended (see above), so this '
-                f'command keeps its lock on that tree too. When Task Manager shows none of them running, remove '
-                f'{theirs.tree_root / "records" / "TREE.lock"} by hand.')
-    if code != 0:
-        say(f'The software is installed, but the {role} tree\'s job did not finish cleanly (exit code {code}): see '
-            f'what it printed above. When the cause is put right, run Run_Research.bat --no-update in {target}.')
-        return EXIT_NOT_CLEAN
-    say(f'Install finished: the {role} tree has the software and its results are up to date with it.')
-    return EXIT_DONE
-
-
-def check_place_for_a_new_tree(target: Path, role: str) -> None:
-    """Refuse (CommandRefused) unless the folder for a new tree is absent (its parent being a folder) or is an
-    empty folder: a tree is created nowhere else (rule 3)."""
-    if target.exists():
-        if not target.is_dir() or any(target.iterdir()):
-            raise CommandRefused(
-                f'{target} already holds something. A tree is created only into a folder that is absent or empty; '
-                f'nothing was changed. If that folder is a {role} tree, use Install.bat; if it is the rest of a '
-                f'creation that did not finish, delete it by hand and run Create_Tree.bat {role} again.')
-    elif not target.parent.is_dir():
-        raise CommandRefused(f'{target.parent} does not exist, so {target} cannot be made in it. Nothing was '
-                             f'changed. Make that folder (or correct the {role} tree_root in the settings file).')
-
-
-def choose_for_a_new_tree(dev: Path, say) -> list:
-    """Which of DEV's methods go into a new tree: those flagged as they now stand and not retired. Every other
-    method is named with the reason. Returns their Variants. Refuses (CommandRefused) if the infrastructure is
-    not flagged as it now stands, no method is, or DEV holds no accepted results."""
-    state = method_flags.installable_state(dev / 'src', infrastructure_fingerprints(dev))
-    if state != method_flags.FLAGGED:
-        raise CommandRefused(f'in DEV the infrastructure is {state}, so there is no engine to give the new tree. '
-                             f'Nothing was changed. Run Make_Installable.bat ALL INFRA first.')
-    variants, refused = find_variants(dev / METHODS_FOLDER)
-    chosen = []
-    for variant in variants:
-        state = flag_state(variant)
-        if (variant.folder / method_flags.RETIRED_NAME).exists():
-            say(f'  not copied: {variant.identity}: it is retired in DEV.')
-        elif state != method_flags.FLAGGED:
-            say(f'  not copied: {variant.identity}: in DEV it is {state}; Make_Installable.bat makes the flag.')
-        else:
-            chosen.append(variant)
-    for name, why in refused:
-        say(f'  not copied: {name}: its folder in DEV fails its checks: {why}')
-    if not chosen:
-        raise CommandRefused('no method is flagged in DEV, so the new tree would have nothing to run. Nothing was '
-                             'changed. Run Make_Installable.bat ALL INFRA first.')
-    if not files_under(dev / SOURCE_DATA):
-        raise CommandRefused(f'DEV holds no accepted results ({dev / SOURCE_DATA} is absent or empty), so there '
-                             f'are none to give the new tree. Nothing was changed.')
-    return chosen
-
-
-def copy_and_check_new_tree(dev: Path, target: Path, chosen: list) -> tuple:
-    """Copy the infrastructure, the chosen methods and the accepted results into the new tree's folder, then
-    check the copy: the engine's and the updater's fingerprints and every method's are DEV's, and the results
-    are the same bytes. Returns (number of software files, number of results files).
-    Raises OSError or CommandFailed if anything could not be copied or the check fails."""
-    software = sorted(set(infrastructure_paths(dev)) | {path for variant in chosen for path in method_paths(variant)})
-    data = [f'{SOURCE_DATA}/{name}' for name in files_under(dev / SOURCE_DATA)]
-    target.mkdir(exist_ok=True)
-    for relative in software + data:
-        copy_file(dev, target, relative)
-    copied, refused = find_variants(target / METHODS_FOLDER)
-    same_methods = ({variant.identity: variant.fingerprint for variant in copied}
-                    == {variant.identity: variant.fingerprint for variant in chosen})
-    if (refused or not same_methods or differing(dev, target, software + data)
-            or code_identity.infrastructure_fingerprint(target) != code_identity.infrastructure_fingerprint(dev)
-            or code_identity.updater_fingerprint(target) != code_identity.updater_fingerprint(dev)
-            or code_identity.reporting_fingerprint(target) != code_identity.reporting_fingerprint(dev)):
-        raise CommandFailed('the copy does not match DEV when read back')
-    return len(software), len(data)
-
-
-def create_tree(settings, role: str, *, moment, say=say_line) -> int:
-    """Create_Tree.bat: make a new QA or PROD tree from DEV's flagged software and accepted results.
-
-    settings: DEV's settings.  role: 'QA' or 'PROD'.  moment: the present time on the PC's clock.
-    say: prints one line.
-    Returns EXIT_DONE. Refuses (CommandRefused, LaunchRefused) before anything is changed; raises CommandFailed
-    if the copy did not finish (the folder then holds no settings file, so it is not a tree).
-    """
-    if role not in OTHER_ROLES:
-        raise CommandRefused(f'Create_Tree.bat makes a QA or a PROD tree; "{role}" is neither. For example: '
-                             f'Create_Tree.bat QA')
-    dev, target = settings.tree_root, settings.places[role].tree_root
-    check_place_for_a_new_tree(target, role)
-    with contextlib.ExitStack() as stack:
-        tree_parts.lock_trees(stack, (settings,), 'create tree', moment.strftime('%Y-%m-%d %H:%M'))
-        say(f'CREATE the {role} tree at {target}, from DEV ({dev}):')
-        chosen = choose_for_a_new_tree(dev, say)
-        try:
-            software, data = copy_and_check_new_tree(dev, target, chosen)
-            unfinished = target / (SETTINGS_FILE_NAME + tree_parts.UNFINISHED_SUFFIX)
-            unfinished.write_bytes(windows_lines(settings_text(role, settings.places)).encode('utf-8'))
-            os.replace(unfinished, target / SETTINGS_FILE_NAME)
-            read_settings(target, must_be=role)
-        except (OSError, ValueError, CommandFailed, VariantRefused) as fault:
-            raise CommandFailed(
-                f'THE TREE WAS NOT CREATED ({type(fault).__name__}: {fault}). {target} may hold part of a copy; '
-                f'unless it holds a settings file it is not a tree and nothing runs in it. Delete that folder by '
-                f'hand, put the cause right, and run Create_Tree.bat {role} again.') from None
-    say(f'  copied: the infrastructure and {len(chosen)} methods ({software} files), and DEV\'s accepted results '
-        f'({data} files). The settings file was written last.')
-    say(f'The {role} tree is created. It has no Python environment and no results of its own yet. Next, in '
-        f'{target}: run create_venv.bat, then install_upgrade_dependencies_into_venv.bat, then Run_Research.bat '
-        f'--no-update (its first job computes everything, which takes a while).')
-    return EXIT_DONE

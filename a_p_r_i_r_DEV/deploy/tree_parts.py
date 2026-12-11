@@ -1,15 +1,14 @@
-"""What a tree's software and data are as files, and the steps DEV's cross-tree commands share.
+"""What a tree's software and data are as files, and the steps an install shares.
 
 What this file is for
-    DEV has five commands that touch another tree: Create_Tree, Install, Retire, Copy_From_PROD and Restore
-    (deploy/install_tools.py and deploy/tree_tools.py). They all need the same few things, which are here:
-      - which files are a tree's infrastructure (the engine, the updater and the launchers at the tree's root)
-        and which files are one method (its own files and the helper files it lists);
-      - copying a file so that it is whole or absent, and telling which files differ between two trees;
-      - reading another tree's own settings before touching it (rule 3), taking the locks of every tree a
-        command touches, the backup made before a replacement, and starting a tree's own research job under the
-        lock the command already holds.
-    Nothing here decides anything about methods or results.
+    The few things the plan of an install (deploy/install_tools.py), DEV's tools and, later, the release and its
+    receiver (S7, build stage B2) need: which files are a tree's infrastructure (the engine, the updater and the
+    launchers at the tree's root) and which files are one method (its own files and the helper files it lists);
+    copying a file so that it is whole or absent, and telling which files differ between two trees; the backup
+    made before a replacement; and starting a tree's own research job under the lock a command already holds, and
+    waiting for it without ever ending it. Nothing here decides anything about methods or results. (DEV's five
+    cross-tree commands, which also read other trees' settings and took their locks, were removed with the
+    settings form of the integrated design, S6 v0.3 section 1.)
 
 Which part of the scheme it carries out
     exchange/Claude_The_Simple_Scheme_v0_2_20261126.md section 3.1 rule 3, section 6 (the last paragraph: every
@@ -18,13 +17,12 @@ Which part of the scheme it carries out
     replaced).
 
 Which of the project's own modules it uses
-    research.settings       the settings of this tree and of the others; same_places
-    research.tree_lock      enter_tree, tree_lock
+    research.settings       a tree's settings
     research.backup         make_backup, BackupFailed
     research.code_identity  the engine's and the updater's files
 
 What uses it
-    deploy/install_tools.py, deploy/tree_tools.py and the tests.
+    deploy/install_tools.py, deploy/dev_tools.py and the tests.
 """
 from __future__ import annotations
 
@@ -35,9 +33,8 @@ import subprocess
 from pathlib import Path
 
 from research import backup as backups
-from research import code_identity, installed_record
-from research.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, TreeSettings, same_places
-from research.tree_lock import enter_tree, tree_lock
+from research import code_identity
+from research.settings import TreeSettings
 
 # The files every tree has at its root: the launchers, each a BAT with its Python program beside it (S1 section 1;
 # the owner, entries 945 and 946), the environment scripts and the operations manual (its one master is DEV's;
@@ -134,39 +131,6 @@ def method_paths(variant) -> list:
     return [f'{METHODS_FOLDER}/{path}' for path, _ in variant.fingerprint_lines]
 
 
-def has_tree(settings: TreeSettings, role: str) -> bool:
-    """True if a tree of this role exists where the settings say: its folder holds a settings file."""
-    return (settings.places[role].tree_root / SETTINGS_FILE_NAME).is_file()
-
-
-def other_tree(settings: TreeSettings, role: str) -> TreeSettings:
-    """Before a command reads from or writes into another tree (rule 3): read that tree's own settings, require
-    the role meant, check its working folders, and require that its file names the same places as this tree's.
-
-    settings: this tree's settings.  role: the other tree's role, for example 'QA'.
-    Returns the other tree's settings. Refuses (SettingsRefused, LaunchRefused) if there is no tree there, it is
-    not the tree meant, or the two settings files disagree about where the trees and their backups are.
-    """
-    theirs = enter_tree(settings.places[role].tree_root, must_be=role)
-    if not same_places(settings, theirs):
-        raise SettingsRefused(
-            f'{theirs.tree_root / SETTINGS_FILE_NAME} and {settings.tree_root / SETTINGS_FILE_NAME} do not name '
-            f'the same folders for the three trees and their backups. Nothing is done. Correct one of them by '
-            f'hand, so that both say the same.')
-    return theirs
-
-
-def lock_trees(stack, trees, purpose: str, when: str) -> dict:
-    """Take the lock of every tree a command touches, in the order DEV, QA, PROD; they are released when the
-    stack closes.
-
-    stack: a contextlib.ExitStack.  trees: the TreeSettings of the trees.  purpose, when: for the lock files.
-    Returns {role: the lock}. Refuses (LaunchRefused) if one is held; those already taken are released.
-    """
-    return {tree.role: stack.enter_context(tree_lock(tree.tree_root, purpose, when))
-            for tree in sorted(trees, key=lambda tree: ROLES.index(tree.role))}
-
-
 def back_up_first(settings: TreeSettings, why: str, moment, say, backup=backups.make_backup) -> Path:
     """The backup made before a replacement. If it cannot be made the command stops before it replaces anything
     (scheme section 7).  settings: the tree to back up.  why: for the file's name, for example 'before install'.
@@ -196,13 +160,6 @@ def run_job_of(settings: TreeSettings, key: str, say) -> int:
     settings: the tree.  key: the key of the lock held on it (research/tree_lock.py).  say: prints one line.
     What the job prints appears as it runs. Returns the job's exit code (0 finished, 1 not cleanly, 2 refused).
     """
-    if settings.role in installed_record.ROLES_WITH_A_RECORD:
-        # Until S7's receiver replaces Install.bat and Copy_From_PROD.bat (build stage B2), these commands write the
-        # installed record S1 section 4 checks, from the software they have just put in place, each part of which
-        # they checked against DEV's approval first; otherwise the tree's own job would stop at its start.
-        installed_record.write_record(settings.tree_root, installed_record.record_of(
-            settings.tree_root, f'{settings.role} software put in place by today\'s cross-tree command', '',
-            installed_record.methods_now(settings.tree_root)))
     command = [str(settings.python), '-I', '-B', '-u', str(settings.tree_root / 'src' / 'research_command.py'),
                'research', '--no-update', '--under-lock', key]
     say(f'Now the {settings.role} tree\'s own research job (results updater left out), under the lock held:')

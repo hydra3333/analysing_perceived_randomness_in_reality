@@ -48,9 +48,7 @@ class AMovedTree(fx.JobCase):
         before = {path.relative_to(reports_folder(tree)).as_posix(): path.read_bytes()
                   for path in (reports_folder(tree) / ranking_reports.RANKINGS_FOLDER).rglob('*') if path.is_file()}
         moved = tree.with_name(tree.name.replace('tree', 'moved'))
-        shutil.move(str(tree), str(moved))
-        settings = fx.settings_text('DEV', fx.places_around(moved, 'DEV'))
-        (moved / 'ENVIRONMENT.ini').write_text(settings, encoding='utf-8')
+        shutil.move(str(tree), str(moved))                  # its settings name no folder: nothing to rewrite
         code, said = run_reports(moved, (fx.GAME,))
         self.assertEqual(code, report_job.EXIT_DONE, said)
         self.assertFalse(any('stale' in line for line in said), said)

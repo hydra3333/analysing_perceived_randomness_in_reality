@@ -12,12 +12,17 @@ import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import sys
+
 import research_fixtures as fx
-import tree_fixtures as tf                                  # puts deploy on the import path; MOMENT
-import compare_science_with_backup as proof                 # noqa: E402
+
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'deploy')]
+import compare_science_with_backup as proof                 # noqa: E402  (after the path line above)
 from research import backup, method_flags, research_job, science_identity     # noqa: E402
 from research.settings import read_settings                 # noqa: E402
 
+# The time a backup is made at in these tests.
+MOMENT = datetime(2026, 12, 1, 20, 10, 12)
 # A time after the fixed time of fx.run_job, for a job that makes everything again later.
 LATER = fx.FIXED_TIME + timedelta(days=1)
 # The two toy methods of every tree here.
@@ -58,7 +63,7 @@ class ProofCase(fx.JobCase):
 
     def back_up(self) -> Path:
         """Make a backup of the tree as Backup.bat does. Returns its path."""
-        return backup.make_backup(read_settings(self.dev), 'on demand', tf.MOMENT)
+        return backup.make_backup(read_settings(self.dev), 'on demand', MOMENT)
 
     def compare(self, backup_path) -> tuple:
         """Run the comparison. Returns (exit code, the lines it said)."""
@@ -440,11 +445,12 @@ class ItRefusesWhatItCannotCompare(ProofCase):
         lock.write_text('a research job', encoding='ascii')
         self.assert_refused(made, 'a command is running')
 
-    def test_a_backup_of_another_tree_is_refused(self):
-        other = self.tree(name='other')
-        self.assertEqual(fx.run_job(other)[0], 0)
-        made = backup.make_backup(read_settings(other), 'on demand', tf.MOMENT)
-        self.assert_refused(made, 'not of the DEV tree')
+    def test_a_backup_of_a_tree_of_another_role_is_refused(self):
+        # The role is read from the settings file inside the backup, in either form (S8 v0.5 section 3); there is
+        # no tree identity to compare (REQ-29).
+        other = self.tree(name='other', role='QA')
+        made = backup.make_backup(read_settings(other), 'on demand', MOMENT)
+        self.assert_refused(made, 'is not the backup of a DEV tree (its settings file names the role QA)')
 
     def test_a_backup_that_is_not_there_is_refused(self):
         self.assert_refused('DEV_20261201_201012_nothing.zip', 'was not found')

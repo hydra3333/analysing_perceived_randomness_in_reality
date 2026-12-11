@@ -67,6 +67,18 @@ class TheStart(fx.JobCase):
         self.assertEqual(code, 0, said)
         self.assertTrue(said[0].startswith('WARNING W6: the environment was not checked: '), said)
 
+    def test_settings_written_for_another_pc_are_warned_of_at_once_and_at_the_end_never_refused(self):
+        tree = fx.make_tree(self.root / 'p')
+        (tree / 'ENVIRONMENT.ini').write_text(fx.settings_text('DEV', fx.backup_place(tree, 'DEV'), pc='OTHERPC'),
+                                              encoding='utf-8')
+        for command in ('update', 'backup'):
+            with self.subTest(command):
+                code, said, started = self.run_command(tree, command)
+                self.assertEqual(code, 0, said)
+                self.assertTrue(said[0].startswith('WARNING W6: this tree\'s ENVIRONMENT.ini was written for the PC '
+                                                   '"OTHERPC"'), said)
+                self.assertEqual(said[-1], said[0], 'said again at the end')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -430,26 +430,20 @@ class TheWords(unittest.TestCase):
 
 SETTINGS = '''[environment]
 role = DEV
-{extra}
-[DEV]
-tree_root = {root}/t_DEV
 backup_root = {root}/b/DEV
-[QA]
-tree_root = {root}/t_QA
-backup_root = {root}/b/QA
-[PROD]
-tree_root = {root}/t_PROD
-backup_root = {root}/b/PROD
+pc = SOMEPC
+{extra}
 '''
 
 
 class TheSetting(unittest.TestCase):
-    """3: spread auto, off, absent or refused; both origins; settings_text unchanged."""
+    """3: spread auto, off, absent or refused; both origins."""
 
     def read(self, extra: str):
         with tempfile.TemporaryDirectory() as folder:
-            return settings.settings_from_text(SETTINGS.format(extra=extra, root=Path(folder).resolve().as_posix()),
-                                               Path('ENVIRONMENT.ini'))
+            root = Path(folder).resolve()
+            return settings.settings_from_text(SETTINGS.format(extra=extra, root=root.as_posix()),
+                                               Path('ENVIRONMENT.ini'), root / 't_DEV')
 
     def test_the_values(self):
         absent = self.read('')
@@ -468,12 +462,6 @@ class TheSetting(unittest.TestCase):
                     self.read(f'spread = {word}')
                 self.assertIn('ENVIRONMENT.ini [environment] spread: "' + word + '" is not one of auto or off',
                               str(refusal.exception))
-
-    def test_settings_text_writes_neither_line(self):
-        places = {role: settings.TreePlace(Path(f'/x/t_{role}'), Path(f'/x/b/{role}')) for role in settings.ROLES}
-        text = settings.settings_text('QA', places)
-        self.assertNotIn('spread', text)
-        self.assertNotIn('workers', text)
 
 
 class TheLatch(unittest.TestCase):

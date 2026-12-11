@@ -138,15 +138,18 @@ def run_command(arguments) -> int:
         print(f'REFUSED: the Python running is {sys.prefix}, but this tree\'s own environment is '
               f'{settings.venv_dir}. Start the command with the launcher in the tree\'s own folder.')
         return EXIT_BAD_COMMAND
-    warnings = []
+    warnings = [f'{W6}{settings.other_pc()}'] if settings.other_pc() else []    # step 1: another PC (S6 section 1)
+    for line in warnings:
+        print(line)
     if arguments[0] != COMMAND_WITHOUT_DEFINITIONS:         # a backup makes steps 1 to 3 only
         refusal = installed_refusal(settings.role)
         if refusal is not None:
             print(refusal)
             return EXIT_BAD_COMMAND
-        warnings = environment_warnings()
-        for line in warnings:
+        found = environment_warnings()
+        for line in found:
             print(line)
+        warnings += found
         refusal = definitions_refusal()
         if refusal is not None:
             print(f'REFUSED: {refusal}')

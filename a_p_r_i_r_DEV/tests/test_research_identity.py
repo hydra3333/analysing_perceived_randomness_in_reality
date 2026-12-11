@@ -2,12 +2,11 @@
 own fingerprint.
 
 Each test is named for the rule it proves and plants the fault that rule must catch.
-(The simple scheme v0.2 sections 3.1 and 4.)
+(The simple scheme v0.2 section 4; the settings file: the integrated design, S6 v0.3 section 1.)
 """
 import configparser
 import hashlib
 import json
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,117 +18,99 @@ TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
 
 
 class SettingsFile(unittest.TestCase):
-    """Scheme section 3.1: one file of the same form in every tree, and the four rules by which a folder is, or
-    is not, the tree its file says."""
+    """The settings file in the form of the integrated design (S6 v0.3 section 1): the role, the backup folder and
+    the PC; no tree's folder; the folder's name ends in the role; the backup and transfer folders outside the tree;
+    the earlier form refused; another PC a warning, never a refusal."""
 
     def setUp(self):
-        """An invented QA tree in a temporary folder, with the places of the two other trees beside it."""
+        """An invented QA tree in a temporary folder."""
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
         self.tree = fixtures.make_tree(Path(self.folder.name) / 'research_QA', role='QA')
-        self.places = fixtures.places_around(self.tree, 'QA')
+        self.backups = fixtures.backup_place(self.tree, 'QA')
 
-    def write(self, role: str = 'QA', tree: Path | None = None, **changed) -> None:
-        """Write the tree's settings file again with one or more places changed: write(PROD=(tree, backups))."""
-        places = {**self.places, **changed}
-        ((tree or self.tree) / 'ENVIRONMENT.ini').write_text(fixtures.settings_text(role, places), encoding='utf-8')
+    def write(self, **lines) -> None:
+        """Write the tree's settings file with its usual lines, each given one replacing it (None leaves it out)."""
+        values = {'role': 'QA', 'backup_root': self.backups, 'pc': settings.pc_name(), **lines}
+        text = '[environment]\n' + ''.join(f'{key} = {value}\n' for key, value in values.items() if value is not None)
+        (self.tree / 'ENVIRONMENT.ini').write_text(text, encoding='utf-8')
 
-    def edit(self, old: str, new: str) -> None:
-        """Replace one piece of text in the tree's settings file."""
-        path = self.tree / 'ENVIRONMENT.ini'
-        text = path.read_text(encoding='utf-8')
-        self.assertIn(old, text)
-        path.write_text(text.replace(old, new), encoding='utf-8')
+    def refused(self, pattern: str, folder: Path | None = None, **read) -> None:
+        """Reading the tree's settings is refused with words matching the pattern."""
+        with self.assertRaisesRegex(settings.SettingsRefused, pattern):
+            settings.read_settings(folder or self.tree, **read)
 
-    def test_a_valid_file_gives_this_trees_role_and_the_places_of_all_three_trees(self):
+    def test_a_valid_file_gives_this_trees_role_its_folder_its_backups_and_its_pc(self):
         read = settings.read_settings(self.tree)
-        self.assertEqual((read.role, read.tree_root, read.backup_root), ('QA', self.tree, self.places['QA'][1]))
-        self.assertEqual(read.venv_dir, self.tree / '.venv')
-        self.assertEqual({role: (place.tree_root, place.backup_root) for role, place in read.places.items()},
-                         self.places)
+        self.assertEqual((read.role, read.tree_root, read.backup_root, read.transfer_root, read.instance, read.pc),
+                         ('QA', self.tree, self.backups, None, None, settings.pc_name()))
+        self.assertIsNone(read.other_pc())
 
     def test_the_tracked_example_has_the_same_form(self):
-        example = configparser.ConfigParser(interpolation=None)
-        example.read_string((TREE_OF_THIS_FILE / settings.EXAMPLE_FILE_NAME).read_text(encoding='ascii'))
-        self.assertEqual(example.sections(), ['environment', 'DEV', 'QA', 'PROD'])
-        self.assertEqual(example['environment']['role'], 'DEV')
-        for role in settings.ROLES:
-            self.assertEqual(sorted(example[role]), ['backup_root', 'tree_root'])
-            self.assertTrue(example[role]['tree_root'].endswith(role), 'a tree\'s folder name ends with its role')
+        text = (TREE_OF_THIS_FILE / settings.EXAMPLE_FILE_NAME).read_bytes().decode('ascii')
+        parser = configparser.ConfigParser(interpolation=None, delimiters=('=',), strict=True)
+        parser.read_string(text)
+        self.assertEqual(parser.sections(), ['environment'])
+        self.assertEqual(sorted(parser['environment']), ['backup_root', 'pc', 'role'])
+        self.assertEqual(settings.role_of_text(text, 'example'), 'DEV')
 
     def test_a_folder_without_a_settings_file_is_not_a_tree(self):
         (self.tree / 'ENVIRONMENT.ini').unlink()
-        with self.assertRaisesRegex(settings.SettingsRefused, 'no settings file here, so this folder is not a tree'):
-            settings.read_settings(self.tree)
+        self.refused('there is no settings file here, so this folder is not a tree')
 
-    def test_a_missing_key_or_section_refuses_naming_file_section_and_key(self):
-        self.edit(f'backup_root = {self.places["PROD"][1]}\n', '')
-        with self.assertRaisesRegex(settings.SettingsRefused, r'ENVIRONMENT\.ini \[PROD\] backup_root: this setting is missing'):
-            settings.read_settings(self.tree)
+    def test_a_missing_key_refuses_naming_it(self):
+        for key in ('role', 'backup_root', 'pc'):
+            with self.subTest(key):
+                self.write(**{key: None})
+                self.refused(rf'\[environment\] {key}: this setting is missing')
+
+    def test_an_unknown_role_or_a_bad_word_refuses(self):
+        for lines, pattern in (({'role': 'TEST'}, 'is not one of DEV, QA, PROD'),
+                               ({'instance': 'two words'}, 'instance: "two words" is not a short word'),
+                               ({'pc': 'my pc!'}, 'pc: "my pc!" is not a PC')):
+            with self.subTest(lines):
+                self.write(**lines)
+                self.refused(pattern)
+
+    def test_the_role_must_be_the_ending_of_the_folders_name_and_the_one_meant(self):
+        self.write(role='PROD')
+        self.refused('does not end with PROD')
         self.write()
-        self.edit('[DEV]', '[DEVELOPMENT]')
-        with self.assertRaisesRegex(settings.SettingsRefused, r'\[DEV\] tree_root: this setting is missing'):
-            settings.read_settings(self.tree)
+        self.refused('this tree is QA, but the command means the PROD tree', must_be='PROD')
 
-    def test_an_unknown_role_refuses(self):
-        self.edit('role = QA', 'role = TEST')
-        with self.assertRaisesRegex(settings.SettingsRefused, '"TEST" is not one of DEV, QA, PROD'):
-            settings.read_settings(self.tree)
+    def test_a_file_in_the_earlier_form_is_refused_with_its_remedy(self):
+        (self.tree / 'ENVIRONMENT.ini').write_text(
+            f'[environment]\nrole = QA\n[QA]\ntree_root = {self.tree}\nbackup_root = {self.backups}\n',
+            encoding='utf-8')
+        self.refused('the earlier form, which names all three trees. Write it afresh from ENVIRONMENT.example.ini')
+        self.assertEqual(settings.role_of_text((self.tree / 'ENVIRONMENT.ini').read_text(), 'x'), 'QA',
+                         'its role is still read, for a backup\'s facts and the comparison tool')
 
-    def test_rule_2_the_role_must_be_the_ending_of_the_folders_name(self):
-        self.write(role='PROD', PROD=(self.tree, self.places['PROD'][1]), QA=self.places['PROD'])
-        with self.assertRaisesRegex(settings.SettingsRefused, 'the file says PROD, but the folder it lies in is named '
-                                                              '"research_QA", which does not end with PROD'):
-            settings.read_settings(self.tree)
-
-    def test_rule_2_a_tree_copied_or_renamed_is_not_the_tree_its_file_says(self):
-        for name, said in (('copy_of_research_QA', 'the file says the QA tree is .*research_QA", but the file lies in '
-                                                   '.*copy_of_research_QA'),
-                           ('research_QA_set_aside', 'does not end with QA')):
-            copy = self.tree.parent / name
-            shutil.copytree(self.tree, copy)
-            with self.assertRaisesRegex(settings.SettingsRefused, said, msg=name):
-                settings.read_settings(copy)
-        settings.read_settings(self.tree)
-
-    def test_rule_3_a_command_that_means_another_role_is_refused(self):
-        self.assertEqual(settings.read_settings(self.tree, must_be='QA').role, 'QA')
-        with self.assertRaisesRegex(settings.SettingsRefused, 'this tree is QA, but the command means the PROD tree'):
-            settings.read_settings(self.tree, must_be='PROD')
-
-    def test_rule_4_no_two_roles_share_a_folder_and_no_tree_lies_inside_another(self):
-        for prod, said in ((self.tree, 'the QA tree .* and the PROD tree .* are the same folder, or one lies inside'),
-                           (self.tree / 'inner_PROD', 'the QA tree .* and the PROD tree'),
-                           (self.places['DEV'][0], 'the DEV tree .* and the PROD tree')):
-            self.write(PROD=(prod, self.places['PROD'][1]))
-            with self.assertRaisesRegex(settings.SettingsRefused, said, msg=prod):
-                settings.read_settings(self.tree)
-
-    def test_rule_4_no_backup_folder_is_a_tree_or_lies_inside_any_of_the_three(self):
-        for role, backups, said in (
-                ('QA', self.tree / 'backups', r'\[QA\] backup_root: .* is the QA tree .* or lies inside it'),
-                ('QA', self.tree, r'\[QA\] backup_root'),
-                ('QA', self.places['PROD'][0] / 'backups', r'\[QA\] backup_root: .* is the PROD tree'),
-                ('DEV', self.tree / 'dev_backups', r'\[DEV\] backup_root: .* is the QA tree'),
-                ('PROD', self.places['DEV'][0], r'\[PROD\] backup_root: .* is the DEV tree')):
-            self.write(**{role: (self.places[role][0], backups)})
-            with self.assertRaisesRegex(settings.SettingsRefused, said, msg=(role, backups)):
-                settings.read_settings(self.tree)
-        self.write(DEV=(self.places['DEV'][0], self.places['QA'][1]))
-        settings.read_settings(self.tree)                   # two roles may keep their backups in one folder
+    def test_the_backup_and_transfer_folders_lie_outside_the_tree(self):
+        for key in ('backup_root', 'transfer_root'):
+            for place in (self.tree, self.tree / 'backups'):
+                with self.subTest(key=key, place=place):
+                    self.write(**{key: place})
+                    self.refused(rf'{key}: .* must be a folder outside the tree')
+        self.write(transfer_root=self.tree.parent / 'transfer')
+        self.assertEqual(settings.read_settings(self.tree).transfer_root, self.tree.parent / 'transfer')
 
     def test_a_relative_path_refuses(self):
-        self.edit(f'tree_root = {self.places["DEV"][0]}', 'tree_root = research_DEV')
-        with self.assertRaisesRegex(settings.SettingsRefused, r'\[DEV\] tree_root: "research_DEV" is not an absolute path'):
-            settings.read_settings(self.tree)
+        self.write(backup_root='backups')
+        self.refused(r'backup_root: "backups" is not an absolute path')
 
     def test_a_path_through_a_link_refuses(self):
-        link = self.tree.parent / 'link_QA'
-        if fixtures.make_folder_link(link, self.tree) is None:
+        link = self.tree.parent / 'link_place'
+        if fixtures.make_folder_link(link, self.tree.parent) is None:
             self.skipTest('this machine allows neither a symbolic link nor a junction')
-        self.write(QA=(link, self.places['QA'][1]))
-        with self.assertRaisesRegex(settings.SettingsRefused, 'is not its own real path'):
-            settings.read_settings(link)
+        self.write(backup_root=link / 'backups')
+        self.refused('is not its own real path')
+
+    def test_another_pc_is_a_warning_never_a_refusal(self):
+        self.write(pc='OTHERPC')
+        read = settings.read_settings(self.tree)
+        self.assertIn('was written for the PC "OTHERPC"', read.other_pc())
+        self.assertIn('Check its workers, its backup folder and its .venv', read.other_pc())
 
 
 class VariantFolders(unittest.TestCase):

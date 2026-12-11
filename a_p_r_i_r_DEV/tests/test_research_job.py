@@ -642,16 +642,19 @@ class StartingAndStopping(fx.JobCase):
         self.assertFalse(lock.exists(), 'a finished job leaves no lock')
 
     def test_a_tree_that_is_not_what_its_settings_say_refuses(self):
+        # The folder's name must end in the role (S6 v0.3 section 1). The settings name no folder and there is no
+        # tree identity, so a tree copied to a folder that still ends in its role is simply that tree there.
         tree = self.tree()
-        for name, why in (('moved', 'does not end with DEV'), ('moved_DEV', 'but the file lies in')):
-            moved = self.root / name
-            shutil.copytree(tree, moved)
-            code, said = fx.run_job(moved)
-            self.assertEqual(code, 2, name)
-            self.assertTrue(any(line.startswith('REFUSED:') and why in line
-                                and 'This folder is not the tree its file says: nothing is done here' in line
-                                for line in said), said)
-            self.assertFalse((moved / 'results').exists(), 'nothing was written in it')
+        moved = self.root / 'moved'
+        shutil.copytree(tree, moved)
+        code, said = fx.run_job(moved)
+        self.assertEqual(code, 2)
+        self.assertTrue(any(line.startswith('REFUSED:') and 'does not end with DEV' in line
+                            and 'This folder is not the tree its file says: nothing is done here' in line
+                            for line in said), said)
+        self.assertFalse((moved / 'results').exists(), 'nothing was written in it')
+        shutil.copytree(tree, self.root / 'moved_DEV')
+        self.assertEqual(fx.run_job(self.root / 'moved_DEV')[0], 0)
 
     def test_the_games_are_worked_apart_and_one_stopping_leaves_the_other_finished(self):
         tree = self.tree(variants=())

@@ -180,37 +180,26 @@ def write_results(tree: Path, game_id: str, last_draw: int, version: int = 1, **
 WORKERS = 1
 
 
-def settings_text(role: str, places: dict, workers: int | None = WORKERS) -> str:
-    """The text of a settings file: this tree's role, its workers (None: no line), and {role: (tree folder, backup
-    folder)} for all three."""
-    lines = ['[environment]', f'role = {role}'] + ([f'workers = {workers}'] if workers is not None else [])
-    for name in ('DEV', 'QA', 'PROD'):
-        lines += [f'[{name}]', f'tree_root = {places[name][0]}', f'backup_root = {places[name][1]}']
-    return '\n'.join(lines) + '\n'
+def settings_text(role: str, backup_root: Path, workers: int | None = WORKERS, pc: str | None = None) -> str:
+    """The text of a settings file in the form of the integrated design (S6 section 1): the role, the backup folder,
+    the workers (None: no line) and the PC it is written for (this PC unless another is given)."""
+    from research.settings import pc_name
+    lines = ['[environment]', f'role = {role}', f'backup_root = {backup_root}', f'pc = {pc or pc_name()}']
+    return '\n'.join(lines + ([f'workers = {workers}'] if workers is not None else [])) + '\n'
 
 
-def places_around(tree: Path, role: str) -> dict:
-    """Invented places for the three trees and their backup folders, all beside one another: the given tree for
-    its own role, and folders that need not exist for the two other roles."""
+def backup_place(tree: Path, role: str) -> Path:
+    """An invented backup folder beside a tree, outside it: <parent>/<stem>_backups/<role>."""
     stem = tree.name[:-len(role)].rstrip('_') or 'tree'
-    return {name: (tree if name == role else tree.parent / f'{stem}_other_{name}',
-                   tree.parent / f'{stem}_backups' / name) for name in ('DEV', 'QA', 'PROD')}
+    return tree.parent / f'{stem}_backups' / role
 
 
-def three_places(root: Path, stem: str = 'three') -> dict:
-    """Invented places for three trees that know of one another, as places_around gives them for one: for
-    example {'DEV': (root/three_DEV, root/three_backups/DEV), 'QA': (root/three_QA, ...), 'PROD': ...}."""
-    return {name: (root / f'{stem}_{name}', root / f'{stem}_backups' / name) for name in ('DEV', 'QA', 'PROD')}
-
-
-def make_tree(root: Path, role: str = 'DEV', places: dict | None = None) -> Path:
+def make_tree(root: Path, role: str = 'DEV') -> Path:
     """Make an empty invented tree: its settings file, one invented file of "the engine" (so that a test can
     change the engine's fingerprint) and the folders the engine expects.
 
     root: where to make it; if the folder's name does not end with the role, the role is added to it (a tree's
-    folder name ends with its role).  role: 'DEV', 'QA' or 'PROD'.
-    places: None (invented places around this one tree), or the places of three trees that know of one another
-    (three_places); root must then be this role's place.  Returns the tree's real path.
+    folder name ends with its role).  role: 'DEV', 'QA' or 'PROD'.  Returns the tree's real path.
     """
     root = Path(root)
     if not root.name.endswith(role):
@@ -220,7 +209,7 @@ def make_tree(root: Path, role: str = 'DEV', places: dict | None = None) -> Path
     (tree / 'src' / 'methods').mkdir(parents=True)
     (tree / '.venv').mkdir()
     (tree / 'src' / ENGINE_FILE).write_text('# an invented file of the engine\n', encoding='ascii')
-    (tree / 'ENVIRONMENT.ini').write_text(settings_text(role, places or places_around(tree, role)), encoding='utf-8')
+    (tree / 'ENVIRONMENT.ini').write_text(settings_text(role, backup_place(tree, role)), encoding='utf-8')
     return tree
 
 

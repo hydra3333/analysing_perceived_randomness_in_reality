@@ -674,25 +674,29 @@ class WorkersSettingTests(unittest.TestCase):
 
     def settings_with(self, extra: str) -> str:
         root = Path(tempfile.gettempdir()).resolve()
-        lines = ['[environment]', 'role = DEV'] + ([extra] if extra else [])
-        for role in settings.ROLES:
-            lines += [f'[{role}]', f'tree_root = {root / ("t_" + role)}', f'backup_root = {root / ("b_" + role)}']
+        lines = ['[environment]', 'role = DEV', f'backup_root = {root / "b_DEV"}', 'pc = SOMEPC'] + (
+            [extra] if extra else [])
         return '\n'.join(lines) + '\n'
 
+    def read(self, extra: str):
+        """The settings of an invented DEV tree whose file holds the extra line."""
+        return settings.settings_from_text(self.settings_with(extra), 'ENVIRONMENT.ini',
+                                           Path(tempfile.gettempdir()).resolve() / 't_DEV')
+
     def test_absent_means_the_default(self):
-        read = settings.settings_from_text(self.settings_with(''), 'ENVIRONMENT.ini')
+        read = self.read('')
         self.assertIsNone(read.workers)
         self.assertEqual(read.worker_count, work_pool.default_workers())
 
     def test_a_whole_number_is_read(self):
-        read = settings.settings_from_text(self.settings_with('workers = 1'), 'ENVIRONMENT.ini')
+        read = self.read('workers = 1')
         self.assertEqual((read.workers, read.worker_count), (1, 1))
 
     def test_the_default_on_a_pc_with_one_processor_is_one(self):
         original = work_pool.usable_processors
         work_pool.usable_processors = lambda: 1
         try:
-            read = settings.settings_from_text(self.settings_with(''), 'ENVIRONMENT.ini')
+            read = self.read('')
             self.assertEqual(read.worker_count, 1)
             self.assertNotEqual(work_pool.check_workers(2), '')
         finally:
@@ -701,23 +705,20 @@ class WorkersSettingTests(unittest.TestCase):
     def test_other_values_are_refused(self):
         for value in ('0', '-1', 'two', '1.5', '', '9' * 5000):
             with self.subTest(value=value), self.assertRaises(settings.SettingsRefused) as refused:
-                settings.settings_from_text(self.settings_with(f'workers = {value}'), 'ENVIRONMENT.ini')
+                self.read(f'workers = {value}')
             self.assertIn('[environment] workers', str(refused.exception))
 
-    def test_the_setting_does_not_change_where_trees_lie(self):
-        one = settings.settings_from_text(self.settings_with('workers = 1'), 'a')
-        two = settings.settings_from_text(self.settings_with(''), 'b')
-        self.assertTrue(settings.same_places(one, two))
+    def test_the_setting_does_not_change_where_the_tree_keeps_its_backups(self):
+        one, two = self.read('workers = 1'), self.read('')
+        self.assertEqual((one.tree_root, one.backup_root), (two.tree_root, two.backup_root))
 
     def test_too_many_for_this_pc_is_refused_on_entering_the_tree(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             tree = root / 'x_DEV'
             tree.mkdir()
-            lines = ['[environment]', 'role = DEV', f'workers = {work_pool.MOST_WORKERS + 1}']
-            for role in settings.ROLES:
-                place = tree if role == 'DEV' else root / f'x_{role}'
-                lines += [f'[{role}]', f'tree_root = {place}', f'backup_root = {root / ("b_" + role)}']
+            lines = ['[environment]', 'role = DEV', f'workers = {work_pool.MOST_WORKERS + 1}',
+                     f'backup_root = {root / "b_DEV"}', 'pc = SOMEPC']
             (tree / settings.SETTINGS_FILE_NAME).write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\r\n')
             with self.assertRaises(settings.SettingsRefused) as refused:
                 settings.read_settings(tree)

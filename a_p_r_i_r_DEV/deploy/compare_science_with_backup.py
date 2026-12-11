@@ -53,7 +53,9 @@ Which of the project's own modules it uses
     research.tree_lock        enter_tree (the folder is the DEV tree its settings say), LOCK_NAME, RECORDS_FOLDER
     research.variant_folders  how a method's folder is known (its declaration or its method.py)
     research.variant_lists    the folders and names of the lists
-    tree_tools                find_backup and check_backup, the same checks Restore.bat makes of a backup
+    (its own)                 find_backup and check_backup: finding the backup the owner named, and checking it
+                              before anything is read (S8 v0.5 section 3: the tool keeps its own; it reads the
+                              backup's role from either form of the settings file inside it)
 
 What uses it
     the owner, by hand, in DEV; and the tests.
@@ -66,7 +68,9 @@ import json
 import re
 import sys
 import zipfile
+import zlib
 from collections import Counter
+from pathlib import PurePosixPath
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -557,6 +561,49 @@ def say_findings(title: str, prefix: str, findings: Findings, say) -> None:
             say(f'  ... and {len(found) - NAMED_AT_MOST} more {word.lower()}')
 
 
+# What reading a damaged or unreadable ZIP raises.
+UNREADABLE_ZIP = (OSError, zipfile.BadZipFile, zlib.error, EOFError)
+
+
+def find_backup(settings, name: str) -> Path:
+    """The backup ZIP the owner named: a full path, or a file name in DEV's backup folder. Refuses (Refused) if there
+    is no such file."""
+    typed = Path(name)
+    for path in ((typed,) if typed.is_absolute() else (settings.backup_root / typed, typed.resolve())):
+        if path.is_file():
+            return path
+    raise Refused(f'the backup "{name}" was not found (looked in {settings.backup_root}). Give a file name from that '
+                  f'folder, or a full path.')
+
+
+def check_backup(path: Path) -> list:
+    """Check a backup before anything is read from it: a readable ZIP whose every file reads back whole, every name
+    in it inside a tree, holding a settings file whose role, in either form of that file, is DEV. Returns the names
+    of the files in it. Refuses (Refused) otherwise."""
+    from research.settings import SETTINGS_FILE_NAME, role_of_text
+    from research.windows_text import TextRefused, text_of
+    try:
+        with zipfile.ZipFile(path) as archive:
+            names = [info.filename for info in archive.infolist() if not info.is_dir()]
+            damaged = archive.testzip()
+            text = (text_of(archive.read(SETTINGS_FILE_NAME), SETTINGS_FILE_NAME) if SETTINGS_FILE_NAME in names
+                    else None)
+    except (*UNREADABLE_ZIP, TextRefused) as fault:
+        raise Refused(f'{path} cannot be read as a backup ({type(fault).__name__}: {fault}). Use another '
+                      f'backup.') from None
+    if damaged:
+        raise Refused(f'{path} is damaged: "{damaged}" in it does not read back whole. Use another backup.')
+    outside = [name for name in names if name.startswith('/') or '\\' in name or ':' in name
+               or '..' in PurePosixPath(name).parts]
+    if outside:
+        raise Refused(f'{path} holds a name that does not stay inside a tree ("{outside[0]}"): it is not one of '
+                      f'this project\'s backups.')
+    role = None if text is None else role_of_text(text, f'{path} / {SETTINGS_FILE_NAME}')
+    if role != 'DEV':
+        raise Refused(f'{path} is not the backup of a DEV tree (its settings file names the role {role or "none"}).')
+    return names
+
+
 def compare(tree_root: Path, backup_name: str, say=None) -> int:
     """Compare the science of the DEV tree at tree_root with that in one of its backups. Writes nothing.
 
@@ -570,15 +617,14 @@ def compare(tree_root: Path, backup_name: str, say=None) -> int:
     say = say or say_line
     from research.settings import SettingsRefused
     from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, LaunchRefused, enter_tree
-    import tree_tools
     try:
         settings = enter_tree(Path(tree_root), must_be='DEV')
         root = settings.tree_root
         if (root / RECORDS_FOLDER / LOCK_NAME).exists():
             raise Refused(f'{root / RECORDS_FOLDER / LOCK_NAME} exists: a command is running in this tree. Run '
                           f'this comparison when it has finished.')
-        path = tree_tools.find_backup(settings, 'DEV', backup_name)
-        names = set(tree_tools.check_backup(path, settings, 'DEV'))
+        path = find_backup(settings, backup_name)
+        names = set(check_backup(path))
         computed_here = {'role': settings.role, 'tree_root': str(root), 'pc': pc_name()}
         say(f'COMPARE SCIENCE WITH BACKUP - the DEV tree at {root} - the backup {path}')
         say('Read-only: nothing is written. Every field of every record is compared exactly, by type as well as '
@@ -641,7 +687,7 @@ def compare(tree_root: Path, backup_name: str, say=None) -> int:
                                  f'backup and {findings.lines[1]} in the tree; allowed differences used: '
                                  f'{used or "none"}', f'{game_id} {kind}', findings, say)
                     different |= findings.found_any()
-    except (Refused, SettingsRefused, LaunchRefused, tree_tools.CommandRefused) as refusal:
+    except (Refused, SettingsRefused, LaunchRefused) as refusal:
         say(f'REFUSED: {refusal}')
         say('RESULT: NOT COMPARED.')
         return EXIT_REFUSED

@@ -27,7 +27,7 @@ import re
 import zipfile
 from pathlib import Path
 
-from research.settings import ENVIRONMENT_FOLDER, TreeSettings
+from research.settings import ENVIRONMENT_FOLDER, PC_PATTERN, TreeSettings, pc_name
 from research.tree_lock import LOCK_NAME, RECORDS_FOLDER
 
 # The compression of a backup: the ordinary ZIP method every ZIP program reads, at its highest level.
@@ -44,11 +44,32 @@ class BackupFailed(RuntimeError):
     replacement the replacement does not start."""
 
 
-def backup_name(role: str, moment, why: str) -> str:
-    """A backup's file name, for example backup_name('PROD', <1 Dec 2026 20:10:12>, 'after job') is
-    'PROD_20261201_201012_after_job.zip'. why: a few words; anything but letters and digits becomes '_'."""
+def backup_name(role: str, pc: str, instance: str | None, moment, why: str) -> str:
+    """A backup's file name (S6 v0.3 section 2): <ROLE>_<PC>[_<instance>]_<yyyymmdd>_<hhmmss>_<why>.zip, for
+    example backup_name('PROD', 'I5-4670', None, <15 Dec 2026 20:30:00>, 'after job') is
+    'PROD_I5-4670_20261215_203000_after_job.zip'. pc: the PC that makes it.  instance: the settings' instance word,
+    or None.  why: a few words; anything but letters and digits becomes '_'. Nothing relies on a name for safety."""
     reason = re.sub(r'[^A-Za-z0-9]+', '_', why).strip('_') or 'backup'
-    return f'{role}_{moment.strftime("%Y%m%d_%H%M%S")}_{reason}.zip'
+    return f'{role}_{pc}{f"_{instance}" if instance else ""}_{moment.strftime("%Y%m%d_%H%M%S")}_{reason}.zip'
+
+
+def put_in_place(unfinished: Path, path: Path) -> Path:
+    """Give a finished backup its final name by a rename that never writes over a file: if the name is taken, a
+    number is added and the rename tried again (S6 v0.3 section 3). Returns the final path. (Windows' own rename
+    never replaces a file; elsewhere a link is made and the unfinished name removed, which never replaces one
+    either.)"""
+    candidate, number = path, 1
+    while True:
+        try:
+            if os.name == 'nt':
+                os.rename(unfinished, candidate)
+            else:
+                os.link(unfinished, candidate)
+                os.unlink(unfinished)
+            return candidate
+        except FileExistsError:
+            number += 1
+            candidate = path.with_name(f'{path.stem}_{number}{path.suffix}')
 
 
 def files_to_back_up(tree_root: Path) -> list:
@@ -82,25 +103,26 @@ def make_backup(settings: TreeSettings, why: str, moment) -> Path:
     settings: the tree's settings (its folder, and its backup folder, which is made if it does not exist).
     why: a few words for the file's name, for example 'after job' or 'before install'.
     moment: the present time on the PC's clock, for the file's name.
-    Returns the backup's path, for example T:\\a_p_r_i_r_backups\\PROD\\PROD_20261201_201012_after_job.zip.
+    Returns the backup's path, for example D:\\a_p_r_i_r_backups\\PROD\\PROD_I5-4670_20261215_203000_after_job.zip.
     Raises BackupFailed if the backup folder cannot be made, a folder or a file of the tree cannot be read or
     the ZIP cannot be written; what was begun is removed, so that no half backup is left looking like a whole
     one. A backup of the same name is never written over: the new one is given a number.
     """
     tree_root, folder = settings.tree_root, settings.backup_root
+    pc = pc_name()
+    if not PC_PATTERN.fullmatch(pc):                    # the name would not be a plain part of a file name (P9)
+        raise BackupFailed(f'the backup of the {settings.role} tree was not made: this PC\'s name "{pc}" holds '
+                           f'characters a backup\'s name cannot carry. Rename the PC with letters, digits and '
+                           f'hyphens only.')
     try:
         folder.mkdir(parents=True, exist_ok=True)
-        path = folder / backup_name(settings.role, moment, why)
-        number = 1
-        while path.exists():
-            number += 1
-            path = folder / backup_name(settings.role, moment, f'{why} {number}')
-        unfinished = path.with_name(path.name + UNFINISHED_SUFFIX)
+        path = folder / backup_name(settings.role, pc, settings.instance, moment, why)
+        unfinished = path.with_name(f'{path.name}.{os.getpid()}{UNFINISHED_SUFFIX}')
         try:
-            with zipfile.ZipFile(unfinished, 'w', compression=ZIP_METHOD, compresslevel=ZIP_LEVEL) as archive:
+            with zipfile.ZipFile(unfinished, 'x', compression=ZIP_METHOD, compresslevel=ZIP_LEVEL) as archive:
                 for relative in files_to_back_up(tree_root):
                     archive.write(tree_root / relative, relative)
-            os.replace(unfinished, path)
+            path = put_in_place(unfinished, path)
         except BaseException:
             if unfinished.exists():
                 unfinished.unlink()

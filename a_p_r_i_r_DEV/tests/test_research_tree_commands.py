@@ -8,6 +8,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -85,7 +86,7 @@ class TheFirstStepOfEveryCommand(fx.JobCase):
 
     def test_a_folder_that_is_not_the_tree_its_file_says_runs_no_command_at_all(self):
         tree = self.tree()
-        (tree / 'ENVIRONMENT.ini').write_text(fx.settings_text('PROD', fx.places_around(tree, 'DEV')), encoding='utf-8')
+        (tree / 'ENVIRONMENT.ini').write_text(fx.settings_text('PROD', fx.backup_place(tree, 'DEV')), encoding='utf-8')
         with mock.patch('updater.results_updater.main') as updater_main:
             for program, command in ((research_command, 'research'), (research_command, 'update'),
                                      (research_command, 'backup'), (dev_command, 'make_installable'),
@@ -140,7 +141,7 @@ class TheBackup(fx.JobCase):
         with tree_lock.tree_lock(tree, 'backup', 'now'):
             path = backup.make_backup(read, 'after job', MOMENT)
             self.assertTrue(lock.exists())
-        self.assertEqual(path, read.backup_root / 'DEV_20261201_201012_after_job.zip')
+        self.assertEqual(path, read.backup_root / f'DEV_{settings.pc_name()}_20261201_201012_after_job.zip')
         self.assertEqual([entry.name for entry in read.backup_root.iterdir()], [path.name], 'nothing unfinished is left')
         with zipfile.ZipFile(path) as archive:
             self.assertIsNone(archive.testzip())
@@ -159,9 +160,14 @@ class TheBackup(fx.JobCase):
         tree = self.tree()
         read = settings.read_settings(tree)
         names = [backup.make_backup(read, why, MOMENT).name for why in ('before install', 'before install', 'on demand')]
-        self.assertEqual(names, ['DEV_20261201_201012_before_install.zip', 'DEV_20261201_201012_before_install_2.zip',
-                                 'DEV_20261201_201012_on_demand.zip'])
-        self.assertEqual(backup.backup_name('PROD', MOMENT, '../odd: reason!'), 'PROD_20261201_201012_odd_reason.zip')
+        pc = settings.pc_name()
+        self.assertEqual(names, [f'DEV_{pc}_20261201_201012_before_install.zip',
+                                 f'DEV_{pc}_20261201_201012_before_install_2.zip',
+                                 f'DEV_{pc}_20261201_201012_on_demand.zip'])
+        self.assertEqual(backup.backup_name('PROD', 'I5-4670', 'i5', MOMENT, '../odd: reason!'),
+                         'PROD_I5-4670_i5_20261201_201012_odd_reason.zip')
+        self.assertEqual(sorted(path.name for path in read.backup_root.iterdir()), sorted(names),
+                         'nothing left under a temporary name')
 
     def test_a_backup_that_cannot_be_made_says_where_and_why_and_leaves_no_half_backup(self):
         tree = self.tree()
@@ -192,8 +198,8 @@ class TheBackup(fx.JobCase):
                 backup.make_backup(read, 'before install', MOMENT)
         self.assertEqual(list(read.backup_root.iterdir()), [], 'no ZIP that lacks a folder is left looking whole')
         with self.assertRaisesRegex(backup.BackupFailed, 'was not made: FileNotFoundError'):
-            backup.make_backup(settings.TreeSettings('DEV', {'DEV': settings.TreePlace(
-                self.root / 'no_such_tree_DEV', read.backup_root)}), 'on demand', MOMENT)
+            backup.make_backup(settings.TreeSettings('DEV', self.root / 'no_such_tree_DEV', read.backup_root),
+                               'on demand', MOMENT)
         self.assertEqual(list(read.backup_root.iterdir()), [])
 
     def test_every_job_ends_with_a_backup_that_holds_what_the_job_made_and_its_line_of_the_job_log(self):
@@ -204,7 +210,7 @@ class TheBackup(fx.JobCase):
         self.assertEqual(len(made), 1, said)
         path = Path(made[0].split(': ', 1)[1])
         self.assertEqual(path.parent, settings.read_settings(tree).backup_root)
-        self.assertRegex(path.name, r'^DEV_\d{8}_\d{6}_after_job\.zip$')
+        self.assertRegex(path.name, rf'^DEV_{re.escape(settings.pc_name())}_\d{{8}}_\d{{6}}_after_job\.zip$')
         with zipfile.ZipFile(path) as archive:
             log = [json.loads(line) for line in archive.read('records/JOB_LOG.jsonl').decode('ascii').splitlines()]
             self.assertEqual((len(log), log[0]['how']), (1, 'finished'))
@@ -250,7 +256,7 @@ class TheBackup(fx.JobCase):
         self.assertIn('Backup made of the DEV tree', printed)
         made = list(settings.read_settings(tree).backup_root.iterdir())
         self.assertEqual(len(made), 1)
-        self.assertRegex(made[0].name, r'^DEV_\d{8}_\d{6}_on_demand\.zip$')
+        self.assertRegex(made[0].name, rf'^DEV_{re.escape(settings.pc_name())}_\d{{8}}_\d{{6}}_on_demand\.zip$')
         self.assertFalse(lock.exists())
 
 
