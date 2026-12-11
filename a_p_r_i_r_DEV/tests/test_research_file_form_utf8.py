@@ -274,7 +274,7 @@ class TheLaunchers(unittest.TestCase):
         for path in sorted(REPOSITORY_ROOT.glob('*.bat')):
             data = path.read_bytes()
             data.decode('ascii')
-            if b'research_command.py' not in data and b'dev_command.py' not in data:
+            if not path.with_suffix('.py').is_file():
                 continue
             with self.subTest(path.name):
                 for line in data.decode('ascii').splitlines():

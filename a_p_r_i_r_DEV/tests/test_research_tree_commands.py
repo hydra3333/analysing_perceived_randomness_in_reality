@@ -8,7 +8,10 @@ import contextlib
 import io
 import json
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import zipfile
 from datetime import datetime
 from pathlib import Path
@@ -389,14 +392,45 @@ class MakeInstallableAndWhoUses(fx.JobCase):
         code, printed = run_program(dev_command, tree, 'tidy')
         self.assertEqual((code, 'the first word must be one of' in printed), (dev_command.EXIT_BAD_COMMAND, True))
 
-    def test_each_launcher_names_its_command_and_its_program_and_runs_python_isolated_without_a_cache(self):
-        for name, program, word in (('Backup.bat', 'src\\research_command.py', 'backup'),
-                                    ('Make_Installable.bat', 'deploy\\dev_command.py', 'make_installable'),
-                                    ('Who_Uses.bat', 'deploy\\dev_command.py', 'who_uses')):
-            text = (TREE_OF_THIS_FILE / name).read_bytes().decode('ascii')
-            self.assertIn(f'set "TOOL=%ROOT%{program}"\r\n', text, name)
-            self.assertIn(f'"%PY%" -I -B -u "%TOOL%" {word} %*\r\n', text, name)
-            self.assertEqual(text.count('\r\n'), text.count('\n'), name)
+    def test_each_launcher_is_a_thin_bat_with_its_python_program_beside_it(self):
+        # S1 section 1: the BAT starts its own Python program, isolated and writing no cache; the program names
+        # the program it hands over to and the command's word.
+        for name, program, word in (('Run_Research', "'src' / 'research_command.py'", 'research'),
+                                    ('Run_Reports', "'src' / 'research_command.py'", 'reports'),
+                                    ('Run_Results_Updater', "'src' / 'research_command.py'", 'update'),
+                                    ('Backup', "'src' / 'research_command.py'", 'backup'),
+                                    ('Retire_Method', "'src' / 'research_command.py'", 'retire'),
+                                    ('Reinstate_Method', "'src' / 'research_command.py'", 'reinstate'),
+                                    ('Make_Installable', "'deploy' / 'dev_command.py'", 'make_installable'),
+                                    ('Who_Uses', "'deploy' / 'dev_command.py'", 'who_uses')):
+            with self.subTest(name):
+                text = (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii')
+                self.assertIn(f'set "TOOL=%ROOT%{name}.py"\r\n', text)
+                self.assertIn('"%PY%" -I -B -u "%TOOL%" %*\r\n', text)
+                self.assertEqual(text.count('\r\n'), text.count('\n'))
+                own = (TREE_OF_THIS_FILE / f'{name}.py').read_bytes().decode('ascii')
+                self.assertIn(f"PROGRAM, WORD = TREE / {program}, '{word}'\r\n", own)
+                self.assertEqual(own.count('\r\n'), own.count('\n'))
+
+    def test_a_launchers_program_hands_over_or_refuses_plainly(self):
+        # S1 section 1: the program hands the command's word and what was typed to the program it names, as that
+        # program's own __main__, whose exit code ends the process; if that program cannot be read: one plain line
+        # and exit code 2.
+        with tempfile.TemporaryDirectory() as folder:
+            tree = Path(folder) / 'x_DEV'
+            (tree / 'src').mkdir(parents=True)
+            shutil.copyfile(TREE_OF_THIS_FILE / 'Run_Reports.py', tree / 'Run_Reports.py')
+            done = subprocess.run([sys.executable, '-I', '-B', str(tree / 'Run_Reports.py'), 'ALL'],
+                                  capture_output=True, text=True, timeout=60)
+            self.assertEqual(done.returncode, 2, done)
+            self.assertTrue(done.stdout.startswith('REFUSED: ') and 'cannot be read' in done.stdout, done.stdout)
+            (tree / 'src' / 'research_command.py').write_text(
+                'import sys\nfrom pathlib import Path\nprint(__name__, Path(__file__).name, sys.argv[1:])\n'
+                'sys.exit(7)\n')
+            done = subprocess.run([sys.executable, '-I', '-B', str(tree / 'Run_Reports.py'), 'ALL', '--game', 'X'],
+                                  capture_output=True, text=True, timeout=60)
+            self.assertEqual(done.returncode, 7, done)
+            self.assertEqual(done.stdout.strip(), "__main__ research_command.py ['reports', 'ALL', '--game', 'X']")
 
 
 if __name__ == '__main__':

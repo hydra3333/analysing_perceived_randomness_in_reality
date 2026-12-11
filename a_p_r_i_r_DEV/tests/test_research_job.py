@@ -759,7 +759,10 @@ class TheCommandProgram(fx.JobCase):
 
     def test_the_launcher_names_its_command_and_runs_python_isolated_without_a_cache(self):
         text = (TREE_OF_THIS_FILE / 'Run_Research.bat').read_bytes().decode('ascii')
-        self.assertIn('"%PY%" -I -B -u "%TOOL%" research %*\r\n', text)
+        self.assertIn('set "TOOL=%ROOT%Run_Research.py"\r\n', text)
+        self.assertIn('"%PY%" -I -B -u "%TOOL%" %*\r\n', text)
+        self.assertIn("PROGRAM, WORD = TREE / 'src' / 'research_command.py', 'research'",
+                      (TREE_OF_THIS_FILE / 'Run_Research.py').read_bytes().decode('ascii'))
         self.assertEqual(text.count('\r\n'), text.count('\n'), 'CRLF line endings throughout')
 
 

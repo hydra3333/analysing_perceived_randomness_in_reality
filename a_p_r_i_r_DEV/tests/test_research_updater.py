@@ -1232,7 +1232,10 @@ class TheCommandLine(WithATree):
 
     def test_the_launcher_names_its_command_and_runs_python_isolated_without_a_cache(self):
         text = (TREE_OF_THIS_FILE / 'Run_Results_Updater.bat').read_bytes().decode('ascii')
-        self.assertIn('"%PY%" -I -B -u "%TOOL%" update %*\r\n', text)
+        self.assertIn('set "TOOL=%ROOT%Run_Results_Updater.py"\r\n', text)
+        self.assertIn('"%PY%" -I -B -u "%TOOL%" %*\r\n', text)
+        self.assertIn("PROGRAM, WORD = TREE / 'src' / 'research_command.py', 'update'",
+                      (TREE_OF_THIS_FILE / 'Run_Results_Updater.py').read_bytes().decode('ascii'))
         self.assertEqual(text.count('\r\n'), text.count('\n'), 'CRLF line endings throughout')
 
 
