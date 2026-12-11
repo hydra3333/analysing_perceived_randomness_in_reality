@@ -117,4 +117,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1025; RAT-166; task T050 (batch 2 closed, 1024; T049 r3 awaits the owner's GO).
+Next: EX_334 (Claude's); entry 1026; RAT-166; task T050 (the owner's GO for T049 r3, 1025; its report awaited).

@@ -21678,3 +21678,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   pinned to `c39c9798`, 503 files, 1268 tests, one POSIX-only skip. **It needs the owner's GO** (the borrowed DEV
   interpreter as in T048); about 25 minutes on the 3900X.
 - Next numbers: EX_334 (Claude's); entry 1025; RAT-166; task T050.
+
+## 1025. 11 December 2026, 19:51 - the owner's GO for TASK_T049 r3
+
+- **The owner (19:51): "go"**, in answer to the question of entry 1024: TASK_T049 r3, run by the local runner on his
+  PC with DEV's Python borrowed as an interpreter, pinned to `c39c9798` (503 files, 1268 tests, one POSIX-only
+  skip). It authorises that task alone; no other run, install or change.
+- Next numbers: EX_334 (Claude's); entry 1026; RAT-166; task T050.
