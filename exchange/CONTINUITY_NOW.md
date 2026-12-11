@@ -11,8 +11,8 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 11 December 2026, 16:55 (entry 1022: the reviewer's focused recheck of batch 2's corrections;
-H-2 v71; the reviewer's chat ended at 16:42 and a new one is being started from H-2 v71; H-1 v81 in force).
+**Last updated:** 11 December 2026, 18:15 (entry 1024: B1 batch 2 PASSED and closed; H-2 v72; TASK_T049 r3 awaits
+the owner's GO; H-1 v81 in force).
 
 ## For the owner: NOW
 
@@ -29,9 +29,9 @@ H-2 v71; the reviewer's chat ended at 16:42 and a new one is being started from 
   - batch 2 (launchers, the exact package list, the installed record, the start of every command, look before
     change, the new settings file, the old cross-tree commands removed): built (entries 1008 to 1016), reviewed
     CONDITIONAL PASS (B2-B01 to B2-B08, entry 1018), corrected (entries 1019, 1020), focused recheck (entry 1022):
-    B2-B01/02/03/05/07 PASS; **the three bounded remainders made** (entry 1023; note
-    `exchange/Claude_Build_B1_Batch_2_Remainders_v0_1_20261211.md`); next the reviewer's focused confirmation; then
-    **TASK_T049 r2** (DEV's whole suite on Windows at `71495424`) on your GO.
+    B2-B01/02/03/05/07 PASS; the remainders made (entry 1023); **REVIEW PASS, batch 2 CLOSED** (entry 1024; W2-N01
+    made); **next: TASK_T049 r3** (DEV's whole suite on Windows at `c39c9798`) **on your GO**; then the full DEV SAME
+    proof is still owed before B1's acceptance.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -77,12 +77,12 @@ H-2 v71; the reviewer's chat ended at 16:42 and a new one is being started from 
   (SHA-256 `2e25e4a341a0573474efaa1ea958da7593aae94db3f7fba1dc37f5456138e6a6`) and its blurb beside it
   (SHA-256 `abd36f4ce3de270dfcdf1308845d74e29fb6eb6a9a56bd4a22e38b05cc521a99`).
   H-1 v80 (entry 1017) and earlier are history.
-- **For the reviewer: H-2 v71** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `d75debe0` and `f3f628ee`, recorded by Claude in entry 1022):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v71_20261211.md`
-  (SHA-256 `5955739cd123a4552b94f162f3f1559a56b51094927dea90e8dedabcf9656c72`) and its blurb beside it
-  (SHA-256 `fbbb28161747e0732300e476773ce7d24f72f2ec1729810728ac786ff9052622`).
-  H-2 v70 (entry 1018) and earlier are history, kept unchanged.
+- **For the reviewer: H-2 v72** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `814fdde5` and `2a931cad`, recorded by Claude in entry 1024):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v72_20261211.md`
+  (SHA-256 `8cdfdb170dbb56ccf0bb3ef92f18a7a2586ca05bb5acc0c6c45153ae90fd3fce`) and its blurb beside it
+  (SHA-256 `9177d952733c8ac18f0d184dd83810b20ccefdc65728f55122ff81bb9b8d06ba`).
+  H-2 v71 (entry 1022) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -117,4 +117,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1024; RAT-166; task T050 (remainders made, 1023; T049 r2; the reviewer to confirm).
+Next: EX_334 (Claude's); entry 1025; RAT-166; task T050 (batch 2 closed, 1024; T049 r3 awaits the owner's GO).

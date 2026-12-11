@@ -1,13 +1,13 @@
-# TASK_T049 - B1 batch 2 on Windows: DEV's whole suite at 71495424, with DEV's Python 3.15.2
+# TASK_T049 - B1 batch 2 on Windows: DEV's whole suite at c39c9798, with DEV's Python 3.15.2
 
-**Task ID:** T049. **Version:** r2 (repinned after batch 2's remainders, as the reviewer asked; r0 and
-r1 were never run). **Date:** 11 December 2026. **Author:** the Claude web chat (on Opus 5.5).
+**Task ID:** T049. **Version:** r3 (repinned after the reviewer's closure and its W2-N01; r0 to r2 were never
+run). **Date:** 11 December 2026. **Author:** the Claude web chat (on Opus 5.5).
 **Rulebook v0.10** (step 1 checks), including section 2A items 5 and 7(b). **Section 2A applies to steps 2 to 5, in
 the new folder `D:\DELETE_ME\a_p_r_i_r\T049`.**
 
 **Purpose.** The full regression of build B1's batch 2 on the owner's PC (decision log entry 1004: a completed
 batch's whole suite is run once on his PC after the reviewer's pass). It gives native Windows and Python 3.15.2
-evidence for batch 2's commits, ending with DEV's last commit `71495424`. **It is not B1's acceptance:** the proof
+evidence for batch 2's commits, ending with DEV's last commit `c39c9798`. **It is not B1's acceptance:** the proof
 that the engine moved no science (`deploy\compare_science_with_backup.py`, X-01) is a task of its own.
 
 **What it reuses.** TASK_T048's commands, unchanged but for the task's folder: REHEARSAL_HELPER's `check-scratch`,
@@ -56,8 +56,7 @@ git rev-parse HEAD:CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/REHEARSAL_HELPER.py
 git log --format=%H -1 -- a_p_r_i_r_DEV
 ```
 Expected: `1`; no output from `git status`; `cff66cf905ced8e8ecc011a8b870c1d39ef00b58` (the helper, unchanged since
-TASK_T046); `71495424bfe6bf6b2ccfb186cad688abe611493b` (DEV's last commit, batch 2's remainders).
-Anything else: STOP.
+TASK_T046); `c39c97984d1e7b86a256c7fab3c7c27eba5337ce` (DEV's last commit, W2-N01). Anything else: STOP.
 
 **2. The scratch folder is an ordinary folder on D:, and this task's folder is new.**
 ```
@@ -75,7 +74,7 @@ The second command:
 ```
 cd "E:/SOFTWARE-Win11/powerball/analysing_perceived_randomness_in_reality" && git ls-files a_p_r_i_r_DEV > "D:/DELETE_ME/a_p_r_i_r/T049/files.txt" && cd "D:/DELETE_ME/a_p_r_i_r/T049" && TMP='D:\DELETE_ME\a_p_r_i_r\T049\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T049\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\REHEARSAL_HELPER.py" copy-dev "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality" "D:\DELETE_ME\a_p_r_i_r\T049\files.txt" "D:\DELETE_ME\a_p_r_i_r\T049\s_DEV"; echo "EXIT $?"
 ```
-Expected: `files listed: 503; copied and read back: 503; families kept: all` (503 at `71495424`; another number
+Expected: `files listed: 503; copied and read back: 503; families kept: all` (503 at `c39c9798`; another number
 is a STOP); `COPY PASS`; `EXIT 0`.
 
 **4. The owner is ready.** The runner says, word for word: "The suite starts: DEV's whole suite on Windows, about 25

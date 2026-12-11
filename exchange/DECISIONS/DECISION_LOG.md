@@ -21660,3 +21660,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **TASK_T049 r2** (SHA-256 `a389724c1cd001e0a7cf1d2bc3c3059e6c7b92bd0eb576dbd82f326124297d59`):
   pinned to `71495424`, 503 files, 1268 tests; for the owner's GO after the reviewer's focused confirmation.
 - Next numbers: EX_334 (Claude's); entry 1024; RAT-166; task T050.
+
+## 1024. 11 December 2026, 18:15 - B1 batch 2 PASSED and closed; H-2 v72; W2-N01 made; TASK_T049 r3
+
+- **The reviewer (the new chat; its commit `e7baad6b`, relayed 18:06):**
+  `exchange/ChatGPT_B1_Batch_2_Closure_20261211.md`
+  (SHA-256 `e4de34d6cd54a70359cc6e96903c3a391745afdd098d77230abe136baf63ff94`). REVIEW PASS: all eight findings
+  closed. The `.jsonl` CRLF reading under RAT-142 agreed (its earlier LF request withdrawn). One minor nonblocking
+  observation, W2-N01: a list changed outside a job and still usable was warned of twice (W2); the simple `elif`
+  correction recommended before TASK_T049, repinning if changed; no further review gate or cloud run. B1's
+  acceptance still needs the full DEV SAME proof. No PC GO.
+- **The reviewer's handover H-2 v72** (its commits `814fdde5`, `2a931cad`) is recorded on the continuity page.
+- **W2-N01 made (`c39c9798`):** the `--rebuild` branch is an `elif` of the changed-list branch, so each warning is
+  said once; the existing changed-list test now counts one W2. The job and look tests pass (52).
+- **TASK_T049 r3** (`CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T049.md`, SHA-256
+  `0296bb340e02cd67ad93ed672de9bb5ea2c12e786479b75f14db078f54c292ca`):
+  pinned to `c39c9798`, 503 files, 1268 tests, one POSIX-only skip. **It needs the owner's GO** (the borrowed DEV
+  interpreter as in T048); about 25 minutes on the 3900X.
+- Next numbers: EX_334 (Claude's); entry 1025; RAT-166; task T050.
