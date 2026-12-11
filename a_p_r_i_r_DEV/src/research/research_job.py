@@ -478,9 +478,9 @@ def open_game(job: Job, game_id: str) -> GameRecords:
             stale = f'its {" and ".join(changed)} list{"s were" if len(changed) > 1 else " was"} changed outside a job'
             job.warn(f'{game_id}: {variant.identity}: {stale} (it differs from the last record): its work for this '
                      f'game is made again whole.', 'W2')
-        if variant.identity in job.rebuild and (state.targets or stale):
+        elif variant.identity in job.rebuild and (state.targets or stale):
             stale = '--rebuild names it'
-        elif stale and not stale.startswith(NEW_VERSION_REASONS):     # (changed and usable: warned just above)
+        elif stale and not stale.startswith(NEW_VERSION_REASONS):     # a list that could not be used: one W2
             job.warn(f'{game_id}: {variant.identity}: {stale}: its work for this game is made again whole.', 'W2')
         if stale:
             delete_method_results(job, game_id, variant, stale)

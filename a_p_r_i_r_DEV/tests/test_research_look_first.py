@@ -51,6 +51,8 @@ class TheLookFirst(fx.JobCase):
         self.assertIn(f'WARNING W2: {GAME}: E_901/TOY_A_V1: its scores list was changed outside a job (it differs '
                       f'from the last record): its work for this game is made again whole.', said)
         self.assertFalse(any('TOY_B_V1' in line and 'W2' in line for line in said), said)
+        self.assertEqual(sum(line.startswith('WARNING W2: ') and 'TOY_A_V1' in line for line in said), 1,
+                         'said once (W2-N01), and once more among the warnings said again')
         self.assertEqual(fx.files_under(tree), whole)
 
     def test_a_start_that_differs_from_the_record_is_a_plain_notice_and_is_not_put_back(self):
