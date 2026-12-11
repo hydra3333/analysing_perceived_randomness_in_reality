@@ -615,11 +615,14 @@ class WaitingForTheDestinationsJob(fx.JobCase):
     def test_the_job_is_started_and_waited_for_by_that_wait_and_never_by_pythons_own_run(self):
         seen = []
         read = mock.Mock(role='QA', python=Path('p'), tree_root=Path('t'))
+        recorded = mock.Mock(ROLES_WITH_A_RECORD=('QA', 'PROD'))   # the invented tree's record is not written
         with mock.patch.object(tree_parts.subprocess, 'Popen', lambda command, cwd: seen.append(command) or 'child'), \
+                mock.patch.object(tree_parts, 'installed_record', recorded, create=False), \
                 mock.patch.object(tree_parts.subprocess, 'run', side_effect=AssertionError('it ends the child')), \
                 mock.patch.object(tree_parts, 'wait_without_ending', lambda child, role, say: (child, role)):
             self.assertEqual(tree_parts.run_job_of(read, 'thekey', lambda line: None), ('child', 'QA'))
         self.assertEqual(seen[0][-4:], ['research', '--no-update', '--under-lock', 'thekey'])
+        self.assertTrue(recorded.write_record.called, 'until B2, the command writes the QA\'s installed record first')
 
 
 class AJobUnderAnotherCommandsLock(fx.JobCase):
