@@ -75,11 +75,11 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v80** (ratified under RAT-153 as committed, entry 1017; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v80.md`
-  (SHA-256 `ff3d8a0c5a3de35f6d9b2c4ea97457b1793a8a31f5d1f9c124f31db5acd48612`) and its blurb beside it
-  (SHA-256 `88ee24f29c2d3b1df5f1174019759643eb14edc6e6fc5d571664b1ffdb567a5b`).
-  H-1 v79 (entry 1014) and earlier are history.
+- **For Claude: H-1 v81** (ratified under RAT-153 as committed, entry 1021; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v81.md`
+  (SHA-256 `2e25e4a341a0573474efaa1ea958da7593aae94db3f7fba1dc37f5456138e6a6`) and its blurb beside it
+  (SHA-256 `abd36f4ce3de270dfcdf1308845d74e29fb6eb6a9a56bd4a22e38b05cc521a99`).
+  H-1 v80 (entry 1017) and earlier are history.
 - **For the reviewer: H-2 v70** (written by the reviewer, ratified as committed under RAT-153; on main at
   `28521fd5` and `1387734b`, recorded by Claude in entry 1018):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v70_20261211.md`
@@ -120,4 +120,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1021; RAT-166; task T050 (batch 2 corrected, manual ed. 4, T049 r1, 1020).
+Next: EX_334 (Claude's); entry 1022; RAT-166; task T050 (batch 2 corrections with the reviewer, 1020; H-1 v81).

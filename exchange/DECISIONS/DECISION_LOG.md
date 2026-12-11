@@ -21612,3 +21612,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `0192d3334c08353d05d5d0fc33aae74ba5350710d26d0d4f41cf39a1b8d87eea`):
   repinned to `cacfa4fd` (503 files, 1267 tests, one skip); for the owner's GO after the reviewer's recheck.
 - Next numbers: EX_334 (Claude's); entry 1021; RAT-166; task T050.
+
+## 1021. 11 December 2026, 18:20 - H-1 v81 installed (RAT-153), batch 2 corrected, the manual concise
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v81.md`
+  (SHA-256 `2e25e4a341a0573474efaa1ea958da7593aae94db3f7fba1dc37f5456138e6a6`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v81_introductory_blurb.md`
+  (SHA-256 `abd36f4ce3de270dfcdf1308845d74e29fb6eb6a9a56bd4a22e38b05cc521a99`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v80 is history.
+- Next numbers: EX_334 (Claude's); entry 1022; RAT-166; task T050.
