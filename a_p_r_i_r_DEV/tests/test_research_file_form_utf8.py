@@ -292,55 +292,16 @@ class TheLaunchers(unittest.TestCase):
                         echoed = line[line.lower().index('echo '):]
                         self.assertEqual(set(re.findall(r'%%P|%[~\w]+%?', echoed)) - FIXED_VALUES, set(), line)
 
-    def test_the_dependency_comparison_reads_strictly_and_writes_utf8_crlf(self):
-        line = next(line for line in (REPOSITORY_ROOT / 'install_upgrade_dependencies_into_venv.bat')
-                    .read_bytes().decode('ascii').splitlines() if 'ck=lambda' in line)
-        code = line[line.index('-c "') + 4:line.index('" "%BEFORE%"')]
-        with tempfile.TemporaryDirectory() as folder:
-            before, after = Path(folder) / 'before.txt', Path(folder) / 'after.txt'
-            before.write_bytes(b'numpy==2.0\r\npip==24\r\n')
-            after.write_bytes(b'numpy==2.1\r\npip==24\r\n')
-            done = subprocess.run([sys.executable, '-I', '-c', code, str(before), str(after)], capture_output=True,
-                                  timeout=60)
-            self.assertEqual(done.returncode, 0, done.stderr)
-            self.assertEqual(done.stdout.split(b'\r\n')[0], b'[DEPS] CHANGED numpy: 2.0 -> 2.1')
-            self.assertNotIn(b'\r\r', done.stdout)
-            for data, words in ((SIGNATURE + b'numpy==2.0\r\n', b'before.txt begins with a byte-order mark'),
-                                (b'numpy==2.0\r\n\x00', b'before.txt begins with a byte-order mark or holds a NUL'),
-                                (b'numpy==2.\xff\r\n', b'before.txt is not UTF-8 at byte 10')):
-                before.write_bytes(data)
-                done = subprocess.run([sys.executable, '-I', '-c', code, str(before), str(after)],
-                                      capture_output=True, timeout=60)
-                self.assertNotEqual(done.returncode, 0, data)
-                self.assertTrue(done.stderr.startswith(b'[DEPS] ERROR: ' + words), done.stderr)
-                self.assertTrue(done.stderr.endswith(b'it is not compared.\r\n'), done.stderr)
-                self.assertNotIn(b'Traceback', done.stderr)
-
-    def test_every_inline_python_of_the_environment_scripts_sets_both_streams(self):
-        for name in ('create_venv.bat', 'install_upgrade_dependencies_into_venv.bat'):
-            for line in (REPOSITORY_ROOT / name).read_bytes().decode('ascii').splitlines():
-                if '" -c "' in line:
-                    with self.subTest(name=name, line=line[:60]):
-                        self.assertIn('sys.stdout', line)
-                        self.assertIn('sys.stderr', line)
-                        self.assertIn("encoding='utf-8'", line)
-                        self.assertIn("newline='" + BACKSLASH + 'r' + BACKSLASH + "n'", line)
-
-    def test_the_scripts_snapshot_and_package_listing_print_utf8_crlf(self):
-        lines = (REPOSITORY_ROOT / 'install_upgrade_dependencies_into_venv.bat').read_bytes().decode('ascii')
-        snapshot = next(line for line in lines.splitlines() if 'Installer_SHA256' in line)
-        listing = next(line for line in lines.splitlines() if 'importlib.metadata' in line)
-        code = snapshot[snapshot.index('-c "') + 4:snapshot.index('" "%~f0"')]
-        done = subprocess.run([sys.executable, '-I', '-c', code, __file__], capture_output=True, timeout=60)
-        self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertTrue(done.stdout.startswith(b'Python: '))
-        self.assertTrue(done.stdout.endswith(b'Installed packages:\r\n'))
-        self.assertNotIn(b'\r\r', done.stdout)
-        code = listing[listing.index('-c "') + 4:listing.index('" %DIRECT_PACKAGES%')]
-        done = subprocess.run([sys.executable, '-I', '-c', code, 'pip', 'no-such-package-here'],
-                              capture_output=True, timeout=60)
-        self.assertEqual(done.returncode, 7)
-        self.assertTrue(done.stdout.endswith(b'no-such-package-here NOT INSTALLED\r\n'), done.stdout)
+    def test_the_environment_programs_write_their_own_text_in_the_project_form(self):
+        # The inline Python the two environment scripts held is now their programs beside them (S6 section 4;
+        # tests/test_research_environment_scripts.py); their record is written UTF-8 with CRLF line endings.
+        for name in ('create_venv.py', 'install_upgrade_dependencies_into_venv.py'):
+            text = (REPOSITORY_ROOT / name).read_bytes().decode('ascii')
+            with self.subTest(name):
+                self.assertEqual(text.count('\r\n'), text.count('\n'))
+                self.assertNotIn('-c "', text)
+        self.assertIn("encoding='utf-8', newline='\\r\\n'",
+                      (REPOSITORY_ROOT / 'install_upgrade_dependencies_into_venv.py').read_bytes().decode('ascii'))
 
 
 if __name__ == '__main__':

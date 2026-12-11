@@ -45,8 +45,9 @@ from research.tree_lock import enter_tree, tree_lock
 # no fingerprint a result depends on. (DEV's own launchers, deploy\ and tests\ stay in DEV.)
 ROOT_FILES = ('Run_Research.bat', 'Run_Research.py', 'Run_Reports.bat', 'Run_Reports.py', 'Run_Results_Updater.bat',
               'Run_Results_Updater.py', 'Backup.bat', 'Backup.py', 'Retire_Method.bat', 'Retire_Method.py',
-              'Reinstate_Method.bat', 'Reinstate_Method.py', 'create_venv.bat',
-              'install_upgrade_dependencies_into_venv.bat', 'activate_venv.bat', 'deactivate_venv.bat',
+              'Reinstate_Method.bat', 'Reinstate_Method.py', 'create_venv.bat', 'create_venv.py',
+              'install_upgrade_dependencies_into_venv.bat', 'install_upgrade_dependencies_into_venv.py',
+              'activate_venv.bat', 'activate_venv.py', 'deactivate_venv.bat', 'deactivate_venv.py',
               'OPERATIONS_MANUAL.md', 'REPORT_SETTINGS.example.ini')
 # Where a tree keeps its methods, its accepted results and what it computes, from the tree root.
 METHODS_FOLDER = 'src/methods'
