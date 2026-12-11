@@ -21517,3 +21517,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v78 is history.
 - Next numbers: EX_334 (Claude's); entry 1015; RAT-165; task T049.
+
+## 1015. 11 December 2026, 14:25 - the reviewer passes TASK_T048; H-2 v69; the W4 reading made
+
+- **The reviewer (its commit `e6990628`, relayed 14:21):** `exchange/ChatGPT_T048_Windows_Regression_Review_20261211.md`
+  (SHA-256 `bae929dfa19ce238c1c05a49045fa96ab771d96c7e6d849af248ed4f23b60f83`). T048 WINDOWS REGRESSION PASS: the
+  regression evidence accepted without a rerun, concurring with the owner (entry 1012); the task's STOP stays
+  historically correct; the owner may delete `D:\DELETE_ME\a_p_r_i_r\T048`. Entries 1004 and 1008 accepted. It
+  awaits the completed batch 2 note; no interim review or further testing.
+- **The reviewer's handover H-2 v69** (its commits `bccc203a`, `c058fd58`) is recorded on the continuity page.
+- **The reviewer's batch 2 reading of S4 item 3, made (`ab9dc9db`):** a missing status file is warned of (W4)
+  whenever the game's inventory was there before the run, even when every file is dated again; a first run is not a
+  loss. One test added.
+- Next numbers: EX_334 (Claude's); entry 1016; RAT-165; task T049.
