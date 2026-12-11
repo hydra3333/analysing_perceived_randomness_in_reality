@@ -48,8 +48,8 @@ starting a game afresh by moving files was wrong about the methods' `IN_PLACE_SI
 limit of the guard against filling a tree that has lost its results is stated, as the owner accepted it.
 
 Where it lives: the master is `a_p_r_i_r_DEV\OPERATIONS_MANUAL.md`, kept in Git. Each tree holds the copy last
-installed there (by `Create_Tree`, `Install` or `Copy_From_PROD software`), so a tree's copy is the edition it was
-given, not proof that every method in it matches DEV.
+installed there (by the commands of its edition; from the first install of the new release, by its receiver), so
+a tree's copy is the edition it was given, not proof that every method in it matches DEV.
 
 This is a how-to for the person who runs the system. It says what to type, what you should see, and what to do
 when something else appears. It is not a specification: the owner's agreed scientific and operational
@@ -92,13 +92,11 @@ Backups go to `T:\a_p_r_i_r_backups\DEV`, `\QA` and `\PROD`.
 
 | What | Direction | How |
 |---|---|---|
-| software (engine, updater, reporting part, methods, launchers, this manual) | DEV to QA, DEV to PROD | `Install.bat`, `Create_Tree.bat` (section 3, 5) |
-| results and research data | PROD to QA, PROD to DEV | `Copy_From_PROD.bat` (section 6) |
-| software | PROD to QA | `Copy_From_PROD.bat software QA` |
+| software (engine, updater, reporting part, methods, launchers, this manual) | DEV to QA, DEV to PROD | a release and its receiver (stage B2); until then each tree's own installed commands |
+| results and research data | between trees | the same (stage B2) |
 | official results | the website to each tree | each tree's own updater, inside its own job; a tree that holds no results is filled from each game's first draw (section 1) |
 
-Nothing is ever copied into PROD except software, by `Install.bat` (and, once, DEV's accepted results when
-`Create_Tree.bat PROD` made it). Settings files (`ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`) are never copied.
+Settings files (`ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`) are never copied, and no install or copy writes them.
 
 **The rules that matter.**
 
@@ -608,37 +606,27 @@ series claims a statistical error bound; each print-out says so.
 
 ## 3. Changing the software
 
-All software is written in DEV, in the Git repository, and committed there. It reaches QA and PROD only through
-`Install.bat`. The path:
+All software is written in DEV, in the Git repository, and committed there. It reaches QA and PROD only through a
+release (stage B2). The path:
 
 1. **Develop and test in DEV.** In DEV, with DEV's own Python:
 
        set PYTHONPATH=src;src\methods;tests
        .venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_research_*.py"
 
-   All on invented draws; none needs the first system, which is retired. 1253 tests (8 December 2026), four of
-   them for Windows only (on this PC they run; none is skipped). On this PC they took 1314 seconds (about 22
-   minutes; TASK_T046).
+   All on invented draws; none needs the first system, which is retired. On this PC the last full run, of build
+   stage B1's first batch, was 1301 tests in 1392 seconds (about 23 minutes; TASK_T048), one of them skipped:
+   a test that needs a POSIX system, whose case other tests cover on every system.
 2. **Run DEV's own job** (`Run_Research.bat --no-update` is enough) and look at its totals.
 3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`. A flag records the fingerprint of the files as they
    stand; change a file afterwards and its flag is out of date, so it will not be installed. Commit the flag files.
-4. **See what an install would do:** `Install.bat QA --show`. It changes nothing.
-5. **Install to QA:** `Install.bat QA`. It backs QA up, replaces what is flagged and differs, then runs QA's own job
-   (`--no-update`) and waits for it, however long.
-6. **When satisfied, the same for PROD:** `Install.bat PROD --show`, then `Install.bat PROD`.
-
-**How an install can end:**
-
-| It prints | What happened | What to do |
-|---|---|---|
-| `Nothing to install: ...` (exit 0) | the destination already has everything flagged | nothing: no backup was made and no job run |
-| the install lines, then the job's `The job finished.` (exit 0) | done | nothing |
-| the install lines, then the job ends not cleanly (exit 1) | the software arrived; the destination's job did not finish cleanly | put right what its warnings say, then in the destination `Run_Research.bat --no-update`. Running `Install` again would find nothing to install |
-| a message in capitals (exit 2) | the install itself failed, perhaps part way | follow the message: put the cause right and run `Install` again, or `Restore.bat` the backup it names |
-
-`Copy_From_PROD.bat` ends in similar ways, except that it has no "nothing to install" case: it always copies. If
-its copy fails, follow its message; if the copy is done but the destination's job is not clean, run
-`Run_Research.bat --no-update` there.
+4. **Release and install.** Not by a command of this build. The commands that did this (`Create_Tree`,
+`Install`, `Retire`,
+`Copy_From_PROD`, `Restore`) were removed in build stage B1 of the integrated design (RAT-163) with the new
+settings file (section 8), which no longer names the other trees. Their work passes to the release and its
+receiver (`Make_Release`, `Install_Release`, `Copy_From_Backup`), built in stage B2; this part of the manual is
+written afresh then, with its checklists. Until the first install of the new release, QA and PROD keep their
+own installed edition, with its own copy of this manual and its own commands.
 
 **QA is where you try things, not a compulsory gate.** You may install to PROD without QA; the backup before the
 install is the protection.
@@ -686,7 +674,7 @@ again necessarily changes them:
 | Name | Field | May change | Why |
 |---|---|---|---|
 | `TIME` | a forecast's or score's `time` | to any time | the clock time it was computed; nothing reads it |
-| `COMPUTED_IN` | a forecast's or score's `computed_in` | to this tree's own role and folder only | the tree that computed it: a line made again is computed here (after `Copy_From_PROD.bat data DEV`, the backup's lines name PROD) |
+| `COMPUTED_IN` | a forecast's or score's `computed_in` | to this tree's own role and folder only | the tree that computed it: a line made again is computed here (after a copy of data from PROD, the backup's lines name PROD) |
 | `RESULTS_FILE` | a forecast's or score's `results_version` and `results_sha256` | from a version the game's version ledger records, to the version on file now only | the version of the accepted results file it was computed with. What the method was given is in the forecast's content (a digest of exactly the earlier draws it saw) and what was scored in the score's content: both are compared exactly |
 | `MADE_LATER` | a forecast's `target_result_on_file` | from false to true only, and only for a draw whose result is on file now | a forecast made again for a draw whose result has since arrived is made with the result on file: bookkeeping, not part of the forecast |
 | `AUDIT_SPLIT` | an OV-1 line's `audit` | whole counts, none negative, with the same total; only from before the result to after, and to this tree | the audit counts the line's forecasts by `MADE_LATER` and `COMPUTED_IN`; the line's content is compared exactly |
@@ -725,12 +713,7 @@ and 451):** each step on your own go, in DEV, from a plain command window in DEV
    of workbooks, delete both games' `reports` folders (with no command running in DEV) and run `Run_Reports.bat ALL`:
    DEV then keeps every draw's text and CSV reports, and the latest draw's workbook alone. (For the latest draw's
    reports alone, run plain `Run_Reports.bat` instead.)
-7. **Only then** QA and PROD, by the route you choose after the proof: **route A,** DEV to QA to PROD
-   (`Install.bat QA`, then `Install.bat PROD`); or **route B,** DEV to PROD (`Install.bat PROD`), then
-   `Copy_From_PROD.bat both QA`. Each is as steps 3 to 6 at the start of this section, and each tree's own job
-   makes everything again there. On route B (the owner's choice, entry 458), run `Run_Reports.bat ALL` in PROD
-   after its install: `Copy_From_PROD.bat both QA` then carries every draw's reports to QA, and QA's own job makes
-   them again as QA's (about 4 minutes), so QA needs no `ALL` of its own.
+7. **Only then** QA and PROD, from a release (stage B2).
 
 **What the comparison can say:**
 
@@ -756,10 +739,9 @@ A variant's folder, `src\methods\<family>\<variant>\`, holds:
 | `VARIANT.json` | its title, games, minimum history and the helper files it uses | the developer |
 | `I_AM_INSTALLABLE` | its flag: the fingerprint it may be installed at | `Make_Installable.bat` |
 | `IN_PLACE_SINCE` | the last draw this tree held when this version was first used here | the job |
-| `I_AM_RETIRED` | only if retired: from which draw, and why | `Retire.bat` |
+| `I_AM_RETIRED` | only if retired: from which draw, and why | `Retire_Method.bat`, in each tree |
 
-All three small files are kept in Git in DEV. None is copied by `Install.bat` or `Create_Tree.bat`: each tree
-keeps its own.
+All three small files are kept in Git in DEV. Each tree keeps its own.
 
 **Adding a method: the method template** (`method_template\` in DEV; RAT-101, accepted RAT-102). Write the
 method's specification first (the template's `METHOD_SPECIFICATION_TEMPLATE.md`), then its code and tests in DEV,
@@ -768,7 +750,7 @@ starting from the template: its `README.md` says how. In short: copy the inert p
 marks; replace the demonstration's science inside every `TEMPLATE_DEMO_ONLY` block and remove every such mark (the
 suite fails while one is left under `src\`); copy `tests\test_research_method_template.py` as the method's own test;
 then run the suite and the template's check of the method. A new method is committed for the reviewer like any code
-and reaches QA and PROD only through `Make_Installable.bat` and `Install.bat`; DEV computes it at its next job.
+and reaches QA and PROD only through `Make_Installable.bat` and a release; DEV computes it at its next job.
 
     cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
     .venv\Scripts\python.exe -I -B method_template\diagnose.py E_0nn/<VARIANT>
@@ -779,13 +761,16 @@ answers and the reviewer's reading prove its science. `diagnose.py template` pro
 cases). Both read DEV only, on invented draws, in seconds, and write nothing to DEV; the folder is outside every
 fingerprint and install, and is in DEV's backups.
 
-**Retiring a method.** In DEV:
+**Retiring and reinstating a method** (the integrated design, S5). In each tree, by itself:
 
-    Retire.bat E_009/EXP_DECAY_5_6_V1 the reason in a few words
+    Retire_Method.bat E_009/EXP_DECAY_5_6_V1 the reason in a few words
+    Reinstate_Method.bat E_009/EXP_DECAY_5_6_V1
 
-It backs up every tree that has the method, then writes `I_AM_RETIRED` in each, from that tree's own next draw. It
-runs no job. Each tree's next job then drops whatever the method held from that draw on; its earlier results stay.
-To bring a method back, delete its `I_AM_RETIRED` file.
+A family can be named whole (`E_009`); `--show` says what would change and changes nothing. Retiring writes
+`I_AM_RETIRED`, from this tree's own next draw in each game; reinstating removes it, and the method counts as if it
+had never been retired (its start is kept; its missed draws are filled at the next job, labelled as made after their
+results). Each makes one backup first and runs no job: the tree's next job drops a retired method's lines from its
+retirement draw on, and fills a reinstated one's. A family with a member that fails its checks is refused whole.
 
 **What establishment and retirement mean for OV-1.** The exploratory series counts a method wherever it has
 scores, up to its retirement. The second series counts it only from the draw after its establishment draw (its
@@ -797,62 +782,23 @@ scores, up to its retirement. The second series counts it only from the draw aft
 
 ## 5. New trees
 
-As done for QA and PROD on 28 November 2026.
-
-1. **In DEV,** with everything flagged (section 3, step 3):
-
-       Create_Tree.bat QA
-
-   The tree's folder (`T:\a_p_r_i_r_QA`) must be absent or empty. It copies DEV's flagged engine and methods and
-   DEV's accepted results, checks the copy against DEV, and writes the settings file last. You should see
-   `copied: the infrastructure and 40 methods (157 files), and DEV's accepted results (12 files)` and
-   `The QA tree is created.` Then add, by hand, after the `role` line of the new tree's `ENVIRONMENT.ini`,
-   `workers = 10` and `spread = auto` (on the i5-4670, `workers = 4`): section 8, "Worker processes".
-2. **Open a new, plain command window,** with no `(.venv)` showing, and in the new tree:
-
-       cd /d T:\a_p_r_i_r_QA
-       create_venv.bat
-       install_upgrade_dependencies_into_venv.bat
-
-   The second downloads and installs 39 packages and takes a few minutes. Look for
-   `No broken requirements found.` and `SUCCESS. All 39 direct requirements installed`.
-3. **The first job:** `Run_Research.bat`. It computes everything (about 15 minutes at 10 workers). Its totals should
-   equal DEV's for the same results. Its second OV-1 series says `starts at draw ...; no line yet`: that is right for
-   a new tree.
-
-If `Create_Tree` prints `THE TREE WAS NOT CREATED`, read the whole message. The settings file is written last, so
-normally the folder holds none and is not a tree. Delete that folder by hand only when you have checked that it is
-the new folder this command was making, that nothing is running, and that it holds nothing you had before; if in
-doubt, keep it and report. Then put the cause right and run `Create_Tree` again.
+**Not by a command of this build.** The commands that did this (`Create_Tree`, `Install`, `Retire`,
+`Copy_From_PROD`, `Restore`) were removed in build stage B1 of the integrated design (RAT-163) with the new
+settings file (section 8), which no longer names the other trees. Their work passes to the release and its
+receiver (`Make_Release`, `Install_Release`, `Copy_From_Backup`), built in stage B2; this section is written
+afresh then, with its checklists (a fresh tree, a seed, a restore, a move). Until the first install of the new
+release, QA and PROD keep their own installed edition, with its own copy of this manual and its own commands.
 
 ---
 
 ## 6. Copying between trees
 
-`Copy_From_PROD.bat` makes another tree like PROD. It is run in DEV.
-
-| Command | What is replaced | Where |
-|---|---|---|
-| `Copy_From_PROD.bat software QA` | QA's engine, updater, reporting part, launchers, this manual and methods, with PROD's `I_AM_RETIRED` and `IN_PLACE_SINCE` files | QA |
-| `Copy_From_PROD.bat data QA` | QA's `source_data` and `results\research` | QA |
-| `Copy_From_PROD.bat both QA` | both of the above, with one backup and one job | QA |
-| `Copy_From_PROD.bat data DEV` | DEV's `source_data` and `results\research` | DEV |
-
-Software never goes to DEV this way: DEV's software is in Git. Nothing goes to PROD.
-
-For `data` and `both`, before touching anything it checks that PROD's results of both games pass the engine's own
-reader and that PROD holds what is to be copied; for `software` it needs only PROD's software. It backs the
-destination up first. **The one thing it writes in PROD is its lock file,** removed when it ends. Then it runs the
-destination's own job (`--no-update`); if that job does not finish cleanly, the copy stands: put the cause right
-and run `Run_Research.bat --no-update` in the destination.
-
-**When you would use it:**
-- QA has drifted from PROD (trials, a restore) and you want it to be PROD's twin again: `both QA`. QA's job then
-  finds nothing to make again.
-- You want to develop in DEV against PROD's latest results: `data DEV`.
-
-The data copied holds PROD's reports, which name PROD as the tree that made them. So the destination's job makes
-again, for itself, the ranking reports of every draw PROD had them for: all of them, if `ALL` was run in PROD.
+**Not by a command of this build.** The commands that did this (`Create_Tree`, `Install`, `Retire`,
+`Copy_From_PROD`, `Restore`) were removed in build stage B1 of the integrated design (RAT-163) with the new
+settings file (section 8), which no longer names the other trees. Their work passes to the release and its
+receiver (`Make_Release`, `Install_Release`, `Copy_From_Backup`), built in stage B2; this section is written
+afresh then, with its checklists (a fresh tree, a seed, a restore, a move). Until the first install of the new
+release, QA and PROD keep their own installed edition, with its own copy of this manual and its own commands.
 
 ---
 
@@ -863,35 +809,30 @@ again, for itself, the ranking reports of every draw PROD had them for: all of t
 | | Tree backups | Your full-project backup | Your copying script |
 |---|---|---|---|
 | What | one tree, as a plain ZIP | the whole repository folder as one ZIP, including `.git` (all history), both `.venv` folders and DEV's results | a fresh copy of the repository folder, and a cumulative copy of `T:\a_p_r_i_r_backups` |
-| Made by | every job at its end; before every install, copy, retire and restore; `Backup.bat` on demand | your own `backup_a_p_r_i_r.bat` | your own `0-Backup-DO_COPY.bat`, given a destination drive |
+| Made by | every job at its end; before retire and reinstate; `Backup.bat` on demand | your own `backup_a_p_r_i_r.bat` | your own `0-Backup-DO_COPY.bat`, given a destination drive |
 | Where | `T:\a_p_r_i_r_backups\<ROLE>\` | `U:`, with checked copies on your USB drives | your other backup drives |
 | Checked | written completely before it is given its name; read back whole when restored | read back, and each copy's SHA-256 checked | not checked by checksum |
-| Restored by | `Restore.bat` (QA and PROD) | by hand | by hand |
+| Restored by | stage B2's receiver (see below) | by hand | by hand |
 
 The copying script replaces its copy of the repository folder each time, but it never removes anything from its
 copy of `T:\a_p_r_i_r_backups`: tree backups you delete from `T:` stay on those drives. Run it when no job or
 backup is running.
 
-A tree backup's name says the tree, the time and why: `PROD_20261201_201012_after_job.zip` (others end
-`before_install`, `before_retire`, `before_restore`, `before_copy_from_PROD`, `on_demand`). Any ZIP program opens
-one. None is ever written over or deleted by the system; delete old ones yourself when you want the space.
+A tree backup's name says the tree, the PC that made it, the time and why (the integrated design, S6):
+`PROD_I5-4670_20261215_203000_after_job.zip`; with an instance word in the settings,
+`PROD_I5-4670_i5_20261215_203000_after_job.zip` (others end `before_retire`, `before_reinstate`, `on_demand`). It is
+written under a temporary name and given its name only when whole; no ZIP is ever written over (a number is added if
+the name is taken), and none is deleted by the system: delete old ones yourself when you want the space. A backup
+needs only the settings, the tree's own Python and the lock, so it works even when the software, the environment or
+the game definitions are in trouble. If `.venv` cannot run, copy the tree's folder by hand. Any ZIP program opens one.
 
-**Restoring QA or PROD.** In DEV:
+**Restoring a tree.** Not by a command of this build: `Restore` was removed in build stage B1 of the integrated
+design (RAT-163) with the new settings file (section 8). The receiver of stage B2 (`Copy_From_Backup`) restores
+a tree from its own backup, and the restore checklist is written here then. Until the first install of the new
+release, QA and PROD keep their own installed edition, with its own copy of this manual and its own commands.
 
-    Restore.bat PROD PROD_20261201_201012_after_job.zip
-
-It checks that the ZIP reads back whole and that its own settings file names that tree, backs the tree up,
-unpacks the ZIP into a fresh folder, renames the tree as it was to `..._set_aside_<date>_<time>` (where nothing can
-run) and gives the fresh folder the tree's name. It never deletes the old tree. Then, in a plain window in the
-restored tree: `create_venv.bat`, `install_upgrade_dependencies_into_venv.bat`, `Run_Research.bat --no-update`.
-Delete the set-aside folder by hand when you no longer want it.
-
-**A tree so damaged that its settings file cannot be read.** `Restore.bat` will not touch it. Rename its folder
-by hand to a name that does not end with its role (for example `G:\a_p_r_i_r_PROD_damaged`), then run
-`Restore.bat`, which restores into the place that is now empty.
-
-**DEV is not restored this way.** Its software is in Git. Its results come back by `Copy_From_PROD.bat data DEV`,
-by running its job (which rebuilds everything from the accepted results), or from your full-project backup.
+**DEV is not restored this way.** Its software is in Git. Its results come back by running its job (which rebuilds
+everything from the accepted results), or from your full-project backup.
 
 **Your full-project backup** covers what nothing else does: the Git history on your PC, the `.venv` folders and
 DEV's settings and results. Run it with the trees idle (its busy-tree check refuses while DEV's lock exists).
@@ -900,11 +841,29 @@ DEV's settings and results. Run it with the trees idle (its busy-tree check refu
 
 ## 8. Python
 
-**Rebuilding one tree's `.venv`** (after a damaged environment, or after a restore): from a plain window with no
-environment active, in that tree, delete its `.venv` folder, then `create_venv.bat`, then
-`install_upgrade_dependencies_into_venv.bat`. A rebuilt `.venv` changes no fingerprint, so no results are made
-again. Each tree's environment is independent: the same names do not guarantee the same versions, so compare the
-`[DEPS] Installed direct package versions` lists if it matters.
+**The settings file, `ENVIRONMENT.ini`** (the integrated design, S6), one in every tree, written by you from
+`ENVIRONMENT.example.ini` and never copied, installed over or rewritten by a program: `role`; `backup_root`, a real
+folder outside the tree; optionally `transfer_root` (where DEV's `Make_Release` will write a release), `workers`,
+`spread` and `instance` (a short word, only for two trees of one role sharing a PC or a backup folder); and `pc`, the
+PC it is written for. It names no tree's folder: the tree is the folder its launchers lie in, and that folder's name
+must end in the role. A file in the earlier form (naming all three trees) is refused, saying to write it afresh from
+the example. If `pc` is not this PC, every command warns (`WARNING W6`) and goes on.
+
+**The one exact list** (the integrated design, S6; REQ-21). `install_upgrade_dependencies_into_venv.py`, beside its
+BAT, holds one list: the exact Python version (3.15.2, until the upgrade planned after the stock-take) and the exact
+version of every package the project and its tests use, with what they bring in (numpy, scipy, selenium,
+xlsxwriter and threadpoolctl, and their own packages). The script installs exactly that list, ready-made packages
+only, on every PC, then checks that what is installed is the list: a package missing, at another version, or
+inconsistent is a failure (`NOT AT THE LIST`), never "done". `VERIFY` installs nothing and says whether the tree is
+at the list. Other packages installed are named, not counted against it. Every command compares the tree's own
+Python and packages with the list at its start and warns of each difference (`WARNING W6`), never refusing.
+Upgrading is deliberate: DEV changes the list, tests, and releases it; a package change alone makes nothing again.
+
+**Rebuilding one tree's `.venv`** (after a damaged environment, or a change of the list): from a plain window with
+no environment active, in that tree, delete its `.venv` folder, then `create_venv.bat` (it refuses, making nothing,
+unless this PC's Python is the version the list names), then `install_upgrade_dependencies_into_venv.bat`, which
+should end `SUCCESS: this .venv holds exactly the list.` A rebuilt `.venv` changes no fingerprint, so no results are
+made again.
 
 **Changing Python versions.** Get the reviewer's view and your own go first. Then, one tree at a time, DEV first:
 
@@ -934,8 +893,7 @@ the same order as before, so the results are the same at any number of workers.
   Python may use (which Windows can set below the PC's total), and never more than 30. A tree's settings file is
   changed by hand; nothing else changes it. Changing the number needs no rebuild. **Write both lines in every
   tree** (the owner's practice, decision log entry 768), after `role`: on the 3900X `workers = 10` and
-  `spread = auto`; on the i5-4670 `workers = 4` and `spread = auto`. `Create_Tree.bat` writes neither: add them to a
-  new tree's file by hand (section 5).
+  `spread = auto`; on the i5-4670 `workers = 4` and `spread = auto`. The example settings file says so.
 - **Where the workers run (the `spread` setting; RAT-154).** `spread = auto` (also when the line is left out): on a
   64-bit Windows PC whose processor has two or more groups of cores sharing a level-3 cache, each worker is allowed to
   run only on the available logical processors of one physical core, one worker to a core as far as the cores this
@@ -972,8 +930,8 @@ the same order as before, so the results are the same at any number of workers.
   lower, its peak 2.75 C lower), with the fan slower, and leaves two cores without a worker. 8 is the conservative
   choice for a warm room or a very long job; 12 is allowed but not recommended. **The first time a tree runs at a new
   count, watch both chiplets in HWMonitor and stop (Ctrl+C) at 90 C, or earlier if a reading keeps climbing** (the
-  advice on Ctrl+C below; never during `Install.bat`, `Copy_From_PROD.bat` or `Restore.bat`, where the overheating
-  bullet below applies instead). **Measured on real data** (TASK_T042, 7 December 2026, the 3900X at `workers = 10`,
+  advice on Ctrl+C below; never during an install or a copy, where the overheating bullet below applies instead).
+  **Measured on real data** (TASK_T042, 7 December 2026, the 3900X at `workers = 10`,
   `spread = auto`, every worker VERIFIED, in a rehearsal copy of DEV): the rebuild of both games by a new engine 872 s
   elapsed, against 2003 s at 4 workers unplaced in an earlier rehearsal of the same work; every report with every
   workbook 356 s, against 1041 s at 4 and 579 s at 8 unplaced in earlier rehearsals. These compare whole runs of the
@@ -1005,8 +963,8 @@ the same order as before, so the results are the same at any number of workers.
   the command ended** (no `END` line), start nothing more in that tree until the command and its workers are gone:
   in Task Manager's Details view, with the command line column, look for a `python.exe` of that tree (the start
   lines give this run's process IDs), and see whether `records\TREE.lock` is still there; if in any doubt, keep the
-  last lines and ask Claude first. Never end processes by their name. Do not press Ctrl+C during `Install.bat`,
-  `Copy_From_PROD.bat` or `Restore.bat`. (Ctrl+C was proved on the owner's PC on the first build of the workers,
+  last lines and ask Claude first. Never end processes by their name. Do not press Ctrl+C during an install or a
+  copy. (Ctrl+C was proved on the owner's PC on the first build of the workers,
   TASK_T034; on the final build it was proof-read, not run, entries 777 and 780.)
 - **If the processor overheats and you must act at once** (the owner only; decision log entries 757 and 769): end
   one worker whose process ID you have matched in the start lines of the run in front of you, never by name; or,
@@ -1022,7 +980,7 @@ the same order as before, so the results are the same at any number of workers.
   Claude first**, with the command's last lines. Otherwise follow section 9, "How to manually remove a lock": in Task
   Manager (the Details view, with the command line column) the job's process and every worker's, by their numbers in the
   start lines, must be gone before `records\TREE.lock` is deleted by hand; then what to run next is as that section
-  says; if in any doubt, ask first. An `Install.bat` or `Copy_From_PROD.bat` whose destination job ends so keeps its own
+  says; if in any doubt, ask first. An install or a copy whose destination job ends so keeps its own
   lock on that tree too, says so, and itself ends with exit code 1 (done, but the destination's job did not finish
   cleanly).
 - **The results do not depend on the number of workers or where they run**: the build was made so, and was proved
@@ -1041,6 +999,22 @@ in, and a retry or a fix will finish it once that state is right. A **STOP or RE
 a refusal before anything was changed, or a failure part way that may leave old and new files mixed (section 0).
 Read the message before anything else; it names any backup made first. Nothing retries by itself.
 
+**The start of every command** (the integrated design, S1), in this order, before any work of its own: the settings
+file (missing, in the earlier form, or in a folder whose name does not end in its role: `REFUSED`); the tree's own
+Python (`REFUSED` otherwise); the lock (taken by each command, as before); in QA and PROD, the installed software
+against its record, `records\INSTALLED.json` (any difference, or no record: `STOP: THE INSTALLED SOFTWARE DIFFERS
+FROM ITS RECORD`, naming what differs; the remedy is the release's installer again, a restore, or a fresh tree;
+`Backup.bat` still works); the environment against the one exact list (`WARNING W6`); the game definitions
+(`REFUSED`). Every refusal or STOP at the start ends with exit code 2 and changes nothing. A backup makes only the
+first three.
+
+**Numbered warnings.** An abnormal repair or a change found gets a short warning of its kind, said at once and again
+at the end: `W1` official results repaired (the updater); `W2` calculations made again because a list was changed
+outside a job; `W3` a method's start or retirement that differs from the job's last record (a plain notice: nothing
+is put back, and the files as they now stand govern); `W4` the reports' record or status file rebuilt, or no record
+and no earlier reports found (the commands that bring back the rest are named); `W6` the environment, or settings
+written for another PC (check the workers, the backup folder and `.venv`; never a refusal).
+
 | Message (start of it) | Kind | Meaning | What to do |
 |---|---|---|---|
 | `The job finished.` | done | everything finished | nothing |
@@ -1050,16 +1024,16 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `[MASTER] STOP: ... block/challenge page ...` (updater exit 2) | STOP | the website refused the browser; nothing bypassed or written | do not retry for a while; report |
 | `[MASTER] VERIFY FAIL: ...` (updater exit 1) | STOP | a check failed: usually a fetched draw disagrees with the tree's file, or new draws are not consecutive | do not retry; report. For those two checks the master is unchanged and the grab may have been kept; a check after the new master was put in place may leave it replaced |
 | `[MASTER] STOP: ... the searches ... did not return draw N ..., the last accepted draw`, `... did not return K accepted draw(s) dated in that range`, `... did not return draw(s) ..., which the weekly rule dates before ...` (updater exit 2) | STOP | what the website returned does not cover what it must: the tree's last accepted draw, an accepted draw in the days asked for, or the newest draw due before today. No accepted file was changed; what was fetched is kept in `source_data\grabs` | run again later (a draw may not be published yet); if it happens again, report it with the message |
-| `[MASTER] STOP: ... a first fill must begin at draw N ...` (updater exit 2) | STOP | a tree with no results was being filled and the website did not return the game's first draw: it may no longer show the whole history. Nothing was accepted | report it. A new tree can instead be given the results by `Copy_From_PROD.bat` (section 6) or `Restore.bat` |
+| `[MASTER] STOP: ... a first fill must begin at draw N ...` (updater exit 2) | STOP | a tree with no results was being filled and the website did not return the game's first draw: it may no longer show the whole history. Nothing was accepted | report it. A new tree can instead be given the results by a copy or a restore (stage B2's receiver) |
 | `[MASTER] REFUSED: ... this tree holds no results file and no ledger, but it has held this game before (found: ...)` (updater exit 3) | REFUSED | the results file and its ledger are gone but something of the game is still in the tree. The updater does not rebuild a lost history. Nothing was fetched or changed | "When the results updater says the results files do not agree", below |
 | `[MASTER] VERIFY FAIL: ... is there but ... is not`, `... does not end with a complete line`, `... its last line ...`, `... does not match the last ledger entry`, `... disagrees with its ledger counts`, `... appeared while the first fill was being made` (updater exit 1) | STOP | the results file and its ledger are not a pair that agrees: usually an update or a first fill was interrupted. **Read which of two things the message says.** `Nothing was fetched or changed`: the check was made before the fetch, and the tree is as it was. `This run has just written to these files and is reading them back`, or `appeared while the first fill was being made`: this run had already fetched (its grab is kept in `source_data\grabs`) and had written a results file or a ledger line, which did not read back as a whole pair; the files are left as they are. In neither case is anything repaired, rolled back or deleted for you, and a game that the same run had already finished stands | the same section, below. Do not delete anything first |
-| `<GAME>: STOPPED: ...<GAME>_results_master_ledger.csv: ... So <GAME>_results_master.csv is not taken as the accepted results, and nothing is repaired for you ...` (`Run_Research`, exit 1; the same words after `REFUSED` from `Run_Reports` and `Copy_From_PROD.bat`) | STOP | the same check of the pair, made by everything that reads the accepted results: the ledger's last line is not a whole line naming the results file (it was cut short by an interrupted update, or a file was changed). It is one piece of code, the updater's too, so a job with `--no-update` stops that game as the updater would. Nothing of that game is computed, changed or removed; the other game is worked | the same section, below. Do not delete anything first |
+| `<GAME>: STOPPED: ...<GAME>_results_master_ledger.csv: ... So <GAME>_results_master.csv is not taken as the accepted results, and nothing is repaired for you ...` (`Run_Research`, exit 1; the same words after `REFUSED` from `Run_Reports`) | STOP | the same check of the pair, made by everything that reads the accepted results: the ledger's last line is not a whole line naming the results file (it was cut short by an interrupted update, or a file was changed). It is one piece of code, the updater's too, so a job with `--no-update` stops that game as the updater would. Nothing of that game is computed, changed or removed; the other game is worked | the same section, below. Do not delete anything first |
 | `[MASTER] VERIFY FAIL: ... is a symbolic link or a junction`, `... cannot be examined`, `... cannot be listed`, `... has a second name (a hard link)`, `... is a file where a folder ...` (updater exit 1) | STOP | something in the tree is not an ordinary file or folder of the tree, or cannot be read. The updater never takes that for "nothing there". Nothing was fetched or changed | find out how it came about (a drive not ready, permissions, a tool that made a link); report it if unsure |
 | `[MASTER] WARNING: <GAME>: ...part-<number> was left by an interrupted update ...` | warning | an earlier update stopped before it replaced the results file. The accepted results are whole (they were just verified) and the update goes on. The warning repeats on every run until the file is gone | look at the file if you wish, then delete it yourself; the updater never deletes it |
 | `[MASTER] VERIFY FAIL: ...part-<number> is already there ...` (updater exit 1) | STOP, harmless | the same leftover happens to carry the process number this run needs, so the run would not write over it. The results file is unchanged | delete that leftover yourself and run again |
 | `[MASTER] REFUSED: ... the last accepted draw, N, is dated ..., which is after this PC's date ...` (updater exit 3) | REFUSED | the tree's newest draw is dated in the future by this PC's clock. Nothing was fetched or changed | check the PC's date yourself (nothing in this system ever changes it); report it if the date is right |
 | `RESULTS UPDATER - END - it did not finish (exit code N) ... Do not assume the results files are unchanged ...` | information | the last line of `Run_Results_Updater.bat` after any failure. A failure before anything was accepted changes nothing; one after the new results file was put in place can leave it without its ledger line | read the `[MASTER]` line above it; the next run checks each results file against its ledger before anything else and says what it finds |
-| `REFUSED: ...GAME_DEFINITIONS.json: ...` (`Run_Research`, `Run_Reports`, `Run_Results_Updater`; exit 2) | REFUSED | the master file of game definitions is missing or faulty; the message names the place in it. Nothing was started. `Backup.bat` still works | the file is installed software and is never edited in a tree: make a backup if you wish, then install again from DEV (`Install.bat`); in DEV, restore the file from Git |
+| `REFUSED: ...GAME_DEFINITIONS.json: ...` (`Run_Research`, `Run_Reports`, `Run_Results_Updater`; exit 2) | REFUSED | the master file of game definitions is missing or faulty; the message names the place in it. Nothing was started. `Backup.bat` still works | the file is installed software and is never edited in a tree: make a backup if you wish, then install again from DEV (a release); in DEV, restore the file from Git |
 | `[MASTER] FILE ERROR: ... (is a file open in another program?)` | recoverable, but check first | a results file could not be written. It may have happened after the master was replaced and before its ledger line was added | do not simply retry: read the message, look at the master, its ledger and the saved copy in `source_data\backups`, and if they do not agree, report it before anything else runs. The other game's update, if done, stands |
 | `[MASTER] REFUSED: ...` (any other; updater exit 3) | REFUSED | a wrong option, or the tree is not right | read it; correct the command |
 | `<GAME>: <method>: its forecast for draw N failed and no line was written` | warning | one method failed; the rest went on | report; it tries again next job |
@@ -1073,8 +1047,6 @@ Read the message before anything else; it names any backup made first. Nothing r
 | `... - END - stopped by the owner (Ctrl+C) ...` (exit 4) | information | you pressed Ctrl+C; the command's ordinary ending: the workers have ended and the lock is released | run the same command again to continue; if the end was not clear, section 8, "Worker processes" |
 | `... THE TREE'S LOCK IS KEPT ...` (exit 5) | STOP | a worker process could not be proved to have ended | section 8, "Worker processes": if the words name a handle that names another process, or you are in any doubt, do not remove the lock: ask first; otherwise check Task Manager and only then delete `records\TREE.lock` by hand |
 | `<GAME>: ... calculation time, ... summed where they ran (not the job's elapsed time): ...` | information | the time of one phase on the worker processes | nothing; note it if you are measuring |
-| `THE TREE WAS NOT CREATED (...)` | STOP | `Create_Tree` failed part way; normally the folder holds no settings file and is not a tree | follow section 5: delete the folder only after the checks it lists; if in doubt keep it and report |
-| a message in capitals from `Install`, `Retire`, `Copy_From_PROD` or `Restore` (exit 2) | STOP | the command failed, perhaps part way, leaving old and new files mixed | it says what state the tree is in and what to do; the backup it made first is named (section 3, "How an install can end") |
 | `<GAME>: the second OV-1 series stops early: ...` | warning | a method that counts lacks a forecast or score; the series stops there | usually the next job resolves it; report it if it stays |
 | `WARNING: <GAME>: THE REPORTS WERE NOT MADE (...)` (in a job) | recoverable | some or all of that game's reports were not made; the science stands (section 1) | put the cause right, then `Run_Reports.bat` |
 | `REPORTS - END - ... every report asked for is made and current.` (`Run_Reports`, exit 0) | done | everything asked for is made | nothing |
@@ -1122,10 +1094,8 @@ that game in a job run with `--no-update` too, and nothing is computed from the 
 
 3. **Put the tree right by one of the ordinary ways,** each of which keeps a backup first and checks what it
    puts in place:
-   - **PROD:** `Restore.bat PROD <backup>` with the newest backup made after a job that finished (section 7);
-     then its job fetches again whatever is newer and checks it.
-   - **QA or DEV:** `Copy_From_PROD.bat data QA` or `Copy_From_PROD.bat data DEV` (section 6), which makes that
-     tree's results and research PROD's.
+   - **Any tree:** a restore of the tree's own backup made after a job that finished (stage B2's receiver, section
+     7; until then, ask Claude first); then its job fetches again whatever is newer and checks it.
    - **A tree that was being filled for the first time, and has never had results of this game:** move the
      results file that was left (and a ledger cut short, if there is one) out of the tree into a folder of your
      own, keep them, and run again; the fill starts afresh.
@@ -1178,7 +1148,7 @@ log entry 759).
    proved to have ended: the words `THE TREE'S LOCK IS KEPT`, a worker's handle naming another process, a window
    that has not returned to the prompt, a lock file that cannot be read or looks incomplete, start lines missing or
    incomplete (so that you cannot name every process of the run), or any doubt. This holds whatever the exit code
-   (an `Install.bat` or `Copy_From_PROD.bat` whose destination job kept its lock ends with 1, not 5) and whether or
+   (an install or a copy whose destination job kept its lock ends with 1, not 5) and whether or
    not the lock file holds a `KEPT:` line: that line says the lock was kept on purpose, but its absence proves
    nothing (writing it can fail).
 2. **Read the lock file:** go to the tree's folder and check where you are, then `type records\TREE.lock`:
@@ -1189,8 +1159,8 @@ log entry 759).
 
    (the QA tree as an example; use the tree whose lock it is; `cd` must print that folder). Its first line says what
    took it, when, and the process number of the command that took it, for example `research job; started
-   2026-12-07 18:59; process 18684; key ...`. For a job started by `Install.bat` or `Copy_From_PROD.bat` that number
-   is DEV's command, not the job's.
+   2026-12-07 18:59; process 18684; key ...`. For a job started by an install or a copy that number is
+   the installing command's, not the job's.
 3. **Check that every process of that run has ended.** From the run's own lines take the job's process number (the
    `WORKERS:` line, `job process <number>`) and the worker numbers (the `APPLIED:` line, `processes ...`), with the
    lock file's number. In Task Manager's Details view, with the Command line column shown, none of those numbers may
@@ -1198,12 +1168,8 @@ log entry 759).
    the tree, so the numbers are what count). An empty or missing `APPLIED:` list is not a proof: with any number you
    cannot account for, ask first. If one is still there, wait; never end a process to make this check pass (the one
    exception is the owner-only overheating rule in section 8, "Worker processes").
-4. **The trees a command of DEV locks:** `Install.bat` DEV's and the destination's; `Copy_From_PROD.bat` DEV's,
-   PROD's and the destination's (one tree counted once); `Retire.bat` DEV's and every existing QA and PROD tree's,
-   whether or not it holds that method; `Restore.bat` DEV's and the destination's, if it is a tree. After one of
-   them was killed, check each of those trees by steps 1 to 3. **After an interrupted `Restore.bat`**, the
-   destination may lie under its own name, under `..._being_restored_<time>` or under `..._set_aside_<time>`, each
-   possibly with a lock: remove nothing and ask Claude first.
+4. **The trees a command locks:** every command of this build locks only its own tree. (The cross-tree commands
+   that locked several were removed; the receiver of stage B2 says which trees it locks.)
 5. **Delete only that one identified file,** from the tree's folder checked as in step 2 (no wildcard, nothing else
    in `records\`, never the folder), then check:
 
@@ -1212,11 +1178,8 @@ log entry 759).
 
 6. **What to run next depends on the command that left the lock.** For `Run_Research.bat`, `Run_Reports.bat`,
    `Run_Results_Updater.bat` or `Backup.bat`: once the cause is put right, run the same command again (a research
-   job carries on from what was stored; a game it had not finished is filled again). For a command of DEV
-   (`Install.bat`, `Copy_From_PROD.bat`, `Retire.bat`, `Restore.bat`, `Create_Tree.bat`): follow the words it
-   printed (for example `The software is installed, but the QA tree's job did not finish cleanly ... run
-   Run_Research.bat --no-update in T:\a_p_r_i_r_QA`, or `THE INSTALL DID NOT FINISH ... run Install.bat QA again ...
-   Or put the tree back as it was: Restore.bat ...`), keep every backup it made, and if its words are missing or
+   job carries on from what was stored; a game it had not finished is filled again). For `Retire_Method.bat` or
+   `Reinstate_Method.bat`: follow the words it printed, keep the backup it made, and if its words are missing or
    unclear, ask Claude first before running anything again or restoring.
 
 ---
@@ -1261,7 +1224,7 @@ log entry 759).
 
 | Folder or file | What it holds | In Git (DEV) |
 |---|---|---|
-| `ENVIRONMENT.ini` | the settings: this tree's role, and each tree's folder and backup folder | no |
+| `ENVIRONMENT.ini` | the settings: this tree's role, its backup folder, workers and spread, and the PC it was written for (section 8) | no |
 | `*.bat` at the root | the launchers (Appendix B) | yes |
 | `OPERATIONS_MANUAL.md` | this manual: the edition last installed in this tree | yes (the master) |
 | `REPORT_SETTINGS.example.ini` | the report settings, each explained, with their defaults | yes |
@@ -1298,7 +1261,7 @@ search (`page_name` and `game_filter_code`). The engine, the reporting part, eve
 it through one reader (`game_profiles.py` beside it), once, when a program starts; there is no second copy and no
 default. **It is not a setting.** It is the same in every tree, is part of the engine's fingerprint, and is never
 edited in a tree. Changing a value in it (for example if the website renames a game's page) is done in DEV, is
-reviewed, and reaches a tree by `Install.bat`; like any engine change it makes every tree calculate everything
+reviewed, and reaches a tree by a release; like any engine change it makes every tree calculate everything
 again once, and marks the forecasts on file for draws already drawn as made after their results. The shape of a
 game (which barrels, seven main numbers, three supplementary numbers for Oz Lotto) is not in the file's gift: the
 results files and the checks are built on it, and a file that says otherwise is refused. A change to a game's
@@ -1326,7 +1289,7 @@ reports (`LAST`, as `Run_Reports.bat` makes them), logs the job and makes a back
 | Option | What it does | Where it applies |
 |---|---|---|
 | `--game` | works one game only; default `BOTH` | every tree |
-| `--no-update` | leaves the updater out: works on the results the tree already holds | every tree; used by `Install`, `Copy_From_PROD` and `Restore` for the destination's job |
+| `--no-update` | leaves the updater out: works on the results the tree already holds | every tree; used by stage B2's receiver for the destination's job |
 | `--rebuild family/variant ...` | deletes those methods' results and makes them again | every tree |
 | `--rebuild-all` | deletes every stored result **of both games**, and makes again those of the games this job works (about 15 minutes for both at 10 workers) | every tree |
 
@@ -1408,62 +1371,13 @@ anything named was not flagged.
 Lists every method that uses a helper file, for example `Who_Uses.bat _shared\recurrence_gaps_v1.py`. Changes
 nothing and takes no lock. Exit 0 if some method uses it; exit 1 if none does (not a failure).
 
-### Create_Tree.bat (DEV only)
+### Retire_Method.bat, Reinstate_Method.bat (every tree)
 
-    Create_Tree.bat {QA | PROD}
+    Retire_Method.bat family/variant|family [the reason in a few words] [--show]
+    Reinstate_Method.bat family/variant|family [--show]
 
-Makes a new QA or PROD tree in its folder, which must be absent or empty: DEV's flagged infrastructure, every
-flagged method that is not retired, and DEV's accepted results; the settings file last. Then build its `.venv` and
-run its first job (section 5).
-
-### Install.bat (DEV only)
-
-    Install.bat {QA | PROD} [--show]
-
-Replaces the destination's infrastructure if it is flagged and differs, and replaces or adds every flagged method
-that differs or is missing; backs the destination up first; then runs the destination's own job (`--no-update`)
-and waits for it.
-
-| Option | What it does |
-|---|---|
-| `--show` | prints what would be done; changes nothing; takes the locks |
-
-If nothing is flagged and different it prints `Nothing to install` and makes no backup and runs no job. How else it
-can end, and what to do: section 3.
-
-Left alone, and named: a part whose flag is missing or out of date; a helper shared by several methods unless
-every method of the destination that uses it is flagged too; a method only the destination has. A retired method
-is never added. None of the three small files is copied.
-
-### Retire.bat (DEV only)
-
-    Retire.bat family/variant reason in a few words
-
-Backs up every tree that has the method, then writes `I_AM_RETIRED` beside it in each, from that tree's own next
-draw. Runs no job. To undo: delete the file.
-
-### Copy_From_PROD.bat (DEV only)
-
-    Copy_From_PROD.bat {software | data | both} QA
-    Copy_From_PROD.bat data DEV
-
-| Argument | What is replaced |
-|---|---|
-| `software` | QA's engine, updater, reporting part, launchers, this manual and methods, with PROD's `I_AM_RETIRED` and `IN_PLACE_SINCE` |
-| `data` | the destination's `source_data` and `results\research` |
-| `both` | both, with one backup and one job |
-| `QA` / `DEV` | the destination; `software` and `both` only to QA |
-
-For `data` and `both` it checks PROD's results first. It backs the destination up, copies, then runs the
-destination's job (`--no-update`). Writes only its lock file in PROD. How it can end: section 3, after the install
-table.
-
-### Restore.bat (DEV only)
-
-    Restore.bat {QA | PROD} backup_file.zip
-
-Puts QA or PROD back from one of its own backups (a name in its backup folder, or a full path). The tree as it was
-is renamed aside, never deleted. Then rebuild its `.venv` and run its job (section 7).
+In this tree only (section 4). One backup first; no job is run. Exit 0 done, 1 part done (the message says which),
+2 refused (nothing changed).
 
 ### The environment scripts (every tree)
 
@@ -1472,10 +1386,12 @@ is renamed aside, never deleted. Then rebuild its `.venv` and run its job (secti
 
 | Script or mode | What it does |
 |---|---|
-| `create_venv.bat` | makes this tree's `.venv`; never overwrites one; refuses while another environment is active |
-| `INSTALL_UPGRADE` (default), `INSTALL`, `UPGRADE` | the same operation: upgrades pip, then installs or upgrades all 39 packages |
-| `VERIFY` | installs and upgrades nothing; reports what is installed (it may write the package-version snapshot) |
+| `create_venv.bat` | makes this tree's `.venv` with this PC's Python, only if it is the version the list names; never overwrites, deletes or repairs one; refuses while another environment is active |
+| `INSTALL_UPGRADE` (default), `INSTALL`, `UPGRADE` | the same operation: installs exactly the list (section 8), ready-made packages only; exit 0 only if the tree is then exactly at the list |
+| `VERIFY` | installs nothing; says whether the tree is exactly at the list (exit 0) or not (exit 1) |
 
+Every launcher is a BAT with a Python program of its name beside it (`Run_Research.bat` and `Run_Research.py`,
+and so on): the BAT finds the tree's own Python and starts its program, which hands over to the tree's software.
 `activate_venv.bat` and `deactivate_venv.bat` exist for working by hand; no command needs them.
 
 ### compare_science_with_backup.py (DEV only)
