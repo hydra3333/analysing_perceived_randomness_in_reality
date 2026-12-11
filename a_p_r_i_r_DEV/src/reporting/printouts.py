@@ -132,6 +132,7 @@ class ReportWriter:
         self.times = None                   # {name: time}, once the side file has been read (read_times)
         self.times_lost = ''                # why the side file's record was lost: '' (it was not), or the reason
         self.times_note = ''                # the warning W4 when the side file was written afresh; '' otherwise
+        self.reported_before = False        # whether this game was reported before (the evidence at hand)
 
     def read_times(self) -> None:
         """Read the side file of making times once, before it is first added to or put in order (S4 v0.4 item 3).
@@ -232,8 +233,10 @@ class ReportWriter:
         not_current: {name: why} for files that are on disk but not current (a workbook Excel holds open, for
         example); every other file is current.
         If the side file's record was lost (missing while earlier reports are on disk, or not readable), each
-        report file it no longer dates is listed with the time 'unknown', and times_note says so (W4); a reports
-        folder with no side file and no earlier report file (a game's first run) is not a loss.
+        report file it no longer dates is listed with the time 'unknown', and times_note says so (W4), even when this
+        run has dated every file again, if the game was reported before (reported_before: the evidence at hand); a
+        reports folder with no side file, no earlier report file and no inventory (a game's first run) is not a
+        loss.
         """
         self.read_times()
         not_current = not_current or {}
@@ -241,7 +244,7 @@ class ReportWriter:
         if self.times_lost:
             undated = sorted(set(self.report_files()) - set(times))
             times.update((name, UNKNOWN_TIME) for name in undated)
-            if undated or self.times_lost != 'was missing':
+            if undated or self.times_lost != 'was missing' or self.reported_before:
                 self.times_note = (
                     f'WARNING W4: {self.game_id}: the reports\' status file {MADE_TIMES_NAME} {self.times_lost}; it '
                     f'is written afresh: {len(undated)} report file{"" if len(undated) == 1 else "s"} kept from '

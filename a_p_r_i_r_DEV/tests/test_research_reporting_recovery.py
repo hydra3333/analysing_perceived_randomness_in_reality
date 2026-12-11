@@ -272,6 +272,17 @@ class ALostStatusFile(fx.JobCase):
         self.assertEqual(code, report_job.EXIT_DONE, said)
         self.assertFalse(any('made_times.csv' in line and 'W4' in line for line in said), said)
 
+    def test_a_missing_status_file_is_warned_of_even_when_every_file_is_dated_again(self):
+        """The reviewer's batch 2 reading: with earlier reporting known (the inventory was there), a status file
+        deleted while ALL makes every report again is still a loss, said (W4), with no file dated unknown."""
+        tree = self.tree()
+        fx.run_job(tree)
+        (reports_folder(tree) / printouts.MADE_TIMES_NAME).unlink()
+        code, said = command(tree, 'ALL', '--workbooks', '--game', fx.GAME)
+        self.assertEqual(code, report_job.EXIT_DONE, said)
+        self.assertTrue(any(line.startswith('WARNING W4: ') and 'made_times.csv was missing' in line
+                            for line in said), said)
+
     def test_a_first_run_is_no_loss(self):
         """A game's first reports: no status file before, nothing kept, no warning."""
         tree = self.tree()

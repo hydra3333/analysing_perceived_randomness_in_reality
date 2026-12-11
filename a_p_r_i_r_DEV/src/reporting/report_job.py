@@ -694,6 +694,9 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
     counts = ReportCounts()
     writer = printouts.ReportWriter(records.tree_root, game_id, made_at)
     writer.read_times()                 # before anything is written: a side file that cannot be reached stops here
+    # The evidence at hand of earlier reporting (the reviewer's batch 2 reading of S4 item 3): the inventory, there
+    # before this run writes one.
+    writer.reported_before = inventory.inventory_path(writer.root).is_file()
     made = set()
 
     def write(name: str, content: str) -> None:
