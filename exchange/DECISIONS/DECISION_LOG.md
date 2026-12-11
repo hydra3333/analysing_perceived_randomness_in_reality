@@ -21384,3 +21384,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (S1, the rest of S3, S6, the manual's words; entry 997's list).
 - Claude's handover is refreshed before batch 2 (entry 1004: before a large chunk).
 - Next numbers: EX_334 (Claude's); entry 1007; RAT-165; task T049.
+
+## 1007. 11 December 2026, 13:20 - H-1 v78 installed (RAT-153), before batch 2
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v78.md`
+  (SHA-256 `5160815f51eaf5ce6bb55b02f1afbcd1e048ae3e3fd341af9f831092d08baf2e`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v78_introductory_blurb.md`
+  (SHA-256 `5b7b41bc61ff064c74e383cca92268f7d3909a14f4b3d8e4f7fe3a0782594e24`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v77 is history.
+- Next numbers: EX_334 (Claude's); entry 1008; RAT-165; task T049.
