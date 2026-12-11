@@ -21766,3 +21766,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v81 is history.
 - Next numbers: EX_334 (Claude's); entry 1031; RAT-167; task T050.
+
+## 1031. 12 December 2026, 00:55 - the reissued documents PASS; frame v0.8; baseline v1.3 and a new index in doc/
+
+- **The reviewer (its commit `66053e33`, relayed 00:42):**
+  `exchange/ChatGPT_RAT164_165_166_Document_Delta_Review_20261212.md`
+  (SHA-256 `a22a672e5bd5e573330200c36e110ae687fa287d08a86af13d4aebbdb162a3db`). REVIEW PASS: all five confirmations
+  accepted; CP1-B01 to CP1-B03 closed; S2 to S5 verified unchanged; the baseline v1.3 approved for byte-for-byte issue
+  into `doc/` with a new index; the seven-step DEV proof concurred, each step on the owner's GO (settings rewritten
+  keeping the old values; the backup must succeed before `.venv` is deleted; stop on any discrepancy; no widened
+  allowance). One nonblocking wording, N01: the frame's installed record said "(name and checksum)".
+- **The reviewer's handover H-2 v74** (its commits `d5700eec`, `bb155b34`) is recorded on the continuity page.
+- **N01 made:** `exchange/Claude_Integrated_Design_Simple_Frame_v0_8_20261212.md` (blob `54f4a934`; v0.7 kept
+  unchanged): "(name and time, from RELEASE.json)"; nothing else.
+- **Issued into `doc/`:** `doc/Predictive_Randomness_Integrated_Requirements_Baseline_v1_3.md`, byte for byte the
+  confirmed candidate (blob `54a39754`); and the index in force,
+  `doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT166.md` (the RAT-163 index and v1.2 stay
+  as history).
+- **Next:** B1's acceptance by the one DEV SAME proof (RAT-166), seven steps, each on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1032; RAT-167; task T050.

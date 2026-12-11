@@ -11,17 +11,17 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 11 December 2026, 18:15 (entry 1024: B1 batch 2 PASSED and closed; H-2 v72; TASK_T049 r3 awaits
-the owner's GO; H-1 v81 in force).
+**Last updated:** 12 December 2026, 00:55 (entry 1031: the reissued design documents passed; the baseline v1.3 and a
+new index in `doc/`; H-2 v74; next the DEV SAME proof on the owner's GO; H-1 v82 in force).
 
 ## For the owner: NOW
 
 - **Your PC:** nothing is in progress and nothing is authorised. QA and PROD run the RAT-158 build (phase B,
   entry 896); after each draw, PROD's `Run_Research.bat` as usual. DEV's Git holds build B1's code; nothing of it
   runs on your PC until TASK_T049 has your GO. No temperature checks any more (entry 1008).
-- **The design in force: the one integrated design, RATIFIED as RAT-163** (index:
-  `doc/Predictive_Randomness_Integrated_Design_RATIFIED_RAT163_Index.md`), with **RAT-164** (a release is one ZIP
-  you unpack whole; no separate SHA-256 file; its amended documents are owed before stage B2's coding). It came from
+- **The design in force: the one integrated design, RATIFIED as RAT-163, amended by RAT-164 to RAT-166** (the index
+  in force: `doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT166.md`; the requirements
+  baseline v1.3 in `doc/`; the reissued documents passed review, entry 1031). It came from
   phase D's self-repair scope after the owner's simplification of 10 December (simplicity first, complexity only
   where warranted; a rerun, a restore or a fresh tree for the remote cases).
 - **The build, stage B1 (code only, each stage on its own GO):**
@@ -31,9 +31,8 @@ the owner's GO; H-1 v81 in force).
     CONDITIONAL PASS (B2-B01 to B2-B08, entry 1018), corrected (entries 1019, 1020), focused recheck (entry 1022):
     B2-B01/02/03/05/07 PASS; the remainders made (entry 1023); **REVIEW PASS, batch 2 CLOSED** (entry 1024; W2-N01
     made); **TASK_T049 r3 PASSED** (entry 1026: 1268 tests on Windows, Python 3.15.2) and accepted (entry 1027);
-    batch 2's testing complete. **The RAT-164 documents reissued** (entry 1029; with RAT-165 and RAT-166), for
-    the reviewer; then the full DEV SAME proof (RAT-166), on your GO, from DEV as it now is (entry 1028); then
-    B1's acceptance.
+    batch 2's testing complete. The RAT-164 documents reissued and passed (entries 1029, 1031). **Next: the
+    full DEV SAME proof (RAT-166), seven steps, each on your GO** (entry 1028); then B1's acceptance.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -79,12 +78,12 @@ the owner's GO; H-1 v81 in force).
   (SHA-256 `a42c686bea4b7eb5312a5240ba013a7aaa6eb396af48014dccf85901b62ab5fd`) and its blurb beside it
   (SHA-256 `56373b72dcd98a9ed1190555f268a1c176f26e5ba655a9d03281cffde652c284`).
   H-1 v81 (entry 1021) and earlier are history.
-- **For the reviewer: H-2 v73** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `4e170233` and `63f5335a`, recorded by Claude in entry 1027):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v73_20261211.md`
-  (SHA-256 `4a923e3e7dec01195392d1b1a20a6dd041d047d3190a7aebb711a92506c57691`) and its blurb beside it
-  (SHA-256 `abb3804cd92910719b0fcecec00b4e7ff59cf7f212609c7bddc5768a69d41855`).
-  H-2 v72 (entry 1024) and earlier are history, kept unchanged.
+- **For the reviewer: H-2 v74** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `d5700eec` and `bb155b34`, recorded by Claude in entry 1031):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v74_20261212.md`
+  (SHA-256 `4fe80c004d17f2d430f9ba530f6960b91f86e9bef409465fe553f8a1f0884bf1`) and its blurb beside it
+  (SHA-256 `0e8c60d70f93f6ab1e9a157bd478013dc01d086b994f83056f7b5754b4dac2e2`).
+  H-2 v73 (entry 1027) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -119,4 +118,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1031; RAT-167; task T050 (RAT-164 documents with the reviewer, 1029; H-1 v82).
+Next: EX_334 (Claude's); entry 1032; RAT-167; task T050 (documents passed, 1031; the DEV SAME proof next).
