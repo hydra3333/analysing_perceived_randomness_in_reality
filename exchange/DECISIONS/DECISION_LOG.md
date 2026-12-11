@@ -21474,3 +21474,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   planner of an install is kept where S7 reuses it, or its removal is said in the note. Every test fixture that
   writes a settings file follows the new form.
 - Next numbers: EX_334 (Claude's); entry 1012; RAT-165; task T049.
+
+## 1012. 11 December 2026, 14:00 - the owner accepts TASK_T048 as batch 1's Windows run, without running it again
+
+- **The owner (13:59):** "yes to accept this as batch 1's Windows test run without running it again." TASK_T048's
+  suite (entry 1010: 1301 tests on Windows 11 with Python 3.15.2, no failure or error, the one expected skip) is
+  batch 1's full regression on his PC; its STOP was the task file's expected wording alone (Claude's error). The
+  scratch folder `D:\DELETE_ME\a_p_r_i_r\T048` may be deleted by him once the reviewer has read the report.
+- Next numbers: EX_334 (Claude's); entry 1013; RAT-165; task T049.
