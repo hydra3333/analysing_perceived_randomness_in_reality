@@ -21738,3 +21738,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `.venv` rebuilt to THE_LIST, `Make_Installable.bat INFRA` (flag committed), the job, the comparison, MEASURE.
   The steps are given to the owner one at a time, each on his GO, after the RAT-164 documents.
 - Next numbers: EX_334 (Claude's); entry 1029; RAT-167; task T050.
+
+## 1029. 11 December 2026, 22:50 - the design documents reissued for RAT-164, RAT-165 and RAT-166
+
+- **Issued in `exchange/` (documents only; on Opus 5.5):** the frame v0.7; S1 v0.6 (the installed record names the
+  release by name and time, no ZIP SHA-256); S6 v0.4 (`transfer_root` holds the release ZIP); S7 v0.6 (one ZIP; its
+  layout and `RELEASE.json`'s membership; section 2 rewritten: unpacking whole, the release's own check and what it
+  is and is not, the path-and-CRC check for backups only, check-only; the checklists unpack first); S8 v0.6
+  (RAT-164's first-install and test wording; RAT-165, the concise manual; RAT-166, B1's one DEV proof, with
+  MEASURE and DEV's actual state); the cross-check v0.5 (versions, count, section 11); and the baseline v1.3
+  CANDIDATE (REQ-17 to REQ-20, the accepted risk, the owner's words, appendices C and D). S2 to S5 unchanged.
+- **The covering note:** `exchange/Claude_RAT164_Documents_Reissue_Covering_Note_v0_1_20261211.md`
+  (SHA-256 `2662577d626ec7c4d3a5c6fd0484b4be78d20856062d2a02710465cee2bc2a65`):
+  every document's blob and SHA-256, what changed, CP1-B01 to CP1-B03 as made, five points to confirm.
+- **For the reviewer's focused reading of the change only** (entry 1000). On its confirmation, the baseline v1.3
+  goes into `doc/` byte for byte with a new index of the design; the RAT-163 index stays as history.
+- Next numbers: EX_334 (Claude's); entry 1030; RAT-167; task T050.

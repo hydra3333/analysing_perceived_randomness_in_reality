@@ -31,8 +31,9 @@ the owner's GO; H-1 v81 in force).
     CONDITIONAL PASS (B2-B01 to B2-B08, entry 1018), corrected (entries 1019, 1020), focused recheck (entry 1022):
     B2-B01/02/03/05/07 PASS; the remainders made (entry 1023); **REVIEW PASS, batch 2 CLOSED** (entry 1024; W2-N01
     made); **TASK_T049 r3 PASSED** (entry 1026: 1268 tests on Windows, Python 3.15.2) and accepted (entry 1027);
-    batch 2's testing complete. Next: the RAT-164 documents (Claude); then the full DEV SAME proof, on your GO,
-    from DEV as it now is (entry 1027); then B1's acceptance.
+    batch 2's testing complete. **The RAT-164 documents reissued** (entry 1029; with RAT-165 and RAT-166), for
+    the reviewer; then the full DEV SAME proof (RAT-166), on your GO, from DEV as it now is (entry 1028); then
+    B1's acceptance.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -118,4 +119,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1029; RAT-167; task T050 (RAT-166 one DEV proof, 1028; the RAT-164 documents next).
+Next: EX_334 (Claude's); entry 1030; RAT-167; task T050 (RAT-164 documents reissued, 1029; for the reviewer).
