@@ -39,6 +39,17 @@ UPDATER_FOLDER = 'updater'
 REPORTING_FOLDER = 'reporting'
 # Where the tree keeps the fingerprint its results were made with, under the research folder.
 STORED_NAME = 'INFRASTRUCTURE'
+# The root files of every tree that run: each launcher, a BAT with its Python program beside it, and the four
+# environment pairs (S1 sections 1 and 4; the owner, entries 945 and 946). Their fingerprint is one of the parts the
+# installed record of a QA or a PROD names; DEV's own launchers stay in DEV and are not among them.
+LAUNCHER_FILES = ('Run_Research.bat', 'Run_Research.py', 'Run_Reports.bat', 'Run_Reports.py',
+                  'Run_Results_Updater.bat', 'Run_Results_Updater.py', 'Backup.bat', 'Backup.py',
+                  'Retire_Method.bat', 'Retire_Method.py', 'Reinstate_Method.bat', 'Reinstate_Method.py',
+                  'create_venv.bat', 'create_venv.py', 'install_upgrade_dependencies_into_venv.bat',
+                  'install_upgrade_dependencies_into_venv.py', 'activate_venv.bat', 'activate_venv.py',
+                  'deactivate_venv.bat', 'deactivate_venv.py')
+# What the launchers' fingerprint says of a launcher that is not there.
+MISSING = 'MISSING'
 
 
 def sha256_of_file(path: Path) -> str:
@@ -102,6 +113,16 @@ def updater_fingerprint(tree_root: Path) -> str:
 def reporting_files(tree_root: Path) -> list:
     """Every file of a tree's reporting part (src/reporting), as files_of_part gives them."""
     return files_of_part(tree_root, REPORTING_FOLDER)
+
+
+def launchers_fingerprint(tree_root: Path) -> str:
+    """One SHA-256 over the root files that run (LAUNCHER_FILES), made as the infrastructure's is: over the lines
+    '<name><TAB><sha256><LF>' in name order, a launcher that is not there given as MISSING, so that one missing
+    changes the fingerprint (S1 section 4)."""
+    root = Path(tree_root)
+    text = ''.join(f'{name}\t{sha256_of_file(root / name) if (root / name).is_file() else MISSING}\n'
+                   for name in sorted(LAUNCHER_FILES))
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 
 def reporting_fingerprint(tree_root: Path) -> str:
