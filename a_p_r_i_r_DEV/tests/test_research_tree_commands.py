@@ -231,8 +231,8 @@ class TheBackup(fx.JobCase):
         loud = [line for line in said if 'THE BACKUP AFTER THIS JOB WAS NOT MADE' in line]
         self.assertEqual(len(loud), 2, 'said when it happens and again at the end')
         self.assertIn('What the job computed stands', loud[0])
-        self.assertEqual(said[-1], 'The job finished, but not cleanly: the results updater, a method or the backup did '
-                                   'not finish. See the warnings above.')
+        self.assertEqual(said[-1], 'The job finished, but not cleanly: work is owed (W5: the results updater, a method, '
+                                   'the second OV-1 series or the backup did not finish). See the warnings above.')
         self.assertEqual(fx.list_lines(tree, 'E_901', 'TOY_A_V1')[-1]['content']['target'], fx.LAST_AT_START + 1)
         log = [json.loads(line) for line in (tree / research_job.JOB_LOG).read_text(encoding='ascii').splitlines()]
         self.assertEqual(len(log), 2)

@@ -8,6 +8,7 @@ never reported as a change made outside a job.
 """
 import json
 import os
+import shutil
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -121,6 +122,32 @@ class TheLookFirst(fx.JobCase):
                 self.assertEqual(code, 2, said)
                 self.assertTrue(any(line.startswith('REFUSED: ') and str(path) in line for line in said), said)
                 self.assertEqual(fx.files_under(tree), whole, 'nothing was deleted, the marker left as it is')
+
+    def test_an_ordinary_one_game_job_never_looks_at_the_other_game_and_ov1_alone_is_stored_work(self):
+        """The reviewer's B2-B04-R1: with the engine's marker as it should be and no --rebuild-all, an unreadable
+        folder of the game not worked does not stop the job; with no marker, OV-1 files alone are stored work."""
+        tree = self.tree()
+        fx.run_job(tree, games=(GAME, OTHER))
+        other_folder = tree / variant_lists.RESEARCH_FOLDER / OTHER / variant_lists.VARIANTS_FOLDER
+        real = os.scandir
+
+        def scandir(target='.'):
+            """The real scandir, except for the other game's folder of method results."""
+            if Path(target) == other_folder:
+                raise PermissionError(13, 'Permission denied', str(target))
+            return real(target)
+        with mock.patch.object(os, 'scandir', scandir):
+            code, said = fx.run_job(tree)
+        self.assertEqual(code, 0, said)
+        research = tree / variant_lists.RESEARCH_FOLDER
+        for game_id in (GAME, OTHER):
+            for folder in (research / game_id / variant_lists.VARIANTS_FOLDER).glob('*'):
+                shutil.rmtree(folder)
+        (research / code_identity.STORED_NAME).unlink()
+        code, said = fx.run_job(tree)
+        self.assertEqual(code, 0, said)
+        self.assertTrue(any(line.startswith('REBUILD: everything, in both games') and 'nothing says which engine'
+                            in line for line in said), said)
 
     def test_a_record_of_another_form_is_not_used_and_a_list_that_appeared_since_is_a_change(self):
         tree = self.tree()

@@ -8,6 +8,7 @@ scheme keeps. Both series are exploratory indicators.)
 """
 import csv
 import io
+import json
 import types
 import unittest
 from pathlib import Path
@@ -111,6 +112,10 @@ class TheSecondSeries(WithASecondSeries):
         stopped = [line for line in said if 'the second OV-1 series stops early' in line]
         self.assertEqual(len(stopped), 2, 'said when found and once more at the end of the job')
         self.assertIn('draw 1163: E_901/TOY_B_V1 has no line for it yet', stopped[0])
+        self.assertTrue(stopped[0].startswith(f'WARNING W5: {GAME}: the second OV-1 series stops early'), stopped)
+        logged = json.loads((tree / 'records' / 'JOB_LOG.jsonl').read_bytes().splitlines()[-1])
+        self.assertTrue(any('the second OV-1 series stops early' in line for line in logged['failed']),
+                        'a stopped series is work owed: the job is not clean (B2-B06-R1)')
         self.assertIn('BLOCKED', fx.report_text(tree, f'ov1/ov1_prevailing_{GAME}.txt'))
         self.assertEqual([line['content']['draw'] for line in fx.ledger_lines(tree, which='exploratory')][-1], 1164,
                          'the series over all draws goes on with the methods that have a scored pair')

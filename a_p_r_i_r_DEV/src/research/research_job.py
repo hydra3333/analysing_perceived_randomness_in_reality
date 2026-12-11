@@ -279,20 +279,37 @@ def whole_tree_rebuild(tree_root: Path, rebuild_all: bool) -> tuple:
     is not there (the reviewer's B2-B04)."""
     current = code_identity.infrastructure_fingerprint(tree_root)
     research = tree_root / lists.RESEARCH_FOLDER
-    try:
-        bytes_if_there(research / code_identity.STORED_NAME)  # read only to tell "cannot be reached" from "none"
-        with_results = [folder for game_id in GAMES for folder in method_folders(research / game_id)]
-    except (Unreachable, OSError) as fault:
-        raise StoredWorkUnreachable(
+
+    def cannot_know(fault) -> StoredWorkUnreachable:
+        return StoredWorkUnreachable(
             f'{fault}: whether the whole tree\'s stored work is to be deleted cannot be known. Nothing was deleted, '
             f'no game was worked and the engine\'s marker is left as it is. Put the drive or its permissions right, '
-            f'then run again.') from None
+            f'then run again.')
+    try:
+        bytes_if_there(research / code_identity.STORED_NAME)  # read only to tell "cannot be reached" from "none"
+    except Unreachable as fault:
+        raise cannot_know(fault) from None
     stored = code_identity.stored_fingerprint(tree_root)
+    if stored == current and not rebuild_all:   # nothing global: an ordinary job looks only at its own games
+        return None, []
+    try:
+        with_results = [folder for game_id in GAMES for folder in method_folders(research / game_id)]
+        series_held = any(is_there(research / game_id / 'ov1') for game_id in GAMES)   # OV-1 alone is stored work
+    except OSError as fault:
+        raise cannot_know(fault) from None
     why = ('--rebuild-all was given' if rebuild_all
-           else None if stored == current
            else 'the engine is not the one these results were made with' if stored is not None
-           else 'nothing says which engine made these results' if with_results else None)
+           else 'nothing says which engine made these results' if with_results or series_held else None)
     return why, with_results
+
+
+def is_there(path: Path) -> bool:
+    """Whether anything is at a path. Raises OSError if it cannot be known (never taken for "not there")."""
+    try:
+        os.lstat(path)
+    except FileNotFoundError:
+        return False
+    return True
 
 
 def method_folders(game_folder: Path) -> list:
@@ -463,7 +480,7 @@ def open_game(job: Job, game_id: str) -> GameRecords:
                      f'game is made again whole.', 'W2')
         if variant.identity in job.rebuild and (state.targets or stale):
             stale = '--rebuild names it'
-        elif stale and not changed and not stale.startswith(NEW_VERSION_REASONS):
+        elif stale and not stale.startswith(NEW_VERSION_REASONS):     # (changed and usable: warned just above)
             job.warn(f'{game_id}: {variant.identity}: {stale}: its work for this game is made again whole.', 'W2')
         if stale:
             delete_method_results(job, game_id, variant, stale)
@@ -881,6 +898,7 @@ def make_series(job: Job, records: GameRecords) -> list:
     say_ov1_time(job, game_id, timing)
     if records.blocked:
         job.warn(f'{game_id}: the second OV-1 series stops early: {records.blocked}', 'W5')
+        job.failed.append(f'{game_id}: the second OV-1 series stops early: {records.blocked}')
     job.counts[game_id]['series files'] += ov1_ledger.write_series(records.tree_root, game_id, records.ledger_lines,
                                                                    exploratory)
     return exploratory
@@ -927,12 +945,13 @@ def say_report_notes(job: Job, game_id: str, notes) -> None:
     """Say the reports' notes in the job, as Run_Reports.bat says them: a numbered warning (W4) as the job's own
     warning, said at once and again at the end; any other note as information (the reviewer's B2-B06). A game with
     no stored work before this job is on its first run: "no earlier reports were found" is then information."""
-    from reporting.report_job import NOTHING_EARLIER
+    from reporting.report_job import NOTHING_EARLIER, RECORD_MISSING
     findings = job.findings.get(game_id)
     first_run = findings is not None and not findings.earlier_work
     for note in notes:
         kind, _, text = note.partition(': ')
-        if kind.startswith('WARNING W') and text and not (first_run and NOTHING_EARLIER in text):
+        if kind.startswith('WARNING W') and text and not (first_run and NOTHING_EARLIER in text
+                                                          and RECORD_MISSING in text):
             job.warn(text, kind[len('WARNING '):])
         else:
             job.say(text if kind.startswith('WARNING W') and text else note)
@@ -1291,8 +1310,8 @@ def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_
         for warning in job.warnings:
             say(f'WARNING (said again): {warning}')
         say('A STOP is a STOP: at least one game did not finish; nothing retries by itself.' if stopped
-            else 'The job finished, but not cleanly: the results updater, a method or the backup did not finish. '
-                 'See the warnings above.'
+            else 'The job finished, but not cleanly: work is owed (W5: the results updater, a method, the second '
+                 'OV-1 series or the backup did not finish). See the warnings above.'
             if job.failed else 'The job finished.')
     except KeyboardInterrupt:
         raise StoppedLate(done) from None

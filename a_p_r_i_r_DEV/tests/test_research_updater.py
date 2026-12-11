@@ -1293,8 +1293,8 @@ class TheJobFetchesFirst(fx.JobCase):
         self.assertNotIn('No new results were added', loud[0], 'an update can fail after it has published')
         targets = [line['content']['target'] for line in fx.list_lines(tree, 'E_901', 'TOY_A_V1')]
         self.assertEqual(targets[-1], HELD['POWERBALL'] + 1, 'the research was done on the results held')
-        self.assertEqual(said[-1], 'The job finished, but not cleanly: the results updater, a method or the backup '
-                                   'did not finish. See the warnings above.')
+        self.assertEqual(said[-1], 'The job finished, but not cleanly: work is owed (W5: the results updater, a method, '
+                                   'the second OV-1 series or the backup did not finish). See the warnings above.')
 
         def broken(tree_root, game_id):
             """An updater that fails in a way of its own (no browser on this PC, say)."""

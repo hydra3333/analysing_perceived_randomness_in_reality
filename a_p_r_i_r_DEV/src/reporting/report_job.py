@@ -116,6 +116,8 @@ EXIT_DONE, EXIT_INCOMPLETE, EXIT_REFUSED, EXIT_WORKERS_FAILED, EXIT_STOPPED_BY_O
 # The words of the note (W4) for a game with no record of its reports and no earlier report found. The research job
 # says it as information when the game had no stored work before the job either: a first run is not a loss.
 NOTHING_EARLIER = 'no earlier reports were found'
+# The words of that note when the record is missing (not unreadable): only then is a first run information.
+RECORD_MISSING = ') is missing'
 
 
 class ReportCounts(Counter):
@@ -856,7 +858,8 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
                             for note in shortfall.counts.notes:
                                 say(note)
                             warnings += [note for note in shortfall.counts.notes if note.startswith('WARNING W')]
-                            say(f'{game_id}: INCOMPLETE: {shortfall}')
+                            say(f'WARNING W5: {game_id}: INCOMPLETE: {shortfall}')
+                            warnings.append(f'WARNING W5: {game_id}: INCOMPLETE: {shortfall}')
                             say(timing_line(game_id, shortfall.counts, reading))
                             say_times(say, game_id, None, draw_timing)
                             continue
