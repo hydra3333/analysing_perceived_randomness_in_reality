@@ -21754,3 +21754,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **For the reviewer's focused reading of the change only** (entry 1000). On its confirmation, the baseline v1.3
   goes into `doc/` byte for byte with a new index of the design; the RAT-163 index stays as history.
 - Next numbers: EX_334 (Claude's); entry 1030; RAT-167; task T050.
+
+## 1030. 11 December 2026, 22:55 - H-1 v82 installed (RAT-153), batch 2 closed, T049 passed, RAT-164 documents reissued
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v82.md`
+  (SHA-256 `a42c686bea4b7eb5312a5240ba013a7aaa6eb396af48014dccf85901b62ab5fd`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v82_introductory_blurb.md`
+  (SHA-256 `56373b72dcd98a9ed1190555f268a1c176f26e5ba655a9d03281cffde652c284`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v81 is history.
+- Next numbers: EX_334 (Claude's); entry 1031; RAT-167; task T050.
