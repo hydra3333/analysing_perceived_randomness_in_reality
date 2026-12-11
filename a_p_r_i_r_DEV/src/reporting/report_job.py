@@ -785,11 +785,13 @@ def walk_time_line(game_id: str, walk_timing: dict) -> str | None:
             f'{walk_timing["longest"]:.1f} s).')
 
 
-def run_reports(tree_root: Path, games, request: Request = Request(), *, now=None, say=say_line) -> int:
+def run_reports(tree_root: Path, games, request: Request = Request(), *, now=None, say=say_line,
+                under_lock: str | None = None) -> int:
     """Run_Reports.bat: make the reports of each game asked for from its stored science, without a research job.
 
     tree_root: the tree's folder.  games: for example ('POWERBALL', 'OZLOTTO').  request: LAST, DRAW n or ALL.
-    now: the clock (a test passes its own).  say: prints one line.
+    now: the clock (a test passes its own).  say: prints one line.  under_lock: None to take the tree's lock, or
+    the key of the lock its launcher holds (research_command.py).
     Returns EXIT_DONE, EXIT_INCOMPLETE or EXIT_REFUSED (see above). A refused game is named with the reason and
     what to do; a game whose making fails is named with the fault. Either way the other games are still made,
     and the run does not end as done. Its own worker processes (the tree's `workers` setting; slice S5) are
@@ -808,7 +810,7 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
         settings = enter_tree(Path(tree_root))
         say(f'REPORTS - START - {started} - the {settings.role} tree at {settings.tree_root} - {request.mode}'
             + (f' {request.draw}' if request.mode == DRAW else '') + (' --workbooks' if request.workbooks else ''))
-        with tree_lock(settings.tree_root, 'reports', started) as lock:
+        with tree_lock(settings.tree_root, 'reports', started, held_key=under_lock) as lock:
             unproved.lock = lock
             done, refused, incomplete = 0, 0, 0
             count, record, started_workers = settings.worker_count, [], False     # the count read once
@@ -976,11 +978,12 @@ def request_of(chosen, say) -> tuple | None:
     return Request(mode=mode, draw=draw, workbooks=chosen.workbooks), games
 
 
-def main(arguments, tree_root: Path, say=say_line) -> int:
+def main(arguments, tree_root: Path, say=say_line, under_lock: str | None = None) -> int:
     """The command line of Run_Reports.bat.
 
     arguments: what the owner typed after the command, for example ['DRAW', '1593', '--game', 'POWERBALL'].
-    tree_root: the tree the launcher lies in.  Returns the exit code of run_reports(), or EXIT_REFUSED for a
+    tree_root: the tree the launcher lies in.  under_lock: the key of the lock its launcher holds, or None.
+    Returns the exit code of run_reports(), or EXIT_REFUSED for a
     command line that cannot be done.
     """
     parser = argparse.ArgumentParser(prog='Run_Reports.bat', description='Make the reports from the stored science.')
@@ -992,4 +995,4 @@ def main(arguments, tree_root: Path, say=say_line) -> int:
     if asked is None:
         return EXIT_REFUSED
     request, games = asked
-    return run_reports(tree_root, games, request, say=say)
+    return run_reports(tree_root, games, request, say=say, under_lock=under_lock)

@@ -1272,11 +1272,12 @@ def end_after_worker_failure(job: Job, games, started: str, endings: list, fatal
     return EXIT_WORKERS_FAILED
 
 
-def main(arguments, tree_root: Path) -> int:
+def main(arguments, tree_root: Path, under_lock: str | None = None) -> int:
     """The command line of Run_Research.bat.
 
     arguments: what the owner typed after the command, for example ['--no-update'].
-    tree_root: the tree the launcher lies in.  Returns the exit code of run().
+    tree_root: the tree the launcher lies in.  under_lock: the key of the lock its launcher holds for it, or None
+    (--under-lock, if typed, is the key; research_command.py borrows the same).  Returns the exit code of run().
     """
     parser = argparse.ArgumentParser(prog='Run_Research.bat', description='The research job.')
     parser.add_argument('--game', default='BOTH', choices=GAMES + ('BOTH',),
@@ -1289,4 +1290,5 @@ def main(arguments, tree_root: Path) -> int:
                         help='given only by the commands of DEV that install: work under the lock they hold')
     chosen = parser.parse_args(arguments)
     return run(tree_root, GAMES if chosen.game == 'BOTH' else (chosen.game,), no_update=chosen.no_update,
-               rebuild=tuple(chosen.rebuild), rebuild_all=chosen.rebuild_all, under_lock=chosen.under_lock)
+               rebuild=tuple(chosen.rebuild), rebuild_all=chosen.rebuild_all,
+               under_lock=chosen.under_lock or under_lock)

@@ -93,7 +93,7 @@ class AJobUnderAnotherCommandsLock(fx.JobCase):
             for key in ('0' * 16, lock.key[:-1], '', 'key'):
                 code, said = fx.run_job(tree, under_lock=key)
                 self.assertEqual(code, 2, key)
-                self.assertTrue(any('is not there or is not that command\'s lock' in line for line in said), said)
+                self.assertTrue(any('is not there or is not that lock' in line for line in said), said)
             code, said = fx.run_job(tree)
             self.assertEqual(code, 2, 'and an ordinary job is refused as ever')
             self.assertTrue(lock_file.exists())

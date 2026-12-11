@@ -197,9 +197,10 @@ class HeldLock:
             words = []
         if not self.key or words[-2:] != ['key', self.key]:
             raise LaunchRefused(
-                f'this job was started to work under a lock another command holds (--under-lock), but {self.path} '
-                f'is not there or is not that command\'s lock. Nothing is done. That option is given only by the '
-                f'commands of DEV that install; start an ordinary job with the launcher alone.')
+                f'this command was started to work under a lock already held (by its launcher, or by an installing '
+                f'command with --under-lock), but {self.path} is not there or is not that lock. Nothing is done. '
+                f'--under-lock is given only by an installing command; start an ordinary command with its launcher '
+                f'alone.')
         return self
 
     def keep(self) -> None:

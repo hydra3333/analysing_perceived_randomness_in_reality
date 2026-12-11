@@ -343,13 +343,15 @@ def closing_words(retiring: bool, role: str) -> list:
     return lines
 
 
-def main(arguments, settings, retiring: bool, moment, say=print, backup=backups.make_backup) -> int:
+def main(arguments, settings, retiring: bool, moment, say=print, backup=backups.make_backup,
+         under_lock: str | None = None) -> int:
     """Retire_Method.bat or Reinstate_Method.bat, in the tree whose settings are given.
 
     arguments: what the owner typed after the launcher, for example ['E_002/RECUR_MEAN_ALL_V1', 'superseded',
     'by', 'V2'] or ['E_002', '--show']; for retire, the words after the name are the reason.
     settings: the tree's settings (enter_tree has checked the tree).  retiring: True for retire.
     moment: the present time on the PC's clock.  say: prints one line.  backup: a test passes its own.
+    under_lock: None to take the tree's lock, or the key of the lock its launcher holds.
     Returns EXIT_DONE, EXIT_PART_WAY or EXIT_REFUSED (see above), having said why.
     """
     word = 'RETIRE' if retiring else 'REINSTATE'
@@ -366,7 +368,7 @@ def main(arguments, settings, retiring: bool, moment, say=print, backup=backups.
             f'Nothing was changed.')
         return EXIT_REFUSED
     try:
-        with tree_lock(settings.tree_root, word.lower(), moment.strftime('%Y-%m-%d %H:%M')):
+        with tree_lock(settings.tree_root, word.lower(), moment.strftime('%Y-%m-%d %H:%M'), held_key=under_lock):
             plan = (plan_retire(settings.tree_root, words[0], ' '.join(words[1:])) if retiring
                     else plan_reinstate(settings.tree_root, words[0]))
             for change in plan.changes:
