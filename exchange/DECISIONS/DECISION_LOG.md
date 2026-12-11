@@ -21624,3 +21624,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v80 is history.
 - Next numbers: EX_334 (Claude's); entry 1022; RAT-166; task T050.
+
+## 1022. 11 December 2026, 16:55 - the reviewer's focused recheck; H-2 v71; its chat ended; three remainders
+
+- **The reviewer (its commit `3a30e8dd`, relayed 16:42):**
+  `exchange/ChatGPT_B1_Batch_2_Corrections_Focused_Recheck_20261211.md`
+  (SHA-256 `4bfc1fe1d35bdaee7d836a05fadc6710d00c29a50ad32806f01ea24da6bcf3a1`). CONDITIONAL PASS, approaching
+  closure: B2-B01, B2-B02, B2-B03, B2-B05, B2-B07 PASS. Three bounded remainders: B2-B04-R1 (an ordinary one-game
+  job not stopped by the other game's folder when nothing global is owed; OV-1 files alone are stored work when the
+  engine's marker is unknown); B2-B06-R1 (a genuinely blocked second series is not clean; one W2, not none, for a
+  list both changed and unusable; only a missing inventory on a first run is information; Run_Reports' incomplete
+  line as W5 if needed); B2-B08-R1 (limited manual accuracy corrections). Choices 1, 3, 4, 5 accepted; choice 2
+  corrected (B2-B06-R1). Edition 4's structure accepted and preferred; the 64 variant identities and the moved
+  Appendix D verified; Claude drafts, the reviewer reviews: agreed. No full cloud suite required; T049 repinned
+  after the correction and focused closure. No PC GO.
+- **The reviewer's handover H-2 v71** (its commits `d75debe0`, `f3f628ee`) is recorded on the continuity page.
+  **Its chat then reached its length limit (16:42);** the owner is starting a new reviewer chat from H-2 v71.
+- **The owner (16:27):** agreed to moving edition 3's Appendix D, unchanged, to `exchange/` (done in `cacfa4fd`).
+- **The continuity page's "NOW" section rewritten** for the new reviewer chat (it still described 9 December).
+- **Claude's reading of the remainders:** each is fair and bounded. One point of B2-B08-R1 is not taken as written:
+  the `.jsonl` lists are CRLF since the UTF-8 amendment (RAT-142, `FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`
+  section 2 and `variant_lists.record_bytes`), which replaced the earlier LF exception; the manual will say so
+  rather than restore it.
+- Next numbers: EX_334 (Claude's); entry 1023; RAT-166; task T050.

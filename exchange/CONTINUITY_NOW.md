@@ -11,40 +11,37 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 9 December 2026 (entry 876: phase A1 and A2 PASSED, TASK_T046, entries 865 and 866; heat no
-longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; nothing installed).
+**Last updated:** 11 December 2026, 16:55 (entry 1022: the reviewer's focused recheck of batch 2's corrections;
+H-2 v71; the reviewer's chat ended at 16:42 and a new one is being started from H-2 v71; H-1 v81 in force).
 
 ## For the owner: NOW
 
-- **Your PC:** nothing is in progress and nothing is authorised. QA and PROD on the 3900X run the build of 7
-  December (`workers = 10`, `spread = auto`; 64 methods a game in 24 families). **DEV holds the RAT-158 build** (you
-  pulled it at 22:23 on 8 December); nothing is run in DEV until phase B. After each draw, as usual: PROD's
-  `Run_Research.bat` (POWERBALL 1595 is drawn on 10 December). **Kept on D: for phase C:**
-  `D:\DELETE_ME\a_p_r_i_r\T047\C_empty`, `C_behind` and `kept`; `A3`, `tmp`, `tmp_env`, `pip_cache` and the folder
-  `...\T046` may be deleted. Your Python stays 3.15.2 until after phase E (R-036).
-- **The work in hand: the results updater's correction with the master JSON of game definitions, RATIFIED as
-  RAT-157 (entry 839) and BUILT on GitHub (commit `8d640379`, entry 843; 1246 tests OK in the cloud; the covering
-  note `exchange/Claude_RAT157_Build_Covering_Note_v0_1_20261208.md`),
-  REVIEWED, CORRECTED (commit `a1e63ab5`, 1253 tests OK) AND ACCEPTED BY YOU AS RAT-158 (entries 850 to 852),
-  QUALIFIED IN SCRATCH (phase A, T046 and T047), NOT YET INSTALLED:**
-  `doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md`.
-  The updater will fill a tree from nothing and catch up as far back as needed, from Lotterywest-GOV alone; the
-  fixed game definitions, the website's names for each game included, move into one master JSON read by
-  `game_profiles.py`; the research job keeps the evidence its new guard relies on; the deferred README and manual
-  corrections ride with it. **Cost:** one full recalculation in each tree at its install (872 s and 356 s of
-  reports at 10 workers on the 3900X), no figure changing; forecasts on file for draws already accepted are then
-  marked as made after (originals in the backups). Install between two draws.
-- **Next:** the consolidated operational test plan (R-033; RAT-159, entry 857), each phase on your own GO.
-  **Phase A is complete** (T046 and T047 PASSED; A5 waived). **Phase C PASSED** (entry 883: the real first fill
-  and catch-up; the site serves the whole history; the results match PROD's). **Next, phase B:** your installs of
-  DEV, QA and PROD: **PHASE B COMPLETE (entry 896): all three trees run the RAT-158 build.**
-  **Now phase D:** self-repair, MANDATORY, with its installs (R-034); **phase E:** both AIs' MANDATORY joint
-  consolidation and gap review, in turns (R-035). **Then Claude prompts you for Python 3.15.3 (R-036).**
-- **Then the ZIP side project resumes** where it stopped (PARKED; entries 821 to 836): Claude's turn 1 in
-  `exchange/ZIP_Requirements_Joint_Discussion_v0_1_20261207.md`
-  is unanswered; your views on Q1 to Q3 and your decision on Q4 are recorded (H-1 v44 section 6).
-- For 4 to 7 December (multiprocessing, worker spreading, the three installs) see H-1 v44 section 6H and the
-  stock-take `exchange/Claude_Stock_Take_Multiprocessing_And_Worker_Spreading_v0_1_20261207.md`.
+- **Your PC:** nothing is in progress and nothing is authorised. QA and PROD run the RAT-158 build (phase B,
+  entry 896); after each draw, PROD's `Run_Research.bat` as usual. DEV's Git holds build B1's code; nothing of it
+  runs on your PC until TASK_T049 has your GO. No temperature checks any more (entry 1008).
+- **The design in force: the one integrated design, RATIFIED as RAT-163** (index:
+  `doc/Predictive_Randomness_Integrated_Design_RATIFIED_RAT163_Index.md`), with **RAT-164** (a release is one ZIP
+  you unpack whole; no separate SHA-256 file; its amended documents are owed before stage B2's coding). It came from
+  phase D's self-repair scope after the owner's simplification of 10 December (simplicity first, complexity only
+  where warranted; a rerun, a restore or a fresh tree for the remote cases).
+- **The build, stage B1 (code only, each stage on its own GO):**
+  - batch 1: built, reviewed, corrected, CLOSED (entry 1005); its Windows run TASK_T048 PASSED (entry 1015);
+  - batch 2 (launchers, the exact package list, the installed record, the start of every command, look before
+    change, the new settings file, the old cross-tree commands removed): built (entries 1008 to 1016), reviewed
+    CONDITIONAL PASS (B2-B01 to B2-B08, entry 1018), corrected (entries 1019, 1020), focused recheck (entry 1022):
+    B2-B01/02/03/05/07 PASS; **three bounded remainders, B2-B04-R1, B2-B06-R1, B2-B08-R1, being corrected by
+    Claude now**; then the reviewer's focused confirmation; then **TASK_T049** (DEV's whole suite on Windows),
+    repinned, on your GO.
+- **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
+  accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
+  `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
+- **Testing** (entry 1004): proportionate and Claude's choice case by case; a completed batch's whole suite once on
+  your PC after the reviewer's pass; formal qualification and the science proof unchanged.
+- **Next after B1:** the RAT-164 documents reissued; stage B2 (S7: `Make_Release`, `Install_Release`,
+  `Copy_From_Backup`, the checklists); B3; the first install (manual section 10, each step on its own GO, with the
+  proof that the new engine moved no science); then the stock-take; Python 3.15.3 (R-036); research.
+- **The reviewer's chat:** a new ChatGPT chat reads the H-2 in force (below) and the decision log from the entry it
+  names, then this page.
 
 ## Live obligations and ideas (none dropped)
 
@@ -80,12 +77,12 @@ longer monitored, entry 867; A3 and A4 PASSED, TASK_T047; A5 waived; H-1 v46; no
   (SHA-256 `2e25e4a341a0573474efaa1ea958da7593aae94db3f7fba1dc37f5456138e6a6`) and its blurb beside it
   (SHA-256 `abd36f4ce3de270dfcdf1308845d74e29fb6eb6a9a56bd4a22e38b05cc521a99`).
   H-1 v80 (entry 1017) and earlier are history.
-- **For the reviewer: H-2 v70** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `28521fd5` and `1387734b`, recorded by Claude in entry 1018):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v70_20261211.md`
-  (SHA-256 `4879556f83857bb2b2ef1f21d81873698baf82687a095e3eb99a7a0e9037244c`) and its blurb beside it
-  (SHA-256 `8265deec1d9c7dc5a59daa7ba23d23b784dec37b1370a802679e7d7d3541fd63`).
-  H-2 v69 (entry 1015) and earlier are history, kept unchanged.
+- **For the reviewer: H-2 v71** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `d75debe0` and `f3f628ee`, recorded by Claude in entry 1022):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v71_20261211.md`
+  (SHA-256 `5955739cd123a4552b94f162f3f1559a56b51094927dea90e8dedabcf9656c72`) and its blurb beside it
+  (SHA-256 `fbbb28161747e0732300e476773ce7d24f72f2ec1729810728ac786ff9052622`).
+  H-2 v70 (entry 1018) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -120,4 +117,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1022; RAT-166; task T050 (batch 2 corrections with the reviewer, 1020; H-1 v81).
+Next: EX_334 (Claude's); entry 1023; RAT-166; task T050 (focused recheck 1022: B2-B04-R1, B2-B06-R1, B2-B08-R1).
