@@ -21546,3 +21546,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   DEV's whole suite at `14a6e12d` on Windows with DEV's Python, as TASK_T048 (no temperature checks, entry 1008;
   the closing lines as T048 printed them). For the owner's GO once the reviewer has read batch 2 (entry 1004).
 - Next numbers: EX_334 (Claude's); entry 1017; RAT-165; task T050.
+
+## 1017. 11 December 2026, 15:05 - H-1 v80 installed (RAT-153), batch 2 complete
+
+- **Claude's handover refreshed** so that a new chat cannot mistake the suspended frame for the design:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v80.md`
+  (SHA-256 `ff3d8a0c5a3de35f6d9b2c4ea97457b1793a8a31f5d1f9c124f31db5acd48612`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v80_introductory_blurb.md`
+  (SHA-256 `88ee24f29c2d3b1df5f1174019759643eb14edc6e6fc5d571664b1ffdb567a5b`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the owner's
+  stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
+  happens next), the handovers row, the numbers. H-1 v79 is history.
+- Next numbers: EX_334 (Claude's); entry 1018; RAT-165; task T050.
