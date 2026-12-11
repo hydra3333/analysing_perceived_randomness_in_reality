@@ -1214,8 +1214,8 @@ class TheCommandLine(WithATree):
         tree = fx.make_tree(self.tree / 'whole_tree')
         path_before = list(sys.path)
         try:
-            for code, expected in ((0, 'RESULTS UPDATER - END - done.'),
-                                   (1, 'RESULTS UPDATER - END - it did not finish (exit code 1); see above. Do not '
+            for code, expected in ((0, 'done.'),
+                                   (1, 'it did not finish (exit code 1); see above. Do not '
                                        'assume the results files are unchanged: the next run checks each against '
                                        'its ledger before anything else and says what it finds.')):
                 printed = io.StringIO()
@@ -1226,7 +1226,8 @@ class TheCommandLine(WithATree):
                         contextlib.redirect_stdout(printed):
                     self.assertEqual(research_command.run_command(['update']), code)
                 said = [line for line in printed.getvalue().splitlines() if not line.startswith(research_command.W6)]
-                self.assertEqual(said[-1], expected)
+                self.assertRegex(said[-1], r'^RESULTS UPDATER - END - \d{4}-\d\d-\d\d \d\d:\d\d - ')
+                self.assertTrue(said[-1].endswith(' - ' + expected), said[-1])    # the END line has a time (S8)
                 self.assertNotIn('as it was', printed.getvalue())
         finally:
             sys.path[:] = path_before

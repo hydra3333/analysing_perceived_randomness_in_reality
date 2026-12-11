@@ -259,10 +259,11 @@ def update_alone(settings, arguments, under_lock: str | None = None) -> int:
     except LaunchRefused as refusal:
         print(f'REFUSED: {refusal}')
         return EXIT_BAD_COMMAND
-    print('RESULTS UPDATER - END - ' + ('done.' if code == 0 else
-                                        f'it did not finish (exit code {code}); see above. Do not assume the '
-                                        f'results files are unchanged: the next run checks each against its '
-                                        f'ledger before anything else and says what it finds.'))
+    ended = datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')
+    print(f'RESULTS UPDATER - END - {ended} - ' + ('done.' if code == 0 else
+                                                   f'it did not finish (exit code {code}); see above. Do not assume '
+                                                   f'the results files are unchanged: the next run checks each '
+                                                   f'against its ledger before anything else and says what it finds.'))
     return code
 
 

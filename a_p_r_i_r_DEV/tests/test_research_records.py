@@ -211,14 +211,19 @@ class TheSmallFilesBesideAMethod(unittest.TestCase):
         self.assertEqual(flags.status_of(self.folder, 'POWERBALL'), flags.MethodStatus(1650, 'typed by hand', None))
 
     def test_the_establishment_draw_is_written_once_for_a_version_and_afresh_when_the_code_changes(self):
-        self.assertEqual(flags.settle_in_place(self.folder, 'ab12', 'POWERBALL', 1595), flags.WRITTEN_FIRST)
-        self.assertIsNone(flags.settle_in_place(self.folder, 'ab12', 'POWERBALL', 1599), 'written once for this version')
-        self.assertEqual(flags.settle_in_place(self.folder, 'ab12', 'OZLOTTO', 1710), flags.WRITTEN_GAME)
+        one, other = 'ab12' * 16, 'cd34' * 16                  # fingerprints are 64 hexadecimal characters
+        self.assertEqual(flags.settle_in_place(self.folder, one, 'POWERBALL', 1595), flags.WRITTEN_FIRST)
+        self.assertIsNone(flags.settle_in_place(self.folder, one, 'POWERBALL', 1599), 'written once for this version')
+        self.assertEqual(flags.settle_in_place(self.folder, one, 'OZLOTTO', 1710), flags.WRITTEN_GAME)
         self.assertEqual(flags.read_flag(self.folder / flags.IN_PLACE_NAME),
-                         {'fingerprint': 'ab12', 'in_place_since_POWERBALL': '1595', 'in_place_since_OZLOTTO': '1710'})
-        self.assertEqual(flags.settle_in_place(self.folder, 'cd34', 'POWERBALL', 1601), flags.WRITTEN_CHANGED)
+                         {'fingerprint': one, 'in_place_since_POWERBALL': '1595', 'in_place_since_OZLOTTO': '1710'})
+        self.assertEqual(flags.settle_in_place(self.folder, other, 'POWERBALL', 1601), flags.WRITTEN_CHANGED)
         self.assertEqual(flags.read_flag(self.folder / flags.IN_PLACE_NAME),
-                         {'fingerprint': 'cd34', 'in_place_since_POWERBALL': '1601'})
+                         {'fingerprint': other, 'in_place_since_POWERBALL': '1601'})
+        (self.folder / flags.IN_PLACE_NAME).write_text(f'fingerprint = ab12\nin_place_since_POWERBALL = 1601\n',
+                                                        encoding='ascii')
+        self.assertEqual(flags.settle_in_place(self.folder, other, 'POWERBALL', 1602), flags.WRITTEN_UNREADABLE,
+                         'a fingerprint that is not one is unreadable (B2-B05), not a new version')
 
     def test_an_establishment_file_that_cannot_be_read_is_written_afresh_and_stops_nothing(self):
         for damaged in (b'\xff\xfe', b'no equals sign here\r\n', b'fingerprint = ab12\r\nin_place_since_POWERBALL = soon\r\n'):
@@ -236,6 +241,10 @@ class TheSmallFilesBesideAMethod(unittest.TestCase):
         self.assertTrue(flags.settle_retired(self.folder, 'OZLOTTO', 1711))
         self.assertEqual(flags.read_flag(self.folder / flags.RETIRED_NAME),
                          {'retired_from_POWERBALL': '1601', 'retired_from_OZLOTTO': '1712', 'reason': 'tried by hand'})
+        (self.folder / flags.RETIRED_NAME).write_text('retired_from_OZLOTTO = 1712\n', encoding='ascii')
+        self.assertTrue(flags.settle_retired(self.folder, 'POWERBALL', 1600))
+        self.assertEqual(flags.read_flag(self.folder / flags.RETIRED_NAME),
+                         {'retired_from_OZLOTTO': '1712', 'retired_from_POWERBALL': '1601'}, 'no reason is added')
 
     def test_a_retired_file_that_cannot_be_read_is_a_fault_that_names_the_file(self):
         path = self.folder / flags.RETIRED_NAME

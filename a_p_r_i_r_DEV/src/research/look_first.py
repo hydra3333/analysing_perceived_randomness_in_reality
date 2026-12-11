@@ -58,13 +58,15 @@ class Findings:
 
     unreachable: each file that is there but cannot be reached, with why.  changed: {method identity: the lists
     changed outside a job, for example ['forecasts']}.  notices: the plain notices (W3).  information: lines said as
-    information (a list deleted, a method new to the record, a new version).
+    information (a list deleted, a method new to the record, a new version).  earlier_work: whether the game had
+    stored work before this job (its record, or a method's list): without it, a first run is not a loss.
     """
     game_id: str
     unreachable: list = field(default_factory=list)
     changed: dict = field(default_factory=dict)
     notices: list = field(default_factory=list)
     information: list = field(default_factory=list)
+    earlier_work: bool = False
 
     def refusal(self) -> str:
         """The words of the true stop for this game."""
@@ -165,6 +167,7 @@ def look(tree_root: Path, game_id: str, variants) -> Findings:
             return None
 
     raw = read(science_identity.identity_path(tree_root, game_id))
+    found.earlier_work = raw is not None
     record = None
     if raw is not None:
         try:
@@ -186,6 +189,7 @@ def look(tree_root: Path, game_id: str, variants) -> Findings:
         now = {which: file_identity(read(path)) for which, path in
                zip(('forecasts', 'scores'), lists.variant_list_paths(tree_root, game_id, variant.family,
                                                                     variant.variant))}
+        found.earlier_work = found.earlier_work or any(now.values())
         if record is None:
             continue
         last = held.get(identity)

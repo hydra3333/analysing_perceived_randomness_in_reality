@@ -113,6 +113,9 @@ HELD_OPEN_WORDS = ('Is it open in Excel? It is left as it is and listed NOT CURR
 # worker processes failed; the owner stopped it (Ctrl+C); a worker could not be proved to have ended, so the
 # tree's lock is kept (research.tree_lock.EXIT_LOCK_KEPT). The last three are the research job's own (S5).
 EXIT_DONE, EXIT_INCOMPLETE, EXIT_REFUSED, EXIT_WORKERS_FAILED, EXIT_STOPPED_BY_OWNER = 0, 1, 2, 3, 4
+# The words of the note (W4) for a game with no record of its reports and no earlier report found. The research job
+# says it as information when the game had no stored work before the job either: a first run is not a loss.
+NOTHING_EARLIER = 'no earlier reports were found'
 
 
 class ReportCounts(Counter):
@@ -393,7 +396,7 @@ class RankingPlan:
                               f'Run_Reports.bat ALL --workbooks --game {game_id} makes a workbook for every scored '
                               f'draw.')
             return True, asked
-        self.notes.append(f'{what}{record}, and no earlier reports were found: {coverage_words(request)} '
+        self.notes.append(f'{what}{record}, and {NOTHING_EARLIER}: {coverage_words(request)} '
                           f'{"is" if request.mode == ALL else "are"} being made. If earlier reports were deleted: '
                           f'Run_Reports.bat ALL --game {game_id} makes every ranking report again; Run_Reports.bat '
                           f'ALL --workbooks --game {game_id} makes a workbook for every scored draw as well (with the '
@@ -694,9 +697,10 @@ def make_reports(records, exploratory: list, made_at: str, request: Request = Re
     counts = ReportCounts()
     writer = printouts.ReportWriter(records.tree_root, game_id, made_at)
     writer.read_times()                 # before anything is written: a side file that cannot be reached stops here
-    # The evidence at hand of earlier reporting (the reviewer's batch 2 reading of S4 item 3): the inventory, there
-    # before this run writes one.
-    writer.reported_before = inventory.inventory_path(writer.root).is_file()
+    # The evidence at hand of earlier reporting (the reviewer's batch 2 reading of S4 item 3; B2-B06): the inventory
+    # or a ranking report, there before this run writes anything.
+    writer.reported_before = (inventory.inventory_path(writer.root).is_file()
+                              or bool(ranking_files_on_disk(writer.root)))
     made = set()
 
     def write(name: str, content: str) -> None:
@@ -812,7 +816,7 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
             + (f' {request.draw}' if request.mode == DRAW else '') + (' --workbooks' if request.workbooks else ''))
         with tree_lock(settings.tree_root, 'reports', started, held_key=under_lock) as lock:
             unproved.lock = lock
-            done, refused, incomplete = 0, 0, 0
+            done, refused, incomplete, warnings = 0, 0, 0, []
             count, record, started_workers = settings.worker_count, [], False     # the count read once
             made_plan, _ = processor_layout.announce(settings, count, say, MOST_WORKERS)
 
@@ -851,6 +855,7 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
                             incomplete += 1
                             for note in shortfall.counts.notes:
                                 say(note)
+                            warnings += [note for note in shortfall.counts.notes if note.startswith('WARNING W')]
                             say(f'{game_id}: INCOMPLETE: {shortfall}')
                             say(timing_line(game_id, shortfall.counts, reading))
                             say_times(say, game_id, None, draw_timing)
@@ -865,6 +870,7 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
                         done += 1
                         for note in counts.notes:
                             say(note)
+                        warnings += [note for note in counts.notes if note.startswith('WARNING W')]
                         say(f'{game_id}: reports made: {counts["ranking files"]} ranking files written for '
                             f'{counts["ranking draws"]} draws, {counts["ranking files removed"]} removed; '
                             f'{counts[OTHER_FILES_WRITTEN]} other report files written, {counts["reports removed"]} '
@@ -925,6 +931,8 @@ def run_reports(tree_root: Path, games, request: Request = Request(), *, now=Non
         raise
     if unproved.words:                          # cannot be reached without an exception; kept as a backstop
         return end_unproved(say, unproved)
+    for warning in warnings:                    # said at once, and again at the end (S8 section 1)
+        say(f'WARNING (said again): {warning[len("WARNING "):]}')
     say(f'REPORTS - END - {now().astimezone().strftime("%Y-%m-%d %H:%M")} - '
         + ('every report asked for is made and current.' if not refused + incomplete
            else f'{refused} of {len(games)} games refused and {incomplete} incomplete; see above.'))

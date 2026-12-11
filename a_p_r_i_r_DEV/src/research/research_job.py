@@ -78,8 +78,8 @@ from _common.game_profiles import get_profile
 from research.forecast_engine import (ANSWER, FORECAST, FORECAST_REPLY_SCHEMA, INSUFFICIENT_HISTORY, METHOD_FAILED,
                                       NO_FORECAST, NOT_LOADED, RAISED, content_digest, snapshot_token,
                                       view_digest_for)
-from research.game_state import (MAIN_BARREL, GameRecords, VariantState, lists_of_variants_not_installed,
-                                 load_variant_state, summarise_target_line)
+from research.game_state import (MAIN_BARREL, NEW_VERSION_REASONS, GameRecords, VariantState,
+                                 lists_of_variants_not_installed, load_variant_state, summarise_target_line)
 from research import processor_layout
 from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
 from research.look_first import StoredWorkUnreachable, Unreachable, bytes_if_there, look, unreachable_under
@@ -235,7 +235,7 @@ def fetch_new_results(job: Job, game_id: str) -> None:
                  f'accepted results on file for {game_id}.'
                  + (' The website stopped it: nothing more is fetched in this job, for either game.'
                     if job.fetching_stopped else '')
-                 + ' To try again: run the job again, or Run_Results_Updater.bat by itself.')
+                 + ' To try again: run the job again, or Run_Results_Updater.bat by itself.', 'W5')
 
 
 def delete_method_results(job: Job, game_id: str, variant, why: str) -> None:
@@ -416,7 +416,7 @@ def settle_establishment(job: Job, game_id: str, variant, last_draw: int) -> Non
     except OSError as fault:
         job.warn(f'{game_id}: {variant.identity}: its {method_flags.IN_PLACE_NAME} could not be written ({fault}). '
                  f'It is bookkeeping only: the method is worked as usual, and counts in the second OV-1 series '
-                 f'once the file can be written.')
+                 f'once the file can be written.', 'W3')
         return
     if why == method_flags.WRITTEN_UNREADABLE:
         job.warn(f'{game_id}: {variant.identity}: its {method_flags.IN_PLACE_NAME} could not be read and was '
@@ -463,6 +463,8 @@ def open_game(job: Job, game_id: str) -> GameRecords:
                      f'game is made again whole.', 'W2')
         if variant.identity in job.rebuild and (state.targets or stale):
             stale = '--rebuild names it'
+        elif stale and not changed and not stale.startswith(NEW_VERSION_REASONS):
+            job.warn(f'{game_id}: {variant.identity}: {stale}: its work for this game is made again whole.', 'W2')
         if stale:
             delete_method_results(job, game_id, variant, stale)
             state, _ = load_variant_state(tree_root, game_id, variant, status)
@@ -473,8 +475,8 @@ def open_game(job: Job, game_id: str) -> GameRecords:
         records.states.append(state)
     records.foreign = lists_of_variants_not_installed(tree_root, game_id, in_tree)
     for identity in records.foreign:
-        job.warn(f'{game_id}: stored results of {identity} are left alone: this tree has no software for it. They '
-                 f'count in no report and in neither OV-1 series.')
+        job.say(f'{game_id}: stored results of {identity} are left alone: this tree has no software for it. They '
+                f'count in no report and in neither OV-1 series.')
     return records
 
 
@@ -759,7 +761,7 @@ def sync_touched(job: Job, touched: list, pending: BaseException | None) -> None
     for listed, fault in failures:
         try:
             job.warn(f'{listed.path}: its last lines may not be on the disk yet ({type(fault).__name__}: {fault}). '
-                     f'The next job reads the file as it is and completes it.')
+                     f'The next job reads the file as it is and completes it.', 'W5')
         except KeyboardInterrupt as stop:
             pressed = pressed or stop
         except Exception:
@@ -789,7 +791,7 @@ def append_forecasts(job: Job, records: GameRecords, draw: int, feed: ForecastFe
                                   f'{state.failed}')
                 job.warn(f'{game_id}: {variant.identity}: its forecast for draw {draw} failed and no line was '
                          f'written ({state.failed}). It is passed over for the rest of this job; the next job tries '
-                         f'again.')
+                         f'again.', 'W5')
                 job.say(outcome[2])
                 continue
             _, content, detail = outcome
@@ -878,7 +880,7 @@ def make_series(job: Job, records: GameRecords) -> list:
         timing['prevailing'])
     say_ov1_time(job, game_id, timing)
     if records.blocked:
-        job.warn(f'{game_id}: the second OV-1 series stops early: {records.blocked}')
+        job.warn(f'{game_id}: the second OV-1 series stops early: {records.blocked}', 'W5')
     job.counts[game_id]['series files'] += ov1_ledger.write_series(records.tree_root, game_id, records.ledger_lines,
                                                                    exploratory)
     return exploratory
@@ -900,10 +902,13 @@ def start_the_reporting_part(job: Job, records: GameRecords, exploratory: list) 
         counts = report_job.make_reports(records, exploratory, job.local_time(), workers=job.workers,
                                          walk_timing=walk_timing, draw_timing=draw_timing)
     except Exception as fault:              # a report that fails must not undo or hide the science
+        if type(fault).__name__ == 'ReportsIncomplete':          # what was made is counted and its notes said
+            written['report files'] += fault.counts['report files']
+            say_report_notes(job, game_id, fault.counts.notes)
         text = f'{type(fault).__name__}: {fault}'
         job.failed.append(f'{game_id}: the reports were not made: {text}')
         job.warn(f'{game_id}: THE REPORTS WERE NOT MADE ({text}). The forecasts, scores and both OV-1 series '
-                 f'stand. When the cause is put right, run Run_Reports.bat.')
+                 f'stand. When the cause is put right, run Run_Reports.bat.', 'W5')
         if walk_timing is not None:
             say_report_times(job, game_id, walk_timing, draw_timing)
         return
@@ -912,9 +917,25 @@ def start_the_reporting_part(job: Job, records: GameRecords, exploratory: list) 
             keep_report_times(job, game_id, walk_timing, draw_timing)
         raise
     written['report files'] += counts['report files']
+    say_report_notes(job, game_id, counts.notes)
     say_report_times(job, game_id, walk_timing, draw_timing)
     if counts['reports removed']:
         job.say(f'{game_id}: {counts["reports removed"]} report files that the records no longer give were removed')
+
+
+def say_report_notes(job: Job, game_id: str, notes) -> None:
+    """Say the reports' notes in the job, as Run_Reports.bat says them: a numbered warning (W4) as the job's own
+    warning, said at once and again at the end; any other note as information (the reviewer's B2-B06). A game with
+    no stored work before this job is on its first run: "no earlier reports were found" is then information."""
+    from reporting.report_job import NOTHING_EARLIER
+    findings = job.findings.get(game_id)
+    first_run = findings is not None and not findings.earlier_work
+    for note in notes:
+        kind, _, text = note.partition(': ')
+        if kind.startswith('WARNING W') and text and not (first_run and NOTHING_EARLIER in text):
+            job.warn(text, kind[len('WARNING '):])
+        else:
+            job.say(text if kind.startswith('WARNING W') and text else note)
 
 
 def run_game(job: Job, game_id: str) -> str:
@@ -1193,7 +1214,7 @@ def back_up_after_the_job(job: Job, started: str) -> bool:
         text = f'{type(fault).__name__}: {fault}'
         job.failed.append(f'the backup after the job was not made: {text}')
         job.warn(f'THE BACKUP AFTER THIS JOB WAS NOT MADE ({text}). What the job computed stands. When the cause is '
-                 f'put right, make one with Backup.bat.')
+                 f'put right, make one with Backup.bat.', 'W5')
         with open(job.settings.tree_root / JOB_LOG, 'ab') as stream:
             stream.write(lists.record_bytes({'started': started, 'note': job.failed[-1]}))
         return False
@@ -1215,7 +1236,7 @@ def run_locked(settings: TreeSettings, games, no_update: bool, rebuild, rebuild_
     job = Job(settings=settings, variants=variants, rebuild=frozenset(rebuild), no_update=no_update, update=update,
               backup=backup, now=now, say=say, checkpoint=checkpoint, unproved=unproved or Unproved())
     for name, why in refused:
-        job.warn(f'the method folder {name} fails its checks and is passed over: {why}')
+        job.warn(f'the method folder {name} fails its checks and is passed over: {why}', 'W5')
         job.failed.append(f'{name}: passed over: {why}')
     look_before_change(job, games, rebuild_all)
     settle_infrastructure(job, rebuild_all)

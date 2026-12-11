@@ -615,7 +615,7 @@ class StopWhileSyncingTests(fx.JobCase):
         warned, tried = [], []
 
         class JobLike:
-            def warn(self, text):
+            def warn(self, text, kind=''):
                 warned.append(text)
         original = lists.sync_list
 

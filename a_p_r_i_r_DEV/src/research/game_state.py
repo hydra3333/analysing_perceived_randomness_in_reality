@@ -155,6 +155,11 @@ def _forget_lines(state: VariantState) -> None:
             listed.lines = []
 
 
+# The reasons of load_variant_state that are an ordinary new version of a method (its files or its declaration
+# changed), said as information; every other reason is a list that could not be read or used (the warning W2).
+NEW_VERSION_REASONS = ('its stored results were made by other files than the method has now', 'its list begins at draw')
+
+
 def load_variant_state(tree_root: Path, game_id: str, variant: Variant, status: MethodStatus) -> tuple:
     """Read one method's two lists for a game, and say whether they must be made again.
 

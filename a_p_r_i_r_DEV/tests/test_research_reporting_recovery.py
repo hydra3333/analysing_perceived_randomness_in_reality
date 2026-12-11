@@ -283,6 +283,28 @@ class ALostStatusFile(fx.JobCase):
         self.assertTrue(any(line.startswith('WARNING W4: ') and 'made_times.csv was missing' in line
                             for line in said), said)
 
+    def test_a_job_says_the_reports_warnings_and_both_commands_say_them_again_at_the_end(self):
+        """The reviewer's B2-B06: a research job says the reports' W4 as its own warning, at once and again at its
+        end, as Run_Reports.bat does; with the inventory and the status file both lost and the ranking reports
+        kept, the ranking reports on disk are the evidence of earlier reporting."""
+        tree = self.tree()
+        fx.run_job(tree)
+        inventory.inventory_path(reports_folder(tree)).unlink()
+        (reports_folder(tree) / printouts.MADE_TIMES_NAME).unlink()
+        code, said = fx.run_job(tree)
+        self.assertEqual(code, 0, 'W4 alone leaves the run clean')
+        found = [line for line in said if line.startswith('WARNING W4: ')]
+        self.assertTrue(any('made_times.csv was missing' in line for line in found), said)
+        for line in found:
+            self.assertIn(f'WARNING (said again): W4: {line[len("WARNING W4: "):]}', said)
+        inventory.inventory_path(reports_folder(tree)).unlink()
+        code, said = command(tree, 'LAST', '--game', fx.GAME)
+        self.assertEqual(code, report_job.EXIT_DONE, said)
+        found = [line for line in said if line.startswith('WARNING W4: ')]
+        self.assertTrue(found, said)
+        self.assertEqual(said[-1 - len(found):-1], [f'WARNING (said again): {line[len("WARNING "):]}'
+                                                    for line in found])
+
     def test_a_first_run_is_no_loss(self):
         """A game's first reports: no status file before, nothing kept, no warning."""
         tree = self.tree()

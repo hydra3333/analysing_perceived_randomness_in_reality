@@ -219,8 +219,9 @@ def settle_retired(folder: Path, game_id: str, last_draw: int) -> bool:
     except OSError as fault:
         raise FlagFault(f'{path}: cannot be read ({type(fault).__name__}: {fault})') from None
     pairs = flag_of_bytes(raw, str(path))
-    if any(not value.isdigit() for name, value in pairs.items() if name.startswith('retired_from_')):
-        raise FlagFault(f'{path}: a draw that is not a whole number')
+    for name, value in pairs.items():
+        if name.startswith('retired_from_') and not value.isdigit():
+            raise FlagFault(f'{path}: "{name}" must be a draw number; found "{value}". Correct the file.')
     if key in pairs:
         return False
     reason = pairs.pop('reason', None)
