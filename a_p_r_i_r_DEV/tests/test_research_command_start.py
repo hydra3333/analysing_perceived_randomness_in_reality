@@ -77,7 +77,7 @@ class TheStart(fx.JobCase):
                 self.assertEqual(code, 0, said)
                 self.assertTrue(said[0].startswith('WARNING W6: this tree\'s ENVIRONMENT.ini was written for the PC '
                                                    '"OTHERPC"'), said)
-                self.assertEqual(said[-1], said[0], 'said again at the end')
+                self.assertEqual(said.count(said[0]), 2, 'said at once and again at the end')
 
 
 if __name__ == '__main__':
