@@ -18,8 +18,13 @@ What this file is for
       - a method the record does not name, or a new version: information.
     A file that is there but cannot be reached (a fault of the disk or of permissions, as distinct from a file that
     is missing or whose contents are wrong) is a true stop for that game: nothing of it is deleted or changed in the
-    job. When the whole tree's work is to be deleted, any such file in either game refuses the whole job first
-    (WD-B07): a check beforehand, not a transaction.
+    job. When the whole tree's work is to be deleted, every file and folder to be deleted is read first, those of
+    methods not in the tree and both OV-1 series included, and any that cannot be reached, in either game, refuses
+    the whole job (WD-B07; the reviewer's B2-B04): a check beforehand, not a transaction.
+
+    A record is used only if the values the look compares have their form: each method's start and retirement a
+    whole number or null, each list's identity [size, SHA-256] or null (the reviewer's B2-B05). A list the record
+    held as null (none, when the last job finished) that is there now appeared outside a job, and is a change.
 
 Which of the project's own modules it uses
     research.science_identity  where a game's record lies, and its form
@@ -89,6 +94,40 @@ def bytes_if_there(path: Path) -> bytes | None:
         raise Unreachable(f'{path} ({type(fault).__name__}: {fault})') from None
 
 
+def unreachable_under(folder: Path) -> list:
+    """Every file or folder under a folder that is there but cannot be reached, each read as the job would read
+    it, with why; [] if the folder is not there or all can be read. (Before the whole tree's work is deleted.)"""
+    found = []
+
+    def note(fault: OSError) -> None:
+        found.append(f'{fault.filename} ({type(fault).__name__}: {fault.strerror or fault})')
+    try:
+        os.lstat(folder)
+    except FileNotFoundError:
+        return []
+    except OSError as fault:
+        note(fault)
+        return found
+    for root, _, names in os.walk(folder, onerror=note):
+        for name in names:
+            try:
+                bytes_if_there(Path(root) / name)
+            except Unreachable as fault:
+                found.append(str(fault))
+    return found
+
+
+def usable(record: dict) -> bool:
+    """Whether the values the look compares have their form in a well-formed record: each method's counted_from
+    and retired_from a whole number or null, and its forecasts and scores [size, SHA-256] or null."""
+    def draw(value) -> bool:
+        return value is None or type(value) is int
+    return all(draw(method.get('counted_from')) and draw(method.get('retired_from'))
+               and all(method.get(which) is None or science_identity.is_file_identity(method.get(which))
+                       for which in ('forecasts', 'scores'))
+               for method in record['methods'])
+
+
 def file_identity(raw: bytes | None):
     """[size, SHA-256] of a file's bytes, as the record holds it; None for no file."""
     return None if raw is None else [len(raw), hashlib.sha256(raw).hexdigest()]
@@ -130,9 +169,12 @@ def look(tree_root: Path, game_id: str, variants) -> Findings:
     if raw is not None:
         try:
             document = json.loads(raw.decode('ascii'))
-            record = document if science_identity.well_formed(document, game_id) else None
+            record = document if science_identity.well_formed(document, game_id) and usable(document) else None
         except ValueError:
             record = None
+        if record is None:
+            found.information.append(f'{game_id}: its last record cannot be used: the files as they stand are '
+                                     f'read as usual.')
     held = {method['identity']: method for method in record['methods']} if record else {}
     for variant in variants:
         if not variant.supports(game_id):
@@ -155,7 +197,9 @@ def look(tree_root: Path, game_id: str, variants) -> Findings:
                                      f'afresh.')
             continue
         for which in ('forecasts', 'scores'):
-            if not science_identity.is_file_identity(last.get(which)):
+            if last.get(which) is None:                     # none when the last job finished
+                if now[which] is not None:                  # so one there now appeared outside a job
+                    found.changed.setdefault(identity, []).append(which)
                 continue
             if now[which] is None:
                 found.information.append(f'{game_id}: {identity}: its {which} list is missing (deleted, a '

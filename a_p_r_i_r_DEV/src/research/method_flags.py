@@ -25,6 +25,7 @@ What uses it
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -171,7 +172,8 @@ def settle_in_place(folder: Path, fingerprint: str, game_id: str, last_draw: int
 
     folder: the method's folder.  fingerprint: the method's fingerprint now.  game_id: the game.
     last_draw: the last draw the tree holds for the game at this moment.
-    If the file names another fingerprint (the code changed), or is missing or unreadable, it is written afresh
+    If the file names another fingerprint (the code changed), or is missing or unreadable (a fingerprint that is
+    missing or is not 64 hexadecimal characters is unreadable too: the reviewer's B2-B05), it is written afresh
     with this game's draw alone: the other game's draw is written when that game is next worked. If it names
     this fingerprint and has no draw for the game, the draw is added. Otherwise nothing is written.
     Returns None if nothing was written, otherwise why the file was written: one of the WRITTEN_... texts
@@ -184,6 +186,8 @@ def settle_in_place(folder: Path, fingerprint: str, game_id: str, last_draw: int
         pairs = read_flag(path)
         if any(not value.isdigit() for name, value in pairs.items() if name.startswith('in_place_since_')):
             raise FlagFault(f'{path}: a draw that is not a number')
+        if why is None and not re.fullmatch('[0-9a-f]{64}', pairs.get('fingerprint', '')):
+            raise FlagFault(f'{path}: no fingerprint of a method')
     except FlagFault:
         pairs, why = {}, WRITTEN_UNREADABLE
     if pairs.get('fingerprint') != fingerprint:
@@ -201,19 +205,28 @@ def settle_retired(folder: Path, game_id: str, last_draw: int) -> bool:
     the game: the method is then retired from the draw after the last one the tree holds. So a retired file made
     by hand, even an empty one, retires the method from now on and leaves its earlier results as they are.
 
-    Returns True if the file was written. Does nothing if the method has no such file.
-    Refuses (FlagFault) a file that cannot be read.
+    Returns True if the file was written. Does nothing if the method has no such file. A reason is kept exactly as
+    it is, and none is added (the reports say when none was written).
+    Refuses (FlagFault), writing nothing, a file that cannot be read or is not a valid retirement file: either
+    game's draw not a whole number (the reviewer's B2-B05; as method_status.read_retirement reads it).
     """
     path = folder / RETIRED_NAME
     key = f'retired_from_{game_id}'
-    if not path.is_file():
+    try:
+        raw = path.read_bytes()
+    except FileNotFoundError:
         return False
-    pairs = read_flag(path)
+    except OSError as fault:
+        raise FlagFault(f'{path}: cannot be read ({type(fault).__name__}: {fault})') from None
+    pairs = flag_of_bytes(raw, str(path))
+    if any(not value.isdigit() for name, value in pairs.items() if name.startswith('retired_from_')):
+        raise FlagFault(f'{path}: a draw that is not a whole number')
     if key in pairs:
         return False
-    reason = pairs.pop('reason', 'no reason was written')
+    reason = pairs.pop('reason', None)
     pairs[key] = str(last_draw + 1)
-    pairs['reason'] = reason
+    if reason is not None:
+        pairs['reason'] = reason
     write_flag(path, pairs, RETIRED_FIRST_LINE)
     return True
 

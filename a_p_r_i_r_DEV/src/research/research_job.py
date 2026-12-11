@@ -59,6 +59,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import platform
 import re
 import secrets
@@ -81,7 +82,7 @@ from research.game_state import (MAIN_BARREL, GameRecords, VariantState, lists_o
                                  load_variant_state, summarise_target_line)
 from research import processor_layout
 from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
-from research.look_first import StoredWorkUnreachable, look
+from research.look_first import StoredWorkUnreachable, Unreachable, bytes_if_there, look, unreachable_under
 from research.reader import ResultsRefused, results_on_file
 from research.scoring import score_content
 from research.settings import SettingsRefused, TreeSettings, pc_name
@@ -273,17 +274,40 @@ def settle_infrastructure(job: Job, rebuild_all: bool) -> None:
 
 def whole_tree_rebuild(tree_root: Path, rebuild_all: bool) -> tuple:
     """Whether the whole tree's stored work is to be deleted (S3 step 3), and why: (why or None, the stored method
-    results found). Writes nothing."""
+    results found). Writes nothing. Refuses the job (StoredWorkUnreachable) if the engine's marker, or a folder of
+    stored method results, is there but cannot be reached: a file that cannot be read is never taken for one that
+    is not there (the reviewer's B2-B04)."""
     current = code_identity.infrastructure_fingerprint(tree_root)
-    stored = code_identity.stored_fingerprint(tree_root)
     research = tree_root / lists.RESEARCH_FOLDER
-    with_results = [folder for game_id in GAMES
-                    for folder in sorted((research / game_id / lists.VARIANTS_FOLDER).glob('*/*')) if folder.is_dir()]
+    try:
+        bytes_if_there(research / code_identity.STORED_NAME)  # read only to tell "cannot be reached" from "none"
+        with_results = [folder for game_id in GAMES for folder in method_folders(research / game_id)]
+    except (Unreachable, OSError) as fault:
+        raise StoredWorkUnreachable(
+            f'{fault}: whether the whole tree\'s stored work is to be deleted cannot be known. Nothing was deleted, '
+            f'no game was worked and the engine\'s marker is left as it is. Put the drive or its permissions right, '
+            f'then run again.') from None
+    stored = code_identity.stored_fingerprint(tree_root)
     why = ('--rebuild-all was given' if rebuild_all
            else None if stored == current
            else 'the engine is not the one these results were made with' if stored is not None
            else 'nothing says which engine made these results' if with_results else None)
     return why, with_results
+
+
+def method_folders(game_folder: Path) -> list:
+    """The folders of stored method results of one game (<game>/variants/<family>/<variant>), sorted; [] if there
+    are none. Raises OSError if a folder that is there cannot be listed."""
+    found = []
+    try:
+        families = sorted(os.scandir(game_folder / lists.VARIANTS_FOLDER), key=lambda entry: entry.name)
+    except FileNotFoundError:
+        return []
+    for family in families:
+        if family.is_dir(follow_symlinks=False):
+            found += sorted(Path(entry.path) for entry in os.scandir(family.path)
+                            if entry.is_dir(follow_symlinks=False))
+    return found
 
 
 def look_before_change(job: Job, games, rebuild_all: bool) -> None:
@@ -294,7 +318,11 @@ def look_before_change(job: Job, games, rebuild_all: bool) -> None:
     tree_root = job.settings.tree_root
     whole, _ = whole_tree_rebuild(tree_root, rebuild_all)
     for game_id in (GAMES if whole else games):
-        job.findings[game_id] = look(tree_root, game_id, job.variants)
+        findings = job.findings[game_id] = look(tree_root, game_id, job.variants)
+        if whole:                           # every file to be deleted is read first, foreign methods' included
+            for folder in (lists.VARIANTS_FOLDER, 'ov1'):
+                findings.unreachable += unreachable_under(tree_root / lists.RESEARCH_FOLDER / game_id / folder)
+            findings.unreachable[:] = list(dict.fromkeys(findings.unreachable))
     blocked = [findings for findings in job.findings.values() if findings.unreachable]
     if whole and blocked:
         raise StoredWorkUnreachable(
@@ -392,7 +420,7 @@ def settle_establishment(job: Job, game_id: str, variant, last_draw: int) -> Non
         return
     if why == method_flags.WRITTEN_UNREADABLE:
         job.warn(f'{game_id}: {variant.identity}: its {method_flags.IN_PLACE_NAME} could not be read and was '
-                 f'written afresh: it now counts in the second OV-1 series from draw {last_draw + 1}.')
+                 f'written afresh: it now counts in the second OV-1 series from draw {last_draw + 1}.', 'W3')
 
 
 def open_game(job: Job, game_id: str) -> GameRecords:
@@ -423,7 +451,8 @@ def open_game(job: Job, game_id: str) -> GameRecords:
             method_flags.settle_retired(variant.folder, game_id, results.last_draw)
             status = method_flags.status_of(variant.folder, game_id)
         except method_flags.FlagFault as fault:
-            job.warn(f'{game_id}: {variant.identity} is passed over: {fault}')
+            job.warn(f'{game_id}: {variant.identity} is passed over, its work kept as it is: {fault}. Put the file '
+                     f'right by hand, or settle it with Retire_Method.bat or Reinstate_Method.bat.', 'W3')
             job.failed.append(f'{game_id}: {variant.identity}: passed over: {fault}')
             continue
         state, stale = load_variant_state(tree_root, game_id, variant, status)

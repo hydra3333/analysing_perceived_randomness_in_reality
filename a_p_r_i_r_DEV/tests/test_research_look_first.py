@@ -6,15 +6,17 @@ be reached is a true stop for its game, nothing of it changed; when the whole tr
 refuses the whole job first and the engine's marker is left as it is. An engine change is compared first and is
 never reported as a change made outside a job.
 """
+import json
 import os
 import unittest
 from pathlib import Path
 from unittest import mock
 
 import research_fixtures as fx
-from research import code_identity, look_first, method_flags, variant_lists
+from research import code_identity, look_first, method_flags, science_identity, variant_lists
 
 GAME = fx.GAME
+OTHER = 'OZLOTTO' if GAME == 'POWERBALL' else 'POWERBALL'
 
 
 def list_path(tree: Path, variant: str, which: str = 'forecasts') -> Path:
@@ -103,6 +105,62 @@ class TheLookFirst(fx.JobCase):
         self.assertTrue(any(line.startswith(refusal) for line in said), said)
         self.assertEqual(fx.files_under(tree), whole, 'nothing was deleted')
         self.assertEqual((tree / variant_lists.RESEARCH_FOLDER / code_identity.STORED_NAME).read_bytes(), marker)
+
+    def test_a_foreign_methods_list_or_the_engines_marker_that_cannot_be_reached_refuses_a_whole_deletion(self):
+        tree = self.tree()
+        fx.run_job(tree)
+        code_identity.store_fingerprint(tree, '0' * 64)                 # as if the engine had changed
+        foreign = variant_lists.variant_list_paths(tree, GAME, 'E_999', 'GONE_V1')[0]
+        foreign.parent.mkdir(parents=True)
+        foreign.write_bytes(b'a method not in this tree\r\n')
+        whole = fx.files_under(tree)
+        marker_path = tree / variant_lists.RESEARCH_FOLDER / code_identity.STORED_NAME
+        for path in (foreign, marker_path):
+            with self.subTest(path.name), unreachable(path):
+                code, said = fx.run_job(tree)
+                self.assertEqual(code, 2, said)
+                self.assertTrue(any(line.startswith('REFUSED: ') and str(path) in line for line in said), said)
+                self.assertEqual(fx.files_under(tree), whole, 'nothing was deleted, the marker left as it is')
+
+    def test_a_record_of_another_form_is_not_used_and_a_list_that_appeared_since_is_a_change(self):
+        tree = self.tree()
+        fx.run_job(tree)
+        path = science_identity.identity_path(tree, GAME)
+        record = json.loads(path.read_bytes())
+        method = next(one for one in record['methods'] if one['identity'] == 'E_901/TOY_A_V1')
+        method['counted_from'] = 'x'
+        path.write_bytes(json.dumps(record).encode('ascii'))
+        code, said = fx.run_job(tree)
+        self.assertEqual(code, 0, said)
+        self.assertIn(f'{GAME}: its last record cannot be used: the files as they stand are read as usual.', said)
+        record = json.loads(path.read_bytes())
+        next(one for one in record['methods'] if one['identity'] == 'E_901/TOY_A_V1')['forecasts'] = None
+        path.write_bytes(json.dumps(record).encode('ascii'))
+        code, said = fx.run_job(tree)
+        self.assertEqual(code, 0, said)
+        self.assertTrue(any(line.startswith(f'WARNING W2: {GAME}: E_901/TOY_A_V1: its forecasts list was changed '
+                                            f'outside a job') for line in said), said)
+
+    def test_a_start_or_retirement_file_that_cannot_be_read_is_a_w3_and_a_reason_is_never_added(self):
+        tree = self.tree()
+        folder = fx.method_folder(tree, 'E_901', 'TOY_A_V1')
+        method_flags.write_flag(folder / method_flags.IN_PLACE_NAME, {'fingerprint': 'not one',
+                                                                      f'in_place_since_{GAME}': '1150'}, 'start')
+        retired = fx.method_folder(tree, 'E_901', 'TOY_B_V1') / method_flags.RETIRED_NAME
+        method_flags.write_flag(retired, {f'retired_from_{OTHER}': 'soon'}, 'retired')
+        before = retired.read_bytes()
+        code, said = fx.run_job(tree)
+        self.assertEqual(code, 1, 'a method passed over leaves the run not clean')
+        self.assertTrue(any(line.startswith(f'WARNING W3: {GAME}: E_901/TOY_A_V1: its IN_PLACE_SINCE') and
+                            'could not be read and was written afresh' in line for line in said), said)
+        self.assertTrue(any(line.startswith(f'WARNING W3: {GAME}: E_901/TOY_B_V1 is passed over, its work kept') and
+                            'Retire_Method.bat or Reinstate_Method.bat' in line for line in said), said)
+        self.assertEqual(retired.read_bytes(), before, 'nothing written until it is settled')
+        method_flags.write_flag(retired, {f'retired_from_{OTHER}': '1200'}, 'retired')
+        fx.run_job(tree)
+        pairs = method_flags.read_flag(retired)
+        self.assertEqual(list(pairs), [f'retired_from_{OTHER}', f'retired_from_{GAME}'], 'no reason added')
+        self.assertTrue(pairs[f'retired_from_{GAME}'].isdigit())
 
     def test_an_engine_change_is_compared_first_and_not_reported_as_a_change_outside_a_job(self):
         tree = self.tree()
