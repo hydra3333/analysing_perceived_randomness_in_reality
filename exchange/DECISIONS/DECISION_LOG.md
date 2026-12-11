@@ -21530,3 +21530,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   whenever the game's inventory was there before the run, even when every file is dated again; a first run is not a
   loss. One test added.
 - Next numbers: EX_334 (Claude's); entry 1016; RAT-165; task T049.
+
+## 1016. 11 December 2026, 14:55 - batch 2 complete: the manual; the note for the reviewer; TASK_T049 drafted
+
+- **Piece 7, the manual (`14a6e12d`):** `OPERATIONS_MANUAL.md` revised for batch 2 (S8): the launchers, the new
+  settings file, the one exact list and its scripts, the start of every command, W1 to W6, retire and reinstate.
+  Every passage on the removed commands is replaced by one note: their work passes to the release and its receiver
+  (B2), where sections 5, 6 and the restore checklist are written afresh.
+- **The whole cloud suite at `14a6e12d`:** 1258 tests, OK, 7 skipped (Linux, Python 3.13.18).
+- **The batch 2 note for the reviewer:** `exchange/Claude_Build_B1_Batch_2_Note_v0_1_20261211.md`
+  (SHA-256 `c891fd408cb07440eb7f8ae85bc298b0f23e88a75c18b9e4ee08f981d994e299`):
+  the commits, eight choices to confirm or correct, files removed, tests.
+- **TASK_T049 drafted:** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T049.md`
+  (SHA-256 `047ec110d5811c8a401717c115aa0544f1f4a85123b80d64d69043eacab60569`):
+  DEV's whole suite at `14a6e12d` on Windows with DEV's Python, as TASK_T048 (no temperature checks, entry 1008;
+  the closing lines as T048 printed them). For the owner's GO once the reviewer has read batch 2 (entry 1004).
+- Next numbers: EX_334 (Claude's); entry 1017; RAT-165; task T050.
