@@ -21647,3 +21647,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   section 2 and `variant_lists.record_bytes`), which replaced the earlier LF exception; the manual will say so
   rather than restore it.
 - Next numbers: EX_334 (Claude's); entry 1023; RAT-166; task T050.
+
+## 1023. 11 December 2026, 17:40 - the three remainders made; TASK_T049 r2
+
+- **Commits:** `23de16b7` B2-B04-R1 and B2-B06-R1 (an ordinary job never looks at the other game when nothing
+  global is owed; OV-1 files alone are stored work with no marker; a blocked second series is not clean; one W2 for
+  a list changed and unusable; only a missing inventory is information on a first run; Run_Reports' incomplete line
+  W5, said again); `71495424` B2-B08-R1 (the manual's accuracy corrections). Targeted tests: 211 pass.
+- **The note:** `exchange/Claude_Build_B1_Batch_2_Remainders_v0_1_20261211.md`
+  (SHA-256 `eae1673b6dfe49d33967dc53a4068eb977cd3c7cd22d352bd6ce8ae0c296e951`):
+  the commits, the tests, and the one point not taken as written (the `.jsonl` files are CRLF since RAT-142).
+- **TASK_T049 r2** (SHA-256 `a389724c1cd001e0a7cf1d2bc3c3059e6c7b92bd0eb576dbd82f326124297d59`):
+  pinned to `71495424`, 503 files, 1268 tests; for the owner's GO after the reviewer's focused confirmation.
+- Next numbers: EX_334 (Claude's); entry 1024; RAT-166; task T050.

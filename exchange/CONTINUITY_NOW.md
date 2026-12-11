@@ -29,9 +29,9 @@ H-2 v71; the reviewer's chat ended at 16:42 and a new one is being started from 
   - batch 2 (launchers, the exact package list, the installed record, the start of every command, look before
     change, the new settings file, the old cross-tree commands removed): built (entries 1008 to 1016), reviewed
     CONDITIONAL PASS (B2-B01 to B2-B08, entry 1018), corrected (entries 1019, 1020), focused recheck (entry 1022):
-    B2-B01/02/03/05/07 PASS; **three bounded remainders, B2-B04-R1, B2-B06-R1, B2-B08-R1, being corrected by
-    Claude now**; then the reviewer's focused confirmation; then **TASK_T049** (DEV's whole suite on Windows),
-    repinned, on your GO.
+    B2-B01/02/03/05/07 PASS; **the three bounded remainders made** (entry 1023; note
+    `exchange/Claude_Build_B1_Batch_2_Remainders_v0_1_20261211.md`); next the reviewer's focused confirmation; then
+    **TASK_T049 r2** (DEV's whole suite on Windows at `71495424`) on your GO.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -117,4 +117,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1023; RAT-166; task T050 (focused recheck 1022: B2-B04-R1, B2-B06-R1, B2-B08-R1).
+Next: EX_334 (Claude's); entry 1024; RAT-166; task T050 (remainders made, 1023; T049 r2; the reviewer to confirm).

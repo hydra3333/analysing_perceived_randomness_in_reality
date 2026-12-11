@@ -1,13 +1,13 @@
-# TASK_T049 - B1 batch 2 on Windows: DEV's whole suite at cacfa4fd, with DEV's Python 3.15.2
+# TASK_T049 - B1 batch 2 on Windows: DEV's whole suite at 71495424, with DEV's Python 3.15.2
 
-**Task ID:** T049. **Version:** r1 (repinned after batch 2's corrections, as the reviewer asked; r0 was
-never run). **Date:** 11 December 2026. **Author:** the Claude web chat (on Opus 5.5).
+**Task ID:** T049. **Version:** r2 (repinned after batch 2's remainders, as the reviewer asked; r0 and
+r1 were never run). **Date:** 11 December 2026. **Author:** the Claude web chat (on Opus 5.5).
 **Rulebook v0.10** (step 1 checks), including section 2A items 5 and 7(b). **Section 2A applies to steps 2 to 5, in
 the new folder `D:\DELETE_ME\a_p_r_i_r\T049`.**
 
 **Purpose.** The full regression of build B1's batch 2 on the owner's PC (decision log entry 1004: a completed
 batch's whole suite is run once on his PC after the reviewer's pass). It gives native Windows and Python 3.15.2
-evidence for batch 2's commits, ending with DEV's last commit `cacfa4fd`. **It is not B1's acceptance:** the proof
+evidence for batch 2's commits, ending with DEV's last commit `71495424`. **It is not B1's acceptance:** the proof
 that the engine moved no science (`deploy\compare_science_with_backup.py`, X-01) is a task of its own.
 
 **What it reuses.** TASK_T048's commands, unchanged but for the task's folder: REHEARSAL_HELPER's `check-scratch`,
@@ -26,7 +26,7 @@ are never named. The runner never ends a process and never presses Ctrl+C.
 **Before the owner starts this task (the owner, not the runner):** `git pull --ff-only` in the main repository; a new
 Claude Code conversation in VS Code; nothing of the project running. The words that start it: `Do
 inbox\TASK_T049.md`. **About 25 minutes** (TASK_T048's suite took 1392 s on this PC for 1301 tests; this one has
-1267). No temperature checks (the owner, entry 1008). If the owner says `STOP` while the suite runs, that ends no
+1268). No temperature checks (the owner, entry 1008). If the owner says `STOP` while the suite runs, that ends no
 process: the running command goes on to its end, the runner starts nothing more, and the task is a STOP (rulebook
 rule 10).
 
@@ -56,7 +56,8 @@ git rev-parse HEAD:CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/REHEARSAL_HELPER.py
 git log --format=%H -1 -- a_p_r_i_r_DEV
 ```
 Expected: `1`; no output from `git status`; `cff66cf905ced8e8ecc011a8b870c1d39ef00b58` (the helper, unchanged since
-TASK_T046); `cacfa4fd247ee37c32ebe5bf989be8c9edd11d97` (DEV's last commit, batch 2's manual). Anything else: STOP.
+TASK_T046); `71495424bfe6bf6b2ccfb186cad688abe611493b` (DEV's last commit, batch 2's remainders).
+Anything else: STOP.
 
 **2. The scratch folder is an ordinary folder on D:, and this task's folder is new.**
 ```
@@ -74,7 +75,7 @@ The second command:
 ```
 cd "E:/SOFTWARE-Win11/powerball/analysing_perceived_randomness_in_reality" && git ls-files a_p_r_i_r_DEV > "D:/DELETE_ME/a_p_r_i_r/T049/files.txt" && cd "D:/DELETE_ME/a_p_r_i_r/T049" && TMP='D:\DELETE_ME\a_p_r_i_r\T049\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T049\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\REHEARSAL_HELPER.py" copy-dev "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality" "D:\DELETE_ME\a_p_r_i_r\T049\files.txt" "D:\DELETE_ME\a_p_r_i_r\T049\s_DEV"; echo "EXIT $?"
 ```
-Expected: `files listed: 503; copied and read back: 503; families kept: all` (503 at `cacfa4fd`; another number
+Expected: `files listed: 503; copied and read back: 503; families kept: all` (503 at `71495424`; another number
 is a STOP); `COPY PASS`; `EXIT 0`.
 
 **4. The owner is ready.** The runner says, word for word: "The suite starts: DEV's whole suite on Windows, about 25
@@ -87,8 +88,8 @@ long it takes; it never ends it and starts nothing else meanwhile.
 ```
 cd "D:/DELETE_ME/a_p_r_i_r/T049" && TMP='D:\DELETE_ME\a_p_r_i_r\T049\tmp_suite' TEMP='D:\DELETE_ME\a_p_r_i_r\T049\tmp_suite' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\REHEARSAL_HELPER.py" run-tests "D:\DELETE_ME\a_p_r_i_r\T049\s_DEV" "D:\DELETE_ME\a_p_r_i_r\T049\tmp_suite" > "D:/DELETE_ME/a_p_r_i_r/T049/suite.txt" 2>&1; echo "EXIT $?"; grep -E "^(Python:|Ran |TESTS RUN|SKIPPED|FAIL:|ERROR:)" "D:/DELETE_ME/a_p_r_i_r/T049/suite.txt"; tail -3 "D:/DELETE_ME/a_p_r_i_r/T049/suite.txt"
 ```
-Expected: `EXIT 0`; `Python: <DPY>; temporary folder: D:\DELETE_ME\a_p_r_i_r\T049\tmp_suite`; `Ran 1267 tests in
-<s>s`; **`TESTS RUN 1267; FAILURES 0; ERRORS 0; SKIPPED 1`**; exactly one `SKIPPED:` line, naming
+Expected: `EXIT 0`; `Python: <DPY>; temporary folder: D:\DELETE_ME\a_p_r_i_r\T049\tmp_suite`; `Ran 1268 tests in
+<s>s`; **`TESTS RUN 1268; FAILURES 0; ERRORS 0; SKIPPED 1`**; exactly one `SKIPPED:` line, naming
 `test_research_method_status.RetireTest.test_a_file_that_cannot_be_reached_stops` with the reason `needs a file that
 cannot be read (POSIX, not root)`: that test is POSIX-only, and its case is covered on every system by the mocked
 permission tests; the last three lines `OK (skipped=1)`, the `TESTS RUN` line
