@@ -21596,3 +21596,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Claude's view on who drafts:** Claude drafts (it wrote the code being described, and the reviewer then reads the
   manual independently against the code); the reviewer reviews. To be agreed with the reviewer.
 - Next numbers: EX_334 (Claude's); entry 1020; RAT-166; task T050.
+
+## 1020. 11 December 2026, 18:10 - B2-B08 under RAT-165: the concise manual; the corrections note; T049 repinned
+
+- **The manual, edition 4 (`cacfa4fd`):** `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` (SHA-256
+  `77cf8892d72a6deaad315c5c8b1ef8e6ddce06da8f55db23df5f208e96dc0a19`), DRAFT for the reviewer under RAT-165:
+  2,479 lines became 1,296; the binding procedures kept whole in their own sections (6.3 the proof, 8 Ctrl+C and the
+  lock, 9.4 when the updater stops, rewritten for S2, 10 the first install); a command reference with examples; the
+  families and methods last, numbered. Edition 3's Appendix D moved unchanged to
+  `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md`. Section 9 keeps its number (programs point to it).
+- **The note for the reviewer:** `exchange/Claude_Build_B1_Batch_2_Corrections_v0_1_20261211.md`
+  (SHA-256 `8dd47fd4ba5497c99efed1bab00811a0adda391c84629591fd47b45220844c18`):
+  the five commits, five choices, the manual's outline.
+- **TASK_T049 r1** (`CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T049.md`, SHA-256
+  `0192d3334c08353d05d5d0fc33aae74ba5350710d26d0d4f41cf39a1b8d87eea`):
+  repinned to `cacfa4fd` (503 files, 1267 tests, one skip); for the owner's GO after the reviewer's recheck.
+- Next numbers: EX_334 (Claude's); entry 1021; RAT-166; task T050.
