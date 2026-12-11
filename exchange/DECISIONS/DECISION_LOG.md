@@ -21396,3 +21396,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stop; the criterion; his reminders; what is cut and kept; his decision RAT-162; the nine documents of the design; what
   happens next), the handovers row, the numbers. H-1 v77 is history.
 - Next numbers: EX_334 (Claude's); entry 1008; RAT-165; task T049.
+
+## 1008. 11 December 2026, 13:25 - the owner: no need to check temperatures any more; batch 2 piece 1 committed
+
+- **The owner (13:18): "there is no need to check temperatures any more".** Claude's reading: from now, task files
+  for his PC no longer ask him to open HWMonitor, watch the temperatures or answer a thermal go, and no longer ask
+  the O01 question (it concerned only an overheating PC). The owner may of course still stop anything on his PC at
+  any time; the runner still never ends a process. TASK_T048 is left as committed (he may already be running it):
+  he answers READY at its step 4 and may disregard its words about the temperatures.
+- **Batch 2, piece 1 (S1 section 1), commit `761a1463`:** the six ordinary launchers and DEV's two each a thin BAT
+  that starts its own Python program beside it (`Run_Research.py` and so on), which hands over to
+  `src\research_command.py` or `deploy\dev_command.py` with the command's word, or refuses plainly (exit 2) if that
+  program cannot be read; the six ordinary programs added to the root files (the launchers' fingerprint). Tests: the
+  pairs' contents; the hand-over and the plain refusal; the launcher, file-form, install and tree tests (109) pass.
+- Next numbers: EX_334 (Claude's); entry 1009; RAT-165; task T049.
