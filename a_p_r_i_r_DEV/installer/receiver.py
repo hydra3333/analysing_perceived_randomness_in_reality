@@ -8,7 +8,7 @@ What this file is for
       2 show the plan (--show ends here and writes nothing);
       3 lock the target, check again, and back up an established tree before a meaningful change;
       4 the environment: if the target's Python or packages differ from the arriving software's list, or there is
-        no .venv, or a fresh folder has no settings file, put in only the four environment pairs (and, in a fresh
+        no .venv, or a fresh folder has no settings file, put in only the six environment files (and, in a fresh
         folder, the two example settings files), end "not finished" with exact instructions, and release the lock;
       5 act within the scope only, keeping the target's settings, report settings, logs and .venv; launchers last;
       6 verify the result and write the installed record;
@@ -26,7 +26,7 @@ Which part of the design it carries out
     backup); S6 (the backup code, the settings, the list read as data); S8 section 1 (the exit codes 2, 6 and 7).
 
 Which of the project's own modules it uses
-    installer.layout            the environment pairs, the example settings files, the root files
+    installer.layout            the environment files, the example settings files, the root files
     installer.planner           the plan of the software, and carrying it out
     installer.release_check     the checked release; its words about what was not checked
     research.backup             make_backup: the backup before a change
@@ -157,10 +157,10 @@ def find_target(folder: Path, holding_lock: bool = False) -> Target:
     records = folder / RECORDS_FOLDER
     if records.is_dir() and {entry.name for entry in records.iterdir()} <= ({LOCK_NAME} if holding_lock else set()):
         names.discard(RECORDS_FOLDER)
-    pause = set(layout.ENVIRONMENT_PAIRS) | set(layout.EXAMPLE_SETTINGS) | {SETTINGS_FILE_NAME, ENVIRONMENT_FOLDER}
+    pause = set(layout.ENVIRONMENT_FILES) | set(layout.EXAMPLE_SETTINGS) | {SETTINGS_FILE_NAME, ENVIRONMENT_FOLDER}
     if not names:
         return Target(folder, role, EMPTY)
-    if names <= pause and set(layout.ENVIRONMENT_PAIRS) <= names:
+    if names <= pause and set(layout.ENVIRONMENT_FILES) <= names:
         return Target(folder, role, PAUSED, settings=settings_if_any(folder))     # a wrong file is refused there
     if (folder / SETTINGS_FILE_NAME).is_file() and (folder / 'src').is_dir():
         try:
@@ -245,10 +245,10 @@ def environment_instructions(target: Target, python_wanted: str) -> list:
 
 
 def put_in_environment(target: Target, source_tree: Path) -> list:
-    """Put in only the arriving software's four environment pairs (and, in a fresh folder, the two example settings
+    """Put in only the arriving software's six environment files (and, in a fresh folder, the two example settings
     files), then check that they are in place. Returns the names put in. Raises OSError if one cannot be written,
     or Failed if one is not in place afterwards."""
-    names = list(layout.ENVIRONMENT_PAIRS) + (list(layout.EXAMPLE_SETTINGS) if target.fresh else [])
+    names = list(layout.ENVIRONMENT_FILES) + (list(layout.EXAMPLE_SETTINGS) if target.fresh else [])
     for name in names:
         planner.copy_file(source_tree, target.folder, name)
     wrong = planner.differing(source_tree, target.folder, names)
@@ -396,7 +396,7 @@ def show_plan(release: Release, target: Target, plan: planner.Plan, statuses: tu
     for identity in to_reinstate:
         say(f'  status: {identity} is reinstated (it is not retired in the release)')
     if reasons:
-        say('  environment: the install pauses after putting in only the four environment pairs'
+        say('  environment: the install pauses after putting in only the six environment files'
             + (' and the two example settings files' if target.fresh else '') + ', because ' + '; '.join(reasons))
     elif target.fresh:
         say('  then: no job (a fresh tree): your first ordinary Run_Research.bat fetches each game\'s whole history.')

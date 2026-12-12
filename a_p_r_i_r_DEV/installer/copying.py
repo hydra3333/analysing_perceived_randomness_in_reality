@@ -13,7 +13,7 @@ What this file is for
     that the copy checks and takes is read from there and no code from it is ever run. Data brings both games'
     accepted pairs and the calculations (the methods' lists, both OV-1 series, each game's record and the engine's
     marker), never software, start or retirement files, settings, logs, .venv, the updater's kept files or the
-    reports. Software brings the software with its start and retirement files, its environment pairs and its
+    reports. Software brings the software with its start and retirement files, its environment files and its
     installed record, to which one line naming the backup is added: a trusted snapshot, not an approval. The
     receiving tree keeps its settings, report settings, logs, reports and inventory. A copy replaces its scope and
     never merges; every line keeps its origin. Older data or software needs --older.
@@ -372,7 +372,7 @@ def plan_lines(staged: Path, target, scope: str, reasons: list) -> list:
                                                                      'made with another engine).'))
         lines.append('  notices about starts and retirements from the next job are expected.')
     if reasons:
-        lines.append('  environment: the copy pauses after putting in only the four environment pairs'
+        lines.append('  environment: the copy pauses after putting in only the six environment files'
                      + (' and the two example settings files' if target.fresh else '') + ', because '
                      + '; '.join(reasons))
     else:

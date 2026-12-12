@@ -60,7 +60,9 @@ def check_backup_zip(path: Path) -> list:
     """The one path-and-CRC check of a backup ZIP.
 
     path: the ZIP. Returns its members' names in the ZIP's order (folders end with '/').
-    Refuses (ZipRefused): a file that is not a readable ZIP; a member whose name is not a plain relative path, or
+    Refuses (ZipRefused): a file that is not a readable ZIP; a member whose name as the ZIP holds it is not the name
+    Python reads (on Windows Python turns a backslash into '/'; everywhere it cuts a name at a NUL byte; RAT-167,
+    found by TASK_T050); a member whose name is not a plain relative path, or
     escapes, or is a link; two members Windows would treat as one name (letter case ignored), the same name twice
     included; a name that is both a file and a folder; a member whose bytes fail Python's CRC test.
     """
@@ -71,6 +73,10 @@ def check_backup_zip(path: Path) -> list:
             names, seen, files = [], {}, set()
             for member in members:
                 kind = member.external_attr >> 16
+                if member.orig_filename != member.filename:
+                    raise ZipRefused(f'{path}: the member "{member.orig_filename}" is a name Python would change '
+                                     f'(to "{member.filename}": a backslash or a NUL byte). The ZIP is refused whole; '
+                                     f'its names are never changed. Use another backup.')
                 fault = member_fault(member.filename, stat.S_ISLNK(kind))
                 if fault:
                     raise ZipRefused(f'{path}: the member "{member.filename}" is {fault}. The ZIP is refused whole; '

@@ -52,8 +52,8 @@ ROOT_FILES = code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md', 'REPORT_SET
                                              'ENVIRONMENT.example.ini')
 # The environment scripts among them (RAT-167: six files, the pairs create_venv and the dependency script and the BATs
 # activate_venv and deactivate_venv), which the receiver puts in alone at the environment's pause (S7 section 3 step
-# 4), and the two example settings files a fresh folder is given with them. (The name stays until B2's rework.)
-ENVIRONMENT_PAIRS = ('create_venv.bat', 'create_venv.py', 'install_upgrade_dependencies_into_venv.bat',
+# 4), and the two example settings files a fresh folder is given with them.
+ENVIRONMENT_FILES = ('create_venv.bat', 'create_venv.py', 'install_upgrade_dependencies_into_venv.bat',
                      'install_upgrade_dependencies_into_venv.py', 'activate_venv.bat', 'deactivate_venv.bat')
 EXAMPLE_SETTINGS = ('ENVIRONMENT.example.ini', 'REPORT_SETTINGS.example.ini')
 # The parts a release lists, each with its files and its fingerprint.

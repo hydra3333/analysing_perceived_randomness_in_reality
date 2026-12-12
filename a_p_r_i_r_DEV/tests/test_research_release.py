@@ -188,6 +188,21 @@ class MakingARelease(ReleaseCase):
                 self.assertTrue(any('Make_Installable.bat INFRA' in line for line in said), said)
                 self.assertEqual(os.listdir(transfer), [])
 
+    def test_a_package_not_on_the_list_is_a_warning_and_the_release_is_made(self):
+        # S7 section 1 (RAT-167; the owner, entry 1036, L2): a package installed but not on DEV's list is said as a
+        # warning and does not stop a release.
+        dev = self.dev()
+        said = []
+        (self.root / 'transfer').mkdir()
+        with mock.patch.object(release_tools, 'environment_differences',
+                               lambda dev: ['pandas 3.1.1: installed, not on the list']):
+            code = release_tools.make_release(settings.read_settings(dev), [str(self.root / 'transfer')], MOMENT,
+                                              say=said.append)
+        self.assertEqual(code, release_tools.EXIT_MADE, said)
+        self.assertIn("WARNING: DEV's environment: pandas 3.1.1: installed, not on the list (a warning only; it does "
+                      "not stop a release).", said)
+        self.assertEqual(len(os.listdir(self.root / 'transfer')), 1)
+
     def test_an_environment_that_differs_from_devs_list_refuses(self):
         dev = self.dev()
         said = []
@@ -289,17 +304,20 @@ class TheOnePathAndCrcCheck(ReleaseCase):
     """S7 section 2: a backup ZIP whose names are not plain, or whose bytes fail the CRC test, is refused whole."""
 
     def zip_of(self, members) -> Path:
-        """A ZIP of (name, bytes) members, written as given."""
+        """A ZIP of (name, bytes) members, each name written exactly as given on every system (the name is set
+        after the ZipInfo is made, so that Python does not turn a backslash into '/' on Windows; RAT-167, T050)."""
         path = self.root / f'z{len(list(self.root.glob("z*.zip")))}.zip'
         with zipfile.ZipFile(path, 'w') as archive:
             for name, data in members:
-                archive.writestr(name, data)
+                member = zipfile.ZipInfo('placeholder')
+                member.filename = name
+                archive.writestr(member, data)
         return path
 
     def test_unsafe_names_are_refused_whole_and_never_cleaned_up(self):
         for members in ([('../escape.txt', b'x')], [('/absolute.txt', b'x')], [('C:/drive.txt', b'x')],
                         [('a\\b.txt', b'x')], [('A.txt', b'x'), ('a.TXT', b'y')], [('a', b'x'), ('a/b', b'y')],
-                        [('trailing. /x', b'x')]):
+                        [('trailing. /x', b'x')], [('a.txt\x00b', b'x')], [('..\\escape.txt', b'x')]):
             with self.subTest(members=[name for name, _ in members]):
                 with self.assertRaises(zip_check.ZipRefused):
                     zip_check.check_backup_zip(self.zip_of(members))
@@ -343,7 +361,7 @@ class InstallingARelease(ReleaseCase):
         code, said = self.receive(release, folder)
         self.assertEqual(code, receiver.EXIT_PAUSED, said)
         self.assertEqual(sorted(path.name for path in folder.iterdir() if path.is_file()),
-                         sorted(layout.ENVIRONMENT_PAIRS + layout.EXAMPLE_SETTINGS), 'only these are put in')
+                         sorted(layout.ENVIRONMENT_FILES + layout.EXAMPLE_SETTINGS), 'only these are put in')
         self.assertFalse((folder / 'records' / 'TREE.lock').exists(), 'the pause releases the lock')
         self.assertTrue(any('NOT FINISHED: paused for the environment' in line for line in said), said)
         self.write_settings_and_venv(folder, 'QA')

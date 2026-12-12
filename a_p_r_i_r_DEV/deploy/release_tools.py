@@ -3,7 +3,8 @@ r"""DEV's Make_Release.bat: one release ZIP of DEV's approved software.
 What this file is for
     The integrated design, S7 section 1 (RAT-164). Under DEV's lock it refuses unless DEV's infrastructure is
     approved as it stands (Make_Installable.bat INFRA, checked against the bytes: the engine, the updater, the
-    reporting part, every root file the release ships and the installer) and DEV's environment matches DEV's list.
+    reporting part, every root file the release ships and the installer) and DEV's environment is at DEV's list (a
+    package installed but not on the list is a warning only: the owner, decision log entry 1036, L2; RAT-167).
     It then writes one file, RELEASE_<PC>_<yyyymmdd>_<hhmmss>.zip, in the folder the owner names (or the settings'
     transfer_root), under a temporary name, renamed when whole, never over an existing name; nothing lies beside it.
     Inside, one top folder of the same name holds the two start programs, installer\, tree\ (the software as it lies
@@ -118,9 +119,16 @@ def environment_differences(dev: Path) -> list:
         return [str(fault)]
 
 
+def environment_warnings(dev: Path) -> list:
+    """The packages installed in DEV's environment but not on its list, in words, for example ['pandas 3.1.1:
+    installed, not on the list']; [] if none. Each is a warning, never a reason to refuse (RAT-167, L2)."""
+    return [line for line in environment_differences(dev) if line.endswith(package_list.NOT_ON_LIST)]
+
+
 def refusals(dev: Path) -> list:
     """Why DEV cannot make a release now, in words; [] if it can: its infrastructure not approved as it stands
-    (the installer and its start programs included), or its environment not matching its list."""
+    (the installer and its start programs included), or its environment not at its list (a package not on the list
+    is not a reason: environment_warnings)."""
     found = []
     installer_files = layout.installer_files_in_dev(dev)
     missing = [name for name in layout.START_PROGRAMS if name not in installer_files]
@@ -131,7 +139,8 @@ def refusals(dev: Path) -> list:
     state = method_flags.installable_state(dev / 'src', approval)
     if state != method_flags.FLAGGED:
         found.append(f'DEV\'s infrastructure is {state} (Make_Installable.bat INFRA approves it as it stands)')
-    found += [f'DEV\'s environment differs from its list: {line}' for line in environment_differences(dev)]
+    found += [f'DEV\'s environment differs from its list: {line}' for line in environment_differences(dev)
+              if not line.endswith(package_list.NOT_ON_LIST)]
     return found
 
 
@@ -184,6 +193,8 @@ def make_release(settings, arguments: list, moment, say=say_line) -> int:
     name = layout.release_name(pc_name(), moment)
     try:
         with tree_lock(dev, 'make release', when):
+            for line in environment_warnings(dev):
+                say(f'WARNING: DEV\'s environment: {line} (a warning only; it does not stop a release).')
             found = refusals(dev)
             if found:
                 for line in found:
