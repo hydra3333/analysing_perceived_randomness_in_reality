@@ -22642,3 +22642,37 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   v90 is history.
 - Next: the reviewer's focused review of code and documents; RAT-168 and its PASS; T051 on his separate GO.
 - Next numbers: EX_334 (Claude's); entry 1063; RAT-168; task T051.
+
+## 1063. 12 December 2026, 22:44 - THE FOCUSED REVIEW, THE OWNER'S GO WITH OPTION (a), THE R2 CORRECTIONS (`d4b9b079`); H-1 v92
+
+- **The reviewer's focused review of the correction round:** `exchange/ChatGPT_B2_Correction_Focused_Review_20261212.md`
+  (`d8c90d5c`): CONDITIONAL PASS, substantial concurrence; B02, B03, B05, C01, C02 and D3 PASS; the single extraction
+  and the record-only backup pass in principle. Blockers R2-B01 (the extraction folder's ownership; truthful cleanup)
+  and R2-B02 (verify the intended installed record before writing it); R2-C01 (YES to one baseline line in REQ-21;
+  remove S7's "only an extra package could add an inconsistency"); R2-C02 (the steps' bootstrap boundary; COPY_STEPS
+  items); R2-C03 (a software copy's plan against the stored engine marker; a replacement PROD's plan shows the
+  backup's last draws). No net `src/` change since the accepted B1 fix, confirmed independently.
+- **Claude's assessment:** all five accepted as small; one choice for the owner on R2-C02: (a) bootstrap refusals keep
+  their remedy and point to manual section 11, the B1 launchers and `dev_command` untouched (recommended); (b) full
+  steps there too, touching accepted B1 wording. **The owner (22:38):** asked for one block for the reviewer with
+  both AIs' advice; **(22:39): "GO for the R2 corrections with option (a) it is."**
+- **Done, commit `d4b9b079`:** R2-B01 (stage 1 makes its own `STAGED_` folder with `tempfile.mkdtemp` beside the
+  release, unpacks into `backup\` inside it, removes only that folder once and says so, or names it if it cannot;
+  stage 2's restriction one level up); R2-B02 (the install and the software copy verify the tree against the record
+  it is to have, then write it); R2-C01 (one line, in
+  `exchange/Predictive_Randomness_Integrated_Requirements_Baseline_v1_4_r1_CANDIDATE_20261212.md`; S7 wording);
+  R2-C02 (COPY_STEPS: the release's source, `--check` alone, the "not completed" remedy; the
+  two start programs' and BATs' bootstrap refusals point to section 11); R2-C03 (the plan lines). Documents: S7 v0.7
+  r4 and the list of differences v0.5. Engine unchanged (`54d96102c60b`). Targeted tests: release and
+  installed-record 67 OK; file-form, command-start, tree-command and environment-script 69 OK. No full suite (as
+  agreed); nothing on the owner's PC.
+- **Claude's handover refreshed** (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v92.md`
+  (SHA-256 `b9d113f8c3776fef88fa6195dad880af9231e0f5e9316d187001355eb3253a84`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v92_introductory_blurb.md`
+  (SHA-256 `c8bc1552682ecac1336f5a720d1994cf78df7f1a84f7dd8f9286e5f4be42ce01`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6 (the
+  review, the R2 round, what is next), the handovers row, the numbers, the blurb's NOW. H-1
+  v91 is history.
+- Next: the reviewer's focused confirmation; RAT-168 (S7 v0.7 r4, baseline v1.4 r1, list v0.5); T051 on his GO.
+- Next numbers: EX_334 (Claude's); entry 1064; RAT-168; task T051.
