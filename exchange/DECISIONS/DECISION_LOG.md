@@ -22579,3 +22579,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stage-2 hand-over before any live operation.
 - Next: the owner's answer on the list; the reviewer's view of Claude's assessment; then the correction GO.
 - Next numbers: EX_334 (Claude's); entry 1061; RAT-168; task T051.
+
+## 1061. 12 December 2026, 21:58 - THE OWNER'S CORRECTION GO FOR B2, FIVE DIFFERENCES APPROVED; H-1 v90
+
+- **The reviewer's answers to Claude's four questions (relayed 21:51):** (1) D1 staging AGREED: one folder beside
+  the release folder, made and owned by stage 1, shared with stage 2, removed when the command ends, ordinary
+  refusal and pause included; an abnormal end may leave it, no recovery or housekeeping machinery; the simple
+  staging-path restriction is enough. (2) C01 AGREED, no `pip check` in the receiver, with the truthful wording:
+  exact versions do not of themselves prove dependency consistency; the receiver checks required versions and
+  warns of extras and does not itself verify consistency; the dependency script's VERIFY and checks stay. (3) B03
+  AGREED: the plan worked out again under the existing lock; a difference refuses, nothing changed, rerun. (4) The
+  order AGREED: B2's final acceptance only after T051's evidence. One shared numbered-steps text per command agreed.
+- **The owner (21:50): "YES to all five differences, including items 2 and 5, with ChatGPT's qualifications. YES
+  to ChatGPT's answers to Claude's other questions. YES to the revised order"** (one bounded correction round and
+  targeted tests; the focused independent review of code and documents; ratification and the reviewer's PASS; T051
+  on his separate GO; B2's acceptance after satisfactory evidence). "Accepted B1 remains untouched. Simplicity and
+  proportionality remain paramount. GO for the agreed B2 corrections and associated documentation and handover
+  updates. No PC operations authorised." He confirmed (21:45) that the check of a backup alone shows each game's
+  last draw, as S6 section 3 says. **His allowance:** 79% of the week's Opus used, 21% left.
+- **The five differences, approved (they go into the list of differences v0.4 and S7 v0.7 r3):** entry 1060's
+  items 1 to 5, with the qualifications above.
+- **Claude's handover refreshed** (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v90.md`
+  (SHA-256 `4fe5e33ca73956374b6a7a02fb5f03f5668d5961d1cfee15b9d96dba0ff5bc69`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v90_introductory_blurb.md`
+  (SHA-256 `f037426b9dd4477e520f54fd4920dd5769199f824f312f082a5eee606b3ee337`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6 (the
+  review, the GO, what is next), the handovers row, the numbers, the blurb's NOW. H-1
+  v89 is history.
+- Next: the correction round (code, S7 v0.7 r3, the list v0.4, the manual, targeted tests); the focused review.
+- Next numbers: EX_334 (Claude's); entry 1062; RAT-168; task T051.
