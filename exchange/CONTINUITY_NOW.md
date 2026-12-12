@@ -11,8 +11,8 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 17:20 (entry 1051: B1's fix coded at his go, commit `23e50700`; cloud
-suite 1311 tests clean; the engine differs from B1's only in `code_identity.py`; the reviewer's review next).
+**Last updated:** 12 December 2026, 17:30 (entry 1052: B1's fix PASSED the reviewer's review and both AIs' cold
+read; TASK_T050, its Windows suite, awaits the owner's GO).
 
 ## For the owner: NOW
 
@@ -35,7 +35,7 @@ suite 1311 tests clean; the engine differs from B1's only in `code_identity.py`;
     proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **BUILD B1 ACCEPTED** (entry 1033).
     **B2 coded (four commits, not reviewed) and ON HOLD** (entries 1034 to 1036): the receiver's Python rule departs
     from the owner's entry 934; corrected by RAT-167 (entry 1048), with the BAT rule clarified and B1's fix first
-    (1045). B1's fix CODED (`23e50700`, entry 1051; cloud suite clean); the reviewer's review next.
+    (1045). B1's fix CODED (`23e50700`, 1051), PASSED review with both cold reads (1052); TASK_T050 next.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -121,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1052; RAT-168; task T050 (B1 fix coded 1051: reviewer's review next).
+Next: EX_334 (Claude's); entry 1053; RAT-168; task T051 (B1 fix PASS 1052; TASK_T050 awaits his GO).

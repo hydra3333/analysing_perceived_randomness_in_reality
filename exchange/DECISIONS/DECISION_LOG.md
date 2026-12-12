@@ -22360,3 +22360,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   for the suite on the owner's PC (his GO); his acceptance; handovers. DEV's next research job remakes everything
   once (about 26 minutes), by the ordinary rule.
 - Next numbers: EX_334 (Claude's); entry 1052; RAT-168; task T050.
+
+## 1052. 12 December 2026, 17:10 to 17:30 - the reviewer's PASS of B1's fix, with its cold read; TASK_T050 written
+
+- **The reviewer (relayed 17:10), at `ad1a00e5`, of commit `23e50700`:** "B1 FIX CODE REVIEW: PASS"; **"P3
+  INDEPENDENT COLD READ: PASS."** `code_identity.py` is the only net change under `src/` from `f4be2260` (blob
+  `d2153b55` to `25c0c15f`), identical but for `LAUNCHER_FILES` and its comment; `reader.py` the same blob
+  (`ac62ffba`) at both; the list traced through the launchers' fingerprint, the installed record and the layout,
+  and the engine's fingerprint through the job, the science identity and the reports' input checks: "No scientific
+  calculation logic changes." **Both AIs concur under P3: no second SAME proof; the ordinary recalculation
+  remains.** The deletions, the nine BATs, the twelve and six names, L2, the replacement tests, the two skipped B2
+  tests ("acceptable"; replaced in B2's rework, keeping their standard-library, first-pause and check-only
+  protections) and the narrow B2 changes all correct; no blocking findings. Next: the Windows regression, on the
+  owner's GO; then his acceptance and both handovers before B2's coding GO.
+- **TASK_T050 written** (r0): `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T050.md`
+  (SHA-256 `54a5e557fb8b0beb90171e7318d8516b5a88ddafb8ef3feba4e68e321050ba1e`):
+  TASK_T049's tested commands with the folder T050; DEV at `23e50700`; 507 files; expected `TESTS RUN 1311;
+  FAILURES 0; ERRORS 0; SKIPPED 3` (the POSIX-only test and the two B2 tests); about 25 minutes; the borrowed DEV
+  Python only with the owner's GO; nothing cleaned up.
+- **Claude's slip, recorded:** commit `e4449569` carries the task file alone, under this entry's title, because the
+  script that wrote this entry stopped on a line-length check after the file had been staged. Nothing else was in
+  it; this entry and the NOW page follow in the next commit. Nothing is rewritten.
+- Next: the owner's GO for TASK_T050 (he pulls first; a new Claude Code conversation; `Do inbox\TASK_T050.md`).
+- Next numbers: EX_334 (Claude's); entry 1053; RAT-168; task T051.
