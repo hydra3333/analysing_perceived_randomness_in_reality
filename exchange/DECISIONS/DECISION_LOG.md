@@ -22811,3 +22811,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   v93 is history.
 - Next: the reviewer's review of B3's run sheet; the owner's approval of its differences and his GO.
 - Next numbers: EX_334 (Claude's); entry 1070; RAT-169; task T052.
+
+## 1070. 13 December 2026, 01:26 - B3'S RUN SHEET v0.2: THE THROWAWAY FOLDER UNDER D:\DELETE_ME
+
+- **The owner (01:26): "scratch stuff like this, to be deleted, go under D:\DELETE_ME please."** A standing direction:
+  throwaway work to be deleted goes under `D:\DELETE_ME`, whoever runs it.
+- **Written:** `exchange/Claude_B3_Run_Sheet_v0_2_20261213.md`: v0.1 with `D:\a_p_r_i_r_B3` replaced by
+  `D:\DELETE_ME\a_p_r_i_r_B3` throughout; difference 3 of v0.1 (the folder outside the runner's scratch folder) is
+  gone, leaving two for his approval (the Powerball seed; the real copy and the repeat install). v0.1 stays as
+  history. The local runner still takes no part in B3; it never touches a folder it did not create.
+- **Also:** the reviewer's H-2 v85 (`cb5ec1ae`, `a4252e74`) arrived as entry 1069 was pushed; H-1 v94 names H-2 v84,
+  read as v85.
+- Next: the reviewer's review of the run sheet v0.2; the owner's approval of its two differences and his GO.
+- Next numbers: EX_334 (Claude's); entry 1071; RAT-169; task T052.
