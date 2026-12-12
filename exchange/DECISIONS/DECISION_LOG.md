@@ -22539,3 +22539,43 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's one consolidated independent B2 review (`cfb38176`, `db496303`, and the earlier unreviewed
   B2 commits `41786ef4`, `9aba7980`, `040531a2`); then TASK_T051 on his GO.
 - Next numbers: EX_334 (Claude's); entry 1060; RAT-168; task T051.
+
+## 1060. 12 December 2026, 21:40 - THE CONSOLIDATED B2 REVIEW (CONDITIONAL PASS), THE OWNER AND REVIEWER'S AGREEMENT, CLAUDE'S ASSESSMENT
+
+- **The reviewer's consolidated B2 review:** `exchange/ChatGPT_B2_Consolidated_Review_20261212.md` (`cbdf3e2f`):
+  CONDITIONAL PASS, not yet ready for T051; blocking B2-B01 to B2-B05, qualifications B2-C01 to B2-C03; template
+  impact NONE; no engine change. **Its follow-up, recording the owner and reviewer's agreement:**
+  `exchange/ChatGPT_B2_Review_Followup_Owner_Agreement_20261212.md` (`acbefafb`): A1 fresh install and A2 update
+  unchanged (one release ZIP, unpacked whole once outside the trees); B Copy_From_Backup keeps the external release
+  as its program, scopes unchanged; **D1** the backup is extracted ONCE per invocation, stage 2 using stage 1's
+  extraction (all other stage-2 checks kept; `--show` and `--check` leave nothing behind); **D2** a refusal for a
+  missing or wrong word or an unmet prerequisite says the particular fault AND gives numbered steps for the whole
+  operation with a complete example command; **D3** normally the latest approved release, ZIPs kept in a transfer
+  folder on each PC (advice only); the redundant reasons arguments and stage-2 pause branches removed. H-2 v83.
+- **Claude's assessment (relayed to the owner):** every finding is sound and each correction is small; none needs
+  a new record, state, lock or protocol. B2-B02 (stage 2 refuses unless it runs on the target's own `.venv`
+  Python) and B2-B04 (a changed installed record is a meaningful change, backed up first) carry out what was
+  decided; B2-B03 is met by working out the plan again under the existing lock and refusing if it differs;
+  B2-B05's facts come from the settings file and a plain reading of the results files' last rows (no numpy);
+  B2-C02 and B2-C03 are a few lines each. D2 is met by ONE shared text of numbered steps per command, printed after
+  the particular fault, not by a help subsystem. No accepted B1 code needs changing (if any does, Claude stops and
+  says so first). **On B2-C01's "nothing inconsistent":** with every listed package at exactly its listed version,
+  the listed packages' own requirements are met as they were in DEV (the dependency script ran `pip check` when
+  each `.venv` was built); only an extra package can be inconsistent, and an extra is already a warning. Claude
+  recommends the receiver does not add `pip check`, and puts that to the owner as a difference.
+- **The short list of differences put to the owner (his rule, entry 1036):**
+  1. (D1) A copy, and `--check` with a tree, unpack the backup once; stage 2 uses stage 1's folder and does not
+     redo the ZIP's path-and-CRC check (was: stage 2 checked and unpacked it again). All other checks stay.
+  2. (Claude's proposal) That one folder is made beside the release folder and removed when the command ends, in
+     every case (was: `STAGED_...` left after a copy for the owner to delete). Alternative: keep it after a copy.
+  3. (D2) Refusals of the three commands give the fault, then numbered steps and a complete example command.
+  4. (D3) The manual advises the latest approved release and a transfer folder on each PC.
+  5. (B2-C01) "Nothing inconsistent" is met by exact listed versions at receipt plus the dependency script's
+     `pip check` when a `.venv` is built; the receiver runs no `pip check` (narrows S7's wording).
+  B2-B01 to B2-B05, B2-C02 and B2-C03 carry out what is ratified and are not differences.
+- **Proposed order:** the owner approves the list; one bounded correction round (code, S7 v0.7 r3, the list of
+  differences v0.4, the manual), handovers updated before it starts; targeted cloud tests; the reviewer's focused
+  recheck of code and documents together; RAT-168 with B2's acceptance; T051 on the owner's GO; B3 shows the real
+  stage-2 hand-over before any live operation.
+- Next: the owner's answer on the list; the reviewer's view of Claude's assessment; then the correction GO.
+- Next numbers: EX_334 (Claude's); entry 1061; RAT-168; task T051.
