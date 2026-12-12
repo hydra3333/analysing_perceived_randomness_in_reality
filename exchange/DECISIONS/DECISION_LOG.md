@@ -22296,3 +22296,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Ratifying authorised no build, install, test or run.** Code stays ON HOLD. Next, as he decided (P4): the
   handovers updated (H-1 by Claude; H-2 by the reviewer); then his separate coding GO for B1's fix.
 - Next numbers: EX_334 (Claude's); entry 1049; RAT-168; task T050.
+
+## 1049. 12 December 2026, 16:24 - H-1 v86: Claude's handover after RAT-167 (the owner's P4)
+
+- **The owner's P4 (entry 1045) and his words at RAT-167 (entry 1048):** the handovers updated before the next step.
+- **Claude's handover refreshed** (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v86.md`
+  (SHA-256 `932b056d04a251dd119a547cec5ce4a942e72a86ebd6866c6bcb5a96231e9688`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v86_introductory_blurb.md`
+  (SHA-256 `f115f5843ba5cf1baf1f0c67e36b6bfea3e61424f8d90a0130b3d9818ac89ede`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6
+  (step 2e; RAT-167; the index in force; B1's fix as ratified, with its handback; what comes next), the handovers
+  row, the numbers, the blurb's NOW. H-1 v85 is history.
+- No code changed. Code stays ON HOLD until his explicit coding GO for B1's fix.
+- Next: the reviewer's H-2 refresh; then his coding GO for B1's fix.
+- Next numbers: EX_334 (Claude's); entry 1050; RAT-168; task T050.
