@@ -1,6 +1,6 @@
 # Independent reviewer: design provenance audit — 12 December 2026
 
-**B2 HOLD — one confirmed material unauthorised widening, associated correction boundary to settle, and four documentary inconsistencies.** No code review or implementation approval. B1 acceptance remains in force for its accepted bytes. Owner decision and joint design reconciliation required before B2 resumes.
+**B2 HOLD — one confirmed material unauthorised widening, associated correction boundary to settle, and five documentary inconsistencies.** No code review or implementation approval. B1 acceptance remains in force for its accepted bytes. Owner decision and joint design reconciliation required before B2 resumes.
 
 ## 1. Scope and method
 
