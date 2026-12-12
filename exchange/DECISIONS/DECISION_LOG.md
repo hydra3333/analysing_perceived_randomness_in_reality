@@ -22876,3 +22876,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   rebuild).
 - Next: the owner's GO for B3; he runs it phase by phase, pasting each phase to Claude.
 - Next numbers: EX_334 (Claude's); entry 1074; RAT-169; task T052.
+
+## 1074. 13 December 2026, 09:26 - B3 RUN: PHASE A, B1 AND B2 PASS; STOP AT B3 (A PAUSED FOLDER WITH THE DEPENDENCY RECORD)
+
+- **The owner's GO for B3 (09:11),** run sheet v0.4. **Phase A PASS:** step 0 (`dir /a:l D:\` lists nothing; the B3
+  folder new: it held only `backups` and `rel`); `Make_Release.bat` wrote `RELEASE_3900X_20261213_091457.zip` (the five
+  fingerprints as flagged; 64 methods, none left out; exit 0); `tar` silent; `Install_Release.bat --check` exit 0.
+- **B1 PASS:** `--show` of the empty PROD3: the preliminary plan, its two reasons, nothing written, exit 0; then the
+  pause: the six environment files and the two examples put in, the instructions, `NOT FINISHED`, exit 6. **B2
+  PASS:** `ENVIRONMENT.ini` as the run sheet says; `create_venv.bat` exit 0; the dependency script "SUCCESS: this .venv
+  is at the list." exit 0, writing its record
+  `transitory_data\dependency_snapshots\environment_20261213_092334_2156.txt` inside the tree, as it does by design.
+  (Its window was left with the `.venv` active, so `python` there is PROD3's.)
+- **B3: STOP (exit 2, nothing changed).** Stage 1 refused PROD3 as "neither an empty folder, nor a fresh folder paused
+  for its environment, nor an established PROD tree". **Root cause (Claude, from the code):** `receiver.find_target`
+  takes a folder as paused only if everything in it is one of the six environment files, the two examples,
+  `ENVIRONMENT.ini` or `.venv` (an empty `records` aside); the dependency script, run as the pause's own instructions
+  say, adds `transitory_data` (its record of what it installed). So the pause, followed exactly, can never be resumed:
+  a fault in B2 (S7's paused folder named only what the pause puts in), not in the owner's steps or in the `(.venv)`
+  window. No test ran the real dependency script in a paused folder; T051's tests use stand-in environments.
+- **Claude's proposal (for the owner's GO):** a bounded B2 correction: a paused folder may also hold the dependency
+  script's `transitory_data` (nothing else added); and the pause's instructions say to run the install again in a new
+  command window (the `.venv` left active would otherwise give stage 1 the tree's Python); targeted tests, the
+  reviewer's focused check; then a new INFRA flag (the installer's fingerprint changes), a new release, and B3 again
+  from step 0 in a fresh `D:\DELETE_ME\a_p_r_i_r_B3` (the owner deleting the present one).
+- Next: the owner's decision on the correction.
+- Next numbers: EX_334 (Claude's); entry 1075; RAT-169; task T052.
