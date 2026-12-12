@@ -23003,3 +23003,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   GO). Differences: (1) the folders, now including `G:\a_p_r_i_r_QA`, his choices; (2) the tasks' handling.
 - Next: the owner's approval of the two differences and his GO for the QA install.
 - Next numbers: EX_334 (Claude's); entry 1080; RAT-170; task T052.
+
+## 1080. 13 December 2026, 10:27 - THE QA RUN SHEET v0.3: NO SCHEDULED TASKS YET
+
+- **The owner (10:27): "no scheduled tasks yet they are a future".** Written:
+  `exchange/Claude_First_Install_QA_Run_Sheet_v0_3_20261213.md` (v0.2 stays as history): Q1.1 now only sees that nothing
+  of the old QA is running; Q5 (the tasks' Actions) dropped; the second difference gone. Scheduled Tasks, when he wants
+  them, are a later step, each naming the new tree and its commands. One difference left for his approval: the folders
+  (his own choices: the transfer folder, `G:\a_p_r_i_r_QA`, the backups beside the old QA's).
+- Next: his approval and his GO for the QA install.
+- Next numbers: EX_334 (Claude's); entry 1081; RAT-170; task T052.
