@@ -22609,3 +22609,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   v89 is history.
 - Next: the correction round (code, S7 v0.7 r3, the list v0.4, the manual, targeted tests); the focused review.
 - Next numbers: EX_334 (Claude's); entry 1062; RAT-168; task T051.
+
+## 1062. 12 December 2026, 22:23 - THE B2 CORRECTION ROUND CODED (`1df3bfa1`); S7 v0.7 r3; THE LIST v0.4; H-1 v91
+
+- **Under the owner's correction GO (21:50, entry 1061), one commit, `1df3bfa1`:** D1 and item 2 (a copy, and
+  `--check` with a tree, unpack the backup once, beside the release folder; stage 2 takes it by `--staged=`, only a
+  `STAGED_` folder beside its own release, and does not recheck the ZIP; removed when the command ends); B2-B02
+  (stage 2 refuses unless `sys.prefix` is the tree's own `.venv`; a receiver that cannot load is a plain refusal);
+  B2-B03 (steps 1 and 2 worked out again under the lock, a different plan refused; the pause compares the whole
+  target found again); B2-B04 (a changed installed record is meaningful, backup first; an identical record not
+  rewritten; the tree verified against the whole record); B2-B05 (the backup check's instance word, each game's
+  last draw read as text, the PC less the instance, unknown where unreadable; a software source whose record names
+  no release refused); B2-C01 (a data-only copy warns of extras; the receiver checks versions and does not itself
+  verify consistency, stated); B2-C02 (a job that cannot be started after a change: exit 7, lock kept); B2-C03, D2,
+  D3 (README, the copy BAT's comment, the manual's section 11 and Appendix A; one shared numbered-steps text per
+  command after a refusal, for Install_Release, Copy_From_Backup and Make_Release; the advice on releases); the
+  reasons arguments and stage-2 pause branches removed. No accepted B1 code changed.
+- **The documents:** `exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r3_20261212.md` (each
+  change "(RAT-168)"; v0.7 r2 stays as the record) and `exchange/Claude_RAT168_List_Of_Differences_v0_4_20261212.md`
+  (lines 21 to 25, the five approved differences; and what is not a difference). The baseline v1.4's REQ-21 is left
+  as written (its definition of a `.venv` at the list is the dependency script's); S7 r3 says how the receiver
+  applies it: the reviewer is asked whether that is enough.
+- **Checks:** engine unchanged (`54d96102c60b`). Targeted: the release tests, 60, OK (ten new). Whole cloud suite at
+  the commit: 1331 tests, OK, 5 skipped (Python 3.15.0b4). Nothing run on Windows; nothing on the owner's PC.
+- **Claude's handover refreshed** (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v91.md`
+  (SHA-256 `39d8d78cd57e420be7c5c4dc8128a1ef0da42222e751c3f75e93663b534b8974`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v91_introductory_blurb.md`
+  (SHA-256 `229472309a322a5d2a370d00a08d9b6e07df2cee86184e4702cd668903732938`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6 (the
+  correction round, what is next), the handovers row, the numbers, the blurb's NOW. H-1
+  v90 is history.
+- Next: the reviewer's focused review of code and documents; RAT-168 and its PASS; T051 on his separate GO.
+- Next numbers: EX_334 (Claude's); entry 1063; RAT-168; task T051.
