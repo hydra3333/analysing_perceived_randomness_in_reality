@@ -22676,3 +22676,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   v91 is history.
 - Next: the reviewer's focused confirmation; RAT-168 (S7 v0.7 r4, baseline v1.4 r1, list v0.5); T051 on his GO.
 - Next numbers: EX_334 (Claude's); entry 1064; RAT-168; task T051.
+
+## 1064. 12 December 2026, 22:55 - B2'S STATIC REVIEW PASSES; THE REMAINING SEQUENCE RECONCILED (THE i5 PROD AND PHASE E DEFERRED)
+
+- **The reviewer's final confirmation:** `exchange/ChatGPT_B2_R2_Final_Confirmation_20261212.md` (`bae26c2f`): REVIEW
+  PASS. R2-B01 to R2-C03 pass; S7 v0.7 r4 (blob `d9d22c90`), the list of differences v0.5 (blob `5467b652`) and the
+  baseline v1.4 r1 candidate (blob `ace017ae`) pass; every B2 static finding (B2-B01 to B05, C01 to C03, D1 to D3,
+  R2) is closed. No net `src/` change since the accepted B1 fix; accepted B1 untouched; template impact NONE; no new
+  SAME proof. It recommends RAT-168, the baseline and index published, then T051 on the owner's separate GO; B2's
+  acceptance only after satisfactory Windows evidence. H-2 v84.
+- **Two minor wording observations, not blockers, left for the next edit of those places (Claude agrees):** (1) a
+  named-tree `--check` whose pair check is "not completed" ends 0 (the backup's check succeeded), so the copy steps
+  are not printed there; a short remedy may be added to that message; (2) the manual's "Neither changes anything or
+  leaves anything behind" and the copy's note on removal should say "normally", given the cleanup warning beside
+  them. Neither changes behaviour.
+- **The owner and the reviewer favour returning to research sooner:** the PROD on the i5 and the Phase E stock-take
+  are DEFERRED, not discarded, until after the real QA and PROD on the 3900X are accepted. Python 3.15.3 (R-036,
+  previously after Phase E) stays the owner's decision, to be put to him at the relevant gate (the reviewer is content
+  to defer it with Phase E). **B3** stays as ratified (S8 sections 3 and 4): live fetching and repair for OZLOTTO
+  only, on actual unmodified approved software, in isolated throwaway trees; both games in the offline suite and the
+  receiver checks; the real stage-2 hand-over shown there; its run sheet reviewed by the reviewer before the owner's
+  GO; no live Ctrl+C.
+- **The remaining sequence, reconciled (each step on its own GO where it touches his PC):**
+  1. the owner ratifies RAT-168 (S7 v0.7 r4, the baseline v1.4 r1, the list of differences v0.5);
+  2. Claude publishes the baseline v1.4 r1 and the index (RAT-163 to RAT-168) into `doc/`; handovers;
+  3. TASK_T051, DEV's full suite on Windows by the local runner, expected skips listed, the T050 raw-ZIP case among
+     them (his GO); 4. B2 accepted on its evidence; 5. a new `Make_Installable INFRA` flag in DEV (his authority);
+  6. B3 (run sheet written by Claude, reviewed, then his GO); 7. the first real installs, QA then PROD on the 3900X,
+     each on its own GO, and their acceptance; 8. research resumes. Deferred: the PROD on the i5; Phase E's
+     stock-take; Python 3.15.3 (his choice at a gate).
+- Next: the owner's ratification of RAT-168.
+- Next numbers: EX_334 (Claude's); entry 1065; RAT-168; task T051.
