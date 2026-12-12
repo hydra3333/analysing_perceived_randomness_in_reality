@@ -22311,3 +22311,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - No code changed. Code stays ON HOLD until his explicit coding GO for B1's fix.
 - Next: the reviewer's H-2 refresh; then his coding GO for B1's fix.
 - Next numbers: EX_334 (Claude's); entry 1050; RAT-168; task T050.
+
+## 1050. 12 December 2026, 16:36 - the reviewer verifies the RAT-167 publication; H-2 v80; both handovers current
+
+- **The reviewer (relayed 16:36):** "RAT-167 publication verification: PASS." Its handover **H-2 v80** is on main
+  (`553e5d32`, blurb `252dba5a`): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v80_20261212.md`
+  (SHA-256 `fe290c689d3e14ebc154a08d2bf22ab357ead813aee26fe835866c3dc8ca05be`) and its blurb
+  (SHA-256 `faa9d26aeb9f439389737486f435fe5c07d9fe63c22b216f9da13d0112e085f5`),
+  ratified as committed (RAT-153). H-2 v79 is history. With H-1 v86 (entry 1049), both handovers are current, as
+  the owner's P4 asks.
+- Next: the owner's explicit coding GO for B1's fix (S8 v0.7 r2 section 3; list v0.3 lines 8, 17 to 20). Code stays
+  ON HOLD until then.
+- Next numbers: EX_334 (Claude's); entry 1051; RAT-168; task T050.

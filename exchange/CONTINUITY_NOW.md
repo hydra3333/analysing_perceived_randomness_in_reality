@@ -12,8 +12,8 @@ the page cut down on 1 December is beside it. Nothing was dropped: every live ob
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
 **Last updated:** 12 December 2026, 16:40 (entries 1048, 1049: RAT-167 ratified with the list of differences
-v0.3; the baseline v1.4 and the index RAT-163 to RAT-167 in `doc/`; H-1 v86; the reviewer's H-2 next, then his
-coding GO for B1's fix).
+v0.3; the baseline v1.4 and the index RAT-163 to RAT-167 in `doc/`; H-1 v86, H-2 v80 (1050); next his coding
+GO for B1's fix).
 
 ## For the owner: NOW
 
@@ -36,7 +36,7 @@ coding GO for B1's fix).
     proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **BUILD B1 ACCEPTED** (entry 1033).
     **B2 coded (four commits, not reviewed) and ON HOLD** (entries 1034 to 1036): the receiver's Python rule departs
     from the owner's entry 934; corrected by RAT-167 (entry 1048), with the BAT rule clarified and B1's fix first
-    (1045). Next: the reviewer's handover, then his coding GO for B1's fix. No code yet.
+    (1045). Both handovers current (1050). Next: his coding GO for B1's fix. No code yet.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -82,12 +82,12 @@ coding GO for B1's fix).
   (SHA-256 `932b056d04a251dd119a547cec5ce4a942e72a86ebd6866c6bcb5a96231e9688`) and its blurb beside it
   (SHA-256 `f115f5843ba5cf1baf1f0c67e36b6bfea3e61424f8d90a0130b3d9818ac89ede`).
   H-1 v85 (entry 1045) and earlier are history.
-- **For the reviewer: H-2 v79** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `2a765ea0` and `a02f615c`, recorded by Claude in entry 1046):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v79_20261212.md`
-  (SHA-256 `5f4643b697371e0d817742ec6107e689b176620a0c6f8b6f24a4b95404103f4e`) and its blurb beside it
-  (SHA-256 `aaf1480550e078e3863d8d618397ce5d681341c636aaa482df00d837d8a1c913`).
-  H-2 v78 (entry 1044) and earlier are history, kept unchanged.
+- **For the reviewer: H-2 v80** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `553e5d32` and `252dba5a`, recorded by Claude in entry 1050):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v80_20261212.md`
+  (SHA-256 `fe290c689d3e14ebc154a08d2bf22ab357ead813aee26fe835866c3dc8ca05be`) and its blurb beside it
+  (SHA-256 `faa9d26aeb9f439389737486f435fe5c07d9fe63c22b216f9da13d0112e085f5`).
+  H-2 v79 (entry 1046) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -122,4 +122,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1050; RAT-168; task T050 (RAT-167 1048; H-1 v86; B1 fix awaits his GO).
+Next: EX_334 (Claude's); entry 1051; RAT-168; task T050 (RAT-167; H-1 v86, H-2 v80; B1 fix awaits his GO).
