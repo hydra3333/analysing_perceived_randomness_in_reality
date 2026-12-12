@@ -11,9 +11,9 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 15:08 (entry 1044: the RAT-167 candidates written (1041); the reviewer's
-review, CONDITIONAL CONCURRENCE; the BAT rule reopened; steps 2b and 2c done (1042 to 1044); H-2 v78; the
-owner's decisions P1 to P4 next; no code before his go for coding).
+**Last updated:** 12 December 2026, 15:05 (entry 1045: the RAT-167 candidates written (1041); the reviewer's
+review, CONDITIONAL CONCURRENCE; the BAT rule reopened and decided, P1 to P4 (1042 to 1045); the B1 fix first;
+H-1 v85, H-2 v78; step 2e next; no code before his go for coding).
 
 ## For the owner: NOW
 
@@ -36,7 +36,7 @@ owner's decisions P1 to P4 next; no code before his go for coding).
     proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **BUILD B1 ACCEPTED** (entry 1033).
     **B2 coded (four commits, not reviewed) and ON HOLD** (entries 1034 to 1036): the receiver's Python rule departs
     from the owner's entry 934; corrected by his decision. The RAT-167 candidates are written (1041) and under
-    review by turns with matters reopened (1042: the BAT rule; B1 fixes may follow). No code before his go.
+    review by turns; the BAT rule decided (1045), its B1 fix to come first, reviewed on its own. No code yet.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -77,11 +77,11 @@ owner's decisions P1 to P4 next; no code before his go for coding).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v84** (ratified under RAT-153 as committed, entry 1036; written on Fable):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v84.md`
-  (SHA-256 `8598809246ae10eef3665d1b37b42ea797859aca3371fd99951f1d0e62ca98d3`) and its blurb beside it
-  (SHA-256 `e3cc4edd565413b178ce253fa0e09a5a3b1c2eee2a176636adee86356f08b663`).
-  H-1 v83 (entry 1033) and earlier are history.
+- **For Claude: H-1 v85** (ratified under RAT-153 as committed, entry 1045; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v85.md`
+  (SHA-256 `41ac9dd25ebe31342400c48002bcf402325aae157d7ef6ed287b16a9b80122b6`) and its blurb beside it
+  (SHA-256 `9fbea10e1952d7cc6e35f4fa04e45c56f76b731de01d73c55b00c003df991a16`).
+  H-1 v84 (entry 1036) and earlier are history.
 - **For the reviewer: H-2 v78** (written by the reviewer, ratified as committed under RAT-153; on main at
   `69617176` and `1b3e37dd`, recorded by Claude in entry 1044):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v78_20261212.md`
@@ -122,4 +122,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1045; RAT-167; task T050 (step 2d, the owner's P1 to P4, 1044; code ON HOLD).
+Next: EX_334 (Claude's); entry 1046; RAT-167; task T050 (P1-P4 decided 1045; B1 fix first; step 2e next).

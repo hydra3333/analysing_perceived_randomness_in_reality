@@ -22161,3 +22161,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - No code or candidate changed. Code stays ON HOLD.
 - Next: the owner's decisions; then the amendments and the reviewer's focused confirmation (step 2e).
 - Next numbers: EX_334 (Claude's); entry 1045; RAT-167; task T050.
+
+## 1045. 12 December 2026, 15:03 to 15:05 - THE OWNER DECIDES P1 TO P4: the BAT rule; THE B1 FIX FIRST; H-1 v85
+
+- **The owner (15:03), in his words:** "P1 yes P2 yes p3 yes p4 one fix of its own first, which means one more
+  review round, with handovers updated before the next step". So, on the papers of entries 1042 and 1044:
+  - **P1:** the clarified principle (list line 17): a simple BAT stands alone; real logic goes into Python, in a
+    program that need not share the BAT's name or lie beside it; no placeholder or intermediate program only for
+    uniformity;
+  - **P2:** the eleven Python programs go (`activate_venv.py`, `deactivate_venv.py`, and the nine intermediaries
+    `Run_Research.py`, `Run_Reports.py`, `Run_Results_Updater.py`, `Backup.py`, `Retire_Method.py`,
+    `Reinstate_Method.py`, `Make_Installable.py`, `Who_Uses.py`, `Make_Release.py`); the two environment pairs and
+    the two release start pairs stay (list line 18);
+  - **P3:** for this change only, a cold read of the complete engine difference by both AIs at code review, against
+    the accepted B1 engine (`f4be2260`, `c02ca880...`), in place of the separate DEV proof the manual's section 6.3
+    requires; if either AI sees a possible effect on a calculation, the proof is reconsidered; DEV remakes
+    everything at its next job (list line 19);
+  - **P4: THE B1 FIXES ARE A FIX OF THEIR OWN, FIRST, WITH ONE MORE REVIEW ROUND** (not with the B2 rework); and the
+    handovers are updated before the next step.
+  His yes to P1 to P3 is taken as his approval of list lines 17 to 19 in substance; their final words, and line 8's
+  added sentence (from his L2), come to him again in the amended list at step 2e.
+- **The reviewer** relayed (15:04) that H-2 v78 is updated and verified (`69617176`, blurb `1b3e37dd`; recorded in
+  entry 1044).
+- **Claude's handover refreshed** at his word (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v85.md`
+  (SHA-256 `41ac9dd25ebe31342400c48002bcf402325aae157d7ef6ed287b16a9b80122b6`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v85_introductory_blurb.md`
+  (SHA-256 `9fbea10e1952d7cc6e35f4fa04e45c56f76b731de01d73c55b00c003df991a16`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6
+  (entries 1037 to 1045; the B1 fix's proposed scope; what happens next), the handovers row, the numbers, the
+  blurb's NOW. H-1 v84 is history.
+- No code or candidate changed. Code stays ON HOLD until his explicit go for coding.
+- Next: the reviewer's handover, if it wishes to refresh it after these decisions; then step 2e (the amendments).
+- Next numbers: EX_334 (Claude's); entry 1046; RAT-167; task T050.
