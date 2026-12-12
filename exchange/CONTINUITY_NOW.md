@@ -11,8 +11,9 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 12:40 (entry 1034: B2 coded but ON HOLD: the owner found the receiver's
-"PC's own Python" rule departs from his entry 934; both AIs review the design for the like; Claude on Fable).
+**Last updated:** 12 December 2026, 13:05 (entry 1036: B2 coded but ON HOLD; both AIs' reviews done; the owner's
+decisions on the findings and a new rule; H-2 v76; H-1 v84; the reviewer's consolidated block next; no change
+to code or documents until his go).
 
 ## For the owner: NOW
 
@@ -33,6 +34,8 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
     made); **TASK_T049 r3 PASSED** (entry 1026: 1268 tests on Windows, Python 3.15.2) and accepted (entry 1027);
     batch 2's testing complete. The RAT-164 documents reissued and passed (entries 1029, 1031). **The full DEV SAME
     proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **BUILD B1 ACCEPTED** (entry 1033).
+    **B2 coded (four commits, not reviewed) and ON HOLD** (entries 1034 to 1036): the receiver's Python rule departs
+    from the owner's entry 934; corrected by his decision; nothing changes until his go.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -73,17 +76,17 @@ in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v83** (ratified under RAT-153 as committed, entry 1033; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v83.md`
-  (SHA-256 `9e3c296c4a5896f484ef3e4d2e5aa2bf2f744f9c9cdfcb6d38093206318889ce`) and its blurb beside it
-  (SHA-256 `412f2504c0431ca1389ac2346141d990434134aa025dac18651e62221fd60626`).
-  H-1 v82 (entry 1030) and earlier are history.
-- **For the reviewer: H-2 v75** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `d9c97997` and `1f3ba42f`, recorded by Claude in entry 1033):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v75_20261212.md`
-  (SHA-256 `481e38b106fac17d08c1113ce93ffd497248eb9ce8fd76dd174571c7d5671a20`) and its blurb beside it
-  (SHA-256 `3f7fa022bb8474c29f53ac9d453a07ca5be664591fad0813772a7f5087e68101`).
-  H-2 v74 (entry 1031) and earlier are history, kept unchanged.
+- **For Claude: H-1 v84** (ratified under RAT-153 as committed, entry 1036; written on Fable):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v84.md`
+  (SHA-256 `8598809246ae10eef3665d1b37b42ea797859aca3371fd99951f1d0e62ca98d3`) and its blurb beside it
+  (SHA-256 `e3cc4edd565413b178ce253fa0e09a5a3b1c2eee2a176636adee86356f08b663`).
+  H-1 v83 (entry 1033) and earlier are history.
+- **For the reviewer: H-2 v76** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `8b70a4b3` and `ca928faf`, recorded by Claude in entry 1036):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v76_20261212.md`
+  (SHA-256 `db41066727fc04959588d6fcc830f58c08df534a080717d7d9f3ba4ecbea7448`) and its blurb beside it
+  (SHA-256 `b2baed00bec437404e1cb2dd8f357fb7bb48fd1294e61ee83532f3a355eacf13`).
+  H-2 v75 (entry 1033) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -118,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1036; RAT-167; task T050 (B2 ON HOLD; Claude's review done, 1035; the reviewer's next).
+Next: EX_334 (Claude's); entry 1037; RAT-167; task T050 (B2 ON HOLD; his decisions 1036; H-1 v84).

@@ -21924,3 +21924,45 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's independent review; the owner decides findings 1 and 2 and the lesser choices; then S7 v0.7
   and the baseline v1.4, B2 reworked, and its review. B2 stays on hold. No PC GO.
 - Next numbers: EX_334 (Claude's); entry 1036; RAT-167; task T050.
+
+## 1036. 12 December 2026, 13:05 - THE OWNER'S DECISIONS on the review's findings; a new rule; H-2 v76; H-1 v84
+
+- **THE OWNER'S DECISIONS (12:58), in his words:** "Decision 1: correct it  Decision 2: per your recommendation if
+  chatgpt agrees  Decision 3: l1 keep l2 make an extra package a warning only l3 keep l4 allow network share (eg NET
+  mapped drive) if easy otherwise refuse. yes to new rule. no code or other changes or writing docs yet until I say
+  go". So (the findings are those of entry 1035):
+  - finding 1, which Python runs the receiver: CORRECTED to his entry 934, as Claude proposed in entry 1034;
+  - finding 2, `Copy_From_Backup` stays a start program of the unpacked release, if the reviewer agrees;
+  - L1 kept (a software difference in a QA or a PROD is a STOP); L3 kept (no facts file in a backup);
+  - L2: a package installed but not on the list is a warning only (not a reason for the install's pause, nor for
+    `Make_Release` to refuse);
+  - L4: a network share for the backup and transfer folders allowed if that is easy; otherwise refused as now.
+- **A NEW RULE FOR BOTH AIs (his YES):** every paper put to him for approval or ratification carries a short plain
+  list of each place where it differs from something he decided or was shown before, one line each, whoever
+  proposed the difference. He approves that list, not only the paper.
+- **HIS HOLD:** no code, no document and no other change until he says go. At 12:59 he asked for the handovers to be
+  updated; this entry and H-1 v84 are that, and nothing else is changed.
+- **The reviewer's independent audit is on main** (its commits `f5611081`, `709c80d9`):
+  `exchange/ChatGPT_Independent_Design_Provenance_Audit_20261212.md`
+  (SHA-256 `8adceae3a98e7257d8e30bfdaa60faeb5779638e454a58867c2ecdb1274f824a`). Read by Claude, not yet answered:
+  DP-B01 confirms the departure (and finds it already in skeleton v0.1, before SK-03); DP-B02 cautions that the
+  correction must keep an established tree's lock and backup before the pause writes anything, that `--show` never
+  writes, and that a backup can be checked for a restore without any tree; DP-D01 to DP-D05 are five wording
+  corrections to the baseline, the frame and the cross-check. The owner has asked the reviewer for one consolidated
+  block of both reviews with its recommendations, for Claude to review.
+- **The reviewer's handover H-2 v76** (its commits `8b70a4b3`, `ca928faf`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v76_20261212.md`
+  (SHA-256 `db41066727fc04959588d6fcc830f58c08df534a080717d7d9f3ba4ecbea7448`) and its blurb
+  (SHA-256 `b2baed00bec437404e1cb2dd8f357fb7bb48fd1294e61ee83532f3a355eacf13`). H-2 v75 is history.
+- **Claude's error, recorded:** entry 1035 and the review paper's header carry 13:30 and 13:25. They are wrong: the
+  review was finished and pushed before 12:58; Claude estimated the time instead of reading the clock. Entry 1034's
+  12:40 is right to within a few minutes. The paper is left as committed (its SHA-256 is in entry 1035).
+- **Claude's handover refreshed** at the owner's request (B2 on hold; written on Fable 5.2):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v84.md`
+  (SHA-256 `8598809246ae10eef3665d1b37b42ea797859aca3371fd99951f1d0e62ca98d3`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v84_introductory_blurb.md`
+  (SHA-256 `e3cc4edd565413b178ce253fa0e09a5a3b1c2eee2a176636adee86356f08b663`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6 (B2
+  on hold and why; the two reviews; his decisions; the new rule; what happens next), the handovers row, the
+  numbers, the blurb's NOW. H-1 v83 is history.
+- Next numbers: EX_334 (Claude's); entry 1037; RAT-167; task T050.
