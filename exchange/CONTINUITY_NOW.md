@@ -11,8 +11,8 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 11:45 (entry 1032: the DEV SAME proof PASS, `RESULT: SAME`; B1's acceptance by
-the reviewer next; H-2 v74; H-1 v82 in force).
+**Last updated:** 12 December 2026, 12:05 (entry 1033: BUILD B1 ACCEPTED by the reviewer; H-2 v75; H-1 v83 in
+force; next B2 (S7) on the owner's code GO).
 
 ## For the owner: NOW
 
@@ -32,13 +32,13 @@ the reviewer next; H-2 v74; H-1 v82 in force).
     B2-B01/02/03/05/07 PASS; the remainders made (entry 1023); **REVIEW PASS, batch 2 CLOSED** (entry 1024; W2-N01
     made); **TASK_T049 r3 PASSED** (entry 1026: 1268 tests on Windows, Python 3.15.2) and accepted (entry 1027);
     batch 2's testing complete. The RAT-164 documents reissued and passed (entries 1029, 1031). **The full DEV SAME
-    proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **Next: B1's acceptance by the reviewer.**
+    proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **BUILD B1 ACCEPTED** (entry 1033).
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
 - **Testing** (entry 1004): proportionate and Claude's choice case by case; a completed batch's whole suite once on
   your PC after the reviewer's pass; formal qualification and the science proof unchanged.
-- **Next after B1:** the RAT-164 documents reissued; stage B2 (S7: `Make_Release`, `Install_Release`,
+- **Next after B1:** stage B2 (S7: `Make_Release`, `Install_Release`,
   `Copy_From_Backup`, the checklists); B3; the first install (manual section 10, each step on its own GO, with the
   proof that the new engine moved no science); then the stock-take; Python 3.15.3 (R-036); research.
 - **The reviewer's chat:** a new ChatGPT chat reads the H-2 in force (below) and the decision log from the entry it
@@ -73,17 +73,17 @@ the reviewer next; H-2 v74; H-1 v82 in force).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v82** (ratified under RAT-153 as committed, entry 1030; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v82.md`
-  (SHA-256 `a42c686bea4b7eb5312a5240ba013a7aaa6eb396af48014dccf85901b62ab5fd`) and its blurb beside it
-  (SHA-256 `56373b72dcd98a9ed1190555f268a1c176f26e5ba655a9d03281cffde652c284`).
-  H-1 v81 (entry 1021) and earlier are history.
-- **For the reviewer: H-2 v74** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `d5700eec` and `bb155b34`, recorded by Claude in entry 1031):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v74_20261212.md`
-  (SHA-256 `4fe80c004d17f2d430f9ba530f6960b91f86e9bef409465fe553f8a1f0884bf1`) and its blurb beside it
-  (SHA-256 `0e8c60d70f93f6ab1e9a157bd478013dc01d086b994f83056f7b5754b4dac2e2`).
-  H-2 v73 (entry 1027) and earlier are history, kept unchanged.
+- **For Claude: H-1 v83** (ratified under RAT-153 as committed, entry 1033; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v83.md`
+  (SHA-256 `9e3c296c4a5896f484ef3e4d2e5aa2bf2f744f9c9cdfcb6d38093206318889ce`) and its blurb beside it
+  (SHA-256 `412f2504c0431ca1389ac2346141d990434134aa025dac18651e62221fd60626`).
+  H-1 v82 (entry 1030) and earlier are history.
+- **For the reviewer: H-2 v75** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `d9c97997` and `1f3ba42f`, recorded by Claude in entry 1033):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v75_20261212.md`
+  (SHA-256 `481e38b106fac17d08c1113ce93ffd497248eb9ce8fd76dd174571c7d5671a20`) and its blurb beside it
+  (SHA-256 `3f7fa022bb8474c29f53ac9d453a07ca5be664591fad0813772a7f5087e68101`).
+  H-2 v74 (entry 1031) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -118,4 +118,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1033; RAT-167; task T050 (DEV SAME proof PASS, 1032; B1 acceptance next).
+Next: EX_334 (Claude's); entry 1034; RAT-167; task T050 (B1 accepted, 1033; B2 on the owner's GO; H-1 v83).

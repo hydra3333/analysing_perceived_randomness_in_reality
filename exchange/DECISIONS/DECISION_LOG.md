@@ -21827,3 +21827,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     void the flag just made.
 - **Kept until B1 is accepted:** both backups and `venv_DEV_earlier_20261212`.
 - Next numbers: EX_334 (Claude's); entry 1033; RAT-167; task T050.
+
+## 1033. 12 December 2026, 12:05 - BUILD B1 ACCEPTED by the reviewer; H-2 v75 recorded; H-1 v83 installed (RAT-153)
+
+- **The reviewer (its commit `a740a4f9`, relayed 11:48):**
+  `exchange/ChatGPT_B1_Acceptance_DEV_SAME_Review_20261212.md`
+  (SHA-256 `4caeb093679fc9cd3620a3be9a8249c8f01e896f20380a217a0b7da92d3d150b`). **BUILD B1 ACCEPTED, PASS:** every
+  criterion of the manual's 6.3 met; the owner's flag commit `f4be2260` verified (the root fingerprint is not the
+  launchers-only one); no further B1 testing. Accepted on the owner's reported outputs as recorded in entry 1032.
+  - O1 agreed: no investigation of the 26 minutes; the manual to say "about 15 to 30 minutes at 10 workers on the
+    3900X (observed 15 and 26)", not a limit; the first installs' rebuilds are the evidence.
+  - O2 agreed: the traceback on a Ctrl+C during startup is left as it is.
+  - O3 agreed, deferred to B2's first code batch, before the release is approved: `ENVIRONMENT.example.ini` loses
+    both "90 C" stop references and the mandatory watching (entry 1008), keeping the measurements and the owner's
+    discretion; "the manual, section 8" becomes section 5. The approved root bytes are not touched just for these.
+  - Keep the baseline proof ZIP and its full output at least through B3 and the first installs; the old `.venv`
+    the owner may remove if satisfied. No deletion or cleanup permission for the runner.
+  - Next, concurred: B2 (S7) on the owner's separate code GO; then B3; then fresh QA, PROD on the 3900X and PROD on
+    the i5, each on its own GO. QA and PROD stay on RAT-158 until their first installs.
+- **The reviewer's handover H-2 v75** (its commits `d9c97997`, `1f3ba42f`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v75_20261212.md`
+  (SHA-256 `481e38b106fac17d08c1113ce93ffd497248eb9ce8fd76dd174571c7d5671a20`) and its blurb
+  (SHA-256 `3f7fa022bb8474c29f53ac9d453a07ca5be664591fad0813772a7f5087e68101`). H-2 v74 is history.
+- **Claude's handover refreshed** at this checkpoint (B1 accepted, before B2):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v83.md`
+  (SHA-256 `9e3c296c4a5896f484ef3e4d2e5aa2bf2f744f9c9cdfcb6d38093206318889ce`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v83_introductory_blurb.md`
+  (SHA-256 `412f2504c0431ca1389ac2346141d990434134aa025dac18651e62221fd60626`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the first block of section 6 (the
+  documents in force at their current versions and the index in force; the proof; B1's acceptance; what B2 owes;
+  what happens next), the handovers row, the numbers, the blurb's NOW. H-1 v82 is history.
+- Next numbers: EX_334 (Claude's); entry 1034; RAT-167; task T050.
