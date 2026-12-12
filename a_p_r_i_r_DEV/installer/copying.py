@@ -1,0 +1,481 @@
+r"""Copy_From_Backup: copying data, software or both from a backup into a tree, and checking a backup.
+
+What this file is for
+    The copies of the integrated design (S7 section 5), each through the receiver's common contract (receiver.py):
+
+      | source                  | scope      | into                                               |
+      | a PROD's or a QA's      | data       | DEV                                                |
+      | a PROD's                | data       | a QA                                               |
+      | a PROD's                | software   | a QA                                               |
+      | a PROD's                | both       | a QA, or a PROD (the old tree, or an empty _PROD)  |
+
+    The backup is checked (the one path-and-CRC check) and staged first, into a new folder beside the release; all
+    that the copy checks and takes is read from there and no code from it is ever run. Data brings both games'
+    accepted pairs and the calculations (the methods' lists, both OV-1 series, each game's record and the engine's
+    marker), never software, start or retirement files, settings, logs, .venv, the updater's kept files or the
+    reports. Software brings the software with its start and retirement files, its environment pairs and its
+    installed record, to which one line naming the backup is added: a trusted snapshot, not an approval. The
+    receiving tree keeps its settings, report settings, logs, reports and inventory. A copy replaces its scope and
+    never merges; every line keeps its origin. Older data or software needs --older.
+
+    Copy_From_Backup --check <backup> says what a backup is and whether each game's pair inside is accepted; it
+    refuses nothing on that account and changes nothing (the restore and seed checklists use it).
+
+Which part of the design it carries out
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_6_20261211.md sections 2 (check-only) and
+    5; the common contract of section 3; REQ-25, Z07, SF-B03.
+
+Which of the project's own modules it uses
+    installer.receiver          the common contract: the target, the environment, the lock, the backup, the job
+    installer.planner           copying a file whole; telling which files differ
+    installer.zip_check         the one path-and-CRC check, and staging the backup
+    installer.layout            the root files
+    research.code_identity      the engine's marker and fingerprint
+    research.installed_record   the backup's installed record, its check, writing the target's
+    research.package_list       the source's list, read as data
+    research.reader             each game's accepted pair
+    research.science_identity   each game's record, and the files it names
+    research.settings           the role a backup's settings file names (in either form)
+    research.variant_lists      where a game's calculations lie
+
+What uses it
+    installer/start_programs.py (Copy_From_Backup), and the tests.
+"""
+from __future__ import annotations
+
+import re
+import shutil
+import tempfile
+from pathlib import Path
+
+from installer import layout, planner, receiver, zip_check
+from installer.receiver import ESTABLISHED, EXIT_DONE, EXIT_FAILED, EXIT_PAUSED, EXIT_REFUSED, GAMES, Refused
+from research import backup as backups
+from research import code_identity, installed_record, package_list, science_identity
+from research import variant_lists as lists
+from research.reader import ResultsRefused, results_on_file, results_paths
+from research.settings import SETTINGS_FILE_NAME, role_of_text
+from research.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
+from research.windows_text import TextRefused, say_line, text_of
+
+# The three scopes of a copy.
+DATA, SOFTWARE, BOTH = 'data', 'software', 'both'
+SCOPES = (DATA, SOFTWARE, BOTH)
+# Which source roles may go where, by (scope, the target's role) (S7 section 5; REQ-25).
+ALLOWED = {(DATA, 'DEV'): ('PROD', 'QA'), (DATA, 'QA'): ('PROD',), (SOFTWARE, 'QA'): ('PROD',),
+           (BOTH, 'QA'): ('PROD',), (BOTH, 'PROD'): ('PROD',)}
+# The calculations of a game a copy of data brings, from the game's research folder; and the engine's marker.
+GAME_FOLDERS = (lists.VARIANTS_FOLDER, 'ov1')
+MARKER = f'{lists.RESEARCH_FOLDER}/{code_identity.STORED_NAME}'
+# The prefix of the folder a backup is staged into, beside the release.
+STAGED_PREFIX = 'STAGED_'
+# A backup's name, as S6 gives it: <ROLE>_<PC>[_<instance>]_<yyyymmdd>_<hhmmss>_<why>.zip (the instance, if any,
+# is read as part of the PC's group; nothing relies on a name for safety).
+NAME_FACTS = re.compile(r'(DEV|QA|PROD)_([A-Za-z0-9][A-Za-z0-9_-]*?)_(\d{8})_(\d{6})_(.+)\.zip\Z')
+
+
+def files_under(folder: Path) -> list:
+    """Every file under a folder, as paths from it with forward slashes, Python's caches left out; [] if there is
+    no such folder."""
+    folder = Path(folder)
+    if not folder.is_dir():
+        return []
+    return sorted(path.relative_to(folder).as_posix() for path in folder.rglob('*')
+                  if path.is_file() and layout.CACHE_FOLDER not in path.parts
+                  and not path.name.endswith(layout.CACHE_SUFFIXES))
+
+
+def role_of_backup(staged: Path) -> str | None:
+    """The role the staged backup's settings file names, in either form; None if it names none that can be read."""
+    path = Path(staged) / SETTINGS_FILE_NAME
+    try:
+        return role_of_text(text_of(path.read_bytes(), str(path)), path)
+    except (OSError, TextRefused):
+        return None
+
+
+def record_of_backup(staged: Path) -> dict | None:
+    """The staged backup's installed record if it holds one that can be read, else None."""
+    try:
+        return installed_record.read_record(staged)
+    except installed_record.SoftwareDiffers:
+        return None
+
+
+def pair_words(staged: Path) -> dict:
+    """{game: 'accepted, through draw N' or why not}, by the reader the copy uses (S2's shared check)."""
+    found = {}
+    for game_id in GAMES:
+        try:
+            found[game_id] = f'an accepted pair, through draw {results_on_file(staged, game_id).last_draw}'
+        except ResultsRefused as fault:
+            found[game_id] = f'NOT an accepted pair ({fault})'
+    return found
+
+
+def record_problems(staged: Path, game_id: str) -> list:
+    """Whether a game's record (SCIENCE_IDENTITY.json) agrees with the stored work it names: the accepted results,
+    every method's two lists, both series; [] if it does. A missing or unreadable record is a record of failed or
+    unfinished work (the job removes it when a game's work begins and writes it when it has finished)."""
+    stored = science_identity.read_identity(staged, game_id)
+    if stored is None:
+        return [f'{game_id}: no record of finished work (its {science_identity.IDENTITY_NAME} is missing or cannot '
+                f'be read)']
+    problems = []
+    results = results_on_file(staged, game_id)
+    if stored['results'] != {'last_draw': results.last_draw, 'version': results.version, 'sha256': results.sha256}:
+        problems.append(f'{game_id}: the record names other accepted results')
+    for method in stored['methods']:
+        family, _, variant = method['identity'].partition('/')
+        for path, key in zip(lists.variant_list_paths(staged, game_id, family, variant), ('forecasts', 'scores')):
+            if science_identity.file_identity(path) != method.get(key):
+                problems.append(f'{game_id}: {method["identity"]}\'s {key} are not those the record names')
+    for which, name in (('prevailing', 'ov1/prevailing.jsonl'), ('exploratory', 'ov1/exploratory.jsonl')):
+        path = Path(staged) / lists.RESEARCH_FOLDER / game_id / name
+        if science_identity.file_identity(path) != stored['series'][which]:
+            problems.append(f'{game_id}: the {which} OV-1 series is not the one the record names')
+    named = {method['identity'] for method in stored['methods']} | set(stored['not_installed'])
+    there = {'/'.join(Path(path).parts[:2]) for path in files_under(
+        Path(staged) / lists.RESEARCH_FOLDER / game_id / lists.VARIANTS_FOLDER)}
+    problems += [f'{game_id}: {identity} has lists the record does not name' for identity in sorted(there - named)]
+    return problems
+
+
+def data_problems(staged: Path) -> list:
+    """What a source must show for a copy of data (S7 section 5): for both games an accepted pair and a record that
+    agrees with the stored work; the engine's marker present, naming the engine the records name. [] if it does."""
+    problems = [f'{game}: {words}' for game, words in pair_words(staged).items() if words.startswith('NOT')]
+    if problems:
+        return problems
+    for game_id in GAMES:
+        problems += record_problems(staged, game_id)
+    marker = code_identity.stored_fingerprint(staged)
+    engines = {(science_identity.read_identity(staged, game_id) or {}).get('engine_fingerprint') for game_id in GAMES}
+    if marker is None:
+        problems.append(f'the engine\'s marker ({MARKER}) is missing or cannot be read')
+    elif engines != {marker}:
+        problems.append('the engine\'s marker does not name the engine the records name')
+    return problems
+
+
+def software_problems(staged: Path) -> list:
+    """What a source must show for a copy of software: an installed record that its software matches byte for
+    byte, nothing unlisted; and, for both games, an accepted pair (REQ-25: the source is checked whole)."""
+    problems = [f'{game}: {words}' for game, words in pair_words(staged).items() if words.startswith('NOT')]
+    record = record_of_backup(staged)
+    if record is None:
+        return problems + ['it holds no installed record that can be read']
+    try:
+        problems += [f'its software: {line}' for line in installed_record.differences(staged, record)]
+    except OSError as fault:
+        problems.append(f'its software cannot be read ({fault})')
+    return problems
+
+
+def same_draw_differences(source: Path, target: Path) -> list:
+    """For each game both hold, the draws on file in both whose rows differ, in words; [] if none."""
+    lines = []
+    for game_id in GAMES:
+        try:
+            ours, theirs = results_on_file(source, game_id).raw, results_on_file(target, game_id).raw
+        except ResultsRefused:
+            continue
+        rows = [{line.split(b',')[0]: line for line in raw.splitlines()[1:] if line} for raw in (ours, theirs)]
+        differ = sorted(int(draw) for draw in set(rows[0]) & set(rows[1]) if rows[0][draw] != rows[1][draw])
+        if differ:
+            lines.append(f'{game_id}: {len(differ)} draw(s) on file in both differ, for example draw {differ[0]}')
+    return lines
+
+
+def older_data(source: Path, target: Path) -> list:
+    """The games whose results in the source end earlier than in the target, in words; [] if none."""
+    lines = []
+    for game_id in GAMES:
+        try:
+            ours, theirs = results_on_file(source, game_id).last_draw, results_on_file(target, game_id).last_draw
+        except ResultsRefused:
+            continue
+        if ours < theirs:
+            lines.append(f'{game_id}: the backup\'s results end at draw {ours}, the tree\'s at {theirs}')
+    return lines
+
+
+def check_only(release, zip_path: Path, say=say_line) -> int:
+    """Copy_From_Backup --check <backup>: the path-and-CRC check, then what the backup is and, for each game,
+    whether its pair inside is accepted. Changes nothing (the backup is unpacked into a temporary folder, removed
+    afterwards). Returns 0, or 2 if the ZIP fails its check."""
+    say(f'CHECK OF A BACKUP - {zip_path} (with the release {release.name})')
+    with tempfile.TemporaryDirectory(prefix='a_p_r_i_r_check_') as temporary:
+        try:
+            staged = zip_check.stage_backup(zip_path, Path(temporary) / 'staged')
+        except zip_check.ZipRefused as fault:
+            say(f'REFUSED: {fault}')
+            return EXIT_REFUSED
+        say('  the path-and-CRC check: passed.')
+        role, record = role_of_backup(staged), record_of_backup(staged)
+        say('  kind: ' + ('a backup of a tree' if (staged / SETTINGS_FILE_NAME).is_file() else
+                          'NOT a backup of a tree (it holds no settings file at its top)'))
+        named = NAME_FACTS.match(Path(zip_path).name)
+        say('  its name says: ' + (f'role {named.group(1)}, PC {named.group(2)}, made {named.group(3)} '
+                                   f'{named.group(4)}, why "{named.group(5)}"' if named else
+                                   'nothing (it is not named as backups are)'))
+        say(f'  role (read from its settings file): {role or "none that can be read"}')
+        say('  installed record: ' + ('none' if record is None else
+                                     f'the release {record.get("release", {}).get("name", "?")}' + (
+                                         f', copied from {record["copied_from_backup"]}'
+                                         if record.get('copied_from_backup') else '')))
+        marker = code_identity.stored_fingerprint(staged)
+        say(f'  the engine its calculations were made with: {marker[:12] + "..." if marker else "no marker"}')
+        say('  a lock inside: ' + ('YES (it was made while a command held the lock)'
+                                   if (staged / RECORDS_FOLDER / LOCK_NAME).exists() else 'no'))
+        for game_id, words in pair_words(staged).items():
+            say(f'  {game_id}: {words}')
+    say('Nothing was changed. Compare what it shows with what you expect, and with the tree you would replace.')
+    return EXIT_DONE
+
+
+def copy_from_backup(release, zip_path: Path, folder: Path, scope: str, show: bool, older: bool, moment,
+                     say=say_line, ask=receiver.ask_environment, run_job=receiver.run_tree_job,
+                     backup=backups.make_backup) -> int:
+    """Copy_From_Backup.bat <backup> <target> <data|software|both>: the copy, through the common contract.
+
+    release: the checked release it runs from.  zip_path: the backup.  folder: the target.  scope: DATA, SOFTWARE
+    or BOTH.  show: --show.  older: --older.  moment: the present time.  say: prints one line.  ask, run_job,
+    backup: tests pass their own. Returns the receiver's exit code.
+    """
+    say(f'COPY FROM BACKUP - START - {moment.strftime("%Y-%m-%d %H:%M")} - {scope} of {zip_path} into {folder}')
+    try:
+        staged_at = zip_check.new_folder_beside(release.root.parent, STAGED_PREFIX + Path(zip_path).stem)
+        staged = zip_check.stage_backup(zip_path, staged_at)
+    except (zip_check.ZipRefused, OSError) as fault:
+        say(f'REFUSED: {fault} Nothing of any tree was changed.')
+        return EXIT_REFUSED
+    say(f'The backup was checked and staged into {staged} (yours to delete afterwards; no code from it is run).')
+    try:
+        target, source_role, reasons, lines = plan_copy(staged, folder, scope, older, ask)
+    except (Refused, ResultsRefused, OSError) as fault:
+        say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
+        return EXIT_REFUSED
+    for line in lines:
+        say(line)
+    if show:
+        say('Shown only (--show): nothing of the tree was written.')
+        return EXIT_DONE
+    return carry_out_copy(staged, Path(zip_path).name, target, scope, reasons, moment, say, run_job, backup)
+
+
+def plan_copy(staged: Path, folder: Path, scope: str, older: bool, ask) -> tuple:
+    """Steps 1 and 2 of a copy: the source, the target and the scope checked, changing nothing; and the plan.
+    Returns (target, the source's role, the environment's reasons to pause, the plan's lines). Refuses (Refused)."""
+    source_role = role_of_backup(staged)
+    try:
+        target = receiver.find_target(folder)
+    except Refused as fault:
+        if receiver.role_of_folder(Path(folder)) != 'DEV' or scope != DATA:
+            raise
+        target = dev_target(Path(folder), fault)
+    allowed = ALLOWED.get((scope, target.role))
+    if allowed is None or source_role not in allowed:
+        raise Refused(f'a copy of {scope} from a {source_role or "unknown"} backup into a {target.role} tree is not '
+                      f'allowed (data: a PROD\'s or a QA\'s into DEV, a PROD\'s into a QA; software: a PROD\'s into a '
+                      f'QA; both: a PROD\'s into a QA or a PROD). Nothing was changed.')
+    if target.fresh and not (scope == BOTH and target.role == 'PROD'):
+        raise Refused(f'{target.folder} is {target.kind}: a copy of {scope} lands only in an established tree of its '
+                      f'role (only a copy of both may replace a PROD in an empty _PROD folder; a fresh QA is made by '
+                      f'an install). Nothing was changed.')
+    problems = (data_problems(staged) if scope in (DATA, BOTH) else []) + (
+        software_problems(staged) if scope in (SOFTWARE, BOTH) else [])
+    if problems:
+        raise Refused('the backup cannot be the source of this copy: ' + '; '.join(problems) + '. Nothing was '
+                      'changed. Use another backup.')
+    lines = ['THE PLAN:', f'  source: a {source_role} backup, staged at {staged}',
+             f'  target: {target.folder}: {target.kind}']
+    old = []
+    if not target.fresh:
+        mine, theirs = receiver.last_draws(staged), receiver.last_draws(target.folder)
+        lines.append('  last draws: ' + '; '.join(f'{game} backup {mine[game]}, tree {theirs[game]}' for game in GAMES))
+        lines += [f'  DIFFERS: {line}' for line in same_draw_differences(staged, target.folder)]
+        if scope in (DATA, BOTH):
+            old += older_data(staged, target.folder)
+    if scope in (SOFTWARE, BOTH) and target.record:
+        lines += receiver.check_older(target.record, record_of_backup(staged)['release'].get('name', ''), older,
+                                      'software')
+    if old and not older:
+        raise Refused('the backup\'s data is older than the tree\'s: ' + '; '.join(old) + '. Nothing was changed. If '
+                      'you mean it, run the same command again with --older.')
+    reasons = []
+    if scope in (SOFTWARE, BOTH):
+        reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask)
+    else:
+        problem = data_target_problem(target, ask)
+        if problem:
+            raise Refused(f'{target.folder} cannot run its own job afterwards: {problem}. Nothing was changed.')
+    lines += plan_lines(staged, target, scope, reasons)
+    return target, source_role, reasons, lines
+
+
+def dev_target(folder: Path, fault: Refused):
+    """DEV as the target of a copy of data: an established DEV tree (its settings readable). Refuses (Refused)
+    with the first refusal's words if it is not one."""
+    from research.settings import SettingsRefused, read_settings
+    folder = Path(folder).resolve()
+    if (folder / RECORDS_FOLDER / LOCK_NAME).exists():
+        raise Refused(f'{folder}: a process of this tree is running ({folder / RECORDS_FOLDER / LOCK_NAME} exists). '
+                      f'Nothing was changed.')
+    try:
+        settings = read_settings(folder)
+    except SettingsRefused as refusal:
+        raise Refused(f'{refusal} Nothing was changed.') from None
+    return receiver.Target(folder, 'DEV', ESTABLISHED, settings=settings)
+
+
+def data_target_problem(target, ask) -> str | None:
+    """Why the target of a copy of data could not run its own job afterwards (S7 section 5), or None: in a QA or a
+    PROD its software must match its installed record; in DEV its software must be there; its .venv must exist with
+    the Python its own list names."""
+    if target.role == 'DEV':
+        if not (target.folder / 'src' / 'research_command.py').is_file():
+            return 'its software is not there'
+    else:
+        try:
+            installed_record.check(target.folder)
+        except installed_record.SoftwareDiffers as fault:
+            return str(fault)
+    python = receiver.venv_python(target.folder)
+    if not python.is_file():
+        return 'it has no .venv'
+    try:
+        wanted = package_list.read_list(target.folder / package_list.LIST_FILE_NAME)['python']
+        version, _ = ask(python)
+    except (package_list.ListUnreadable, OSError, ValueError, KeyError) as fault:
+        return f'its .venv cannot be checked ({type(fault).__name__}: {fault})'
+    return None if version == wanted else f'its .venv runs Python {version}, but its list names {wanted}'
+
+
+def plan_lines(staged: Path, target, scope: str, reasons: list) -> list:
+    """What the copy will change and what will be calculated again, as lines for the owner."""
+    lines = []
+    if scope in (DATA, BOTH):
+        lines.append('  data: both games\' accepted pairs, the methods\' lists, both OV-1 series, each game\'s record '
+                     'and the engine\'s marker are replaced by the backup\'s; the tree keeps its settings, report '
+                     'settings, logs, reports and inventory (their own test decides what is made again).')
+    if scope in (SOFTWARE, BOTH):
+        lines.append('  software: src (the methods with their start and retirement files), the root files and the '
+                     'installed record are replaced by the backup\'s; one line naming the backup is added to the '
+                     'record (a trusted snapshot, not an approval: DEV\'s next release has the last word).')
+    if scope in (DATA, BOTH):
+        engine_after = (code_identity.infrastructure_fingerprint(staged) if scope == BOTH
+                        else code_identity.infrastructure_fingerprint(target.folder))
+        same = code_identity.stored_fingerprint(staged) == engine_after
+        lines.append('  calculated again: ' + ('the copied work is judged by the ordinary checks (the engine is the '
+                                               'same).' if same else 'everything, in both games (the copied work was '
+                                                                     'made with another engine).'))
+        lines.append('  notices about starts and retirements from the next job are expected.')
+    if reasons:
+        lines.append('  environment: the copy pauses after putting in only the four environment pairs'
+                     + (' and the two example settings files' if target.fresh else '') + ', because '
+                     + '; '.join(reasons))
+    else:
+        lines.append('  then: the tree\'s own research job, without fetching.')
+    return lines
+
+
+def copy_data(staged: Path, target: Path) -> list:
+    """Replace the target's data by the source's (see the head of this file). Returns the paths copied."""
+    copied = []
+    for game_id in GAMES:
+        for path in results_paths(staged, game_id):
+            relative = path.relative_to(staged).as_posix()
+            planner.copy_file(staged, target, relative)
+            copied.append(relative)
+        game_folder = f'{lists.RESEARCH_FOLDER}/{game_id}'
+        for name in GAME_FOLDERS:
+            if (target / game_folder / name).exists():
+                shutil.rmtree(target / game_folder / name)
+            for relative in files_under(staged / game_folder / name):
+                planner.copy_file(staged, target, f'{game_folder}/{name}/{relative}')
+                copied.append(f'{game_folder}/{name}/{relative}')
+        identity = f'{game_folder}/{science_identity.IDENTITY_NAME}'
+        planner.copy_file(staged, target, identity)
+        copied.append(identity)
+    planner.copy_file(staged, target, MARKER)
+    return copied + [MARKER]
+
+
+def copy_software(staged: Path, target: Path, zip_name: str) -> dict:
+    """Replace the target's software by the source's: src whole, then the root files last; then write the
+    installed record, the source's with one line naming the backup. Returns the record written."""
+    if (target / 'src').exists():
+        shutil.rmtree(target / 'src')
+    for relative in files_under(staged / 'src'):
+        planner.copy_file(staged, target, f'src/{relative}')
+    for name in layout.ROOT_FILES:
+        if (staged / name).is_file():
+            planner.copy_file(staged, target, name)
+        elif (target / name).exists():
+            (target / name).unlink()
+    record = dict(record_of_backup(staged))
+    record['copied_from_backup'] = zip_name
+    installed_record.write_record(target, record)
+    return record
+
+
+def carry_out_copy(staged: Path, zip_name: str, target, scope: str, reasons: list, moment, say, run_job,
+                   backup) -> int:
+    """Steps 3 to 7 of a copy, under the target's lock."""
+    try:
+        lock = tree_lock(target.folder, f'copy of {scope} from {zip_name}', moment.strftime('%Y-%m-%d %H:%M'))
+        lock.__enter__()
+    except LaunchRefused as fault:
+        say(f'REFUSED: {fault}')
+        return EXIT_REFUSED
+    backup_path, changed = None, False
+    try:
+        if target.kind == ESTABLISHED:
+            try:
+                backup_path = backup(target.settings, f'before copy of {scope}', moment)
+            except backups.BackupFailed as fault:
+                raise Refused(f'{fault}. Nothing was changed: a copy changes a tree only after its backup.') from None
+            say(f'Backup made of the {target.role} tree: {backup_path}')
+        if reasons:
+            changed = True
+            say(f'Put in: {", ".join(receiver.put_in_environment(target, staged))}.')
+            wanted = package_list.read_list(staged / package_list.LIST_FILE_NAME)['python']
+            for line in receiver.environment_instructions(target, wanted):
+                say(line.replace('Install_Release.bat (or Copy_From_Backup.bat)', 'Copy_From_Backup.bat'))
+            lock.__exit__()
+            return EXIT_PAUSED
+        changed = True
+        if scope in (SOFTWARE, BOTH):
+            record = copy_software(staged, target.folder, zip_name)
+            found = installed_record.differences(target.folder, record)
+            if found:
+                raise receiver.Failed(f'after the copy the software differs from its record: {"; ".join(found)}')
+        if scope in (DATA, BOTH):
+            copied = copy_data(staged, target.folder)
+            wrong = planner.differing(staged, target.folder, copied)
+            if wrong:
+                raise receiver.Failed(f'after the copy these files differ from the backup\'s: {", ".join(wrong[:5])}')
+    except Refused as fault:
+        lock.__exit__()
+        say(f'REFUSED: {fault}')
+        return EXIT_REFUSED
+    except BaseException as fault:          # a failure, or Ctrl+C, after a change: the lock stays (REQ-20)
+        if not changed:
+            lock.__exit__()
+            say(f'REFUSED: {type(fault).__name__}: {fault}. Nothing was changed.')
+            return EXIT_REFUSED
+        lock.keep()
+        lock.__exit__()
+        say(f'FAILED after a change: {type(fault).__name__}: {fault}. THE TREE\'S LOCK IS KEPT '
+            f'({target.folder / RECORDS_FOLDER / LOCK_NAME}). '
+            + (f'The backup made before the change: {backup_path}. ' if backup_path else '')
+            + 'Nothing is retried. Choose: run the same command again (the lock first deleted by hand, nothing of the '
+              'tree running: the manual, section 8), restore the backup, or start afresh.')
+        return EXIT_FAILED
+    say(f'Copied: {scope}. The staged backup {staged} is yours to delete.')
+    code = run_job(target, lock.key, say)
+    if code == EXIT_LOCK_KEPT:
+        lock.keep()
+    lock.__exit__()
+    return receiver.job_result(code, 'copy', say)

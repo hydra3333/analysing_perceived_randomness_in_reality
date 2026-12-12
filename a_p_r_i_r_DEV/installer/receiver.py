@@ -1,0 +1,530 @@
+r"""The receiver: the common contract of installs and copies, and installing a release.
+
+What this file is for
+    Every install and every copy into a tree goes through the same steps (the integrated design, S7 section 3):
+      1 check, changing nothing: the source, the target (an empty folder whose name ends in its role, a fresh
+        folder left paused on purpose, or an established tree of that role; anything else, or a locked target,
+        is refused) and the scope;
+      2 show the plan (--show ends here and writes nothing);
+      3 lock the target, check again, and back up an established tree before a meaningful change;
+      4 the environment: if the target's Python or packages differ from the arriving software's list, or there is
+        no .venv, or a fresh folder has no settings file, put in only the four environment pairs (and, in a fresh
+        folder, the two example settings files), end "not finished" with exact instructions, and release the lock;
+      5 act within the scope only, keeping the target's settings, report settings, logs and .venv; launchers last;
+      6 verify the result and write the installed record;
+      7 then an established tree's own research job without fetching, under the lock by its key; a fresh tree with
+        no history gets none. Once the job has been started the receiving is complete, whatever its result.
+    A failure after a change keeps the lock and names the backup. Nothing is retried; no process is ever ended.
+
+    This file holds those steps and the install of a release (S7 section 4); installer/copying.py the copies.
+    It runs from the unpacked release, on the PC's own Python, with the release's own copy of the project's code;
+    it never runs inside the tree it changes and needs nothing of the target's .venv but to ask it its versions.
+
+Which part of the design it carries out
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_6_20261211.md sections 3 and 4; S1 section
+    4 (the installed record, written only here); S5 (statuses changed by its code, under this lock, after this
+    backup); S6 (the backup code, the settings, the list read as data); S8 section 1 (the exit codes 2, 6 and 7).
+
+Which of the project's own modules it uses
+    installer.layout            the environment pairs, the example settings files, the root files
+    installer.planner           the plan of the software, and carrying it out
+    installer.release_check     the checked release; its words about what was not checked
+    research.backup             make_backup: the backup before a change
+    research.installed_record   the record's form, its fingerprints, reading and writing it
+    research.method_status      plan_retire, plan_reinstate, apply_changes, next_draw: statuses by S5's code
+    research.package_list       the list, read as data, and how an environment differs from it
+    research.reader             each game's last draw on file
+    research.settings           the target's settings
+    research.tree_lock          the target's lock, in the same form as every command's
+
+What uses it
+    installer/start_programs.py (Install_Release), installer/copying.py, and the tests.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+from installer import layout, planner
+from installer.release_check import RETIRED, Release
+from research import backup as backups
+from research import installed_record, method_status, package_list
+from research.method_flags import RETIRED_NAME
+from research.reader import ResultsRefused, results_on_file, results_paths
+from research.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, read_settings
+from research.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
+from research.windows_text import say_line
+
+# The receiver's exit codes (S8 section 1): done (a fresh tree, no job due); refused, nothing changed; not finished,
+# paused for the environment; failed after a change, the lock kept. Once a job is started, its own code is given
+# (0 clean, 1 not clean, 3 workers failed, 4 stopped by the owner, 5 the lock kept); a job refused at its start is 1.
+EXIT_DONE, EXIT_REFUSED, EXIT_PAUSED, EXIT_FAILED = 0, 2, 6, 7
+JOB_NOT_CLEAN, JOB_REFUSED = 1, 2
+# The games, in the order they are shown.
+GAMES = ('POWERBALL', 'OZLOTTO')
+# The kinds of target (S7 section 3 step 1).
+EMPTY, PAUSED, ESTABLISHED = 'an empty folder', 'a fresh folder paused for its environment', 'an established tree'
+# The roles an install or a copy may be made into (DEV takes its software from Git).
+RECEIVING_ROLES = ('QA', 'PROD')
+# The Python environment's folder and its program, on Windows and (for the tests) elsewhere.
+ENVIRONMENT_FOLDER = '.venv'
+VENV_PYTHON = ('Scripts', 'python.exe') if os.name == 'nt' else ('bin', 'python')
+# The code asked of a target's Python for its version and its packages (S7 section 3 step 4: none of the tree's own
+# code is run for it).
+ASK_ENVIRONMENT = ('import json, platform\nfrom importlib import metadata\n'
+                   'print(json.dumps({"python": platform.python_version(), "packages": {d.metadata["Name"]: d.version '
+                   'for d in metadata.distributions() if d.metadata["Name"]}}))')
+# How long one step of waiting for the tree's job lasts; between steps Python notices a Ctrl+C.
+WAIT_STEP_SECONDS = 1.0
+
+
+class Refused(Exception):
+    """The receiver stops before it has changed anything. The message says why and what to do (exit 2)."""
+
+
+class Failed(Exception):
+    """The receiver failed after it began to change things. The message says what state the tree is in; the lock
+    is kept (exit 7)."""
+
+
+@dataclass
+class Target:
+    """The tree (or folder) an install or a copy is made into, as found before anything is changed.
+
+    folder: its folder.  role: 'QA', 'PROD' or 'DEV', from its name.  kind: EMPTY, PAUSED or ESTABLISHED.
+    settings: its TreeSettings if it has a settings file that can be read, else None.
+    record: its installed record if it has one that can be read, else None.
+    """
+    folder: Path
+    role: str
+    kind: str
+    settings: object = None
+    record: dict | None = None
+
+    @property
+    def fresh(self) -> bool:
+        """True for an empty folder or a fresh folder paused for its environment."""
+        return self.kind in (EMPTY, PAUSED)
+
+
+def venv_python(tree: Path) -> Path:
+    """A tree's own Python program, for example <tree>/.venv/Scripts/python.exe."""
+    return Path(tree, ENVIRONMENT_FOLDER, *VENV_PYTHON)
+
+
+def ask_environment(python: Path) -> tuple:
+    """Ask a tree's own Python its version and the versions of its installed packages, running none of the tree's
+    code. Returns (version, {canonical name: version}), for example ('3.15.2', {'numpy': '2.5.5', ...}). Raises
+    OSError or ValueError if it cannot be asked or does not answer as expected. (It waits for the answer without a
+    time limit: Python's own subprocess.run would end the process it asked on a time-out or a Ctrl+C, and no
+    program of this project ends another process.)"""
+    child = subprocess.Popen([str(python), '-I', '-B', '-c', ASK_ENVIRONMENT], stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, text=True)
+    answer, _ = child.communicate()
+    if child.returncode != 0:
+        raise ValueError(f'{python} ended with exit code {child.returncode}')
+    found = json.loads(answer)
+    return found['python'], {package_list.canonical(name): version for name, version in found['packages'].items()}
+
+
+def role_of_folder(folder: Path) -> str | None:
+    """The role a folder's name ends with, for example 'PROD' for G:\\a_p_r_i_r_PROD; None if it ends with none."""
+    return next((role for role in ROLES if Path(folder).name.endswith(role)), None)
+
+
+def find_target(folder: Path, holding_lock: bool = False) -> Target:
+    """Step 1 for the target: what the folder is. Refuses (Refused): a folder that does not exist; a name that ends
+    with no role, or with DEV; a held lock (unless the receiver itself holds it: holding_lock, for the check made
+    again under it); anything that is neither empty, nor paused, nor an established tree of its role (its settings
+    must be readable and name that role). An empty records folder (left by an earlier pause's lock) is no content."""
+    folder = Path(os.path.realpath(folder))
+    role = role_of_folder(folder)
+    if not folder.is_dir():
+        raise Refused(f'{folder} is not a folder. For a fresh tree make an empty folder whose name ends in QA or '
+                      f'PROD, then run this again. Nothing was changed.')
+    if role not in RECEIVING_ROLES:
+        raise Refused(f'{folder}: its name ends with ' + (f'{role}: DEV takes its software from Git, never from a '
+                                                          f'release or a backup' if role else 'no role (QA or PROD)')
+                      + '. Nothing was changed.')
+    if (folder / RECORDS_FOLDER / LOCK_NAME).exists() and not holding_lock:
+        raise Refused(f'{folder}: a process of this tree is running: {folder / RECORDS_FOLDER / LOCK_NAME} exists. '
+                      f'Wait for it to finish; if you are sure nothing of this tree is running, delete that one file '
+                      f'by hand (the manual, section 8) and run this again. Nothing was changed.')
+    names = {entry.name for entry in folder.iterdir()}
+    records = folder / RECORDS_FOLDER
+    if records.is_dir() and {entry.name for entry in records.iterdir()} <= ({LOCK_NAME} if holding_lock else set()):
+        names.discard(RECORDS_FOLDER)
+    pause = set(layout.ENVIRONMENT_PAIRS) | set(layout.EXAMPLE_SETTINGS) | {SETTINGS_FILE_NAME, ENVIRONMENT_FOLDER}
+    if not names:
+        return Target(folder, role, EMPTY)
+    if names <= pause and set(layout.ENVIRONMENT_PAIRS) <= names:
+        return Target(folder, role, PAUSED, settings=settings_if_any(folder))     # a wrong file is refused there
+    if (folder / SETTINGS_FILE_NAME).is_file() and (folder / 'src').is_dir():
+        try:
+            settings = read_settings(folder)
+        except SettingsRefused as fault:
+            raise Refused(f'{fault} Nothing was changed.') from None
+        try:
+            record = installed_record.read_record(folder)
+        except installed_record.SoftwareDiffers:
+            record = None
+        return Target(folder, role, ESTABLISHED, settings=settings, record=record)
+    raise Refused(f'{folder} is neither an empty folder, nor a fresh folder paused for its environment, nor an '
+                  f'established {role} tree (it holds {", ".join(sorted(names)[:6])}...). Nothing was changed. Choose '
+                  f'an empty folder whose name ends in its role, or the tree itself.')
+
+
+def settings_if_any(folder: Path):
+    """A paused folder's settings if its file is there, else None (step 4 then pauses again). Refuses (Refused) a
+    file that is there but wrong (its role not the folder's, a bad value), naming what to correct."""
+    try:
+        return read_settings(folder) if (folder / SETTINGS_FILE_NAME).is_file() else None
+    except SettingsRefused as fault:
+        raise Refused(f'{fault} Correct it, then run the same command again. Nothing was changed.') from None
+
+
+def last_draws(tree: Path) -> dict:
+    """Each game's last draw a tree (or a staged backup) holds, in words: {'POWERBALL': '1593', 'OZLOTTO': 'no
+    results yet'}; a pair that is there but cannot be read as accepted is 'cannot be read as an accepted pair'."""
+    found = {}
+    for game_id in GAMES:
+        try:
+            found[game_id] = str(results_on_file(tree, game_id).last_draw)
+        except ResultsRefused:
+            there = any(path.exists() for path in results_paths(tree, game_id))
+            found[game_id] = 'cannot be read as an accepted pair' if there else 'no results yet'
+    return found
+
+
+def has_history(tree: Path) -> bool:
+    """True if a tree holds any game's results file or ledger (so its job is due after a receiving)."""
+    return any(path.exists() for game_id in GAMES for path in results_paths(tree, game_id))
+
+
+def environment_reasons(target: Target, list_file: Path, ask=ask_environment) -> list:
+    """Step 4's question: why the target's environment cannot take the arriving software, in words; [] if it can.
+
+    list_file: the arriving software's dependency script, whose list is read as data.  ask: asks a Python its
+    versions (a test passes its own). Refuses (Refused) an arriving list that cannot be read."""
+    try:
+        wanted = package_list.read_list(list_file)
+    except package_list.ListUnreadable as fault:
+        raise Refused(f'the arriving software\'s list cannot be read ({fault}). Nothing was changed.') from None
+    reasons = []
+    if not (target.folder / SETTINGS_FILE_NAME).is_file():
+        reasons.append(f'there is no settings file ({SETTINGS_FILE_NAME})')
+    python = venv_python(target.folder)
+    if not python.is_file():
+        reasons.append(f'there is no .venv (or no {python.relative_to(target.folder)} in it)')
+        return reasons
+    try:
+        version, packages = ask(python)
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as fault:
+        return reasons + [f'its .venv\'s Python could not be asked its versions ({type(fault).__name__})']
+    return reasons + [f'the .venv differs from the list: {line}'
+                      for line in package_list.differences(wanted, packages, version)]
+
+
+def environment_instructions(target: Target, python_wanted: str) -> list:
+    """The exact instructions given at the environment's pause (S7 section 3 step 4)."""
+    folder = target.folder
+    lines = ['NOT FINISHED: paused for the environment. Do this, then run the same command again:',
+             '  1. Keep this tree\'s Scheduled Tasks off, and see that no job of it is running.',
+             f'  2. Install Python {python_wanted} on this PC if it is not there.']
+    if not (folder / SETTINGS_FILE_NAME).is_file():
+        lines.append(f'  3. Write {folder / SETTINGS_FILE_NAME} from {layout.EXAMPLE_SETTINGS[0]} beside it: role = '
+                     f'{target.role}, backup_root, pc (this PC), workers and spread for this PC (the manual, '
+                     f'section 5).')
+    lines += [f'  4. Delete any old {folder / ENVIRONMENT_FOLDER} (nothing in it is kept).',
+              f'  5. In {folder}: create_venv.bat, then install_upgrade_dependencies_into_venv.bat.',
+              '  6. Run the same Install_Release.bat (or Copy_From_Backup.bat) command again.']
+    return lines
+
+
+def put_in_environment(target: Target, source_tree: Path) -> list:
+    """Put in only the arriving software's four environment pairs (and, in a fresh folder, the two example settings
+    files), then check that they are in place. Returns the names put in. Raises OSError if one cannot be written,
+    or Failed if one is not in place afterwards."""
+    names = list(layout.ENVIRONMENT_PAIRS) + (list(layout.EXAMPLE_SETTINGS) if target.fresh else [])
+    for name in names:
+        planner.copy_file(source_tree, target.folder, name)
+    wrong = planner.differing(source_tree, target.folder, names)
+    if wrong:
+        raise Failed(f'the environment files {", ".join(wrong)} are not in place after they were written')
+    return names
+
+
+def wait_without_ending(child, say) -> int:
+    """Wait until a started job has ended by itself, however long that takes, and return its exit code.
+
+    No program of this project ends another process (Python's own subprocess.run would kill it on Ctrl+C). So this
+    waits in short steps and, when Ctrl+C is pressed here, says that the job is still working and goes on waiting.
+    child: the started process.  say: prints a line.
+    """
+    pressed = told = 0
+    while True:
+        try:
+            if pressed > told:
+                told = pressed
+                say(f'Ctrl+C was pressed. The receiver ends no process: the tree\'s job (process {child.pid}) is still '
+                    f'working and the lock is kept while it works. Waiting for it to end by itself...')
+            return child.wait(timeout=WAIT_STEP_SECONDS)
+        except subprocess.TimeoutExpired:
+            continue
+        except KeyboardInterrupt:
+            pressed += 1
+
+
+def run_tree_job(target: Target, key: str, say) -> int:
+    """Run the tree's own research job, with its own Python and its own software, the results updater left out,
+    under the lock the receiver holds (borrowed by its key). What the job prints appears as it runs. Returns the
+    job's exit code."""
+    command = [str(venv_python(target.folder)), '-I', '-B', '-u', str(target.folder / 'src' / 'research_command.py'),
+               'research', '--no-update', '--under-lock', key]
+    say('Now the tree\'s own research job (results updater left out: --no-update), under the lock held:')
+    return wait_without_ending(subprocess.Popen(command, cwd=target.folder), say)
+
+
+def job_result(code: int, operation: str, say) -> int:
+    """Say that the receiving is complete and what the job's result was; return the receiver's exit code (S7 section
+    3 step 7): the job's own, a job refused at its start given as 1."""
+    say(f'{operation.upper()} COMPLETED. The tree\'s job then ended with exit code {code}: '
+        + {0: 'clean.', 1: 'not clean (see its warnings above).', 2: 'it refused at its start (see its words above).',
+           3: 'its workers failed.', 4: 'stopped by the owner.',
+           EXIT_LOCK_KEPT: 'the lock is kept (its workers were not proved to have ended).'}.get(code, 'unexpected.'))
+    if code not in (0, 3, 4, EXIT_LOCK_KEPT, JOB_NOT_CLEAN):
+        say('Nothing is retried. Run_Research.bat --no-update runs the job again when you choose.')
+        return JOB_NOT_CLEAN
+    if code:
+        say('Nothing is retried: the work the job left owed is ordinary owed work, not a half-install. '
+            'Run_Research.bat (with --no-update if no fetch is wanted) when you choose.')
+    return code
+
+
+def statuses_planned(release: Release, target: Path, will_hold: set) -> tuple:
+    """Which methods the install must retire or reinstate so that they agree with the release (S5; entry 913): the
+    release's retired method not retired here is retired from this tree's next draw, with the release's reason;
+    the release's active method retired here is reinstated; the same in both, untouched (a reason is never
+    changed alone). Returns (to_retire: [(identity, reason)], to_reinstate: [identity])."""
+    to_retire, to_reinstate = [], []
+    for identity in sorted(will_hold & set(release.methods)):
+        entry, retired_here = release.methods[identity], (target / planner.METHODS_FOLDER / identity / RETIRED_NAME)
+        state, _ = method_status.read_retirement(retired_here.parent)
+        if entry['status'] == RETIRED and state != 'valid':
+            to_retire.append((identity, entry['reason']))
+        elif entry['status'] != RETIRED and state != 'none':
+            to_reinstate.append(identity)
+    return to_retire, to_reinstate
+
+
+def apply_statuses(target: Path, to_retire: list, to_reinstate: list) -> list:
+    """Make the statuses agree, by S5's code, under the lock the receiver holds and after its backup. Returns what
+    was said of each change. Raises method_status.StatusRefused or StatusChangeFailed."""
+    said = []
+    for identity, reason in to_retire:
+        plan = method_status.plan_retire(target, identity, reason)
+        method_status.apply_changes(plan.changes)
+        said += [change.said for change in plan.changes] + plan.unchanged
+    for identity in to_reinstate:
+        plan = method_status.plan_reinstate(target, identity)
+        method_status.apply_changes(plan.changes)
+        said += [change.said for change in plan.changes] + plan.unchanged
+    return said
+
+
+def check_older(record: dict | None, arriving: str, older: bool, what: str) -> list:
+    """An older release than the one the target last applied is refused unless the owner adds --older; where the
+    order cannot be told, both are shown and --older is asked for (S7 section 4). Returns lines to show.
+    Refuses (Refused)."""
+    if not record or not isinstance(record.get('release'), dict):
+        return []
+    held = record['release'].get('name', '')
+    if held == arriving:
+        return [f'  the {what} the tree last applied is this one: only what is left is done.']
+    held_time, arriving_time = layout.time_in_name(held), layout.time_in_name(arriving)
+    if held_time and arriving_time and arriving_time > held_time:
+        return [f'  the tree last applied {held}; this {what} is later.']
+    if older:
+        return [f'  the tree last applied {held}; {arriving} is older or of unknown order: accepted with --older.']
+    raise Refused(f'the tree last applied {held}, and {arriving} is ' + (
+        'older' if held_time and arriving_time else 'of an order that cannot be told from the names')
+        + '. Nothing was changed. If you mean it, run the same command again with --older.')
+
+
+def authorised_methods(target: Target, release: Release, plan: planner.Plan) -> dict:
+    """Every method the tree will be authorised to hold after the install, {identity: fingerprint}: those the plan
+    installs (the release's fingerprint), and those held back or left alone whose fingerprint now is the
+    release's or the one the tree's record lists. Refuses (Refused), before anything is changed, a held or extra
+    method whose approval cannot be established (S7 section 4): nothing is deleted; the remedies are named."""
+    now = installed_record.methods_now(target.folder)
+    replaced, listed = set(plan.replaced()), (target.record or {}).get('methods', {})
+    authorised, unknown = {}, []
+    for step in plan.steps:
+        authorised[step.identity] = step.variant.fingerprint
+    for identity, fingerprint in sorted(now.items()):
+        if identity in replaced:
+            continue
+        if fingerprint and fingerprint in (release.methods.get(identity, {}).get('fingerprint'), listed.get(identity)):
+            authorised[identity] = fingerprint
+        else:
+            unknown.append(identity + (' (it fails its checks)' if fingerprint is None else ''))
+    if unknown:
+        raise Refused(f'the tree holds methods whose approval cannot be established (neither this release nor the '
+                      f'tree\'s installed record vouches for them): {", ".join(unknown)}. Nothing was changed and '
+                      f'nothing is deleted. Remedies: a release that brings DEV\'s approved software for them, a '
+                      f'restore of this tree\'s own backup, or a fresh tree.')
+    return authorised
+
+
+def show_plan(release: Release, target: Target, plan: planner.Plan, statuses: tuple, reasons: list, say) -> None:
+    """Step 2: the plan of an install, as lines for the owner."""
+    to_retire, to_reinstate = statuses
+    say('THE PLAN:')
+    say(f'  source: the release {release.name} (made on {release.pc} at {release.time})')
+    say(f'  target: {target.folder}: {target.kind}' + (
+        f'; it last applied {target.record["release"].get("name", "?")}' if target.record else ''))
+    if not target.fresh:
+        say('  last draws in the target: ' + ', '.join(f'{game} {draw}' for game, draw in last_draws(
+            target.folder).items()))
+    for line in planner.describe(plan, release.methods):
+        say(line)
+    for identity, reason in to_retire:
+        say(f'  status: {identity} is retired from this tree\'s next draw (the release\'s reason: {reason or "none"})')
+    for identity in to_reinstate:
+        say(f'  status: {identity} is reinstated (it is not retired in the release)')
+    if reasons:
+        say('  environment: the install pauses after putting in only the four environment pairs'
+            + (' and the two example settings files' if target.fresh else '') + ', because ' + '; '.join(reasons))
+    elif target.fresh:
+        say('  then: no job (a fresh tree): your first ordinary Run_Research.bat fetches each game\'s whole history.')
+    else:
+        say('  then: the tree\'s own research job, without fetching. Calculated again: ' + (
+            'everything, in both games (the engine differs).' if plan.engine_differs else
+            f'the results of the {len(plan.steps)} method(s) added or replaced.' if plan.steps else
+            'nothing, unless the job finds owed work.'))
+
+
+def install(release: Release, folder: Path, show: bool, older: bool, moment, say=say_line, ask=ask_environment,
+            run_job=run_tree_job, backup=backups.make_backup) -> int:
+    """Install_Release.bat <target>: install a checked release into a tree (S7 sections 3 and 4).
+
+    release: the release, already checked whole.  folder: the target.  show: --show (plan only).  older: --older.
+    moment: the present time on the PC's clock.  say: prints one line.  ask, run_job, backup: tests pass their own.
+    Returns the receiver's exit code (see the head of this file).
+    """
+    when = moment.strftime('%Y-%m-%d %H:%M')
+    say(f'INSTALL - START - {when} - the release {release.name} into {folder}')
+    try:
+        target = find_target(folder)
+        older_lines = check_older(target.record, release.name, older, 'release')
+        plan = planner.plan_install(release.tree, target.folder, release.methods)
+        will_hold = (set(installed_record.methods_now(target.folder)) | set(plan.replaced()))
+        statuses = statuses_planned(release, target.folder, will_hold)
+        authorised = authorised_methods(target, release, plan)
+        if statuses[0]:
+            for game_id in GAMES:                   # S5's one refusal, met before any change (S7 section 4)
+                method_status.next_draw(target.folder, game_id)
+        list_file = release.tree / package_list.LIST_FILE_NAME
+        reasons = environment_reasons(target, list_file, ask)
+    except (Refused, method_status.StatusRefused, OSError) as fault:
+        say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
+        return EXIT_REFUSED
+    for line in older_lines:
+        say(line)
+    show_plan(release, target, plan, statuses, reasons, say)
+    if show:
+        say('Shown only (--show): nothing was written.')
+        return EXIT_DONE
+    return carry_out(release, target, plan, statuses, authorised, reasons, list_file, moment, say, ask, run_job,
+                     backup)
+
+
+def carry_out(release, target, plan, statuses, authorised, reasons, list_file, moment, say, ask, run_job,
+              backup) -> int:
+    """Steps 3 to 7 of an install, under the target's lock (see install)."""
+    when = moment.strftime('%Y-%m-%d %H:%M')
+    try:
+        lock = tree_lock(target.folder, f'install of {release.name}', when)
+        lock.__enter__()
+    except LaunchRefused as fault:
+        say(f'REFUSED: {fault}')
+        return EXIT_REFUSED
+    backup_path, changed = None, False
+    try:
+        if find_target(target.folder, holding_lock=True).kind != target.kind:
+            raise Refused('the target changed while the plan was shown. Nothing was changed; run it again.')
+        meaningful = plan.anything or statuses[0] or statuses[1] or reasons or target.record is None
+        if target.kind == ESTABLISHED and meaningful:
+            try:
+                backup_path = backup(target.settings, 'before install', moment)
+            except backups.BackupFailed as fault:
+                raise Refused(f'{fault}. Nothing was changed: an install changes a tree only after its backup.') \
+                    from None
+            say(f'Backup made of the {target.role} tree: {backup_path}')
+        if reasons:
+            changed = True
+            put = put_in_environment(target, release.tree)
+            say(f'Put in: {", ".join(put)}.')
+            for line in environment_instructions(target, package_list.read_list(list_file)['python']):
+                say(line)
+            lock.__exit__()
+            return EXIT_PAUSED
+        changed = True
+        planner.apply_plan(release.tree, target.folder, plan)
+        said = apply_statuses(target.folder, *statuses)
+        verify_install(release, target.folder, plan)
+        record = record_of_release(release, target.folder, authorised)
+        installed_record.write_record(target.folder, record)
+    except Refused as fault:
+        lock.__exit__()
+        say(f'REFUSED: {fault}')
+        return EXIT_REFUSED
+    except BaseException as fault:          # a failure, or Ctrl+C, after a change: the lock stays (REQ-20)
+        if not changed:
+            lock.__exit__()
+            say(f'REFUSED: {type(fault).__name__}: {fault}. Nothing was changed.')
+            return EXIT_REFUSED
+        lock.keep()
+        lock.__exit__()
+        say(f'FAILED after a change: {type(fault).__name__}: {fault}. THE TREE\'S LOCK IS KEPT '
+            f'({target.folder / RECORDS_FOLDER / LOCK_NAME}). '
+            + (f'The backup made before the change: {backup_path}. ' if backup_path else '')
+            + 'Nothing is retried. Choose: run the same command again (the lock first deleted by hand, nothing of the '
+              'tree running: the manual, section 8), restore the backup, or start afresh.')
+        return EXIT_FAILED
+    for line in planner.describe(plan, release.methods) + [f'  {line}' for line in said]:
+        say(line)
+    say(f'The installed record names {release.name} and {len(authorised)} method(s) the tree is authorised to hold.')
+    if target.fresh or not has_history(target.folder):
+        lock.__exit__()
+        say('INSTALL COMPLETED. No job: a fresh tree. Next: switch its Scheduled Tasks on when you wish, and run your '
+            'first ordinary Run_Research.bat (it fetches each game\'s whole history; its first reports are LAST).')
+        return EXIT_DONE
+    code = run_job(target, lock.key, say)
+    if code == EXIT_LOCK_KEPT:
+        lock.keep()
+    lock.__exit__()
+    return job_result(code, 'install', say)
+
+
+def verify_install(release: Release, target: Path, plan: planner.Plan) -> None:
+    """Step 6's check: the target's parts are the release's, and every method the plan installed has the release's
+    fingerprint. Raises Failed naming what differs."""
+    wrong = [part for part, value in installed_record.parts_now(release.tree).items()
+             if installed_record.parts_now(target)[part] != value]
+    now = installed_record.methods_now(target)
+    wrong += [step.identity for step in plan.steps if now.get(step.identity) != step.variant.fingerprint]
+    if wrong:
+        raise Failed(f'after the install, these differ from the release: {", ".join(wrong)}')
+
+
+def record_of_release(release: Release, target: Path, authorised: dict) -> dict:
+    """The installed record of an install (S1 section 4): the release (its name and time, from RELEASE.json), each
+    part's fingerprint as the release's own bytes give it (verified equal to the tree's), and every method the
+    tree is authorised to hold."""
+    return {'format': installed_record.RECORD_FORM, 'release': {'name': release.name, 'time': release.time},
+            'copied_from_backup': '', 'parts': installed_record.parts_now(release.tree),
+            'methods': dict(sorted(authorised.items()))}

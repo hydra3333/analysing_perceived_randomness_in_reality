@@ -1,10 +1,9 @@
 """Tests of waiting for a tree's own research job without ever ending it, and of a job that works under the lock
-another command holds (deploy/tree_parts.py; research/tree_lock.py).
+another command holds (installer/receiver.py; research/tree_lock.py).
 
-The tests of today's Create_Tree and Install, and of the plan of an install through them, went with those
-commands, removed with the settings form of the integrated design (S6 v0.3 section 1; decision log entry 1011).
-The plan itself (deploy/install_tools.py) is kept for the release and its receiver, whose tests bring it back
-under test (S7, build stage B2). These two mechanisms are kept for the receiver too.
+Both mechanisms are the receiver's (S7 section 3 step 7): it starts the tree's job, which borrows its lock by key,
+and waits for it however long it takes, ending no process. The receiver's other tests are in
+test_research_release.py.
 """
 import _thread
 import subprocess
@@ -15,8 +14,9 @@ from unittest import mock
 
 import research_fixtures as fx
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'deploy')]
-import tree_parts                                           # noqa: E402  (after the path line above)
+if str(Path(__file__).resolve().parents[1]) not in sys.path:
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
+from installer import receiver                              # noqa: E402  (after the path line above)
 from research import tree_lock                              # noqa: E402
 
 GAME = fx.GAME
@@ -35,12 +35,12 @@ class WaitingForTheDestinationsJob(fx.JobCase):
                 mock.patch.object(child, 'terminate', lambda: ended.append('terminate')), \
                 mock.patch.object(child, 'send_signal', lambda signal: ended.append('signal')):
             threading.Timer(0.2, _thread.interrupt_main).start()       # Ctrl+C while the job is working
-            code = tree_parts.wait_without_ending(child, 'QA', said.append)
+            code = receiver.wait_without_ending(child, said.append)
         self.assertEqual((code, ended), (3, []), 'the job ended by itself, with its own exit code')
         self.assertEqual(finished.read_text(encoding='ascii'), 'by itself')
         self.assertEqual(len(said), 1, said)
-        self.assertIn(f'This command ends no process: the QA tree\'s job (process {child.pid}) is still working and '
-                      f'its lock is kept', said[0])
+        self.assertIn(f'The receiver ends no process: the tree\'s job (process {child.pid}) is still working and the '
+                      f'lock is kept while it works', said[0])
 
     def test_each_ctrl_c_is_answered_and_the_wait_ends_only_with_the_job(self):
         steps, said = iter([KeyboardInterrupt, subprocess.TimeoutExpired('job', 1), KeyboardInterrupt,
@@ -48,26 +48,26 @@ class WaitingForTheDestinationsJob(fx.JobCase):
 
         def one_step(timeout):
             """One step of waiting: Ctrl+C pressed, the job still working, or the job ended with exit code 0."""
-            self.assertEqual(timeout, tree_parts.WAIT_STEP_SECONDS)
+            self.assertEqual(timeout, receiver.WAIT_STEP_SECONDS)
             step = next(steps)
             if step == 0:
                 return 0
             raise step() if step is KeyboardInterrupt else step
 
         child = mock.Mock(pid=4242, wait=one_step, kill=mock.Mock(), terminate=mock.Mock(), send_signal=mock.Mock())
-        self.assertEqual(tree_parts.wait_without_ending(child, 'PROD', said.append), 0)
+        self.assertEqual(receiver.wait_without_ending(child, said.append), 0)
         self.assertEqual(len(said), 3, 'one answer for each Ctrl+C')
-        self.assertTrue(all('the PROD tree\'s job (process 4242) is still working' in line for line in said))
+        self.assertTrue(all('the tree\'s job (process 4242) is still working' in line for line in said))
         self.assertEqual((child.kill.called, child.terminate.called, child.send_signal.called), (False, False, False))
         self.assertIsNone(next(steps, None), 'every step was waited through')
 
     def test_the_job_is_started_and_waited_for_by_that_wait_and_never_by_pythons_own_run(self):
         seen = []
-        read = mock.Mock(role='QA', python=Path('p'), tree_root=Path('t'))
-        with mock.patch.object(tree_parts.subprocess, 'Popen', lambda command, cwd: seen.append(command) or 'child'), \
-                mock.patch.object(tree_parts.subprocess, 'run', side_effect=AssertionError('it ends the child')), \
-                mock.patch.object(tree_parts, 'wait_without_ending', lambda child, role, say: (child, role)):
-            self.assertEqual(tree_parts.run_job_of(read, 'thekey', lambda line: None), ('child', 'QA'))
+        target = receiver.Target(Path('t'), 'QA', receiver.ESTABLISHED)
+        with mock.patch.object(receiver.subprocess, 'Popen', lambda command, cwd: seen.append(command) or 'child'), \
+                mock.patch.object(receiver.subprocess, 'run', side_effect=AssertionError('it ends the child')), \
+                mock.patch.object(receiver, 'wait_without_ending', lambda child, say: (child, 'waited')):
+            self.assertEqual(receiver.run_tree_job(target, 'thekey', lambda line: None), ('child', 'waited'))
         self.assertEqual(seen[0][-4:], ['research', '--no-update', '--under-lock', 'thekey'])
 
 
