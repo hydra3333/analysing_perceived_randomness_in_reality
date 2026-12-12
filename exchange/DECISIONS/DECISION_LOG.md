@@ -22732,3 +22732,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   v92 is history.
 - Next: the owner's GO for TASK_T051; its report reviewed; B2's acceptance; the INFRA flag; B3's run sheet.
 - Next numbers: EX_334 (Claude's); entry 1066; RAT-169; task T052.
+
+## 1066. 13 December 2026, 01:05 - TASK_T051 PASSES: B2 ON WINDOWS; B2'S ACCEPTANCE IS THE OWNER'S NEXT DECISION
+
+- **A correction to entry 1065:** its heading's time, 22:58, should read 22:54 (the clock read after it was written).
+- **TASK_T051 (the owner's GO; borrowed DEV Python accepted as for T048 to T050):** `RESULT: PASS`, report
+  `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T051.md` (`902e7ea0`, pushed by the owner). DEV's whole suite at
+  `d4b9b079` on Windows 11 with Python 3.15.2: 507 files copied and read back; `Ran 1333 tests in 1221.383s`;
+  `TESTS RUN 1333; FAILURES 0; ERRORS 0; SKIPPED 1` (the POSIX-only permission test); `OK (skipped=1)`; no warning.
+  TASK_T050's failing raw-backslash ZIP case passes; the two start-program tests run. Claude read the report: every
+  step as the task file expects. `D:\DELETE_ME\a_p_r_i_r\T051` left for the owner to delete.
+- **Next:** the reviewer reads the report; the owner decides B2's acceptance (RAT-167 and RAT-168 as built, on the
+  static PASS of entry 1064 and this evidence); then a new `Make_Installable INFRA` flag in DEV on his authority, and
+  B3's run sheet (Claude writes it; the reviewer reviews it before his GO).
+- Next numbers: EX_334 (Claude's); entry 1067; RAT-169; task T052.
