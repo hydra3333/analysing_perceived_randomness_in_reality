@@ -35,7 +35,7 @@ read; TASK_T050, its Windows suite, awaits the owner's GO).
     proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **BUILD B1 ACCEPTED** (entry 1033).
     **B2 coded (four commits, not reviewed) and ON HOLD** (entries 1034 to 1036): the receiver's Python rule departs
     from the owner's entry 934; corrected by RAT-167 (entry 1048), with the BAT rule clarified and B1's fix first
-    (1045). B1's fix CODED (`23e50700`, 1051), PASSED review with both cold reads (1052); TASK_T050 next.
+    (1045). B1's fix CODED (`23e50700`, 1051), PASSED review (1052); TASK_T050 STOP: one B2 test (1054).
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -121,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1054; RAT-168; task T051 (TASK_T050 running, his GO 1053; new reviewer chat).
+Next: EX_334 (Claude's); entry 1055; RAT-168; task T051 (T050 STOP 1054: a B2 test on Windows; his decision).

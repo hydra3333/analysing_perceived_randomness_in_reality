@@ -22398,3 +22398,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the new reviewer chat reads H-2 v81 and confirms it is ready; TASK_T050's report; the owner's acceptance of
   B1's fix; both handovers; then the B2 coding GO.
 - Next numbers: EX_334 (Claude's); entry 1054; RAT-168; task T051.
+
+## 1054. 12 December 2026, 17:30 to 18:15 - TASK_T050: STOP at step 5, one B2 test failing on Windows; its cause
+
+- **The new reviewer chat (17:30):** "H-2 v81 takeover confirmed." At `13824a60`; ready for T050's evidence.
+- **The local runner's report** (`cee59970`, pushed by the owner):
+  `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T050.md`
+  (SHA-256 `da2fb2aeac4731808073b22a2472132522edb73996c41b9cf0fdd7cd078e4608`). **RESULT: STOP at step 5.** Steps
+  1 to 3 as expected (rulebook v0.10; the helper `cff66cf9`; DEV at `23e50700`; Python 3.15.2; 507 files). The
+  suite: `Ran 1311 tests in 1183.933s`; **`TESTS RUN 1311; FAILURES 1; ERRORS 0; SKIPPED 3`**, the three skips the
+  expected ones. The one failure: `test_research_release.TheOnePathAndCrcCheck.test_unsafe_names_are_refused_whole_
+  and_never_cleaned_up (members=['a\\b.txt'])`: `ZipRefused not raised`. Nothing retried; `D:\DELETE_ME\a_p_r_i_r\T050`
+  left as it stood.
+- **The cause (Claude, on Opus 5.5: the owner's rule asks for Fable for the root cause of a STOP; Fable's allowance
+  is used up; the cause is certain from Python's own source and is for the reviewer's check):** on Windows,
+  Python's `zipfile` turns every backslash in a member's name into `/`, both when it writes a ZIP and when it reads
+  one (`_sanitize_filename`, called by `ZipInfo`, when `os.sep` is a backslash). So on Windows the test's
+  `writestr('a\\b.txt')` writes `a/b.txt`, a plain relative path, and the check, which reads `member.filename`,
+  never sees a backslash; on Linux the name stays as written and the check refuses it. The raw name survives as
+  `ZipInfo.orig_filename`.
+- **What it is, and what it is not:** a defect in B2's unreviewed code (`installer\zip_check.py` and its test, commit
+  `41786ef4`), seen for the first time because B2's tests had never run on Windows. **Not B1's fix:** the fix touched
+  neither file (the check is as `41786ef4` left it). It is not unsafe on Windows as it stands: the turned name is
+  then checked by the other rules (`..\\x` becomes `../x` and is refused as escaping), but it breaks the design's
+  words that a ZIP's names are "never cleaned up".
+- **The remedy, when B2 is reworked (small):** the check reads `member.orig_filename` (the name as the ZIP holds it);
+  the test writes a raw backslash name (a `ZipInfo` whose `filename` is set after it is made), so that it refuses
+  on every system. One line of code, a few of test.
+- **Put to the owner:** whether to accept B1's fix on this evidence (1310 tests passed natively, every one of the
+  fix's own; the one failure B2's, recorded for B2's rework), or to fix it now and run the suite again.
+- Next numbers: EX_334 (Claude's); entry 1055; RAT-168; task T051.
