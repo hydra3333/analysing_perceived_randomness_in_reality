@@ -11,8 +11,8 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 12:05 (entry 1033: BUILD B1 ACCEPTED by the reviewer; H-2 v75; H-1 v83 in
-force; next B2 (S7) on the owner's code GO).
+**Last updated:** 12 December 2026, 12:40 (entry 1034: B2 coded but ON HOLD: the owner found the receiver's
+"PC's own Python" rule departs from his entry 934; both AIs review the design for the like; Claude on Fable).
 
 ## For the owner: NOW
 
@@ -118,4 +118,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1034; RAT-167; task T050 (B1 accepted, 1033; B2 on the owner's GO; H-1 v83).
+Next: EX_334 (Claude's); entry 1035; RAT-167; task T050 (B2 ON HOLD, 1034: both AIs review the design).

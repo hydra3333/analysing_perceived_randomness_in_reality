@@ -21858,3 +21858,40 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   documents in force at their current versions and the index in force; the proof; B1's acceptance; what B2 owes;
   what happens next), the handovers row, the numbers, the blurb's NOW. H-1 v82 is history.
 - Next numbers: EX_334 (Claude's); entry 1034; RAT-167; task T050.
+
+## 1034. 12 December 2026, 12:40 - B2 ON HOLD: the owner finds a deviation from his entry 934; both AIs to review
+
+- **B2 coded on Opus 5.5 after the owner's GO (11:52, "code all in one go"), NOT submitted for review:** four
+  commits on main: `a67db2a2` (the results reader loads numpy only when a view is built), `41786ef4` (Make_Release,
+  the release's layout and own check, the backup ZIP check), `9aba7980` (the receiver, the planner moved, the copies,
+  the start programs, 40 tests), `040531a2` (the manual's section 11, the reviewer's O1 and O3 wording). Whole cloud
+  suite at `040531a2`: 1308 tests OK, 7 skipped. **They will change; the reviewer is asked not to read them yet.**
+- **The owner (12:26, 12:30)** asked why the receiver must run on the PC's own Python with the standard library
+  only, and objected: as he understood what was discussed and agreed, for a new tree he creates and fills `.venv`
+  by hand as part of the initial process; a single small bit may use the global Python; the rest of the install
+  uses the newly created `.venv`; an existing tree already has its `.venv`. "I suggest you go back and look at
+  what I thought we had discussed and agreed."
+- **What the record shows (Claude, checked against the files): he is right.**
+  - Entry 934 (his decision, 10 December 16:03): an out-of-date Python or packages stops the install; the four
+    environment scripts are put in; he rebuilds `.venv` and restarts the installer. Claude's agreement there: "the
+    installer runs with the tree's own Python". The baseline v1.0 and v1.1 (RAT-160, RAT-161) say the same in REQ-21.
+  - The reviewer asked two narrow things: its baseline v0.1 review ("diagnostics and recovery usable without the
+    target's working venv") and SK-03 ("one explicit standard-library preflight/resume path ... available without
+    a working target venv").
+  - Claude's skeleton v0.2, rule R4 (entry 947), widened them to the whole receiving program "run from a release
+    with the PC's Python". The baseline v1.2 (entry 965) then added to REQ-21 "The installer and the copy run
+    without the tree's `.venv`", under RAT-162, though it is none of the consequences the owner said YES to (entry
+    961) and was not named among the frame's departures. It carried into the frame (section 3, points 7 and 8), S7
+    (sections 2 and 3), S1 (section 4) and the baseline v1.3; both AIs passed it; RAT-163 ratified it without its
+    ever being put to him as a change to entry 934.
+  - **The fault is Claude's** (the widening, and a sentence in a requirements baseline not marked as a change);
+    neither AI caught it. To serve it, Claude had also changed an engine file (`a67db2a2`).
+- **Claude's proposed correction (not yet decided by the owner):** the PC's own Python does only the release's own
+  check, the check of the target, and the environment's check and pause; everything after runs on the tree's own
+  `.venv` Python, running the release's receiver code (never the tree's own code, never a backup's);
+  `Copy_From_Backup --check` borrows a named tree's `.venv` (detail open); `a67db2a2` reversed, so no engine change
+  and no second DEV SAME proof; S7 v0.7 and REQ-21 corrected, for the reviewer and his ratification.
+- **The owner's direction (12:34):** he switched Claude to Fable 5.2 "to stop now review the skeleton and design for
+  other omissions of this nature", and had Claude write a block asking the reviewer to make the same review
+  independently (relayed). B2 is on hold until then.
+- Next numbers: EX_334 (Claude's); entry 1035; RAT-167; task T050.
