@@ -11,8 +11,8 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 00:55 (entry 1031: the reissued design documents passed; the baseline v1.3 and a
-new index in `doc/`; H-2 v74; next the DEV SAME proof on the owner's GO; H-1 v82 in force).
+**Last updated:** 12 December 2026, 11:45 (entry 1032: the DEV SAME proof PASS, `RESULT: SAME`; B1's acceptance by
+the reviewer next; H-2 v74; H-1 v82 in force).
 
 ## For the owner: NOW
 
@@ -31,8 +31,8 @@ new index in `doc/`; H-2 v74; next the DEV SAME proof on the owner's GO; H-1 v82
     CONDITIONAL PASS (B2-B01 to B2-B08, entry 1018), corrected (entries 1019, 1020), focused recheck (entry 1022):
     B2-B01/02/03/05/07 PASS; the remainders made (entry 1023); **REVIEW PASS, batch 2 CLOSED** (entry 1024; W2-N01
     made); **TASK_T049 r3 PASSED** (entry 1026: 1268 tests on Windows, Python 3.15.2) and accepted (entry 1027);
-    batch 2's testing complete. The RAT-164 documents reissued and passed (entries 1029, 1031). **Next: the
-    full DEV SAME proof (RAT-166), seven steps, each on your GO** (entry 1028); then B1's acceptance.
+    batch 2's testing complete. The RAT-164 documents reissued and passed (entries 1029, 1031). **The full DEV SAME
+    proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **Next: B1's acceptance by the reviewer.**
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
