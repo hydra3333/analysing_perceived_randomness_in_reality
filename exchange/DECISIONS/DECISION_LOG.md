@@ -22194,3 +22194,55 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - No code or candidate changed. Code stays ON HOLD until his explicit go for coding.
 - Next: the reviewer's handover, if it wishes to refresh it after these decisions; then step 2e (the amendments).
 - Next numbers: EX_334 (Claude's); entry 1046; RAT-167; task T050.
+
+## 1046. 12 December 2026, 15:08 to 15:25 - step 2e: the list of differences v0.2 and the seven candidates r1; H-2 v79
+
+- **The owner (15:08):** "yes", to Claude's question whether to start step 2e once the reviewer's handover was up to
+  date. **The reviewer's H-2 v79** is on main (`2a765ea0`, blurb `a02f615c`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v79_20261212.md`
+  (SHA-256 `5f4643b697371e0d817742ec6107e689b176620a0c6f8b6f24a4b95404103f4e`) and its blurb
+  (SHA-256 `aaf1480550e078e3863d8d618397ce5d681341c636aaa482df00d837d8a1c913`),
+  ratified as committed (RAT-153); H-2 v78 is history. The drafts were written in Claude's workspace from 15:09
+  and committed only after it was on main.
+- **Written on Opus 5.5** (the reviewer is asked for extra vigilance), each a new file beside the one it amends,
+  which stays unchanged as the record; each changed place says "(RAT-167 r1)" (SHA-256):
+  - the list of differences v0.2:
+    `Claude_RAT167_List_Of_Differences_v0_2_20261212.md`
+    (`f0e73d097eaf3b559fb431b55221190672067abbc95c39e2579fa86d0ca17821`);
+  - S7 v0.7 r1:
+    `Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r1_20261212.md`
+    (`e7e1863b82d9e50b52bd9e0a10d84f8e370b2ad85440f624b3e6957c3347c3c9`);
+  - the baseline v1.4 candidate r1:
+    `Predictive_Randomness_Integrated_Requirements_Baseline_v1_4_CANDIDATE_r1_20261212.md`
+    (`b477a74d20c871fd1ea22046f073f37033a0992945647aff03a9a965b2aef150`);
+  - the frame v0.9 candidate r1:
+    `Claude_Integrated_Design_Simple_Frame_v0_9_CANDIDATE_r1_20261212.md`
+    (`83f3c24fd1c958a75a4c099af422720d5028432409dd0bbee3b27ab9d258c1d3`);
+  - S1 v0.7 candidate r1:
+    `Claude_Integrated_Design_S1_Start_And_Installed_Record_v0_7_CANDIDATE_r1_20261212.md`
+    (`9ee79f445d2915df220d30d9df2c8004c2ab2537c02bc3c54bffff265fdf26eb`);
+  - S6 v0.5 candidate r1:
+    `Claude_Integrated_Design_S6_Settings_Names_Backups_Environment_v0_5_CANDIDATE_r1_20261212.md`
+    (`a6424343f80ae27d580ec1e26e229375098733d6e6b98a488317f3e87f728768`);
+  - S8 v0.7 candidate r1:
+    `Claude_Integrated_Design_S8_Messages_First_Install_Build_Tests_v0_7_CANDIDATE_r1_20261212.md`
+    (`9e87f385a856219339d408d05f093dffb1b04c6f5b21aae8948477754727fe28`);
+  - the cross-check v0.6 candidate r1:
+    `Claude_Integrated_Design_Final_Cross_Check_v0_6_CANDIDATE_r1_20261212.md`
+    (`60047571ac9a9e118fe3484b25c79ac45218302e9a88c823cf410f819a0fbf8d`).
+- **What they carry:** every finding of the reviewer's review of the candidates (R167-B01 to B04, C01, C02; its
+  file of 14:32, relayed, not committed), with Claude's correction to R167-B02 (4) (entry 1044: stage 2's failed
+  recheck refuses, changes nothing, names no backup, never pauses; it may come at step 1 or under the lock at step
+  3); the owner's P1 to P4 (entry 1045): the BAT principle, the launchers (six files in the pause), the engine's
+  list and the cold read in place of a second proof (a one-off exception to the manual's section 6.3), and B1's fix
+  as its own stage (with `a67db2a2` reversed; B2's files touched only where they name what it removes); and one
+  rule for "at the list" throughout. **The list v0.2** amends lines 1, 2, 6 to 13 and 16, adds lines 17 to 20
+  (section D), and corrects the old section D (now E): only lines 1 and 5 corrected unmarked sentences of v1.2.
+- **Checked by Claude:** each draft against its candidate line by line; no stale "four environment pairs", "every
+  BAT has a Python program", "no program builds a `.venv`", "exactly the list" or "warns or stops as fits" left
+  outside a marked history; ASCII, CRLF, new lines within 120 characters (tables and titles excepted). S2 to S5 are
+  unchanged.
+- No code changed. Code stays ON HOLD until the owner's explicit go for coding (B1's fix first).
+- Next: the reviewer's focused confirmation of the list v0.2 and the seven candidates r1; then the owner's approval
+  of the list and RAT-167.
+- Next numbers: EX_334 (Claude's); entry 1047; RAT-167; task T050.

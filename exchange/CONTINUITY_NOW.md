@@ -11,9 +11,9 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 15:05 (entry 1045: the RAT-167 candidates written (1041); the reviewer's
-review, CONDITIONAL CONCURRENCE; the BAT rule reopened and decided, P1 to P4 (1042 to 1045); the B1 fix first;
-H-1 v85, H-2 v78; step 2e next; no code before his go for coding).
+**Last updated:** 12 December 2026, 15:25 (entry 1046: step 2e drafted, the list of differences v0.2 and the
+seven candidates r1, for the reviewer's focused confirmation; the BAT rule and B1's fix first decided (1045);
+H-1 v85, H-2 v79; no code before his go for coding).
 
 ## For the owner: NOW
 
@@ -36,7 +36,7 @@ H-1 v85, H-2 v78; step 2e next; no code before his go for coding).
     proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **BUILD B1 ACCEPTED** (entry 1033).
     **B2 coded (four commits, not reviewed) and ON HOLD** (entries 1034 to 1036): the receiver's Python rule departs
     from the owner's entry 934; corrected by his decision. The RAT-167 candidates are written (1041) and under
-    review by turns; the BAT rule decided (1045), its B1 fix to come first, reviewed on its own. No code yet.
+    review by turns: the BAT rule decided (1045), B1's fix first; step 2e drafts written (1046). No code yet.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -82,12 +82,12 @@ H-1 v85, H-2 v78; step 2e next; no code before his go for coding).
   (SHA-256 `41ac9dd25ebe31342400c48002bcf402325aae157d7ef6ed287b16a9b80122b6`) and its blurb beside it
   (SHA-256 `9fbea10e1952d7cc6e35f4fa04e45c56f76b731de01d73c55b00c003df991a16`).
   H-1 v84 (entry 1036) and earlier are history.
-- **For the reviewer: H-2 v78** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `69617176` and `1b3e37dd`, recorded by Claude in entry 1044):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v78_20261212.md`
-  (SHA-256 `124f6ccb8cd9316cf81b015b409decf7228697b0118f4616ed6f7ed2a86d76f5`) and its blurb beside it
-  (SHA-256 `828c068fa1b05bff94dc0308b7ef273bb6345f1f21867fd253db9ab6438955e0`).
-  H-2 v77 (entry 1037) and earlier are history, kept unchanged.
+- **For the reviewer: H-2 v79** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `2a765ea0` and `a02f615c`, recorded by Claude in entry 1046):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v79_20261212.md`
+  (SHA-256 `5f4643b697371e0d817742ec6107e689b176620a0c6f8b6f24a4b95404103f4e`) and its blurb beside it
+  (SHA-256 `aaf1480550e078e3863d8d618397ce5d681341c636aaa482df00d837d8a1c913`).
+  H-2 v78 (entry 1044) and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -122,4 +122,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1046; RAT-167; task T050 (P1-P4 decided 1045; B1 fix first; step 2e next).
+Next: EX_334 (Claude's); entry 1047; RAT-167; task T050 (step 2e drafts 1046: the reviewer confirms; code ON HOLD).
