@@ -12,8 +12,8 @@ the page cut down on 1 December is beside it. Nothing was dropped: every live ob
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
 **Last updated:** 12 December 2026, 16:10 (entry 1047: step 2e drafted (1046) and the reviewer's three small
-clarifications made (list v0.3; S7, frame, S8, cross-check r2), for its confirmation; the BAT rule and B1's fix first decided (1045);
-H-1 v85, H-2 v79; no code before his go for coding).
+clarifications made (list v0.3; S7, frame, S8, cross-check r2), for its confirmation; the BAT rule and B1's
+fix first decided (1045); H-1 v85, H-2 v79; no code before his go for coding).
 
 ## For the owner: NOW
 
