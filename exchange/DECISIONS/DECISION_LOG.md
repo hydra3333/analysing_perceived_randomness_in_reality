@@ -22902,3 +22902,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   from step 0 in a fresh `D:\DELETE_ME\a_p_r_i_r_B3` (the owner deleting the present one).
 - Next: the owner's decision on the correction.
 - Next numbers: EX_334 (Claude's); entry 1075; RAT-169; task T052.
+
+## 1075. 13 December 2026, 09:31 - THE B2 CORRECTION AFTER B3'S STOP (`6309eaa0`); S7 v0.7 r5; THE LIST v0.6
+
+- **The owner (09:28): yes to "A new release, and B3 again from step 0. You delete the present
+  `D:\DELETE_ME\a_p_r_i_r_B3` first."** Claude read it as the GO for the whole correction of entry 1074 (a new
+  release helps only with the fix in), and said so.
+- **Done, commit `6309eaa0`:** `receiver.find_target` takes a folder as paused when it holds only what the pause put
+  in, the settings and `.venv`, and `transitory_data` (`DEPENDENCY_RECORD_FOLDER`, where the dependency script writes
+  its record); anything else still refuses. The pause's sixth instruction: run the command again in a NEW command
+  window. Tests: the owner's stand-in at the pause now writes the record as the real script does, so every fresh-tree
+  test resumes through it; a new test (a paused folder with the record resumes; another file refuses) fails without
+  the fix. Manual 11.2; `exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r5_20261213.md`
+  ("(RAT-169)"); `exchange/Claude_RAT169_List_Of_Differences_v0_6_20261213.md` (lines 26, 27). Targeted tests: 90 OK.
+- **The new INFRA flag's expected fingerprints** (the engine unchanged; the root files change with the manual, the
+  installer with the receiver): engine `54d96102c60b`, updater `643fb965d5b3`, reporting `27c95da6a476`, root files
+  `0cc98afb8bf6`, installer `b38a31863d2a`.
+- **Next:** the reviewer's focused check of `6309eaa0` and the two papers; the owner's approval of lines 26 and 27
+  (RAT-169); then, on his authority: `Make_Installable.bat INFRA` in DEV (the file committed by name), the present B3
+  folder deleted, and B3 again from step 0 with a new release.
+- Next numbers: EX_334 (Claude's); entry 1076; RAT-169; task T052.
