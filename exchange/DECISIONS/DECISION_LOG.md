@@ -22707,3 +22707,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
      stock-take; Python 3.15.3 (his choice at a gate).
 - Next: the owner's ratification of RAT-168.
 - Next numbers: EX_334 (Claude's); entry 1065; RAT-168; task T051.
+
+## 1065. 12 December 2026, 22:58 - RAT-168 RATIFIED; THE BASELINE v1.4 r1 AND THE INDEX PUBLISHED; TASK_T051 WRITTEN; H-1 v93
+
+- **A correction to entry 1064:** its heading's time, 22:55, should read 22:50 (the clock read after it was written).
+- **The owner (22:51): "yes ratify RAT-168".** He approves the list of differences v0.5
+  (`exchange/Claude_RAT168_List_Of_Differences_v0_5_20261212.md`, lines 21 to 25) and ratifies S7 v0.7 r4 and the
+  baseline v1.4 r1 (the reviewer's PASS, entry 1064). **RAT-168.**
+- **Published into `doc/`:** `doc/Predictive_Randomness_Integrated_Requirements_Baseline_v1_4_r1.md` (the candidate
+  with only its title's status words and its first paragraph changed; v1.4 stays as history) and **the index in
+  force** `doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT168.md` (S7 v0.7 r4, the list
+  v0.5, the baseline v1.4 r1, with blobs and SHA-256; the sequence of entry 1064). The RAT-167 index stays as history.
+- **TASK_T051 written:** `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T051.md`, TASK_T050's steps with its own
+  folder: DEV's whole suite at `d4b9b079` on Windows with DEV's Python 3.15.2 (borrowed, on his GO), 507 files, 1333
+  tests, exactly one skip expected (the POSIX-only permission test), about 25 minutes; the T050 raw-backslash ZIP
+  case among the tests. Nothing runs without his GO.
+- **Claude's handover refreshed** (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v93.md`
+  (SHA-256 `c38685605ce6cb35cbf911cf49f854fb402771ffa493017830625fa2b24c523c`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v93_introductory_blurb.md`
+  (SHA-256 `0f764b2dbf5c0c9ebcd9c6bf883621b26f02efcc1443d5a2706c48d01e68e202`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6 (the
+  PASS, RAT-168, T051), the handovers row, the numbers, the blurb's NOW. H-1
+  v92 is history.
+- Next: the owner's GO for TASK_T051; its report reviewed; B2's acceptance; the INFRA flag; B3's run sheet.
+- Next numbers: EX_334 (Claude's); entry 1066; RAT-169; task T052.
