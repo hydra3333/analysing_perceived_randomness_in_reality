@@ -22968,3 +22968,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer reads B3's results; the owner deletes `D:\DELETE_ME\a_p_r_i_r_B3` when content; then the first
   real installs, QA then PROD on the 3900X, each on its own GO (the manual's checklist, section 11.4).
 - Next numbers: EX_334 (Claude's); entry 1078; RAT-170; task T052.
+
+## 1078. 13 December 2026, 10:19 - B3 ACCEPTED; THE FIRST REAL INSTALL'S RUN SHEET (QA ON THE 3900X) v0.1
+
+- **The reviewer (relayed 10:15): "B3 PASS CONFIRMED.** All agreed operational qualification objectives met. No
+  outstanding findings." Both cosmetic observations deferred; no further development or testing before the real
+  installs. **The owner (10:18): "yes accept b3"**; `D:\DELETE_ME\a_p_r_i_r_B3` deleted by him. **B3 ACCEPTED.**
+- **A correction by Claude:** the real QA and PROD are fresh trees whose first run fetches both games live, nothing
+  carried or converted from the old trees (S8 section 2 steps 3 and 4); there is no seed to choose.
+- **The owner's choices for the first installs (10:18):** the release in `D:\DELETE_ME\a_p_r_i_r_transfer`; the new
+  trees' backups alongside the old ones (each backup's name carries its date and time).
+- **Written:** `exchange/Claude_First_Install_QA_Run_Sheet_v0_1_20261213.md`: Q1 the old QA's Scheduled Tasks disabled,
+  its `backup_root` noted, its last backup with its own `Backup.bat`, the folder renamed to `a_p_r_i_r_QA_OLD_20261213`;
+  Q2 the release; Q3 the new `T:\a_p_r_i_r_QA` through the pause and, in a new window, the hand-over; Q4 its first
+  ordinary run, both games' FIRST FILL and everything calculated, accepted by that job; Q5 the old tasks' commands
+  checked before they are enabled again. Two differences (the folders, his choices; the Scheduled Tasks' handling).
+- Next: the reviewer's review of the QA run sheet; the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1079; RAT-170; task T052.
