@@ -22462,3 +22462,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - No code changed. B2 stays ON HOLD until his coding GO.
 - Next: the reviewer's H-2 refresh; then his coding GO for B2's rework.
 - Next numbers: EX_334 (Claude's); entry 1057; RAT-168; task T051.
+
+## 1057. 12 December 2026, 19:05 to 19:40 - the owner's coding GO for B2's rework in two pieces; piece 1 coded
+
+- **The reviewer's H-2 v82** is on main (`9449dbb9`, blurb `ce29ecf8`), ratified as committed (RAT-153); H-2 v81 is
+  history. It and the owner asked Claude for an assessment of its allowance against B2 before the GO.
+- **Claude's assessment:** it cannot see the meter; B2's rework is likely somewhat less than the original B2 coding;
+  likely completable in normal roles at about 15% or more; recommended waiting for the weekly reset if within about
+  two days, else normal roles with B2 in two committed pieces and handovers after each, else Contingency A.
+- **The owner (19:15):** "21% left" (about 22% before T050: the whole B1 fix cycle cost about 1%). Claude recommended
+  normal roles in two pieces. **The reviewer concurred** (one consolidated independent B2 review after piece 2,
+  covering the earlier unreviewed B2 code too; proportionate cloud testing; one full Windows regression after the
+  review's PASS; R-037 contingencies available but inactive). **The owner (19:18): "yes in 2 pieces please as you
+  said."** The coding GO for B2's rework.
+- **Piece 1, commit `cfb38176`** (DEV, on main): the ZIP check refuses a member whose `orig_filename` differs from
+  its `filename` (a backslash turned by Python on Windows; a name cut at a NUL byte), the existing checks kept, with a
+  simulated Windows read confirming the refusal; `Make_Release` warns of a package not on DEV's list and still makes
+  the release (L2); `ENVIRONMENT_PAIRS` renamed `ENVIRONMENT_FILES` and "six environment files" in the receiver and
+  copier; tests (the ZIP test writes each name raw on every system, with NUL-byte and backslash-escape cases; an
+  extra package in `Make_Release`). Release, tree-command, installed-record and file-form tests: clean. **The
+  manual's section 11 moves to piece 2,** because it describes the two-stage behaviour piece 2 codes.
+- Next: H-1 refreshed (the checkpoint after piece 1); piece 2 (the two-stage receiver; a copy of data alone that
+  refuses; `--check` in two forms; the two skipped tests replaced; the manual's section 11); then the reviewer's
+  one consolidated B2 review.
+- Next numbers: EX_334 (Claude's); entry 1058; RAT-168; task T051.
