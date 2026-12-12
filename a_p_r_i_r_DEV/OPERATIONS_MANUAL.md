@@ -971,22 +971,23 @@ Python, and only when that environment is ready; stage 1 starts it for you. You 
    held back; a method nobody can vouch for refuses the install (nothing deleted). Statuses follow the release: its
    retired method is retired here from this tree's next draw, with the release's reason; its active method retired
    here is reinstated; the same in both is left untouched, with its own reason.
-5. It verifies the tree against its installed record (written only if it changes), and (an established tree with
-   results) runs the tree's own job
+5. It verifies the tree against the installed record it is to have, then writes that record (only if it changes),
+   and (an established tree with results) runs the tree's own job
    without fetching, under its lock. A fresh tree gets no job: your first ordinary `Run_Research.bat`.
 
 An older release than the tree last applied needs `--older`. The same release again does only what is left. A failure
 after a change keeps the lock (exit 7), and so does a tree's job that cannot be started after the change. Do not
 press Ctrl+C during an install: it is said, and the receiver goes on waiting for the tree's job. A refusal names the
-fault, then numbered steps for the whole install with a complete example command.
+fault, then numbered steps for the whole install with a complete example command (if Python or a start file is
+missing, or Python is too old, the refusal names its remedy and points to this section instead).
 
 ### 11.3 Copy_From_Backup
 
 From any unpacked release, `Copy_From_Backup.bat <backup.zip> <target> data|software|both [--show] [--older]`, or
 `--check <backup.zip> [<tree>]` (Appendix A). It runs in the same two stages as `Install_Release` (11.2). Stage 1,
 on this PC's own Python, checks the backup's paths and CRCs and unpacks it ONCE, into a new folder beside the release
-folder (`STAGED_...`), which both stages use and which is removed when the command ends, whatever its outcome (only
-an abnormal end, such as the PC stopping, can leave it: then delete it). It checks the backup's role and the scope,
+folder (`STAGED_...`, made by this command for itself), which both stages use and which is removed when the command
+ends, whatever its outcome; if it cannot be removed, the command says so and names it for you to delete. It checks the backup's role and the scope,
 its software against the installed record it carries, the target, `--older` for software, and the target's
 environment. Stage 2, on the target's own `.venv` Python, checks everything again but the ZIP itself, the backup's
 results pairs and records among them, and works the plan out again under the lock. No code from the backup is run.
@@ -1262,7 +1263,8 @@ Copy_From_Backup.bat backup.zip target_folder data|software|both [--show] [--old
 Copy_From_Backup.bat --check backup.zip [tree_folder]
 
   Copies from a backup into a tree, as section 11.3's table allows, in two stages as Install_Release.bat;
-  the backup is unpacked once, beside the release folder (STAGED_...), and removed when the command ends.
+  the backup is unpacked once, beside the release folder (STAGED_...), and removed when the command ends
+  (if it cannot be, it is named for you to delete).
   A copy of data alone never pauses: a tree whose .venv is not at its own list is refused with
   instructions.
   --show     The plan only; nothing of the tree is written.

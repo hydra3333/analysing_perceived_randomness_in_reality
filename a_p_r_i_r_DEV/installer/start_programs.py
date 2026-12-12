@@ -10,7 +10,7 @@ What this file is for
     check-only forms (Install_Release --check; Copy_From_Backup --check <backup> [<tree>]) change nothing.
 
 Which part of the design it carries out
-    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md section 2 (steps 1 to 3 and
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r4_20261212.md section 2 (steps 1 to 3 and
     check-only), with sections 3 to 5 through the receiver.
 
 Which of the project's own modules it uses
@@ -57,13 +57,18 @@ INSTALL_STEPS = r"""HOW TO INSTALL A RELEASE (the manual, section 11.2):
   6. If it ends NOT FINISHED (exit 6), do the environment steps it gives, then run step 5 again.
   7. Install_Release.bat --check only checks the unpacked release; it changes nothing."""
 COPY_STEPS = r"""HOW TO COPY FROM A BACKUP (the manual, section 11.3):
-  1. Use an unpacked release (normally the latest approved), unpacked whole into a new folder outside every tree.
+  1. Use an unpacked release: normally the latest approved, made in DEV by Make_Release.bat and kept in this PC's
+     transfer folder, unpacked whole into a new folder outside every tree.
   2. Choose the backup ZIP (ROLE_PC_date_time_why.zip, in a backup folder; not a release ZIP) and the scope:
      data (a PROD's or a QA's into DEV, a PROD's into a QA), software (a PROD's into a QA), or both (a PROD's into
      a QA, or into a PROD or an empty _PROD folder). Nothing of the target may be running.
   3. In a command window in the unpacked release folder (for example D:\transfer\RELEASE_3900X_20261215_203000),
-     look at the backup first (it changes nothing), giving full paths:
+     look at the backup first (it changes nothing), giving full paths; with a tree named, its .venv checks the pairs:
        Copy_From_Backup.bat --check T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_job.zip T:\a_p_r_i_r_QA
+     or, with no healthy tree (for a restore), the backup alone (its pairs are then not checked):
+       Copy_From_Backup.bat --check T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_job.zip
+     If the pair check is "not completed", the backup has not failed: name a tree whose .venv is ready, or rebuild
+     that tree's .venv with its own environment scripts.
   4. See the plan:
        Copy_From_Backup.bat T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_job.zip T:\a_p_r_i_r_QA data --show
   5. Then the same command without --show (the target is backed up first). Add --older only to copy older data or

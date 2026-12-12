@@ -34,7 +34,7 @@ What this file is for
     refuses nothing on that account and changes nothing (the restore and seed checklists use it).
 
 Which part of the design it carries out
-    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md sections 2 (check-only) and
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r4_20261212.md sections 2 (check-only) and
     5; the common contract of section 3; REQ-25, Z07, SF-B03.
 
 Which of the project's own modules it uses
@@ -60,6 +60,7 @@ import csv
 import os
 import re
 import shutil
+import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -83,6 +84,8 @@ GAME_FOLDERS = (lists.VARIANTS_FOLDER, 'ov1')
 MARKER = f'{lists.RESEARCH_FOLDER}/{code_identity.STORED_NAME}'
 # The prefix of the folder a backup is staged into, beside the release.
 STAGED_PREFIX = 'STAGED_'
+# The folder inside it that holds the unpacked backup.
+UNPACKED = 'backup'
 # A game's results file in a tree, as research.reader names it (SOURCE_FOLDER/MASTER_NAME; a test keeps them equal),
 # read here as plain text for a backup's facts (S6 section 3), without the reader.
 RESULTS_FILE = 'source_data/{game_id}_results_master.csv'
@@ -296,25 +299,32 @@ def describe_backup(staged: Path, zip_path: Path, say) -> None:
 
 
 @contextmanager
-def staged_backup(release, zip_path: Path):
+def staged_backup(release, zip_path: Path, say=say_line):
     """Stage 1's one extraction of a backup (RAT-168): the path-and-CRC check, then the whole backup unpacked into
-    ONE new folder beside the release folder (STAGED_<the backup's name>; not inside it, whose own check refuses an
-    unlisted file), shared with stage 2 and removed when the command ends, whatever its outcome. An abnormal end
-    (the PC stopping) may leave it: it is yours to delete. Yields the folder. Refuses (zip_check.ZipRefused) or
-    raises OSError, the partial folder removed."""
-    folder = zip_check.new_folder_beside(release.root.parent, STAGED_PREFIX + Path(zip_path).stem)
+    UNPACKED inside a folder this command creates for itself, beside the release folder (STAGED_<the backup's
+    name>_<unique>, made in one step so that it is never another command's; not inside the release folder, whose own
+    check refuses an unlisted file). Shared with stage 2. When the command ends, whatever its outcome, the folder it
+    created, and nothing else, is removed once; if that fails, it is said, with the folder's path, for the owner to
+    delete (the outcome is unchanged; nothing is retried). Yields the unpacked backup. Refuses (zip_check.ZipRefused)
+    or raises OSError."""
+    owned = Path(tempfile.mkdtemp(prefix=f'{STAGED_PREFIX}{Path(zip_path).stem}_', dir=release.root.parent))
     try:
-        yield zip_check.stage_backup(zip_path, folder)
+        yield zip_check.stage_backup(zip_path, owned / UNPACKED)
     finally:
-        shutil.rmtree(folder, ignore_errors=True)
+        try:
+            shutil.rmtree(owned)
+            say(f'The backup\'s extraction {owned} was removed.')
+        except OSError as fault:
+            say(f'WARNING: the backup\'s extraction {owned} could not be removed ({type(fault).__name__}: {fault}). '
+                f'Delete it when nothing uses it; nothing else is affected.')
 
 
 def staged_for_stage_two(release, given: str) -> Path:
-    """Stage 2's staged backup: only a folder that stage 1 made, beside its own release and named as stage 1 names
-    it (STAGED_...); stage 2 does not check or unpack the ZIP again (RAT-168). Refuses (Refused)."""
+    """Stage 2's staged backup: only stage 1's extraction, UNPACKED inside a STAGED_ folder beside its own release;
+    stage 2 does not check or unpack the ZIP again (RAT-168). Refuses (Refused)."""
     folder = Path(given)
-    if not (folder.is_dir() and folder.name.startswith(STAGED_PREFIX)
-            and os.path.realpath(folder.parent) == os.path.realpath(release.root.parent)):
+    if not (folder.is_dir() and folder.name == UNPACKED and folder.parent.name.startswith(STAGED_PREFIX)
+            and os.path.realpath(folder.parent.parent) == os.path.realpath(release.root.parent)):
         raise Refused(f'{given} is not a staged backup made by stage 1 beside this release. Stage 2 is started only '
                       f'by the start program\'s stage 1: run Copy_From_Backup.bat as the steps below say.')
     return folder
@@ -328,7 +338,7 @@ def check_only(release, zip_path: Path, say=say_line, tree: Path | None = None, 
     Changes nothing (the extraction is removed at the end). Returns 0, or 2 if the ZIP fails its check."""
     say(f'CHECK OF A BACKUP - {zip_path} (with the release {release.name})')
     try:
-        with staged_backup(release, zip_path) as staged:
+        with staged_backup(release, zip_path, say) as staged:
             say('  the path-and-CRC check: passed.')
             describe_backup(staged, zip_path, say)
             if tree is None:
@@ -348,8 +358,8 @@ def check_only(release, zip_path: Path, say=say_line, tree: Path | None = None, 
     except (zip_check.ZipRefused, OSError) as fault:
         say(f'REFUSED: {fault}')
         return EXIT_REFUSED
-    say('Nothing was changed (the backup\'s extraction was removed). Compare what it shows with what you expect, and '
-        'with the tree you would replace. No check says whether the backup\'s stored calculations are current.')
+    say('Nothing was changed. Compare what it shows with what you expect, and with the tree you would replace. No '
+        'check says whether the backup\'s stored calculations are current.')
     return EXIT_DONE
 
 
@@ -379,7 +389,7 @@ def copy_stage_one(release, zip_path: Path, folder: Path, scope: str, show: bool
     say(f'COPY FROM BACKUP - START - {moment.strftime("%Y-%m-%d %H:%M")} - {scope} of {zip_path} into {folder} '
         f'(stage 1, this PC\'s own Python)')
     try:
-        with staged_backup(release, zip_path) as staged:
+        with staged_backup(release, zip_path, say) as staged:
             say(f'The backup passed the path-and-CRC check and was unpacked into {staged} (removed when this command '
                 f'ends; no code from it is run).')
             code = copy_from_staged(release, staged, zip_path, folder, scope, show, older, moment, say, ask, backup,
@@ -472,7 +482,10 @@ def plan_copy(staged: Path, folder: Path, scope: str, older: bool, ask, holding_
     lines = ['THE PLAN:', f'  source: a {source_role} backup, staged at {staged}',
              f'  target: {target.folder}: {target.kind}']
     old = []
-    if not target.fresh:
+    if target.fresh:
+        lines.append('  last draws in the backup: ' + '; '.join(f'{game} {draw}' for game, draw in
+                                                                receiver.last_draws(staged).items()))
+    else:
         mine, theirs = receiver.last_draws(staged), receiver.last_draws(target.folder)
         lines.append('  last draws: ' + '; '.join(f'{game} backup {mine[game]}, tree {theirs[game]}' for game in GAMES))
         lines += [f'  DIFFERS: {line}' for line in same_draw_differences(staged, target.folder)]
@@ -571,11 +584,11 @@ def plan_lines(staged: Path, target, scope: str) -> list:
                      'installed record are replaced by the backup\'s; one line naming the backup is added to the '
                      'record (a trusted snapshot, not an approval: DEV\'s next release has the last word).')
     if scope == SOFTWARE:
-        same = code_identity.infrastructure_fingerprint(staged) == code_identity.infrastructure_fingerprint(
-            target.folder)
-        lines.append('  calculated again: ' + ('the stored work is judged by the ordinary checks (the engine is the '
-                                               'same).' if same else 'everything, in both games (the arriving engine '
-                                                                     'differs from the tree\'s).'))
+        same = code_identity.infrastructure_fingerprint(staged) == code_identity.stored_fingerprint(target.folder)
+        lines.append('  calculated again: ' + ('the stored work is judged by the ordinary checks (the arriving engine '
+                                               'is the one the tree\'s stored work was made with).' if same else
+                                               'everything, in both games (the arriving engine differs from the one '
+                                               'the tree\'s stored work was made with).'))
     if scope in (DATA, BOTH):
         engine_after = (code_identity.infrastructure_fingerprint(staged) if scope == BOTH
                         else code_identity.infrastructure_fingerprint(target.folder))
@@ -613,8 +626,9 @@ def copy_data(staged: Path, target: Path) -> list:
 
 
 def copy_software(staged: Path, target: Path, zip_name: str) -> dict:
-    """Replace the target's software by the source's: src whole, then the root files last; then write the
-    installed record, the source's with one line naming the backup. Returns the record written."""
+    """Replace the target's software by the source's: src whole, then the root files last. Returns the installed
+    record the tree is to have, the source's with one line naming the backup; the caller verifies the tree against
+    it, then writes it (S7 step 6: verify, then write)."""
     if (target / 'src').exists():
         shutil.rmtree(target / 'src')
     for relative in files_under(staged / 'src'):
@@ -626,7 +640,6 @@ def copy_software(staged: Path, target: Path, zip_name: str) -> dict:
             (target / name).unlink()
     record = dict(record_of_backup(staged))
     record['copied_from_backup'] = zip_name
-    installed_record.write_record(target, record)
     return record
 
 
@@ -662,6 +675,7 @@ def carry_out_copy(staged: Path, zip_name: str, folder: Path, scope: str, older:
             found = installed_record.differences(target.folder, record)
             if found:
                 raise receiver.Failed(f'after the copy the software differs from its record: {"; ".join(found)}')
+            installed_record.write_record(target.folder, record)
         if scope in (DATA, BOTH):
             copied = copy_data(staged, target.folder)
             wrong = planner.differing(staged, target.folder, copied)

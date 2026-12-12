@@ -457,6 +457,17 @@ class InstallingARelease(ReleaseCase):
             settings.pc_name(), MOMENT))
         self.assertEqual(self.jobs, [])
 
+    def test_the_tree_is_verified_against_the_record_it_is_to_have_before_the_record_is_written(self):
+        dev = self.dev()
+        folder = self.fresh_tree(self.release(dev))
+        fx.write_results(folder, GAME, fx.LAST_AT_START)
+        before = installed_record.read_record(folder)
+        with mock.patch.object(installed_record, 'differences', lambda tree, record: ['planted difference']):
+            code, said = self.receive(self.release(dev, moment=LATER), folder)
+        self.assertEqual(code, receiver.EXIT_FAILED, said)
+        self.assertTrue(any('the installed record it is to have: planted difference' in line for line in said), said)
+        self.assertEqual(installed_record.read_record(folder), before, 'the record is not written before it is verified')
+
     def test_a_job_that_cannot_be_started_after_the_change_keeps_the_lock_and_names_the_backup(self):
         dev = self.dev()
         folder = self.fresh_tree(self.release(dev))
@@ -724,9 +735,30 @@ class CopyingFromABackup(ReleaseCase):
             code, said = self.copy(release, zip_path, qa, 'data')
         self.assertEqual(code, 0, said)
         self.assertEqual(len(unpacked), 2, 'one extraction per command, shared by both stages')
-        self.assertTrue(all(staged.name.startswith('STAGED_') for staged in self.staged_seen), self.staged_seen)
+        self.assertTrue(all(staged.name == copying.UNPACKED and staged.parent.name.startswith('STAGED_')
+                            for staged in self.staged_seen), self.staged_seen)
+        self.assertTrue(any(line.startswith('The backup\'s extraction') and line.endswith('was removed.')
+                            for line in said), said)
         self.assertEqual(self.beside_release(release), before, 'the extraction is removed when the command ends')
         self.assertEqual(len(self.jobs), 1)
+
+    def test_the_extraction_folder_is_this_commands_own_and_a_failed_removal_is_said(self):
+        release = self.release(self.dev())
+        _, zip_path = self.prod_with_work(release)
+        theirs = release.root.parent / f'STAGED_{zip_path.stem}'
+        theirs.mkdir()
+        (theirs / 'kept.txt').write_bytes(b'another command\'s\r\n')
+        said = []
+        with mock.patch.object(copying.shutil, 'rmtree', side_effect=OSError('in use')):
+            self.assertEqual(copying.check_only(release, zip_path, said.append), 0)
+        self.assertTrue((theirs / 'kept.txt').is_file(), 'a folder this command did not create is never removed')
+        left = [line for line in said if line.startswith('WARNING: the backup\'s extraction')]
+        self.assertEqual(len(left), 1, said)
+        self.assertIn('could not be removed', left[0])
+        self.assertFalse(any('was removed' in line for line in said), said)
+        leftover = Path(left[0].split('extraction ', 1)[1].split(' could not', 1)[0])
+        self.assertTrue(leftover.is_dir() and leftover.name.startswith(f'STAGED_{zip_path.stem}_'), leftover)
+        shutil.rmtree(leftover)
 
     def test_stage_two_takes_only_stage_ones_extraction_beside_its_own_release(self):
         release = self.release(self.dev())
@@ -922,7 +954,7 @@ class CopyingFromABackup(ReleaseCase):
         fx.write_results(qa, GAME, fx.LAST_AT_START)
         before = fx.files_under(qa)
         said = []
-        with copying.staged_backup(release, zip_path) as staged:
+        with copying.staged_backup(release, zip_path, said.append) as staged:
             code = copying.copy_from_backup(release, str(staged), zip_path, qa, 'software', False, False, LATER,
                                             say=said.append, ask=environment_otherwise, run_job=self.run_job)
         self.assertEqual(code, receiver.EXIT_REFUSED, said)

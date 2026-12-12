@@ -26,7 +26,7 @@ What this file is for
     by what stage 2 runs.
 
 Which part of the design it carries out
-    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md sections 3 and 4; S1 section
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r4_20261212.md sections 3 and 4; S1 section
     4 (the installed record, written only here); S5 (statuses changed by its code, under this lock, after this
     backup); S6 (the backup code, the settings, the list read as data); S8 section 1 (the exit codes 2, 6 and 7).
 
@@ -635,11 +635,12 @@ def carry_out(release: Release, folder: Path, older: bool, shown: InstallPlan, m
         planner.apply_plan(release.tree, target.folder, plan)
         said = apply_statuses(target.folder, *statuses)
         verify_install(release, target.folder, plan)
-        if record_changes:
-            installed_record.write_record(target.folder, record)
         found = installed_record.differences(target.folder, record)
         if found:
-            raise Failed(f'after the install the tree differs from its installed record: {"; ".join(found)}')
+            raise Failed(f'after the install the tree differs from the installed record it is to have: '
+                         f'{"; ".join(found)}')
+        if record_changes:
+            installed_record.write_record(target.folder, record)
     except Refused as fault:
         lock.__exit__()
         say(f'REFUSED: {fault}')

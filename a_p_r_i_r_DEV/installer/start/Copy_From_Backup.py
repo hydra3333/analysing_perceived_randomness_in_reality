@@ -23,7 +23,8 @@ def main() -> int:
     code."""
     if sys.version_info[:2] < MINIMUM_PYTHON:
         print('REFUSED: this program needs Python %d.%d or later; the Python running is %s. Install the Python the '
-              'release names, then run it again. Nothing was touched.' % (MINIMUM_PYTHON + (sys.version.split()[0],)))
+              'release names, then run it again. Nothing was touched. The steps of the whole operation: the '
+              'manual, section 11.3.' % (MINIMUM_PYTHON + (sys.version.split()[0],)))
         return EXIT_REFUSED
     sys.path[:0] = [str(RELEASE), str(RELEASE / 'tree' / 'src'), str(RELEASE / 'tree' / 'src' / 'methods')]
     from research.windows_text import set_up_standard_streams
