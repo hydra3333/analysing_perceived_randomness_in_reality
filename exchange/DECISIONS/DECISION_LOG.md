@@ -22119,3 +22119,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - No code, no candidate and no record but this entry and the NOW page changed. Code stays ON HOLD.
 - Next: the reviewer's turn on the paper (step 2c); then the owner's decisions (2d).
 - Next numbers: EX_334 (Claude's); entry 1043; RAT-167; task T050.
+
+## 1043. 12 December 2026, 14:43 - the owner on entry 946: Claude's reading was right at the time
+
+- **The owner (14:43):** "you interpreted it in the correct way at the time. i now recall the recorded conversation
+  and the mis-communication and/or mis-interpretation is all on my part (I was unwell and felt compelled into
+  saying it that way when I should not have). Oh well."
+- **So the record is corrected:** entry 946 recorded his words of that day correctly, and Claude's reading of them
+  was the one he meant then. Section 1 of Claude's step 2b paper (entry 1042), and entry 1042's "the misreading is
+  Claude's", are to be read in this light; the paper is left as committed. Draft list line 17 will say
+  "the rule recorded in entry 946" in place of "as Claude read it" when the list is amended (step 2e).
+- **Nothing else changes:** his words of 12 December decide the rule from now; the sub-review, its recommendations
+  and the engine point stand; the line still goes on the list for his approval (entry 1036).
+- Next: the reviewer's turn on the paper (step 2c), told of this entry.
+- Next numbers: EX_334 (Claude's); entry 1044; RAT-167; task T050.
