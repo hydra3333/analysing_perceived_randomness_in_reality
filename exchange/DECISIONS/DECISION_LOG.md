@@ -22939,3 +22939,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   committed by name; `D:\DELETE_ME\a_p_r_i_r_B3` deleted; B3 from step 0 (run sheet v0.4), a new command window
   before each resumed install (B3 and C2's install).
 - Next numbers: EX_334 (Claude's); entry 1077; RAT-170; task T052.
+
+## 1077. 13 December 2026, 10:14 - B3 PASSES: THE REAL RECEIVER, THE LIVE FIRST FILL AND THE LIVE SELF-REPAIR ON THE OWNER'S PC
+
+- **The owner's INFRA flag** after the correction: the five fingerprints as expected (root files `0cc98afb8bf6`,
+  installer `b38a31863d2a`), `src\I_AM_INSTALLABLE` committed by name (`1cb8792f`). Before it, `Make_Release.bat`
+  refused (the flag older than the files) with its numbered steps: the safeguard and D2 working live.
+- **B3 from step 0 (run sheet v0.4), the new folder:** phase A `RELEASE_3900X_20261213_093812.zip` (64 methods), `tar`,
+  `--check`, all exit 0. **B1** `--show` and the pause (exit 6), its sixth step naming a NEW command window. **B3 (in a
+  new window; `where python` the PC's own 3.15 first): THE REAL STAGE-2 HAND-OVER**, the folder recognised as paused
+  with the dependency record in it; INSTALL COMPLETED, exit 0. **B4** the Powerball seed (both files), then
+  `Run_Research.bat --game OZLOTTO`: **the live FIRST FILL** from Lotterywest-GOV, draws 1474..1712 (239) in 5 searches,
+  warnings 0; 10 workers VERIFIED; 10906 calculations; the backup; exit 0. **B5** Powerball `--no-update`: 24410
+  forecasts, nothing fetched; exit 0. **B6** the repeat install: nothing to install, no backup, the record not written
+  again, the job (nothing owed), clean, exit 0. **B7 THE LIVE SELF-REPAIR:** the ledger moved aside; "REPAIR: the ledger
+  is missing"; the whole history fetched again; "239 held draws compared, 0 draws new"; W1 at once and again ("all 239
+  of its draws agreed"); ledger version 1; the job checked its work (nothing recalculated); exit 0.
+- **Phase C:** C1 `--check` alone (facts; pairs NOT checked) and with PROD3 (both pairs accepted, by PROD3's `.venv`),
+  each with its own extraction, removed. **C2** QA3 through the pause and, in a new window, the second real hand-over.
+  **C3** the copy of data PROD3 to QA3: one extraction shared by both stages; "Backup made of the QA tree"; "Copied:
+  data."; QA3's job (0 recalculated, the copied work accepted; reports made); "COPY COMPLETED ... clean"; exit 0.
+  **C4** the planted refusal with COPY_STEPS, exit 2. **C5** no `STAGED_` folder left after four extractions; no lock in
+  either tree; both pairs accepted; the only warnings W1 (B7), W3 and W4 after the copy, W4 on first reports.
+- **Observations for a later tidy (no change now; the owner's choice):** (1) on a fresh install or a repeat the list of
+  what was installed is said twice (in the plan and after the change); (2) after a copy of data, W3 is said once per
+  method per game (128 lines, then all said again): the copied record names each method's start, which lives in the
+  software a data copy does not touch, as the plan warns; a per-game summary would say it in a few lines.
+- **Next:** the reviewer reads B3's results; the owner deletes `D:\DELETE_ME\a_p_r_i_r_B3` when content; then the first
+  real installs, QA then PROD on the 3900X, each on its own GO (the manual's checklist, section 11.4).
+- Next numbers: EX_334 (Claude's); entry 1078; RAT-170; task T052.
