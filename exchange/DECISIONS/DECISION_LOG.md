@@ -22383,3 +22383,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   it; this entry and the NOW page follow in the next commit. Nothing is rewritten.
 - Next: the owner's GO for TASK_T050 (he pulls first; a new Claude Code conversation; `Do inbox\TASK_T050.md`).
 - Next numbers: EX_334 (Claude's); entry 1053; RAT-168; task T051.
+
+## 1053. 12 December 2026, 17:21 to 17:30 - the owner's GO for TASK_T050; H-2 v81; the reviewer's chat ended again
+
+- **The owner (17:21):** "go", for TASK_T050 (the Windows suite of B1's fix, entry 1052). He runs it with the local
+  runner; its report follows.
+- **The reviewer's H-2 v81** is on main (`d0785db8`, blurb `91db638e`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v81_20261212.md`
+  (SHA-256 `e5fb2ff862d680003a4cb136a79758bc8d249bc112473c05f9f18d736782020b`) and its blurb
+  (SHA-256 `dc6993a61970af69a98853af396b84ebfee1a4d92ca100616da821d52cb189e7`),
+  ratified as committed (RAT-153), current through entry 1052. H-2 v80 is history.
+- **The reviewer's chat then reached its maximum length (17:25),** right after committing H-2 v81; nothing was lost.
+  The owner is inducting a new reviewer chat from the H-2 v81 blurb.
+- Next: the new reviewer chat reads H-2 v81 and confirms it is ready; TASK_T050's report; the owner's acceptance of
+  B1's fix; both handovers; then the B2 coding GO.
+- Next numbers: EX_334 (Claude's); entry 1054; RAT-168; task T051.
