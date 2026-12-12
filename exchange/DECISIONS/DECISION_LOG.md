@@ -22922,3 +22922,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (RAT-169); then, on his authority: `Make_Installable.bat INFRA` in DEV (the file committed by name), the present B3
   folder deleted, and B3 again from step 0 with a new release.
 - Next numbers: EX_334 (Claude's); entry 1076; RAT-169; task T052.
+
+## 1076. 13 December 2026, 09:35 - RAT-169 RATIFIED (THE CORRECTION AFTER B3'S STOP); THE INDEX PUBLISHED; INFRA AND B3 NEXT
+
+- **The owner (09:32): "GO for both proposed corrections"**, with the reviewer's concurrence (targeted tests, focused
+  review, new INFRA flag, new release, B3 from step 0; no full Windows suite while the corrections stay narrow). The
+  correction was already made (`6309eaa0`, entry 1075) as narrowly as that.
+- **The reviewer (relayed 09:34): "FOCUSED REVIEW PASS. Code 6309eaa0, S7 v0.7 r5 and differences 26-27 all
+  acceptable."** RAT-169 ratification, the INFRA flag, the release and B3's restart recommended; fresh command windows
+  at both environment resumptions; no further finding, full suite or SAME proof. **The owner: "go".** Claude reads it
+  as his approval of lines 26 and 27 and his ratification: **RAT-169.**
+- **Published:** the index in force `doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT169.md`
+  (S7 v0.7 r5, the list v0.6); the RAT-168 index stays as history. The baseline (v1.4 r1) is unchanged.
+- **Next, on his authority:** `Make_Installable.bat INFRA` in DEV (expected: engine `54d96102c60b`, updater
+  `643fb965d5b3`, reporting `27c95da6a476`, root files `0cc98afb8bf6`, installer `b38a31863d2a`), `src\I_AM_INSTALLABLE`
+  committed by name; `D:\DELETE_ME\a_p_r_i_r_B3` deleted; B3 from step 0 (run sheet v0.4), a new command window
+  before each resumed install (B3 and C2's install).
+- Next numbers: EX_334 (Claude's); entry 1077; RAT-170; task T052.

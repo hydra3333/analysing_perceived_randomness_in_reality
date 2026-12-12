@@ -121,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1076; RAT-169; task T052 (B2 fix 6309eaa0, 1075; review, INFRA).
+Next: EX_334 (Claude's); entry 1077; RAT-170; task T052 (RAT-169 1076; INFRA, then B3 again).
