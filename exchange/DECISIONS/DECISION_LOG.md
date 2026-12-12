@@ -22486,3 +22486,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   refuses; `--check` in two forms; the two skipped tests replaced; the manual's section 11); then the reviewer's
   one consolidated B2 review.
 - Next numbers: EX_334 (Claude's); entry 1058; RAT-168; task T051.
+
+## 1058. 12 December 2026, 19:21 - H-1 v88: the checkpoint after B2's piece 1
+
+- **As agreed (entry 1057):** the handover is updated after each piece.
+- **Claude's handover refreshed** (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v88.md`
+  (SHA-256 `ef94e1a1c8a81869bc53c8d1e6cede19e46b3eae5c9eec1f5272e5db73ef07de`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v88_introductory_blurb.md`
+  (SHA-256 `e00554cadba26e75a2019eba044f669816b6c5c4a894645075853514253d6864`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6 (the
+  GO in two pieces; piece 1 done; piece 2's exact scope), the handovers row, the numbers, the blurb's NOW. H-1
+  v87 is history.
+- Next: piece 2.
+- Next numbers: EX_334 (Claude's); entry 1059; RAT-168; task T051.
