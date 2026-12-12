@@ -11,8 +11,8 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 15:25 (entry 1046: step 2e drafted, the list of differences v0.2 and the
-seven candidates r1, for the reviewer's focused confirmation; the BAT rule and B1's fix first decided (1045);
+**Last updated:** 12 December 2026, 16:10 (entry 1047: step 2e drafted (1046) and the reviewer's three small
+clarifications made (list v0.3; S7, frame, S8, cross-check r2), for its confirmation; the BAT rule and B1's fix first decided (1045);
 H-1 v85, H-2 v79; no code before his go for coding).
 
 ## For the owner: NOW
@@ -122,4 +122,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1047; RAT-167; task T050 (step 2e drafts 1046: the reviewer confirms; code ON HOLD).
+Next: EX_334 (Claude's); entry 1048; RAT-167; task T050 (r2 clarifications 1047: reviewer confirms; code ON HOLD).

@@ -22246,3 +22246,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's focused confirmation of the list v0.2 and the seven candidates r1; then the owner's approval
   of the list and RAT-167.
 - Next numbers: EX_334 (Claude's); entry 1047; RAT-167; task T050.
+
+## 1047. 12 December 2026, 16:00 to 16:10 - the reviewer's focused confirmation; its three clarifications made (r2)
+
+- **Received (the owner's relay, 16:00):** the reviewer's focused confirmation of step 2e (not committed), at
+  `9c44b57c`: **SUBSTANTIAL CONCURRENCE, subject to three small clarifications.** R167-B01, B03, C01, C02, P1 to P3
+  and S2 to S5 unchanged: PASS; the list substantially complete; no new state, command or mechanism. The three:
+  - **R167-R1-01:** S7's named-tree pair check should not be limited to a `.venv` "missing, or not at its list"
+    (a `.venv` can run the reader without being at the list): the words removed; the truthful "not completed" kept;
+  - **R167-R1-02:** the frame's point 8 still showed the pause inside the full sequence: that step is now marked as
+    stage 1's alone, with nothing to do in stage 2;
+  - **R167-R1-03:** the owner's P4 included "with handovers updated before the next step": added to list line 20 and
+    to S8's B1 fix.
+- **Claude's view:** all three right and minimal; R1-01 is the simpler reading and adds no check. Made with the
+  smallest wording, each a new file beside its r1 (marked "(RAT-167 r2)"); the cross-check's r2 changes only its
+  versions table; the baseline, S1 and S6 stay at r1 (SHA-256):
+  - `Claude_RAT167_List_Of_Differences_v0_3_20261212.md`
+    (`c5af69527e9c09bf048eefa5ea129f9e1cb3bbf72ed0e042a413789eeb6c1a6c`);
+  - `Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md`
+    (`f7ea6ac692af07d46411b7f0bd439f5d651a2c87e5fb26c5c55c3d2c3cd22764`);
+  - `Claude_Integrated_Design_Simple_Frame_v0_9_CANDIDATE_r2_20261212.md`
+    (`a8a7db7ab62e20293d5743ddf6119a7372716135dcfd183bd6f2903e52473d09`);
+  - `Claude_Integrated_Design_S8_Messages_First_Install_Build_Tests_v0_7_CANDIDATE_r2_20261212.md`
+    (`d7e53db98d88d329d8133a971b9891ca6ab7e68facde363c711eaf6e6fa8c43d`);
+  - `Claude_Integrated_Design_Final_Cross_Check_v0_6_CANDIDATE_r2_20261212.md`
+    (`3126ea7561c5c9918f7a92f57a7a44124cf4edf32bf92b74b651a2f317aec1dc`).
+- No code changed. Code stays ON HOLD.
+- Next: the reviewer's confirmation of these three changes; then the owner's approval of the list v0.3 and RAT-167.
+- Next numbers: EX_334 (Claude's); entry 1048; RAT-167; task T050.
