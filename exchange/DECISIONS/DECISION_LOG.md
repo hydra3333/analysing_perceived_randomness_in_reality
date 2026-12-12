@@ -22428,3 +22428,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Put to the owner:** whether to accept B1's fix on this evidence (1310 tests passed natively, every one of the
   fix's own; the one failure B2's, recorded for B2's rework), or to fix it now and run the suite again.
 - Next numbers: EX_334 (Claude's); entry 1055; RAT-168; task T051.
+
+## 1055. 12 December 2026, 18:14 - THE OWNER ACCEPTS B1'S FIX (option a); T050 stays a recorded STOP
+
+- **The reviewer (relayed 18:14):** "T050 evidence review complete. CONCUR option (a). Recommend owner acceptance of
+  B1 fix without rerun. T050 remains recorded STOP. Root cause confirmed by independent source reading. ZIP checker
+  unchanged since 41786ef4; failing test unaffected by B1 fix." For B2's rework: "Consider refusing orig_filename !=
+  filename, retaining existing checks. Ensure test actually writes the original backslash. No new machinery."
+  **Its count corrects Claude's:** 1307 passed, 1 failed, 3 skipped (Claude wrote "1310 passed", counting the
+  skips). No outstanding B1 blocking findings.
+- **The owner (18:14):** "ok I choose option (a)." **B1'S FIX IS ACCEPTED** (`23e50700`), without a rerun, on the
+  reviewer's PASS, both AIs' P3 cold reads (entry 1052) and TASK_T050's evidence; T050 stays a recorded STOP.
+- **Carried into B2's rework (added to its list):** the ZIP check refuses a member whose name as the ZIP holds it
+  (`orig_filename`) differs from Python's form of it (`filename`), the existing checks kept (Claude agrees: one
+  comparison, which also catches a name cut at a null byte); its test writes a raw backslash name. As before:
+  the two-stage receiver; `--check` in two forms; L2 in `deploy\release_tools.py`; "four environment pairs" in the
+  receiver and copier; `ENVIRONMENT_PAIRS`'s name; the manual's section 11; the two skipped tests replaced.
+- **DEV:** its next research job remakes everything once (about 26 minutes) by the ordinary rule (P3); no proof.
+- Next (P4): both handovers updated; then the owner's separate coding GO for B2's rework.
+- Next numbers: EX_334 (Claude's); entry 1056; RAT-168; task T051.
