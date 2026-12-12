@@ -22323,3 +22323,40 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the owner's explicit coding GO for B1's fix (S8 v0.7 r2 section 3; list v0.3 lines 8, 17 to 20). Code stays
   ON HOLD until then.
 - Next numbers: EX_334 (Claude's); entry 1051; RAT-168; task T050.
+
+## 1051. 12 December 2026, 16:37 to 17:20 - B1'S FIX CODED (RAT-167), at the owner's go; cloud suite clean
+
+- **The owner (16:37):** "I think we are in a position to crack on with it now.  Yes - please go now." The coding GO
+  for B1's fix as ratified (S8 v0.7 r2 section 3; list v0.3 lines 8, 17 to 20).
+- **Commit `23e50700`** (DEV, on main; 32 files, written on Opus 5.5):
+  - `a67db2a2` reversed: `src\research\reader.py` byte-identical to `f4be2260`;
+  - eleven Python programs removed (`activate_venv.py`, `deactivate_venv.py`, `Run_Research.py`, `Run_Reports.py`,
+    `Run_Results_Updater.py`, `Backup.py`, `Retire_Method.py`, `Reinstate_Method.py`, `Make_Installable.py`,
+    `Who_Uses.py`, `Make_Release.py`); each launcher BAT starts `src\research_command.py` or
+    `deploy\dev_command.py` with its word, as at `1948f7b1`, B1's clearer messages kept;
+  - `src\research\code_identity.py`: `LAUNCHER_FILES` from 20 names to 12 and its comment: **the one engine change**;
+  - `install_upgrade_dependencies_into_venv.py` (and its BAT's note): a package not on the list is a WARNING; exit 0
+    when all else is at the list; nothing removes it; "SUCCESS: this .venv is at the list.";
+  - B2's files only where they named a removed file: `installer\layout.py`'s environment list (six files; its name
+    kept until B2's rework) and B2's launcher test; **two B2 tests skipped** (`TheStartProgramsOnThePcsOwnPython`),
+    because they test the receiver run whole on the PC's own Python, which RAT-167 corrected, and need the lazy
+    reader just reversed; B2's rework replaces them;
+  - tests of the new arrangement in place of the old (the launcher tests in `test_research_job`,
+    `test_research_updater` and `test_research_tree_commands`, with each BAT's word checked against its program's
+    words; `TheFourPairs` replaced by tests of the two pairs and the two BATs alone; the installed-record test uses
+    `Run_Research.bat`; new: an extra package warns and ends 0, and a listed package at another version still fails);
+  - the manual: the environment section, the rebuild step's success line, the exit-code table and Appendix A's
+    launcher sentence.
+- **The engine difference against the accepted B1 engine** (for both AIs' cold read, P3): the engine's 36 files are
+  the same set at `f4be2260` and now; `f4be2260` computes `c02ca880...` (as accepted); now `54d96102c60b...`; `git
+  diff f4be2260 -- <the 36 engine files>` shows ONE file, `src/research/code_identity.py`: the list and its comment.
+  `research_command.py`'s docstring still says "exactly the list's" and was left, to keep the engine to that file.
+- **Cloud suite** (Python 3.15.0b4): **1311 tests, 0 failures, 0 errors, 7 skipped** (the five usual Windows or 3900X
+  skips and the two B2 tests above). A search finds no reference left to the eleven names but the tests that check
+  they are gone.
+- **Left for B2's rework, as ratified:** the receiver's and copier's words "four environment pairs", the manual's
+  section 11, `ENVIRONMENT_PAIRS`'s name, L2 in `deploy\release_tools.py`.
+- Next: the reviewer's review of `23e50700` with its cold read of the engine difference; then a local runner task
+  for the suite on the owner's PC (his GO); his acceptance; handovers. DEV's next research job remakes everything
+  once (about 26 minutes), by the ordinary rule.
+- Next numbers: EX_334 (Claude's); entry 1052; RAT-168; task T050.
