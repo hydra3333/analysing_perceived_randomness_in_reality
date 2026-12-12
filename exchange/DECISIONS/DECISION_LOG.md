@@ -21966,3 +21966,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   on hold and why; the two reviews; his decisions; the new rule; what happens next), the handovers row, the
   numbers, the blurb's NOW. H-1 v83 is history.
 - Next numbers: EX_334 (Claude's); entry 1037; RAT-167; task T050.
+
+## 1037. 12 December 2026, 13:10 - the two reviews consolidated; a draft corrections plan and B2's assessment (Fable)
+
+- **The reviewer's consolidated response** (relayed by the owner at 13:03; a block, not a file): SUBSTANTIAL
+  CONCURRENCE. It agrees with Claude's findings 1 to 3 and with the owner's decisions on L1 to L4; **it recommends
+  keeping `Copy_From_Backup` in the unpacked release, so the owner's condition on finding 2 (entry 1036) is met:
+  KEPT.** Its own: DP-B01 (the departure was already in skeleton v0.1, M8); DP-B02 (the correction keeps an
+  established tree's lock and backup before the pause writes anything); DP-D01 to DP-D05 (five wording corrections).
+  Claude read it critically: no mechanism, state or command added; each of the five checked against the files and
+  right; all accepted.
+- **Two points Claude put to the owner (13:03), his answer (13:07): "i like that".** A: `Copy_From_Backup --check
+  <backup>` alone makes the path-and-CRC check and shows the facts on the PC's own Python; with a tree named it also
+  checks the accepted pairs on that tree's `.venv`; it says which. B: a copy of software or of both that must pause
+  checks the backup's results after the pause, before anything else is replaced. Both go on the list he approves
+  with RAT-167.
+- **Written on Fable 5.2, at his request (13:07, 13:09), for the reviewer; nothing is changed by either:**
+  - `exchange/Claude_Consolidated_Findings_And_Draft_Corrections_Plan_v0_1_20261212.md`
+    (SHA-256 `f31b879ad1e090fe759f1e356bef6073a337b5caf1596af7292994420b808ee7`): the findings in one list; the
+    draft plan (which documents become which versions; the nine-line list of differences for his approval; the
+    order);
+  - `exchange/Claude_Build_B2_Assessment_Under_The_Corrections_v0_1_20261212.md`
+    (SHA-256 `60ae0cc87e415a1a8bdfa2ad482379e291efbfe1ce623e2bd824c6d82880bd3b`): the two stages as they would be;
+    B2 file by file (`a67db2a2` reversed; `receiver.py` and `copying.py` reworked in part; `start_programs.py`
+    rewritten; the rest stands); no file under `src/` changes, so no second DEV SAME proof.
+- **Found while drafting: L4 is not free.** Allowing a network share means changing `src/research/settings.py`, an
+  engine file: one more full calculation in DEV and one more DEV SAME proof. Claude recommends deferring it to the
+  next engine change; the owner's call (his test was "if easy otherwise refuse").
+- **The reviewer's handover H-2 v77** (its commits `e1156753`, `df1bf013`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v77_20261212.md`
+  (SHA-256 `a49b253afd57c086ed4c399c46352859f847c831b06ec8e65134592428d69ace`) and its blurb
+  (SHA-256 `1f1c6c7d0cef3fc7c31f71bb1f5a9e8f2b34e6a0326323f28b4fe9e13b57ee04`). H-2 v76 is history.
+- **Still on hold:** no document amended, no code changed, until the owner's go.
+- Next numbers: EX_334 (Claude's); entry 1038; RAT-167; task T050.
