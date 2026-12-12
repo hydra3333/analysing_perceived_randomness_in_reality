@@ -21785,3 +21785,45 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   as history).
 - **Next:** B1's acceptance by the one DEV SAME proof (RAT-166), seven steps, each on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1032; RAT-167; task T050.
+
+## 1032. 12 December 2026, 11:45 - the DEV SAME proof (RAT-166) PASS: build B1's code makes DEV's science exactly
+
+- **Done by the owner in DEV, each step on his GO (00:46 to 11:36), outputs pasted into Claude's chat:**
+  1. the old `ENVIRONMENT.ini` read (workers 10, spread auto) and kept as
+     `T:\a_p_r_i_r_backups\DEV\ENVIRONMENT_DEV_earlier_form_20261212.ini`; the new one is the example with
+     `workers = 10` and `spread = auto`;
+  2. `Backup.bat`: `DEV_3900X_20261212_004855_on_demand.zip`, exit 0 (the baseline);
+  3. the old `.venv` moved aside (`venv_DEV_earlier_20261212`, beside the repository); a new one built by DEV's two
+     scripts: "SUCCESS: this .venv holds exactly the list.", exit 0;
+  4. `Make_Installable.bat INFRA`, exit 0: engine `c02ca880...`, updater `643fb965...`, reporting `27c95da6...`,
+     root files `c8796af6...`, all four as Claude computed them from the same commit (Claude had first quoted the
+     launchers-only fingerprint `6a9aa4b9...`, the wrong function; the flag's covers every root file); the flag
+     committed and pushed by the owner (`f4be2260`);
+  5. `Run_Research.bat --no-update`, 01:00 to 01:26: `REBUILD: everything` (128 stored results deleted), 10 workers
+     VERIFIED on their cores, Powerball 24410 forecasts and 24346 scores, Oz Lotto 10842 and 10778, reports made,
+     `Backup made: ...\DEV_3900X_20261212_012427_after_job.zip`, `The job finished.`, no warning;
+  6. `compare_science_with_backup.py DEV_3900X_20261212_004855_on_demand.zip`: **`RESULT: SAME`**, exit 0; engine
+     `0938c84e...` in the backup, `c02ca880...` in DEV; methods 64 and 64, missing 0, unexpected 0, changed 0; every
+     forecast, score and OV-1 list of both games missing 0, unexpected 0, changed 0; `TIME` and `COMPUTED_IN` used on
+     every forecast and score line, nothing else; the accepted results the same file in both (version 8, each game);
+  7. MEASURE: `Run_Reports.bat` (LAST) under a minute, nothing to do; `ALL` about 2 minutes; `ALL --workbooks` about
+     6 minutes (11:24 to 11:30; T039 on D: at 8 workers, 579 s), Powerball 13482 files 2323.7 MB and Oz Lotto 5463
+     files 601.8 MB; then both `reports` folders deleted and `ALL` run (11:33 to 11:36): W4 for each game, as
+     expected for a deleted record; Powerball 13034 files 1193.1 MB, Oz Lotto 5227 files 363.4 MB.
+- **Every pass criterion of the manual's 6.3 met.** B1's acceptance is the reviewer's, on this evidence.
+- **The environment:** the old `.venv` had grown to about 80 packages; the new one holds exactly the 23 on the list
+  (xlsxwriter 3.3.4 as listed, not 3.3.5). The science is the same in both.
+- **Observations (facts, no change proposed now):**
+  - the job took 26 minutes against T046's 15 (913 s, on D:), with the workers' summed time the same (Powerball
+    2952.7 s against 3026.5 s; Oz Lotto 938.0 s against 971.5 s) and the line-writing code unchanged since T046;
+    the time went in the job's own process. The reports on E: were quicker than on D:, so not the drive in general;
+    one line appended at a time to 256 files (a scanner) or a busy PC at 01:00 remain, not established. QA's and
+    PROD's rebuilds at the first install will show more; the manual will say "about 15 to 25 minutes";
+  - the owner pressed Ctrl+C at the first `Run_Reports.bat ALL` while it was still starting: Python printed a
+    traceback (KeyboardInterrupt in an import, after the lock was taken); nothing was made, and the next run took
+    the lock normally;
+  - the manual's job time and `ENVIRONMENT.example.ini`'s two stale lines (90 C; "the manual, section 8") are held
+    for the next code batch: both files are root files under the flag's fingerprint, so changing them now would
+    void the flag just made.
+- **Kept until B1 is accepted:** both backups and `venv_DEV_earlier_20261212`.
+- Next numbers: EX_334 (Claude's); entry 1033; RAT-167; task T050.
