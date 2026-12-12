@@ -952,8 +952,10 @@ Python, and only when that environment is ready; stage 1 starts it for you. You 
      release's list, it shows a preliminary plan (the full plan cannot be shown until the environment is ready;
      `--show` stops here, writing nothing), takes the tree's lock, backs up an established tree, puts in only the
      six environment files (and, in a fresh folder, the two example settings files), releases the lock and ends
-     `NOT FINISHED` (exit 6) with exact instructions. Do them, then the same command again. No program makes, fills
-     or deletes a `.venv` by itself.
+     `NOT FINISHED` (exit 6) with exact instructions. Do them, then the same command again **in a new command
+     window** (`create_venv.bat` leaves the `.venv` active in its own window, where `python` would be the tree's,
+     not this PC's own). No program makes, fills or deletes a `.venv` by itself. The record the dependency script
+     writes in the tree (`transitory_data\dependency_snapshots`) is expected there and does not upset the pause.
    - A package in the `.venv` that is not on the list is only a warning: it never causes a pause. The receiver
      checks each listed package's version and warns of extras; it does not itself check that the packages'
      dependencies are consistent (the tree's `install_upgrade_dependencies_into_venv.bat` checks that when it builds

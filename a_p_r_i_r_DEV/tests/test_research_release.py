@@ -146,11 +146,15 @@ class ReleaseCase(fx.JobCase):
 
     @staticmethod
     def write_settings_and_venv(folder: Path, role: str) -> None:
-        """What the owner does at the pause: the settings file, and a .venv (here a stand-in Python file)."""
+        """What the owner does at the pause: the settings file, and a .venv (here a stand-in Python file), with the
+        record the real dependency script writes into the tree as it fills the .venv (B3's STOP, entry 1074)."""
         (folder / 'ENVIRONMENT.ini').write_text(fx.settings_text(role, fx.backup_place(folder, role)),
                                                 encoding='utf-8', newline='\r\n')
         receiver.venv_python(folder).parent.mkdir(parents=True)
         receiver.venv_python(folder).write_bytes(b'')
+        record = folder / 'transitory_data' / 'dependency_snapshots' / 'environment_20261213_092334_2156.txt'
+        record.parent.mkdir(parents=True)
+        record.write_bytes(b'numpy==2.5.5\r\n')
 
 
 class MakingARelease(ReleaseCase):
@@ -569,6 +573,23 @@ class InstallingARelease(ReleaseCase):
         self.assertTrue(any('the .venv differs from the list: numpy' in line for line in said), said)
         self.assertTrue(any('create_venv.bat, then install_upgrade_dependencies_into_venv.bat' in line
                             for line in said), said)
+
+    def test_a_paused_folder_with_the_dependency_record_resumes_and_anything_else_is_refused(self):
+        release = self.release(self.dev())
+        folder = self.root / 'resumed_QA'
+        folder.mkdir()
+        code, said = self.receive(release, folder)
+        self.assertEqual(code, receiver.EXIT_PAUSED, said)
+        self.assertTrue(any('in a NEW command window' in line for line in said), said)
+        self.write_settings_and_venv(folder, 'QA')
+        self.assertEqual(receiver.find_target(folder).kind, receiver.PAUSED)
+        (folder / 'something_else.txt').write_bytes(b'x\r\n')
+        with self.assertRaises(receiver.Refused):
+            receiver.find_target(folder)
+        (folder / 'something_else.txt').unlink()
+        code, said = self.receive(release, folder)
+        self.assertEqual(code, 0, said)
+        self.assertTrue((folder / 'transitory_data' / 'dependency_snapshots').is_dir(), 'the record is kept')
 
     def test_a_ready_environment_is_handed_to_stage_two_and_one_not_ready_never_is(self):
         release = self.release(self.dev())

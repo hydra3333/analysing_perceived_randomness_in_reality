@@ -114,6 +114,11 @@ class Target:
         return self.kind in (EMPTY, PAUSED)
 
 
+# The folder the tree's dependency script writes its record of what it installed into, as it fills the .venv
+# (transitory_data\dependency_snapshots): part of a paused folder too (find_target).
+DEPENDENCY_RECORD_FOLDER = 'transitory_data'
+
+
 def venv_python(tree: Path) -> Path:
     """A tree's own Python program, for example <tree>/.venv/Scripts/python.exe."""
     return Path(tree, ENVIRONMENT_FOLDER, *VENV_PYTHON)
@@ -143,7 +148,9 @@ def find_target(folder: Path, holding_lock: bool = False) -> Target:
     """Step 1 for the target: what the folder is. Refuses (Refused): a folder that does not exist; a name that ends
     with no role, or with DEV; a held lock (unless the receiver itself holds it: holding_lock, for the check made
     again under it); anything that is neither empty, nor paused, nor an established tree of its role (its settings
-    must be readable and name that role). An empty records folder (left by an earlier pause's lock) is no content."""
+    must be readable and name that role). An empty records folder (left by an earlier pause's lock) is no content. A
+    paused folder holds only what the pause put in, the settings and .venv the owner then made, and the record the
+    dependency script writes as it fills the .venv (DEPENDENCY_RECORD_FOLDER; B3's STOP, entry 1074)."""
     folder = Path(os.path.realpath(folder))
     role = role_of_folder(folder)
     if not folder.is_dir():
@@ -161,7 +168,8 @@ def find_target(folder: Path, holding_lock: bool = False) -> Target:
     records = folder / RECORDS_FOLDER
     if records.is_dir() and {entry.name for entry in records.iterdir()} <= ({LOCK_NAME} if holding_lock else set()):
         names.discard(RECORDS_FOLDER)
-    pause = set(layout.ENVIRONMENT_FILES) | set(layout.EXAMPLE_SETTINGS) | {SETTINGS_FILE_NAME, ENVIRONMENT_FOLDER}
+    pause = (set(layout.ENVIRONMENT_FILES) | set(layout.EXAMPLE_SETTINGS)
+             | {SETTINGS_FILE_NAME, ENVIRONMENT_FOLDER, DEPENDENCY_RECORD_FOLDER})
     if not names:
         return Target(folder, role, EMPTY)
     if names <= pause and set(layout.ENVIRONMENT_FILES) <= names:
@@ -254,7 +262,8 @@ def environment_instructions(target: Target, python_wanted: str, command: str = 
     lines += [f'  4. Delete any old {folder / ENVIRONMENT_FOLDER} (nothing in it is kept).',
               f'  5. In {folder}: create_venv.bat, then install_upgrade_dependencies_into_venv.bat (the scripts just '
               f'put in; no program makes, fills or deletes a .venv by itself).',
-              f'  6. Run the same {command} command again.']
+              f'  6. Run the same {command} command again, in a NEW command window (create_venv.bat leaves the '
+              f'.venv active in its own window, where "python" would be this tree\'s, not this PC\'s own).']
     return lines
 
 
