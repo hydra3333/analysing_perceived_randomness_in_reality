@@ -197,8 +197,10 @@ integrated design, S7): `layout.py` (what a release is), `release_check.py` (the
 anything of a tree is read), `receiver.py` (the common contract of installs and copies, and the install),
 `planner.py` (the plan of an install, formerly `deploy\install_tools.py`), `copying.py` (`Copy_From_Backup`),
 `zip_check.py` (the path-and-CRC check of a backup), and `start\` (the two start programs, which lie at a release's
-top). It runs on the PC's own Python with the standard library and the release's own copy of the engine, never
-inside the tree it changes, and it is the only writer of a QA's or a PROD's installed record. How to use it:
+top). It runs in two stages: stage 1 on the PC's own Python with the standard library alone (the release's
+check, the target, the environment, and the pause when the environment is not ready); stage 2 on the target's own
+`.venv` Python, started by stage 1, for the rest. It never runs from inside the tree it changes, and it is the only
+writer of a QA's or a PROD's installed record. How to use it:
 `OPERATIONS_MANUAL.md` section 11 and Appendix A.
 
 ## The results updater (`Run_Results_Updater.bat`)

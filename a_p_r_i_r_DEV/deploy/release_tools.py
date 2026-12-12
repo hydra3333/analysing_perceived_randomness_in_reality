@@ -52,6 +52,16 @@ ZIP_METHOD, ZIP_LEVEL = zipfile.ZIP_DEFLATED, 6
 UNFINISHED_SUFFIX = '.writing'
 # The exit codes: made; refused, nothing written.
 EXIT_MADE, EXIT_REFUSED = 0, 2
+# After a refusal, the steps of the whole operation (RAT-168, D2): said after the particular fault.
+MAKE_RELEASE_STEPS = r"""HOW TO MAKE A RELEASE (the manual, section 11.1):
+  1. In DEV, approve what is to ship: Make_Installable.bat for each changed method, and INFRA after a change to the
+     engine, the updater, the reporting or the root files; commit each flag.
+  2. DEV's .venv must match its list: install_upgrade_dependencies_into_venv.bat VERIFY says whether it does.
+  3. Choose an existing folder outside DEV (the settings' transfer_root is used if you name none).
+  4. Run, in DEV's folder:
+       Make_Release.bat D:\transfer
+  5. It writes RELEASE_<PC>_<date>_<time>.zip there and never writes over a ZIP; copy it to each PC's transfer
+     folder and unpack it whole there into a new folder (the manual, section 11.2)."""
 
 
 def release_status(variant_folder: Path, approved: bool, fingerprint: str | None) -> dict:
@@ -168,6 +178,14 @@ def write_zip(members: dict, document: dict, folder: Path, name: str) -> Path:
 
 
 def make_release(settings, arguments: list, moment, say=say_line) -> int:
+    """Make_Release.bat [<folder>]: write_release_zip's work, its refusals followed by MAKE_RELEASE_STEPS."""
+    code = write_release_zip(settings, arguments, moment, say)
+    if code == EXIT_REFUSED:
+        say(MAKE_RELEASE_STEPS)
+    return code
+
+
+def write_release_zip(settings, arguments: list, moment, say=say_line) -> int:
     """Make_Release.bat [<folder>]: write one release ZIP of DEV's approved software.
 
     settings: DEV's settings.  arguments: what the owner typed: nothing (the settings' transfer_root) or one folder.
@@ -177,7 +195,7 @@ def make_release(settings, arguments: list, moment, say=say_line) -> int:
     dev, when = settings.tree_root, moment.strftime('%Y-%m-%d %H:%M')
     say(f'MAKE RELEASE - START - {when} - the DEV tree at {dev}')
     if len(arguments) > 1:
-        say('Usage: Make_Release.bat [<folder>]   (without a folder, the settings\' transfer_root)')
+        say('REFUSED: Make_Release.bat takes one folder at most (without one, the settings\' transfer_root).')
         return EXIT_REFUSED
     folder = Path(arguments[0]) if arguments else settings.transfer_root
     if folder is None:

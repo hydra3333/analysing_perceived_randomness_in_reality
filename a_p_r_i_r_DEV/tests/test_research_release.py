@@ -60,7 +60,7 @@ class ReleaseCase(fx.JobCase):
 
     def setUp(self):
         super().setUp()
-        self.jobs, self.handed_over = [], []
+        self.jobs, self.handed_over, self.staged_seen = [], [], []
         patcher = mock.patch.object(release_tools, 'environment_differences', lambda dev: [])
         patcher.start()                     # this machine's own packages are not DEV's list
         self.addCleanup(patcher.stop)
@@ -422,6 +422,54 @@ class InstallingARelease(ReleaseCase):
         self.assertEqual(code, 0, said)
         self.assertTrue(any('software: nothing to install' in line for line in said), said)
         self.assertEqual(len(self.jobs), 1, 'a repeat never leaves owed work behind')
+        self.assertFalse(any('Backup made' in line for line in said), 'nothing changes, so no backup')
+        self.assertTrue(any('not written again' in line for line in said), said)
+
+    def test_a_later_release_of_the_same_bytes_backs_up_before_it_changes_the_installed_record(self):
+        dev = self.dev()
+        folder = self.fresh_tree(self.release(dev))
+        fx.write_results(folder, GAME, fx.LAST_AT_START)
+        later = self.release(dev, moment=LATER)
+        code, said = self.receive(later, folder)
+        self.assertEqual(code, 0, said)
+        self.assertTrue(any('software: nothing to install' in line for line in said), said)
+        self.assertTrue(any(line.startswith('Backup made of the QA tree:') for line in said), said)
+        self.assertEqual(installed_record.read_record(folder)['release']['name'], later.name)
+        installed_record.check(folder)
+
+    def test_a_tree_that_changes_between_the_plan_and_the_lock_is_refused_with_no_backup(self):
+        dev = self.dev()
+        folder = self.fresh_tree(self.release(dev))
+        fx.write_results(folder, GAME, fx.LAST_AT_START)
+        later = self.release(dev, moment=LATER)
+        real_lock = receiver.tree_lock
+
+        def a_job_finished_first(tree, *given):
+            fx.write_results(folder, GAME, fx.LAST_AT_START + 1)
+            return real_lock(tree, *given)
+        with mock.patch.object(receiver, 'tree_lock', a_job_finished_first):
+            code, said = self.receive(later, folder)
+        self.assertEqual(code, receiver.EXIT_REFUSED, said)
+        self.assertTrue(any('the plan differs' in line for line in said), said)
+        self.assertFalse(any('Backup made' in line for line in said), said)
+        self.assertFalse((folder / 'records' / 'TREE.lock').exists())
+        self.assertEqual(installed_record.read_record(folder)['release']['name'], layout.release_name(
+            settings.pc_name(), MOMENT))
+        self.assertEqual(self.jobs, [])
+
+    def test_a_job_that_cannot_be_started_after_the_change_keeps_the_lock_and_names_the_backup(self):
+        dev = self.dev()
+        folder = self.fresh_tree(self.release(dev))
+        fx.write_results(folder, GAME, fx.LAST_AT_START)
+
+        def cannot_start(target, key, say):
+            raise OSError('the .venv Python is not there')
+        self.run_job = cannot_start
+        code, said = self.receive(self.release(dev, moment=LATER), folder)
+        self.assertEqual(code, receiver.EXIT_FAILED, said)
+        self.assertTrue(any(line.startswith('FAILED after a change') and 'could not be started' in line
+                            and 'The backup made before the change' in line for line in said), said)
+        self.assertTrue((folder / 'records' / 'TREE.lock').exists(), 'the lock is kept')
 
     def test_an_older_release_is_refused_unless_the_owner_says_older(self):
         dev = self.dev()
@@ -621,10 +669,11 @@ class CopyingFromABackup(ReleaseCase):
         said = []
         show, older = '--show' in words, '--older' in words
 
-        def stage_two(target):
+        def stage_two(target, staged):
             self.handed_over.append(target.folder)
-            return copying.copy_from_backup(release, zip_path, folder, scope, show, older, LATER, say=said.append,
-                                            ask=ask, run_job=self.run_job)
+            self.staged_seen.append(staged)
+            return copying.copy_from_backup(release, str(staged), zip_path, folder, scope, show, older, LATER,
+                                            say=said.append, ask=ask, run_job=self.run_job)
         code = copying.copy_stage_one(release, zip_path, folder, scope, show, older, LATER, say=said.append, ask=ask,
                                       hand_over=stage_two)
         return code, said
@@ -650,6 +699,100 @@ class CopyingFromABackup(ReleaseCase):
         self.assertEqual((qa / 'ENVIRONMENT.ini').read_bytes(), settings_before)
         self.assertEqual(len(self.jobs), 1)
         self.assertTrue(any('backup' in line and 'tree' in line and 'last draws' in line for line in said), said)
+
+    def beside_release(self, release) -> list:
+        """What lies beside the release folder (where stage 1's one extraction is made)."""
+        return sorted(os.listdir(release.root.parent))
+
+    def test_a_copy_unpacks_the_backup_once_shares_it_with_stage_two_and_removes_it(self):
+        release = self.release(self.dev())
+        _, zip_path = self.prod_with_work(release)
+        qa = self.fresh_tree(release, role='QA', name='qa')
+        fx.write_results(qa, GAME, fx.LAST_AT_START - 5)
+        before, files_before = self.beside_release(release), fx.files_under(qa)
+        unpacked = []
+        real_stage = zip_check.stage_backup
+
+        def counted(*given):
+            unpacked.append(given)
+            return real_stage(*given)
+        with mock.patch.object(zip_check, 'stage_backup', counted):
+            code, said = self.copy(release, zip_path, qa, 'data', '--show')
+            self.assertEqual(code, 0, said)
+            self.assertEqual(fx.files_under(qa), files_before, '--show changes nothing of the tree')
+            self.assertEqual(self.beside_release(release), before, '--show leaves no extraction')
+            code, said = self.copy(release, zip_path, qa, 'data')
+        self.assertEqual(code, 0, said)
+        self.assertEqual(len(unpacked), 2, 'one extraction per command, shared by both stages')
+        self.assertTrue(all(staged.name.startswith('STAGED_') for staged in self.staged_seen), self.staged_seen)
+        self.assertEqual(self.beside_release(release), before, 'the extraction is removed when the command ends')
+        self.assertEqual(len(self.jobs), 1)
+
+    def test_stage_two_takes_only_stage_ones_extraction_beside_its_own_release(self):
+        release = self.release(self.dev())
+        prod, zip_path = self.prod_with_work(release)
+        qa = self.fresh_tree(release, role='QA', name='qa')
+        for given in (prod, self.root / 'STAGED_elsewhere', release.root.parent / 'not_staged'):
+            given.mkdir(exist_ok=True)
+            said = []
+            code = copying.copy_from_backup(release, str(given), zip_path, qa, 'data', False, False, LATER,
+                                            say=said.append, ask=environment_as_listed, run_job=self.run_job)
+            self.assertEqual(code, receiver.EXIT_REFUSED, (given, said))
+            self.assertTrue(any('is not a staged backup made by stage 1' in line for line in said), said)
+
+    def test_a_copy_whose_target_changes_between_the_plan_and_the_lock_is_refused_with_no_backup(self):
+        release = self.release(self.dev())
+        _, zip_path = self.prod_with_work(release)
+        qa = self.fresh_tree(release, role='QA', name='qa')
+        fx.write_results(qa, GAME, fx.LAST_AT_START - 5)
+        real_lock = copying.tree_lock
+
+        def a_job_finished_first(tree, *given):
+            fx.write_results(qa, GAME, fx.LAST_AT_START - 4)
+            return real_lock(tree, *given)
+        with mock.patch.object(copying, 'tree_lock', a_job_finished_first):
+            code, said = self.copy(release, zip_path, qa, 'data')
+        self.assertEqual(code, receiver.EXIT_REFUSED, said)
+        self.assertTrue(any('the plan differs' in line for line in said), said)
+        self.assertFalse(any('Backup made' in line for line in said), said)
+        self.assertFalse((qa / 'records' / 'TREE.lock').exists())
+        self.assertEqual(self.jobs, [])
+
+    def test_a_copy_of_data_alone_warns_of_a_package_not_on_the_list(self):
+        release = self.release(self.dev())
+        _, zip_path = self.prod_with_work(release)
+        qa = self.fresh_tree(release, role='QA', name='qa')
+        fx.write_results(qa, GAME, fx.LAST_AT_START - 5)
+
+        def with_an_extra(python):
+            version, packages = environment_as_listed(python)
+            return version, {**packages, 'an-extra-package': '1.0'}
+        code, said = self.copy(release, zip_path, qa, 'data', ask=with_an_extra)
+        self.assertEqual(code, 0, said)
+        self.assertTrue(any(line.startswith('WARNING: the .venv holds an-extra-package') for line in said), said)
+
+    def test_a_backups_facts_include_its_instance_last_draws_and_unknown_where_unreadable(self):
+        release = self.release(self.dev())
+        prod, _ = self.prod_with_work(release)
+        with (prod / 'ENVIRONMENT.ini').open('ab') as written:
+            written.write(b'instance = i5\r\n')
+        said = []
+        copying.describe_backup(prod, Path('PROD_3900X_i5_20261215_203000_job.zip'), said.append)
+        self.assertIn('  instance word (read from its settings file): i5', said)
+        self.assertTrue(any('PC 3900X, made 20261215 203000' in line for line in said), said)
+        self.assertIn(f'  {GAME}: last draw in its results file: {fx.LAST_AT_START} (read as text; not a check that '
+                      f'the pair is accepted)', said)
+        record = installed_record.read_record(prod)
+        record['release'] = None
+        installed_record.write_record(prod, record)
+        said = []
+        copying.describe_backup(prod, Path('not_a_backup_name.zip'), said.append)
+        self.assertIn('  installed record: the release unknown (the record names none)', said)
+        self.assertTrue(any('PC and time unknown' in line for line in said), said)
+        self.assertTrue(any('names no release' in problem for problem in copying.software_record_problems(prod)))
+        from research import reader
+        self.assertEqual(Path(copying.RESULTS_FILE.format(game_id=GAME)).as_posix(),
+                         reader.results_paths(Path('.'), GAME)[0].as_posix())
 
     def test_data_into_dev_and_the_scopes_that_are_never_allowed(self):
         release = self.release(self.dev())
@@ -729,11 +872,17 @@ class CopyingFromABackup(ReleaseCase):
 
         def stage_two(release_given, program, owners, tree, say):
             handed.append((program, owners, tree))
-            return start_programs.copy_main(release_given.root, [start_programs.STAGE_TWO] + owners, say=say)
+            with mock.patch.object(start_programs, 'stage_two_python_problem', lambda tree: None):
+                return start_programs.copy_main(release_given.root, [start_programs.STAGE_TWO] + owners, say=say)
+        before = sorted(os.listdir(release.root.parent))
         code = start_programs.copy_main(release.root, ['--check', str(zip_path), str(prod)], say=said.append,
                                         hand=stage_two)
         self.assertEqual(code, 0, said)
-        self.assertEqual(handed, [('Copy_From_Backup.py', ['--check', str(zip_path), str(prod)], prod)])
+        (program, owners, tree), = handed
+        self.assertEqual((program, owners[:3], tree), ('Copy_From_Backup.py', ['--check', str(zip_path), str(prod)],
+                                                       prod))
+        self.assertTrue(owners[3].startswith(start_programs.STAGED), owners)
+        self.assertEqual(sorted(os.listdir(release.root.parent)), before, 'the one extraction is removed')
         self.assertTrue(any(line.startswith('  POWERBALL: an accepted pair, through draw') for line in said), said)
         self.assertFalse(any('NOT completed' in line for line in said), said)
 
@@ -773,8 +922,9 @@ class CopyingFromABackup(ReleaseCase):
         fx.write_results(qa, GAME, fx.LAST_AT_START)
         before = fx.files_under(qa)
         said = []
-        code = copying.copy_from_backup(release, zip_path, qa, 'software', False, False, LATER, say=said.append,
-                                        ask=environment_otherwise, run_job=self.run_job)
+        with copying.staged_backup(release, zip_path) as staged:
+            code = copying.copy_from_backup(release, str(staged), zip_path, qa, 'software', False, False, LATER,
+                                            say=said.append, ask=environment_otherwise, run_job=self.run_job)
         self.assertEqual(code, receiver.EXIT_REFUSED, said)
         self.assertTrue(any('It never pauses' in line for line in said), said)
         self.assertEqual(fx.files_under(qa), before)
@@ -864,6 +1014,47 @@ class TheStartProgramsOnThePcsOwnPython(ReleaseCase):
             code = start_programs.hand_over(release, 'Install_Release.py', [str(tree)], tree, say=said.append)
         self.assertEqual(code, receiver.EXIT_REFUSED)
         self.assertTrue(any('stage 2 could not be started' in line for line in said), said)
+
+    def test_stage_two_refuses_on_any_python_but_the_trees_own_and_when_its_code_cannot_load(self):
+        release = self.release(self.dev())
+        tree = self.root / 'other_QA'
+        tree.mkdir()
+        for main, words in ((start_programs.install_main, [str(tree)]),
+                            (start_programs.copy_main, ['backup.zip', str(tree), 'data', '--staged=x'])):
+            said = []
+            self.assertEqual(main(release.root, [start_programs.STAGE_TWO] + words, say=said.append),
+                             receiver.EXIT_REFUSED)
+            self.assertTrue(any('stage 2 runs only on the target\'s own .venv Python' in line for line in said), said)
+            self.assertFalse(any('HOW TO' in line for line in said), 'stage 2 leaves the steps to stage 1')
+        said = []
+
+        def cannot_load():
+            raise ImportError('No module named numpy')
+        with mock.patch.object(start_programs, 'stage_two_python_problem', lambda tree: None):
+            self.assertEqual(start_programs.run_stage_two(tree, cannot_load, said.append), receiver.EXIT_REFUSED)
+        self.assertTrue(any('could not be loaded' in line for line in said), said)
+
+    def test_a_refusal_names_the_fault_then_numbered_steps_with_a_complete_example(self):
+        release = self.release(self.dev())
+        for main, words, heading, example in (
+                (start_programs.install_main, [], 'HOW TO INSTALL A RELEASE', 'Install_Release.bat T:\\a_p_r_i_r_QA'),
+                (start_programs.install_main, [str(self.root / 'nowhere_QA')], 'HOW TO INSTALL', '--show'),
+                (start_programs.copy_main, ['backup.zip', 'T:\\x_QA'], 'HOW TO COPY FROM A BACKUP', ' data --show')):
+            said = []
+            self.assertEqual(main(release.root, words, say=said.append, hand=self.no_hand_over),
+                             receiver.EXIT_REFUSED)
+            self.assertTrue(said and any(line.startswith('REFUSED:') for line in said), said)
+            steps = said[-1]
+            self.assertTrue(steps.startswith(heading) and '  1. ' in steps and example in steps, steps)
+        said = []
+        dev = self.dev(name='dev_for_steps')
+        self.assertEqual(release_tools.make_release(settings.read_settings(dev), ['a', 'b'], MOMENT, say=said.append),
+                         release_tools.EXIT_REFUSED)
+        self.assertTrue(said[-1].startswith('HOW TO MAKE A RELEASE') and 'Make_Release.bat D:\\transfer' in said[-1])
+
+    @staticmethod
+    def no_hand_over(*given):
+        raise AssertionError(f'stage 2 was not to be started: {given}')
 
 
 class TheLaunchersOfTheRelease(ReleaseCase):

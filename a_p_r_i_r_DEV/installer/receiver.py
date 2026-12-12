@@ -318,6 +318,35 @@ def job_result(code: int, operation: str, say) -> int:
     return code
 
 
+def failed_after_change(lock, target: Target, fault: BaseException, backup_path, say) -> int:
+    """A failure, or Ctrl+C, after the receiver began to change a tree (REQ-20; S8): the lock is kept, the backup
+    made before the change named, nothing retried. Returns EXIT_FAILED."""
+    lock.keep()
+    lock.__exit__()
+    say(f'FAILED after a change: {type(fault).__name__}: {fault}. THE TREE\'S LOCK IS KEPT '
+        f'({target.folder / RECORDS_FOLDER / LOCK_NAME}). '
+        + (f'The backup made before the change: {backup_path}. ' if backup_path else '')
+        + 'Nothing is retried. Choose: run the same command again (the lock first deleted by hand, nothing of the '
+          'tree running: the manual, section 8), restore the backup, or start afresh.')
+    return EXIT_FAILED
+
+
+def job_after_change(target: Target, lock, operation: str, backup_path, run_job, say) -> int:
+    """Step 7: the tree's own job, under the lock held, then the lock released (or kept if the job kept it). A job
+    that cannot even be started is a failure after a change (B2-C02): the lock kept, nothing retried. Returns the
+    receiver's exit code."""
+    try:
+        code = run_job(target, lock.key, say)
+    except Exception as fault:              # the job was never started: nothing to wait for or to end
+        return failed_after_change(lock, target, Failed(f'the {operation} itself is complete, but the tree\'s own job '
+                                                        f'could not be started ({type(fault).__name__}: {fault})'),
+                                   backup_path, say)
+    if code == EXIT_LOCK_KEPT:
+        lock.keep()
+    lock.__exit__()
+    return job_result(code, operation, say)
+
+
 def statuses_planned(release: Release, target: Path, will_hold: set) -> tuple:
     """Which methods the install must retire or reinstate so that they agree with the release (S5; entry 913): the
     release's retired method not retired here is retired from this tree's next draw, with the release's reason;
@@ -395,32 +424,35 @@ def authorised_methods(target: Target, release: Release, plan: planner.Plan) -> 
     return authorised
 
 
-def show_plan(release: Release, target: Target, plan: planner.Plan, statuses: tuple, reasons: list, say) -> None:
-    """Step 2: the plan of an install, as lines for the owner."""
+def last_applied(record: dict | None) -> str:
+    """The name of the release an installed record says was last applied, or '' if it names none."""
+    release = (record or {}).get('release')
+    return release.get('name', '') if isinstance(release, dict) and isinstance(release.get('name'), str) else ''
+
+
+def plan_text(release: Release, target: Target, plan: planner.Plan, statuses: tuple, older_lines: list) -> list:
+    """Step 2: the plan of an install, as lines for the owner (worked out again under the lock and compared)."""
     to_retire, to_reinstate = statuses
-    say('THE PLAN:')
-    say(f'  source: the release {release.name} (made on {release.pc} at {release.time})')
-    say(f'  target: {target.folder}: {target.kind}' + (
-        f'; it last applied {target.record["release"].get("name", "?")}' if target.record else ''))
+    lines = list(older_lines) + ['THE PLAN:', f'  source: the release {release.name} (made on {release.pc} at '
+                                              f'{release.time})']
+    lines.append(f'  target: {target.folder}: {target.kind}' + (
+        f'; it last applied {last_applied(target.record) or "?"}' if target.record else ''))
     if not target.fresh:
-        say('  last draws in the target: ' + ', '.join(f'{game} {draw}' for game, draw in last_draws(
+        lines.append('  last draws in the target: ' + ', '.join(f'{game} {draw}' for game, draw in last_draws(
             target.folder).items()))
-    for line in planner.describe(plan, release.methods):
-        say(line)
-    for identity, reason in to_retire:
-        say(f'  status: {identity} is retired from this tree\'s next draw (the release\'s reason: {reason or "none"})')
-    for identity in to_reinstate:
-        say(f'  status: {identity} is reinstated (it is not retired in the release)')
-    if reasons:
-        say('  environment: the install pauses after putting in only the six environment files'
-            + (' and the two example settings files' if target.fresh else '') + ', because ' + '; '.join(reasons))
-    elif target.fresh:
-        say('  then: no job (a fresh tree): your first ordinary Run_Research.bat fetches each game\'s whole history.')
+    lines += planner.describe(plan, release.methods)
+    lines += [f'  status: {identity} is retired from this tree\'s next draw (the release\'s reason: {reason or "none"})'
+              for identity, reason in to_retire]
+    lines += [f'  status: {identity} is reinstated (it is not retired in the release)' for identity in to_reinstate]
+    if target.fresh:
+        lines.append('  then: no job (a fresh tree): your first ordinary Run_Research.bat fetches each game\'s whole '
+                     'history.')
     else:
-        say('  then: the tree\'s own research job, without fetching. Calculated again: ' + (
+        lines.append('  then: the tree\'s own research job, without fetching. Calculated again: ' + (
             'everything, in both games (the engine differs).' if plan.engine_differs else
             f'the results of the {len(plan.steps)} method(s) added or replaced.' if plan.steps else
             'nothing, unless the job finds owed work.'))
+    return lines
 
 
 def preliminary_plan(source: str, target: Target, reasons: list, say) -> None:
@@ -449,8 +481,9 @@ def pause_for_environment(source_tree: Path, target: Target, reasons: list, list
         return EXIT_REFUSED
     backup_path, changed = None, False
     try:
-        if find_target(target.folder, holding_lock=True).kind != target.kind:
-            raise Refused('the target changed while the plan was shown. Nothing was changed; run it again.')
+        if find_target(target.folder, holding_lock=True) != target:
+            raise Refused('the target changed while the plan was shown (checked again under the lock). Nothing was '
+                          'changed; run the same command again.')
         if target.kind == ESTABLISHED:
             try:
                 backup_path = backup(target.settings, f'before {operation.split(" of ")[0]}', moment)
@@ -470,14 +503,7 @@ def pause_for_environment(source_tree: Path, target: Target, reasons: list, list
             lock.__exit__()
             say(f'REFUSED: {type(fault).__name__}: {fault}. Nothing was changed.')
             return EXIT_REFUSED
-        lock.keep()
-        lock.__exit__()
-        say(f'FAILED after a change: {type(fault).__name__}: {fault}. THE TREE\'S LOCK IS KEPT '
-            f'({target.folder / RECORDS_FOLDER / LOCK_NAME}). '
-            + (f'The backup made before the change: {backup_path}. ' if backup_path else '')
-            + 'Nothing is retried. Choose: run the same command again (the lock first deleted by hand, nothing of the '
-              'tree running: the manual, section 8), restore the backup, or start afresh.')
-        return EXIT_FAILED
+        return failed_after_change(lock, target, fault, backup_path, say)
     lock.__exit__()
     return EXIT_PAUSED
 
@@ -512,6 +538,41 @@ def install_stage_one(release: Release, folder: Path, show: bool, older: bool, m
                                  'Install_Release.bat', moment, say, backup)
 
 
+@dataclass
+class InstallPlan:
+    """What stage 2 worked out for an install (steps 1 and 2), before anything is changed."""
+    target: Target
+    plan: planner.Plan
+    statuses: tuple
+    authorised: dict
+    record: dict
+    lines: list
+
+
+def work_out_install(release: Release, folder: Path, older: bool, ask, holding_lock: bool = False) -> InstallPlan:
+    """Steps 1 and 2 of an install, changing nothing: the target, --older, the plan, the statuses, the methods the
+    tree will be authorised to hold, the installed record it will have, its environment, and the plan's lines. Made
+    once before the plan is shown and again under the lock (holding_lock), where a different answer refuses (S7
+    section 3 step 3). Refuses (Refused, method_status.StatusRefused) or raises OSError. Stage 2."""
+    from research import method_status
+    target = find_target(folder, holding_lock=holding_lock)
+    older_lines = check_older(target.record, release.name, older, 'release')
+    plan = planner.plan_install(release.tree, target.folder, release.methods)
+    will_hold = (set(installed_record.methods_now(target.folder)) | set(plan.replaced()))
+    statuses = statuses_planned(release, target.folder, will_hold)
+    authorised = authorised_methods(target, release, plan)
+    if statuses[0]:
+        for game_id in GAMES:                   # S5's one refusal, met before any change (S7 section 4)
+            method_status.next_draw(target.folder, game_id)
+    reasons = environment_reasons(target, release.tree / package_list.LIST_FILE_NAME, ask)
+    if reasons:
+        raise Refused(('under the lock, ' if holding_lock else '') + 'stage 2 finds the environment not ready ('
+                      + '; '.join(reasons) + '). It never pauses: run the same command again with the start program, '
+                      'whose stage 1 makes the pause. Nothing was changed.')
+    return InstallPlan(target, plan, statuses, authorised, record_of_release(release, authorised),
+                       plan_text(release, target, plan, statuses, older_lines))
+
+
 def install(release: Release, folder: Path, show: bool, older: bool, moment, say=say_line, ask=ask_environment,
             run_job=run_tree_job, backup=backups.make_backup) -> int:
     """Install_Release.bat <target>, stage 2, on the target's own .venv Python: install a checked release into a
@@ -523,55 +584,46 @@ def install(release: Release, folder: Path, show: bool, older: bool, moment, say
     Returns the receiver's exit code (see the head of this file).
     """
     from research import method_status
-    when = moment.strftime('%Y-%m-%d %H:%M')
-    say(f'INSTALL - stage 2 - {when} - the release {release.name} into {folder}')
+    say(f'INSTALL - stage 2 - {moment.strftime("%Y-%m-%d %H:%M")} - the release {release.name} into {folder}')
     try:
-        target = find_target(folder)
-        older_lines = check_older(target.record, release.name, older, 'release')
-        plan = planner.plan_install(release.tree, target.folder, release.methods)
-        will_hold = (set(installed_record.methods_now(target.folder)) | set(plan.replaced()))
-        statuses = statuses_planned(release, target.folder, will_hold)
-        authorised = authorised_methods(target, release, plan)
-        if statuses[0]:
-            for game_id in GAMES:                   # S5's one refusal, met before any change (S7 section 4)
-                method_status.next_draw(target.folder, game_id)
-        list_file = release.tree / package_list.LIST_FILE_NAME
-        reasons = environment_reasons(target, list_file, ask)
-        if reasons:
-            raise Refused('stage 2 finds the environment not ready (' + '; '.join(reasons) + '). It never pauses: '
-                          'run the same command again with the start program, whose stage 1 makes the pause. '
-                          'Nothing was changed.')
+        shown = work_out_install(release, folder, older, ask)
     except (Refused, method_status.StatusRefused, OSError) as fault:
         say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
         return EXIT_REFUSED
-    for line in older_lines:
+    for line in shown.lines:
         say(line)
-    show_plan(release, target, plan, statuses, [], say)
     if show:
         say('Shown only (--show): nothing was written.')
         return EXIT_DONE
-    return carry_out(release, target, plan, statuses, authorised, list_file, moment, say, ask, run_job, backup)
+    return carry_out(release, folder, older, shown, moment, say, ask, run_job, backup)
 
 
-def carry_out(release, target, plan, statuses, authorised, list_file, moment, say, ask, run_job, backup) -> int:
-    """Steps 3 to 7 of an install, stage 2, under the target's lock (see install). The target and its environment
-    are checked again under the lock; a failure there refuses, changing nothing, and never pauses."""
-    when = moment.strftime('%Y-%m-%d %H:%M')
+def carry_out(release: Release, folder: Path, older: bool, shown: InstallPlan, moment, say, ask, run_job,
+              backup) -> int:
+    """Steps 3 to 7 of an install, stage 2, under the target's lock (see install). Everything is worked out again
+    under the lock; if it differs from the plan shown, or the environment is not ready, it refuses, changing
+    nothing, and never pauses. A changed installed record is a meaningful change: an established tree is backed up
+    before any (B2-B04); an identical record is not written again."""
+    from research import method_status
+    target = shown.target
     try:
-        lock = tree_lock(target.folder, f'install of {release.name}', when)
+        lock = tree_lock(target.folder, f'install of {release.name}', moment.strftime('%Y-%m-%d %H:%M'))
         lock.__enter__()
     except LaunchRefused as fault:
         say(f'REFUSED: {fault}')
         return EXIT_REFUSED
     backup_path, changed = None, False
     try:
-        if find_target(target.folder, holding_lock=True).kind != target.kind:
-            raise Refused('the target changed while the plan was shown. Nothing was changed; run it again.')
-        reasons = environment_reasons(target, list_file, ask)
-        if reasons:
-            raise Refused('under the lock, stage 2 finds the environment not ready (' + '; '.join(reasons) + '). It '
-                          'never pauses. Nothing was changed; run the same command again.')
-        meaningful = plan.anything or statuses[0] or statuses[1] or target.record is None
+        try:
+            now = work_out_install(release, folder, older, ask, holding_lock=True)
+        except (method_status.StatusRefused, OSError) as fault:
+            raise Refused(f'{fault} (checked again under the lock). Nothing was changed.') from None
+        if now.lines != shown.lines or now.target != target or now.record != shown.record:
+            raise Refused('the tree changed while the plan was shown (worked out again under the lock, the plan '
+                          'differs). Nothing was changed; run the same command again to see the plan as it is now.')
+        plan, statuses, record = now.plan, now.statuses, now.record
+        record_changes = target.record != record
+        meaningful = plan.anything or statuses[0] or statuses[1] or record_changes
         if target.kind == ESTABLISHED and meaningful:
             try:
                 backup_path = backup(target.settings, 'before install', moment)
@@ -583,8 +635,11 @@ def carry_out(release, target, plan, statuses, authorised, list_file, moment, sa
         planner.apply_plan(release.tree, target.folder, plan)
         said = apply_statuses(target.folder, *statuses)
         verify_install(release, target.folder, plan)
-        record = record_of_release(release, target.folder, authorised)
-        installed_record.write_record(target.folder, record)
+        if record_changes:
+            installed_record.write_record(target.folder, record)
+        found = installed_record.differences(target.folder, record)
+        if found:
+            raise Failed(f'after the install the tree differs from its installed record: {"; ".join(found)}')
     except Refused as fault:
         lock.__exit__()
         say(f'REFUSED: {fault}')
@@ -594,27 +649,17 @@ def carry_out(release, target, plan, statuses, authorised, list_file, moment, sa
             lock.__exit__()
             say(f'REFUSED: {type(fault).__name__}: {fault}. Nothing was changed.')
             return EXIT_REFUSED
-        lock.keep()
-        lock.__exit__()
-        say(f'FAILED after a change: {type(fault).__name__}: {fault}. THE TREE\'S LOCK IS KEPT '
-            f'({target.folder / RECORDS_FOLDER / LOCK_NAME}). '
-            + (f'The backup made before the change: {backup_path}. ' if backup_path else '')
-            + 'Nothing is retried. Choose: run the same command again (the lock first deleted by hand, nothing of the '
-              'tree running: the manual, section 8), restore the backup, or start afresh.')
-        return EXIT_FAILED
+        return failed_after_change(lock, target, fault, backup_path, say)
     for line in planner.describe(plan, release.methods) + [f'  {line}' for line in said]:
         say(line)
-    say(f'The installed record names {release.name} and {len(authorised)} method(s) the tree is authorised to hold.')
+    say(f'The installed record names {release.name} and {len(record["methods"])} method(s) the tree is authorised to '
+        f'hold' + ('.' if record_changes else ' (it already said so: not written again).'))
     if target.fresh or not has_history(target.folder):
         lock.__exit__()
         say('INSTALL COMPLETED. No job: a fresh tree. Next: switch its Scheduled Tasks on when you wish, and run your '
             'first ordinary Run_Research.bat (it fetches each game\'s whole history; its first reports are LAST).')
         return EXIT_DONE
-    code = run_job(target, lock.key, say)
-    if code == EXIT_LOCK_KEPT:
-        lock.keep()
-    lock.__exit__()
-    return job_result(code, 'install', say)
+    return job_after_change(target, lock, 'install', backup_path, run_job, say)
 
 
 def verify_install(release: Release, target: Path, plan: planner.Plan) -> None:
@@ -628,7 +673,7 @@ def verify_install(release: Release, target: Path, plan: planner.Plan) -> None:
         raise Failed(f'after the install, these differ from the release: {", ".join(wrong)}')
 
 
-def record_of_release(release: Release, target: Path, authorised: dict) -> dict:
+def record_of_release(release: Release, authorised: dict) -> dict:
     """The installed record of an install (S1 section 4): the release (its name and time, from RELEASE.json), each
     part's fingerprint as the release's own bytes give it (verified equal to the tree's), and every method the
     tree is authorised to hold."""

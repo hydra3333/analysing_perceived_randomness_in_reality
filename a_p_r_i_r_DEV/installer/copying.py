@@ -9,8 +9,9 @@ What this file is for
       | a PROD's                | software   | a QA                                               |
       | a PROD's                | both       | a QA, or a PROD (the old tree, or an empty _PROD)  |
 
-    The backup is checked (the one path-and-CRC check) and staged first, into a new folder beside the release; all
-    that the copy checks and takes is read from there and no code from it is ever run. Data brings both games'
+    The backup is checked (the one path-and-CRC check) and unpacked ONCE per command by stage 1, into one new folder
+    beside the release (STAGED_...), shared with stage 2 and removed when the command ends (RAT-168); all that the
+    copy checks and takes is read from there and no code from it is ever run. Data brings both games'
     accepted pairs and the calculations (the methods' lists, both OV-1 series, each game's record and the engine's
     marker), never software, start or retirement files, settings, logs, .venv, the updater's kept files or the
     reports. Software brings the software with its start and retirement files, its environment files and its
@@ -19,15 +20,17 @@ What this file is for
     never merges; every line keeps its origin. Older data or software needs --older.
 
     IN TWO STAGES (RAT-167), as the receiver: stage 1 on the PC's own Python, with the standard library alone
-    (copy_stage_one: the backup's path-and-CRC check, its role, the scope, its software against the installed record
-    it carries, the target, --older for software, the environment; if a copy of software or both finds it not ready,
-    the preliminary plan and the pause; a copy of data alone never pauses and is refused with instructions);
-    otherwise the hand-over to stage 2 on the target's own .venv Python (copy_from_backup: every check again, the
-    accepted pairs and records among them; it never pauses).
+    (copy_stage_one: the backup's path-and-CRC check and its one extraction, its role, the scope, its software
+    against the installed record it carries, the target, --older for software, the environment; if a copy of
+    software or both finds it not ready, the preliminary plan and the pause; a copy of data alone never pauses and
+    is refused with instructions); otherwise the hand-over to stage 2 on the target's own .venv Python, with the same
+    extraction (copy_from_backup: every check again but the ZIP's own, the accepted pairs and records among them,
+    and all of it once more under the lock; it never pauses).
 
     Copy_From_Backup --check <backup> says what a backup is, on the PC's own Python, with no tree, and says that its
     results pairs were NOT checked; with a tree named as well (--check <backup> <tree>), each game's pair is checked
-    by that tree's own .venv Python (check_pairs, stage 2), or the check is said to be not completed, and why. It
+    by that tree's own .venv Python (check_pairs, stage 2, on the same extraction), or the check is said to be not
+    completed, and why. Neither form leaves the extraction behind. It
     refuses nothing on that account and changes nothing (the restore and seed checklists use it).
 
 Which part of the design it carries out
@@ -52,18 +55,21 @@ What uses it
 """
 from __future__ import annotations
 
+import configparser
+import csv
+import os
 import re
 import shutil
-import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 from installer import layout, planner, receiver, zip_check
-from installer.receiver import ESTABLISHED, EXIT_DONE, EXIT_FAILED, EXIT_REFUSED, GAMES, Refused
+from installer.receiver import ESTABLISHED, EXIT_DONE, EXIT_REFUSED, GAMES, Refused
 from research import backup as backups
 from research import code_identity, installed_record, package_list
 from research import variant_lists as lists
 from research.settings import SETTINGS_FILE_NAME, role_of_text
-from research.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
+from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
 from research.windows_text import TextRefused, say_line, text_of
 
 # The three scopes of a copy.
@@ -77,6 +83,9 @@ GAME_FOLDERS = (lists.VARIANTS_FOLDER, 'ov1')
 MARKER = f'{lists.RESEARCH_FOLDER}/{code_identity.STORED_NAME}'
 # The prefix of the folder a backup is staged into, beside the release.
 STAGED_PREFIX = 'STAGED_'
+# A game's results file in a tree, as research.reader names it (SOURCE_FOLDER/MASTER_NAME; a test keeps them equal),
+# read here as plain text for a backup's facts (S6 section 3), without the reader.
+RESULTS_FILE = 'source_data/{game_id}_results_master.csv'
 # A backup's name, as S6 gives it: <ROLE>_<PC>[_<instance>]_<yyyymmdd>_<hhmmss>_<why>.zip (the instance, if any,
 # is read as part of the PC's group; nothing relies on a name for safety).
 NAME_FACTS = re.compile(r'(DEV|QA|PROD)_([A-Za-z0-9][A-Za-z0-9_-]*?)_(\d{8})_(\d{6})_(.+)\.zip\Z')
@@ -178,6 +187,8 @@ def software_record_problems(staged: Path) -> list:
     record = record_of_backup(staged)
     if record is None:
         return problems + ['it holds no installed record that can be read']
+    if not receiver.last_applied(record):
+        return problems + ['its installed record names no release (an approved release\'s name is needed to order it)']
     try:
         problems += [f'its software: {line}' for line in installed_record.differences(staged, record)]
     except OSError as fault:
@@ -222,171 +233,237 @@ def older_data(source: Path, target: Path) -> list:
     return lines
 
 
+def raw_last_draw(staged: Path, game_id: str) -> str:
+    """A game's last draw number as its results file's last row gives it, read as plain text with the standard
+    library (S6 section 3): a fact about the file, not a check that the pair is accepted. 'none' if there is no
+    results file; 'unknown (why)' if it cannot be read so."""
+    path = Path(staged) / RESULTS_FILE.format(game_id=game_id)
+    try:
+        rows = [row for row in csv.reader(path.read_bytes().decode('ascii').splitlines()) if row]
+    except FileNotFoundError:
+        return 'none'
+    except (OSError, UnicodeDecodeError, csv.Error) as fault:
+        return f'unknown ({type(fault).__name__})'
+    if len(rows) < 2 or rows[0][:1] != ['Draw_Number'] or not rows[-1][0].isdigit():
+        return 'unknown (not the results file\'s form)'
+    return rows[-1][0]
+
+
+def instance_of_backup(staged: Path) -> str | None:
+    """The instance word the staged backup's settings file gives, '' if it gives none, None if it cannot be read."""
+    path = Path(staged) / SETTINGS_FILE_NAME
+    parser = configparser.ConfigParser(interpolation=None)
+    try:
+        parser.read_string(text_of(path.read_bytes(), str(path)))
+    except (OSError, TextRefused, configparser.Error):
+        return None
+    return next((parser[section].get('instance', '').strip() for section in parser.sections()
+                 if parser[section].get('instance', '').strip()), '')
+
+
 def describe_backup(staged: Path, zip_path: Path, say) -> None:
-    """What a staged backup is, as lines for the owner (check-only): its kind, its name's facts, its role, its
-    installed record, the engine of its calculations, a lock inside. Stage 1 (the standard library alone)."""
-    role, record = role_of_backup(staged), record_of_backup(staged)
+    """What a staged backup is, as lines for the owner (check-only; S6 section 3): its kind, its role and instance
+    word (from its settings file), its release, each game's last draw (from its results files, read as text), the
+    PC and the time (from its name, less the instance word), the engine of its calculations, a lock inside. A fact
+    that cannot be read is shown as unknown. Stage 1 (the standard library alone)."""
+    role, record, instance = role_of_backup(staged), record_of_backup(staged), instance_of_backup(staged)
     say('  kind: ' + ('a backup of a tree' if (staged / SETTINGS_FILE_NAME).is_file() else
                       'NOT a backup of a tree (it holds no settings file at its top)'))
+    say(f'  role (read from its settings file): {role or "unknown"}')
+    say('  instance word (read from its settings file): ' + ('unknown' if instance is None else instance or 'none'))
     named = NAME_FACTS.match(Path(zip_path).name)
-    say('  its name says: ' + (f'role {named.group(1)}, PC {named.group(2)}, made {named.group(3)} '
-                               f'{named.group(4)}, why "{named.group(5)}"' if named else
-                               'nothing (it is not named as backups are)'))
-    say(f'  role (read from its settings file): {role or "none that can be read"}')
-    say('  installed record: ' + ('none' if record is None else
-                                 f'the release {record.get("release", {}).get("name", "?")}' + (
+    if named:
+        pc = named.group(2)
+        if instance and pc.endswith('_' + instance):
+            pc = pc[:-len(instance) - 1]
+        say(f'  its name says: role {named.group(1)}, PC {pc}, made {named.group(3)} {named.group(4)}, '
+            f'why "{named.group(5)}"')
+    else:
+        say('  its name says: nothing (it is not named as backups are): PC and time unknown')
+    name = receiver.last_applied(record)
+    say('  installed record: ' + ('none that can be read' if record is None else
+                                 f'the release {name or "unknown (the record names none)"}' + (
                                      f', copied from {record["copied_from_backup"]}'
-                                     if record.get('copied_from_backup') else '')))
+                                     if isinstance(record.get('copied_from_backup'), str)
+                                     and record['copied_from_backup'] else '')))
+    for game_id in GAMES:
+        say(f'  {game_id}: last draw in its results file: {raw_last_draw(staged, game_id)} (read as text; not a check '
+            f'that the pair is accepted)')
     marker = code_identity.stored_fingerprint(staged)
     say(f'  the engine its calculations were made with: {marker[:12] + "..." if marker else "no marker"}')
     say('  a lock inside: ' + ('YES (it was made while a command held the lock)'
                                if (staged / RECORDS_FOLDER / LOCK_NAME).exists() else 'no'))
 
 
+@contextmanager
+def staged_backup(release, zip_path: Path):
+    """Stage 1's one extraction of a backup (RAT-168): the path-and-CRC check, then the whole backup unpacked into
+    ONE new folder beside the release folder (STAGED_<the backup's name>; not inside it, whose own check refuses an
+    unlisted file), shared with stage 2 and removed when the command ends, whatever its outcome. An abnormal end
+    (the PC stopping) may leave it: it is yours to delete. Yields the folder. Refuses (zip_check.ZipRefused) or
+    raises OSError, the partial folder removed."""
+    folder = zip_check.new_folder_beside(release.root.parent, STAGED_PREFIX + Path(zip_path).stem)
+    try:
+        yield zip_check.stage_backup(zip_path, folder)
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def staged_for_stage_two(release, given: str) -> Path:
+    """Stage 2's staged backup: only a folder that stage 1 made, beside its own release and named as stage 1 names
+    it (STAGED_...); stage 2 does not check or unpack the ZIP again (RAT-168). Refuses (Refused)."""
+    folder = Path(given)
+    if not (folder.is_dir() and folder.name.startswith(STAGED_PREFIX)
+            and os.path.realpath(folder.parent) == os.path.realpath(release.root.parent)):
+        raise Refused(f'{given} is not a staged backup made by stage 1 beside this release. Stage 2 is started only '
+                      f'by the start program\'s stage 1: run Copy_From_Backup.bat as the steps below say.')
+    return folder
+
+
 def check_only(release, zip_path: Path, say=say_line, tree: Path | None = None, hand_over=None) -> int:
     """Copy_From_Backup --check <backup> [<tree>], stage 1, on the PC's own Python (S7 section 2; RAT-167): the
     path-and-CRC check and what the backup is, with no tree and no .venv; its results pairs NOT checked. With a tree
-    named, hand_over(tree) checks the pairs on that tree's own .venv Python (check_pairs, stage 2) and returns its
-    exit code; if it cannot, the pair check is said to be not completed, and why. Changes nothing (the backup is
-    unpacked into a temporary folder, removed afterwards). Returns 0, or 2 if the ZIP fails its check."""
+    named, hand_over(tree, staged) checks the pairs on that tree's own .venv Python (check_pairs, stage 2, on the
+    same extraction) and returns its exit code; if it cannot, the pair check is said to be not completed, and why.
+    Changes nothing (the extraction is removed at the end). Returns 0, or 2 if the ZIP fails its check."""
     say(f'CHECK OF A BACKUP - {zip_path} (with the release {release.name})')
-    with tempfile.TemporaryDirectory(prefix='a_p_r_i_r_check_') as temporary:
-        try:
-            staged = zip_check.stage_backup(zip_path, Path(temporary) / 'staged')
-        except zip_check.ZipRefused as fault:
-            say(f'REFUSED: {fault}')
-            return EXIT_REFUSED
-        say('  the path-and-CRC check: passed.')
-        describe_backup(staged, zip_path, say)
-    if tree is None:
-        say('  the results pairs inside were NOT checked: this form needs no tree and no .venv. To have them checked, '
-            'name a tree whose .venv can run the reader: Copy_From_Backup.bat --check <backup.zip> <tree>.')
-    else:
-        python = receiver.venv_python(Path(tree))
-        if not python.is_file():
-            say(f'  the pair check was NOT completed: {tree} has no .venv Python ({python}).')
-        else:
-            say(f'  the results pairs, checked by {tree}\'s own .venv Python (stage 2):')
-            code = hand_over(Path(tree))
-            if code != EXIT_DONE:
-                say(f'  the pair check was NOT completed: stage 2 on {python} ended with exit code {code} (see its '
-                    f'words above).')
-    say('Nothing was changed. Compare what it shows with what you expect, and with the tree you would replace. No '
-        'check says whether the backup\'s stored calculations are current.')
+    try:
+        with staged_backup(release, zip_path) as staged:
+            say('  the path-and-CRC check: passed.')
+            describe_backup(staged, zip_path, say)
+            if tree is None:
+                say('  the results pairs inside were NOT checked: this form needs no tree and no .venv. To have them '
+                    'checked, name a tree whose .venv can run the reader: Copy_From_Backup.bat --check <backup.zip> '
+                    '<tree>.')
+            else:
+                python = receiver.venv_python(Path(tree))
+                if not python.is_file():
+                    say(f'  the pair check was NOT completed: {tree} has no .venv Python ({python}).')
+                else:
+                    say(f'  the results pairs, checked by {tree}\'s own .venv Python (stage 2):')
+                    code = hand_over(Path(tree), staged)
+                    if code != EXIT_DONE:
+                        say(f'  the pair check was NOT completed: stage 2 on {python} ended with exit code {code} '
+                            f'(see its words above).')
+    except (zip_check.ZipRefused, OSError) as fault:
+        say(f'REFUSED: {fault}')
+        return EXIT_REFUSED
+    say('Nothing was changed (the backup\'s extraction was removed). Compare what it shows with what you expect, and '
+        'with the tree you would replace. No check says whether the backup\'s stored calculations are current.')
     return EXIT_DONE
 
 
-def check_pairs(release, zip_path: Path, say=say_line) -> int:
+def check_pairs(release, staged: str, say=say_line) -> int:
     """Copy_From_Backup --check <backup> <tree>, stage 2, on the named tree's own .venv Python: each game's results
-    pair inside the backup, by the reader the copy uses. Changes nothing. Returns 0, or 2 if the ZIP fails its
-    check."""
-    with tempfile.TemporaryDirectory(prefix='a_p_r_i_r_check_') as temporary:
-        try:
-            staged = zip_check.stage_backup(zip_path, Path(temporary) / 'staged')
-        except zip_check.ZipRefused as fault:
-            say(f'REFUSED: {fault}')
-            return EXIT_REFUSED
-        for game_id, words in pair_words(staged).items():
-            say(f'  {game_id}: {words}')
+    pair inside stage 1's extraction, by the reader the copy uses. Changes nothing. Returns 0, or 2 if refused."""
+    try:
+        folder = staged_for_stage_two(release, staged)
+    except Refused as fault:
+        say(f'REFUSED: {fault}')
+        return EXIT_REFUSED
+    for game_id, words in pair_words(folder).items():
+        say(f'  {game_id}: {words}')
     return EXIT_DONE
 
 
 def copy_stage_one(release, zip_path: Path, folder: Path, scope: str, show: bool, older: bool, moment,
                    say=say_line, ask=receiver.ask_environment, backup=backups.make_backup, hand_over=None) -> int:
     """Copy_From_Backup.bat <backup> <target> <data|software|both>, stage 1, on the PC's own Python with the standard
-    library alone (S7 sections 3 and 5; RAT-167): the backup's path-and-CRC check (staged into a temporary folder,
-    removed afterwards), its role and the scope, its software against the installed record it carries, the target,
-    --older for its software, and the target's environment. A copy of data alone never pauses: a target whose .venv
-    is not at its own list is refused with instructions. A copy of software or both whose environment is not ready:
-    the preliminary plan (--show ends there) and the pause, the environment files taken from the checked backup.
-    Otherwise hand_over(target) starts stage 2 on the target's own .venv Python and returns its exit code."""
+    library alone (S7 sections 3 and 5; RAT-167, RAT-168): the backup's one extraction (staged_backup), its role and
+    the scope, its software against the installed record it carries, the target, --older for its software, and the
+    target's environment. A copy of data alone never pauses: a target whose .venv is not at its own list is refused
+    with instructions. A copy of software or both whose environment is not ready: the preliminary plan (--show ends
+    there) and the pause, the environment files taken from the checked backup. Otherwise hand_over(target, staged)
+    starts stage 2 on the target's own .venv Python with the same extraction and returns its exit code. The
+    extraction is removed when this ends."""
     say(f'COPY FROM BACKUP - START - {moment.strftime("%Y-%m-%d %H:%M")} - {scope} of {zip_path} into {folder} '
         f'(stage 1, this PC\'s own Python)')
-    with tempfile.TemporaryDirectory(prefix='a_p_r_i_r_copy_') as temporary:
-        try:
-            staged = zip_check.stage_backup(zip_path, Path(temporary) / 'staged')
-        except (zip_check.ZipRefused, OSError) as fault:
-            say(f'REFUSED: {fault} Nothing of any tree was changed.')
-            return EXIT_REFUSED
-        say('The backup passed the path-and-CRC check (staged into a temporary folder for stage 1).')
-        warnings = []
-        try:
-            target, source_role = source_and_target(staged, folder, scope)
-            problems = software_record_problems(staged) if scope in (SOFTWARE, BOTH) else []
-            if problems:
-                raise Refused('the backup cannot be the source of this copy: ' + '; '.join(problems) + '. Nothing '
-                              'was changed. Use another backup.')
-            lines = []
-            if scope in (SOFTWARE, BOTH) and target.record:
-                lines += receiver.check_older(target.record, record_of_backup(staged)['release'].get('name', ''),
-                                              older, 'software')
-            reasons = []
-            if scope in (SOFTWARE, BOTH):
-                reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask, warnings)
-            else:
-                problem = data_target_problem(target, ask)
-                if problem:
-                    raise Refused(f'{target.folder} cannot run its own job afterwards: {problem}. A copy of data alone '
-                                  f'never pauses. Nothing was changed.')
-        except (Refused, OSError) as fault:
-            say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
-            return EXIT_REFUSED
-        for line in lines + warnings:
-            say(line)
-        if not reasons:
-            say(f'The target\'s environment is ready: stage 2 runs on its own Python '
-                f'({receiver.venv_python(target.folder)}).')
-            return hand_over(target)
-        receiver.preliminary_plan(f'a {source_role} backup, {Path(zip_path).name}', target, reasons, say)
-        if show:
-            say('Shown only (--show): nothing was written.')
-            return EXIT_DONE
-        return receiver.pause_for_environment(staged, target, reasons, staged / package_list.LIST_FILE_NAME,
-                                              f'copy of {scope} from {Path(zip_path).name}', 'Copy_From_Backup.bat',
-                                              moment, say, backup)
+    try:
+        with staged_backup(release, zip_path) as staged:
+            say(f'The backup passed the path-and-CRC check and was unpacked into {staged} (removed when this command '
+                f'ends; no code from it is run).')
+            code = copy_from_staged(release, staged, zip_path, folder, scope, show, older, moment, say, ask, backup,
+                                    hand_over)
+    except (zip_check.ZipRefused, OSError) as fault:
+        say(f'REFUSED: {fault} Nothing of any tree was changed.')
+        return EXIT_REFUSED
+    return code
 
 
-def copy_from_backup(release, zip_path: Path, folder: Path, scope: str, show: bool, older: bool, moment,
-                     say=say_line, ask=receiver.ask_environment, run_job=receiver.run_tree_job,
+def copy_from_staged(release, staged: Path, zip_path: Path, folder: Path, scope: str, show: bool, older: bool,
+                     moment, say, ask, backup, hand_over) -> int:
+    """Stage 1's checks of a copy on its extraction, then the pause or the hand-over (see copy_stage_one)."""
+    warnings = []
+    try:
+        target, source_role = source_and_target(staged, folder, scope)
+        problems = software_record_problems(staged) if scope in (SOFTWARE, BOTH) else []
+        if problems:
+            raise Refused('the backup cannot be the source of this copy: ' + '; '.join(problems) + '. Nothing '
+                          'was changed. Use another backup.')
+        lines, reasons = [], []
+        if scope in (SOFTWARE, BOTH):
+            if target.record:
+                lines += receiver.check_older(target.record, receiver.last_applied(record_of_backup(staged)), older,
+                                              'software')
+            reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask, warnings)
+        else:
+            problem = data_target_problem(target, ask, warnings)
+            if problem:
+                raise Refused(f'{target.folder} cannot run its own job afterwards: {problem}. A copy of data alone '
+                              f'never pauses. Nothing was changed.')
+    except (Refused, OSError) as fault:
+        say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
+        return EXIT_REFUSED
+    for line in lines + warnings:
+        say(line)
+    if not reasons:
+        say(f'The target\'s environment is ready: stage 2 runs on its own Python '
+            f'({receiver.venv_python(target.folder)}).')
+        return hand_over(target, staged)
+    receiver.preliminary_plan(f'a {source_role} backup, {Path(zip_path).name}', target, reasons, say)
+    if show:
+        say('Shown only (--show): nothing was written.')
+        return EXIT_DONE
+    return receiver.pause_for_environment(staged, target, reasons, staged / package_list.LIST_FILE_NAME,
+                                          f'copy of {scope} from {Path(zip_path).name}', 'Copy_From_Backup.bat',
+                                          moment, say, backup)
+
+
+def copy_from_backup(release, staged: str, zip_path: Path, folder: Path, scope: str, show: bool, older: bool,
+                     moment, say=say_line, ask=receiver.ask_environment, run_job=receiver.run_tree_job,
                      backup=backups.make_backup) -> int:
     """Copy_From_Backup.bat <backup> <target> <data|software|both>, stage 2, on the target's own .venv Python: the
-    copy, through the common contract. Every check is made again; an environment not ready is a refusal, never a
-    pause (the pause is stage 1's: RAT-167).
+    copy, through the common contract, from stage 1's extraction (staged; RAT-168: the ZIP is not checked or
+    unpacked again). Every other check is made again; an environment not ready is a refusal, never a pause (the
+    pause is stage 1's: RAT-167).
 
-    release: the checked release it runs from.  zip_path: the backup.  folder: the target.  scope: DATA, SOFTWARE
-    or BOTH.  show: --show.  older: --older.  moment: the present time.  say: prints one line.  ask, run_job,
-    backup: tests pass their own. Returns the receiver's exit code.
+    release: the checked release it runs from.  staged: stage 1's extraction.  zip_path: the backup (its name).
+    folder: the target.  scope: DATA, SOFTWARE or BOTH.  show: --show.  older: --older.  moment: the present time.
+    say: prints one line.  ask, run_job, backup: tests pass their own. Returns the receiver's exit code.
     """
     from research.reader import ResultsRefused
     say(f'COPY FROM BACKUP - stage 2 - {moment.strftime("%Y-%m-%d %H:%M")} - {scope} of {zip_path} into {folder}')
     try:
-        staged_at = zip_check.new_folder_beside(release.root.parent, STAGED_PREFIX + Path(zip_path).stem)
-        staged = zip_check.stage_backup(zip_path, staged_at)
-    except (zip_check.ZipRefused, OSError) as fault:
-        say(f'REFUSED: {fault} Nothing of any tree was changed.')
-        return EXIT_REFUSED
-    say(f'The backup was checked and staged into {staged} (yours to delete afterwards; no code from it is run).')
-    try:
-        target, source_role, reasons, lines = plan_copy(staged, folder, scope, older, ask)
-        if reasons:
-            raise Refused('stage 2 finds the environment not ready (' + '; '.join(reasons) + '). It never pauses: '
-                          'run the same command again with the start program, whose stage 1 makes the pause. '
-                          'Nothing was changed.')
+        staged = staged_for_stage_two(release, staged)
+        target, lines = plan_copy(staged, folder, scope, older, ask)
     except (Refused, ResultsRefused, OSError) as fault:
         say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
         return EXIT_REFUSED
     for line in lines:
         say(line)
     if show:
-        say('Shown only (--show): nothing of the tree was written.')
+        say('Shown only (--show): nothing was written.')
         return EXIT_DONE
-    return carry_out_copy(staged, Path(zip_path).name, target, scope, moment, say, ask, run_job, backup)
+    return carry_out_copy(staged, Path(zip_path).name, folder, scope, older, target, lines, moment, say, ask,
+                          run_job, backup)
 
 
-def plan_copy(staged: Path, folder: Path, scope: str, older: bool, ask) -> tuple:
-    """Steps 1 and 2 of a copy: the source, the target and the scope checked, changing nothing; and the plan.
-    Returns (target, the source's role, the environment's reasons, the plan's lines). Refuses (Refused)."""
-    target, source_role = source_and_target(staged, folder, scope)
+def plan_copy(staged: Path, folder: Path, scope: str, older: bool, ask, holding_lock: bool = False) -> tuple:
+    """Steps 1 and 2 of a copy: the source, the target, the scope and the target's environment checked, changing
+    nothing; and the plan. Made once before the plan is shown and again under the lock (holding_lock), where a
+    different answer refuses (S7 section 3 step 3). Returns (target, the plan's lines). Refuses (Refused); an
+    environment not ready is a refusal (stage 2 never pauses)."""
+    target, source_role = source_and_target(staged, folder, scope, holding_lock)
     problems = (data_problems(staged) if scope in (DATA, BOTH) else []) + (
         software_problems(staged) if scope in (SOFTWARE, BOTH) else [])
     if problems:
@@ -402,32 +479,35 @@ def plan_copy(staged: Path, folder: Path, scope: str, older: bool, ask) -> tuple
         if scope in (DATA, BOTH):
             old += older_data(staged, target.folder)
     if scope in (SOFTWARE, BOTH) and target.record:
-        lines += receiver.check_older(target.record, record_of_backup(staged)['release'].get('name', ''), older,
+        lines += receiver.check_older(target.record, receiver.last_applied(record_of_backup(staged)), older,
                                       'software')
     if old and not older:
         raise Refused('the backup\'s data is older than the tree\'s: ' + '; '.join(old) + '. Nothing was changed. If '
                       'you mean it, run the same command again with --older.')
-    reasons = []
+    warnings = []
     if scope in (SOFTWARE, BOTH):
-        reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask)
+        reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask, warnings)
+        if reasons:
+            raise Refused(('under the lock, ' if holding_lock else '') + 'stage 2 finds the environment not ready ('
+                          + '; '.join(reasons) + '). It never pauses: run the same command again with the start '
+                          'program, whose stage 1 makes the pause. Nothing was changed.')
     else:
-        problem = data_target_problem(target, ask)
+        problem = data_target_problem(target, ask, warnings)
         if problem:
             raise Refused(f'{target.folder} cannot run its own job afterwards: {problem}. Nothing was changed.')
-    lines += plan_lines(staged, target, scope, reasons)
-    return target, source_role, reasons, lines
+    return target, warnings + lines + plan_lines(staged, target, scope)
 
 
-def source_and_target(staged: Path, folder: Path, scope: str) -> tuple:
+def source_and_target(staged: Path, folder: Path, scope: str, holding_lock: bool = False) -> tuple:
     """The source's role and the target, checked against the table of where a copy may go (S7 section 5).
     Returns (target, the source's role). Refuses (Refused). The standard library alone (stage 1 and stage 2)."""
     source_role = role_of_backup(staged)
     try:
-        target = receiver.find_target(folder)
+        target = receiver.find_target(folder, holding_lock)
     except Refused as fault:
         if receiver.role_of_folder(Path(folder)) != 'DEV' or scope != DATA:
             raise
-        target = dev_target(Path(folder), fault)
+        target = dev_target(Path(folder), fault, holding_lock)
     allowed = ALLOWED.get((scope, target.role))
     if allowed is None or source_role not in allowed:
         raise Refused(f'a copy of {scope} from a {source_role or "unknown"} backup into a {target.role} tree is not '
@@ -440,12 +520,12 @@ def source_and_target(staged: Path, folder: Path, scope: str) -> tuple:
     return target, source_role
 
 
-def dev_target(folder: Path, fault: Refused):
+def dev_target(folder: Path, fault: Refused, holding_lock: bool = False):
     """DEV as the target of a copy of data: an established DEV tree (its settings readable). Refuses (Refused)
     with the first refusal's words if it is not one."""
     from research.settings import SettingsRefused, read_settings
     folder = Path(folder).resolve()
-    if (folder / RECORDS_FOLDER / LOCK_NAME).exists():
+    if (folder / RECORDS_FOLDER / LOCK_NAME).exists() and not holding_lock:
         raise Refused(f'{folder}: a process of this tree is running ({folder / RECORDS_FOLDER / LOCK_NAME} exists). '
                       f'Nothing was changed.')
     try:
@@ -455,11 +535,11 @@ def dev_target(folder: Path, fault: Refused):
     return receiver.Target(folder, 'DEV', ESTABLISHED, settings=settings)
 
 
-def data_target_problem(target, ask) -> str | None:
+def data_target_problem(target, ask, warnings: list | None = None) -> str | None:
     """Why the target of a copy of data could not run its own job afterwards (S7 section 5), or None: in a QA or a
     PROD its software must match its installed record; in DEV its software must be there; its .venv must be at its
-    own list (RAT-167: a package not on the list is not a reason); the remedy is the tree's own environment
-    scripts."""
+    own list (RAT-167: a package not on the list is not a reason, only a warning, added to warnings); the remedy is
+    the tree's own environment scripts."""
     if target.role == 'DEV':
         if not (target.folder / 'src' / 'research_command.py').is_file():
             return 'its software is not there'
@@ -469,7 +549,7 @@ def data_target_problem(target, ask) -> str | None:
         except installed_record.SoftwareDiffers as fault:
             return str(fault)
     try:
-        reasons = receiver.environment_reasons(target, target.folder / package_list.LIST_FILE_NAME, ask)
+        reasons = receiver.environment_reasons(target, target.folder / package_list.LIST_FILE_NAME, ask, warnings)
     except Refused:
         return f'its own list ({package_list.LIST_FILE_NAME}) cannot be read'
     if reasons:
@@ -479,7 +559,7 @@ def data_target_problem(target, ask) -> str | None:
     return None
 
 
-def plan_lines(staged: Path, target, scope: str, reasons: list) -> list:
+def plan_lines(staged: Path, target, scope: str) -> list:
     """What the copy will change and what will be calculated again, as lines for the owner."""
     lines = []
     if scope in (DATA, BOTH):
@@ -490,6 +570,12 @@ def plan_lines(staged: Path, target, scope: str, reasons: list) -> list:
         lines.append('  software: src (the methods with their start and retirement files), the root files and the '
                      'installed record are replaced by the backup\'s; one line naming the backup is added to the '
                      'record (a trusted snapshot, not an approval: DEV\'s next release has the last word).')
+    if scope == SOFTWARE:
+        same = code_identity.infrastructure_fingerprint(staged) == code_identity.infrastructure_fingerprint(
+            target.folder)
+        lines.append('  calculated again: ' + ('the stored work is judged by the ordinary checks (the engine is the '
+                                               'same).' if same else 'everything, in both games (the arriving engine '
+                                                                     'differs from the tree\'s).'))
     if scope in (DATA, BOTH):
         engine_after = (code_identity.infrastructure_fingerprint(staged) if scope == BOTH
                         else code_identity.infrastructure_fingerprint(target.folder))
@@ -498,12 +584,7 @@ def plan_lines(staged: Path, target, scope: str, reasons: list) -> list:
                                                'same).' if same else 'everything, in both games (the copied work was '
                                                                      'made with another engine).'))
         lines.append('  notices about starts and retirements from the next job are expected.')
-    if reasons:
-        lines.append('  environment: the copy pauses after putting in only the six environment files'
-                     + (' and the two example settings files' if target.fresh else '') + ', because '
-                     + '; '.join(reasons))
-    else:
-        lines.append('  then: the tree\'s own research job, without fetching.')
+    lines.append('  then: the tree\'s own research job, without fetching.')
     return lines
 
 
@@ -549,9 +630,11 @@ def copy_software(staged: Path, target: Path, zip_name: str) -> dict:
     return record
 
 
-def carry_out_copy(staged: Path, zip_name: str, target, scope: str, moment, say, ask, run_job, backup) -> int:
-    """Steps 3 to 7 of a copy, stage 2, under the target's lock. The environment is checked again under the lock;
-    a failure there refuses, changing nothing, and never pauses."""
+def carry_out_copy(staged: Path, zip_name: str, folder: Path, scope: str, older: bool, target, shown: list, moment,
+                   say, ask, run_job, backup) -> int:
+    """Steps 3 to 7 of a copy, stage 2, under the target's lock. Everything is worked out again under the lock; if it
+    differs from the plan shown, or the environment is not ready, it refuses, changing nothing, and never pauses."""
+    from research.reader import ResultsRefused
     try:
         lock = tree_lock(target.folder, f'copy of {scope} from {zip_name}', moment.strftime('%Y-%m-%d %H:%M'))
         lock.__enter__()
@@ -560,14 +643,13 @@ def carry_out_copy(staged: Path, zip_name: str, target, scope: str, moment, say,
         return EXIT_REFUSED
     backup_path, changed = None, False
     try:
-        if scope in (SOFTWARE, BOTH):
-            reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask)
-        else:
-            problem = data_target_problem(target, ask)
-            reasons = [problem] if problem else []
-        if reasons:
-            raise Refused('under the lock, stage 2 finds the environment not ready (' + '; '.join(reasons) + '). It '
-                          'never pauses. Nothing was changed; run the same command again.')
+        try:
+            now, lines = plan_copy(staged, folder, scope, older, ask, holding_lock=True)
+        except (ResultsRefused, OSError) as fault:
+            raise Refused(f'{fault} (checked again under the lock). Nothing was changed.') from None
+        if lines != shown or now != target:
+            raise Refused('the tree changed while the plan was shown (worked out again under the lock, the plan '
+                          'differs). Nothing was changed; run the same command again to see the plan as it is now.')
         if target.kind == ESTABLISHED:
             try:
                 backup_path = backup(target.settings, f'before copy of {scope}', moment)
@@ -594,17 +676,6 @@ def carry_out_copy(staged: Path, zip_name: str, target, scope: str, moment, say,
             lock.__exit__()
             say(f'REFUSED: {type(fault).__name__}: {fault}. Nothing was changed.')
             return EXIT_REFUSED
-        lock.keep()
-        lock.__exit__()
-        say(f'FAILED after a change: {type(fault).__name__}: {fault}. THE TREE\'S LOCK IS KEPT '
-            f'({target.folder / RECORDS_FOLDER / LOCK_NAME}). '
-            + (f'The backup made before the change: {backup_path}. ' if backup_path else '')
-            + 'Nothing is retried. Choose: run the same command again (the lock first deleted by hand, nothing of the '
-              'tree running: the manual, section 8), restore the backup, or start afresh.')
-        return EXIT_FAILED
-    say(f'Copied: {scope}. The staged backup {staged} is yours to delete.')
-    code = run_job(target, lock.key, say)
-    if code == EXIT_LOCK_KEPT:
-        lock.keep()
-    lock.__exit__()
-    return receiver.job_result(code, 'copy', say)
+        return receiver.failed_after_change(lock, target, fault, backup_path, say)
+    say(f'Copied: {scope}.')
+    return receiver.job_after_change(target, lock, 'copy', backup_path, run_job, say)

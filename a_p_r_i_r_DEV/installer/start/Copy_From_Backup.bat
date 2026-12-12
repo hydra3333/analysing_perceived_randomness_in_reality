@@ -3,7 +3,7 @@ setlocal DisableDelayedExpansion
 rem Copy_From_Backup.bat: copies data, software or both from a backup into a tree, or checks a backup
 rem (the integrated design, S7).
 rem Usage: Copy_From_Backup.bat <backup.zip> <target folder> data^|software^|both [--show] [--older]
-rem    or: Copy_From_Backup.bat --check <backup.zip>
+rem    or: Copy_From_Backup.bat --check <backup.zip> [<tree>]
 rem It starts Copy_From_Backup.py, beside this file, with this PC's own Python (the one Windows finds as python),
 rem in isolated mode and writing no caches. Run it from the unpacked release, never from inside a tree.
 set "TOOL=%~dp0Copy_From_Backup.py"

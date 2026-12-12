@@ -927,6 +927,8 @@ after its first history; its forecasts for past draws read as made after their r
   name; nothing lies beside it. A method not approved as it stands is left out, its status still listed.
 - **What it holds:** DEV's approved software and every method's status (active or retired, a retirement's reason in
   DEV's words). Never DEV's data, settings, draw numbers, start or retirement files.
+- **Normally use the latest approved release**, and keep release ZIPs in a transfer folder on each PC (advice; older
+  releases stay usable for recovery, with `--older` where they are older than what a tree last applied).
 - **Unpack it whole** into a new short folder outside every tree: in that folder, `tar -xf "<the ZIP>"`. On any error:
   delete the partial folder and unpack again (or use another ZIP). Never unpack over an earlier release, or into a
   tree. Keep release folders outside every tree.
@@ -952,34 +954,43 @@ Python, and only when that environment is ready; stage 1 starts it for you. You 
      six environment files (and, in a fresh folder, the two example settings files), releases the lock and ends
      `NOT FINISHED` (exit 6) with exact instructions. Do them, then the same command again. No program makes, fills
      or deletes a `.venv` by itself.
-   - A package in the `.venv` that is not on the list is only a warning: it never causes a pause.
+   - A package in the `.venv` that is not on the list is only a warning: it never causes a pause. The receiver
+     checks each listed package's version and warns of extras; it does not itself check that the packages'
+     dependencies are consistent (the tree's `install_upgrade_dependencies_into_venv.bat` checks that when it builds
+     the `.venv`, and with `VERIFY`).
    - Otherwise it hands over to stage 2.
-2. **Stage 2** makes every check again and shows its plan: what will be installed, held back (named, with why) or
-   left alone; statuses changed; what the tree's job will calculate again. `--show` stops here. Stage 2 never
-   pauses: if it finds the environment not ready (at the start, or again under the lock), it refuses, changing
-   nothing.
-3. It takes the tree's lock, checks the target and its environment again, and backs up an established tree.
+2. **Stage 2** runs only on the target's own `.venv` Python (any other is refused). It makes every check again and
+   shows its plan: what will be installed, held back (named, with why) or left alone; statuses changed; what the
+   tree's job will calculate again. `--show` stops here. Stage 2 never pauses: if it finds the environment not
+   ready (at the start, or again under the lock), it refuses, changing nothing.
+3. It takes the tree's lock and works the plan out again. If anything differs from the plan shown (the tree changed
+   meanwhile), it refuses, changing nothing: run the same command again. Otherwise it backs up an established tree
+   before any change, a change of the installed record alone included.
 4. It installs: DEV prevails within what the release brings; a method the release does not name is left alone; a
    retired method is never added to a tree that lacks it; a method whose new helper would change another method is
    held back; a method nobody can vouch for refuses the install (nothing deleted). Statuses follow the release: its
    retired method is retired here from this tree's next draw, with the release's reason; its active method retired
    here is reinstated; the same in both is left untouched, with its own reason.
-5. It verifies, writes the installed record, and (an established tree with results) runs the tree's own job
+5. It verifies the tree against its installed record (written only if it changes), and (an established tree with
+   results) runs the tree's own job
    without fetching, under its lock. A fresh tree gets no job: your first ordinary `Run_Research.bat`.
 
 An older release than the tree last applied needs `--older`. The same release again does only what is left. A failure
-after a change keeps the lock (exit 7). Do not press Ctrl+C during an install: it is said, and the receiver goes on
-waiting for the tree's job.
+after a change keeps the lock (exit 7), and so does a tree's job that cannot be started after the change. Do not
+press Ctrl+C during an install: it is said, and the receiver goes on waiting for the tree's job. A refusal names the
+fault, then numbered steps for the whole install with a complete example command.
 
 ### 11.3 Copy_From_Backup
 
 From any unpacked release, `Copy_From_Backup.bat <backup.zip> <target> data|software|both [--show] [--older]`, or
 `--check <backup.zip> [<tree>]` (Appendix A). It runs in the same two stages as `Install_Release` (11.2). Stage 1,
-on this PC's own Python, checks the backup's paths and CRCs (in a temporary folder it removes), its role and the
-scope, its software against the installed record it carries, the target, `--older` for software, and the target's
-environment. Stage 2, on the target's own `.venv` Python, checks everything again, the backup's results pairs and
-records among them; it unpacks the backup into a new folder beside the release (`STAGED_...`, yours to delete). No
-code from the backup is run.
+on this PC's own Python, checks the backup's paths and CRCs and unpacks it ONCE, into a new folder beside the release
+folder (`STAGED_...`), which both stages use and which is removed when the command ends, whatever its outcome (only
+an abnormal end, such as the PC stopping, can leave it: then delete it). It checks the backup's role and the scope,
+its software against the installed record it carries, the target, `--older` for software, and the target's
+environment. Stage 2, on the target's own `.venv` Python, checks everything again but the ZIP itself, the backup's
+results pairs and records among them, and works the plan out again under the lock. No code from the backup is run.
+A refusal names the fault, then numbered steps for the whole copy with complete example commands.
 
 | From | Scope | Into | The backup must show |
 |---|---|---|---|
@@ -999,10 +1010,12 @@ code from the backup is run.
   environment files taken from the checked backup. A copy of `data` alone never pauses: if the target's `.venv` is
   not at the tree's own list, it is refused with instructions (rebuild the `.venv` with the tree's own environment
   scripts, then the same command again).
-- `--check <backup.zip>` says what a backup is (its role, its release, its engine), on this PC's own Python, and
-  says that its results pairs were **not** checked. `--check <backup.zip> <tree>` also has each game's pair checked
-  by that tree's own `.venv` Python (any tree whose `.venv` is ready; nothing of it is read or changed), or says the
-  pair check was not completed, and why. Neither changes anything.
+- `--check <backup.zip>` says what a backup is, on this PC's own Python: its role and instance word, its release,
+  each game's last draw as its results file gives it (read as text, not a check of the pair), the PC and the time
+  from its name, the engine of its calculations, a lock inside; "unknown" where a fact cannot be read. It says that
+  its results pairs were **not** checked. `--check <backup.zip> <tree>` also has each game's pair checked by that
+  tree's own `.venv` Python (any tree you name whose `.venv` can run the reader; no data of the tree is read or
+  changed), or says the pair check was not completed, and why. Neither changes anything or leaves anything behind.
 
 ### 11.4 The checklists
 
@@ -1249,8 +1262,9 @@ Copy_From_Backup.bat backup.zip target_folder data|software|both [--show] [--old
 Copy_From_Backup.bat --check backup.zip [tree_folder]
 
   Copies from a backup into a tree, as section 11.3's table allows, in two stages as Install_Release.bat;
-  stage 2 stages the backup beside the release (STAGED_..., yours to delete). A copy of data alone never
-  pauses: a tree whose .venv is not at its own list is refused with instructions.
+  the backup is unpacked once, beside the release folder (STAGED_...), and removed when the command ends.
+  A copy of data alone never pauses: a tree whose .venv is not at its own list is refused with
+  instructions.
   --show     The plan only; nothing of the tree is written.
   --older    Accept data or software older than the tree's.
   --check    Says what the backup is; its results pairs are NOT checked. With a tree named, each game's
