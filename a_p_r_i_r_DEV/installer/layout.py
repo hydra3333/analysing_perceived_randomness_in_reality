@@ -1,0 +1,142 @@
+r"""What a release is, as files: its name, what lies at its top, its parts, and how each part's fingerprint is made.
+
+What this file is for
+    One place that knows the shape of a release (the integrated design, S7 section 1; RAT-164): one ZIP whose one
+    top folder RELEASE_<PC>_<yyyymmdd>_<hhmmss> holds the two start programs, installer\, tree\ and RELEASE.json.
+    DEV's release command builds that shape from DEV and the release's own check reads it back; both use the
+    functions here, so the two never disagree about which file belongs to which part or how a part's fingerprint
+    is made. The same fingerprints make DEV's approval of the infrastructure (Make_Installable.bat INFRA).
+
+    The installer lies in DEV in the folder installer\, its start programs in installer\start\. In a release the
+    start programs lie at the top and the rest in installer\. The installer's fingerprint is made over the names
+    the files have in a release, so that DEV and a release work it out the same way.
+
+Which part of the design it carries out
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_6_20261211.md sections 1 and 2 (the
+    release's contents, its identity, its parts and DEV's approval of them, the installer's own fingerprint).
+
+Which of the project's own modules it uses
+    research.code_identity   the engine's, the updater's and the reporting part's files and fingerprints; the root
+                             files that run; the one way a file is hashed
+
+What uses it
+    deploy/tree_parts.py and deploy/dev_tools.py (DEV's approval), deploy/release_tools.py (Make_Release),
+    installer/release_check.py (the release's own check), installer/receiver.py, and the tests.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+from pathlib import Path
+
+from research import code_identity
+
+# The four things at a release's top (besides its two start programs): the file that lists the release, the
+# installer's folder, and the folder that holds the software as it lies in a tree.
+RELEASE_FILE = 'RELEASE.json'
+INSTALLER_FOLDER = 'installer'
+TREE_FOLDER = 'tree'
+# The form of RELEASE.json, named in it, so that a later form is told apart.
+RELEASE_FORM = 'RELEASE-1'
+# Where the start programs lie in DEV, inside the installer's folder; in a release they lie at the top.
+START_FOLDER = 'start'
+# The two start programs, each a thin BAT with its Python program beside it (S7 section 1).
+START_PROGRAMS = ('Install_Release.bat', 'Install_Release.py', 'Copy_From_Backup.bat', 'Copy_From_Backup.py')
+# A release's name: RELEASE_<PC>_<yyyymmdd>_<hhmmss>, the PC as a backup's name gives it (S6).
+NAME_PATTERN = re.compile(r'RELEASE_([A-Za-z0-9][A-Za-z0-9-]{0,30})_(\d{8})_(\d{6})\Z')
+# The files every tree has at its root: the root files that run (the launchers and the four environment pairs, each
+# a BAT with its Python program) and the three documents DEV's approval also covers (the manual and the two example
+# settings files; owner, decision log entry 402). They are shipped in every release.
+ROOT_FILES = code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md', 'REPORT_SETTINGS.example.ini',
+                                             'ENVIRONMENT.example.ini')
+# The four environment pairs among them, which the receiver puts in alone at the environment's pause (S7 section 3
+# step 4), and the two example settings files a fresh folder is given with them.
+ENVIRONMENT_PAIRS = ('create_venv.bat', 'create_venv.py', 'install_upgrade_dependencies_into_venv.bat',
+                     'install_upgrade_dependencies_into_venv.py', 'activate_venv.bat', 'activate_venv.py',
+                     'deactivate_venv.bat', 'deactivate_venv.py')
+EXAMPLE_SETTINGS = ('ENVIRONMENT.example.ini', 'REPORT_SETTINGS.example.ini')
+# The parts a release lists, each with its files and its fingerprint.
+PARTS = ('engine', 'updater', 'reporting', 'root', 'installer')
+# The file in DEV's src folder (and in a release's tree\src) that holds DEV's approval of the infrastructure.
+INFRASTRUCTURE_FLAG = 'src/I_AM_INSTALLABLE'
+# Python's own caches, which are never part of a release or a part.
+CACHE_FOLDER = '__pycache__'
+CACHE_SUFFIXES = ('.pyc', '.pyo')
+
+
+def release_name(pc: str, moment) -> str:
+    """A release's name, for example release_name('3900X', <12 Dec 2026 15:30:00>) is
+    'RELEASE_3900X_20261212_153000'."""
+    return f'RELEASE_{pc}_{moment.strftime("%Y%m%d_%H%M%S")}'
+
+
+def time_in_name(name: str) -> str | None:
+    """The time a release's name carries, as 'yyyymmdd_hhmmss' (which sorts as time does), for example
+    '20261212_153000'; None if the name is not a release's name (the order of two releases is then not known)."""
+    found = NAME_PATTERN.fullmatch(name or '')
+    return f'{found.group(2)}_{found.group(3)}' if found else None
+
+
+def sha256_lines_fingerprint(named: dict) -> str:
+    """One SHA-256 over files given by name, made as the engine's is: over the lines '<name><TAB><sha256><LF>' in
+    name order. named: {name: the file's path}, for example {'installer/receiver.py': Path(...)}. Returns 64
+    hexadecimal characters."""
+    text = ''.join(f'{name}\t{code_identity.sha256_of_file(named[name])}\n' for name in sorted(named))
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+
+def installer_files_in_dev(dev_root: Path) -> dict:
+    """The installer's files in DEV, by the names they have in a release: {name: path in DEV}, for example
+    {'Install_Release.bat': <DEV>/installer/start/Install_Release.bat, 'installer/receiver.py': ...}; {} if DEV has
+    no installer folder. Python's caches are left out."""
+    folder, found = Path(dev_root) / INSTALLER_FOLDER, {}
+    if not folder.is_dir():
+        return found
+    for current, folders, names in os.walk(folder):
+        folders[:] = sorted(name for name in folders if name != CACHE_FOLDER)
+        for name in names:
+            if name.endswith(CACHE_SUFFIXES):
+                continue
+            path = Path(current) / name
+            relative = path.relative_to(folder).as_posix()
+            found[name if relative == f'{START_FOLDER}/{name}' else f'{INSTALLER_FOLDER}/{relative}'] = path
+    return found
+
+
+def installer_fingerprint_of_dev(dev_root: Path) -> str:
+    """The installer's fingerprint, worked out from DEV's installer folder (see installer_files_in_dev)."""
+    return sha256_lines_fingerprint(installer_files_in_dev(dev_root))
+
+
+def root_files_of(tree_root: Path) -> list:
+    """Those of ROOT_FILES a tree holds, in name order, for example ['Backup.bat', 'Backup.py', ...]."""
+    return sorted(name for name in ROOT_FILES if (Path(tree_root) / name).is_file())
+
+
+def root_fingerprint(tree_root: Path) -> str:
+    """One SHA-256 over the root files a tree holds (root_files_of), made as the engine's fingerprint is. It is
+    the part of DEV's approval that covers the root files, documents included; no research job reads it."""
+    tree_root = Path(tree_root)
+    return sha256_lines_fingerprint({name: tree_root / name for name in root_files_of(tree_root)})
+
+
+def part_files(tree_root: Path) -> dict:
+    """The files of each of a tree's four software parts, as paths from the tree root: {'engine': [...],
+    'updater': [...], 'reporting': [...], 'root': [...]}."""
+    return {'engine': code_identity.infrastructure_files(tree_root),
+            'updater': code_identity.updater_files(tree_root),
+            'reporting': code_identity.reporting_files(tree_root),
+            'root': root_files_of(tree_root)}
+
+
+def approval_fingerprints(tree_root: Path, installer_fingerprint: str) -> dict:
+    """What DEV's approval of the infrastructure vouches for, worked out from a tree's files now (DEV itself, or a
+    release's tree/ folder) and the installer's fingerprint: {'fingerprint': the engine's, 'updater_fingerprint',
+    'reporting_fingerprint', 'launcher_fingerprint': the root files', 'installer_fingerprint'}. Only the first is
+    the engine's: a change to any other makes no forecast or score again."""
+    return {'fingerprint': code_identity.infrastructure_fingerprint(tree_root),
+            'updater_fingerprint': code_identity.updater_fingerprint(tree_root),
+            'reporting_fingerprint': code_identity.reporting_fingerprint(tree_root),
+            'launcher_fingerprint': root_fingerprint(tree_root),
+            'installer_fingerprint': installer_fingerprint}

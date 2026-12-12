@@ -5,9 +5,9 @@ What this file is for
       Make_Installable.bat <family>/<variant> ... | ALL | INFRA
           writes the flag I_AM_INSTALLABLE beside each named method (ALL: every method), holding the method's
           fingerprint; INFRA writes the same kind of flag once, in src, holding the engine's fingerprint, the
-          updater's, the reporting part's and the root launchers'. A flag says "this version may be installed".
-          It is out of date as soon as a file it vouches for changes, and the install commands then report it
-          and leave that part alone until the flag is made again.
+          updater's, the reporting part's, the root files' and the installer's (S7 section 1). A flag says "this
+          version may be installed". It is out of date as soon as a file it vouches for changes; Make_Release.bat
+          then refuses (the infrastructure) or leaves the method out, until the flag is made again.
       Who_Uses.bat <helper file>
           lists every method that uses a helper file, so that the owner sees what a change to it would touch.
           It changes nothing, and so it is the one command that takes no lock.
@@ -17,10 +17,9 @@ Which part of the scheme it carries out
 
 Which of the project's own modules it uses
     research.variant_folders   find_variants: the methods, their declarations and fingerprints
-    research.code_identity     the engine's and the updater's fingerprints
     research.method_flags      the flag files
     research.tree_lock         the tree's lock, held while methods are read and flags are written
-    tree_parts                 launcher_fingerprint: the root launchers the infrastructure's flag also vouches for
+    installer.layout           what the infrastructure's flag vouches for (the release's parts and the installer)
 
 What uses it
     deploy/dev_command.py (the program behind Make_Installable.bat and Who_Uses.bat), and the tests.
@@ -29,11 +28,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from research import code_identity, method_flags
+import tree_parts                                   # noqa: F401  (puts DEV's root on the import path, for installer)
+from installer import layout
+from research import method_flags
 from research.tree_lock import tree_lock
 from research.variant_folders import find_variants
 from research.windows_text import say_line
-from tree_parts import launcher_fingerprint
 
 # Where a tree keeps its methods, from the tree root; and the two words that stand for "every method" and "the
 # infrastructure" on Make_Installable's command line.
@@ -45,14 +45,12 @@ EXIT_DONE, EXIT_NOT_ALL = 0, 1
 
 def infrastructure_fingerprints(tree_root: Path) -> dict:
     """What the infrastructure's flag vouches for, computed from the files now: the engine's fingerprint, the
-    updater's, the reporting part's and the root launchers', for example {'fingerprint': 'ab12...',
-    'updater_fingerprint': 'cd34...', 'reporting_fingerprint': '9a8b...', 'launcher_fingerprint': 'ef56...'}.
-    Only the first is the engine's: a change to the updater, the reporting part or a launcher makes no forecast
-    or score again (a change to the reporting part makes the reports again)."""
-    return {'fingerprint': code_identity.infrastructure_fingerprint(tree_root),
-            'updater_fingerprint': code_identity.updater_fingerprint(tree_root),
-            'reporting_fingerprint': code_identity.reporting_fingerprint(tree_root),
-            'launcher_fingerprint': launcher_fingerprint(tree_root)}
+    updater's, the reporting part's, the root files' and the installer's, for example {'fingerprint': 'ab12...',
+    'updater_fingerprint': 'cd34...', 'reporting_fingerprint': '9a8b...', 'launcher_fingerprint': 'ef56...',
+    'installer_fingerprint': '7c1d...'} (installer/layout.py, which the release's own check uses too). Only the
+    first is the engine's: a change to any other makes no forecast or score again (a change to the reporting part
+    makes the reports again)."""
+    return layout.approval_fingerprints(tree_root, layout.installer_fingerprint_of_dev(tree_root))
 
 
 def make_installable(settings, names, moment, say=say_line) -> int:
@@ -97,7 +95,9 @@ def make_installable(settings, names, moment, say=say_line) -> int:
             written = method_flags.write_installable(tree_root / 'src', fingerprints, made)
             say(f'{"flagged" if written else "already flagged, unchanged"}: the infrastructure (engine '
                 f'{fingerprints["fingerprint"][:12]}..., updater {fingerprints["updater_fingerprint"][:12]}..., '
-                f'launchers {fingerprints["launcher_fingerprint"][:12]}...)')
+                f'reporting {fingerprints["reporting_fingerprint"][:12]}..., root files '
+                f'{fingerprints["launcher_fingerprint"][:12]}..., installer '
+                f'{fingerprints["installer_fingerprint"][:12]}...)')
     say('Done, but not everything named was flagged: see NOT FLAGGED above.' if not_all else 'Done.')
     return EXIT_NOT_ALL if not_all else EXIT_DONE
 
