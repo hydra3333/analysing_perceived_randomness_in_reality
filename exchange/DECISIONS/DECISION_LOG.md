@@ -22023,3 +22023,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   nothing waits at a question: it stops and is run again. The corrections plan (entry 1037) already has it so; no
   change to the plan.
 - Next numbers: EX_334 (Claude's); entry 1040; RAT-167; task T050.
+
+## 1040. 12 December 2026, 13:23 - the reviewer concurs with the plan and B2's assessment; the owner's go for the amendments
+
+- **The reviewer's response to the two papers of entry 1037** (relayed by the owner at 13:21; a block, not a file):
+  CONDITIONAL CONCURRENCE with both. Its qualifications, all accepted by Claude (none adds a mechanism):
+  - the approval list is made fuller: item 1 names the limited backup and environment work the PC's own Python does;
+    item 4 names the dependency script and VERIFY; item 7 says archive checking is not accepted-pair checking, and
+    neither says the stored science is current; item 8 names the short preliminary plan; DP-D01 to DP-D05 are
+    listed one by one in plain words; the list need not be nine lines;
+  - REQ-20 is amended too (it asks for the complete plan first; the pause has only a preliminary one); the frame's
+    requirement summaries are checked for leftover wording;
+  - the order at a pause: the checks possible without the reader; the preliminary plan; the lock and the checks
+    again; the backup of an established tree; only the environment pairs; the lock released. An older release or
+    older software needs `--older` BEFORE the pause changes anything;
+  - a copy of software alone needs the accepted pairs, not a current record of the calculations; a copy of data
+    alone is judged against the target's own list and never changes its environment;
+  - stage 2 by the same start program with one more word, which must not bypass any check; release-owned code only;
+  - check-only's basic facts must be truthful (a last draw read without the reader's check is not an accepted pair);
+  - the manual and root files are edited with the code, after RAT-167; no live Ctrl+C test; L4 closed.
+- **The owner (13:22), asked for his go for the document amendments:** "we are about to run out of fable, perhaps
+  checkpoint regularly and do the critical fable bits first." Claude takes that as the go for the amendments, in
+  that order: S7 v0.7 and the list of differences first, then the baseline v1.4, then the frame, S1, S6, S8 and the
+  cross-check; each committed as it is written. If Fable runs out the rest is finished on Opus and the reviewer is
+  told. **The default written in:** at an unready `.venv` the installer stops and is run again; it does not wait at a
+  question (a waiting window would hold the tree's lock).
+- Still on hold: all code (B2's rework and the manual need RAT-167 and his separate go).
+- Next numbers: EX_334 (Claude's); entry 1041; RAT-167; task T050.
