@@ -22746,3 +22746,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   static PASS of entry 1064 and this evidence); then a new `Make_Installable INFRA` flag in DEV on his authority, and
   B3's run sheet (Claude writes it; the reviewer reviews it before his GO).
 - Next numbers: EX_334 (Claude's); entry 1067; RAT-169; task T052.
+
+## 1067. 13 December 2026, 01:14 - B2 ACCEPTED BY THE OWNER; NEXT, THE NEW INFRA FLAG (EXPECTED FINGERPRINTS)
+
+- **The reviewer (relayed 01:12):** "T051 INDEPENDENT REVIEW PASS. Actual report read and checked against T051. All
+  acceptance criteria met. No outstanding findings. Recommend owner accepts B2 (RAT-167 and RAT-168 as built)";
+  then a new `Make_Installable INFRA` flag on the owner's authority, B3's run sheet and its independent review
+  before his GO; no further regression or SAME proof required.
+- **The owner (01:12): "I accept B2".** **B2 (S7, as RAT-167 and RAT-168 ratified it) is ACCEPTED**, at DEV's commit
+  `d4b9b079`, on the reviewer's static PASS (entry 1064) and TASK_T051's Windows evidence (entry 1066). B1 and its fix
+  stay accepted (entries 1033, 1055).
+- **Next, on the owner's authority, in DEV on his PC (the local runner never runs it against a real tree):**
+  `Make_Installable.bat INFRA` in `a_p_r_i_r_DEV`, nothing else of DEV running; then the changed flag file
+  `a_p_r_i_r_DEV\src\I_AM_INSTALLABLE` committed and pushed by him. **Claude computed, at `d4b9b079`, what it should
+  print:** engine `54d96102c60b...`, updater `643fb965d5b3...`, reporting `27c95da6a476...`, root files
+  `f869bb70f42b...`, installer `3ea8529b1db0...`. A different number is a STOP to bring to Claude. Then B3's run
+  sheet (Claude writes it; the reviewer reviews it; his GO).
+- Next numbers: EX_334 (Claude's); entry 1068; RAT-169; task T052.
