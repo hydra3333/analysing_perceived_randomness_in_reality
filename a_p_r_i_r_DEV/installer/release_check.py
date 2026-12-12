@@ -16,7 +16,7 @@ What this file is for
     supports (MINIMUM_PYTHON), and that the release folder and a target do not contain each other.
 
 Which part of the design it carries out
-    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_6_20261211.md section 2 (steps 1 to 3)
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md section 2 (steps 1 to 3)
     and section 1 (what RELEASE.json holds).
 
 Which of the project's own modules it uses

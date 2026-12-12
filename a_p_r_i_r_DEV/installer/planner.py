@@ -10,7 +10,7 @@ What this file is for
     files beside a method is copied or removed. apply_plan carries it out, the root files (the launchers) last.
 
 Which part of the design it carries out
-    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_6_20261211.md section 4 (the plan), section
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md section 4 (the plan), section
     3 step 5 (launchers last); proposals 11 and 13, Z05, REQ-20 (DEV prevails within what the release offers and
     the tree can take; nothing unnamed is changed; no absent retired method is installed).
 

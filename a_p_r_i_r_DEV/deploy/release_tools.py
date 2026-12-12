@@ -15,7 +15,7 @@ What this file is for
     retirement files goes into a release.
 
 Which part of the design it carries out
-    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_6_20261211.md section 1; REQ-16, REQ-17,
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md section 1; REQ-16, REQ-17,
     Z01, Z02, SF-C04.
 
 Which of the project's own modules it uses

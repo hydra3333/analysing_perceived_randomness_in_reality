@@ -12,7 +12,7 @@ What this file is for
     the files have in a release, so that DEV and a release work it out the same way.
 
 Which part of the design it carries out
-    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_6_20261211.md sections 1 and 2 (the
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md sections 1 and 2 (the
     release's contents, its identity, its parts and DEV's approval of them, the installer's own fingerprint).
 
 Which of the project's own modules it uses

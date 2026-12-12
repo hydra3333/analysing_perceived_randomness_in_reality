@@ -11,7 +11,7 @@ What this file is for
     unpacked contents against its list and DEV's approval (installer/release_check.py; RAT-164).
 
 Which part of the design it carries out
-    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_6_20261211.md section 2 (the one
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md section 2 (the one
     path-and-CRC check, for backups only) and section 5 (the backup is staged first).
 
 Which of the project's own modules it uses

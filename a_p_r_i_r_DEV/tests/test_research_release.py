@@ -60,7 +60,7 @@ class ReleaseCase(fx.JobCase):
 
     def setUp(self):
         super().setUp()
-        self.jobs = []
+        self.jobs, self.handed_over = [], []
         patcher = mock.patch.object(release_tools, 'environment_differences', lambda dev: [])
         patcher.start()                     # this machine's own packages are not DEV's list
         self.addCleanup(patcher.stop)
@@ -111,9 +111,24 @@ class ReleaseCase(fx.JobCase):
         return 0
 
     def receive(self, release, folder: Path, *words, ask=environment_as_listed, moment=MOMENT) -> tuple:
-        """Install_Release into a folder, in this process. Returns (exit code, lines said)."""
+        """Install_Release into a folder, in this process: stage 1, which hands over to stage 2 (here called in this
+        process, where the start program would start it on the target's own .venv Python). Returns (exit code, lines
+        said)."""
         said = []
-        code = receiver.install(release, folder, '--show' in words, '--older' in words, moment, say=said.append,
+        show, older = '--show' in words, '--older' in words
+
+        def stage_two(target):
+            self.handed_over.append(target.folder)
+            return receiver.install(release, folder, show, older, moment, say=said.append, ask=ask,
+                                    run_job=self.run_job)
+        code = receiver.install_stage_one(release, folder, show, older, moment, say=said.append, ask=ask,
+                                          hand_over=stage_two)
+        return code, said
+
+    def receive_stage_two(self, release, folder: Path, *words, ask=environment_as_listed) -> tuple:
+        """Install_Release's stage 2 alone, in this process. Returns (exit code, lines said)."""
+        said = []
+        code = receiver.install(release, folder, '--show' in words, '--older' in words, MOMENT, say=said.append,
                                 ask=ask, run_job=self.run_job)
         return code, said
 
@@ -496,6 +511,56 @@ class InstallingARelease(ReleaseCase):
         self.assertTrue(any('create_venv.bat, then install_upgrade_dependencies_into_venv.bat' in line
                             for line in said), said)
 
+    def test_a_ready_environment_is_handed_to_stage_two_and_one_not_ready_never_is(self):
+        release = self.release(self.dev())
+        folder = self.fresh_tree(release)
+        self.assertEqual(self.handed_over, [folder.resolve()], 'only the install after the pause was handed over')
+        self.receive(release, folder, ask=environment_otherwise)
+        self.assertEqual(len(self.handed_over), 1, 'stage 1 pauses itself; stage 2 is not started')
+
+    def test_stage_two_never_pauses_it_refuses_an_environment_not_ready_and_changes_nothing(self):
+        release = self.release(self.dev())
+        folder = self.fresh_tree(release)
+        fx.write_results(folder, GAME, fx.LAST_AT_START)
+        before = fx.files_under(folder)
+        code, said = self.receive_stage_two(release, folder, ask=environment_otherwise)
+        self.assertEqual(code, receiver.EXIT_REFUSED, said)
+        self.assertTrue(any('stage 2 finds the environment not ready' in line and 'never pauses' in line
+                            for line in said), said)
+        self.assertFalse(any('Backup made' in line or 'Put in:' in line for line in said), said)
+        self.assertEqual(fx.files_under(folder), before)
+        self.assertEqual(self.jobs, [])
+
+    def test_stage_two_checks_the_environment_again_under_the_lock_and_refuses_with_no_backup(self):
+        release = self.release(self.dev())
+        folder = self.fresh_tree(release)
+        fx.write_results(folder, GAME, fx.LAST_AT_START)
+        before = fx.files_under(folder)
+        asked = []
+
+        def changes_under_the_lock(python):
+            asked.append(python)
+            return (environment_as_listed if len(asked) < 3 else environment_otherwise)(python)
+        code, said = self.receive(release, folder, ask=changes_under_the_lock)
+        self.assertEqual(len(asked), 3, 'stage 1, stage 2 before the lock, stage 2 under the lock')
+        self.assertEqual(code, receiver.EXIT_REFUSED, said)
+        self.assertTrue(any('under the lock, stage 2 finds the environment not ready' in line for line in said))
+        self.assertFalse(any('Backup made' in line for line in said), said)
+        self.assertFalse((folder / 'records' / 'TREE.lock').exists(), 'the lock is released')
+        self.assertEqual(fx.files_under(folder), before)
+
+    def test_a_package_not_on_the_list_is_a_warning_and_never_a_pause(self):
+        release = self.release(self.dev())
+        folder = self.fresh_tree(release)
+
+        def with_an_extra(python):
+            version, packages = environment_as_listed(python)
+            return version, {**packages, 'an-extra-package': '1.0'}
+        code, said = self.receive(release, folder, ask=with_an_extra)
+        self.assertEqual(code, 0, said)
+        self.assertTrue(any(line.startswith('WARNING: the .venv holds an-extra-package') for line in said), said)
+        self.assertFalse(any('NOT FINISHED' in line for line in said), said)
+
     def test_a_failure_after_a_change_keeps_the_lock_and_names_the_backup(self):
         dev = self.dev()
         folder = self.fresh_tree(self.release(dev))
@@ -550,11 +615,18 @@ class CopyingFromABackup(ReleaseCase):
         self.assertEqual(code, 0, said)
         return prod, backup.make_backup(settings.read_settings(prod), 'for a copy', MOMENT)
 
-    def copy(self, release, zip_path, folder, scope, *words) -> tuple:
-        """Copy_From_Backup, in this process. Returns (exit code, lines said)."""
+    def copy(self, release, zip_path, folder, scope, *words, ask=environment_as_listed) -> tuple:
+        """Copy_From_Backup, in this process: stage 1, which hands over to stage 2 (called in this process). Returns
+        (exit code, lines said)."""
         said = []
-        code = copying.copy_from_backup(release, zip_path, folder, scope, '--show' in words, '--older' in words,
-                                        LATER, say=said.append, ask=environment_as_listed, run_job=self.run_job)
+        show, older = '--show' in words, '--older' in words
+
+        def stage_two(target):
+            self.handed_over.append(target.folder)
+            return copying.copy_from_backup(release, zip_path, folder, scope, show, older, LATER, say=said.append,
+                                            ask=ask, run_job=self.run_job)
+        code = copying.copy_stage_one(release, zip_path, folder, scope, show, older, LATER, say=said.append, ask=ask,
+                                      hand_over=stage_two)
         return code, said
 
     def test_data_from_a_prods_backup_replaces_a_qas_calculations_and_keeps_what_the_tree_keeps(self):
@@ -637,22 +709,86 @@ class CopyingFromABackup(ReleaseCase):
         self.assertEqual(code, receiver.EXIT_REFUSED, said)
         self.assertTrue(any('no record of finished work' in line for line in said), said)
 
-    def test_check_only_describes_a_backup_and_each_games_pair_and_changes_nothing(self):
+    def test_check_only_describes_a_backup_says_its_pairs_were_not_checked_and_changes_nothing(self):
         release = self.release(self.dev())
         _, zip_path = self.prod_with_work(release)
         before = sorted(os.listdir(self.root))
         said = []
-        self.assertEqual(start_programs.copy_main(release.root, ['--check', str(zip_path)], say=said.append), 0)
+        self.assertEqual(start_programs.copy_main(release.root, ['--check', str(zip_path)], say=said.append,
+                                                  hand=self.no_hand_over), 0)
         self.assertTrue(any('role (read from its settings file): PROD' in line for line in said), said)
-        self.assertTrue(any(line.startswith('  POWERBALL: an accepted pair, through draw') for line in said), said)
+        self.assertTrue(any('the results pairs inside were NOT checked' in line for line in said), said)
+        self.assertFalse(any('an accepted pair' in line for line in said), said)
         self.assertTrue(any(f'the release {release.name}' in line for line in said), said)
         self.assertEqual(sorted(os.listdir(self.root)), before)
 
+    def test_check_with_a_tree_has_each_games_pair_checked_by_that_trees_python(self):
+        release = self.release(self.dev())
+        prod, zip_path = self.prod_with_work(release)
+        said, handed = [], []
 
-@unittest.skip('B2 on hold: these test the receiver run whole on the PC\'s own Python, which RAT-167 corrected; '
-               'B1\'s fix restored the reader (numpy loaded at import, as accepted in B1); B2\'s rework replaces them')
+        def stage_two(release_given, program, owners, tree, say):
+            handed.append((program, owners, tree))
+            return start_programs.copy_main(release_given.root, [start_programs.STAGE_TWO] + owners, say=say)
+        code = start_programs.copy_main(release.root, ['--check', str(zip_path), str(prod)], say=said.append,
+                                        hand=stage_two)
+        self.assertEqual(code, 0, said)
+        self.assertEqual(handed, [('Copy_From_Backup.py', ['--check', str(zip_path), str(prod)], prod)])
+        self.assertTrue(any(line.startswith('  POWERBALL: an accepted pair, through draw') for line in said), said)
+        self.assertFalse(any('NOT completed' in line for line in said), said)
+
+    def test_check_with_a_tree_says_not_completed_and_why_when_its_python_cannot_check(self):
+        release = self.release(self.dev())
+        prod, zip_path = self.prod_with_work(release)
+        said = []
+        code = start_programs.copy_main(release.root, ['--check', str(zip_path), str(prod)], say=said.append,
+                                        hand=lambda *given: 9)
+        self.assertEqual(code, 0, said)
+        self.assertTrue(any('the pair check was NOT completed' in line and 'exit code 9' in line for line in said))
+        bare = self.root / 'bare_QA'
+        bare.mkdir()
+        said = []
+        self.assertEqual(start_programs.copy_main(release.root, ['--check', str(zip_path), str(bare)],
+                                                  say=said.append, hand=self.no_hand_over), 0)
+        self.assertTrue(any('the pair check was NOT completed' in line and 'has no .venv Python' in line
+                            for line in said), said)
+
+    def test_a_copy_of_data_alone_into_a_tree_whose_venv_is_not_at_its_list_is_refused_and_never_pauses(self):
+        release = self.release(self.dev())
+        _, zip_path = self.prod_with_work(release)
+        qa = self.fresh_tree(release, role='QA', name='qa')
+        fx.write_results(qa, GAME, fx.LAST_AT_START - 5)
+        before, handed = fx.files_under(qa), len(self.handed_over)
+        code, said = self.copy(release, zip_path, qa, 'data', ask=environment_otherwise)
+        self.assertEqual(code, receiver.EXIT_REFUSED, said)
+        self.assertTrue(any('A copy of data alone never pauses' in line and 'create_venv.bat' in line
+                            for line in said), said)
+        self.assertEqual(fx.files_under(qa), before, 'nothing changed, no backup')
+        self.assertEqual(len(self.handed_over), handed, 'stage 2 was not started')
+
+    def test_stage_two_of_a_copy_refuses_an_environment_not_ready_and_never_pauses(self):
+        release = self.release(self.dev())
+        _, zip_path = self.prod_with_work(release)
+        qa = self.fresh_tree(release, role='QA', name='qa')
+        fx.write_results(qa, GAME, fx.LAST_AT_START)
+        before = fx.files_under(qa)
+        said = []
+        code = copying.copy_from_backup(release, zip_path, qa, 'software', False, False, LATER, say=said.append,
+                                        ask=environment_otherwise, run_job=self.run_job)
+        self.assertEqual(code, receiver.EXIT_REFUSED, said)
+        self.assertTrue(any('It never pauses' in line for line in said), said)
+        self.assertEqual(fx.files_under(qa), before)
+        self.assertFalse((qa / 'records' / 'TREE.lock').exists())
+
+    @staticmethod
+    def no_hand_over(*given):
+        raise AssertionError(f'stage 2 was not to be started: {given}')
+
+
 class TheStartProgramsOnThePcsOwnPython(ReleaseCase):
-    """S7 section 2: a start program runs from the unpacked release with the standard library alone."""
+    """S7 sections 2 and 3 (RAT-167): stage 1 of a start program runs from the unpacked release on the PC's own
+    Python with the standard library alone (numpy made unimportable here): the check-only forms, the first pause,
+    and the hand-over, which starts stage 2 on the target's own .venv Python."""
 
     def realistic_release(self) -> release_check.Release:
         """A release of DEV's real engine, updater and reporting part with toy methods."""
@@ -698,7 +834,36 @@ class TheStartProgramsOnThePcsOwnPython(ReleaseCase):
         zip_path = backup.make_backup(settings.read_settings(tree), 'for a check', MOMENT)
         code, output = self.run_start(release, 'Copy_From_Backup.py', '--check', str(zip_path))
         self.assertEqual(code, 0, output)
-        self.assertIn('POWERBALL: an accepted pair, through draw', output)
+        self.assertIn('role (read from its settings file): PROD', output)
+        self.assertIn('the results pairs inside were NOT checked', output)
+
+    def test_the_hand_over_starts_stage_two_on_the_targets_own_python_with_the_one_word_more(self):
+        release = self.release(self.dev())
+        tree = self.root / 'handed_QA'
+        tree.mkdir()
+        python = receiver.venv_python(tree)
+        python.parent.mkdir(parents=True)
+        python.write_bytes(b'')
+        started = []
+
+        class Child:
+            def wait(self, timeout=None):
+                return 0
+            returncode = 0
+
+        def popen(command):
+            started.append(command)
+            return Child()
+        with mock.patch.object(start_programs.subprocess, 'Popen', popen):
+            code = start_programs.hand_over(release, 'Install_Release.py', [str(tree)], tree, say=lambda line: None)
+        self.assertEqual(code, 0)
+        self.assertEqual(started, [[str(python), '-I', '-B', '-u', str(release.root / 'Install_Release.py'),
+                                    '--stage-2', str(tree)]])
+        said = []
+        with mock.patch.object(start_programs.subprocess, 'Popen', side_effect=OSError('not a program')):
+            code = start_programs.hand_over(release, 'Install_Release.py', [str(tree)], tree, say=said.append)
+        self.assertEqual(code, receiver.EXIT_REFUSED)
+        self.assertTrue(any('stage 2 could not be started' in line for line in said), said)
 
 
 class TheLaunchersOfTheRelease(ReleaseCase):

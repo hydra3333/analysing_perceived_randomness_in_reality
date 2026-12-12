@@ -17,11 +17,16 @@ What this file is for
     A failure after a change keeps the lock and names the backup. Nothing is retried; no process is ever ended.
 
     This file holds those steps and the install of a release (S7 section 4); installer/copying.py the copies.
-    It runs from the unpacked release, on the PC's own Python, with the release's own copy of the project's code;
-    it never runs inside the tree it changes and needs nothing of the target's .venv but to ask it its versions.
+    It runs from the unpacked release, with the release's own copy of the project's code, never inside the tree it
+    changes, IN TWO STAGES (RAT-167; the owner's decision of entry 934): stage 1 on the PC's own Python, with the
+    standard library alone (install_stage_one: the target, --older, the environment asked its versions, and, if it is
+    not ready, the preliminary plan and the pause: steps 3 and 4 alone); otherwise the hand-over to stage 2 on the
+    target's own .venv Python (install: every step again, from step 1; it refuses, and never pauses, if it finds the
+    environment not ready). The modules that need numpy (research.reader, research.method_status) are imported only
+    by what stage 2 runs.
 
 Which part of the design it carries out
-    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_6_20261211.md sections 3 and 4; S1 section
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md sections 3 and 4; S1 section
     4 (the installed record, written only here); S5 (statuses changed by its code, under this lock, after this
     backup); S6 (the backup code, the settings, the list read as data); S8 section 1 (the exit codes 2, 6 and 7).
 
@@ -51,9 +56,8 @@ from pathlib import Path
 from installer import layout, planner
 from installer.release_check import RETIRED, Release
 from research import backup as backups
-from research import installed_record, method_status, package_list
+from research import installed_record, package_list
 from research.method_flags import RETIRED_NAME
-from research.reader import ResultsRefused, results_on_file, results_paths
 from research.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, read_settings
 from research.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
 from research.windows_text import say_line
@@ -189,6 +193,7 @@ def settings_if_any(folder: Path):
 def last_draws(tree: Path) -> dict:
     """Each game's last draw a tree (or a staged backup) holds, in words: {'POWERBALL': '1593', 'OZLOTTO': 'no
     results yet'}; a pair that is there but cannot be read as accepted is 'cannot be read as an accepted pair'."""
+    from research.reader import ResultsRefused, results_on_file, results_paths
     found = {}
     for game_id in GAMES:
         try:
@@ -200,15 +205,18 @@ def last_draws(tree: Path) -> dict:
 
 
 def has_history(tree: Path) -> bool:
-    """True if a tree holds any game's results file or ledger (so its job is due after a receiving)."""
+    """True if a tree holds any game's results file or ledger (so its job is due after a receiving). Stage 2."""
+    from research.reader import results_paths
     return any(path.exists() for game_id in GAMES for path in results_paths(tree, game_id))
 
 
-def environment_reasons(target: Target, list_file: Path, ask=ask_environment) -> list:
+def environment_reasons(target: Target, list_file: Path, ask=ask_environment, warnings: list | None = None) -> list:
     """Step 4's question: why the target's environment cannot take the arriving software, in words; [] if it can.
 
     list_file: the arriving software's dependency script, whose list is read as data.  ask: asks a Python its
-    versions (a test passes its own). Refuses (Refused) an arriving list that cannot be read."""
+    versions (a test passes its own).  warnings: if given, each package installed but not on the list is added to
+    it, in words: a warning, never a reason (the owner, entry 1036, L2). Refuses (Refused) an arriving list that
+    cannot be read."""
     try:
         wanted = package_list.read_list(list_file)
     except package_list.ListUnreadable as fault:
@@ -224,12 +232,17 @@ def environment_reasons(target: Target, list_file: Path, ask=ask_environment) ->
         version, packages = ask(python)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as fault:
         return reasons + [f'its .venv\'s Python could not be asked its versions ({type(fault).__name__})']
-    return reasons + [f'the .venv differs from the list: {line}'
-                      for line in package_list.differences(wanted, packages, version)]
+    found = package_list.differences(wanted, packages, version)
+    if warnings is not None:
+        warnings += [f'WARNING: the .venv holds {line} (a warning only)' for line in found
+                     if line.endswith(package_list.NOT_ON_LIST)]
+    return reasons + [f'the .venv differs from the list: {line}' for line in found
+                      if not line.endswith(package_list.NOT_ON_LIST)]
 
 
-def environment_instructions(target: Target, python_wanted: str) -> list:
-    """The exact instructions given at the environment's pause (S7 section 3 step 4)."""
+def environment_instructions(target: Target, python_wanted: str, command: str = 'Install_Release.bat') -> list:
+    """The exact instructions given at the environment's pause (S7 section 3 step 4). command: the start program
+    to run again."""
     folder = target.folder
     lines = ['NOT FINISHED: paused for the environment. Do this, then run the same command again:',
              '  1. Keep this tree\'s Scheduled Tasks off, and see that no job of it is running.',
@@ -239,8 +252,9 @@ def environment_instructions(target: Target, python_wanted: str) -> list:
                      f'{target.role}, backup_root, pc (this PC), workers and spread for this PC (the manual, '
                      f'section 5).')
     lines += [f'  4. Delete any old {folder / ENVIRONMENT_FOLDER} (nothing in it is kept).',
-              f'  5. In {folder}: create_venv.bat, then install_upgrade_dependencies_into_venv.bat.',
-              '  6. Run the same Install_Release.bat (or Copy_From_Backup.bat) command again.']
+              f'  5. In {folder}: create_venv.bat, then install_upgrade_dependencies_into_venv.bat (the scripts just '
+              f'put in; no program makes, fills or deletes a .venv by itself).',
+              f'  6. Run the same {command} command again.']
     return lines
 
 
@@ -308,7 +322,8 @@ def statuses_planned(release: Release, target: Path, will_hold: set) -> tuple:
     """Which methods the install must retire or reinstate so that they agree with the release (S5; entry 913): the
     release's retired method not retired here is retired from this tree's next draw, with the release's reason;
     the release's active method retired here is reinstated; the same in both, untouched (a reason is never
-    changed alone). Returns (to_retire: [(identity, reason)], to_reinstate: [identity])."""
+    changed alone). Returns (to_retire: [(identity, reason)], to_reinstate: [identity]). Stage 2."""
+    from research import method_status
     to_retire, to_reinstate = [], []
     for identity in sorted(will_hold & set(release.methods)):
         entry, retired_here = release.methods[identity], (target / planner.METHODS_FOLDER / identity / RETIRED_NAME)
@@ -322,7 +337,8 @@ def statuses_planned(release: Release, target: Path, will_hold: set) -> tuple:
 
 def apply_statuses(target: Path, to_retire: list, to_reinstate: list) -> list:
     """Make the statuses agree, by S5's code, under the lock the receiver holds and after its backup. Returns what
-    was said of each change. Raises method_status.StatusRefused or StatusChangeFailed."""
+    was said of each change. Raises method_status.StatusRefused or StatusChangeFailed. Stage 2."""
+    from research import method_status
     said = []
     for identity, reason in to_retire:
         plan = method_status.plan_retire(target, identity, reason)
@@ -407,16 +423,108 @@ def show_plan(release: Release, target: Target, plan: planner.Plan, statuses: tu
             'nothing, unless the job finds owed work.'))
 
 
+def preliminary_plan(source: str, target: Target, reasons: list, say) -> None:
+    """Stage 1's plan where the environment is not ready (S7 section 3): what the pause will put in, and why."""
+    say('THE PRELIMINARY PLAN (the environment is not ready):')
+    say(f'  source: {source}')
+    say(f'  target: {target.folder}: {target.kind}')
+    say('  environment: the operation pauses after putting in only the six environment files'
+        + (' and the two example settings files' if target.fresh else '') + ', because ' + '; '.join(reasons))
+    say('  The full plan cannot be shown until the environment is ready: rebuild it as the instructions will say, '
+        'then run the same command again.')
+
+
+def pause_for_environment(source_tree: Path, target: Target, reasons: list, list_file: Path, operation: str,
+                          command: str, moment, say, backup=backups.make_backup) -> int:
+    """Stage 1's pause (S7 section 3 steps 3 and 4): lock the target, check it again, back up an established tree,
+    put in only the six environment files (and, in a fresh folder, the two example settings files), give the exact
+    instructions, release the lock and stop. Never waits at a question. Returns EXIT_PAUSED, EXIT_REFUSED (nothing
+    changed) or EXIT_FAILED (the lock kept)."""
+    when = moment.strftime('%Y-%m-%d %H:%M')
+    try:
+        lock = tree_lock(target.folder, operation, when)
+        lock.__enter__()
+    except LaunchRefused as fault:
+        say(f'REFUSED: {fault}')
+        return EXIT_REFUSED
+    backup_path, changed = None, False
+    try:
+        if find_target(target.folder, holding_lock=True).kind != target.kind:
+            raise Refused('the target changed while the plan was shown. Nothing was changed; run it again.')
+        if target.kind == ESTABLISHED:
+            try:
+                backup_path = backup(target.settings, f'before {operation.split(" of ")[0]}', moment)
+            except backups.BackupFailed as fault:
+                raise Refused(f'{fault}. Nothing was changed: a tree is changed only after its backup.') from None
+            say(f'Backup made of the {target.role} tree: {backup_path}')
+        changed = True
+        say(f'Put in: {", ".join(put_in_environment(target, source_tree))}.')
+        for line in environment_instructions(target, package_list.read_list(list_file)['python'], command):
+            say(line)
+    except Refused as fault:
+        lock.__exit__()
+        say(f'REFUSED: {fault}')
+        return EXIT_REFUSED
+    except BaseException as fault:          # a failure, or Ctrl+C, after a change: the lock stays (REQ-20)
+        if not changed:
+            lock.__exit__()
+            say(f'REFUSED: {type(fault).__name__}: {fault}. Nothing was changed.')
+            return EXIT_REFUSED
+        lock.keep()
+        lock.__exit__()
+        say(f'FAILED after a change: {type(fault).__name__}: {fault}. THE TREE\'S LOCK IS KEPT '
+            f'({target.folder / RECORDS_FOLDER / LOCK_NAME}). '
+            + (f'The backup made before the change: {backup_path}. ' if backup_path else '')
+            + 'Nothing is retried. Choose: run the same command again (the lock first deleted by hand, nothing of the '
+              'tree running: the manual, section 8), restore the backup, or start afresh.')
+        return EXIT_FAILED
+    lock.__exit__()
+    return EXIT_PAUSED
+
+
+def install_stage_one(release: Release, folder: Path, show: bool, older: bool, moment, say=say_line,
+                      ask=ask_environment, backup=backups.make_backup, hand_over=None) -> int:
+    """Install_Release.bat <target>, stage 1, on the PC's own Python with the standard library alone (S7 section 3;
+    RAT-167): the target, --older, and the target's environment asked its versions. If it is not ready: the
+    preliminary plan (--show ends there, writing nothing) and the pause. If it is ready: hand_over(target), which
+    starts stage 2 on the target's own .venv Python and returns its exit code (a test passes its own)."""
+    say(f'INSTALL - START - {moment.strftime("%Y-%m-%d %H:%M")} - the release {release.name} into {folder} '
+        f'(stage 1, this PC\'s own Python)')
+    warnings = []
+    try:
+        target = find_target(folder)
+        older_lines = check_older(target.record, release.name, older, 'release')
+        list_file = release.tree / package_list.LIST_FILE_NAME
+        reasons = environment_reasons(target, list_file, ask, warnings)
+    except (Refused, OSError) as fault:
+        say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
+        return EXIT_REFUSED
+    for line in older_lines + warnings:
+        say(line)
+    if not reasons:
+        say(f'The target\'s environment is ready: stage 2 runs on its own Python ({venv_python(target.folder)}).')
+        return hand_over(target)
+    preliminary_plan(f'the release {release.name} (made on {release.pc} at {release.time})', target, reasons, say)
+    if show:
+        say('Shown only (--show): nothing was written.')
+        return EXIT_DONE
+    return pause_for_environment(release.tree, target, reasons, list_file, f'install of {release.name}',
+                                 'Install_Release.bat', moment, say, backup)
+
+
 def install(release: Release, folder: Path, show: bool, older: bool, moment, say=say_line, ask=ask_environment,
             run_job=run_tree_job, backup=backups.make_backup) -> int:
-    """Install_Release.bat <target>: install a checked release into a tree (S7 sections 3 and 4).
+    """Install_Release.bat <target>, stage 2, on the target's own .venv Python: install a checked release into a
+    tree (S7 sections 3 and 4). Every check is made again; an environment not ready is a refusal, never a pause
+    (the pause is stage 1's: RAT-167).
 
     release: the release, already checked whole.  folder: the target.  show: --show (plan only).  older: --older.
     moment: the present time on the PC's clock.  say: prints one line.  ask, run_job, backup: tests pass their own.
     Returns the receiver's exit code (see the head of this file).
     """
+    from research import method_status
     when = moment.strftime('%Y-%m-%d %H:%M')
-    say(f'INSTALL - START - {when} - the release {release.name} into {folder}')
+    say(f'INSTALL - stage 2 - {when} - the release {release.name} into {folder}')
     try:
         target = find_target(folder)
         older_lines = check_older(target.record, release.name, older, 'release')
@@ -429,22 +537,25 @@ def install(release: Release, folder: Path, show: bool, older: bool, moment, say
                 method_status.next_draw(target.folder, game_id)
         list_file = release.tree / package_list.LIST_FILE_NAME
         reasons = environment_reasons(target, list_file, ask)
+        if reasons:
+            raise Refused('stage 2 finds the environment not ready (' + '; '.join(reasons) + '). It never pauses: '
+                          'run the same command again with the start program, whose stage 1 makes the pause. '
+                          'Nothing was changed.')
     except (Refused, method_status.StatusRefused, OSError) as fault:
         say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
         return EXIT_REFUSED
     for line in older_lines:
         say(line)
-    show_plan(release, target, plan, statuses, reasons, say)
+    show_plan(release, target, plan, statuses, [], say)
     if show:
         say('Shown only (--show): nothing was written.')
         return EXIT_DONE
-    return carry_out(release, target, plan, statuses, authorised, reasons, list_file, moment, say, ask, run_job,
-                     backup)
+    return carry_out(release, target, plan, statuses, authorised, list_file, moment, say, ask, run_job, backup)
 
 
-def carry_out(release, target, plan, statuses, authorised, reasons, list_file, moment, say, ask, run_job,
-              backup) -> int:
-    """Steps 3 to 7 of an install, under the target's lock (see install)."""
+def carry_out(release, target, plan, statuses, authorised, list_file, moment, say, ask, run_job, backup) -> int:
+    """Steps 3 to 7 of an install, stage 2, under the target's lock (see install). The target and its environment
+    are checked again under the lock; a failure there refuses, changing nothing, and never pauses."""
     when = moment.strftime('%Y-%m-%d %H:%M')
     try:
         lock = tree_lock(target.folder, f'install of {release.name}', when)
@@ -456,7 +567,11 @@ def carry_out(release, target, plan, statuses, authorised, reasons, list_file, m
     try:
         if find_target(target.folder, holding_lock=True).kind != target.kind:
             raise Refused('the target changed while the plan was shown. Nothing was changed; run it again.')
-        meaningful = plan.anything or statuses[0] or statuses[1] or reasons or target.record is None
+        reasons = environment_reasons(target, list_file, ask)
+        if reasons:
+            raise Refused('under the lock, stage 2 finds the environment not ready (' + '; '.join(reasons) + '). It '
+                          'never pauses. Nothing was changed; run the same command again.')
+        meaningful = plan.anything or statuses[0] or statuses[1] or target.record is None
         if target.kind == ESTABLISHED and meaningful:
             try:
                 backup_path = backup(target.settings, 'before install', moment)
@@ -464,14 +579,6 @@ def carry_out(release, target, plan, statuses, authorised, reasons, list_file, m
                 raise Refused(f'{fault}. Nothing was changed: an install changes a tree only after its backup.') \
                     from None
             say(f'Backup made of the {target.role} tree: {backup_path}')
-        if reasons:
-            changed = True
-            put = put_in_environment(target, release.tree)
-            say(f'Put in: {", ".join(put)}.')
-            for line in environment_instructions(target, package_list.read_list(list_file)['python']):
-                say(line)
-            lock.__exit__()
-            return EXIT_PAUSED
         changed = True
         planner.apply_plan(release.tree, target.folder, plan)
         said = apply_statuses(target.folder, *statuses)

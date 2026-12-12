@@ -12,7 +12,7 @@ What this file is for
     that DEV's tools find the installer's folder.
 
 Which part of the design it carries out
-    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_6_20261211.md section 1 (DEV's approval
+    exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md section 1 (DEV's approval
     covers every root file a release ships).
 
 Which of the project's own modules it uses

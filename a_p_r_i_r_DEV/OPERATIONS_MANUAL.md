@@ -941,12 +941,24 @@ From the unpacked release, `Install_Release.bat <target> [--show] [--older]` (Ap
 folder whose name ends in `QA` or `PROD`, a fresh folder paused for its environment, or an established tree of that
 role; anything else, a locked tree, or DEV is refused.
 
-1. It checks, changing nothing, and shows its plan: what will be installed, held back (named, with why) or left
-   alone; statuses changed; what the tree's job will calculate again. `--show` stops here.
-2. It takes the tree's lock and backs up an established tree.
-3. **The environment's pause:** if the tree has no settings file or no `.venv`, or its `.venv` differs from the
-   release's list, it puts in only the four environment pairs (and, in a fresh folder, the two example settings
-   files) and ends `NOT FINISHED` (exit 6) with exact instructions. Do them, then the same command again.
+**It runs in two stages.** Stage 1 runs on this PC's own Python (the one the `.bat` finds), with nothing but
+Python's standard library, so it works before the tree has a `.venv`. Stage 2 runs on the target's own `.venv`
+Python, and only when that environment is ready; stage 1 starts it for you. You type one command either way.
+
+1. **Stage 1** checks the release, the target and `--older`, and asks the target's `.venv` its versions.
+   - **The environment's pause:** if the tree has no settings file or no `.venv`, or its `.venv` differs from the
+     release's list, it shows a preliminary plan (the full plan cannot be shown until the environment is ready;
+     `--show` stops here, writing nothing), takes the tree's lock, backs up an established tree, puts in only the
+     six environment files (and, in a fresh folder, the two example settings files), releases the lock and ends
+     `NOT FINISHED` (exit 6) with exact instructions. Do them, then the same command again. No program makes, fills
+     or deletes a `.venv` by itself.
+   - A package in the `.venv` that is not on the list is only a warning: it never causes a pause.
+   - Otherwise it hands over to stage 2.
+2. **Stage 2** makes every check again and shows its plan: what will be installed, held back (named, with why) or
+   left alone; statuses changed; what the tree's job will calculate again. `--show` stops here. Stage 2 never
+   pauses: if it finds the environment not ready (at the start, or again under the lock), it refuses, changing
+   nothing.
+3. It takes the tree's lock, checks the target and its environment again, and backs up an established tree.
 4. It installs: DEV prevails within what the release brings; a method the release does not name is left alone; a
    retired method is never added to a tree that lacks it; a method whose new helper would change another method is
    held back; a method nobody can vouch for refuses the install (nothing deleted). Statuses follow the release: its
@@ -962,8 +974,12 @@ waiting for the tree's job.
 ### 11.3 Copy_From_Backup
 
 From any unpacked release, `Copy_From_Backup.bat <backup.zip> <target> data|software|both [--show] [--older]`, or
-`--check <backup.zip>` (Appendix A). The backup passes the path-and-CRC check and is unpacked into a new folder
-beside the release (`STAGED_...`, yours to delete); no code from it is run.
+`--check <backup.zip> [<tree>]` (Appendix A). It runs in the same two stages as `Install_Release` (11.2). Stage 1,
+on this PC's own Python, checks the backup's paths and CRCs (in a temporary folder it removes), its role and the
+scope, its software against the installed record it carries, the target, `--older` for software, and the target's
+environment. Stage 2, on the target's own `.venv` Python, checks everything again, the backup's results pairs and
+records among them; it unpacks the backup into a new folder beside the release (`STAGED_...`, yours to delete). No
+code from the backup is run.
 
 | From | Scope | Into | The backup must show |
 |---|---|---|---|
@@ -979,8 +995,14 @@ beside the release (`STAGED_...`, yours to delete); no code from it is run.
   reports.
 - It shows both games' last draws on each side and any draw that differs. Older data or software needs `--older`.
   Then the tree's own job, without fetching; its notices about starts and retirements are expected.
-- `--check` says what a backup is (its role, its release, its engine) and whether each game's pair is accepted. It
-  changes nothing.
+- **The environment:** a copy of `software` or `both` pauses for the environment as an install does (11.2), the
+  environment files taken from the checked backup. A copy of `data` alone never pauses: if the target's `.venv` is
+  not at the tree's own list, it is refused with instructions (rebuild the `.venv` with the tree's own environment
+  scripts, then the same command again).
+- `--check <backup.zip>` says what a backup is (its role, its release, its engine), on this PC's own Python, and
+  says that its results pairs were **not** checked. `--check <backup.zip> <tree>` also has each game's pair checked
+  by that tree's own `.venv` Python (any tree whose `.venv` is ready; nothing of it is read or changed), or says the
+  pair check was not completed, and why. Neither changes anything.
 
 ### 11.4 The checklists
 
@@ -991,16 +1013,16 @@ beside the release (`STAGED_...`, yours to delete); no code from it is run.
   `spread`: section 5), run `create_venv.bat` and `install_upgrade_dependencies_into_venv.bat` in the folder; the
   same `Install_Release.bat` again; then your first ordinary `Run_Research.bat` (it fetches both games' whole
   history). Its first reports are `LAST`: `Run_Reports.bat ALL` if you want every draw's.
-- **A seed, if you choose it** (after that install, before the first run): `Copy_From_Backup.bat --check` on a
-  PROD's backup; go on only if it says that BOTH games' pairs are accepted; copy its two results files and two
-  ledgers into the fresh tree's `source_data`. No calculations are copied. If the website stops that first run, it
-  stays stopped: there is no fallback.
+- **A seed, if you choose it** (after that install, before the first run): `Copy_From_Backup.bat --check <backup.zip>
+  <the fresh tree>` on a PROD's backup; go on only if it says that BOTH games' pairs are accepted; copy its two results
+  files and two ledgers into the fresh tree's `source_data`. No calculations are copied. If the website stops that first
+  run, it stays stopped: there is no fallback.
 - **A restore:** tasks off, no job running; choose the backup (its role alone does not prove it is this tree's);
-  `Copy_From_Backup.bat --check` it, from any unpacked release, and compare its role, release and last draws with
-  what you expect; rename the tree aside; unpack the backup into an empty folder of the tree's name, never over a
-  live tree; build `.venv` to the list in the restored dependency script; review the settings (another PC: adjust
-  them); `Run_Research.bat --no-update`; then the ordinary run. A damaged backup: use another, or start fresh. DEV:
-  your full-project backup or DEV's own backup, then Git.
+  `Copy_From_Backup.bat --check <backup.zip> <a tree whose .venv is ready>` it, from any unpacked release, and compare
+  its role, release and pairs with what you expect; rename the tree aside; unpack the backup into an empty folder of the
+  tree's name, never over a live tree; build `.venv` to the list in the restored dependency script; review the settings
+  (another PC: adjust them); `Run_Research.bat --no-update`; then the ordinary run. A damaged backup: use another, or
+  start fresh. DEV: your full-project backup or DEV's own backup, then Git.
 - **A move:** tasks off, no job running; move the folder; delete and rebuild `.venv`; adjust the settings (the PC,
   the backup folder) and the tasks; run. Nothing is made again because of the move.
 - **A left or kept lock:** section 8.4; then run again, restore, or start fresh, as you choose.
@@ -1205,7 +1227,9 @@ Install_Release.bat target_folder [--show] [--older]
 Install_Release.bat --check
 
   Installs the release it lies in into a tree (section 11.2): an empty folder whose name ends in QA or
-  PROD, a fresh folder paused for its environment, or an established tree of that role.
+  PROD, a fresh folder paused for its environment, or an established tree of that role. Stage 1 runs on
+  this PC's own Python; when the tree's environment is ready, it starts stage 2 on the tree's own .venv
+  Python. A package not on the list is a warning only.
   --show     The plan only; nothing is written.
   --older    Accept a release older than the one the tree last applied (or of unknown order).
   --check    Checks the unpacked release and says what it holds; no target; changes nothing.
@@ -1222,17 +1246,20 @@ Install_Release.bat --check
 
 ```
 Copy_From_Backup.bat backup.zip target_folder data|software|both [--show] [--older]
-Copy_From_Backup.bat --check backup.zip
+Copy_From_Backup.bat --check backup.zip [tree_folder]
 
-  Copies from a backup into a tree, as section 11.3's table allows; the backup is checked and staged
-  beside the release first (STAGED_..., yours to delete).
+  Copies from a backup into a tree, as section 11.3's table allows, in two stages as Install_Release.bat;
+  stage 2 stages the backup beside the release (STAGED_..., yours to delete). A copy of data alone never
+  pauses: a tree whose .venv is not at its own list is refused with instructions.
   --show     The plan only; nothing of the tree is written.
   --older    Accept data or software older than the tree's.
-  --check    Says what the backup is and whether each game's pair inside is accepted; changes nothing.
+  --check    Says what the backup is; its results pairs are NOT checked. With a tree named, each game's
+             pair is checked by that tree's own .venv Python, or the check is said to be not completed,
+             and why. Changes nothing.
   Exit: as Install_Release.bat.
 
   Examples:
-    Copy_From_Backup.bat --check T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_after_job.zip
+    Copy_From_Backup.bat --check T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_after_job.zip T:\a_p_r_i_r_QA
     Copy_From_Backup.bat T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_after_job.zip E:\...\a_p_r_i_r_DEV data
 ```
 
