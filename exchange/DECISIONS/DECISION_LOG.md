@@ -22447,3 +22447,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **DEV:** its next research job remakes everything once (about 26 minutes) by the ordinary rule (P3); no proof.
 - Next (P4): both handovers updated; then the owner's separate coding GO for B2's rework.
 - Next numbers: EX_334 (Claude's); entry 1056; RAT-168; task T051.
+
+## 1056. 12 December 2026, 18:15 - H-1 v87: Claude's handover after B1's fix was accepted (the owner's P4)
+
+- **The owner's P4 (entry 1045):** the handovers updated before the next step; the next step is B2's rework.
+- **Claude's handover refreshed** (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v87.md`
+  (SHA-256 `5aaeb8a01de0cc30ebd2c81a03b68e8c37891d653135a0754ef892889dde3a2a`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v87_introductory_blurb.md`
+  (SHA-256 `f53a7cae329852882c8efe4c54ea6940c4943a6dd48617cddff9a63d04aa1013`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6
+  (B1's fix coded, reviewed, run on Windows and accepted; B2's rework list with the ZIP check; what comes next), the
+  handovers row, the numbers, the blurb's NOW. H-1 v86 is history.
+- No code changed. B2 stays ON HOLD until his coding GO.
+- Next: the reviewer's H-2 refresh; then his coding GO for B2's rework.
+- Next numbers: EX_334 (Claude's); entry 1057; RAT-168; task T051.

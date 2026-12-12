@@ -11,8 +11,8 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 17:30 (entry 1052: B1's fix PASSED the reviewer's review and both AIs' cold
-read; TASK_T050, its Windows suite, awaits the owner's GO).
+**Last updated:** 12 December 2026, 18:25 (entries 1055, 1056: B1's fix ACCEPTED by the owner without a rerun;
+H-1 v87; the reviewer's H-2 next, then his coding GO for B2's rework).
 
 ## For the owner: NOW
 
@@ -35,7 +35,7 @@ read; TASK_T050, its Windows suite, awaits the owner's GO).
     proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **BUILD B1 ACCEPTED** (entry 1033).
     **B2 coded (four commits, not reviewed) and ON HOLD** (entries 1034 to 1036): the receiver's Python rule departs
     from the owner's entry 934; corrected by RAT-167 (entry 1048), with the BAT rule clarified and B1's fix first
-    (1045). B1's fix CODED (`23e50700`, 1051), PASSED review (1052); TASK_T050 STOP: one B2 test (1054).
+    (1045). B1's fix ACCEPTED (`23e50700`; 1051 to 1055; T050 a recorded STOP on a B2 test). B2 GO next.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -76,11 +76,11 @@ read; TASK_T050, its Windows suite, awaits the owner's GO).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v86** (ratified under RAT-153 as committed, entry 1049; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v86.md`
-  (SHA-256 `932b056d04a251dd119a547cec5ce4a942e72a86ebd6866c6bcb5a96231e9688`) and its blurb beside it
-  (SHA-256 `f115f5843ba5cf1baf1f0c67e36b6bfea3e61424f8d90a0130b3d9818ac89ede`).
-  H-1 v85 (entry 1045) and earlier are history.
+- **For Claude: H-1 v87** (ratified under RAT-153 as committed, entry 1056; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v87.md`
+  (SHA-256 `5aaeb8a01de0cc30ebd2c81a03b68e8c37891d653135a0754ef892889dde3a2a`) and its blurb beside it
+  (SHA-256 `f53a7cae329852882c8efe4c54ea6940c4943a6dd48617cddff9a63d04aa1013`).
+  H-1 v86 (entry 1049) and earlier are history.
 - **For the reviewer: H-2 v81** (written by the reviewer, ratified as committed under RAT-153; on main at
   `d0785db8` and `91db638e`, recorded by Claude in entry 1053):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v81_20261212.md`
@@ -121,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1055; RAT-168; task T051 (T050 STOP 1054: a B2 test on Windows; his decision).
+Next: EX_334 (Claude's); entry 1057; RAT-168; task T051 (B1 fix ACCEPTED 1055; H-1 v87; B2 GO next).
