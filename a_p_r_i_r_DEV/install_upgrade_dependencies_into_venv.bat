@@ -3,7 +3,7 @@ setlocal DisableDelayedExpansion
 rem Brings this tree's .venv to the one exact list of packages, ready-made packages only (S6 section 4).
 rem Usage: install_upgrade_dependencies_into_venv.bat [INSTALL_UPGRADE ^| INSTALL ^| UPGRADE ^| VERIFY]
 rem It starts install_upgrade_dependencies_into_venv.py, beside this file, with this tree's own .venv Python;
-rem VERIFY installs nothing and reports whether the tree is exactly at the list.
+rem VERIFY installs nothing and reports whether the tree's .venv is at the list (an extra package only warns).
 set "ROOT=%~dp0"
 set "PY=%ROOT%.venv\Scripts\python.exe"
 set "TOOL=%ROOT%install_upgrade_dependencies_into_venv.py"

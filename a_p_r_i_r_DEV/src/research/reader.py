@@ -24,18 +24,14 @@ Which part of the specification it carries out
     doc/Predictive_Randomness_Updater_Fill_And_Game_Definitions_Specification_v0_3.md (RAT-157) section 2.3,
     the check of the ledger's last line, with its section 13 (the build review's R157-B01).
 
-    numpy is loaded only when a view is first built (NumpyWhenUsed below), so that the results on file and the check
-    of acceptance can be read with the standard library alone: the release's receiver, which runs on the PC's own
-    Python, uses them (the integrated design, S7 sections 2 and 5). Nothing that is computed changes.
-
 Which of the project's own modules it uses
     _common.game_profiles        get_profile: each game's first draw, barrels and draw dates
     _common.canonical_encoding   canonical_bytes: the encoding the view digest is taken over
 
 What uses it
     research/forecast_engine.py (the view), research/scoring.py and research/research_job.py (the results on
-    file), reporting/report_inputs.py, research/method_status.py and the release's receiver (the results on file),
-    updater/results_updater.py (LEDGER_COLUMNS, LedgerFault, accepted_last_line), and the engine's tests.
+    file), reporting/report_inputs.py and the deploy tools (the results on file), updater/results_updater.py
+    (LEDGER_COLUMNS, LedgerFault, accepted_last_line), and the engine's tests.
 """
 from __future__ import annotations
 
@@ -49,24 +45,8 @@ from pathlib import Path
 import re
 from types import MappingProxyType
 
+import numpy as np
 from _common.game_profiles import get_profile
-
-
-class NumpyWhenUsed:
-    """Stands for numpy under the name np until numpy is first used: the first attribute asked of it (for example
-    np.int64 when the first view is built) imports numpy, puts numpy itself under the name np, and answers. So
-    reading the results on file needs no numpy, and the view code below is unchanged."""
-
-    def __getattr__(self, name: str):
-        """Import numpy, put it in place of this stand-in, and give the attribute asked for, for example
-        getattr(numpy, 'int64')."""
-        import numpy
-        globals()['np'] = numpy
-        return getattr(numpy, name)
-
-
-# numpy, once a view has been built; until then the stand-in that imports it when it is first used.
-np = NumpyWhenUsed()
 
 # ---------------------------------------------------------------- copied from the old reader, unchanged (begin)
 _DIGIT = re.compile(rb'(0|[1-9][0-9]*)\Z', re.ASCII)

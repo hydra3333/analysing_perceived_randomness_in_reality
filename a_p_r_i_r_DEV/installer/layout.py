@@ -45,16 +45,16 @@ START_FOLDER = 'start'
 START_PROGRAMS = ('Install_Release.bat', 'Install_Release.py', 'Copy_From_Backup.bat', 'Copy_From_Backup.py')
 # A release's name: RELEASE_<PC>_<yyyymmdd>_<hhmmss>, the PC as a backup's name gives it (S6).
 NAME_PATTERN = re.compile(r'RELEASE_([A-Za-z0-9][A-Za-z0-9-]{0,30})_(\d{8})_(\d{6})\Z')
-# The files every tree has at its root: the root files that run (the launchers and the four environment pairs, each
-# a BAT with its Python program) and the three documents DEV's approval also covers (the manual and the two example
+# The files every tree has at its root: the root files that run (code_identity.LAUNCHER_FILES: the launcher BATs and
+# the environment scripts) and the three documents DEV's approval also covers (the manual and the two example
 # settings files; owner, decision log entry 402). They are shipped in every release.
 ROOT_FILES = code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md', 'REPORT_SETTINGS.example.ini',
                                              'ENVIRONMENT.example.ini')
-# The four environment pairs among them, which the receiver puts in alone at the environment's pause (S7 section 3
-# step 4), and the two example settings files a fresh folder is given with them.
+# The environment scripts among them (RAT-167: six files, the pairs create_venv and the dependency script and the BATs
+# activate_venv and deactivate_venv), which the receiver puts in alone at the environment's pause (S7 section 3 step
+# 4), and the two example settings files a fresh folder is given with them. (The name stays until B2's rework.)
 ENVIRONMENT_PAIRS = ('create_venv.bat', 'create_venv.py', 'install_upgrade_dependencies_into_venv.bat',
-                     'install_upgrade_dependencies_into_venv.py', 'activate_venv.bat', 'activate_venv.py',
-                     'deactivate_venv.bat', 'deactivate_venv.py')
+                     'install_upgrade_dependencies_into_venv.py', 'activate_venv.bat', 'deactivate_venv.bat')
 EXAMPLE_SETTINGS = ('ENVIRONMENT.example.ini', 'REPORT_SETTINGS.example.ini')
 # The parts a release lists, each with its files and its fingerprint.
 PARTS = ('engine', 'updater', 'reporting', 'root', 'installer')
@@ -110,7 +110,7 @@ def installer_fingerprint_of_dev(dev_root: Path) -> str:
 
 
 def root_files_of(tree_root: Path) -> list:
-    """Those of ROOT_FILES a tree holds, in name order, for example ['Backup.bat', 'Backup.py', ...]."""
+    """Those of ROOT_FILES a tree holds, in name order, for example ['Backup.bat', 'ENVIRONMENT.example.ini', ...]."""
     return sorted(name for name in ROOT_FILES if (Path(tree_root) / name).is_file())
 
 

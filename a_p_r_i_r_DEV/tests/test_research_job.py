@@ -767,11 +767,12 @@ class TheCommandProgram(fx.JobCase):
         self.assertEqual(contents(tree, 'TOY_A_V1')[-1]['target'], LAST_AT_START + 1)
 
     def test_the_launcher_names_its_command_and_runs_python_isolated_without_a_cache(self):
+        # S1 section 1 (RAT-167): the BAT starts the command's program itself, with its word; no Python program
+        # of the BAT's name stands between.
         text = (TREE_OF_THIS_FILE / 'Run_Research.bat').read_bytes().decode('ascii')
-        self.assertIn('set "TOOL=%ROOT%Run_Research.py"\r\n', text)
-        self.assertIn('"%PY%" -I -B -u "%TOOL%" %*\r\n', text)
-        self.assertIn("PROGRAM, WORD = TREE / 'src' / 'research_command.py', 'research'",
-                      (TREE_OF_THIS_FILE / 'Run_Research.py').read_bytes().decode('ascii'))
+        self.assertIn('set "TOOL=%ROOT%src\\research_command.py"\r\n', text)
+        self.assertIn('"%PY%" -I -B -u "%TOOL%" research %*\r\n', text)
+        self.assertFalse((TREE_OF_THIS_FILE / 'Run_Research.py').exists())
         self.assertEqual(text.count('\r\n'), text.count('\n'), 'CRLF line endings throughout')
 
 

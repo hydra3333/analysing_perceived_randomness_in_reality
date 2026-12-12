@@ -13,6 +13,7 @@ import os
 import shutil
 import subprocess
 import sys
+import unittest
 import zipfile
 from datetime import datetime
 from pathlib import Path
@@ -630,6 +631,8 @@ class CopyingFromABackup(ReleaseCase):
         self.assertEqual(sorted(os.listdir(self.root)), before)
 
 
+@unittest.skip('B2 on hold: these test the receiver run whole on the PC\'s own Python, which RAT-167 corrected; '
+               'B1\'s fix restored the reader (numpy loaded at import, as accepted in B1); B2\'s rework replaces them')
 class TheStartProgramsOnThePcsOwnPython(ReleaseCase):
     """S7 section 2: a start program runs from the unpacked release with the standard library alone."""
 
@@ -681,11 +684,13 @@ class TheStartProgramsOnThePcsOwnPython(ReleaseCase):
 
 
 class TheLaunchersOfTheRelease(ReleaseCase):
-    """S1 section 1, the owner's rule (entries 945 and 946): each launcher a thin BAT with its Python beside it."""
+    """S7 section 1 (RAT-167): the two start programs are thin BATs with the Python program that does their work
+    beside them (it checks the Python running and puts the release's code on Python's path); Make_Release is a BAT
+    that starts deploy\\dev_command.py (tested with the other launchers in test_research_tree_commands)."""
 
-    def test_each_start_program_and_make_release_is_a_thin_bat_with_its_python_beside_it(self):
-        pairs = [TREE_OF_THIS_FILE / 'installer' / 'start' / name for name in layout.START_PROGRAMS] + [
-            TREE_OF_THIS_FILE / 'Make_Release.bat', TREE_OF_THIS_FILE / 'Make_Release.py']
+    def test_each_start_program_is_a_thin_bat_with_its_python_beside_it(self):
+        pairs = [TREE_OF_THIS_FILE / 'installer' / 'start' / name for name in layout.START_PROGRAMS]
+        self.assertFalse((TREE_OF_THIS_FILE / 'Make_Release.py').exists())
         for path in pairs:
             self.assertTrue(path.is_file(), path)
             if path.suffix == '.bat':

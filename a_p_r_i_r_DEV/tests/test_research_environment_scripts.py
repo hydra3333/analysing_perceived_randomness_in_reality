@@ -1,8 +1,10 @@
 """Tests of the environment scripts and the one exact list (the integrated design, S6 section 4; S1 section 1).
 
 create_venv makes .venv only with the Python the list names, and never overwrites, deletes or repairs one;
-install_upgrade_dependencies_into_venv's VERIFY reports every difference from the list as a failure; the list is read
-as data (research.package_list), never by running the script; the four pairs are thin BATs with their programs.
+install_upgrade_dependencies_into_venv's VERIFY reports every difference from the list as a failure, but a package
+not on the list only as a warning (RAT-167); the list is read as data (research.package_list), never by running the
+script; create_venv and the dependency script are thin BATs with their programs, activate_venv and deactivate_venv
+BATs alone.
 Installing packages is not tested here (it needs the network): the owner's PC proves it when DEV's .venv is rebuilt.
 """
 import importlib.util
@@ -135,7 +137,53 @@ class CreateVenv(unittest.TestCase):
             self.assertEqual(done.returncode, 2, 'not this tree\'s own Python: refused')
 
 
-class TheFourPairs(unittest.TestCase):
+class AnExtraPackage(unittest.TestCase):
+    # S6 section 4 (RAT-167; the owner, entry 1036, L2): a package installed but not on the list is a warning only;
+    # the script ends 0 when all else is at the list, and still fails for a listed package at another version.
+
+    def verify(self, found: dict) -> tuple:
+        """Run the dependency script's VERIFY in this process, its .venv, pip and record stood in for.
+        found: {canonical name: version} as installed. Returns (exit code, what it said)."""
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest import mock
+        script = loaded(LIST_FILE)
+        done = subprocess.CompletedProcess([], 0, stdout='numpy==2.5.5\n', stderr='')
+        printed = StringIO()
+        with mock.patch.object(script, 'same_folder', return_value=True), \
+                mock.patch.object(script, 'installed', return_value=found), \
+                mock.patch.object(script.platform, 'python_version', return_value=script.THE_LIST['python']), \
+                mock.patch.object(script.subprocess, 'run', return_value=done), \
+                mock.patch.object(script, 'write_record', return_value=script.TREE / 'record.txt'), \
+                redirect_stdout(printed):
+            code = script.main(['VERIFY'])
+        return code, printed.getvalue()
+
+    def test_an_extra_package_is_a_warning_and_the_script_ends_0(self):
+        script = loaded(LIST_FILE)
+        at_list = {script.canonical(name): version for name, version in script.THE_LIST['packages'].items()}
+        code, said = self.verify(dict(at_list, pip='26.0', pandas='3.1.1'))
+        self.assertEqual(code, script.EXIT_AT_LIST, said)
+        self.assertIn('[DEPS] WARNING: pandas 3.1.1: installed, not on the list', said)
+        self.assertIn('SUCCESS: this .venv is at the list. 1 package(s) not on the list, warned of above.', said)
+        self.assertNotIn('DIFFERENT', said)
+        code, said = self.verify(dict(at_list, pip='26.0'))
+        self.assertEqual(code, script.EXIT_AT_LIST, said)
+        self.assertIn('SUCCESS: this .venv is at the list.\n', said)
+
+    def test_a_listed_package_at_another_version_still_fails(self):
+        script = loaded(LIST_FILE)
+        found = {script.canonical(name): version for name, version in script.THE_LIST['packages'].items()}
+        found['numpy'], found['pandas'] = '2.5.3', '3.1.1'
+        code, said = self.verify(found)
+        self.assertEqual(code, script.EXIT_NOT_AT_LIST, said)
+        self.assertIn('[DEPS] DIFFERENT: numpy 2.5.5: 2.5.3 is installed', said)
+        self.assertIn('[DEPS] WARNING: pandas 3.1.1: installed, not on the list', said)
+        self.assertIn('NOT AT THE LIST: 1 difference(s)', said)
+
+
+class TheEnvironmentScripts(unittest.TestCase):
+    # S6 section 4 (RAT-167): two BAT and Python pairs, whose Python programs do the work, and two BATs alone.
 
     def test_each_environment_bat_has_its_program_and_starts_it_isolated(self):
         for name, python in (('create_venv', 'python'), ('install_upgrade_dependencies_into_venv', '"%PY%"')):
@@ -143,12 +191,16 @@ class TheFourPairs(unittest.TestCase):
                 text = (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii')
                 self.assertIn(f'set "TOOL=%ROOT%{name}.py"\r\n', text)
                 self.assertIn(f'{python} -I -B -u "%TOOL%" %*\r\n', text)
-        for name in ('activate_venv', 'deactivate_venv'):
-            with self.subTest(name):
                 self.assertTrue((TREE_OF_THIS_FILE / f'{name}.py').is_file())
-                done = run(TREE_OF_THIS_FILE / f'{name}.py')
-                self.assertEqual(done.returncode, 0, done)
-                self.assertIn('in the window that calls it', done.stdout)
+
+    def test_activate_and_deactivate_are_bats_alone_acting_in_the_calling_window(self):
+        for name, script in (('activate_venv', 'activate.bat'), ('deactivate_venv', 'deactivate.bat')):
+            with self.subTest(name):
+                text = (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii')
+                self.assertIn(f'call "%~dp0.venv\\Scripts\\{script}"', text)
+                self.assertNotIn('%PY%', text)
+                self.assertNotIn('.py"', text)
+                self.assertFalse((TREE_OF_THIS_FILE / f'{name}.py').exists(), 'no Python program beside it')
 
 
 if __name__ == '__main__':

@@ -450,11 +450,11 @@ copied, installed over or rewritten by a program):
 **The one exact list.** `install_upgrade_dependencies_into_venv.py` holds `THE_LIST`: the exact Python version
 (3.15.2) and the exact version of every package the project and its tests use, with what they bring in.
 
-- The installer installs exactly that list, ready-made packages only, then checks it. A package missing, at another
-  version, installed but not on the list (pip itself aside), or inconsistent is a failure (`NOT AT THE LIST`), never
-  "done". `VERIFY` installs nothing and checks.
-- **A package not on the list is removed only by making `.venv` again:** running the installer again does not
-  remove it.
+- The installer installs exactly that list, ready-made packages only, then checks that `.venv` is at the list: a
+  listed package missing or at another version, another Python, a failed install or an inconsistency is a failure
+  (`NOT AT THE LIST`), never "done". `VERIFY` installs nothing and checks.
+- **A package installed but not on the list is a warning only** (`WARNING: ... installed, not on the list`; RAT-167):
+  it is never a failure, and nothing removes it. To remove it, make `.venv` again.
 - Every command compares the tree's Python and packages with the list at its start and warns of each difference
   (`WARNING W6`), never refusing.
 - Upgrading is deliberate: DEV changes the list, tests it, and releases it. A package change alone makes nothing
@@ -464,7 +464,7 @@ copied, installed over or rewritten by a program):
 
 1. `cd /d` to the tree; delete its `.venv` folder.
 2. `create_venv.bat`. It refuses, making nothing, unless this PC's Python is the version the list names.
-3. `install_upgrade_dependencies_into_venv.bat`. It must end `SUCCESS: this .venv holds exactly the list.`
+3. `install_upgrade_dependencies_into_venv.bat`. It must end `SUCCESS: this .venv is at the list.`
 
 A rebuilt `.venv` changes no fingerprint: nothing is made again.
 
@@ -798,7 +798,7 @@ A game's first run says "no earlier reports were found" as information, not W4: 
 | `Backup.bat` | made | - | refused, or not made | - | - | - |
 | `Retire_Method.bat`, `Reinstate_Method.bat` | done, or nothing to do | part done (named) | refused, nothing changed | - | - | - |
 | `create_venv.bat` | made, or already there | - | an incomplete `.venv` there (also 3, 5 to 9: Appendix A) | - | - | - |
-| `install_upgrade_dependencies_into_venv.bat` | exactly at the list | not at the list | refused | - | - | - |
+| `install_upgrade_dependencies_into_venv.bat` | at the list (an extra package only warned of) | not at the list | refused | - | - | - |
 | `compare_science_with_backup.py` | SAME | DIFFERENT | not compared | - | - | - |
 | `Make_Installable.bat` | done | not everything flagged | refused | - | - | - |
 | `Who_Uses.bat` | some method uses it | none does (not a failure) | refused | - | - | - |
@@ -1030,8 +1030,9 @@ beside the release (`STAGED_...`, yours to delete); no code from it is run.
 ## Appendix A. Command reference
 
 Every command works on the tree its file lies in, after the start checks of section 9.1. Run it from that tree's
-folder (`cd /d <tree>`). `[ ]` optional; `{ a | b }` choose one; `...` may repeat. Every launcher is a BAT with a
-Python program of its name beside it: the BAT finds the tree's own Python and starts the program.
+folder (`cd /d <tree>`). `[ ]` optional; `{ a | b }` choose one; `...` may repeat. Every launcher is a BAT: it finds
+the tree's own Python and starts the command's program (`src\research_command.py`, or in DEV `deploy\dev_command.py`)
+with its word. Only `create_venv` and the dependency script have a Python program of their name beside them.
 
 ### Run_Research.bat (every tree)
 
@@ -1150,7 +1151,8 @@ install_upgrade_dependencies_into_venv.bat [{INSTALL_UPGRADE | INSTALL | UPGRADE
                      itself as this .venv, 7 pip missing: a .venv, perhaps partial, is left: look, delete
                      it yourself, and run again (it is never written over).
   INSTALL_UPGRADE    Default; INSTALL and UPGRADE are the same. Installs exactly the list, ready-made
-                     packages only, then checks it. Exit 0 only if exactly at the list.
+                     packages only, then checks it. Exit 0 if at the list (a package not on the list
+                     is a warning only).
   VERIFY             Installs nothing; checks. Exit 0 at the list, 1 not.
 
   activate_venv.bat and deactivate_venv.bat exist for working by hand; no command needs them.

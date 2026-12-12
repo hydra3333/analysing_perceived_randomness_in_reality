@@ -39,15 +39,14 @@ UPDATER_FOLDER = 'updater'
 REPORTING_FOLDER = 'reporting'
 # Where the tree keeps the fingerprint its results were made with, under the research folder.
 STORED_NAME = 'INFRASTRUCTURE'
-# The root files of every tree that run: each launcher, a BAT with its Python program beside it, and the four
-# environment pairs (S1 sections 1 and 4; the owner, entries 945 and 946). Their fingerprint is one of the parts the
-# installed record of a QA or a PROD names; DEV's own launchers stay in DEV and are not among them.
-LAUNCHER_FILES = ('Run_Research.bat', 'Run_Research.py', 'Run_Reports.bat', 'Run_Reports.py',
-                  'Run_Results_Updater.bat', 'Run_Results_Updater.py', 'Backup.bat', 'Backup.py',
-                  'Retire_Method.bat', 'Retire_Method.py', 'Reinstate_Method.bat', 'Reinstate_Method.py',
+# The root files of every tree that run: each launcher BAT, which starts src\research_command.py with its word, and
+# the environment scripts, of which create_venv and the dependency script have the Python program that does their
+# work (S1 sections 1 and 4, S6 section 4, as RAT-167 has them: a simple BAT stands alone). Their fingerprint is one
+# of the parts the installed record of a QA or a PROD names; DEV's own launchers stay in DEV and are not among them.
+LAUNCHER_FILES = ('Run_Research.bat', 'Run_Reports.bat', 'Run_Results_Updater.bat', 'Backup.bat',
+                  'Retire_Method.bat', 'Reinstate_Method.bat',
                   'create_venv.bat', 'create_venv.py', 'install_upgrade_dependencies_into_venv.bat',
-                  'install_upgrade_dependencies_into_venv.py', 'activate_venv.bat', 'activate_venv.py',
-                  'deactivate_venv.bat', 'deactivate_venv.py')
+                  'install_upgrade_dependencies_into_venv.py', 'activate_venv.bat', 'deactivate_venv.bat')
 # What the launchers' fingerprint says of a launcher that is not there.
 MISSING = 'MISSING'
 

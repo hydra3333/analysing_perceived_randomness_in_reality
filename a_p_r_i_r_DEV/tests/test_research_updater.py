@@ -1233,11 +1233,11 @@ class TheCommandLine(WithATree):
             sys.path[:] = path_before
 
     def test_the_launcher_names_its_command_and_runs_python_isolated_without_a_cache(self):
+        # S1 section 1 (RAT-167): the BAT starts the command's program itself, with its word.
         text = (TREE_OF_THIS_FILE / 'Run_Results_Updater.bat').read_bytes().decode('ascii')
-        self.assertIn('set "TOOL=%ROOT%Run_Results_Updater.py"\r\n', text)
-        self.assertIn('"%PY%" -I -B -u "%TOOL%" %*\r\n', text)
-        self.assertIn("PROGRAM, WORD = TREE / 'src' / 'research_command.py', 'update'",
-                      (TREE_OF_THIS_FILE / 'Run_Results_Updater.py').read_bytes().decode('ascii'))
+        self.assertIn('set "TOOL=%ROOT%src\\research_command.py"\r\n', text)
+        self.assertIn('"%PY%" -I -B -u "%TOOL%" update %*\r\n', text)
+        self.assertFalse((TREE_OF_THIS_FILE / 'Run_Results_Updater.py').exists())
         self.assertEqual(text.count('\r\n'), text.count('\n'), 'CRLF line endings throughout')
 
 

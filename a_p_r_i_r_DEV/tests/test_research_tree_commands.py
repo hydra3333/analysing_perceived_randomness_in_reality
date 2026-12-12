@@ -398,45 +398,38 @@ class MakeInstallableAndWhoUses(fx.JobCase):
         code, printed = run_program(dev_command, tree, 'tidy')
         self.assertEqual((code, 'the first word must be one of' in printed), (dev_command.EXIT_BAD_COMMAND, True))
 
-    def test_each_launcher_is_a_thin_bat_with_its_python_program_beside_it(self):
-        # S1 section 1: the BAT starts its own Python program, isolated and writing no cache; the program names
-        # the program it hands over to and the command's word.
-        for name, program, word in (('Run_Research', "'src' / 'research_command.py'", 'research'),
-                                    ('Run_Reports', "'src' / 'research_command.py'", 'reports'),
-                                    ('Run_Results_Updater', "'src' / 'research_command.py'", 'update'),
-                                    ('Backup', "'src' / 'research_command.py'", 'backup'),
-                                    ('Retire_Method', "'src' / 'research_command.py'", 'retire'),
-                                    ('Reinstate_Method', "'src' / 'research_command.py'", 'reinstate'),
-                                    ('Make_Installable', "'deploy' / 'dev_command.py'", 'make_installable'),
-                                    ('Who_Uses', "'deploy' / 'dev_command.py'", 'who_uses')):
+    def test_each_launcher_bat_starts_its_command_program_with_its_word(self):
+        # S1 section 1 (RAT-167): a launcher is a BAT alone; it starts the command's program, isolated and writing
+        # no cache, with its word and what was typed, and passes the exit code on. The word is one the program
+        # accepts, and no Python program of the BAT's name lies beside it.
+        for name, folder, program, words, word in (
+                ('Run_Research', 'src', 'research_command.py', research_command.COMMANDS, 'research'),
+                ('Run_Reports', 'src', 'research_command.py', research_command.COMMANDS, 'reports'),
+                ('Run_Results_Updater', 'src', 'research_command.py', research_command.COMMANDS, 'update'),
+                ('Backup', 'src', 'research_command.py', research_command.COMMANDS, 'backup'),
+                ('Retire_Method', 'src', 'research_command.py', research_command.COMMANDS, 'retire'),
+                ('Reinstate_Method', 'src', 'research_command.py', research_command.COMMANDS, 'reinstate'),
+                ('Make_Installable', 'deploy', 'dev_command.py', dev_command.COMMANDS, 'make_installable'),
+                ('Who_Uses', 'deploy', 'dev_command.py', dev_command.COMMANDS, 'who_uses'),
+                ('Make_Release', 'deploy', 'dev_command.py', dev_command.COMMANDS, 'make_release')):
             with self.subTest(name):
                 text = (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii')
-                self.assertIn(f'set "TOOL=%ROOT%{name}.py"\r\n', text)
-                self.assertIn('"%PY%" -I -B -u "%TOOL%" %*\r\n', text)
+                self.assertIn(f'set "TOOL=%ROOT%{folder}\\{program}"\r\n', text)
+                self.assertIn(f'"%PY%" -I -B -u "%TOOL%" {word} %*\r\n', text)
+                self.assertIn('exit /b %ERRORLEVEL%\r\n', text)
+                self.assertIn(word, words)
                 self.assertEqual(text.count('\r\n'), text.count('\n'))
-                own = (TREE_OF_THIS_FILE / f'{name}.py').read_bytes().decode('ascii')
-                self.assertIn(f"PROGRAM, WORD = TREE / {program}, '{word}'\r\n", own)
-                self.assertEqual(own.count('\r\n'), own.count('\n'))
+                self.assertFalse((TREE_OF_THIS_FILE / f'{name}.py').exists(), 'no Python program beside it')
 
-    def test_a_launchers_program_hands_over_or_refuses_plainly(self):
-        # S1 section 1: the program hands the command's word and what was typed to the program it names, as that
-        # program's own __main__, whose exit code ends the process; if that program cannot be read: one plain line
-        # and exit code 2.
-        with tempfile.TemporaryDirectory() as folder:
-            tree = Path(folder) / 'x_DEV'
-            (tree / 'src').mkdir(parents=True)
-            shutil.copyfile(TREE_OF_THIS_FILE / 'Run_Reports.py', tree / 'Run_Reports.py')
-            done = subprocess.run([sys.executable, '-I', '-B', str(tree / 'Run_Reports.py'), 'ALL'],
-                                  capture_output=True, text=True, timeout=60)
-            self.assertEqual(done.returncode, 2, done)
-            self.assertTrue(done.stdout.startswith('REFUSED: ') and 'cannot be read' in done.stdout, done.stdout)
-            (tree / 'src' / 'research_command.py').write_text(
-                'import sys\nfrom pathlib import Path\nprint(__name__, Path(__file__).name, sys.argv[1:])\n'
-                'sys.exit(7)\n')
-            done = subprocess.run([sys.executable, '-I', '-B', str(tree / 'Run_Reports.py'), 'ALL', '--game', 'X'],
-                                  capture_output=True, text=True, timeout=60)
-            self.assertEqual(done.returncode, 7, done)
-            self.assertEqual(done.stdout.strip(), "__main__ research_command.py ['reports', 'ALL', '--game', 'X']")
+    def test_each_root_file_that_runs_is_there(self):
+        # The list of root files that run (RAT-167: twelve) names exactly the files a tree's root has, so that a
+        # release ships them and the installed record covers them; none of the removed Python programs is listed.
+        self.assertEqual(len(code_identity.LAUNCHER_FILES), 12)
+        for name in code_identity.LAUNCHER_FILES:
+            self.assertTrue((TREE_OF_THIS_FILE / name).is_file(), name)
+        for removed in ('Run_Research.py', 'Run_Reports.py', 'Run_Results_Updater.py', 'Backup.py', 'Retire_Method.py',
+                        'Reinstate_Method.py', 'activate_venv.py', 'deactivate_venv.py'):
+            self.assertNotIn(removed, code_identity.LAUNCHER_FILES)
 
 
 if __name__ == '__main__':

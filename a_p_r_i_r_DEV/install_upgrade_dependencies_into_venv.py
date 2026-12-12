@@ -4,9 +4,12 @@ What it is for
     The integrated design, S6 section 4 (REQ-21; the owner's short list, decision log entry 836): one list names the
     exact Python version and the exact version of every package the project and its tests use, with those they
     bring in. This program installs exactly that list into the tree's own .venv, ready-made packages only, on every
-    PC; then checks that what is installed is the list (no package missing, none at another version, nothing
-    inconsistent) and reports any difference as a failure, never as done. Running it again brings a tree back to
-    the list. With VERIFY it installs nothing and reports whether the tree is exactly at the list. Each run writes
+    PC; then checks that the .venv is at the list (its Python the listed version, every listed package at its
+    listed version, nothing inconsistent) and reports a failed install, a missing or wrong listed package, another
+    Python or an inconsistency as a failure, never as done. A package installed but not on the list is named as a
+    warning only and is not a failure; nothing removes it (the owner, decision log entry 1036, L2; RAT-167).
+    Running it again brings a tree back to the list. With VERIFY it installs nothing and reports whether the tree's
+    .venv is at the list. Each run writes
     its plain record of what is installed, as before, in transitory_data\dependency_snapshots.
 
     Only the owner runs it. Upgrading is deliberate: DEV changes THE_LIST below, tests, and releases it.
@@ -20,7 +23,8 @@ Usage
     No word, or any of the first three (today's three names for one operation): bring the tree to the list.
 
 Exit codes
-    0 the .venv holds exactly the list; 1 it does not (each difference named); 2 refused before anything was done
+    0 the .venv is at the list (an extra package only warned of); 1 it is not (each difference named); 2 refused
+    before anything was done
     (a word it does not know; not run by this tree's own .venv Python).
 """
 import ast
@@ -67,8 +71,10 @@ THE_LIST = {
 # The words: those that bring the tree to the list (today's three names for one operation), and the check alone.
 WORDS_INSTALL, WORD_VERIFY = ('INSTALL_UPGRADE', 'INSTALL', 'UPGRADE'), 'VERIFY'
 # The one package a new .venv brings with it that is neither on the list nor a difference: pip itself (Python's
-# venv installs only pip). Anything else installed and not on the list is a difference.
+# venv installs only pip). Anything else installed and not on the list is named as a warning (RAT-167, L2).
 TOOLING = ('pip',)
+# How a package installed but not on the list is named: a warning, never a failure.
+NOT_ON_LIST = 'installed, not on the list'
 # The tree: the folder this file lies in; its environment; where each run's record is written.
 TREE = Path(__file__).resolve().parent
 VENV = TREE / '.venv'
@@ -106,7 +112,7 @@ def differences(the_list: dict, found: dict, python: str) -> list:
         elif have != version:
             lines.append(f'{name} {version}: {have} is installed')
     listed = {canonical(name) for name in the_list['packages']} | set(TOOLING)
-    lines += [f'{name} {found[name]}: installed, not on the list' for name in sorted(found) if name not in listed]
+    lines += [f'{name} {found[name]}: {NOT_ON_LIST}' for name in sorted(found) if name not in listed]
     return lines
 
 
@@ -156,7 +162,9 @@ def main(arguments: list) -> int:
             failed.append(f'pip ended with exit code {code}: the list was not installed whole (see pip\'s words '
                           f'above)')
     found = installed()
-    failed += differences(THE_LIST, found, platform.python_version())
+    found_differences = differences(THE_LIST, found, platform.python_version())
+    extra = [line for line in found_differences if line.endswith(NOT_ON_LIST)]
+    failed += [line for line in found_differences if not line.endswith(NOT_ON_LIST)]
     check = subprocess.run([sys.executable, '-m', 'pip', 'check'], capture_output=True, text=True)
     if check.returncode:
         failed += [f'inconsistent: {line}' for line in check.stdout.splitlines() if line.strip()] or [
@@ -170,16 +178,17 @@ def main(arguments: list) -> int:
         say(f'Record of what is installed: {record.relative_to(TREE)}')
     except OSError as fault:
         failed.append(f'the record of what is installed could not be written ({type(fault).__name__}: {fault})')
+    for line in extra:
+        say(f'WARNING: {line} (a warning only: it is not removed; to remove it, delete the .venv folder, '
+            f'then run create_venv.bat and this script)')
     for line in failed:
         say(f'DIFFERENT: {line}')
     if failed:
         say(f'NOT AT THE LIST: {len(failed)} difference(s), named above. This is a failure, not done. Run this '
             f'script again (without VERIFY) to bring the tree to the list.')
-        if any(line.endswith('installed, not on the list') for line in failed):
-            say('A package not on the list is not removed by running this script again: delete the .venv folder, '
-                'then run create_venv.bat and this script.')
         return EXIT_NOT_AT_LIST
-    say('SUCCESS: this .venv holds exactly the list.')
+    say('SUCCESS: this .venv is at the list.' + (f' {len(extra)} package(s) not on the list, warned of above.'
+                                                  if extra else ''))
     return EXIT_AT_LIST
 
 

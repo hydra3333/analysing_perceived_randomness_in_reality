@@ -81,9 +81,10 @@ class TheInstalledRecord(fx.JobCase):
         updater.write_bytes(b'# changed\r\n')
         self.assertIn('the updater differs from the record', self.stopped(tree))
         updater.write_bytes(b'# the updater\r\n')
-        (tree / 'Run_Research.py').unlink()
+        launcher = (tree / 'Run_Research.bat').read_bytes()
+        (tree / 'Run_Research.bat').unlink()
         self.assertIn('the launchers differ from the record', self.stopped(tree))
-        (tree / 'Run_Research.py').write_bytes(b'rem Run_Research.py\r\n')
+        (tree / 'Run_Research.bat').write_bytes(launcher)
         installed_record.check(tree)
         method = fx.method_folder(tree, 'E_901', 'TOY_A_V1') / 'method.py'
         method.write_bytes(method.read_bytes() + b'# changed\r\n')
