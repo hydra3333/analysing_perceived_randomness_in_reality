@@ -22009,3 +22009,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   folders stay on a local drive (his decision). The paper itself is left as committed.
 - Still on hold: no document amended, no code changed, until his go.
 - Next numbers: EX_334 (Claude's); entry 1039; RAT-167; task T050.
+
+## 1039. 12 December 2026, 13:19 - the owner confirms the pause: he rebuilds `.venv` by hand when told to
+
+- **The owner (13:18), before the reviewer's response, in his words:** "if need be I am OK with being prompted (in a
+  .bat or something or whatever) if av invalid or missingf .ven is detected to delete and/or recreate /repopulate
+  .venv manually using the latest .bat file(s) to ensure a valid .venv is available for infra or update or install
+  etc type tasks about to commence."
+- **Claude's reading:** this is the planned pause of entry 934 and REQ-21, confirmed for every task of that kind (a
+  fresh tree, an update, a copy of software): the first stage finds the `.venv` missing or not at the arriving list,
+  puts in the latest four environment pairs from the release, stops, and tells him exactly what to do; he deletes
+  and rebuilds `.venv` with them and runs the same command again. No program deletes or rebuilds a `.venv`, and
+  nothing waits at a question: it stops and is run again. The corrections plan (entry 1037) already has it so; no
+  change to the plan.
+- Next numbers: EX_334 (Claude's); entry 1040; RAT-167; task T050.
