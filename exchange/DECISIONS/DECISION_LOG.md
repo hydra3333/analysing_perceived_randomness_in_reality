@@ -22500,3 +22500,42 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   v87 is history.
 - Next: piece 2.
 - Next numbers: EX_334 (Claude's); entry 1059; RAT-168; task T051.
+
+## 1059. 12 December 2026, 19:48 - B2'S REWORK PIECE 2 CODED (`db496303`); H-1 v89, the checkpoint after it
+
+- **Piece 2, under the owner's GO of 19:18 (entry 1057), committed to DEV on main as `db496303`** (S7 v0.7 r2
+  sections 2, 3 and 5; the list of differences v0.3 lines 1 to 7):
+  - **stage 1** (`installer\receiver.py` `install_stage_one`; `installer\copying.py` `copy_stage_one`), on the
+    PC's own Python with the standard library alone (the numpy imports of the receiver and copier made lazy):
+    the release, the target, `--older`, the environment asked its versions; if it is not ready, the preliminary
+    plan (`--show` ends there, writing nothing) and the pause (`pause_for_environment`: the lock, the target
+    checked again, the backup of an established tree, the six environment files, the instructions, the lock
+    released, exit 6); if it is ready, the hand-over: `start_programs.hand_over` starts the same start program on
+    the target's `.venv` Python with one more word, `--stage-2`, and waits without ending it;
+  - **stage 2** (`install`, `copy_from_backup`) redoes every check; an environment not ready, at the start or again
+    under the lock, is a refusal that changes nothing, makes no backup and never pauses;
+  - **a copy of data alone never pauses:** a target whose `.venv` is not at its own list is refused with
+    instructions; a copy of software or both pauses as an install does, the files from the checked backup;
+  - **`--check` in two forms:** a backup alone, on the PC's own Python, its results pairs said NOT checked; a backup
+    and a named tree, the pairs checked by that tree's `.venv` (`check_pairs`), or "not completed, and why";
+  - an extra package is a warning only (L2); the manual's section 11 and Appendix A rewritten for the two stages;
+    the code's S7 references now v0.7 r2.
+- **Tests:** the release tests drive both stages (stage 2 called in-process where the start program would start
+  it); the two skipped start-program tests restored and adapted (stage 1 with numpy unimportable: `--check`, the
+  first pause, a backup's check saying its pairs were not checked); new: stage 2 never pauses; the recheck under
+  the lock refuses with no backup; a data-only copy into a `.venv` off its list is refused; `--check` with a tree;
+  "not completed"; an extra package gives a warning and no pause; the hand-over's command line.
+- **Checks:** the engine's fingerprint is unchanged (`54d96102c60b`). Whole cloud suite at `db496303`: 1321 tests,
+  OK, 5 skipped (Python 3.15.0b4). Not yet run on Windows.
+- **As agreed (entry 1057):** the handover is updated after each piece.
+- **Claude's handover refreshed** (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v89.md`
+  (SHA-256 `6de3c6284dbf348fac80a08b5beb1f52a851e555ab2ae208832270f87e23c2c3`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v89_introductory_blurb.md`
+  (SHA-256 `b3b41e950b67519a6b7bd15cbe0afe9ff9ca4d7bf8fee5393c5a1e26a4609302`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6 (piece
+  2 done; what is next), the handovers row, the numbers, the blurb's NOW. H-1
+  v88 is history.
+- Next: the reviewer's one consolidated independent B2 review (`cfb38176`, `db496303`, and the earlier unreviewed
+  B2 commits `41786ef4`, `9aba7980`, `040531a2`); then TASK_T051 on his GO.
+- Next numbers: EX_334 (Claude's); entry 1060; RAT-168; task T051.
