@@ -1,8 +1,9 @@
 # Operations manual - the research system
 
-**Edition 4, 11 December 2026: the concise edition (RAT-165).** Written by the Claude web chat from the code of
-build stage B1 (DEV, the integrated design RAT-163 with RAT-164). It replaces edition 3, the long one, which is in
-Git's history; the reasons behind the rules are in the specifications, the decision log and Git, not here.
+**Edition 4, 11 December 2026: the concise edition (RAT-165); revised 12 December 2026 for build stage B2** (the
+release, the receiver and the checklists: section 11). Written by the Claude web chat from the code of build stages
+B1 and B2 (DEV, the integrated design RAT-163 with RAT-164 to RAT-166). It replaces edition 3, the long one, which is
+in Git's history; the reasons behind the rules are in the specifications, the decision log and Git, not here.
 **Status: DRAFT for the reviewer, under RAT-165.** It describes DEV's software; QA and PROD keep their own installed
 edition, with its own copy of the manual, until the first install of the new release (section 10).
 
@@ -18,7 +19,8 @@ edition, with its own copy of the manual, until the first install of the new rel
 **Contents.** 1 The system in brief. 2 After each draw. 3 Reading the results. 4 Methods. 5 Settings, Python and
 worker processes. 6 Changing the software, and the proof that a change moved no science. 7 Backups. 8 Ctrl+C, a lock
 kept, and removing a left lock. 9 Messages, exit codes, and when the results updater stops. 10 The first install.
-11 Not yet in this edition. 12 Standards. Appendix A Command reference. Appendix B Families and methods.
+11 The release, the receiver and the checklists. 12 Standards. Appendix A Command reference. Appendix B Families and
+methods.
 
 ---
 
@@ -46,8 +48,8 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 
 **What moves between trees.**
 
-- Software: DEV to QA or PROD, only by a release and its receiver (stage B2, section 11).
-- Results and research data: between trees, by the same (stage B2).
+- Software: DEV to QA or PROD, only by a release and its receiver (section 11).
+- Results and research data: between trees, only by `Copy_From_Backup` from a backup (section 11).
 - Official results: the website to each tree, by each tree's own updater.
 - Settings files (`ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`) are never copied, installed over or written by a program
   (you may put back a tree's own settings from its own backup by hand).
@@ -433,7 +435,7 @@ copied, installed over or rewritten by a program):
 | `role` | `DEV`, `QA` or `PROD`; the tree's folder name must end in it | yes |
 | `backup_root` | a real local folder outside the tree; made at the first backup if missing | yes |
 | `pc` | the PC this file was written for (letters, digits, hyphens) | yes |
-| `transfer_root` | where DEV's release command will write a release (stage B2) | no |
+| `transfer_root` | where DEV's `Make_Release.bat` writes a release when no folder is named | no |
 | `workers` | the number of worker processes (below) | no (default 2) |
 | `spread` | `auto` or `off` (below) | no (default `auto`) |
 | `instance` | a short word, only for two trees of one role sharing a PC or a backup folder | no |
@@ -472,7 +474,8 @@ A rebuilt `.venv` changes no fingerprint: nothing is made again.
 2. Note the tree's totals and OV-1 values (the last lines of its last job).
 3. DEV changes the list to the new Python; rebuild the tree's `.venv` as above with the new Python.
 4. **DEV only:** the test suite; all must pass, with the same ones skipped as before.
-5. `Run_Research.bat --rebuild-all --no-update` (about 15 minutes at 10 workers).
+5. `Run_Research.bat --rebuild-all --no-update` (about 15 to 30 minutes at 10 workers on the 3900X; observed 15
+   and 26).
 6. Compare with step 2: the same forecast and score totals and the same OV-1 values to the last digit. **In DEV,**
    also the full proof against step 1's backup (section 6.3). Anything different: stop; change no other tree;
    report it.
@@ -515,14 +518,15 @@ workers or where they run** (proved by the project's comparison rules at 1, 2, 4
 
 ### 6.1 The path of a change
 
-All software is written in DEV, in Git, and reaches QA and PROD only by a release (stage B2).
+All software is written in DEV, in Git, and reaches QA and PROD only by a release (section 11).
 
 1. **Develop and test in DEV,** with DEV's own Python: the test suite (Appendix A). On this PC the last full run was
    1301 tests in 1392 seconds (TASK_T048), one skipped (a POSIX-only test whose case others cover).
 2. **Run DEV's own job:** `Run_Research.bat --no-update`; look at its totals.
 3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`; commit the flag files. A flag records the files'
    fingerprint; change a file afterwards and it will not be released.
-4. **Release and install:** stage B2 (section 11).
+4. **Release and install:** `Make_Release.bat` in DEV; then `Install_Release.bat` from the unpacked release, into
+   each tree (section 11).
 
 QA is where you try things, not a compulsory gate: you may install to PROD without QA; the backup first is the
 protection.
@@ -533,9 +537,9 @@ protection.
 |---|---|---|
 | a method's own files | that method's whole history, both games | a small part of a full fill |
 | a helper shared by methods (`_shared\`, a family's core) | every method using it (`Who_Uses.bat`) | depends |
-| the engine (`src\` outside methods, updater, reporting), `GAME_DEFINITIONS.json` included | everything, **both games**, even with `--game` (the other game is filled by the next job that works it) | about 15 minutes |
+| the engine (`src\` outside methods, updater, reporting), `GAME_DEFINITIONS.json` included | everything, **both games**, even with `--game` (the other game is filled by the next job that works it) | about 15 to 30 minutes (observed 15 and 26) |
 | the reporting part (`src\reporting\`) | no forecast or score; every report held | `LAST` seconds; after `ALL` about 4 minutes |
-| the updater, a launcher, the environment scripts, this manual | nothing | none |
+| the updater, a launcher, the environment scripts, the installer, this manual | nothing | none |
 
 A rebuild prints one `REBUILD:` line saying why.
 
@@ -558,7 +562,7 @@ A rebuild prints one `REBUILD:` line saying why.
 2. **Take the new software:** `git pull`.
 3. **Flag the infrastructure:** `Make_Installable.bat INFRA`; commit the flag file.
 4. **Make everything again:** `Run_Research.bat --no-update`. It prints `REBUILD:` (the engine changed), takes about
-   15 minutes at 10 workers, and ends by making the reports (`LAST`). `--no-update` is required: the accepted
+   15 to 30 minutes at 10 workers (observed 15 and 26), and ends by making the reports (`LAST`). `--no-update` is required: the accepted
    results must be the same file in the backup and in DEV.
 5. **Compare:**
 
@@ -620,7 +624,7 @@ STOP:** nothing is released or installed; keep the backup; report the whole outp
 | Made by | every job at its end; before retire and reinstate; `Backup.bat` | your `backup_a_p_r_i_r.bat` | your `0-Backup-DO_COPY.bat` |
 | Where | the tree's `backup_root` | `U:`, checked copies on USB drives | your other drives |
 | Checked | written whole before it is named | read back, SHA-256 checked | not by checksum |
-| Restored by | stage B2's receiver (section 11) | by hand | by hand |
+| Restored by | the restore checklist (section 11.4) | by hand | by hand |
 
 - **Names:** `<ROLE>_<PC>[_<instance>]_<date>_<time>_<why>.zip`, for example
   `PROD_I5-4670_20261215_203000_after_job.zip`; `<why>` is `after_job`, `before_retire`, `before_reinstate` or
@@ -630,7 +634,7 @@ STOP:** nothing is released or installed; keep the backup; report the whole outp
 - A backup needs only the settings, the tree's own Python and the lock: it works when the software, the environment
   or the definitions are in trouble. It holds no `.venv`. If `.venv` cannot run, copy the tree's folder by hand.
 - **DEV is not restored from a tree backup:** its software is in Git; its results come back by its job, from your
-  full-project backup, or (stage B2) by a copy of data only from a PROD backup.
+  full-project backup, or by a copy of data from a PROD's or a QA's backup (`Copy_From_Backup`, section 11.3).
 - Run your full-project backup and copying script with the trees idle (it refuses while DEV's lock exists).
 
 ---
@@ -651,7 +655,7 @@ STOP:** nothing is released or installed; keep the backup; report the whole outp
    Details view, with the Command line column, look for a `python.exe` of that tree (the start lines give this run's
    process IDs), and see whether `records\TREE.lock` is still there. In any doubt, keep the last lines and ask Claude
    first. **Never end processes by their name.**
-5. Do not press Ctrl+C during an install or a copy (stage B2).
+5. Do not press Ctrl+C during an install or a copy (section 11).
 
 ### 8.2 A worker that cannot be proved to have ended (exit code 5)
 
@@ -798,6 +802,12 @@ A game's first run says "no earlier reports were found" as information, not W4: 
 | `compare_science_with_backup.py` | SAME | DIFFERENT | not compared | - | - | - |
 | `Make_Installable.bat` | done | not everything flagged | refused | - | - | - |
 | `Who_Uses.bat` | some method uses it | none does (not a failure) | refused | - | - | - |
+| `Make_Release.bat` | made | - | refused, nothing written | - | - | - |
+| `Install_Release.bat`, `Copy_From_Backup.bat` | done (a fresh tree: no job), or completed and the job clean | completed, the job not clean (or it refused at its start) | refused, nothing changed | completed, the job's workers failed | completed, the job stopped by you | completed, the job kept the lock |
+
+The two receivers have two more: **6** not finished, paused for the environment (do the instructions it gives, then
+the same command again); **7** failed after a change: the tree's lock is kept and the backup made before the change
+is named (choose: the same command again, the lock first removed by section 8.4; a restore; or a fresh tree).
 
 ### 9.4 When the results updater stops (binding)
 
@@ -850,7 +860,7 @@ kept as evidence.** Your choices:
 1. wait, and run again later;
 2. if you decide the website is right: delete or move away the results file; the next run fetches the whole history
    and compares it with the earlier accepted files kept (W1);
-3. for a PROD whose official results really changed: start a fresh tree (stage B2).
+3. for a PROD whose official results really changed: start a fresh tree (section 11.4).
 
 **What it keeps and tidies** (only its own files, in `source_data\backups` and `source_data\grabs`, while it holds
 the lock): the newest five earlier accepted results files of a game; the newest download; no half-written file. Older
@@ -879,8 +889,8 @@ method's `IN_PLACE_SINCE` to "start a game afresh": ask first.
 
 ## 10. The first install (binding; each step on its own GO)
 
-The first install of the new release replaces today's trees. Its commands (`Make_Release`, `Install_Release`) and
-the fresh-tree checklist arrive with stage B2 (section 11); these steps are fixed now.
+The first install of the new release replaces today's trees. Its commands and the fresh-tree checklist are in
+section 11.
 
 1. **DEV, by the order for a change of the engine** (section 6.3):
    1. `Backup.bat` with today's software; note the name it prints.
@@ -888,14 +898,15 @@ the fresh-tree checklist arrive with stage B2 (section 11); these steps are fixe
    3. Write `ENVIRONMENT.ini` afresh from the new example, with `workers` and `spread` (section 5).
    4. Rebuild `.venv` to the list (`create_venv.bat`, then the installer; section 5).
    5. `Make_Installable.bat INFRA`; commit the flag file.
-   6. `Run_Research.bat --no-update` (both games calculated again once, about 15 minutes at 10 workers).
+   6. `Run_Research.bat --no-update` (both games calculated again once, about 15 to 30 minutes at 10 workers).
    7. **The proof:** `compare_science_with_backup.py` with step i's backup, passing every criterion of section 6.3.
       Anything else is a STOP: nothing released or installed; the whole output reported; no allowance widened.
    8. Then the ordinary run. DEV's data, status files and backups are kept.
-2. **DEV:** `Make_Release`.
+2. **DEV:** `Make_Release.bat`; unpack the ZIP whole (section 11.1).
 3. **The 3900X's QA:** a last `Backup.bat` with today's commands; its Scheduled Tasks off; rename its folder so its
    name no longer ends in `_QA` (today's launchers then refuse); make an empty `a_p_r_i_r_QA`; the fresh-tree
-   checklist; its first ordinary run fetches both games and calculates everything; accepted by that job, both games.
+   checklist (section 11.4); its first ordinary run fetches both games and calculates everything; accepted by that
+   job, both games.
 4. **The 3900X's PROD:** the same.
 5. **The i5's PROD:** the listed Python and Chrome installed first; then the same, with `workers = 4` proposed in its
    settings, accepted by its first job.
@@ -906,18 +917,93 @@ after its first history; its forecasts for past draws read as made after their r
 
 ---
 
-## 11. Not yet in this edition (stage B2)
+## 11. The release, the receiver and the checklists
 
-The cross-tree commands of earlier editions (`Create_Tree`, `Install`, `Retire`, `Copy_From_PROD`, `Restore`) were
-removed in build stage B1 with the new settings file, which no longer names the other trees. Their work passes to
-the release and its receiver, built in stage B2, which adds here:
+### 11.1 A release
 
-- **releases:** `Make_Release` (DEV): one ZIP, which you unpack whole into a new short folder outside every tree;
-- **the receiver:** `Install_Release`, `Copy_From_Backup` and `--check`, each showing its plan before acting and its
-  result after;
-- **the checklists:** maintenance, a fresh tree, a seed, a restore, a move, a left lock.
+- **Made in DEV only:** `Make_Release.bat [folder]` (Appendix A). It refuses unless DEV's infrastructure is approved
+  as it stands (`Make_Installable.bat INFRA`: the engine, the updater, the reporting part, every root file and the
+  installer) and DEV's `.venv` matches the list. It writes one file, `RELEASE_<PC>_<date>_<time>.zip`, never over a
+  name; nothing lies beside it. A method not approved as it stands is left out, its status still listed.
+- **What it holds:** DEV's approved software and every method's status (active or retired, a retirement's reason in
+  DEV's words). Never DEV's data, settings, draw numbers, start or retirement files.
+- **Unpack it whole** into a new short folder outside every tree: in that folder, `tar -xf "<the ZIP>"`. On any error:
+  delete the partial folder and unpack again (or use another ZIP). Never unpack over an earlier release, or into a
+  tree. Keep release folders outside every tree.
+- **Its own check:** each start program checks the unpacked release whole (every file against `RELEASE.json` and
+  DEV's approval) before anything of a tree is read or changed. A release that fails is refused whole: delete the
+  folder and unpack again. It does not check the ZIP's own SHA-256, paths or CRCs, and says so
+  (`Install_Release.bat --check`).
 
-Until the first install, QA and PROD keep their own installed edition, with its own manual and its own commands.
+### 11.2 Install_Release
+
+From the unpacked release, `Install_Release.bat <target> [--show] [--older]` (Appendix A). The target is an empty
+folder whose name ends in `QA` or `PROD`, a fresh folder paused for its environment, or an established tree of that
+role; anything else, a locked tree, or DEV is refused.
+
+1. It checks, changing nothing, and shows its plan: what will be installed, held back (named, with why) or left
+   alone; statuses changed; what the tree's job will calculate again. `--show` stops here.
+2. It takes the tree's lock and backs up an established tree.
+3. **The environment's pause:** if the tree has no settings file or no `.venv`, or its `.venv` differs from the
+   release's list, it puts in only the four environment pairs (and, in a fresh folder, the two example settings
+   files) and ends `NOT FINISHED` (exit 6) with exact instructions. Do them, then the same command again.
+4. It installs: DEV prevails within what the release brings; a method the release does not name is left alone; a
+   retired method is never added to a tree that lacks it; a method whose new helper would change another method is
+   held back; a method nobody can vouch for refuses the install (nothing deleted). Statuses follow the release: its
+   retired method is retired here from this tree's next draw, with the release's reason; its active method retired
+   here is reinstated; the same in both is left untouched, with its own reason.
+5. It verifies, writes the installed record, and (an established tree with results) runs the tree's own job
+   without fetching, under its lock. A fresh tree gets no job: your first ordinary `Run_Research.bat`.
+
+An older release than the tree last applied needs `--older`. The same release again does only what is left. A failure
+after a change keeps the lock (exit 7). Do not press Ctrl+C during an install: it is said, and the receiver goes on
+waiting for the tree's job.
+
+### 11.3 Copy_From_Backup
+
+From any unpacked release, `Copy_From_Backup.bat <backup.zip> <target> data|software|both [--show] [--older]`, or
+`--check <backup.zip>` (Appendix A). The backup passes the path-and-CRC check and is unpacked into a new folder
+beside the release (`STAGED_...`, yours to delete); no code from it is run.
+
+| From | Scope | Into | The backup must show |
+|---|---|---|---|
+| a PROD's or a QA's backup | `data` | DEV | both games' pairs accepted; each game's record agreeing with its work; the engine's marker |
+| a PROD's backup | `data` | a QA | the same |
+| a PROD's backup | `software` | a QA | an installed record its software matches; both games' pairs accepted |
+| a PROD's backup | `both` | a QA, or a PROD (the old tree, or an empty `_PROD` folder, through the pause) | both |
+
+- **Data** brings both games' accepted pairs, the lists, both OV-1 series, each game's record and the engine's
+  marker; never software, settings, logs, `.venv`, the updater's kept files or the reports. **Software** brings
+  `src\` (with start and retirement files), the root files and the installed record, one line naming the backup:
+  a trusted snapshot; DEV's next release has the last word. The tree keeps its settings, report settings, logs and
+  reports.
+- It shows both games' last draws on each side and any draw that differs. Older data or software needs `--older`.
+  Then the tree's own job, without fetching; its notices about starts and retirements are expected.
+- `--check` says what a backup is (its role, its release, its engine) and whether each game's pair is accepted. It
+  changes nothing.
+
+### 11.4 The checklists
+
+- **Maintenance:** before an install or a copy, unpack the release (11.1); switch the tree's Scheduled Tasks off and
+  see that no job of it is running; switch them on when it has finished.
+- **A fresh tree:** unpack the release; make an empty folder whose name ends in its role; `Install_Release.bat
+  <folder>`; at its pause write `ENVIRONMENT.ini` from the example (role, backup folder, this PC, `workers` and
+  `spread`: section 5), run `create_venv.bat` and `install_upgrade_dependencies_into_venv.bat` in the folder; the
+  same `Install_Release.bat` again; then your first ordinary `Run_Research.bat` (it fetches both games' whole
+  history). Its first reports are `LAST`: `Run_Reports.bat ALL` if you want every draw's.
+- **A seed, if you choose it** (after that install, before the first run): `Copy_From_Backup.bat --check` on a
+  PROD's backup; go on only if it says that BOTH games' pairs are accepted; copy its two results files and two
+  ledgers into the fresh tree's `source_data`. No calculations are copied. If the website stops that first run, it
+  stays stopped: there is no fallback.
+- **A restore:** tasks off, no job running; choose the backup (its role alone does not prove it is this tree's);
+  `Copy_From_Backup.bat --check` it, from any unpacked release, and compare its role, release and last draws with
+  what you expect; rename the tree aside; unpack the backup into an empty folder of the tree's name, never over a
+  live tree; build `.venv` to the list in the restored dependency script; review the settings (another PC: adjust
+  them); `Run_Research.bat --no-update`; then the ordinary run. A damaged backup: use another, or start fresh. DEV:
+  your full-project backup or DEV's own backup, then Git.
+- **A move:** tasks off, no job running; move the folder; delete and rebuild `.venv`; adjust the settings (the PC,
+  the backup folder) and the tasks; run. Nothing is made again because of the move.
+- **A left or kept lock:** section 8.4; then run again, restore, or start fresh, as you choose.
 
 ---
 
@@ -962,7 +1048,7 @@ Run_Research.bat [--game {POWERBALL | OZLOTTO | BOTH}] [--no-update]
   --rebuild-all        Delete every stored result OF BOTH GAMES; make again those of the games worked
                        (about 15 minutes for both at 10 workers). The game not worked is filled by the
                        next job that works it. Accepted results (source_data) are never deleted.
-  --under-lock KEY     Given only by an installing command (stage B2). Never type it.
+  --under-lock KEY     Given only by the receiver (section 11). Never type it.
 
   Exit: 0 finished, 1 not cleanly or a game stopped, 2 refused, 3 workers failed, 4 Ctrl+C, 5 lock kept.
 
@@ -1086,13 +1172,66 @@ Make_Installable.bat INFRA
 
   family/variant   Those methods.
   ALL              Every method.
-  INFRA            The infrastructure: the engine's, updater's, reporting part's and launchers'
-                   fingerprints, in src\I_AM_INSTALLABLE.
+  INFRA            The infrastructure: the engine's, updater's, reporting part's, root files' and
+                   installer's fingerprints, in src\I_AM_INSTALLABLE.
 
   Exit: 0 done, 1 not everything flagged, 2 refused.
 
   Example:
     Make_Installable.bat ALL INFRA
+```
+
+### Make_Release.bat (DEV only)
+
+```
+Make_Release.bat [folder]
+
+  Writes one release ZIP, RELEASE_<PC>_<date>_<time>.zip, of DEV's approved software (section 11.1), in
+  the folder named or, without one, in the settings' transfer_root; never over a name. Under DEV's lock.
+  Refused, nothing written: the infrastructure not approved as it stands (Make_Installable.bat INFRA),
+  DEV's .venv not at the list, or a folder that is not outside DEV.
+  Exit: 0 made, 2 refused.
+
+  Example:
+    Make_Release.bat D:\a_p_r_i_r_transfer
+```
+
+### Install_Release.bat (from an unpacked release)
+
+```
+Install_Release.bat target_folder [--show] [--older]
+Install_Release.bat --check
+
+  Installs the release it lies in into a tree (section 11.2): an empty folder whose name ends in QA or
+  PROD, a fresh folder paused for its environment, or an established tree of that role.
+  --show     The plan only; nothing is written.
+  --older    Accept a release older than the one the tree last applied (or of unknown order).
+  --check    Checks the unpacked release and says what it holds; no target; changes nothing.
+  Exit: 0 done (a fresh tree), or completed with the tree's job clean; 1, 3, 4, 5 completed, the job's
+  own result; 2 refused, nothing changed; 6 not finished, paused for the environment; 7 failed after a
+  change, the lock kept.
+
+  Examples (in the unpacked release's folder):
+    Install_Release.bat T:\a_p_r_i_r_QA --show
+    Install_Release.bat T:\a_p_r_i_r_QA
+```
+
+### Copy_From_Backup.bat (from an unpacked release)
+
+```
+Copy_From_Backup.bat backup.zip target_folder data|software|both [--show] [--older]
+Copy_From_Backup.bat --check backup.zip
+
+  Copies from a backup into a tree, as section 11.3's table allows; the backup is checked and staged
+  beside the release first (STAGED_..., yours to delete).
+  --show     The plan only; nothing of the tree is written.
+  --older    Accept data or software older than the tree's.
+  --check    Says what the backup is and whether each game's pair inside is accepted; changes nothing.
+  Exit: as Install_Release.bat.
+
+  Examples:
+    Copy_From_Backup.bat --check T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_after_job.zip
+    Copy_From_Backup.bat T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_after_job.zip E:\...\a_p_r_i_r_DEV data
 ```
 
 ### Who_Uses.bat (DEV only)

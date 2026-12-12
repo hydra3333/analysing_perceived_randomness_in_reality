@@ -20,13 +20,15 @@ same shape as the QA tree (`T:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_P
 - **Step 4a (done): what touches only its own tree.** The settings file in its new form and the four rules by
   which a folder is, or is not, the tree its file says; one lock for every command; a backup at the end of every
   job; `Backup.bat`; and in DEV `Make_Installable.bat` and `Who_Uses.bat`.
-- **Step 4b (done): the commands that touch another tree,** all run from DEV: `Create_Tree.bat`, `Install.bat`,
-  `Retire.bat`, `Copy_From_PROD.bat` and `Restore.bat`.
+- **Step 4b (done; replaced): the commands that touched another tree,** run from DEV (`Create_Tree.bat`,
+  `Install.bat`, `Retire.bat`, `Copy_From_PROD.bat`, `Restore.bat`). Removed in build stage B1 of the integrated
+  design (RAT-163) with the new settings file; their work passed in build stage B2 to the release and its receiver
+  (below).
 - **Steps 5 and 6 (done, 27 and 28 November 2026):** the rehearsal on the owner's PC (TASK_T029 to T031, the last
   comparing this engine with the frozen one: SAME), then the real trees: DEV filled, QA and PROD created, every
   tree giving the same results from the same accepted results. **The system is in production.**
-- **Step 7 (done, RAT-71): the how-to** is `OPERATIONS_MANUAL.md` in this folder, the one master; `Create_Tree`,
-  `Install` and `Copy_From_PROD software` put a copy at the root of QA and PROD.
+- **Step 7 (done, RAT-71): the how-to** is `OPERATIONS_MANUAL.md` in this folder, the one master; every release
+  carries a copy to the root of QA and PROD.
 - **The reporting work, phase 1 (done, RAT-74 and RAT-80):** the reporting part `src\reporting\` and
   `Run_Reports.bat` (below), in five slices, each passed by the reviewer. On 29 November 2026 the owner rebuilt
   DEV with it, `deploy\compare_science_with_backup.py` showed the science unchanged (SAME), he measured the
@@ -176,54 +178,28 @@ read fails the backup: none is ever made that silently lacks part of the tree.
 
 - `Make_Installable.bat family/variant ... | ALL | INFRA` writes the flag `I_AM_INSTALLABLE` beside each method
   named (ALL: every method) with the method's fingerprint, and for INFRA once in `src\` with the engine's
-  fingerprint, the updater's, the reporting part's and the root launchers'. A flag is out of date as soon as a file
+  fingerprint, the updater's, the reporting part's, the root files' and the installer's. A flag is out of date as soon as a file
   it vouches for changes. (Only the engine's fingerprint makes results again, and the reporting part's the reports;
   the others only decide what may be installed.)
 - `Who_Uses.bat helper_file` lists every method that uses a helper file. It changes nothing and takes no lock.
+- `Make_Release.bat [folder]` writes one release ZIP of DEV's approved software (`deploy\release_tools.py`).
 - `deploy\compare_science_with_backup.py <backup>`, run with DEV's own Python (`.venv\Scripts\python.exe -I -B`),
   compares DEV's methods (the roster, and each one's `IN_PLACE_SINCE` and `I_AM_RETIRED`) and every forecast,
   score and OV-1 line of DEV with one of DEV's backups, and names everything missing, unexpected or changed; only
   five fields that making a record again must change are allowed to differ, each in one direction
   (`OPERATIONS_MANUAL.md` section 3). It writes nothing. Exit 0 SAME, 1 DIFFERENT, 2 not compared.
 
-## DEV's commands that touch another tree
+## The release and its receiver (build stage B2)
 
-Each first reads the other tree's own settings file and requires the role meant and the same places as DEV's
-file; takes the lock of every tree it touches; and makes a backup of a tree before it replaces anything there.
-If that backup cannot be made, nothing is replaced. None of them asks a question: what protects a tree is the
-backup, and `Install.bat --show`.
-
-- `Create_Tree.bat QA|PROD` makes a new tree in a folder that is absent or empty: DEV's flagged infrastructure,
-  every method that is flagged and not retired, and DEV's accepted results. The settings file is written last, so
-  a half-made folder is not a tree. Then, in the new tree: `create_venv.bat`,
-  `install_upgrade_dependencies_into_venv.bat`, `Run_Research.bat --no-update`.
-- `Install.bat QA|PROD [--show]` replaces the infrastructure if it is flagged and differs, and replaces or adds
-  every flagged method that differs or is missing; then it runs the destination's own job (`--no-update`) under
-  the lock it holds, which makes again whatever the new software changes. It waits for that job however long it
-  takes and never ends it: Ctrl+C in the installing window only prints that the job is still working. A part
-  whose flag is missing or older than its files is named and left alone (the launchers at the tree's root are
-  part of what the INFRA flag vouches for). A helper file several methods share goes in only together with every
-  method of the destination that uses it (so flag them all: `Make_Installable.bat ALL`). A retired method is
-  never added. A method only the destination has is left alone. None of the three small files is copied.
-  `--show` prints what would be done and changes nothing.
-- `Retire.bat family/variant reason` writes `I_AM_RETIRED` beside the method in every tree that has it, from that
-  tree's own next draw, after a backup of each. The tree's next job drops what the method had from that draw on.
-- `Copy_From_PROD.bat software|data|both QA` makes QA's software, its data (`source_data` and
-  `results\research`) or both the same as PROD's; `Copy_From_PROD.bat data DEV` copies the data into DEV. Then
-  the destination's own job runs. With the software go PROD's `I_AM_RETIRED` and `IN_PLACE_SINCE` files, so that
-  after `both` QA is PROD's twin and its job finds nothing to make again. Before anything is touched, PROD's
-  accepted results of both games must pass the engine's own reader and PROD must hold what is to be copied. The
-  one thing this command writes in PROD is its lock file, removed when the command ends.
-- `Restore.bat QA|PROD backup.zip` puts a tree back from one of its own backups (a file name in that tree's
-  backup folder, or a full path). The ZIP must read back whole and its own settings file must name that tree. It
-  is unpacked into a fresh folder; the tree as it was is renamed aside (`..._set_aside_<date>_<time>`, where
-  nothing can run) and never deleted; the fresh folder takes the tree's name. Then the tree's `.venv` is built
-  again. DEV is not restored this way: its software is in Git. **A tree so damaged that its settings file cannot
-  be read** is not touched by this command: rename its folder aside by hand (to a name that does not end with
-  its role), then run `Restore.bat`, which restores into the place that is now empty.
-
-Exit codes: 0 done; 1 done, but the destination's job did not finish cleanly; 2 refused before anything was
-changed, or failed part way (the message, in capitals, says what state the tree is in and what to do).
+Software moves from DEV to QA and PROD only as a release: `Make_Release.bat` in DEV writes one ZIP; the owner
+unpacks it whole outside every tree and runs its start programs from there. `installer\` is their code (the
+integrated design, S7): `layout.py` (what a release is), `release_check.py` (the release's own check, before
+anything of a tree is read), `receiver.py` (the common contract of installs and copies, and the install),
+`planner.py` (the plan of an install, formerly `deploy\install_tools.py`), `copying.py` (`Copy_From_Backup`),
+`zip_check.py` (the path-and-CRC check of a backup), and `start\` (the two start programs, which lie at a release's
+top). It runs on the PC's own Python with the standard library and the release's own copy of the engine, never
+inside the tree it changes, and it is the only writer of a QA's or a PROD's installed record. How to use it:
+`OPERATIONS_MANUAL.md` section 11 and Appendix A.
 
 ## The results updater (`Run_Results_Updater.bat`)
 
