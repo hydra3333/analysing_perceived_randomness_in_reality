@@ -22133,3 +22133,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and the engine point stand; the line still goes on the list for his approval (entry 1036).
 - Next: the reviewer's turn on the paper (step 2c), told of this entry.
 - Next numbers: EX_334 (Claude's); entry 1044; RAT-167; task T050.
+
+## 1044. 12 December 2026, 14:50 to 15:08 - step 2c: the AIs agree; decisions P1 to P4 put to the owner; H-2 v78
+
+- **Received (the owner's relay, 14:50):** the reviewer's step 2c (not committed), **SUBSTANTIAL CONCURRENCE** at
+  `b0b60cb0`: PYS-01 to PYS-04 confirmed; the nine intermediaries confirmed (PYS-05, six ordinary; PYS-06, three
+  DEV; remove); the two start pairs kept (PYS-07); the engine point confirmed in the code; two more tests named;
+  every Part A answer accepted; list lines 17 to 19 proposed; P1, P2 (a), P4 (a). **Its addendum** (after the
+  owner asked whether a cold read would do): P3 revised to a cold read of the complete engine difference by both
+  AIs instead of a separate DEV proof, for this change only; the ordinary recalculation left to the fingerprint.
+- **The reviewer's H-2 v78** is on main (`69617176`, blurb `1b3e37dd`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v78_20261212.md`
+  (SHA-256 `124f6ccb8cd9316cf81b015b409decf7228697b0118f4616ed6f7ed2a86d76f5`) and its blurb beside it
+  (SHA-256 `828c068fa1b05bff94dc0308b7ef273bb6345f1f21867fd253db9ab6438955e0`), ratified as committed (RAT-153).
+  H-2 v77 is history. The NOW page points to it.
+- **Claude's reply:** `exchange/Claude_Step2c_Reply_And_Decisions_P1_to_P4_v0_1_20261212.md`
+  (SHA-256 `85d6ce79dd58f91f38a1f75e6e7ac9f807dac00860da1ca4cffaf4d365b8ac7a`).
+  It agrees with all of it, and adds two things: (1) Claude's own addition to R167-B02 (4) was wrong: a failed
+  recheck in stage 2 comes before that run's lock and backup, so it refuses with nothing locked or changed and no
+  backup to name; (2) the revised P3 sets aside, for this change only, the binding rule of the manual's section 6.3
+  (S8 section 2's "standing order for a change of the engine"), so list line 19 names it for his approval (entry
+  1036). Step 3 of P3 made concrete: the code handback gives the `git diff` of every engine file against the
+  accepted B1 engine (`f4be2260`, `c02ca880...`).
+- **Put to the owner (step 2d), both AIs recommending yes to each:** P1 the principle (line 17); P2 remove all
+  eleven; P3 the cold read in place of a separate proof (line 19); P4 the B1 fixes with the B2 rework under one
+  coding go; and his approval of list lines 17 to 19 and the amended line 8.
+- No code or candidate changed. Code stays ON HOLD.
+- Next: the owner's decisions; then the amendments and the reviewer's focused confirmation (step 2e).
+- Next numbers: EX_334 (Claude's); entry 1045; RAT-167; task T050.
