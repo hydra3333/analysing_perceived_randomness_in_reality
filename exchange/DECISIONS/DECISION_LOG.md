@@ -22840,3 +22840,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   PROD3, its trigger chosen by what the code actually repairs (a lost or damaged results pair: section 9.4, warning
   W1), checked against the code before it is written; then the reviewer's focused check; the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1072; RAT-169; task T052.
+
+## 1072. 13 December 2026, 01:35 - B3'S RUN SHEET v0.3: THE SAFEGUARDS AND ONE LIVE OZ LOTTO REPAIR
+
+- **The owner (01:33):** write the new run sheet now; he reads it in the morning. **Written:**
+  `exchange/Claude_B3_Run_Sheet_v0_3_20261213.md` (v0.2 stays as history).
+- **The reviewer's B3-B01 safeguards:** step 0 checks that `D:\DELETE_ME\a_p_r_i_r_B3` does not exist; every exit
+  code is checked before the next dependent command (0, 6 at a pause, 2 for the one planted refusal); DEV idle in A1
+  and while its Powerball pair is copied; the two copies each `1 file(s) copied.` and the listing exactly the two
+  files; the backup for the copy named exactly (the newest PROD3 `_after_job.zip`, B7's), one name used throughout.
+- **The owner's option A, step B7, checked against the code first:** `OZLOTTO_results_master_ledger.csv` moved aside
+  to `D:\DELETE_ME\a_p_r_i_r_B3\aside`, then `Run_Research.bat --game OZLOTTO`. The updater's own condition
+  (`Store.condition`: a credible results file, the ledger missing) makes it REPAIR_HELD, the manual's section 9.4 row
+  3: the whole history fetched again, every held draw compared, the ledger written afresh at version 1 (no last line
+  to continue), W1 said at once and again at the job's end; a repaired run is still clean (section 9.2), exit 0.
+  Moving the ledger alone is therefore enough; the results file is left in place so the repair compares it.
+- **Differences for his approval:** (1) the Powerball seed; (2) the real copy and the repeat install; (3) the one live
+  Oz Lotto repair (was: first fill only; repair by T051's tests).
+- Next: the reviewer's focused check of v0.3; the owner reads it in the morning, approves the three, and gives his GO.
+- Next numbers: EX_334 (Claude's); entry 1073; RAT-169; task T052.
