@@ -22859,3 +22859,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Oz Lotto repair (was: first fill only; repair by T051's tests).
 - Next: the reviewer's focused check of v0.3; the owner reads it in the morning, approves the three, and gives his GO.
 - Next numbers: EX_334 (Claude's); entry 1073; RAT-169; task T052.
+
+## 1073. 13 December 2026, 09:06 - B3: THE THREE DIFFERENCES APPROVED; THE RUN SHEET v0.4 WITH THE REVIEWER'S CORRECTION
+
+- **The owner (09:05): "I approve all three differences"** (the Powerball seed from DEV's accepted pair; the real copy
+  and the repeat install; the one live Oz Lotto repair). The reviewer's focused check of v0.3:
+  `exchange/ChatGPT_B3_Run_Sheet_v0_3_Focused_Check_20261213.md` (`94f7d7b0`): PASS in substance, B7's repair
+  confirmed against `Store.condition`; one correction (B3-R3-B01: B7 leaves the window in PROD3, so C1 must first
+  `cd /d` to the release folder) and operational clarifications. The owner: incorporate them; no further review
+  cycle, no software change, no added scenario.
+- **Written:** `exchange/Claude_B3_Run_Sheet_v0_4_20261213.md` (v0.3 stays as history): C1 starts with `cd /d
+  D:\DELETE_ME\a_p_r_i_r_B3\rel\<NAME>`, checked; `<BACKUP>` is the name on B7's `Backup made:` line without `.zip`;
+  every `mkdir`, `cd`, `tar`, `copy` and `move` checked before what depends on it (the `source_data` mkdir excepted);
+  step 0 also checks with `dir /a:l D:\` that `DELETE_ME` is not a link or junction; C5, the end checks (no
+  `STAGED_` folder, no lock left in either tree, both pairs accepted, no unexpected warning; W1 never calls for a full
+  rebuild).
+- Next: the owner's GO for B3; he runs it phase by phase, pasting each phase to Claude.
+- Next numbers: EX_334 (Claude's); entry 1074; RAT-169; task T052.
