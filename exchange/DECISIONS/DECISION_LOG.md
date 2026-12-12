@@ -22781,3 +22781,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** B3's run sheet (Claude writes it; the reviewer reviews it; the owner's GO); the handovers refreshed with
   it.
 - Next numbers: EX_334 (Claude's); entry 1069; RAT-169; task T052.
+
+## 1069. 13 December 2026, 01:22 - B3'S RUN SHEET v0.1 WRITTEN; THE .vs CACHE UNTRACKED; TIMES CORRECTED; H-1 v94
+
+- **Corrections:** entry 1068's heading time, 01:18, should read 01:16 (the clock read after it was written; entry
+  1067's was corrected in 1068). From here Claude reads the clock before writing an entry's time.
+- **The owner untracked Visual Studio's `.vs/` cache** (entry 1068), keeping it on his disk: `git rm -r --cached
+  .vs` at the repository's top, `.vs/` in his `.git\info\exclude`, commit `1122c37f` (pushed). Claude checked:
+  no `.vs` file is tracked. (His first try ran inside `a_p_r_i_r_DEV`, where the paths do not resolve; he moved up.)
+- **The owner (01:18): "lets make a start now"** on B3's run sheet. **Written:**
+  `exchange/Claude_B3_Run_Sheet_v0_1_20261213.md`, for the reviewer's review and then his approval and GO. The owner
+  types every command; throwaway trees PROD3 and QA3 in `D:\a_p_r_i_r_B3`; phase A the release (DEV's
+  `Make_Release.bat`, `tar`, `Install_Release.bat --check`); phase B PROD3: `--show` of an empty folder, the real
+  pause, its settings and `.venv`, **the real stage-2 hand-over**, Powerball seeded by hand from DEV's own accepted
+  pair (the manual's seed), `Run_Research.bat --game OZLOTTO` (the live FIRST FILL from draw 1474), `Run_Research.bat
+  --game POWERBALL --no-update`, a repeat install; phase C both forms of `--check` on PROD3's backup, QA3 through the
+  same pause and hand-over, a real copy of data PROD3 to QA3 (`--show` first), a refusal with its steps; each phase
+  pasted to Claude. **Three differences for his approval:** the Powerball seed (a copy needs both games' pairs, and an
+  install into a tree with history runs its job for both games); the copy and the repeat install; `D:` outside the
+  runner's scratch folder. Not in B3: a copy of software or both, a restore or move, a newer release, `--older`,
+  planted failures, Ctrl+C.
+- **Claude's handover refreshed** (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v94.md`
+  (SHA-256 `8cd000cb5eb176733c5d982cfa062a69f0b8df75f6499b072a00f23c40172bfb`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v94_introductory_blurb.md`
+  (SHA-256 `64e5f2c6c0168ee8fe359d981fe9a5a38c6eaff7289ad1814b2f429c75a9633e`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6 (B2
+  accepted, INFRA, B3), the handovers row, the numbers, the blurb's NOW. H-1
+  v93 is history.
+- Next: the reviewer's review of B3's run sheet; the owner's approval of its differences and his GO.
+- Next numbers: EX_334 (Claude's); entry 1070; RAT-169; task T052.

@@ -76,11 +76,11 @@ H-1 v87; the reviewer's H-2 next, then his coding GO for B2's rework).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v93** (ratified under RAT-153 as committed, entry 1065; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v93.md`
-  (SHA-256 `c38685605ce6cb35cbf911cf49f854fb402771ffa493017830625fa2b24c523c`) and its blurb beside it
-  (SHA-256 `0f764b2dbf5c0c9ebcd9c6bf883621b26f02efcc1443d5a2706c48d01e68e202`).
-  H-1 v92 (entry 1063) and earlier are history.
+- **For Claude: H-1 v94** (ratified under RAT-153 as committed, entry 1069; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v94.md`
+  (SHA-256 `8cd000cb5eb176733c5d982cfa062a69f0b8df75f6499b072a00f23c40172bfb`) and its blurb beside it
+  (SHA-256 `64e5f2c6c0168ee8fe359d981fe9a5a38c6eaff7289ad1814b2f429c75a9633e`).
+  H-1 v93 (entry 1065) and earlier are history.
 - **For the reviewer: H-2 v82** (written by the reviewer, ratified as committed under RAT-153; on main at
   `9449dbb9` and `ce29ecf8`, recorded by Claude in entry 1057):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v82_20261212.md`
@@ -121,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1069; RAT-169; task T052 (INFRA flag bea10d03, 1068; B3 run sheet).
+Next: EX_334 (Claude's); entry 1070; RAT-169; task T052 (B3 run sheet 1069; H-1 v94).
