@@ -22274,3 +22274,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - No code changed. Code stays ON HOLD.
 - Next: the reviewer's confirmation of these three changes; then the owner's approval of the list v0.3 and RAT-167.
 - Next numbers: EX_334 (Claude's); entry 1048; RAT-167; task T050.
+
+## 1048. 12 December 2026, 16:18 to 16:35 - RAT-167: THE OWNER APPROVES THE LIST v0.3 AND RATIFIES THE AMENDED DESIGN
+
+- **The reviewer's final pass (relayed 16:18), at `fda70ce6`:** "FINAL PASS, STEP 2e." All five differences
+  checked; R167-R1-01 to R1-03 CLOSED; the seven unchanged documents verified against their blobs; the list v0.3
+  "accepted as accurate and complete"; no outstanding findings; "Recommend owner approval of list v0.3 and RAT-167."
+- **Claude recommended the same** and, at his questions, explained `--older` (line 3) and the STOP for a software
+  difference in a QA or a PROD (line 9); nothing changed by either answer.
+- **The owner (16:21), in his words:** "Yes I approve the list of differences v0.3 and ratify the amended design as
+  RAT-167, with you then publishing the baseline and index into `doc/` and updating the handovers". **RAT-167.**
+- **Published into `doc/`:**
+  - `doc/Predictive_Randomness_Integrated_Requirements_Baseline_v1_4.md` (blob `c02f3b3e`,
+    SHA-256 `b132f1a900dfe610114cc7f670cb8a3e756a4f9274242628437a7d871fc01e98`): the candidate r1 with only the title's
+    status words and one paragraph naming the ratification changed (as Claude told him before his approval);
+  - `doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT167.md` (blob `6a1f39af`,
+    SHA-256 `e749335b762da29433cb0785e89aa5d2d8fab3530b873ac8065512f3f4af0b39`): the index in force, naming every
+    document of the design with its blob and SHA-256 (the frame v0.9 r2, S1 v0.7 r1, S2 to S5 unchanged, S6 v0.5
+    r1, S7 v0.7 r2, S8 v0.7 r2, the cross-check v0.6 r2, the list v0.3). The RAT-163 to RAT-166 index stays as
+    history.
+- **Ratifying authorised no build, install, test or run.** Code stays ON HOLD. Next, as he decided (P4): the
+  handovers updated (H-1 by Claude; H-2 by the reviewer); then his separate coding GO for B1's fix.
+- Next numbers: EX_334 (Claude's); entry 1049; RAT-168; task T050.

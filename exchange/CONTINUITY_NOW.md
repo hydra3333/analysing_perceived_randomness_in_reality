@@ -11,18 +11,18 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 16:10 (entry 1047: step 2e drafted (1046) and the reviewer's three small
-clarifications made (list v0.3; S7, frame, S8, cross-check r2), for its confirmation; the BAT rule and B1's
-fix first decided (1045); H-1 v85, H-2 v79; no code before his go for coding).
+**Last updated:** 12 December 2026, 16:35 (entry 1048: RAT-167 ratified with the list of differences v0.3; the
+baseline v1.4 and the index RAT-163 to RAT-167 published in `doc/`; the handovers next, then his coding GO for B1's
+fix).
 
 ## For the owner: NOW
 
 - **Your PC:** nothing is in progress and nothing is authorised. QA and PROD run the RAT-158 build (phase B,
-  entry 896); after each draw, PROD's `Run_Research.bat` as usual. DEV's Git holds build B1's code; nothing of it
-  runs on your PC until TASK_T049 has your GO. No temperature checks any more (entry 1008).
-- **The design in force: the one integrated design, RATIFIED as RAT-163, amended by RAT-164 to RAT-166** (the index
-  in force: `doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT166.md`; the requirements
-  baseline v1.3 in `doc/`; the reissued documents passed review, entry 1031). It came from
+  entry 896); after each draw, PROD's `Run_Research.bat` as usual. DEV runs build B1's accepted code (entries 1032,
+  1033). No temperature checks any more (entry 1008).
+- **The design in force: the one integrated design, RATIFIED as RAT-163, amended by RAT-164 to RAT-167** (the index
+  in force: `doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT167.md`; the requirements
+  baseline v1.4 in `doc/`; RAT-167 with the list of differences v0.3, entry 1048). It came from
   phase D's self-repair scope after the owner's simplification of 10 December (simplicity first, complexity only
   where warranted; a rerun, a restore or a fresh tree for the remote cases).
 - **The build, stage B1 (code only, each stage on its own GO):**
@@ -35,8 +35,8 @@ fix first decided (1045); H-1 v85, H-2 v79; no code before his go for coding).
     batch 2's testing complete. The RAT-164 documents reissued and passed (entries 1029, 1031). **The full DEV SAME
     proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **BUILD B1 ACCEPTED** (entry 1033).
     **B2 coded (four commits, not reviewed) and ON HOLD** (entries 1034 to 1036): the receiver's Python rule departs
-    from the owner's entry 934; corrected by his decision. The RAT-167 candidates are written (1041) and under
-    review by turns: the BAT rule decided (1045), B1's fix first; step 2e drafts written (1046). No code yet.
+    from the owner's entry 934; corrected by RAT-167 (entry 1048), with the BAT rule clarified and B1's fix first
+    (1045). Next: the handovers, then his coding GO for B1's fix. No code yet.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -122,4 +122,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1048; RAT-167; task T050 (r2 clarifications 1047: reviewer confirms; code ON HOLD).
+Next: EX_334 (Claude's); entry 1049; RAT-168; task T050 (RAT-167 ratified 1048; handovers, then B1 fix GO).
