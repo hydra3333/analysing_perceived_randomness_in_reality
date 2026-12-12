@@ -22824,3 +22824,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   read as v85.
 - Next: the reviewer's review of the run sheet v0.2; the owner's approval of its two differences and his GO.
 - Next numbers: EX_334 (Claude's); entry 1071; RAT-169; task T052.
+
+## 1071. 13 December 2026, 01:33 - B3 v0.2: CONDITIONAL PASS; THE OWNER CHOOSES ONE LIVE OZ LOTTO REPAIR (OPTION A)
+
+- **The reviewer:** `exchange/ChatGPT_B3_Run_Sheet_v0_2_Review_20261213.md` (`a5a32607`): CONDITIONAL PASS, both
+  differences supported (the Powerball seed; the real copy and the repeat install). B3-B01: small safeguards and
+  expected-output clarifications only (the B3 folder new before starting; each command's success before the next
+  that depends on it; DEV inactive while its Powerball pair is copied; both Powerball files copied; the right backup
+  chosen for the copy). B3-D01: a first fill is not self-repair; option A, one live Oz Lotto repair in the scratch
+  tree (the reviewer's example: its ledger moved aside, then its research job); option B, rely on T051's repair
+  tests. The reviewer marginally favours A; no larger live campaign; no software change, regression or SAME proof.
+- **The owner (01:32): option A,** "to test the self-repair functionality given that self-repair was an important
+  objective of this infrastructure work"; **B3 deferred until the morning.**
+- **Next (Claude, in the morning):** the run sheet v0.3 with B3-B01's safeguards and ONE live Oz Lotto repair in
+  PROD3, its trigger chosen by what the code actually repairs (a lost or damaged results pair: section 9.4, warning
+  W1), checked against the code before it is written; then the reviewer's focused check; the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1072; RAT-169; task T052.
