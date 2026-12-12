@@ -22763,3 +22763,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `f869bb70f42b...`, installer `3ea8529b1db0...`. A different number is a STOP to bring to Claude. Then B3's run
   sheet (Claude writes it; the reviewer reviews it; his GO).
 - Next numbers: EX_334 (Claude's); entry 1068; RAT-169; task T052.
+
+## 1068. 13 December 2026, 01:18 - THE NEW INFRA FLAG MADE AND PUSHED; VISUAL STUDIO'S .vs CACHE COMMITTED BY MISTAKE
+
+- **A correction to entry 1067:** its heading's time, 01:14, should read 01:13 (the clock read after it was written).
+- **The owner, in DEV (01:14):** `Make_Installable.bat INFRA`: "flagged: the infrastructure (engine 54d96102c60b...,
+  updater 643fb965d5b3..., reporting 27c95da6a476..., root files f869bb70f42b..., installer 3ea8529b1db0...)",
+  "Done." All five as Claude computed (entry 1067). Committed and pushed as `bea10d03`. Claude read the flag
+  `a_p_r_i_r_DEV/src/I_AM_INSTALLABLE` there: the five full fingerprints, `made = 2026-12-13 01:14`.
+- **By mistake, the same commit added seven files of Visual Studio's own cache at the top level, `.vs/`** (about 24 MB:
+  an index, a settings database, layout files), because `git add -A` adds the whole working tree even when run in a
+  subfolder. They are not the project's: no release, test or task reads them (a release holds DEV's files only; the
+  tasks check `a_p_r_i_r_DEV` and the runner's inbox), so nothing is affected. Claude recommends the owner stop
+  tracking them himself, keeping them on his disk (`git rm -r --cached .vs`, `.vs/` in `.git\info\exclude`, which
+  is his PC's own and changes no file of the repository, then commit and push), and adds files by name in future.
+  The history keeps them; rewriting it is not worth it.
+- **Next:** B3's run sheet (Claude writes it; the reviewer reviews it; the owner's GO); the handovers refreshed with
+  it.
+- Next numbers: EX_334 (Claude's); entry 1069; RAT-169; task T052.
