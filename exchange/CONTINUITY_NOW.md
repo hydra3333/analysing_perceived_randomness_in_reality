@@ -121,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1041; RAT-167; task T050 (amendments being written, 1040; code ON HOLD).
+Next: EX_334 (Claude's); entry 1042; RAT-167; task T050 (RAT-167 candidates with the reviewer, 1041; code ON HOLD).

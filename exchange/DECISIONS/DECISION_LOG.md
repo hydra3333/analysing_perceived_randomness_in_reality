@@ -22050,3 +22050,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   question (a waiting window would hold the tree's lock).
 - Still on hold: all code (B2's rework and the manual need RAT-167 and his separate go).
 - Next numbers: EX_334 (Claude's); entry 1041; RAT-167; task T050.
+
+## 1041. 12 December 2026, 13:36 - the RAT-167 amendments written: the list of differences and seven candidates
+
+- **Written at the owner's go (entry 1040), each committed as it was finished. S7 v0.7 was composed on Fable 5.2; Fable
+  ran out at its final check, and the rest was written on Opus 5.5.** The reviewer is told, for extra vigilance.
+- **For his approval (the new rule):** `exchange/Claude_RAT167_List_Of_Differences_v0_1_20261212.md`
+  (SHA-256 `2f857ed264da09173b61f32894c54aa971cce882d92d8dc80ac262d232e29847`): sixteen lines in three groups:
+  eight changes in what the system does (which Python runs what; stop and run again; `--older` before the pause;
+  `--show` when not ready; the copy in the release; a copy that pauses; check-only in two forms; an extra package a
+  warning); three choices kept as built (L1, L3, L4); five wording corrections (DP-D01 to DP-D05), each in plain words.
+- **The candidates, in `exchange/`** (SHA-256):
+  - S7 v0.7 `Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_20261212.md`
+    (`c9734b8938bd2742cdf5e338ffcd010b74deb118636e6371e6177d92444d11aa`);
+  - the baseline v1.4 `Predictive_Randomness_Integrated_Requirements_Baseline_v1_4_CANDIDATE_20261212.md`
+    (`b8598f1648cef53c2005b16b7035384ac63cf987b565c41c795d30e68721dbf1`);
+  - the frame v0.9 `Claude_Integrated_Design_Simple_Frame_v0_9_CANDIDATE_20261212.md`
+    (`26513de49b07b2aa56744f6f43a641db8fd0b72ccb07ff6679b93e5f9b35c362`);
+  - S1 v0.7 `Claude_Integrated_Design_S1_Start_And_Installed_Record_v0_7_CANDIDATE_20261212.md`
+    (`09759c9c3c1fce6cccd35d14bdef28495e5f29290051fe624e18281990fce187`);
+  - S6 v0.5 `Claude_Integrated_Design_S6_Settings_Names_Backups_Environment_v0_5_CANDIDATE_20261212.md`
+    (`18fcf00bdda44db183898ec53c38d97fd0eb60ca4b502c61434002027a3ed34a`);
+  - S8 v0.7 `Claude_Integrated_Design_S8_Messages_First_Install_Build_Tests_v0_7_CANDIDATE_20261212.md`
+    (`d622d8fe088688319ee0c866a31093765fbe2a73168eda8169f407e1cf91323b`);
+  - the cross-check v0.6 `Claude_Integrated_Design_Final_Cross_Check_v0_6_CANDIDATE_20261212.md`
+    (`f0d71109ecfa87bbd4943ad345c937756cb30c44d77c481eaaad1ce9fabcea36`).
+  Each says in its header what changed; each changed place says "(RAT-167)"; the earlier versions stay unchanged.
+  S2 to S5 are unchanged. The manual and the root files are changed with the code, after RAT-167 (the reviewer).
+- **At ratification:** the baseline v1.4 goes into `doc/` byte for byte, with a new index (RAT-163 to RAT-167).
+- Still on hold: all code.
+- Next: the reviewer's focused reading of the list and the candidates; then the owner's approval of the list (RAT-167).
+- Next numbers: EX_334 (Claude's); entry 1042; RAT-167; task T050.
