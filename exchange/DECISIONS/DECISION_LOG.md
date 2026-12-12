@@ -22081,3 +22081,41 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Still on hold: all code.
 - Next: the reviewer's focused reading of the list and the candidates; then the owner's approval of the list (RAT-167).
 - Next numbers: EX_334 (Claude's); entry 1042; RAT-167; task T050.
+
+## 1042. 12 December 2026, 14:32 to 14:55 - the reviewer's RAT-167 review; the BAT rule reopened; Claude's step 2b
+
+- **Received (the owner's relay, 14:32):** the reviewer's review of the RAT-167 candidates (not committed):
+  **CONDITIONAL CONCURRENCE, not yet ready for RAT-167.** Part A: findings R167-B01 to B04, C01 and C02, all of
+  wording and consistency (the tree's job runs its own installed code; `create_venv` does build a `.venv`; the
+  pause's order in S7 section 5, the frame's point 8 and section 4; one rule for "at the list" under L2; REQ-22's
+  STOP, REQ-30's local drive; the two `--check` forms; DP-D01, D02 and D05 made exact; the list's section D wrongly
+  named line 8). Part B: **a matter thought settled is reopened.** The owner told the reviewer: "I did not require
+  an associated .py where a simple .bat would do"; the reviewer proposed a clarified principle and assessed the
+  four environment scripts (PYS-01 to PYS-04: keep `create_venv` and the dependency script as pairs; `activate_venv`
+  and `deactivate_venv` as BATs alone). Part C: both AIs make an independent BAT and Python sub-review. Part D: the
+  sequence 2a (done) > 2b > 2c reconcile > 2d the owner decides > 2e amend and confirm > RAT-167 > publish > B2
+  rework (its own go) > review > T050 and INFRA > B3 > installs.
+- **The owner (14:32):** "do not begin coding before my explicit go for coding. additional previously considered
+  "settled" matters have been opened for review due to possible mis-communication and/or mis-interpretation, and
+  the "turns" reviews process is appropriate for the lot now. Further fixes may be required (even in B1) arising
+  from these matters. Your and chatgpt joint findings and recommendations are important to me in the current
+  situation."
+- **Claude's step 2b, written on Opus 5.5** (Fable used up; the reviewer is asked for extra vigilance):
+  `exchange/Claude_BAT_Python_Simplicity_SubReview_And_RAT167_Answer_v0_1_20261212.md`
+  (SHA-256 `f3d003c5ccd962062d0892cabd3430a5f6fc47ba33a5b8a4db8505ce4a5a32da`):
+  - **Provenance:** entry 946's words bear two readings; Claude took the wider ("every BAT, always, even a
+    placeholder") without putting the narrower back to him. The misreading is Claude's.
+  - **Inventory:** before B1, 15 BATs and no root Python program; now 13 root BATs each with one, and the two start
+    programs. Agrees with PYS-01 to PYS-04. **New:** nine root Python programs are hops of the same 35 lines
+    (`Run_Research`, `Run_Reports`, `Run_Results_Updater`, `Backup`, `Retire_Method`, `Reinstate_Method`,
+    `Make_Installable`, `Who_Uses`, `Make_Release`); recommended deleted, each BAT starting the command's program
+    with its word as before B1. The start programs' Python does real work and stays.
+  - **Engine:** `LAUNCHER_FILES` is in `src\research\code_identity.py`, so deleting any listed file, even the two
+    placeholders alone, changes the engine's fingerprint: DEV makes everything again once (about 26 minutes);
+    no extra cost in QA or PROD; no calculation reads the list. Proposed proof: folded into DEV's next job (step 7).
+  - **L2 is also a B1 fix** (the dependency script fails on an extra package today); it needs no engine change.
+  - **Part A:** every finding accepted; none adds a mechanism.
+  - Draft list line 17 (the BAT rule) and four draft decisions for the owner (P1 to P4), for step 2d.
+- No code, no candidate and no record but this entry and the NOW page changed. Code stays ON HOLD.
+- Next: the reviewer's turn on the paper (step 2c); then the owner's decisions (2d).
+- Next numbers: EX_334 (Claude's); entry 1043; RAT-167; task T050.

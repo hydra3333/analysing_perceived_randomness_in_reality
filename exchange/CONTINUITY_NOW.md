@@ -11,9 +11,9 @@ unchanged in `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_839_20261208.m
 the page cut down on 1 December is beside it. Nothing was dropped: every live obligation and idea is below,
 in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 12 December 2026, 13:05 (entry 1036: B2 coded but ON HOLD; both AIs' reviews done; the owner's
-decisions on the findings and a new rule; H-2 v76; H-1 v84; the reviewer's consolidated block next; no change
-to code or documents until his go).
+**Last updated:** 12 December 2026, 14:55 (entry 1042: the RAT-167 candidates written (1041); the reviewer's
+review, CONDITIONAL CONCURRENCE; the BAT rule reopened by the owner; Claude's step 2b paper; the reviewer's turn
+next; no code before his go for coding).
 
 ## For the owner: NOW
 
@@ -35,7 +35,8 @@ to code or documents until his go).
     batch 2's testing complete. The RAT-164 documents reissued and passed (entries 1029, 1031). **The full DEV SAME
     proof (RAT-166) PASSED** (entry 1032: `RESULT: SAME`, MEASURE done). **BUILD B1 ACCEPTED** (entry 1033).
     **B2 coded (four commits, not reviewed) and ON HOLD** (entries 1034 to 1036): the receiver's Python rule departs
-    from the owner's entry 934; corrected by his decision; nothing changes until his go.
+    from the owner's entry 934; corrected by his decision. The RAT-167 candidates are written (1041) and under
+    review by turns with matters reopened (1042: the BAT rule; B1 fixes may follow). No code before his go.
 - **RAT-165 (entry 1019): the operations manual is concise,** edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`):
   accepted in structure by the reviewer; Claude drafts, the reviewer reviews. Edition 3's Appendix D is unchanged in
   `exchange/Research_Ideas_And_Origins_From_Manual_Edition_3.md` (the owner agreed, 16:27).
@@ -121,4 +122,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1042; RAT-167; task T050 (RAT-167 candidates with the reviewer, 1041; code ON HOLD).
+Next: EX_334 (Claude's); entry 1043; RAT-167; task T050 (step 2c, the reviewer's turn, 1042; code ON HOLD).
