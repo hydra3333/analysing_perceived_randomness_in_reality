@@ -21999,3 +21999,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (SHA-256 `1f1c6c7d0cef3fc7c31f71bb1f5a9e8f2b34e6a0326323f28b4fe9e13b57ee04`). H-2 v76 is history.
 - **Still on hold:** no document amended, no code changed, until the owner's go.
 - Next numbers: EX_334 (Claude's); entry 1038; RAT-167; task T050.
+
+## 1038. 12 December 2026, 13:13 - the owner: no network share (L4 closed)
+
+- **The owner (13:13), on L4 (entry 1037: allowing a network share would change an engine file and cost one more
+  DEV SAME proof):** "ok no network share." **Decided: `backup_root` and `transfer_root` stay on a local drive, as
+  built.** No engine file changes in the corrections. Nothing is scheduled for it; he may raise it again.
+- So line 6 of the draft list of differences (the consolidated paper, section 5.1) reads: backup and transfer
+  folders stay on a local drive (his decision). The paper itself is left as committed.
+- Still on hold: no document amended, no code changed, until his go.
+- Next numbers: EX_334 (Claude's); entry 1039; RAT-167; task T050.
