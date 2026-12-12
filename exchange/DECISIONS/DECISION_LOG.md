@@ -22985,3 +22985,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   checked before they are enabled again. Two differences (the folders, his choices; the Scheduled Tasks' handling).
 - Next: the reviewer's review of the QA run sheet; the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1079; RAT-170; task T052.
+
+## 1079. 13 December 2026, 10:25 - THE QA RUN SHEET v0.2: THE NEW QA ON G:, THE REVIEWER'S CORRECTIONS
+
+- **The reviewer:** `exchange/ChatGPT_First_Install_QA_Run_Sheet_v0_1_Review_20261213.md` (`4bf67386`): CONDITIONAL
+  PASS, both differences supported; QA-B01 (the old settings file has `[DEV]`, `[QA]` and `[PROD]` sections: take the
+  `[QA]` `backup_root` only, check the old `Backup.bat`'s printed path lies in it; check the rename before and after);
+  QA-B02 (the old QA's tasks found by their Actions, their earlier state recorded, disabled, none running; Q5 inspects
+  whole Actions and changes or enables only on the owner's GO; PROD and DEV tasks untouched); QA-C01 (wording); no
+  further review cycle for these. **The owner (10:24): "we will put new QA on G:\ alongside prod".**
+- **Written:** `exchange/Claude_First_Install_QA_Run_Sheet_v0_2_20261213.md` (v0.1 stays as history): the new QA at
+  `G:\a_p_r_i_r_QA` throughout (the old QA still renamed on `T:` so its launchers refuse; its backups still in the old
+  `[QA]` folder); QA-B01, QA-B02 and QA-C01 as asked (a non-activated window; the release folder and the target checked
+  new; the target still empty after `--show`; `[environment]` edited, UTF-8 without BOM; a NEW window mandatory; Q4
+  checks 10 of 10 VERIFIED and no lock; after a website stop the next ordinary job finds each game's own condition;
+  Q5: the old tasks name `T:\a_p_r_i_r_QA`, so a task for the new QA must name `G:\a_p_r_i_r_QA`, changed only on his
+  GO). Differences: (1) the folders, now including `G:\a_p_r_i_r_QA`, his choices; (2) the tasks' handling.
+- Next: the owner's approval of the two differences and his GO for the QA install.
+- Next numbers: EX_334 (Claude's); entry 1080; RAT-170; task T052.
