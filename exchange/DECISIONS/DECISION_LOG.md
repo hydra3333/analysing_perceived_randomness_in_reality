@@ -21895,3 +21895,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   other omissions of this nature", and had Claude write a block asking the reviewer to make the same review
   independently (relayed). B2 is on hold until then.
 - Next numbers: EX_334 (Claude's); entry 1035; RAT-167; task T050.
+
+## 1035. 12 December 2026, 13:30 - Claude's review of the design for departures from the owner's decisions (Fable)
+
+- **Written on Fable 5.2, at the owner's direction (entry 1034):**
+  `exchange/Claude_Design_Deviation_Review_v0_1_20261212.md`
+  (SHA-256 `56c9f1a383f073b1ff10946afcf15f175865f0e21a8d2c9b3541052491210bb3`). It decides nothing.
+- **Compared, in his own words:** his decisions and directions in the log (824 to 1000, listed in the paper); the ZIP
+  requirements v0.9, whole; the joint proposals v1.1, sections B to G; the baseline line by line, v1.1 against v1.2
+  and v1.2 against v1.3; the frame v0.8; every place in S1 to S8 and the cross-check that says which Python or
+  `.venv` does what. Not re-audited: B1's code line by line.
+- **Finding 1 (entry 1034's):** which Python runs the receiver. Also found: the proportionality review (entry 957)
+  had listed as KEPT "the pause for `.venv` as the owner set it", and the baseline v1.1 said only "The first checks
+  of an install assume no working `.venv`".
+- **Finding 2, the same family:** `Copy_From_Backup` is a start program of the unpacked release; the ZIP requirements
+  v0.9 (section 3) and the baseline v1.1 (appendix D note 6) had the copy as the receiving tree's own command. The
+  frame's section 5 names the departure and its reason; it was never put to him as a decision. Claude would keep
+  it; it is his to confirm.
+- **Finding 3:** of every sentence that differs between the baseline v1.1 and v1.2, two are not RAT-162's decision
+  or one of its five consequences: REQ-21's sentence and appendix D note 6 (findings 1 and 2). v1.2 to v1.3: all
+  RAT-164, as stated.
+- **Four lesser choices made by the AIs inside his wording, for his awareness:** L1 a software difference in a QA or
+  a PROD is always a STOP (the reviewer's O5, O6); L2 a package not on the list counts as a difference (the
+  reviewer's B2-B02); L3 a backup has no facts file; L4 backup and transfer folders must be on a local drive.
+- **Found as he decided:** nineteen decisions listed in the paper's section 6.
+- **Proposed for both AIs:** every paper put to him for approval carries a short list of each place where it differs
+  from something he decided or was shown before; he approves that list, not only the paper.
+- Next: the reviewer's independent review; the owner decides findings 1 and 2 and the lesser choices; then S7 v0.7
+  and the baseline v1.4, B2 reworked, and its review. B2 stays on hold. No PC GO.
+- Next numbers: EX_334 (Claude's); entry 1036; RAT-167; task T050.

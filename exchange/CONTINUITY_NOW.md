@@ -118,4 +118,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1035; RAT-167; task T050 (B2 ON HOLD, 1034: both AIs review the design).
+Next: EX_334 (Claude's); entry 1036; RAT-167; task T050 (B2 ON HOLD; Claude's review done, 1035; the reviewer's next).
