@@ -23266,3 +23266,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: his pasted outputs checked; the reviewer; his acceptance of PROD. Then the versions change (entries 1088 to
   1091), the reviewer's reading of proposal v0.2 first.
 - Next numbers: EX_334 (Claude's); entry 1094; RAT-170; task T052.
+
+## 1094. 13 December 2026, 16:27 - THE VERSIONS PROPOSAL v0.3: THE REVIEWER'S v0.2 CORRECTIONS AND THE OWNER'S ANSWERS
+
+- **The reviewer (12:31):**
+  `exchange/ChatGPT_Python_And_Package_Versions_Removal_Proposal_v0_2_Review_20261213.md` (`e8799945`): CONDITIONAL
+  PASS; concurs with the owner's three answers (entry 1091); PV2-B01, PV2-C01, PV2-C02; recommends the owner's
+  ratification and a separate coding GO after PROD's acceptance; no further design cycle for these.
+- **Written:** `exchange/Claude_Python_Version_Removal_Proposal_v0_3_20261213.md` (v0.2 stays as history): the
+  callers' `NOT_ON_LIST` extras branches removed (startup, `Make_Release`, receiver), no dead sentinel; the kept
+  warnings and refusals named; `pip check` in the dependency script alone (also `VERIFY`, which writes its record);
+  the words as answered (no word, `INSTALL_UPGRADE`, `UPGRADE` upgrade the five; `INSTALL` missing only; pip may change
+  brought-in packages under any word); the root `.bat` comments and help among the documents; the scientific limits
+  worded as the reviewer asks (a version change may change results silently; provenance only, nothing added); the
+  answers in place of the questions; the list of differences updated.
+- **The owner asked (16:26):** whether DEV, QA and PROD now check no versions. Not yet: nothing is coded; all three
+  still check Python 3.15.2 and the exact list until this change is coded, released and installed after PROD.
+- Next: PROD finished and accepted; then the owner's ratification of v0.3 with its list of differences, and his coding
+  GO.
+- Next numbers: EX_334 (Claude's); entry 1095; RAT-170; task T052.
