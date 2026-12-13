@@ -23160,3 +23160,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the owner's approval of R1 (the one item new in v0.1) and his GO; R1, then R2. Python 3.15.3's open point
   (entry 1086) awaits his answer.
 - Next numbers: EX_334 (Claude's); entry 1088; RAT-170; task T052.
+
+## 1088. 13 December 2026, 12:17 - THE OWNER'S DIRECTION: REMOVE THE PRESCRIBED PYTHON VERSION; CLAUDE'S PROPOSAL v0.1
+
+- **The owner (12:15), after discussing it with the reviewer:** "OWNER DIRECTION - Python version management
+  simplification. After PROD acceptance, I favour removing the prescribed Python version entirely from the system,
+  including all associated version-matching checks. Python installation and version selection are my
+  responsibility. The system should continue to record the actual Python version used, but not enforce a particular
+  version. Retain the package-version list, dependency verification and correct interpreter ownership checks. Please
+  identify the simplest coordinated removal of this restriction. Do not introduce replacement mechanisms,
+  configurable version ranges or unnecessary complexity. Discuss with ChatGPT and recommend a proportionate
+  implementation and acceptance approach. There will be a one-off software change to remove the restriction, but
+  thereafter ordinary Python maintenance upgrades should require no project software changes whatsoever."
+- **Written:** `exchange/Claude_Python_Version_Removal_Proposal_v0_1_20261213.md`, for the reviewer, then the owner.
+  The inventory (the list's `python` key; `create_venv.py`'s and the dependency script's refusals;
+  `package_list.differences`, through which W6, `Make_Release`, the receiver and the copy all match the Python; the
+  pause's "Install Python 3.15.2"); the removal (the key gone, an old one tolerated and ignored; `differences` no
+  longer compares the Python; the two scripts show the Python used instead of refusing; the pause's wording); kept
+  (the package list and its verification, each launcher's own `.venv`, the job log's record); tests and documents
+  (manual sections 5 and 11.2, REQ-21, S6, S7). **Stated plainly:** `package_list.py` lies under `src\`, so each tree
+  recalculates once by the ordinary fingerprint rule. Sequence: PROD first; this change on 3.15.2; then 3.15.3 with
+  no software change (entry 1086's question then answers itself). Two questions: keep `MINIMUM_PYTHON` (3, 12) as a
+  floor (Claude: yes); one comparison in DEV with the existing tool (Claude leans yes; his call).
+- Next: the reviewer's view of the proposal; the owner's decisions; nothing coded before his GO. PROD's GO (R1, R2)
+  is separate and comes first.
+- Next numbers: EX_334 (Claude's); entry 1089; RAT-170; task T052.
