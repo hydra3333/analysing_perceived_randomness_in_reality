@@ -23659,3 +23659,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   listing of 22:44 (taken to be his own housekeeping; the system deletes no backup).
 - Next: part Q (QA's `.venv` remade with the two BATs; an ordinary job) on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1113; RAT-172; task T052.
+
+## 1113. 13 December 2026, 22:58 - RAT-171'S ACCEPTANCE, PART Q: THE TWO BATS IN FULL IN QA; ALL THREE PARTS DONE
+
+- **The owner's GO and output (22:54),** in a new window in `G:\a_p_r_i_r_QA`: `dir /b *.py` "File Not Found" (the
+  two retired programs gone); `.venv` deleted; `create_venv.bat`: `[VENV] Making .venv with this Python:`, Python
+  3.15.3, `SUCCESS`, exit 0, and the prompt afterwards without `(.venv)` (nothing active).
+- **The dependency BAT (default, UPGRADE):** Python 3.15.3; the five names written; pip 26.3 (the new `.venv`'s own)
+  upgraded to 26.3.1; the five and the 16 they use downloaded afresh (no cache) as ready-made wheels and installed:
+  numpy 2.5.5, scipy 1.18.1, selenium 4.55.0, threadpoolctl 3.8.0, xlsxwriter 3.3.5 and the rest, the versions DEV
+  records; pip check "No broken requirements found."; the record; `SUCCESS`; exit 0. `type requirements.txt`: the
+  five names, one a line.
+- **QA's ordinary job (22:53 to 22:54):** the results updater in both games (the owner's tool, his tree): 24 and 23
+  overlapping draws checked, all matched, 0 added, warnings 0; no W6; **no `REBUILD`** (a new `.venv` makes nothing
+  again); 0 forecasts, 0 scores, 0 series files, 0 report files (both OV-1 series made again from the records, as
+  every job does, and found unchanged); the after-job backup; "The job finished."; exit 0; `QA: no lock`.
+- **Claude's check:** part Q's acceptance met. **All three parts of RAT-171's acceptance are done** (D SAME, entry
+  1111; R, entry 1112; Q here). For the reviewer's reading, then the owner's acceptance.
+- **Afterwards, when the owner wishes (not part of the acceptance):** DEV's and PROD's `.venv` may be remade the same
+  way, or PROD's pip brought to 26.3.1 with the dependency BAT; old backups are his to delete.
+- Next: the reviewer reads parts D, R and Q; the owner accepts RAT-171; then the handover refresh (H-1 v98).
+- Next numbers: EX_334 (Claude's); entry 1114; RAT-172; task T052.
