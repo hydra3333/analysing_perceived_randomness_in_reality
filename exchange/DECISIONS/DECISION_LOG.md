@@ -23310,3 +23310,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer reads it; the owner accepts PROD; then the ratification of the versions proposal v0.3 and the
   coding GO.
 - Next numbers: EX_334 (Claude's); entry 1096; RAT-170; task T052.
+
+## 1096. 13 December 2026, 16:49 - PROD PASS CONFIRMED BY THE REVIEWER; THE OWNER'S CLARIFICATION OF THE VERSIONS OUTCOME
+
+- **The reviewer (16:47):** FIRST REAL PROD INSTALL - PASS CONFIRMED; entries 1092 to 1095 reviewed; the `.bat`'s
+  withdrawal and the completion by hand accepted; no outstanding findings; recommends the owner accepts PROD.
+- **The owner (16:47), "OWNER DIRECTION - Clarification of the intended outcome", in short (his words kept):** objective
+  simplicity and the removal of administrative and maintenance overhead. Python: no prescribed version, no minimum or
+  maximum, no range, no warnings, refusals or pauses from Python differences, no software change because he changes
+  Python. Dependencies: a simple list of the directly required packages without versions; pip resolves and installs
+  compatible ready-made packages; by default the script installs missing and upgrades existing required packages; no
+  warnings, refusals or pauses from version differences; no warnings about additional packages; no software change
+  because versions change. Retain: each tree's own `.venv`; checks that commands use the right tree's interpreter;
+  checks that required packages are installed; normal pip consistency verification; recording the actual Python and
+  package versions, for provenance only ("Recording versions must not become a means of enforcing them"). Ordinary
+  maintenance: Python, install it, delete and recreate each `.venv`, run the dependency script; packages, run the
+  script in that tree; neither needing DEV software changes, approval flags, releases, installs into other trees,
+  forced recalculations or testing campaigns. Risks to results, reproducibility and compatibility understood and
+  accepted. "Do not introduce replacement mechanisms, version policies, automatic environment-change detection, new
+  records or additional safeguards." He asks Claude to confirm v0.3 achieves this and to name anything that would
+  prevent it.
+- **Claude's check of the code (`6309eaa0`), beyond v0.3's inventory:** the engine and other fingerprints are made
+  from files only (no environment); the science identity holds the engine fingerprint only; no job compares the
+  environment with an earlier one; no other file names a Python version or `Python315`. The comparison tool
+  (`deploy/compare_science_with_backup.py`, DEV, run only when the owner asks) reports the recorded environments of
+  backup and tree and says where they differ, "no part of the result": a report, not a refusal. Claude's answer (that
+  v0.3 achieves the outcome, with one item to drop and the limits that remain) is given in the chat.
+- Next: the owner's acceptance of PROD; his ratification of the versions change and his coding GO.
+- Next numbers: EX_334 (Claude's); entry 1097; RAT-170; task T052.
