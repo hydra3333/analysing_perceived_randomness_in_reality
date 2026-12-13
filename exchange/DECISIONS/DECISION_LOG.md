@@ -23926,3 +23926,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   ratification paragraph and the W52 reading added.
 - Next: E_11 built first, then E_33, each committed for the reviewer; no install or run without the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1123; RAT-173; task T052.
+
+## 1123. 14 December 2026, 00:51 - E_011 BUILT AND TESTED (RAT-172), FOR THE REVIEWER'S CODE REVIEW; E_033 NEXT
+
+- **Piece 1, `8afdf72`:** `a_p_r_i_r_DEV/src/methods/E_011/` (`__init__.py`, `core_v1.py`, `variants.py`, the two
+  variant folders `BOCPD_H52_V1` and `BOCPD_H208_V1`), made from the template: route 1 the exact forward recursion
+  (every run length kept), route 2 in verify() the log-space segment recursion, agreement within a relative 1e-9.
+  The engine finds 66 variants, no problems; the template's interface check PASS for both variants.
+- **Piece 2 (this commit):** `a_p_r_i_r_DEV/tests/test_research_method_E_011_E_033.py`: 7 tests (the ten known
+  answers by both routes; every run length kept, against exact enumeration of a 12-draw history; the routes' agreement
+  on a 452-draw invented barrel; a planted rate jump raising the score; the target's change term; the prior; the
+  interface check of both variants). All pass in the cloud (Python 3.13). **Five planted faults, all caught:** the
+  target without `H q`; prior strength 3; no change state before a draw; a cap of 8 run lengths; verify's tolerance
+  loosened. pyflakes clean. No existing file changed (entry 1119). The whole suite not yet run (E_033 first).
+- Next: E_033 (piece 3), then the reviewer's code review of both; the whole suite; no install or run without the
+  owner's GO. Claude's allowance is low: if it ends, E_033 is built under R-037 on the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1124; RAT-173; task T052.
