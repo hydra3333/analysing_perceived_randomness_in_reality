@@ -23967,3 +23967,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's combined review; then the owner's word on pulling into DEV (DEV's next job computes the five
   new variants only), and later a release into QA and PROD, each on his GO.
 - Next numbers: EX_334 (Claude's); entry 1125; RAT-173; task T052.
+
+## 1125. 14 December 2026, 01:28 - THE COMBINED REVIEW ACCEPTED; DEV PULL AND ONE JOB NOW; E_37 DESIGN WITHOUT FABLE
+
+- **The reviewer:** `exchange/ChatGPT_RAT172_Combined_Code_Review_20261214.md` (`2cd9b573`): scientific code review
+  PASS of E_011 and E_033; E11-B01 closed; the standing rule PASS; two qualifications for the owner: E33-COST01
+  (E_033's verify route about 30 core-minutes over a first fill, about 3 minutes at 10 workers; accept, do not
+  optimise now) and E33-C01 (verify compares the published float scores exactly; accept). Minimum-history assertions
+  and a multi-number route-agreement test deferred to consolidated acceptance. It proposed postponing PC work and
+  shortlisting E_37 (spline and local-polynomial extrapolation).
+- **The owner (01:28), in his words:** "Decision 1 accepted (chatgpt has put a reminder to review the decision later).
+  Decision 2 yes to (a) if we can do it right now. Agree to the shortlist with chatgpt in the next response or two,
+  finish the methods we already gave the go to code (if we haven't already), we do not wait for fable we make a
+  start at design after agreeing which ones unless you assess that is too risky in which case we pause and
+  reconsider."
+- **So:** E33-COST01 and E33-C01 accepted (to be reviewed later, the reviewer's reminder); **the owner's GO to pull
+  into DEV and run one ordinary DEV job now** (`Run_Research.bat --no-update` after `Backup.bat`; no release or
+  install); E_37's shortlist agreed with the reviewer shortly; **design of the chosen E_37 methods starts on Opus
+  without waiting for Fable**, unless Claude judges it too risky. E_011 and E_033 are fully coded.
+- **Claude's assessment of the risk:** acceptable, with the reviewer extra vigilant and each draft committed as it is
+  written; the parametric spline needs the most care in its definition.
+- Next numbers: EX_334 (Claude's); entry 1126; RAT-173; task T052.
