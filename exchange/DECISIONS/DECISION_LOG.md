@@ -24171,3 +24171,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   E_033's fingerprint and provenance as changed (its IN_PLACE_SINCE fingerprint, and its lines' recorded code), and
   must name nothing else: no content field, no other method, no OV-1 line.
 - Next numbers: EX_334 (Claude's); entry 1138; RAT-175; task T052.
+
+## 1138. 14 December 2026, 10:24 - RAT-174 PROVED IN DEV: THE SCIENCE UNCHANGED; E_033 ABOUT FOUR TIMES FASTER
+
+- **The reviewer:** `exchange/ChatGPT_RAT174_E033_Route2_Code_Review_20261214.md` (`1562d5af`): PASS; it corrected
+  the expected comparison findings (E_033's three IN_PLACE_SINCE fingerprints; the lists' header
+  `variant_fingerprint`; forecasts' `content.configuration.variant_fingerprint` and `content_digest`; scores'
+  `content.forecast_content_digest`) and asked for the whole list of findings (`NAMED_AT_MOST` raised for this one
+  run, the tool unchanged). **The owner accepted and gave the GO** (10:12 to 10:14, his steps run).
+- **The owner's run (10:14 to 10:23):** `Backup.bat` `DEV_3900X_20261214_101417_on_demand.zip`; `Run_Research.bat
+  --no-update`: E_033's three variants "a new version since the last record: it counts afresh" and REBUILD (their
+  files changed), nothing else; Powerball 1099 forecasts and 1096 scores, Oz Lotto 460 and 457 (as the reviewer
+  predicted); **0 series files changed** (both games' OV-1 series rewritten byte for byte the same); prevailing OV-1
+  scores unchanged; after-job backup `DEV_3900X_20261214_101949_after_job.zip`.
+- **The full comparison** (`D:\DELETE_ME\RAT174_compare_full.txt`, 3149 lines, every finding classified by script):
+  exit DIFFERENT as expected; 3127 findings, all CHANGED, **all E_033** (FULL 973, W104 973, W52 1181), none missing
+  or unexpected; **exactly four field signatures:** IN_PLACE_SINCE `fingerprint` (3); list header
+  `variant_fingerprint` (12); forecast lines `content.configuration.variant_fingerprint, content_digest` (1559);
+  score lines `content.forecast_content_digest` (1553). No score value, no other field, no other method (75 in both;
+  forecast and score line counts equal in both), both OV-1 series in both games changed 0; engine fingerprint
+  `1aa985112c27` in both. **The science is unchanged.**
+- **Native timing (method calculation, apart from the job's 7 minutes, mostly reports):** E_033 mean a call,
+  before (entry 1126) and after: Powerball FULL 1.467 to 0.472 s (x3.1), W104 1.259 to 0.282 (x4.5), W52 1.153 to
+  0.219 (x5.3); Oz Lotto FULL 1.135 to 0.269 (x4.2), W104 1.078 to 0.223 (x4.8), W52 1.015 to 0.179 (x5.7). E_033's
+  total calculation: Powerball 1414 s to 351 s (x4.0), Oz Lotto 492 s to 101 s (x4.9).
+- Next: the reviewer's confirmation; RAT-174's operational acceptance by the owner; then, on his GO, a release of
+  E_011, E_033 and E_037 into QA and PROD; Claude's handover refresh.
+- Next numbers: EX_334 (Claude's); entry 1139; RAT-175; task T052.
