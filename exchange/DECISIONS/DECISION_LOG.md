@@ -23096,3 +23096,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   blurb's NOW. H-1 v94 is history. The continuity page now names the reviewer's H-2 v86 (`a6963b03`).
 - Next: the PROD run sheet and its `.bat`; the reviewer's review; the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1085; RAT-170; task T052.
+
+## 1085. 13 December 2026, 12:06 - THE PROD RUN SHEET v0.1 AND ITS .BAT WRITTEN, FOR THE REVIEWER
+
+- **Written:** `exchange/Claude_First_Install_PROD_Run_Sheet_v0_1_20261213.md` and
+  `exchange/Claude_Install_New_PROD_20261213.bat` (CRLF, ASCII), as agreed in entry 1084. The `.bat` (run from
+  `D:\DELETE_ME\a_p_r_i_r_transfer`, copied there from Git): P0 checks (no `.venv` active; the first `python` the
+  PC's own; the release present; the old PROD's settings and `Backup.bat` present, no lock; the new name free; the
+  release's `--check` 0); P1 the old settings typed and GO (Y/N); P2 the old `Backup.bat` run in the old tree, a new
+  ZIP checked to have appeared in `T:\a_p_r_i_r_backups\PROD`; P3 the rename to `G:\a_p_r_i_r_PROD_OLD_20261213`,
+  checked; P4 `mkdir`, `--show` 0 and the folder still empty, the install to its pause (6); P5 the settings file
+  written (eight lines, ASCII), typed, GO (Y/N); P6 `create_venv.bat` in a `cmd /c` child and the dependency script
+  (0 each), then no `.venv` active and `python` still the PC's own; P7 the install (0); P8 `Run_Research.bat` in
+  the tree (0) and no lock. Each step's working folder as in QA's run; STOP with its reason and exit 1 at the
+  first surprise.
+- **One addition for the owner's approval:** step R1, a first run answering N at the first GO, proving the `.bat`'s
+  checks on his PC before anything changes (Claude cannot run a batch file in its workspace; no rehearsal beyond it).
+- Next: the reviewer's review; the owner's approval of R1 and his GO; R1, then R2.
+- Next numbers: EX_334 (Claude's); entry 1086; RAT-170; task T052.
