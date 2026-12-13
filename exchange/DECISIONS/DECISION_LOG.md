@@ -23475,3 +23475,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Still open: the reviewer's reading of parts D and R (entry 1102) and the owner's acceptance of RAT-170; QA and PROD
   on 3.15.3 by the same steps, when he wishes.
 - Next numbers: EX_334 (Claude's); entry 1104; RAT-171; task T052.
+
+## 1104. 13 December 2026, 20:51 - RAT-170 ACCEPTED; H-1 v97
+
+- **The reviewer:** RAT-170's operational acceptance confirmed PASS (`d8721108`), parts D and R (entries 1101, 1102).
+- **The owner (20:50): "yes rat170".** **RAT-170 is accepted:** no prescribed Python or package versions, in DEV, QA
+  and PROD (`RELEASE_3900X_20261213_191306`), DEV's recalculation SAME; DEV already on Python 3.15.3 by his own steps
+  (entry 1103). QA and PROD on 3.15.3 are his own steps, when he wishes.
+- **Claude's handover refreshed** at RAT-170's acceptance (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v97.md`
+  (SHA-256 `3e0919396f59f87ad3c48cb6abd023b8d8b72ee1a50678f838124314b595c86b`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v97_introductory_blurb.md`
+  (SHA-256 `f22e69f2c509cf4e7bc9b81d14b4dcd59efa1e41d8931cfdd747835625d894ed`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6 (RAT-170
+  coded, installed and accepted; 3.15.3 in DEV; next), the numbers, the blurb's NOW. H-1 v96 is history.
+- Next: QA and PROD on 3.15.3 when the owner wishes; then research.
+- Next numbers: EX_334 (Claude's); entry 1105; RAT-171; task T052.
