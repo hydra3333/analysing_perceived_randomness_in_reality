@@ -23415,3 +23415,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   touched until all is accepted. Differences: none.
 - Next: the owner's GO for part D.
 - Next numbers: EX_334 (Claude's); entry 1101; RAT-171; task T052.
+
+## 1101. 13 December 2026, 19:09 - RAT-170'S PART D PASSED (DEV SAME); THE OWNER'S GO FOR PART R
+
+- **Part D (18:33 to 19:01), from the owner's paste:** `Backup.bat`: `T:\a_p_r_i_r_backups\DEV\DEV_3900X_20261213_
+  183317_on_demand.zip`. `git pull` to `29aea650`. **The INFRA flag** (committed by name, `905b9926`, pushed): engine
+  `1d630716220b`, updater `643fb965d5b3`, reporting `27c95da6a476`, root files `263ddebb33de`, installer
+  `da7b1c7ce8a6`. `Run_Research.bat --no-update`: `REBUILD:` everything, both games (128 stored method results
+  deleted: the engine changed); no W6; 10 of 10 workers VERIFIED; Powerball through draw 1593 (24410 forecasts, 24346
+  scores), Oz Lotto through 1711 (10842, 10778); the held reports made again (stale: the engine changed); the
+  after-job backup; "The job finished."; exit 0 (23 minutes).
+- **The comparison, manual section 6.3:** `RESULT: SAME`, exit 0. Every criterion met: the engine fingerprints differ
+  (backup `c02ca8802078`, tree `1d630716220b`); METHODS 64 and 64, missing 0, unexpected 0, changed 0; each game's
+  accepted results the same file (version 8 both); every forecast, score and OV-1 list missing 0, unexpected 0,
+  changed 0; `TIME` used on every forecast and score line (24410, 24346, 10842, 10778), no other allowance used; the
+  Python and packages the last jobs recorded the same in backup and tree (DEV's `.venv` untouched). **RAT-170 moved
+  no science.**
+- **The owner (19:09): "go."** His GO for part R of `exchange/Claude_RAT170_Acceptance_Run_Sheet_v0_1_20261213.md`:
+  the release, `--check`, QA's install and job, then PROD's.
+- Next: part R's outputs checked; the reviewer; the owner's acceptance of RAT-170.
+- Next numbers: EX_334 (Claude's); entry 1102; RAT-171; task T052.
