@@ -903,7 +903,11 @@ When: after the reviewer's code review of RAT-157's build and before RAT-157's i
 **AGREED by both AIs and ACCEPTED by the owner, RAT-159 (entry 857):**
 `exchange/Claude_Consolidated_Operational_Test_Plan_v0_4_20261208.md`, with the reviewer's two task-level
 points (entry 857). Its phases are now carried out, each on the owner's own GO.
-Status: OPEN. Decision log entries 842, 844 and 853.
+Update, 13 December 2026 (entries 1064, 1114): its work was carried out through the integrated design's build and
+installs (B1 to B3, the new QA and PROD, RAT-170, RAT-171), each part on the owner's GO and accepted. Phase E, the
+stock-take and joint review, is deferred (R-035, postponed by the owner); the i5's PROD is deferred.
+Status: DONE, 13 December 2026, but for phase E (R-035) and the i5's PROD, deferred. Decision log entries 842, 844,
+853, 1064 and 1114.
 
 ## R-034  Self-repair of the accepted results, and the owner's governing recovery principle
 
@@ -931,8 +935,11 @@ and `exchange/ChatGPT_RAT157_Self_Repair_Consultation_Response_v0_1_20261208.md`
 installs").** Until it is built, the updater refuses a tree that has lost its results, and the owner puts it
 right with `Restore.bat` or `Copy_From_PROD.bat`. A design task for Fable. A row of the test plan (R-033); not
 to be lost behind the ZIP work.
-Status: OPEN, MANDATORY (principle and timing settled; the specification is owed after RAT-157's installs).
-Decision log entries 845, 846, 848, 849 and 851.
+Update, 13 December 2026: self-repair is designed in the integrated design (RAT-163; S2, the results updater),
+built in B1 to B3, shown live on the owner's PC in B3 (a live first fill and a live Oz Lotto repair, entry 1077), and
+installed in DEV, QA and PROD (entries 1083, 1097, 1114).
+Status: DONE, 13 December 2026 (built, qualified and installed). Decision log entries 845, 846, 848, 849, 851,
+993, 1077 and 1114.
 
 ## R-035  A pause-point: the consolidation and gap review, joint, in turns
 
@@ -949,7 +956,10 @@ make it together in turns in one shared document, the reviewer opening with its 
 comes after self-repair (R-034) is installed in DEV, QA and PROD.
 When: after RAT-157's installs, the real first fill and self-repair qualified and installed; phase E of the test
 plan (R-033). Then the owner decides what, if anything, follows.
-Status: OPEN, MANDATORY. Decision log entries 853 and 855.
+Update, 13 December 2026, 23:01 (decision log entry 1114): due now that self-repair is installed in all three
+trees; POSTPONED by the owner, "because I am keen to do more research". Not dropped; Claude raises it again at a
+suitable boundary in the research (for example after the first new method is installed), or when he asks.
+Status: OPEN, MANDATORY, POSTPONED by the owner. Decision log entries 853, 855 and 1114.
 
 ## R-036  Changing to Python 3.15.3 in DEV, QA and PROD: after phase B
 
@@ -984,8 +994,9 @@ open point above answers itself, and no release is needed for 3.15.3. Once RAT-1
 the change is the owner's own step: install Python 3.15.3; in each tree delete its .venv, run create_venv.bat and
 then install_upgrade_dependencies_into_venv.bat; ordinary jobs. His exception (entry 1086) still covers it: no suite,
 no forced rebuild, no SAME proof.
-Status: SCHEDULED: after RAT-170's release is installed in DEV, QA and PROD, by the owner's own steps. Decision log
-entries 874, 877, 1086 and 1097.
+Update, 13 December 2026 (entries 1103, 1105): done by the owner's own steps: DEV on Python 3.15.3 (entry 1103), QA
+and PROD (entry 1105); no recalculation; the same package versions in all three.
+Status: DONE, 13 December 2026. Decision log entries 874, 877, 1086, 1097, 1103 and 1105.
 
 ## R-037  Contingency arrangements for the AIs' roles (Claude's usage limits)
 

@@ -23701,3 +23701,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Correction:** entry 1113's heading time should read 22:55 (written before the clock was read).
 - Next: the handover refresh; then research, roadmap stage 6 (future methods' priorities and working arrangements).
 - Next numbers: EX_334 (Claude's); entry 1115; RAT-172; task T052.
+
+## 1115. 13 December 2026, 23:09 - THE FULL HANDOVER REFRESH: H-1 v98, THE REVIEWER'S H-2 v89, THE CONTINUITY PAGE, THE REMINDERS, THE ROADMAP
+
+- **The owner (23:01):** "A full handover update including related docs now please."
+- **The reviewer's full refresh, H-2 v89** (23:06): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v89_20261213.md`
+  (`71731545`; SHA-256 `28476ec75298775353f67c6dbe1cbc406600a5211a28c1acb30d26e198c2681b`) and its blurb
+  (`489973ce`; SHA-256 `a94dce4baa236eff0c0bd8190871a4869c2e9fdd59d58a10208958a840839c60`); evidence through entry
+  1114; ratified as committed (RAT-153).
+- **Claude's full refresh, H-1 v98** (written on Opus): `doc/HANDOVER/Claude_Primary_Handover_H1_v98.md`
+  (SHA-256 `aefc3146dcdaec4cf09d3bd0dc3d41c8d56033026d00110c2b232187f44ddd38`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v98_introductory_blurb.md`
+  (SHA-256 `21f5b66ce4f97861c2b063766a8ea0a4541374556de335b23b14ba11a7e8c7ab`).
+  Ratified as committed (RAT-153). Sections 0 to 8 rewritten for the state now (the reading list; the roles, H-2 v89
+  and the runner; the owner's ways, with those added on 13 December; the short history; the system in force; where
+  things stand, with the deferred and small open items; where everything is; what comes next: research, stage 6);
+  sections 9 and 10 H-1 v97's, its numbers brought up to date; **Appendix H carries H-1 v97's sections 4 to 8
+  unchanged**, so nothing is lost. A new blurb. H-1 v97 is history.
+- **The continuity page rewritten** (`exchange/CONTINUITY_NOW.md`), the old page kept whole in
+  `exchange/CONTINUITY_HISTORY/CONTINUITY_NOW_to_entry_1114_20261213.md`
+  (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`).
+- **The reminders:** R-033 DONE but for phase E and the i5's PROD (deferred); R-034 (self-repair) DONE, built,
+  qualified and installed; R-035 POSTPONED by the owner, mandatory; R-036 (Python 3.15.3) DONE. **The roadmap's
+  Status column:** stage 6 next; stage 7 its path; stage 8 the integrated design's build and installs.
+- **Noted for the next edit of each place (H-1 v98 section 6):** the manual's header status; entry 1064's two wording
+  observations; the install plan's repeated list; the runner's rulebook still places QA on `T:`; two old
+  `environment_*.txt` records in `transitory_data`; entry 1108 written twice.
+- Next: research, roadmap stage 6 (the priorities and the working arrangements), on the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1116; RAT-172; task T052.
