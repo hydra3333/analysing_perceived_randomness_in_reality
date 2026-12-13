@@ -24005,3 +24005,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   game, under 1 s of E_011.
 - Next: the reviewer's word on the evidence and the E_37 shortlist; a release into QA and PROD later on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1127; RAT-173; task T052.
+
+## 1127. 14 December 2026, 01:47 - E_37 SHORTLIST AGREED; THE OWNER'S GO TO SPECIFY ITEMS 1 AND 2; H-1 v100
+
+- **The reviewer (01:45):** concurs with Claude's ranked E_37 shortlist (1 parametric spline; 2 P-spline, endpoint
+  and gradient; 3 spline of recurrence gaps; 4 one-sided local linear; 5 monotone spline of the cumulative count) and
+  recommends specifying 1 and 2 together; watchpoints recorded in H-1 v100 section 6B; Opus design acceptable.
+- **The owner (01:45): "go".** The GO to specify E_37 items 1 and 2 together, on Opus, without waiting for Fable.
+- **Claude's handover refreshed** (Claude's allowance low): `doc/HANDOVER/Claude_Primary_Handover_H1_v100.md`
+  (SHA-256 `47d3541b26b944abae56fa57aac4a409f0fa1755c7c2b7bce5682e7cf178688f`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v100_introductory_blurb.md`
+  (SHA-256 `399be7ad0d352b43565f30b594709fce3667754d92d5f462d8edb44ac63508de`); ratified as committed (RAT-153):
+  H-1 v99 with section 6B (entries 1119 to 1127) and the numbers. H-1 v99 is history.
+- Next: the E_37 specification v0.1, committed as drafted.
+- Next numbers: EX_334 (Claude's); entry 1128; RAT-173; task T052.

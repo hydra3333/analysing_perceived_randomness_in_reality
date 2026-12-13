@@ -15,6 +15,9 @@ and E_11 approved by the owner; Claude at about 12%; H-1 v99).
 
 ## For the owner: NOW
 
+- **14 December, 01:50 (entries 1122 to 1127): E_011 and E_033 ratified (RAT-172), built, reviewed (PASS) and run in
+  DEV (69 methods);** not yet released to QA and PROD. **Next: the E_37 specification** (parametric spline and
+  P-spline), on your GO. H-1 v100 written.
 - **14 December, 00:35 (entry 1121): the specification v0.2** (the reviewer's conditional pass taken in; costs at the
   real history lengths: under a minute elapsed for both families). Next: its focused check, then your ratification.
   **For the next handover refresh:** the E_37 direction in section 0 of the priorities draft (`746eef9e`).
@@ -81,11 +84,11 @@ and E_11 approved by the owner; Claude at about 12%; H-1 v99).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v99** (H-1 v98 with section 6A; ratified under RAT-153 as committed, entry 1118; on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v99.md`
-  (SHA-256 `face5320831c8875142f245bb3397736e8da32e59027a28e64a8f03829fc84ec`) and its blurb beside it
-  (SHA-256 `156b734fff237edcf26fe7e444b0900a846b2246b9a17a200038a215304c747d`).
-  H-1 v98 (entry 1115) and earlier are history.
+- **For Claude: H-1 v100** (H-1 v99 with section 6B; ratified under RAT-153 as committed, entry 1127; on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v100.md`
+  (SHA-256 `47d3541b26b944abae56fa57aac4a409f0fa1755c7c2b7bce5682e7cf178688f`) and its blurb beside it
+  (SHA-256 `399be7ad0d352b43565f30b594709fce3667754d92d5f462d8edb44ac63508de`).
+  H-1 v99 (entry 1118) and earlier are history.
 - **For the reviewer: H-2 v89** (its full refresh, written by the reviewer, ratified as committed under RAT-153; on
   main at `71731545` and `489973ce`, recorded by Claude in entry 1115):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v89_20261213.md`
@@ -123,4 +126,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1122; RAT-172; task T052 (E_33 and E_11 specification v0.1 1120, v0.2 1121).
+Next: EX_334 (Claude's); entry 1128; RAT-173; task T052 (RAT-172 1122; DEV ran E_011, E_033 1126; H-1 v100 1127).
