@@ -23882,3 +23882,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   unchanged). No code; the build needs its own GO.
 - Next: the reviewer's review (extra vigilant: Opus design); v0.2; ratification; the build GO.
 - Next numbers: EX_334 (Claude's); entry 1121; RAT-172; task T052.
+
+## 1121. 14 December 2026, 00:35 - THE REVIEWER'S CONDITIONAL PASS OF v0.1; SPECIFICATION v0.2; THE OWNER ON EVALUATION
+
+- **The owner (00:29):** his focus is each method's actual predictive performance by the existing measures, rankings
+  and workbook, not new comparisons between methods. Nothing in v0.1 added comparison reporting; v0.2 says so.
+- **The reviewer:** `exchange/ChatGPT_E33_E11_Method_Specification_v0_1_Review_20261214.md` (`c0c7ff6f`):
+  CONDITIONAL PASS; both models PASS; its own exact checks (E_33 known answer (a) over all 247 eligible steps at
+  L = 104, also L = 52 and 452; all ten E_11 fractions by its own enumeration). S33-B01: pin E_33's remaining known
+  answers; SCOST-B01: the cost was estimated over 1595 draws (the Powerball draw number, not the history's length:
+  452 Powerball, 239 Oz Lotto draws) and the owner had accepted 3 to 5 minutes, not 6 to 10. Qualifications: the
+  harmonic intercept is not in general the window frequency; E_33 loses E_58's zero sum; the two-by-two is variant
+  rationale only; W52's 104-draw minimum explained for the owner; E_11's marginal likelihood without a binomial
+  coefficient, log-sum-exp normalisation and numerical checks. Prior strength 2, float64, uncapped, 1e-9 accepted.
+  **Also recorded by it:** the owner's direction for a focused E_37 investigation after E_33 and E_11 (five to ten
+  approaches, parametric spline fitting mandatory), then the far-out priorities when Fable recovers: section 0 of
+  `doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md` (`746eef9e`); for the next handover refresh.
+- **Claude's mistake, corrected:** the 1595-draw cost estimate took the draw number for the history's length.
+- **Written:** `exchange/Claude_E33_E11_Method_Specification_v0_2_20261214.md`
+  (SHA-256 `17fb45d199782165d73f269410a0f5cbc14d79ec61bfe71fa44d2637d5291a0a`): E_33's known answers (c) and (d)
+  pinned by an independent exact solve (pattern P, step 26, exact fractions; the lag-104 mutation; the 105-draw FULL
+  case); costs measured at 452 and 239 draws (E_11 both variants about 20 to 30 s elapsed at 10 workers, E_33 about
+  20 s; under a second a new draw; the two E_11 routes agree to 2e-14); every qualification taken in; differences
+  now seven (the seventh: W52 needs 104, the owner may choose 52).
+- Next: the reviewer's focused check; the owner's ratification and approval of the seven differences; the build GO.
+- Next numbers: EX_334 (Claude's); entry 1122; RAT-172; task T052.

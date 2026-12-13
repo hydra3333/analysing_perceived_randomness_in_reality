@@ -15,6 +15,9 @@ and E_11 approved by the owner; Claude at about 12%; H-1 v99).
 
 ## For the owner: NOW
 
+- **14 December, 00:35 (entry 1121): the specification v0.2** (the reviewer's conditional pass taken in; costs at the
+  real history lengths: under a minute elapsed for both families). Next: its focused check, then your ratification.
+  **For the next handover refresh:** the E_37 direction in section 0 of the priorities draft (`746eef9e`).
 - **14 December, 00:14 (entry 1120): your GO to specify; the E_33 and E_11 specification v0.1 written** (Opus;
   `exchange/Claude_E33_E11_Method_Specification_v0_1_20261214.md`). Next: the reviewer's review, then v0.2.
 - **13 December, 23:53 (entry 1118): you approved E_33 and E_11 and the five differences;** the GO to specify may
@@ -120,4 +123,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1121; RAT-172; task T052 (standing rule 1119; E_33 and E_11 specification v0.1 1120).
+Next: EX_334 (Claude's); entry 1122; RAT-172; task T052 (E_33 and E_11 specification v0.1 1120, v0.2 1121).
