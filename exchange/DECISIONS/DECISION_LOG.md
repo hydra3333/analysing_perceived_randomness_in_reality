@@ -24108,3 +24108,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner (04:08): "accept and go".** E_037 accepted; the GO for `git pull`, `Backup.bat` and
   `Run_Research.bat --no-update` in DEV. No release or install. Then his pause point (E_33's cost).
 - Next numbers: EX_334 (Claude's); entry 1134; RAT-174; task T052.
+
+## 1134. 14 December 2026, 04:19 - DEV RUNS E_037 ON THE 3900X: AS EXPECTED; THE PAUSE POINT
+
+- **The owner's run (04:09 to 04:18):** `git pull` (the tests, the review and the records); `Backup.bat`:
+  `DEV_3900X_20261214_040940_on_demand.zip`; `Run_Research.bat --no-update`: the six E_037 variants "not in the last
+  record: worked as usual" in both games; 10 of 10 workers VERIFIED; **no `REBUILD`**; 75 methods; **Powerball 2200
+  forecasts and 2194 scores, Oz Lotto 922 and 916, exactly as both AIs expected**; all held reports made again; the
+  prevailing OV-1 lines unchanged (1.100754792892, 0.990631103401); after-job backup
+  `DEV_3900X_20261214_041543_after_job.zip`; "The job finished." About 9 minutes, mostly the reports.
+- **Native timings:** Powerball calculation 55.5 s for 2200 calls (parametric mean 0.045 to 0.056 s, P-spline 0.009
+  to 0.014 s); Oz Lotto 16.6 s for 922. E_037 is cheap, as measured in the cloud.
+- **Next: the owner's pause point** (entry 1129): a joint reassessment of E_33's measured cost (about 1.2 to 1.5 s a
+  call, chiefly its exact verify route) and possible optimisation; entry 1119 applies; no optimisation GO. E_011,
+  E_033 and E_037 are in DEV only; a release into QA and PROD needs the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1135; RAT-174; task T052.
