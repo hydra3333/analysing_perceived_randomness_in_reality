@@ -23435,3 +23435,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the release, `--check`, QA's install and job, then PROD's.
 - Next: part R's outputs checked; the reviewer; the owner's acceptance of RAT-170.
 - Next numbers: EX_334 (Claude's); entry 1102; RAT-171; task T052.
+
+## 1102. 13 December 2026, 20:28 - RAT-170'S PART R DONE: THE RELEASE INSTALLED INTO QA AND PROD; FOR THE REVIEWER
+
+- **The release (19:13):** `RELEASE_3900X_20261213_191306`: engine `1d630716220b`, updater `643fb965d5b3`, reporting
+  `27c95da6a476`, root `263ddebb33de`, installer `da7b1c7ce8a6` (the flag of entry 1101); 64 of 64 methods; exit 0.
+  `NEW`; `tar` silent; `--check` the same, 0 left out, "Nothing was changed.", exit 0.
+- **QA (19:14 to 19:29):** stage 1; "the tree last applied RELEASE_3900X_20261213_103848; this release is later";
+  "The target's environment is ready" (no pause: no version compared); stage 2's plan: an established tree, last draws
+  Powerball 1595 and Oz Lotto 1712, 7 infrastructure files added or replaced, 0 removed, the engine differs; the backup
+  `QA_3900X_20261213_191438_before_install.zip`; the installed record names the release and 64 methods; the tree's
+  job under the lock, without fetching: `REBUILD:` everything (128 stored method results deleted), 10 of 10 workers
+  VERIFIED, no W6; Powerball 24538 forecasts and 24474 scores, Oz Lotto 10906 and 10842 (as before the release); the
+  stale reports made again; the after-job backup; "The job finished."; "INSTALL COMPLETED. The tree's job then ended
+  with exit code 0: clean."; exit 0; no lock.
+- **PROD (19:32 to 19:47):** the same (the release folder unpacked afresh first, `--check` again 0): environment ready,
+  no pause; 7 files, the engine differs; the backup `PROD_3900X_20261213_193240_before_install.zip`; `REBUILD:`, no
+  W6, the same totals; the after-job backup; INSTALL COMPLETED, the job clean; exit 0; no lock (the check's message
+  read "QA: no lock", copied from QA's line; it tested `G:\a_p_r_i_r_PROD`).
+- **Claude's check:** every part of the run sheet's acceptance met: DEV SAME (entry 1101); QA's and PROD's installs
+  and jobs exit 0, no lock, no pause, no W6, totals unchanged.
+- Next: the reviewer reads parts D and R; the owner accepts RAT-170; then Python 3.15.3 and package upgrades are his own
+  steps (manual section 5); the handovers refreshed.
+- Next numbers: EX_334 (Claude's); entry 1103; RAT-171; task T052.
