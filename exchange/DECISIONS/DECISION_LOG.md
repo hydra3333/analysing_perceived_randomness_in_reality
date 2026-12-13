@@ -24123,3 +24123,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   call, chiefly its exact verify route) and possible optimisation; entry 1119 applies; no optimisation GO. E_011,
   E_033 and E_037 are in DEV only; a release into QA and PROD needs the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1135; RAT-174; task T052.
+
+## 1135. 14 December 2026, 04:25 - THE PAUSE POINT: THE OWNER CHOOSES TO OPTIMISE E_033's CHECK, ON CONDITIONS
+
+- **The owner (04:23), in his words:** "i agree option 1 subject to chatgpt advice: My conditions would be that both
+  AIs agree on the short specification, that testing demonstrates identical selected frequencies and exact scores
+  before and after optimisation, and that the actual performance improvement is measured". (Option 1: speed up
+  E_033's verify route within E_033 only; options 2, leave it, and 3, reuse more of E_58's helper, not chosen.)
+- **Measured first (cloud, invented draws):** route 1 0.08 to 0.19 s, route 2 0.61 to 0.70 s a call; route 2 is 80 to
+  90% of E_033's cost. A prototype of an all-whole-number route 2 (adjugate and determinant once a step, comparison by
+  cross-multiplication, one fraction at the chosen step) gave the same steps and exact scores as the current route 2
+  and route 1 in all 18 invented cases, 6 to 16 times faster.
+- **Written:** `exchange/Claude_E33_Route2_Optimisation_Note_v0_1_20261214.md`, the short specification note (two
+  differences: verify's form changes, nothing stored does; DEV recomputes E_033 once, QA and PROD unaffected).
+- Next: the reviewer's view of the note; both AIs' agreement; the owner's GO to code.
+- Next numbers: EX_334 (Claude's); entry 1136; RAT-174; task T052.
