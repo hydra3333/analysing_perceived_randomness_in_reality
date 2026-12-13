@@ -121,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1082; RAT-170; task T052 (QA install: GO and Q1 passed, 1081; Q2 next).
+Next: EX_334 (Claude's); entry 1083; RAT-170; task T052 (new QA installed and run, 1082; reviewer, acceptance).

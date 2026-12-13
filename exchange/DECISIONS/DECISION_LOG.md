@@ -23025,3 +23025,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Nothing replaced or deleted. Q1 as expected.
 - Next: Q2 (the release into `D:\DELETE_ME\a_p_r_i_r_transfer`, then `--check`), then Q3 and Q4.
 - Next numbers: EX_334 (Claude's); entry 1082; RAT-170; task T052.
+
+## 1082. 13 December 2026, 11:38 - THE NEW QA INSTALLED AND ITS FIRST RUN DONE (Q2 TO Q4); FOR THE REVIEWER
+
+- **Q2 (10:38):** `RELEASE_3900X_20261213_103848.zip` into `D:\DELETE_ME\a_p_r_i_r_transfer`: parts engine
+  `54d96102c60b`, updater `643fb965d5b3`, reporting `27c95da6a476`, root `0cc98afb8bf6`, installer `b38a31863d2a`;
+  64 of 64 methods; exit 0; `NEW`; `tar` silent; `--check` the same, 0 left out, exit 0.
+- **Q3 (10:41 to 10:44):** `NEW`; `--show` on the empty `G:\a_p_r_i_r_QA`, "nothing was written", exit 0, `dir` empty;
+  the pause (six environment files and two examples put in), `NOT FINISHED`, exit 6. `[environment]`: role QA,
+  `backup_root = T:\a_p_r_i_r_backups\QA` (the old QA's `[QA]` folder), pc 3900X, workers 10, spread auto.
+  `create_venv.bat` 0; the dependency script: Python 3.15.2 and 21 packages, "SUCCESS: this .venv is at the list.",
+  its record in `transitory_data\` (the RAT-169 fix), exit 0. A NEW window: `where python` the PC's own first;
+  stage 1 on it, stage 2 on `G:\a_p_r_i_r_QA\.venv\Scripts\python.exe`; "a fresh folder paused for its
+  environment"; 62 infrastructure files, 64 methods added; "INSTALL COMPLETED. No job: a fresh tree."; exit 0.
+  (The plan's list printed twice: the known cosmetic repeat.)
+- **Q4 (10:44 to 11:02, 18 minutes):** "About to work: POWERBALL, OZLOTTO"; 10 of 10 workers VERIFIED (cores 0 6 3 9 1
+  7 4 10 2 8). POWERBALL FIRST FILL: draws 1144..1595 (452), 10 searches, warnings 0, results file SHA-256
+  `4e74a290...0390d9`; 24538 forecasts, 24474 scores (64 forecasts await draw 1596). OZLOTTO FIRST FILL: draws
+  1474..1712 (239, the same span as B3's live fill), 5 searches, warnings 0, SHA-256 `268404ab...baa1ca`; 10906
+  forecasts, 10842 scores (64 await draw 1713). Each game's LAST reports (39 and 32 files, workbooks included);
+  "no earlier reports were found" said as information, not W4, as manual section 9 says of a first run (run sheet
+  v0.3 said W4 was expected: its wording was wrong, the program right). Backup
+  `T:\a_p_r_i_r_backups\QA\QA_3900X_20261213_110203_after_job.zip` (in `<BK>`); "The job finished."; exit 0;
+  `QA: no lock`. No warning printed.
+- **Claude's check:** every step as the run sheet expects; S8 section 2 step 3's acceptance met as far as the output
+  shows (both games' histories through the latest draws, calculation, reports, backup, exit 0, no lock).
+- **The owner's later plan (10:57), for when Scheduled Tasks come:** their `.bat` files in
+  `G:\a_p_r_i_r_SCHEDULED_TASKS\BAT` and their logs in `G:\a_p_r_i_r_SCHEDULED_TASKS\LOGS`, outside every tree (so
+  logs are in no backup and no restore splits them); log names stamped `YYYYMMDD_HHMMSS`; whether the task's own
+  redirection also logs is still his choice.
+- Next: the reviewer reads Q1 to Q4; the owner accepts the QA install; then the PROD run sheet on its own GO; the
+  handover refresh.
+- Next numbers: EX_334 (Claude's); entry 1083; RAT-170; task T052.
