@@ -24152,3 +24152,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   clarifications; **the GO to code** route 2's new form in `E_033/core_v1.py` with its tests. No other change; no
   release or install.
 - Next numbers: EX_334 (Claude's); entry 1137; RAT-175; task T052.
+
+## 1137. 14 December 2026, 04:36 - E_033's VERIFY ROUTE OPTIMISED (RAT-174): IDENTICAL, 4 TO 14 TIMES FASTER
+
+- **Code:** `a_p_r_i_r_DEV/src/methods/E_033/core_v1.py`: `route_two` in the whole-number form of RAT-174
+  (`_adjugate_and_determinant` once a step; comparison by cross-multiplication; one Fraction at the chosen step);
+  the old `_solve_by_elimination` gone from the core. Route 1, compute(), every other file unchanged (entry 1119).
+- **Tests:** `a_p_r_i_r_DEV/tests/test_research_method_E_011_E_033.py`: the old route 2 and its solver kept as a
+  frozen reference (`reference_route_two`, copied unchanged but for names, module prefixes and one wrapped line); the
+  new route 2 equals it and route 1 (step and exact score, every number) on 27 invented barrels (7/35, 1/20 and 7/47,
+  three each; spans FULL, 104 and 52) and on the eight pinned answers; the adjugate checked; 19 tests OK; two planted
+  faults caught (a tie to the highest step; the score from the wrong row); the interface check PASS for all three.
+- **Measured (cloud, invented draws), route 2 before and after a call:** 7/35 span 452 0.71 s to 0.178 s (x4.0), 104
+  0.62 to 0.058 (x10.8), 52 0.53 to 0.042 (x12.8); 1/20 x4.5, x9.4, x13.6; 7/47 (239) x7.8, x10.8, x13.0. Route 1
+  0.04 to 0.16 s. E_033 overall about 2.5 to 5 times faster a call.
+- **Expected in DEV's next job:** E_033's three variants made again (their code changed); every score identical.
+  The reviewer's clarification 2: `compare_science_with_backup.py` against the backup made just before will report
+  E_033's fingerprint and provenance as changed (its IN_PLACE_SINCE fingerprint, and its lines' recorded code), and
+  must name nothing else: no content field, no other method, no OV-1 line.
+- Next numbers: EX_334 (Claude's); entry 1138; RAT-175; task T052.

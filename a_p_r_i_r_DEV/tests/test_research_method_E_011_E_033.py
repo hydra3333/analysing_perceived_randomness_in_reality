@@ -6,7 +6,8 @@ build). All on invented draws; no test reads real results or lets the real updat
 
 Which of the project's own modules it uses
     E_011.core_v1                         the two routes, the prior and the indicator matrix
-    E_033.core_v1                         the two routes, the regressors and the variants
+    E_033.core_v1                         the two routes, the regressors and the variants (route 2 as of
+                                          RAT-174, against a frozen copy of the one before, kept here)
     _shared.wave_fit_v1                   COSINE, to build the pattern P of the known answers (unchanged)
     diagnose (method_template/)           main(): the template's interface check of each variant, on invented draws
 
@@ -15,6 +16,7 @@ What uses it
 """
 import sys
 import unittest
+from fractions import Fraction
 from fractions import Fraction as F
 from itertools import product
 from pathlib import Path
@@ -206,6 +208,97 @@ class E33KnownAnswersAndRoutes(unittest.TestCase):
     def test_the_variants_spans_and_minimums(self):
         self.assertEqual([(v.span, v.minimum_earlier_draws) for v in e33.VARIANTS.values()],
                          [(None, 104), (104, 104), (52, 52)])
+
+# ---- RAT-174: the route-2 optimisation. Below, E_033's route 2 as it was before RAT-174, copied unchanged (only its
+# names prefixed reference_, its module references written e33., and one long line wrapped), the frozen reference. --
+
+def reference_solve_by_elimination(matrix, right):
+    """Solve a small linear system exactly by Gaussian elimination with row swaps; None if it is singular.
+
+    matrix: a list of rows of whole numbers, for example [[104, 3, 0], ...].  right: a list of whole numbers.
+    Returns a list of Fractions, for example [Fraction(1, 2), Fraction(1, 2000000)], or None.
+    """
+    size = len(matrix)
+    rows = [[Fraction(value) for value in row] + [Fraction(target)] for row, target in zip(matrix, right)]
+    for column in range(size):
+        pivot = next((index for index in range(column, size) if rows[index][column] != 0), None)
+        if pivot is None:
+            return None
+        rows[column], rows[pivot] = rows[pivot], rows[column]
+        for index in range(size):
+            if index != column and rows[index][column] != 0:
+                factor = rows[index][column] / rows[column][column]
+                rows[index] = [value - factor * base for value, base in zip(rows[index], rows[column])]
+    return [rows[index][size] / rows[index][index] for index in range(size)]
+
+
+def reference_route_two(lags, span):
+    """Route 2 (specification section 5): the same choice and scores from the raw normal equations.
+
+    lags, span: as for route_one.  For each number and step, the uncentred normal equations of the 0/1 history on
+    a constant, the cosine and (but at the Nyquist step) the sine are solved by elimination; the explained sum of
+    squares is b . X'y - (sum y)^2 / L; the largest wins, ties to the lowest step; the score is the cosine
+    coefficient times COSINE[0].
+    Returns {number: (step, score as a Fraction)}, equal to route_one's when both are right.
+    Refuses (MethodFailed) a number with no eligible step.
+    """
+    chosen = {}
+    systems = []
+    for step in range(e33.lowest_step(span), e33.NYQUIST_STEP + 1):
+        cosines, sines = e33.regressors(step, span)
+        columns = [[1] * span, cosines] + ([] if sines is None else [sines])
+        matrix = [[sum(a * b for a, b in zip(first, second)) for second in columns] for first in columns]
+        systems.append((step, columns, matrix))
+    for number, drawn in lags.items():
+        count = len(drawn)
+        best = None
+        for step, columns, matrix in systems:
+            right = [sum(column[lag - 1] for lag in drawn) for column in columns]
+            solution = reference_solve_by_elimination(matrix, right)
+            if solution is None:
+                continue
+            explained = sum(value * total for value, total in zip(solution, right)) - Fraction(count * count, span)
+            if best is None or explained > best[1]:
+                best = (step, explained, solution[1] * COSINE[0])
+        if best is None:
+            raise e33.MethodFailed(f'{e33.METHOD_ID}: number {number} has no eligible step over a span of '
+                                   f'{span} draws.')
+        chosen[number] = (best[0], best[2])
+    return chosen
+
+
+def invented_barrel(seed, draws, numbers, drawn):
+    """An invented barrel's draws, oldest first, from a fixed seed (no real draws)."""
+    generator = numpy.random.default_rng(seed)
+    return [sorted((generator.choice(numbers, drawn, replace=False) + 1).tolist()) for _ in range(draws)]
+
+
+class E33Route2Optimisation(unittest.TestCase):
+
+    def test_the_new_route_two_equals_the_frozen_reference_and_route_one_on_every_barrel_configuration(self):
+        cases = 0
+        for seed, (drawn, numbers) in enumerate(((7, 35), (1, 20), (7, 47)) * 3):
+            history = invented_barrel(seed, 104 + seed * 38, numbers, drawn)
+            for span in (len(history), 104, 52):
+                lags = e33.lags_by_number(history, 1, numbers, span)
+                new = e33.route_two(lags, span)
+                self.assertEqual(new, reference_route_two(lags, span), f'seed {seed}, span {span}')
+                self.assertEqual(new, e33.route_one(lags, span), f'seed {seed}, span {span}')
+                cases += 1
+        self.assertGreaterEqual(cases, 24)
+
+    def test_the_new_route_two_gives_the_pinned_answers(self):
+        for name, history, span, step, score in E33_KNOWN:
+            self.assertEqual(reference_route_two(one_number_lags(history), span)[1], (step, score), name)
+            self.assertEqual(e33.route_two(one_number_lags(history), span)[1], (step, score), name)
+
+    def test_the_adjugate_and_determinant(self):
+        self.assertEqual(e33._adjugate_and_determinant([[2, 1], [1, 3]]), ([[3, -1], [-1, 2]], 5))
+        matrix = [[2, 0, 1], [0, 3, 0], [1, 0, 2]]
+        adjugate, determinant = e33._adjugate_and_determinant(matrix)
+        self.assertEqual(determinant, 9)
+        product = [[sum(adjugate[r][k] * matrix[k][c] for k in range(3)) for c in range(3)] for r in range(3)]
+        self.assertEqual(product, [[9, 0, 0], [0, 9, 0], [0, 0, 9]])
 
 
 class E33InterfaceCheck(unittest.TestCase):

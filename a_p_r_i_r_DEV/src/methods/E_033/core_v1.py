@@ -6,13 +6,14 @@ What this file is for
     every number of every barrel: for each number on its own, an ordinary least-squares fit of its 0/1 history in
     the variant's span on a constant, a cosine and a sine at each step of E_58's fixed frequency grid; the step that
     explains most is that number's rhythm; the score is the fitted wave at the target without the constant.
-    verify() works the chosen steps and scores out again by a second, differently written route (Gaussian
-    elimination on the raw normal equations, against the first route's centred sums and Cramer's rule) and refuses
+    verify() works the chosen steps and scores out again by a second, differently written route (the raw normal
+    equations by adjugate and determinant, against the first route's centred sums and Cramer's rule) and refuses
     the record unless they are exactly equal. Whole numbers and exact fractions only: the same on every PC.
     It reads no file, uses no clock, no network and no randomness, and keeps nothing between calls.
 Which part of the specification it carries out
     doc/Predictive_Randomness_E33_E11_Method_Specification_v0_2.md (RAT-172): sections 3 (E_33's calculation),
-    4, 5 (the second route) and 7 (refusals).
+    4, 5 (the second route, as amended by exchange/Claude_E33_Route2_Optimisation_Note_v0_1_20261214.md, RAT-174)
+    and 7 (refusals).
 Which of the project's own modules it uses
     E_033.variants              VARIANTS: each variant's span and minimum history
     _shared.wave_fit_v1         COSINE (the frozen table, 1,000,000 times the cosine), STEPS, QUARTER and
@@ -163,57 +164,63 @@ def route_one(lags, span):
     return chosen
 
 
-def _solve_by_elimination(matrix, right):
-    """Solve a small linear system exactly by Gaussian elimination with row swaps; None if it is singular.
+def _adjugate_and_determinant(matrix):
+    """The adjugate and determinant of a 2 by 2 or 3 by 3 matrix of whole numbers, in whole numbers.
 
-    matrix: a list of rows of whole numbers, for example [[104, 3, 0], ...].  right: a list of whole numbers.
-    Returns a list of Fractions, for example [Fraction(1, 2), Fraction(1, 2000000)], or None.
+    matrix: a list of rows, for example [[104, 0], [0, 104000000000000]].
+    Returns (adjugate, determinant), so that the inverse is adjugate / determinant; the determinant 0 when the
+    matrix is singular, for example ([[104000000000000, 0], [0, 104]], 10816000000000000).
     """
-    size = len(matrix)
-    rows = [[Fraction(value) for value in row] + [Fraction(target)] for row, target in zip(matrix, right)]
-    for column in range(size):
-        pivot = next((index for index in range(column, size) if rows[index][column] != 0), None)
-        if pivot is None:
-            return None
-        rows[column], rows[pivot] = rows[pivot], rows[column]
-        for index in range(size):
-            if index != column and rows[index][column] != 0:
-                factor = rows[index][column] / rows[column][column]
-                rows[index] = [value - factor * base for value, base in zip(rows[index], rows[column])]
-    return [rows[index][size] / rows[index][index] for index in range(size)]
+    if len(matrix) == 2:
+        (a, b), (c, d) = matrix
+        return [[d, -b], [-c, a]], a * d - b * c
+    (a, b, c), (d, e, f), (g, h, i) = matrix
+    adjugate = [[e * i - f * h, c * h - b * i, b * f - c * e],
+                [f * g - d * i, a * i - c * g, c * d - a * f],
+                [d * h - e * g, b * g - a * h, a * e - b * d]]
+    return adjugate, a * adjugate[0][0] + b * adjugate[1][0] + c * adjugate[2][0]
 
 
 def route_two(lags, span):
-    """Route 2 (specification section 5): the same choice and scores from the raw normal equations.
+    """Route 2 (specification section 5, as RAT-174 amends it): the same choice and scores from the raw normal
+    equations, in whole numbers until the choice is made.
 
-    lags, span: as for route_one.  For each number and step, the uncentred normal equations of the 0/1 history on
-    a constant, the cosine and (but at the Nyquist step) the sine are solved by elimination; the explained sum of
-    squares is b . X'y - (sum y)^2 / L; the largest wins, ties to the lowest step; the score is the cosine
-    coefficient times COSINE[0].
+    lags, span: as for route_one.  For each step, once: the uncentred normal-equation matrix of a constant, the
+    cosine and (but at the Nyquist step) the sine, its adjugate A and determinant d (d = 0: the step is ineligible).
+    For each number, its right-hand side r (its count and its sums of the columns at its lags): the explained sum of
+    squares is (L r'Ar - count^2 d) / (L d), compared between steps by cross-multiplying whole numbers (denominator
+    made positive); the largest wins, ties to the lowest step; only then the score
+    Fraction((row 2 of A) . r * COSINE[0], d).
     Returns {number: (step, score as a Fraction)}, equal to route_one's when both are right.
     Refuses (MethodFailed) a number with no eligible step.
     """
-    chosen = {}
     systems = []
     for step in range(lowest_step(span), NYQUIST_STEP + 1):
         cosines, sines = regressors(step, span)
         columns = [[1] * span, cosines] + ([] if sines is None else [sines])
         matrix = [[sum(a * b for a, b in zip(first, second)) for second in columns] for first in columns]
-        systems.append((step, columns, matrix))
+        adjugate, determinant = _adjugate_and_determinant(matrix)
+        if determinant != 0:
+            systems.append((step, columns, adjugate, determinant))
+    chosen = {}
     for number, drawn in lags.items():
         count = len(drawn)
         best = None
-        for step, columns, matrix in systems:
+        for step, columns, adjugate, determinant in systems:
             right = [sum(column[lag - 1] for lag in drawn) for column in columns]
-            solution = _solve_by_elimination(matrix, right)
-            if solution is None:
-                continue
-            explained = sum(value * total for value, total in zip(solution, right)) - Fraction(count * count, span)
-            if best is None or explained > best[1]:
-                best = (step, explained, solution[1] * COSINE[0])
+            size = len(right)
+            quadratic = sum(right[row] * sum(adjugate[row][col] * right[col] for col in range(size))
+                            for row in range(size))
+            numerator, denominator = span * quadratic - count * count * determinant, determinant * span
+            if denominator < 0:
+                numerator, denominator = -numerator, -denominator
+            if best is None or numerator * best[2] > best[1] * denominator:
+                best = (step, numerator, denominator, adjugate, right, determinant)
         if best is None:
             raise MethodFailed(f'{METHOD_ID}: number {number} has no eligible step over a span of {span} draws.')
-        chosen[number] = (best[0], best[2])
+        step, _, _, adjugate, right, determinant = best
+        cosine_part = sum(adjugate[1][col] * right[col] for col in range(len(right)))
+        chosen[number] = (step, Fraction(cosine_part * COSINE[0], determinant))
     return chosen
 
 
