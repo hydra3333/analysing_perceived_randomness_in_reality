@@ -23220,3 +23220,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (yes); the dependency script's default word (Claude: `INSTALL`, upgrading nothing unless asked).
 - Next: the owner's answers and his GO to code after PROD's acceptance; R1's output for PROD first.
 - Next numbers: EX_334 (Claude's); entry 1091; RAT-170; task T052.
+
+## 1091. 13 December 2026, 12:29 - THE OWNER'S ANSWERS TO THE THREE QUESTIONS OF THE VERSIONS PROPOSAL v0.2
+
+- **The owner (12:29): "1. yes 2 yes 3 install and upgrade both".** (1) The 3.12 floor (`MINIMUM_PYTHON`) is removed
+  with its refusals. (2) One comparison in DEV with the existing `deploy/compare_science_with_backup.py`, on DEV's
+  unchanged environment, during the one recalculation. (3) With no word typed, the dependency script both installs
+  what is missing and upgrades the required packages (today's default, `INSTALL_UPGRADE`: `pip install --upgrade` of
+  the five), so each run moves a tree to the newest packages; `INSTALL` (missing only) and `VERIFY` stay available.
+  Read so by Claude; the owner corrects it if he meant otherwise.
+- Still open: the reviewer's reading of v0.2 (the package side is new); the owner's approval of the list of
+  differences (v0.2 section 6, with question 3 settled as above) and his GO to code, after PROD's acceptance.
+- Next numbers: EX_334 (Claude's); entry 1092; RAT-170; task T052.
