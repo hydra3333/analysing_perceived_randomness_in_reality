@@ -24019,3 +24019,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   H-1 v99 with section 6B (entries 1119 to 1127) and the numbers. H-1 v99 is history.
 - Next: the E_37 specification v0.1, committed as drafted.
 - Next numbers: EX_334 (Claude's); entry 1128; RAT-173; task T052.
+
+## 1128. 14 December 2026, 01:48 - E_37 SPECIFICATION v0.1 WRITTEN (OPUS): THE PARAMETRIC SPLINE AND THE P-SPLINE
+
+- **Written:** `exchange/Claude_E37_Method_Specification_v0_1_20261214.md`
+  (SHA-256 `b67d9dd5ec21e189644d20f2abe65ddaa7d197e771a40a59cc04737da4db6a07`): one family `E_037`, six
+  variants (two parametric-spline trajectories, 26 and 52 draws; P-spline value and slope over 104 draws and the whole
+  history); the plane (recent rate over 13 draws, absence in 13-draw windows), chord-length parameter, merged equal
+  points, the one-draw step `h`, natural splines, the score by closeness to the two exactly known next points; the
+  P-spline's cubic B-splines on 13-draw knots, second-order penalty, lambda 100, the target past the data; second
+  routes (scipy's natural CubicSpline; lstsq on the augmented system); seven differences for the owner; known answers
+  for the simple cases, curved cases to be pinned in v0.2.
+- Next: the reviewer's review (extra vigilant: Opus design).
+- Next numbers: EX_334 (Claude's); entry 1129; RAT-173; task T052.
