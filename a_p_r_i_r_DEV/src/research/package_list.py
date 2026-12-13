@@ -1,25 +1,23 @@
-"""The one exact list of the Python version and packages a tree's environment holds, read as data.
+"""The list of the packages a tree's environment must hold, read as data (RAT-170: names only, no versions).
 
 What this file is for
     The integrated design, S6 section 4 (REQ-21): the list is one plain literal, THE_LIST, in the tree's
-    install_upgrade_dependencies_into_venv.py. Others read it from that file's text, never by running the file:
-    the start of every command (S1 step 5: each difference a warning), DEV's release command, and the receiver.
-    This module reads it, checking its form, and says how an environment differs from it.
+    install_upgrade_dependencies_into_venv.py, naming the packages the project requires directly, without versions
+    (pip brings what they need). Others read it from that file's text, never by running the file: the start of every
+    command (S1 step 5: a required package missing is a warning), DEV's release command, and the receiver. This
+    module reads it, checking its form, and says which required packages an environment lacks. No Python version and
+    no package version is prescribed or compared (the owner's direction, RAT-170): the versions actually used are
+    recorded elsewhere, for provenance only.
 
 What uses it
-    research_command.py (the start of every command); later, DEV's release command and the receiver (S7).
+    research_command.py (the start of every command), deploy/release_tools.py (Make_Release), installer/receiver.py
+    and installer/copying.py (an install or a copy).
 """
 import ast
-import platform
 import re
 from importlib import metadata
 from pathlib import Path
 
-# The one package a new .venv brings with it that is neither on the list nor a difference: pip itself (Python's
-# venv installs only pip; the reviewer's B2-B02). Kept the same in the installer's own copy of this check.
-TOOLING = ('pip',)
-# The words that end the line of an installed package the list does not name.
-NOT_ON_LIST = 'installed, not on the list'
 # The file at a tree's root whose THE_LIST is the list, and the name of the literal in it.
 LIST_FILE_NAME = 'install_upgrade_dependencies_into_venv.py'
 LIST_NAME = 'THE_LIST'
@@ -29,10 +27,29 @@ class ListUnreadable(Exception):
     """The file, or its list, cannot be read as data in the list's form. The message names the file and why."""
 
 
+def _names(value) -> list | None:
+    """The required names a literal holds, or None if it is in neither form: {'packages': ['numpy', ...]} (RAT-170),
+    or an older list, {'python': '<version>', 'packages': {'<name>': '<version>', ...}}, read as its names alone (its
+    Python and versions are ignored, never compared)."""
+    if type(value) is not dict:
+        return None
+    packages = value.get('packages')
+    if set(value) == {'packages'} and type(packages) is list:
+        names = packages
+    elif (set(value) == {'python', 'packages'} and type(value['python']) is str and type(packages) is dict
+          and all(type(version) is str for version in packages.values())):
+        names = list(packages)
+    else:
+        return None
+    if names and all(type(name) is str and name for name in names):
+        return sorted(names, key=canonical)
+    return None
+
+
 def read_list(path: Path) -> dict:
-    """The list in a dependency script, read from its text: {'python': '3.15.2', 'packages': {'numpy': '2.5.5',
-    ...}}. Raises ListUnreadable if the file cannot be read, holds no such literal, or holds one of another form
-    (each version a non-empty piece of text)."""
+    """The list in a dependency script, read from its text: {'packages': ['numpy', 'scipy', ...]}. An older list
+    with a Python and versions is read as its names. Raises ListUnreadable if the file cannot be read, holds no such
+    literal, or holds one of another form."""
     path = Path(path)
     try:
         tree = ast.parse(path.read_bytes().decode('ascii'), str(path))
@@ -42,18 +59,13 @@ def read_list(path: Path) -> dict:
         if (isinstance(statement, ast.Assign) and len(statement.targets) == 1
                 and isinstance(statement.targets[0], ast.Name) and statement.targets[0].id == LIST_NAME):
             try:
-                value = ast.literal_eval(statement.value)
+                names = _names(ast.literal_eval(statement.value))
             except ValueError:
                 break
-            packages = value.get('packages') if type(value) is dict else None
-            if (type(value) is dict and set(value) == {'python', 'packages'} and type(value['python']) is str
-                    and value['python'] and type(packages) is dict and packages
-                    and all(type(name) is str and name and type(version) is str and version
-                            for name, version in packages.items())):
-                return value
+            if names is not None:
+                return {'packages': names}
             break
-    raise ListUnreadable(f'{path}: holds no list of the form {LIST_NAME} = {{"python": "<version>", "packages": '
-                         f'{{"<name>": "<version>", ...}}}}')
+    raise ListUnreadable(f'{path}: holds no list of the form {LIST_NAME} = {{"packages": ["<name>", ...]}}')
 
 
 def canonical(name: str) -> str:
@@ -67,20 +79,9 @@ def installed() -> dict:
             if found.metadata['Name']}
 
 
-def differences(the_list: dict, found: dict | None = None, python: str | None = None) -> list:
-    """Each way in which an environment differs from the list, in plain words, for example
-    ['numpy 2.5.5: 2.5.3 is installed', 'scipy 1.18.1: not installed', 'pandas 3.1.1: installed, not on the
-    list']; [] if none. Only pip may be installed without being on the list (TOOLING). found: {canonical name: version} (default: the Python running now).
-    python: its version (default: the Python running now)."""
+def differences(the_list: dict, found: dict | None = None) -> list:
+    """Each required package the environment lacks, in plain words, for example ['scipy: not installed']; [] if
+    every one is installed. found: {canonical name: version} (default: the Python running now). Versions are never
+    compared, and a package installed but not listed is never named."""
     found = installed() if found is None else found
-    python = platform.python_version() if python is None else python
-    lines = [] if python == the_list['python'] else [f'Python {the_list["python"]}: this environment runs {python}']
-    for name, version in sorted(the_list['packages'].items(), key=lambda item: canonical(item[0])):
-        have = found.get(canonical(name))
-        if have is None:
-            lines.append(f'{name} {version}: not installed')
-        elif have != version:
-            lines.append(f'{name} {version}: {have} is installed')
-    listed = {canonical(name) for name in the_list['packages']} | set(TOOLING)
-    lines += [f'{name} {found[name]}: {NOT_ON_LIST}' for name in sorted(found) if name not in listed]
-    return lines
+    return [f'{name}: not installed' for name in the_list['packages'] if canonical(name) not in found]

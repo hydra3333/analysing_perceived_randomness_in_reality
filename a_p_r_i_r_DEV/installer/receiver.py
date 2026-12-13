@@ -218,13 +218,13 @@ def has_history(tree: Path) -> bool:
     return any(path.exists() for game_id in GAMES for path in results_paths(tree, game_id))
 
 
-def environment_reasons(target: Target, list_file: Path, ask=ask_environment, warnings: list | None = None) -> list:
-    """Step 4's question: why the target's environment cannot take the arriving software, in words; [] if it can.
+def environment_reasons(target: Target, list_file: Path, ask=ask_environment) -> list:
+    """Step 4's question: why the target's environment cannot take the arriving software, in words; [] if it can:
+    no settings file, no .venv, a .venv that cannot be asked, or a package the list requires not installed. No
+    Python or package version is compared (RAT-170).
 
     list_file: the arriving software's dependency script, whose list is read as data.  ask: asks a Python its
-    versions (a test passes its own).  warnings: if given, each package installed but not on the list is added to
-    it, in words: a warning, never a reason (the owner, entry 1036, L2). Refuses (Refused) an arriving list that
-    cannot be read."""
+    versions (a test passes its own). Refuses (Refused) an arriving list that cannot be read."""
     try:
         wanted = package_list.read_list(list_file)
     except package_list.ListUnreadable as fault:
@@ -237,24 +237,20 @@ def environment_reasons(target: Target, list_file: Path, ask=ask_environment, wa
         reasons.append(f'there is no .venv (or no {python.relative_to(target.folder)} in it)')
         return reasons
     try:
-        version, packages = ask(python)
+        _, packages = ask(python)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as fault:
         return reasons + [f'its .venv\'s Python could not be asked its versions ({type(fault).__name__})']
-    found = package_list.differences(wanted, packages, version)
-    if warnings is not None:
-        warnings += [f'WARNING: the .venv holds {line} (a warning only)' for line in found
-                     if line.endswith(package_list.NOT_ON_LIST)]
-    return reasons + [f'the .venv differs from the list: {line}' for line in found
-                      if not line.endswith(package_list.NOT_ON_LIST)]
+    return reasons + [f'the .venv lacks a package the list requires: {line}'
+                      for line in package_list.differences(wanted, packages)]
 
 
-def environment_instructions(target: Target, python_wanted: str, command: str = 'Install_Release.bat') -> list:
+def environment_instructions(target: Target, command: str = 'Install_Release.bat') -> list:
     """The exact instructions given at the environment's pause (S7 section 3 step 4). command: the start program
     to run again."""
     folder = target.folder
     lines = ['NOT FINISHED: paused for the environment. Do this, then run the same command again:',
              '  1. Keep this tree\'s Scheduled Tasks off, and see that no job of it is running.',
-             f'  2. Install Python {python_wanted} on this PC if it is not there.']
+             '  2. Install Python on this PC if it is not there.']
     if not (folder / SETTINGS_FILE_NAME).is_file():
         lines.append(f'  3. Write {folder / SETTINGS_FILE_NAME} from {layout.EXAMPLE_SETTINGS[0]} beside it: role = '
                      f'{target.role}, backup_root, pc (this PC), workers and spread for this PC (the manual, '
@@ -475,8 +471,8 @@ def preliminary_plan(source: str, target: Target, reasons: list, say) -> None:
         'then run the same command again.')
 
 
-def pause_for_environment(source_tree: Path, target: Target, reasons: list, list_file: Path, operation: str,
-                          command: str, moment, say, backup=backups.make_backup) -> int:
+def pause_for_environment(source_tree: Path, target: Target, reasons: list, operation: str, command: str, moment,
+                          say, backup=backups.make_backup) -> int:
     """Stage 1's pause (S7 section 3 steps 3 and 4): lock the target, check it again, back up an established tree,
     put in only the six environment files (and, in a fresh folder, the two example settings files), give the exact
     instructions, release the lock and stop. Never waits at a question. Returns EXIT_PAUSED, EXIT_REFUSED (nothing
@@ -501,7 +497,7 @@ def pause_for_environment(source_tree: Path, target: Target, reasons: list, list
             say(f'Backup made of the {target.role} tree: {backup_path}')
         changed = True
         say(f'Put in: {", ".join(put_in_environment(target, source_tree))}.')
-        for line in environment_instructions(target, package_list.read_list(list_file)['python'], command):
+        for line in environment_instructions(target, command):
             say(line)
     except Refused as fault:
         lock.__exit__()
@@ -525,16 +521,14 @@ def install_stage_one(release: Release, folder: Path, show: bool, older: bool, m
     starts stage 2 on the target's own .venv Python and returns its exit code (a test passes its own)."""
     say(f'INSTALL - START - {moment.strftime("%Y-%m-%d %H:%M")} - the release {release.name} into {folder} '
         f'(stage 1, this PC\'s own Python)')
-    warnings = []
     try:
         target = find_target(folder)
         older_lines = check_older(target.record, release.name, older, 'release')
-        list_file = release.tree / package_list.LIST_FILE_NAME
-        reasons = environment_reasons(target, list_file, ask, warnings)
+        reasons = environment_reasons(target, release.tree / package_list.LIST_FILE_NAME, ask)
     except (Refused, OSError) as fault:
         say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
         return EXIT_REFUSED
-    for line in older_lines + warnings:
+    for line in older_lines:
         say(line)
     if not reasons:
         say(f'The target\'s environment is ready: stage 2 runs on its own Python ({venv_python(target.folder)}).')
@@ -543,7 +537,7 @@ def install_stage_one(release: Release, folder: Path, show: bool, older: bool, m
     if show:
         say('Shown only (--show): nothing was written.')
         return EXIT_DONE
-    return pause_for_environment(release.tree, target, reasons, list_file, f'install of {release.name}',
+    return pause_for_environment(release.tree, target, reasons, f'install of {release.name}',
                                  'Install_Release.bat', moment, say, backup)
 
 

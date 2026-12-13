@@ -447,39 +447,40 @@ copied, installed over or rewritten by a program):
 - If `pc` is not this PC, every command warns (`WARNING W6`: check the workers, the backup folder and `.venv`) and
   goes on.
 
-**The one exact list.** `install_upgrade_dependencies_into_venv.py` holds `THE_LIST`: the exact Python version
-(3.15.2) and the exact version of every package the project and its tests use, with what they bring in.
+**The list of required packages** (RAT-170). `install_upgrade_dependencies_into_venv.py` holds `THE_LIST`: the
+packages the project and its tests require directly, **without versions**: numpy, scipy, selenium, threadpoolctl,
+xlsxwriter. Pip brings what they need. **No Python version and no package version is prescribed, compared or warned
+of anywhere:** which Python and which versions a tree uses are your choice.
 
-- The installer installs exactly that list, ready-made packages only, then checks that `.venv` is at the list: a
-  listed package missing or at another version, another Python, a failed install or an inconsistency is a failure
-  (`NOT AT THE LIST`), never "done". `VERIFY` installs nothing and checks.
-- **A package installed but not on the list is a warning only** (`WARNING: ... installed, not on the list`; RAT-167):
-  it is never a failure, and nothing removes it. To remove it, make `.venv` again.
-- Every command compares the tree's Python and packages with the list at its start and warns of each difference
-  (`WARNING W6`), never refusing.
-- Upgrading is deliberate: DEV changes the list, tests it, and releases it. A package change alone makes nothing
-  again.
+- The script installs the five, ready-made packages only, with pip's ordinary resolution: with no word (or
+  `INSTALL_UPGRADE`, or `UPGRADE`) it also upgrades them; `INSTALL` installs only what is missing (pip may still
+  change a package it brings in, if it needs to); `VERIFY` installs nothing. Then it checks that every required
+  package is installed and that `pip check` passes: otherwise `NOT READY`, a failure, never "done". It ends
+  `SUCCESS: this .venv is at the list.` It says which Python the `.venv` runs, and writes its record of what is
+  installed (`transitory_data\dependency_snapshots`), for provenance only.
+- Every command checks at its start that each required package is installed and warns of each one missing
+  (`WARNING W6`), never refusing. Another Python, other versions and packages beside the five are never mentioned.
+- A different Python or other package versions can change results, or make something fail; you accept that, and
+  any such fault is dealt with if and when it happens. A package change alone makes nothing again.
 
-**Rebuilding a tree's `.venv`** (damaged, or the list changed), from a plain window with no environment active:
+**Making a tree's `.venv` again** (damaged, or a new Python), from a plain window with no environment active:
 
 1. `cd /d` to the tree; delete its `.venv` folder.
-2. `create_venv.bat`. It refuses, making nothing, unless this PC's Python is the version the list names.
+2. `create_venv.bat`. It makes the `.venv` with the Python Windows finds as `python` (the first on your PATH), and
+   says which.
 3. `install_upgrade_dependencies_into_venv.bat`. It must end `SUCCESS: this .venv is at the list.`
 
 A rebuilt `.venv` changes no fingerprint: nothing is made again.
 
-**Changing Python versions** (the reviewer's view and your go first; one tree at a time, DEV first):
+**Changing Python, or upgrading packages** (your own steps; no software change, no release, no recalculation):
 
-1. A full-project backup, and `Backup.bat` in the tree.
-2. Note the tree's totals and OV-1 values (the last lines of its last job).
-3. DEV changes the list to the new Python; rebuild the tree's `.venv` as above with the new Python.
-4. **DEV only:** the test suite; all must pass, with the same ones skipped as before.
-5. `Run_Research.bat --rebuild-all --no-update` (about 15 to 30 minutes at 10 workers on the 3900X; observed 15
-   and 26).
-6. Compare with step 2: the same forecast and score totals and the same OV-1 values to the last digit. **In DEV,**
-   also the full proof against step 1's backup (section 6.3). Anything different: stop; change no other tree;
-   report it.
-7. Then QA, then PROD, each the same way, from a release.
+- **A new Python:** install it; then, in each tree you want on it, make its `.venv` again as above. (A Windows
+  installer of a patch release, such as 3.15.3 over 3.15.2, replaces the old one in place; nothing is promised about
+  what that does to an existing `.venv`, so make each again.) A tree, an old backup or old software left on an older
+  Python or older packages may need them to run.
+- **Newer packages:** run `install_upgrade_dependencies_into_venv.bat` in that tree.
+- Each job's log records the Python and package versions it used; the comparison tool (section 6.3) reports any
+  difference between a backup's and a tree's, as information only.
 
 **Worker processes.** A research job and `Run_Reports.bat` do their heavy calculations (the methods' forecasts, the
 OV-1 factor tables, the fair-law walks, a many-draw run's report files) in worker processes they start after they
@@ -741,7 +742,8 @@ nothing:
    missing record, or software that cannot be read: `STOP: THE INSTALLED SOFTWARE DIFFERS FROM ITS RECORD (...)`,
    naming what differs. Remedy: the release's installer again, a restore of the tree's own backup, or a fresh tree.
    `Backup.bat` still works. Your own notes in the tree's copy of this manual never stop it;
-5. **the environment against the exact list:** each difference a `WARNING W6`, never a refusal;
+5. **the environment against the list:** each required package not installed a `WARNING W6`, never a refusal (no
+   version is compared);
 6. **the game definitions:** missing or faulty: `REFUSED: ...GAME_DEFINITIONS.json: ...`.
 
 A backup makes steps 1 to 3 only, so a tree in trouble can always be backed up.
@@ -755,7 +757,7 @@ A backup makes steps 1 to 3 only, so a tree in trouble can always be backed up.
 | W3 | a method's start or retirement differs from the job's last record (a plain notice, no cause claimed, nothing put back: the files as they stand govern); a start file that could not be read or written (written afresh); a retirement file that cannot be read (the method passed over, its work kept) | the job | not with an unreadable retirement file |
 | W4 | the reports' record or status file rebuilt; or no record and no earlier reports found (the commands that bring back the rest are named) | the reports | yes |
 | W5 | work owed and not finished: a failed method, the updater not finished, the second OV-1 series stopped early, reports not made, the backup not made | the job, the reports | no |
-| W6 | the environment differs from the list, or the settings name another PC | the start | yes |
+| W6 | a package the list requires is not installed, or the settings name another PC | the start | yes |
 
 A game's first run says "no earlier reports were found" as information, not W4: a first run is no loss.
 
@@ -797,8 +799,8 @@ A game's first run says "no earlier reports were found" as information, not W4: 
 | `Run_Results_Updater.bat` | done, or nothing new | a check failed, or a conflict | STOP | refused | - | - |
 | `Backup.bat` | made | - | refused, or not made | - | - | - |
 | `Retire_Method.bat`, `Reinstate_Method.bat` | done, or nothing to do | part done (named) | refused, nothing changed | - | - | - |
-| `create_venv.bat` | made, or already there | - | an incomplete `.venv` there (also 3, 5 to 9: Appendix A) | - | - | - |
-| `install_upgrade_dependencies_into_venv.bat` | at the list (an extra package only warned of) | not at the list | refused | - | - | - |
+| `create_venv.bat` | made, or already there | - | an incomplete `.venv` there (also 3, 5 to 8: Appendix A) | - | - | - |
+| `install_upgrade_dependencies_into_venv.bat` | every required package installed, `pip check` passed | not ready | refused | - | - | - |
 | `compare_science_with_backup.py` | SAME | DIFFERENT | not compared | - | - | - |
 | `Make_Installable.bat` | done | not everything flagged | refused | - | - | - |
 | `Who_Uses.bat` | some method uses it | none does (not a failure) | refused | - | - | - |
@@ -908,7 +910,7 @@ section 11.
    checklist (section 11.4); its first ordinary run fetches both games and calculates everything; accepted by that
    job, both games.
 4. **The 3900X's PROD:** the same.
-5. **The i5's PROD:** the listed Python and Chrome installed first; then the same, with `workers = 4` proposed in its
+5. **The i5's PROD:** Python and Chrome installed first; then the same, with `workers = 4` proposed in its
    settings, accepted by its first job.
 
 Nothing is carried over from the old trees, and no old backup is converted; the old trees and their backups stay,
@@ -948,18 +950,19 @@ Python's standard library, so it works before the tree has a `.venv`. Stage 2 ru
 Python, and only when that environment is ready; stage 1 starts it for you. You type one command either way.
 
 1. **Stage 1** checks the release, the target and `--older`, and asks the target's `.venv` its versions.
-   - **The environment's pause:** if the tree has no settings file or no `.venv`, or its `.venv` differs from the
-     release's list, it shows a preliminary plan (the full plan cannot be shown until the environment is ready;
-     `--show` stops here, writing nothing), takes the tree's lock, backs up an established tree, puts in only the
-     six environment files (and, in a fresh folder, the two example settings files), releases the lock and ends
+   - **The environment's pause:** if the tree has no settings file or no `.venv`, or its `.venv` lacks a package
+     the release's list requires, it shows a preliminary plan (the full plan cannot be shown until the
+     environment is ready; `--show` stops here, writing nothing), takes the tree's lock, backs up an established
+     tree, puts in only the six environment files (and, in a fresh folder, the two example settings files),
+     releases the lock and ends
      `NOT FINISHED` (exit 6) with exact instructions. Do them, then the same command again **in a new command
      window** (`create_venv.bat` leaves the `.venv` active in its own window, where `python` would be the tree's,
      not this PC's own). No program makes, fills or deletes a `.venv` by itself. The record the dependency script
      writes in the tree (`transitory_data\dependency_snapshots`) is expected there and does not upset the pause.
-   - A package in the `.venv` that is not on the list is only a warning: it never causes a pause. The receiver
-     checks each listed package's version and warns of extras; it does not itself check that the packages'
-     dependencies are consistent (the tree's `install_upgrade_dependencies_into_venv.bat` checks that when it builds
-     the `.venv`, and with `VERIFY`).
+   - No Python or package version ever causes a pause, and packages beside the required ones are never mentioned
+     (RAT-170). The receiver checks only that each required package is installed; it does not itself check that the
+     packages' dependencies are consistent (the tree's `install_upgrade_dependencies_into_venv.bat` checks that,
+     also with `VERIFY`).
    - Otherwise it hands over to stage 2.
 2. **Stage 2** runs only on the target's own `.venv` Python (any other is refused). It makes every check again and
    shows its plan: what will be installed, held back (named, with why) or left alone; statuses changed; what the
@@ -1181,17 +1184,18 @@ Reinstate_Method.bat {family/variant | family} [--show]
 create_venv.bat
 install_upgrade_dependencies_into_venv.bat [{INSTALL_UPGRADE | INSTALL | UPGRADE | VERIFY}]
 
-  create_venv.bat    Makes this tree's .venv with this PC's Python, only if it is the version the list
-                     names. Never overwrites, deletes or repairs one; refuses while another environment
-                     is active. Exit 0 made, or already there and complete; 2 an incomplete .venv is
-                     there; 3 another environment is active; 8 a wrong word; 9 not the listed Python
-                     (2, 3, 8, 9: nothing made). 5 making failed, 6 the new Python does not report
-                     itself as this .venv, 7 pip missing: a .venv, perhaps partial, is left: look, delete
-                     it yourself, and run again (it is never written over).
-  INSTALL_UPGRADE    Default; INSTALL and UPGRADE are the same. Installs exactly the list, ready-made
-                     packages only, then checks it. Exit 0 if at the list (a package not on the list
-                     is a warning only).
-  VERIFY             Installs nothing; checks. Exit 0 at the list, 1 not.
+  create_venv.bat    Makes this tree's .venv with this PC's Python (whichever version; it says which).
+                     Never overwrites, deletes or repairs one; refuses while another environment is
+                     active. Exit 0 made, or already there and complete; 2 an incomplete .venv is
+                     there; 3 another environment is active; 8 a wrong word (2, 3, 8: nothing made).
+                     5 making failed, 6 the new Python does not report itself as this .venv, 7 pip
+                     missing: a .venv, perhaps partial, is left: look, delete it yourself, and run
+                     again (it is never written over).
+  INSTALL_UPGRADE    Default; UPGRADE is the same. Installs the required packages and upgrades them,
+                     ready-made packages only, then checks. No version is prescribed.
+  INSTALL            Installs the required packages that are missing; upgrades none.
+  VERIFY             Installs nothing; checks. Exit 0: every required package installed and pip check
+                     passed; 1 not.
 
   activate_venv.bat and deactivate_venv.bat exist for working by hand; no command needs them.
 
@@ -1229,7 +1233,7 @@ Make_Release.bat [folder]
   Writes one release ZIP, RELEASE_<PC>_<date>_<time>.zip, of DEV's approved software (section 11.1), in
   the folder named or, without one, in the settings' transfer_root; never over a name. Under DEV's lock.
   Refused, nothing written: the infrastructure not approved as it stands (Make_Installable.bat INFRA),
-  DEV's .venv not at the list, or a folder that is not outside DEV.
+  a package DEV's list requires not installed in DEV's .venv, or a folder that is not outside DEV.
   Exit: 0 made, 2 refused.
 
   Example:
@@ -1245,7 +1249,7 @@ Install_Release.bat --check
   Installs the release it lies in into a tree (section 11.2): an empty folder whose name ends in QA or
   PROD, a fresh folder paused for its environment, or an established tree of that role. Stage 1 runs on
   this PC's own Python; when the tree's environment is ready, it starts stage 2 on the tree's own .venv
-  Python. A package not on the list is a warning only.
+  Python. No Python or package version is compared (RAT-170).
   --show     The plan only; nothing is written.
   --older    Accept a release older than the one the tree last applied (or of unknown order).
   --check    Checks the unpacked release and says what it holds; no target; changes nothing.

@@ -979,7 +979,13 @@ Python 3.15.2 kept until every environment still required has been migrated. (Th
 section 8: the procedure is now in section 5, and stays the policy for every other Python change.)
 Open point for the owner (entry 1086): python.org's Windows installer upgrades 3.15.2 in place (one patch release per
 minor version), so the last condition cannot be met as written; Claude's recommendation is in the chat.
-Status: SCHEDULED: right after PROD's acceptance, as decided. Decision log entries 874, 877 and 1086.
+Update, 13 December 2026 (entries 1096 to 1099): RAT-170 removes every prescribed Python and package version: the
+open point above answers itself, and no release is needed for 3.15.3. Once RAT-170's release is in DEV, QA and PROD,
+the change is the owner's own step: install Python 3.15.3; in each tree delete its .venv, run create_venv.bat and
+then install_upgrade_dependencies_into_venv.bat; ordinary jobs. His exception (entry 1086) still covers it: no suite,
+no forced rebuild, no SAME proof.
+Status: SCHEDULED: after RAT-170's release is installed in DEV, QA and PROD, by the owner's own steps. Decision log
+entries 874, 877, 1086 and 1097.
 
 ## R-037  Contingency arrangements for the AIs' roles (Claude's usage limits)
 

@@ -23372,3 +23372,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   NOW. H-1 v95 is history. The continuity page now names the reviewer's H-2 v87 (`5d4b5a99`).
 - Next: RAT-170 coded and committed; the reviewer's reading.
 - Next numbers: EX_334 (Claude's); entry 1099; RAT-171; task T052.
+
+## 1099. 13 December 2026, 17:15 - RAT-170 CODED: NO PRESCRIBED PYTHON OR PACKAGE VERSIONS; FOR THE REVIEWER
+
+- **Code (in DEV, on the owner's GO, entry 1098):** `install_upgrade_dependencies_into_venv.py` (the list: the five
+  names, no versions; pip's resolution, wheels only; no word, `INSTALL_UPGRADE`, `UPGRADE` upgrade the five, `INSTALL`
+  missing only, `VERIFY` installs nothing; a required package missing or a failed `pip check` is `NOT READY`; no Python
+  check, no version check, no extras warning; the first line names the Python the `.venv` runs; the record unchanged);
+  `create_venv.py` (no list read; any Python, said); `src/research/package_list.py` (`read_list` takes the new form, or
+  an older two-key list as its names; `differences` names only a required package not installed; `NOT_ON_LIST` and
+  `TOOLING` gone); `src/research_command.py` (W6 for a missing required package only); `deploy/release_tools.py`
+  (refuses for a missing required package; the extras warning gone); `installer/receiver.py` (the Python reader and
+  `python_wanted` gone; the pause's step 2 "Install Python on this PC if it is not there"; the extras plumbing gone);
+  `installer/copying.py` (the same plumbing gone, every caller); `installer/release_check.py` and the two start files
+  (`MINIMUM_PYTHON` and its refusals gone); the root and start `.bat` files' comments and messages. The probe of a
+  `.venv`'s actual versions, the job log's record and the comparison tool's report unchanged.
+- **Tests:** the three affected modules rewritten to both sides (another Python, other versions and extra packages
+  never refuse, warn or pause; a required package missing still does; an older list read as names; the words);
+  **the whole cloud suite: 1336 tests, OK (5 skipped), 636 s.** No Windows suite (RAT-170's acceptance).
+- **Documents:** the manual (section 5's list, remaking a `.venv`, "Changing Python, or upgrading packages"; section
+  9's W6; Appendix A's exit tables and command help; section 11.2's pause); the amendment
+  `exchange/Claude_RAT170_Amendment_No_Prescribed_Versions_v0_1_20261213.md` (REQ-21 replaced whole; how the frame, S1,
+  S6 and S7 are read; it governs where they differ); the index in force
+  `doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT170.md`; R-036 updated.
+- **What follows from it, as ratified:** `package_list.py` and `research_command.py` lie under `src\`, so the engine's
+  fingerprint moves and each tree's next ordinary job recalculates once.
+- Next: the reviewer reads the commit; the owner flags INFRA (`Make_Installable.bat INFRA`) and makes a release, on his
+  go; DEV's ordinary job (its `.venv` untouched) recalculates, with one comparison against the backup taken before
+  it; QA and PROD installed; then Python 3.15.3 by his own steps.
+- Next numbers: EX_334 (Claude's); entry 1100; RAT-171; task T052.

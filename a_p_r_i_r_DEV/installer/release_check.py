@@ -12,8 +12,8 @@ What this file is for
     CRCs; it is not independent of the release (code from the release necessarily runs to check it); and a whole
     release that is wrong but consistent with itself could pass. That is the risk choice of RAT-164.
 
-    It also holds the two other checks a start program makes first: that the Python running is one this code
-    supports (MINIMUM_PYTHON), and that the release folder and a target do not contain each other.
+    It also holds the other check a start program makes first: that the release folder and a target do not contain
+    each other. (No Python version is checked: RAT-170.)
 
 Which part of the design it carries out
     exchange/Claude_Integrated_Design_S7_Release_Receiver_Checklists_v0_7_r2_20261212.md section 2 (steps 1 to 3)
@@ -35,7 +35,6 @@ import json
 import os
 import re
 import stat
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -45,9 +44,6 @@ from research.settings import inside
 from research.variant_folders import find_variants
 from research.windows_text import TextRefused, text_of
 
-# The oldest Python this code runs on (it uses the forms of Python 3.12). The exact listed version matters only for
-# a target's .venv (S7 section 3 step 4).
-MINIMUM_PYTHON = (3, 12)
 # A method's name in RELEASE.json, as the project's methods are named (family/variant).
 METHOD_PATTERN = re.compile(r'E_\d{3}/[A-Z0-9_]{3,96}\Z')
 # A fingerprint: 64 hexadecimal characters, lower case.
@@ -94,15 +90,6 @@ def refusal(release_root: Path, what: str) -> ReleaseRefused:
     return ReleaseRefused(f'THE RELEASE IS REFUSED ({release_root}): {what}. Nothing of any tree has been read or '
                           f'changed. Delete the unpacked folder and unpack the ZIP again (tar -xf), or use another '
                           f'release.')
-
-
-def python_problem() -> str | None:
-    """The words to say if the Python running is older than this code supports, or None if it is fine."""
-    if sys.version_info[:2] >= MINIMUM_PYTHON:
-        return None
-    return (f'this program needs Python {".".join(map(str, MINIMUM_PYTHON))} or later, but the Python running is '
-            f'{".".join(map(str, sys.version_info[:3]))}. Install the Python the release\'s list names, then run it '
-            f'again. Nothing was touched.')
 
 
 def contain_each_other(first: Path, second: Path) -> bool:

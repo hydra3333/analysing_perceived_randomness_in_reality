@@ -16,6 +16,6 @@ echo REFUSED: Install_Release.py beside this file is missing. Delete the unpacke
 echo The steps of the whole operation: the manual (OPERATIONS_MANUAL.md), section 11.2. 1>&2
 exit /b 2
 :no_python
-echo REFUSED: no Python was found ("python"). Install the Python version the release's list names first. 1>&2
+echo REFUSED: no Python was found ("python"). Install Python first. 1>&2
 echo The steps of the whole operation: the manual (OPERATIONS_MANUAL.md), section 11.2. 1>&2
 exit /b 2

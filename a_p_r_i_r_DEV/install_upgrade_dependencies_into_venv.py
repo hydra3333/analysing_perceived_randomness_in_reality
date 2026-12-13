@@ -1,18 +1,17 @@
-r"""install_upgrade_dependencies_into_venv.bat's program: brings this tree's .venv to the one exact list.
+r"""install_upgrade_dependencies_into_venv.bat's program: gives this tree's .venv the packages the project requires.
 
 What it is for
-    The integrated design, S6 section 4 (REQ-21; the owner's short list, decision log entry 836): one list names the
-    exact Python version and the exact version of every package the project and its tests use, with those they
-    bring in. This program installs exactly that list into the tree's own .venv, ready-made packages only, on every
-    PC; then checks that the .venv is at the list (its Python the listed version, every listed package at its
-    listed version, nothing inconsistent) and reports a failed install, a missing or wrong listed package, another
-    Python or an inconsistency as a failure, never as done. A package installed but not on the list is named as a
-    warning only and is not a failure; nothing removes it (the owner, decision log entry 1036, L2; RAT-167).
-    Running it again brings a tree back to the list. With VERIFY it installs nothing and reports whether the tree's
-    .venv is at the list. Each run writes
-    its plain record of what is installed, as before, in transitory_data\dependency_snapshots.
+    The integrated design, S6 section 4 (REQ-21, as RAT-170 made it): one list names the packages the project
+    requires directly, without versions (the owner's short list); pip brings what they need. This program installs
+    them into the tree's own .venv, ready-made packages only, with pip's ordinary resolution; then checks that every
+    required package is installed and that pip finds the environment consistent (pip check), and reports a failed
+    install, a required package missing or an inconsistency as a failure, never as done. No Python version and no
+    package version is prescribed, compared or warned of (the owner's direction, RAT-170): which Python and which
+    versions a tree uses are the owner's choice. Each run writes its plain record of what is installed (the Python,
+    the interpreter, pip's list) in transitory_data\dependency_snapshots, for provenance only.
 
-    Only the owner runs it. Upgrading is deliberate: DEV changes THE_LIST below, tests, and releases it.
+    Only the owner runs it. A Python change is his own step: install the Python, delete the tree's .venv, run
+    create_venv.bat and then this script. A package upgrade is this script run again.
 
     It needs nothing of the tree but its .venv and this file, so that a fresh tree can be given its environment
     before its software (S7). Other programs read THE_LIST as data from this file's text, never by running it
@@ -20,67 +19,37 @@ What it is for
 
 Usage
     install_upgrade_dependencies_into_venv.bat [INSTALL_UPGRADE | INSTALL | UPGRADE | VERIFY]
-    No word, or any of the first three (today's three names for one operation): bring the tree to the list.
+    No word, INSTALL_UPGRADE or UPGRADE: install the required packages that are missing and upgrade those installed
+    (pip install --upgrade). INSTALL: install those missing, upgrading none (pip may still change a package it
+    brings in, if its resolution needs it). VERIFY: install nothing; check, and write the record.
 
 Exit codes
-    0 the .venv is at the list (an extra package only warned of); 1 it is not (each difference named); 2 refused
-    before anything was done
-    (a word it does not know; not run by this tree's own .venv Python).
+    0 every required package installed and pip check passes; 1 not (each fault named); 2 refused before anything was
+    done (a word it does not know; not run by this tree's own .venv Python).
 """
-import ast
 import hashlib
 import os
-import platform
 import re
 import subprocess
 import sys
 from datetime import datetime
 from importlib import metadata
 from pathlib import Path
-
-# THE LIST: the exact Python version, and the exact version of every package the project and its tests use, with
-# those they bring in. The first list is the owner's short list (numpy, scipy, selenium, xlsxwriter; and
-# threadpoolctl, which the kept processor probe uses), each at the version DEV's environment held when this was
-# built (DEV's job log of 9 December 2026). One plain literal: other programs read it as data.
-THE_LIST = {
-    'python': '3.15.2',
-    'packages': {
-        'attrs': '26.1.0',
-        'certifi': '2026.11.20',
-        'cffi': '2.1.1',
-        'h11': '0.16.0',
-        'idna': '3.20',
-        'numpy': '2.5.5',
-        'outcome': '1.3.0.post0',
-        'pycparser': '3.12',
-        'PySocks': '1.7.1',
-        'scipy': '1.18.1',
-        'selenium': '4.54.0',
-        'sniffio': '1.3.1',
-        'sortedcontainers': '2.4.0',
-        'threadpoolctl': '3.8.0',
-        'trio': '0.35.0',
-        'trio-websocket': '0.12.2',
-        'typing_extensions': '4.16.0',
-        'urllib3': '2.8.0',
-        'websocket-client': '1.9.2',
-        'wsproto': '1.3.2',
-        'xlsxwriter': '3.3.4',
-    },
-}
-# The words: those that bring the tree to the list (today's three names for one operation), and the check alone.
-WORDS_INSTALL, WORD_VERIFY = ('INSTALL_UPGRADE', 'INSTALL', 'UPGRADE'), 'VERIFY'
-# The one package a new .venv brings with it that is neither on the list nor a difference: pip itself (Python's
-# venv installs only pip). Anything else installed and not on the list is named as a warning (RAT-167, L2).
-TOOLING = ('pip',)
-# How a package installed but not on the list is named: a warning, never a failure.
-NOT_ON_LIST = 'installed, not on the list'
 # The tree: the folder this file lies in; its environment; where each run's record is written.
 TREE = Path(__file__).resolve().parent
 VENV = TREE / '.venv'
 RECORDS = TREE / 'transitory_data' / 'dependency_snapshots'
 # The exit codes.
-EXIT_AT_LIST, EXIT_NOT_AT_LIST, EXIT_REFUSED = 0, 1, 2
+EXIT_READY, EXIT_NOT_READY, EXIT_REFUSED = 0, 1, 2
+# THE LIST: the packages the project and its tests require directly, without versions (the owner's short list:
+# numpy, scipy, selenium, xlsxwriter; and threadpoolctl, which the kept processor probe uses). Pip brings what they
+# need. One plain literal: other programs read it as data.
+THE_LIST = {
+    'packages': ['numpy', 'scipy', 'selenium', 'threadpoolctl', 'xlsxwriter'],
+}
+# The words: those that install and upgrade (no word means the first), the one that installs without upgrading, and
+# the check alone.
+WORDS_UPGRADE, WORD_INSTALL, WORD_VERIFY = ('INSTALL_UPGRADE', 'UPGRADE'), 'INSTALL', 'VERIFY'
 
 
 def say(text: str) -> None:
@@ -99,21 +68,10 @@ def installed() -> dict:
             if found.metadata['Name']}
 
 
-def differences(the_list: dict, found: dict, python: str) -> list:
-    """Each way in which an environment differs from the list, in plain words, for example
-    ['numpy 2.5.5: 2.5.3 is installed', 'selenium 4.54.0: not installed', 'pandas 3.1.1: installed, not on the
-    list']; [] if none.
-    found: {canonical name: version}, as installed() gives it.  python: the version running, for example '3.15.2'."""
-    lines = [] if python == the_list['python'] else [f'Python {the_list["python"]}: this environment runs {python}']
-    for name, version in sorted(the_list['packages'].items(), key=lambda item: canonical(item[0])):
-        have = found.get(canonical(name))
-        if have is None:
-            lines.append(f'{name} {version}: not installed')
-        elif have != version:
-            lines.append(f'{name} {version}: {have} is installed')
-    listed = {canonical(name) for name in the_list['packages']} | set(TOOLING)
-    lines += [f'{name} {found[name]}: {NOT_ON_LIST}' for name in sorted(found) if name not in listed]
-    return lines
+def missing(the_list: dict, found: dict) -> list:
+    """Each required package not installed, in plain words, for example ['scipy: not installed']; [] if none.
+    found: {canonical name: version}, as installed() gives it. No version is compared."""
+    return [f'{name}: not installed' for name in the_list['packages'] if canonical(name) not in found]
 
 
 def same_folder(one, other) -> bool:
@@ -135,36 +93,28 @@ def write_record(mode: str, found_freeze: str) -> Path:
 
 
 def main(arguments: list) -> int:
-    """Bring this tree's .venv to the list, or (VERIFY) only check it. arguments: what the owner typed.
+    """Give this tree's .venv the required packages, or (VERIFY) only check it. arguments: what the owner typed.
     Returns an exit code (see the module's text)."""
     words = [word.upper() for word in arguments]
-    if len(words) > 1 or (words and words[0] not in WORDS_INSTALL + (WORD_VERIFY,)):
+    if len(words) > 1 or (words and words[0] not in WORDS_UPGRADE + (WORD_INSTALL, WORD_VERIFY)):
         say('Usage: install_upgrade_dependencies_into_venv.bat [INSTALL_UPGRADE | INSTALL | UPGRADE | VERIFY]')
         return EXIT_REFUSED
     if not same_folder(sys.prefix, VENV):
         say('ERROR: this program must be run by this tree\'s own .venv Python (start it with '
             'install_upgrade_dependencies_into_venv.bat). Nothing was installed.')
         return EXIT_REFUSED
-    mode = WORD_VERIFY if words == [WORD_VERIFY] else 'INSTALL_UPGRADE'
-    say(f'Mode: {mode}. The list: Python {THE_LIST["python"]} and {len(THE_LIST["packages"])} packages, '
-        f'ready-made packages only.')
+    mode = words[0] if words and words[0] in (WORD_INSTALL, WORD_VERIFY) else 'INSTALL_UPGRADE'
+    say(f'Mode: {mode}. The list: {", ".join(THE_LIST["packages"])}, ready-made packages only. This .venv runs '
+        f'Python {sys.version.split()[0]}.')
     failed = []
     if mode != WORD_VERIFY:
-        if platform.python_version() != THE_LIST['python']:
-            say(f'ERROR: this .venv runs Python {platform.python_version()}, but the list needs '
-                f'{THE_LIST["python"]}. Nothing was installed: make the .venv again with create_venv.bat, using '
-                f'Python {THE_LIST["python"]}.')
-            return EXIT_NOT_AT_LIST
-        pins = [f'{name}=={version}' for name, version in sorted(THE_LIST['packages'].items())]
-        say('Installing exactly the list ...')
-        code = subprocess.call([sys.executable, '-m', 'pip', 'install', '--only-binary=:all:', '--upgrade', *pins])
+        say('Installing the required packages' + (' and upgrading them ...' if mode != WORD_INSTALL else ' ...'))
+        code = subprocess.call([sys.executable, '-m', 'pip', 'install', '--only-binary=:all:',
+                                *(['--upgrade'] if mode != WORD_INSTALL else []), *THE_LIST['packages']])
         if code:
-            failed.append(f'pip ended with exit code {code}: the list was not installed whole (see pip\'s words '
-                          f'above)')
-    found = installed()
-    found_differences = differences(THE_LIST, found, platform.python_version())
-    extra = [line for line in found_differences if line.endswith(NOT_ON_LIST)]
-    failed += [line for line in found_differences if not line.endswith(NOT_ON_LIST)]
+            failed.append(f'pip ended with exit code {code}: the required packages were not installed whole (see '
+                          f'pip\'s words above)')
+    failed += missing(THE_LIST, installed())
     check = subprocess.run([sys.executable, '-m', 'pip', 'check'], capture_output=True, text=True)
     if check.returncode:
         failed += [f'inconsistent: {line}' for line in check.stdout.splitlines() if line.strip()] or [
@@ -178,18 +128,14 @@ def main(arguments: list) -> int:
         say(f'Record of what is installed: {record.relative_to(TREE)}')
     except OSError as fault:
         failed.append(f'the record of what is installed could not be written ({type(fault).__name__}: {fault})')
-    for line in extra:
-        say(f'WARNING: {line} (a warning only: it is not removed; to remove it, delete the .venv folder, '
-            f'then run create_venv.bat and this script)')
     for line in failed:
         say(f'DIFFERENT: {line}')
     if failed:
-        say(f'NOT AT THE LIST: {len(failed)} difference(s), named above. This is a failure, not done. Run this '
-            f'script again (without VERIFY) to bring the tree to the list.')
-        return EXIT_NOT_AT_LIST
-    say('SUCCESS: this .venv is at the list.' + (f' {len(extra)} package(s) not on the list, warned of above.'
-                                                  if extra else ''))
-    return EXIT_AT_LIST
+        say(f'NOT READY: {len(failed)} fault(s), named above. This is a failure, not done. Run this script again '
+            f'(without VERIFY).')
+        return EXIT_NOT_READY
+    say('SUCCESS: this .venv is at the list.')
+    return EXIT_READY
 
 
 if __name__ == '__main__':

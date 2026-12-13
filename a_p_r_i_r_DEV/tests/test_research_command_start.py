@@ -96,27 +96,31 @@ class TheStart(fx.JobCase):
         self.assertEqual(code, 5, said)
         self.assertTrue(lock.exists(), 'EXIT_LOCK_KEPT keeps the lock even with no mark in it')
 
-    def test_each_environment_difference_is_warned_at_once_and_again_at_the_end(self):
+    def test_each_missing_required_package_is_warned_at_once_and_again_at_the_end_and_nothing_else_is(self):
+        # S1 step 5 as RAT-170 made it: only a required package that is not installed is warned of; another Python,
+        # another version and a package not on the list are not.
         tree = fx.make_tree(self.root / 'd')
         (tree / package_list.LIST_FILE_NAME).write_text(
-            f"THE_LIST = {{'python': '{sys.version.split()[0]}', 'packages': {{'no-such-package-zz': '1.0'}}}}\n",
-            encoding='ascii')
+            "THE_LIST = {'packages': ['no-such-package-zz']}\n", encoding='ascii')
         with mock.patch.object(package_list, 'installed', lambda: {'pip': '26.0'}):
             code, said, started = self.run_command(tree, 'update')
         self.assertEqual(code, 0, said)
         self.assertEqual(len(started), 1)
-        warning = ('WARNING W6: the environment differs from the list in install_upgrade_dependencies_into_venv.py: '
-                   'no-such-package-zz 1.0: not installed. Bring it to the list with '
-                   'install_upgrade_dependencies_into_venv.bat.')
+        warning = ('WARNING W6: a package the list in install_upgrade_dependencies_into_venv.py requires is missing: '
+                   'no-such-package-zz: not installed. Install it with install_upgrade_dependencies_into_venv.bat.')
         self.assertEqual((said[0], said[-1]), (warning, warning), said)
         self.assertEqual(said.count(warning), 2)
-        with mock.patch.object(package_list, 'installed', lambda: {'pip': '26.0', 'no-such-package-zz': '1.0',
+        with mock.patch.object(package_list, 'installed', lambda: {'pip': '26.0', 'no-such-package-zz': '0.0.1',
                                                                     'pandas': '3.1.1'}):
             code, said, started = self.run_command(tree, 'update')
         self.assertEqual(code, 0, said)
-        self.assertTrue(said[0].startswith('WARNING W6: the environment differs from the list in '
-                                           'install_upgrade_dependencies_into_venv.py: pandas 3.1.1: installed, not '
-                                           'on the list. Only making .venv again removes it'), said)
+        self.assertFalse(any('W6' in line for line in said), said)
+        (tree / package_list.LIST_FILE_NAME).write_text(      # an older list: read as its names, its versions ignored
+            "THE_LIST = {'python': '0.1.0', 'packages': {'no-such-package-zz': '9.9'}}\n", encoding='ascii')
+        with mock.patch.object(package_list, 'installed', lambda: {'pip': '26.0', 'no-such-package-zz': '0.0.1'}):
+            code, said, started = self.run_command(tree, 'update')
+        self.assertEqual(code, 0, said)
+        self.assertFalse(any('W6' in line for line in said), said)
         (tree / package_list.LIST_FILE_NAME).unlink()
         code, said, started = self.run_command(tree, 'update')
         self.assertEqual(code, 0, said)

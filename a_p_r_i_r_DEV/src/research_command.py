@@ -16,8 +16,8 @@ Which part of the scheme it carries out
     folders are its own); 2, the Python running is the tree's own environment; 3, the tree's lock, taken here and
     held to the command's end (the command works under it with its key, as a job started by an installing command
     does; a research job started with --under-lock borrows that command's lock instead); 4, in a QA or a PROD, the installed software against its record (a STOP if it differs; in
-    DEV, today's checks); 5, the environment against the one exact list in the tree's own dependency script, each
-    difference a warning (W6); 6, the master file of game definitions, so that a missing or faulty file is refused
+    DEV, today's checks); 5, the environment against the list of required packages in the tree's own dependency
+    script, each one missing a warning (W6; no version compared, RAT-170); 6, the master file of game definitions, so that a missing or faulty file is refused
     in one plain line and not by a traceback (RAT-157 section 3.2). A refusal or a STOP ends the command with exit
     code 2 before any work of its own; the warnings are said at once and again at the end of the run. A backup
     makes steps 1 to 3 only: a fault in the software, the environment or the definitions never prevents one, since
@@ -94,19 +94,16 @@ def installed_refusal(role: str) -> str | None:
 
 
 def environment_warnings() -> list:
-    """S1 step 5: this Python and its packages against the one exact list in the tree's own dependency script,
-    read as data. Returns the warnings (W6), one for each difference, or one naming a list that cannot be read; []
-    if the environment is exactly the list's."""
-    from research.package_list import LIST_FILE_NAME, NOT_ON_LIST, ListUnreadable, differences, read_list
+    """S1 step 5: this environment against the list of required packages in the tree's own dependency script, read
+    as data (RAT-170: no Python or package version is compared). Returns the warnings (W6), one for each required
+    package not installed, or one naming a list that cannot be read; [] if every required package is installed."""
+    from research.package_list import LIST_FILE_NAME, ListUnreadable, differences, read_list
     try:
         the_list = read_list(TREE_ROOT / LIST_FILE_NAME)
     except ListUnreadable as fault:
         return [f'{W6}the environment was not checked: {fault}']
-    return [f'{W6}the environment differs from the list in {LIST_FILE_NAME}: {line}. '
-            + ('Only making .venv again removes it (delete the .venv folder, then create_venv.bat and '
-               'install_upgrade_dependencies_into_venv.bat).' if line.endswith(NOT_ON_LIST) else
-               'Bring it to the list with install_upgrade_dependencies_into_venv.bat.')
-            for line in differences(the_list)]
+    return [f'{W6}a package the list in {LIST_FILE_NAME} requires is missing: {line}. Install it with '
+            'install_upgrade_dependencies_into_venv.bat.' for line in differences(the_list)]
 
 
 def definitions_refusal() -> str | None:

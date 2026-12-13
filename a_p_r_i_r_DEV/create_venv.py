@@ -1,53 +1,36 @@
-r"""create_venv.bat's program: makes this tree's .venv with this PC's Python, if that is the version the list
-names (the integrated design, S6 section 4; REQ-21).
+r"""create_venv.bat's program: makes this tree's .venv with this PC's Python (the integrated design, S6 section 4;
+REQ-21, as RAT-170 made it).
 
-create_venv.bat starts this file with this PC's own Python (the one Windows finds as "python"). It refuses,
-touching nothing, if that Python is not the version the list names, and says which is needed; it never
-overwrites, deletes or repairs a .venv that is there (a complete one is left as it is; one that is not complete is
-named for the owner to inspect). The list is read as data from install_upgrade_dependencies_into_venv.py beside it,
-never by running it. It installs no package: that is install_upgrade_dependencies_into_venv.bat, next.
+create_venv.bat starts this file with this PC's own Python (the one Windows finds as "python"), and the .venv is made
+with that Python, whichever version it is: the owner chooses it (RAT-170: no version is prescribed); this script says
+which it used. It never overwrites, deletes or repairs a .venv that is there (a complete one is left as it is; one
+that is not complete is named for the owner to inspect). It installs no package: that is
+install_upgrade_dependencies_into_venv.bat, next.
 
 Exit codes (today's): 0 made, or already there and complete; 2 a .venv is there but not complete; 3 another
 environment is active; 5 making it failed; 6 the new environment's Python is not its own; 7 pip is missing from it;
-8 usage; 9 this PC's Python is not the version the list names, or the list cannot be read.
+8 usage.
 """
-import ast
 import os
-import platform
 import subprocess
 import sys
 import venv
 from pathlib import Path
 
-# The tree: the folder this file lies in; its environment; the file whose list names the Python version.
+# The tree: the folder this file lies in; its environment.
 TREE = Path(__file__).resolve().parent
 VENV = TREE / '.venv'
-LIST_FILE = TREE / 'install_upgrade_dependencies_into_venv.py'
 # Where an environment keeps its Python and its activation script (Windows; elsewhere for the tests).
 SCRIPTS = VENV / ('Scripts' if os.name == 'nt' else 'bin')
 PYTHON = SCRIPTS / ('python.exe' if os.name == 'nt' else 'python')
 ACTIVATE = SCRIPTS / ('activate.bat' if os.name == 'nt' else 'activate')
-# The exit codes (today's numbers, and 9).
-EXIT_MADE, EXIT_INCOMPLETE, EXIT_ACTIVE, EXIT_FAILED, EXIT_NOT_OWN, EXIT_NO_PIP, EXIT_USAGE, EXIT_WRONG_PYTHON = (
-    0, 2, 3, 5, 6, 7, 8, 9)
+# The exit codes (today's numbers).
+EXIT_MADE, EXIT_INCOMPLETE, EXIT_ACTIVE, EXIT_FAILED, EXIT_NOT_OWN, EXIT_NO_PIP, EXIT_USAGE = 0, 2, 3, 5, 6, 7, 8
 
 
 def say(text: str) -> None:
     """One line for the owner, marked as this script's."""
     print(f'[VENV] {text}', flush=True)
-
-
-def listed_python(path: Path) -> str:
-    """The Python version the list names, read from the dependency script's text as data (its THE_LIST literal),
-    for example '3.15.2'. Raises ValueError if the file or its list cannot be read so."""
-    tree = ast.parse(path.read_bytes().decode('ascii'), str(path))
-    for statement in tree.body:
-        if (isinstance(statement, ast.Assign) and len(statement.targets) == 1
-                and isinstance(statement.targets[0], ast.Name) and statement.targets[0].id == 'THE_LIST'):
-            value = ast.literal_eval(statement.value)
-            if type(value) is dict and type(value.get('python')) is str:
-                return value['python']
-    raise ValueError(f'{path.name} holds no list of the form THE_LIST = {{"python": ..., "packages": ...}}')
 
 
 def main(arguments: list) -> int:
@@ -65,16 +48,7 @@ def main(arguments: list) -> int:
         say('ERROR: .venv is there but is not a complete environment. Nothing was changed: this script never '
             'overwrites or deletes it. Inspect it, or delete it yourself and run this script again.')
         return EXIT_INCOMPLETE
-    try:
-        needed = listed_python(LIST_FILE)
-    except (OSError, ValueError, SyntaxError) as fault:
-        say(f'ERROR: the list cannot be read ({type(fault).__name__}: {fault}). Nothing was made.')
-        return EXIT_WRONG_PYTHON
-    if platform.python_version() != needed:
-        say(f'ERROR: this PC\'s Python is {platform.python_version()} ({sys.executable}), but the list needs Python '
-            f'{needed}. Nothing was made. Install Python {needed} and run this script again.')
-        return EXIT_WRONG_PYTHON
-    say(f'Making .venv beside this script with Python {needed} ...')
+    say(f'Making .venv beside this script with Python {sys.version.split()[0]} ({sys.executable}) ...')
     try:
         venv.create(VENV, with_pip=True)
     except Exception as fault:                          # whatever venv or ensurepip raises: said, never hidden

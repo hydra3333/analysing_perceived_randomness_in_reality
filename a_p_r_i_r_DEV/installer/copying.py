@@ -403,7 +403,6 @@ def copy_stage_one(release, zip_path: Path, folder: Path, scope: str, show: bool
 def copy_from_staged(release, staged: Path, zip_path: Path, folder: Path, scope: str, show: bool, older: bool,
                      moment, say, ask, backup, hand_over) -> int:
     """Stage 1's checks of a copy on its extraction, then the pause or the hand-over (see copy_stage_one)."""
-    warnings = []
     try:
         target, source_role = source_and_target(staged, folder, scope)
         problems = software_record_problems(staged) if scope in (SOFTWARE, BOTH) else []
@@ -415,16 +414,16 @@ def copy_from_staged(release, staged: Path, zip_path: Path, folder: Path, scope:
             if target.record:
                 lines += receiver.check_older(target.record, receiver.last_applied(record_of_backup(staged)), older,
                                               'software')
-            reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask, warnings)
+            reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask)
         else:
-            problem = data_target_problem(target, ask, warnings)
+            problem = data_target_problem(target, ask)
             if problem:
                 raise Refused(f'{target.folder} cannot run its own job afterwards: {problem}. A copy of data alone '
                               f'never pauses. Nothing was changed.')
     except (Refused, OSError) as fault:
         say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
         return EXIT_REFUSED
-    for line in lines + warnings:
+    for line in lines:
         say(line)
     if not reasons:
         say(f'The target\'s environment is ready: stage 2 runs on its own Python '
@@ -434,9 +433,8 @@ def copy_from_staged(release, staged: Path, zip_path: Path, folder: Path, scope:
     if show:
         say('Shown only (--show): nothing was written.')
         return EXIT_DONE
-    return receiver.pause_for_environment(staged, target, reasons, staged / package_list.LIST_FILE_NAME,
-                                          f'copy of {scope} from {Path(zip_path).name}', 'Copy_From_Backup.bat',
-                                          moment, say, backup)
+    return receiver.pause_for_environment(staged, target, reasons, f'copy of {scope} from {Path(zip_path).name}',
+                                          'Copy_From_Backup.bat', moment, say, backup)
 
 
 def copy_from_backup(release, staged: str, zip_path: Path, folder: Path, scope: str, show: bool, older: bool,
@@ -497,18 +495,17 @@ def plan_copy(staged: Path, folder: Path, scope: str, older: bool, ask, holding_
     if old and not older:
         raise Refused('the backup\'s data is older than the tree\'s: ' + '; '.join(old) + '. Nothing was changed. If '
                       'you mean it, run the same command again with --older.')
-    warnings = []
     if scope in (SOFTWARE, BOTH):
-        reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask, warnings)
+        reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask)
         if reasons:
             raise Refused(('under the lock, ' if holding_lock else '') + 'stage 2 finds the environment not ready ('
                           + '; '.join(reasons) + '). It never pauses: run the same command again with the start '
                           'program, whose stage 1 makes the pause. Nothing was changed.')
     else:
-        problem = data_target_problem(target, ask, warnings)
+        problem = data_target_problem(target, ask)
         if problem:
             raise Refused(f'{target.folder} cannot run its own job afterwards: {problem}. Nothing was changed.')
-    return target, warnings + lines + plan_lines(staged, target, scope)
+    return target, lines + plan_lines(staged, target, scope)
 
 
 def source_and_target(staged: Path, folder: Path, scope: str, holding_lock: bool = False) -> tuple:
@@ -548,11 +545,11 @@ def dev_target(folder: Path, fault: Refused, holding_lock: bool = False):
     return receiver.Target(folder, 'DEV', ESTABLISHED, settings=settings)
 
 
-def data_target_problem(target, ask, warnings: list | None = None) -> str | None:
+def data_target_problem(target, ask) -> str | None:
     """Why the target of a copy of data could not run its own job afterwards (S7 section 5), or None: in a QA or a
-    PROD its software must match its installed record; in DEV its software must be there; its .venv must be at its
-    own list (RAT-167: a package not on the list is not a reason, only a warning, added to warnings); the remedy is
-    the tree's own environment scripts."""
+    PROD its software must match its installed record; in DEV its software must be there; its .venv must hold every
+    package its own list requires (no version is compared, RAT-170); the remedy is the tree's own environment
+    scripts."""
     if target.role == 'DEV':
         if not (target.folder / 'src' / 'research_command.py').is_file():
             return 'its software is not there'
@@ -562,13 +559,13 @@ def data_target_problem(target, ask, warnings: list | None = None) -> str | None
         except installed_record.SoftwareDiffers as fault:
             return str(fault)
     try:
-        reasons = receiver.environment_reasons(target, target.folder / package_list.LIST_FILE_NAME, ask, warnings)
+        reasons = receiver.environment_reasons(target, target.folder / package_list.LIST_FILE_NAME, ask)
     except Refused:
         return f'its own list ({package_list.LIST_FILE_NAME}) cannot be read'
     if reasons:
-        return ('its .venv is not at its own list (' + '; '.join(reasons) + '). Rebuild it with the tree\'s own '
-                'environment scripts: delete .venv, then create_venv.bat and '
-                'install_upgrade_dependencies_into_venv.bat')
+        return ('its .venv is not ready for its own list (' + '; '.join(reasons) + '). Run the tree\'s own '
+                'install_upgrade_dependencies_into_venv.bat, or make .venv again: delete .venv, then '
+                'create_venv.bat and install_upgrade_dependencies_into_venv.bat')
     return None
 
 

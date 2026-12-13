@@ -36,6 +36,8 @@ MOMENT = datetime(2026, 12, 12, 15, 30, 0)
 LATER = datetime(2026, 12, 13, 9, 0, 0)
 FAMILY = 'E_901'
 LIST_SOURCE = TREE_OF_THIS_FILE / package_list.LIST_FILE_NAME
+# Make_Release's own check of DEV's environment, kept before the cases stand it in for one that always passes.
+REAL_ENVIRONMENT_DIFFERENCES = release_tools.environment_differences
 
 
 def the_list() -> dict:
@@ -44,15 +46,15 @@ def the_list() -> dict:
 
 
 def environment_as_listed(python) -> tuple:
-    """A stand-in for asking a .venv: it answers exactly the list (version, {canonical name: version})."""
-    listed = the_list()
-    return listed['python'], {package_list.canonical(name): version for name, version in listed['packages'].items()}
+    """A stand-in for asking a .venv: it answers (version, {canonical name: version}) with every required package
+    installed, at a version the list never names (RAT-170: no version is compared)."""
+    return '3.15.2', {package_list.canonical(name): '1.0.0' for name in the_list()['packages']}
 
 
 def environment_otherwise(python) -> tuple:
-    """A stand-in for asking a .venv that holds an older numpy than the list names."""
+    """A stand-in for asking a .venv that lacks numpy, which the list requires."""
     version, packages = environment_as_listed(python)
-    return version, {**packages, 'numpy': '1.0.0'}
+    return version, {name: found for name, found in packages.items() if name != 'numpy'}
 
 
 class ReleaseCase(fx.JobCase):
@@ -207,30 +209,35 @@ class MakingARelease(ReleaseCase):
                 self.assertTrue(any('Make_Installable.bat INFRA' in line for line in said), said)
                 self.assertEqual(os.listdir(transfer), [])
 
-    def test_a_package_not_on_the_list_is_a_warning_and_the_release_is_made(self):
-        # S7 section 1 (RAT-167; the owner, entry 1036, L2): a package installed but not on DEV's list is said as a
-        # warning and does not stop a release.
+    def test_any_python_any_versions_and_extra_packages_never_stop_a_release_and_are_never_warned_of(self):
+        # RAT-170: Make_Release compares no Python or package version and names no extra package; with every required
+        # package installed (whatever its version, and with others beside it) the release is made, with no warning.
         dev = self.dev()
         said = []
         (self.root / 'transfer').mkdir()
-        with mock.patch.object(release_tools, 'environment_differences',
-                               lambda dev: ['pandas 3.1.1: installed, not on the list']):
+        found = {package_list.canonical(name): '0.0.1' for name in the_list()['packages']}
+        found['an-extra-package'] = '9.9'
+        with mock.patch.object(package_list, 'installed', lambda: found), \
+                mock.patch.object(release_tools, 'environment_differences', REAL_ENVIRONMENT_DIFFERENCES):
+            self.assertEqual(release_tools.environment_differences(dev), [])
             code = release_tools.make_release(settings.read_settings(dev), [str(self.root / 'transfer')], MOMENT,
                                               say=said.append)
         self.assertEqual(code, release_tools.EXIT_MADE, said)
-        self.assertIn("WARNING: DEV's environment: pandas 3.1.1: installed, not on the list (a warning only; it does "
-                      "not stop a release).", said)
+        self.assertFalse(any('WARNING' in line or 'environment' in line for line in said), said)
         self.assertEqual(len(os.listdir(self.root / 'transfer')), 1)
 
-    def test_an_environment_that_differs_from_devs_list_refuses(self):
+    def test_a_required_package_missing_from_devs_environment_refuses(self):
         dev = self.dev()
         said = []
         (self.root / 'transfer').mkdir()
-        with mock.patch.object(release_tools, 'environment_differences', lambda dev: ['numpy 2.5.5: 2.5.3']):
+        found = {package_list.canonical(name): '1.0' for name in the_list()['packages'] if name != 'scipy'}
+        with mock.patch.object(package_list, 'installed', lambda: found), \
+                mock.patch.object(release_tools, 'environment_differences', REAL_ENVIRONMENT_DIFFERENCES):
             code = release_tools.make_release(settings.read_settings(dev), [str(self.root / 'transfer')], MOMENT,
                                               say=said.append)
         self.assertEqual(code, release_tools.EXIT_REFUSED)
-        self.assertTrue(any('environment differs from its list: numpy' in line for line in said), said)
+        self.assertIn("REFUSED: DEV's environment lacks a package its list requires: scipy: not installed.", said)
+        self.assertEqual(os.listdir(self.root / 'transfer'), [])
 
     def test_a_release_is_never_written_over(self):
         dev = self.dev()
@@ -565,12 +572,14 @@ class InstallingARelease(ReleaseCase):
         self.assertEqual(code, 0, said)
         self.assertEqual(here.read_bytes(), before)
 
-    def test_an_environment_that_differs_from_the_arriving_list_pauses_with_instructions(self):
+    def test_a_venv_lacking_a_required_package_pauses_with_instructions_naming_no_python_version(self):
         release = self.release(self.dev())
         folder = self.fresh_tree(release)
         code, said = self.receive(release, folder, ask=environment_otherwise)
         self.assertEqual(code, receiver.EXIT_PAUSED, said)
-        self.assertTrue(any('the .venv differs from the list: numpy' in line for line in said), said)
+        self.assertTrue(any('the .venv lacks a package the list requires: numpy: not installed' in line
+                            for line in said), said)
+        self.assertIn('  2. Install Python on this PC if it is not there.', said)
         self.assertTrue(any('create_venv.bat, then install_upgrade_dependencies_into_venv.bat' in line
                             for line in said), said)
 
@@ -629,17 +638,18 @@ class InstallingARelease(ReleaseCase):
         self.assertFalse((folder / 'records' / 'TREE.lock').exists(), 'the lock is released')
         self.assertEqual(fx.files_under(folder), before)
 
-    def test_a_package_not_on_the_list_is_a_warning_and_never_a_pause(self):
+    def test_another_python_other_versions_and_an_extra_package_never_pause_and_are_never_warned_of(self):
+        # RAT-170: with every required package installed, a .venv on any Python, with any versions and with other
+        # packages beside them, takes the release without a pause or a warning.
         release = self.release(self.dev())
         folder = self.fresh_tree(release)
 
-        def with_an_extra(python):
-            version, packages = environment_as_listed(python)
-            return version, {**packages, 'an-extra-package': '1.0'}
-        code, said = self.receive(release, folder, ask=with_an_extra)
+        def otherwise_but_complete(python):
+            _, packages = environment_as_listed(python)
+            return '3.99.0', {**{name: '0.0.1' for name in packages}, 'an-extra-package': '1.0'}
+        code, said = self.receive(release, folder, ask=otherwise_but_complete)
         self.assertEqual(code, 0, said)
-        self.assertTrue(any(line.startswith('WARNING: the .venv holds an-extra-package') for line in said), said)
-        self.assertFalse(any('NOT FINISHED' in line for line in said), said)
+        self.assertFalse(any('WARNING' in line or 'NOT FINISHED' in line for line in said), said)
 
     def test_a_failure_after_a_change_keeps_the_lock_and_names_the_backup(self):
         dev = self.dev()
@@ -811,18 +821,18 @@ class CopyingFromABackup(ReleaseCase):
         self.assertFalse((qa / 'records' / 'TREE.lock').exists())
         self.assertEqual(self.jobs, [])
 
-    def test_a_copy_of_data_alone_warns_of_a_package_not_on_the_list(self):
+    def test_a_copy_of_data_alone_ignores_another_python_other_versions_and_an_extra_package(self):
         release = self.release(self.dev())
         _, zip_path = self.prod_with_work(release)
         qa = self.fresh_tree(release, role='QA', name='qa')
         fx.write_results(qa, GAME, fx.LAST_AT_START - 5)
 
-        def with_an_extra(python):
-            version, packages = environment_as_listed(python)
-            return version, {**packages, 'an-extra-package': '1.0'}
-        code, said = self.copy(release, zip_path, qa, 'data', ask=with_an_extra)
+        def otherwise_but_complete(python):
+            _, packages = environment_as_listed(python)
+            return '3.99.0', {**{name: '0.0.1' for name in packages}, 'an-extra-package': '1.0'}
+        code, said = self.copy(release, zip_path, qa, 'data', ask=otherwise_but_complete)
         self.assertEqual(code, 0, said)
-        self.assertTrue(any(line.startswith('WARNING: the .venv holds an-extra-package') for line in said), said)
+        self.assertFalse(any('WARNING' in line for line in said), said)
 
     def test_a_backups_facts_include_its_instance_last_draws_and_unknown_where_unreadable(self):
         release = self.release(self.dev())

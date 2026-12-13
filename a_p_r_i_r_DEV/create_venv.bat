@@ -1,6 +1,6 @@
 @echo off
 setlocal DisableDelayedExpansion
-rem Makes this tree's .venv with this PC's Python, if that is the version the list names (S6 section 4).
+rem Makes this tree's .venv with this PC's Python, whichever version the owner has installed (S6 section 4; RAT-170).
 rem Usage: create_venv.bat   (no words). It never overwrites or deletes a .venv; it installs no package.
 rem It starts create_venv.py, beside this file, with the Python Windows finds as "python"; on success it
 rem activates the new environment in this window (activate_venv.bat).
@@ -21,5 +21,5 @@ exit /b %ERRORLEVEL%
 echo [VENV] ERROR: create_venv.py beside this script is missing. 1>&2
 exit /b 2
 :no_python
-echo [VENV] ERROR: no Python was found ("python"). Install the Python version the list names first. 1>&2
+echo [VENV] ERROR: no Python was found ("python"). Install Python first. 1>&2
 exit /b 4
