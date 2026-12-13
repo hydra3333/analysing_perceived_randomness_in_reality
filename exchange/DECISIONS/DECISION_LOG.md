@@ -23589,3 +23589,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   start 5, installed record 5, reporting reports 33, game definitions 14: all OK.
 - Next: the reviewer's focused confirmation; then the acceptance run sheet on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1110; RAT-172; task T052.
+
+## 1110. 13 December 2026, 21:45 - RAT-171'S ACCEPTANCE RUN SHEET
+
+- **Written:** `exchange/Claude_RAT171_Acceptance_Run_Sheet_v0_1_20261213.md`: part D (DEV's backup; `git pull`; the
+  dependency BAT with `VERIFY`, its first real run, installing nothing; `git status` clean, proving `requirements.txt`
+  is written byte for byte as committed; the INFRA flag by name; the recalculation; the SAME comparison); on its own GO
+  after Claude's check, part R (a release; QA then PROD, each plan naming 2 removed) and part Q (in QA: no `.py` left;
+  `.venv` deleted; `create_venv.bat` leaving nothing active; the dependency BAT in full; an ordinary job with no
+  `REBUILD`). Old backups are deleted only by the owner, after the new ones exist. Differences: none.
+- Waiting on: the reviewer's focused confirmation of R171-B01 (entry 1109); the owner's GO for part D.
+- Next numbers: EX_334 (Claude's); entry 1111; RAT-172; task T052.
