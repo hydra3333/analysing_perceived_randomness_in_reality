@@ -23551,3 +23551,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Cost, as ratified:** `package_list.py` and `code_identity.py` lie under `src\`: one more recalculation per tree.
 - Next: the reviewer reads the commit; the owner's answer on difference 8; then the acceptance on his GO.
 - Next numbers: EX_334 (Claude's); entry 1108; RAT-172; task T052.
+
+## 1108. 13 December 2026, 21:35 - DIFFERENCE 8 OF RAT-171 APPROVED
+
+- **The owner asked (21:34)** about "by its full path", the design having done away with written-down paths. Claude's
+  answer: the BAT finds Python with `%~dp0.venv\Scripts\python.exe`, `%~dp0` being the folder the BAT lies in, worked
+  out at each run; no folder is written into the file, and every launcher does the same (`Run_Research.bat`: `set
+  "ROOT=%~dp0"`, `set "PY=%ROOT%.venv\Scripts\python.exe"`). "Full path" was the wrong phrase.
+- **The owner (21:35): "yes".** Difference 8 approved: the old program's `sys.prefix` check is not kept (the BAT can run
+  no Python but the `.venv` beside it).
+- Next: the reviewer reads `e3e6eab3` and `07a788a7`; then RAT-171's acceptance on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1109; RAT-172; task T052.
