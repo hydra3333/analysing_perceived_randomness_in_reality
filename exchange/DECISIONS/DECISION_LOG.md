@@ -23141,3 +23141,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   migrated") cannot then be met as written. Claude's recommendation and the options are put to him in the chat.
 - Next: the reviewer's review of the PROD run sheet and `.bat`; PROD; its acceptance; then Python 3.15.3 as decided.
 - Next numbers: EX_334 (Claude's); entry 1087; RAT-170; task T052.
+
+## 1087. 13 December 2026, 12:15 - THE PROD RUN SHEET v0.2 AND THE .BAT CORRECTED AFTER THE REVIEWER'S CONDITIONAL PASS
+
+- **The reviewer:** `exchange/ChatGPT_First_Install_PROD_Run_Sheet_v0_1_Review_20261213.md` (`4689d7d9`): CONDITIONAL
+  PASS; R1 supported (a read-only preflight, not a proof of P2 to P8); no rehearsal, software change, regression or
+  SAME proof; no further review cycle for these corrections alone; recommends the owner's GO once incorporated.
+- **Incorporated in `exchange/Claude_Install_New_PROD_20261213.bat`:** PROD-B01 (each `choice` answer captured at
+  once; only exit code 1, Y, goes on; N, Ctrl+C (0) or an error (255) stops); PROD-B02 (after P6 the dependency
+  script's exit code is gated first, then the return to the release folder is checked, its exit code and `%CD%`,
+  before the Python check and P7); every `cd /d`, `mkdir` and `ren` now captures its exit code at once after a
+  `(call )` reset (no reliance on `set` keeping it); P4's emptiness check `dir /b /a` (hidden entries count).
+- **Written:** `exchange/Claude_First_Install_PROD_Run_Sheet_v0_2_20261213.md` (v0.1 stays as history), with PROD-C01:
+  what the owner checks by eye at R1 and at R2's first prompt (the PC's Python, the release name, the five parts,
+  64 of 64, the old role and `[PROD]` `backup_root`); all eight settings lines before the second Y; only Y goes on;
+  the END line means the `.bat`'s gates passed, not the acceptance; after a STOP never simply rerun (the state looked
+  at first, the owner decides); the P3 row not presuming the rename failed.
+- Next: the owner's approval of R1 (the one item new in v0.1) and his GO; R1, then R2. Python 3.15.3's open point
+  (entry 1086) awaits his answer.
+- Next numbers: EX_334 (Claude's); entry 1088; RAT-170; task T052.
