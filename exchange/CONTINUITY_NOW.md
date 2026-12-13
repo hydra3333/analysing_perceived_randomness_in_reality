@@ -76,17 +76,17 @@ H-1 v87; the reviewer's H-2 next, then his coding GO for B2's rework).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v95** (ratified under RAT-153 as committed, entry 1084; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v95.md`
-  (SHA-256 `6eec87e433136e7374d9f6a7eb9fdbd0842d52c0224d64a9850b2afd9880d114`) and its blurb beside it
-  (SHA-256 `8b3864d813801bf3171ff5466f622527fc9b65363a5845693709c435e362bda1`).
-  H-1 v94 (entry 1069) and earlier are history.
-- **For the reviewer: H-2 v86** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `a6963b03`, recorded by Claude in entry 1084):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v86_20261213.md`
-  (SHA-256 `d73a1468328e269871306611c1b58ecbf60304b15b49ff807608eb146921891e`) and its blurb beside it
-  (SHA-256 `fa0240fbc055f35de30c803eb330b69436540c15dbc5643ad90465e4341c0a83`).
-  H-2 v85 and earlier are history, kept unchanged.
+- **For Claude: H-1 v96** (ratified under RAT-153 as committed, entry 1098; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v96.md`
+  (SHA-256 `7fda319431a85e6f2c85a9566870f15cd29d9d257ef68206d05ec73b652a1d0c`) and its blurb beside it
+  (SHA-256 `547d0d6baa50dda2c8af48500feecc4c02439d1a94f15ae11ba53e63e9ae7a7a`).
+  H-1 v95 (entry 1084) and earlier are history.
+- **For the reviewer: H-2 v87** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `5d4b5a99`, recorded by Claude in entry 1098):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v87_20261213.md`
+  (SHA-256 `4acb95caac7b018a4a53afe6ad1f513e625029185f880a6380028aad79a702d7`) and its blurb beside it
+  (SHA-256 `d28ef137a983325ca9efd96881fe97ba5b51d1b6c7a7bf50b16b6ecd93c9f2a5`).
+  H-2 v86 and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -121,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1098; RAT-171; task T052 (PROD accepted; RAT-170 versions change, 1097).
+Next: EX_334 (Claude's); entry 1099; RAT-171; task T052 (PROD accepted; RAT-170 coding; H-1 v96).

@@ -23356,3 +23356,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: his GO to code (asked in the chat); then targeted tests, the whole cloud suite, the reviewer's reading, an
   INFRA flag, a release, DEV's job with one comparison, QA and PROD installed.
 - Next numbers: EX_334 (Claude's); entry 1098; RAT-171; task T052.
+
+## 1098. 13 December 2026, 16:53 - THE OWNER'S GO TO CODE RAT-170; H-1 v96
+
+- **The owner (16:52): "go".** His GO to code RAT-170 (entry 1097) in DEV: on Python 3.15.2 with DEV's `.venv`
+  untouched; targeted tests and the whole cloud suite; the documents in force amended with a new index; the reviewer
+  reads the commit. Nothing runs on his PC until he flags INFRA and makes a release on his own go.
+- **Claude's handover refreshed** at PROD's acceptance (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v96.md`
+  (SHA-256 `7fda319431a85e6f2c85a9566870f15cd29d9d257ef68206d05ec73b652a1d0c`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v96_introductory_blurb.md`
+  (SHA-256 `547d0d6baa50dda2c8af48500feecc4c02439d1a94f15ae11ba53e63e9ae7a7a`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6 (PROD
+  done and accepted; RAT-170; Scheduled Tasks later; next), the handovers row (H-2 v87), the numbers, the blurb's
+  NOW. H-1 v95 is history. The continuity page now names the reviewer's H-2 v87 (`5d4b5a99`).
+- Next: RAT-170 coded and committed; the reviewer's reading.
+- Next numbers: EX_334 (Claude's); entry 1099; RAT-171; task T052.
