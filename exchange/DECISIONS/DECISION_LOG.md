@@ -24198,3 +24198,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's confirmation; RAT-174's operational acceptance by the owner; then, on his GO, a release of
   E_011, E_033 and E_037 into QA and PROD; Claude's handover refresh.
 - Next numbers: EX_334 (Claude's); entry 1139; RAT-175; task T052.
+
+## 1139. 14 December 2026, 10:27 - RAT-174 ACCEPTED; THE RELEASE DEFERRED; WHAT AWAITS RELEASE; H-1 v101
+
+- **The owner (10:26), in his words:** "yes to 1. 2 is deferred as we will release a bunch of accepted but not
+  implemented into QA or PROD later (please identify and list those yet to be released) . 3. yes now please".
+- **So:** (1) **RAT-174 accepted operationally** (E_033's verify route optimised; science unchanged; entry 1138);
+  (2) **the release into QA and PROD deferred** to a later batch; (3) Claude's handover refreshed now.
+- **Accepted in DEV and not yet in QA or PROD** (every change to `a_p_r_i_r_DEV` since DEV's INFRA flag `31b17687`,
+  the release now installed; 7 commits, 34 files): `E_011` (`BOCPD_H52_V1`, `BOCPD_H208_V1`; RAT-172; `8afdf72`,
+  `33ccc93`); `E_033` (`HARMONIC_OWN_FULL_V1`, `_W104_V1`, `_W52_V1`; RAT-172 and RAT-174; `5436cae`, `33ccc93`,
+  `043de43`); `E_037` (`PARAM_SPLINE_M26_V1`, `_M52_V1`, `PSPLINE_END_W104_V1`, `PSPLINE_SLOPE_W104_V1`,
+  `PSPLINE_END_FULL_V1`, `PSPLINE_SLOPE_FULL_V1`; RAT-173; `5704593`); the tests
+  `tests/test_research_method_E_011_E_033.py` and `tests/test_research_method_E_037.py`; and
+  `method_template/README.md` step 7. **Before that release:** each of the 11 new variants' `I_AM_INSTALLABLE` flag
+  (`Make_Installable.bat`); the manual's Appendix B (64 to 75 variants) and its other batched edits; then a release
+  ZIP and its installs, each on the owner's GO.
+- **Claude's handover:** `doc/HANDOVER/Claude_Primary_Handover_H1_v101.md`
+  (SHA-256 `ee669105780195c28bfda21d25055de3fc26be2242cb22eaf3347a41a83e1793`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v101_introductory_blurb.md`
+  (SHA-256 `e3b5d09cbd84fe32913a72c7b8a7f1bd89836b3c9c77f25790fd8b8263cd2b1d`); ratified as committed (RAT-153):
+  H-1 v100 with section 6C (entries 1128 to 1139), the numbers corrected (the stale "next free RAT" fixed) and two
+  long lines wrapped. H-1 v100 is history.
+- Next numbers: EX_334 (Claude's); entry 1140; RAT-175; task T052.

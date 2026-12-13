@@ -15,6 +15,9 @@ and E_11 approved by the owner; Claude at about 12%; H-1 v99).
 
 ## For the owner: NOW
 
+- **14 December, 10:30 (entries 1128 to 1139): E_037 built, accepted and run in DEV; E_033's check optimised
+  (RAT-174, science unchanged, about 4x faster), accepted.** 75 methods in DEV. **Release of E_011, E_033 and E_037
+  into QA and PROD deferred** by you to a later batch (the list is in entry 1139). H-1 v101 written.
 - **14 December, 01:50 (entries 1122 to 1127): E_011 and E_033 ratified (RAT-172), built, reviewed (PASS) and run in
   DEV (69 methods);** not yet released to QA and PROD. **Next: the E_37 specification** (parametric spline and
   P-spline), on your GO. H-1 v100 written.
@@ -84,11 +87,11 @@ and E_11 approved by the owner; Claude at about 12%; H-1 v99).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v100** (H-1 v99 with section 6B; ratified under RAT-153 as committed, entry 1127; on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v100.md`
-  (SHA-256 `47d3541b26b944abae56fa57aac4a409f0fa1755c7c2b7bce5682e7cf178688f`) and its blurb beside it
-  (SHA-256 `399be7ad0d352b43565f30b594709fce3667754d92d5f462d8edb44ac63508de`).
-  H-1 v99 (entry 1118) and earlier are history.
+- **For Claude: H-1 v101** (H-1 v100 with section 6C; ratified under RAT-153 as committed, entry 1139; on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v101.md`
+  (SHA-256 `ee669105780195c28bfda21d25055de3fc26be2242cb22eaf3347a41a83e1793`) and its blurb beside it
+  (SHA-256 `e3b5d09cbd84fe32913a72c7b8a7f1bd89836b3c9c77f25790fd8b8263cd2b1d`).
+  H-1 v100 (entry 1127) and earlier are history.
 - **For the reviewer: H-2 v89** (its full refresh, written by the reviewer, ratified as committed under RAT-153; on
   main at `71731545` and `489973ce`, recorded by Claude in entry 1115):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v89_20261213.md`
@@ -126,4 +129,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1128; RAT-173; task T052 (RAT-172 1122; DEV ran E_011, E_033 1126; H-1 v100 1127).
+Next: EX_334 (Claude's); entry 1140; RAT-175; task T052 (E_037 1130 to 1134; RAT-174 1136 to 1139; H-1 v101 1139).
