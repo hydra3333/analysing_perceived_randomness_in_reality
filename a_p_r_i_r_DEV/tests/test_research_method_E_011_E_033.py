@@ -1,4 +1,4 @@
-"""Tests of E_11 (Change-Point Segmented Propensities) and, when it is built, E_33 (each number's own rhythm).
+"""Tests of E_11 (Change-Point Segmented Propensities) and E_33 (each number's own rhythm).
 
 Each test is named for the rule it proves; each rule has a planted fault that the test catches (decision log of the
 build). All on invented draws; no test reads real results or lets the real updater run.
@@ -6,6 +6,8 @@ build). All on invented draws; no test reads real results or lets the real updat
 
 Which of the project's own modules it uses
     E_011.core_v1                         the two routes, the prior and the indicator matrix
+    E_033.core_v1                         the two routes, the regressors and the variants
+    _shared.wave_fit_v1                   COSINE, to build the pattern P of the known answers (unchanged)
     diagnose (method_template/)           main(): the template's interface check of each variant, on invented draws
 
 What uses it
@@ -26,6 +28,8 @@ for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 's
 
 import diagnose                                             # noqa: E402  (after the path lines above)
 from E_011 import core_v1 as e11                            # noqa: E402
+from E_033 import core_v1 as e33                            # noqa: E402
+from _shared.wave_fit_v1 import COSINE                      # noqa: E402
 
 # The Powerball main barrel's prior (fair rate 1/5, strength 2): a0 = 2/5, b0 = 8/5.
 A0, B0 = 0.4, 1.6
@@ -95,7 +99,7 @@ class E11KnownAnswersAndRoutes(unittest.TestCase):
         first = e11.predictive_by_forward_recursion(one_number(history), 1.0 / 52.0, A0, B0)[0]
         self.assertAlmostEqual(first, float(exact), places=14)
 
-    def test_the_two_routes_agree_within_the_tolerance_on_a_long_invented_barrel(self):
+    def test_the_two_routes_agree_within_the_tolerance_on_long_independent_binary_histories(self):
         rows = numpy.zeros((452, 35))
         for draw in range(452):
             rows[draw, [(draw * 3 + step * 5) % 35 for step in range(7)]] = 1.0
@@ -123,12 +127,93 @@ class E11KnownAnswersAndRoutes(unittest.TestCase):
         self.assertEqual(e11.PRIOR_STRENGTH, 2.0)
 
 
+    def test_every_fair_rate_and_hazard_matches_exact_enumeration(self):
+        history = (0, 1, 0, 0, 1, 0, 0, 0, 1, 1)
+        for selected, numbers in ((7, 35), (1, 20), (7, 47)):
+            a0, b0 = e11.prior_of(selected / numbers)
+            exact_prior = (F(2 * selected, numbers), F(2 * (numbers - selected), numbers))
+            for hazard in (F(1, 52), F(1, 208)):
+                exact = enumerate_predictive(history, hazard, *exact_prior)
+                found = e11.predictive_by_forward_recursion(one_number(history), float(hazard), a0, b0)[0]
+                self.assertAlmostEqual(found, float(exact), places=13, msg=f'{selected} of {numbers}, {hazard}')
+
+    def test_an_earlier_draw_changes_the_score_and_identical_histories_tie_exactly(self):
+        rows = numpy.array([[1, 1, 0], [0, 0, 0], [1, 1, 1], [0, 0, 0]], dtype=float)
+        chances = e11.predictive_by_forward_recursion(rows, 1.0 / 52.0, A0, B0)
+        self.assertEqual(chances[0], chances[1])
+        changed = rows.copy()
+        changed[0, 1] = 0.0
+        self.assertNotEqual(e11.predictive_by_forward_recursion(changed, 1.0 / 52.0, A0, B0)[1], chances[1])
+
+    def test_a_non_finite_second_route_is_a_verify_refusal_not_a_crash(self):
+        def broken_route(history, hazard, a0, b0):
+            return numpy.full(history.shape[1], numpy.nan)
+        with self.assertRaises(ValueError):
+            e11.second_route_chances([[1, 2, 3, 4, 5, 6, 7]] * 3, 1, 35, 7, 1.0 / 52.0, broken_route)
+        with self.assertRaises(e11.MethodFailed):
+            e11.barrel_chances([[1, 2, 3, 4, 5, 6, 7]] * 3, 1, 35, 7, 1.0 / 52.0, broken_route)
+
+
 class E11InterfaceCheck(unittest.TestCase):
 
     def test_each_variant_passes_the_template_interface_check(self):
         for variant in ('BOCPD_H52_V1', 'BOCPD_H208_V1'):
             lines = []
             self.assertEqual(diagnose.main([f'E_011/{variant}'], say=lines.append), 0, '\n'.join(map(str, lines)))
+
+
+def one_number_lags(history):
+    """E_33's lags for one number from a 0/1 history indexed by lag - 1, for example [0, 1] -> {1: [2]}."""
+    return {1: [lag for lag in range(1, len(history) + 1) if history[lag - 1]]}
+
+
+# Specification section 6 for E_33: the pattern P (drawn at lag l exactly when COSINE[(26 l) mod 512] > 0) and the
+# pinned exact answers, worked by an independent exact least-squares solve.
+PATTERN = [1 if COSINE[(26 * lag) % 512] > 0 else 0 for lag in range(1, 106)]
+E33_KNOWN = (
+    ('alternating, last at lag 2', [1 if lag % 2 == 0 else 0 for lag in range(1, 105)], 104, 256, F(1, 2)),
+    ('alternating, last at lag 1', [1 if lag % 2 == 1 else 0 for lag in range(1, 105)], 104, 256, F(-1, 2)),
+    ('never drawn, 104', [0] * 104, 104, 10, F(0)),
+    ('never drawn, 52', [0] * 52, 52, 20, F(0)),
+    ('P, W104', PATTERN[:104], 104, 26, F(55976084600917637155500000, 87427372421440677476453563)),
+    ('P, W52', PATTERN[:52], 52, 26, F(10882591541470138982456500000, 17095609258883456084753043277)),
+    ('P lag 104 flipped, W104', PATTERN[:103] + [1 - PATTERN[103]], 104, 26,
+     F(55563753670223227618150000, 87427372421440677476453563)),
+    ('P, FULL over 105', PATTERN[:105], 105, 26, F(2308431571648826494103750000, 3596155600179600344083426987)),
+)
+
+
+class E33KnownAnswersAndRoutes(unittest.TestCase):
+
+    def test_both_routes_give_the_pinned_steps_and_exact_scores_of_section_6(self):
+        for name, history, span, step, score in E33_KNOWN:
+            for route in (e33.route_one, e33.route_two):
+                self.assertEqual(route(one_number_lags(history), span)[1], (step, score), f'{route.__name__} {name}')
+
+    def test_the_span_ignores_draws_outside_it(self):
+        flipped = PATTERN[:103] + [1 - PATTERN[103]]
+        self.assertEqual(e33.route_one(one_number_lags(flipped[:52]), 52),
+                         e33.route_one(one_number_lags(PATTERN[:52]), 52))
+
+    def test_the_nyquist_step_has_no_sine_and_steps_start_at_two_whole_periods(self):
+        self.assertIsNone(e33.regressors(256, 104)[1])
+        self.assertIsNotNone(e33.regressors(255, 104)[1])
+        self.assertEqual(min(e33.route_one(one_number_lags([0] * 104), 104)[1][0], 99), 10)
+
+    def test_equal_explained_sums_go_to_the_lowest_step(self):
+        self.assertEqual(e33.route_one(one_number_lags([1] * 104), 104)[1], (10, F(0)))
+
+    def test_the_variants_spans_and_minimums(self):
+        self.assertEqual([(v.span, v.minimum_earlier_draws) for v in e33.VARIANTS.values()],
+                         [(None, 104), (104, 104), (52, 52)])
+
+
+class E33InterfaceCheck(unittest.TestCase):
+
+    def test_each_variant_passes_the_template_interface_check(self):
+        for variant in ('HARMONIC_OWN_FULL_V1', 'HARMONIC_OWN_W104_V1', 'HARMONIC_OWN_W52_V1'):
+            lines = []
+            self.assertEqual(diagnose.main([f'E_033/{variant}'], say=lines.append), 0, '\n'.join(map(str, lines)))
 
 
 if __name__ == '__main__':

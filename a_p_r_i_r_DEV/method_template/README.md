@@ -73,7 +73,8 @@ never runs the results updater and makes no backup.
    the demonstration, naming the file and line), and `diagnose.py E_0nn/<VARIANT>`.
 7. **Commit it on `main` for the other AI's review.** The owner pulls only after the review passes: once pulled,
    DEV's next job computes the new method (its `I_AM_INSTALLABLE` flag only controls installing into QA and PROD,
-   not running in DEV). It reaches QA and PROD only through `Make_Installable.bat` and `Install.bat`.
+   not running in DEV). It reaches QA and PROD only through `Make_Installable.bat`, `Make_Release.bat` and
+   `Install_Release.bat` (operations manual section 11).
 
 Passing the generic cases and the interface check proves that the method works with the engine. Only its own
 known answers and an independent review prove its science.

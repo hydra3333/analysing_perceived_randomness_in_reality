@@ -190,13 +190,28 @@ def barrel_chances(selections, low, high, selected, hazard, route):
     selections: as _barrel_draws() returns.  low, high, selected: the barrel, for example 1, 35, 7.
     hazard: the variant's hazard.  route: predictive_by_forward_recursion or predictive_by_segment_recursion.
     Returns {number: chance as a float}, for example {1: 0.19..., 2: 0.21..., ...}.
-    Refuses (MethodFailed) a chance that is not finite, naming the barrel's range.
+    Refuses (MethodFailed) a chance that is not finite or not between 0 and 1, naming the barrel's range.
     """
     a0, b0 = prior_of(selected / (high - low + 1))
     chances = route(indicator_matrix(selections, low, high), hazard, a0, b0)
-    if not numpy.all(numpy.isfinite(chances)):
-        raise MethodFailed(f'{METHOD_ID}: a chance for numbers {low} to {high} is not finite.')
+    if not numpy.all(numpy.isfinite(chances)) or numpy.any(chances < 0.0) or numpy.any(chances > 1.0):
+        raise MethodFailed(f'{METHOD_ID}: a chance for numbers {low} to {high} is not finite or not between 0 '
+                           f'and 1.')
     return {low + index: float(chance) for index, chance in enumerate(chances)}
+
+
+def second_route_chances(selections, low, high, selected, hazard, route=None):
+    """verify()'s chances by route 2, a mathematical failure turned into the ValueError the engine records as
+    NO_FORECAST, METHOD_FAILED (the engine catches only ValueError from verify; review finding E11-B01).
+
+    selections, low, high, selected, hazard: as for barrel_chances.  route: route 2 unless a test gives another.
+    Returns {number: chance}, as barrel_chances.
+    Refuses (ValueError) with MethodFailed's detail when route 2's chances are not finite or not in 0..1.
+    """
+    try:
+        return barrel_chances(selections, low, high, selected, hazard, route or predictive_by_segment_recursion)
+    except MethodFailed as failure:
+        raise ValueError(f'{METHOD_ID} check: the second route failed: {failure}') from failure
 
 
 def compute(task, view) -> MethodOutput:
@@ -248,11 +263,13 @@ def verify(task, view, forecast, diagnostic) -> None:
                          f'game\'s.')
     for barrel in barrels:
         record = forecast['barrels'][barrel.barrel_id]
-        wanted = barrel_chances(_barrel_draws(rows, barrel.barrel_id), barrel.low, barrel.high, barrel.selected,
-                                settings.hazard, predictive_by_segment_recursion)
+        wanted = second_route_chances(_barrel_draws(rows, barrel.barrel_id), barrel.low, barrel.high,
+                                      barrel.selected, settings.hazard)
         found = record['scores']
-        if len(found) != len(wanted) or any(type(score) is not float for score in found):
-            raise ValueError(f'{METHOD_ID} check: barrel {barrel.barrel_id} does not hold one float a number.')
+        if (len(found) != len(wanted) or any(type(score) is not float for score in found)
+                or not all(numpy.isfinite(found))):
+            raise ValueError(f'{METHOD_ID} check: barrel {barrel.barrel_id} does not hold one finite float a '
+                             f'number.')
         for number, score in zip(range(barrel.low, barrel.high + 1), found):
             if abs(score - wanted[number]) > RELATIVE_TOLERANCE * abs(wanted[number]):
                 raise ValueError(f'{METHOD_ID} check: barrel {barrel.barrel_id} number {number}: {score!r} differs '

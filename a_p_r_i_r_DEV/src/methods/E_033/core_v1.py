@@ -276,7 +276,11 @@ def verify(task, view, forecast, diagnostic) -> None:
     span = span_of(rows, settings)
     for barrel in barrels:
         record = forecast['barrels'][barrel.barrel_id]
-        chosen = route_two(lags_by_number(_barrel_draws(rows, barrel.barrel_id), barrel.low, barrel.high, span), span)
+        try:
+            chosen = route_two(lags_by_number(_barrel_draws(rows, barrel.barrel_id), barrel.low, barrel.high, span),
+                               span)
+        except MethodFailed as failure:
+            raise ValueError(f'{METHOD_ID} check: the second route failed: {failure}') from failure
         wanted = [float(chosen[number][1]) for number in range(barrel.low, barrel.high + 1)]
         found = record['scores']
         if [type(score) for score in found] != [float] * len(wanted) or found != wanted:
