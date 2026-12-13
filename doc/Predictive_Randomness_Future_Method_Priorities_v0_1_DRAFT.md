@@ -72,6 +72,30 @@ implementation alone is a valid outcome. Reference the combined RAT-172 code
 review (2cd9b573), E33-COST01. No optimisation GO. Claude to carry this into
 the ordinary owner reminders and handover refresh.
 
+### 0.4 Live update - 14 December 2026
+
+E_011 and E_033 scientific code accepted, DEV first fill completed
+(entry1126, 24ea2d2); 69 variants in DEV, QA/PROD remain 64.
+The agreed E_37 shortlist (entry1127):
+1. Parametric spline (mandatory owner interest).
+2. Penalised P-spline, endpoint and gradient.
+3. Spline of recurrence gaps.
+4. One-sided local linear regression.
+5. Monotone spline of cumulative occurrences, endpoint slope.
+Owner 01:45 GO to specify items 1 and 2 together, on Opus, not code.
+Items 3-5 retained, not authorised. v0.1 850d367, review 094dc84d.
+No separate selection paper.
+
+**Revised trigger for 0.3:** the owner explicitly wants the joint
+performance review after coding AND reviewing this E_37 batch.
+Native DEV first fill about 9 minutes (all held reports also remade);
+E_033 PB FULL 1.47s/call, W104 1.26, W52 1.15; OZ 1.0-1.1;
+E_011 PB .24, OZ .07. Worker-summed times, not elapsed.
+Assess exact verification efficiency and unchanged helper reuse
+against actual timings, including recalculation effects; no shared
+modification without entry1119 assessment and owner decision.
+No optimisation GO. No release/install GO.
+
 ## 1. Purpose and context
 
 Once the current system implementation is complete and the owner initiates further method development, reconsider the order of the outstanding experiments with Claude. Seek a shared recommendation where possible, retaining substantive differences for the owner's decision.
