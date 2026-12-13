@@ -55,6 +55,23 @@ changes that direction. No new scientific design or build GO is implied.
 Keep discussion and records lightweight. This section is the evolving priorities
 record; there is no need for a separate new priorities document for each batch.
 
+### 0.3 OPEN reminder - E_33 performance reassessment after testing
+
+Owner direction, 14 December 2026: accept the present E_33 computational cost
+for now; do not spend Claude's scarce allowance optimising it. After native
+DEV testing, raise this item for a joint assessment and the owner's decision.
+Use measured full-fill and ordinary new-draw timings to decide whether a
+change is worthwhile. Consider the existing optimised E_58/E_59 wave helper
+as a possible source of ideas or unchanged reusable public functionality,
+and local exact per-step elimination with multiple right-hand sides as an
+alternative. Preserve E_33's independent verification and exact mathematical
+results. No change to existing shared code is authorised: entry 1119 requires
+a pause, joint impact assessment (including affected methods and recalculation)
+and a formal owner decision before any such modification. Leaving the current
+implementation alone is a valid outcome. Reference the combined RAT-172 code
+review (2cd9b573), E33-COST01. No optimisation GO. Claude to carry this into
+the ordinary owner reminders and handover refresh.
+
 ## 1. Purpose and context
 
 Once the current system implementation is complete and the owner initiates further method development, reconsider the order of the outstanding experiments with Claude. Seek a shared recommendation where possible, retaining substantive differences for the owner's decision.
