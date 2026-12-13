@@ -23729,3 +23729,47 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `environment_*.txt` records in `transitory_data`; entry 1108 written twice.
 - Next: research, roadmap stage 6 (the priorities and the working arrangements), on the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1116; RAT-172; task T052.
+
+## 1116. 13 December 2026, 23:29 - A NEW CLAUDE CHAT TAKES OVER; THE OWNER'S BATCH RULE: THE NEXT TWO SIMPLEST METHODS
+
+- **A new Claude web chat (Opus 5.5) took over from H-1 v98** (23:18). It cloned `main` at `8d93949`, read section 0's
+  list (some parts in full, others checked by hash or skimmed, and said which) and checked by tool: the handovers' and
+  the design files' SHA-256 values and blobs; the five fingerprints worked out again from the clone with the project's
+  own code (engine `1aa985112c27`, updater `643fb965d5b3`, reporting `27c95da6a476`, root `62fdf64d2e13`, installer
+  `0db4dad36e62`), all as DEV's flag (`31b17687`) and the release in force; 64 variants in 24 families found by the
+  engine's own discovery, no faults. It reported seven findings (below).
+- **The owner (23:27): "I accept your takeover."**
+- **Where the "two simplest" rule came from** (the owner asked, having lost it): only in the reviewer's handovers,
+  first in the H-2 v86 blurb (`91751fa`, 13 December 10:17: "Owner inclination next two simplest scientifically
+  worthwhile methods, Claude19% before B3, Fable unavailable; reviewer concurs temporary batch priority"), then H-2
+  v86 to v89. It was given by the owner in the reviewer's chat and never recorded here or in H-1 (the previous Claude
+  chat's omission, as it confirmed).
+- **THE OWNER'S DECISION (23:27), in his words:** "Decision on item 1: option (a). The "two simplest scientifically
+  worthwhile methods" rule applies for this batch while Fable is unavailable. RAT-112 stays the standing process.
+  Record my word in the log." **So for this batch:** each AI independently nominates; distinct, worthwhile
+  hypotheses within the method template, no engine change, no new dependency; a joint recommendation of two; the
+  owner decides; then the usual separate specification and build GOs. Selecting is Opus work; the chosen methods'
+  specifications are Fable work by his rule.
+- **The previous Claude chat's answers, relayed by the owner:** all seven findings correct. (1) the rule above;
+  (2) H-1 v98 section 0 item 8 names `exchange/` for the reviewer's workflow paper, which is in `doc/`: fix at the
+  next handover refresh; (3) the design index's section 4 status line out of date: correct it alone, with a record;
+  (4) the roadmap's Status column out of date: fix it; (5) the method template README's step 7 names the retired
+  `Install.bat` (the path is `Make_Installable`, `Make_Release`, `Install_Release`): correct it with the first new
+  method; (6) the priorities draft predates stage 6's rounds, as expected; (7) the manual's 1301 tests (now 1331 in
+  the cloud): batch with its next edit. It suggested doing the nominations first and folding the result into the
+  priorities, rather than a separate priorities paper first.
+- **Made now:** the design index's section 4 RAT-171 line alone
+  (`doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT171.md`: RAT-171 ACCEPTED, entry 1114;
+  the phase complete; a note saying only that line changed); the roadmap's Status column (stage 1 COMPLETE, its
+  optional postponed items kept; stage 2 DONE, entry 578; stage 6: E_12, E_28 and E_31 installed on 3 December, entry
+  647; this batch rule).
+- **Received (relayed by the owner):** the reviewer's "return to scientific research" message: each AI independently
+  examines the catalogue against the 64 installed methods, nominates two or three with brief rationales, favouring
+  distinct hypotheses within the template without engine changes or new dependencies; then a negotiated joint
+  recommendation of about two for the owner. Not a permanent reprioritisation; no selection by short-term forward
+  performance; consistent with RAT-112; selection only. Claude's reply (agreement, with refinements) follows in the
+  chat.
+- **Claude's allowance:** not stated (the owner's line was left to be filled in); the reviewer recorded 19% Opus
+  before B3. Claude cannot see its usage page.
+- Next: the reviewer's reply to Claude's refinements; the independent nominations; the joint recommendation.
+- Next numbers: EX_334 (Claude's); entry 1117; RAT-172; task T052.

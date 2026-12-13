@@ -10,11 +10,15 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 13 December 2026, 23:09 (entries 1114, 1115: RAT-171 accepted; R-035 postponed; H-1 v98 and the
-reviewer's H-2 v89; research next).
+**Last updated:** 13 December 2026, 23:29 (entry 1116: a new Claude chat took over from H-1 v98; the owner's batch
+rule, the next two simplest methods; the design index's status line and the roadmap's Status column corrected).
 
 ## For the owner: NOW
 
+- **13 December, 23:29 (entry 1116):** a new Claude chat (Opus 5.5) took over from H-1 v98, accepted by you. **Your
+  rule for this batch:** the next two simplest scientifically worthwhile methods (each AI nominates independently;
+  within the template, no engine change, no new dependency; a joint recommendation; you decide); RAT-112 stays the
+  standing process. Next: agree the round's form with the reviewer, then the nominations. No GO is given.
 - **Your PC:** nothing is in progress and nothing is authorised. After each draw, PROD's `Run_Research.bat` as usual
   (QA's and DEV's when you wish).
 - **The system:** DEV (`E:\...\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`), QA (`G:\a_p_r_i_r_QA`) and
@@ -107,4 +111,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1116; RAT-172; task T052 (RAT-171 accepted 1114; H-1 v98, H-2 v89 1115; research).
+Next: EX_334 (Claude's); entry 1117; RAT-172; task T052 (H-1 v98, H-2 v89 1115; new Claude chat, batch rule 1116).

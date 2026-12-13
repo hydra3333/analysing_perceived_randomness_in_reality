@@ -92,9 +92,11 @@ rule that every paper put to him carries its list of differences (entry 1036).
 - **B1**, its fix, **B2** and **B3**: ACCEPTED. **QA** (`G:\a_p_r_i_r_QA`) and **PROD** (`G:\a_p_r_i_r_PROD`) on the
   3900X: ACCEPTED (entries 1083, 1097). **RAT-170** (no prescribed versions): ACCEPTED (entry 1104); all three trees
   on Python 3.15.3 by the owner's own steps (entries 1103, 1105).
-- **RAT-171 coded** (entry 1107): the reviewer reads the commit; then, on the owner's GO, the acceptance as RAT-170's
-  (DEV's backup, `git pull`, the dependency BAT with `VERIFY`, the INFRA flag, the one recalculation and the SAME
-  comparison; a release into QA and PROD; then in QA the two BATs in full). **Deferred:** the PROD on the i5; Phase E's
-  stock-take; Scheduled Tasks.
+- **RAT-171** (plain environment scripts): coded (entry 1107), reviewed (entries 1109, 1111) and **ACCEPTED** by
+  the owner with its pip-only deviation (entry 1114), after parts D (DEV SAME), R (the release
+  `RELEASE_3900X_20261213_221857` installed into QA and PROD) and Q (the two BATs in full in QA). **The build and
+  install phase is complete.** **Deferred:** the PROD on the i5; Phase E's stock-take; Scheduled Tasks.
+  (This status line alone was corrected on 13 December 2026, decision log entry 1116; it was written at 21:22,
+  before the acceptance. Nothing else in this index changed.)
 
 END.
