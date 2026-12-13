@@ -23401,3 +23401,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   go; DEV's ordinary job (its `.venv` untouched) recalculates, with one comparison against the backup taken before
   it; QA and PROD installed; then Python 3.15.3 by his own steps.
 - Next numbers: EX_334 (Claude's); entry 1100; RAT-171; task T052.
+
+## 1100. 13 December 2026, 17:49 - THE REVIEWER'S PASS ON RAT-170'S CODE; THE ACCEPTANCE RUN SHEET
+
+- **The reviewer (17:48):** `exchange/ChatGPT_RAT170_Code_Review_20261213.md` (`92269f55`): PASS on the code at
+  `44910eda`; no blocking finding; no prescribed-version enforcement left in the paths inspected; one minor note, a
+  stale docstring in `installer/start_programs.py` ("checks the Python running", the removed floor), to be clarified at
+  the next ordinary edit, no release blocker. Recommends the agreed acceptance on the owner's GO: DEV's unchanged
+  environment for its one recalculation and one SAME comparison, then the normal release into QA and PROD.
+- **Written:** `exchange/Claude_RAT170_Acceptance_Run_Sheet_v0_1_20261213.md`: part D (DEV's backup, `git pull`, the
+  INFRA flag committed by name, `Run_Research.bat --no-update`, the comparison of manual section 6.3) and, on its own
+  GO after Claude has checked D's comparison, part R (a release, `--check`, QA's install and job, PROD's). No `.venv`
+  touched until all is accepted. Differences: none.
+- Next: the owner's GO for part D.
+- Next numbers: EX_334 (Claude's); entry 1101; RAT-171; task T052.
