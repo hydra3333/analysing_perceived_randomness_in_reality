@@ -23600,3 +23600,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `REBUILD`). Old backups are deleted only by the owner, after the new ones exist. Differences: none.
 - Waiting on: the reviewer's focused confirmation of R171-B01 (entry 1109); the owner's GO for part D.
 - Next numbers: EX_334 (Claude's); entry 1111; RAT-172; task T052.
+
+## 1111. 13 December 2026, 22:18 - RAT-171'S ACCEPTANCE, PART D: DEV SAME
+
+- **The reviewer's focused confirmation** (`0a0bbcdf`): PASS; R171-B01 closed; the acceptance run sheet accepted.
+- **The owner's GO for part D, and its output (22:14).** The backup `DEV_3900X_20261213_214628_on_demand.zip` was taken
+  just before the pasted part; `git pull`: already up to date (DEV had pulled `1d8594b0` before).
+- **One step not on the sheet:** the dependency BAT in its default mode (UPGRADE) before `VERIFY`: pip 26.3 upgraded to
+  26.3.1; the five and everything they use "already satisfied"; pip check clean; the record; `SUCCESS`. It is the
+  first Windows run of the UPGRADE mode. It changed pip alone.
+- **`VERIFY`:** `Mode VERIFY`, Python 3.15.3, the five names written to `requirements.txt`, pip check clean, the record,
+  `SUCCESS`, exit 0. **`git status --short`: nothing listed** (the BAT writes `requirements.txt` byte for byte as
+  committed).
+- **The flag:** engine `1aa985112c27` (was `1d630716220b`), updater `643fb965d5b3` and reporting `27c95da6a476`
+  unchanged, root files `62fdf64d2e13`, installer `0db4dad36e62`; committed by name (`31b17687`) and pushed.
+- **The job (21:50 to 22:13):** `REBUILD:` everything (128 stored method results deleted), no W6, 10 of 10 workers
+  VERIFIED; Powerball 24538 forecasts and 24474 scores, Oz Lotto 10906 and 10842; in each game the 2 report files no
+  longer given removed, as at earlier rebuilds; the backup after the job `DEV_3900X_20261213_221101_after_job.zip`;
+  exit 0.
+- **The comparison:** given the name without `.zip`, it said `REFUSED` (not found) and `RESULT: NOT COMPARED`, exit 2,
+  and changed nothing; the sheet's "the backup's name" should have said its file name. Given the file name:
+  **`RESULT: SAME`, exit 0.** Engines different; methods 64 and 64, missing 0, unexpected 0, changed 0; the results
+  files the same in both (version 9 in each game). Powerball forecasts `TIME` 24538, `RESULTS_FILE` 24410,
+  `MADE_LATER` 64; scores `TIME` 24474, `RESULTS_FILE` 24346. Oz Lotto forecasts `TIME` 10906, `RESULTS_FILE` 10842,
+  `MADE_LATER` 64; scores `TIME` 10842, `RESULTS_FILE` 10778. OV-1 lists `AUDIT_SPLIT` 1 each. Every list 0/0/0.
+- **The environments differ in pip alone** (26.3 to 26.3.1), from the extra UPGRADE run. pip installs packages; no
+  file of `src\`, `deploy\` or `installer\` imports it. **Claude's check:** every criterion of the manual's section 6.3
+  met, the environment's criterion in everything the science uses; put to the reviewer.
+- **Correction of the record:** entry 1108 is written twice (the same decision, the same time); both stand, nothing
+  deleted; entry 1109 follows the second.
+- Next: the owner's GO for part R (the release; QA then PROD); then part Q.
+- Next numbers: EX_334 (Claude's); entry 1112; RAT-172; task T052.
