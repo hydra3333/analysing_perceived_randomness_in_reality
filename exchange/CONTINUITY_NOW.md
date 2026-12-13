@@ -121,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1089; RAT-170; task T052 (PROD .bat v0.2 1087; Python removal proposal 1088).
+Next: EX_334 (Claude's); entry 1090; RAT-170; task T052 (R1 GO 1089; R2 own GO; Python removal proposal 1088).

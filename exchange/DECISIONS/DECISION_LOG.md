@@ -23185,3 +23185,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's view of the proposal; the owner's decisions; nothing coded before his GO. PROD's GO (R1, R2)
   is separate and comes first.
 - Next numbers: EX_334 (Claude's); entry 1089; RAT-170; task T052.
+
+## 1089. 13 December 2026, 12:18 - R1 APPROVED AND GIVEN ITS GO; THE PROD INSTALL ON A SEPARATE GO AFTER IT
+
+- **The owner (12:18): "yes to R1 then we assess and separate go for PROD install".** R1 of
+  `exchange/Claude_First_Install_PROD_Run_Sheet_v0_2_20261213.md` is approved (the one item new in v0.1) and may run:
+  the `.bat` once, answering N at the first GO (P0 and P1 only; nothing changed). R2, the install, waits for its own
+  GO after R1 is assessed.
+- Next: R1's output pasted and checked; then the owner's GO for R2 (or a correction first).
+- Next numbers: EX_334 (Claude's); entry 1090; RAT-170; task T052.
