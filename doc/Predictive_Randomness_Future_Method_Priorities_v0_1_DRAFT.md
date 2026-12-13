@@ -5,6 +5,56 @@
 **Author:** ChatGPT (independent reviewer), at the project owner's request
 **Status:** Discussion only; not ratified, not an amendment to the roadmap, and not a GO for development.
 
+## 0. Evolving priorities - owner direction, 14 December 2026
+
+**Read this section first.** Sections 1-6 below preserve the original 25 November
+discussion draft and its historical counts and nominations; they are not the current
+installation status or a newly approved development sequence.
+
+### 0.1 Current batch and next focused investigation
+
+- E_33 (whole history, 104 and 52 draws) and E_11 (exact uncapped full history,
+  hazards 1/52 and 1/208): current five-variant batch, specification GO given.
+  Complete the current authorised work through the usual approval points.
+- After these are implemented, open a focused E_37 (Spline and Local-Polynomial
+  Extrapolation) discussion with Claude. The owner wants the two AIs to agree
+  on a ranked shortlist of preferably five, at most ten, interesting as-yet
+  unexplored E_37 approaches, recommend a development order, and put the choice
+  of which to develop to the owner. This is a priority direction, not a design
+  or coding GO for E_37.
+- Starting ideas (not yet a specification or a ranked list):
+  1. Parametric spline fitting (the owner's particular interest; MUST be retained
+     on the shortlist).
+  2. Cubic smoothing spline extrapolation.
+  3. Local polynomial regression.
+  4. Spline-gradient forecasting, alongside spline endpoint forecasts.
+- Explore other worthwhile E_37 formulations. Compare with the installed E_3/E_4
+  polynomial endpoint and gradient methods (including Chebyshev-node interpolation
+  and minimax). Distinguish scientific hypotheses, not merely different numerical
+  implementations. Address extrapolation at the next draw, not just interpolation.
+- Assess scientific interest, meaningful measurability, simplicity, cost and fit
+  with the existing template. The owner decides acceptable computational cost.
+  Use full history where scientifically justified; explain any limits. Null
+  findings are valuable. No existing method or shared helper may be changed to
+  accommodate new methods without the owner's formal decision after a pause and
+  joint impact assessment. No new infrastructure campaign.
+
+### 0.2 Return to adventurous research
+
+The current preference for simpler methods is temporary while Claude's Fable
+capacity is unavailable. When capacity returns (expected in a couple of days,
+not a fixed date), resume joint consideration of the really interesting far-out
+research directions, including the remaining de Broglie-Bohm-inspired leads and
+other unconventional hypotheses. Revisit sections 2-3 below and the current
+catalogue, H-1 and selection discussion against what has actually been installed.
+Do not treat completion of E_37 as a prerequisite to reconsidering those priorities;
+the owner decides the order and any interleaving. Preserve all existing candidates
+and the standing RAT-112 process. E_71 (NL-means) remains last unless the owner
+changes that direction. No new scientific design or build GO is implied.
+
+Keep discussion and records lightweight. This section is the evolving priorities
+record; there is no need for a separate new priorities document for each batch.
+
 ## 1. Purpose and context
 
 Once the current system implementation is complete and the owner initiates further method development, reconsider the order of the outstanding experiments with Claude. Seek a shared recommendation where possible, retaining substantive differences for the owner's decision.
