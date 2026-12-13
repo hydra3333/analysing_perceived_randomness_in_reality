@@ -48,13 +48,16 @@ NAME_PATTERN = re.compile(r'RELEASE_([A-Za-z0-9][A-Za-z0-9-]{0,30})_(\d{8})_(\d{
 # The files every tree has at its root: the root files that run (code_identity.LAUNCHER_FILES: the launcher BATs and
 # the environment scripts) and the three documents DEV's approval also covers (the manual and the two example
 # settings files; owner, decision log entry 402). They are shipped in every release.
-ROOT_FILES = code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md', 'REPORT_SETTINGS.example.ini',
-                                             'ENVIRONMENT.example.ini')
-# The environment scripts among them (RAT-167: six files, the pairs create_venv and the dependency script and the BATs
-# activate_venv and deactivate_venv), which the receiver puts in alone at the environment's pause (S7 section 3 step
-# 4), and the two example settings files a fresh folder is given with them.
-ENVIRONMENT_FILES = ('create_venv.bat', 'create_venv.py', 'install_upgrade_dependencies_into_venv.bat',
-                     'install_upgrade_dependencies_into_venv.py', 'activate_venv.bat', 'deactivate_venv.bat')
+ROOT_FILES = code_identity.LAUNCHER_FILES + ('requirements.txt', 'OPERATIONS_MANUAL.md',
+                                             'REPORT_SETTINGS.example.ini', 'ENVIRONMENT.example.ini')
+# The environment files among them (RAT-171: the four plain BATs and requirements.txt, the list the dependency BAT
+# writes), which the receiver puts in alone at the environment's pause (S7 section 3 step 4), and the two example
+# settings files a fresh folder is given with them.
+ENVIRONMENT_FILES = ('create_venv.bat', 'install_upgrade_dependencies_into_venv.bat', 'activate_venv.bat',
+                     'deactivate_venv.bat', 'requirements.txt')
+# The two root programs RAT-171 retired (the environment scripts became plain BATs). An install or a copy of software
+# removes them from a tree that still holds them, by these names only; no other root file is ever removed this way.
+RETIRED_ROOT_FILES = ('create_venv.py', 'install_upgrade_dependencies_into_venv.py')
 EXAMPLE_SETTINGS = ('ENVIRONMENT.example.ini', 'REPORT_SETTINGS.example.ini')
 # The parts a release lists, each with its files and its fingerprint.
 PARTS = ('engine', 'updater', 'reporting', 'root', 'installer')

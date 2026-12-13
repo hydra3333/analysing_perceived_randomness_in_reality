@@ -635,6 +635,9 @@ def copy_software(staged: Path, target: Path, zip_name: str) -> dict:
             planner.copy_file(staged, target, name)
         elif (target / name).exists():
             (target / name).unlink()
+    for name in layout.RETIRED_ROOT_FILES:          # RAT-171: the two retired root programs, by name only
+        if (target / name).is_file():
+            (target / name).unlink()
     record = dict(record_of_backup(staged))
     record['copied_from_backup'] = zip_name
     return record

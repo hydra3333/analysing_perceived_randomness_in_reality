@@ -1,71 +1,50 @@
-"""The list of the packages a tree's environment must hold, read as data (RAT-170: names only, no versions).
+"""The list of the packages a tree's environment must hold, read as data (RAT-170: names only, no versions; RAT-171:
+the list's file is requirements.txt).
 
 What this file is for
-    The integrated design, S6 section 4 (REQ-21): the list is one plain literal, THE_LIST, in the tree's
-    install_upgrade_dependencies_into_venv.py, naming the packages the project requires directly, without versions
-    (pip brings what they need). Others read it from that file's text, never by running the file: the start of every
-    command (S1 step 5: a required package missing is a warning), DEV's release command, and the receiver. This
-    module reads it, checking its form, and says which required packages an environment lacks. No Python version and
-    no package version is prescribed or compared (the owner's direction, RAT-170): the versions actually used are
-    recorded elsewhere, for provenance only.
+    The integrated design, S6 section 4 (REQ-21, as RAT-170 and RAT-171 made it): the packages the project requires
+    directly are listed, without versions, in the tree's install_upgrade_dependencies_into_venv.bat, the one source of
+    install truth; every run of it writes them, one name per line, to requirements.txt beside it. Others read only that
+    text file (no program opens another program's code): the start of every command (S1 step 5: a required package
+    missing is a warning), DEV's release command, and the receiver. This module reads it, checking its form, and says
+    which required packages an environment lacks. No Python version and no package version is prescribed or compared:
+    the versions actually used are recorded elsewhere, for provenance only.
 
 What uses it
     research_command.py (the start of every command), deploy/release_tools.py (Make_Release), installer/receiver.py
     and installer/copying.py (an install or a copy).
 """
-import ast
 import re
 from importlib import metadata
 from pathlib import Path
 
-# The file at a tree's root whose THE_LIST is the list, and the name of the literal in it.
-LIST_FILE_NAME = 'install_upgrade_dependencies_into_venv.py'
-LIST_NAME = 'THE_LIST'
+# The file at a tree's root that lists the required packages, one name per line (written by the dependency BAT).
+LIST_FILE_NAME = 'requirements.txt'
+# A line of it: a plain package name, nothing else.
+NAME_LINE = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]*\Z')
 
 
 class ListUnreadable(Exception):
-    """The file, or its list, cannot be read as data in the list's form. The message names the file and why."""
-
-
-def _names(value) -> list | None:
-    """The required names a literal holds, or None if it is in neither form: {'packages': ['numpy', ...]} (RAT-170),
-    or an older list, {'python': '<version>', 'packages': {'<name>': '<version>', ...}}, read as its names alone (its
-    Python and versions are ignored, never compared)."""
-    if type(value) is not dict:
-        return None
-    packages = value.get('packages')
-    if set(value) == {'packages'} and type(packages) is list:
-        names = packages
-    elif (set(value) == {'python', 'packages'} and type(value['python']) is str and type(packages) is dict
-          and all(type(version) is str for version in packages.values())):
-        names = list(packages)
-    else:
-        return None
-    if names and all(type(name) is str and name for name in names):
-        return sorted(names, key=canonical)
-    return None
+    """The list's file cannot be read, is empty, or holds a line that is not a plain package name. The message names
+    the file and why."""
 
 
 def read_list(path: Path) -> dict:
-    """The list in a dependency script, read from its text: {'packages': ['numpy', 'scipy', ...]}. An older list
-    with a Python and versions is read as its names. Raises ListUnreadable if the file cannot be read, holds no such
-    literal, or holds one of another form."""
+    """The list in requirements.txt: {'packages': ['numpy', 'scipy', ...]}, in the file's order. Blank lines are
+    ignored. Raises ListUnreadable if the file cannot be read, holds no name, or holds a line that is not a plain
+    package name."""
     path = Path(path)
     try:
-        tree = ast.parse(path.read_bytes().decode('ascii'), str(path))
-    except (OSError, UnicodeDecodeError, SyntaxError, ValueError) as fault:
-        raise ListUnreadable(f'{path}: cannot be read as the list\'s file ({type(fault).__name__}: {fault})') from None
-    for statement in tree.body:
-        if (isinstance(statement, ast.Assign) and len(statement.targets) == 1
-                and isinstance(statement.targets[0], ast.Name) and statement.targets[0].id == LIST_NAME):
-            try:
-                names = _names(ast.literal_eval(statement.value))
-            except ValueError:
-                break
-            if names is not None:
-                return {'packages': names}
-            break
-    raise ListUnreadable(f'{path}: holds no list of the form {LIST_NAME} = {{"packages": ["<name>", ...]}}')
+        lines = path.read_bytes().decode('ascii').splitlines()
+    except (OSError, UnicodeDecodeError) as fault:
+        raise ListUnreadable(f'{path}: cannot be read as the list ({type(fault).__name__}: {fault})') from None
+    names = [line.strip() for line in lines if line.strip()]
+    wrong = [name for name in names if not NAME_LINE.match(name)]
+    if wrong:
+        raise ListUnreadable(f'{path}: a line is not a plain package name: {wrong[0]!r}')
+    if not names:
+        raise ListUnreadable(f'{path}: lists no package (run install_upgrade_dependencies_into_venv.bat to write it)')
+    return {'packages': names}
 
 
 def canonical(name: str) -> str:

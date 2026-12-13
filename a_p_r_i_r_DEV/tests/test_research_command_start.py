@@ -100,14 +100,13 @@ class TheStart(fx.JobCase):
         # S1 step 5 as RAT-170 made it: only a required package that is not installed is warned of; another Python,
         # another version and a package not on the list are not.
         tree = fx.make_tree(self.root / 'd')
-        (tree / package_list.LIST_FILE_NAME).write_text(
-            "THE_LIST = {'packages': ['no-such-package-zz']}\n", encoding='ascii')
+        (tree / package_list.LIST_FILE_NAME).write_bytes(b'no-such-package-zz\r\n')
         with mock.patch.object(package_list, 'installed', lambda: {'pip': '26.0'}):
             code, said, started = self.run_command(tree, 'update')
         self.assertEqual(code, 0, said)
         self.assertEqual(len(started), 1)
-        warning = ('WARNING W6: a package the list in install_upgrade_dependencies_into_venv.py requires is missing: '
-                   'no-such-package-zz: not installed. Install it with install_upgrade_dependencies_into_venv.bat.')
+        warning = ('WARNING W6: a package the list in requirements.txt requires is missing: no-such-package-zz: not '
+                   'installed. Install it with install_upgrade_dependencies_into_venv.bat.')
         self.assertEqual((said[0], said[-1]), (warning, warning), said)
         self.assertEqual(said.count(warning), 2)
         with mock.patch.object(package_list, 'installed', lambda: {'pip': '26.0', 'no-such-package-zz': '0.0.1',
@@ -115,12 +114,10 @@ class TheStart(fx.JobCase):
             code, said, started = self.run_command(tree, 'update')
         self.assertEqual(code, 0, said)
         self.assertFalse(any('W6' in line for line in said), said)
-        (tree / package_list.LIST_FILE_NAME).write_text(      # an older list: read as its names, its versions ignored
-            "THE_LIST = {'python': '0.1.0', 'packages': {'no-such-package-zz': '9.9'}}\n", encoding='ascii')
-        with mock.patch.object(package_list, 'installed', lambda: {'pip': '26.0', 'no-such-package-zz': '0.0.1'}):
-            code, said, started = self.run_command(tree, 'update')
+        (tree / package_list.LIST_FILE_NAME).write_bytes(b"THE_LIST = {'packages': ['numpy']}\r\n")  # not a list
+        code, said, started = self.run_command(tree, 'update')
         self.assertEqual(code, 0, said)
-        self.assertFalse(any('W6' in line for line in said), said)
+        self.assertTrue(said[0].startswith('WARNING W6: the environment was not checked: '), said)
         (tree / package_list.LIST_FILE_NAME).unlink()
         code, said, started = self.run_command(tree, 'update')
         self.assertEqual(code, 0, said)

@@ -45,8 +45,8 @@ STORED_NAME = 'INFRASTRUCTURE'
 # of the parts the installed record of a QA or a PROD names; DEV's own launchers stay in DEV and are not among them.
 LAUNCHER_FILES = ('Run_Research.bat', 'Run_Reports.bat', 'Run_Results_Updater.bat', 'Backup.bat',
                   'Retire_Method.bat', 'Reinstate_Method.bat',
-                  'create_venv.bat', 'create_venv.py', 'install_upgrade_dependencies_into_venv.bat',
-                  'install_upgrade_dependencies_into_venv.py', 'activate_venv.bat', 'deactivate_venv.bat')
+                  'create_venv.bat', 'install_upgrade_dependencies_into_venv.bat', 'activate_venv.bat',
+                  'deactivate_venv.bat')
 # What the launchers' fingerprint says of a launcher that is not there.
 MISSING = 'MISSING'
 

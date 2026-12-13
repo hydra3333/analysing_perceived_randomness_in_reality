@@ -59,7 +59,8 @@ class Plan:
     """What an install would do, worked out from the release and the target as they are.
 
     infrastructure: infrastructure files to copy, the root files among them (paths from the tree root).
-    infrastructure_gone: files of the target's engine, updater or reporting part the release no longer has.
+    infrastructure_gone: files of the target's engine, updater or reporting part the release no longer has, and any
+        of the retired root programs (layout.RETIRED_ROOT_FILES) the target still holds.
     engine_differs: the engine's fingerprint changes, so the target's job makes everything again.
     steps: the methods added or replaced.  passed_over: (identity, why) for each method not installed.
     left_alone: methods the target holds and the release brings no software for.
@@ -122,7 +123,8 @@ def plan_infrastructure(plan: Plan, source: Path, target: Path) -> None:
     plan.infrastructure = differing(source, target, wanted)
     plan.infrastructure_gone = sorted(set(code_identity.infrastructure_files(target)
                                           + code_identity.updater_files(target)
-                                          + code_identity.reporting_files(target)) - set(wanted))
+                                          + code_identity.reporting_files(target)) - set(wanted)) + [
+        name for name in layout.RETIRED_ROOT_FILES if (target / name).is_file()]
     plan.engine_differs = (code_identity.infrastructure_fingerprint(source)
                            != code_identity.infrastructure_fingerprint(target))
 

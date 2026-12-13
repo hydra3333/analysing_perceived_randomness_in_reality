@@ -1,0 +1,5 @@
+numpy
+scipy
+selenium
+threadpoolctl
+xlsxwriter

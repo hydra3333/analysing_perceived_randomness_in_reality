@@ -447,17 +447,22 @@ copied, installed over or rewritten by a program):
 - If `pc` is not this PC, every command warns (`WARNING W6`: check the workers, the backup folder and `.venv`) and
   goes on.
 
-**The list of required packages** (RAT-170). `install_upgrade_dependencies_into_venv.py` holds `THE_LIST`: the
-packages the project and its tests require directly, **without versions**: numpy, scipy, selenium, threadpoolctl,
-xlsxwriter. Pip brings what they need. **No Python version and no package version is prescribed, compared or warned
-of anywhere:** which Python and which versions a tree uses are your choice.
+**The list of required packages** (RAT-170, RAT-171). `install_upgrade_dependencies_into_venv.bat` lists, one commented
+line each, the packages the project and its tests require directly, **without versions**: numpy, scipy, selenium,
+threadpoolctl, xlsxwriter. Pip brings what they need. It is the one place they are listed: each run writes them, one per
+line, to `requirements.txt` beside it, the file the other programs read. To add or remove one: edit the `.bat` in DEV,
+run it there, commit both files, flag INFRA, release. **No Python version and no package version is prescribed, compared
+or warned of anywhere:** which Python and which versions a tree uses are your choice.
 
-- The script installs the five, ready-made packages only, with pip's ordinary resolution: with no word (or
-  `INSTALL_UPGRADE`, or `UPGRADE`) it also upgrades them; `INSTALL` installs only what is missing (pip may still
-  change a package it brings in, if it needs to); `VERIFY` installs nothing. Then it checks that every required
-  package is installed and that `pip check` passes: otherwise `NOT READY`, a failure, never "done". It ends
-  `SUCCESS: this .venv is at the list.` It says which Python the `.venv` runs, and writes its record of what is
-  installed (`transitory_data\dependency_snapshots`), for provenance only.
+- The script (a plain `.bat`, always using the tree's own `.venv` Python) upgrades pip first, then installs the
+  five, ready-made packages only, fresh downloads (`--no-cache-dir`), with pip's ordinary resolution: with no word
+  (or `INSTALL_UPGRADE`, or `UPGRADE`) it also upgrades them and everything they use (`--upgrade-strategy eager`);
+  `INSTALL` installs only what is missing (pip may still change a package it brings in, if it needs to); `VERIFY`
+  installs nothing (and does not upgrade pip). Then it checks that every required package is installed and that
+  `pip check` passes: otherwise `NOT READY`, a failure, never "done". It ends `SUCCESS: this .venv has every required
+  package, and they are consistent.` It says which Python the `.venv` runs, and writes its record of what is
+  installed (`transitory_data\dependency_snapshots\installed_packages.txt`, overwritten each run), for provenance
+  only.
 - Every command checks at its start that each required package is installed and warns of each one missing
   (`WARNING W6`), never refusing. Another Python, other versions and packages beside the five are never mentioned.
 - A different Python or other package versions can change results, or make something fail; you accept that, and
@@ -799,7 +804,7 @@ A game's first run says "no earlier reports were found" as information, not W4: 
 | `Run_Results_Updater.bat` | done, or nothing new | a check failed, or a conflict | STOP | refused | - | - |
 | `Backup.bat` | made | - | refused, or not made | - | - | - |
 | `Retire_Method.bat`, `Reinstate_Method.bat` | done, or nothing to do | part done (named) | refused, nothing changed | - | - | - |
-| `create_venv.bat` | made, or already there | - | an incomplete `.venv` there (also 3, 5 to 8: Appendix A) | - | - | - |
+| `create_venv.bat` | made | refused (a `.venv` already there, among others) or failed (Appendix A) | - | - | - | - |
 | `install_upgrade_dependencies_into_venv.bat` | every required package installed, `pip check` passed | not ready | refused | - | - | - |
 | `compare_science_with_backup.py` | SAME | DIFFERENT | not compared | - | - | - |
 | `Make_Installable.bat` | done | not everything flagged | refused | - | - | - |
@@ -953,12 +958,12 @@ Python, and only when that environment is ready; stage 1 starts it for you. You 
    - **The environment's pause:** if the tree has no settings file or no `.venv`, or its `.venv` lacks a package
      the release's list requires, it shows a preliminary plan (the full plan cannot be shown until the
      environment is ready; `--show` stops here, writing nothing), takes the tree's lock, backs up an established
-     tree, puts in only the six environment files (and, in a fresh folder, the two example settings files),
+     tree, puts in only the five environment files (and, in a fresh folder, the two example settings files),
      releases the lock and ends
-     `NOT FINISHED` (exit 6) with exact instructions. Do them, then the same command again **in a new command
-     window** (`create_venv.bat` leaves the `.venv` active in its own window, where `python` would be the tree's,
-     not this PC's own). No program makes, fills or deletes a `.venv` by itself. The record the dependency script
-     writes in the tree (`transitory_data\dependency_snapshots`) is expected there and does not upset the pause.
+     `NOT FINISHED` (exit 6) with exact instructions. Do them, then the same command again (the same window will do:
+     `create_venv.bat` leaves nothing active). No program makes, fills or deletes a `.venv` by itself. The record the
+     dependency script writes in the tree (`transitory_data\dependency_snapshots`) is expected there and does not upset
+     the pause.
    - No Python or package version ever causes a pause, and packages beside the required ones are never mentioned
      (RAT-170). The receiver checks only that each required package is installed; it does not itself check that the
      packages' dependencies are consistent (the tree's `install_upgrade_dependencies_into_venv.bat` checks that,
@@ -1073,7 +1078,7 @@ A refusal names the fault, then numbered steps for the whole copy with complete 
 Every command works on the tree its file lies in, after the start checks of section 9.1. Run it from that tree's
 folder (`cd /d <tree>`). `[ ]` optional; `{ a | b }` choose one; `...` may repeat. Every launcher is a BAT: it finds
 the tree's own Python and starts the command's program (`src\research_command.py`, or in DEV `deploy\dev_command.py`)
-with its word. Only `create_venv` and the dependency script have a Python program of their name beside them.
+with its word. The four environment scripts are plain BATs alone (RAT-171).
 
 ### Run_Research.bat (every tree)
 
@@ -1184,18 +1189,18 @@ Reinstate_Method.bat {family/variant | family} [--show]
 create_venv.bat
 install_upgrade_dependencies_into_venv.bat [{INSTALL_UPGRADE | INSTALL | UPGRADE | VERIFY}]
 
-  create_venv.bat    Makes this tree's .venv with this PC's Python (whichever version; it says which).
-                     Never overwrites, deletes or repairs one; refuses while another environment is
-                     active. Exit 0 made, or already there and complete; 2 an incomplete .venv is
-                     there; 3 another environment is active; 8 a wrong word (2, 3, 8: nothing made).
-                     5 making failed, 6 the new Python does not report itself as this .venv, 7 pip
-                     missing: a .venv, perhaps partial, is left: look, delete it yourself, and run
-                     again (it is never written over).
-  INSTALL_UPGRADE    Default; UPGRADE is the same. Installs the required packages and upgrades them,
-                     ready-made packages only, then checks. No version is prescribed.
-  INSTALL            Installs the required packages that are missing; upgrades none.
-  VERIFY             Installs nothing; checks. Exit 0: every required package installed and pip check
-                     passed; 1 not.
+  create_venv.bat    Makes this tree's .venv with this PC's Python (whichever version; it says which),
+                     and leaves it inactive. Never overwrites, deletes or repairs one. Exit 0 made;
+                     1 refused (a word given, another environment active, a .venv already there, no
+                     Python found: nothing made) or failed (a part-made .venv may be left: look,
+                     delete it yourself, and run again).
+  INSTALL_UPGRADE    Default; UPGRADE is the same. Upgrades pip, then installs the required packages
+                     and upgrades them and everything they use, ready-made packages only, then checks.
+                     No version is prescribed.
+  INSTALL            Upgrades pip, then installs the required packages that are missing; upgrades none.
+  VERIFY             Installs nothing; checks. Each word writes requirements.txt and the record.
+                     Exit 0: every required package installed and pip check passed; 1 not ready;
+                     2 refused (a wrong or second word, or no .venv: nothing done).
 
   activate_venv.bat and deactivate_venv.bat exist for working by hand; no command needs them.
 

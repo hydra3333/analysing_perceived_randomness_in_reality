@@ -425,6 +425,24 @@ class InstallingARelease(ReleaseCase):
         self.assertTrue(any('INSTALL COMPLETED' in line for line in said), said)
         installed_record.check(folder)
 
+    def test_an_install_removes_the_two_retired_root_programs_by_name_and_nothing_else(self):
+        # RAT-171: create_venv.py and install_upgrade_dependencies_into_venv.py left a tree's root; an install removes
+        # them from a tree that still holds them (after its backup), by those names only.
+        release = self.release(self.dev())
+        folder = self.fresh_tree(release)
+        fx.write_results(folder, GAME, fx.LAST_AT_START)
+        for name in layout.RETIRED_ROOT_FILES + ('my_notes.py',):
+            (folder / name).write_bytes(b'# an old file\r\n')
+        code, said = self.receive(release, folder)
+        self.assertEqual(code, 0, said)
+        self.assertTrue(any('0 files added or replaced, 2 removed' in line for line in said), said)
+        self.assertTrue(any(line.startswith('Backup made of the QA tree:') for line in said), said)
+        for name in layout.RETIRED_ROOT_FILES:
+            self.assertFalse((folder / name).exists(), name)
+        self.assertTrue((folder / 'my_notes.py').exists(), 'no other root file is removed')
+        self.assertTrue((folder / 'requirements.txt').is_file())
+        installed_record.check(folder)
+
     def test_the_same_release_again_does_only_what_is_left_and_still_starts_the_job(self):
         release = self.release(self.dev())
         folder = self.fresh_tree(release)
@@ -589,7 +607,7 @@ class InstallingARelease(ReleaseCase):
         folder.mkdir()
         code, said = self.receive(release, folder)
         self.assertEqual(code, receiver.EXIT_PAUSED, said)
-        self.assertTrue(any('in a NEW command window' in line for line in said), said)
+        self.assertIn('  6. Run the same Install_Release.bat command again.', said)
         self.write_settings_and_venv(folder, 'QA')
         self.assertEqual(receiver.find_target(folder).kind, receiver.PAUSED)
         (folder / 'something_else.txt').write_bytes(b'x\r\n')
@@ -885,11 +903,15 @@ class CopyingFromABackup(ReleaseCase):
         _, zip_path = self.prod_with_work(release)
         qa = self.fresh_tree(release, role='QA', name='qa')
         fx.write_results(qa, GAME, fx.LAST_AT_START)
+        for name in layout.RETIRED_ROOT_FILES:                # RAT-171: removed by a copy of software too
+            (qa / name).write_bytes(b'# an old file\r\n')
         code, said = self.copy(release, zip_path, qa, 'software')
         self.assertEqual(code, 0, said)
         record = installed_record.read_record(qa)
         self.assertEqual(record['copied_from_backup'], zip_path.name)
         installed_record.check(qa)
+        for name in layout.RETIRED_ROOT_FILES:
+            self.assertFalse((qa / name).exists(), name)
 
     def test_both_into_an_empty_prod_folder_replaces_a_prod_through_the_pause(self):
         release = self.release(self.dev())

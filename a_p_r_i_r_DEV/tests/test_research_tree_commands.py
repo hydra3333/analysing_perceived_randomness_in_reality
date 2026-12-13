@@ -422,13 +422,16 @@ class MakeInstallableAndWhoUses(fx.JobCase):
                 self.assertFalse((TREE_OF_THIS_FILE / f'{name}.py').exists(), 'no Python program beside it')
 
     def test_each_root_file_that_runs_is_there(self):
-        # The list of root files that run (RAT-167: twelve) names exactly the files a tree's root has, so that a
-        # release ships them and the installed record covers them; none of the removed Python programs is listed.
-        self.assertEqual(len(code_identity.LAUNCHER_FILES), 12)
+        # The list of root files that run (RAT-171: ten, every one a BAT) names exactly the files a tree's root has,
+        # so that a release ships them and the installed record covers them; none of the removed Python programs is
+        # listed.
+        self.assertEqual(len(code_identity.LAUNCHER_FILES), 10)
+        self.assertTrue(all(name.endswith('.bat') for name in code_identity.LAUNCHER_FILES))
         for name in code_identity.LAUNCHER_FILES:
             self.assertTrue((TREE_OF_THIS_FILE / name).is_file(), name)
         for removed in ('Run_Research.py', 'Run_Reports.py', 'Run_Results_Updater.py', 'Backup.py', 'Retire_Method.py',
-                        'Reinstate_Method.py', 'activate_venv.py', 'deactivate_venv.py'):
+                        'Reinstate_Method.py', 'activate_venv.py', 'deactivate_venv.py', 'create_venv.py',
+                        'install_upgrade_dependencies_into_venv.py'):
             self.assertNotIn(removed, code_identity.LAUNCHER_FILES)
 
 

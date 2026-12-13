@@ -265,7 +265,7 @@ class TheStandardStreams(unittest.TestCase):
 
 
 # What the environment scripts may echo: values the script itself sets, all ASCII (S6-C02).
-FIXED_VALUES = {'%MODE%', '%INSTALL_POLICY%', '%DIRECT_PACKAGES%', '%%P', '%STAMP%', '%RC%'}
+FIXED_VALUES = {'%MODE%', '%REQUIRED%', '%%P'}
 
 
 class TheLaunchers(unittest.TestCase):
@@ -292,17 +292,16 @@ class TheLaunchers(unittest.TestCase):
                         echoed = line[line.lower().index('echo '):]
                         self.assertEqual(set(re.findall(r'%%P|%[~\w]+%?', echoed)) - FIXED_VALUES, set(), line)
 
-    def test_the_environment_programs_write_their_own_text_in_the_project_form(self):
-        # The inline Python the two environment scripts held is now their programs beside them (S6 section 4;
-        # tests/test_research_environment_scripts.py); their record is written UTF-8 with CRLF line endings.
+    def test_the_environment_scripts_are_plain_bats_with_no_python_program_beside_them(self):
+        # RAT-171: create_venv and the dependency script are plain BATs alone; their Python programs are gone.
         for name in ('create_venv.py', 'install_upgrade_dependencies_into_venv.py'):
+            self.assertFalse((REPOSITORY_ROOT / name).exists(), name)
+        for name in ('create_venv.bat', 'install_upgrade_dependencies_into_venv.bat'):
             text = (REPOSITORY_ROOT / name).read_bytes().decode('ascii')
             with self.subTest(name):
                 self.assertEqual(text.count('\r\n'), text.count('\n'))
-                self.assertNotIn('-c "', text)
-        self.assertIn("encoding='utf-8', newline='\\r\\n'",
-                      (REPOSITORY_ROOT / 'install_upgrade_dependencies_into_venv.py').read_bytes().decode('ascii'))
-
+                self.assertNotIn('-c "', text, 'no inline Python')
+                self.assertNotIn('& rem', text.lower(), 'comments on their own lines')
 
 if __name__ == '__main__':
     unittest.main()

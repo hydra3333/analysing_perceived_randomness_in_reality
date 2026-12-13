@@ -23510,3 +23510,44 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   acceptance; seven differences for his approval.
 - Next: the reviewer's review; the owner's ratification and a separate GO to code.
 - Next numbers: EX_334 (Claude's); entry 1106; RAT-171; task T052.
+
+## 1106. 13 December 2026, 21:13 - RAT-171: THE PLAIN ENVIRONMENT SCRIPTS RATIFIED, WITH THE GO TO CODE
+
+- **The reviewer:** `exchange/ChatGPT_Plain_Environment_Scripts_Proposal_v0_1_Review_20261213.md` (`a52e3baa`):
+  CONDITIONAL PASS; PE-B01 (every write and command gated; `--only-binary` on pip's own upgrade), PE-B02 (the installer
+  does not remove old root files by itself: remove the two retired `.py` by name in an install and a software copy;
+  the environment files five), PE-C01 to PE-C03 (no delayed expansion; quoted or no paths in echoes; extra words
+  refused; the old ownership check kept inline or its removal put to the owner; old backups kept until the owner
+  decides; acceptance as RAT-170's). Recommends ratification and the coding GO after these corrections.
+- **The owner (21:13): "looking good. if you agree with chatgpt please go."** Claude agrees. **RAT-171:** the proposal
+  `exchange/Claude_Plain_Environment_Scripts_Proposal_v0_1_20261213.md` with its seven differences, as corrected, is
+  ratified, with his GO to code. His earlier words (21:09): old backups made before the change will be deleted (by him;
+  no AI or runner deletes them), and `requirements.txt` is written byte-identically in every tree.
+- Next numbers: EX_334 (Claude's); entry 1107; RAT-172; task T052.
+
+## 1107. 13 December 2026, 21:31 - RAT-171 CODED: PLAIN ENVIRONMENT SCRIPTS; FOR THE REVIEWER
+
+- **Code:** `create_venv.bat` and `install_upgrade_dependencies_into_venv.bat` rewritten as plain commented BATs (the
+  proposal's drafts with the corrections: `setlocal EnableExtensions DisableDelayedExpansion`; checks first; each
+  failure gated on its own line, `goto` labels for the messages, no path echoed; extra words refused; the list written
+  `> "%LIST%" (for ...)` and gated; pip upgraded first with `--only-binary=:all: --no-cache-dir`; UPGRADE `--upgrade
+  --upgrade-strategy eager`; the record `installed_packages.txt` gated); `create_venv.py` and
+  `install_upgrade_dependencies_into_venv.py` deleted; `requirements.txt` committed (five names, CRLF, byte for byte
+  what the BAT writes); `src/research/package_list.py` reads it (missing, empty or a non-name line unreadable; no code
+  read); `code_identity.LAUNCHER_FILES` ten BATs; `installer/layout.py` (`requirements.txt` a root file; the five
+  environment files; `RETIRED_ROOT_FILES`); `installer/planner.py` (the two retired names counted as removed and
+  removed after the backup); `installer/copying.py` (the same in a software copy); `installer/receiver.py` (step 6
+  without the new window; "five environment files").
+- **Tests:** the environment scripts' tests rewritten as text checks of the BATs (the list, `requirements.txt` byte for
+  byte, the pip lines, every gate, no activation) and of `requirements.txt`'s reading; the file-form and root-file
+  tests; two migration tests (an install and a software copy remove the two retired programs, nothing else, the
+  installed record valid). **The whole cloud suite: 1331 tests, one failure (the root-file count, 12 to 10), corrected
+  and its module rerun OK.**
+- **Documents:** the manual (section 5, the pause in 11.2, Appendix A); the amendment
+  `exchange/Claude_RAT171_Amendment_Plain_Environment_Scripts_v0_1_20261213.md`; the index in force
+  `doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT171.md`.
+- **Difference 8, put to the owner:** the old program's check that the Python running is the tree's own `.venv`
+  (`sys.prefix`) is not kept: the BAT runs `%~dp0.venv\Scripts\python.exe` by its full path, so it can be no other.
+- **Cost, as ratified:** `package_list.py` and `code_identity.py` lie under `src\`: one more recalculation per tree.
+- Next: the reviewer reads the commit; the owner's answer on difference 8; then the acceptance on his GO.
+- Next numbers: EX_334 (Claude's); entry 1108; RAT-172; task T052.

@@ -8,7 +8,7 @@ What this file is for
       2 show the plan (--show ends here and writes nothing);
       3 lock the target, check again, and back up an established tree before a meaningful change;
       4 the environment: if the target's Python or packages differ from the arriving software's list, or there is
-        no .venv, or a fresh folder has no settings file, put in only the six environment files (and, in a fresh
+        no .venv, or a fresh folder has no settings file, put in only the five environment files (and, in a fresh
         folder, the two example settings files), end "not finished" with exact instructions, and release the lock;
       5 act within the scope only, keeping the target's settings, report settings, logs and .venv; launchers last;
       6 verify the result and write the installed record;
@@ -258,8 +258,7 @@ def environment_instructions(target: Target, command: str = 'Install_Release.bat
     lines += [f'  4. Delete any old {folder / ENVIRONMENT_FOLDER} (nothing in it is kept).',
               f'  5. In {folder}: create_venv.bat, then install_upgrade_dependencies_into_venv.bat (the scripts just '
               f'put in; no program makes, fills or deletes a .venv by itself).',
-              f'  6. Run the same {command} command again, in a NEW command window (create_venv.bat leaves the '
-              f'.venv active in its own window, where "python" would be this tree\'s, not this PC\'s own).']
+              f'  6. Run the same {command} command again.']
     return lines
 
 
@@ -465,7 +464,7 @@ def preliminary_plan(source: str, target: Target, reasons: list, say) -> None:
     say('THE PRELIMINARY PLAN (the environment is not ready):')
     say(f'  source: {source}')
     say(f'  target: {target.folder}: {target.kind}')
-    say('  environment: the operation pauses after putting in only the six environment files'
+    say('  environment: the operation pauses after putting in only the five environment files'
         + (' and the two example settings files' if target.fresh else '') + ', because ' + '; '.join(reasons))
     say('  The full plan cannot be shown until the environment is ready: rebuild it as the instructions will say, '
         'then run the same command again.')
@@ -474,7 +473,7 @@ def preliminary_plan(source: str, target: Target, reasons: list, say) -> None:
 def pause_for_environment(source_tree: Path, target: Target, reasons: list, operation: str, command: str, moment,
                           say, backup=backups.make_backup) -> int:
     """Stage 1's pause (S7 section 3 steps 3 and 4): lock the target, check it again, back up an established tree,
-    put in only the six environment files (and, in a fresh folder, the two example settings files), give the exact
+    put in only the five environment files (and, in a fresh folder, the two example settings files), give the exact
     instructions, release the lock and stop. Never waits at a question. Returns EXIT_PAUSED, EXIT_REFUSED (nothing
     changed) or EXIT_FAILED (the lock kept)."""
     when = moment.strftime('%Y-%m-%d %H:%M')
