@@ -57,6 +57,7 @@ and E_11 approved by the owner; Claude at about 12%; H-1 v99).
 | The research candidates kept for later (E_37, E_62, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
 | Every new method is made from the method template (RAT-102) | `a_p_r_i_r_DEV/method_template/README.md` |
+| **STANDING RULE (the owner, entry 1119): a new method never disturbs existing ones** (methods, variants, shared helpers, engine, template, their results and fingerprints); shared code reused unchanged or the family carries its own; a desirable change to shared code pauses the work for a joint assessment of its effects and the owner's formal decision | decision log entry 1119 |
 | Reporting deferred, definitions kept in R3: MR2, MR3, MR9, MR13, MR15, MR12's Powerball form, MR6 and MR14 (these need stored probability vectors: one rebuild); any addition passes the value principle of RAT-105 section 2 | `doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md`; R3 v0.5 section 17 |
 | Reporting postponed, optional: P2-S5 the charts; the Worth inspecting sheet; the tan pointers; blue's second condition; the 5, 10 and 15 counts | the roadmap's stage 1 |
 | **R-035, the consolidation and gap review, MANDATORY, POSTPONED by the owner (entry 1114)** | `exchange/OWNER_REMINDERS.md` R-035 |
@@ -117,4 +118,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1119; RAT-172; task T052 (E_33 and E_11 approved, H-1 v99: 1118).
+Next: EX_334 (Claude's); entry 1120; RAT-172; task T052 (H-1 v99 1118; standing rule on new methods 1119).

@@ -23831,3 +23831,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   6A (entries 1116 to 1118) and section 9's numbers. H-1 v98 is history.
 - Next: the reviewer's recommendation; the owner's GO to specify; one specification v0.1 for E_33 and E_11.
 - Next numbers: EX_334 (Claude's); entry 1119; RAT-172; task T052.
+
+## 1119. 13 December 2026, 23:58 - STANDING RULE: NEW METHODS NEVER DISTURB EXISTING ONES; GO TO SPECIFY RECOMMENDED
+
+- **The reviewer (23:57): RECOMMENDS the owner's GO to specify E_33 and E_11.** Watchpoints: E_33 reuses the wave
+  helper only if suitable and unchanged; frequency-grid eligibility, explained-variance selection, deterministic
+  ties, constant histories and singular fits (the Nyquist frequency above all) specified; no pile of regularisers.
+  E_11: merging mass into a capped run-length state is not exact for Beta-Bernoulli BOCPD (merged histories differ in
+  their sufficient statistics); prefer an uncapped reference if its measured cost is acceptable, otherwise specify
+  and justify the approximation and compare it with an uncapped reference on small invented histories; keep the five
+  qualifications; measure cost before finalising. Both: template, engine, dependencies and shared helpers
+  unchanged; checkable known answers; proportionate tests; the README's `Install.bat` corrected. R-037 remembered
+  (normal roles; A swaps the roles; B two ChatGPT conversations after their arrangements; every transition the
+  owner's). It will apply heightened scrutiny while Claude designs on Opus.
+- **The reviewer's added condition:** reuse shared helpers only through their established interfaces and unchanged;
+  otherwise implement locally in the new family; never modify existing methods, variants, engine, template or shared
+  helper interfaces for an addition; preserve numerical behaviour, semantics, fingerprints and stored results;
+  confirm in specification, code review and ordinary regression tests; if a change to shared code seems necessary,
+  STOP and explain the need, alternatives, affected methods and recalculation before seeking his approval; no new
+  infrastructure to enforce it.
+- **THE OWNER'S STANDING RULE (23:57), in his words:** "This needs to be a standing principle RULE for future method
+  development, not just this batch. Shared code reuse is desirable, but never at the expense of existing scientific
+  integrity or unnecessary recalculation - where it is considered desirable to perhaps modify shared code a standing
+  rule will also be to pause and open a joint assessment investigation into the effects on other methods etc and
+  owner makes a formal decision."
+- **So, for every future method, standing:** a new method is additive; it never alters an existing method, variant,
+  shared helper, the engine or the template, nor their results or fingerprints; shared code is reused unchanged
+  through its interfaces, or the new family carries its own; where changing shared code seems desirable, the work
+  pauses, both AIs jointly assess the effects on the other methods (which are affected, what recalculates, the
+  alternatives), and the owner decides formally. Checked by the ordinary specification review, code review and
+  regression tests; no new mechanism.
+- **The GO to specify:** recommended by the reviewer; not yet given by the owner.
+- Next numbers: EX_334 (Claude's); entry 1120; RAT-172; task T052.
