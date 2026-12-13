@@ -23631,3 +23631,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   deleted; entry 1109 follows the second.
 - Next: the owner's GO for part R (the release; QA then PROD); then part Q.
 - Next numbers: EX_334 (Claude's); entry 1112; RAT-172; task T052.
+
+## 1112. 13 December 2026, 22:52 - RAT-171'S ACCEPTANCE, PART R: QA AND PROD INSTALLED, 2 REMOVED IN EACH
+
+- **The release** `RELEASE_3900X_20261213_221857` (22:18): engine `1aa985112c27`, updater `643fb965d5b3`, reporting
+  `27c95da6a476`, root `62fdf64d2e13`, installer `0db4dad36e62` (the parts DEV flagged, entry 1111); 64 methods, 0
+  retired; exit 0. Unpacked into a new folder; `--check`: 64 named, 64 with their software, 0 left out; exit 0.
+- **QA (22:20 to 22:35):** "The target's environment is ready" (no pause); the plan: an established tree, last draws
+  Powerball 1595 and Oz Lotto 1712, **6 infrastructure files added or replaced, 2 removed**, the engine differs; the
+  backup `QA_3900X_20261213_222054_before_install.zip`; the installed record names the release and 64 methods; the
+  job without fetching: `REBUILD:` everything (128), 10 of 10 workers VERIFIED, no W6; Powerball 24538 forecasts and
+  24474 scores, Oz Lotto 10906 and 10842 (as before); the latest draw's reports made again (30 and 23 files; QA holds
+  only those, manual section 13); prevailing OV-1 "starts at draw 1596" and "1713", no line yet (the tree was made
+  this morning); the after-job backup; "INSTALL COMPLETED ... clean"; exit 0; `QA: no lock`.
+- **PROD (22:35 to 22:49):** the same: environment ready, no pause; 6 added or replaced, 2 removed, the engine
+  differs; the backup `PROD_3900X_20261213_223516_before_install.zip`; `REBUILD:`, no W6, the same totals and reports;
+  the after-job backup `PROD_3900X_20261213_224927_after_job.zip`; INSTALL COMPLETED, clean; exit 0; `PROD: no lock`.
+- **Claude's check:** part R's acceptance met in QA and PROD.
+- **Between, by the owner:** the dependency BAT in QA in its default mode (22:35, after QA's install), upgrading pip
+  as he wished (a second Windows run of UPGRADE). **His question on backup sizes** (QA and PROD about 29 MB, DEV 294
+  MB): DEV holds every draw's reports (13084 and 5241 files); the new QA and PROD hold only the latest draw's, as a
+  fresh tree's first reports are `LAST` (manual section 13; `Run_Reports.bat ALL` brings the rest, about 290 MB a
+  backup). His extract of QA's on-demand backup into `D:\DELETE_ME\X_QA` (690 files, 108 MB) showed it whole: every
+  forecast and score list, both OV-1 series, the results files, `src\` with the 64 methods, the records; no `.venv`,
+  lock or caches (by design); the two retired programs absent. Two old records of the retired program remain in
+  `transitory_data\dependency_snapshots` (`environment_*.txt`), read by nothing. Earlier backups were not in his
+  listing of 22:44 (taken to be his own housekeeping; the system deletes no backup).
+- Next: part Q (QA's `.venv` remade with the two BATs; an ordinary job) on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1113; RAT-172; task T052.
