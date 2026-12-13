@@ -23773,3 +23773,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   before B3. Claude cannot see its usage page.
 - Next: the reviewer's reply to Claude's refinements; the independent nominations; the joint recommendation.
 - Next numbers: EX_334 (Claude's); entry 1117; RAT-172; task T052.
+
+## 1117. 13 December 2026, 23:41 - THE TWO AIs' JOINT NOMINATION: E_33 AND E_11 (THE OWNER'S BATCH RULE); PUT TO HIM
+
+- **The owner (23:37), on process:** "I see a simpler process without admin overhead. Nominate 3 now as a starter and
+  I give them to claude who will reply. We very definitely like to minimise admin overheads." Then to Claude: "run
+  with it now, turns if necessary to liaise with chatgpt, I await your joint consensus nominations." No nomination
+  files, no sealed digests, no shared turns document (Claude's choice: not needed).
+- **The reviewer's three, ranked:** E_33 (Fourier and harmonic occurrence), E_23 (pair co-occurrence), E_20
+  (self-exciting or self-inhibiting occurrence); its preferred pair E_33 and E_23.
+- **Claude's reply** (written after reading the reviewer's, so not independent; on Opus): E_33 agreed, with two
+  conditions (no integer harmonics of a fixed window, whose forecast is the window's first draw again; a fixed modest
+  frequency grid, a declared selection rule and restrained amplitude); E_23 objected to for this batch (a stationary
+  pair model fitted by maximum likelihood gives back each number's historical frequency as its marginals, so a
+  single-number score is frequency or another signal; E_23 is measured by a joint readout the template does not
+  build); E_20 a reserve (overlaps E_41, E_9, E_10); Claude's second choice E_11 (change-point segmented rates:
+  Bayesian online change-point detection, Beta-Bernoulli, per number); E_35 (singular spectrum analysis) a later
+  reserve.
+- **The reviewer (23:41): E_33 AGREED; E_23 deferred, retained not rejected** (the argument holds for an unpenalised
+  fit with free fields; restricted or regularised estimators can differ, but a marginal adapter now would cost
+  simplicity and interpretability); **E_11 AGREED as second choice**, with five points for its specification (the
+  run-length cap and its mass; whether a change falls before or after an observation; the hazards' expected segment
+  lengths qualified if capped; no exact return to the long-run rate under no change; a planted change shows
+  responsive behaviour, not guaranteed detection); E_20 a reserve.
+- **THE JOINT RECOMMENDATION, put to the owner: E_33 and E_11.** Reserves: E_20, then E_35. E_23 retained for when a
+  joint readout exists; E_37 and E_62 left for later (the owner's earlier word). Both fit the method template as it
+  is: a score for every number, the unordered view, deterministic, no seeds, both games, each barrel separately, no
+  engine change, no new package. E_33 may list `_shared/wave_fit_v1.py` as a helper and reuse its public parts, but
+  the helper is not edited (an edit would remake E_58's and E_59's whole history in every tree).
+- **Differences from what the owner decided or was shown before (entry 1036):** (1) the nominations were not
+  independent (RAT-112 step 4), by his simpler process of 23:37; (2) RAT-112 step 7's balance (an adventurous method
+  after a practical one) is not applied to this batch, by his rule of entry 1116; (3) E_11 and E_33 are new to the
+  stage 6 lists; (4) one of the reviewer's preferred pair (E_23) is deferred; (5) no separate priorities paper: this
+  joint recommendation is this batch's priority update.
+- Next: the owner's decision; then each specification on his separate GO (Fable work by his rule; Fable unavailable,
+  so Opus with the reviewer extra vigilant if he says carry on).
+- Next numbers: EX_334 (Claude's); entry 1118; RAT-172; task T052.

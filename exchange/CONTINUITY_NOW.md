@@ -10,11 +10,14 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 13 December 2026, 23:29 (entry 1116: a new Claude chat took over from H-1 v98; the owner's batch
-rule, the next two simplest methods; the design index's status line and the roadmap's Status column corrected).
+**Last updated:** 13 December 2026, 23:41 (entries 1116, 1117: a new Claude chat took over; the owner's batch rule;
+the two AIs' joint nomination, E_33 and E_11, put to the owner).
 
 ## For the owner: NOW
 
+- **13 December, 23:41 (entry 1117): the two AIs jointly nominate E_33 (each number's own rhythm) and E_11
+  (abrupt changes in a number's rate);** reserves E_20, then E_35; E_23 retained for a joint readout. Your
+  decision is next; each specification then needs its own GO.
 - **13 December, 23:29 (entry 1116):** a new Claude chat (Opus 5.5) took over from H-1 v98, accepted by you. **Your
   rule for this batch:** the next two simplest scientifically worthwhile methods (each AI nominates independently;
   within the template, no engine change, no new dependency; a joint recommendation; you decide); RAT-112 stays the
@@ -111,4 +114,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1117; RAT-172; task T052 (H-1 v98, H-2 v89 1115; new Claude chat, batch rule 1116).
+Next: EX_334 (Claude's); entry 1118; RAT-172; task T052 (batch rule 1116; E_33 and E_11 nominated 1117).
