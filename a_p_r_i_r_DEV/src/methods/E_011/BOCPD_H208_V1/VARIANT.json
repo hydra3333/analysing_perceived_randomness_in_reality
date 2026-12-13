@@ -1,0 +1,23 @@
+{
+  "family": "E_011",
+  "variant": "BOCPD_H208_V1",
+  "title": "E_11 - Change-Point Segmented Propensities (Bayesian online change-point detection)",
+  "description": "Variant BOCPD_H208_V1: each number's chance constant within segments that begin afresh with hazard 1/208 before any draw; the score is the exact posterior predictive chance at the target, every run length kept; its fixed settings are the BOCPD_H208_V1 line of E_011/variants.py; the calculation is E_011/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_011/__init__.py",
+    "E_011/core_v1.py",
+    "E_011/variants.py"
+  ]
+}
