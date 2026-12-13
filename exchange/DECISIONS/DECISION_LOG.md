@@ -23338,3 +23338,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   v0.3 achieves the outcome, with one item to drop and the limits that remain) is given in the chat.
 - Next: the owner's acceptance of PROD; his ratification of the versions change and his coding GO.
 - Next numbers: EX_334 (Claude's); entry 1097; RAT-170; task T052.
+
+## 1097. 13 December 2026, 16:51 - THE NEW PROD ACCEPTED; RAT-170: THE VERSIONS CHANGE RATIFIED
+
+- **The owner (16:51): "I do if you recommend yes."** Claude recommends yes (entry 1095; the reviewer's PASS, entry
+  1096): **the new PROD, `G:\a_p_r_i_r_PROD`, from `RELEASE_3900X_20261213_103848`, is accepted** by its first job,
+  both games (S8 section 2 step 4 done). The 3900X's three trees are now the integrated design's: DEV, QA on `G:`,
+  PROD on `G:`. The old trees stay as `T:\a_p_r_i_r_QA_OLD_20261213` and `G:\a_p_r_i_r_PROD_OLD_20261213`, with their
+  backups, until he deletes them.
+- **RAT-170 (the owner, 16:51): "Yes I ratify the versions change."** Ratified:
+  `exchange/Claude_Python_Version_Removal_Proposal_v0_3_20261213.md` (entry 1094) with its eight differences (section
+  6), less one item (entry 1096): the dependency script does not print the installed versions at its end (pip's own
+  output and the record file already hold them); where a script today prints the required Python it prints the
+  actual one on the same line. Read with his clarification of the outcome (entry 1096). The documents in force (the
+  baseline REQ-21, the frame, S1, S6, S7, the manual, R-036) are amended as v0.3 section 2 item 9 says, with a new
+  index, when the change is coded.
+- Next: his GO to code (asked in the chat); then targeted tests, the whole cloud suite, the reviewer's reading, an
+  INFRA flag, a release, DEV's job with one comparison, QA and PROD installed.
+- Next numbers: EX_334 (Claude's); entry 1098; RAT-171; task T052.
