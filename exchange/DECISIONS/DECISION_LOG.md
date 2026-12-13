@@ -24097,3 +24097,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's code review of E_037; then, on the owner's GO, DEV's pull and one job; then his pause point
   to reassess E_33's cost (no optimisation GO).
 - Next numbers: EX_334 (Claude's); entry 1133; RAT-174; task T052.
+
+## 1133. 14 December 2026, 04:08 - E_037 CODE REVIEW PASS; THE OWNER ACCEPTS; DEV PULL AND ONE JOB
+
+- **The reviewer:** `exchange/ChatGPT_RAT173_E037_Code_Review_20261214.md` (`60a152d4`): PASS (mathematics,
+  interfaces, standing rule 1119); its own checks of 990 parametric histories and all 349 P-spline spans 104 to 452,
+  knot boundaries included, all within tolerance; minor test additions deferred to consolidated acceptance; expected
+  new forecasts and scores Powerball 2200 and 2194, Oz Lotto 922 and 916 (Claude agrees); recommends acceptance and
+  the GO for DEV's pull, backup and one ordinary job.
+- **The owner (04:08): "accept and go".** E_037 accepted; the GO for `git pull`, `Backup.bat` and
+  `Run_Research.bat --no-update` in DEV. No release or install. Then his pause point (E_33's cost).
+- Next numbers: EX_334 (Claude's); entry 1134; RAT-174; task T052.
