@@ -23907,3 +23907,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   now seven (the seventh: W52 needs 104, the owner may choose 52).
 - Next: the reviewer's focused check; the owner's ratification and approval of the seven differences; the build GO.
 - Next numbers: EX_334 (Claude's); entry 1122; RAT-172; task T052.
+
+## 1122. 14 December 2026, 00:47 - RAT-172: E_33 AND E_11 SPECIFICATION RATIFIED; THE BUILD GO
+
+- **The reviewer:** `exchange/ChatGPT_E33_E11_Method_Specification_v0_2_Focused_Review_20261214.md` (`0cd422e3`):
+  FINAL PASS; S33-B01 closed (all four new fractions reproduced by its own integer solve; step 26 unique); SCOST-B01
+  closed (about 95 core-seconds per E_11 variant); recommends ratification with the seven differences, the names and
+  a 52-draw minimum for W52. **Claude concurred on 52** (the 104 was for matched comparison, which the owner set
+  aside at 00:29). The owner asked (00:43) whether 52 adds draws: no; it only starts W52's forecasts at the 53rd draw
+  of each history, each forecast still using the 52 draws before its target.
+- **The owner (00:47): "if you both concurred then yes to 1 2 3 4."** **RAT-172:** (1) the specification v0.2
+  ratified, W52 needing 52 earlier draws; (2) the seven differences approved, item 7 as 52; (3) the names `E_033`
+  `HARMONIC_OWN_FULL_V1`, `HARMONIC_OWN_W104_V1`, `HARMONIC_OWN_W52_V1`, `E_011` `BOCPD_H52_V1`, `BOCPD_H208_V1`;
+  (4) **the GO to build** from the method template, on Opus. **His suggestion:** one method at a time, committed at
+  regular intervals, so nothing is lost if Claude's allowance runs out.
+- **Published:** `doc/Predictive_Randomness_E33_E11_Method_Specification_v0_2.md`
+  (SHA-256 `08962fb53412a2c9525fc4824ad2bff4294fbfd3524665098e3a8bee15342bc1`): the candidate with only its title, a
+  ratification paragraph and the W52 reading added.
+- Next: E_11 built first, then E_33, each committed for the reviewer; no install or run without the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1123; RAT-173; task T052.
