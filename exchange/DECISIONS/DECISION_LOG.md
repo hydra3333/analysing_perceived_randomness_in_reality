@@ -23458,3 +23458,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer reads parts D and R; the owner accepts RAT-170; then Python 3.15.3 and package upgrades are his own
   steps (manual section 5); the handovers refreshed.
 - Next numbers: EX_334 (Claude's); entry 1103; RAT-171; task T052.
+
+## 1103. 13 December 2026, 20:46 - PYTHON 3.15.3 IN DEV BY THE OWNER'S OWN STEPS (THE FIRST USE OF RAT-170)
+
+- **From the owner's paste (20:39 to 20:45):** Python 3.15.3 installed; DEV's `.venv` deleted (not in the listing);
+  `create_venv.bat`: "Making .venv beside this script with Python 3.15.3 (...\Python315\python.exe)", SUCCESS; the
+  dependency script: "Mode: INSTALL_UPGRADE. The list: numpy, scipy, selenium, threadpoolctl, xlsxwriter, ready-made
+  packages only. This .venv runs Python 3.15.3."; pip's resolution brought newer selenium (4.55.0), xlsxwriter (3.3.5)
+  and idna (3.22), the rest as before; its record written; "SUCCESS: this .venv is at the list."
+- **DEV's ordinary job (with the updater):** no W6 and no `REBUILD` (a Python or package change makes nothing again);
+  10 of 10 workers VERIFIED; the updater (selenium 4.55.0) checked 22 overlapping Powerball draws, all matched, added
+  1594..1595, and 22 Oz Lotto draws, all matched, added 1712, warnings 0; only the new forecasts and scores calculated
+  (Powerball 128 and 128, Oz Lotto 64 and 64); reports; the after-job backup; "The job finished."
+- **RAT-170 does what the owner asked:** a Python patch and newer packages taken with no software change, flag, release
+  or recalculation, and nothing objecting. The job log records the new versions, for provenance only.
+- Still open: the reviewer's reading of parts D and R (entry 1102) and the owner's acceptance of RAT-170; QA and PROD
+  on 3.15.3 by the same steps, when he wishes.
+- Next numbers: EX_334 (Claude's); entry 1104; RAT-171; task T052.
