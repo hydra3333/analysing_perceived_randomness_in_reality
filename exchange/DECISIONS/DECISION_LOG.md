@@ -23285,3 +23285,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: PROD finished and accepted; then the owner's ratification of v0.3 with its list of differences, and his coding
   GO.
 - Next numbers: EX_334 (Claude's); entry 1095; RAT-170; task T052.
+
+## 1095. 13 December 2026, 16:42 - THE NEW PROD INSTALLED BY HAND AND ITS FIRST RUN DONE; FOR THE REVIEWER
+
+- **Not pasted, seen through what followed:** the settings file copied from the example and edited by the owner, and
+  the `.venv` steps. The install found "The target's environment is ready" (a readable settings file, a `.venv` at
+  the list); the job read workers 10 and spread auto from it, gave no W6 (so `pc` is this PC) and backed up into
+  `T:\a_p_r_i_r_backups\PROD` (so `backup_root` is that folder).
+- **The install (16:23), a NEW window:** `where python` the PC's own first; stage 1 on it, stage 2 on
+  `G:\a_p_r_i_r_PROD\.venv\Scripts\python.exe`; "a fresh folder paused for its environment"; 62 infrastructure files
+  and 64 methods added (the list printed twice, the known cosmetic repeat); the installed record names
+  `RELEASE_3900X_20261213_103848` and 64 methods; "INSTALL COMPLETED. No job: a fresh tree."; exit 0.
+- **The first run (16:23 to 16:42, 19 minutes):** "About to work: POWERBALL, OZLOTTO"; 10 of 10 workers VERIFIED (cores
+  0 6 3 9 1 7 4 10 2 8). POWERBALL FIRST FILL: draws 1144..1595 (452), 10 searches, warnings 0, results file SHA-256
+  `4e74a290...0390d9`; 24538 forecasts, 24474 scores. OZLOTTO FIRST FILL: draws 1474..1712 (239), 5 searches, warnings
+  0, SHA-256 `268404ab...baa1ca`; 10906 forecasts, 10842 scores (64 per game await the next draw). LAST reports (39 and
+  32 files); "no earlier reports were found" as information; backup
+  `T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261213_164210_after_job.zip`; "The job finished."; exit 0; `PROD: no lock`.
+  No warning printed.
+- **A cross-check that came free:** both results files' SHA-256 and every count are identical to QA's first run
+  (entry 1082), from two separate live fetches five hours apart.
+- **Claude's check:** S8 section 2 step 4's acceptance ("the same" as QA) met as far as the output shows. The old
+  PROD stays as `G:\a_p_r_i_r_PROD_OLD_20261213` with its backups until the owner deletes it.
+- Next: the reviewer reads it; the owner accepts PROD; then the ratification of the versions proposal v0.3 and the
+  coding GO.
+- Next numbers: EX_334 (Claude's); entry 1096; RAT-170; task T052.
