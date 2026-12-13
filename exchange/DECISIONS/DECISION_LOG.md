@@ -23232,3 +23232,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Still open: the reviewer's reading of v0.2 (the package side is new); the owner's approval of the list of
   differences (v0.2 section 6, with question 3 settled as above) and his GO to code, after PROD's acceptance.
 - Next numbers: EX_334 (Claude's); entry 1092; RAT-170; task T052.
+
+## 1092. 13 December 2026, 12:31 - THE PROD .BAT RAN TO P5 (Y GIVEN AT P1); THE OWNER STOPPED IT: THE SETTINGS FILE NOT TO SPEC
+
+- **What ran (12:20 to 12:27), from the owner's paste:** R1 was to answer N at P1; Y was given, so P2 to P4 ran
+  without R2's separate GO. Each step was as expected: P0 (the PC's own Python; the release's `--check`, the five
+  parts, 64 of 64, "Nothing was changed."); P1 the old settings (role PROD; `[PROD]` `backup_root`
+  `T:\a_p_r_i_r_backups\PROD`); P2 the old PROD's last backup
+  `T:\a_p_r_i_r_backups\PROD\PROD_20261213_122057_on_demand.zip`, exit 0, the new ZIP seen; P3 renamed to
+  `G:\a_p_r_i_r_PROD_OLD_20261213`, checked; P4 `--show` of the empty folder, nothing written, then the pause (exit 6,
+  the eight files put in); P5 the eight-line settings file written and typed. **The owner answered N at P5** ("Luckily
+  I paused to check ... The resulting environment .ini is not to spec - the full range of new explanations and
+  comments is missing. Cancelled."): `STOP: GO not given at P5`, exit 1, as the run sheet says.
+- **State now:** the old PROD is `G:\a_p_r_i_r_PROD_OLD_20261213`, backed up, unchanged otherwise; the new
+  `G:\a_p_r_i_r_PROD` is paused for its environment with the `.bat`'s short `ENVIRONMENT.ini` and no `.venv`; there is
+  no working PROD until the install is finished. Lines pasted into the window by accident afterwards changed nothing
+  in either tree (one, `type G:\a_p_r_i_r_PROD>type ENVIRONMENT.ini`, may have left an empty file named `type` in
+  `D:\DELETE_ME\a_p_r_i_r_transfer`, scratch).
+- **The owner's correction:** a tree's settings file is the full example with its values set, as QA's (his spec);
+  difference 2 of the run sheet (the `.bat` writes a short file) is withdrawn. The `.bat` is not used again.
+- **Claude's proposal for the rest (for his GO):** finish by hand with QA's proven steps (Q3.2 to Q4): replace the short
+  file by a copy of the example edited in Notepad (role PROD, backup_root, pc, workers 10, spread auto; UTF-8 without
+  BOM); `create_venv.bat`, the dependency script; a NEW window; `Install_Release.bat G:\a_p_r_i_r_PROD`;
+  `Run_Research.bat`; the lock check.
+- Next numbers: EX_334 (Claude's); entry 1093; RAT-170; task T052.
