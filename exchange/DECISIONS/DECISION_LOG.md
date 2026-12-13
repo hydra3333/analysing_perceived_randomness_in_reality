@@ -23256,3 +23256,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   BOM); `create_venv.bat`, the dependency script; a NEW window; `Install_Release.bat G:\a_p_r_i_r_PROD`;
   `Run_Research.bat`; the lock check.
 - Next numbers: EX_334 (Claude's); entry 1093; RAT-170; task T052.
+
+## 1093. 13 December 2026, 16:24 - THE OWNER'S GO TO FINISH THE PROD INSTALL BY HAND
+
+- **The owner (16:24): "yes. in progress now, thank you."** His GO for finishing `G:\a_p_r_i_r_PROD` by hand with QA's
+  proven steps (entry 1092): the example copied over the short `ENVIRONMENT.ini` and edited in Notepad (role PROD,
+  `backup_root = T:\a_p_r_i_r_backups\PROD`, pc 3900X, workers 10, spread auto; UTF-8 without BOM); `create_venv.bat`
+  and the dependency script; a NEW window; `Install_Release.bat G:\a_p_r_i_r_PROD`; `Run_Research.bat`; the lock check.
+- Next: his pasted outputs checked; the reviewer; his acceptance of PROD. Then the versions change (entries 1088 to
+  1091), the reviewer's reading of proposal v0.2 first.
+- Next numbers: EX_334 (Claude's); entry 1094; RAT-170; task T052.
