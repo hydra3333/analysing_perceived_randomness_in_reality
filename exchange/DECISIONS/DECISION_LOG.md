@@ -23809,3 +23809,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the owner's decision; then each specification on his separate GO (Fable work by his rule; Fable unavailable,
   so Opus with the reviewer extra vigilant if he says carry on).
 - Next numbers: EX_334 (Claude's); entry 1118; RAT-172; task T052.
+
+## 1118. 13 December 2026, 23:49 - E_33 AND E_11 APPROVED, THE FIVE DIFFERENCES TOO; CLAUDE AT ABOUT 12%; H-1 v99
+
+- **The owner to the reviewer (23:47):** "claude has about 12% left. they may or may not be able to complete design
+  and our fallback arrangements may apply - do you remember them ?" (R-037, entry 875.)
+- **The owner to Claude (23:47), in his words:** "so, we continue as is for now. ok to the 5 differences (let claude
+  know). If chatgpt agrees, then approved to do E_33 and E_11 and a go from me may follow after seeing chatgpt's
+  recommendation for go. Fable is exhausted for another 36 or so hours, you will have to do the best you can on opus
+  and also chatgpt will have to be extra vigilant whilst you use opus for design."
+- **So:** the five differences of entry 1117 approved; **E_33 and E_11 approved** as the next two methods (the
+  reviewer agreed at 23:41, entry 1117); **the GO to specify is not yet given:** it may follow the reviewer's
+  recommendation for it. The roles stay normal for now (R-037 not invoked). Method design on Opus, the reviewer extra
+  vigilant.
+- **Claude's handover refreshed** because of the allowance (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v99.md`
+  (SHA-256 `face5320831c8875142f245bb3397736e8da32e59027a28e64a8f03829fc84ec`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v99_introductory_blurb.md`
+  (SHA-256 `156b734fff237edcf26fe7e444b0900a846b2246b9a17a200038a215304c747d`).
+  Ratified as committed (RAT-153). It is H-1 v98 with a new header, section 0 item 8's path corrected, a new section
+  6A (entries 1116 to 1118) and section 9's numbers. H-1 v98 is history.
+- Next: the reviewer's recommendation; the owner's GO to specify; one specification v0.1 for E_33 and E_11.
+- Next numbers: EX_334 (Claude's); entry 1119; RAT-172; task T052.

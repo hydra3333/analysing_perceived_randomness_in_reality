@@ -10,11 +10,14 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 13 December 2026, 23:41 (entries 1116, 1117: a new Claude chat took over; the owner's batch rule;
-the two AIs' joint nomination, E_33 and E_11, put to the owner).
+**Last updated:** 13 December 2026, 23:53 (entries 1116 to 1118: a new Claude chat took over; the batch rule; E_33
+and E_11 approved by the owner; Claude at about 12%; H-1 v99).
 
 ## For the owner: NOW
 
+- **13 December, 23:53 (entry 1118): you approved E_33 and E_11 and the five differences;** the GO to specify may
+  follow the reviewer's recommendation. Fable exhausted (about 36 hours): design on Opus, the reviewer extra
+  vigilant. **Claude at about 12%:** R-037 may apply; H-1 v99 written so a swap can happen at short notice.
 - **13 December, 23:41 (entry 1117): the two AIs jointly nominate E_33 (each number's own rhythm) and E_11
   (abrupt changes in a number's rate);** reserves E_20, then E_35; E_23 retained for a joint readout. Your
   decision is next; each specification then needs its own GO.
@@ -72,11 +75,11 @@ the two AIs' joint nomination, E_33 and E_11, put to the owner).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v98** (the full refresh; ratified under RAT-153 as committed, entry 1115; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v98.md`
-  (SHA-256 `aefc3146dcdaec4cf09d3bd0dc3d41c8d56033026d00110c2b232187f44ddd38`) and its blurb beside it
-  (SHA-256 `21f5b66ce4f97861c2b063766a8ea0a4541374556de335b23b14ba11a7e8c7ab`).
-  H-1 v97 (entry 1104) and earlier are history.
+- **For Claude: H-1 v99** (H-1 v98 with section 6A; ratified under RAT-153 as committed, entry 1118; on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v99.md`
+  (SHA-256 `face5320831c8875142f245bb3397736e8da32e59027a28e64a8f03829fc84ec`) and its blurb beside it
+  (SHA-256 `156b734fff237edcf26fe7e444b0900a846b2246b9a17a200038a215304c747d`).
+  H-1 v98 (entry 1115) and earlier are history.
 - **For the reviewer: H-2 v89** (its full refresh, written by the reviewer, ratified as committed under RAT-153; on
   main at `71731545` and `489973ce`, recorded by Claude in entry 1115):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v89_20261213.md`
@@ -114,4 +117,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1118; RAT-172; task T052 (batch rule 1116; E_33 and E_11 nominated 1117).
+Next: EX_334 (Claude's); entry 1119; RAT-172; task T052 (E_33 and E_11 approved, H-1 v99: 1118).
