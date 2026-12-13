@@ -23942,3 +23942,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: E_033 (piece 3), then the reviewer's code review of both; the whole suite; no install or run without the
   owner's GO. Claude's allowance is low: if it ends, E_033 is built under R-037 on the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1124; RAT-173; task T052.
+
+## 1124. 14 December 2026, 01:15 - E_033 BUILT; E11-B01 FIXED; THE WHOLE CLOUD SUITE PASSES; FOR THE COMBINED REVIEW
+
+- **The reviewer's E_011 code review** (`exchange/ChatGPT_E011_RAT172_Code_Review_20261214.md`, `a1c20020`):
+  CONDITIONAL PASS; both routes PASS on a cold read; the standing rule PASS; E11-B01 (verify must turn route 2's
+  MethodFailed into ValueError, the only exception the engine catches from verify; finite and range checks; a fault
+  test); E11-C01 (small test additions). E_033 to proceed under the GO.
+- **Piece 3, `5436cae`:** `a_p_r_i_r_DEV/src/methods/E_033/` (three variants; W52 needs 52): exact route 1 (centred
+  sums, Cramer's rule) and route 2 (elimination on the raw normal equations), equal exactly; `_shared/wave_fit_v1.py`
+  imported by public names only, unchanged. The engine finds 69 variants, no problems; interface check PASS for all
+  three (about 8 s each in the cloud).
+- **Piece 4, `33ccc93`:** E11-B01 fixed in E_011 (`second_route_chances`; chances refused if not finite or outside
+  0..1; non-finite stored scores refused) and the same translation in E_033's verify(); E11-C01's tests (every fair
+  rate and both hazards against exact enumeration; an earlier-draw mutation; exact ties; the non-finite route-2
+  refusal); E_033's tests (the eight pinned answers by both routes; the span; the Nyquist step; ties to the lowest
+  step; the variants; the interface check); `method_template/README.md` step 7 now names `Make_Release` and
+  `Install_Release`. 16 tests in the family file; planted faults caught (E_033's tie order, the Nyquist sine, the
+  B01 translation; E_011's five earlier).
+- **The whole cloud suite (Python 3.13): 1348 tests, OK, 5 skipped** (919 s). Since `8afdf72^`, the only files of
+  `a_p_r_i_r_DEV` changed are the two new families, their test file and the template README (18 files, 1306 lines
+  added, 1 removed). Not yet done: an explicit 51/52 minimum-history assertion per game (the interface check reports
+  the short case); ordinary build timings on the owner's PC come with DEV's first job after his pull.
+- Next: the reviewer's combined review; then the owner's word on pulling into DEV (DEV's next job computes the five
+  new variants only), and later a release into QA and PROD, each on his GO.
+- Next numbers: EX_334 (Claude's); entry 1125; RAT-173; task T052.
