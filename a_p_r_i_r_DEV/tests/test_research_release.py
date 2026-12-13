@@ -443,6 +443,27 @@ class InstallingARelease(ReleaseCase):
         self.assertTrue((folder / 'requirements.txt').is_file())
         installed_record.check(folder)
 
+    def test_the_installed_record_covers_requirements_txt_an_identical_rewrite_kept_a_change_or_loss_seen(self):
+        # RAT-171 (R171-B01): requirements.txt is among the root files that run, so the installed record covers it:
+        # the dependency BAT's rewrite of the same bytes keeps the tree as installed; a changed or missing list is the
+        # STOP of S1 step 4.
+        release = self.release(self.dev())
+        folder = self.fresh_tree(release)
+        listed = folder / 'requirements.txt'
+        same = listed.read_bytes()
+        listed.write_bytes(same)
+        installed_record.check(folder)
+        for change in (same + b'pandas\r\n', None):
+            with self.subTest(change):
+                if change is None:
+                    listed.unlink()
+                else:
+                    listed.write_bytes(change)
+                with self.assertRaises(installed_record.SoftwareDiffers):
+                    installed_record.check(folder)
+                listed.write_bytes(same)
+        installed_record.check(folder)
+
     def test_the_same_release_again_does_only_what_is_left_and_still_starts_the_job(self):
         release = self.release(self.dev())
         folder = self.fresh_tree(release)

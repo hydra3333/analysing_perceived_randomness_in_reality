@@ -39,14 +39,15 @@ UPDATER_FOLDER = 'updater'
 REPORTING_FOLDER = 'reporting'
 # Where the tree keeps the fingerprint its results were made with, under the research folder.
 STORED_NAME = 'INFRASTRUCTURE'
-# The root files of every tree that run: each launcher BAT, which starts src\research_command.py with its word, and
-# the environment scripts, of which create_venv and the dependency script have the Python program that does their
-# work (S1 sections 1 and 4, S6 section 4, as RAT-167 has them: a simple BAT stands alone). Their fingerprint is one
-# of the parts the installed record of a QA or a PROD names; DEV's own launchers stay in DEV and are not among them.
+# The root files of every tree that run: each launcher BAT, which starts src\research_command.py with its word, the
+# four environment BATs, plain and alone (S1 sections 1 and 4, S6 section 4, as RAT-171 has them), and
+# requirements.txt, the list of required packages the dependency BAT writes and the other programs read. Their
+# fingerprint is one of the parts the installed record of a QA or a PROD names, so a changed or missing list is seen
+# there too; DEV's own launchers stay in DEV and are not among them.
 LAUNCHER_FILES = ('Run_Research.bat', 'Run_Reports.bat', 'Run_Results_Updater.bat', 'Backup.bat',
                   'Retire_Method.bat', 'Reinstate_Method.bat',
                   'create_venv.bat', 'install_upgrade_dependencies_into_venv.bat', 'activate_venv.bat',
-                  'deactivate_venv.bat')
+                  'deactivate_venv.bat', 'requirements.txt')
 # What the launchers' fingerprint says of a launcher that is not there.
 MISSING = 'MISSING'
 

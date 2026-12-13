@@ -48,8 +48,8 @@ NAME_PATTERN = re.compile(r'RELEASE_([A-Za-z0-9][A-Za-z0-9-]{0,30})_(\d{8})_(\d{
 # The files every tree has at its root: the root files that run (code_identity.LAUNCHER_FILES: the launcher BATs and
 # the environment scripts) and the three documents DEV's approval also covers (the manual and the two example
 # settings files; owner, decision log entry 402). They are shipped in every release.
-ROOT_FILES = code_identity.LAUNCHER_FILES + ('requirements.txt', 'OPERATIONS_MANUAL.md',
-                                             'REPORT_SETTINGS.example.ini', 'ENVIRONMENT.example.ini')
+ROOT_FILES = code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md', 'REPORT_SETTINGS.example.ini',
+                                             'ENVIRONMENT.example.ini')
 # The environment files among them (RAT-171: the four plain BATs and requirements.txt, the list the dependency BAT
 # writes), which the receiver puts in alone at the environment's pause (S7 section 3 step 4), and the two example
 # settings files a fresh folder is given with them.

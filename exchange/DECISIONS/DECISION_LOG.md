@@ -23573,3 +23573,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner (21:35): "yes approve dropping the check".** Difference 8 (the RAT-171 amendment, section 3) approved.
 - Next: the reviewer reads the RAT-171 commits (`e3e6eab3`, `07a788a7`); then the acceptance on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1109; RAT-172; task T052.
+
+## 1109. 13 December 2026, 21:44 - RAT-171'S CODE REVIEW (CONDITIONAL PASS) AND ITS ONE CORRECTION
+
+- **The reviewer:** `exchange/ChatGPT_RAT171_Code_Review_20261213.md` (`71e6bde9`): CONDITIONAL PASS; the BATs PASS;
+  difference 8 accepted. **R171-B01 (blocking, small):** `requirements.txt` was in `layout.ROOT_FILES` (so in the
+  release's approval) but not in `code_identity.LAUNCHER_FILES`, whose fingerprint the installed record names, so a
+  QA's or PROD's record would not see the list changed or missing. Minor: stale comments in `code_identity` and the
+  receiver. Targeted tests and a focused confirmation; no full suite.
+- **Corrected:** `requirements.txt` moved into `LAUNCHER_FILES` (ten BATs and it) and its separate addition to
+  `ROOT_FILES` removed (no duplicate; the release's approval still covers it); `code_identity`'s comment and the
+  receiver's "six environment files" docstring corrected; the root-files test (11, the one non-BAT `requirements.txt`);
+  a new test: an identical rewrite of `requirements.txt` keeps the installed record valid, a changed or missing one is
+  the S1 step 4 STOP. **Targeted runs:** release 65, tree commands 22, environment scripts 7, file form 19, command
+  start 5, installed record 5, reporting reports 33, game definitions 14: all OK.
+- Next: the reviewer's focused confirmation; then the acceptance run sheet on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1110; RAT-172; task T052.

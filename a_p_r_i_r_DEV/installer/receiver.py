@@ -263,7 +263,7 @@ def environment_instructions(target: Target, command: str = 'Install_Release.bat
 
 
 def put_in_environment(target: Target, source_tree: Path) -> list:
-    """Put in only the arriving software's six environment files (and, in a fresh folder, the two example settings
+    """Put in only the arriving software's five environment files (and, in a fresh folder, the two example settings
     files), then check that they are in place. Returns the names put in. Raises OSError if one cannot be written,
     or Failed if one is not in place afterwards."""
     names = list(layout.ENVIRONMENT_FILES) + (list(layout.EXAMPLE_SETTINGS) if target.fresh else [])
