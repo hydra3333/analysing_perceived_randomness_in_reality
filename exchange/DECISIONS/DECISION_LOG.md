@@ -23194,3 +23194,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   GO after R1 is assessed.
 - Next: R1's output pasted and checked; then the owner's GO for R2 (or a correction first).
 - Next numbers: EX_334 (Claude's); entry 1090; RAT-170; task T052.
+
+## 1090. 13 December 2026, 12:27 - THE OWNER EXTENDS THE SIMPLIFICATION TO PACKAGE VERSIONS; CLAUDE'S PROPOSAL v0.2
+
+- **The reviewer (12:22):** `exchange/ChatGPT_Python_Version_Removal_Proposal_v0_1_Review_20261213.md` (`a4d3a28e`):
+  CONDITIONAL PASS (PV-B01 the receiver's remaining readers and callers, the floor's stale wording, tests of both
+  sides; PV-C01 every document place; PV-C02 the owner's manual `.venv` replacement, no in-place promise); YES to one
+  DEV comparison. **Then (12:25) its revised position on question 1:** remove the 3.12 floor too ("No prescribed
+  version, minimum version or version range").
+- **The owner (12:25), verbatim:** "OWNER DIRECTION - Extend the proposed simplification to package versions. Remove
+  exact package-version prescriptions and all associated version-matching checks. Retain a simple unversioned list of
+  required packages, normal pip dependency resolution, dependency consistency verification, interpreter ownership
+  checks and recording of the actual Python and package versions used. No replacement version restrictions or
+  additional mechanisms. Please incorporate this into the same simplification proposal rather than undertake two
+  separate software changes."
+- **Written:** `exchange/Claude_Python_Version_Removal_Proposal_v0_2_20261213.md` (v0.1 stays as history): the list
+  becomes the five required names (numpy, scipy, selenium, xlsxwriter, threadpoolctl); `differences` names only a
+  required package not installed (no Python, no versions, no extras warning); the receiver's two readers of the
+  Python and every caller; the floor removed; the dependency script installs with pip's resolution, wheels only, then
+  verifies (each required package installed, `pip check`) and prints the versions; provenance kept; tests of both
+  sides; the documents. **Said plainly:** one automatic recalculation per tree; and what the exact list gave and is
+  given up (the same packages on every tree; a package release that breaks something shows as an ordinary failure;
+  upgrades when a `.venv` is made). DEV's `.venv` left as it is for the change, so the one recalculation is compared
+  on an unchanged environment. **Three questions:** the floor (remove, as the reviewer now says); one DEV comparison
+  (yes); the dependency script's default word (Claude: `INSTALL`, upgrading nothing unless asked).
+- Next: the owner's answers and his GO to code after PROD's acceptance; R1's output for PROD first.
+- Next numbers: EX_334 (Claude's); entry 1091; RAT-170; task T052.
