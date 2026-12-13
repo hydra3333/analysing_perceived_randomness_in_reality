@@ -23680,3 +23680,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   way, or PROD's pip brought to 26.3.1 with the dependency BAT; old backups are his to delete.
 - Next: the reviewer reads parts D, R and Q; the owner accepts RAT-171; then the handover refresh (H-1 v98).
 - Next numbers: EX_334 (Claude's); entry 1114; RAT-172; task T052.
+
+## 1114. 13 December 2026, 23:05 - RAT-171 ACCEPTED, WITH THE PIP-ONLY DEVIATION; R-035 POSTPONED; RESEARCH NEXT
+
+- **The reviewer:** `exchange/ChatGPT_RAT171_Operational_Acceptance_Review_20261213.md` (`d4707e0b`): RAT-171's
+  operational acceptance PASS. D: the science SAME proof accepted, the pip-only environment difference to be accepted
+  by the owner explicitly, no repeat comparison warranted; R: PASS; Q: PASS (both plain BATs used on Windows, then a
+  clean job without `REBUILD`). No findings; no further testing.
+- **The owner (23:01): "RAT-171 accepted."** Put to him with the deviation (DEV's environment differed from the
+  backup's in pip alone, 26.3 to 26.3.1, from the UPGRADE run he added in part D; pip is imported by no program of
+  the system). **RAT-171 is accepted, the deviation with it:** plain environment scripts in DEV, QA and PROD
+  (`RELEASE_3900X_20261213_221857`; DEV's flag `31b17687`).
+- **The build and install phase is complete.** The integrated design (RAT-163, amended RAT-164 to RAT-171) is built,
+  installed and accepted in DEV, QA and PROD on the 3900X; all three on Python 3.15.3 with the same package versions;
+  64 methods in 24 families; QA and PROD up to date (Powerball 1595, Oz Lotto 1712).
+- **R-035, the consolidation and gap review: POSTPONED by the owner (23:01),** "because I am keen to do more
+  research". It stays mandatory and is not dropped; it is put to him again at a suitable boundary in the research.
+- **The owner asked for a full handover update, with the related documents, now.** Claude refreshes H-1, the
+  continuity page, the reminders and the roadmap's Status column (next entry).
+- **Correction:** entry 1113's heading time should read 22:55 (written before the clock was read).
+- Next: the handover refresh; then research, roadmap stage 6 (future methods' priorities and working arrangements).
+- Next numbers: EX_334 (Claude's); entry 1115; RAT-172; task T052.
