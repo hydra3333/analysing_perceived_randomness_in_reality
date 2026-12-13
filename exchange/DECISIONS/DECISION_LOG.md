@@ -24032,3 +24032,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   for the simple cases, curved cases to be pinned in v0.2.
 - Next: the reviewer's review (extra vigilant: Opus design).
 - Next numbers: EX_334 (Claude's); entry 1129; RAT-173; task T052.
+
+## 1129. 14 December 2026, 01:55 - E_37 v0.1 CONDITIONAL PASS; v0.2 WRITTEN; THE OWNER'S PERFORMANCE DIRECTION; H-2 v90
+
+- **The reviewer:** `exchange/ChatGPT_E37_Method_Specification_v0_1_Review_20261214.md` (`094dc84d`): CONDITIONAL
+  PASS; B01 (a natural spline beyond its end continues as its last cubic, not a line: extend along the end tangent
+  explicitly); B02 (the P-spline does not continue exactly linearly: correct the explanation); B03 (pin curved and
+  non-constant answers, a FULL span not divisible by 13); parametric minima 38 and 64 (M + 12) recommended; the
+  geometric score, the step h, lambda 100 and 13-draw knots accepted as exploratory choices; tolerance and cost
+  estimates explicit.
+- **The owner's performance direction (via the reviewer; priorities draft `6032133f`):** after coding and reviewing
+  this E_37 batch, pause for a joint reassessment of E_33's measured cost and possible optimisation, helper reuse
+  included; entry 1119 applies; no optimisation GO. **The reviewer's H-2 v90** and blurb (`3551b5fa`, `60341c89`),
+  ratified as committed (RAT-153).
+- **Written:** `exchange/Claude_E37_Method_Specification_v0_2_20261214.md`
+  (SHA-256 `dcef71a85c00eec1c74816952953ff836c5eca2bb5dc3d0c04150a134f359f93`): B01 (explicit tangent
+  extension, the end-derivative formula; route 2 by scipy's natural spline derivative); B02 (corrected wording); B03
+  pinned independently: P-spline by exact fractions (last-13 W104: END 0.6789575099808797, SLOPE 0.017599104500512816;
+  FULL 110, every fifth: END 0.22730236264018744, SLOPE 0.0008178122647595338), parametric by 50-digit mpmath (t mod
+  7: -0.192448618398992 for T 60, M 26; -0.322275132408864 for T 90, M 52); tolerance max(1e-9 relative, 1e-12); cost
+  estimates; differences now nine (8: minima 38 and 64, recommended; 9: the tangent extension).
+- Next: the reviewer's focused check; the owner's ratification and the build GO.
+- Next numbers: EX_334 (Claude's); entry 1130; RAT-173; task T052.
