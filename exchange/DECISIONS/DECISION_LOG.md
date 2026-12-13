@@ -24054,3 +24054,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   estimates; differences now nine (8: minima 38 and 64, recommended; 9: the tangent extension).
 - Next: the reviewer's focused check; the owner's ratification and the build GO.
 - Next numbers: EX_334 (Claude's); entry 1130; RAT-173; task T052.
+
+## 1130. 14 December 2026, 03:44 - RAT-173: THE E_37 SPECIFICATION RATIFIED; THE BUILD GO
+
+- **The reviewer:** `exchange/ChatGPT_E37_Method_Specification_v0_2_Focused_Review_20261214.md` (`2d66c761`):
+  scientific PASS; B01 to B03 closed; all six non-trivial pins and the constant cases reproduced by its own
+  computations; an extra stationary-step pin for the build (x(t) = 1 iff t mod 9 in {0..4}, t = 1..60, M 26: 23
+  retained knots, h 0.10926600769410441, score -0.05402295973226091); editorial corrections listed; recommends
+  ratification with the nine differences, the names and minima 38 and 64, then the build GO; the owner's pause point
+  for E_33's cost kept after this batch.
+- **The owner (03:43): "yes to 1 2 3 4".** **RAT-173:** (1) the E_37 specification v0.2 ratified, with the editorial
+  corrections in the published copy; (2) the nine differences approved, minima 38 and 64; (3) the names `E_037`
+  `PARAM_SPLINE_M26_V1`, `PARAM_SPLINE_M52_V1`, `PSPLINE_END_W104_V1`, `PSPLINE_SLOPE_W104_V1`,
+  `PSPLINE_END_FULL_V1`, `PSPLINE_SLOPE_FULL_V1`; (4) **the GO to build** from the template on Opus, committed in
+  pieces, both routes timed at the real history lengths; then the pause to reassess E_33's cost.
+- **Published:** `doc/Predictive_Randomness_E37_Method_Specification_v0_2.md`
+  (SHA-256 `134c05395c093e2e580a0994296d34c59ad930a79bd82f88679498cd0180f3fa`).
+- Next numbers: EX_334 (Claude's); entry 1131; RAT-174; task T052.
