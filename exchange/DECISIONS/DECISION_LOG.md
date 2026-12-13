@@ -23988,3 +23988,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Claude's assessment of the risk:** acceptable, with the reviewer extra vigilant and each draft committed as it is
   written; the parametric spline needs the most care in its definition.
 - Next numbers: EX_334 (Claude's); entry 1126; RAT-173; task T052.
+
+## 1126. 14 December 2026, 01:43 - DEV RUNS E_011 AND E_033 ON THE 3900X: AS EXPECTED
+
+- **The owner's run (01:30 to 01:42):** `git pull` (DEV already held the code; only the log came); `Backup.bat`:
+  `DEV_3900X_20261214_013015_on_demand.zip`; `Run_Research.bat --no-update`: each of the five new variants "is not in
+  the last record: worked as usual" in both games (the job's plain notice for a method new since its last record,
+  S3); 10 of 10 workers VERIFIED; **no `REBUILD`**; 69 methods; **Powerball 1901 forecasts and 1896 scores, Oz Lotto
+  836 and 831, exactly the counts Claude wrote beforehand**; the reports held were stale (the set of methods changed)
+  and all were made again (13084 and 5241 files, as DEV holds every draw's); prevailing OV-1 lines 1592 to 1595 and
+  1709 to 1712; the after-job backup `DEV_3900X_20261214_014011_after_job.zip`; "The job finished." About 9 minutes.
+- **Native timings (calculation summed over workers):** Powerball E_033 FULL 512 s for 349 calls (mean 1.47 s), W52
+  462 s for 401 (1.15 s), W104 440 s for 349 (1.26 s), E_011 95 s each for 401 (0.24 s); Oz Lotto E_033 about 1.0 to
+  1.1 s a call, E_011 0.07 s. E_033 is about ten times Claude's estimate a call, chiefly its exact verify route
+  (E33-COST01, accepted; the reviewer's reminder to revisit stands). Per new draw: about 4 s of E_033 calculation a
+  game, under 1 s of E_011.
+- Next: the reviewer's word on the evidence and the E_37 shortlist; a release into QA and PROD later on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1127; RAT-173; task T052.
