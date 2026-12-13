@@ -23013,3 +23013,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (his own choices: the transfer folder, `G:\a_p_r_i_r_QA`, the backups beside the old QA's).
 - Next: his approval and his GO for the QA install.
 - Next numbers: EX_334 (Claude's); entry 1081; RAT-170; task T052.
+
+## 1081. 13 December 2026, 10:37 - THE OWNER'S GO FOR THE QA INSTALL; Q1 PASSED
+
+- **The owner (10:36): "go."** He approves the one difference of run sheet v0.3 (the folders, his own choices) and
+  gives his GO for the QA install from `exchange/Claude_First_Install_QA_Run_Sheet_v0_3_20261213.md`.
+- **Q1, his pasted output, checked:** the old QA's settings file names role QA; its `[QA]` `backup_root` is
+  `T:\a_p_r_i_r_backups\QA` (`<BK>`, taken from that section only). Its old `Backup.bat` made
+  `T:\a_p_r_i_r_backups\QA\QA_20261213_103132_on_demand.zip` (in `<BK>`), exit 0: the old tree's last backup. The
+  rename: `FREE`, `PRESENT`, `ren` silent, `GONE`, `RENAMED`; the old QA is now `T:\a_p_r_i_r_QA_OLD_20261213`.
+  Nothing replaced or deleted. Q1 as expected.
+- Next: Q2 (the release into `D:\DELETE_ME\a_p_r_i_r_transfer`, then `--check`), then Q3 and Q4.
+- Next numbers: EX_334 (Claude's); entry 1082; RAT-170; task T052.
