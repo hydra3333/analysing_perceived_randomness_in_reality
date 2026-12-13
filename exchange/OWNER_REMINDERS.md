@@ -970,7 +970,16 @@ from it that is still wanted has been rebuilt and checked (a Windows `.venv` nee
 uninstalling 3.15.2 breaks them all, the scratch trees under `D:\DELETE_ME` included), then uninstall it last.
 Note: TASK_T047's environments hold xlsxwriter 3.3.5 where the real DEV environment holds 3.3.4 (entry 873); a
 rebuild brings each tree to the packages of its day, which the comparison covers.
-Status: OPEN. Decision log entries 874 and 877.
+Update, 13 December 2026, 12:10 (decision log entry 1086): THE OWNER'S DECISION, A ONE-OFF EXCEPTION, NOT A CHANGE OF
+POLICY: immediately after PROD's successful acceptance, change to Python 3.15.3. For this change only: no dedicated
+regression suite, no forced scientific rebuild, no dedicated SAME proof (manual section 5, "Changing Python
+versions", steps 4 to 6, not done); kept: the normal dependency installation and verification, ordinary research
+jobs, the existing package versions at first, the change distributed through the normal release mechanism, and
+Python 3.15.2 kept until every environment still required has been migrated. (The "How" above names the manual's
+section 8: the procedure is now in section 5, and stays the policy for every other Python change.)
+Open point for the owner (entry 1086): python.org's Windows installer upgrades 3.15.2 in place (one patch release per
+minor version), so the last condition cannot be met as written; Claude's recommendation is in the chat.
+Status: SCHEDULED: right after PROD's acceptance, as decided. Decision log entries 874, 877 and 1086.
 
 ## R-037  Contingency arrangements for the AIs' roles (Claude's usage limits)
 

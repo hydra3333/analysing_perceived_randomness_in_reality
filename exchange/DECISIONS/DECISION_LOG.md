@@ -23114,3 +23114,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   checks on his PC before anything changes (Claude cannot run a batch file in its workspace; no rehearsal beyond it).
 - Next: the reviewer's review; the owner's approval of R1 and his GO; R1, then R2.
 - Next numbers: EX_334 (Claude's); entry 1086; RAT-170; task T052.
+
+## 1086. 13 December 2026, 12:10 - THE OWNER'S DECISION ON R-036: PYTHON 3.15.3 RIGHT AFTER PROD'S ACCEPTANCE, A ONE-OFF EXCEPTION
+
+- **The owner (12:08), verbatim:** "OWNER DECISION - R-036. Immediately after successful PROD acceptance, proceed with
+  the Python 3.15.3 upgrade. I approve a specific exception to the existing R-036 and operations manual testing
+  requirements for this maintenance release: - No dedicated regression suite. - No forced scientific rebuild. - No
+  dedicated SAME proof. - Retain normal dependency installation, verification and ordinary research jobs. -
+  Initially retain the existing package versions. - Distribute the approved change through the normal release
+  mechanism. - Retain Python 3.15.2 until all environments still required have been migrated. Please record this
+  decision and update R-036 accordingly. This is a one-off exception, not a general change to the Python upgrade
+  policy."
+- **What it changes:** for this one change only, manual section 5 "Changing Python versions" steps 4 (DEV's test
+  suite), 5 (`--rebuild-all --no-update`) and 6 (the comparison and DEV's full proof) are not done. Kept: DEV changes
+  the list (the Python line only, the 21 packages unchanged); a release, installed into QA and PROD by the normal
+  receiver; each `.venv` brought to the list by the dependency script, with its verification; ordinary research
+  jobs. The procedure in the manual is unchanged as policy. `exchange/OWNER_REMINDERS.md` R-036 updated.
+- **Claude's checks (the code at `6309eaa0`):** the list is in `install_upgrade_dependencies_into_venv.py`, a root
+  file outside `src\`: changing it moves no engine fingerprint, so no tree recalculates (consistent with "no forced
+  scientific rebuild"). A research job whose `.venv` runs another Python than its list says gives W6 (the run still
+  clean) and goes on; the receiver pauses an install when the `.venv` differs from the arriving list.
+- **One point raised for the owner (not yet decided):** python.org's Windows installer keeps one patch release per
+  minor version: installing 3.15.3 upgrades 3.15.2 in place in the same folder (it cannot be kept beside it; a
+  downgrade needs an uninstall first). Every existing `.venv` is expected to run on 3.15.3 from that moment, its
+  packages unchanged. The last bullet ("Retain Python 3.15.2 until all environments still required have been
+  migrated") cannot then be met as written. Claude's recommendation and the options are put to him in the chat.
+- Next: the reviewer's review of the PROD run sheet and `.bat`; PROD; its acceptance; then Python 3.15.3 as decided.
+- Next numbers: EX_334 (Claude's); entry 1087; RAT-170; task T052.
