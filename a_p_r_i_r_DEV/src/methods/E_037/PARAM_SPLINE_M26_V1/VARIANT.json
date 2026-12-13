@@ -1,0 +1,23 @@
+{
+  "family": "E_037",
+  "variant": "PARAM_SPLINE_M26_V1",
+  "title": "E_37 - Spline and Local-Polynomial Extrapolation (parametric spline, P-spline)",
+  "description": "Variant PARAM_SPLINE_M26_V1: the parametric spline over the latest 26 draws; its fixed settings are the PARAM_SPLINE_M26_V1 line of E_037/variants.py; the calculation is E_037/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 38,
+    "OZLOTTO": 38
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_037/__init__.py",
+    "E_037/core_v1.py",
+    "E_037/variants.py"
+  ]
+}
