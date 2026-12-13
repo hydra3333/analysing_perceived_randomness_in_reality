@@ -24071,3 +24071,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Published:** `doc/Predictive_Randomness_E37_Method_Specification_v0_2.md`
   (SHA-256 `134c05395c093e2e580a0994296d34c59ad930a79bd82f88679498cd0180f3fa`).
 - Next numbers: EX_334 (Claude's); entry 1131; RAT-174; task T052.
+
+## 1131. 14 December 2026, 03:48 - E_037 BUILT AND TESTED (RAT-173), FOR THE REVIEWER'S CODE REVIEW
+
+- **Piece 1, `5704593`:** `a_p_r_i_r_DEV/src/methods/E_037/` (six variants), made from the template; nothing existing
+  changed; 75 variants discovered, no problems; the interface check PASS for all six.
+- **Piece 2 (this commit):** `a_p_r_i_r_DEV/tests/test_research_method_E_037.py`, 9 tests: the P-spline pins by
+  both routes against the exact fractions (last 13 of 104; FULL 110, every fifth); constant histories; the span
+  and the reading; the parametric pins by both routes (t mod 7 at M 26 and 52; the reviewer's stationary-step pin
+  with 23 retained knots; never drawn, T 100; drawn every draw); only consecutive equal points merged; the two next
+  points; a non-finite second route refused; the variants; the interface check. All pass; pyflakes clean. **Ten
+  planted faults, all caught:** penalty 10; knots every 12; the target one position early; the slope not divided by
+  the spacing; every equal point merged; h over M; the score's sign; the leaving draw ignored; no end-moment term;
+  verify's tolerance loosened.
+- **Cost measured (cloud, invented draws, real lengths 452 and 239), route 1 / route 2 a call:** parametric 5 to 12
+  ms / 7 to 12 ms; P-spline 0 to 2 ms / 0 to 6 ms. About 35 ms a call at most for both routes, against E_033's
+  native 1.2 s.
+- Next: the whole cloud suite; the reviewer's code review; then the owner's pause point (E_33's cost).
+- Next numbers: EX_334 (Claude's); entry 1132; RAT-174; task T052.
