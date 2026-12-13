@@ -24138,3 +24138,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   differences: verify's form changes, nothing stored does; DEV recomputes E_033 once, QA and PROD unaffected).
 - Next: the reviewer's view of the note; both AIs' agreement; the owner's GO to code.
 - Next numbers: EX_334 (Claude's); entry 1136; RAT-174; task T052.
+
+## 1136. 14 December 2026, 04:33 - RAT-174: THE E_033 VERIFY-ROUTE OPTIMISATION NOTE RATIFIED; THE CODING GO
+
+- **The reviewer:** `exchange/ChatGPT_E33_Route2_Optimisation_Note_v0_1_Review_20261214.md` (`1f054a4f`): PASS; exact
+  equivalence confirmed by its own calculations over 40 invented histories at five spans, every eligible step;
+  three clarifications: (1) test all three barrel configurations (7/35, 1/20, 7/47), keeping the old route 2 and
+  its elimination solver as frozen test references; (2) after DEV's recalculation, compare the scientific content
+  exactly with the preceding backup (scores, rankings, TOP/WORST and OV-1 unchanged; fingerprints, digests and
+  provenance may change); (3) report calculation time apart from total job and report time.
+- **The owner (04:32): "ratified and go after a blurb for chatgpt".** **RAT-174:** the note
+  `exchange/Claude_E33_Route2_Optimisation_Note_v0_1_20261214.md` (blob `e50fe222`) with the reviewer's three
+  clarifications; **the GO to code** route 2's new form in `E_033/core_v1.py` with its tests. No other change; no
+  release or install.
+- Next numbers: EX_334 (Claude's); entry 1137; RAT-175; task T052.
