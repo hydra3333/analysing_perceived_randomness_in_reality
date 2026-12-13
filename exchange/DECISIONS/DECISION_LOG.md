@@ -23057,3 +23057,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer reads Q1 to Q4; the owner accepts the QA install; then the PROD run sheet on its own GO; the
   handover refresh.
 - Next numbers: EX_334 (Claude's); entry 1083; RAT-170; task T052.
+
+## 1083. 13 December 2026, 11:58 - THE NEW QA ACCEPTED; THE PROD STEPS AS A .BAT ASKED ABOUT
+
+- **The reviewer (11:40):** FIRST REAL QA INSTALL - PASS CONFIRMED; all S8 section 2 step 3 criteria met; no
+  outstanding findings; the W4 wording correction agreed; no more QA testing or software changes.
+- **The owner (11:57): "Yes i accept."** The new QA, `G:\a_p_r_i_r_QA`, from `RELEASE_3900X_20261213_103848`, is
+  accepted by its first job, both games (S8 section 2 step 3 done). The old QA stays as
+  `T:\a_p_r_i_r_QA_OLD_20261213` with its backups, used only with its own old commands, until he deletes it.
+- **He asks: "can we put most of the prod stuff in a .bat ?"** Claude's answer and proposal follow in the chat.
+- Next: his choice on the .bat; then the PROD run sheet (S8 section 2 step 4) on its own GO; the handover refresh.
+- Next numbers: EX_334 (Claude's); entry 1084; RAT-170; task T052.
