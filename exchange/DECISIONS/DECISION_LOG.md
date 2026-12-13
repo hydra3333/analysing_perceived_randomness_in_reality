@@ -23491,3 +23491,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   coded, installed and accepted; 3.15.3 in DEV; next), the numbers, the blurb's NOW. H-1 v96 is history.
 - Next: QA and PROD on 3.15.3 when the owner wishes; then research.
 - Next numbers: EX_334 (Claude's); entry 1105; RAT-171; task T052.
+
+## 1105. 13 December 2026, 21:08 - QA AND PROD ON PYTHON 3.15.3; THE OWNER ASKS FOR PLAIN ENVIRONMENT SCRIPTS; PROPOSAL v0.1
+
+- **The owner (20:53): "QA and PROD done now."** QA and PROD on Python 3.15.3 by his own steps (entry 1103's way): all
+  three trees now run it.
+- **His direction (20:53 to 21:07), in short:** the four environment files read "close to obfuscated to a human"; make
+  them really simple, clear, commented `.bat` files only, no `.py`; upgrade the `.venv`'s pip near the start; keep the
+  list explicit in the `.bat`, each comment on its own line (no `& rem`); the `.bat` is the one source of install truth
+  in every tree and writes `requirements.txt` for the other programs ("I dislike the thought of code opening other
+  code"). pip options he proposed: `--no-cache-dir`, `--upgrade`, `--upgrade-strategy eager` adopted; Claude advised
+  leaving out `--check-build-dependencies` (builds only; we install wheels only) and `--verbose` (by default). On
+  fingerprinting the `.bat`: Claude advised keeping it (a change to it never recalculates; the fingerprint is what
+  proves a release ships the approved list); his final words chose the generated `requirements.txt`.
+- **Written:** `exchange/Claude_Plain_Environment_Scripts_Proposal_v0_1_20261213.md`: the two `.bat` drafts; the `.py`
+  files removed; `requirements.txt` read by `package_list` (an older `.py` list no longer read); no activation left by
+  `create_venv`, so no new window at a pause; one record file; cost (one more recalculation and DEV proof), tests and
+  acceptance; seven differences for his approval.
+- Next: the reviewer's review; the owner's ratification and a separate GO to code.
+- Next numbers: EX_334 (Claude's); entry 1106; RAT-171; task T052.
