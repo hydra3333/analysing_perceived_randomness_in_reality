@@ -15,6 +15,8 @@ and E_11 approved by the owner; Claude at about 12%; H-1 v99).
 
 ## For the owner: NOW
 
+- **14 December, 00:14 (entry 1120): your GO to specify; the E_33 and E_11 specification v0.1 written** (Opus;
+  `exchange/Claude_E33_E11_Method_Specification_v0_1_20261214.md`). Next: the reviewer's review, then v0.2.
 - **13 December, 23:53 (entry 1118): you approved E_33 and E_11 and the five differences;** the GO to specify may
   follow the reviewer's recommendation. Fable exhausted (about 36 hours): design on Opus, the reviewer extra
   vigilant. **Claude at about 12%:** R-037 may apply; H-1 v99 written so a swap can happen at short notice.
@@ -118,4 +120,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1120; RAT-172; task T052 (H-1 v99 1118; standing rule on new methods 1119).
+Next: EX_334 (Claude's); entry 1121; RAT-172; task T052 (standing rule 1119; E_33 and E_11 specification v0.1 1120).

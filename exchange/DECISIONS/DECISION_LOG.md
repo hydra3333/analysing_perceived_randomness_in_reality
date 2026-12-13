@@ -23863,3 +23863,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   regression tests; no new mechanism.
 - **The GO to specify:** recommended by the reviewer; not yet given by the owner.
 - Next numbers: EX_334 (Claude's); entry 1120; RAT-172; task T052.
+
+## 1120. 14 December 2026, 00:14 - THE OWNER'S GO TO SPECIFY E_33 AND E_11; SPECIFICATION v0.1 WRITTEN (OPUS)
+
+- **The owner on history depth (00:06):** a cap on how far back a method looks may make it less scientifically
+  useful, unless the model limits it for valid reasons; a null finding is a perfectly acceptable result. **Claude:**
+  E_11's cap was an engineering shortcut; the exact uncapped form, measured on invented draws (one Powerball main
+  pass over 1595 draws 0.43 s on one core), is affordable. **The reviewer (00:10):** principles for this and future
+  methods: prefer scientifically justified models to convenient approximations; use the full history where
+  appropriate; windows only with a scientific reason; measure cost; explain any simplification; the owner alone sets
+  acceptable cost. Claude agreed and proposed E_33 a third, whole-history variant (the two-by-two with E_58, E_59).
+- **The owner (00:11): "I accept that computational cost. yes please Go."** The GO to specify E_33 (three variants:
+  whole history, 104, 52) and E_11 (two variants: exact, hazards 1/52 and 1/208), in one specification, on Opus.
+- **Written:** `exchange/Claude_E33_E11_Method_Specification_v0_1_20261214.md`
+  (SHA-256 `2631023941b358cea6e24a2f206d651be336bc8e0d4d1baf9b8a2faccda0b99d`), with its list of six differences
+  (section 0), the reviewer's watchpoints and five E_11 points carried, E_11's known answers by exact enumeration of
+  every segmentation, and the standing rule of entry 1119 (E_33 imports public names of `_shared/wave_fit_v1.py`
+  unchanged). No code; the build needs its own GO.
+- Next: the reviewer's review (extra vigilant: Opus design); v0.2; ratification; the build GO.
+- Next numbers: EX_334 (Claude's); entry 1121; RAT-172; task T052.
