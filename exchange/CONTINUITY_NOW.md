@@ -76,17 +76,17 @@ H-1 v87; the reviewer's H-2 next, then his coding GO for B2's rework).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v94** (ratified under RAT-153 as committed, entry 1069; written on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v94.md`
-  (SHA-256 `8cd000cb5eb176733c5d982cfa062a69f0b8df75f6499b072a00f23c40172bfb`) and its blurb beside it
-  (SHA-256 `64e5f2c6c0168ee8fe359d981fe9a5a38c6eaff7289ad1814b2f429c75a9633e`).
-  H-1 v93 (entry 1065) and earlier are history.
-- **For the reviewer: H-2 v82** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `9449dbb9` and `ce29ecf8`, recorded by Claude in entry 1057):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v82_20261212.md`
-  (SHA-256 `163499c101251838a6a8406bf1687124f386e6f5110ba9ae47c702d3b688fdd2`) and its blurb beside it
-  (SHA-256 `d5085a885bee1a9f0ad76ecc8071cbadfbdb85420e8afd3337f94b50411de1d4`).
-  H-2 v81 (entry 1053) and earlier are history, kept unchanged.
+- **For Claude: H-1 v95** (ratified under RAT-153 as committed, entry 1084; written on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v95.md`
+  (SHA-256 `6eec87e433136e7374d9f6a7eb9fdbd0842d52c0224d64a9850b2afd9880d114`) and its blurb beside it
+  (SHA-256 `8b3864d813801bf3171ff5466f622527fc9b65363a5845693709c435e362bda1`).
+  H-1 v94 (entry 1069) and earlier are history.
+- **For the reviewer: H-2 v86** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `a6963b03`, recorded by Claude in entry 1084):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v86_20261213.md`
+  (SHA-256 `d73a1468328e269871306611c1b58ecbf60304b15b49ff807608eb146921891e`) and its blurb beside it
+  (SHA-256 `fa0240fbc055f35de30c803eb330b69436540c15dbc5643ad90465e4341c0a83`).
+  H-2 v85 and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entry 705, scope clarified in
   entry 712 to cover H-1 and H-2 with their blurbs), until the owner changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
@@ -121,4 +121,4 @@ two AIs may negotiate in shared discussion documents on GitHub, one turn at a ti
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1084; RAT-170; task T052 (new QA accepted, 1083; PROD run sheet next).
+Next: EX_334 (Claude's); entry 1085; RAT-170; task T052 (new QA accepted; PROD .bat; H-1 v95).

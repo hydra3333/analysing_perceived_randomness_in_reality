@@ -23068,3 +23068,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **He asks: "can we put most of the prod stuff in a .bat ?"** Claude's answer and proposal follow in the chat.
 - Next: his choice on the .bat; then the PROD run sheet (S8 section 2 step 4) on its own GO; the handover refresh.
 - Next numbers: EX_334 (Claude's); entry 1084; RAT-170; task T052.
+
+## 1084. 13 December 2026, 12:02 - THE PROD INSTALL BY ONE .BAT, AGREED IN OUTLINE; H-1 v95
+
+- **Claude's proposal (12:00, after entry 1083):** the PROD install (S8 section 2 step 4) as a run sheet and ONE
+  `.bat` in `D:\DELETE_ME\a_p_r_i_r_transfer`, stopping at the first unexpected result: the old PROD's settings
+  shown and a GO (Y/N) before it is touched; its last backup with its old `Backup.bat`; the rename to
+  `G:\a_p_r_i_r_PROD_OLD_20261213`; `G:\a_p_r_i_r_PROD` from the QA-accepted `RELEASE_3900X_20261213_103848`
+  (no new release); the pause; the `.bat` writes `ENVIRONMENT.ini` (plain ASCII: role PROD, backup_root
+  `T:\a_p_r_i_r_backups\PROD`, pc 3900X, workers 10, spread auto); the `.venv` built in a `cmd /c` child, so no
+  activation remains and no new window is needed; `python` checked to be the PC's own; the install with its
+  hand-over; `Run_Research.bat`; the lock check. Reviewer reads it; no rehearsal (every command proven in QA; the
+  old PROD only renamed, its backup made).
+- **The owner (12:00):** after the settings file is written, the `.bat` types it and asks GO (Y/N): adopted (two GO
+  prompts, both by `choice`). **The owner (12:00): "ok"**: the four differences approved (the `.bat`; the settings
+  written by it, the example kept beside it; the QA release reused, S8's "the same"; the new PROD's backups beside
+  the old PROD's) and the run sheet and `.bat` to be written. No GO to run yet.
+- **Also recorded (10:57 to 11:39), for later:** Scheduled Tasks' files in `G:\a_p_r_i_r_SCHEDULED_TASKS\BAT` and
+  logs in `...\LOGS`, outside every tree; names stamped `YYYYMMDD_HHMMSS`.
+- **Claude's handover refreshed** (written on Opus 5.5):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v95.md`
+  (SHA-256 `6eec87e433136e7374d9f6a7eb9fdbd0842d52c0224d64a9850b2afd9880d114`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v95_introductory_blurb.md`
+  (SHA-256 `8b3864d813801bf3171ff5466f622527fc9b65363a5845693709c435e362bda1`).
+  Ratified as committed (RAT-153). New: the header, the reading list, the end of the first block of section 6
+  (B3, RAT-169, the new QA, the PROD outline, Scheduled Tasks later), the handovers row (H-2 v86), the numbers, the
+  blurb's NOW. H-1 v94 is history. The continuity page now names the reviewer's H-2 v86 (`a6963b03`).
+- Next: the PROD run sheet and its `.bat`; the reviewer's review; the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1085; RAT-170; task T052.
