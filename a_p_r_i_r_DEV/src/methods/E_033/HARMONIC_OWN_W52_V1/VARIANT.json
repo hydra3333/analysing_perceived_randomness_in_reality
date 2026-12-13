@@ -1,0 +1,24 @@
+{
+  "family": "E_033",
+  "variant": "HARMONIC_OWN_W52_V1",
+  "title": "E_33 - Fourier and Harmonic Occurrence Forecasts (each number's own rhythm)",
+  "description": "Variant HARMONIC_OWN_W52_V1: each number's own rhythm, the step of E_58's fixed grid whose least-squares fit of its 0/1 history over the latest 52 draws explains most; the score is the fitted wave at the target without the constant; its fixed settings are the HARMONIC_OWN_W52_V1 line of E_033/variants.py; the calculation is E_033/core_v1.py with the public names of _shared/wave_fit_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_033/__init__.py",
+    "E_033/core_v1.py",
+    "E_033/variants.py",
+    "_shared/wave_fit_v1.py"
+  ]
+}
