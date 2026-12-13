@@ -23562,3 +23562,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   no Python but the `.venv` beside it).
 - Next: the reviewer reads `e3e6eab3` and `07a788a7`; then RAT-171's acceptance on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1109; RAT-172; task T052.
+
+## 1108. 13 December 2026, 21:35 - DIFFERENCE 8 OF RAT-171 APPROVED: THE OLD OWNERSHIP CHECK DROPPED
+
+- **The owner asked (21:34)** about "by its full path", since full paths were done away with. **Claude's
+  clarification:** no path is written into the BAT; `%~dp0` is "the folder this BAT lies in", worked out each time it
+  runs, the same pattern every launcher already uses (`Run_Research.bat`: `set "ROOT=%~dp0"`,
+  `set "PY=%ROOT%.venv\Scripts\python.exe"`), keeping the rule that the tree is the folder its launchers lie in. The
+  dependency BAT runs pip only with the `.venv` beside it, so the old program's check of `sys.prefix` adds nothing.
+- **The owner (21:35): "yes approve dropping the check".** Difference 8 (the RAT-171 amendment, section 3) approved.
+- Next: the reviewer reads the RAT-171 commits (`e3e6eab3`, `07a788a7`); then the acceptance on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1109; RAT-172; task T052.
