@@ -96,6 +96,62 @@ against actual timings, including recalculation effects; no shared
 modification without entry1119 assessment and owner decision.
 No optimisation GO. No release/install GO.
 
+### 0.5 Current position - 14 December 2026, after both installations
+
+Supersedes the status and open directions in 0.1, 0.3 and 0.4; their
+historical reasoning is retained. RAT172/173/174 accepted. E37 items
+1 and 2 implemented as six variants. E33 performance reassessment
+CLOSED: local exact adjugate verify route, no shared modification,
+all scientific fields unchanged; combined native worker-seconds
+1906 -> 452 (4.22x), entry1138, reviewer confirmation4961262e.
+No further E33 optimisation recommended.
+
+Owner reversed the temporary release deferral (1140); all eleven
+variants E011(2), E033(3), E037(6) flagged d3afcf84. QA and PROD
+installed RELEASE_3900X_20261214_110430 cleanly, entry1143 and
+owner's actual console transcript: 75 variants/27 families in
+each of DEV/QA/PROD, PB1595/OZ1712, no outstanding accepted method
+release. Each install 4101/4090 PB and1758/1747 OZ new forecasts/
+scores; ten workers verified; no infrastructure change.
+R038: manual Appendix B, DEV README, example settings transfer
+root D:\DELETE_ME\a_p_r_i_r_transfer and manual examples deferred
+to NEXT release; reflag INFRA when root files change. Deferred
+small history-boundary/refusal tests remain; E33 multi-number
+agreement satisfied by RAT174.
+
+**Next batch, agreed and SPECIFICATION GO in force (entry1143):**
+owner 11:23 "no go until after installs finished. after that yes
+to those, the same path as E_37: specification, review, your
+ratification, then a separate build GO". Both installs finished
+cleanly. One combined specification, on Opus, committed drafts,
+heightened independent review. No build GO.
+1. E_13 latent state-space drift: local-linear-trend Kalman model.
+   Distinguish from fixed exponential forgetting, abrupt changepoints
+   and discrete regimes; specify observation model, state evolution,
+   initialisation, deterministic parameters, score interpretation,
+   independent verifier, finite checks, and actual barrel profiles.
+2. E_35 singular spectrum analysis: data-driven decomposition,
+   small fixed embedding/rank candidates, meaningful next-step
+   recurrence, degeneracies and exact/near-tie handling. Measure both
+   routes early at actual history lengths, including full fill.
+   No unapproved cap to reduce computation; owner decides cost.
+3. E_37 item3 gap-sequence spline: extrapolate completed recurrence
+   intervals, explicitly handle current right-censored gap and
+   never/rarely observed number; derive meaningful next-draw score,
+   not just an extrapolated interval. Additive variant(s) only;
+   preserve existing E37 scientific semantics and fingerprints.
+
+Independent nominations originally E20,E27,E13,E34,E35; Claude
+preferred E13,E35,E37 item3/4, reviewer concurred with item3
+as most distinct. E20 long-lag signed hypothesis, E27, E34,
+E37 item4 one-sided local linear and item5 monotone cumulative
+spline retained, not authorised. No extra selection document.
+Return to adventurous research when Fable available (estimated
+15 December, uncertain); owner decides order/interleaving.
+Entry1119 shared-code protection, full history where justified,
+existing reports and separate games/barrels, RAT112 standing.
+R035 remains mandatory/postponed, not dropped; no new infra work.
+
 ## 1. Purpose and context
 
 Once the current system implementation is complete and the owner initiates further method development, reconsider the order of the outstanding experiments with Claude. Seek a shared recommendation where possible, retaining substantive differences for the owner's decision.
