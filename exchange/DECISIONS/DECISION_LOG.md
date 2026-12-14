@@ -24251,3 +24251,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   infrastructure fingerprint. **No new INFRA flag is needed for this release;** `Make_Release.bat` will accept the
   approval as it stands.
 - Next numbers: EX_334 (Claude's); entry 1142; RAT-175; task T052.
+
+## 1142. 14 December 2026, 11:09 - THE RELEASE MADE; QA's PLAN SHOWN; THE TRANSFER FOLDER UNDER D:\DELETE_ME (R-038)
+
+- **The owner's run (10:49 to 11:06):** the 11 flag files committed and pushed (`d3afcf84`); `Make_Release.bat
+  D:\DELETE_ME\a_p_r_i_r_transfer`: `RELEASE_3900X_20261214_110430.zip` (872,735 bytes; parts engine `1aa985112c27`,
+  updater `643fb965d5b3`, reporting `27c95da6a476`, root `62fdf64d2e13`, installer `0db4dad36e62`; 75 methods, 0
+  retired); unpacked into `D:\DELETE_ME\RELEASE_3900X_20261214_110430`; `Install_Release.bat --check`: 75 named, 75
+  with software, 0 left out; `Install_Release.bat G:\a_p_r_i_r_QA --show`: QA's environment ready; the plan adds
+  exactly the 11 variants of entry 1139, nothing else; then QA's own job without fetching, the 11 calculated.
+- **The owner chose the folders under `D:\DELETE_ME`** (the folder he clears) and asked that the example settings
+  file change to match: added to **R-038** for the next release (`a_p_r_i_r_DEV/ENVIRONMENT.example.ini`'s
+  `transfer_root` and the manual's example paths).
+- Next numbers: EX_334 (Claude's); entry 1143; RAT-175; task T052.

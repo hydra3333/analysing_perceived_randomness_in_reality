@@ -1023,5 +1023,8 @@ the root-files fingerprint and needs `Make_Installable.bat INFRA` (committed) be
 recalculated by it. The edits: `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` Appendix B (64 to 75 variants in 27 families,
 the three new families and their "Needs"), its header status and note on QA and PROD, its 1301 tests (1360 in the
 cloud), and the other small items batched in H-1 v98 section 6; `a_p_r_i_r_DEV/README.md`'s method count (24
-families). Each through the ordinary review; the owner's GO for the release as usual.
-Status: OPEN. Decision log entry 1141.
+families). **Added by the owner, 14 December 11:09:** the example settings file's `transfer_root` and the manual's
+example paths for releases and unpacked releases to lie under `D:\DELETE_ME` (for example
+`D:\DELETE_ME\a_p_r_i_r_transfer`, unpacking into `D:\DELETE_ME\RELEASE_...`), the folder he clears from time to
+time. Each through the ordinary review; the owner's GO for the release as usual.
+Status: OPEN. Decision log entries 1141 and 1142.
