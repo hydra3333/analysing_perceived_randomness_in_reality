@@ -159,6 +159,32 @@ fingerprints. Six variants, seven proposed differences; identity,
 settings and fallbacks not ratified. Review v0.1 next, v0.2 and
 owner ratification before separate build GO. See H2v91 section6BN.6.
 
+### 0.6 Current status - RAT175 built and independently reviewed, 14 December
+
+Supersedes the draft/authority status in 0.5, not its retained ideas.
+E013 state-space drift, E035 SSA and E072 gap spline (E37 item3)
+ratified as RAT175, entry1148, owner13:50 separate code GO. Final
+spec doc/Predictive_Randomness_E13_E35_E72_Method_Specification_v0_3.md.
+The new E072 identity preserves all existing E037 fingerprints.
+Six variants built, entry1149; independent code review PASS
+(exchange/ChatGPT_RAT175_E013_E035_E072_Code_Review_20261214.md,
+56ac7db1). No existing DEV file changed. E013 stable square-root
+QR route; E035 fixed rank-three fallback (may miss genuine
+lower-rank rhythms); E072 overdue ranking is not conditional hazard.
+No additional full-history E013 variant: both use all prior draws.
+Cloud 1386 tests OK/5 skipped, reported by Claude. Six new variants
+in GitHub DEV (81 total/30 families); last confirmed native DEV,
+QA and PROD 75/27, QA/PROD release20261214_110430.
+Await owner acceptance and separate GO for DEV pull, Backup.bat,
+Run_Research.bat --no-update, then native cost acceptance.
+Expected PB2302/2296 and OZ1024/1018 new forecasts/scores if
+histories unchanged; no infrastructure rebuild. No release GO.
+No new research selection yet: keep E20 long-lag signed, E27,
+E34, E37 items4/5 and all adventurous candidates in reserve.
+R038 root-document/settings edits and remaining minor tests at
+next appropriate acceptance/release; R035 remains postponed.
+Refer to H2v92 section6BO; no new authority created here.
+
 ## 1. Purpose and context
 
 Once the current system implementation is complete and the owner initiates further method development, reconsider the order of the outstanding experiments with Claude. Seek a shared recommendation where possible, retaining substantive differences for the owner's decision.
