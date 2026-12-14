@@ -24640,3 +24640,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `a9d675c69f45bbd45e62c82bb61dfb502c019176f63b973295126dbbea754915`); ratified as committed (RAT-153):
   H-1 v105 with section 6H (entries 1166 to 1171), section 8's item 0, the numbers. H-1 v105 is history.
 - Next numbers: EX_334 (Claude's); entry 1173; RAT-177; task T052.
+## 1173. 14 December 2026, 20:02 - THE i5's PROD CONFIRMED: E_027 INSTALLED; ALL FOUR TREES HOLD 83 METHODS
+
+- **The owner's i5 listing (19:56):** `PROD_I4670_20261214_190828_before_install.zip` and
+  `PROD_I4670_20261214_191217_after_job.zip`: `3_Update_PROD_I4670.bat` installed `RELEASE_3900X_20261214_184742`.
+  **DEV, QA and PROD on the 3900X and the i5's PROD all hold 83 methods in 31 families.** This supersedes H-1 v106's
+  "the i5 to be confirmed" (section 6H and item 0).
+- Next: both PRODs' ordinary runs after Oz Lotto's draw on 15 December (the i5's first fetch; a cross-PC
+  comparison); then the next batch of methods on the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1174; RAT-177; task T052.
