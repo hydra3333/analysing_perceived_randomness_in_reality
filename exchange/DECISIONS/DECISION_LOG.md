@@ -24411,3 +24411,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   results; infrastructure change documents only).
 - Next: the DEV run log; the reviewer's look at R-038; then Claude's step sheet.
 - Next numbers: EX_334 (Claude's); entry 1153; RAT-176; task T052.
+## 1153. 14 December 2026, 14:58 - DEV RUN OF E_013, E_035, E_072: COUNTS EXACT; NATIVE COSTS
+
+- **The owner's run (14:23 to 14:49, 3900X, 10 workers, `--no-update`):** `git pull` to `1a1802ad`; `Backup.bat`
+  `DEV_3900X_20261214_142306_on_demand.zip`; `Run_Research.bat --no-update`, 81 methods in the tree, the six new
+  variants "not in the last record: worked as usual". Powerball through 1595: 2302 forecasts, 2296 scores, 1
+  series file; Oz Lotto through 1712: 1024 forecasts, 1018 scores, 1 series file: **exactly as predicted**. Every
+  ranking report remade (the methods changed; as for every new batch). After-job backup
+  `DEV_3900X_20261214_144651_after_job.zip`; exit clean.
+- **Native method time (summed over calls; cloud estimates in brackets):** Powerball 164.8 s: E_035 L52 mean
+  0.240 s (0.228), L26 0.119 s (0.102), E_013 0.029 s, E_072 FULL 0.022 s; Oz Lotto 36.5 s: E_035 L52 0.136 s, L26
+  0.067 s. In all about 201 worker-seconds, in line with the estimate (at most about 170 cloud worker-seconds);
+  the job's 8 minutes were mostly the ranking reports and the backups.
+- Next: the release in the one-off order (entry 1152): flags in DEV first.
+- Next numbers: EX_334 (Claude's); entry 1154; RAT-176; task T052.
