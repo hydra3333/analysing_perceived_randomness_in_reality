@@ -24372,3 +24372,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Oz Lotto 1024; scores 2296 and 1018.
 - Next: the reviewer's code review; then the owner's go for a DEV run, with the cost measured natively.
 - Next numbers: EX_334 (Claude's); entry 1150; RAT-176; task T052.
+## 1150. 14 December 2026, 14:22 - RAT-175 CODE ACCEPTED; GO FOR THE DEV RUN
+
+- **The reviewer (56ac7db1):** code review PASS (all three families, six declarations, rule 1119; exactly 22 added
+  DEV files, none changed; 1224 scores and 408 branch decisions agreed in its own checks; counts PB 2302/2296,
+  Oz 1024/1018 and 81 variants in 30 families confirmed). Non-blocking: the tests' random "barrels" are
+  independent Bernoulli columns (to be labelled so); a minimum-1/minimum test and an end-to-end verify refusal
+  test, at consolidated acceptance (added to the deferred tests).
+- **The owner (14:22):** "yes" to accepting the code and to the go for the DEV pull, `Backup.bat` and
+  `Run_Research.bat --no-update`. No release or install.
+- Next: the owner's DEV run log; Claude checks the counts and the native costs.
+- Next numbers: EX_334 (Claude's); entry 1151; RAT-176; task T052.

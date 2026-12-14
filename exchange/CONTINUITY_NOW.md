@@ -22,7 +22,7 @@ E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174
   `exchange/Claude_E13_E35_E72_Method_Specification_v0_3_20261214.md`, v0.2 with the focused review's corrections;
   **ratified RAT-175 (entry 1148), build GO given**, ratified copy
   `doc/Predictive_Randomness_E13_E35_E72_Method_Specification_v0_3.md`); **built in DEV (entry 1149: E_013 `6553737`, E_035
-  `1c7720c`, E_072 `0a1bf6d`; 1386 tests OK)**; next the reviewer's code review, then your go for a DEV run. The manual's Appendix B, DEV's README and the example settings' transfer folder wait for the next release
+  `1c7720c`, E_072 `0a1bf6d`; 1386 tests OK)**; code review PASS, accepted, DEV run GO (entry 1150). The manual's Appendix B, DEV's README and the example settings' transfer folder wait for the next release
   (R-038).
 - **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
   E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
@@ -56,13 +56,13 @@ E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174
 
 | What | Where it is kept |
 |---|---|
-| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (in hand: E_011, E_033, E_037 released; E_13, E_35, E_72 built in DEV, awaiting code review)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
+| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (in hand: E_011, E_033, E_037 released; E_13, E_35, E_72 accepted, DEV run GO)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
 | Stage 6's discussions: future method priorities (the draft `doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md`, read only now); the two AIs' roles and a reversal trial (entry 292; the reviewer's new-method workflow of 30 November); minimal coding-practice improvements (entry 299) | `exchange/OWNER_REMINDERS.md`; the roadmap's stage 6; H-1 v98 section 8 |
 | The research candidates kept for later (E_37's shortlist items 4 and 5, E_20's long-lag form, E_27, E_34, E_62, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
 | Every new method is made from the method template (RAT-102) | `a_p_r_i_r_DEV/method_template/README.md` |
 | **Released into QA and PROD on 14 December (entry 1143):** E_011, E_033 (with RAT-174), E_037; `RELEASE_3900X_20261214_110430`; all three trees at 75 methods | decision log entries 1139 to 1143 |
-| Deferred to consolidated acceptance: an explicit minimum-history assertion per variant and game (E_011, E_033, E_037), a multi-number route-agreement test (E_033), E_037's minor test additions | entries 1124, 1134; the reviewers' code reviews |
+| Deferred to consolidated acceptance: an explicit minimum-history assertion per variant and game (E_011, E_033, E_037), a multi-number route-agreement test (E_033), E_037's minor test additions; for E_013, E_035, E_072 a minimum-1/minimum test, an end-to-end verify refusal test, and the random-barrel tests labelled as independent Bernoulli columns | entries 1124, 1134, 1150; the reviewers' code reviews |
 | **The owner's working principles of 14 December:** scientifically justified models before convenient approximations, full history where appropriate, windows only with a reason, he alone sets acceptable cost, a null is a valid result (entry 1120); each method judged by the existing measures, rankings and workbook, not new comparisons (entry 1121); a recommendation marked on every option put to him (entry 1121) | decision log entries 1120, 1121 |
 | **STANDING RULE (the owner, entry 1119): a new method never disturbs existing ones** (methods, variants, shared helpers, engine, template, their results and fingerprints); shared code reused unchanged or the family carries its own; a desirable change to shared code pauses the work for a joint assessment of its effects and the owner's formal decision | decision log entry 1119 |
 | Reporting deferred, definitions kept in R3: MR2, MR3, MR9, MR13, MR15, MR12's Powerball form, MR6 and MR14 (these need stored probability vectors: one rebuild); any addition passes the value principle of RAT-105 section 2 | `doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md`; R3 v0.5 section 17 |
@@ -127,4 +127,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1150; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149).
+Next: EX_334 (Claude's); entry 1151; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150).
