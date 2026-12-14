@@ -185,6 +185,27 @@ R038 root-document/settings edits and remaining minor tests at
 next appropriate acceptance/release; R035 remains postponed.
 Refer to H2v92 section6BO; no new authority created here.
 
+### 0.7 Current status - RAT175 released, 14 December 2026
+
+Supersedes the pending run/release status in 0.6. Owner accepted
+code and gave native DEV GO (1150). DEV first fill clean (1153):
+PB2302/2296 and OZ1024/1018 forecasts/scores exactly as predicted;
+201.3 worker-seconds, about 8 minutes overall mostly reports/backups.
+R038 documentation edits5447fb7 reviewed PASS81a07992; new root
+approval69ac9adf, other four fingerprints unchanged. All six
+variants flagged and released (1154, commit1a1d5ac6).
+All three 3900X trees now81 variants/30 families; QA/PROD release
+RELEASE_3900X_20261214_151524. PROD installed first by the owner's
+one-off exception1152, then QA copied from PROD's after-job backup
+with scope both, clean job with zero forecasts/scores/series
+changes. First native both-copy, same PC, not cross-PC proof.
+R038 DONE. No outstanding accepted method awaiting release.
+No next batch GO. Owner chooses i5-4670 PROD establishment or
+further research. Retained candidates unchanged, E37 item3 now
+E072 released, items4/5 remain. R035 mandatory/postponed, deferred
+minor tests remain; E33 multi-number agreement already satisfied
+by RAT174. No new research, code, install or cross-PC authority.
+
 ## 1. Purpose and context
 
 Once the current system implementation is complete and the owner initiates further method development, reconsider the order of the outstanding experiments with Claude. Seek a shared recommendation where possible, retaining substantive differences for the owner's decision.
