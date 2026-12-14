@@ -31,6 +31,8 @@ from E_013 import core_v1 as e13                            # noqa: E402
 from E_013.variants import VARIANTS as VARIANTS_13          # noqa: E402
 from E_035 import core_v1 as e35                            # noqa: E402
 from E_035.variants import VARIANTS as VARIANTS_35          # noqa: E402
+from E_072 import core_v1 as e72                            # noqa: E402
+from E_072.variants import VARIANTS as VARIANTS_72          # noqa: E402
 
 
 def within(found, wanted, relative=1e-9, floor=1e-12):
@@ -247,6 +249,154 @@ class SpectrumAnswers(unittest.TestCase):
         for variant in VARIANTS_35:
             lines = []
             self.assertEqual(diagnose.main([f'E_035/{variant}'], say=lines.append), 0, '\n'.join(map(str, lines)))
+
+
+# ---- E_72 ------------------------------------------------------------------------------------------------------
+
+def cox_de_boor(index, degree, knots, x):
+    """An independent exact B-spline value by the Cox-de Boor recursion (half-open intervals), in fractions."""
+    if degree == 0:
+        return F(1) if knots[index] <= x < knots[index + 1] else F(0)
+    left = (x - knots[index]) / (knots[index + degree] - knots[index]) * cox_de_boor(index, degree - 1, knots, x)
+    right = ((knots[index + degree + 1] - x) / (knots[index + degree + 1] - knots[index + 1])
+             * cox_de_boor(index + 1, degree - 1, knots, x))
+    return left + right
+
+
+def exact_predicted_gap(gaps):
+    """An independent exact reference for the spline's raw prediction: Cox-de Boor basis, normal equations solved by
+    elimination in fractions. At the right end 1 + 4N (G divisible by 4) the standard knot values are used."""
+    count = len(gaps)
+    intervals = -(-count // 4)
+    knots = [F(1 + 4 * j) for j in range(-3, intervals + 4)]
+    size = intervals + 3
+
+    basis = [[cox_de_boor(i, 3, knots, F(p)) for i in range(size)] for p in range(1, count + 1)]
+    second = [[F(0)] * size for _ in range(size - 2)]
+    for i in range(size - 2):
+        second[i][i], second[i][i + 1], second[i][i + 2] = F(1), F(-2), F(1)
+    matrix = [[sum(b[i] * b[j] for b in basis) + 100 * sum(d[i] * d[j] for d in second) for j in range(size)]
+              + [sum(b[i] * g for b, g in zip(basis, gaps))] for i in range(size)]
+    for col in range(size):
+        pivot = next(r for r in range(col, size) if matrix[r][col] != 0)
+        matrix[col], matrix[pivot] = matrix[pivot], matrix[col]
+        for r in range(size):
+            if r != col and matrix[r][col] != 0:
+                factor = matrix[r][col] / matrix[col][col]
+                matrix[r] = [a - factor * b for a, b in zip(matrix[r], matrix[col])]
+    coefficients = [matrix[i][size] / matrix[i][i] for i in range(size)]
+    target = F(count + 1)
+    if target < knots[intervals + 3]:
+        target_row = [cox_de_boor(i, 3, knots, target) for i in range(size)]
+    else:                                 # G divisible by 4: the right end; cubic B-splines there are 1/6, 2/3, 1/6
+        target_row = [F(0)] * intervals + [F(1, 6), F(2, 3), F(1, 6)]
+    return sum(c * v for c, v in zip(coefficients, target_row))
+
+
+# The exact rational pins of section 6 (the reviewer's and Claude's, agreeing).
+GAP_PINS = (([5] * 6, F(5)),
+            ([2, 4, 3, 7, 6, 9], F(78485844079642522867, 8119084909313843235)),
+            ([9, 7, 6, 3, 2, 1], F(-9200225486367232028, 8119084909313843235)),
+            ([8, 7, 6, 5, 4, 3, 2, 1], F(0)),
+            ([3, 4, 5, 6, 7, 8, 9], F(10)),
+            ([2, 3, 5, 8, 6, 4, 7, 9, 12], F(38526452309407031752, 3484271888608912215)),
+            ([4, 6, 5, 9, 3, 7, 8, 2, 6, 10, 5, 7], None))
+
+
+def history_of(appearances, total):
+    """A 0/1 history of the given length with a 1 at each appearance (draws counted from 1)."""
+    return hits(total, set(appearances))
+
+
+class GapSplineAnswers(unittest.TestCase):
+
+    def test_both_routes_give_the_exact_predicted_gaps(self):
+        for gaps, wanted in GAP_PINS:
+            exact = exact_predicted_gap(gaps)
+            if wanted is not None:
+                self.assertEqual(exact, wanted, gaps)
+            for route in ('normal', 'lstsq'):
+                self.assertTrue(within(e72.predicted_gap(gaps, route), float(exact)), (gaps, route))
+        self.assertTrue(within(float(exact_predicted_gap(GAP_PINS[-1][0])), 6.95418220144601))
+
+    def test_gaps_and_absence_from_the_full_history(self):
+        self.assertEqual(e72.gaps_and_absence(history_of([10, 12, 16], 20)), ([2, 4], 4))
+        self.assertEqual(e72.gaps_and_absence(history_of([3, 20], 20)), ([17], 0))
+        self.assertEqual(e72.gaps_and_absence([0] * 52), ([], 52))
+
+    def test_the_integration_pins(self):
+        cases = ((history_of([10, 12, 16, 19, 26, 32, 41], 52), None, 0.21620582338233585),
+                 (history_of(range(5, 61, 5), 60), None, math.log(1 / 5)),
+                 (history_of(range(5, 61, 5), 64), None, 0.0))
+        for history, latest, wanted in cases:
+            for route in ('normal', 'lstsq'):
+                self.assertTrue(within(e72.number_score(history, latest, 5.0, route), wanted), (wanted, route))
+
+    def test_the_floor_and_the_26_27_boundary(self):
+        appearances = [1, 41] + list(range(44, 120, 3))
+        self.assertEqual((appearances[-1], len(appearances) - 1), (119, 27))
+        history = history_of(appearances, 121)
+        self.assertTrue(within(e72.predicted_gap(e72.gaps_and_absence(history)[0], 'normal'), 0.934691394314227))
+        for route in ('normal', 'lstsq'):
+            self.assertTrue(within(e72.number_score(history, None, 5.0, route), math.log(3)), route)
+            self.assertTrue(within(e72.number_score(history, 26, 5.0, route), 0.0), route)
+            # 26 gaps of 5 after a first gap of 40 span 130 draws: LAST26 counts gaps, not draws (h = 5, not n / k).
+            spread = history_of([1] + list(range(41, 172, 5)), 173)
+            self.assertTrue(within(e72.number_score(spread, 26, 20.0, route), math.log(3 / 5)), route)
+            self.assertTrue(within(e72.number_score(history_of([1, 11, 18, 22, 24, 25, 26], 30), None, 5.0, route),
+                                   math.log(5)), route)
+
+    def test_the_5_6_boundary_and_the_fallback_on_each_barrel(self):
+        five = history_of([10, 15, 20, 25, 30, 35], 52)                    # 5 gaps: the fallback
+        six = history_of([10, 15, 20, 25, 30, 35, 40], 52)                  # 6 gaps: the spline (h = 5)
+        for expected in (5.0, 20.0, 47 / 7):
+            self.assertTrue(within(e72.number_score(five, None, expected, 'normal'), math.log(18 / expected)))
+            self.assertTrue(within(e72.number_score(six, None, expected, 'normal'), math.log(13 / 5)))
+            self.assertTrue(within(e72.number_score([0] * 52, None, expected, 'lstsq'), math.log(53 / expected)))
+
+    def test_the_same_gaps_with_a_different_absence(self):
+        early = history_of([5, 7, 11, 14, 21, 27, 36], 40)
+        late = history_of([5, 7, 11, 14, 21, 27, 36], 52)
+        self.assertEqual(e72.gaps_and_absence(early)[0], e72.gaps_and_absence(late)[0])
+        self.assertTrue(within(e72.number_score(late, None, 5.0, 'normal') - e72.number_score(early, None, 5.0,
+                                                                                              'normal'),
+                               math.log(17 / 5)))
+
+    def test_the_barrel_uses_its_expected_gap(self):
+        selections = [[1, 2, 3, 4, 5, 6, 7] if t in (20, 40) else [8, 9, 10, 11, 12, 13, 14] for t in range(1, 53)]
+        for second in (False, True):
+            scores = e72.barrel_scores(selections, 1, 35, 7, VARIANTS_72['GAP_SPLINE_FULL_V1'], second_route=second)
+            self.assertTrue(within(scores[1], math.log(13 / 5)), scores[1])
+            self.assertTrue(within(scores[35], math.log(53 / 5)), scores[35])
+        balls = [[t % 19 + 2] for t in range(1, 53)]                      # number 1 of the Powerball barrel never drawn
+        for second in (False, True):
+            scores = e72.barrel_scores(balls, 1, 20, 1, VARIANTS_72['GAP_SPLINE_LAST26_V1'], second_route=second)
+            self.assertTrue(within(scores[1], math.log(53 / 20)), scores[1])
+
+    def test_the_routes_agree_on_invented_barrels(self):
+        generator = numpy.random.default_rng(72)
+        for numbers, selected, total in ((35, 7, 452), (20, 1, 452), (47, 7, 239), (35, 7, 1000)):
+            histories = (generator.random((total, numbers)) < selected / numbers).astype(int)
+            for latest in (None, 26):
+                for number in range(numbers):
+                    column = histories[:, number].tolist()
+                    first = e72.number_score(column, latest, numbers / selected, 'normal')
+                    second = e72.number_score(column, latest, numbers / selected, 'lstsq')
+                    self.assertTrue(within(first, second), (numbers, total, latest, number))
+
+    def test_a_non_finite_prediction_is_refused_before_the_floor(self):
+        with mock.patch.object(e72, 'predicted_gap', lambda gaps, route: float('nan')):
+            with self.assertRaises(e72.MethodFailed):
+                e72.number_score(history_of(range(5, 61, 5), 60), None, 5.0, 'lstsq')
+
+    def test_the_variants_and_the_interface(self):
+        self.assertEqual({name: (v.latest_gaps, v.minimum_earlier_draws) for name, v in VARIANTS_72.items()},
+                         {'GAP_SPLINE_FULL_V1': (None, 52), 'GAP_SPLINE_LAST26_V1': (26, 52)})
+        self.assertEqual((e72.MINIMUM_GAPS, e72.KNOT_SPACING, e72.PENALTY, e72.SHORTEST_GAP, e72.RELATIVE_TOLERANCE,
+                          e72.ABSOLUTE_FLOOR), (6, 4, 100.0, 1.0, 1e-9, 1e-12))
+        for variant in VARIANTS_72:
+            lines = []
+            self.assertEqual(diagnose.main([f'E_072/{variant}'], say=lines.append), 0, '\n'.join(map(str, lines)))
 
 
 if __name__ == '__main__':
