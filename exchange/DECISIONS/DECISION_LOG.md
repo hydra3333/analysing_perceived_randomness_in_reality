@@ -24525,3 +24525,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `3_Update_PROD_I4670`); Claude confirmed the paths of both PCs and the approach (plan first, Y/N before writing,
   stop at a non-zero exit, Git manual, masters in `exchange/OWNER_SCRIPTS/`). Recorded as R-039, after E_27.
 - Next numbers: EX_334 (Claude's); entry 1161; RAT-176; task T052.
+## 1161. 14 December 2026, 17:15 - E_27 SPECIFICATION v0.3: THE FOCUSED CONFIRMATION'S CORRECTION TAKEN IN
+
+- **The reviewer (`7a44e956`):** FINAL PASS of v0.2 subject to one factual correction: in the Powerball barrel at
+  452 draws the variants coincide about 99.5% of the time because both select the same earlier draws holding the
+  latest ball (K = 12 selects every candidate only about 0.5% of the time), not because every candidate is
+  selected; at 52 draws K = 12 selects all in every simulated trial. Plus two editorial points.
+- **Claude agrees (its misreading)** and wrote `exchange/Claude_E27_Method_Specification_v0_3_20261214.md`
+  (SHA-256 `082bfdce91f13651aa5e1a54e86b81ff56e8777004d5dd43ebe3c420aa58eb54`): difference 7 and section 8 corrected,
+  "(theta = 0)" removed from section 3 step 6, the cost wording exact. No change of design; seven differences.
+- Next: the owner's ratification of v0.3 (RAT-176) and a separate build GO.
+- Next numbers: EX_334 (Claude's); entry 1162; RAT-176; task T052.
