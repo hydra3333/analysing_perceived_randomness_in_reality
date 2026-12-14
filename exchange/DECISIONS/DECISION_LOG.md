@@ -24344,3 +24344,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   v0.2 is history. Differences list unchanged (seven new, seven carried).
 - Next: the owner's ratification of v0.3 (RAT-175), then a separate build GO.
 - Next numbers: EX_334 (Claude's); entry 1148; RAT-175; task T052.
+## 1148. 14 December 2026, 13:50 - RAT-175: E_13, E_35, E_72 SPECIFICATION v0.3 RATIFIED; BUILD GO FOR ALL SIX
+
+- **The reviewer:** FINAL PASS of v0.3 (E_013, E_035, E_072 and rule 1119 PASS; limitations adequately disclosed;
+  no further review cycle); recommends ratification and the separate coding GO.
+- **The owner (13:50), verbatim:** "I ratify v0.3 as RAT-175 and give the separate GO for coding all six variants,
+  with the usual independent code review and measured computational costs before operational acceptance."
+- **Ratified copy:** `doc/Predictive_Randomness_E13_E35_E72_Method_Specification_v0_3.md` (SHA-256
+  `259e21e083a26760d43f3e0cb3f492202a566deb819a8201d8fe4424b7c5e141`), the candidate with only a
+  ratification heading added.
+- Next: Claude codes E_013, E_035, E_072 in DEV (one family at a time, committed as it goes); the reviewer's code
+  review; then the owner's go for a DEV run with native cost measurement.
+- Next numbers: EX_334 (Claude's); entry 1149; RAT-176; task T052.
