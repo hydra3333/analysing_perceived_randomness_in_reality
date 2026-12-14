@@ -10,8 +10,8 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 14 December 2026, 16:10 (entries 1116 to 1157: a new Claude chat took over; two batches released,
-E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30 families in every tree; the i5's PROD; H-1 v104).
+**Last updated:** 14 December 2026, 17:45 (entries 1116 to 1166: a new Claude chat took over; two batches released,
+E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30 families in every tree; the i5's PROD; E_027 in DEV; H-1 v105).
 
 ## For the owner: NOW
 
@@ -84,11 +84,11 @@ E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v104** (H-1 v103 with section 6F; ratified under RAT-153 as committed, entry 1157; on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v104.md`
-  (SHA-256 `10292de04a725da83b920f24080cf4abe892d60a1d445e7e79d02795c88b4ae8`) and its blurb beside it
-  (SHA-256 `a5378a1ab5fe6b2c77419a4e8a31c2a38424544b16182f31c54b3192825f0e68`).
-  H-1 v103 (entry 1155) and earlier are history.
+- **For Claude: H-1 v105** (H-1 v104 with section 6G; ratified under RAT-153 as committed, entry 1166; on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v105.md`
+  (SHA-256 `c024e73a5146c8d1ea54a8e690dee0e413a39bd558d440d9b0c97be2f335408d`) and its blurb beside it
+  (SHA-256 `d644ebfdaf274e15a713a2653d3e4cd7b7ffd99e2fa3ef3d7fc47af4c0c399c5`).
+  H-1 v104 (entry 1157) and earlier are history.
 - **For the reviewer: H-2 v92** (written by the reviewer, ratified as committed under RAT-153; on main at
   `7ec53ce`, recorded by Claude in entry 1155):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v92_20261214.md`
@@ -127,4 +127,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1166; RAT-177; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157; E_27 v0.1 1158; v0.2 1159; R-039 1160; E_27 v0.3 1161; RAT-176 1162; E_027 built 1163; code PASS 1164; DEV run 1165).
+Next: EX_334 (Claude's); entry 1167; RAT-177; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157; E_27 v0.1 1158; v0.2 1159; R-039 1160; E_27 v0.3 1161; RAT-176 1162; E_027 built 1163; code PASS 1164; DEV run 1165; H-1 v105 1166).

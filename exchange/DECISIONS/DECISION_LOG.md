@@ -24579,3 +24579,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next, on the owner's word: E_027's release (flags `Make_Installable.bat ALL`; no INFRA change; then PROD and QA in
   the order he chooses; the i5 PROD by `Install_Release`), perhaps with R-039's helper BATs first.
 - Next numbers: EX_334 (Claude's); entry 1166; RAT-177; task T052.
+## 1166. 14 December 2026, 17:45 - H-1 v105: CLAUDE'S HANDOVER WITH E_027 AND R-039
+
+- **The owner (17:40):** Claude about 7% left; update the handover now; then the helper BATs, after the reviewer's
+  suggestions. **Written (commit `8bb89ca`):** `doc/HANDOVER/Claude_Primary_Handover_H1_v105.md` (SHA-256
+  `c024e73a5146c8d1ea54a8e690dee0e413a39bd558d440d9b0c97be2f335408d`) and its blurb (SHA-256
+  `d644ebfdaf274e15a713a2653d3e4cd7b7ffd99e2fa3ef3d7fc47af4c0c399c5`); ratified as committed (RAT-153):
+  H-1 v104 with section 6G (entries 1157 to 1165), section 8's item 0, the numbers. H-1 v104 is history.
+- Next numbers: EX_334 (Claude's); entry 1167; RAT-177; task T052.
