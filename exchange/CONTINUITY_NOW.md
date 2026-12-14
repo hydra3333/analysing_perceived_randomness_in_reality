@@ -10,8 +10,8 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 14 December 2026, 17:45 (entries 1116 to 1166: a new Claude chat took over; two batches released,
-E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30 families in every tree; the i5's PROD; E_027 in DEV; H-1 v105).
+**Last updated:** 14 December 2026, 20:00 (entries 1116 to 1172: a new Claude chat took over; two batches released,
+E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30 families in every tree; the i5's PROD; E_027 released; H-1 v106).
 
 ## For the owner: NOW
 
@@ -23,7 +23,8 @@ E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30
   entry 1156): 81 methods, clean; Chrome there. **Next:** its first ordinary run after Oz Lotto's next draw
   (paste it to Claude). **In hand: E_27** (nearest neighbour of draw sets), chosen by both AIs, specification
   v0.3 ratified RAT-176 (entry 1162), **built in DEV (`334f987`, entry 1163)**; code review PASS (entry
-  1164), **run in DEV, counts exact (entry 1165)**; next its release on your word; then v0.2, your ratification (RAT-176) and a separate build GO.
+  1164), **run in DEV, counts exact (entry 1165)**; **released on the 3900X (DEV, QA, PROD: 83 methods) with the helper BATs (entry
+  1171)**; the i5's PROD to be confirmed; then v0.2, your ratification (RAT-176) and a separate build GO.
 - **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
   E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
   existing ones (1119); E_037's parametric spline and P-spline (RAT-173, 1130); your pause point on E_033's cost
@@ -84,11 +85,11 @@ E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v105** (H-1 v104 with section 6G; ratified under RAT-153 as committed, entry 1166; on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v105.md`
-  (SHA-256 `c024e73a5146c8d1ea54a8e690dee0e413a39bd558d440d9b0c97be2f335408d`) and its blurb beside it
-  (SHA-256 `d644ebfdaf274e15a713a2653d3e4cd7b7ffd99e2fa3ef3d7fc47af4c0c399c5`).
-  H-1 v104 (entry 1157) and earlier are history.
+- **For Claude: H-1 v106** (H-1 v105 with section 6H; ratified under RAT-153 as committed, entry 1172; on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v106.md`
+  (SHA-256 `6bb7a9493fc0b7adf74dee81c89c87a4c24fc76c3b05d2256bcfc72c7b09e742`) and its blurb beside it
+  (SHA-256 `a9d675c69f45bbd45e62c82bb61dfb502c019176f63b973295126dbbea754915`).
+  H-1 v105 (entry 1166) and earlier are history.
 - **For the reviewer: H-2 v92** (written by the reviewer, ratified as committed under RAT-153; on main at
   `7ec53ce`, recorded by Claude in entry 1155):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v92_20261214.md`
@@ -127,4 +128,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1169; RAT-177; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157; E_27 v0.1 1158; v0.2 1159; R-039 1160; E_27 v0.3 1161; RAT-176 1162; E_027 built 1163; code PASS 1164; DEV run 1165; H-1 v105 1166; R-039 proposal 1167; BATs coded 1168).
+Next: EX_334 (Claude's); entry 1173; RAT-177; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157; E_27 v0.1 1158; v0.2 1159; R-039 1160; E_27 v0.3 1161; RAT-176 1162; E_027 built 1163; code PASS 1164; DEV run 1165; H-1 v105 1166; R-039 proposal 1167; BATs coded 1168).

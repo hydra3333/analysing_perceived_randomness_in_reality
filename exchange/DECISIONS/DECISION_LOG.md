@@ -24618,3 +24618,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   instances in the four BATs that choose files. Nothing else changed.
 - Next: the reviewer's focused confirmation; the owner's dry run (N at the first prompt); first use for E_027.
 - Next numbers: EX_334 (Claude's); entry 1171; RAT-177; task T052.
+## 1171. 14 December 2026, 19:56 - E_027 RELEASED ON THE 3900X BY THE NEW HELPER BATs; R-039 IN USE
+
+- **The reviewer** confirmed the digit-stripping guard (owner relay); the owner's dry runs (N at the first prompt)
+  "all work fine"; script 1's notice replaced by his clearer one (`232b71f`, with `git add -A .` and a typo fixed).
+- **Real use, evidenced by the backup folders (owner, 19:55):** script 1 flagged E_027 and made
+  `RELEASE_3900X_20261214_184742` (in `D:\DELETE_ME\a_p_r_i_r_transfer`); **2a** installed it into QA
+  (`QA_3900X_20261214_184842_before_install.zip`, `..._185058_after_job.zip`); **2b** into PROD
+  (`PROD_3900X_20261214_185813_before_install.zip`, `..._190028_after_job.zip`); **script 3** then copied QA from
+  PROD's newest after-job backup (`QA_3900X_20261214_190325_before_copy_of_both.zip`, `..._190516_after_job.zip`).
+  **DEV, QA and PROD on the 3900X hold 83 methods in 31 families.** The i5's PROD (`3_Update_PROD_I4670.bat`):
+  to be confirmed from its `T:\a_p_r_i_r_backups\PROD` listing.
+- **R-039: DONE** (the five BATs in `exchange/OWNER_SCRIPTS/`, reviewed, in use).
+- Next: the i5's confirmation; after Oz Lotto's draw on 15 December, both PRODs' ordinary runs (the i5's first fetch;
+  a cross-PC comparison); then the next batch of methods on the owner's word (E_43, E_49, E_36, E_39 in reserve).
+- Next numbers: EX_334 (Claude's); entry 1172; RAT-177; task T052.
+## 1172. 14 December 2026, 20:00 - H-1 v106: CLAUDE'S HANDOVER WITH R-039 AND E_027'S RELEASE
+
+- **Written:** `doc/HANDOVER/Claude_Primary_Handover_H1_v106.md` (SHA-256
+  `6bb7a9493fc0b7adf74dee81c89c87a4c24fc76c3b05d2256bcfc72c7b09e742`) and its blurb (SHA-256
+  `a9d675c69f45bbd45e62c82bb61dfb502c019176f63b973295126dbbea754915`); ratified as committed (RAT-153):
+  H-1 v105 with section 6H (entries 1166 to 1171), section 8's item 0, the numbers. H-1 v105 is history.
+- Next numbers: EX_334 (Claude's); entry 1173; RAT-177; task T052.

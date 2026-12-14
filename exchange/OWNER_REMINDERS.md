@@ -1043,4 +1043,4 @@ newest `RELEASE_3900X_*.zip` by name, unpacked in `D:\DELETE_ME` and refused if 
 i5's paths: the i5 PROD is established, so later releases go in by `Install_Release`). Each shows its plan first,
 asks Y/N before anything that writes, stops at the first non-zero exit; Git stays manual. Specified briefly,
 reviewed, his GO, as any change. Claude's view: worthwhile; after E_27 (or for the next Claude chat).
-Status: OPEN. Decision log entry 1160.
+Status: DONE, 14 December 2026: coded, reviewed and used for E_027's release (entries 1160, 1167 to 1171).
