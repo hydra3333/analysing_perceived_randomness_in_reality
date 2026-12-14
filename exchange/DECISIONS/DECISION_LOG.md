@@ -24356,3 +24356,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: Claude codes E_013, E_035, E_072 in DEV (one family at a time, committed as it goes); the reviewer's code
   review; then the owner's go for a DEV run with native cost measurement.
 - Next numbers: EX_334 (Claude's); entry 1149; RAT-176; task T052.
+## 1149. 14 December 2026, 14:45 - E_013, E_035, E_072 BUILT IN DEV (RAT-175); FOR THE REVIEWER'S CODE REVIEW
+
+- **Committed on main, one family at a time:** E_013 `6553737`, E_035 `1c7720c`, E_072 `0a1bf6d`; each family its
+  own `__init__.py`, `core_v1.py`, `variants.py` and two variant folders (method.py, VARIANT.json) from the
+  template; tests `a_p_r_i_r_DEV/tests/test_research_method_E_013_E_035_E_072.py` (26 tests: E_013 9, E_035 7,
+  E_072 10), with independent exact references (a Fraction Kalman filter; a Cox-de Boor spline in fractions).
+- **Planted faults, each caught by a test:** E_013 8, E_035 11, E_072 12. Four first escaped and got a test each:
+  E_013's barrel rate and tolerance constants; E_072's LAST26 counted in gaps, and its fallback n / k.
+- **Checks (cloud, Python 3.13):** whole suite 1386 tests OK, 5 skipped (1360 before plus 26); 81 variants found,
+  0 problems; the template's interface check PASS for all six; the five infrastructure fingerprints unchanged
+  (no INFRA flag needed); nothing existing changed (rule 1119). Cost, compute plus verify per target at full
+  length: E_013 5 to 20 ms, E_035 46 to 228 ms, E_072 7 to 18 ms; a full fill at most about 170 worker-seconds.
+- **Predicted DEV run counts (452 Powerball and 239 Oz Lotto draws, if no new draw):** forecasts Powerball 2302,
+  Oz Lotto 1024; scores 2296 and 1018.
+- Next: the reviewer's code review; then the owner's go for a DEV run, with the cost measured natively.
+- Next numbers: EX_334 (Claude's); entry 1150; RAT-176; task T052.
