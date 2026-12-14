@@ -1,0 +1,23 @@
+{
+  "family": "E_035",
+  "variant": "SSA_L52_R3_FULL_V1",
+  "title": "E_35 - Singular Spectrum Analysis (three components, recurrent forecast)",
+  "description": "Variant SSA_L52_R3_FULL_V1: singular spectrum analysis, embedding 52, three components, every earlier draw, the recurrent forecast; its fixed settings are the SSA_L52_R3_FULL_V1 line of E_035/variants.py; the calculation is E_035/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_035/__init__.py",
+    "E_035/core_v1.py",
+    "E_035/variants.py"
+  ]
+}

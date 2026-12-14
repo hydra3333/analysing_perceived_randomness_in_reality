@@ -29,6 +29,8 @@ for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 's
 import diagnose                                             # noqa: E402  (after the path lines above)
 from E_013 import core_v1 as e13                            # noqa: E402
 from E_013.variants import VARIANTS as VARIANTS_13          # noqa: E402
+from E_035 import core_v1 as e35                            # noqa: E402
+from E_035.variants import VARIANTS as VARIANTS_35          # noqa: E402
 
 
 def within(found, wanted, relative=1e-9, floor=1e-12):
@@ -151,6 +153,100 @@ class StateSpaceAnswers(unittest.TestCase):
         for variant in VARIANTS_13:
             lines = []
             self.assertEqual(diagnose.main([f'E_013/{variant}'], say=lines.append), 0, '\n'.join(map(str, lines)))
+
+
+# ---- E_35 ------------------------------------------------------------------------------------------------------
+
+ROUTES_35 = (e35.svd_score, e35.eigen_score)
+
+
+def periodic(total, period):
+    """A 0/1 history of the given length with a 1 at every draw t = 1 mod period (t counted from 1)."""
+    return [1 if t % period == 1 else 0 for t in range(1, total + 1)]
+
+
+class SpectrumAnswers(unittest.TestCase):
+
+    def test_both_routes_give_the_pins_and_the_same_branch(self):
+        rec, sep, zero = e35.RECURRENT, e35.NOT_SEPARATED, e35.ALL_ZERO
+        cases = (('period 3, N 104', periodic(104, 3), {52: (0.0, rec), 26: (0.0, rec)}),
+                 ('period 3, N 105', periodic(105, 3), {52: (1.0, rec), 26: (1.0, rec)}),
+                 ('period 4, N 104', periodic(104, 4), {52: (0.25, sep), 26: (0.25, sep)}),
+                 ('period 4, N 452', periodic(452, 4), {52: (0.25, sep), 26: (0.25, sep)}),
+                 ('period 4, N 239', periodic(239, 4), {52: (60 / 239, sep), 26: (0.0, rec)}),
+                 ('all zero', [0] * 104, {52: (0.0, zero), 26: (0.0, zero)}),
+                 ('all one', [1] * 104, {52: (1.0, sep), 26: (1.0, sep)}),
+                 ('alternation', [t % 2 for t in range(1, 105)], {52: (0.5, sep), 26: (0.5, sep)}),
+                 ('one hit at the end', [0] * 103 + [1], {52: (1 / 104, sep), 26: (1 / 104, sep)}),
+                 ('one hit at the start', [1] + [0] * 103, {52: (1 / 104, sep), 26: (1 / 104, sep)}),
+                 ('(t^2 + 3t) mod 11 in (0, 4), N 120',
+                  [1 if (t * t + 3 * t) % 11 in (0, 4) else 0 for t in range(1, 121)],
+                  {52: (0.7290292763092545, rec), 26: (0.744843949538607, rec)}),
+                 ('t mod 7 in (1, 3) or t mod 13 = 5, N 130',
+                  [1 if t % 7 in (1, 3) or t % 13 == 5 else 0 for t in range(1, 131)],
+                  {52: (0.46560527957819625, rec), 26: (0.3965278134243266, rec)}))
+        for name, history, pins in cases:
+            for embedding, (wanted, branch) in pins.items():
+                for route in ROUTES_35:
+                    score, found_branch = route(history, embedding, 3)
+                    self.assertEqual(found_branch, branch, (name, embedding, route))
+                    self.assertTrue(within(score, wanted), (name, embedding, route, score))
+
+    def test_the_trajectory_matrix_indexing(self):
+        history = list(range(1, 11))
+        matrix = e35.trajectory_matrix(history, 4)
+        self.assertEqual(matrix.shape, (4, 7))
+        self.assertEqual((matrix[0, 0], matrix[3, 6], matrix[2, 1]), (1.0, 10.0, 4.0))
+
+    def test_the_branch_tests_and_their_inclusive_thresholds(self):
+        identity = numpy.eye(4)
+        spread = numpy.array([1.0, 0.5, 0.25, 0.0])
+        self.assertEqual(e35.branch(numpy.zeros(4), identity[:, :3], 3), (e35.ALL_ZERO, None))
+        self.assertEqual(e35.branch(numpy.array([1.0, 0.5, 1e-6, 0.0]), identity[:, :3], 3)[0], e35.NOT_SEPARATED)
+        self.assertEqual(e35.branch(numpy.array([1.0, 0.5, 2e-6, 0.0]), identity[:, :3], 3)[0], e35.RECURRENT)
+        vertical = identity[:, [3, 0, 1]]
+        self.assertEqual(e35.branch(spread, vertical, 3), (e35.NEAR_VERTICAL, 1.0))
+        tilt = math.sqrt(1.0 - 2e-9)
+        nearly = numpy.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [math.sqrt(2e-9), 0.0, 0.0], [tilt, 0.0, 0.0]])
+        self.assertEqual(e35.branch(spread, nearly, 3)[0], e35.RECURRENT)
+
+    def test_the_routes_agree_on_invented_barrels_in_score_and_branch(self):
+        generator = numpy.random.default_rng(14122026)
+        for numbers, selected, total in ((35, 7, 452), (20, 1, 452), (47, 7, 239), (20, 1, 104)):
+            histories = (generator.random((total, numbers)) < selected / numbers).astype(int)
+            for embedding in (52, 26):
+                for number in range(numbers):
+                    first = e35.svd_score(histories[:, number], embedding, 3)
+                    second = e35.eigen_score(histories[:, number], embedding, 3)
+                    self.assertEqual(first[1], second[1], (numbers, total, embedding, number))
+                    self.assertTrue(within(first[0], second[0]), (numbers, total, embedding, number))
+
+    def test_a_materially_negative_eigenvalue_is_refused(self):
+        original = numpy.linalg.eigh
+
+        def bent(matrix):
+            values, vectors = original(matrix)
+            values[0] = -1e-6 * values[-1]
+            return values, vectors
+        with mock.patch.object(e35.numpy.linalg, 'eigh', bent):
+            with self.assertRaises(e35.MethodFailed):
+                e35.eigen_score(periodic(104, 3), 26, 3)
+
+    def test_a_non_finite_second_route_is_refused(self):
+        with mock.patch.object(e35, 'eigen_score', lambda h, e, c: (float('nan'), e35.RECURRENT)):
+            with self.assertRaises(e35.MethodFailed):
+                e35.barrel_scores([[t % 20 + 1] for t in range(110)], 1, 20, 1, VARIANTS_35['SSA_L26_R3_FULL_V1'],
+                                  second_route=True)
+
+    def test_the_variants_and_the_interface(self):
+        self.assertEqual({name: (v.embedding, v.components, v.minimum_earlier_draws)
+                          for name, v in VARIANTS_35.items()},
+                         {'SSA_L52_R3_FULL_V1': (52, 3, 104), 'SSA_L26_R3_FULL_V1': (26, 3, 104)})
+        self.assertEqual((e35.SEPARATION, e35.VERTICALITY, e35.NEGATIVE_EIGENVALUE, e35.RELATIVE_TOLERANCE,
+                          e35.ABSOLUTE_FLOOR), (1e-6, 1e-9, 1e-9, 1e-9, 1e-12))
+        for variant in VARIANTS_35:
+            lines = []
+            self.assertEqual(diagnose.main([f'E_035/{variant}'], say=lines.append), 0, '\n'.join(map(str, lines)))
 
 
 if __name__ == '__main__':
