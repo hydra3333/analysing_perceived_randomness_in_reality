@@ -24329,3 +24329,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the overdue wording; pins and integration pins; seven new differences plus seven carried.
 - Next: the reviewer's focused review of v0.2; then the owner's ratification (RAT-175) and a separate build GO.
 - Next numbers: EX_334 (Claude's); entry 1147; RAT-175; task T052.
+## 1147. 14 December 2026, 13:35 - E_13, E_35, E_72 SPECIFICATION v0.3: v0.2 WITH THE FOCUSED REVIEW'S CORRECTIONS
+
+- **The reviewer (d9f5cc37):** scientific design PASS of v0.2 subject to three text corrections; no further full
+  review cycle needed if they are confirmed in relay.
+- **Claude confirms all three, with no change of design:** (i) E_13's QR keeps rows 2 and 3 of `b = Q' rhs`, not the
+  last two (Claude's own test code already did; only the text was wrong); (ii) only a single hit at the start or end
+  of the history has rank 1 (checked: a hit in the middle has rank 26 or 52); (iii) runtime verify() is score-only and
+  branch agreement is required in the independent tests (E_33 precedent; no engine change). Plus the reviewer's small
+  clarifications: materially negative eigenvalues refused (below -1e-9 times the largest, when it is positive;
+  checked against every pin), the 26/27 example's first appearance, where costs are measured.
+- **Written:** `exchange/Claude_E13_E35_E72_Method_Specification_v0_3_20261214.md` (commit f6b0417, SHA-256
+  `4c316abab1deac41dc6be7298cdd6b0d7724f5007d46d907c9a0c247758184f0`).
+  v0.2 is history. Differences list unchanged (seven new, seven carried).
+- Next: the owner's ratification of v0.3 (RAT-175), then a separate build GO.
+- Next numbers: EX_334 (Claude's); entry 1148; RAT-175; task T052.
