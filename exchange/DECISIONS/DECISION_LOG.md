@@ -24518,3 +24518,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   it); the test list. No change of design.
 - Next: the reviewer's focused confirmation; the owner's ratification (RAT-176); a separate build GO.
 - Next numbers: EX_334 (Claude's); entry 1160; RAT-176; task T052.
+## 1160. 14 December 2026, 17:12 - R-039 OPENED: OWNER HELPER BATs FOR FLAG, RELEASE AND INSTALL (AFTER E_27)
+
+- **The owner (17:06, 17:10):** helper BATs outside every tree, per PC (`1_Flag_And_Release_3900X`,
+  `2a_Update_QA_3900X`, `2b_Update_PROD_3900X`, `3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X`,
+  `3_Update_PROD_I4670`); Claude confirmed the paths of both PCs and the approach (plan first, Y/N before writing,
+  stop at a non-zero exit, Git manual, masters in `exchange/OWNER_SCRIPTS/`). Recorded as R-039, after E_27.
+- Next numbers: EX_334 (Claude's); entry 1161; RAT-176; task T052.

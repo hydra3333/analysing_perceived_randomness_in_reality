@@ -1029,3 +1029,18 @@ example paths for releases and unpacked releases to lie under `D:\DELETE_ME` (fo
 time. Each through the ordinary review; the owner's GO for the release as usual.
 Status: DONE, 14 December 2026: released in `RELEASE_3900X_20261214_151524` into PROD, QA copied from PROD
 (entry 1154). Entries 1141, 1142, 1151, 1154.
+
+## R-039  Owner helper BATs outside every tree, for flagging, releasing and installing (after E_27)
+
+The owner, 14 December 2026, 17:06 and 17:10: small helper BATs that chain the commands he now types, kept in the
+repository outside every tree (proposed `exchange/OWNER_SCRIPTS/`, so no fingerprint changes and nothing travels in
+a release) and copied by him into each PC's transfer folder. Names (his): `1_Flag_And_Release_3900X.bat` (DEV:
+`git pull`, `Make_Installable.bat ALL INFRA`, `git status --short`, stop for his own commit of the flags, then
+`Make_Release.bat D:\DELETE_ME\a_p_r_i_r_transfer`); `2a_Update_QA_3900X.bat` and `2b_Update_PROD_3900X.bat` (the
+newest `RELEASE_3900X_*.zip` by name, unpacked in `D:\DELETE_ME` and refused if that folder exists,
+`Install_Release.bat <tree> --show`, Y/N, install); `3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat` (PROD's newest
+`..._after_job.zip`, `--check` with QA, `--show`, Y/N, the copy `both`); `3_Update_PROD_I4670.bat` (as 2b with the
+i5's paths: the i5 PROD is established, so later releases go in by `Install_Release`). Each shows its plan first,
+asks Y/N before anything that writes, stops at the first non-zero exit; Git stays manual. Specified briefly,
+reviewed, his GO, as any change. Claude's view: worthwhile; after E_27 (or for the next Claude chat).
+Status: OPEN. Decision log entry 1160.
