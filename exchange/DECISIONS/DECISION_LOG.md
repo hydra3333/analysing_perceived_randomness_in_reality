@@ -24536,3 +24536,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   "(theta = 0)" removed from section 3 step 6, the cost wording exact. No change of design; seven differences.
 - Next: the owner's ratification of v0.3 (RAT-176) and a separate build GO.
 - Next numbers: EX_334 (Claude's); entry 1162; RAT-176; task T052.
+## 1162. 14 December 2026, 17:13 - RAT-176: E_27 SPECIFICATION v0.3 RATIFIED; BUILD GO
+
+- **The owner (17:13):** "yes to both": RAT-176 (v0.3 with its seven differences, E_027, `NN_OVERLAP_K3_V1` and
+  `NN_OVERLAP_K12_V1`, minimum 52) and the separate build GO.
+- **Ratified copy:** `doc/Predictive_Randomness_E27_Method_Specification_v0_3.md` (SHA-256
+  `94a90d2bd0290a0aff718819edae65d83617f1a13d4a4ac84d2a40c6f0ab4dd2`), the candidate with a ratification heading.
+- Next: Claude builds E_027 in DEV with its tests; the reviewer's code review; the owner's go for a DEV run.
+- Next numbers: EX_334 (Claude's); entry 1163; RAT-177; task T052.
