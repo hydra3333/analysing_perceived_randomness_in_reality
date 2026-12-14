@@ -24400,3 +24400,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   rulebook placing QA on `T:` (its own file, by ratification).
 - Next: the reviewer's look at `5447fb7`; the owner's DEV run log.
 - Next numbers: EX_334 (Claude's); entry 1152; RAT-176; task T052.
+## 1152. 14 December 2026, 14:35 - ONE-OFF ORDER FOR THE NEXT RELEASE: PROD FIRST, THEN QA COPIED FROM PROD
+
+- **The owner (14:31, 14:35 "yes"):** for the next release (E_013, E_035, E_072 and R-038), a one-off order: in DEV
+  pull, `Make_Installable.bat ALL INFRA`, commit the flags, `Make_Release.bat`, unpack under `D:\DELETE_ME`; install
+  into PROD; then `Copy_From_Backup.bat <PROD's after-job backup> <QA> both` (allowed by manual 11.3's table), so
+  QA becomes identical to PROD in software, data and calculations, and the recovery route is used for real. Each
+  command on his go. A departure from the manual's ordinary order (QA first), for this release only; the manual is
+  not changed. Accepted risk: QA does not see the software before PROD (six methods already run in DEV on the same
+  results; infrastructure change documents only).
+- Next: the DEV run log; the reviewer's look at R-038; then Claude's step sheet.
+- Next numbers: EX_334 (Claude's); entry 1153; RAT-176; task T052.
