@@ -24425,3 +24425,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the job's 8 minutes were mostly the ranking reports and the backups.
 - Next: the release in the one-off order (entry 1152): flags in DEV first.
 - Next numbers: EX_334 (Claude's); entry 1154; RAT-176; task T052.
+## 1154. 14 December 2026, 15:29 - RELEASED: E_013, E_035, E_072 AND R-038 INTO PROD, THEN QA COPIED FROM PROD
+
+- **DEV (the owner):** `Make_Installable.bat ALL INFRA` (six new variants flagged, 75 unchanged; INFRA root
+  `69ac9adf...`, the other four parts unchanged); committed `1a1d5ac6` (the flags, and the six `IN_PLACE_SINCE`
+  files by `git add -A`: harmless); `Make_Release.bat` -> `RELEASE_3900X_20261214_151524` (81 methods); unpacked
+  under `D:\DELETE_ME` (the ZIP holds its own top folder: unpack in `D:\DELETE_ME` itself, no mkdir first).
+  The reviewer's R-038 documentation PASS (`ChatGPT_R038_Documentation_Review_20261214.md`) arrived first; its two
+  wording suggestions (E_035 "embedding", Appendix A `--check` exit 0) wait for the next manual edit.
+- **PROD (15:20 to 15:23):** `Install_Release.bat G:\a_p_r_i_r_PROD` after `--show`; plan: 2 root files, add the six;
+  backup `PROD_3900X_20261214_152014_before_install.zip`; job: Powerball 2302 forecasts / 2296 scores, Oz Lotto
+  1024 / 1018 (as DEV, exact); after-job backup `PROD_3900X_20261214_152332_after_job.zip`; exit 0 clean.
+- **QA (15:26 to 15:29), the one-off order (entry 1152):** `Copy_From_Backup.bat --check` (role PROD, release
+  `...151524`, both pairs accepted by QA's own Python) and `--show`; then the copy `both`: backup
+  `QA_3900X_20261214_152708_before_copy_of_both.zip`; no environment pause; job: **0 forecasts, 0 scores, 0
+  series files** in both games (the copied work passed the ordinary checks), latest reports remade; after-job
+  backup `QA_3900X_20261214_152921_after_job.zip`; exit 0 clean. The first native use of a `both` copy.
+- **All three trees now hold the same 81 methods in 30 families** (QA and PROD at `RELEASE_3900X_20261214_151524`).
+  R-038 DONE. The prevailing OV-1 of QA and PROD still starts at 1596 and 1713 (their establishment).
+- Next: the i5-4670's PROD by the same copy, when the owner chooses (settings agreed: role PROD, backup
+  `T:\a_p_r_i_r_backups\PROD`, transfer `E:\a_p_r_i_r\a_p_r_i_r_transfer`, pc I4670, workers 4, spread auto;
+  its folders on local disks); Python 3.15.3 and Chrome to confirm there.
+- Next numbers: EX_334 (Claude's); entry 1155; RAT-176; task T052.

@@ -15,16 +15,12 @@ E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174
 
 ## For the owner: NOW
 
-- **Now (entry 1143):** E_011, E_033 (with RAT-174) and E_037 are **released into QA and PROD**
-  (`RELEASE_3900X_20261214_110430`, 14 December 11:10 to 11:27, both installs clean): **all three trees hold the same
-  75 methods in 27 families.** **In hand: the specification of E_13 (state-space drift), E_35 (singular spectrum
-  analysis) and E_72 (the gap-sequence spline, E_37 item 3)**, v0.3 written (entry 1147,
-  `exchange/Claude_E13_E35_E72_Method_Specification_v0_3_20261214.md`, v0.2 with the focused review's corrections;
-  **ratified RAT-175 (entry 1148), build GO given**, ratified copy
-  `doc/Predictive_Randomness_E13_E35_E72_Method_Specification_v0_3.md`); **built in DEV (entry 1149: E_013 `6553737`, E_035
-  `1c7720c`, E_072 `0a1bf6d`; 1386 tests OK)**; code review PASS, accepted, **run in DEV, counts exact (entry 1153)**; next their release, PROD first
-  then QA copied from PROD (entry 1152). R-038's edits (the manual's Appendix B, DEV's README, the example transfer folder) are made in DEV
-  (entry 1151), for the next release with E_013, E_035 and E_072.
+- **Now (entry 1154):** E_013 (state-space drift), E_035 (singular spectrum analysis) and E_072 (the gap-sequence
+  spline), RAT-175, with R-038's document edits, are **released** (`RELEASE_3900X_20261214_151524`): installed into
+  PROD, then QA copied from PROD's after-job backup (`both`, the one-off order of entry 1152), both clean, QA's job
+  computing nothing. **All three trees hold the same 81 methods in 30 families.** Earlier today: E_011, E_033 and
+  E_037 (entry 1143). **Next, when you choose:** the i5-4670's PROD by the same copy (settings agreed, entry 1154;
+  Python 3.15.3 and Chrome to confirm there); the next batch of methods on your word.
 - **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
   E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
   existing ones (1119); E_037's parametric spline and P-spline (RAT-173, 1130); your pause point on E_033's cost
@@ -57,7 +53,7 @@ E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174
 
 | What | Where it is kept |
 |---|---|
-| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (in hand: E_011, E_033, E_037 released; E_13, E_35, E_72 run in DEV, to be released)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
+| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (in hand: E_011, E_033, E_037 released; E_13, E_35, E_72 released; 81 methods in 30 families)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
 | Stage 6's discussions: future method priorities (the draft `doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md`, read only now); the two AIs' roles and a reversal trial (entry 292; the reviewer's new-method workflow of 30 November); minimal coding-practice improvements (entry 299) | `exchange/OWNER_REMINDERS.md`; the roadmap's stage 6; H-1 v98 section 8 |
 | The research candidates kept for later (E_37's shortlist items 4 and 5, E_20's long-lag form, E_27, E_34, E_62, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
@@ -128,4 +124,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1154; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153).
+Next: EX_334 (Claude's); entry 1155; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154).
