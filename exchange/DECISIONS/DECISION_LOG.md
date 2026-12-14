@@ -24284,3 +24284,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   finished cleanly, the GO to specify the three is now in force:** one specification on Opus, the reviewer extra
   vigilant; then review, ratification, and a separate build GO.
 - Next numbers: EX_334 (Claude's); entry 1144; RAT-175; task T052.
+
+## 1144. 14 December 2026, 11:30 - E_13, E_35, E_72 SPECIFICATION v0.1 WRITTEN (OPUS); H-1 v102
+
+- **Written:** `exchange/Claude_E13_E35_E72_Method_Specification_v0_1_20261214.md`
+  (SHA-256 `3e399af665da8125343414783e88596432a36c96133ef146582858286d5c3b8d`): E_013 latent state-space drift (a
+  local-linear-trend Kalman filter, two variance-ratio variants, memory 52 and 208; verify by the batch
+  block-tridiagonal solution), E_035 singular spectrum analysis (embedding 52 and 26, three components, every earlier
+  draw, the recurrent forecast, a fixed fallback; verify by the lag-covariance eigen-decomposition), E_072 the
+  gap-sequence spline (E_37 shortlist item 3 as a new family, since joining E_037 would change it; every completed gap
+  or the latest 26; knots every 4 gaps, penalty 100; score log((absence + 1) / predicted gap); verify by lstsq);
+  seven differences for the owner; simple known answers, exact pins for v0.2.
+- **The owner (11:28):** "please update handover and related docs eg continuity decisions etc". **Claude's handover
+  refreshed:** `doc/HANDOVER/Claude_Primary_Handover_H1_v102.md`
+  (SHA-256 `ed22c3ce7e12b1632a405628e64a2505f842268e04253e7d5a8bdaac0de535c9`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v102_introductory_blurb.md`
+  (SHA-256 `5926fca5e3e8a3d6aa3a1b26d1ec6b84ecbc85a9fbdcd8de3fb4db42bdd62b49`); ratified as committed (RAT-153): H-1
+  v101 with section 6D (entries 1140 to 1144: the release into QA and PROD, R-038, RAT-174 closed, the next batch) and
+  the numbers; the blurb's state lines now name the release `RELEASE_3900X_20261214_110430` and 75 methods. H-1 v101
+  is history.
+- Next: the reviewer's review of the specification (extra vigilant: Opus design).
+- Next numbers: EX_334 (Claude's); entry 1145; RAT-175; task T052.
