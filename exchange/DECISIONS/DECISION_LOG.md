@@ -24314,3 +24314,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Entry 1144 is left as written; the continuity page is corrected. The handover itself (`ed22c3ce...`) and the
   specification (`3e399af6...`) were right.
 - Next numbers: EX_334 (Claude's); entry 1146; RAT-175; task T052.
+## 1146. 14 December 2026, 13:20 - E_13, E_35, E_72 SPECIFICATION v0.2 (OPUS) ANSWERING THE REVIEWER'S CONDITIONAL PASS
+
+- **The reviewer (81562d23):** CONDITIONAL PASS of v0.1; B13-01 (v0.1's information solve exceeds the tolerance on
+  an invented valid history; a square-root batch route recommended), C13-02, B35-01, C35-COST, B72-01; pins offered.
+- **Claude reproduced independently** (cloud, invented inputs, exact fractions as ground truth): the counterexample
+  (v0.1 solve 8.5e-12 off, fails; Kalman 3e-17; square-root route 7e-15); every pin the reviewer gave for all three
+  families; route agreement on invented barrels (worst 2.6e-4, 2.6e-3, 6.3e-2 of the tolerance; no E_35 branch
+  mismatch); costs (E_35 the dearest, about 300 worker-seconds a full fill).
+- **Written:** `exchange/Claude_E13_E35_E72_Method_Specification_v0_2_20261214.md` (SHA-256
+  `38dbc59209e24f95fe764eabb38f24fe35908ec869be3660e27c28b43f403a54`): E_13 route 2 the square-root batch least
+  squares; the exact start; an unclipped score; E_35's exact indexing, branch order and disclosed rank-below-3
+  fallback, route 1 rebuilding only the last L - 1 values; E_72's frozen basis, finite check before the floor, and
+  the overdue wording; pins and integration pins; seven new differences plus seven carried.
+- Next: the reviewer's focused review of v0.2; then the owner's ratification (RAT-175) and a separate build GO.
+- Next numbers: EX_334 (Claude's); entry 1147; RAT-175; task T052.
