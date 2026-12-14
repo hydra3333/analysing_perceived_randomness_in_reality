@@ -24610,3 +24610,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `3_Update_PROD_I4670.bat`; ASCII, CRLF; they only call the existing commands.
 - Next: the reviewer's focused review; the owner's dry run (N at the first prompt); first use for E_027.
 - Next numbers: EX_334 (Claude's); entry 1169; RAT-177; task T052.
+## 1170. 14 December 2026, 18:40 - R-039 BATs: THE DIGIT-STRIPPING GUARD (THE REVIEWER'S RECHECK)
+
+- **The reviewer (`db87ae07`):** B01, C04, C05, C06 PASS; B02's offsets right, but the digit-stripping loop must
+  stop once DIGITS is undefined (CMD expands an undefined variable's substitution to literal text).
+- **Claude applied its exact fix** in every validator (`... do if defined DIGITS set "DIGITS=!DIGITS:%%d=!"`): five
+  instances in the four BATs that choose files. Nothing else changed.
+- Next: the reviewer's focused confirmation; the owner's dry run (N at the first prompt); first use for E_027.
+- Next numbers: EX_334 (Claude's); entry 1171; RAT-177; task T052.

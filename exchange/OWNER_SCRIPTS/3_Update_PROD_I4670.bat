@@ -97,6 +97,6 @@ set "DIGITS=!CAND:~14,8!!CAND:~23,6!"
 if not "!DIGITS:~13,1!"=="" if "!DIGITS:~14!"=="" goto :validrelease_digits
 exit /b 1
 :validrelease_digits
-for %%d in (0 1 2 3 4 5 6 7 8 9) do set "DIGITS=!DIGITS:%%d=!"
+for %%d in (0 1 2 3 4 5 6 7 8 9) do if defined DIGITS set "DIGITS=!DIGITS:%%d=!"
 if defined DIGITS exit /b 1
 exit /b 0
