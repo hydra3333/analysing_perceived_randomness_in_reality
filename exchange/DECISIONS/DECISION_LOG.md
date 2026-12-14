@@ -24569,3 +24569,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   POWERBALL, through compute() itself; 7 tests OK; the 9 planted faults still caught. No production code changed.
 - Next: the owner's acceptance and go for the DEV pull, `Backup.bat` and `Run_Research.bat --no-update`.
 - Next numbers: EX_334 (Claude's); entry 1165; RAT-177; task T052.
+## 1165. 14 December 2026, 17:36 - E_027 RUN IN DEV: COUNTS EXACT; NATIVE COST SECONDS
+
+- **The owner's run (17:24 to 17:35, after "yes" by running it):** `git pull` to `823e0e66`; `Backup.bat`
+  `DEV_3900X_20261214_172456_on_demand.zip`; `Run_Research.bat --no-update`, 83 methods in the tree, the two new
+  variants "not in the last record: worked as usual". Powerball 802 forecasts, 800 scores; Oz Lotto 376 forecasts,
+  374 scores: **exactly as predicted**. Method time: Powerball 4.6 s (mean 0.006 s a call), Oz Lotto 1.3 s. Every
+  ranking report remade (the methods changed); after-job backup `DEV_3900X_20261214_173222_after_job.zip`; clean.
+- Next, on the owner's word: E_027's release (flags `Make_Installable.bat ALL`; no INFRA change; then PROD and QA in
+  the order he chooses; the i5 PROD by `Install_Release`), perhaps with R-039's helper BATs first.
+- Next numbers: EX_334 (Claude's); entry 1166; RAT-177; task T052.
