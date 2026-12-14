@@ -24264,3 +24264,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   file change to match: added to **R-038** for the next release (`a_p_r_i_r_DEV/ENVIRONMENT.example.ini`'s
   `transfer_root` and the manual's example paths).
 - Next numbers: EX_334 (Claude's); entry 1143; RAT-175; task T052.
+
+## 1143. 14 December 2026, 11:28 - E_011, E_033, E_037 RELEASED INTO QA AND PROD; GO TO SPECIFY E_13, E_35, E_37-3
+
+- **QA (11:10 to 11:14) and PROD (11:23 to 11:27):** `Install_Release.bat` from
+  `D:\DELETE_ME\RELEASE_3900X_20261214_110430`: each plan added exactly the 11 variants; backups
+  `QA_3900X_20261214_111045_before_install.zip` and `PROD_3900X_20261214_112314_before_install.zip`; the installed
+  record names `RELEASE_3900X_20261214_110430` and 75 methods; each tree's own job without fetching: the 11 "not in
+  the last record: worked as usual"; 10 of 10 workers VERIFIED; **Powerball 4101 forecasts and 4090 scores, Oz Lotto
+  1758 and 1747 in each, as expected**; after-job backups `QA_3900X_20261214_111444_after_job.zip` and
+  `PROD_3900X_20261214_112704_after_job.zip`; "INSTALL COMPLETED ... exit code 0: clean" in both. **All three trees
+  now hold the same 75 methods in 27 families.** The prevailing OV-1 series of QA and PROD still starts at draws 1596
+  and 1713 (both made fresh on 13 December).
+- **The next batch (11:15 to 11:23):** the reviewer nominated five, then, after Claude's reaction, revised its three
+  to E_13 (latent state-space drift: a local-linear-trend Kalman model), E_35 (singular spectrum analysis) and E_37
+  item 3 (the gap-sequence spline); Claude concurred; E_20's long-lag signed form, E_27, E_34 and E_37 items 4 and 5
+  kept for later. **The owner (11:23), in his words:** "no go until after installs finished. after that yes to those,
+  the same path as E_37: specification, review, your ratification, then a separate build GO". **The installs having
+  finished cleanly, the GO to specify the three is now in force:** one specification on Opus, the reviewer extra
+  vigilant; then review, ratification, and a separate build GO.
+- Next numbers: EX_334 (Claude's); entry 1144; RAT-175; task T052.

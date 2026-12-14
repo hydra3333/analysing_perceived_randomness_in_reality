@@ -10,16 +10,17 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 14 December 2026, 10:50 (entries 1116 to 1141, the release under way: a new Claude chat took over; E_011, E_033 and
+**Last updated:** 14 December 2026, 11:30 (entries 1116 to 1143, the release done: a new Claude chat took over; E_011, E_033 and
 E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174; their release deferred; H-1 v101).
 
 ## For the owner: NOW
 
-- **Now (entry 1139):** E_011 (2 variants), E_033 (3, its check optimised by RAT-174) and E_037 (6) are ratified
-  (RAT-172, RAT-173), built, reviewed (PASS), accepted and run in DEV: **DEV has 75 methods; QA and PROD still 64.**
-  **You are releasing them into QA and PROD now (entry 1140, 10:41), Claude leading;** no new INFRA flag is needed
-  (entry 1141). The manual's Appendix B and DEV's README wait for the next release (R-038). **Next research, on your
-  word:** E_37's shortlist items 3 to 5.
+- **Now (entry 1143):** E_011, E_033 (with RAT-174) and E_037 are **released into QA and PROD**
+  (`RELEASE_3900X_20261214_110430`, 14 December 11:10 to 11:27, both installs clean): **all three trees hold the same
+  75 methods in 27 families.** **In hand: the specification of E_13 (state-space drift), E_35 (singular spectrum
+  analysis) and E_37 item 3 (the gap-sequence spline)**, on your GO; then review, ratification and a separate build
+  GO. The manual's Appendix B, DEV's README and the example settings' transfer folder wait for the next release
+  (R-038).
 - **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
   E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
   existing ones (1119); E_037's parametric spline and P-spline (RAT-173, 1130); your pause point on E_033's cost
@@ -28,9 +29,8 @@ E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174
   (QA's and DEV's when you wish).
 - **The system:** DEV (`E:\...\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`), QA (`G:\a_p_r_i_r_QA`) and
   PROD (`G:\a_p_r_i_r_PROD`) on the 3900X, backups in `T:\a_p_r_i_r_backups\<TREE>`. QA and PROD run
-  `RELEASE_3900X_20261213_221857` (engine `1aa985112c27`), Python 3.15.3, 64 methods in 24 families; **DEV has the
-  same engine and 75 methods in 27 families** (E_011, E_033, E_037 added, not yet released); results through
-  Powerball 1595 and Oz Lotto 1712. QA and PROD were made fresh on 13 December; their results files are byte for byte
+  `RELEASE_3900X_20261214_110430` (engine `1aa985112c27`), Python 3.15.3; **all three trees hold 75 methods in 27
+  families**; results through Powerball 1595 and Oz Lotto 1712. QA and PROD were made fresh on 13 December; their results files are byte for byte
   the same. The operations manual is edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`).
 - **The design in force:** the one integrated design, RAT-163, amended by RAT-164 to RAT-171 (the index
   `doc/Predictive_Randomness_Integrated_Design_RATIFIED_Index_RAT163_to_RAT171.md`). **It is built, installed and
@@ -53,12 +53,12 @@ E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174
 
 | What | Where it is kept |
 |---|---|
-| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (in hand: E_011, E_033, E_037 done in DEV; E_37 items 3 to 5 next)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
+| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (in hand: E_011, E_033, E_037 released; E_13, E_35 and E_37 item 3 being specified)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
 | Stage 6's discussions: future method priorities (the draft `doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md`, read only now); the two AIs' roles and a reversal trial (entry 292; the reviewer's new-method workflow of 30 November); minimal coding-practice improvements (entry 299) | `exchange/OWNER_REMINDERS.md`; the roadmap's stage 6; H-1 v98 section 8 |
 | The research candidates kept for later (E_37's shortlist items 3 to 5, E_62, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
 | Every new method is made from the method template (RAT-102) | `a_p_r_i_r_DEV/method_template/README.md` |
-| **Accepted in DEV, being released to QA and PROD now (entries 1139 to 1141):** E_011 (`BOCPD_H52_V1`, `BOCPD_H208_V1`), E_033 (`HARMONIC_OWN_FULL_V1`, `_W104_V1`, `_W52_V1`, with RAT-174), E_037 (six variants), their two test files and the template README step 7. Before release: the 11 `I_AM_INSTALLABLE` flags, the manual's Appendix B (64 to 75) and its batched edits, then a release ZIP and installs on his GO | decision log entry 1139; H-1 v101 section 6C |
+| **Released into QA and PROD on 14 December (entry 1143):** E_011, E_033 (with RAT-174), E_037; `RELEASE_3900X_20261214_110430`; all three trees at 75 methods | decision log entries 1139 to 1143 |
 | Deferred to consolidated acceptance: an explicit minimum-history assertion per variant and game (E_011, E_033, E_037), a multi-number route-agreement test (E_033), E_037's minor test additions | entries 1124, 1134; the reviewers' code reviews |
 | **The owner's working principles of 14 December:** scientifically justified models before convenient approximations, full history where appropriate, windows only with a reason, he alone sets acceptable cost, a null is a valid result (entry 1120); each method judged by the existing measures, rankings and workbook, not new comparisons (entry 1121); a recommendation marked on every option put to him (entry 1121) | decision log entries 1120, 1121 |
 | **STANDING RULE (the owner, entry 1119): a new method never disturbs existing ones** (methods, variants, shared helpers, engine, template, their results and fingerprints); shared code reused unchanged or the family carries its own; a desirable change to shared code pauses the work for a joint assessment of its effects and the owner's formal decision | decision log entry 1119 |
@@ -124,4 +124,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1142; RAT-175; task T052 (release now 1140; R-038 and no INFRA change 1141).
+Next: EX_334 (Claude's); entry 1144; RAT-175; task T052 (released into QA and PROD, next batch GO: 1143).
