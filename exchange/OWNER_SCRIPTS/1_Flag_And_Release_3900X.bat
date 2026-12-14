@@ -5,11 +5,12 @@ rem and lock. It deletes nothing, retries nothing, never uses --older, and stops
 rem Answers: Y or N, in either case. Master copy: exchange/OWNER_SCRIPTS/ in the repository.
 setlocal EnableExtensions EnableDelayedExpansion
 set "RC=0"
+set "SELF=%~f0"
 
 set "REPO=E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality"
 set "DEV=%REPO%\a_p_r_i_r_DEV"
 set "TRANSFER=D:\DELETE_ME\a_p_r_i_r_transfer"
-set "RERUN="%~f0""
+set "RERUN="%SELF%""
 echo.
 echo DEV tree : %DEV%
 echo Releases : %TRANSFER%
@@ -18,7 +19,7 @@ if errorlevel 9 exit /b 9
 if errorlevel 1 ( echo Stopped at your answer: nothing was changed by this BAT. & exit /b 0 )
 cd /d "%DEV%" || ( echo STOPPED: cannot change to "%DEV%". & exit /b 2 )
 set "STEP=git pull"
-git -C "%REPO%" pull
+git -C "%REPO%" pull --ff-only
 set "RC=%errorlevel%"
 if not "%RC%"=="0" goto :failed
 set "STEP=Make_Installable.bat ALL INFRA"
@@ -27,7 +28,10 @@ set "RC=%errorlevel%"
 if not "%RC%"=="0" goto :failed
 echo.
 echo The flag files now waiting to be committed (git status --short):
+set "STEP=git status --short"
 git -C "%REPO%" status --short
+set "RC=%errorlevel%"
+if not "%RC%"=="0" goto :failed
 echo.
 echo Commit and push the I_AM_INSTALLABLE flag files YOURSELF now, in another window. This BAT does not touch Git.
 call :ask "Have you committed and pushed the flag files, and shall the release be made now?"

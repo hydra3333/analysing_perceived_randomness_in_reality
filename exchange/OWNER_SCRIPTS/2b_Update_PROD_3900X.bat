@@ -5,21 +5,25 @@ rem and lock. It deletes nothing, retries nothing, never uses --older, and stops
 rem Answers: Y or N, in either case. Master copy: exchange/OWNER_SCRIPTS/ in the repository.
 setlocal EnableExtensions EnableDelayedExpansion
 set "RC=0"
+set "SELF=%~f0"
 
 set "TRANSFER=D:\DELETE_ME\a_p_r_i_r_transfer"
 set "PARENT=D:\DELETE_ME"
 set "TARGET=G:\a_p_r_i_r_PROD"
+if not exist "%TARGET%\ENVIRONMENT.ini" ( echo STOPPED: "%TARGET%" has no ENVIRONMENT.ini: these helpers are for established trees only. & exit /b 2 )
 
 rem ---- the release ZIP: an explicit one, or the newest correctly named RELEASE_3900X_*.zip --------
 set "ZIP="
 if not "%~1"=="" (
     if not exist "%~f1" ( echo STOPPED: no such file: "%~f1" & exit /b 2 )
-    call :validrelease "%~nx1" || ( echo STOPPED: not a release ZIP name: "%~nx1" & exit /b 2 )
+    set "CAND=%~nx1"
+    call :validrelease || ( echo STOPPED: not a release ZIP name: "%~nx1" & exit /b 2 )
     set "ZIP=%~f1"
     goto :havezip
 )
 for /f "delims=" %%F in ('dir /b /a-d /o-n "%TRANSFER%\RELEASE_3900X_*.zip" 2^>nul') do (
-    call :validrelease "%%F" && ( set "ZIP=%TRANSFER%\%%F" & goto :havezip )
+    set "CAND=%%F"
+    call :validrelease && ( set "ZIP=%TRANSFER%\%%F" & goto :havezip )
 )
 echo STOPPED: no correctly named RELEASE_3900X_YYYYMMDD_HHMMSS.zip in "%TRANSFER%".
 exit /b 2
@@ -27,7 +31,7 @@ exit /b 2
 for %%Z in ("%ZIP%") do set "RNAME=%%~nZ"
 set "REL=%PARENT%\%RNAME%"
 
-set "RERUN="%~f0" "%ZIP%""
+set "RERUN="%SELF%" "%ZIP%""
 echo.
 echo Release ZIP : %ZIP%
 echo Unpacked at : %REL%
@@ -43,9 +47,9 @@ if exist "%REL%\" (
     set "STEP=tar -xf (unpack)"
     tar -xf "%ZIP%" -C "%PARENT%"
     set "RC=!errorlevel!"
+    if not "!RC!"=="0" goto :failed
 )
-if not exist "%REL%\" ( set "STEP=tar -xf (unpack)" & set "RC=%RC%" & echo STOPPED: "%REL%" was not made. & exit /b 2 )
-if not "%RC%"=="0" goto :failed
+if not exist "%REL%\" ( echo STOPPED: "%REL%" was not made. & exit /b 2 )
 cd /d "%REL%" || ( echo STOPPED: cannot change to "%REL%". & exit /b 2 )
 set "STEP=Install_Release.bat --check"
 call "%REL%\Install_Release.bat" --check
@@ -85,5 +89,14 @@ if "%RC%"=="6" echo It paused for the environment: follow its instructions above
 exit /b %RC%
 
 :validrelease
-echo %~1| findstr /r /x /c:"RELEASE_3900X_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]\.zip" >nul
-exit /b %errorlevel%
+rem CAND must be RELEASE_3900X_<8 digits>_<6 digits>.zip (33 characters); tested as data, never run.
+if /i not "!CAND:~0,14!"=="RELEASE_3900X_" exit /b 1
+if not "!CAND:~22,1!"=="_" exit /b 1
+if /i not "!CAND:~29!"==".zip" exit /b 1
+set "DIGITS=!CAND:~14,8!!CAND:~23,6!"
+if not "!DIGITS:~13,1!"=="" if "!DIGITS:~14!"=="" goto :validrelease_digits
+exit /b 1
+:validrelease_digits
+for %%d in (0 1 2 3 4 5 6 7 8 9) do set "DIGITS=!DIGITS:%%d=!"
+if defined DIGITS exit /b 1
+exit /b 0
