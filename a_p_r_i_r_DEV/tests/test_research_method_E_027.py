@@ -15,6 +15,7 @@ What uses it
 import random
 import sys
 import unittest
+from types import SimpleNamespace
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -99,6 +100,20 @@ class NeighbourAnswers(unittest.TestCase):
             scores = e27.barrel_scores(main, 1, 35, 7, VARIANTS['NN_OVERLAP_K3_V1'], second_route=second)
             self.assertEqual(scores[1], float(F(13, 17)))
             self.assertIs(type(scores[1]), float)
+
+    def test_the_public_minimum_is_52_earlier_draws_for_both_variants(self):
+        generator = random.Random(52)
+        for variant in VARIANTS:
+            for earlier, wanted in ((51, set()), (52, {'MAIN', 'POWERBALL'})):
+                rows = [{'main': sorted(generator.sample(range(1, 36), 7)), 'powerball': generator.randint(1, 20)}
+                        for _ in range(earlier)]
+                target = 1000 + earlier
+                task = SimpleNamespace(method_id='E_27', variant_id=variant, observation_view='UNORDERED_SET',
+                                       include_dates=False, game_id='POWERBALL', target_draw_number=target)
+                view = SimpleNamespace(game_id='POWERBALL', method_id='E_27', variant_id=variant, target=target,
+                                       kind='UNORDERED_SET', draw_date=None,
+                                       draw_number=list(range(target - earlier, target)), simple_rows=lambda r=rows: r)
+                self.assertEqual(set(e27.compute(task, view).barrels), wanted, (variant, earlier))
 
     def test_the_variants_and_the_interface(self):
         self.assertEqual({name: (v.neighbours, v.minimum_earlier_draws) for name, v in VARIANTS.items()},
