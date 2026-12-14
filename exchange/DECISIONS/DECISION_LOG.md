@@ -24494,3 +24494,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Also current:** `exchange/CONTINUITY_NOW.md`; the roadmap and reminders unchanged since entry 1154.
 - Next: the i5 PROD's first ordinary run after Oz Lotto's next draw; the next batch of methods on the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1158; RAT-176; task T052.
+## 1158. 14 December 2026, 16:55 - E_27 CHOSEN BY BOTH AIs; SPECIFICATION v0.1 WRITTEN (OPUS)
+
+- **The owner (16:15):** up to five medium-complexity candidates for the reviewer to choose from (Claude's allowance
+  about 9%). Claude proposed E_27 (recommended), E_39, E_36, E_43, E_49; **the reviewer concurred on E_27** (16:38),
+  two variants, with design preferences (intersection count; K local and broad, all boundary ties; equal votes
+  against each number's empirical successor frequency; full history, D_T never its own neighbour; minimum 52; the
+  Powerball barrel's 0/1 overlap disclosed; exact arithmetic), E_45 and E_22 relationships to be disclosed; E_43,
+  E_49, E_36, E_39 in reserve. **The owner's GO to specify (16:48)**, on Opus (Fable away), with his note that the
+  score is the method's own per-number forecast score, judged by the existing kit.
+- **Written:** `exchange/Claude_E27_Method_Specification_v0_1_20261214.md` (two variants, K = 3 and 12; uplift score;
+  route 2 by integer matrices; toy pins exact; six differences).
+- Next: the reviewer's review; v0.2 with integration pins; ratification; a separate build GO.
+- Next numbers: EX_334 (Claude's); entry 1159; RAT-176; task T052.
