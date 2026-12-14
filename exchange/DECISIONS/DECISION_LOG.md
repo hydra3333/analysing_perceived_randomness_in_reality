@@ -24598,3 +24598,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   details: `tar -C`, reuse after `Install_Release.bat --check`, `choice` pauses, standalone files).
 - Next: the reviewer's evaluation; the owner's approval; coding.
 - Next numbers: EX_334 (Claude's); entry 1168; RAT-177; task T052.
+## 1168. 14 December 2026, 18:00 - R-039 HELPER BATs CODED (OWNER'S APPROVAL AND GO, 17:48)
+
+- **The reviewer (`292ac313`):** agreed subject to C01 (a first confirmation before anything writes; later N says
+  what is left), C02 (default newest correctly named `RELEASE_3900X_*.zip` on both PCs, fixed for the run, the exact
+  rerun command at an environment pause), C03 (CHOICE codes 1/2 handled separately, others stop; real exit codes
+  kept; working-folder changes checked; the release's own check after fresh unpack or reuse). **The owner approved
+  with the amendments and gave the coding GO (17:48)**; answers are Y or N in either case.
+- **Coded:** `exchange/OWNER_SCRIPTS/` `1_Flag_And_Release_3900X.bat`, `2a_Update_QA_3900X.bat`,
+  `2b_Update_PROD_3900X.bat`, `3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat` (arguments: [backup] [release]),
+  `3_Update_PROD_I4670.bat`; ASCII, CRLF; they only call the existing commands.
+- Next: the reviewer's focused review; the owner's dry run (N at the first prompt); first use for E_027.
+- Next numbers: EX_334 (Claude's); entry 1169; RAT-177; task T052.
