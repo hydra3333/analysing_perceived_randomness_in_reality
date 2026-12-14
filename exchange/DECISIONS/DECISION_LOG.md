@@ -24463,3 +24463,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `doc/ROADMAP.md` (stage 6 to entry 1154).
 - Next: the owner's choice: the i5-4670's PROD, or the next batch of methods.
 - Next numbers: EX_334 (Claude's); entry 1156; RAT-176; task T052.
+## 1156. 14 December 2026, 16:05 - THE i5-4670's PROD MADE BY A COPY FROM THE 3900X PROD; 81 METHODS THERE TOO
+
+- **The owner, on the i5 (RDP), 15:49 to 16:04:** carried `RELEASE_3900X_20261214_151524.zip` (SHA-256 there
+  `cd429e76...eb44`) and `PROD_3900X_20261214_152332_after_job.zip` into `E:\a_p_r_i_r\a_p_r_i_r_transfer`;
+  `python` = his per-user 3.15.3 (the Store stub second, harmless); unpacked the release there; `--check` of the
+  backup (pairs not checked: no tree yet) and `--show` (preliminary plan, environment not ready); the copy `both`
+  into the empty `E:\a_p_r_i_r\a_p_r_i_r_PROD` paused after putting in the seven environment and example files;
+  he copied the example to `ENVIRONMENT.ini` and edited it, keeping its comments (his correction of Claude's echo
+  lines): role PROD, backup `T:\a_p_r_i_r_backups\PROD`, pc I4670, workers 4, spread auto (transfer_root left
+  commented: harmless, only DEV's Make_Release reads it); `create_venv.bat` and the dependency script (pip 26.3.1,
+  numpy 2.5.5, scipy 1.18.1, selenium 4.55.0, threadpoolctl 3.8.0, xlsxwriter 3.3.6; consistent); the same copy
+  again: copied both; the job without fetching on 4 workers (not placed: one level-3 cache, as designed): **0
+  forecasts, 0 scores, 0 series files** in both games, its first LAST reports (W4 for the missing report inventory
+  of a fresh tree: expected); after-job backup `PROD_I4670_20261214_160418_after_job.zip`; exit 0 clean.
+- **The i5's PROD now holds the 3900X PROD's 81 methods, release `RELEASE_3900X_20261214_151524`, results through
+  Powerball 1595 and Oz Lotto 1712.** From the next draw it fetches and computes on its own (its first fetch needs
+  Chrome; Selenium's manager fetches the driver). No Scheduled Tasks yet (the owner's, later).
+- Next numbers: EX_334 (Claude's); entry 1157; RAT-176; task T052.

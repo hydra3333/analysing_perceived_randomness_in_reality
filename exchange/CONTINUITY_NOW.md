@@ -19,8 +19,8 @@ E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30
   spline), RAT-175, with R-038's document edits, are **released** (`RELEASE_3900X_20261214_151524`): installed into
   PROD, then QA copied from PROD's after-job backup (`both`, the one-off order of entry 1152), both clean, QA's job
   computing nothing. **All three trees hold the same 81 methods in 30 families.** Earlier today: E_011, E_033 and
-  E_037 (entry 1143). **Next, when you choose:** the i5-4670's PROD by the same copy (settings agreed, entry 1154;
-  Python 3.15.3 and Chrome to confirm there); the next batch of methods on your word.
+  E_037 (entry 1143). **The i5-4670's own PROD** was then made by the same copy (`E:\a_p_r_i_r\a_p_r_i_r_PROD`,
+  entry 1156): 81 methods, clean. **Next, on your word:** the next batch of methods.
 - **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
   E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
   existing ones (1119); E_037's parametric spline and P-spline (RAT-173, 1130); your pause point on E_033's cost
@@ -37,7 +37,7 @@ E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30
   accepted:** B1 (entry 1033), B2 (1067), B3 (1078), the new QA (1083) and PROD (1097), RAT-170 (1104), RAT-171 with
   its pip-only deviation (1114).
 - **Postponed by you (23:01, entry 1114): R-035, the consolidation and gap review** (mandatory; not dropped).
-- **Deferred, not dropped:** the i5-4670's own PROD; Phase E's stock-take; Scheduled Tasks (later, yours); deleting
+- **Deferred, not dropped:** Phase E's stock-take; Scheduled Tasks (later, yours); deleting
   the old trees `T:\a_p_r_i_r_QA_OLD_20261213` and `G:\a_p_r_i_r_PROD_OLD_20261213` and old backups (yours alone).
 - **Optional, when you wish:** PROD's dependency BAT (its pip is 26.3; DEV and QA have 26.3.1); DEV's and PROD's
   `.venv` remade with the two BATs as QA's was; `Run_Reports.bat ALL` in QA or PROD if you want every draw's reports
@@ -69,7 +69,7 @@ E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30
 | **Contingency arrangements for the AIs' roles** (entry 875): normal; A, Claude near its limit, roles swap; B, Claude exhausted, two ChatGPT conversations; no transition authorised | `exchange/OWNER_REMINDERS.md` R-037; every handover |
 | The owner's other reminders: R-001 (Methods A and B: E_17, E_45, both installed), R-002 (NL-means last), R-006 (performance, at the end), R-014 (a KISS review, when he asks), R-031 (do the WORST tracks lean ahead?), R-032 (workbooks named with their time; parked) | `exchange/OWNER_REMINDERS.md` |
 | Small items for the next edit of each place (none changes behaviour): the manual's header status and its note on QA and PROD; its Appendix B (75 variants) and its 1301 tests (now 1360 in the cloud); entry 1064's two wording observations; the install plan's repeated list; the runner's rulebook placing QA on `T:`; two old `environment_*.txt` records in `transitory_data`; entry 1108 written twice | H-1 v98 section 6 |
-| The ZIP side project and the i5-4670's own PROD: the integrated design covers the ZIP mechanism (a release ZIP, `Install_Release`, `Copy_From_Backup`); the i5's PROD is deferred | the design index; H-1 v98 section 6 |
+| The ZIP side project and the i5-4670's own PROD: the integrated design covers the ZIP mechanism (a release ZIP, `Install_Release`, `Copy_From_Backup`); the i5's PROD made by a `both` copy from the 3900X PROD (entry 1156) | the design index; H-1 v98 section 6 |
 | Known and accepted: `GameRecords.cutoff` is always None (do not revive it); the proof tool needs no further work | H-1 v98 Appendix H, section H8 |
 
 ## If a chat ends
@@ -124,4 +124,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1156; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155).
+Next: EX_334 (Claude's); entry 1157; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156).
