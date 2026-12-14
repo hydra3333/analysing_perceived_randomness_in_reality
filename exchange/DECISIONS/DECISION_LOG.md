@@ -24221,3 +24221,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   H-1 v100 with section 6C (entries 1128 to 1139), the numbers corrected (the stale "next free RAT" fixed) and two
   long lines wrapped. H-1 v100 is history.
 - Next numbers: EX_334 (Claude's); entry 1140; RAT-175; task T052.
+
+## 1140. 14 December 2026, 10:42 - THE OWNER RELEASES THE 11 NEW VARIANTS NOW; THE REVIEWER'S INVENTORY CONFIRMS THEM
+
+- **The reviewer:** `exchange/ChatGPT_RAT174_Operational_Confirmation_20261214.md` (`4961262e`): RAT-174's
+  operational confirmation PASS (all 3127 findings reconcile with the four field signatures; the comparison tool
+  reports allowed differences only on lines with no other difference, as Claude read it; E_033 1906 to 452
+  worker-seconds, x4.22); E33-COST01 and the performance reminder closed. **Its inventory** (the owner's actual PROD
+  backup against DEV on GitHub): PROD 64 variants in 24 families, DEV 75 in 27; exactly the 11 variants of entry
+  1139 in DEV and not in PROD; none the other way; all 212 existing method and helper files equal by content hash;
+  the installed release `RELEASE_3900X_20261213_221857`; exactly 11 DEV variants without installable flags.
+- **The owner (10:41), in his words:** "I changed my mind, I wish to release all those ready for release but as yet
+  unreleased ... Please lead me through releasing them now." The GO for the release of the 11 variants of entry
+  1139 into QA and PROD, by the manual's section 11: in DEV `Make_Installable.bat ALL` (the infrastructure flag is
+  unchanged: nothing of the engine, updater, reporting part, root files or installer changed) and the 11 flag files
+  committed; `Make_Release.bat`; the release unpacked outside every tree; `Install_Release.bat` into QA, then PROD,
+  each with `--show` first. **Claude's recommendation, put to the owner:** the manual's Appendix B and DEV's README
+  (root files: changing them would need a new INFRA flag) wait for the next release.
+- Next numbers: EX_334 (Claude's); entry 1141; RAT-175; task T052.
