@@ -24664,3 +24664,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   E_22, E_48 and E_27); E_40 kept for Fable as the owner wishes. Claude's allowance cannot finish another family:
   the specification falls to the next Claude chat (or Fable from about midday 15 December). No GO yet.
 - Next numbers: EX_334 (Claude's); entry 1175; RAT-177; task T052.
+## 1175. 14 December 2026, 20:20 - R-040 OPENED: CROSS-DISCIPLINARY HYPOTHESIS DISCOVERY (WHEN FABLE RETURNS)
+
+- **The owner (20:17), relaying the reviewer's proposal he endorses:** both AIs to conceive entirely new hypotheses
+  across disciplines (independent exploration, exchange, formulation, scrutiny, joint recommendation); a future
+  direction, not a GO. Recorded as R-040 (with Claude's suggestion of a light form: up to five one-page ideas each,
+  written independently, then one joint shortlist), in the roadmap's stage 6 and on the continuity page.
+- Next numbers: EX_334 (Claude's); entry 1176; RAT-177; task T052.

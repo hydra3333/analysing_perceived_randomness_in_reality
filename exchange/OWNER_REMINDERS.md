@@ -1044,3 +1044,17 @@ i5's paths: the i5 PROD is established, so later releases go in by `Install_Rele
 asks Y/N before anything that writes, stops at the first non-zero exit; Git stays manual. Specified briefly,
 reviewed, his GO, as any change. Claude's view: worthwhile; after E_27 (or for the next Claude chat).
 Status: DONE, 14 December 2026: coded, reviewed and used for E_027's release (entries 1160, 1167 to 1171).
+
+## R-040  Cross-disciplinary hypothesis discovery by both AIs (when Fable returns)
+
+The owner, 14 December 2026, 20:17 (relayed by the reviewer; endorsed by him): both AIs to conceive entirely new
+mathematical hypotheses, drawing on mathematics, physics and other disciplines, seeking unexpected connections and new
+families beyond the catalogue. Steps: each AI's independent creative exploration (literature allowed, but never
+lottery results), exchange and challenge, original formulation, scientific scrutiny (coherence, originality,
+testability, a leakage-free predictive form), a joint recommendation to the owner. Philosophy: "Be adventurous in
+conceiving the hypothesis, imaginative in constructing the mathematical model, rigorous in implementing it, and
+uncompromising in evaluating its results." Claude's suggestion for proportion: each AI writes up to five ideas, one
+page each (the hypothesis, its mathematics, how it forecasts the next draw, its second check, what would count as
+nothing found), before seeing the other's; then one joint shortlist for the owner. A future direction, not a GO;
+the owner decides timing and scope. Status: OPEN, after the two leading far-out candidates (E_34, E_40), on Fable.
+Decision log entry 1175.
