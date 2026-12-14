@@ -1,0 +1,23 @@
+{
+  "family": "E_027",
+  "variant": "NN_OVERLAP_K12_V1",
+  "title": "E_27 - Nearest Neighbour of Historical Draw Sets",
+  "description": "Variant NN_OVERLAP_K12_V1: the earlier draws sharing the most numbers with the latest draw (at least 12, every boundary tie kept), score = their successors' frequency minus all successors' frequency; its fixed settings are the NN_OVERLAP_K12_V1 line of E_027/variants.py; the calculation is E_027/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_027/__init__.py",
+    "E_027/core_v1.py",
+    "E_027/variants.py"
+  ]
+}
