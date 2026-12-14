@@ -33,8 +33,21 @@ git -C "%REPO%" status --short
 set "RC=%errorlevel%"
 if not "%RC%"=="0" goto :failed
 echo.
-echo Commit and push the I_AM_INSTALLABLE flag files YOURSELF now, in another window. This BAT does not touch Git.
-call :ask "Have you committed and pushed the flag files, and shall the release be made now?"
+echo ***********************************************************************************************************
+echo *                                                                                                         *
+echo * PAUSE HERE and start a new temporary CMD window **in the DEV root folder** so you can use git commands. *
+echo *                                                                                                         *
+echo * Commit and push the I_AM_INSTALLABLE flag files YOURSELF now, in that CMD window.                       *
+echo * eg                                                                                                      *
+echo *    git add -A .                                                                                         *
+echo *    git commit -m "commit installable flags"                                                             *
+echo *    git push                                                                                             *
+echo *                                                                                                         *
+echo * Once the git push has completed, you can close that CMD window.                                         *
+echo *                                                                                                         *
+echo ***********************************************************************************************************
+echo.
+call :ask "Have you committed and pushed the I_AM_INSTALLABLE flag files, and shall the release be made now?"
 if errorlevel 9 exit /b 9
 if errorlevel 1 ( echo Stopped at your answer. Left as they are: the flag files written by Make_Installable. No release was made. & exit /b 0 )
 if not exist "%TRANSFER%\" ( echo STOPPED: the transfer folder "%TRANSFER%" does not exist. & exit /b 2 )
