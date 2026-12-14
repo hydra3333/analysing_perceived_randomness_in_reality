@@ -152,6 +152,13 @@ Entry1119 shared-code protection, full history where justified,
 existing reports and separate games/barrels, RAT112 standing.
 R035 remains mandatory/postponed, not dropped; no new infra work.
 
+**Draft now written (entry1144):** `exchange/Claude_E13_E35_E72_Method_Specification_v0_1_20261214.md`
+(blob7b7d0703c70ed0ec823111474b94be5278ea665e). Claude proposes a new
+family E_072 for the gap spline to avoid changing existing E_037
+fingerprints. Six variants, seven proposed differences; identity,
+settings and fallbacks not ratified. Review v0.1 next, v0.2 and
+owner ratification before separate build GO. See H2v91 section6BN.6.
+
 ## 1. Purpose and context
 
 Once the current system implementation is complete and the owner initiates further method development, reconsider the order of the outstanding experiments with Claude. Seek a shared recommendation where possible, retaining substantive differences for the owner's decision.
