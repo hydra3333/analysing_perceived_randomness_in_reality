@@ -1,0 +1,23 @@
+{
+  "family": "E_013",
+  "variant": "LLT_MEMORY208_V1",
+  "title": "E_13 - Latent State-Space Drift (local linear trend)",
+  "description": "Variant LLT_MEMORY208_V1: the local-linear-trend prediction, level ratio (1/208)^2, slope ratio (1/208)^4, every earlier draw; its fixed settings are the LLT_MEMORY208_V1 line of E_013/variants.py; the calculation is E_013/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_013/__init__.py",
+    "E_013/core_v1.py",
+    "E_013/variants.py"
+  ]
+}
