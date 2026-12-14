@@ -206,6 +206,29 @@ E072 released, items4/5 remain. R035 mandatory/postponed, deferred
 minor tests remain; E33 multi-number agreement already satisfied
 by RAT174. No new research, code, install or cross-PC authority.
 
+### 0.8 Current position - four trees, 14 December 2026, entry1157
+
+Supersedes the pending i5 establishment status in 0.7.
+The i5-4670's own PROD was successfully populated by Copy_From_Backup
+both from the 3900X PROD after-job backup (1156). All four trees
+now81 variants/30 families; three on3900X and one on I4670.
+Both PRODs and QA release RELEASE_3900X_20261214_151524,
+PB1595/OZ1712, engine1aa985112c27, root69ac9adf.
+i5 environment prepared manually during the expected pause;
+repeat copy clean, ordinary no-fetch job 0 forecasts/0 scores/
+0 series files, first LAST reports, expected W4, own backup.
+No independent new-draw science comparison yet: after Oz Lotto's
+15 December draw, first ordinary i5 Run_Research.bat with its
+own fetch; compare new forecasts/scores with 3900X PROD for
+same draw, considering float last-digit differences. Owner runs
+both PCs, Claude checks, reviewer as requested. No AI lottery access.
+R038 DONE, no accepted methods pending release. No next batch GO.
+Retained candidates unchanged; E37 item3 now E072 released.
+R035 mandatory/postponed, Phase E stock-take and Scheduled Tasks
+deferred; cross-PC copy itself complete, ordinary fetch proof pending.
+H2v93 section6BP, H1v104 section6F, log1156/1157.
+This record grants no authority.
+
 ## 1. Purpose and context
 
 Once the current system implementation is complete and the owner initiates further method development, reconsider the order of the outstanding experiments with Claude. Seek a shared recommendation where possible, retaining substantive differences for the owner's decision.
