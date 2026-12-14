@@ -2,7 +2,7 @@
 
 This folder is the DEV tree of the research system as the simple scheme describes it
 (`exchange/Claude_The_Simple_Scheme_v0_2_20261126.md`, agreed by the project owner on 26 November 2026). It has the
-same shape as the QA tree (`T:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_PROD`), plus `deploy\` and
+same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_PROD`), plus `deploy\` and
 `tests\`. The first system, which this one replaced and was compared with, was retired at the tidy of 1 December
 2026 (RAT-108): it is no longer at the top of the repository, and can be read from the Git tag
 `before_tidy_20261201`. Where the steps below speak of "the frozen engine", they mean that system as it was then.
@@ -69,6 +69,10 @@ same shape as the QA tree (`T:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_P
 - **The results updater fills a tree from nothing and catches up as far as needed, and the games' fixed
   definitions are in one master file (RAT-157, 8 December 2026):** below, under "The results updater" and "The
   master file of game definitions". In a tree once it has been installed there.
+- **Roadmap stage 6, the next methods (RAT-172 to RAT-175, 14 December 2026):** E_011 (change points), E_033 (each
+  number's own rhythm) and E_037 (splines), released into QA and PROD on 14 December 2026; E_013 (state-space drift),
+  E_035 (singular spectrum analysis) and E_072 (the gap-sequence spline), built and reviewed in DEV. DEV holds 81
+  methods in 30 families; `OPERATIONS_MANUAL.md` Appendix B lists them.
 
 ## The settings file, and how a tree knows which tree it is
 
