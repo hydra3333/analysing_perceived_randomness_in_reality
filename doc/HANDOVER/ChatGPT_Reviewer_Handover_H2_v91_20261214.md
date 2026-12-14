@@ -4,10 +4,10 @@
 in DEV/QA/PROD. E13/E35/E37 item3 specification GO in force.
 Ratified on commit under RAT-153; supersedes H2 v90, history retained.
 Project hydra3333/analysing_perceived_randomness_in_reality.
-Evidence through entry1143, actual owner QA/PROD console transcript,
+Evidence through entry1144, actual owner QA/PROD console transcript,
 reviewer confirmation4961262e and priorities update d6f2f125.
-Fetch main and later decisions; next1144 EX334 RAT175 T052 at cutoff.
-H1v101 at cutoff (through1139); newer Claude records through1143.
+Fetch main and later decisions; next1145 EX334 RAT175 T052 at cutoff.
+H1v102 at cutoff (through1144), blob7dd7fc40b76cb5a800caccda15e1cec69bb3c7b6.
 **Read 6BN and 7 FIRST.** 6BL current infrastructure; 6BM historical
 research evidence. Older sections historical except standing rules.
 No build GO implied.
@@ -220,7 +220,7 @@ to those, the same path as E_37: specification, review, your
 ratification, then a separate build GO". Installs clean, log1143
 explicitly confirms condition met; specification GO now in force,
 one combined note on Opus with committed drafts and reviewer
-extra vigilant. Await Claude's actual draft and review it; no code GO.
+extra vigilant. Draft v0.1 written1144; review next, no code GO.
 E13 smoothly drifting latent state: local-linear-trend Kalman
 model; observation model for binary inclusion, finite state/
 covariance, initialisation, fixed parameters, meaningful scores
@@ -245,6 +245,39 @@ Return to far-out research when Fable available (15Dec approximate,
 not guaranteed), owner decides interleaving; E71 last. R037
 contingency not active; regular coherent commits, independent
 review, no role transition without owner decision.
+
+
+### 6BN.6 Draft v0.1 now written (entry1144, not reviewed)
+
+exchange/Claude_E13_E35_E72_Method_Specification_v0_1_20261214.md
+blob7b7d0703c70ed0ec823111474b94be5278ea665e,
+SHA2563e399af665da8125343414783e88596432a36c96133ef146582858286d5c3b8d
+(recorded by Claude). Actual draft read for continuity, not formal
+review. Opus; seven proposed differences, six variants. Gap spline
+proposed new family E_072 to avoid changing E_037's existing
+fingerprints. Identity not ratified; reserve numbering review.
+E013 LLT_MEMORY52_V1 and LLT_MEMORY208_V1, both need52;
+Gaussian observation of binary inclusion, q=k/n, variance q(1-q),
+process ratios (1/h)^2 and (1/h)^4; initial mean(q,0), covariance
+s2 diag(1,1/52^2), predict-update, level+slope score;
+independent batch block-tridiagonal posterior mean at last state.
+E035 SSA_L52_R3_FULL_V1 and SSA_L26_R3_FULL_V1 need104, all
+history, SVD rank3 reconstruction/diagonal average, recurrent
+forecast; independent XX' eigen-decomposition; mean fallback
+when s3-s4 <=1e-6*s1 or nu2>=1-1e-9. Need careful numerical
+threshold/degeneracy review and actual cost both routes.
+E072 GAP_SPLINE_FULL_V1 and GAP_SPLINE_LAST26_V1 need52;
+completed gaps only, current absence A, fewer6 gaps fallback n/k;
+cubic P-spline knot spacing4 gaps penalty100, predicted h>=1,
+score log((A+1)/h); Cholesky vs augmented lstsq. Treat due score
+as heuristic, not conditional hazard or calibrated probability;
+review current right-censoring and next-target interpretation.
+All float64 max(1e-9 relative,1e-12 absolute); no probability;
+simple cases in v0.1, exact/nontrivial pins promised v0.2.
+Actual specification review remains NEXT; no ratification or
+build GO. Do not infer agreement on these numerical choices
+from the selection GO. H1v102 section6D records this status.
+
 
 ## 6BM. HISTORICAL - RAT172 and E_37 (superseded by 6BN)
 
@@ -5356,8 +5389,8 @@ and records for safe transition. R-037 carried in every later handover.
 
 ## 7. Next work (LIVE)
 
-1 E13/E35/E37 gap spline: specification GO in force per1143.
-  Fetch actual Claude draft; independent review, owner ratification,
+1 E13/E35/E72 (E37 item3) draft v0.1 written1144. See6BN.6.
+  Independent review, v0.2, owner ratification,
   separate build GO. Watch cost, scientific gap/age mapping and
   additive E37 fingerprints. No code or real-tree work yet.
 2 All75 variants installed on3900X DEV/QA/PROD; no pending release
