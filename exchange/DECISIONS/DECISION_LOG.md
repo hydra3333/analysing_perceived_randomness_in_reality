@@ -24544,3 +24544,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `94a90d2bd0290a0aff718819edae65d83617f1a13d4a4ac84d2a40c6f0ab4dd2`), the candidate with a ratification heading.
 - Next: Claude builds E_027 in DEV with its tests; the reviewer's code review; the owner's go for a DEV run.
 - Next numbers: EX_334 (Claude's); entry 1163; RAT-177; task T052.
+## 1163. 14 December 2026, 17:25 - E_027 BUILT IN DEV (RAT-176); FOR THE REVIEWER'S CODE REVIEW
+
+- **Committed `334f987`:** `a_p_r_i_r_DEV/src/methods/E_027/` (`__init__.py`, `core_v1.py`, `variants.py`,
+  `NN_OVERLAP_K3_V1/`, `NN_OVERLAP_K12_V1/`) and `a_p_r_i_r_DEV/tests/test_research_method_E_027.py` (6 tests: toy and
+  integration pins in exact fractions on all three barrels, self-exclusion and the all-same positive-theta zero, an
+  adjacent successor, seeded legal barrels for route agreement and exact zero sums, floats of exact fractions, the
+  variants and the interface check). Route 1 sets and sorting; route 2 int64 matrices with a histogram threshold,
+  Python ints before Fractions; verify() exact equality (tolerances 0.0).
+- **Checks (cloud):** the template's interface check PASS for both; 9 planted faults caught (ties, self-exclusion,
+  base over successors, theta, strict threshold, base in route 2, tolerance, K, minimum); 83 variants found, 0
+  problems; the five infra fingerprints unchanged; nothing existing changed (rule 1119). The whole suite not rerun
+  (only new files; it passed at entry 1149).
+- **Predicted DEV run counts (452 / 239 draws, if no new draw):** Powerball 802 forecasts, 800 scores; Oz Lotto 376
+  forecasts, 374 scores.
+- Next: the reviewer's code review; the owner's go for a DEV run.
+- Next numbers: EX_334 (Claude's); entry 1164; RAT-177; task T052.
