@@ -85,7 +85,7 @@ E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174
 - **For Claude: H-1 v102** (H-1 v101 with section 6D; ratified under RAT-153 as committed, entry 1144; on Opus):
   `doc/HANDOVER/Claude_Primary_Handover_H1_v102.md`
   (SHA-256 `ed22c3ce7e12b1632a405628e64a2505f842268e04253e7d5a8bdaac0de535c9`) and its blurb beside it
-  (SHA-256 `5926fca5e3e8a3d6aa3a1b26d1ec6b84ecbc85a9fbdcd8de3fb4db42bdd62b49`).
+  (SHA-256 `00d41985947b0eb4f44e7a4fc33a79b5763dcf9f600e80c76a64b6296dfc4076`).
   H-1 v101 (entry 1139) and earlier are history.
 - **For the reviewer: H-2 v90** (written by the reviewer, ratified as committed under RAT-153; on main at
   `3551b5fa` and `60341c89`, recorded by Claude in entry 1129):
@@ -125,4 +125,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1145; RAT-175; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144).
+Next: EX_334 (Claude's); entry 1146; RAT-175; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed).

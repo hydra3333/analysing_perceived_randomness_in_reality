@@ -24305,3 +24305,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   is history.
 - Next: the reviewer's review of the specification (extra vigilant: Opus design).
 - Next numbers: EX_334 (Claude's); entry 1145; RAT-175; task T052.
+
+## 1145. 14 December 2026, 11:31 - CORRECTION TO ENTRY 1144: THE H-1 v102 BLURB'S SHA-256
+
+- Entry 1144 gave the H-1 v102 blurb's SHA-256 as `5926fca5...`, a value from before Claude's last edit of the
+  file. The blurb as committed (`939f795`) has SHA-256
+  `00d41985947b0eb4f44e7a4fc33a79b5763dcf9f600e80c76a64b6296dfc4076`.
+  Entry 1144 is left as written; the continuity page is corrected. The handover itself (`ed22c3ce...`) and the
+  specification (`3e399af6...`) were right.
+- Next numbers: EX_334 (Claude's); entry 1146; RAT-175; task T052.
