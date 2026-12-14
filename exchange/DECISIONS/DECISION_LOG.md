@@ -24383,3 +24383,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `Run_Research.bat --no-update`. No release or install.
 - Next: the owner's DEV run log; Claude checks the counts and the native costs.
 - Next numbers: EX_334 (Claude's); entry 1151; RAT-176; task T052.
+## 1151. 14 December 2026, 14:50 - R-038 EDITS MADE IN DEV, FOR THE NEXT RELEASE
+
+- **The owner (14:26):** "yes, we do the little things now while we wait then fold them into the next release".
+- **Committed `5447fb7` (three DEV root files):** `OPERATIONS_MANUAL.md`: Appendix B to 81 variants in 30 families
+  (E_011, E_013, E_033, E_035, E_037, E_072 added in family order, renumbered; checked by script against every
+  VARIANT.json: the same 81 variants and minima), the "not built" lists trimmed, the header's status (in use; each
+  tree holds the copy its last install gave it), the test count (1386 in the cloud), QA's examples on `G:`, the
+  transfer and unpack examples under `D:\DELETE_ME`, and entry 1064's two wording points ("normally"; a
+  named-tree `--check` whose pair check is not completed still ends 0). `README.md`: a stage-6 line (81 methods in
+  30 families). `ENVIRONMENT.example.ini`: `transfer_root = D:\DELETE_ME\a_p_r_i_r_transfer`.
+- **Effect:** only the root files' fingerprint changes (`62fdf64d...` to `69ac9adf...`); engine, updater,
+  reporting and installer unchanged, so nothing is recalculated. The four test modules that read these files pass
+  (118 tests). The next release needs `Make_Installable.bat INFRA` committed first.
+- Not changed (not part of R-038): the installer's cosmetic repeat of the plan's list (code); the runner's
+  rulebook placing QA on `T:` (its own file, by ratification).
+- Next: the reviewer's look at `5447fb7`; the owner's DEV run log.
+- Next numbers: EX_334 (Claude's); entry 1152; RAT-176; task T052.

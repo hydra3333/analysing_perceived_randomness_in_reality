@@ -1027,4 +1027,5 @@ families). **Added by the owner, 14 December 11:09:** the example settings file'
 example paths for releases and unpacked releases to lie under `D:\DELETE_ME` (for example
 `D:\DELETE_ME\a_p_r_i_r_transfer`, unpacking into `D:\DELETE_ME\RELEASE_...`), the folder he clears from time to
 time. Each through the ordinary review; the owner's GO for the release as usual.
-Status: OPEN. Decision log entries 1141 and 1142.
+Status: EDITS MADE in DEV (`5447fb7`, entry 1151; 81 variants in 30 families); left: the reviewer's look, then
+`Make_Installable.bat INFRA` committed and the release with E_013, E_035, E_072. Entries 1141, 1142, 1151.

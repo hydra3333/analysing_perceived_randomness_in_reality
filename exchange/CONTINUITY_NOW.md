@@ -22,8 +22,8 @@ E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174
   `exchange/Claude_E13_E35_E72_Method_Specification_v0_3_20261214.md`, v0.2 with the focused review's corrections;
   **ratified RAT-175 (entry 1148), build GO given**, ratified copy
   `doc/Predictive_Randomness_E13_E35_E72_Method_Specification_v0_3.md`); **built in DEV (entry 1149: E_013 `6553737`, E_035
-  `1c7720c`, E_072 `0a1bf6d`; 1386 tests OK)**; code review PASS, accepted, DEV run GO (entry 1150). The manual's Appendix B, DEV's README and the example settings' transfer folder wait for the next release
-  (R-038).
+  `1c7720c`, E_072 `0a1bf6d`; 1386 tests OK)**; code review PASS, accepted, DEV run GO (entry 1150). R-038's edits (the manual's Appendix B, DEV's README, the example transfer folder) are made in DEV
+  (entry 1151), for the next release with E_013, E_035 and E_072.
 - **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
   E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
   existing ones (1119); E_037's parametric spline and P-spline (RAT-173, 1130); your pause point on E_033's cost
@@ -127,4 +127,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1151; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150).
+Next: EX_334 (Claude's); entry 1152; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151).
