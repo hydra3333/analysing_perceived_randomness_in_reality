@@ -10,37 +10,25 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 13 December 2026, 23:53 (entries 1116 to 1118: a new Claude chat took over; the batch rule; E_33
-and E_11 approved by the owner; Claude at about 12%; H-1 v99).
+**Last updated:** 14 December 2026, 10:40 (entries 1116 to 1139: a new Claude chat took over; E_011, E_033 and
+E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174; their release deferred; H-1 v101).
 
 ## For the owner: NOW
 
-- **14 December, 10:30 (entries 1128 to 1139): E_037 built, accepted and run in DEV; E_033's check optimised
-  (RAT-174, science unchanged, about 4x faster), accepted.** 75 methods in DEV. **Release of E_011, E_033 and E_037
-  into QA and PROD deferred** by you to a later batch (the list is in entry 1139). H-1 v101 written.
-- **14 December, 01:50 (entries 1122 to 1127): E_011 and E_033 ratified (RAT-172), built, reviewed (PASS) and run in
-  DEV (69 methods);** not yet released to QA and PROD. **Next: the E_37 specification** (parametric spline and
-  P-spline), on your GO. H-1 v100 written.
-- **14 December, 00:35 (entry 1121): the specification v0.2** (the reviewer's conditional pass taken in; costs at the
-  real history lengths: under a minute elapsed for both families). Next: its focused check, then your ratification.
-  **For the next handover refresh:** the E_37 direction in section 0 of the priorities draft (`746eef9e`).
-- **14 December, 00:14 (entry 1120): your GO to specify; the E_33 and E_11 specification v0.1 written** (Opus;
-  `exchange/Claude_E33_E11_Method_Specification_v0_1_20261214.md`). Next: the reviewer's review, then v0.2.
-- **13 December, 23:53 (entry 1118): you approved E_33 and E_11 and the five differences;** the GO to specify may
-  follow the reviewer's recommendation. Fable exhausted (about 36 hours): design on Opus, the reviewer extra
-  vigilant. **Claude at about 12%:** R-037 may apply; H-1 v99 written so a swap can happen at short notice.
-- **13 December, 23:41 (entry 1117): the two AIs jointly nominate E_33 (each number's own rhythm) and E_11
-  (abrupt changes in a number's rate);** reserves E_20, then E_35; E_23 retained for a joint readout. Your
-  decision is next; each specification then needs its own GO.
-- **13 December, 23:29 (entry 1116):** a new Claude chat (Opus 5.5) took over from H-1 v98, accepted by you. **Your
-  rule for this batch:** the next two simplest scientifically worthwhile methods (each AI nominates independently;
-  within the template, no engine change, no new dependency; a joint recommendation; you decide); RAT-112 stays the
-  standing process. Next: agree the round's form with the reviewer, then the nominations. No GO is given.
+- **Now (entry 1139):** E_011 (2 variants), E_033 (3, its check optimised by RAT-174) and E_037 (6) are ratified
+  (RAT-172, RAT-173), built, reviewed (PASS), accepted and run in DEV: **DEV has 75 methods; QA and PROD still 64.**
+  **You deferred their release into QA and PROD to a later batch;** what awaits it is listed in entry 1139 and below.
+  Nothing is authorised. **Next research, on your word:** E_37's shortlist items 3 to 5.
+- **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
+  E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
+  existing ones (1119); E_037's parametric spline and P-spline (RAT-173, 1130); your pause point on E_033's cost
+  (1134) and its optimisation (RAT-174, 1136 to 1139: science unchanged, about four times faster natively).
 - **Your PC:** nothing is in progress and nothing is authorised. After each draw, PROD's `Run_Research.bat` as usual
   (QA's and DEV's when you wish).
 - **The system:** DEV (`E:\...\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`), QA (`G:\a_p_r_i_r_QA`) and
-  PROD (`G:\a_p_r_i_r_PROD`) on the 3900X, backups in `T:\a_p_r_i_r_backups\<TREE>`. All three run
-  `RELEASE_3900X_20261213_221857` (engine `1aa985112c27`), Python 3.15.3, 64 methods in 24 families, results through
+  PROD (`G:\a_p_r_i_r_PROD`) on the 3900X, backups in `T:\a_p_r_i_r_backups\<TREE>`. QA and PROD run
+  `RELEASE_3900X_20261213_221857` (engine `1aa985112c27`), Python 3.15.3, 64 methods in 24 families; **DEV has the
+  same engine and 75 methods in 27 families** (E_011, E_033, E_037 added, not yet released); results through
   Powerball 1595 and Oz Lotto 1712. QA and PROD were made fresh on 13 December; their results files are byte for byte
   the same. The operations manual is edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`).
 - **The design in force:** the one integrated design, RAT-163, amended by RAT-164 to RAT-171 (the index
@@ -53,9 +41,10 @@ and E_11 approved by the owner; Claude at about 12%; H-1 v99).
 - **Optional, when you wish:** PROD's dependency BAT (its pip is 26.3; DEV and QA have 26.3.1); DEV's and PROD's
   `.venv` remade with the two BATs as QA's was; `Run_Reports.bat ALL` in QA or PROD if you want every draw's reports
   there (about 290 MB a backup then).
-- **Next: research, roadmap stage 6:** finalise the future methods' priorities and the working arrangements (H-1 v98
-  section 8), then new methods, each on your GO. Method design is Fable work by your rule; Fable's allowance is used
-  up, so Claude asks before designing and works on Opus with the reviewer extra vigilant if you say carry on.
+- **Next: research, roadmap stage 6 continues:** the first batch is done (E_011, E_033, E_037); next, on your word,
+  E_37's shortlist items 3 to 5 (the gap-sequence spline; one-sided local linear regression; the monotone spline of
+  the cumulative count), then the further priorities. Method design is Fable work by your rule; Fable returns about
+  15 December evening; until then Claude designs on Opus with the reviewer extra vigilant, as you directed.
 - **The reviewer's chat:** a new ChatGPT chat reads the H-2 in force (below) and the decision log from the entry it
   names, then this page.
 
@@ -63,18 +52,21 @@ and E_11 approved by the owner; Claude at about 12%; H-1 v99).
 
 | What | Where it is kept |
 |---|---|
-| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods' priorities and working arrangements (next)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
+| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (in hand: E_011, E_033, E_037 done in DEV; E_37 items 3 to 5 next)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
 | Stage 6's discussions: future method priorities (the draft `doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md`, read only now); the two AIs' roles and a reversal trial (entry 292; the reviewer's new-method workflow of 30 November); minimal coding-practice improvements (entry 299) | `exchange/OWNER_REMINDERS.md`; the roadmap's stage 6; H-1 v98 section 8 |
-| The research candidates kept for later (E_37, E_62, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
+| The research candidates kept for later (E_37's shortlist items 3 to 5, E_62, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
 | Every new method is made from the method template (RAT-102) | `a_p_r_i_r_DEV/method_template/README.md` |
+| **Accepted in DEV, not yet released to QA and PROD (the owner deferred it, entry 1139):** E_011 (`BOCPD_H52_V1`, `BOCPD_H208_V1`), E_033 (`HARMONIC_OWN_FULL_V1`, `_W104_V1`, `_W52_V1`, with RAT-174), E_037 (six variants), their two test files and the template README step 7. Before release: the 11 `I_AM_INSTALLABLE` flags, the manual's Appendix B (64 to 75) and its batched edits, then a release ZIP and installs on his GO | decision log entry 1139; H-1 v101 section 6C |
+| Deferred to consolidated acceptance: an explicit minimum-history assertion per variant and game (E_011, E_033, E_037), a multi-number route-agreement test (E_033), E_037's minor test additions | entries 1124, 1134; the reviewers' code reviews |
+| **The owner's working principles of 14 December:** scientifically justified models before convenient approximations, full history where appropriate, windows only with a reason, he alone sets acceptable cost, a null is a valid result (entry 1120); each method judged by the existing measures, rankings and workbook, not new comparisons (entry 1121); a recommendation marked on every option put to him (entry 1121) | decision log entries 1120, 1121 |
 | **STANDING RULE (the owner, entry 1119): a new method never disturbs existing ones** (methods, variants, shared helpers, engine, template, their results and fingerprints); shared code reused unchanged or the family carries its own; a desirable change to shared code pauses the work for a joint assessment of its effects and the owner's formal decision | decision log entry 1119 |
 | Reporting deferred, definitions kept in R3: MR2, MR3, MR9, MR13, MR15, MR12's Powerball form, MR6 and MR14 (these need stored probability vectors: one rebuild); any addition passes the value principle of RAT-105 section 2 | `doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md`; R3 v0.5 section 17 |
 | Reporting postponed, optional: P2-S5 the charts; the Worth inspecting sheet; the tan pointers; blue's second condition; the 5, 10 and 15 counts | the roadmap's stage 1 |
 | **R-035, the consolidation and gap review, MANDATORY, POSTPONED by the owner (entry 1114)** | `exchange/OWNER_REMINDERS.md` R-035 |
 | **Contingency arrangements for the AIs' roles** (entry 875): normal; A, Claude near its limit, roles swap; B, Claude exhausted, two ChatGPT conversations; no transition authorised | `exchange/OWNER_REMINDERS.md` R-037; every handover |
 | The owner's other reminders: R-001 (Methods A and B: E_17, E_45, both installed), R-002 (NL-means last), R-006 (performance, at the end), R-014 (a KISS review, when he asks), R-031 (do the WORST tracks lean ahead?), R-032 (workbooks named with their time; parked) | `exchange/OWNER_REMINDERS.md` |
-| Small items for the next edit of each place (none changes behaviour): the manual's header status and its note on QA and PROD; entry 1064's two wording observations; the install plan's repeated list; the runner's rulebook placing QA on `T:`; two old `environment_*.txt` records in `transitory_data`; entry 1108 written twice | H-1 v98 section 6 |
+| Small items for the next edit of each place (none changes behaviour): the manual's header status and its note on QA and PROD; its Appendix B (75 variants) and its 1301 tests (now 1360 in the cloud); entry 1064's two wording observations; the install plan's repeated list; the runner's rulebook placing QA on `T:`; two old `environment_*.txt` records in `transitory_data`; entry 1108 written twice | H-1 v98 section 6 |
 | The ZIP side project and the i5-4670's own PROD: the integrated design covers the ZIP mechanism (a release ZIP, `Install_Release`, `Copy_From_Backup`); the i5's PROD is deferred | the design index; H-1 v98 section 6 |
 | Known and accepted: `GameRecords.cutoff` is always None (do not revive it); the proof tool needs no further work | H-1 v98 Appendix H, section H8 |
 
@@ -92,23 +84,24 @@ and E_11 approved by the owner; Claude at about 12%; H-1 v99).
   (SHA-256 `ee669105780195c28bfda21d25055de3fc26be2242cb22eaf3347a41a83e1793`) and its blurb beside it
   (SHA-256 `e3b5d09cbd84fe32913a72c7b8a7f1bd89836b3c9c77f25790fd8b8263cd2b1d`).
   H-1 v100 (entry 1127) and earlier are history.
-- **For the reviewer: H-2 v89** (its full refresh, written by the reviewer, ratified as committed under RAT-153; on
-  main at `71731545` and `489973ce`, recorded by Claude in entry 1115):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v89_20261213.md`
-  (SHA-256 `28476ec75298775353f67c6dbe1cbc406600a5211a28c1acb30d26e198c2681b`) and its blurb beside it
-  (SHA-256 `a94dce4baa236eff0c0bd8190871a4869c2e9fdd59d58a10208958a840839c60`).
-  H-2 v88 and earlier are history, kept unchanged.
+- **For the reviewer: H-2 v90** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `3551b5fa` and `60341c89`, recorded by Claude in entry 1129):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v90_20261214.md`
+  (SHA-256 `fcf4d8a0bbe5875cf5d3a8cfceed0bdd98b3276c120c566bc030eac807484e71`) and its blurb beside it
+  (SHA-256 `bdbe7d1f5a8ad508f4b6ed378f4efac003b40b5c8362032a57c54b35afab1292`).
+  H-2 v89 and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entries 705 and 712), until the owner
   changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 v89 (evidence through entry 1114). It reads each commit from GitHub and
-  runs nothing; its reviews are static. It commits its own papers to `exchange/` and its H-2 files to
-  `doc/HANDOVER/`; never edit its files. On 13 December it passed RAT-170's acceptance (`d8721108`), RAT-171's code
-  (`71e6bde9`, focused `0a0bbcdf`) and RAT-171's operational acceptance (`d4707e0b`). **Open findings: none.**
-  Claude is on Opus: the reviewer is asked to be extra vigilant.
+- A ChatGPT chat working from its own H-2 v90. It reads each commit from GitHub and runs nothing; its reviews are
+  static, checked by its own scratch calculations. It commits its own papers to `exchange/` and its H-2 files to
+  `doc/HANDOVER/`; never edit its files. On 14 December it passed: the E_33/E_11 specification (`0cd422e3`); E_011's
+  code (`a1c20020`) and the combined code review (`2cd9b573`); the E_37 specification (`2d66c761`) and E_037's code
+  (`60a152d4`); RAT-174's note (`1f054a4f`) and code (`1562d5af`). **Open findings: none** (minor tests deferred to
+  consolidated acceptance). Claude is on Opus: the reviewer is asked to be extra vigilant.
 
 ## Mode H state
 
