@@ -25,7 +25,8 @@ E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30
   v0.3 ratified RAT-176 (entry 1162), **built in DEV (`334f987`, entry 1163)**; code review PASS (entry
   1164), **run in DEV, counts exact (entry 1165)**; **released on the 3900X (DEV, QA, PROD: 83 methods) with the helper BATs (entry
   1171)**; and the i5's PROD (entry 1173): **all four trees hold 83 methods**; **your research preference (entry 1174): imaginative,
-  unconventional hypotheses, rigorously tested; E_40 for Fable; next pair under discussion (E_34 first); R-040, new
+  unconventional hypotheses, rigorously tested; E_40 for Fable; new method work paused for tonight; when resumed, both AIs re-choose the top two far-out
+  candidates (E_34, E_40, E_20 among them) before R-040 (entry 1176); R-040, new
   hypotheses across disciplines by both AIs, when Fable returns (entry 1175)**; then v0.2, your ratification (RAT-176) and a separate build GO.
 - **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
   E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
@@ -130,4 +131,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1176; RAT-177; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157; E_27 v0.1 1158; v0.2 1159; R-039 1160; E_27 v0.3 1161; RAT-176 1162; E_027 built 1163; code PASS 1164; DEV run 1165; H-1 v105 1166; R-039 proposal 1167; BATs coded 1168).
+Next: EX_334 (Claude's); entry 1177; RAT-177; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157; E_27 v0.1 1158; v0.2 1159; R-039 1160; E_27 v0.3 1161; RAT-176 1162; E_027 built 1163; code PASS 1164; DEV run 1165; H-1 v105 1166; R-039 proposal 1167; BATs coded 1168).

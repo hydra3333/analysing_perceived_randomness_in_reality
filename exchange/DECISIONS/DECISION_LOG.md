@@ -24671,3 +24671,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   direction, not a GO. Recorded as R-040 (with Claude's suggestion of a light form: up to five one-page ideas each,
   written independently, then one joint shortlist), in the roadmap's stage 6 and on the continuity page.
 - Next numbers: EX_334 (Claude's); entry 1176; RAT-177; task T052.
+## 1176. 14 December 2026, 20:25 - NEW METHOD WORK PAUSED FOR TONIGHT; THE ORDER WHEN RESEARCH RESUMES
+
+- **The owner (20:25):** "yes to your recommendation 'stop new method work for tonight'"; when we resume, his lean is
+  for both AIs jointly to re-choose the top two "very far out" current candidates (among them E_34, E_40 and E_20;
+  E_43, E_25 kept) and to do those before R-040. Claude's view (entry 1174, 20:22): E_20 the most tractable; design
+  on Fable.
+- **State:** all four trees hold 83 methods in 31 families (entry 1173); records current; H-1 v106 plus entries 1173
+  to 1176 for the next Claude chat.
+- Next: both PRODs' ordinary runs after Oz Lotto's draw on 15 December (the i5's first fetch; a cross-PC
+  comparison); then the joint re-choice of the top two far-out candidates (Fable from about midday 15 December).
+- Next numbers: EX_334 (Claude's); entry 1177; RAT-177; task T052.
