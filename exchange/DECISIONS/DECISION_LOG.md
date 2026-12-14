@@ -24560,3 +24560,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   forecasts, 374 scores.
 - Next: the reviewer's code review; the owner's go for a DEV run.
 - Next numbers: EX_334 (Claude's); entry 1164; RAT-177; task T052.
+## 1164. 14 December 2026, 17:30 - RAT-176 CODE REVIEW PASS; E27-C01 CLOSED BY A TEST
+
+- **The reviewer (`ba04bee1`):** code review PASS (240 neighbourhoods, 8,160 exact scores agreed in its own
+  checks; counts PB 802/800, Oz 376/374 and 83 variants in 31 families confirmed). E27-C01: assert the 51-draw
+  refusal explicitly, or defer by the owner.
+- **Claude added the test** (`28da11b`): both variants, Powerball, 51 earlier draws give no barrel, 52 give MAIN and
+  POWERBALL, through compute() itself; 7 tests OK; the 9 planted faults still caught. No production code changed.
+- Next: the owner's acceptance and go for the DEV pull, `Backup.bat` and `Run_Research.bat --no-update`.
+- Next numbers: EX_334 (Claude's); entry 1165; RAT-177; task T052.
