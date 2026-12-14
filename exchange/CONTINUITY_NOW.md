@@ -10,8 +10,8 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 14 December 2026, 11:40 (entries 1116 to 1144, the release done, the next batch specified: a new Claude chat took over; E_011, E_033 and
-E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174; their release deferred; H-1 v101).
+**Last updated:** 14 December 2026, 15:50 (entries 1116 to 1155: a new Claude chat took over; two batches released,
+E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30 families in every tree; H-1 v103).
 
 ## For the owner: NOW
 
@@ -81,24 +81,24 @@ E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v102** (H-1 v101 with section 6D; ratified under RAT-153 as committed, entry 1144; on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v102.md`
-  (SHA-256 `ed22c3ce7e12b1632a405628e64a2505f842268e04253e7d5a8bdaac0de535c9`) and its blurb beside it
-  (SHA-256 `00d41985947b0eb4f44e7a4fc33a79b5763dcf9f600e80c76a64b6296dfc4076`).
-  H-1 v101 (entry 1139) and earlier are history.
-- **For the reviewer: H-2 v90** (written by the reviewer, ratified as committed under RAT-153; on main at
-  `3551b5fa` and `60341c89`, recorded by Claude in entry 1129):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v90_20261214.md`
-  (SHA-256 `fcf4d8a0bbe5875cf5d3a8cfceed0bdd98b3276c120c566bc030eac807484e71`) and its blurb beside it
-  (SHA-256 `bdbe7d1f5a8ad508f4b6ed378f4efac003b40b5c8362032a57c54b35afab1292`).
-  H-2 v89 and earlier are history, kept unchanged.
+- **For Claude: H-1 v103** (H-1 v102 with section 6E; ratified under RAT-153 as committed, entry 1155; on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v103.md`
+  (SHA-256 `32115bc245550a6efc699187082f037ec45086e19628bc02da2a2f22e4f79cbc`) and its blurb beside it
+  (SHA-256 `2f2d15971f9061e0d98c959dd056e217fc6d371154a6a9bc68f8d80da67979bd`).
+  H-1 v102 (entry 1144) and earlier are history.
+- **For the reviewer: H-2 v92** (written by the reviewer, ratified as committed under RAT-153; on main at
+  `7ec53ce`, recorded by Claude in entry 1155):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v92_20261214.md`
+  (SHA-256 `84558ae33a6622b8cf56398327cd526da0c689e9460521d7f460ef931cd71b25`) and its blurb beside it
+  (SHA-256 `4bdf25ec8a77b2f51793c512355c48b124b4b11838e9bcdbdb4d235ae21eb7eb`).
+  H-2 v91 and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entries 705 and 712), until the owner
   changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 v90. It reads each commit from GitHub and runs nothing; its reviews are
+- A ChatGPT chat working from its own H-2 v92. It reads each commit from GitHub and runs nothing; its reviews are
   static, checked by its own scratch calculations. It commits its own papers to `exchange/` and its H-2 files to
   `doc/HANDOVER/`; never edit its files. On 14 December it passed: the E_33/E_11 specification (`0cd422e3`); E_011's
   code (`a1c20020`) and the combined code review (`2cd9b573`); the E_37 specification (`2d66c761`) and E_037's code
@@ -124,4 +124,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1155; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154).
+Next: EX_334 (Claude's); entry 1156; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155).

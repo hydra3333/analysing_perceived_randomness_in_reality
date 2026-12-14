@@ -24447,3 +24447,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `T:\a_p_r_i_r_backups\PROD`, transfer `E:\a_p_r_i_r\a_p_r_i_r_transfer`, pc I4670, workers 4, spread auto;
   its folders on local disks); Python 3.15.3 and Chrome to confirm there.
 - Next numbers: EX_334 (Claude's); entry 1155; RAT-176; task T052.
+## 1155. 14 December 2026, 15:50 - H-1 v103: CLAUDE'S HANDOVER REFRESHED; CONTINUITY AND RECORDS UP TO DATE
+
+- **The owner (15:45):** "pls refresh handover and all related docs".
+- **Written:** `doc/HANDOVER/Claude_Primary_Handover_H1_v103.md`
+  (SHA-256 `32115bc245550a6efc699187082f037ec45086e19628bc02da2a2f22e4f79cbc`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v103_introductory_blurb.md`
+  (SHA-256 `2f2d15971f9061e0d98c959dd056e217fc6d371154a6a9bc68f8d80da67979bd`); ratified as committed (RAT-153): H-1
+  v102 with section 6E (entries 1145 to 1154: the specification's three rounds, RAT-175, the build, the DEV run,
+  R-038, the release with QA copied from PROD, the i5's agreed settings), a new item 0 in section 8, the reviewer's
+  handover in force and the numbers. The blurb names `RELEASE_3900X_20261214_151524` and 81 methods in 30 families.
+  H-1 v102 is history.
+- **Recorded:** the reviewer's H-2 v92 (`7ec53ce`; SHA-256 `84558ae3...`, blurb `4bdf25ec...`) is in force.
+- **Also current:** `exchange/CONTINUITY_NOW.md` (this entry), `exchange/OWNER_REMINDERS.md` (R-038 DONE),
+  `doc/ROADMAP.md` (stage 6 to entry 1154).
+- Next: the owner's choice: the i5-4670's PROD, or the next batch of methods.
+- Next numbers: EX_334 (Claude's); entry 1156; RAT-176; task T052.
