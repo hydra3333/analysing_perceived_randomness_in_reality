@@ -24649,3 +24649,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: both PRODs' ordinary runs after Oz Lotto's draw on 15 December (the i5's first fetch; a cross-PC
   comparison); then the next batch of methods on the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1174; RAT-177; task T052.
+## 1174. 14 December 2026, 20:15 - THE OWNER'S RESEARCH PREFERENCE: IMAGINATIVE, UNCONVENTIONAL HYPOTHESES; NEXT PAIR
+
+- **The owner's preference (relayed by the reviewer, 20:12), to be kept in priorities and handovers:** imaginative,
+  unconventional and genuinely far-out hypotheses (if anything unexpected is discoverable in apparently random
+  physical processes, it may lie in unexplored, non-traditional ideas), including entirely new families beyond the
+  catalogue; E_40 (nonlinear phase and periodicity maps) caught his interest for when Fable returns. The rule: "Be
+  adventurous in conceiving the hypothesis, imaginative in constructing the mathematical model, rigorous in
+  implementing it, and uncompromising in evaluating its results." Every idea must still have a coherent
+  mathematical form and a leakage-free predictive test; a mathematical analogy is never evidence of a mechanism.
+- **The next medium-complexity pair:** the reviewer nominated E_34, E_43, E_20, E_40, E_25 (prefers E_34 with E_43,
+  E_20 as substitute). Claude's view: E_34 first (transient, localised cycles: distinct from E_33's global fixed
+  grid and E_35's global components); E_20 second rather than E_43 (directional pair signals are partly covered by
+  E_22, E_48 and E_27); E_40 kept for Fable as the owner wishes. Claude's allowance cannot finish another family:
+  the specification falls to the next Claude chat (or Fable from about midday 15 December). No GO yet.
+- Next numbers: EX_334 (Claude's); entry 1175; RAT-177; task T052.
