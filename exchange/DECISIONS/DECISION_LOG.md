@@ -24507,3 +24507,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   route 2 by integer matrices; toy pins exact; six differences).
 - Next: the reviewer's review; v0.2 with integration pins; ratification; a separate build GO.
 - Next numbers: EX_334 (Claude's); entry 1159; RAT-176; task T052.
+## 1159. 14 December 2026, 17:00 - E_27 SPECIFICATION v0.2 (THE REVIEWER'S PASS TAKEN IN)
+
+- **The reviewer (`a9d3d7fa`):** PASS of v0.1, the six differences accepted, subject to clarifications and pins.
+- **Claude reproduced its 52-draw integration pins exactly** (all three barrel profiles, both K) and wrote
+  `exchange/Claude_E27_Method_Specification_v0_2_20261214.md` (SHA-256
+  `ee8bb58063d4e97c42f5b92d8183dc2f611be5af48a6b4a62cd3828fefed2b2f`): theta = 0 implies (not equals) all neighbours;
+  exact-fraction sum, not float; numpy ints to Python int; each variant its own neighbourhood; difference 7 (the
+  variants often coincide: about 13%, 56%, 99.5% by barrel; E_22's shrinkage and self-trigger exclusion distinguish
+  it); the test list. No change of design.
+- Next: the reviewer's focused confirmation; the owner's ratification (RAT-176); a separate build GO.
+- Next numbers: EX_334 (Claude's); entry 1160; RAT-176; task T052.

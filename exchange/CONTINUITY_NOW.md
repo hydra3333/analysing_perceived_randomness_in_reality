@@ -22,7 +22,7 @@ E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30
   E_037 (entry 1143). **The i5-4670's own PROD** was then made by the same copy (`E:\a_p_r_i_r\a_p_r_i_r_PROD`,
   entry 1156): 81 methods, clean; Chrome there. **Next:** its first ordinary run after Oz Lotto's next draw
   (paste it to Claude). **In hand: E_27** (nearest neighbour of draw sets), chosen by both AIs, specification
-  v0.1 (entry 1158) with the reviewer; then v0.2, your ratification (RAT-176) and a separate build GO.
+  v0.2 (entry 1159, after the reviewer's PASS of v0.1) for its focused confirmation; then v0.2, your ratification (RAT-176) and a separate build GO.
 - **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
   E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
   existing ones (1119); E_037's parametric spline and P-spline (RAT-173, 1130); your pause point on E_033's cost
@@ -126,4 +126,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1159; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157; E_27 v0.1 1158).
+Next: EX_334 (Claude's); entry 1160; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157; E_27 v0.1 1158; v0.2 1159).
