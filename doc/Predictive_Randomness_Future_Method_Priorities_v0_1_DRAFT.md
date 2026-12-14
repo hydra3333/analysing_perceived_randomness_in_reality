@@ -229,6 +229,33 @@ deferred; cross-PC copy itself complete, ordinary fetch proof pending.
 H2v93 section6BP, H1v104 section6F, log1156/1157.
 This record grants no authority.
 
+### 0.9 Current position - RAT176 E027 built and run in DEV, 14 December
+
+Supersedes pending next-batch status in 0.8. Both AIs chose
+E027 (single-draw whole-set nearest neighbours) over E043,
+E049, E036, E039 at the owner's request for a medium-complexity
+family with Claude's limited allowance (1158).
+RAT176 v0.3 ratified and separate build GO1162. Two variants
+K3/K12, full history, min52, all boundary ties, equal successor
+votes minus empirical successor baseline. Distinct from E045
+multi-draw weighted analogues and E022 shrunken/self-excluding
+triggers. Single-ball variants often coincide, not necessarily
+zero; no forced differentiation. Exact rational scores, float
+conversion once and exact independent verification. Reviewer
+code PASS ba04bee1; boundary test added28da11b, 7 tests OK
+reported; native DEV1165 clean, PB802/800 OZ376/374, 5.9
+worker-seconds summed. DEV83 variants/31 families; QA and
+both PRODs still81/30 release151524. Release awaits owner
+direction. No INFRA change. H2v94 section6BQ.
+E043, E049, E036, E039 retained; all other candidates retained.
+R039 convenience helper BATs proposed for next release if
+allowance permits, not new research or scientific infrastructure.
+Owner's latest request for proposal/review supersedes parking,
+but not an unconditional coding or release GO.
+i5 first independent ordinary new-draw run/comparison still
+pending after Oz Lotto15Dec. No new method selection GO.
+R035 mandatory postponed; other deferred obligations unchanged.
+
 ## 1. Purpose and context
 
 Once the current system implementation is complete and the owner initiates further method development, reconsider the order of the outstanding experiments with Claude. Seek a shared recommendation where possible, retaining substantive differences for the owner's decision.
