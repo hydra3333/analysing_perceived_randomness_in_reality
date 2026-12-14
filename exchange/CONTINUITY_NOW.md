@@ -10,15 +10,16 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 14 December 2026, 10:40 (entries 1116 to 1139: a new Claude chat took over; E_011, E_033 and
+**Last updated:** 14 December 2026, 10:50 (entries 1116 to 1141, the release under way: a new Claude chat took over; E_011, E_033 and
 E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174; their release deferred; H-1 v101).
 
 ## For the owner: NOW
 
 - **Now (entry 1139):** E_011 (2 variants), E_033 (3, its check optimised by RAT-174) and E_037 (6) are ratified
   (RAT-172, RAT-173), built, reviewed (PASS), accepted and run in DEV: **DEV has 75 methods; QA and PROD still 64.**
-  **You deferred their release into QA and PROD to a later batch;** what awaits it is listed in entry 1139 and below.
-  Nothing is authorised. **Next research, on your word:** E_37's shortlist items 3 to 5.
+  **You are releasing them into QA and PROD now (entry 1140, 10:41), Claude leading;** no new INFRA flag is needed
+  (entry 1141). The manual's Appendix B and DEV's README wait for the next release (R-038). **Next research, on your
+  word:** E_37's shortlist items 3 to 5.
 - **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
   E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
   existing ones (1119); E_037's parametric spline and P-spline (RAT-173, 1130); your pause point on E_033's cost
@@ -57,13 +58,14 @@ E_037 ratified, built, accepted and run in DEV; E_033's check optimised, RAT-174
 | The research candidates kept for later (E_37's shortlist items 3 to 5, E_62, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
 | Every new method is made from the method template (RAT-102) | `a_p_r_i_r_DEV/method_template/README.md` |
-| **Accepted in DEV, not yet released to QA and PROD (the owner deferred it, entry 1139):** E_011 (`BOCPD_H52_V1`, `BOCPD_H208_V1`), E_033 (`HARMONIC_OWN_FULL_V1`, `_W104_V1`, `_W52_V1`, with RAT-174), E_037 (six variants), their two test files and the template README step 7. Before release: the 11 `I_AM_INSTALLABLE` flags, the manual's Appendix B (64 to 75) and its batched edits, then a release ZIP and installs on his GO | decision log entry 1139; H-1 v101 section 6C |
+| **Accepted in DEV, being released to QA and PROD now (entries 1139 to 1141):** E_011 (`BOCPD_H52_V1`, `BOCPD_H208_V1`), E_033 (`HARMONIC_OWN_FULL_V1`, `_W104_V1`, `_W52_V1`, with RAT-174), E_037 (six variants), their two test files and the template README step 7. Before release: the 11 `I_AM_INSTALLABLE` flags, the manual's Appendix B (64 to 75) and its batched edits, then a release ZIP and installs on his GO | decision log entry 1139; H-1 v101 section 6C |
 | Deferred to consolidated acceptance: an explicit minimum-history assertion per variant and game (E_011, E_033, E_037), a multi-number route-agreement test (E_033), E_037's minor test additions | entries 1124, 1134; the reviewers' code reviews |
 | **The owner's working principles of 14 December:** scientifically justified models before convenient approximations, full history where appropriate, windows only with a reason, he alone sets acceptable cost, a null is a valid result (entry 1120); each method judged by the existing measures, rankings and workbook, not new comparisons (entry 1121); a recommendation marked on every option put to him (entry 1121) | decision log entries 1120, 1121 |
 | **STANDING RULE (the owner, entry 1119): a new method never disturbs existing ones** (methods, variants, shared helpers, engine, template, their results and fingerprints); shared code reused unchanged or the family carries its own; a desirable change to shared code pauses the work for a joint assessment of its effects and the owner's formal decision | decision log entry 1119 |
 | Reporting deferred, definitions kept in R3: MR2, MR3, MR9, MR13, MR15, MR12's Powerball form, MR6 and MR14 (these need stored probability vectors: one rebuild); any addition passes the value principle of RAT-105 section 2 | `doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md`; R3 v0.5 section 17 |
 | Reporting postponed, optional: P2-S5 the charts; the Worth inspecting sheet; the tan pointers; blue's second condition; the 5, 10 and 15 counts | the roadmap's stage 1 |
 | **R-035, the consolidation and gap review, MANDATORY, POSTPONED by the owner (entry 1114)** | `exchange/OWNER_REMINDERS.md` R-035 |
+| **R-038: the next release brings the manual's Appendix B (75 variants) and DEV's README up to date** (root files: a new INFRA flag then) | `exchange/OWNER_REMINDERS.md` R-038 |
 | **Contingency arrangements for the AIs' roles** (entry 875): normal; A, Claude near its limit, roles swap; B, Claude exhausted, two ChatGPT conversations; no transition authorised | `exchange/OWNER_REMINDERS.md` R-037; every handover |
 | The owner's other reminders: R-001 (Methods A and B: E_17, E_45, both installed), R-002 (NL-means last), R-006 (performance, at the end), R-014 (a KISS review, when he asks), R-031 (do the WORST tracks lean ahead?), R-032 (workbooks named with their time; parked) | `exchange/OWNER_REMINDERS.md` |
 | Small items for the next edit of each place (none changes behaviour): the manual's header status and its note on QA and PROD; its Appendix B (75 variants) and its 1301 tests (now 1360 in the cloud); entry 1064's two wording observations; the install plan's repeated list; the runner's rulebook placing QA on `T:`; two old `environment_*.txt` records in `transitory_data`; entry 1108 written twice | H-1 v98 section 6 |
@@ -122,4 +124,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1140; RAT-175; task T052 (E_037 1130 to 1134; RAT-174 1136 to 1139; H-1 v101 1139).
+Next: EX_334 (Claude's); entry 1142; RAT-175; task T052 (release now 1140; R-038 and no INFRA change 1141).

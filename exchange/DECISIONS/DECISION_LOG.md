@@ -24239,3 +24239,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   each with `--show` first. **Claude's recommendation, put to the owner:** the manual's Appendix B and DEV's README
   (root files: changing them would need a new INFRA flag) wait for the next release.
 - Next numbers: EX_334 (Claude's); entry 1141; RAT-175; task T052.
+
+## 1141. 14 December 2026, 10:48 - THE DOCUMENT EDITS WAIT FOR THE NEXT RELEASE (R-038); NO INFRA CHANGE IS NEEDED NOW
+
+- **The owner (10:47):** "yes to the recommendation - put it on our reminders list now please and perhaps continuity
+  etc ? Although wasn;t there a change needed for infra anyway ?" So the manual's Appendix B and DEV's README wait
+  for the next release: **R-038** added to `exchange/OWNER_REMINDERS.md`; the continuity page updated.
+- **Infra, checked by tool:** the five fingerprints worked out from DEV's code now (engine `1aa985112c27`, updater
+  `643fb965d5b3`, reporting `27c95da6a476`, root files `62fdf64d2e13`, installer `0db4dad36e62`) are exactly those in
+  DEV's flag `src/I_AM_INSTALLABLE`. The new families, the tests and the method template README lie outside every
+  infrastructure fingerprint. **No new INFRA flag is needed for this release;** `Make_Release.bat` will accept the
+  approval as it stands.
+- Next numbers: EX_334 (Claude's); entry 1142; RAT-175; task T052.

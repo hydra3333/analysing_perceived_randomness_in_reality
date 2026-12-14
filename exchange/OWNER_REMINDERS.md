@@ -1014,3 +1014,14 @@ No role transition is authorised; each one's timing and mechanics are agreed clo
 For Claude: say so when the allowance looks to be running low; carry this into every H-1; keep the handover current
 enough for a swap at short notice.
 Status: OPEN, STANDING. Decision log entry 875.
+
+## R-038  The next release: bring the manual and DEV's README up to the methods (root files; a new INFRA flag)
+
+The owner, 14 December 2026, 10:47 (decision log entry 1141): the release of E_011, E_033 and E_037 goes ahead now
+without these document edits; they go into the NEXT release. Both files are DEV root files, so editing them changes
+the root-files fingerprint and needs `Make_Installable.bat INFRA` (committed) before `Make_Release.bat`; nothing is
+recalculated by it. The edits: `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` Appendix B (64 to 75 variants in 27 families,
+the three new families and their "Needs"), its header status and note on QA and PROD, its 1301 tests (1360 in the
+cloud), and the other small items batched in H-1 v98 section 6; `a_p_r_i_r_DEV/README.md`'s method count (24
+families). Each through the ordinary review; the owner's GO for the release as usual.
+Status: OPEN. Decision log entry 1141.
