@@ -24587,3 +24587,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `d644ebfdaf274e15a713a2653d3e4cd7b7ffd99e2fa3ef3d7fc47af4c0c399c5`); ratified as committed (RAT-153):
   H-1 v104 with section 6G (entries 1157 to 1165), section 8's item 0, the numbers. H-1 v104 is history.
 - Next numbers: EX_334 (Claude's); entry 1167; RAT-177; task T052.
+## 1167. 14 December 2026, 17:50 - R-039 BROUGHT FORWARD: CLAUDE'S PROPOSAL v0.1 FOR THE HELPER BATs
+
+- **The owner (17:42, not a directive):** bring R-039 forward for E_027's release; his preferences (scope and
+  location, flag and release with a manual Git pause, newest-by-name release with an override and reuse of an
+  unpacked release, --check/--show before Y/N, the QA copy's pair-message warning, the i5 software only, CALL and
+  stop at non-zero, exit 6 left visible, nothing deleted or retried, existing mechanisms reused); sequence: both
+  AIs agree, his approval, coding, focused review, first use.
+- **Written:** `exchange/Claude_R039_Helper_BATs_Proposal_v0_1_20261214.md` (Claude agrees with every preference;
+  details: `tar -C`, reuse after `Install_Release.bat --check`, `choice` pauses, standalone files).
+- Next: the reviewer's evaluation; the owner's approval; coding.
+- Next numbers: EX_334 (Claude's); entry 1168; RAT-177; task T052.

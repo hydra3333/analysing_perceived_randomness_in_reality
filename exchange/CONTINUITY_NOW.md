@@ -127,4 +127,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1167; RAT-177; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157; E_27 v0.1 1158; v0.2 1159; R-039 1160; E_27 v0.3 1161; RAT-176 1162; E_027 built 1163; code PASS 1164; DEV run 1165; H-1 v105 1166).
+Next: EX_334 (Claude's); entry 1168; RAT-177; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157; E_27 v0.1 1158; v0.2 1159; R-039 1160; E_27 v0.3 1161; RAT-176 1162; E_027 built 1163; code PASS 1164; DEV run 1165; H-1 v105 1166; R-039 proposal 1167).
