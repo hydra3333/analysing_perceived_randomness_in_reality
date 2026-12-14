@@ -10,8 +10,8 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 14 December 2026, 15:50 (entries 1116 to 1155: a new Claude chat took over; two batches released,
-E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30 families in every tree; H-1 v103).
+**Last updated:** 14 December 2026, 16:10 (entries 1116 to 1157: a new Claude chat took over; two batches released,
+E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30 families in every tree; the i5's PROD; H-1 v104).
 
 ## For the owner: NOW
 
@@ -20,7 +20,8 @@ E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30
   PROD, then QA copied from PROD's after-job backup (`both`, the one-off order of entry 1152), both clean, QA's job
   computing nothing. **All three trees hold the same 81 methods in 30 families.** Earlier today: E_011, E_033 and
   E_037 (entry 1143). **The i5-4670's own PROD** was then made by the same copy (`E:\a_p_r_i_r\a_p_r_i_r_PROD`,
-  entry 1156): 81 methods, clean. **Next, on your word:** the next batch of methods.
+  entry 1156): 81 methods, clean; Chrome there. **Next:** its first ordinary run after Oz Lotto's next draw
+  (paste it to Claude); on your word, the next batch of methods.
 - **How it got here (14 December):** your batch rule (two simplest methods while Fable is out, entry 1116); E_33 and
   E_11 jointly nominated (1117) and ratified (RAT-172, 1122); your standing rule that new methods never disturb
   existing ones (1119); E_037's parametric spline and P-spline (RAT-173, 1130); your pause point on E_033's cost
@@ -81,11 +82,11 @@ E_011, E_033 and E_037, then E_013, E_035 and E_072 with R-038; 81 methods in 30
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v103** (H-1 v102 with section 6E; ratified under RAT-153 as committed, entry 1155; on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v103.md`
-  (SHA-256 `32115bc245550a6efc699187082f037ec45086e19628bc02da2a2f22e4f79cbc`) and its blurb beside it
-  (SHA-256 `2f2d15971f9061e0d98c959dd056e217fc6d371154a6a9bc68f8d80da67979bd`).
-  H-1 v102 (entry 1144) and earlier are history.
+- **For Claude: H-1 v104** (H-1 v103 with section 6F; ratified under RAT-153 as committed, entry 1157; on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v104.md`
+  (SHA-256 `10292de04a725da83b920f24080cf4abe892d60a1d445e7e79d02795c88b4ae8`) and its blurb beside it
+  (SHA-256 `a5378a1ab5fe6b2c77419a4e8a31c2a38424544b16182f31c54b3192825f0e68`).
+  H-1 v103 (entry 1155) and earlier are history.
 - **For the reviewer: H-2 v92** (written by the reviewer, ratified as committed under RAT-153; on main at
   `7ec53ce`, recorded by Claude in entry 1155):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v92_20261214.md`
@@ -124,4 +125,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1157; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156).
+Next: EX_334 (Claude's); entry 1158; RAT-176; task T052 (released 1143; E_13, E_35, E_72 v0.1 and H-1 v102 1144; 1145 a hash fixed; v0.2 1146; v0.3 1147; RAT-175 1148; built 1149; accepted 1150; R-038 1151; release order 1152; DEV run 1153; released 1154; H-1 v103 1155; i5 PROD 1156; H-1 v104 1157).

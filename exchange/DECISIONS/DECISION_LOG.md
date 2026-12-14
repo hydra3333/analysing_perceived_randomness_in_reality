@@ -24481,3 +24481,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Powerball 1595 and Oz Lotto 1712.** From the next draw it fetches and computes on its own (its first fetch needs
   Chrome; Selenium's manager fetches the driver). No Scheduled Tasks yet (the owner's, later).
 - Next numbers: EX_334 (Claude's); entry 1157; RAT-176; task T052.
+## 1157. 14 December 2026, 16:10 - H-1 v104: CLAUDE'S HANDOVER WITH THE i5-4670's PROD; RECORDS UP TO DATE
+
+- **The owner (16:08):** "pls update your handover and related docs and tell chatgpt where we are up to so they
+  can update theirs". Chrome is installed and up to date on the i5 (16:07).
+- **Written:** `doc/HANDOVER/Claude_Primary_Handover_H1_v104.md`
+  (SHA-256 `10292de04a725da83b920f24080cf4abe892d60a1d445e7e79d02795c88b4ae8`) and its blurb
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v104_introductory_blurb.md`
+  (SHA-256 `a5378a1ab5fe6b2c77419a4e8a31c2a38424544b16182f31c54b3192825f0e68`); ratified as committed (RAT-153): H-1
+  v103 with section 6F (entries 1155, 1156: the i5-4670's PROD by a `both` copy; the settings written from the
+  example with its comments kept), section 8's item 0 and the numbers. H-1 v103 is history.
+- **Also current:** `exchange/CONTINUITY_NOW.md`; the roadmap and reminders unchanged since entry 1154.
+- Next: the i5 PROD's first ordinary run after Oz Lotto's next draw; the next batch of methods on the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1158; RAT-176; task T052.
