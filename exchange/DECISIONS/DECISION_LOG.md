@@ -25215,3 +25215,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Oz Lotto 408 and 405 (411 and 408 if DEV's results hold Oz Lotto 1713); every held report remade.
 - Next: the owner's DEV run and its log; then, on his word, the release (scripts 1, 2b, 3 and the i5's).
 - Next numbers: EX_334 (Claude's); entry 1201; RAT-179; task T052.
+## 1201. 15 December 2026, 21:55 - E_040: THE NATIVE DEV RUN AS PREDICTED; DEV THEN FETCHES OZ LOTTO 1713
+
+- **The owner's DEV run (pasted 21:52):** `git pull` to `2a88d36` (E_040's ten files and tests, the records);
+  `Backup.bat` (`DEV_3900X_20261215_213719_on_demand.zip`); `Run_Research.bat --no-update`, 21:40 to 21:47, exit 0.
+  **As predicted:** 89 methods; the three E_040 variants "not in the last record: worked as usual" in both games;
+  no REBUILD; 10 of 10 workers VERIFIED; Powerball 1047 forecasts, 1044 scores (through 1595); Oz Lotto 408, 405
+  (through 1712); every held report remade (13084 and 5241 files); `DEV_3900X_20261215_214500_after_job.zip`;
+  "The job finished."
+- **Native cost of E_040's first fill (summed calculation time):** Powerball 224.8 s (the coupled variants 0.26 s
+  a call on average, the own clock 0.12 s); Oz Lotto 48.6 s. About four and a half minutes in all, as estimated
+  (the second route's plain Python is most of it).
+- **Then the owner's own ordinary `Run_Research.bat` in DEV (21:48 to 21:51; the updater is his):** Powerball 24
+  overlapping draws matched, none added; **Oz Lotto 23 matched, added 1713**; Oz Lotto 89 forecasts and 89 scores,
+  the prevailing OV-1 now through 1713; `DEV_3900X_20261215_215013_after_job.zip`; "The job finished." DEV now
+  holds results through Powerball 1595 and Oz Lotto 1713.
+- Next: on the owner's word, the release of E_040 (script 1, 2b, 3 and the i5's), then both PRODs' ordinary runs
+  for Oz Lotto 1713 and the comparison of the two PCs.
+- Next numbers: EX_334 (Claude's); entry 1202; RAT-179; task T052.
