@@ -25418,9 +25418,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the law is plainly there (set-level evidence z from 6 to 28) yet the best seven numbers by its own exact
   chances gain 0.01% to 0.17%; the parity memories stay half set. Proposed joint position: on the list, last,
   with that reason recorded exactly; no new evaluation machinery.
-- **The draft:** `exchange/Claude_R040_Turn_3_Joint_List_Draft_20261216.md`, commit `e776d8a`, blob `1ede6199`, SHA-256
-  `6afb8776e3df52e03ede45f10de82a0ff568582bbd333e6c25026510f0b05101`; its checks in `exchange/CLAUDE_WEB_TOOLS/r040/`. On Fable. **Not yet joint:** the reviewer amends or
-  agrees; then the owner decides.
+- **The draft:** `exchange/Claude_R040_Turn_3_Joint_List_Draft_20261216.md`, commit `e776d8a`, blob `1ede6199`,
+  SHA-256 `6afb8776e3df52e03ede45f10de82a0ff568582bbd333e6c25026510f0b05101`; its checks in
+  `exchange/CLAUDE_WEB_TOOLS/r040/`. On Fable. **Not yet joint:** the reviewer amends or agrees; then the owner
+  decides.
 - **The proposed order:** 1 avalanche susceptibility (the reviewer's); 2 time's arrow (Claude's); 3 the fortunes
   of simple predictors (Claude's; a realisation of E_56); 4 reflection memory (the reviewer's; three lengths);
   5 record envelope (the reviewer's; per number); 6 growing surface (Claude's); 7 barrel echo (Claude's; a
