@@ -23,9 +23,9 @@ at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat 
 - **E_40 ratified (RAT-178, entry 1197) with the build GO:**
   `doc/Predictive_Randomness_E40_Method_Specification_v0_2.md` (pulse-coupled clocks, exact whole-number phases with
   symmetric rounding, three variants `E_040`, minimum 104). **Built in DEV** (code `cab34db`, tests `38bec74` and
-  `09cd913`; entries 1198, 1199). The reviewer's code review passed (its one test finding corrected); you accepted the
-  build; **DEV's run as predicted** (entry 1201; DEV then fetched Oz Lotto 1713). Next: the release. **Repulsive clocks kept as a
-  future lead (R-042),** for the priorities reconsideration after R-040.
+  `09cd913`; entries 1198, 1199). The reviewer's code review passed (its one test finding corrected); you accepted
+  the build; **DEV's run as predicted** (entry 1201; DEV then fetched Oz Lotto 1713). Next: the release. **Repulsive
+  clocks kept as a future lead (R-042),** for the priorities reconsideration after R-040.
 - **Research, your sequence of 15 December (entry 1179):** 1. **E_73**, the Outcome-Conditioned Pilot-Wave
   Path-Memory Field (a new provisional identity); 2. **E_40**, nonlinear phase maps as pulse-coupled clocks; 3.
   **R-040**, both AIs conceiving entirely new hypotheses; 4. priorities reconsidered. E_62 stays unselected (its
