@@ -107,7 +107,8 @@ def relax_by_stack(heights):
     """Topple a ring until every place is stable, one unstable place at a time (route 1); changes heights in place.
 
     heights: a list of whole numbers, one a place, for example [2, 3, 0, 1, 0].
-    Returns the number of topplings, for example 1 (heights becomes [3, 0, 1, 1, 0], then [0, 1, 1, 1, 1] and 2).
+    Returns the number of topplings, for example 2: place 1 topples ([3, 0, 1, 1, 0]), then place 0 topples, and
+    heights ends as [0, 1, 1, 1, 1].
     """
     size = len(heights)
     topplings = 0
