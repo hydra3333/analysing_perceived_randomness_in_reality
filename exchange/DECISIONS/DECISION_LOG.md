@@ -24705,3 +24705,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's concurrence or amendments; the owner's choice; then H-1 refreshed and a new Claude chat for
   the first specification.
 - Next numbers: EX_334 (Claude's); entry 1178; RAT-177; task T052.
+## 1178. 15 December 2026, 13:00 - E_73 (PROVISIONAL) FOR THE PATH-MEMORY FIELD; THE PAIR AND ITS ORDER, FOR THE OWNER
+
+- **The reviewer (relayed 12:37): concurrence on E_62 and E_40, then R-040, with four points.** (1) Claude's pure
+  path-memory field is not E_62 (R1 4.7.1a: E_62 repositions particles): the owner and the reviewer favour a new
+  provisional identity, **E_73 - Outcome-Conditioned Pilot-Wave Path-Memory Field**; E_62's reinjection kept,
+  perhaps combined with field feedback. (2) A single stationary cosine mode reduces to two decayed Fourier sums:
+  consider several interacting modes or a nonlinear response where meaningful; keep the simple form too. (3) E_40:
+  couplings must depend on the phases of both source and recipient (identical kicks with a fixed draw size reduce
+  to a recurrence-age clock); simultaneous kicks from a common pre-update state; emergent synchrony told apart from
+  that imposed by identical resets; no ring. (4) The fair null nests in the scoring law, not at zero coupling;
+  detectability informs, never gates; E_66, E_69 (not restricted to a study), E_64, E_68, E_34 and E_73 retained.
+- **Claude agrees with all four, and records E_73 as a provisional identity** (as entry 405's: a label, not an R2
+  amendment, not permission to build; the manual's "not built" list takes it at its next edit).
+- **Claude's recommendation, changed from entry 1177: E_73 first, then E_40; E_62 third, as reinjection WITH
+  E_73's field.** Reason: reinjection without field feedback is a recurrence hazard by absence age (once every
+  number has been drawn, a particle's place depends only on its own age), so E_62's distinct content needs the
+  field, which E_73 builds and tests first. E_73 would have two forms: the amplitude form with the ring's
+  dispersion (each mode k turning by alpha k^2 a draw, E_61's own mathematics: deposits spread and revive at
+  rotated places, the fractional revivals of a wave on a ring), linear in past draws; and the intensity form
+  (the squared modulus of the field), where past draws interfere with each other. E_40: Kuramoto-like coupling from
+  the drawn numbers' pre-reset phases, and a partial (not identical) reset, to be settled in its specification.
+- Next: the owner's choice of the pair and order, and his GO to specify; then H-1 refreshed and a new Claude chat.
+- Next numbers: EX_334 (Claude's); entry 1179; RAT-177; task T052.
