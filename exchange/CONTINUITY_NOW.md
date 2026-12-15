@@ -17,8 +17,8 @@ at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat 
 
 - **Now (entry 1185):** **E_73 ratified (RAT-177)**, `doc/Predictive_Randomness_E73_Method_Specification_v0_2.md`;
   **`E_073` built in DEV** (code `1fa694a`, tests `9233652`; entry 1186); the reviewer's PASS; **accepted by you, with
-  the GO for DEV's pull, backup and one job** (entry 1187). No install or run on your PC until you say so. A new Claude chat took over
-  at 1181.
+  the GO for DEV's pull, backup and one job** (entry 1187). No install or run on your PC until you say so. A new
+  Claude chat took over at 1181.
 - **Research, your sequence of 15 December (entry 1179):** 1. **E_73**, the Outcome-Conditioned Pilot-Wave
   Path-Memory Field (a new provisional identity); 2. **E_40**, nonlinear phase maps as pulse-coupled clocks; 3.
   **R-040**, both AIs conceiving entirely new hypotheses; 4. priorities reconsidered. E_62 stays unselected (its
