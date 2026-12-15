@@ -25487,3 +25487,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Recorded in:** `exchange/OWNER_REMINDERS.md` (R-044, the programme and where it stands), the roadmap's stage
   6, the continuity page. H-1 v111 is due at the next pause (the reviewer updates its priorities paper and H-2).
 - Next numbers: EX_334 (Claude's); entry 1212; RAT-180; task T052.
+## 1212. 16 December 2026, 02:06 - E_74 SPECIFICATION v0.1 (AVALANCHE SUSCEPTIBILITY), FOR REVIEW; H-2 v100
+
+- **The specification (on Fable, the owner's GO of entry 1211, item C):**
+  `exchange/Claude_E74_Method_Specification_v0_1_20261216.md`, commit `5ea6e81`, blob `c4a35e6e`, SHA-256
+  `729fc008ef510c575b59fed4516f5b994dae0e5f16a3464140709e9f1dd1952c`; its scratch and everything it printed in
+  `exchange/CLAUDE_WEB_TOOLS/e74/` (invented draws only). It authorises no code.
+- **The method:** a barrel's numbers on a ring; a grain on each drawn number's place; a place of three topples
+  (one grain to each neighbour, one lost); a number's score is the count of topplings one more grain there would
+  cause (in closed form: the length of the run of full places that holds it), with one strength learned from
+  every earlier draw, of either sign. **One variant, `AVALANCHE_PROBE_V1`, family `E_074` proposed; no settings
+  and no grid; minimum 104.** Whole numbers throughout: each score is one whole number over another, and the two
+  routes agree to the last bit (route 1: one grain at a time with a stack, probes by the closed form; route 2:
+  whole draws by parallel sweeps, probes by real toppling, its own sums at every earlier draw, and the lifetime
+  counts stabilised in one piece at the target).
+- **Six differences listed for the owner** (section 0A): the identity; one variant, the "full place" reference not
+  proposed (correlation 0.82 to 0.88 with the probe); exact ratios; the strength fitted from the accepted start;
+  the closed form as the forecast route; the one evidence refusal shown impossible for a legal real history.
+- **Invented draws:** fair hits at chance in all three barrels; chances moved by about 5% seen in the main
+  barrels (Powerball 1.51 against 1.40) and hardly in the ball barrel; about 15% plain everywhere; a world of hot
+  numbers not seen (as intended). Cost: 0.04 to 0.08 second a forecast by the slower route.
+- **The reviewer's early word (relayed 02:05):** it agrees the one-variant shape, both routes, the batch check at
+  the target, the exact strength, 104 and no grid; it asks that the specification define the behaviour at zero
+  accumulated variance, exact ties, and independent accumulation of the historical evidence (the batch check not
+  standing in for the earlier origins). All three are in v0.1 (sections 7, 3 and 5).
+- **The reviewer's records for RAT-179 (verified equal by Claude):** H-2 v100,
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v100_20261216.md`, commit `8915595`, blob `9249ffac`, SHA-256
+  `c00d86c7a407e0f0d4802013efd64e8c19bc1dc1bd2f6c6429e899c98baeedf3`; its blurb, commit `50b6833`, blob
+  `3775c0cb`, SHA-256 `abf3e231f91dffa0179b7c1d6a5bef7c0fc0307398f8649981382519029bc275`; its priorities paper,
+  section 0.15, commit `941f7d7`.
+- **Next:** the reviewer's review of v0.1; then the owner's ratification (RAT-180) and, separately, a build GO.
+  H-1 v111 is due (on Opus) while the review is out.
+- Next numbers: EX_334 (Claude's); entry 1213; RAT-180; task T052.

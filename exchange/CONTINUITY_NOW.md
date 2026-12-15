@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 01:57 (entries 1116 to 1211: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 02:06 (entries 1116 to 1212: seven families released on 14 December; E_73 and
 E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
 over from H-1 v107 at entry 1181).
 
@@ -21,8 +21,10 @@ over from H-1 v107 at entry 1181).
   selections, each step on its own GO (`exchange/OWNER_REMINDERS.md`, R-044, holds the list and where it stands):
   1 avalanche susceptibility; 2 time's arrow; 3 the fortunes of simple predictors; 4 reflection memory; 5 record
   envelope; 6 growing surface; 7 barrel echo; 8 ink and mass; 9 binary syndromes. You also permitted a family that
-  declares it to read the earlier draws of the same game's other barrel (for idea 7). **In hand: idea 1's
-  specification (your GO, on Fable);** then the reviewer's review, then your ratification. The papers:
+  declares it to read the earlier draws of the same game's other barrel (for idea 7). **In hand: idea 1, E_74
+  (avalanche susceptibility): specification v0.1 written (entry 1212;
+  `exchange/Claude_E74_Method_Specification_v0_1_20261216.md`; one variant, whole numbers throughout) and with
+  the reviewer;** then your ratification (RAT-180, six differences), then a separate build GO. The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
