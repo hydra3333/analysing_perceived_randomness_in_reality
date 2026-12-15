@@ -1,4 +1,5 @@
 E_40 specification v0.2: everything the scratch printed, 15 December 2026 (invented draws only; cloud, Python 3.13, numpy)
+(the antipode section re-run at RAT-178 with the reviewer's five-appearance orbit; every other section unchanged)
 
 AGREE: the definition (plain loops, Python whole numbers, math.fsum) against the fast route (numpy)
   PB main   OWN  : states equal 3/3, choice equal 3/3, worst score difference 6.94e-06 of the tolerance, closest two z^2 1.3e-01, least det/(trace/2)^2 1.00
@@ -70,6 +71,13 @@ ANTIPODE (the reviewer's counterexample, C01): an own clock of the Powerball mai
   after  20 identical later appearances: 290895 and 324720; apart by 33825 steps (0.0323 turn)
   after  40 identical later appearances: 290895 and 324720; apart by 33825 steps (0.0323 turn)
   after 100 identical later appearances: 290895 and 324720; apart by 33825 steps (0.0323 turn)
+  after 101 identical later appearances: 460020 and 1001221; apart by 507375 steps (0.4839 turn)
+  after 102 identical later appearances: 20295 and 290895; apart by 270600 steps (0.2581 turn)
+  after 103 identical later appearances: 324720 and 460020; apart by 135300 steps (0.1290 turn)
+  after 104 identical later appearances: 1001221 and 20295; apart by 67650 steps (0.0645 turn)
+  after 105 identical later appearances: 290895 and 324720; apart by 33825 steps (0.0323 turn)
+  after 106 identical later appearances: 460020 and 1001221; apart by 507375 steps (0.4839 turn)
+  from the 20th later appearance on, each history repeats the cycle of five [290895, 460020, 20295, 324720, 1001221]; the second runs two appearances behind the first: True (checked to the 110th); the cycle repeats: True
   by the fast route, in draw 2: the phase as the next draw meets it 290895
   by the fast route, not in draw 2: the phase as the next draw meets it 324720
   fair histories, PB main: an own-clock setting still differed at the end in 0 of 200 histories (0 clock-settings of 1200 that could differ)

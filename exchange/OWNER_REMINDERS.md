@@ -1072,3 +1072,16 @@ BATs (`exchange/OWNER_SCRIPTS/`, R-039); DEV's README count; **added 15 December
 `SUCCESS: this .venv has every required package, and they are consistent.` Root files:
 `Make_Installable.bat ALL INFRA` at the release that carries them; no result changes. Status:
 **DONE in DEV (entry 1188)**, with a guide to the helper BATs before section 1; to be released with E_073.
+
+## R-042  Repulsive pulse-coupled nonlinear clocks: a future variation of E_40 to develop (the owner's direction)
+
+15 December 2026 (entry 1197). The owner asked that repulsion be kept explicitly as an interesting variation to
+develop, not left as a remark in E_40's specification: drawn clocks push undrawn clocks away from their pre-draw
+phases (negative coupling). E_40's invented-history work found dispersed rather than synchronised phases and, for
+stronger repelling settings, a lasting dependence on an early changed draw: properties of the model, not evidence
+and not reasons to dismiss it. To compare with E_40's zero-coupling and attracting references; collective
+organisation, memory, and any predictive or inverse-predictive use; mixed attracting and repelling coupling is a
+related lead. The exact lattice and symmetric rounding are a natural start, not a constraint. The reviewer's
+priorities section 0.13 (`0f0a8a6`) holds its wording. **Consider it in the joint priorities reconsideration
+after R-040**; no rank, date, variant count or GO assigned; the normal gates apply; the three E_40 variants are
+unchanged. Status: OPEN (a research lead).

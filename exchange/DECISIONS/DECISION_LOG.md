@@ -25118,3 +25118,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's focused check of v0.2; the owner's ratification (RAT-178) and a separate build GO. Tonight:
   both PRODs' logs.
 - Next numbers: EX_334 (Claude's); entry 1197; RAT-178; task T052.
+## 1197. 15 December 2026, 18:40 - RAT-178: E_40 v0.2 RATIFIED WITH THE BUILD GO; REPULSION KEPT (R-042)
+
+- **The reviewer (relayed 18:28): PASS of v0.2** (blob `1820fb65`), C01 to C05 met; independently checked 1,218
+  rounding cases, the antipode convention, the three revised answers D, and the marginal inclusion probabilities
+  against exact enumeration of 56 sets. One nonblocking clarification: answer H's values at the 20th, 40th and
+  100th appearance are right, but **they are not resting states:** both clocks run round one exact cycle of five
+  appearances (101st 460020 / 1001221 ... 105th 290895 / 324720), so the difference persists for ever; and across
+  the antipode the reset separates nearly identical clocks by **nearly half a turn**, not a quarter. No change to
+  the algorithm; no further review cycle. Recommends RAT-178 with all seventeen differences and all three variants.
+  **Claude checked both (by tool):** the cycle 290895, 460020, 20295, 324720, 1001221 from the 20th appearance on,
+  the second history exactly two appearances behind the first (to the 110th); one step either side of the bottom
+  gives kept parts of about plus and minus a quarter turn.
+- **The owner's direction (relayed 18:28):** retain repulsive pulse-coupled nonlinear clocks explicitly as an
+  interesting future variation to develop (the reviewer's priorities section 0.13, `0f0a8a6`); put it in the
+  roadmap, the reminders and future handovers; consider it in the priorities reconsideration after R-040; no change
+  to the three E_40 variants or the sequence. Recorded as **R-042**.
+- **The owner (18:28): "once those small corrections are incorporated then E_40 is ratified to proceed to the
+  build." RAT-178:** v0.2 with its seventeen differences, the family `E_040`, `PCO_OWN_CLOCK_V1`,
+  `PCO_COUPLED_IDENTICAL_RESET_V1`, `PCO_COUPLED_HALF_RESET_V1`, minimum 104, symmetric whole-number rounding, and the
+  two corrections in the published text; **the GO to build** from the method template in DEV, with its tests (on
+  Opus: building is not design). No install or run on the owner's PC.
+- **Published:** `doc/Predictive_Randomness_E40_Method_Specification_v0_2.md` (SHA-256
+  `f01d1632f89db083b7752577296ba4bf5b3e4f1b13937a334ff750fff90af574`): the candidate with only its heading, section 2.2
+  item 2 and answer H changed. The scratch's "antipode" mode extended to the 110th appearance and its outputs
+  section re-run (`exchange/CLAUDE_WEB_TOOLS/e40/`; every other section unchanged).
+- **Claude's own record corrected:** entry 1196 said the fixture "rests at 290895 and 324720"; it does not (above).
+- Next: Claude builds E_040 (code, then tests); the reviewer's code review; then the owner's go for DEV's pull and one
+  job. Tonight: both PRODs' logs after Oz Lotto's draw.
+- Next numbers: EX_334 (Claude's); entry 1198; RAT-179; task T052.

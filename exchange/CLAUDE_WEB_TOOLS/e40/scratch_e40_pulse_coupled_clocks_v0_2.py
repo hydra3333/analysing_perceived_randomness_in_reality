@@ -688,8 +688,8 @@ def run_antipode():
     rate = rate_of(n, kb, (1, 1))
     pattern = [False, True] + [False, True] * 120
     other = [False, False] + [False, True] * 120
-    a = dict(own_clock_path(pattern, rate, 100))
-    b = dict(own_clock_path(other, rate, 100))
+    a = dict(own_clock_path(pattern, rate, 110))
+    b = dict(own_clock_path(other, rate, 110))
     print(f'  rate {rate}; after draw 2: {(dict(own_clock_path(pattern[:2] + [False, True], rate, 1)) or None)}')
     first = Clocks(n, kb, [((1, 1), (0, 1), (1, 2))])
     second = Clocks(n, kb, [((1, 1), (0, 1), (1, 2))])
@@ -698,10 +698,14 @@ def run_antipode():
         second.meet([0, 1, 2, 3, 4, 5, 6] if other[t] else [1, 2, 3, 4, 5, 6, 7])
     print(f'  after draw 2 (as draw 3 meets them): in draw 2: {int(first.phase[0][0])}; not in draw 2: '
           f'{int(second.phase[0][0])}')
-    for count in (1, 2, 5, 20, 40, 100):
+    for count in (1, 2, 5, 20, 40, 100, 101, 102, 103, 104, 105, 106):
         gap = abs(a[count] - b[count])
         print(f'  after {count:3d} identical later appearances: {a[count]} and {b[count]}; apart by '
               f'{min(gap, TURN - gap)} steps ({min(gap, TURN - gap) / TURN:.4f} turn)')
+    cycle = [a[c] for c in range(20, 25)]
+    print(f'  from the 20th later appearance on, each history repeats the cycle of five {cycle}; the second runs '
+          f'two appearances behind the first: {all(b[c] == a[c - 2] for c in range(3, 111))} (checked to the '
+          f'110th); the cycle repeats: {all(a[c] == a[c - 5] for c in range(25, 111))}')
     # the same by the whole barrel's fast route (the other numbers fill the draws)
     for label, plan in (('in draw 2', pattern), ('not in draw 2', other)):
         clocks = Clocks(n, kb, [((1, 1), (0, 1), (1, 2))])
