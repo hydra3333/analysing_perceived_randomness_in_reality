@@ -1,0 +1,122 @@
+== python scratch_e73_path_memory_field.py agree
+brute against both routes, T = 9 and 14 (choice, strength, every score):
+  PB_MAIN  STANDING  disagreements 0, worst error 1.8e-04 of the tolerance
+  PB_MAIN  FREE_AMP  disagreements 0, worst error 6.5e-05 of the tolerance
+  PB_MAIN  FREE_INT  disagreements 0, worst error 3.2e-04 of the tolerance
+  PB_BALL  STANDING  disagreements 0, worst error 4.6e-05 of the tolerance
+  PB_BALL  FREE_AMP  disagreements 0, worst error 1.8e-04 of the tolerance
+  PB_BALL  FREE_INT  disagreements 0, worst error 6.7e-05 of the tolerance
+  OZ_MAIN  STANDING  disagreements 0, worst error 3.7e-04 of the tolerance
+  OZ_MAIN  FREE_AMP  disagreements 0, worst error 1.3e-04 of the tolerance
+  OZ_MAIN  FREE_INT  disagreements 0, worst error 3.8e-04 of the tolerance
+route 1 against route 2 at real lengths (20 invented fair histories each):
+  PB_MAIN  T 452 STANDING  choice differs 0/20, worst score error 4.7e-04 of the tolerance, smallest gap between the best two z^2 1.8e-02
+  PB_MAIN  T 452 FREE_AMP  choice differs 0/20, worst score error 1.0e-03 of the tolerance, smallest gap between the best two z^2 1.8e-02
+  PB_MAIN  T 452 FREE_INT  choice differs 0/20, worst score error 4.6e-04 of the tolerance, smallest gap between the best two z^2 6.1e-03
+  PB_BALL  T 452 STANDING  choice differs 0/20, worst score error 1.9e-03 of the tolerance, smallest gap between the best two z^2 1.9e-02
+  PB_BALL  T 452 FREE_AMP  choice differs 0/20, worst score error 6.8e-04 of the tolerance, smallest gap between the best two z^2 6.5e-03
+  PB_BALL  T 452 FREE_INT  choice differs 0/20, worst score error 9.1e-04 of the tolerance, smallest gap between the best two z^2 7.9e-03
+  OZ_MAIN  T 239 STANDING  choice differs 0/20, worst score error 5.3e-04 of the tolerance, smallest gap between the best two z^2 5.6e-03
+  OZ_MAIN  T 239 FREE_AMP  choice differs 0/20, worst score error 5.6e-04 of the tolerance, smallest gap between the best two z^2 8.5e-03
+  OZ_MAIN  T 239 FREE_INT  choice differs 0/20, worst score error 4.5e-04 of the tolerance, smallest gap between the best two z^2 6.6e-04
+== python scratch_e73_path_memory_field.py answers
+Exact, for answer A (ball 1 every draw) with one standing mode, any h:
+  M 4: z^2 = 203.4883720930  strength = 0.678294573643  score of ball 1 = 2.034883720930018
+  M 16: z^2 = 192.9693019391  strength = 0.146156545331  score of ball 1 = 2.189681798543710
+  M 64: z^2 = 172.3328989926  strength = 0.052161594595  score of ball 1 = 2.647341699945424
+  175/86 = 2.034883720930233; 8750/43 = 203.4883720930
+Answer A: ball 1 every draw
+  STANDING  brute : chose h1 M4 (z^2 203.488372; next h1 M4 203.488372); strength 0.678294573643; balls 1, 2, 6, 11, 16: 2.034883720930 1.935289422693 0.000000000000 -2.034883720930 -0.000000000000
+  STANDING  modes : chose h1 M4 (z^2 203.488372; next h2 M4 203.488372); strength 0.678294573643; balls 1, 2, 6, 11, 16: 2.034883720930 1.935289422693 0.000000000000 -2.034883720930 -0.000000000000
+  STANDING  places: chose h1 M4 (z^2 203.488372; next h1 M4 203.488372); strength 0.678294573643; balls 1, 2, 6, 11, 16: 2.034883720930 1.935289422693 0.000000000000 -2.034883720930 -0.000000000000
+  FREE_AMP  brute : chose R- M4 (z^2 610.465116; next R- M16 578.907906); strength 0.678294573643; balls 1, 2, 6, 11, 16: 6.104651162790 4.777619575795 -2.034883720930 -2.034883720930 -2.034883720930
+  FREE_AMP  modes : chose R- M4 (z^2 610.465116; next R- M16 578.907906); strength 0.678294573643; balls 1, 2, 6, 11, 16: 6.104651162790 4.777619575795 -2.034883720930 -2.034883720930 -2.034883720930
+  FREE_AMP  places: chose R- M4 (z^2 610.465116; next R- M16 578.907906); strength 0.678294573643; balls 1, 2, 6, 11, 16: 6.104651162790 4.777619575795 -2.034883720930 -2.034883720930 -2.034883720930
+  FREE_INT  brute : chose R- M4 (z^2 1050.236265; next R128 M4 992.826418); strength 0.158304346524; balls 1, 2, 6, 11, 16: 10.685543390363 5.716681327715 -0.712369559358 -0.712369559358 -0.712369559358
+  FREE_INT  modes : chose R- M4 (z^2 1050.236265; next R128 M4 992.826418); strength 0.158304346524; balls 1, 2, 6, 11, 16: 10.685543390363 5.716681327715 -0.712369559358 -0.712369559358 -0.712369559358
+  FREE_INT  places: chose R- M4 (z^2 1050.236265; next R128 M4 992.826418); strength 0.158304346524; balls 1, 2, 6, 11, 16: 10.685543390363 5.716681327715 -0.712369559358 -0.712369559358 -0.712369559358
+Answer B: balls 1, 11 in turn, the newest 11
+  STANDING  brute : chose h2 M4 (z^2 203.488372; next h3 M4 203.484472); strength 0.678294573643; balls 1, 2, 6, 11, 16: 2.034883720930 1.646255511809 -2.034883720930 2.034883720930 -2.034883720930
+  STANDING  modes : chose h2 M4 (z^2 203.488372; next h1 M4 203.484472); strength 0.678294573643; balls 1, 2, 6, 11, 16: 2.034883720930 1.646255511809 -2.034883720930 2.034883720930 -2.034883720930
+  STANDING  places: chose h2 M4 (z^2 203.488372; next h1 M4 203.484472); strength 0.678294573643; balls 1, 2, 6, 11, 16: 2.034883720930 1.646255511809 -2.034883720930 2.034883720930 -2.034883720930
+  FREE_AMP  brute : chose R8 M4 (z^2 613.342380; next R2 M4 610.465116); strength -4.70306973382; balls 1, 2, 6, 11, 16: 5.934276320657 4.645766105812 -2.015601314494 -1.903073691668 -2.015601314494
+  FREE_AMP  modes : chose R8 M4 (z^2 613.342380; next R2 M4 610.465116); strength -4.70306973382; balls 1, 2, 6, 11, 16: 5.934276320657 4.645766105812 -2.015601314494 -1.903073691668 -2.015601314494
+  FREE_AMP  places: chose R8 M4 (z^2 613.342380; next R2 M4 610.465116); strength -4.70306973382; balls 1, 2, 6, 11, 16: 5.934276320657 4.645766105812 -2.015601314494 -1.903073691668 -2.015601314494
+  FREE_INT  brute : chose R12 M4 (z^2 1055.019129; next R8 M4 1053.851793); strength 7.21957603359; balls 1, 2, 6, 11, 16: 10.182477821850 4.593409799924 -1.131052575708 -1.821326145925 -1.131052575708
+  FREE_INT  modes : chose R12 M4 (z^2 1055.019129; next R8 M4 1053.851793); strength 7.21957603359; balls 1, 2, 6, 11, 16: 10.182477821850 4.593409799924 -1.131052575708 -1.821326145925 -1.131052575708
+  FREE_INT  places: chose R12 M4 (z^2 1055.019129; next R8 M4 1053.851793); strength 7.21957603359; balls 1, 2, 6, 11, 16: 10.182477821850 4.593409799924 -1.131052575708 -1.821326145925 -1.131052575708
+Answer C: balls 1, 6, 11, 16 in turn, the newest 16
+  STANDING  brute : chose h2 M4 (z^2 203.484472; next h2 M16 192.561818); strength -4.59057971014; balls 1, 2, 6, 11, 16: 1.967391304348 1.591652999803 -1.967391304348 1.967391304348 -1.967391304348
+  STANDING  modes : chose h2 M4 (z^2 203.484472; next h2 M16 192.561818); strength -4.59057971014; balls 1, 2, 6, 11, 16: 1.967391304348 1.591652999803 -1.967391304348 1.967391304348 -1.967391304348
+  STANDING  places: chose h2 M4 (z^2 203.484472; next h2 M16 192.561818); strength -4.59057971014; balls 1, 2, 6, 11, 16: 1.967391304348 1.591652999803 -1.967391304348 1.967391304348 -1.967391304348
+  FREE_AMP  brute : chose R4 M16 (z^2 353.057538; next R4 M64 331.896939); strength 0.289356890354; balls 1, 2, 6, 11, 16: 4.055392296083 3.114766362480 0.139841113658 -4.335074523399 0.139841113658
+  FREE_AMP  modes : chose R4 M16 (z^2 353.057538; next R4 M64 331.896939); strength 0.289356890354; balls 1, 2, 6, 11, 16: 4.055392296083 3.114766362480 0.139841113658 -4.335074523399 0.139841113658
+  FREE_AMP  places: chose R4 M16 (z^2 353.057538; next R4 M64 331.896939); strength 0.289356890354; balls 1, 2, 6, 11, 16: 4.055392296083 3.114766362480 0.139841113658 -4.335074523399 0.139841113658
+  FREE_INT  brute : chose R16 M16 (z^2 495.649202; next R16 M64 420.346622); strength 2.3600273774; balls 1, 2, 6, 11, 16: 4.691343037878 6.210177964645 -0.744958043318 -1.332868745132 -0.744958043318
+  FREE_INT  modes : chose R16 M16 (z^2 495.649202; next R16 M64 420.346622); strength 2.3600273774; balls 1, 2, 6, 11, 16: 4.691343037878 6.210177964645 -0.744958043318 -1.332868745132 -0.744958043318
+  FREE_INT  places: chose R16 M16 (z^2 495.649202; next R16 M64 420.346622); strength 2.3600273774; balls 1, 2, 6, 11, 16: 4.691343037878 6.210177964645 -0.744958043318 -1.332868745132 -0.744958043318
+== python scratch_e73_path_memory_field.py identities
+R2 lag 1 is the bump at the opposite place: True
+R2 lag 2, R4 lag 4, R8 lag 8 are the bump at its own place: True
+R4 lag 2, R8 lag 4 are the bump at the opposite place: True
+R4 lag 1: real part cos 2d, imaginary part -(cos d + cos 3d): True
+R4 lag 1 = (1-i)/2 of the bump at its place + (1+i)/2 of the bump opposite: True
+E_61 fitted wave = an undamped one-way deposit field: True
+fair draws PB_MAIN  STANDING : mean chosen |z| 1.75, 95th centile 2.78, strength negative 233/400, memories chosen [('M16', 90), ('M4', 165), ('M64', 145)]
+fair draws PB_MAIN  FREE_AMP : mean chosen |z| 2.28, 95th centile 3.13, strength negative 236/400, memories chosen [('M16', 116), ('M4', 115), ('M64', 169)]
+fair draws PB_MAIN  FREE_INT : mean chosen |z| 2.33, 95th centile 3.20, strength negative 187/400, memories chosen [('M16', 121), ('M4', 138), ('M64', 141)]
+fair draws PB_BALL  STANDING : mean chosen |z| 1.68, 95th centile 2.66, strength negative 225/400, memories chosen [('M16', 100), ('M4', 155), ('M64', 145)]
+fair draws PB_BALL  FREE_AMP : mean chosen |z| 2.25, 95th centile 2.97, strength negative 218/400, memories chosen [('M16', 138), ('M4', 98), ('M64', 164)]
+fair draws PB_BALL  FREE_INT : mean chosen |z| 2.32, 95th centile 3.10, strength negative 202/400, memories chosen [('M16', 123), ('M4', 117), ('M64', 160)]
+fair draws OZ_MAIN  STANDING : mean chosen |z| 1.71, 95th centile 2.68, strength negative 248/400, memories chosen [('M16', 113), ('M4', 150), ('M64', 137)]
+fair draws OZ_MAIN  FREE_AMP : mean chosen |z| 2.30, 95th centile 3.04, strength negative 228/400, memories chosen [('M16', 108), ('M4', 120), ('M64', 172)]
+fair draws OZ_MAIN  FREE_INT : mean chosen |z| 2.28, 95th centile 3.00, strength negative 196/400, memories chosen [('M16', 132), ('M4', 123), ('M64', 145)]
+== python scratch_e73_path_memory_field.py theory
+PB_MAIN  c n = 5.7647; tipping points at M 4, 16, 64: 0.1156, 0.0231, 0.0055
+PB_BALL  c n = 1.0000; tipping points at M 4, 16, 64: 0.6667, 0.1333, 0.0317
+OZ_MAIN  c n = 6.0870; tipping points at M 4, 16, 64: 0.1095, 0.0219, 0.0052
+standing world (h 1, M 16) at +0.5 of the tipping point: predicted swing 0.066
+standing world (h 1, M 16) at +0.8 of the tipping point: predicted swing 0.166
+standing world (h 1, M 16) at -1.0 of the tipping point: predicted swing 0.067
+a mode turning by phi a draw: the strength at which the map [p, r] -> rho diag(e^-i phi, e^+i phi) (I + g [[1, 1], [1, 1]]) [p, r],
+g = kappa c n / 4, first has an eigenvalue of size 1, as a multiple of the tipping point:
+  phi = 0.000 pi: 1.000
+  phi = 0.125 pi: 2.067
+  phi = 0.250 pi: 2.067
+  phi = 0.500 pi: 2.067
+  phi = 0.750 pi: 2.067
+  phi = 1.000 pi: 1.000
+the standing identity G = (1/rho^2 - 1) V / (c n) + |A_(T+1)|^2 / (2 rho^2) - sum |B_t|^2 / 2: 170.497346324 against 170.497346324
+fair draws, STANDING grid point h2 M16, 2000 histories: mean G / sd G -0.036; var G / mean V 0.998; G / sqrt(V): mean -0.123, sd 0.989; correlation of G and V +0.97
+fair draws, FREE_AMP grid point R6 M16, 2000 histories: mean G / sd G +0.031; var G / mean V 0.975; G / sqrt(V): mean -0.015, sd 0.983; correlation of G and V +0.90
+fair draws, FREE_INT grid point R6 M16, 2000 histories: mean G / sd G -0.021; var G / mean V 0.935; G / sqrt(V): mean -0.024, sd 0.961; correlation of G and V +0.03
+== python scratch_e73_path_memory_field.py cost
+PB_MAIN  T 452 STANDING   modes 0.004 s  places 0.011 s
+PB_MAIN  T 452 FREE_AMP   modes 0.005 s  places 0.037 s
+PB_MAIN  T 452 FREE_INT   modes 0.012 s  places 0.040 s
+PB_BALL  T 452 STANDING   modes 0.004 s  places 0.005 s
+PB_BALL  T 452 FREE_AMP   modes 0.005 s  places 0.013 s
+PB_BALL  T 452 FREE_INT   modes 0.010 s  places 0.016 s
+OZ_MAIN  T 239 STANDING   modes 0.002 s  places 0.008 s
+OZ_MAIN  T 239 FREE_AMP   modes 0.003 s  places 0.044 s
+OZ_MAIN  T 239 FREE_INT   modes 0.007 s  places 0.045 s
+== python scratch_e73_path_memory_field.py relations 200
+mean |rank correlation| of the scores, STANDING~FREE_AMP: 0.384
+mean |rank correlation| of the scores, FREE_AMP~FREE_INT: 0.257
+mean |rank correlation| of the scores, STANDING~FREE_INT: 0.235
+intensity against amplitude (R8, M16): constant mode kept 0.997, left out -0.030
+== python scratch_e73_path_memory_field.py worlds 500
+intensity world: rms of f under fair draws 50.895
+tipping point (M 16) 0.02313; 500 worlds a line; one forecast a world; fair draws give 1.400; standard error of a mean about 0.043
+fair draws                                   swing 0; STANDING hits 1.322 |z| 1.67 FREE_AMP hits 1.408 |z| 2.28 FREE_INT hits 1.398 |z| 2.35
+STANDING world, +0.5 of the tipping point    swing 0.068; STANDING hits 1.520 |z| 4.20 found 390 FREE_AMP hits 1.504 |z| 3.70 FREE_INT hits 1.372 |z| 2.38
+STANDING world, +0.8 of the tipping point    swing 0.198; STANDING hits 1.744 |z| 10.96 found 488 FREE_AMP hits 1.696 |z| 9.79 FREE_INT hits 1.446 |z| 3.14
+STANDING world, -1.0 of the tipping point    swing 0.066; STANDING hits 1.530 |z| 4.21 found 368 FREE_AMP hits 1.374 |z| 3.27 FREE_INT hits 1.342 |z| 2.34
+FREE_AMP world, +0.5 of the tipping point    swing 0.093; STANDING hits 1.434 |z| 1.72 FREE_AMP hits 1.508 |z| 5.29 found 443 FREE_INT hits 1.300 |z| 2.39
+FREE_AMP world, +0.8 of the tipping point    swing 0.232; STANDING hits 1.430 |z| 2.69 FREE_AMP hits 1.850 |z| 12.69 found 495 FREE_INT hits 1.390 |z| 2.59
+FREE_AMP world, -1.0 of the tipping point    swing 0.108; STANDING hits 1.408 |z| 1.79 FREE_AMP hits 1.608 |z| 6.30 found 475 FREE_INT hits 1.420 |z| 2.40
+FREE_INT world, kappa +0.0020                swing 0.102; STANDING hits 1.356 |z| 1.74 FREE_AMP hits 1.366 |z| 2.28 FREE_INT hits 1.642 |z| 6.79 found 493
+FREE_INT world, kappa +0.0039                swing 0.189; STANDING hits 1.474 |z| 2.43 FREE_AMP hits 1.474 |z| 2.71 FREE_INT hits 1.852 |z| 13.19 found 500
+FREE_INT world, kappa -0.0039                swing 0.193; STANDING hits 1.414 |z| 1.74 FREE_AMP hits 1.450 |z| 2.30 FREE_INT hits 1.674 |z| 10.34 found 500
+== python scratch_e73_path_memory_field.py fair 3000
+fair draws, 3000 worlds, standard error 0.018: STANDING 1.408, FREE_AMP 1.438, FREE_INT 1.397

@@ -10,13 +10,14 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 15 December 2026, 13:50 (entries 1116 to 1181: seven families released on 14 December; four trees
+**Last updated:** 15 December 2026, 14:31 (entries 1116 to 1182: seven families released on 14 December; four trees
 at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat has taken over from H-1 v107).
 
 ## For the owner: NOW
 
-- **Now (entry 1181):** the new Claude chat has taken over from H-1 v107. Switch it to **Fable (High)** and give it
-  your GO to specify E_73 when you are ready. Nothing else is authorised.
+- **Now (entry 1182):** E_73's specification v0.1 is written (three variants; nine differences for you in its
+  section 0A): `exchange/Claude_E73_Method_Specification_v0_1_20261215.md`. It is with the reviewer; then v0.2, your
+  ratification (RAT-177) and a separate build GO. Nothing else is authorised. A new Claude chat took over at 1181.
 - **Research, your sequence of 15 December (entry 1179):** 1. **E_73**, the Outcome-Conditioned Pilot-Wave
   Path-Memory Field (a new provisional identity); 2. **E_40**, nonlinear phase maps as pulse-coupled clocks; 3.
   **R-040**, both AIs conceiving entirely new hypotheses; 4. priorities reconsidered. E_62 stays unselected (its
@@ -85,19 +86,19 @@ at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat 
   (SHA-256 `63f525cbc3ab0ded4dab7e28cf25a49b3e7429d1b8d8347f9a675bfc9e3b009c`) and its blurb beside it
   (SHA-256 `5123eb9c47ec8785c55395920ac60497dc500426f552ab9829b2e604efa350ca`).
   H-1 v106 (entry 1172) and earlier are history.
-- **For the reviewer: H-2 v96, or its later one when published** (written by the reviewer, ratified as committed
-  under RAT-153; recorded by Claude in entry 1180):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v96_20261214.md`
-  (SHA-256 `700b8a6d53ab68fa190d9de7596afa3faed91f1f7baa740f57f7eb96c2a67ffa`) and its blurb beside it
-  (SHA-256 `68080fe7ea17f9c8aa61f94e6830c8c4014b2291e649bba88de9a5a6671bbf68`).
-  H-2 v95 and earlier are history, kept unchanged.
+- **For the reviewer: H-2 v97, or its later one when published** (written by the reviewer, ratified as committed
+  under RAT-153; recorded by Claude in entry 1182):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v97_20261215.md`
+  (SHA-256 `9e2534edf7201cb184cb450933f67073b2da3fdb4933d646f0a14fd58a7b2bc7`) and its blurb beside it
+  (SHA-256 `5c67b9d83fd4e393574e4076863003c3bead527228a62656d6fcffb84bf60d86`).
+  H-2 v96 and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entries 705 and 712), until the owner
   changes it.
 - Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v96 at this writing). It reads each commit from GitHub and runs
+- A ChatGPT chat working from its own H-2 (v97 at this writing). It reads each commit from GitHub and runs
   nothing; its reviews are static, checked by its own scratch calculations. It commits its own papers to `exchange/`
   and its H-2 files to `doc/HANDOVER/`; never edit its files. On 14 and 15 December it passed every specification
   and code review put to it (RAT-172 to RAT-176, R-038, R-039's BATs) and agreed the E_73, E_40, R-040 sequence.
@@ -123,4 +124,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1182; RAT-177; task T052.
+Next: EX_334 (Claude's); entry 1183; RAT-177; task T052.

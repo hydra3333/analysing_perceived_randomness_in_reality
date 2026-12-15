@@ -24801,3 +24801,41 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the owner switches to Fable and pastes a blurb from the previous Claude chat; both PRODs' runs after Oz
   Lotto's draw of 15 December; the reviewer's H-2 refreshed past entry 1173 before it reviews E_73.
 - Next numbers: EX_334 (Claude's); entry 1182; RAT-177; task T052.
+## 1182. 15 December 2026, 14:31 - THE OWNER'S GO TO SPECIFY E_73; SPECIFICATION v0.1 WRITTEN (FABLE)
+
+- **The owner (13:57): "go please".** The GO to specify E_73, v0.1, on Fable (High). Before it he relayed the
+  reviewer's H-2 v97 (`4edc64f`, blurb `8f0c8ae`, priorities section 0.10 `a43975a`), current through entry 1181,
+  with its points for E_73: signed modes explicit; exact revivals not ruled out for a finite set of modes; the
+  constant mode, the normalisation and the fit defined together; an independent parameter choice. All taken in.
+  **Also his word (14:00):** in what Claude gives him to read he prefers the concise to long prose; he will ask.
+- **Written:** `exchange/Claude_E73_Method_Specification_v0_1_20261215.md`
+  (SHA-256 `fc909f98e3a9e7aa70b613ead51cd35dc3a45c10690a218b86b0ec278ab98ab9`), from the method template, with its list
+  of nine differences (section 0A). Scratch, invented draws only:
+  `exchange/CLAUDE_WEB_TOOLS/e73/scratch_e73_path_memory_field.py` and what it printed,
+  `exchange/CLAUDE_WEB_TOOLS/e73/scratch_e73_outputs_20261215.txt`. No real draw was read. No code; no GO beyond it.
+- **What it proposes:** family E_073, three variants (names for the owner): `DBB_PATH_MEMORY_STANDING_V1` (one
+  standing mode of 1, 2, 3: the reference), `DBB_PATH_MEMORY_WAVE_AMP_V1` (modes 1 to 3 as a free wave spreading
+  both ways, the height read) and `DBB_PATH_MEMORY_WAVE_INT_V1` (the same field, its squared size read, the
+  constant mode left out). Memories of 4, 16, 64 draws; no spreading or a revival time of 2 to 128 draws; at least
+  104 earlier draws. Each setting is judged by first-order evidence built forward through the history (`G^2 / V`,
+  each draw scored on a field made from the draws before it); the score is the estimated log-weight `(G / V) f`,
+  so the strength's sign is fitted and the fair null nests at strength 0. Floats, with the tolerance of E_13,
+  E_35, E_37 and E_72; route 1 in mode space, route 2 in position space, the direct double sum as the tests'
+  definition; a declared tie band for the choice.
+- **Found while specifying (all on invented draws; suggestive):** (1) E_61's score is, term by term, an undamped
+  one-way ripple field: the notes' "fitted and not outcome-driven" is corrected, and the relationship disclosed;
+  (2) entry 1181's two points settled as proposals: the wave spreads both ways (the notes' one-way kernel kept
+  as a later lead), and the intensity form leaves the constant mode out (kept in: rank correlation 0.997 with the
+  amplitude form; out: about 0); (3) a tipping point: if draws fed their own field, a strength above
+  `2 / ((M - 1) c n)` would make a persistent hot arc; the invented standing worlds' swings matched the first-order
+  prediction (0.066, 0.166, 0.067 against 0.068, 0.198, 0.066); (4) for the standing form the evidence `G` is an
+  identity in the field's energy, so `G / sqrt(V)` is skewed and leans negative under fair draws (disclosed);
+  (5) detectability: a field moving chances by about 6 to 9 per cent gives about 1.5 to 1.6 hits against 1.4 and
+  the true settings found in at least three invented worlds in four; (6) cost under 0.06 s a barrel a forecast in
+  the cloud, both routes.
+- **Recorded:** the reviewer's handover in force is H-2 v97 (SHA-256 `9e2534edf7201cb1...`, blurb
+  `5c67b9d83fd4e393...`); the continuity page points to it.
+- **Still owed:** H-1 v108 (the stale lines of entry 1181, with a section for entries 1181 and 1182), Opus work.
+- Next: the reviewer's review of v0.1; v0.2 on Fable; the owner's ratification (RAT-177) with the differences; a
+  separate build GO. Tonight: both PRODs' runs after Oz Lotto's draw.
+- Next numbers: EX_334 (Claude's); entry 1183; RAT-177; task T052.
