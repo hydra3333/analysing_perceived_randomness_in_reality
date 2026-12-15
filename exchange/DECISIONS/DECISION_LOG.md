@@ -25203,3 +25203,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (expected: 89 methods; Powerball 1047 forecasts and 1044 scores; Oz Lotto 408 and 405 if DEV's history is
   unchanged, 411 and 408 if it holds Oz Lotto 1713 by then; no REBUILD).
 - Next numbers: EX_334 (Claude's); entry 1200; RAT-179; task T052.
+## 1200. 15 December 2026, 21:38 - E_040: THE REVIEWER'S FINAL PASS; THE OWNER ACCEPTS THE BUILD; DEV-RUN GO
+
+- **The reviewer (relayed 21:36): E40-B01 FINAL PASS.** Commit `09cd913` and the test blob `538b5d2e` checked; the
+  four revised tests satisfactory; the core blob `73deabb6` unchanged; finding closed; **no outstanding review
+  finding.** Recommends the owner's acceptance of the RAT-178 build and all three variants, and a separate GO for
+  the native DEV run; expected counts agreed; no REBUILD and no INFRA flag.
+- **The owner (21:36): "if ok with you, go for dev run".** Claude agrees: the build is accepted, with the GO for
+  DEV's pull, backup and one job (`Run_Research.bat --no-update`). Expected: 89 methods; the three E_040 variants
+  "not in the last record: worked as usual" in both games; no REBUILD; Powerball 1047 forecasts and 1044 scores;
+  Oz Lotto 408 and 405 (411 and 408 if DEV's results hold Oz Lotto 1713); every held report remade.
+- Next: the owner's DEV run and its log; then, on his word, the release (scripts 1, 2b, 3 and the i5's).
+- Next numbers: EX_334 (Claude's); entry 1201; RAT-179; task T052.
