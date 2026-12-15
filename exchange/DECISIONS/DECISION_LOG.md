@@ -25233,3 +25233,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: on the owner's word, the release of E_040 (script 1, 2b, 3 and the i5's), then both PRODs' ordinary runs
   for Oz Lotto 1713 and the comparison of the two PCs.
 - Next numbers: EX_334 (Claude's); entry 1202; RAT-179; task T052.
+## 1202. 15 December 2026, 22:05 - E_040 RELEASED ON THE 3900X; ITS PROD FETCHES OZ LOTTO 1713; QA COPIED FROM PROD
+
+- **Script 1 (owner, 21:53):** pull to `31ad2b0`; `ALL INFRA` flagged only E_040's three variants, the other 86 and
+  the infrastructure "already flagged, unchanged" (engine `1aa985112c27`, updater `643fb965d5b3`, reporting
+  `27c95da6a476`, root files `66864d45c25f`, installer `0db4dad36e62`); the owner's flag commit `b2912b3` (six files);
+  `RELEASE_3900X_20261215_215358.zip`, 89 methods, 0 retired.
+- **Script 2b (21:54 to 21:56):** plan: no infrastructure file, three variants added;
+  `PROD_3900X_20261215_215430_before_install.zip`; PROD's job without fetching: Powerball 1047 forecasts and 1044
+  scores, Oz Lotto 408 and 405 (as DEV); E_040's summed time 224.1 s and 47.6 s (as DEV's within a second);
+  `PROD_3900X_20261215_215655_after_job.zip`; "INSTALL COMPLETED ... clean".
+- **PROD's ordinary `Run_Research.bat` (21:57 to 21:59, the owner's):** Powerball 24 overlapping draws matched, none
+  added; **Oz Lotto 23 matched, 1713 added**; Oz Lotto 89 forecasts and 89 scores; **the first prevailing OV-1 line
+  of PROD's Oz Lotto, for 1713** (E_073 and E_040 count in it from its start);
+  `PROD_3900X_20261215_215918_after_job.zip`.
+  (DEV's prevailing series began earlier, so its score after 1713 is not comparable with PROD's.)
+- **Script 3 (22:00 to 22:02):** from `PROD_3900X_20261215_215918_after_job.zip`: both pairs accepted (Powerball
+  through 1595, Oz Lotto through 1713, checked by QA's `.venv`); `QA_3900X_20261215_220032_before_copy_of_both.zip`;
+  QA's job 0 forecasts, 0 scores, 0 series files, its prevailing OV-1 line for 1713 equal to PROD's;
+  `QA_3900X_20261215_220235_after_job.zip`; "COPY COMPLETED ... clean".
+- **The 3900X's DEV, QA and PROD hold 89 methods in 33 families**, results through Powerball 1595 and Oz Lotto 1713.
+- Next: the i5's PROD (`3_Update_PROD_I4670.bat` with `RELEASE_3900X_20261215_215358.zip`, then its ordinary run
+  for Oz Lotto 1713); then the comparison of the two PCs.
+- Next numbers: EX_334 (Claude's); entry 1203; RAT-179; task T052.
