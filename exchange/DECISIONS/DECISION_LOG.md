@@ -24682,3 +24682,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: both PRODs' ordinary runs after Oz Lotto's draw on 15 December (the i5's first fetch; a cross-PC
   comparison); then the joint re-choice of the top two far-out candidates (Fable from about midday 15 December).
 - Next numbers: EX_334 (Claude's); entry 1177; RAT-177; task T052.
+## 1177. 15 December 2026, 12:50 - THE TOP TWO FAR-OUT CANDIDATES: CLAUDE'S INDEPENDENT NOMINATIONS (FABLE)
+
+- **The owner (12:30):** the selection discussion in this chat (now on Fable), then concur; a new Claude chat when
+  the first specification begins, after Claude refreshes its handover and prompts him.
+- **The reviewer's nominations (relayed 12:24):** E_62, E_40, E_66, E_69, E_64; pair E_62 and E_40; E_68 kept apart.
+- **Claude's own, formed from R1 v0.4, R2 v0.5, entry 405's E_63 to E_71 and what is installed, before weighing the
+  reviewer's:** 1. E_62; 2. E_40; 3. E_68's study build (ratified RAT-127, a different kind of evidence, only its
+  forward-test start to reset); 4. E_66 (a natural torus exists for 35 = 5 x 7 and 20 = 4 x 5, none for 47); 5.
+  E_52 (a deterministic reservoir) or E_69 as a study only. E_64 low (a numerical refinement of the hidden-place
+  form already deferred under E_61).
+- **Claude's condition on the pair (the same two as the reviewer's):** their simplest forms are twins ("the state
+  resets when a number is drawn, then advances") and each can collapse into built methods, as E_61's hidden-place
+  form collapsed into E_58: a plain reinjection is a recurrence hazard by absence age on a shared clock (E_17, E_19
+  with E_58's rhythm). So they are to be designed apart: **E_62 as feedback through the shared field** (each draw
+  writes a decaying wave into the field at the drawn numbers' places, the waves interfere, the field guides the
+  next draw: the "path memory" of walking-droplet pilot waves, Couder and Fort) and **E_40 as each number's own
+  nonlinear clock with phase resets and pulse coupling** (drawn numbers kick the others' phases: mode-locking and
+  emergent synchrony, no ring geometry; it takes in E_21's question). Both: few parameters, a deterministic state
+  given the earlier draws, fitted on earlier draws only, two independent routes feasible, no shared code, a table
+  of what strength of effect could be seen. Mathematical analogies only; a null is the expected result.
+- Next: the reviewer's concurrence or amendments; the owner's choice; then H-1 refreshed and a new Claude chat for
+  the first specification.
+- Next numbers: EX_334 (Claude's); entry 1178; RAT-177; task T052.
