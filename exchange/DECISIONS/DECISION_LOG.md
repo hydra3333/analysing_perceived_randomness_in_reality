@@ -25050,3 +25050,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: tonight, both PRODs' logs after Oz Lotto's draw (1713) and the cross-PC comparison; then E_40 on the owner's
   GO (Fable).
 - Next numbers: EX_334 (Claude's); entry 1194; RAT-178; task T052.
+## 1194. 15 December 2026, 17:27 - H-2 v98 RECORDED; THE OWNER'S GO FOR E_40's SPECIFICATION (FABLE)
+
+- **The reviewer (owner relay, 17:24): H-2 v98** `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v98_20261215.md`
+  (`4a960f0`, blob `7824c66e`, SHA-256 `f0d035b736b27779f0e4398554c8a8a2128ac553a1492bf8a65ac10adaaef2a9`) and its
+  blurb (`8246a03`, blob `9cdc2a1d`, SHA-256 `b21235da57d306e20d130e80b307c838969dce2c16a1a9b5e38cf1ab00741b7c`),
+  current through entry 1193; **both hashes and blobs checked by Claude: equal.** Priorities section 0.12
+  (`775ddf0`). H-1 v109's SHA-256 confirmed by the reviewer.
+- **Tonight's comparison, agreed:** identical accepted histories and fingerprints; scores, status, ranks and ties,
+  TOP and WORST, evaluation and OV-1 measures over all 86 methods; exact quantities exact, floats within each
+  method's tolerance, any ranking difference named separately; provenance and timing apart. E_073's chosen settings
+  are not stored: not to be inferred from scores. No new tooling unless a discrepancy warrants it.
+- **The owner (17:24): "GO for E_40's specification on Fable (High)".** Claude is on Fable. The GO is for the
+  specification only: no code, no run on his PC.
+- Next: E_40's specification v0.1; the reviewer's review; tonight both PRODs' logs.
+- Next numbers: EX_334 (Claude's); entry 1195; RAT-178; task T052.

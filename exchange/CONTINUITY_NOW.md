@@ -89,11 +89,11 @@ at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat 
   (SHA-256 `d4661d3aceec596d0dd9773c6ef018125fb6f631f990cd25ccb3cfc567177298`) and its blurb beside it
   (SHA-256 `87c52f613e0a711d4f4dd8a3ce70924d66fb70a0f68aaac956dccc9b7f43adab`).
   H-1 v108 (entry 1183) and earlier are history.
-- **For the reviewer: H-2 v97, or its later one when published (H-2 v98 asked for, entry 1193)** (written by the
-  reviewer, ratified as committed under RAT-153; recorded by Claude in entry 1182):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v97_20261215.md`
-  (SHA-256 `9e2534edf7201cb184cb450933f67073b2da3fdb4933d646f0a14fd58a7b2bc7`) and its blurb beside it
-  (SHA-256 `5c67b9d83fd4e393574e4076863003c3bead527228a62656d6fcffb84bf60d86`).
+- **For the reviewer: H-2 v98, or its later one when published** (written by the reviewer, ratified as committed
+  under RAT-153; recorded by Claude in entry 1194):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v98_20261215.md`
+  (SHA-256 `f0d035b736b27779f0e4398554c8a8a2128ac553a1492bf8a65ac10adaaef2a9`) and its blurb beside it
+  (SHA-256 `b21235da57d306e20d130e80b307c838969dce2c16a1a9b5e38cf1ab00741b7c`).
   H-2 v96 and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entries 705 and 712), until the owner
   changes it.
