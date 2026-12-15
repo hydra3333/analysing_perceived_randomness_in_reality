@@ -1,0 +1,23 @@
+{
+  "family": "E_074",
+  "variant": "AVALANCHE_PROBE_V1",
+  "title": "E_74 - Avalanche Susceptibility (a sandpile on the ring of labels)",
+  "description": "Variant AVALANCHE_PROBE_V1: the barrel's numbers on a ring in label order (the lowest beside the highest); each earlier draw drops one grain on each drawn number's place; a place of three or more grains topples, one grain to each neighbour and one lost; a number's probe is the count of topplings one more grain at its place would cause (the length of the run of full places that holds it); one strength kappa = G/V, fitted over every earlier draw from the accepted start, of either sign; score = kappa times the probe less the barrel's mean probe, an exact ratio of whole numbers; its fixed settings are the AVALANCHE_PROBE_V1 line of E_074/variants.py; the calculation is E_074/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_074/__init__.py",
+    "E_074/core_v1.py",
+    "E_074/variants.py"
+  ]
+}
