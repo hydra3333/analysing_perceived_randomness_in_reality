@@ -7,7 +7,7 @@
 
 ## 0. Evolving priorities - owner direction, 15 December 2026
 
-**Read 0.10 first for the live selection.** Sections 1-6 below preserve the original 25 November
+**Read 0.12 first for current status, 0.10 for selection and 0.11 for software resources.** Sections 1-6 below preserve the original 25 November
 discussion draft and its historical counts and nominations; they are not the current
 installation status or a newly approved development sequence.
 
@@ -357,6 +357,27 @@ Rule1119, normal owner ratification, exact environment and release
 process continue to apply. No premature infrastructure work or
 security campaign; assess specific candidates when scientifically useful.
 
+
+### 0.12 LIVE - E073 released; E40 next, 15 December 2026 (1185-1193)
+
+Supersedes the installation and authority status of 0.10. All four
+trees now 86 variants / 32 families, PB1595/OZ1712, release
+RELEASE_3900X_20261215_170226. E073 RAT177 ratified and built,
+independent code review PASS91465e0, native DEV acceptance1189,
+R041 documentation released with it. No outstanding accepted method
+release. Tonight both PRODs' ordinary runs after OZ1713 (i5 first
+independent fetch); cross-PC scientific comparison pending.
+Next E40 on Fable, only on owner's separate specification GO; then
+R040, then joint reconsideration. No E40 GO recorded through1193.
+See H2v98 section6BU, H1v109 section6K and selection notes.
+All three E073 variants retained: standing reference, two-way
+dispersive amplitude and intensity. Directional multi-mode field,
+nonlinear field evolution, other modes/readouts and reciprocal E62
+particle reinjection remain leads, not authorised work.
+Retain 0.11 software-resource/security/licensing direction in full;
+research possibilities must not be artificially restricted by the
+currently installed libraries. No external adoption authorised.
+R035 mandatory postponed; Phase E/Scheduled Tasks deferred.
 
 ## 1. Purpose and context
 
