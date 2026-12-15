@@ -10,15 +10,15 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 15 December 2026, 16:52 (entries 1116 to 1188: seven families released on 14 December; four trees
+**Last updated:** 15 December 2026, 17:18 (entries 1116 to 1192: seven families released on 14 December; four trees
 at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat has taken over from H-1 v107).
 
 ## For the owner: NOW
 
 - **Now (entry 1185):** **E_73 ratified (RAT-177)**, `doc/Predictive_Randomness_E73_Method_Specification_v0_2.md`;
   **`E_073` built in DEV** (code `1fa694a`, tests `9233652`; entry 1186); the reviewer's PASS; **accepted by you, with
-  the GO for DEV's pull, backup and one job** (entry 1187); **R-041's manual edits made in DEV** (entry 1188), for
-  the same release. No install or run on your PC until you say so. A new
+  the GO for DEV's pull, backup and one job** (entry 1187); R-041's manual edits (1188, 1190); **E_073 and R-041
+  released into all four trees** (RELEASE_3900X_20261215_170226; entries 1191, 1192). A new
   Claude chat took over at 1181.
 - **Research, your sequence of 15 December (entry 1179):** 1. **E_73**, the Outcome-Conditioned Pilot-Wave
   Path-Memory Field (a new provisional identity); 2. **E_40**, nonlinear phase maps as pulse-coupled clocks; 3.
@@ -33,9 +33,9 @@ at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat 
 - **The system:** DEV (`E:\...\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`), QA (`G:\a_p_r_i_r_QA`) and
   PROD (`G:\a_p_r_i_r_PROD`) on the 3900X, backups in `T:\a_p_r_i_r_backups\<TREE>`; the i5-4670's PROD
   (`E:\a_p_r_i_r\a_p_r_i_r_PROD`, PC name I4670, made by a copy, entry 1156). QA and both PRODs run
-  `RELEASE_3900X_20261214_184742` (engine `1aa985112c27`), Python 3.15.3; **all four trees hold 83 methods in 31
+  `RELEASE_3900X_20261215_170226` (engine `1aa985112c27`), Python 3.15.3; **all four trees hold 86 methods in 32
   families**; results through Powerball 1595 and Oz Lotto 1712. The operations manual is edition 4
-  (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`; R-041 done in DEV, entry 1188, not yet released).
+  (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`; R-041 released, with a guide to the helper BATs before section 1).
 - **Your PC:** nothing is in progress and nothing is authorised. After each draw, each PROD's `Run_Research.bat` as
   usual (QA's and DEV's when you wish).
 - **The design in force:** the one integrated design, RAT-163, amended by RAT-164 to RAT-171 (the index

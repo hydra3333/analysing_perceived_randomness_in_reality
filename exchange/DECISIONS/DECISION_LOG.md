@@ -25020,3 +25020,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The 3900X's DEV, QA and PROD hold 86 methods in 32 families** (RELEASE_3900X_20261215_170226). R-041 released.
 - Next: the i5's PROD by `3_Update_PROD_I4670.bat`; then, after Oz Lotto's draw tonight, both PRODs' ordinary runs.
 - Next numbers: EX_334 (Claude's); entry 1192; RAT-178; task T052.
+## 1192. 15 December 2026, 17:18 - THE i5's PROD UPDATED: ALL FOUR TREES HOLD 86 METHODS IN 32 FAMILIES
+
+- **The owner's `3_Update_PROD_I4670.bat` (17:11 to 17:16):** the same plan as the 3900X's PROD (one
+  infrastructure file, the engine the same, three E_073 variants added);
+  `PROD_I4670_20261215_171129_before_install.zip`; the job without fetching on 4 workers (not placed: one cache
+  group): Powerball 1047 forecasts, 1044 scores (through 1595); Oz Lotto 408 and 405 (through 1712), as the 3900X;
+  `PROD_I4670_20261215_171553_after_job.zip`; "INSTALL COMPLETED ... clean". E_073's summed calculation time:
+  Powerball 105.0 s, Oz Lotto 30.0 s (about 1.5 and 2 times the 3900X's).
+- **All four trees (DEV, QA and PROD on the 3900X, the i5's PROD) hold 86 methods in 32 families**; QA and both
+  PRODs run RELEASE_3900X_20261215_170226. The prevailing OV-1 of QA and both PRODs still starts at Powerball 1596
+  and Oz Lotto 1713 ("no line yet").
+- Next: after Oz Lotto's draw tonight, both PRODs' ordinary `Run_Research.bat`; Claude compares the two PCs (all 86
+  methods, E_073 included).
+- Next numbers: EX_334 (Claude's); entry 1193; RAT-178; task T052.
