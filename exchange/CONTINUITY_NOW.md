@@ -10,14 +10,14 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 15 December 2026, 15:21 (entries 1116 to 1185: seven families released on 14 December; four trees
+**Last updated:** 15 December 2026, 15:46 (entries 1116 to 1186: seven families released on 14 December; four trees
 at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat has taken over from H-1 v107).
 
 ## For the owner: NOW
 
 - **Now (entry 1185):** **E_73 ratified (RAT-177)**, `doc/Predictive_Randomness_E73_Method_Specification_v0_2.md`;
-  your build GO given: Claude builds `E_073` (three variants) in DEV with its tests, on Opus, for the reviewer's code
-  review. No install or run on your PC until you say so. A new Claude chat took over at 1181.
+  **`E_073` built in DEV** (code `1fa694a`, tests `9233652`; entry 1186), with the reviewer for code review. Then your
+  go for DEV's pull, backup and one job. No install or run on your PC until you say so. A new Claude chat took over at 1181.
 - **Research, your sequence of 15 December (entry 1179):** 1. **E_73**, the Outcome-Conditioned Pilot-Wave
   Path-Memory Field (a new provisional identity); 2. **E_40**, nonlinear phase maps as pulse-coupled clocks; 3.
   **R-040**, both AIs conceiving entirely new hypotheses; 4. priorities reconsidered. E_62 stays unselected (its
@@ -125,4 +125,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1186; RAT-178; task T052.
+Next: EX_334 (Claude's); entry 1187; RAT-178; task T052.

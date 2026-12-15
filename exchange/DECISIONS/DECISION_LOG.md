@@ -24910,3 +24910,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: Claude builds E_073 (code, then tests), committed in pieces; the reviewer's code review; then the owner's go
   for DEV's pull and one ordinary job.
 - Next numbers: EX_334 (Claude's); entry 1186; RAT-178; task T052.
+## 1186. 15 December 2026, 15:46 - E_073 BUILT IN DEV (RAT-177, OPUS); FOR THE REVIEWER'S CODE REVIEW
+
+- **Code `1fa694a`:** `a_p_r_i_r_DEV/src/methods/E_073/` (`__init__.py`, `core_v1.py`, `variants.py`, the variant
+  folders `DBB_PATH_MEMORY_STANDING_V1`, `DBB_PATH_MEMORY_WAVE_AMP_V1`, `DBB_PATH_MEMORY_WAVE_INT_V1`), made from the
+  template: route 1 `scores_by_modes` (two complex amplitudes a grid point and mode), route 2 `scores_by_places`
+  (the n field values moved by an explicit circulant), sharing only the grid, the places and the choice rule
+  (`_choose`: the floor `V <= 1e-12` passed over, the band 1e-9, the grid's order); verify within max(1e-9 relative,
+  1e-12), route 2's MethodFailed as ValueError. numpy only; no shared helper; nothing existing changed (rule 1119).
+- **Tests `9233652`:** `a_p_r_i_r_DEV/tests/test_research_method_E_073.py`, 15 tests: K1 to K4 and the grids;
+  answers A, B, C by both routes (choice, strength, scores) and A's exact hand answer; scores equal in the
+  mathematics compared within the tolerance only; both routes against the definition written as plain loops (rings
+  of 35, 20 and 47, 9 and 12 draws) and against each other at 452 and 239 draws; an earlier change changes the
+  scores; the choice rule itself (band, grid order, sign, floor); answer D and the reviewer's fixture refused by both
+  routes, a mixed history forecast; the public minimum 103/104 for each variant and game; verify's refusals; the
+  variants, the constants and the template's interface check (PASS for all three).
+- **15 planted faults, all caught** (section 8's list, the position route's sum of places included). One, the band
+  left out, was not caught at first (answer A's tie came out exact in floating point): two direct tests of the
+  choice rule were added, and every fault was planted again.
+- **Checks (cloud, Python 3.13):** pyflakes clean; the file-form checker over every file of `a_p_r_i_r_DEV`, 0
+  faults; 86 variants in 32 families found, no problems; the five infrastructure fingerprints unchanged (no INFRA
+  flag needed). **The whole suite: 1408 tests, 2 failures, 5 skipped (785 s).** The two failures
+  (`test_research_job_under_lock` Ctrl+C wait; `test_research_worker_placement` Ctrl+C placement) came from Claude's
+  launch of the suite in the background, where the shell starts Python with SIGINT ignored; both pass when run in
+  the foreground. Neither touches E_073.
+- **Cost (cloud, invented draws, real lengths), route 1 / route 2 a barrel a target:** Powerball main 0.006/0.015,
+  0.007/0.058, 0.017/0.066 s (standing, wave amplitude, wave intensity); the Powerball barrel 0.005 to 0.019 s; Oz
+  Lotto 0.003/0.010, 0.003/0.054, 0.009/0.045 s. A first fill of all three, about 100 worker-seconds.
+- **Predicted DEV run counts (with `--no-update`, DEV through Powerball 1595 and Oz Lotto 1712):** Powerball 1047
+  forecasts and 1044 scores; Oz Lotto 408 forecasts and 405 scores (349 and 136 targets a variant). If DEV holds Oz
+  Lotto 1713 by then, Oz Lotto's 409 and 408.
+- Next: the reviewer's code review; then the owner's go for DEV's pull, `Backup.bat` and `Run_Research.bat
+  --no-update`; a release later, on his GO (R-041's manual edits with it).
+- Next numbers: EX_334 (Claude's); entry 1187; RAT-178; task T052.
