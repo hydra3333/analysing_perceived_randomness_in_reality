@@ -1,0 +1,55 @@
+KNOWN ANSWERS
+  A. the reviewer's fixture, heights (2,2,0,2,0): probes closed [2, 2, 0, 1, 0] toppled [2, 2, 0, 1, 0] (wanted 2 2 0 1 0)
+  B. the exception, heights (2,2,2,2,1): [5, 5, 5, 5, 0] [5, 5, 5, 5, 0] (wanted 5 5 5 5 0); and (2,2,2,2,0): [4, 4, 4, 4, 0] [4, 4, 4, 4, 0] (wanted 4 4 4 4 0)
+  C. every site full, heights (2,2,2): [3, 3, 3] [3, 3, 3] (wanted 3 3 3)
+  D. closed form against toppling, every stable state of rings of 3 to 9 sites: 250938 of 250938 probes
+     heights [0, 0, 0, 0, 0] probes [0, 0, 0, 0, 0] then the draw [0, 1]
+     heights [1, 1, 0, 0, 0] probes [0, 0, 0, 0, 0] then the draw [0, 1]
+     heights [2, 2, 0, 0, 0] probes [2, 2, 0, 0, 0] then the draw [1, 3]
+     heights [0, 1, 1, 1, 1] probes [0, 0, 0, 0, 0] then the draw [2, 3]
+  E. ring of 5, two a draw, four draws: heights at the target [0, 1, 2, 2, 1], E = 2, W = 24; scores ['-2/9', '-2/9', '1/3', '1/3', '-2/9'] (wanted -2/9 -2/9 1/3 1/3 -2/9); route 2 equal: True
+  F. the reviewer's order fixture: forward [1, 2, 1, 1, 1] reversed [1, 2, 1, 1, 1] the counts at once [1, 2, 1, 1, 1] (wanted 1 2 1 1 1)
+  G. five draws that share no number (every height 1, every probe 0): refused: no earlier draw at which the probes differed
+     the latest draw count at which W first became positive, 2000 invented histories a barrel: [5, 17, 5] (bounds by the pigeonhole: 7, 22, 8 earlier draws)
+THE TWO ROUTES
+  Powerball main: heights and the two sums equal in 12 of 12 invented histories; scores equal to the last bit in 12 of 12
+  Powerball ball: heights and the two sums equal in 12 of 12 invented histories; scores equal to the last bit in 12 of 12
+  Oz Lotto main: heights and the two sums equal in 12 of 12 invented histories; scores equal to the last bit in 12 of 12
+  toy ring of 5, 2 a draw: the routes agree (scores, or both refuse) in 300 of 300 short histories
+  toy ring of 6, 1 a draw: the routes agree (scores, or both refuse) in 300 of 300 short histories
+  toy ring of 7, 3 a draw: the routes agree (scores, or both refuse) in 300 of 300 short histories
+SYMMETRY AND WHAT THE STATE DEPENDS ON
+  labels turned round the ring: scores turn with them in 40 of 40; ring mirrored: 40 of 40
+  labels shuffled at random (the ring broken): the set of scores differs in 40 of 40
+  the same draws in another order: heights at the target equal in 40 of 40; scores equal in 0 of 40 (the strength depends on the path)
+  Powerball main: one number of the fifth draw altered: 9% of the heights at the target differ (in 30 of 30 histories at least one)
+  Powerball ball: one number of the fifth draw altered: 18% of the heights at the target differ (in 30 of 30 histories at least one)
+  Oz Lotto main: one number of the fifth draw altered: 10% of the heights at the target differ (in 30 of 30 histories at least one)
+FAIR DRAWS (hits of the top and worst lists; the evidence z at the end)
+  Powerball main: top 1.3976, worst 1.3957 (chance 1.4000; standard error 0.0035); z mean -0.13, sd 1.02; sites full 0.46; probes of nought 0.54; distinct probe values 4.1
+  Powerball ball: top 0.0491, worst 0.0505 (chance 0.0500; standard error 0.0009); z mean +0.06, sd 0.92; sites full 0.45; probes of nought 0.55; distinct probe values 3.5
+  Oz Lotto main: top 1.0446, worst 1.0436 (chance 1.0426; standard error 0.0055); z mean -0.06, sd 1.03; sites full 0.45; probes of nought 0.55; distinct probe values 4.3
+INVENTED WORLDS (every draw drawn exactly from a product-weight law; they inform and never gate)
+  Powerball main, its own law, strength +0.05 a toppling: true chances moved by 5.2% (sd across numbers); top 1.507, worst 1.358 (chance 1.400); z +3.2; sign of the fitted strength right in 100% of 40
+  Powerball main, its own law, strength -0.05 a toppling: true chances moved by 5.6% (sd across numbers); top 1.448, worst 1.277 (chance 1.400); z -3.7; sign of the fitted strength right in 100% of 40
+  Powerball main, its own law, strength +0.15 a toppling: true chances moved by 14.7% (sd across numbers); top 1.761, worst 1.244 (chance 1.400); z +10.1; sign of the fitted strength right in 100% of 40
+  Powerball main, its own law, strength -0.15 a toppling: true chances moved by 17.5% (sd across numbers); top 1.597, worst 1.000 (chance 1.400); z -12.1; sign of the fitted strength right in 100% of 40
+  Powerball main, hot numbers (a fifth of them, weight e^0.3): true chances moved by 10.4% (sd across numbers); top 1.414, worst 1.393 (chance 1.400); z -0.0; sign of the fitted strength right in not applicable
+  Powerball ball, its own law, strength +0.05 a toppling: true chances moved by 5.7% (sd across numbers); top 0.051, worst 0.049 (chance 0.050); z +1.6; sign of the fitted strength right in 98% of 40
+  Powerball ball, its own law, strength -0.05 a toppling: true chances moved by 6.3% (sd across numbers); top 0.049, worst 0.049 (chance 0.050); z -1.2; sign of the fitted strength right in 80% of 40
+  Powerball ball, its own law, strength +0.15 a toppling: true chances moved by 16.4% (sd across numbers); top 0.065, worst 0.043 (chance 0.050); z +3.9; sign of the fitted strength right in 100% of 40
+  Powerball ball, its own law, strength -0.15 a toppling: true chances moved by 22.1% (sd across numbers); top 0.060, worst 0.033 (chance 0.050); z -5.1; sign of the fitted strength right in 100% of 40
+  Powerball ball, hot numbers (a fifth of them, weight e^0.3): true chances moved by 13.1% (sd across numbers); top 0.049, worst 0.050 (chance 0.050); z -0.1; sign of the fitted strength right in not applicable
+  Oz Lotto main, its own law, strength +0.05 a toppling: true chances moved by 5.5% (sd across numbers); top 1.147, worst 1.004 (chance 1.043); z +2.4; sign of the fitted strength right in 98% of 40
+  Oz Lotto main, its own law, strength -0.05 a toppling: true chances moved by 6.0% (sd across numbers); top 1.095, worst 0.925 (chance 1.043); z -2.8; sign of the fitted strength right in 100% of 40
+  Oz Lotto main, its own law, strength +0.15 a toppling: true chances moved by 15.6% (sd across numbers); top 1.369, worst 0.924 (chance 1.043); z +7.2; sign of the fitted strength right in 100% of 40
+  Oz Lotto main, its own law, strength -0.15 a toppling: true chances moved by 20.1% (sd across numbers); top 1.220, worst 0.661 (chance 1.043); z -9.1; sign of the fitted strength right in 100% of 40
+  Oz Lotto main, hot numbers (a fifth of them, weight e^0.3): true chances moved by 10.9% (sd across numbers); top 1.035, worst 1.027 (chance 1.043); z -0.4; sign of the fitted strength right in not applicable
+THE FULL-SITE REFERENCE (not proposed as a variant): how close is "is the site full" to the probe?
+  Powerball main: correlation of the probe with the full-site flag, 200 invented histories: mean 0.84 (least 0.63)
+  Powerball ball: correlation of the probe with the full-site flag, 200 invented histories: mean 0.88 (least 0.71)
+  Oz Lotto main: correlation of the probe with the full-site flag, 200 invented histories: mean 0.82 (least 0.62)
+COST (this workspace; one forecast of one barrel at full length)
+  Powerball main: route 1 0.008 s; route 2 0.087 s; 349 targets in a first fill
+  Powerball ball: route 1 0.003 s; route 2 0.042 s; 349 targets in a first fill
+  Oz Lotto main: route 1 0.006 s; route 2 0.071 s; 136 targets in a first fill
