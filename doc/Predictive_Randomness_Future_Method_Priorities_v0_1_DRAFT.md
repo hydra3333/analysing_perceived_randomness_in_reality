@@ -7,7 +7,7 @@
 
 ## 0. Evolving priorities - owner direction, 15 December 2026
 
-**Read 0.13 for the repulsion lead, 0.12 for release status, 0.10 for selection and 0.11 for software resources.** Sections 1-6 below preserve the original 25 November
+**Read 0.14 first for current status and R040 process, 0.13 for R042, 0.10 for selection and 0.11 for software resources.** Sections 1-6 below preserve the original 25 November
 discussion draft and its historical counts and nominations; they are not the current
 installation status or a newly approved development sequence.
 
@@ -358,7 +358,7 @@ process continue to apply. No premature infrastructure work or
 security campaign; assess specific candidates when scientifically useful.
 
 
-### 0.12 LIVE - E073 released; E40 next, 15 December 2026 (1185-1193)
+### 0.12 HISTORICAL - E073 released; E40 next, 15 December 2026 (1185-1193)
 
 Supersedes the installation and authority status of 0.10. All four
 trees now 86 variants / 32 families, PB1595/OZ1712, release
@@ -407,6 +407,55 @@ variants. Normal specification/review/ratification/build gates,
 rule1119, fair null and strict N-1 apply; synthetic findings inform,
 never gate. Preserve this lead in the next handover and ask Claude
 to record it in the roadmap/reminders as appropriate.
+
+### 0.14 LIVE - E40 released, R040 next (15 December 2026, through1204)
+
+All four trees 89 variants / 33 families, PB1595/OZ1713.
+QA and both PRODs RELEASE_3900X_20261215_215358. E40 RAT178
+all three variants accepted and released; E40-B01 test finding
+closed. No new infrastructure/dependency change. First independent
+i5 fetch successful. Both PRODs and copied QA first prevailing
+OZ1713 OV-1 0.993940071450 to all 12 printed places; counts match.
+This is an aggregate smoke check, not proof of individual score,
+rank or file equivalence. No discrepancy currently justifies new
+tooling; same check on PB1596. DEV prevailing start differs.
+R041 done; R042 open (0.13), explicitly reconsider after R040.
+
+R040 process: owner wants coordinated turns with minimal relay
+and brief summaries. Agree Claude entry1204 proposal with no
+extra approval gates. Turn1 each independently writes up to five
+one-page hypotheses; commit before reading other's paper, never
+inspect the other's draft/commit contents until both commits named.
+Public GitHub is not access-controlled sealing: procedural
+independence. Include hypothesis, disciplinary source and citations
+where used, concise mathematics, lawful next-target N-1 forecast,
+independent verification, fair null, distinctions from installed
+33 families/catalogue/R042, rough cost. No real lottery results.
+Turn2 each challenges the other's paper independently, sharpen or
+merge only after independent proposals frozen. Turn3 Claude drafts
+small ranked joint shortlist with reasons, open questions,
+recommendation marks and differences; reviewer amends/agrees.
+Owner alone chooses future specification GO; then reconsider
+priorities including R042. End each turn with done (paper/commit),
+2-3 main points, next (who/what), owner decision or none.
+Do not treat selection as build authority. No new dependency GO.
+
+Additional shared discussion leads retained, not preselected R040
+ideas: anti-prediction/anti-correlation/anti-synchronisation,
+avoidance and destructive interference; conditional coincidence
+and adverse timing relative to a defined chance model; Monty Hall
+information-conditioned probabilities and selective elimination,
+historical information versus present state, and information loss
+from combining differently informed predictors. These are
+inspiration, not evidence that draws or everyday events depart
+from chance. Distinguish repulsive dynamics from inverse ranking.
+The owner's preferences: let mathematics determine software;
+use reputable libraries for established mathematical grunt work
+or independent cross-checks where justified, subject to 0.11.
+Potential oscillator-trajectory topology (persistent homology)
+remains a related lead, not a prescribed R040 choice.
+Keep all earlier candidates, no premature reprioritisation.
+R035 mandatory postponed, Phase E/Scheduled Tasks deferred.
 
 ## 1. Purpose and context
 
