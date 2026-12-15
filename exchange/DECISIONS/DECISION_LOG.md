@@ -25462,3 +25462,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - After his decision: Claude updates the roadmap, continuity, reminders and H-1; the reviewer its priorities paper
   and H-2.
 - Next numbers: EX_334 (Claude's); entry 1211; RAT-179; task T052.
+## 1211. 16 December 2026, 01:57 - RAT-179: THE OWNER ADOPTS THE R-040 PROGRAMME (NINE IDEAS, IN ORDER); GO FOR IDEA 1's SPECIFICATION
+
+- **The owner (01:55): "agree with your recommendations A(i), B(i), C GO".** Put to him with the list, its six
+  differences and the options (entry 1210). **RAT-179.**
+- **A(i), the programme:** the joint ordered list is adopted and is worked through one idea at a time, ahead of
+  the earlier selections, every usual gate kept (specification, review, ratification, build GO, code review,
+  native run GO, release), each on its own GO; he may pause it, reorder it or call the priorities reconsideration
+  at any time. The list: 1 avalanche susceptibility; 2 time's arrow; 3 the fortunes of simple predictors (a
+  realisation of E_56); 4 reflection memory (three lengths of product); 5 record envelope (per number); 6 growing
+  surface; 7 barrel echo (a realisation of E_67); 8 ink and mass; 9 binary syndromes. Every earlier candidate is
+  kept, R-042 included; step 4 of his sequence of 15 December (entry 1179) waits. R-040 itself is done.
+- **B(i), reading across the two Powerball barrels:** permitted for a family that declares it: the other barrel
+  of the same game only, draws strictly before the target only, each barrel still forecast and scored separately
+  as now. Games are never pooled; Oz Lotto's supplementaries stay with the evaluator; no existing method or
+  result changes; rule 1119 stands. Method-facing N-1 isolation is untouched.
+- **C, GO for the specification of idea 1 (avalanche susceptibility), on Fable.** The specification only: its
+  review, ratification, build and every later step, and every later idea, need their own GO.
+- **D, for information (his, from a web search; its summary cited The Lott's page on its lottery balls, a video
+  and an encyclopaedia page):** Australian Powerball draws use Smartplay Halogen II draw machines made by
+  Smartplay International, with solid polymer foam balls fitted with RFID tags. **Not verified by Claude,** which
+  has not opened the sources: The Lott's website is a lottery website, which Claude never contacts. It bears on
+  idea 8 only, whose covariates stay unverified proxies; nothing in it changes the list.
+- **Recorded in:** `exchange/OWNER_REMINDERS.md` (R-044, the programme and where it stands), the roadmap's stage
+  6, the continuity page. H-1 v111 is due at the next pause (the reviewer updates its priorities paper and H-2).
+- Next numbers: EX_334 (Claude's); entry 1212; RAT-180; task T052.

@@ -1093,3 +1093,28 @@ variants in 32 families (they were brought up to date for E_073 at R-041, before
 (three variants, needs 104), take E_40 off the "Catalogued, not built" list, and correct the counts to 89 and 33.
 A root-files change (an INFRA flag; no result changes): **with the next suitable release, not one of its own** (the
 reviewer's advice, agreed). Status: OPEN.
+
+## R-044  The R-040 programme: nine new hypotheses, worked through in order (RAT-179)
+
+16 December 2026 (entries 1205 to 1211). R-040 (cross-disciplinary hypothesis discovery by both AIs, by turns) is
+done. The owner adopted the joint ordered list **ahead of the earlier selections**, one idea at a time, every
+usual gate kept and each step on its own GO; he may pause it, reorder it or call the priorities reconsideration
+(with R-042) at any time. Every earlier candidate is kept. The joint list and its reasons:
+`exchange/Claude_R040_Turn_3_Joint_List_Draft_20261216.md` with the reviewer's agreement
+`exchange/ChatGPT_R040_Turn_3_Joint_List_Review_20261216.md`; the ideas themselves in the two turn 1 papers and
+the two turn 2 challenges beside them (`exchange/*R040*`).
+
+1. **Avalanche susceptibility** (the reviewer's): a sandpile on the ring of labels; a number's score is the
+   cascade one more grain would cause. **Specification GO given (entry 1211); in hand.**
+2. **Time's arrow** (Claude's): the circulation of appearances between consecutive draws; its dominant vortex.
+3. **The fortunes of simple predictors** (Claude's; a realisation of E_56): follow or fade a predictor's run.
+4. **Reflection memory** (the reviewer's): ordered products of reflections; the last two, a middle length, all.
+5. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
+6. **Growing surface** (Claude's): the squared local slope of the counts on the ring, with its linear reference.
+7. **Barrel echo** (Claude's; a realisation of E_67): Powerball only; reads the other barrel's earlier draws, as
+   the owner permitted for a family that declares it (entry 1211, B).
+8. **Ink and mass** (Claude's): a fixed tilt on the printed number's digits and ink (unverified proxies).
+9. **Binary syndromes** (the reviewer's): a parity law on whole sets; very limited sensitivity of the ranking in
+   the typical states tested; last.
+
+Status: OPEN (idea 1 in specification; ideas 2 to 9 waiting, each for its own GO).

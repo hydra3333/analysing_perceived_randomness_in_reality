@@ -10,27 +10,21 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 01:45 (entries 1116 to 1210: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 01:57 (entries 1116 to 1211: seven families released on 14 December; E_73 and
 E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
 over from H-1 v107 at entry 1181).
 
 ## For the owner: NOW
 
-- **Now (entry 1205): R-040, cross-disciplinary hypothesis discovery by both AIs, by turns** (your word of 15
-  December, 22:19 and 22:24): turn 1, each AI's up to five one-page ideas, written independently (neither reads
-  the other's until both are committed and named); turn 2, each challenges the other's; turn 3, a joint shortlist
-  drafted by Claude and amended or agreed by the reviewer; **then you decide** which, if any, go to specification.
-  Each AI ends its turn with a short summary for you. On Fable. No code and nothing on your PC. **Turn 1 done by
-  both** (Claude's `exchange/Claude_R040_Turn_1_Ideas_20261216.md`, five ideas, entry 1206; the reviewer's
-  `exchange/ChatGPT_R040_Turn_1_Ideas_20261216.md`, `62c6b97`, four ideas). **Turn 2 done by both** (entry 1208:
-  `exchange/Claude_R040_Turn_2_Challenge_20261216.md`, `241f69f`; `exchange/ChatGPT_R040_Turn_2_Challenge_20261216.md`,
-  `3b8dc9d`): all nine ideas sound; Claude would hold one of the reviewer's (CG3, untestable in a main barrel) and
-  offers sharpenings of two; the reviewer retains all five of Claude's, with corrections accepted. **Turn 3 drafted
-  (entry 1209):** `exchange/Claude_R040_Turn_3_Joint_List_Draft_20261216.md`, one ordered list of all nine ideas
-  (your lean, entry 1207), with six differences listed. **Agreed by the reviewer (entry 1210, `f2ab5f9`): the
-  joint list awaits your decision:** A the programme; B may a family read across the two Powerball barrels;
-  C a GO for the first specification (avalanche susceptibility); D, for information, what you know of the
-  actual balls and machines. Both AIs recommend A(i), B(i), C GO.
+- **Now (entry 1211, RAT-179): the R-040 programme.** R-040 is done (turns 1 to 3, entries 1205 to 1210) and you
+  adopted its joint ordered list of nine new hypotheses, to be worked through one at a time ahead of the earlier
+  selections, each step on its own GO (`exchange/OWNER_REMINDERS.md`, R-044, holds the list and where it stands):
+  1 avalanche susceptibility; 2 time's arrow; 3 the fortunes of simple predictors; 4 reflection memory; 5 record
+  envelope; 6 growing surface; 7 barrel echo; 8 ink and mass; 9 binary syndromes. You also permitted a family that
+  declares it to read the earlier draws of the same game's other barrel (for idea 7). **In hand: idea 1's
+  specification (your GO, on Fable);** then the reviewer's review, then your ratification. The papers:
+  `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
+  reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
   manual edits released; E_40 ratified (RAT-178), built as `E_040` and released (entries 1194 to 1203); both PRODs
   fetched Oz Lotto 1713 (the i5's first fetch) and agree exactly on its combined prevailing score, 0.993940071450.
@@ -39,8 +33,8 @@ over from H-1 v107 at entry 1181).
   E_040's lines go in with the next suitable release, not one of their own (the reviewer's advice, agreed).
 - **Powerball 1596 (Thursday):** after each PROD's ordinary run, the first prevailing OV-1 line of Powerball should
   read the same on both PCs (the same check as Oz Lotto 1713's).
-- **Your sequence of 15 December (entry 1179):** 1. E_73 (done); 2. E_40 (done); 3. **R-040 (now)**; 4. priorities
-  reconsidered (with R-042). E_62 stays unselected; every other candidate retained. Your preference (entry 1174):
+- **Your sequence of 15 December (entry 1179):** 1. E_73 (done); 2. E_40 (done); 3. R-040 (done); 4. priorities
+  reconsidered (with R-042): waits behind the R-040 programme unless you call it. E_62 stays unselected; every other candidate retained. Your preference (entry 1174):
   imaginative, far-out hypotheses, rigorously tested.
 - **Released on 14 December:** E_011, E_033, E_037 (entry 1143); E_013, E_035, E_072 with R-038 (1154); E_027
   (1171, 1173), with your helper BATs (`exchange/OWNER_SCRIPTS/`, R-039 done).
