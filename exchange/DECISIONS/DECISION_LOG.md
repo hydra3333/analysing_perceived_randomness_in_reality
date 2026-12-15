@@ -24943,3 +24943,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's code review; then the owner's go for DEV's pull, `Backup.bat` and `Run_Research.bat
   --no-update`; a release later, on his GO (R-041's manual edits with it).
 - Next numbers: EX_334 (Claude's); entry 1187; RAT-178; task T052.
+## 1187. 15 December 2026, 16:35 - E_073 CODE REVIEW PASS; THE OWNER ACCEPTS; GO FOR THE DEV RUN
+
+- **The reviewer:** `exchange/ChatGPT_RAT177_E073_Code_Review_20261215.md` (`91465e0`): PASS for all three variants
+  (both routes, grid, fitting, floor, minimum history, N-1, verification, interfaces); rule 1119 PASS (exactly ten
+  new DEV files, none changed); template impact none; no INFRA flag. The two Ctrl+C failures accepted as
+  environmental (it reproduced both signal mechanisms under SIG_IGN against Python's own handler); no rerun
+  needed; the suite's result is kept as it was, not called a clean pass. **Correction:** a fresh fill through Oz
+  Lotto 1713 gives 411 forecasts and 408 scores (137 and 136 a variant), not entry 1186's 409/408 (Claude's error);
+  the 1595/1712 figures stand. Two minor test observations, not blocking: the K1 to K4 test checks the kernel by
+  the definition, not route 2's matrix (the route tests exercise the matrix); a small point on the earlier-change
+  test. Kept for consolidated acceptance.
+- **The owner (16:34): "I accept the build and authorise the normal native DEV run; you will need to lead me
+  through it with copy/pasteable command blocks."** E_073 accepted; the GO for `git pull`, `Backup.bat` and
+  `Run_Research.bat --no-update` in DEV. No release or install.
+- **Expected** (DEV through Powerball 1595 and Oz Lotto 1712; the draw of 15 December is not yet drawn): 86
+  methods; the three new variants "not in the last record: worked as usual" in both games; no REBUILD; Powerball
+  1047 forecasts and 1044 scores; Oz Lotto 408 and 405; every held report made again; "The job finished."
+- Next numbers: EX_334 (Claude's); entry 1188; RAT-178; task T052.
