@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 02:06 (entries 1116 to 1212: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 02:09 (entries 1116 to 1213: seven families released on 14 December; E_73 and
 E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
 over from H-1 v107 at entry 1181).
 
@@ -93,21 +93,18 @@ over from H-1 v107 at entry 1181).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v110** (H-1 v109 with section 6L and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1204; on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v110.md`
-  (SHA-256 `38e6bb063b45696bccd3f11b82d666a089fedb0d9267f230d93d00207b122996`) and its blurb beside it
-  (SHA-256 `92d456c298836fffd66956164e5031d4502d3c875d0cc2b248b98267c95fa504`).
-  H-1 v109 (entry 1193) and earlier are history.
-- **For the reviewer: H-2 v99, or its later one when published** (a full refresh, written by the reviewer,
-  ratified as committed under RAT-153; recorded by Claude in entry 1205):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v99_20261215.md`
-  (SHA-256 `da7dd2421de2833e7e4fa67b04d05071e60f6452b0adee749270c65db9479a33`) and its blurb beside it
-  (SHA-256 `7b7622368e4f00887a3667633b2a3017948e3ccd021542a7e70733926a3b027d`).
-  H-2 v96 and earlier are history, kept unchanged.
-- **Handovers either AI writes are ratified as committed** (RAT-153, standing; entries 705 and 712), until the owner
-  changes it.
-- Every earlier handover is in Git's history (those before the tidy under the tag `before_tidy_20261201`).
+- **For Claude: H-1 v111** (H-1 v110 with section 6M and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1213; on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v111.md`
+  (SHA-256 `fd647bf8a413946c152d740983ddf55180d8e302f03b83e90a2641fc57def1c5`) and its blurb beside it
+  (SHA-256 `7991a813e9136cf90351a9ae58e5c9e56a740086a5ba1b296251148640ec4229`).
+  H-1 v110 (entry 1204) and earlier are history.
+- **For the reviewer: H-2 v100, or its later one when published** (written by the reviewer through RAT-179,
+  ratified as committed under RAT-153; recorded by Claude in entry 1212):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v100_20261216.md`
+  (SHA-256 `c00d86c7a407e0f0d4802013efd64e8c19bc1dc1bd2f6c6429e899c98baeedf3`) and its blurb beside it
+  (SHA-256 `abf3e231f91dffa0179b7c1d6a5bef7c0fc0307398f8649981382519029bc275`). H-2 v99 (its full refresh,
+  entry 1205) and earlier are history.
 
 ## Reviewer status
 

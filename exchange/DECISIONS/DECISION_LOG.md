@@ -25519,3 +25519,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's review of v0.1; then the owner's ratification (RAT-180) and, separately, a build GO.
   H-1 v111 is due (on Opus) while the review is out.
 - Next numbers: EX_334 (Claude's); entry 1213; RAT-180; task T052.
+## 1213. 16 December 2026, 02:09 - H-1 v111 (SECTION 6M: R-040 DONE; THE NINE-IDEA PROGRAMME; E_74 v0.1)
+
+- **Asked for by the owner (02:07, "handover"), written on Opus:** `doc/HANDOVER/Claude_Primary_Handover_H1_v111.md`
+  (commit `09c06ae`, blob `6829d3b9`, SHA-256 `fd647bf8a413946c152d740983ddf55180d8e302f03b83e90a2641fc57def1c5`) and its
+  introductory blurb (blob `7887601a`, SHA-256 `7991a813e9136cf90351a9ae58e5c9e56a740086a5ba1b296251148640ec4229`);
+  built from H-1 v110 by named replacements (`exchange/CLAUDE_WEB_TOOLS/h1v111/build_h1v111.py`). **Status:
+  RATIFIED under RAT-153** as committed.
+- **What changed:** a new section 6M (entries 1204 to 1212: H-2 v99; R-040's three turns and the reviewer's Q1 to
+  Q5 answers; the owner's lean; RAT-179, the programme, permission B and his information D; E_74 v0.1; H-2 v100;
+  how the process went); section 1 (H-2 v100 in force; open findings); section 7 (the R-040 papers and scratches,
+  R-044, E_74's candidate, the handovers); section 8, item 0 (the programme, E_74's next steps, the model rule,
+  Thursday's Powerball check); section 9's numbers. Nothing else changed.
+- Next numbers: EX_334 (Claude's); entry 1214; RAT-180; task T052.
