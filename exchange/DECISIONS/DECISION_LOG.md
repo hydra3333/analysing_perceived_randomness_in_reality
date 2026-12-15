@@ -25065,3 +25065,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   specification only: no code, no run on his PC.
 - Next: E_40's specification v0.1; the reviewer's review; tonight both PRODs' logs.
 - Next numbers: EX_334 (Claude's); entry 1195; RAT-178; task T052.
+## 1195. 15 December 2026, 17:55 - E_40 SPECIFICATION v0.1 (FABLE): PULSE-COUPLED CLOCKS, EXACT WHOLE-NUMBER PHASES
+
+- **Written (Fable, on the owner's GO of entry 1194):** `exchange/Claude_E40_Method_Specification_v0_1_20261215.md`
+  (SHA-256 `16c1359fe7301de0f8ed2a2f3fa3f7c50305cf9b6faf3734950340529b78e247`); the scratch (invented draws only)
+  `exchange/CLAUDE_WEB_TOOLS/e40/scratch_e40_pulse_coupled_clocks.py` and all it printed,
+  `exchange/CLAUDE_WEB_TOOLS/e40/scratch_e40_outputs_20261215.txt`. It authorises no code.
+- **The design:** every number a clock on a dial of 2^20 whole steps; each draw, undrawn clocks are tugged toward
+  the drawn clocks' phases (a triangle wave of the difference, divided by k), drawn clocks are reset toward 0, all
+  tick by one rate; the readout is the cosine and sine of the phase, with two strengths learned by one first-order
+  step (the favoured dial position is learned); the fair null nests in the scoring law. Family `E_040`, three
+  variants proposed: `PCO_OWN_CLOCK_V1` (no tug, half reset; 3 settings), `PCO_COUPLED_IDENTICAL_RESET_V1` and
+  `PCO_COUPLED_HALF_RESET_V1` (tugs 1/8, 1/4, 1/2; 9 settings each); periods 1/2, 1, 2 times n / k; minimum 104.
+- **Reproducibility settled by exact arithmetic:** the clocks' state is whole numbers by whole-number rules, equal
+  by both routes and on every PC; only the final readout floats; equal phases give exactly equal scores.
+- **Found (suggestive, invented draws):** the identical reset makes the score a function of age alone, exactly; the
+  own clock is a fading memory of the number's own gaps; the clocks synchronise under fair draws once the tug is
+  strong (order parameter 0.23, 0.71, 0.86 on the Powerball main barrel at 1/8, 1/4, 1/2), so synchrony is never
+  evidence; repulsion gives no synchrony and, when strong, sensitive dependence on the far past (not proposed); the
+  first draw of a history changes nothing. Detectability: about 6 to 7 per cent moved gives 1.47 to 1.50 hits
+  against 1.40; fair draws at chance. Sixteen differences for the owner (section 0A), with options at lines 2, 5.
+- Next: the reviewer's review; v0.2 if needed; the owner's ratification (RAT-178) and a separate build GO. Tonight:
+  both PRODs' logs after Oz Lotto's draw.
+- Next numbers: EX_334 (Claude's); entry 1196; RAT-178; task T052.
