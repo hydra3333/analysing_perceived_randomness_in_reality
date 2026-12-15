@@ -1085,3 +1085,11 @@ related lead. The exact lattice and symmetric rounding are a natural start, not 
 priorities section 0.13 (`0f0a8a6`) holds its wording. **Consider it in the joint priorities reconsideration
 after R-040**; no rank, date, variant count or GO assigned; the normal gates apply; the three E_40 variants are
 unchanged. Status: OPEN (a research lead).
+
+## R-043  The manual's Appendix B and DEV's README: E_040's lines (89 methods in 33 families)
+
+16 December 2026 (entry 1205). The operations manual's Appendix B and `a_p_r_i_r_DEV/README.md` still give 86
+variants in 32 families (they were brought up to date for E_073 at R-041, before E_040 was built). Add E_40's entry
+(three variants, needs 104), take E_40 off the "Catalogued, not built" list, and correct the counts to 89 and 33.
+A root-files change (an INFRA flag; no result changes): **with the next suitable release, not one of its own** (the
+reviewer's advice, agreed). Status: OPEN.

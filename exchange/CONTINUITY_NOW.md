@@ -10,38 +10,35 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 15 December 2026, 22:40 (entries 1116 to 1204: seven families released on 14 December; four trees
-at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat has taken over from H-1 v107).
+**Last updated:** 16 December 2026, 01:00 (entries 1116 to 1205: seven families released on 14 December; E_73 and
+E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
+over from H-1 v107 at entry 1181).
 
 ## For the owner: NOW
 
-- **Now (entry 1185):** **E_73 ratified (RAT-177)**, `doc/Predictive_Randomness_E73_Method_Specification_v0_2.md`;
-  **`E_073` built in DEV** (code `1fa694a`, tests `9233652`; entry 1186); the reviewer's PASS; **accepted by you, with
-  the GO for DEV's pull, backup and one job** (entry 1187); R-041's manual edits (1188, 1190); **E_073 and R-041
-  released into all four trees** (RELEASE_3900X_20261215_170226; entries 1191, 1192). A new
-  Claude chat took over at 1181.
-- **E_40 ratified (RAT-178, entry 1197) with the build GO:**
-  `doc/Predictive_Randomness_E40_Method_Specification_v0_2.md` (pulse-coupled clocks, exact whole-number phases with
-  symmetric rounding, three variants `E_040`, minimum 104). **Built in DEV** (code `cab34db`, tests `38bec74` and
-  `09cd913`; entries 1198, 1199). The reviewer's code review passed (its one test finding corrected); you accepted
-  the build; **DEV's run as predicted** (entry 1201); **released into all four trees** (entries 1202, 1203); both
-  PRODs fetched Oz Lotto 1713 and agree exactly on its combined score. **Repulsive clocks kept as a future lead
-  (R-042),** for the priorities reconsideration after R-040.
-- **Research, your sequence of 15 December (entry 1179):** 1. **E_73**, the Outcome-Conditioned Pilot-Wave
-  Path-Memory Field (a new provisional identity); 2. **E_40**, nonlinear phase maps as pulse-coupled clocks; 3.
-  **R-040**, both AIs conceiving entirely new hypotheses; 4. priorities reconsidered. E_62 stays unselected (its
-  link to E_73 noted); every other candidate retained. What was discussed and agreed for E_73 and E_40:
-  `exchange/Claude_E73_E40_Selection_Notes_20261215.md`. Your preference (entry 1174): imaginative, far-out
-  hypotheses, rigorously tested.
-- **After Oz Lotto's draw of 15 December:** run `Run_Research.bat` in both PRODs (the 3900X's and the i5's: its first
-  fetch) and paste both logs to Claude, who checks them and compares the two PCs.
+- **Now (entry 1205): R-040, cross-disciplinary hypothesis discovery by both AIs, by turns** (your word of 15
+  December, 22:19 and 22:24): turn 1, each AI's up to five one-page ideas, written independently (neither reads
+  the other's until both are committed and named); turn 2, each challenges the other's; turn 3, a joint shortlist
+  drafted by Claude and amended or agreed by the reviewer; **then you decide** which, if any, go to specification.
+  Each AI ends its turn with a short summary for you. On Fable. No code and nothing on your PC.
+- **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
+  manual edits released; E_40 ratified (RAT-178), built as `E_040` and released (entries 1194 to 1203); both PRODs
+  fetched Oz Lotto 1713 (the i5's first fetch) and agree exactly on its combined prevailing score, 0.993940071450.
+  **Repulsive clocks kept as a future lead (R-042),** for the priorities reconsideration after R-040.
+- **At the next release (R-043):** the manual's Appendix B and DEV's README still say 86 methods in 32 families;
+  E_040's lines go in with the next suitable release, not one of their own (the reviewer's advice, agreed).
+- **Powerball 1596 (Thursday):** after each PROD's ordinary run, the first prevailing OV-1 line of Powerball should
+  read the same on both PCs (the same check as Oz Lotto 1713's).
+- **Your sequence of 15 December (entry 1179):** 1. E_73 (done); 2. E_40 (done); 3. **R-040 (now)**; 4. priorities
+  reconsidered (with R-042). E_62 stays unselected; every other candidate retained. Your preference (entry 1174):
+  imaginative, far-out hypotheses, rigorously tested.
 - **Released on 14 December:** E_011, E_033, E_037 (entry 1143); E_013, E_035, E_072 with R-038 (1154); E_027
   (1171, 1173), with your helper BATs (`exchange/OWNER_SCRIPTS/`, R-039 done).
 - **The system:** DEV (`E:\...\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`), QA (`G:\a_p_r_i_r_QA`) and
   PROD (`G:\a_p_r_i_r_PROD`) on the 3900X, backups in `T:\a_p_r_i_r_backups\<TREE>`; the i5-4670's PROD
   (`E:\a_p_r_i_r\a_p_r_i_r_PROD`, PC name I4670, made by a copy, entry 1156). QA and both PRODs run
   `RELEASE_3900X_20261215_215358` (engine `1aa985112c27`), Python 3.15.3; **all four trees hold 89 methods in 33
-  families**; results through Powerball 1595 and Oz Lotto 1712. The operations manual is edition 4
+  families**; results through Powerball 1595 and Oz Lotto 1713. The operations manual is edition 4
   (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`; R-041 released, with a guide to the helper BATs before section 1).
 - **Your PC:** nothing is in progress and nothing is authorised. After each draw, each PROD's `Run_Research.bat` as
   usual (QA's and DEV's when you wish).
@@ -96,12 +93,11 @@ at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat 
   (SHA-256 `38e6bb063b45696bccd3f11b82d666a089fedb0d9267f230d93d00207b122996`) and its blurb beside it
   (SHA-256 `92d456c298836fffd66956164e5031d4502d3c875d0cc2b248b98267c95fa504`).
   H-1 v109 (entry 1193) and earlier are history.
-- **For the reviewer: H-2 v98, or its later one when published (a full refresh asked, entry 1204)** (written by
-  the reviewer, ratified as committed
-  under RAT-153; recorded by Claude in entry 1194):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v98_20261215.md`
-  (SHA-256 `f0d035b736b27779f0e4398554c8a8a2128ac553a1492bf8a65ac10adaaef2a9`) and its blurb beside it
-  (SHA-256 `b21235da57d306e20d130e80b307c838969dce2c16a1a9b5e38cf1ab00741b7c`).
+- **For the reviewer: H-2 v99, or its later one when published** (a full refresh, written by the reviewer,
+  ratified as committed under RAT-153; recorded by Claude in entry 1205):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v99_20261215.md`
+  (SHA-256 `da7dd2421de2833e7e4fa67b04d05071e60f6452b0adee749270c65db9479a33`) and its blurb beside it
+  (SHA-256 `7b7622368e4f00887a3667633b2a3017948e3ccd021542a7e70733926a3b027d`).
   H-2 v96 and earlier are history, kept unchanged.
 - **Handovers either AI writes are ratified as committed** (RAT-153, standing; entries 705 and 712), until the owner
   changes it.

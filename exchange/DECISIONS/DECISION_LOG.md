@@ -25296,3 +25296,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The reviewer is asked** (owner relay) to refresh H-2 fully through this entry and to confirm or amend R-040's
   process in its reply. R-040 is design work: on Fable.
 - Next numbers: EX_334 (Claude's); entry 1205; RAT-179; task T052.
+## 1205. 16 December 2026, 01:00 - H-2 v99 RECORDED; R-040's PROCESS AGREED; TURN 1 BEGINS; HOUSEKEEPING
+
+- **The reviewer (relayed 00:50): a full refresh, H-2 v99** `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v99_20261215.md`
+  (`a1d9c90`, blob `234188e2`, SHA-256 `da7dd2421de2833e7e4fa67b04d05071e60f6452b0adee749270c65db9479a33`) and its
+  blurb (`d883832`, blob `bfa491e9`, SHA-256 `7b7622368e4f00887a3667633b2a3017948e3ccd021542a7e70733926a3b027d`),
+  through entry 1204; **hashes and blobs checked by Claude: equal.** Priorities section 0.14 (`0f5288e`). It agrees
+  to end the first cross-PC comparison without new tooling (the aggregate match is strong supporting evidence, not
+  proof of method-by-method equality; the same check at Powerball 1596); no outstanding E_040 finding.
+- **R-040's process agreed by the reviewer as proposed at entry 1204,** with no further approval gates, and with
+  **the owner's addition (15 December, 22:24): each AI ends every turn with a short summary for him** (done, two or
+  three main points, next, any decision). Independence is procedural (the repository is public): neither reads the
+  other's turn 1 paper until both are committed and their commits named. The shared leads kept as inspiration, not
+  nominations: anti-prediction and anti-synchronisation; conditional coincidence and adverse timing against a
+  defined chance model; information-conditioned probabilities (Monty Hall), history against present state, and the
+  loss of information in combining differently informed predictors; the topology of oscillator paths.
+- **The owner's go:** he switched to Fable as Claude asked and relayed the reviewer's "Ready for R-040 Turn 1";
+  Claude takes that as his go for turn 1, which writes an ideas paper only, and has told him so.
+- **Housekeeping (the reviewer's note):** the continuity page's owner section rewritten to the present; the
+  roadmap's stage 6 line brought up to date; **R-043 opened:** the manual's Appendix B and DEV's README still give
+  86 methods in 32 families; E_040's lines go in at the next suitable release, not in a release of their own.
+- Next: Claude's turn 1 paper, `exchange/Claude_R040_Turn_1_Ideas_20261216.md`, written without sight of the
+  reviewer's.
+- Next numbers: EX_334 (Claude's); entry 1206; RAT-179; task T052.
