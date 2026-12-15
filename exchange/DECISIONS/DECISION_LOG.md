@@ -25005,3 +25005,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and file form: 105 OK. The release takes the root fingerprint of this commit.
 - Next: on the owner's GO, script 1, then 2b, 3 and the i5.
 - Next numbers: EX_334 (Claude's); entry 1191; RAT-178; task T052.
+## 1191. 15 December 2026, 17:11 - E_073 AND R-041 RELEASED ON THE 3900X: PROD INSTALLED, QA COPIED FROM PROD
+
+- **Script 1 (owner, 17:02):** pull to `20f3042`; `ALL INFRA` flagged the three E_073 variants and the
+  infrastructure (root files `66864d45c25f`; engine, updater, reporting, installer unchanged), the other 83
+  unchanged; the owner's flag commit `2e387e4` (seven files); `RELEASE_3900X_20261215_170226.zip`, 86 methods, 0
+  retired.
+- **Script 2b (17:03 to 17:06):** plan: one infrastructure file, the engine the same, three variants added; backup
+  `PROD_3900X_20261215_170335_before_install.zip`; PROD's job without fetching: Powerball 1047 forecasts and 1044
+  scores, Oz Lotto 408 and 405 (as DEV); `PROD_3900X_20261215_170623_after_job.zip`; "INSTALL COMPLETED ... clean".
+- **Script 3 (17:07 to 17:09):** both pairs accepted (Powerball through 1595, Oz Lotto through 1712, checked by QA's
+  `.venv`); `QA_3900X_20261215_170741_before_copy_of_both.zip`; QA's job 0 forecasts, 0 scores, 0 series files;
+  `QA_3900X_20261215_170943_after_job.zip`; "COPY COMPLETED ... clean".
+- **The 3900X's DEV, QA and PROD hold 86 methods in 32 families** (RELEASE_3900X_20261215_170226). R-041 released.
+- Next: the i5's PROD by `3_Update_PROD_I4670.bat`; then, after Oz Lotto's draw tonight, both PRODs' ordinary runs.
+- Next numbers: EX_334 (Claude's); entry 1192; RAT-178; task T052.
