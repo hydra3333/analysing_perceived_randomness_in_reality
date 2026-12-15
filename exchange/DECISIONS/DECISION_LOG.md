@@ -24980,3 +24980,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's short look; the owner's DEV run; then `ALL INFRA` flags E_073's three variants and the root
   files, and the release goes to PROD, QA (copied from PROD) and the i5.
 - Next numbers: EX_334 (Claude's); entry 1189; RAT-178; task T052.
+## 1189. 15 December 2026, 16:58 - E_073: THE NATIVE DEV RUN AS PREDICTED
+
+- **The owner's DEV run (pasted 16:56):** `git pull` to `e633c81` (before entry 1188's edits, which do not touch the
+  job); `Backup.bat` (`DEV_3900X_20261215_163624_on_demand.zip`); `Run_Research.bat --no-update`, 16:48 to 16:55,
+  exit 0. As entry 1187 predicted: 86 methods; the three E_073 variants "not in the last record: worked as usual"
+  in both games; no REBUILD; 10 of 10 workers VERIFIED; Powerball 1047 forecasts, 1044 scores (through 1595); Oz
+  Lotto 408 and 405 (through 1712); reports remade (13084 and 5241 files); `DEV_3900X_20261215_165313_after_job.zip`;
+  "The job finished."
+- **Native cost of E_073's first fill (summed calculation time):** Powerball 71.2 s for 1047 calls (WAVE_INT mean
+  0.095 s, WAVE_AMP 0.071 s, STANDING 0.039 s); Oz Lotto 15.0 s for 408 calls. In line with the build's estimate.
+- Next: the reviewer's look at entry 1188's documentation; then, on the owner's GO, script 1 (flags and release),
+  2b (PROD), 3 (QA from PROD), and the i5's PROD.
+- Next numbers: EX_334 (Claude's); entry 1190; RAT-178; task T052.
