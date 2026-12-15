@@ -5,9 +5,9 @@
 **Author:** ChatGPT (independent reviewer), at the project owner's request
 **Status:** Discussion only; not ratified, not an amendment to the roadmap, and not a GO for development.
 
-## 0. Evolving priorities - owner direction, 14 December 2026
+## 0. Evolving priorities - owner direction, 15 December 2026
 
-**Read this section first.** Sections 1-6 below preserve the original 25 November
+**Read 0.10 first for the live selection.** Sections 1-6 below preserve the original 25 November
 discussion draft and its historical counts and nominations; they are not the current
 installation status or a newly approved development sequence.
 
@@ -255,6 +255,63 @@ but not an unconditional coding or release GO.
 i5 first independent ordinary new-draw run/comparison still
 pending after Oz Lotto15Dec. No new method selection GO.
 R035 mandatory postponed; other deferred obligations unchanged.
+
+### 0.10 LIVE - far-out research selection, 15 December 2026 (1174-1181)
+
+Supersedes earlier selection and installation status, not retained
+hypotheses. All four trees hold 83 variants in 31 families, E027
+released (1173); R039 DONE. Both PRODs' independent ordinary runs
+after today's Oz Lotto draw remain pending; i5 first fetch.
+R041 small documentation corrections at next appropriate release.
+
+Owner preference: imaginative, unconventional and genuinely far-out
+hypotheses, including entirely new families. Be adventurous in
+conceiving the hypothesis, imaginative in constructing the mathematical
+model, rigorous in implementing it, and uncompromising in evaluating
+its results. Neither orthodoxy nor convenience is an exclusion rule.
+Analogies do not establish physical mechanisms. Null findings valuable.
+
+Owner's settled order (1179):
+1. E_73 Outcome-Conditioned Pilot-Wave Path-Memory Field (provisional
+   identity; fixed-label field deposition, not particle reinjection).
+2. E_40 Nonlinear Phase and Periodicity Maps (pulse-coupled clocks).
+3. R-040 cross-disciplinary discovery of entirely new hypotheses:
+   independent exploration before seeing the other's ideas, up to five
+   one-page ideas each, then exchange, mathematical scrutiny and joint
+   shortlist for owner. Literature where helpful, never lottery results.
+4. Joint reconsideration, including new R040 ideas and owner interests.
+
+E_62 remains unselected, NOT committed third or fourth. Potential
+linkage to E_73: reciprocal particle-field feedback with actual
+reinjection; conceptual foundation, not a software dependency.
+The owner expressly wants to revisit E_69 (predictive forms open,
+not restricted to a study), E_66, E_64, E_68, E_34 and the other
+de Broglie-Bohm leads. Retain E_20, E_43, E_25, E_52, E_36,
+E_39, E_49, E37 items4/5, and all other candidates. E_71 last
+unless owner changes direction. E_68 RAT127 separate study not
+built; its original forward starts passed; owner settles any
+new genuinely prospective freeze/start before build, with no
+retroactive prospective claims.
+
+Both AIs independently nominated E62/E40 (1177); discussion
+generated E73 and owner preferred its own identity (1178-1179).
+See exchange/Claude_E73_E40_Selection_Notes_20261215.md and
+H1v107 section6I plus entry1181. Selection notes not specification.
+E73 reference one mode, dispersive amplitude and interference
+intensity retained as ideas; no variant formulas frozen. E40
+source/recipient phase interaction, common pre-update state,
+partial/phase-dependent reset and reference cases; address
+reproducibility of nonlinear maps before specification. Rule1119,
+strict N-1, separate games/barrels, deterministic independent
+verification, fair-null nesting, no synthetic eligibility gate.
+Full history; no gratuitous complexity or shared-code changes.
+
+At entry1181 takeover accepted; Fable High intended for design.
+No specification GO recorded yet; owner separately authorises
+specification, ratification and build. Heightened independent
+review of new Claude's first substantive exchanges. R035 remains
+mandatory postponed; Phase E/Scheduled Tasks deferred.
+
 
 ## 1. Purpose and context
 
