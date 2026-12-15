@@ -34,8 +34,8 @@ over from H-1 v107 at entry 1181).
 - **Powerball 1596 (Thursday):** after each PROD's ordinary run, the first prevailing OV-1 line of Powerball should
   read the same on both PCs (the same check as Oz Lotto 1713's).
 - **Your sequence of 15 December (entry 1179):** 1. E_73 (done); 2. E_40 (done); 3. R-040 (done); 4. priorities
-  reconsidered (with R-042): waits behind the R-040 programme unless you call it. E_62 stays unselected; every other candidate retained. Your preference (entry 1174):
-  imaginative, far-out hypotheses, rigorously tested.
+  reconsidered (with R-042): waits behind the R-040 programme unless you call it. E_62 stays unselected; every other
+  candidate retained. Your preference (entry 1174): imaginative, far-out hypotheses, rigorously tested.
 - **Released on 14 December:** E_011, E_033, E_037 (entry 1143); E_013, E_035, E_072 with R-038 (1154); E_027
   (1171, 1173), with your helper BATs (`exchange/OWNER_SCRIPTS/`, R-039 done).
 - **The system:** DEV (`E:\...\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`), QA (`G:\a_p_r_i_r_QA`) and

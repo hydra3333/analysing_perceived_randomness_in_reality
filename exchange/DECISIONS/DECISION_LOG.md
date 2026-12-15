@@ -25462,7 +25462,7 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - After his decision: Claude updates the roadmap, continuity, reminders and H-1; the reviewer its priorities paper
   and H-2.
 - Next numbers: EX_334 (Claude's); entry 1211; RAT-179; task T052.
-## 1211. 16 December 2026, 01:57 - RAT-179: THE OWNER ADOPTS THE R-040 PROGRAMME (NINE IDEAS, IN ORDER); GO FOR IDEA 1's SPECIFICATION
+## 1211. 16 December 2026, 01:57 - RAT-179: THE OWNER ADOPTS THE R-040 PROGRAMME (NINE IDEAS); GO TO SPECIFY IDEA 1
 
 - **The owner (01:55): "agree with your recommendations A(i), B(i), C GO".** Put to him with the list, its six
   differences and the options (entry 1210). **RAT-179.**
