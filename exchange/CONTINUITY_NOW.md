@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 02:09 (entries 1116 to 1213: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 08:47 (entries 1116 to 1214: seven families released on 14 December; E_73 and
 E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
 over from H-1 v107 at entry 1181).
 
@@ -22,9 +22,9 @@ over from H-1 v107 at entry 1181).
   1 avalanche susceptibility; 2 time's arrow; 3 the fortunes of simple predictors; 4 reflection memory; 5 record
   envelope; 6 growing surface; 7 barrel echo; 8 ink and mass; 9 binary syndromes. You also permitted a family that
   declares it to read the earlier draws of the same game's other barrel (for idea 7). **In hand: idea 1, E_74
-  (avalanche susceptibility): specification v0.1 written (entry 1212;
-  `exchange/Claude_E74_Method_Specification_v0_1_20261216.md`; one variant, whole numbers throughout) and with
-  the reviewer;** then your ratification (RAT-180, six differences), then a separate build GO. The papers:
+  (avalanche susceptibility): ratified (RAT-180, `doc/Predictive_Randomness_E74_Method_Specification_v0_2.md`)
+  and built in DEV as E_074 (entry 1214; one variant; 20 tests; 21 planted faults caught; whole suite OK);
+  with the reviewer for its code review;** then your acceptance and a go for DEV's run, then the release. The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
@@ -99,12 +99,12 @@ over from H-1 v107 at entry 1181).
   (SHA-256 `fd647bf8a413946c152d740983ddf55180d8e302f03b83e90a2641fc57def1c5`) and its blurb beside it
   (SHA-256 `7991a813e9136cf90351a9ae58e5c9e56a740086a5ba1b296251148640ec4229`).
   H-1 v110 (entry 1204) and earlier are history.
-- **For the reviewer: H-2 v100, or its later one when published** (written by the reviewer through RAT-179,
-  ratified as committed under RAT-153; recorded by Claude in entry 1212):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v100_20261216.md`
-  (SHA-256 `c00d86c7a407e0f0d4802013efd64e8c19bc1dc1bd2f6c6429e899c98baeedf3`) and its blurb beside it
-  (SHA-256 `abf3e231f91dffa0179b7c1d6a5bef7c0fc0307398f8649981382519029bc275`). H-2 v99 (its full refresh,
-  entry 1205) and earlier are history.
+- **For the reviewer: H-2 v101, or its later one when published** (written by the reviewer through RAT-179 and
+  its E_74 review, ratified as committed under RAT-153; recorded by Claude in entry 1214):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v101_20261216.md`
+  (SHA-256 `0385251667ca9b9262f48f3776cdda90c8f3ff9f3c4a1b41ec0cc3186fe6fed7`) and its blurb beside it
+  (SHA-256 `128b4aba4464e69db55711f9671dec5371710bc3a5df8ecd231453dfb95c41b4`). H-2 v100 (entry 1212) and earlier
+  are history.
 
 ## Reviewer status
 

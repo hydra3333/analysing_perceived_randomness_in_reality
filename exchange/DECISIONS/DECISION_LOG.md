@@ -25532,3 +25532,61 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   R-044, E_74's candidate, the handovers); section 8, item 0 (the programme, E_74's next steps, the model rule,
   Thursday's Powerball check); section 9's numbers. Nothing else changed.
 - Next numbers: EX_334 (Claude's); entry 1214; RAT-180; task T052.
+## 1214. 16 December 2026, 08:47 - RAT-180: E_74 RATIFIED (v0.2) WITH ITS BUILD GO; E_074 BUILT IN DEV (OPUS)
+
+- **The reviewer's review of v0.1** (`exchange/ChatGPT_E74_Specification_v0_1_Review_20261216.md`, commit
+  `13537bf`, blob `3e5e20ba`, SHA-256 `681c1d1b1f7a6c9eaa3a16da7d5d1c8008ff7774a06bbbc6f8394a4ffbe5d6d6`; read in
+  full): **PASS with three nonblocking clarifications** (E74-C01 probe against score, and what a toppling does;
+  C02 the interpretation of the invented-draw results; C03 targeted test fixtures). Its own execution: the 250,938
+  probes, answers E and F, the sharp bounds of W at 7, 22 and 8 draws, the routes' sums equal at every prefix of
+  histories of 104, 239 and 452 draws and their reversals, two neutral fixtures. No algorithm change; no further
+  review cycle. Claude agrees with all of it, and reproduced the neutral fixtures and the sharp bounds.
+- **The owner (08:24): "if you agreed with that then it is ratified and go for build".** **RAT-180:** E_74 ratified
+  with the six differences of its section 0A (identity `E_074`, one variant `AVALANCHE_PROBE_V1`, minimum 104;
+  one variant; exact ratios; the strength from the accepted start; the closed form as the forecast route; the
+  evidence refusal unreachable for a legal real history), **and the build GO.**
+- **The ratified copy:** `doc/Predictive_Randomness_E74_Method_Specification_v0_2.md` (commits `2bfc978`, `b1fc1d8`;
+  blob `f038a97e`, SHA-256 `17e37eb04b272dcaad387433c294e03c699fed06a9b448e254c0be810e28f741`): v0.1 with C01 to
+  C03 written in by named replacements (`exchange/CLAUDE_WEB_TOOLS/e74/make_e74_v0_2.py`); no algorithm change.
+- **Code `8cb6f36`** (on Opus): `a_p_r_i_r_DEV/src/methods/E_074/` (`__init__.py`, `core_v1.py` blob `e935c5b8`,
+  `variants.py`, `AVALANCHE_PROBE_V1/method.py` and `VARIANT.json`), made from the template. Route 1 (`compute`):
+  heights one grain at a time with a stack, probes by the closed form, E and W as whole numbers, each score one
+  whole number over another. Route 2 (`verify`): whole draws by parallel sweeps, probes by real toppling, its own
+  sums as exact fractions of the centred probes at every earlier draw, its own strength, and at the target the
+  lifetime counts stabilised in one piece must give the carried heights (`_batch_state`). They share only
+  THRESHOLD. Tolerance max(1e-9 relative, 1e-12); route 2's MethodFailed as ValueError. The standard library only;
+  no shared helper; nothing existing changed (rule 1119); template impact none.
+- **Tests `62c85da`** (`a_p_r_i_r_DEV/tests/test_research_method_E_074.py`, blob `4885a75e`): 20 tests, all OK (2 s):
+  the closed form against toppling for every stable state of rings of 3 to 8 places (73,791 probes); answers A, B,
+  C (and one more); grain account, stack against sweeps, probing changes nothing; answer F and a reordered history
+  (same heights, another strength); answer E exactly; **the reviewer's two neutral fixtures; the sharp bounds of W
+  on all three real barrel sizes (W = 0 refused by both routes at every shorter prefix)**; answer G; **both routes'
+  sums at every prefix of histories of 104, 239 and 452 draws in all three barrels and their reversals**, heights,
+  probes and scores equal exactly; exact ties and strengths of both signs; turning and mirroring the ring, and a
+  random relabelling; a later draw leaves earlier sums alone; the public minimum 103/104 in both games; W = 0 as
+  MethodFailed told apart from the short-history empty return; verify's acceptance and refusal; the planted
+  MethodFailed converted; **the batch check by a controlled wrong state (one height off), the specific MethodFailed
+  and its conversion, the clean record accepted afterwards (C03; the E40-B01 lesson)**; malformed draws and another
+  method ID refused; the constants and the template's interface check (PASS).
+- **21 planted faults, all caught** (`exchange/CLAUDE_WEB_TOOLS/e74/plant_e074_faults.py`): either route's
+  threshold; a neighbour missed at the join, by either route; the exception dropped, or taken for a place of 0;
+  runs cut at the join; the evidence after the deposit; the mean not taken off; c; k (n - k); W without A^2; the
+  strength's sign; the batch check removed (caught by the C03 test alone); a whole draw swept once; the conversion
+  removed; the tolerance widened; W = 0 not refused; the minimum read as 103; a draw read one place off; a probe of
+  two grains.
+- **Checks (cloud, Python 3.13):** production route 1 equals the specification's scratch (40 of 40 histories);
+  pyflakes clean; the file-form checker over DEV's files, 645 files, 0 faults; 90 variants in 34 families, no
+  problems; **the five infrastructure fingerprints unchanged** (engine `1aa985112c27`, updater `643fb965d5b3`,
+  reporting `27c95da6a476`, root files `66864d45c25f`, installer `0db4dad36e62`: no INFRA flag needed); **the whole
+  suite 1452 tests OK, 5 skipped** (run in two parts here: 1189 by discovery, then the 13 modules that could not be
+  imported that way, 263 tests, with the source folders on the path; an artefact of how it was started here).
+  Cost a forecast at full length: route 1 0.003 to 0.008 s, route 2 0.04 to 0.07 s; a first fill about a minute of
+  summed calculation.
+- **Expected DEV run** (`--no-update`; DEV's results through Powerball 1595 and Oz Lotto 1713): 90 methods; the one
+  E_074 variant "not in the last record: worked as usual" in both games; no REBUILD; for E_074, Powerball 349
+  forecasts and 348 scores, Oz Lotto 137 and 136; every held report made again; "The job finished."
+- **The reviewer's H-2 v101** (`39674bf`, blob `b353378f`, SHA-256 `03852516...6fed7`; its blurb `e19014a`, SHA-256
+  `128b4aba...41b4`; priorities section 0.16 `2093240`): hashes verified equal by Claude.
+- Next: the reviewer's code review; then the owner's acceptance and a separate go for DEV's pull, backup and one
+  job; then the release on his word (with R-043's manual and README lines, 90 methods in 34 families).
+- Next numbers: EX_334 (Claude's); entry 1215; RAT-181; task T052.
