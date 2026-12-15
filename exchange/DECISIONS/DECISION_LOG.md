@@ -25068,7 +25068,7 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 ## 1195. 15 December 2026, 17:55 - E_40 SPECIFICATION v0.1 (FABLE): PULSE-COUPLED CLOCKS, EXACT WHOLE-NUMBER PHASES
 
 - **Written (Fable, on the owner's GO of entry 1194):** `exchange/Claude_E40_Method_Specification_v0_1_20261215.md`
-  (SHA-256 `16c1359fe7301de0f8ed2a2f3fa3f7c50305cf9b6faf3734950340529b78e247`); the scratch (invented draws only)
+  (SHA-256 `f9b65d12bc4050e23b78b24c7871f36437a36eb98631853b568cf0540d37e081`); the scratch (invented draws only)
   `exchange/CLAUDE_WEB_TOOLS/e40/scratch_e40_pulse_coupled_clocks.py` and all it printed,
   `exchange/CLAUDE_WEB_TOOLS/e40/scratch_e40_outputs_20261215.txt`. It authorises no code.
 - **The design:** every number a clock on a dial of 2^20 whole steps; each draw, undrawn clocks are tugged toward

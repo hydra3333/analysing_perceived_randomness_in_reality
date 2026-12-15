@@ -198,10 +198,10 @@ With the identical reset the same strengths give 0.12 to 0.37 (Powerball main), 
 0.84 (the ball). When locked hard, clocks merge exactly on the lattice (about 13 distinct phases among the ball's 20
 numbers at tug 1/2): their numbers then tie exactly, and the ties are kept.
 
-By reasoning, not measured: in the locked state the herd's phase is close to a clock of the draw number itself,
-and a clock just thrown out by a reset sits at a distance set by where the herd stood when it was drawn, so the
-ranking there is mostly between the recently drawn and the herd. The three strengths span the unlocked, the partly locked and the locked state on the
-main barrels; which, if any, describes the draws is for the evidence to choose.
+By reasoning, not measured: in the locked state the herd's phase is close to a clock of the draw number itself, and a
+clock just thrown out by a reset sits at a distance set by where the herd stood when it was drawn, so the ranking
+there is mostly between the recently drawn and the herd. The three strengths span the unlocked, the partly locked and
+the locked state on the main barrels; which, if any, describes the draws is for the evidence to choose.
 
 **Repulsion** (a negative tug: -1/8, -1/4, -1/2) gave no synchrony at any strength (R 0.11 to 0.29, the level of
 unrelated clocks) and, when strong, a present state that depends sensitively on the far past: changing one number
