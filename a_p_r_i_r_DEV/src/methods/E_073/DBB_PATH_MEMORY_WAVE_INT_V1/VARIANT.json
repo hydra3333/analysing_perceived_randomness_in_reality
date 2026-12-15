@@ -1,0 +1,23 @@
+{
+  "family": "E_073",
+  "variant": "DBB_PATH_MEMORY_WAVE_INT_V1",
+  "title": "E_73 - Outcome-Conditioned Pilot-Wave Path-Memory Field",
+  "description": "Variant DBB_PATH_MEMORY_WAVE_INT_V1: the field of DBB_PATH_MEMORY_WAVE_AMP_V1 (modes 1 to 3, spreading both ways, no spreading or a revival time of 2 to 128 draws, memory 4, 16 or 64), read by its squared size less its mean over the barrel, so that ripples of different draws interfere; the setting with the greatest forward evidence G^2/V is chosen; score = (G/V) times that readout at the target; its fixed settings are the DBB_PATH_MEMORY_WAVE_INT_V1 line of E_073/variants.py; the calculation is E_073/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_073/__init__.py",
+    "E_073/core_v1.py",
+    "E_073/variants.py"
+  ]
+}
