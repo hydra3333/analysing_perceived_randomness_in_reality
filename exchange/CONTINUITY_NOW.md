@@ -96,7 +96,8 @@ at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat 
   (SHA-256 `38e6bb063b45696bccd3f11b82d666a089fedb0d9267f230d93d00207b122996`) and its blurb beside it
   (SHA-256 `92d456c298836fffd66956164e5031d4502d3c875d0cc2b248b98267c95fa504`).
   H-1 v109 (entry 1193) and earlier are history.
-- **For the reviewer: H-2 v98, or its later one when published (a full refresh asked, entry 1204)** (written by the reviewer, ratified as committed
+- **For the reviewer: H-2 v98, or its later one when published (a full refresh asked, entry 1204)** (written by
+  the reviewer, ratified as committed
   under RAT-153; recorded by Claude in entry 1194):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v98_20261215.md`
   (SHA-256 `f0d035b736b27779f0e4398554c8a8a2128ac553a1492bf8a65ac10adaaef2a9`) and its blurb beside it
