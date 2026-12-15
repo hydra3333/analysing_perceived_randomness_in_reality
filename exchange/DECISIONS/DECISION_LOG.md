@@ -25296,7 +25296,7 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The reviewer is asked** (owner relay) to refresh H-2 fully through this entry and to confirm or amend R-040's
   process in its reply. R-040 is design work: on Fable.
 - Next numbers: EX_334 (Claude's); entry 1205; RAT-179; task T052.
-## 1205. 16 December 2026, 01:00 - H-2 v99 RECORDED; R-040's PROCESS AGREED; TURN 1 BEGINS; HOUSEKEEPING
+## 1205. 16 December 2026, 00:56 - H-2 v99 RECORDED; R-040's PROCESS AGREED; TURN 1 BEGINS; HOUSEKEEPING
 
 - **The reviewer (relayed 00:50): a full refresh, H-2 v99** `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v99_20261215.md`
   (`a1d9c90`, blob `234188e2`, SHA-256 `da7dd2421de2833e7e4fa67b04d05071e60f6452b0adee749270c65db9479a33`) and its
@@ -25319,7 +25319,7 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: Claude's turn 1 paper, `exchange/Claude_R040_Turn_1_Ideas_20261216.md`, written without sight of the
   reviewer's.
 - Next numbers: EX_334 (Claude's); entry 1206; RAT-179; task T052.
-## 1206. 16 December 2026, 01:40 - R-040 TURN 1: CLAUDE'S PAPER COMMITTED (FIVE IDEAS), THE REVIEWER'S UNREAD
+## 1206. 16 December 2026, 01:02 - R-040 TURN 1: CLAUDE'S PAPER COMMITTED (FIVE IDEAS), THE REVIEWER'S UNREAD
 
 - **Committed `84bf99c`:** `exchange/Claude_R040_Turn_1_Ideas_20261216.md` (blob `0bb3f1ec`, SHA-256
   `c578950b027c06c2b0d1335e727a856ca8a54fb0b87bbbd4ae2fb7d85f206a69`), on Fable. **Written without sight of the
