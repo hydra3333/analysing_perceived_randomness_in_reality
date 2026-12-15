@@ -1,0 +1,45 @@
+CG1 REFLECTIONS
+  the paper's toy, by whole numbers: ['-20/27', '-5/27', '10/27', '-5/27', '20/27'] (paper: -20/27 -5/27 10/27 -5/27 20/27); dense form times 27: [-20.0, -5.0, 10.0, -5.0, 20.0]
+  two reflections (a the older, b the later, d the probe): f = 4 (a.b) [ b (a.d) - a (b.d) ] / (d.d)^2 : 200 of 200 invented cases
+  PB main, 452 draws: vectors = dense form True; whole-number pass 0.4 s, largest whole number 5303 bits; floats differ from the exact field by at most 1.7e-15 (largest entry 1.46)
+      the last draw's own numbers' scores sum to -3.0e-15; field after one number of draw 10 is changed: correlation 0.980 with the field before; after draw 10 is replaced: 0.931; successive targets' fields: correlation mean +0.021, sd 0.117
+  PB ball, 452 draws: vectors = dense form True; whole-number pass 0.1 s, largest whole number 3418 bits; floats differ from the exact field by at most 1.6e-15 (largest entry 0.79)
+      the last draw's own numbers' scores sum to -8.3e-17; field after one number of draw 10 is changed: correlation 0.713 with the field before; after draw 10 is replaced: 0.869; successive targets' fields: correlation mean +0.025, sd 0.178
+  Oz main, 239 draws: vectors = dense form True; whole-number pass 0.2 s, largest whole number 3025 bits; floats differ from the exact field by at most 1.8e-15 (largest entry 1.17)
+      the last draw's own numbers' scores sum to 6.7e-16; field after one number of draw 10 is changed: correlation 0.983 with the field before; after draw 10 is replaced: 0.968; successive targets' fields: correlation mean -0.036, sd 0.110
+  PB main, a product of   5 reflections: trace on the 34 dimensions across the all-ones vector: mean +25.15, sd 0.57 (34 at the start; an orthogonal matrix drawn uniformly: mean 0, sd 1)
+  PB main, a product of  20 reflections: trace on the 34 dimensions across the all-ones vector: mean  +9.77, sd 0.81 (34 at the start; an orthogonal matrix drawn uniformly: mean 0, sd 1)
+  PB main, a product of  60 reflections: trace on the 34 dimensions across the all-ones vector: mean  +0.82, sd 0.82 (34 at the start; an orthogonal matrix drawn uniformly: mean 0, sd 1)
+  PB main, a product of 150 reflections: trace on the 34 dimensions across the all-ones vector: mean  +0.18, sd 0.98 (34 at the start; an orthogonal matrix drawn uniformly: mean 0, sd 1)
+  PB main, a product of 450 reflections: trace on the 34 dimensions across the all-ones vector: mean  +0.19, sd 0.95 (34 at the start; an orthogonal matrix drawn uniformly: mean 0, sd 1)
+  What does it see? z over a history of 452 invented PB-main draws, 40 histories a world (fair: mean 0, sd 1)
+    fair                             whole:  +0.28 (sd 0.96); last 2:  -0.04 (sd 1.20); last 8:  +0.04 (sd 1.00); last 30:  +0.18 (sd 0.93)
+    repeat the last draw             whole:  +0.19 (sd 0.90); last 2:  +0.13 (sd 0.90); last 8:  -0.01 (sd 1.00); last 30:  +0.11 (sd 0.94)
+    repeat two back, avoid the last  whole:  +0.08 (sd 0.74); last 2:  -1.54 (sd 1.05); last 8:  -0.32 (sd 0.97); last 30:  -0.20 (sd 1.01)
+    hot numbers                      whole:  -0.10 (sd 1.04); last 2:  -0.04 (sd 1.20); last 8:  +0.19 (sd 0.85); last 30:  -0.01 (sd 1.01)
+    its own two-reflection form      whole:  +0.00 (sd 1.09); last 2: +10.99 (sd 0.89); last 8:  +1.51 (sd 1.07); last 30:  +0.18 (sd 1.17)
+    its own whole-history form       whole: +12.30 (sd 0.89); last 2:  +0.06 (sd 0.96); last 8:  +0.16 (sd 0.98); last 30:  +0.15 (sd 1.01)
+CG2 SANDPILE
+  the paper's fixture (2,2,0,2,0): probes [2, 2, 0, 1, 0] (paper: 2 2 0 1 0)
+  closed form (run of full sites, with its one exception) against toppling, every stable state of rings of 3 to 10 sites: 841428 of 841428 probes equal
+  PB main: sites at height 2: 0.44; probes equal to 0: 0.56; distinct probe values 4.0, largest 3.4; topplings a real draw 7.00; correlation of the probe with the number's own recency +0.03
+      one number of one draw altered; share of heights / of probes that differ at the end: 2 draws back 12% / 13%; 12 draws back 12% / 12%; 100 draws back 10% / 12%; 447 draws back 11% / 12%
+  PB ball: sites at height 2: 0.43; probes equal to 0: 0.57; distinct probe values 3.4, largest 3.2; topplings a real draw 1.00; correlation of the probe with the number's own recency -0.03
+      one number of one draw altered; share of heights / of probes that differ at the end: 2 draws back 20% / 22%; 12 draws back 21% / 27%; 100 draws back 19% / 26%; 447 draws back 19% / 22%
+  Oz main: sites at height 2: 0.44; probes equal to 0: 0.56; distinct probe values 4.2, largest 3.7; topplings a real draw 7.00; correlation of the probe with the number's own recency +0.02
+      one number of one draw altered; share of heights / of probes that differ at the end: 2 draws back 9% / 10%; 12 draws back 8% / 9%; 100 draws back 8% / 10%; 234 draws back 9% / 9%
+  PB main: lifetime topplings = (3I - A)^-1 (lifetime counts - heights): True; topplings less the smoothed counts lie in [-1.73, -0.72]; the kernel falls by 0.382 a step along the ring
+CG3 SYNDROMES
+  the paper's toy: counts [7, 7, 7, 7, 7, 7, 10, 4] (paper: 7 7 7 7 7 7 10 4); marginals times 96: [31.0, 33.0, 36.0, 37.0, 36.0, 39.0, 39.0, 37.0] (paper: 31 33 36 37 36 39 39 37)
+  PB main: IF the syndrome law were true at the strength shown: spread of the numbers' chances (greatest less least, as a share of k/n) / what the best 7 numbers by the law's own exact chances gain over fair: strength 0.25: 0.088% / 0.035%; strength 1.0: 0.419% / 0.174%; strength 3.0: 0.717% / 0.302%
+  PB ball: IF the syndrome law were true at the strength shown: spread of the numbers' chances (greatest less least, as a share of k/n) / what the best 4 numbers by the law's own exact chances gain over fair: strength 0.25: 206.619% / 81.387%; strength 1.0: 912.082% / 298.551%; strength 3.0: 1426.436% / 388.092%
+  Oz main: IF the syndrome law were true at the strength shown: spread of the numbers' chances (greatest less least, as a share of k/n) / what the best 7 numbers by the law's own exact chances gain over fair: strength 0.25: 0.030% / 0.013%; strength 1.0: 0.127% / 0.059%; strength 3.0: 0.216% / 0.097%
+CG4 ENVELOPE
+  the paper's toy, first-step weights: {0: '203717/291200', 1: '4618297/9434880', 2: '307793/2477376'} (paper: 203717/291200, 4618297/9434880, 307793/2477376)
+  PB main, the paper's three bit-groups (sizes [17, 17, 16]), strength 1: share of targets at which the spread of chances is under 1% of k/n: horizon 1: 52%, horizon 8: 18%; median spread at horizon 8: 8% of k/n; distinct score values 8.0 of 35 numbers
+  PB ball, the paper's three bit-groups (sizes [10, 10, 8]), strength 1: share of targets at which the spread of chances is under 1% of k/n: horizon 1: 74%, horizon 8: 6%; median spread at horizon 8: 19% of k/n; distinct score values 5.6 of 20 numbers
+  Oz main, the paper's three bit-groups (sizes [23, 23, 23]), strength 1: share of targets at which the spread of chances is under 1% of k/n: horizon 1: 39%, horizon 8: 4%; median spread at horizon 8: 11% of k/n; distinct score values 8.0 of 47 numbers
+  Each number as its own group (m = 1), horizon 8: the score is log weight(drawn) less log weight(not drawn)
+    PB main: numbers whose score is more than 0.01 from the mean: 99%; distinct scores 20 of 35; sd of scores 0.56; pairs of numbers with EQUAL lifetime counts but different scores: 87%
+    PB ball: numbers whose score is more than 0.01 from the mean: 99%; distinct scores 19 of 20; sd of scores 0.99; pairs of numbers with EQUAL lifetime counts but different scores: 98%
+    Oz main: numbers whose score is more than 0.01 from the mean: 99%; distinct scores 40 of 47; sd of scores 0.78; pairs of numbers with EQUAL lifetime counts but different scores: 98%
