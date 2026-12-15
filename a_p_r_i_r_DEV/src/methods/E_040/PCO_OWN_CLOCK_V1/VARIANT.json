@@ -1,0 +1,23 @@
+{
+  "family": "E_040",
+  "variant": "PCO_OWN_CLOCK_V1",
+  "title": "E_40 - Nonlinear Phase and Periodicity Maps (pulse-coupled clocks)",
+  "description": "Variant PCO_OWN_CLOCK_V1: every number carries a clock on an exact dial of 2^20 whole steps; no tug between clocks; a drawn clock keeps half its distance from the top (rounded toward nought); periods 1/2, 1 and 2 times the mean wait n/k; the setting with the greatest forward evidence G.V^-1 G is chosen; score = kx cos + ky sin of each clock at the target, (kx, ky) = V^-1 G; its fixed settings are the PCO_OWN_CLOCK_V1 line of E_040/variants.py; the calculation is E_040/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_040/__init__.py",
+    "E_040/core_v1.py",
+    "E_040/variants.py"
+  ]
+}
