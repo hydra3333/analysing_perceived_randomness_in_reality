@@ -2,7 +2,9 @@
 
 **Edition 4, 11 December 2026: the concise edition (RAT-165); revised 12 December 2026 for build stage B2** (the
 release, the receiver and the checklists: section 11), **and 14 December 2026** (R-038: Appendix B brought up to the
-methods; the examples' QA folder and transfer folder; two wording points). Written by the Claude web chat from the
+methods; the examples' QA folder and transfer folder; two wording points), **and 15 December 2026** (R-041: the
+helper BATs' guide before section 1; Appendix B to 86 methods with E_027 and E_073; section 5's success line; the
+reviewer's two wording points). Written by the Claude web chat from the
 code of build stages B1 and B2 (DEV, the integrated design RAT-163 with RAT-164 to RAT-166). It replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
 and Git, not here.
@@ -18,11 +20,72 @@ install gave it.
   Appendix B. The research ideas and their scientific origins (edition 3's Appendix D) are kept whole in
   `exchange\Research_Ideas_And_Origins_From_Manual_Edition_3.md`.
 
-**Contents.** 1 The system in brief. 2 After each draw. 3 Reading the results. 4 Methods. 5 Settings, Python and
-worker processes. 6 Changing the software, and the proof that a change moved no science. 7 Backups. 8 Ctrl+C, a lock
-kept, and removing a left lock. 9 Messages, exit codes, and when the results updater stops. 10 The first install.
-11 The release, the receiver and the checklists. 12 Standards. Appendix A Command reference. Appendix B Families and
-methods.
+**Contents.** Before section 1: putting a release into the trees with the helper BATs. 1 The system in brief. 2
+After each draw. 3 Reading the results. 4 Methods. 5 Settings, Python and worker processes. 6 Changing the software,
+and the proof that a change moved no science. 7 Backups. 8 Ctrl+C, a lock kept, and removing a left lock. 9
+Messages, exit codes, and when the results updater stops. 10 The first install. 11 The release, the receiver and the
+checklists. 12 Standards. Appendix A Command reference. Appendix B Families and methods.
+
+---
+
+## Putting a release into the trees with the helper BATs (the usual order)
+
+The owner's five helper BATs make a release and put it into the trees on both PCs. They only call the project's
+own commands (section 11) in the order you would type them, so every check, backup and lock of those commands
+still applies. Each BAT shows what it will use, asks Y or N (either case) before each stage, stops at the first
+non-zero exit code, deletes nothing, retries nothing and never uses `--older`. **N at any question stops it** and
+says what was left. If a command pauses for the environment (exit code 6), do what it says, then type the rerun
+command the BAT prints. A dry run: answer N at the first question; nothing is changed.
+
+**Where they live.** The masters are in Git, in `exchange\OWNER_SCRIPTS\`. Copy them into each PC's transfer
+folder, and copy them again whenever a `git pull` changes them:
+
+- **The 3900X:** `1_Flag_And_Release_3900X.bat`, `2a_Update_QA_3900X.bat`, `2b_Update_PROD_3900X.bat` and
+  `3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat`, into `D:\DELETE_ME\a_p_r_i_r_transfer`.
+- **The i5 (I4670):** `3_Update_PROD_I4670.bat`, into `E:\a_p_r_i_r\a_p_r_i_r_transfer`.
+
+**Before you start:** the change is reviewed and accepted; DEV's own run of it (`Run_Research.bat --no-update` in
+DEV) finished as expected; no job is running in a tree you are about to change, and its Scheduled Tasks are off
+(section 11.4).
+
+**(a) The 3900X, in this order** (from any window; each BAT works on its own fixed folders):
+
+1. `D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat`
+   - Y: `git pull --ff-only` in the repository, then `Make_Installable.bat ALL INFRA` in DEV: each new or changed
+     method, and the infrastructure if it changed, says it was flagged; the rest are unchanged. It lists the flag
+     files waiting to be committed.
+   - At its PAUSE box, commit and push the flags yourself in a second window, then close it:
+
+         cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+         git add -A .
+         git commit -m "installable flags"
+         git push
+
+   - Y: `Make_Release.bat` makes `RELEASE_3900X_YYYYMMDD_HHMMSS.zip` in the transfer folder and names it.
+2. **PROD:** `D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat` (the newest release by name, or the full
+   path of the one you name)
+   - Y: unpacks the release beside its ZIP (or reuses a folder already unpacked), runs `Install_Release.bat --check`,
+     then shows PROD's plan (`--show`). See that the plan holds only what you expect.
+   - Y: installs it (section 11.2): a backup before, the install, PROD's own job without fetching, a backup after.
+3. **QA from PROD:** `D:\DELETE_ME\a_p_r_i_r_transfer\3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat` (PROD's
+   newest after-job backup and the newest release, or `[backup ZIP] [release ZIP]` named in that order)
+   - Y: the release's own check, then `Copy_From_Backup.bat --check` of the backup against QA. **Read both games'
+     pair messages:** an exit code of 0 does not prove that both pairs were accepted. Answer N if either was not.
+   - Y: the copy's plan (`--show`, both).
+   - Y: copies PROD's software and data into QA (section 11.3): a backup before, the copy, QA's own job without
+     fetching, a backup after. QA then holds what PROD holds.
+   - `2a_Update_QA_3900X.bat` instead installs a release into QA and keeps QA's own data, as 2b does for PROD. It
+     is not needed when step 3 follows.
+
+**(b) The i5 (I4670), afterwards** (software only: its PROD keeps its own data and fetches its own results):
+
+1. Copy the release ZIP made in (a) step 1, the ZIP alone (not its unpacked folder), from the 3900X's
+   `D:\DELETE_ME\a_p_r_i_r_transfer` into the i5's `E:\a_p_r_i_r\a_p_r_i_r_transfer` (a USB drive or the network).
+2. On the i5: `E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat` (the newest release by name, or the full
+   path of the one you name). As (a) step 2: Y for the check and the plan, then Y to install into
+   `E:\a_p_r_i_r\a_p_r_i_r_PROD`.
+
+Both PRODs then hold the same software; each fetches its own results at its next `Run_Research.bat`.
 
 ---
 
@@ -475,7 +538,8 @@ or warned of anywhere:** which Python and which versions a tree uses are your ch
 1. `cd /d` to the tree; delete its `.venv` folder.
 2. `create_venv.bat`. It makes the `.venv` with the Python Windows finds as `python` (the first on your PATH), and
    says which.
-3. `install_upgrade_dependencies_into_venv.bat`. It must end `SUCCESS: this .venv is at the list.`
+3. `install_upgrade_dependencies_into_venv.bat`. It must end
+   `[DEPS] SUCCESS: this .venv has every required package, and they are consistent.`
 
 A rebuilt `.venv` changes no fingerprint: nothing is made again.
 
@@ -1288,6 +1352,8 @@ Copy_From_Backup.bat --check backup.zip [tree_folder]
   --check    Says what the backup is; its results pairs are NOT checked. With a tree named, each game's
              pair is checked by that tree's own .venv Python, or the check is said to be not completed,
              and why. Normally changes nothing.
+             An exit code of 0 means only that the backup's own check passed: read both games'
+             pair messages; if a check was not completed, put its reason right and ask again.
   Exit: as Install_Release.bat.
 
   Examples:
@@ -1344,7 +1410,7 @@ set PYTHONPATH=src;src\methods;tests
 
 ## Appendix B. Families and methods
 
-**Implemented in DEV: 81 variants in 30 families.** A tree holds those installed in it. "Needs n" is the number of
+**Implemented in DEV: 86 variants in 32 families.** A tree holds those installed in it. "Needs n" is the number of
 earlier draws a variant needs before it forecasts (the same in both games). All but E_31 use the draws as unordered
 sets; **E_31 reads the main numbers in the order drawn** (the owner's standing assumption that the published sequence
 is the drawn order). These are short reminders: each family's design note or specification in `doc\` defines it
@@ -1424,28 +1490,34 @@ exactly.
     1. `E_022/TRIGGER_LAG1_C52_V1` - the latest draw's numbers as triggers (one draw back); prior 52 occasions.
        Needs 52.
     2. `E_022/TRIGGER_LAGS4_C52_V1` - the same with each of the latest four draws (one to four back), added. Needs 52.
-17. **E_28 Markov Transitions of Draw Summaries:** each draw put in one of three bands of a summary (bands from the
+17. **E_27 Nearest Neighbour of Historical Draw Sets:** the earlier draws sharing the most numbers with the latest draw
+    (every boundary tie kept); a number scores its frequency in the draws that followed them, less its frequency in
+    every known successor (exact). In the Powerball barrel, when too few earlier draws hold the latest ball, every
+    score is 0 (no information).
+    1. `E_027/NN_OVERLAP_K3_V1` - at least 3 neighbours. Needs 52.
+    2. `E_027/NN_OVERLAP_K12_V1` - at least 12 neighbours. Needs 52.
+18. **E_28 Markov Transitions of Draw Summaries:** each draw put in one of three bands of a summary (bands from the
     fair law); does one draw's band change the chances of the next draw's? Decoded exactly to numbers (its tickets
     are blocks, ends or one parity).
     1. `E_028/SUMMARY_SUM_B3_V1` - the summary: the total of the numbers. Needs 52.
     2. `E_028/SUMMARY_EDGE_B3_V1` - how far the numbers lie from the middle of the range. Needs 52.
     3. `E_028/SUMMARY_ODD_B3_V1` - how many numbers are odd. Needs 52.
-18. **E_31 Plackett-Luce Sequential Selection (the order carried forward):** does the position a ball came out in say
+19. **E_31 Plackett-Luce Sequential Selection (the order carried forward):** does the position a ball came out in say
     anything about the next draw? Each exit position's rate of being drawn next, as its excess over all the classified
     balls together; silent on the Powerball.
     1. `E_031/ORDER_PREV_V1` - the previous draw's exit positions (other balls score nought). Needs 52.
     2. `E_031/ORDER_LAST_V1` - each ball's exit position at its latest appearance. Needs 52.
-19. **E_33 Fourier and Harmonic Occurrence Forecasts (each number's own rhythm):** the step of E_58's fixed grid
+20. **E_33 Fourier and Harmonic Occurrence Forecasts (each number's own rhythm):** the step of E_58's fixed grid
     whose least-squares wave best fits each number's 0/1 history, read at the target.
     1. `E_033/HARMONIC_OWN_W52_V1` - the latest 52 draws. Needs 52.
     2. `E_033/HARMONIC_OWN_W104_V1` - the latest 104 draws. Needs 104.
     3. `E_033/HARMONIC_OWN_FULL_V1` - every earlier draw. Needs 104.
-20. **E_35 Singular Spectrum Analysis:** each number's history over every earlier draw reduced to its three leading
+21. **E_35 Singular Spectrum Analysis:** each number's history over every earlier draw reduced to its three leading
     components and continued one draw by the recurrent forecast; the history's mean where three components are not
     well defined (which includes every simpler history, such as a strict alternation).
-    1. `E_035/SSA_L52_R3_FULL_V1` - window 52. Needs 104.
-    2. `E_035/SSA_L26_R3_FULL_V1` - window 26. Needs 104.
-21. **E_37 Spline and Local-Polynomial Extrapolation:** a parametric spline of each number's recent path (its recent
+    1. `E_035/SSA_L52_R3_FULL_V1` - embedding 52, all earlier draws. Needs 104.
+    2. `E_035/SSA_L26_R3_FULL_V1` - embedding 26, all earlier draws. Needs 104.
+22. **E_37 Spline and Local-Polynomial Extrapolation:** a parametric spline of each number's recent path (its recent
     rate against its absence) extended one draw, or a penalised B-spline of its 0/1 history read one draw past the
     data.
     1. `E_037/PARAM_SPLINE_M26_V1` - the path over the latest 26 draws. Needs 38.
@@ -1454,47 +1526,54 @@ exactly.
     4. `E_037/PSPLINE_SLOPE_W104_V1` - its slope, the latest 104 draws. Needs 104.
     5. `E_037/PSPLINE_END_FULL_V1` - its value, every earlier draw. Needs 104.
     6. `E_037/PSPLINE_SLOPE_FULL_V1` - its slope, every earlier draw. Needs 104.
-22. **E_41 Context-Tree and Compression Prediction:** every pattern of a number's own recent drawn/not-drawn history,
+23. **E_41 Context-Tree and Compression Prediction:** every pattern of a number's own recent drawn/not-drawn history,
     short against long weighed by how well each has predicted (context-tree weighting, one tree a barrel).
     1. `E_041/CTW_D8_V1` - each number's last 8 draws. Needs 52.
     2. `E_041/CTW_D12_V1` - each number's last 12 draws. Needs 52.
-23. **E_45 Delay-Embedded Nearest-Analogue Forecast (the owner's Method B):** the numbers that followed the past
+24. **E_45 Delay-Embedded Nearest-Analogue Forecast (the owner's Method B):** the numbers that followed the past
     situations most like the latest draws.
     1. `E_045/ANALOG_E2_K3_V1` - a situation: the last 2 draws; the 3 nearest (ties included) vote, a vote doubling
        for each further number shared. Needs 52.
     2. `E_045/ANALOG_E3_K4_V1` - the last 3 draws and the 4 nearest. Needs 52.
-24. **E_46 Local S-Map Nonlinear State Forecast (S-map-inspired):** each number's "was in the next draw" fitted on how
+25. **E_46 Local S-Map Nonlinear State Forecast (S-map-inspired):** each number's "was in the next draw" fitted on how
     like the present each past situation of the last 2 draws was, read at "exactly like now".
     1. `E_046/SMAP_E2_GLOBAL_V1` - every past situation weighted equally. Needs 52.
     2. `E_046/SMAP_E2_LOCAL_V1` - each weighted (3/2) to the power of its likeness to the present. Needs 52.
-25. **E_48 Cross-Mapping of Potentially Connected Processes (the internal form):** for every other number, the earlier
+26. **E_48 Cross-Mapping of Potentially Connected Processes (the internal form):** for every other number, the earlier
     times its own recent pattern was as it is now; a number scores its excess rate after those times, shrunk where
     few (prior 52), added over the other numbers.
     1. `E_048/XMAP_E2_C52_V1` - patterns over the last 2 draws. Needs 52.
     2. `E_048/XMAP_E3_C52_V1` - patterns over the last 3 draws. Needs 52.
-26. **E_57 Fixed-Size Determinantal Seven-Set Model (fermion-style; pilot-wave inspired):** a law for the whole draw
+27. **E_57 Fixed-Size Determinantal Seven-Set Model (fermion-style; pilot-wave inspired):** a law for the whole draw
     in which alike numbers avoid each other, restricted to one hidden attribute the draws keep steady; the Powerball
     barrel by frequency.
     1. `E_057/DPP_BALANCE_DYNAMIC_V1` - the law tilted against the latest draw's lean on the attribute; each number
        scored by its exact chance under it. Needs 104.
     2. `E_057/DPP_RIVALS_STATIC_V1` - each number's place on the attribute: the two ends are groups of rivals (a test
        of how evenly a ticket hits). Needs 104.
-27. **E_58 Unconditioned Coupled Latent-Wave Field (pilot-wave inspired):** one shared rhythm, each number rising and
+28. **E_58 Unconditioned Coupled Latent-Wave Field (pilot-wave inspired):** one shared rhythm, each number rising and
     falling on it with its own timing, both from all earlier draws.
     1. `E_058/DBB_PILOT_WAVE_ALL_V1` - timings from all earlier draws. Needs 104.
-28. **E_59 Draw-Conditioned Coupled Latent-Wave Field (pilot-wave inspired):** as E_58, each number's timing
+29. **E_59 Draw-Conditioned Coupled Latent-Wave Field (pilot-wave inspired):** as E_58, each number's timing
     re-estimated at every draw from the latest draws only.
     1. `E_059/DBB_PILOT_WAVE_W104_V1` - timings from the latest 104 draws. Needs 104.
     2. `E_059/DBB_PILOT_WAVE_W52_V1` - timings from the latest 52 draws. Needs 104.
-29. **E_61 Guided-Particle Circulation on the ring of the numbers (pilot-wave inspired):** the numbers round a ring,
+30. **E_61 Guided-Particle Circulation on the ring of the numbers (pilot-wave inspired):** the numbers round a ring,
     the highest next to 1; a wave travelling round it either way favours a run of neighbours that moves each draw.
     1. `E_061/DBB_LABEL_RING_K1_V1` - one crest. Needs 104.
     2. `E_061/DBB_LABEL_RING_K3_V1` - the best of one, two or three crests. Needs 104.
-30. **E_72 Gap-Sequence Spline (E_37's third idea, a family of its own):** a penalised spline of the gaps between a
+31. **E_72 Gap-Sequence Spline (E_37's third idea, a family of its own):** a penalised spline of the gaps between a
     number's appearances predicts the gap now in progress; the score is how overdue the number is by that prediction,
     log((absence + 1) / predicted gap) (a ranking heuristic, not a chance).
     1. `E_072/GAP_SPLINE_FULL_V1` - every completed gap. Needs 52.
     2. `E_072/GAP_SPLINE_LAST26_V1` - the latest 26 completed gaps. Needs 52.
+32. **E_73 Path-Memory Field on the ring of the numbers (pilot-wave inspired; RAT-177):** every earlier draw leaves
+    a fading wave on the ring (the highest next to 1) that spreads round it; the memory and the number of waves that
+    fit the past best (one fixed grid, one choice a forecast) give each number its share of the field at the target.
+    A barrel whose history the field cannot fit is refused, not guessed.
+    1. `E_073/DBB_PATH_MEMORY_STANDING_V1` - standing waves (no spreading). Needs 104.
+    2. `E_073/DBB_PATH_MEMORY_WAVE_AMP_V1` - spreading waves, read by their height. Needs 104.
+    3. `E_073/DBB_PATH_MEMORY_WAVE_INT_V1` - spreading waves, read by their strength (height squared). Needs 104.
 
 **Catalogued, not built** (the R2 catalogue,
 `doc\Predictive_Randomness_Experimental_Method_Specifications_R2_v0_5.md`, section 7, holds each profile; which come
@@ -1506,8 +1585,8 @@ next is for the discussion on method priorities, not this manual):
 3. **Recurrence and event process:** E_20 Self-Exciting or Self-Inhibiting Occurrence; E_21 Cross-Number Recurrence
    Synchrony.
 4. **Within-draw, set structure and drawn order:** E_23 Pair Co-Occurrence Propensities; E_24 Higher-Order Triplet
-   Interactions; E_25 Graph-Based Number Association; E_26 Draw-Level Geometry and Summary States; E_27 Nearest
-   Neighbour of Historical Draw Sets; E_29 Physical Draw Position Preferences; E_30 Draw-Order Transition
+   Interactions; E_25 Graph-Based Number Association; E_26 Draw-Level Geometry and Summary States; E_29
+   Physical Draw Position Preferences; E_30 Draw-Order Transition
    Signatures; E_31 with one constant strength a ball (not built: frequency in disguise); E_32 Permutation/Ordinal
    Structure of Draw Order.
 5. **Spectral, curve fitting and long memory:** E_34 Wavelet-Localized Cycles; E_36 Gaussian-Process Next-Step Curves;
