@@ -312,6 +312,51 @@ specification, ratification and build. Heightened independent
 review of new Claude's first substantive exchanges. R035 remains
 mandatory postponed; Phase E/Scheduled Tasks deferred.
 
+### 0.11 R-040 research resources and third-party code safeguards (15 December 2026)
+
+Owner direction: retain potential resources both for mathematical ideas and
+to avoid reinventing established algorithms. No dependency or adoption GO.
+Existing NumPy/SciPy remain sufficient for current E73/E40 work.
+Potential resources for R040 and later (especially E69):
+- https://www.pyopensci.org/python-packages/ (scientific package discovery);
+- https://pypi.org/project/scikit-learn/ (manifold, spectral, kernel and
+  other mathematical tools);
+- https://github.com/GUDHI/gudhi-devel and https://gudhi.github.io/licensing/
+  (computational topology, persistent homology and geometric inference);
+- https://github.com/scikit-tda/ripser.py and https://github.com/Ripser/ripser
+  (persistent homology).
+The unrelated PyPI sci package offers little current benefit.
+These are leads, not preapproved packages. Use literature and source code
+as intellectual resources. Any actual execution/adoption requires prior
+proportionate joint security and licensing investigation of the specific
+component, release/artifact and dependencies, then owner's approval.
+Look at provenance, maintainers, independent reports/issues, known
+vulnerabilities and malware/supply-chain incidents (OSV/PyPI advisories,
+pip-audit where appropriate), actual source/build/installation behaviour,
+network/filesystem/subprocess access and bundled binaries. Verify source
+and artifact hashes/provenance; Defender and VirusTotal where appropriate
+(hash lookup first; only public upstream artifacts, never project/private
+files or credentials). Clean scans or no advisories do not prove safety.
+Test only after screening, in an isolated disposable environment with
+invented inputs, no project data or credentials. No operational-tree
+installation until owner approval. Do not add audit tooling as an
+operational dependency merely to perform this investigation.
+
+MIT generally permits reuse/modification/redistribution with original
+copyright and full licence notices retained (not just a link). Record
+source URL, exact version/commit and modifications for attribution and
+reproducibility. Ripser.py and GUDHI upstream code are MIT; GUDHI's own
+licensing page warns that some modules use GPLv3/LGPL dependencies.
+Check actual component and transitive/bundled licences before copying,
+linking or distributing; no blanket licence clearance. Prefer smallest
+appropriate, reviewed component rather than wholesale copying or a
+dependency by default, but judge maintainability and verification.
+Check current approved Python/Windows compatibility, both PCs,
+determinism, independent verification and cost before operational use.
+Rule1119, normal owner ratification, exact environment and release
+process continue to apply. No premature infrastructure work or
+security campaign; assess specific candidates when scientifically useful.
+
 
 ## 1. Purpose and context
 
