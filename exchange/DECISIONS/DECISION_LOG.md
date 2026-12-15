@@ -24886,3 +24886,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's focused check of v0.2; then the owner's ratification (RAT-177) with the ten differences, the
   family number and names; a separate build GO. Tonight: both PRODs' logs after Oz Lotto's draw.
 - Next numbers: EX_334 (Claude's); entry 1185; RAT-177; task T052.
+## 1185. 15 December 2026, 15:21 - RAT-177: THE E_73 SPECIFICATION v0.2 RATIFIED; THE BUILD GO (OPUS)
+
+- **The reviewer (relayed 15:07): FINAL PASS of v0.2** (blob `9d241c8`). C01 checked against eigenvalues over all
+  117 memory, revival time and mode combinations (largest difference 1.1e-15; the M 4, R 128, mode 1 ratio
+  1.0338905167); C02 the absolute floor 1e-12 accepted, no relative scaling; the roots-of-unity claim proved (the
+  rational kernel for n = 35 has dimension 11, additive 5 by 7 arrays; weight seven needs one complete seven-cycle;
+  five such sets); C03, C04, C05 PASS; `product_weight_draw` checked against all ten sets of an exact 3-of-5
+  example. Two clarifications, neither blocking: difference 10's wording (V uses the fields met by draws 2 to T, so
+  the last draw need not cancel; its fixture of 103 cancelling draws and an ordinary one stays refused: Claude
+  reproduced it, V at most 1.3e-25) and section 0's "anything weaker would be missed" (to: "sensitivity to weaker
+  effects has not been established"). Recommends RAT-177: all ten differences, E_073, the three names, two-way
+  dispersion, the whole grid. Template impact none; rule 1119 preserved.
+- **The owner (15:02, 15:03):** the build on Opus, Claude to pause and ask for Fable where a component needs it.
+- **The owner (15:20): "yes, I ratify E_73 (RAT-177). Go for build."** Put to him with the two clarifications.
+  **RAT-177:** v0.2 ratified with the ten differences, family `E_073`, `DBB_PATH_MEMORY_STANDING_V1`,
+  `DBB_PATH_MEMORY_WAVE_AMP_V1`, `DBB_PATH_MEMORY_WAVE_INT_V1`, two-way dispersion and the whole grid, the two
+  clarifications in the published text; **the GO to build** from the method template in DEV, with its tests, on
+  Opus. No install or run on the owner's PC.
+- **Published:** `doc/Predictive_Randomness_E73_Method_Specification_v0_2.md` (SHA-256
+  `bea62f4c790ca1cc7f88d150386a03b8478d94bc6745ac015546fb3f75c21a5e`): the candidate with only its heading, the two
+  clarifications and the fixture sentence changed.
+- Next: Claude builds E_073 (code, then tests), committed in pieces; the reviewer's code review; then the owner's go
+  for DEV's pull and one ordinary job.
+- Next numbers: EX_334 (Claude's); entry 1186; RAT-178; task T052.
