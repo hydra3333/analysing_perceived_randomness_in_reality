@@ -25436,3 +25436,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Powerball barrels; C a GO for the first specification; D (information) what he knows of the balls and machines.
   Each with Claude's recommendation. None is asked of him yet.
 - Next numbers: EX_334 (Claude's); entry 1210; RAT-179; task T052.
+## 1210. 16 December 2026, 01:45 - R-040 TURN 3: THE JOINT ORDERED LIST AGREED BY BOTH AIs; TO THE OWNER
+
+- **The reviewer's agreement:** `exchange/ChatGPT_R040_Turn_3_Joint_List_Review_20261216.md`, commit `f2ab5f9`,
+  blob `6290dc25`, SHA-256 `c09fc2e14c8f285854476d976a7a5f07b51e0ef1df5f4754988964200008f153`; read in full by
+  Claude (now on Opus). It agrees all nine ideas, the order unchanged, all six differences and items A to D;
+  idea 1 first on scientific substance, not only simplicity; no author's bias apparent; no further review cycle.
+- **Its clarifications, all accepted by Claude:** "ready" means ready to specify, not to build; "sound, free of
+  leakage, fairly tested" means coherent and constructible from earlier draws, not reviewed code or completed
+  tests; the circulation-energy identity checks the full lag-1 circulation's accumulated evidence, not the vortex
+  or the whole forecast; the sandpile's raw state is order-invariant, the fitted strength need not be; for the
+  syndrome idea the wording is "very limited marginal ranking sensitivity in the tested typical states", not
+  "the lists cannot see it", and the own-world runs are an oracle at a fixed strength, not a test of the fitted
+  method; the one low row in the draft is "compatible with sampling fluctuation", not "chance" (the draft's
+  sentence "It was chance" is withdrawn; the draft itself stays as committed); three variants are a habit, not a
+  quota; citations are checked at each specification. R-035, R-042, R-043 and every earlier candidate stand.
+- **The joint list (both AIs), for the owner's decision:** 1 avalanche susceptibility; 2 time's arrow; 3 the
+  fortunes of simple predictors (E_56); 4 reflection memory (three lengths); 5 record envelope (per number);
+  6 growing surface; 7 barrel echo (E_67; needs B); 8 ink and mass; 9 binary syndromes (last).
+- **Put to the owner, both AIs recommending:** A(i) adopt the list as the programme, one idea at a time through
+  every usual gate, ahead of the earlier selections, to be paused or reordered at will; B(i) permit a declared
+  family to read the strictly earlier draws of the other barrel of the same game, each barrel forecast and scored
+  as now, nothing pooled across games, nothing changed for any existing method; C a GO for idea 1's specification
+  only, on Fable; D (optional) what he knows of the balls and machines, for idea 8 only.
+- After his decision: Claude updates the roadmap, continuity, reminders and H-1; the reviewer its priorities paper
+  and H-2.
+- Next numbers: EX_334 (Claude's); entry 1211; RAT-179; task T052.

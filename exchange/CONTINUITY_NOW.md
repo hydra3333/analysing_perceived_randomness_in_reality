@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 01:39 (entries 1116 to 1209: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 01:45 (entries 1116 to 1210: seven families released on 14 December; E_73 and
 E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
 over from H-1 v107 at entry 1181).
 
@@ -27,9 +27,10 @@ over from H-1 v107 at entry 1181).
   `3b8dc9d`): all nine ideas sound; Claude would hold one of the reviewer's (CG3, untestable in a main barrel) and
   offers sharpenings of two; the reviewer retains all five of Claude's, with corrections accepted. **Turn 3 drafted
   (entry 1209):** `exchange/Claude_R040_Turn_3_Joint_List_Draft_20261216.md`, one ordered list of all nine ideas
-  (your lean, entry 1207), with six differences listed; **the reviewer amends or agrees next; then you decide:**
-  A the programme; B may a family read across the two Powerball barrels; C a GO for the first specification
-  (avalanche susceptibility); D, for information, what you know of the actual balls and machines.
+  (your lean, entry 1207), with six differences listed. **Agreed by the reviewer (entry 1210, `f2ab5f9`): the
+  joint list awaits your decision:** A the programme; B may a family read across the two Powerball barrels;
+  C a GO for the first specification (avalanche susceptibility); D, for information, what you know of the
+  actual balls and machines. Both AIs recommend A(i), B(i), C GO.
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
   manual edits released; E_40 ratified (RAT-178), built as `E_040` and released (entries 1194 to 1203); both PRODs
   fetched Oz Lotto 1713 (the i5's first fetch) and agree exactly on its combined prevailing score, 0.993940071450.
