@@ -24839,3 +24839,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's review of v0.1; v0.2 on Fable; the owner's ratification (RAT-177) with the differences; a
   separate build GO. Tonight: both PRODs' runs after Oz Lotto's draw.
 - Next numbers: EX_334 (Claude's); entry 1183; RAT-177; task T052.
+## 1183. 15 December 2026, 14:38 - H-1 v108: CLAUDE'S HANDOVER WITH THE TAKEOVER AND E_73 v0.1; STALE LINES PUT RIGHT
+
+- **The owner (14:36):** "ok you are on opus now." The handover refresh owed by entries 1181 and 1182, on Opus.
+- **Written:** `doc/HANDOVER/Claude_Primary_Handover_H1_v108.md` (SHA-256
+  `ae1105ffcebec9512a3426e712f35ed90665f0079b0bc37ee34891ab7c81575a`) and its blurb (SHA-256
+  `c6a11448906d67c12ee6f60ce55cc2f4579b0c6d33ba0dfae51a7dbad65ab643`); ratified as committed (RAT-153):
+  H-1 v107 with a new section 6J (entries 1181 and 1182) and its stale lines put right (sections 0, 1, 3, 5, 6, 7,
+  8 and 9: four trees, 83 methods in 31 families, `RELEASE_3900X_20261214_184742`, root files `69ac9adf48f9`, H-2
+  v97, Fable available, the test count, the owner's word of 14:00 on concise summaries). The blurb names E_73 v0.1
+  as written and v0.2 as the next deliverable on his GO. H-1 v107 is history.
+- Next: the reviewer's review of E_73 v0.1; tonight both PRODs' logs after Oz Lotto's draw.
+- Next numbers: EX_334 (Claude's); entry 1184; RAT-177; task T052.

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 15 December 2026, 14:31 (entries 1116 to 1182: seven families released on 14 December; four trees
+**Last updated:** 15 December 2026, 14:38 (entries 1116 to 1183: seven families released on 14 December; four trees
 at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat has taken over from H-1 v107).
 
 ## For the owner: NOW
@@ -81,11 +81,12 @@ at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat 
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v107** (H-1 v106 with section 6I; ratified under RAT-153 as committed, entry 1180; on Fable):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v107.md`
-  (SHA-256 `63f525cbc3ab0ded4dab7e28cf25a49b3e7429d1b8d8347f9a675bfc9e3b009c`) and its blurb beside it
-  (SHA-256 `5123eb9c47ec8785c55395920ac60497dc500426f552ab9829b2e604efa350ca`).
-  H-1 v106 (entry 1172) and earlier are history.
+- **For Claude: H-1 v108** (H-1 v107 with section 6J and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1183; on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v108.md`
+  (SHA-256 `ae1105ffcebec9512a3426e712f35ed90665f0079b0bc37ee34891ab7c81575a`) and its blurb beside it
+  (SHA-256 `c6a11448906d67c12ee6f60ce55cc2f4579b0c6d33ba0dfae51a7dbad65ab643`).
+  H-1 v107 (entry 1180) and earlier are history.
 - **For the reviewer: H-2 v97, or its later one when published** (written by the reviewer, ratified as committed
   under RAT-153; recorded by Claude in entry 1182):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v97_20261215.md`
@@ -124,4 +125,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1183; RAT-177; task T052.
+Next: EX_334 (Claude's); entry 1184; RAT-177; task T052.
