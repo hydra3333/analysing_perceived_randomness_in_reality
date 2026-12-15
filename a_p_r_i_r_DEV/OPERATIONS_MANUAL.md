@@ -64,8 +64,9 @@ DEV) finished as expected; no job is running in a tree you are about to change, 
    - Y: `Make_Release.bat` makes `RELEASE_3900X_YYYYMMDD_HHMMSS.zip` in the transfer folder and names it.
 2. **PROD:** `D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat` (the newest release by name, or the full
    path of the one you name)
-   - Y: unpacks the release beside its ZIP (or reuses a folder already unpacked), runs `Install_Release.bat --check`,
-     then shows PROD's plan (`--show`). See that the plan holds only what you expect.
+   - Y: unpacks the release into `D:\DELETE_ME\RELEASE_3900X_...` (or reuses that folder if it is already
+     unpacked), runs `Install_Release.bat --check`, then shows PROD's plan (`--show`). See that the plan holds only
+     what you expect.
    - Y: installs it (section 11.2): a backup before, the install, PROD's own job without fetching, a backup after.
 3. **QA from PROD:** `D:\DELETE_ME\a_p_r_i_r_transfer\3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat` (PROD's
    newest after-job backup and the newest release, or `[backup ZIP] [release ZIP]` named in that order)
@@ -82,8 +83,8 @@ DEV) finished as expected; no job is running in a tree you are about to change, 
 1. Copy the release ZIP made in (a) step 1, the ZIP alone (not its unpacked folder), from the 3900X's
    `D:\DELETE_ME\a_p_r_i_r_transfer` into the i5's `E:\a_p_r_i_r\a_p_r_i_r_transfer` (a USB drive or the network).
 2. On the i5: `E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat` (the newest release by name, or the full
-   path of the one you name). As (a) step 2: Y for the check and the plan, then Y to install into
-   `E:\a_p_r_i_r\a_p_r_i_r_PROD`.
+   path of the one you name). As (a) step 2, except that it unpacks into the i5's transfer folder: Y for the check
+   and the plan, then Y to install into `E:\a_p_r_i_r\a_p_r_i_r_PROD`.
 
 Both PRODs then hold the same software; each fetches its own results at its next `Run_Research.bat`.
 
@@ -1572,8 +1573,10 @@ exactly.
     fit the past best (one fixed grid, one choice a forecast) give each number its share of the field at the target.
     A barrel whose history the field cannot fit is refused, not guessed.
     1. `E_073/DBB_PATH_MEMORY_STANDING_V1` - standing waves (no spreading). Needs 104.
-    2. `E_073/DBB_PATH_MEMORY_WAVE_AMP_V1` - spreading waves, read by their height. Needs 104.
-    3. `E_073/DBB_PATH_MEMORY_WAVE_INT_V1` - spreading waves, read by their strength (height squared). Needs 104.
+    2. `E_073/DBB_PATH_MEMORY_WAVE_AMP_V1` - spreading waves, read by their height (the real part of the
+       complex field). Needs 104.
+    3. `E_073/DBB_PATH_MEMORY_WAVE_INT_V1` - spreading waves, read by their intensity (the squared modulus of the
+       complex field, less its mean). Needs 104.
 
 **Catalogued, not built** (the R2 catalogue,
 `doc\Predictive_Randomness_Experimental_Method_Specifications_R2_v0_5.md`, section 7, holds each profile; which come
