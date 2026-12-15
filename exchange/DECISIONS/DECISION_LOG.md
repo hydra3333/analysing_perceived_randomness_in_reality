@@ -25181,3 +25181,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   1044 scores; Oz Lotto 408 and 405; every held report made again; "The job finished."
 - Next: the reviewer's code review; the owner's acceptance and his go for DEV's pull, backup and one job.
 - Next numbers: EX_334 (Claude's); entry 1199; RAT-179; task T052.
+## 1199. 15 December 2026, 21:40 - E_040: THE REVIEWER'S CODE REVIEW (CONDITIONAL PASS); E40-B01 CORRECTED
+
+- **The reviewer (`exchange/ChatGPT_RAT178_E040_Code_Review_20261215.md`, `ff0856b`): CONDITIONAL PASS.** All
+  three implementations pass (exact lattice, symmetric rounding, antipode, evidence timing, fit, choice, answer H,
+  N-1, manifests, interfaces); rule 1119 kept (ten new DEV files, none changed); template impact none; no INFRA
+  flag. **One finding, E40-B01 (a test, not the method):** the verifier test's 104 identical draws do not give a
+  singular V (each draw's rank-one covariance can turn in the cosine-sine plane and the sum has full rank; all nine
+  half-reset settings usable in both Powerball barrels, least shape ratios 0.006165 and 0.000384 against 1e-9), so
+  the test passed through an ordinary score mismatch and did not show that MethodFailed is turned into ValueError.
+- **Claude agrees: its comment "two groups of clocks: V singular" was false, and so was the same phrase in its
+  blurb of entry 1198.** Corrected in `09cd913` (test only): the one test became four. (1) verify accepts its own
+  record, and also the record of 104 identical draws (kept as an ordinary, accepted history); (2) an altered score
+  is refused, the message naming barrel MAIN and number 4; (3) **with a clean record, MethodFailed planted by
+  `mock.patch.object(e40, 'clocks_by_definition', side_effect=...)` is raised as ValueError "the second route
+  failed", its cause the planted failure, the second route called once; the clean record accepted again
+  afterwards;** (4) a task for another method ID refused. 24 tests OK (5 s). Two more planted faults caught: the
+  conversion removed (caught by (3) alone); the tolerance widened to 1e-3 (caught by (2)). No scientific code
+  changed; the focused file only, as the reviewer said (the whole suite stands at entry 1198's 1429 OK plus these).
+- Next: the reviewer's focused recheck; the owner's acceptance and his go for DEV's pull, backup and one job
+  (expected: 89 methods; Powerball 1047 forecasts and 1044 scores; Oz Lotto 408 and 405 if DEV's history is
+  unchanged, 411 and 408 if it holds Oz Lotto 1713 by then; no REBUILD).
+- Next numbers: EX_334 (Claude's); entry 1200; RAT-179; task T052.
