@@ -293,12 +293,12 @@ scores, the target and view boundary, 103 and 104 earlier draws, malformed recor
 - **Scores between the routes are compared for equality** in the tests; the record's tolerance is unchanged. The
   sign of an exact nought is not required to match.
 
-**Fair draws** (200 invented histories a barrel): hits at chance. Powerball main: top list 1.398, worst 1.396
-(chance 1.400; standard error 0.004). The ball: 0.0491 and 0.0505 (0.0500; 0.0009). Oz Lotto: 1.045 and 1.044
-(1.043; 0.006). The evidence `z = G / sqrt(V)` at the end had mean -0.13, +0.06, -0.06 and standard deviation
-1.02, 0.92, 1.03, as forward evidence under a fair law should. Averaged over the invented final states sampled, about 45% of places
-were full and 55% of probes nought, and a barrel showed about four distinct probe values, the nought class included
-(3.5 in the ball barrel).
+**Fair draws** (200 invented histories a barrel): hits at chance. Powerball main: top list 1.398, worst 1.396 (chance
+1.400; standard error 0.004). The ball: 0.0491 and 0.0505 (0.0500; 0.0009). Oz Lotto: 1.045 and 1.044 (1.043; 0.006).
+The evidence `z = G / sqrt(V)` at the end had mean -0.13, +0.06, -0.06 and standard deviation 1.02, 0.92, 1.03, as
+forward evidence under a fair law should. Averaged over the invented final states sampled, about 45% of places were full
+and 55% of probes nought, and a barrel showed about four distinct probe values, the nought class included (3.5 in the
+ball barrel).
 
 **Invented worlds** (40 histories each; every draw drawn exactly from the product-weight law named; "moved" is
 the standard deviation across numbers of the true chance of being drawn, relative to fair):

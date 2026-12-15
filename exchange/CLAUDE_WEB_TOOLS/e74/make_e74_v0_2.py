@@ -158,7 +158,7 @@ def rewrap_paragraph_holding(text):
     s = '\n'.join(lines)
 
 
-for marker in ('(v0.1 authorised no code', 'lost (so a place of exactly three', 'nonlinear function of all the lifetime',
+for marker in ('Averaged over the invented final states sampled', '(v0.1 authorised no code', 'lost (so a place of exactly three', 'nonlinear function of all the lifetime',
                'not a proof that no static bias'):
     rewrap_paragraph_holding(marker)
 
