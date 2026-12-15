@@ -10,13 +10,14 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 15 December 2026, 14:38 (entries 1116 to 1183: seven families released on 14 December; four trees
+**Last updated:** 15 December 2026, 14:57 (entries 1116 to 1184: seven families released on 14 December; four trees
 at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat has taken over from H-1 v107).
 
 ## For the owner: NOW
 
-- **Now (entry 1182):** E_73's specification v0.1 is written (three variants; nine differences for you in its
-  section 0A): `exchange/Claude_E73_Method_Specification_v0_1_20261215.md`. It is with the reviewer; then v0.2, your
+- **Now (entry 1184):** E_73's specification v0.2 is written, answering the reviewer's conditional pass of v0.1
+  (three variants; ten differences for you in its section 0A):
+  `exchange/Claude_E73_Method_Specification_v0_2_20261215.md`. Next: the reviewer's focused check; then your
   ratification (RAT-177) and a separate build GO. Nothing else is authorised. A new Claude chat took over at 1181.
 - **Research, your sequence of 15 December (entry 1179):** 1. **E_73**, the Outcome-Conditioned Pilot-Wave
   Path-Memory Field (a new provisional identity); 2. **E_40**, nonlinear phase maps as pulse-coupled clocks; 3.
@@ -125,4 +126,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1184; RAT-177; task T052.
+Next: EX_334 (Claude's); entry 1185; RAT-177; task T052.

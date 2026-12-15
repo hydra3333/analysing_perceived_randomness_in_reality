@@ -24851,3 +24851,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   as written and v0.2 as the next deliverable on his GO. H-1 v107 is history.
 - Next: the reviewer's review of E_73 v0.1; tonight both PRODs' logs after Oz Lotto's draw.
 - Next numbers: EX_334 (Claude's); entry 1184; RAT-177; task T052.
+## 1184. 15 December 2026, 14:57 - E_73 v0.1: THE REVIEWER'S CONDITIONAL PASS; SPECIFICATION v0.2 (FABLE)
+
+- **The reviewer (relayed by the owner, 14:41; no review file on main at this writing): CONDITIONAL PASS of v0.1**
+  (blob `dd1b0f5`). It recommends all three variants, the two-way symmetric dispersion and the proposed grid, the
+  directional form kept as a named later lead, no fourth variant; its own direct-convolution calculation
+  reproduced answers A, B and C for all three variants (settings, z^2 and the printed scores), and K1 to K4.
+  Findings: **C01** the turning-mode tipping point of section 2.4 is wrong (trace `rho (2 + b) cos phi`,
+  determinant `rho^2 (1 + b)`; the first loss of stability is the smaller of `b_D = 1/rho^2 - 1` and, where
+  `q = |cos phi| > rho`, `b_R = (1 - 2 rho q + rho^2) / (rho (q - rho))`; M = 4, R = 128, mode 1 tips at 1.034 of
+  the standing value, not 2.33); a local linear analysis only; **C02** a field of rounding alone must not be
+  fitted (seven evenly spaced numbers on the 35-ring cancel modes 1 to 3 but leave about 1e-16); **C03** `G^2 / V`
+  is a selection criterion, not a significance test; the observed-V normalisation kept, its lean disclosed;
+  **C04** a planted fault that cannot be caught (the propagator is symmetric); mathematically equal scores; the tie
+  band guarantees nothing at its edge; **C05** Schrodinger-type dispersion named; E_61's rounded table told apart;
+  Gumbel top-k is not the product-weight law; claims qualified to what was examined. Template impact none.
+- **The owner (14:41, 14:42): "chatgpt appears to have a sound position and advice ?"** and, switching Claude to
+  Fable, "please restart this now under fable". Claude's answer: yes, all five accepted; C01 is Claude's error
+  (checked: the reviewer's formula agrees with the eigenvalues at every grid point to 1e-13); C02 reproduced; no
+  over-engineering in the review. Claude took the switch to Fable as his go for v0.2 and said so; he may stop it.
+- **Written:** `exchange/Claude_E73_Method_Specification_v0_2_20261215.md`
+  (SHA-256 `055057ccb20935bb0da25ca05bb865817336a60355cae8e2bf75621e1abcfde9`); scratch
+  `exchange/CLAUDE_WEB_TOOLS/e73/scratch_e73_path_memory_field_v0_2.py` and
+  `exchange/CLAUDE_WEB_TOOLS/e73/scratch_e73_outputs_v0_2_20261215.txt` (v0.1's files kept). **No variant, setting
+  or formula of v0.1 changes but one added rule (difference 10): a grid point with `V <= 1e-12` is passed over, and
+  a barrel with none left gets no forecast** (answer D: the evenly spaced seven at every draw; rounding alone gave
+  V of 1.4e-24 at most, a real field 42 at least). Section 2.4 rewritten to the reviewer's threshold, one mode told
+  apart from the whole field, negative strengths bounded (`-1 <= b < 0` stable), "hot arc" reduced to an
+  expectation. **The invented worlds remade by the product-weight law itself** (exact sampling): the standing
+  worlds' swings now 0.067, 0.159, 0.068 against 0.066, 0.166, 0.067 predicted; the right variant 1.45 to 1.56
+  hits at the weakest effects tried (chances moved by about 6 to 9 per cent), the true settings chosen in 337 to
+  420 worlds of 500. Scores equal in the mathematics are not repaired (stated); the uncatchable planted fault
+  replaced. Ten differences for the owner (section 0A); every change listed in section 10.
+- Next: the reviewer's focused check of v0.2; then the owner's ratification (RAT-177) with the ten differences, the
+  family number and names; a separate build GO. Tonight: both PRODs' logs after Oz Lotto's draw.
+- Next numbers: EX_334 (Claude's); entry 1185; RAT-177; task T052.
