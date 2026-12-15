@@ -25034,3 +25034,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: after Oz Lotto's draw tonight, both PRODs' ordinary `Run_Research.bat`; Claude compares the two PCs (all 86
   methods, E_073 included).
 - Next numbers: EX_334 (Claude's); entry 1193; RAT-178; task T052.
+## 1193. 15 December 2026, 17:30 - H-1 v109: CLAUDE'S HANDOVER WITH E_073 RELEASED AND R-041; H-2 REFRESH ASKED
+
+- **The owner (17:17):** "update handover and all related docs please, then blurb for chatgpt and also ask them to
+  update their handover. Then outline what is next."
+- **Written:** `doc/HANDOVER/Claude_Primary_Handover_H1_v109.md` (SHA-256
+  `d4661d3aceec596d0dd9773c6ef018125fb6f631f990cd25ccb3cfc567177298`) and its blurb (SHA-256
+  `87c52f613e0a711d4f4dd8a3ce70924d66fb70a0f68aaac956dccc9b7f43adab`); ratified as committed (RAT-153):
+  H-1 v108 with a new section 6K (entries 1183 to 1192, with a short "how the process went" note) and its stale lines
+  put right (sections 0, 1, 3, 5, 6, 7, 8 and 9: 86 methods in 32 families in all four trees, the release
+  `RELEASE_3900X_20261215_170226`, root files `66864d45c25f`, the manual's guide to the helper BATs, the test count,
+  two known small items done). H-1 v108 is history. Also brought up to date: the continuity page and the roadmap's
+  stage 6 line.
+- **The reviewer is asked** (owner relay) to refresh H-2 (H-2 v98) through this entry.
+- Next: tonight, both PRODs' logs after Oz Lotto's draw (1713) and the cross-PC comparison; then E_40 on the owner's
+  GO (Fable).
+- Next numbers: EX_334 (Claude's); entry 1194; RAT-178; task T052.
