@@ -7,7 +7,7 @@
 
 ## 0. Evolving priorities - owner direction, 15 December 2026
 
-**Read 0.12 first for current status, 0.10 for selection and 0.11 for software resources.** Sections 1-6 below preserve the original 25 November
+**Read 0.13 for the repulsion lead, 0.12 for release status, 0.10 for selection and 0.11 for software resources.** Sections 1-6 below preserve the original 25 November
 discussion draft and its historical counts and nominations; they are not the current
 installation status or a newly approved development sequence.
 
@@ -378,6 +378,35 @@ Retain 0.11 software-resource/security/licensing direction in full;
 research possibilities must not be artificially restricted by the
 currently installed libraries. No external adoption authorised.
 R035 mandatory postponed; Phase E/Scheduled Tasks deferred.
+
+### 0.13 Owner direction - retain E40 repulsive pulse-coupled clocks explicitly (15 December 2026)
+
+The owner explicitly requests that repulsion be added to the future
+methods list as an interesting variation to develop, not merely left
+as a passing remark in the E40 specification.
+
+Candidate: E40 repulsive pulse-coupled nonlinear clocks (future
+variation; identity, grid and exact form to be decided). Investigate
+negative phase coupling, in which drawn clocks push undrawn clocks
+away from their pre-draw phases. The E40 v0.1/v0.2 invented-history
+investigation found dispersed rather than strongly synchronised phases
+and, for some stronger repelling settings, substantial persistent
+dependence on an early changed draw. These are model properties,
+not evidence of predictive advantage, nor reasons to dismiss the
+hypothesis. Compare repulsion with the zero-coupling and attracting
+E40 references; investigate collective organisation, memory, and
+whether the resulting states have predictive or inverse-predictive
+usefulness. The exact integer lattice and symmetric rounding provide
+a natural starting point, not a requirement to foreclose alternatives.
+Mixed attractive/repulsive coupling is a related exploratory lead.
+
+Retain explicitly in the next joint priorities reconsideration after
+R040. No particular rank, development date, variant count or new GO
+is assigned by this entry. Do not alter the three agreed initial E40
+variants. Normal specification/review/ratification/build gates,
+rule1119, fair null and strict N-1 apply; synthetic findings inform,
+never gate. Preserve this lead in the next handover and ask Claude
+to record it in the roadmap/reminders as appropriate.
 
 ## 1. Purpose and context
 
