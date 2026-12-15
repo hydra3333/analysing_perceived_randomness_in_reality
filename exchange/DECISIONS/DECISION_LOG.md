@@ -25088,3 +25088,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's review; v0.2 if needed; the owner's ratification (RAT-178) and a separate build GO. Tonight:
   both PRODs' logs after Oz Lotto's draw.
 - Next numbers: EX_334 (Claude's); entry 1196; RAT-178; task T052.
+## 1196. 15 December 2026, 18:15 - E_40 v0.1: THE REVIEWER'S CONDITIONAL PASS; THE OWNER'S GO; SPECIFICATION v0.2
+
+- **The reviewer (relayed by the owner, 18:00; no review file on main at this writing): CONDITIONAL PASS of v0.1**
+  (blob `30880351`). Independent checks passed: the fair covariance (derivation and exact enumeration); both forms
+  of the triangle wave at all 2^20 positions; answer D reproduced (choices, coefficients, z^2, scores); the
+  age-class argument proved. It recommends all three variants, the plain clock as a test reference, the exact
+  lattice, the triangle wave, three attracting strengths, the half reset, the two-strength readout, the
+  plain-Python verifier. Findings: **C01** the own clock's "always forgets" claim is false (the centred half reset
+  jumps at the antipode; a counterexample with phases 324720 and 460020 after 20, 40 and 100 identical later
+  appearances); **C02** symmetric nearest rounding for the tug (ties toward nought) and toward nought for the
+  reset's kept part; **C03** "moved" was the spread of normalised weights, not of inclusion probabilities; **C04**
+  E_19 has a per-label periodic factor and E_17 refits its hazard; **C05** states at every grid point, the
+  verifier's own fit and choice, tie averaging and the chance substitution disclosed, safeguards not guarantees,
+  repulsion deferred and not dismissed.
+- **The owner (18:00):** "I agree with ChatGPT's recommendations, including retaining all three variants and
+  adopting symmetric integer rounding. GO for specification v0.2 incorporating the review findings."
+- **Claude accepts all five; C01 is Claude's error.** The counterexample reproduced exactly under v0.1's rule;
+  under the new rounding the same fixture rests at 290895 and 324720 (answer H). On invented fair histories an
+  early change remained in an own clock in 0 of 200 histories (Powerball main), 22 of 200 (Oz Lotto), 153 of 200
+  (the ball).
+- **Written (Fable):** `exchange/Claude_E40_Method_Specification_v0_2_20261215.md`
+  (SHA-256 `e9596356d191eecdf60453c99e07a074b377df9ad22c180073c7a1e41a6fdb77`); scratch
+  `exchange/CLAUDE_WEB_TOOLS/e40/scratch_e40_pulse_coupled_clocks_v0_2.py` and
+  `exchange/CLAUDE_WEB_TOOLS/e40/scratch_e40_outputs_v0_2_20261215.txt` (v0.1's kept). **One rule changes (C02);
+  every figure run again; nothing of substance moved** (hits at chance on fair draws; about 5 to 6 per cent of true
+  chance moved gives 1.47 to 1.50 hits against 1.40). Seventeen differences for the owner (section 0A; line 17 new:
+  the convention at the bottom of the dial); every change in section 10.
+- Next: the reviewer's focused check of v0.2; the owner's ratification (RAT-178) and a separate build GO. Tonight:
+  both PRODs' logs.
+- Next numbers: EX_334 (Claude's); entry 1197; RAT-178; task T052.

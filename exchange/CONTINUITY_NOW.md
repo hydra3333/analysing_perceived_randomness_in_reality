@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 15 December 2026, 17:55 (entries 1116 to 1195: seven families released on 14 December; four trees
+**Last updated:** 15 December 2026, 18:15 (entries 1116 to 1196: seven families released on 14 December; four trees
 at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat has taken over from H-1 v107).
 
 ## For the owner: NOW
@@ -20,10 +20,11 @@ at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat 
   the GO for DEV's pull, backup and one job** (entry 1187); R-041's manual edits (1188, 1190); **E_073 and R-041
   released into all four trees** (RELEASE_3900X_20261215_170226; entries 1191, 1192). A new
   Claude chat took over at 1181.
-- **E_40 (entries 1194, 1195):** your GO for its specification (17:24); **v0.1 written on Fable**,
-  `exchange/Claude_E40_Method_Specification_v0_1_20261215.md` (pulse-coupled clocks, exact whole-number phases, three
-  variants, sixteen differences in its section 0A); with the reviewer. No code until you ratify (RAT-178) and give
-  a separate build GO.
+- **E_40 (entries 1194 to 1196):** your GO for its specification (17:24); v0.1; the reviewer's CONDITIONAL PASS and
+  your GO for v0.2 (18:00); **v0.2 written on Fable**, `exchange/Claude_E40_Method_Specification_v0_2_20261215.md`
+  (pulse-coupled clocks, exact whole-number phases with symmetric rounding, three variants, seventeen differences
+  in its section 0A); with the reviewer for a focused check. No code until you ratify (RAT-178) and give a
+  separate build GO.
 - **Research, your sequence of 15 December (entry 1179):** 1. **E_73**, the Outcome-Conditioned Pilot-Wave
   Path-Memory Field (a new provisional identity); 2. **E_40**, nonlinear phase maps as pulse-coupled clocks; 3.
   **R-040**, both AIs conceiving entirely new hypotheses; 4. priorities reconsidered. E_62 stays unselected (its
