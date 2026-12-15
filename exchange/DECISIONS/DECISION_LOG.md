@@ -25278,3 +25278,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: a handover refresh (H-1 v110) at this milestone; then R-040 on the owner's GO, then the priorities
   reconsidered (with R-042).
 - Next numbers: EX_334 (Claude's); entry 1204; RAT-179; task T052.
+## 1204. 15 December 2026, 22:40 - H-1 v110 AT THE MILESTONE; THE FULL H-2 REFRESH ASKED; R-040 BY TURNS PROPOSED
+
+- **The owner (22:19):** do the handover refresh now, a blurb for the reviewer saying what happened and the results
+  and asking it to update its handover fully, "ready for item 2 a coordinated (using turns and minimal direction
+  from me although do keep me briefly informed along the way) R-040".
+- **Written:** `doc/HANDOVER/Claude_Primary_Handover_H1_v110.md` (SHA-256
+  `38e6bb063b45696bccd3f11b82d666a089fedb0d9267f230d93d00207b122996`) and its blurb (SHA-256
+  `92d456c298836fffd66956164e5031d4502d3c875d0cc2b248b98267c95fa504`); ratified as committed (RAT-153):
+  H-1 v109 with a new section 6L (entries 1193 to 1203, with a short process note) and its stale lines put right
+  (89 methods in 33 families, `RELEASE_3900X_20261215_215358`, Oz Lotto through 1713, H-2 v98, R-042, the test count,
+  the numbers); section 8 item 0 now holds **R-040's process by turns, as Claude proposes it:** turn 1 each AI's up
+  to five one-page ideas, sealed (each commits before reading the other's); turn 2 each one's challenge of the
+  other's; turn 3 a joint shortlist drafted by Claude, amended or agreed by the reviewer; then the owner decides; a
+  very brief update to him at each turn's end; no approval asked between turns unless a turn raises one. H-1 v109 is
+  history.
+- **The reviewer is asked** (owner relay) to refresh H-2 fully through this entry and to confirm or amend R-040's
+  process in its reply. R-040 is design work: on Fable.
+- Next numbers: EX_334 (Claude's); entry 1205; RAT-179; task T052.

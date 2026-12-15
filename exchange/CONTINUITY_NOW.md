@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 15 December 2026, 22:16 (entries 1116 to 1203: seven families released on 14 December; four trees
+**Last updated:** 15 December 2026, 22:40 (entries 1116 to 1204: seven families released on 14 December; four trees
 at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat has taken over from H-1 v107).
 
 ## For the owner: NOW
@@ -90,13 +90,13 @@ at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat 
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v109** (H-1 v108 with section 6K and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1193; on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v109.md`
-  (SHA-256 `d4661d3aceec596d0dd9773c6ef018125fb6f631f990cd25ccb3cfc567177298`) and its blurb beside it
-  (SHA-256 `87c52f613e0a711d4f4dd8a3ce70924d66fb70a0f68aaac956dccc9b7f43adab`).
-  H-1 v108 (entry 1183) and earlier are history.
-- **For the reviewer: H-2 v98, or its later one when published** (written by the reviewer, ratified as committed
+- **For Claude: H-1 v110** (H-1 v109 with section 6L and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1204; on Opus):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v110.md`
+  (SHA-256 `38e6bb063b45696bccd3f11b82d666a089fedb0d9267f230d93d00207b122996`) and its blurb beside it
+  (SHA-256 `92d456c298836fffd66956164e5031d4502d3c875d0cc2b248b98267c95fa504`).
+  H-1 v109 (entry 1193) and earlier are history.
+- **For the reviewer: H-2 v98, or its later one when published (a full refresh asked, entry 1204)** (written by the reviewer, ratified as committed
   under RAT-153; recorded by Claude in entry 1194):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v98_20261215.md`
   (SHA-256 `f0d035b736b27779f0e4398554c8a8a2128ac553a1492bf8a65ac10adaaef2a9`) and its blurb beside it
