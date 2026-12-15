@@ -1071,4 +1071,4 @@ BATs (`exchange/OWNER_SCRIPTS/`, R-039); DEV's README count; **added 15 December
 5, "Making a tree's `.venv` again", step 3, quotes `SUCCESS: this .venv is at the list.`, where the script prints
 `SUCCESS: this .venv has every required package, and they are consistent.` Root files:
 `Make_Installable.bat ALL INFRA` at the release that carries them; no result changes. Status:
-OPEN, for the next release (with E_73, say).
+**DONE in DEV (entry 1188)**, with a guide to the helper BATs before section 1; to be released with E_073.

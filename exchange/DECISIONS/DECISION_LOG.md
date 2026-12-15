@@ -24961,3 +24961,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   methods; the three new variants "not in the last record: worked as usual" in both games; no REBUILD; Powerball
   1047 forecasts and 1044 scores; Oz Lotto 408 and 405; every held report made again; "The job finished."
 - Next numbers: EX_334 (Claude's); entry 1188; RAT-178; task T052.
+## 1188. 15 December 2026, 16:52 - R-041 DONE IN DEV: THE MANUAL'S EDITS AND A GUIDE TO THE HELPER BATs
+
+- **The owner (16:41, 16:47):** do R-041's edits now, so that they go out in the same release as E_073, and add a
+  section near the top of the manual on the helper BATs: what to copy where and the order of use, (a) on the 3900X,
+  (b) on the i5.
+- **Written in DEV** (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`, `a_p_r_i_r_DEV/README.md`; no code): a guide before
+  section 1, "Putting a release into the trees with the helper BATs (the usual order)"; Appendix B 86 variants in
+  32 families (E_027 and E_073 added, E_72 onwards renumbered, E_27 off the catalogued list); E_035's "embedding
+  52/26, all earlier draws"; Appendix A's `Copy_From_Backup.bat --check`: exit 0 is the backup's own check only;
+  section 5's success line as the script prints it; the README's counts and a line for E_073.
+- **One difference from R-041 as written:** E_73 is listed among the built families, not among the provisional
+  leads, because it is now built.
+- **Checks:** Appendix B against every `VARIANT.json`: 86 names and minima equal, 32 families in order; no new line
+  over 120 characters; CRLF ASCII; the tests that read the manual, the release and the file form, 105 OK. The root
+  fingerprint becomes `e48c0bc7e562` (from `69ac9adf48f9`); the README is not a root file; no other fingerprint
+  changes; no result changes; nothing is calculated again.
+- Next: the reviewer's short look; the owner's DEV run; then `ALL INFRA` flags E_073's three variants and the root
+  files, and the release goes to PROD, QA (copied from PROD) and the i5.
+- Next numbers: EX_334 (Claude's); entry 1189; RAT-178; task T052.
