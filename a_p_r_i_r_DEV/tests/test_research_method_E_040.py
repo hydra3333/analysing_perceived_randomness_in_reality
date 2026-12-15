@@ -21,6 +21,7 @@ import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 import numpy
 
@@ -291,10 +292,8 @@ class Refusals(unittest.TestCase):
                                            simple_rows=lambda r=rows: r)
                     self.assertEqual(set(e40.compute(task, view).barrels), wanted, (game, variant, earlier))
 
-    def test_verify_accepts_its_own_record_and_refuses_an_altered_score_and_a_failed_second_route(self):
-        generator = random.Random(9)
-        rows = [{'main': sorted(generator.sample(range(1, 36), 7)), 'powerball': generator.randint(1, 20)}
-                for _ in range(104)]
+    def a_task_its_view_and_its_clean_record(self, rows):
+        """A Powerball task of the half-reset variant, the view of `rows`, and the record compute() gives for it."""
         variant = 'PCO_COUPLED_HALF_RESET_V1'
         task = SimpleNamespace(method_id='E_40', variant_id=variant, observation_view='UNORDERED_SET',
                                include_dates=False, game_id='POWERBALL', target_draw_number=3000)
@@ -305,16 +304,43 @@ class Refusals(unittest.TestCase):
         record = {'record_status': 'PREDICTION_AVAILABLE', 'barrels': {
             barrel: {'scores': [output.barrels[barrel].ranking.scores[number] for number in sorted(
                 output.barrels[barrel].ranking.scores)], 'probability': {'kind': 'NONE'}} for barrel in output.barrels}}
-        e40.verify(task, view, record, None)
+        return task, view, record
+
+    def invented_rows(self):
+        generator = random.Random(9)
+        return [{'main': sorted(generator.sample(range(1, 36), 7)), 'powerball': generator.randint(1, 20)}
+                for _ in range(104)]
+
+    def test_verify_accepts_its_own_record_also_for_104_identical_draws(self):
+        task, view, record = self.a_task_its_view_and_its_clean_record(self.invented_rows())
+        self.assertIsNone(e40.verify(task, view, record, None))
+        # 104 identical legal draws are an ordinary history: every setting's V is usable (the reviewer's E40-B01),
+        # both routes fit it, and the record is accepted.
+        same = [{'main': [1, 2, 3, 4, 5, 6, 7], 'powerball': 1}] * 104
+        task, view, record = self.a_task_its_view_and_its_clean_record(same)
+        self.assertEqual(set(record['barrels']), {'MAIN', 'POWERBALL'})
+        self.assertIsNone(e40.verify(task, view, record, None))
+
+    def test_verify_refuses_an_altered_score_naming_the_barrel_and_the_number(self):
+        task, view, record = self.a_task_its_view_and_its_clean_record(self.invented_rows())
         record['barrels']['MAIN']['scores'][3] *= 1 + 1e-6
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, 'barrel MAIN number 4: .* differs from the second route'):
             e40.verify(task, view, record, None)
-        frozen = [{'main': [1, 2, 3, 4, 5, 6, 7], 'powerball': 1}] * 104        # two groups of clocks: V singular
+
+    def test_verify_turns_the_second_routes_methodfailed_into_valueerror(self):
+        task, view, record = self.a_task_its_view_and_its_clean_record(self.invented_rows())
+        planted = MethodFailed('planted for the test: no setting can be fitted')
+        with mock.patch.object(e40, 'clocks_by_definition', side_effect=planted) as second_route:
+            with self.assertRaisesRegex(ValueError, 'the second route failed: planted for the test') as caught:
+                e40.verify(task, view, record, None)
+        self.assertIs(caught.exception.__cause__, planted)
+        self.assertEqual(second_route.call_count, 1)
+        self.assertIsNone(e40.verify(task, view, record, None))        # the clean record is still accepted
+
+    def test_a_task_for_another_method_id_is_refused(self):
+        task, view, _ = self.a_task_its_view_and_its_clean_record(self.invented_rows())
         with self.assertRaises(ValueError):
-            e40.verify(task, SimpleNamespace(**{**vars(view), 'simple_rows': lambda: frozen}), record, None)
-        wrong_task = SimpleNamespace(**{**vars(task), 'method_id': 'E_040'})
-        with self.assertRaises(ValueError):
-            e40.compute(wrong_task, view)
+            e40.compute(SimpleNamespace(**{**vars(task), 'method_id': 'E_040'}), view)
 
 
 class TheVariants(unittest.TestCase):
