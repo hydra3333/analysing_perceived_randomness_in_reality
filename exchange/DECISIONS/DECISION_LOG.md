@@ -25256,3 +25256,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the i5's PROD (`3_Update_PROD_I4670.bat` with `RELEASE_3900X_20261215_215358.zip`, then its ordinary run
   for Oz Lotto 1713); then the comparison of the two PCs.
 - Next numbers: EX_334 (Claude's); entry 1203; RAT-179; task T052.
+## 1203. 15 December 2026, 22:16 - THE i5's PROD UPDATED AND ITS FIRST FETCH; THE TWO PCs AGREE ON OZ LOTTO 1713
+
+- **The owner's `3_Update_PROD_I4670.bat` (22:05 to 22:11):** the same plan as the 3900X's PROD (three E_040
+  variants added, no infrastructure file); `PROD_I4670_20261215_220554_before_install.zip`; the job without fetching
+  on 4 workers: Powerball 1047 forecasts, 1044 scores; Oz Lotto 408 and 405 (as the 3900X); E_040's summed time
+  285.8 s and 63.7 s (about 1.3 times the 3900X's); `PROD_I4670_20261215_221109_after_job.zip`; "INSTALL COMPLETED
+  ... clean".
+- **The i5's first fetch, its ordinary `Run_Research.bat` (22:11 to 22:14):** Powerball 24 overlapping draws
+  matched, none added; Oz Lotto 23 matched, 1713 added; 89 forecasts and 89 scores;
+  `PROD_I4670_20261215_221438_after_job.zip`. **Its first prevailing OV-1 line for Oz Lotto 1713 reads
+  0.993940071450, the same to all twelve printed places as the 3900X's PROD (and QA).** That figure combines every
+  method's score for 1713 (E_073 and E_040 included): the two PCs agree on the one draw both have scored, with no
+  sign of a difference anywhere.
+- **The agreed comparison (entry 1194) is therefore at its light end:** the logs' counts, timings apart, and the
+  combined measure agree exactly; the reviewer's rule "no new tooling unless a discrepancy warrants it" applies,
+  and none is warranted. A file-by-file comparison stays available if ever wanted (it would need the owner to place
+  copies of both after-job backups under `D:\DELETE_ME`, the runner being barred from T:).
+- **All four trees hold 89 methods in 33 families** (`RELEASE_3900X_20261215_215358` in QA and both PRODs); results
+  through Powerball 1595 and Oz Lotto 1713 in all four. E_40 is complete.
+- Next: a handover refresh (H-1 v110) at this milestone; then R-040 on the owner's GO, then the priorities
+  reconsidered (with R-042).
+- Next numbers: EX_334 (Claude's); entry 1204; RAT-179; task T052.
