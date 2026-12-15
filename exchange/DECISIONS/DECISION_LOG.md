@@ -24728,3 +24728,37 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the drawn numbers' pre-reset phases, and a partial (not identical) reset, to be settled in its specification.
 - Next: the owner's choice of the pair and order, and his GO to specify; then H-1 refreshed and a new Claude chat.
 - Next numbers: EX_334 (Claude's); entry 1179; RAT-177; task T052.
+## 1179. 15 December 2026, 13:10 - THE OWNER'S DECISION: E_73, THEN E_40, THEN R-040, THEN PRIORITIES AGAIN
+
+- **The reviewer (relayed 12:43): consensus on E_73 first and E_40 second,** with three qualifications Claude
+  accepts: (1) E_62's reduction to recurrence age holds for restricted reinjection rules, not for E_62 in general
+  (a configuration-dependent or field-phase-dependent reinjection could differ); (2) for E_73, tell exact
+  fractional revivals from revival-like behaviour under truncation, damping and whole-draw sampling, and tell a
+  nonlinear readout from a nonlinear evolution of the field; (3) E_73 is a conceptual foundation for the preferred
+  E_62 direction, not a software dependency (rule 1119).
+- **The owner (12:43), agreeing with the reviewer and Claude:** "E_62 remains among the unselected candidates, with a
+  note highlighting its potentially valuable scientific linkage with E_73 through reciprocal particle-field
+  feedback. No commitment to develop it third. The agreed sequence is now: 1. E_73 - Outcome-Conditioned Pilot-Wave
+  Path-Memory Field. 2. E_40 - Nonlinear Phase and Periodicity Maps. 3. R-040 - Cross-disciplinary discovery of
+  entirely new mathematical hypotheses. 4. Joint reconsideration of research priorities, including your particular
+  interests and whatever emerges from R-040. All other candidates remain retained."
+- **Kept for the specifications:** `exchange/Claude_E73_E40_Selection_Notes_20261215.md` (everything discussed,
+  agreed and leant on for E_73 and E_40, with the open design questions; a record, not a specification).
+- **Not yet given:** the GO to specify E_73 (the owner's, to the new Claude chat).
+- **R-041 opened:** small edits for the next manual edit (Appendix B lacks E_027: 83 variants in 31 families; E_73
+  in the "not built" list; the reviewer's two wording suggestions; DEV's README count).
+- Next: H-1 refreshed (v107); the owner starts a new Claude chat on Fable for E_73's specification.
+- Next numbers: EX_334 (Claude's); entry 1180; RAT-177; task T052.
+## 1180. 15 December 2026, 13:20 - H-1 v107: CLAUDE'S HANDOVER FOR THE NEW FABLE CHAT; RECORDS REFRESHED
+
+- **Written:** `doc/HANDOVER/Claude_Primary_Handover_H1_v107.md` (SHA-256
+  `63f525cbc3ab0ded4dab7e28cf25a49b3e7429d1b8d8347f9a675bfc9e3b009c`) and its blurb (SHA-256
+  `5123eb9c47ec8785c55395920ac60497dc500426f552ab9829b2e604efa350ca`); ratified as committed (RAT-153):
+  H-1 v106 with section 6I (entries 1173 to 1179), section 8's item 0, the numbers. H-1 v106 is history.
+- **Recorded:** the reviewer's newest handover on main is H-2 v96 (SHA-256 `700b8a6d53ab68fa...`, blurb
+  `68080fe7ea17f9c8...`); a later one of its own takes its place when published.
+- **Refreshed:** `exchange/CONTINUITY_NOW.md` (its "NOW" section rewritten: it had grown stale by additions),
+  `doc/ROADMAP.md`, `exchange/OWNER_REMINDERS.md` (R-040's place in the sequence; R-041).
+- Next: the owner starts a new Claude chat (Fable, High) with the H-1 v107 blurb and gives or withholds the GO to
+  specify E_73; both PRODs' runs after Oz Lotto's draw of 15 December.
+- Next numbers: EX_334 (Claude's); entry 1181; RAT-177; task T052.

@@ -1056,5 +1056,16 @@ conceiving the hypothesis, imaginative in constructing the mathematical model, r
 uncompromising in evaluating its results." Claude's suggestion for proportion: each AI writes up to five ideas, one
 page each (the hypothesis, its mathematics, how it forecasts the next draw, its second check, what would count as
 nothing found), before seeing the other's; then one joint shortlist for the owner. A future direction, not a GO;
-the owner decides timing and scope. Status: OPEN, after the two leading far-out candidates (E_34, E_40), on Fable.
+the owner decides timing and scope. Status: OPEN; third in the owner's sequence of 15 December (entry 1179): after E_73 and E_40, on Fable; then a
+joint reconsideration of priorities.
 Decision log entry 1175.
+
+## R-041  Small edits for the next edit of the operations manual and DEV's README (a root-files INFRA flag then)
+
+15 December 2026 (entry 1179). `a_p_r_i_r_DEV/OPERATIONS_MANUAL.md` Appendix B says 81 variants in 30 families: E_027
+(`NN_OVERLAP_K3_V1`, `NN_OVERLAP_K12_V1`, needs 52) was released on 14 December without it, so it should say 83 in
+31, and E_27 leaves the "not built" list; add the provisional E_73 (path-memory field) to the catalogued leads; the
+reviewer's two wording suggestions on R-038 (E_035 "embedding 52/26, all earlier draws"; Appendix A: a `--check`
+ending 0 means only that the backup's own check passed, read each game's pair message); mention the owner's helper
+BATs (`exchange/OWNER_SCRIPTS/`, R-039); DEV's README count. Root files: `Make_Installable.bat ALL INFRA` at the
+release that carries them; no result changes. Status: OPEN, for the next release (with E_73, say).
