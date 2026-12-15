@@ -24993,3 +24993,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reviewer's look at entry 1188's documentation; then, on the owner's GO, script 1 (flags and release),
   2b (PROD), 3 (QA from PROD), and the i5's PROD.
 - Next numbers: EX_334 (Claude's); entry 1190; RAT-178; task T052.
+## 1190. 15 December 2026, 17:03 - R-041: THE REVIEWER'S PASS AND ITS TWO WORDING CORRECTIONS TAKEN IN
+
+- **The reviewer (owner relay, 16:59):** PASS of `d5fccd1` against all five helper BATs, with two wording
+  corrections before release: the 3900X helpers unpack into `D:\DELETE_ME`, not beside the ZIP; E_073's intensity
+  is the squared modulus of the complex field, less its mean. No further review cycle. Entry 1189's native evidence
+  accepted; all three E_073 variants accepted; ALL INFRA flagging and the release sequence agreed on the owner's GO.
+- **Claude agrees (checked: `PARENT=D:\DELETE_ME` in 2a, 2b and 3; the i5's helper unpacks in its transfer folder)**
+  and corrected the manual: the guide's (a) step 2 and (b) step 2; E_073's WAVE_INT line as the reviewer worded it,
+  and WAVE_AMP's "height" given as the real part of the complex field, to match. Tests reading the manual, release
+  and file form: 105 OK. The release takes the root fingerprint of this commit.
+- Next: on the owner's GO, script 1, then 2b, 3 and the i5.
+- Next numbers: EX_334 (Claude's); entry 1191; RAT-178; task T052.
