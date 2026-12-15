@@ -7,7 +7,7 @@
 
 ## 0. Evolving priorities - owner direction, through 16 December 2026
 
-**Read 0.15 FIRST for RAT-179 and the live programme, 0.14 for R040 process history, 0.13 for R042 and 0.11 for software resources.** Sections 1-6 below preserve the original 25 November
+**Read 0.16 for the current E74 milestone, 0.15 FIRST for RAT-179 and the live programme, 0.14 for R040 process history, 0.13 for R042 and 0.11 for software resources.** Sections 1-6 below preserve the original 25 November
 discussion draft and its historical counts and nominations; they are not the current
 installation status or a newly approved development sequence.
 
@@ -468,7 +468,7 @@ QA and both PRODs release RELEASE_3900X_20261215_215358.
 
 | Order | Jointly agreed hypothesis | Status |
 |---|---|---|
-| 1 | Avalanche susceptibility (CG2) | Specification GO only, Fable |
+| 1 | Avalanche susceptibility (CG2, proposed E_74) | v0.1 review PASS, C01-C03; awaiting ratification and build GO |
 | 2 | Time's arrow / Hodge circulation and vortex (C1) | Waiting |
 | 3 | Fortunes of simple predictors (C3, E56 realisation) | Waiting |
 | 4 | Reflection memory (CG1, short/middle/full product) | Waiting |
@@ -543,6 +543,36 @@ signed strength exact ratio; min104, no grid. Reviewer supports
 approach, not final spec PASS. Require independent prefix evidence,
 zero variance behaviour and exact ties in specification. No package
 adoption; preserve0.11 resource/security/licensing and all shared leads.
+
+### 0.16 LIVE milestone - E74 v0.1 reviewed (16 December 2026)
+
+RAT179 programme0.15 unchanged. Entry1212: Claude E74 candidate
+exchange/Claude_E74_Method_Specification_v0_1_20261216.md,
+commit5ea6e81 blobc4a35e6e; entry1213 H1v111.
+Independent reviewer PASS with nonblocking C01-C03, all six
+differences recommended, no algorithm change:
+exchange/ChatGPT_E74_Specification_v0_1_Review_20261216.md,
+commit13537bf137b3ebccbfba62cbc833ad71b4602c96
+blob3e5e20ba1949c754acf714b3e014dd0b287b6d3d.
+C01 raw probe vs fitted score, toppling subtracts3, tie averages;
+C02 synthetic sensitivity/low correlation not independence or
+universal power threshold, scratch evaluation differs from engine;
+C03 targeted neutral, sharp W-positive bounds, independent prefixes,
+batch-check specific failure mutation, normal template checks.
+Only one variant AVALANCHE_PROBE_V1, proposed E_074/E_74,
+minimum104, full-history exact integer/Fraction fit, no grid.
+No build authority yet: owner ratification and separate build GO
+outstanding. The owner's "good. pls update handover" authorises
+records only, not ratification or build. Incorporate clarifications
+into ratified copy/tests; no extra review if no algorithm change.
+Independent execution confirmed during this handover update:
+250938/250938 probes, both neutral fixtures, sharp bounds7/22/8,
+integer/Fraction evidence at every prefix of 104/239/452 histories
+and reversals for all barrels; batch state/score sum checks PASS.
+Earlier review described execution before this confirmed local run;
+the frozen review remains, these results now directly verified.
+No independent rerun of full Claude synthetic campaign.
+All four trees unchanged89/33. #2-9 wait, no new priority choice.
 
 ## 1. Purpose and context
 
