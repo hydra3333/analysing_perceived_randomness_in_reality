@@ -1067,5 +1067,8 @@ Decision log entry 1175.
 31, and E_27 leaves the "not built" list; add the provisional E_73 (path-memory field) to the catalogued leads; the
 reviewer's two wording suggestions on R-038 (E_035 "embedding 52/26, all earlier draws"; Appendix A: a `--check`
 ending 0 means only that the backup's own check passed, read each game's pair message); mention the owner's helper
-BATs (`exchange/OWNER_SCRIPTS/`, R-039); DEV's README count. Root files: `Make_Installable.bat ALL INFRA` at the
-release that carries them; no result changes. Status: OPEN, for the next release (with E_73, say).
+BATs (`exchange/OWNER_SCRIPTS/`, R-039); DEV's README count; **added 15 December (entry 1181):** the manual's section
+5, "Making a tree's `.venv` again", step 3, quotes `SUCCESS: this .venv is at the list.`, where the script prints
+`SUCCESS: this .venv has every required package, and they are consistent.` Root files:
+`Make_Installable.bat ALL INFRA` at the release that carries them; no result changes. Status:
+OPEN, for the next release (with E_73, say).

@@ -10,13 +10,13 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 15 December 2026, 13:20 (entries 1116 to 1180: seven families released on 14 December; four trees
-at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; H-1 v107 for a new Fable chat).
+**Last updated:** 15 December 2026, 13:50 (entries 1116 to 1181: seven families released on 14 December; four trees
+at 83 methods; the far-out sequence E_73, E_40, R-040 agreed; a new Claude chat has taken over from H-1 v107).
 
 ## For the owner: NOW
 
-- **Now (entry 1180):** start a **new Claude chat on Fable (High)** with the H-1 v107 blurb (below), and give it
-  your GO to specify E_73 when you are ready. The old chat's records are complete.
+- **Now (entry 1181):** the new Claude chat has taken over from H-1 v107. Switch it to **Fable (High)** and give it
+  your GO to specify E_73 when you are ready. Nothing else is authorised.
 - **Research, your sequence of 15 December (entry 1179):** 1. **E_73**, the Outcome-Conditioned Pilot-Wave
   Path-Memory Field (a new provisional identity); 2. **E_40**, nonlinear phase maps as pulse-coupled clocks; 3.
   **R-040**, both AIs conceiving entirely new hypotheses; 4. priorities reconsidered. E_62 stays unselected (its
@@ -123,4 +123,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1181; RAT-177; task T052.
+Next: EX_334 (Claude's); entry 1182; RAT-177; task T052.

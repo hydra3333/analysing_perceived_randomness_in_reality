@@ -24762,3 +24762,42 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the owner starts a new Claude chat (Fable, High) with the H-1 v107 blurb and gives or withholds the GO to
   specify E_73; both PRODs' runs after Oz Lotto's draw of 15 December.
 - Next numbers: EX_334 (Claude's); entry 1181; RAT-177; task T052.
+## 1181. 15 December 2026, 13:50 - A NEW CLAUDE CHAT TAKES OVER FROM H-1 v107; ENTRY 1169 AND THE CLOCK TIMES PUT RIGHT
+
+- **The owner (13:48):** "ok takeover accepted." Then (13:49), on the corrections below: "ok to your recommendations,
+  do that on opus then I will switch to fable." This entry is written on Opus 5.5.
+- **The takeover's checks, by tool, on the clone of `main` at `5ecb484`:** 83 variants in 31 families found by the
+  engine's own discovery, no faults, every variant's installable flag up to date; the five infrastructure
+  fingerprints equal DEV's flag; every file of the design index and both handovers equal their recorded SHA-256.
+  The trees' own state is taken from the owner's recorded logs. Read and not read were both told to him.
+- **Entry 1169 was never written.** The log goes from 1168 to 1170; H-1 v106 and v107 and commit `b4a9048`'s
+  message cite it, but no commit ever added it (the reviewer noticed first: H-2 v95 and v96). What it would have
+  recorded, from that commit and the reviews on each side of it (`84724c0`, `db87ae0`): on 14 December the reviewer's
+  code review of R-039's five helper BATs was a CONDITIONAL PASS with B01, B02, C04, C05 and C06; `b4a9048`
+  (committed 18:32) corrected them: the script's own path kept before SHIFT (B01); file names checked as data, not
+  as commands (B02); `git pull --ff-only` and the exit code of `git status` checked (C04); tar's own exit code kept
+  (C05); an existing `ENVIRONMENT.ini` required in the target (C06). Entry 1170 carries on from there. The number
+  1169 is not used again.
+- **Heading times ahead of the clock:** 20 entries between 1149 and 1180 carry a time 3 to 33 minutes later than the
+  commit that added them (1149 by 32, 1151 by 21, 1177 by 19, 1178 by 22, 1179 by 23, 1180 by 33; the others by 10
+  or less). H-1 v107's 13:20 is the same error (committed 12:47). The order of the entries is right; the commit
+  times are the better record. The entries are left as written.
+- **`doc/OPERATIONS_MANUAL.md`** (the page that says where the manual is) named three commands retired with the
+  integrated design (`Create_Tree.bat`, `Install.bat`, `Copy_From_PROD.bat`): corrected to the commands in force. It
+  lies outside the DEV tree, so it needs no flag and no release.
+- **R-041** gains one item: the manual's section 5 quotes a SUCCESS line the dependency script no longer prints.
+- **H-1 v107's stale lines wait for the next refresh,** due when E_73's specification v0.1 is written (the owner's
+  agreement): sections 0, 1, 3, 5, 7 and 8 still give 64 methods, `RELEASE_3900X_20261213_221857`, three trees, H-2
+  v92, 1331 tests and the Fable allowance as used up. Its sections 6A to 6I and the continuity page are right.
+- **Two points for E_73's specification, from the takeover's reading of the selection notes** (worked on invented
+  draws only, suggestive; nothing decided): (1) notes 2.3 item 2 calls the dispersive form the free wave on a ring,
+  which spreads equally both ways, kernel `cos(k d) cos(alpha k^2 lag)`; the kernel it gives,
+  `cos(k d - alpha k^2 lag)`, drifts one way round: two different hypotheses, to be chosen between; (2) in the
+  intensity form (item 3), if the constant mode 0 is kept in the field, the ranking nearly repeats the amplitude
+  form's (mean rank correlation 0.98 to 0.996); left out, the two are unrelated (about 0). One setting (six modes, one
+  alpha) and three memories (0.9, 0.95, 0.98) were tried, on 200 invented histories each.
+- **Not authorised by this entry:** E_73's specification (the owner's separate GO, on Fable, High), any build,
+  install or run.
+- Next: the owner switches to Fable and pastes a blurb from the previous Claude chat; both PRODs' runs after Oz
+  Lotto's draw of 15 December; the reviewer's H-2 refreshed past entry 1173 before it reviews E_73.
+- Next numbers: EX_334 (Claude's); entry 1182; RAT-177; task T052.
