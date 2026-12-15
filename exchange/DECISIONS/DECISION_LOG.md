@@ -25319,3 +25319,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: Claude's turn 1 paper, `exchange/Claude_R040_Turn_1_Ideas_20261216.md`, written without sight of the
   reviewer's.
 - Next numbers: EX_334 (Claude's); entry 1206; RAT-179; task T052.
+## 1206. 16 December 2026, 01:40 - R-040 TURN 1: CLAUDE'S PAPER COMMITTED (FIVE IDEAS), THE REVIEWER'S UNREAD
+
+- **Committed `84bf99c`:** `exchange/Claude_R040_Turn_1_Ideas_20261216.md` (blob `0bb3f1ec`, SHA-256
+  `c578950b027c06c2b0d1335e727a856ca8a54fb0b87bbbd4ae2fb7d85f206a69`), on Fable. **Written without sight of the
+  reviewer's paper:** its commit `62c6b97` (`exchange/ChatGPT_R040_Turn_1_Ideas_20261216.md`) reached the repository
+  during the writing; Claude saw only its subject line (four hypotheses) and has not opened the file or its diff.
+- **The five ideas** (each with the product-weight law and its fair null at zero strength, a second route, its kin
+  and its honest power): 1. time's arrow: the antisymmetric current between consecutive draws, its circulation by
+  Hodge decomposition (the gradient part shown to be own-trend), and the dominant vortex, a learned clock face; 2.
+  ink and mass: a static tilt along physical covariates of the printed balls (digits; a seven-segment ink proxy);
+  3. the fortunes of simple predictors: momentum or the adversary (second order; sees sign-switching effects); 4. a
+  growing surface: Edwards-Wilkinson curvature and the Kardar-Parisi-Zhang squared slope of the counts on the ring;
+  5. echo between the two Powerball barrels (a label echo; a shared temperament): the first use of a second
+  information channel. Seven further ideas considered and set aside, with reasons.
+- **Checked by tool:** the potential's closed form against least squares; that it equals k/n times the number's
+  own discounted differences; the circulation's antisymmetry and zero row sums; singular values in pairs; the
+  power arithmetic quoted.
+- **Two questions kept for turn 3:** may a family read across the two Powerball barrels; what the owner knows of
+  the actual balls and machines.
+- Next: turn 2, once both commits are named to both AIs: each reads the other's paper and writes its challenge.
+- Next numbers: EX_334 (Claude's); entry 1207; RAT-179; task T052.

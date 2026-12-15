@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 01:00 (entries 1116 to 1205: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 01:40 (entries 1116 to 1206: seven families released on 14 December; E_73 and
 E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
 over from H-1 v107 at entry 1181).
 
@@ -20,7 +20,9 @@ over from H-1 v107 at entry 1181).
   December, 22:19 and 22:24): turn 1, each AI's up to five one-page ideas, written independently (neither reads
   the other's until both are committed and named); turn 2, each challenges the other's; turn 3, a joint shortlist
   drafted by Claude and amended or agreed by the reviewer; **then you decide** which, if any, go to specification.
-  Each AI ends its turn with a short summary for you. On Fable. No code and nothing on your PC.
+  Each AI ends its turn with a short summary for you. On Fable. No code and nothing on your PC. **Turn 1 done by
+  both** (Claude's `exchange/Claude_R040_Turn_1_Ideas_20261216.md`, five ideas, entry 1206; the reviewer's
+  `exchange/ChatGPT_R040_Turn_1_Ideas_20261216.md`, `62c6b97`); **turn 2 next.**
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
   manual edits released; E_40 ratified (RAT-178), built as `E_040` and released (entries 1194 to 1203); both PRODs
   fetched Oz Lotto 1713 (the i5's first fetch) and agree exactly on its combined prevailing score, 0.993940071450.
