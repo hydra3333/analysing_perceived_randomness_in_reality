@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 01:02 (entries 1116 to 1206: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 01:25 (entries 1116 to 1208: seven families released on 14 December; E_73 and
 E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
 over from H-1 v107 at entry 1181).
 
@@ -22,7 +22,13 @@ over from H-1 v107 at entry 1181).
   drafted by Claude and amended or agreed by the reviewer; **then you decide** which, if any, go to specification.
   Each AI ends its turn with a short summary for you. On Fable. No code and nothing on your PC. **Turn 1 done by
   both** (Claude's `exchange/Claude_R040_Turn_1_Ideas_20261216.md`, five ideas, entry 1206; the reviewer's
-  `exchange/ChatGPT_R040_Turn_1_Ideas_20261216.md`, `62c6b97`); **turn 2 next.**
+  `exchange/ChatGPT_R040_Turn_1_Ideas_20261216.md`, `62c6b97`, four ideas). **Turn 2 done by both** (entry 1208:
+  `exchange/Claude_R040_Turn_2_Challenge_20261216.md`, `241f69f`; `exchange/ChatGPT_R040_Turn_2_Challenge_20261216.md`,
+  `3b8dc9d`): all nine ideas sound; Claude would hold one of the reviewer's (CG3, untestable in a main barrel) and
+  offers sharpenings of two; the reviewer retains all five of Claude's, with corrections accepted. **Turn 3 next:**
+  Claude drafts one ordered list of the worthy ideas (your lean, entry 1207); the reviewer amends or agrees; then
+  you decide. Two questions wait for you there: may a family read across the two Powerball barrels; what you know
+  of the actual balls and machines.
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
   manual edits released; E_40 ratified (RAT-178), built as `E_040` and released (entries 1194 to 1203); both PRODs
   fetched Oz Lotto 1713 (the i5's first fetch) and agree exactly on its combined prevailing score, 0.993940071450.

@@ -25356,3 +25356,48 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   an idea needs beside its interest, since several are nearly free to specify and build and need not wait behind
   costly ones. A lean, not yet a decision: he decides on the turn 3 paper.
 - Next numbers: EX_334 (Claude's); entry 1208; RAT-179; task T052.
+## 1208. 16 December 2026, 01:25 - R-040 TURN 2: BOTH CHALLENGES COMMITTED
+
+- **Claude's challenge of the reviewer's four ideas** (on Fable): `exchange/Claude_R040_Turn_2_Challenge_20261216.md`,
+  commit `241f69f`, blob `219cee62`, SHA-256
+  `bfe58e231c5f1f7b4a5ad426c4ae84e866e1c55963498c3b4a64511ca4c8b8e4`; its checks, on invented draws only, in
+  `exchange/CLAUDE_WEB_TOOLS/r040/` (the scratch and what it printed). Committed before the reviewer's turn 2
+  paper was opened. All four of the reviewer's worked toy answers reproduce exactly; nothing is unsound, leaks or
+  lacks a fair null; nothing reduces to an installed or catalogued family.
+  - **CG1 (reflections):** floating-point drift is not a problem (a whole-number route is cheap and the floats
+    agree to 1.8e-15); the field is at right angles to the probe; but the whole-history product is a random
+    rotation after about 100 draws and sees only a world made by itself (z 12.3), not even its own two-reflection
+    form (z 0.0 against 11.0 for the short form). Sharpening offered: the product's length as a declared property,
+    with a short form that has a closed three-draw formula. Worthy.
+  - **CG2 (sandpile):** the probe has a closed form, the length of the run of full sites (every stable state of
+    rings of 3 to 10 sites, 841,428 probes equal): a truly independent second route. The heights are the remainder
+    left when lifetime counts are smoothed along the ring; memory never fades (12% of heights differ whether the
+    altered draw is 2 or 447 back). My turn 1 reason for setting sandpiles aside does not touch it. Worthy as it
+    stands; I would put it before my own ring idea.
+  - **CG3 (syndromes):** in a main barrel the numbers' chances stay fair to 0.4% even if the law is true at a
+    strong setting (the best seven numbers would gain 0.17%): untestable by the project's measures; only the ball
+    barrel's additive remnant can be tested. Recommended: held as a catalogued lead, off the list.
+  - **CG4 (envelope):** awake at most targets with its horizon of 8; but its three bit-groups are arbitrary label
+    arithmetic (eight score values). Sharpening offered: each number as its own group (label-equivariant, one
+    strength, lively, and not lifetime frequency in disguise). Worthy in that form.
+  - Noted for turn 3: all four of the reviewer's ideas remember for ever (the accepted start is part of each
+    model), where all five of mine fade or are static.
+- **The reviewer's challenge of Claude's five ideas** (read after the above was pushed):
+  `exchange/ChatGPT_R040_Turn_2_Challenge_20261216.md`, commit `3b8dc9d`, blob `4cb79ca3`, SHA-256
+  `ce94ffed802475e32a27f6d4c1a20649dbdfd0301c30603c951b1e8c29045919`, 405 lines. It retains all five: ideas 1
+  (time's arrow) and 3 (fortunes) strongly, 4's nonlinear slope with its linear reference, 2 (ink and mass) as a
+  lower-priority physical lead, 5 (the echo) under the existing lead E_67 and the owner's explicit permission.
+- **Its corrections that Claude accepts** (each checked): idea 5 is not the catalogue's first cross-barrel idea
+  (E_67, "past cross-barrel observations used in prediction", is; my claim was wrong); idea 1's "the one thing they
+  cannot see" overstates (E_22 can respond to circulation); idea 2's seven-segment strokes are a proxy, not the
+  only physical difference; idea 3 can profit from a plain static bias, so it needs a first-order reference, and
+  it is a realisation of the open lead E_56, not a new identity; idea 4 is a growth-inspired feature, not an
+  evolving surface, and E_73's intensity is already quadratic; idea 5's flagged count varies (mean 4). Its new
+  identity for idea 1 (the evidence equals the growth of the circulation's energy) is right and is a good
+  independent verifier.
+- **The reviewer also corrected its own turn 1 statement** that its toy checks had been executed: it executed
+  them in turn 2 and they hold (as Claude's run also found).
+- **Next:** turn 3: Claude drafts the one ordered list (the owner's lean, entry 1207); the reviewer amends or
+  agrees; then the owner decides. Questions already open for him there: whether a family may read across the two
+  Powerball barrels; what he knows of the balls and machines. No decision is needed from him now.
+- Next numbers: EX_334 (Claude's); entry 1209; RAT-179; task T052.
