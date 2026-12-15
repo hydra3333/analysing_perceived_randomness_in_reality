@@ -25147,3 +25147,37 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: Claude builds E_040 (code, then tests); the reviewer's code review; then the owner's go for DEV's pull and one
   job. Tonight: both PRODs' logs after Oz Lotto's draw.
 - Next numbers: EX_334 (Claude's); entry 1198; RAT-179; task T052.
+## 1198. 15 December 2026, 19:20 - E_040 BUILT IN DEV (RAT-178, OPUS); FOR THE REVIEWER'S CODE REVIEW
+
+- **Code `cab34db`:** `a_p_r_i_r_DEV/src/methods/E_040/` (`__init__.py`, `core_v1.py`, `variants.py`, the variant
+  folders `PCO_OWN_CLOCK_V1`, `PCO_COUPLED_IDENTICAL_RESET_V1`, `PCO_COUPLED_HALF_RESET_V1`), made from the template.
+  Route 1 (`compute`): `states_by_arrays` moves every setting's clocks at once in numpy int64 (closed-form triangle,
+  nearest-step rounding on magnitudes with the sign restored, the reset's kept part toward nought, the bottom as
+  -HALF), then its own choice `_choose_arrays` and one cosine and sine for each distinct phase. Route 2 (`verify`):
+  `states_by_definition` one setting and one clock at a time in Python whole numbers (`triangle` by three cases,
+  `_tug` by quotient and remainder, `_reset`), `math.fsum`, its own 2 by 2 solution and its own choice
+  `_choose_plain`. They share only the constants, `grid_of` and `rate_of`. Tolerance max(1e-9 relative, 1e-12);
+  route 2's MethodFailed as ValueError. numpy only; no shared helper; nothing existing changed (rule 1119).
+- **Tests `38bec74`:** `a_p_r_i_r_DEV/tests/test_research_method_E_040.py`, 21 tests: the rates; the triangle at its
+  corners and its closed form at all 2^20 positions; the rounding rule (17 cases); the reset (the bottom as -HALF,
+  by both routes); answers A, B, C as whole-number states by both routes; D's choices, strengths and scores by both
+  routes; E (exact ties); F (passed over); G (an earlier change; the first draw changes nothing); **H to the 105th
+  appearance, both histories, by both routes (the five-appearance cycle)**; each route's choice directly (band,
+  order, passing over, refusal); a history of one or two draws refused; the routes at 452 and 239 draws for every
+  variant (states of every setting equal, choices equal, scores within the tolerance); one phase for each age with
+  the identical reset; renaming the numbers; the public minimum 103/104; verify's acceptance and refusals; the
+  constants and the template's interface check (PASS for all three).
+- **23 planted faults, all caught** (among them: each rounding direction; the bottom as +H; v0.1's floor reset;
+  the evidence after the move; the mean not taken off; the off-diagonal; c; a drawn clock also tugged, by either
+  route; each route's band and passing-over; the grid's order; the start). One planted "fault" (the triangle's
+  boundary at a quarter turn moved) was found to be no fault: the wave is continuous there; replaced by a real one.
+- **Checks (cloud, Python 3.13):** production routes equal the scratch (answer D; states, choices, scores at the
+  real lengths); pyflakes clean; the file-form checker over DEV's code, tests and tools, 627 files, 0 faults; 89
+  variants in 33 families, no problems; the five infrastructure fingerprints unchanged (no INFRA flag needed);
+  **the whole suite: 1429 tests OK, 5 skipped (812 s).** Cost a forecast at full length: route 1 0.01 to 0.04 s,
+  route 2 0.03 to 0.26 s (Powerball main, coupled); the first fill about four minutes of summed calculation.
+- **Expected DEV run** (`--no-update`, results through Powerball 1595 and Oz Lotto 1712): 89 methods; the three
+  E_040 variants "not in the last record: worked as usual" in both games; no REBUILD; Powerball 1047 forecasts and
+  1044 scores; Oz Lotto 408 and 405; every held report made again; "The job finished."
+- Next: the reviewer's code review; the owner's acceptance and his go for DEV's pull, backup and one job.
+- Next numbers: EX_334 (Claude's); entry 1199; RAT-179; task T052.
