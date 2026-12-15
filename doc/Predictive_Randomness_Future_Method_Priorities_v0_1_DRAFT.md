@@ -3,11 +3,11 @@
 **Version:** v0.1 DRAFT
 **Date:** 25 November 2026
 **Author:** ChatGPT (independent reviewer), at the project owner's request
-**Status:** Discussion only; not ratified, not an amendment to the roadmap, and not a GO for development.
+**Status:** Original discussion draft retained; section 0.15 records the owner-ratified RAT-179 programme. No development GO beyond the specific recorded authority.
 
-## 0. Evolving priorities - owner direction, 15 December 2026
+## 0. Evolving priorities - owner direction, through 16 December 2026
 
-**Read 0.14 first for current status and R040 process, 0.13 for R042, 0.10 for selection and 0.11 for software resources.** Sections 1-6 below preserve the original 25 November
+**Read 0.15 FIRST for RAT-179 and the live programme, 0.14 for R040 process history, 0.13 for R042 and 0.11 for software resources.** Sections 1-6 below preserve the original 25 November
 discussion draft and its historical counts and nominations; they are not the current
 installation status or a newly approved development sequence.
 
@@ -408,7 +408,7 @@ rule1119, fair null and strict N-1 apply; synthetic findings inform,
 never gate. Preserve this lead in the next handover and ask Claude
 to record it in the roadmap/reminders as appropriate.
 
-### 0.14 LIVE - E40 released, R040 next (15 December 2026, through1204)
+### 0.14 HISTORICAL - E40 released, R040 next (15 December 2026, through1204)
 
 All four trees 89 variants / 33 families, PB1595/OZ1713.
 QA and both PRODs RELEASE_3900X_20261215_215358. E40 RAT178
@@ -456,6 +456,93 @@ Potential oscillator-trajectory topology (persistent homology)
 remains a related lead, not a prescribed R040 choice.
 Keep all earlier candidates, no premature reprioritisation.
 R035 mandatory postponed, Phase E/Scheduled Tasks deferred.
+
+### 0.15 LIVE - RAT-179: nine-method R040 programme (16 December 2026, entry1211)
+
+Owner01:55: "agree with your recommendations A(i), B(i), C GO".
+RAT179 entry1211 commit2a5b455; R044 OPEN, R040 discovery DONE.
+This section records the RATIFIED programme; the original draft
+and historical recommendations below remain historical, not new GO.
+All four trees remain89 variants/33 families, PB1595/OZ1713,
+QA and both PRODs release RELEASE_3900X_20261215_215358.
+
+| Order | Jointly agreed hypothesis | Status |
+|---|---|---|
+| 1 | Avalanche susceptibility (CG2) | Specification GO only, Fable |
+| 2 | Time's arrow / Hodge circulation and vortex (C1) | Waiting |
+| 3 | Fortunes of simple predictors (C3, E56 realisation) | Waiting |
+| 4 | Reflection memory (CG1, short/middle/full product) | Waiting |
+| 5 | Record envelope (CG4, per number) | Waiting |
+| 6 | Growing surface (C4, squared slope with curvature reference) | Waiting |
+| 7 | Barrel echo (C5, E67 realisation) | Waiting; B permission granted |
+| 8 | Ink and mass (C2, static covariate proxies) | Waiting |
+| 9 | Binary syndromes (CG3, all legal barrels) | Waiting |
+
+A(i): one idea at a time before earlier selections, every normal
+gate and each separate GO retained. Owner may pause, reorder or
+call priorities reconsideration at any time; no deadlines across
+allowance resets or chat changes. Every earlier candidate retained,
+including R042 repulsive clocks, E62, E69 and E68. The earlier
+priorities reconsideration (1179 step4) waits until programme done
+or owner calls it. R035 mandatory postponed; R043 manual/README
+E040 updates at next suitable release; Phase E/Scheduled Tasks deferred.
+B(i): declared family may use strictly earlier draws of the other
+barrel of SAME game; each barrel forecast and scored separately,
+no cross-game pooling or same-target information, Oz supplementaries
+evaluator-only. No existing method or result change; rule1119.
+C: GO for avalanche specification only, Claude Fable; no automatic
+authority for build, native run, release or later specification.
+D: owner reports unverified web information on Smartplay Halogen II,
+solid polymer foam balls with RFID tags. Relevant only to #8; no
+lottery-site access, no real results, physical proxies unverified.
+
+Six accepted differences from entry1204/1179 or Turn1:
+1 all nine worthy ideas, not a few; 2 programme ahead of earlier
+selections; 3 CG1 three product lengths; 4 CG4 per number rather
+than bit groups (retain group form as future lead); 5 B permission;
+6 C3/C5 realise existing E56/E67 rather than new identities.
+No arbitrary variant quota; final identities/variants per specification.
+Interest and distinctness first, simplicity substantial second;
+no synthetic-power hurdle, owner alone decides acceptable cost.
+
+Retain immutable research papers (exchange/, 20261216.md suffix):
+Claude_R040_Turn_1_Ideas (84bf99c), ChatGPT_R040_Turn_1_Ideas
+(62c6b97); Claude_R040_Turn_2_Challenge (241f69f),
+ChatGPT_R040_Turn_2_Challenge (3b8dc9d),
+ChatGPT_R040_Turn_2_Response (b924e2b),
+Claude_R040_Turn_3_Joint_List_Draft (e776d8a),
+ChatGPT_R040_Turn_3_Joint_List_Review (f2ab5f9).
+Read joint draft WITH review and entries1210-1211, not draft alone.
+Actual scratch and outputs exchange/CLAUDE_WEB_TOOLS/r040/.
+Independent turn1 and turn2 commitments preserved; no lottery results.
+
+Technical decisions: CG2 raw stable state determined by lifetime counts
+not arrival order; signed fit may depend on prefix path. Closed-form
+probe (run of height2, all-full ring and n-1 full plus one height1
+exception), independent actual deposition relaxation. C1 full lag1
+circulation-energy identity checks G only, not vortex or entire fit;
+C3 first-order reference, fixed correlated panel, one common strength;
+CG1 2/middle (8 candidate)/full, exact integer verifier subject to cost;
+CG4 single-number potentials not exact joint future path conditioning;
+C4 nonlinear local slope with linear reference; C5 earlier other
+barrel only; C2 proxies; CG3 exact legal counterexample establishes
+not inherently untestable. Exact-law own-world checks report very
+limited marginal ranking sensitivity in tested typical main-barrel
+states; fixed-strength oracle not fitted method, no new evaluator.
+"Chance" explanation withdrawn; compatible with sampling fluctuation.
+All are coherent concepts ready for specification, not proven predictive
+methods or approved code. R040 sources verify during specifications.
+Prior reported reviewer toy execution premature, corrected in Turn2
+and independently reproduced by Claude; preserve frozen papers.
+
+Early avalanche shape proposed by Claude after1211: one variant,
+ring threshold3, two neighbour grains and one lost; integer state;
+closed-form vs actual toppling probes; one-at-time stack deposits
+vs simultaneous k parallel sweeps; batch stabilisation target check;
+signed strength exact ratio; min104, no grid. Reviewer supports
+approach, not final spec PASS. Require independent prefix evidence,
+zero variance behaviour and exact ties in specification. No package
+adoption; preserve0.11 resource/security/licensing and all shared leads.
 
 ## 1. Purpose and context
 
