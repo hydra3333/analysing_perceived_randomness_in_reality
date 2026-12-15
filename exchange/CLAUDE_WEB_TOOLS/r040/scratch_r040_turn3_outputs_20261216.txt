@@ -1,0 +1,15 @@
+CG2: the stable state depends on the lifetime counts alone (the reviewer's point)
+  draw by draw, the same draws in a shuffled order, and the lifetime counts stabilised at once: equal final heights in 60 of 60 invented histories; equal probes in 60 of 60
+  PB main: correlation of the probe with the number's own lifetime count: mean +0.043 (sd 0.150)
+CG3 IN ITS OWN WORLD: every draw made exactly by the four-lane syndrome law at the strength shown
+  numpy route against the turn 2 route: largest difference 2.8e-17; sum 7.000000000000
+  the reviewer's counterexample (number 14 alone holds 1111), strength +1: p14 = 0.000083858624, others 0.2058798865, best seven expect 1.4411592 hits (reviewer: 0.000083858624, 0.2058798865, 1.4411592)
+  the reviewer's counterexample (number 14 alone holds 1111), strength -1: p14 = 0.998659947638, others 0.1765100015, best seven expect 2.0577200 hits (reviewer: 0.9986599476, 0.1765100015, 2.05771996)
+  PB main, strength +0.25: the set-level evidence z = +9.1 (sd 0.9); best 7 by the law's own exact chances expect 1.4005 hits a draw (fair 1.4000: +0.03%); hits realised 1.4080 (+/- 0.0150); at the end: share of mask bits set 0.50, distinct columns 13.7
+  PB main, strength +1.00: the set-level evidence z = +28.4 (sd 0.5); best 7 by the law's own exact chances expect 1.4022 hits a draw (fair 1.4000: +0.16%); hits realised 1.3865 (+/- 0.0150); at the end: share of mask bits set 0.50, distinct columns 14.4
+  PB main, strength -1.00: the set-level evidence z = -28.3 (sd 0.8); best 7 by the law's own exact chances expect 1.4024 hits a draw (fair 1.4000: +0.17%); hits realised 1.4148 (+/- 0.0148); at the end: share of mask bits set 0.50, distinct columns 14.2
+  Oz main, strength +0.25: the set-level evidence z = +6.2 (sd 1.1); best 7 by the law's own exact chances expect 1.0427 hits a draw (fair 1.0426: +0.01%); hits realised 1.0667 (+/- 0.0218); at the end: share of mask bits set 0.51, distinct columns 15.2
+  Oz main, strength +1.00: the set-level evidence z = +17.8 (sd 0.6); best 7 by the law's own exact chances expect 1.0433 hits a draw (fair 1.0426: +0.07%); hits realised 0.9765 (+/- 0.0212); at the end: share of mask bits set 0.49, distinct columns 15.3
+  Oz main, strength -1.00: the set-level evidence z = -17.6 (sd 0.6); best 7 by the law's own exact chances expect 1.0433 hits a draw (fair 1.0426: +0.07%); hits realised 1.0438 (+/- 0.0226); at the end: share of mask bits set 0.51, distinct columns 15.1
+THE SAMPLER: 200000 sets drawn from an invented state of 10 numbers, 3 at a time, against the law by enumeration: chi-square 111.3 on 119 degrees of freedom
+  Oz main, strength +1.00, again with another seed and 40 histories: expect 1.0433; hits realised 1.0467 (+/- 0.0119)
