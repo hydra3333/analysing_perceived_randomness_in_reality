@@ -26357,3 +26357,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (recommended, both AIs), (ii) the two memories only, (iii) also a linear control at 26; C, every other idea
   kept as a note (recommended). Eight differences in section 7.
 - Next numbers: EX_334 (Claude's); entry 1243; RAT-183; task T052.
+
+## 1243. 16 December 2026, 19:56 - RAT-183: MOBIUS MEMORY JOINS THE PROGRAMME AS IDEA 5; GO FOR IDEA 4'S SPECIFICATION
+
+- **The owner (19:55): "yes to your recommendations. yes to idea 4 reflection memory GO now."** On the final
+  joint recommendation v0.2 (`exchange/Smith_Chart_Joint_Recommendation_v0_2_20261216.md`, `6f2ca5a`; entry
+  1242), with its eight differences. **RAT-183:**
+  - **A(i):** Mobius memory (the Smith chart idea, R-045) is added to the R-040 programme as **idea 5, after
+    reflection memory**; RAT-179's ideas 5 to 9 become 6 to 10. The programme now: 1 avalanche susceptibility
+    (E_74, done); 2 time's arrow (E_75, done); 3 the fortunes of simple predictors (E_56, done); 4 reflection
+    memory; 5 Mobius memory; 6 record envelope; 7 growing surface; 8 barrel echo (E_67); 9 ink and mass; 10 binary
+    syndromes. Every usual gate kept, each step on its own GO.
+  - **B(i):** its variants, for its specification when its turn comes: memories 26 and 52 and one linear fading
+    control at 52 (three variants). No E number assigned yet.
+  - **C:** candidate B (under E_21) and the other ideas examined are kept as notes and leads; nothing deleted.
+- **The owner's GO for idea 4's specification (reflection memory), now, on Fable** (he switched to it). No
+  build, run or release is authorised by it.
+- R-045 closed (done); R-044's list and the continuity page updated. H-1 v116 is still owed (next time on Opus).
+- Next numbers: EX_334 (Claude's); entry 1244; RAT-184; task T052.

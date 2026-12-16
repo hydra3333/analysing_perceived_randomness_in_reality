@@ -1114,15 +1114,19 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
    **E_56: ratified (RAT-182), built as E_056 (four variants: three memories and the direct first-order
    control, by the owner's decision of 16 December), reviewed and released on 16 December (entry 1239).**
 4. **Reflection memory** (the reviewer's): ordered products of reflections; the last two, a middle length, all.
-5. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
-6. **Growing surface** (Claude's): the squared local slope of the counts on the ring, with its linear reference.
-7. **Barrel echo** (Claude's; a realisation of E_67): Powerball only; reads the other barrel's earlier draws, as
+   **Specification GO given (entry 1243); in hand.**
+5. **Mobius memory** (from the owner's Smith chart question, R-045; added by RAT-183, entry 1243): each number's
+   past read as a line that turns a wave back; memories 26 and 52 and a linear fading control at 52.
+6. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
+7. **Growing surface** (Claude's): the squared local slope of the counts on the ring, with its linear reference.
+8. **Barrel echo** (Claude's; a realisation of E_67): Powerball only; reads the other barrel's earlier draws, as
    the owner permitted for a family that declares it (entry 1211, B).
-8. **Ink and mass** (Claude's): a fixed tilt on the printed number's digits and ink (unverified proxies).
-9. **Binary syndromes** (the reviewer's): a parity law on whole sets; very limited sensitivity of the ranking in
-   the typical states tested; last.
+9. **Ink and mass** (Claude's): a fixed tilt on the printed number's digits and ink (unverified proxies).
+10. **Binary syndromes** (the reviewer's): a parity law on whole sets; very limited sensitivity of the ranking in
+    the typical states tested; last.
 
-Status: OPEN (ideas 1 to 3 done, released 16 December 2026; ideas 4 to 9 waiting).
+Status: OPEN (ten ideas since RAT-183; ideas 1 to 3 done, released 16 December 2026; idea 4 in specification;
+ideas 5 to 10 waiting).
 
 ## R-045  The owner's Smith chart question: can its concepts be reused here (for example "i space")?
 
@@ -1144,4 +1148,5 @@ corrections of turn 2 accepted. Turn 4 (Claude's draft joint recommendation):
 The reviewer's PASS (`exchange/ChatGPT_Smith_Chart_Joint_Recommendation_Confirmation_20261216.md`); the final
 joint recommendation: `exchange/Smith_Chart_Joint_Recommendation_v0_2_20261216.md`.
 
-Status: OPEN (the owner decides A to C; both AIs recommend A(i), B(i), C).
+Status: DONE, 16 December 2026 (RAT-183, entry 1243: the owner adopted A(i), B(i) and C; Mobius memory is idea 5
+of R-044's programme; the other ideas are kept as notes in the joint recommendation's section 4).
