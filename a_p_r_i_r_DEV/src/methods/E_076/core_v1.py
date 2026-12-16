@@ -28,7 +28,8 @@ What this file is for
     overlaps alone (integer recursions P, Q and the weights w over the scale n K^m, K = k (n - k)); the whole
     history carries the transpose S = den^e (H_1 ... H_e), multiplied on the right, with the actual row and column
     sums, and adds G and V up as fractions of their true size. Each route has its own fit, scoring and refusal.
-    They share only the input checks. It reads no file, uses no clock of the PC, no network and no randomness, and
+    They share only the input checks and the definition of a reflection (reflection_scale and _u, which route 2's
+    whole-history form uses). It reads no file, uses no clock of the PC, no network and no randomness, and
     keeps nothing between calls.
 Which part of the specification it carries out
     doc/Predictive_Randomness_E76_Method_Specification_v0_3.md (RAT-184, option 8(a)): sections 2.1 (the

@@ -16,12 +16,18 @@ DEV = pathlib.Path('.').resolve()
 CORE = 'src/methods/E_076/core_v1.py'
 VARIANTS = 'src/methods/E_076/variants.py'
 FAULTS = [
-    ('route 1 windows: the product in the opposite order', CORE,
+    ('route 1 windows: the forward pass taken newest first (both passes then the same)', CORE,
      '        for u in older:                                    # R d: the oldest reflection first',
      '        for u in reversed(older):                          # R d: the oldest reflection first'),
-    ('both routes, windows: the product in the opposite order (caught at the raw field only)', CORE,
+    ('route 1 windows: the field\'s sign flipped (route 1 only)', CORE,
      '        field = [a - b for a, b in zip(forward, backward)]\n',
      '        field = [b - a for a, b in zip(forward, backward)]\n'),
+    ('both routes, windows: the product in the opposite order (scores unchanged; caught at the raw field only)',
+     CORE,
+     '        field = [a - b for a, b in zip(forward, backward)]\n',
+     '        field = [b - a for a, b in zip(forward, backward)]\n',
+     '        weights = [-2 * (powers[length - 1 - i] * lower[i] - powers[i] * upper[i]) for i in range(length)]',
+     '        weights = [2 * (powers[length - 1 - i] * lower[i] - powers[i] * upper[i]) for i in range(length)]'),
     ('route 1 whole: the product in the opposite order', CORE,
      '        field = [size * sum(matrix[i][j] - matrix[j][i] for j in probe) for i in range(size)]',
      '        field = [size * sum(matrix[j][i] - matrix[i][j] for j in probe) for i in range(size)]'),
@@ -88,16 +94,25 @@ FAULTS = [
      '    for index in range(length + 2, total + 1):\n        probe = us[index - 1]'),
 ]
 caught = broken = 0
-for name, path, old, new in FAULTS:
+only = sys.argv[1:]                                        # optional: plant only the faults whose names hold this text
+for name, path, *pairs in FAULTS:
+    if only and not any(word in name for word in only):
+        continue
     original = (DEV / path).read_bytes().decode('ascii').replace('\r\n', '\n')
-    if original.count(old) != 1:
+    planted = original
+    for old, new in zip(pairs[0::2], pairs[1::2]):        # one fault may change several places at once
+        if planted.count(old) != 1:
+            planted = None
+            break
+        planted = planted.replace(old, new)
+    if planted is None:
         print('NOT PLANTED (text not found exactly once):', name)
         continue
     with tempfile.TemporaryDirectory() as tmp:
         copy = pathlib.Path(tmp) / 'DEV'
         shutil.copytree(DEV, copy, ignore=shutil.ignore_patterns('.venv', 'results', 'source_data', '__pycache__',
                                                                  'transitory_data', 'records'))
-        (copy / path).write_bytes(original.replace(old, new).replace('\n', '\r\n').encode('ascii'))
+        (copy / path).write_bytes(planted.replace('\n', '\r\n').encode('ascii'))
         compiled = subprocess.run([sys.executable, '-B', '-c', f'compile(open({str(copy / path)!r}).read(), "x", "exec")'],
                                   capture_output=True, text=True)
         if compiled.returncode != 0:
@@ -110,4 +125,4 @@ for name, path, old, new in FAULTS:
         caught += failed
         last = [line for line in run.stderr.splitlines() if line.startswith(('FAILED', 'OK'))]
         print(('CAUGHT  ' if failed else 'MISSED  ') + name + '  [' + (last[-1] if last else '?') + ']')
-print(caught, 'of', len(FAULTS), 'caught;', broken, 'broken plants')
+print(caught, 'caught;', broken, 'broken plants')
