@@ -32,8 +32,9 @@ What this file is for
     hand-on, the flow a = n b as the sum of C's rows over the probe; for the circulations it requires the energy
     identity of section 2.5 to hold exactly (with its adjacent-pair term for the left-out form, without it for the
     included one); for the vortex, the plane from the singular value decomposition of C, the guards with C's rows
-    and the size of a. They share only the constants. It reads no file, uses no clock of the PC, no network and no
-    randomness, and keeps nothing between calls.
+    and the size of a; and its own final score arithmetic (exact fractions for the circulations, the strength
+    times the flow for the vortex) and its own refusals. They share only the constants and the input checks. It
+    reads no file, uses no clock of the PC, no network and no randomness, and keeps nothing between calls.
 Which part of the specification it carries out
     doc/Predictive_Randomness_E75_Method_Specification_v0_5.md (RAT-181): sections 2.1 (the table), 2.2 (the two
     flows), 2.3 (the law and the evidence), 2.4 (the vortex, its guards and moments), 2.5 (the energy identities),
@@ -52,6 +53,7 @@ What uses it
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 
 import numpy as np
 
@@ -118,10 +120,11 @@ def _places(selections, low):
 
 
 def _exact_scores(evidence, spread, flow, size, drawn, low, refusal):
-    """The circulations' scores: evidence n (n - 1) flow(j) / (k (n - k) spread), one whole number over another.
+    """Route 1: the circulations' scores: evidence n (n - 1) flow(j) / (k (n - k) spread), one whole number over
+    another. (Route 2 writes its own, _scores_by_fractions.)
 
-    evidence, spread: the whole numbers E and W (or route 2's n E and n^2 W).  flow: the flow at the target, whole
-    numbers (or route 2's n times it).  size: n.  drawn: k.  low: the barrel's lowest number.
+    evidence, spread: the whole numbers E and W.  flow: the flow at the target, whole numbers.  size: n.
+    drawn: k.  low: the barrel's lowest number.
     refusal: the message of the MethodFailed raised when spread is 0.
     Returns a dict number -> float, for known answer A {0: -0.8139..., 1: -0.9302..., ...}; every score 0.0 when
     the evidence or the flow is nought (Python's int / int division is correctly rounded, and 0 / d is 0.0).
@@ -133,7 +136,8 @@ def _exact_scores(evidence, spread, flow, size, drawn, low, refusal):
 
 
 def _vortex_scores(evidence, spread, flow, size, drawn, low, refusal):
-    """The vortex's scores: evidence n (n - 1) v(j) / (k (n - k) spread), in floating point (section 2.4).
+    """Route 1: the vortex's scores: evidence n (n - 1) v(j) / (k (n - k) spread), in floating point (section
+    2.4). (Route 2 writes its own, _vortex_scores_by_strength.)
 
     evidence, spread: E_v and W_v, floats.  flow: the guarded vortex flow at the target (a numpy array).
     size: n.  drawn: k.  low: the barrel's lowest number.  refusal: the message of the MethodFailed for spread 0.
@@ -356,6 +360,43 @@ def _scaled_hand_on(before, after):
     return np.outer(before, after) - np.outer(after, before)
 
 
+def _scores_by_fractions(evidence, spread, flow, size, drawn, low):
+    """Route 2's own final arithmetic for the circulations: the strength as an exact fraction,
+    kappa = G / V = (E2 / n^2) / (c W2 / n^4) with c = k (n - k) / (n (n - 1)), times f = a / n^2, rounded once.
+
+    evidence, spread: route 2's whole numbers n E and n^2 W.  flow: route 2's flow a = n b at the target.
+    size: n.  drawn: k.  low: the barrel's lowest number.
+    Returns a dict number -> float, equal to route 1's to the last bit (both are the same exact rational, correctly
+    rounded once). Refuses (MethodFailed) a scale of nought.
+    """
+    if spread == 0:
+        raise MethodFailed(f'{METHOD_ID} (second route): every flow at every earlier origin was nought (W = 0), so '
+                           f'no strength can be fitted.')
+    fair_variance = Fraction(drawn * (size - drawn), size * (size - 1))
+    strength = Fraction(evidence, size ** 2) / (fair_variance * Fraction(spread, size ** 4))
+    return {low + place: float(strength * Fraction(value, size ** 2)) for place, value in enumerate(flow)}
+
+
+def _vortex_scores_by_strength(evidence, spread, flow, size, drawn, low):
+    """Route 2's own final arithmetic for the vortex: the strength kappa = G / (c S), G the evidence and S the
+    scale in route 2's units, times each component of route 2's guarded flow, in floating point.
+
+    evidence, spread: route 2's n E_v and n^2 W_v.  flow: route 2's guarded flow (n times route 1's, within
+    rounding).  size: n.  drawn: k.  low: the barrel's lowest number.
+    Returns a dict number -> float, equal to route 1's within rounding; a nought is always +0.0. Refuses
+    (MethodFailed) a scale of nought.
+    """
+    if not spread > 0.0:
+        raise MethodFailed(f'{METHOD_ID} (second route): no earlier origin gave a vortex flow (W_v = 0), so no '
+                           f'strength can be fitted.')
+    strength = evidence / (spread * drawn * (size - drawn) / (size * (size - 1)))
+    scores = {}
+    for place, value in enumerate(flow):
+        score = strength * float(value)
+        scores[low + place] = 0.0 if score == 0.0 else score
+    return scores
+
+
 def circulation_by_centred(selections, low, high, latest):
     """Route 2, the checking route of the two circulations, written apart from route 1, with the energy identity.
 
@@ -399,10 +440,7 @@ def circulation_by_centred(selections, low, high, latest):
         raise MethodFailed(f'{METHOD_ID} (second route): the energy identity does not hold (4 n^2 E = '
                            f'{4 * size * size * evidence}, the energies give {wanted}): a broken calculation, never a '
                            f'property of the draws.')
-    scores = _exact_scores(evidence, spread, last, size, drawn, low,
-                           f'{METHOD_ID} (second route): every flow at every earlier origin was nought (W = 0), so '
-                           f'no strength can be fitted.')
-    return evidence, spread, last, scores
+    return evidence, spread, last, _scores_by_fractions(evidence, spread, last, size, drawn, low)
 
 
 def vortex_flow_by_centred(table, flow):
@@ -475,10 +513,7 @@ def vortex_by_centred(selections, low, high):
             last = vortex
         if t >= 1:
             table += _scaled_hand_on(centred[t - 1], centred[t])
-    scores = _vortex_scores(evidence, spread, last, size, drawn, low,
-                            f'{METHOD_ID} (second route): no earlier origin gave a vortex flow (W_v = 0), so no '
-                            f'strength can be fitted.')
-    return evidence, spread, last, scores
+    return evidence, spread, last, _vortex_scores_by_strength(evidence, spread, last, size, drawn, low)
 
 
 # ------------------------------------------------------------------------------------------------- the engine's

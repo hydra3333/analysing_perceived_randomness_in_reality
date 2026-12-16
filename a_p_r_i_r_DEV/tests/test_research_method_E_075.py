@@ -87,9 +87,10 @@ def both_circulations(draws, low, high, latest):
 
 def both_vortices(draws, low, high):
     """Both routes of the vortex on one history; asserts their scores agree within 1e-12 of the largest score or
-    within verify's absolute floor (1e-12), whichever is wider, and that their exact noughts fall in the same
-    places. (Where the evidence is nought in exact arithmetic, rounding leaves it about 1e-16 and the scores are
-    noise of that size, of either sign by either route: specification 2.4, "what the guards do not promise".)
+    within verify's absolute floor (1e-12), whichever is wider, and that the exact noughts the guards made in the
+    guarded flow at the target fall in the same places. Score noughts are not compared: where the evidence is
+    nought in exact arithmetic, rounding can leave it exactly 0.0 by one route and about 1e-16 by the other
+    (specification 2.4, "what the guards do not promise"; the reviewer's E75-C02).
 
     Returns (route 1's (E_v, W_v, the guarded flow at the target, scores), route 2's)."""
     first = e75.vortex_by_counts(draws, low, high)
@@ -98,7 +99,7 @@ def both_vortices(draws, low, high):
     for number, score in first[3].items():
         assert abs(score - second[3][number]) <= max(1e-12 * largest, e75.ABSOLUTE_FLOOR), (number, score,
                                                                                             second[3][number])
-        assert (score == 0.0) == (second[3][number] == 0.0), ('noughts differ', number)
+    assert ((first[2] == 0.0) == (second[2] == 0.0)).all(), 'the guarded noughts differ'
     return first, second
 
 
@@ -191,6 +192,26 @@ class KnownAnswers(unittest.TestCase):
         self.assertEqual((evidence, spread), (3, 86))
         self.assertEqual(scores, {j: float(Fraction(5 * value, 43)) for j, value in enumerate(flow)})
 
+    def test_evidence_of_nought_with_a_flow_at_the_target_is_neutral_not_a_refusal(self):
+        # The reviewer's fixtures (E75-C01): E = 0 with W > 0 and an unequal flow at the target; every score +0.0.
+        for latest, history in ((False, balls([0, 1, 1, 1])), (True, balls([0, 0, 1, 1]))):
+            evidence, spread, flow, scores = both_circulations(history, 0, 4, latest)
+            self.assertEqual((evidence, spread, flow), (0, 12, [-3, 0, 1, 1, 1]), latest)
+            self.assertTrue(every_score_nought(scores), latest)
+            second = e75.circulation_by_centred(history, 0, 4, latest)
+            self.assertEqual((second[0], second[1], second[2]), (0, 300, [-15, 0, 5, 5, 5]), latest)
+        # The vortex's score arithmetic, each route's own: evidence 0.0 with a scale and an unequal guarded flow.
+        flow = np.array([-3.0, 0.0, 1.0, 1.0, 1.0])
+        for scores in (e75._vortex_scores(0.0, 12.0, flow, 5, 1, 0, 'refused'),
+                       e75._vortex_scores_by_strength(0.0, 300.0, 5 * flow, 5, 1, 0),
+                       e75._vortex_scores(-0.0, 12.0, flow, 5, 1, 0, 'refused'),
+                       e75._vortex_scores_by_strength(-0.0, 300.0, 5 * flow, 5, 1, 0)):
+            self.assertTrue(every_score_nought(scores))
+        for refusal in (lambda: e75._vortex_scores(1.0, 0.0, flow, 5, 1, 0, 'refused: W_v = 0'),
+                        lambda: e75._vortex_scores_by_strength(1.0, 0.0, flow, 5, 1, 0)):
+            with self.assertRaisesRegex(MethodFailed, r'W_v = 0'):
+                refusal()
+
     def test_answer_j_the_included_circulation_by_hand(self):
         flows, _ = e75.flows_by_counts(ANSWER_A, 5, 2, True)
         self.assertEqual(flows, [[0] * 5, [-4, -3, 3, 2, 2], [3, -7, -5, 5, 4], [7, 6, -8, -7, 2],
@@ -208,13 +229,17 @@ class KnownAnswers(unittest.TestCase):
         self.assertEqual((evidence, spread, flow), (288, 13056, [0, 0, 36, 36, -36, -36]))
         third = float(Fraction(405, 136))
         self.assertEqual(list(scores.values()), [0.0, 0.0, third, third, -third, -third])
-        for route in both_vortices(ANSWER_B, 0, 5):
-            values = list(route[3].values())
-            self.assertEqual(values[0:2], [0.0, 0.0])
-            self.assertEqual((values[2], values[4]), (values[3], values[5]))
-            self.assertEqual(values[2], -values[4])
-            self.assertGreater(values[2], 0.0)
-            self.assertAlmostEqual(values[2], 3.0, places=12)
+        # The vortex: exact noughts and exact pair ties (the guards), the pairs' values +3 and -3 within rounding
+        # (E75-C02: the guards do not make opposite values exact), also with numbers 3 and 4 renamed.
+        for draws, ties in ((ANSWER_B, ((0, 1), (2, 3), (4, 5))), (renamed(ANSWER_B, [0, 1, 2, 4, 3, 5]),
+                                                                   ((0, 1), (2, 4), (3, 5)))):
+            for route in both_vortices(draws, 0, 5):
+                scores = route[3]
+                (nought, _), (up, up_too), (down, down_too) = ties
+                self.assertEqual((scores[nought], scores[nought + 1]), (0.0, 0.0))
+                self.assertEqual((scores[up], scores[down]), (scores[up_too], scores[down_too]))
+                self.assertAlmostEqual(scores[up], 3.0, places=12)
+                self.assertAlmostEqual(scores[down], -3.0, places=12)
 
     def test_answer_c_no_plane_stands_clear_at_the_target(self):
         history = balls([0, 1, 2, 3, 4, 5, 0, 1])
@@ -339,8 +364,12 @@ class TheRoutes(unittest.TestCase):
             for end in range(4, len(history) + 1):
                 both_vortices(history[:end], 1, size)
 
+    def test_a_short_history_whose_evidence_is_nought_only_in_exact_arithmetic_passes_within_the_floor(self):
+        # The reviewer's toy (E75-C02): one route may round the evidence to exactly 0.0, the other to about 1e-16.
+        (_, _, _, scores), _ = both_vortices(balls([3, 2, 1, 0]), 0, 4)
+        self.assertLessEqual(max(abs(score) for score in scores.values()), e75.ABSOLUTE_FLOOR)
+
     def test_a_table_carried_wrongly_breaks_the_energy_identity_and_verify_says_so(self):
-        task, view, record = Refusals().a_clean_record(LEFT_OUT)
         real = e75._scaled_hand_on
         calls = []
 
@@ -348,17 +377,34 @@ class TheRoutes(unittest.TestCase):
             calls.append(1)
             return real(before, after) * (2 if len(calls) == 50 else 1)
 
-        for latest in (False, True):
+        for variant, latest in ((LEFT_OUT, False), (INCLUDED, True)):
+            task, view, record = Refusals().a_clean_record(variant)
             calls.clear()
             with mock.patch.object(e75, '_scaled_hand_on', side_effect=one_hand_on_doubled):
                 with self.assertRaisesRegex(MethodFailed, 'energy identity does not hold'):
                     e75.circulation_by_centred(invented(random.Random(1), 35, 7, 120), 1, 35, latest)
-        calls.clear()
-        with mock.patch.object(e75, '_scaled_hand_on', side_effect=one_hand_on_doubled):
-            with self.assertRaisesRegex(ValueError, 'the second route failed: .*energy identity') as caught:
-                e75.verify(task, view, record, None)
-        self.assertIsInstance(caught.exception.__cause__, MethodFailed)
-        self.assertIsNone(e75.verify(task, view, record, None))        # the clean record is still accepted
+            calls.clear()
+            with mock.patch.object(e75, '_scaled_hand_on', side_effect=one_hand_on_doubled):
+                with self.assertRaisesRegex(ValueError, 'the second route failed: .*energy identity') as caught:
+                    e75.verify(task, view, record, None)
+            self.assertIsInstance(caught.exception.__cause__, MethodFailed)
+            self.assertIn('energy identity does not hold', str(caught.exception.__cause__))
+            self.assertIsNone(e75.verify(task, view, record, None))    # the clean record is still accepted
+
+    def test_a_fault_in_route_1s_final_scoring_alone_is_refused_by_verify(self):
+        # E75-B01: route 2 writes its own final arithmetic. With route 1's final scoring made wrong (scale or
+        # sign) for both compute and verify, verify must still refuse the record: it would pass if route 2 shared
+        # route 1's scoring, because the same fault would then be in both.
+        real_exact, real_vortex = e75._exact_scores, e75._vortex_scores
+        faults = {'scale': lambda scores: {j: score * 1.5 for j, score in scores.items()},
+                  'sign': lambda scores: {j: -score for j, score in scores.items()}}
+        for variant in VARIANTS:
+            for name, fault in faults.items():
+                with mock.patch.object(e75, '_exact_scores', lambda *a: fault(real_exact(*a))), \
+                        mock.patch.object(e75, '_vortex_scores', lambda *a: fault(real_vortex(*a))):
+                    task, view, record = Refusals().a_clean_record(variant)
+                    with self.assertRaisesRegex(ValueError, 'differs from the second route', msg=(variant, name)):
+                        e75.verify(task, view, record, None)
 
     def test_equal_flows_score_exactly_alike_and_both_signs_of_strength_occur(self):
         generator = random.Random(7508)
