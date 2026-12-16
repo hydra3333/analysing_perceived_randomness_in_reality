@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 19:56 (entries 1116 to 1243: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 20:09 (entries 1116 to 1244: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December; four trees at 97 methods; a new
 Claude chat took over from H-1 v107 at entry 1181).
 
@@ -42,7 +42,10 @@ Claude chat took over from H-1 v107 at entry 1181).
   recommendation (RAT-183, entry 1243): Mobius memory is idea 5 of a programme of ten (4 reflection memory; 5
   Mobius memory; 6 record envelope; 7 growing surface; 8 barrel echo; 9 ink and mass; 10 binary syndromes), with
   three variants at its specification (memories 26 and 52, a linear control at 52). You gave the GO for idea
-  4's specification (reflection memory): Claude is writing it, on Fable.** The papers:
+  4's specification (reflection memory): written as E_76 v0.1
+  (`exchange/Claude_E76_Method_Specification_v0_1_20261216.md`, entry 1244; three variants: the last 2 draws,
+  the last 8, the whole history), with the reviewer for review; then your ratification, then a separate build
+  GO.** The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
@@ -118,11 +121,11 @@ Claude chat took over from H-1 v107 at entry 1181).
   (SHA-256 `a1fd5febd4d92b8154eb68e34d4491b7648706560cf70732b8f6b07b0bcf35a9`) and its blurb beside it
   (SHA-256 `821a1b6bb28514ef12ea2ebe020bd1c45dd4558ab9d559360d971ca5c11ba8ce`).
   H-1 v114 (entry 1231) and earlier are history.
-- **For the reviewer: H-2 v105, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1241):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v105_20261216.md`
-  (SHA-256 `e1125020b2c77b48af92aeb7139473b57489f32661f54dd96cd3194f3de3434d`) and its blurb beside it
-  (SHA-256 `20a93382b7428200965a1297ad3a93bd778c495391dfb25c6d6838df98427ede`). H-2 v104 (entry 1237) and earlier
+- **For the reviewer: H-2 v106, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1244):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v106_20261216.md`
+  (SHA-256 `91255a28290f9eccd05865715fdd0b901672a923a5f7f27595b6644f7e04a0b1`) and its blurb beside it
+  (SHA-256 `42606f2c8b808250e6e290a78257843e5127fe5d2f7d6a8174b6a58f59b27f74`). H-2 v105 (entry 1241) and earlier
   are history. (H-1 v115 still names v103: a slip of Claude's, entry 1237.)
 
 ## Reviewer status
@@ -154,4 +157,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1244; RAT-184; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1245; RAT-184; task T052. The decision log's last entry is the authority.

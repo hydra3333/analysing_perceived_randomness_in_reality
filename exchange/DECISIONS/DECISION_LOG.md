@@ -26375,3 +26375,43 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   build, run or release is authorised by it.
 - R-045 closed (done); R-044's list and the continuity page updated. H-1 v116 is still owed (next time on Opus).
 - Next numbers: EX_334 (Claude's); entry 1244; RAT-184; task T052.
+
+## 1244. 16 December 2026, 20:09 - E_76 (REFLECTION MEMORY) SPECIFICATION v0.1; THE REVIEWER'S CORRECTION; H-2 v106
+
+- **E_76 v0.1** (`exchange/Claude_E76_Method_Specification_v0_1_20261216.md`, commit `a3c53e0`; scratch and output
+  in `exchange/CLAUDE_WEB_TOOLS/e76/`, invented draws only), on Fable, on the owner's GO of entry 1243. Idea 4 of
+  the programme (the reviewer's CG1 in the agreed form). **For the reviewer's review; no code authorised.**
+  - Each earlier draw is a reflection `H = I - (2/q) d d^T` of the number space (d its centred indicator,
+    `q = k (n - k) / n`); for older draws oldest first, `R = H_m ... H_1`; with the last earlier draw as probe
+    (not in the product) the field is `f = (R - R^T) d`; score `(G / V) f`, the usual one-step fit, either sign.
+  - **Three variants:** `REFLECT_LAST2_V1`, `REFLECT_LAST8_V1` (the middle length fixed at 8), `REFLECT_WHOLE_V1`;
+    each needs 104. Proposed identity **E_76**, folder `E_076`; the trees would hold 100 methods in 37 families.
+  - **Route 1 is exact:** whole numbers (`u = n d`, `two/den = 2 / (n k (n - k))` in lowest terms), one correctly
+    rounded division a score; so the same bits on any PC and exact ties (the last-2 form has at most four values
+    a draw). The joint list had the exact route as the verifier only: difference 3.
+  - **Route 2 is new:** the compact form in the space of the draws: `R = I - (2/q) A^T W A`,
+    `W = (I + (2/q) L)^-1` (L the strictly lower triangle of the older draws' overlap matrix), so
+    `f = -(2/q) A^T (W - W^T) A d`: the field is a signed weighting of the older draws, set by their overlaps
+    alone. Float64; its own fit and scoring. The routes agree within 1.8e-13 of the largest score at full length.
+  - Found in writing it: a field is nought whenever the older draws read the same both ways (a palindrome);
+    **the last-2 form is the newest term of E_75's arrow multiplied by the two draws' own overlap excess**
+    (disclosed in 2.5); the reviewer's toy `(-20, -5, 10, -5, 20) / 27` confirmed, and reversal negates it.
+  - Invented draws: fair z mean 0, sd 1, lists at chance; each form sees its own planted law (z 11 to 13), its
+    neighbour weakly, the whole-history form nothing but its own (as R-040 found; now with every draw exactly
+    from the set law). Cost in the cloud a forecast at full length: last 2 0.02 s, last 8 0.05 s, whole 0.33 s
+    (Powerball main), 0.17 s (Oz Lotto); natively perhaps twice. Six differences in section 0A.
+- **The reviewer's correction (H-2 v106, section 6CC.5), recorded at its request:** the numerical tables in its
+  turn 3 (`8c1e935`, seed 1241) and its confirmation (`d210017`, seed 1242) were described as independently
+  executed but have no verifiable execution trace in its chat; it takes responsibility, and gives a fresh,
+  actually executed table in their place. The joint recommendation v0.2 cites the seed-1242 check in its section
+  3 item 3: read that as the fresh table of H-2 v106. **RAT-183 is unaffected:** the mathematics and Claude's
+  own scratch stand, and **Claude has now run the same check with its own code**
+  (`exchange/CLAUDE_WEB_TOOLS/smith/check_mobius_memories_26_52.py` and its output): barrier at the end 17.2 /
+  8.8 (Powerball main, m 26 / 52), 8.8 / 4.4 (Oz Lotto), 16.2 / 8.2 (the Powerball), against nominal 17.4 / 8.7,
+  9.2 / 4.6, 17.4 / 8.7; median distance after a common last m, 2m, 4m draws about 0.5 to 0.6, 0.2, 0.02 to 0.05:
+  in agreement with the reviewer's fresh figures. Historic papers are not edited.
+- **H-2 v106 is the reviewer's handover in force** (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v106_20261216.md`,
+  commit `f8ea71c`, blob `78f495e8`, SHA-256 `91255a28290f9eccd05865715fdd0b901672a923a5f7f27595b6644f7e04a0b1`;
+  blurb `0a4c172`, blob `4a0e2fbb`, SHA-256 `42606f2c8b808250e6e290a78257843e5127fe5d2f7d6a8174b6a58f59b27f74`);
+  ratified as committed under RAT-153. H-2 v105 is history. H-1 v116 is still owed (next time on Opus).
+- Next numbers: EX_334 (Claude's); entry 1245; RAT-184; task T052.
