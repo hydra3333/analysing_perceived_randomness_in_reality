@@ -25716,8 +25716,8 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   circulation's algorithm unchanged), then the focused recheck, then the owner (RAT-181). No build GO.
 - **The reviewer's chat ended** after that review (the owner, 11:56), its last handover H-2 v101 (cutoff entry
   1213). **At the owner's request Claude checked it and wrote an addendum,** not an edit of the reviewer's file:
-  `exchange/Claude_Addendum_To_H2_v101_For_New_Reviewer_Chat_20261216.md`, commit `4ee9004`, blob `b671f650`,
-  SHA-256 `183e434f41f4a0bbd1267987d5171f208f922f5252fb6f662edae8e207a63dbe`:
+  `exchange/Claude_Addendum_To_H2_v101_For_New_Reviewer_Chat_20261216.md`, commit `0575fd3`, blob `6bedcfa2`,
+  SHA-256 `918591e5c691bca730515e41d4d096ac09212a4646580dfa915000bc6c3832ec`:
   what H-2 v101 says that is no longer true; entries 1214 to 1219; the reviewer's own two later papers and
   its two chat-only verdicts (08:57, 10:45); the evidence gap of entry 1217; where E_75 stands; a reading list. A
   new reviewer chat takes over on H-2 v101, its blurb and the addendum, and writes H-2 v102 (precedent: entry 655).
