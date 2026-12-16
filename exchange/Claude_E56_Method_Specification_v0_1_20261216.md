@@ -39,9 +39,10 @@ Every figure below comes from invented draws only: the scratch
   for the three memories in that order; a world that repeats the last draw's numbers for 26 draws and then avoids
   them for 26 gave 1.48, 1.50 and 1.42.
 - **Fair draws:** hits at chance in all three barrels, for all three variants.
-- **What it could see** (invented draws; section 8). Second-hand effects are small: it needed worlds that moved a
-  number's chance by a tenth or more to show in the main barrels; little showed at about a twentieth; the one-ball
-  barrel showed only strong worlds. Only the shortest memory saw a rule that turns about at every draw.
+- **What it could see** (invented draws; section 8). Second-hand effects are small. In the main barrels the
+  turning worlds showed plainly where they moved a number's chance by about a sixth, and faintly or not at all at
+  about a twelfth; the one-ball barrel showed only strong worlds. Only the shortest memory saw a rule that turns
+  about at every draw.
 - **Not whole numbers this time.** The scaling needs square roots, so the arithmetic is floating point (as E_73 and
   E_40 are); the two routes agreed to about 13 significant figures.
 - **Cost.** Next to nothing: under a hundredth of a second a forecast here; a first fill of well under a minute
@@ -410,8 +411,9 @@ both strengths tried; the other barrels the stronger (the output has all).
 
 Read plainly, **for the settings tried only.** Fixed effects showed most in the full memory and least in memory
 1; spells of 26 draws and random spells showed in memories 1 and 13 and hardly in the full memory; a turn-about
-at every draw showed only in memory 1, as a negative strength; where the chances moved by about a twentieth,
-little showed anywhere; the one-ball barrel showed only strong worlds, and there even a turn-about read as a
+at every draw showed only in memory 1, as a negative strength; at the weaker setting of each world little
+showed, but for the fixed repeat of the last draw (in the full memory) and, faintly, the random turns (in memory
+13); the one-ball barrel showed only strong worlds, and there even a turn-about read as a
 fixed effect in the longer memories (a strong weight on one ball in twenty is not undone by its inverse). No
 threshold is claimed and no comparison with any other family's invented worlds is meant. The scratch broke ties at
 random, scored lists of k numbers (one in the ball barrel) and used its own walk-forward; the project's evaluator
@@ -453,8 +455,9 @@ acceptable is the owner's to say.
 
 **Limits, stated plainly.**
 
-- **Second order, so weak.** It needed sign-turning effects that moved a number's chance by a tenth or more to
-  show in the main barrels at these lengths; no first-order effect has been established in the real draws.
+- **Second order, so weak.** In the main barrels the turning worlds showed plainly where they moved a number's
+  chance by about a sixth, and faintly or not at all at about a twelfth, at these lengths; and no first-order
+  effect has been established in the real draws.
 - **A strength is not proof of spells** (2.4): a fixed bias raises fortunes too. The comparison of the memories
   is an indication only.
 - **One shared strength:** a rule with momentum and a rule with reversion would cancel.
