@@ -1608,10 +1608,12 @@ exactly.
     3. `E_075/ARROW_CIRCULATION_LATEST_V1` - the whole circulation with the hand-on into the last earlier draw
        included (an exact ratio of whole numbers). Needs 104.
 
-36. **E_56 The Fortunes of Simple Predictors (realising the catalogue's E_56; RAT-182):** three simple rules, each
-    scaled to mean nought and variance one under fair draws: LAST (in the last earlier draw), RECENT (how often in
-    the 12 draws before that) and LONG (how often in all the earlier draws before those); a rule's success at a
-    draw is the sum of its scaled values over the numbers drawn.
+36. **E_56 The Fortunes of Simple Predictors (a concrete form of the catalogue's E_56; RAT-182):** three simple
+    rules, each scaled to mean nought and variance one under fair draws: LAST (in the last earlier draw), RECENT
+    (how often in the 12 draws before that) and LONG (how often in all the earlier draws before those); a rule's
+    success at a draw is the sum of its scaled values over the numbers drawn. The catalogue's wider E_56 (Adaptive
+    Temporal Method Mixtures: a time-varying mixture of the installed methods' stored forecasts) is kept as a lead
+    for later; it would need the engine's help and a decision of its own (E_56 v0.4, sections 2.6 and 9).
     1. `E_056/FORTUNES_MEMORY1_V1` - each rule weighted by its success at the last earlier draw alone; the weighted
        sum times one strength fitted to the earlier draws, of either sign (floating point). Needs 104.
     2. `E_056/FORTUNES_MEMORY13_V1` - the same with fading fortunes (each earlier success counted down by 12/13 a
