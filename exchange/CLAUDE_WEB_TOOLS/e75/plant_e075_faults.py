@@ -65,6 +65,21 @@ FAULTS = [
      '        flow = [int(value) for value in table[places[t], :].sum(axis=0)]',
      '        flow = [int(value) for value in table[places[min(t + 1, len(places) - 1)], :].sum(axis=0)]'),
     ('the vortex: a score of nought left as -0.0', CORE, 'factor * float(value) + 0.0 for', 'factor * float(value) for'),
+    ("route 2 shares route 1's circulation scoring (E75-B01)", CORE,
+     'return evidence, spread, last, _scores_by_fractions(evidence, spread, last, size, drawn, low)',
+     "return evidence, spread, last, _exact_scores(evidence, spread, last, size, drawn, low, 'W = 0')"),
+    ("route 2 shares route 1's vortex scoring (E75-B01)", CORE,
+     'return evidence, spread, last, _vortex_scores_by_strength(evidence, spread, last, size, drawn, low)',
+     "return evidence, spread, last, _vortex_scores(evidence, spread, last, size, drawn, low, 'W_v = 0')"),
+    ("route 2: the circulations' fair variance with n in place of n - 1", CORE,
+     'fair_variance = Fraction(drawn * (size - drawn), size * (size - 1))',
+     'fair_variance = Fraction(drawn * (size - drawn), size * size)'),
+    ("route 2: the vortex's strength with its sign lost", CORE,
+     'strength = evidence / (spread * drawn', 'strength = abs(evidence) / (spread * drawn'),
+    ("route 2: the vortex's nought left as -0.0", CORE,
+     'scores[low + place] = 0.0 if score == 0.0 else score', 'scores[low + place] = score'),
+    ('the circulations: evidence of nought refused', CORE,
+     '    if spread == 0:\r\n        raise MethodFailed(refusal)', '    if spread == 0 or evidence == 0:\r\n        raise MethodFailed(refusal)'),
 ]
 caught = 0
 for name, path, old, new in FAULTS:
