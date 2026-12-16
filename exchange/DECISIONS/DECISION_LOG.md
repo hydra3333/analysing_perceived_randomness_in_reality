@@ -26647,3 +26647,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   first prevailing Powerball OV-1 line equal on both (this confirms the release, whose logs Claude did not see).
 - Records updated: the continuity page, R-044, the roadmap.
 - Next numbers: EX_334 (Claude's); entry 1255; RAT-185; task T052.
+
+## 1255. 17 December 2026, 00:30 - H-1 v117 (SECTION 6S: E_76 REVIEWED, RATIFIED, BUILT AND RELEASED; R-046)
+
+- **Asked for by the owner (00:28, "please update your handover and all related docs"), written on Opus:**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v117.md` (commit `3b76866`, blob `25beed8e`, SHA-256
+  `e75941f8e834b5ac8487d57523bebd3b5b9d486bc88ae0cf34acdd0da915d46c`) and its introductory blurb (blob `570dd461`,
+  SHA-256 `77f3a219ca03d09724d22051171361541584a829409f4caf507ec6328bdd48b1`); built from H-1 v116 by named
+  replacements (`exchange/CLAUDE_WEB_TOOLS/h1v117/build_h1v117.py`). **Status: RATIFIED under RAT-153** as committed.
+- **What changed:** a new section 6S (entries 1245 to 1254: R-046; E_76 v0.1's review and E76-B01; the new
+  reviewer chat and Claude's addendum; v0.2, the exact second route; RAT-184; the build; the code review and
+  E76-C04; the reviewer's two evidence corrections; DEV's native run and its speed; the release; how the process
+  went); section 0 (the manual: every tree holds the copy with 100 methods); section 1 (H-2 v106 with Claude's
+  addendum, the new reviewer chat, its evidence practice; findings); section 5 (the release in force: E_076's, the
+  root files' fingerprint changed, 100 methods in 37 families); section 7 (the trees, the handovers, E_76's
+  papers); section 8, item 0 (ideas 1 to 4 done; idea 5, Mobius memory, next on the owner's GO, with what its
+  specification starts from; R-046 after it; Thursday's check at 100); section 9's numbers. Nothing else changed.
+- **The related records:** the continuity page names H-1 v117; the roadmap, R-044 and the continuity page were
+  brought up to date at entry 1254; R-046 stands as recorded at entry 1246.
+- Next numbers: EX_334 (Claude's); entry 1256; RAT-185; task T052.
