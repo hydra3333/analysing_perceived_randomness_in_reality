@@ -25780,3 +25780,41 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused recheck; then the owner's ratification (RAT-181) with the six differences as
   now worded; then a separate build GO.
 - Next numbers: EX_334 (Claude's); entry 1222; RAT-181; task T052.
+
+## 1222. 16 December 2026, 14:02 - E_75 v0.3: A THIRD VARIANT (THE OWNER'S DECISION); THE REVIEWER'S E75-B03
+
+- **The owner (13:43) asked** whether the last hand-on is in the design and whether a variant with it could be
+  included. Claude: not in (difference 3 of v0.2); yes, at one switch; recommended option (c) of v0.2's three.
+  **The owner (13:45): "yes to (c) Add it now as a third variant";** his go for the paper, 13:46. On Fable.
+- **The reviewer's recheck of v0.2** arrived meanwhile
+  (`exchange/ChatGPT_E75_Specification_v0_2_Review_20261216.md`, commit `faf252c`, blob `9e28a2fb`, SHA-256
+  `7673fd2e93c5ad99daad1710aed782f407619ea740d05ac6c3ba7b3b2f3f4114`): **CONDITIONAL PASS, one narrow blocker,
+  E75-B03.** B01, B02 and C01 to C03 satisfied; the ramp, equal rows and the snap agreed in principle. B03: the
+  snap can remove one small component without those that balanced it, so a guarded vortex flow need not sum to
+  nought, and v0.2 summed its evidence and scale as if it did. Its remedy, accepted: both taken from the guarded
+  flow less its mean; the score still from the guarded flow itself. Wording points, all accepted. It answered
+  the seven handover questions of Claude's blurb correctly (no continuity error found). **It also wrote "agree
+  difference 3 option (a), not a third variant now"**, a minute before the owner's decision and without a ground
+  beyond Claude's own recommendation in v0.2: v0.3 says so in 0A item 3, and the reviewer's recheck of v0.3 is
+  where it agrees or objects; an objection of substance would come back to the owner.
+- **E_75 v0.3** (`exchange/Claude_E75_Method_Specification_v0_3_20261216.md`, commit `2ea0d2a`, blob `3074c24c`,
+  SHA-256 `196cd015358e64cd47926dfaef984b3be2186e12a5fd2a03ed2816de4d9dacba`; scratch
+  `exchange/CLAUDE_WEB_TOOLS/e75/scratch_e75_times_arrow_v0_3.py`, blob `52b9aa2c`; its output
+  `scratch_e75_outputs_v0_3_20261216.txt`, blob `ee356553`). Three variants: `ARROW_CIRCULATION_V1`,
+  `ARROW_VORTEX_V1`, **`ARROW_CIRCULATION_LATEST_V1`** (the whole circulation with the hand-on into the probe
+  counted before the flow is taken; whole numbers; its own energy identity, the reviewer's original without the
+  extra term). No vortex of the included form (kept for later).
+- **Checked on invented draws:** every figure of v0.2 reproduced (the vortex's too, with the moments less the
+  mean: fair and invented-world tables to every printed digit; routes within 6.9e-14). The third variant: routes
+  equal to the last bit with its identity, 18 of 18; a whole forecast by hand (known answer J: E 11, W 368,
+  scores 55c/552); the alternating history E -972, W 18468 (the left-out form +972); history I not refused (E 1,
+  W 342); fair hits at chance in three barrels; in the "repeat two draws back" world it fitted a negative
+  strength and gained hits (Powerball main sizes 1.437 against 1.398) where the left-out form stayed at chance;
+  in the worlds with a direction the two circulations were much alike. The reviewer's partial-snap vector
+  reproduced as known answer K. The reviewer's large two-plane fixture was read, not rerun.
+- **Differences for the owner (0A):** items 1, 2, 3 and 6 reworded for three variants; item 5 gains the moments
+  less the mean and loses the option to drop the equal-rows guard. After installation the trees would hold 93
+  methods in 35 families (nine family files and one test file).
+- **Next:** the reviewer's focused recheck of v0.3 (B03, the wording, and the third variant); then the owner's
+  ratification (RAT-181) with the six differences as now worded; then a separate build GO.
+- Next numbers: EX_334 (Claude's); entry 1223; RAT-181; task T052.

@@ -24,11 +24,12 @@ a new Claude chat took over from H-1 v107 at entry 1181).
   declares it to read the earlier draws of the same game's other barrel (for idea 7). **Idea 1, E_74 (avalanche
   susceptibility), is done:** ratified (RAT-180), built, reviewed and released into all four trees as
   `RELEASE_3900X_20261216_104146` with R-043's manual lines (entry 1217): **90 methods in 34 families.**
-  **In hand: idea 2, time's arrow, E_75: specification v0.2 (entry 1221;
-  `exchange/Claude_E75_Method_Specification_v0_2_20261216.md`) answers the reviewer's CONDITIONAL PASS of v0.1
-  (the reason for leaving out the last hand-on corrected; three rounding guards for the vortex) and is with the
-  new reviewer chat for its recheck. Then your ratification (RAT-181, six differences), then a separate build
-  GO.** The papers:
+  **In hand: idea 2, time's arrow, E_75: specification v0.3 (entry 1222;
+  `exchange/Claude_E75_Method_Specification_v0_3_20261216.md`): v0.2 with a third variant by your decision of 16
+  December (the circulation with the last hand-on included, beside the one that leaves it out and the vortex)
+  and the reviewer's one correction from its recheck of v0.2 (E75-B03, the vortex's sums). It is with the
+  reviewer for its recheck. Then your ratification (RAT-181, six differences), then a separate build GO; 93
+  methods in 35 families once installed.** The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
