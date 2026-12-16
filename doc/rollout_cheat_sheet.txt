@@ -7,7 +7,7 @@ cd /d D:\DELETE_ME\a_p_r_i_r_transfer
 D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat
 
 REM also start another CMD window for the git commands
-start cmd /k /d "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV"
+start "" /d "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV" cmd /k
 D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
 
 REM PROD
