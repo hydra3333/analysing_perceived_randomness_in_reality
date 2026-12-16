@@ -1092,7 +1092,8 @@ unchanged. Status: OPEN (a research lead).
 variants in 32 families (they were brought up to date for E_073 at R-041, before E_040 was built). Add E_40's entry
 (three variants, needs 104), take E_40 off the "Catalogued, not built" list, and correct the counts to 89 and 33.
 A root-files change (an INFRA flag; no result changes): **with the next suitable release, not one of its own** (the
-reviewer's advice, agreed). Status: OPEN.
+reviewer's advice, agreed). Status: DONE, 16 December 2026 (entry 1216, `7779461`: Appendix B and the README
+to 90 variants in 34 families with E_040 and E_074; released in `RELEASE_3900X_20261216_104146`).
 
 ## R-044  The R-040 programme: nine new hypotheses, worked through in order (RAT-179)
 
@@ -1107,7 +1108,7 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
 1. **Avalanche susceptibility** (the reviewer's): a sandpile on the ring of labels; a number's score is the
    cascade one more grain would cause. **DONE: E_074 released into all four trees (entry 1217).**
 2. **Time's arrow** (Claude's): the circulation of appearances between consecutive draws; its dominant vortex.
-   **E_75: v0.1 reviewed, CONDITIONAL PASS; v0.2 to come (entry 1219).**
+   **E_75: v0.2 with the reviewer for its recheck (entry 1221).**
 3. **The fortunes of simple predictors** (Claude's; a realisation of E_56): follow or fade a predictor's run.
 4. **Reflection memory** (the reviewer's): ordered products of reflections; the last two, a middle length, all.
 5. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.

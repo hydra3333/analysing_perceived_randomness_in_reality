@@ -10,9 +10,9 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 12:07 (entries 1116 to 1220: seven families released on 14 December; E_73 and
-E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
-over from H-1 v107 at entry 1181).
+**Last updated:** 16 December 2026, 12:41 (entries 1116 to 1221: seven families released on 14 December; E_73 and
+E_40 on 15 December; R-040 done and E_74 released on 16 December; four trees at 90 methods; E_75 in specification;
+a new Claude chat took over from H-1 v107 at entry 1181).
 
 ## For the owner: NOW
 
@@ -24,19 +24,19 @@ over from H-1 v107 at entry 1181).
   declares it to read the earlier draws of the same game's other barrel (for idea 7). **Idea 1, E_74 (avalanche
   susceptibility), is done:** ratified (RAT-180), built, reviewed and released into all four trees as
   `RELEASE_3900X_20261216_104146` with R-043's manual lines (entry 1217): **90 methods in 34 families.**
-  **In hand: idea 2, time's arrow, E_75: specification v0.1 (entry 1218) reviewed, CONDITIONAL PASS (entry 1219:
-  the reason given for leaving out the last hand-on to be corrected; a numerical policy for the vortex). Next:
-  Claude's v0.2 on Fable; the reviewer's recheck; your ratification (RAT-181); then a separate build GO.**
-  **The reviewer's chat ended:** a new one takes over on H-2 v101, its blurb and Claude's addendum
-  (`exchange/Claude_Addendum_To_H2_v101_For_New_Reviewer_Chat_20261216.md`), and writes H-2 v102. The papers:
+  **In hand: idea 2, time's arrow, E_75: specification v0.2 (entry 1221;
+  `exchange/Claude_E75_Method_Specification_v0_2_20261216.md`) answers the reviewer's CONDITIONAL PASS of v0.1
+  (the reason for leaving out the last hand-on corrected; three rounding guards for the vortex) and is with the
+  new reviewer chat for its recheck. Then your ratification (RAT-181, six differences), then a separate build
+  GO.** The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
   manual edits released; E_40 ratified (RAT-178), built as `E_040` and released (entries 1194 to 1203); both PRODs
   fetched Oz Lotto 1713 (the i5's first fetch) and agree exactly on its combined prevailing score, 0.993940071450.
   **Repulsive clocks kept as a future lead (R-042),** for the priorities reconsideration after R-040.
-- **At the next release (R-043):** the manual's Appendix B and DEV's README still say 86 methods in 32 families;
-  E_040's lines go in with the next suitable release, not one of their own (the reviewer's advice, agreed).
+- **R-043 is done** (entry 1216): the manual's Appendix B and DEV's README give 90 methods in 34 families, and
+  went out with `RELEASE_3900X_20261216_104146`.
 - **Powerball 1596 (Thursday):** after each PROD's ordinary run, the first prevailing OV-1 line of Powerball should
   read the same on both PCs (the same check as Oz Lotto 1713's).
 - **Your sequence of 15 December (entry 1179):** 1. E_73 (done); 2. E_40 (done); 3. R-040 (done); 4. priorities
@@ -47,8 +47,9 @@ over from H-1 v107 at entry 1181).
 - **The system:** DEV (`E:\...\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`), QA (`G:\a_p_r_i_r_QA`) and
   PROD (`G:\a_p_r_i_r_PROD`) on the 3900X, backups in `T:\a_p_r_i_r_backups\<TREE>`; the i5-4670's PROD
   (`E:\a_p_r_i_r\a_p_r_i_r_PROD`, PC name I4670, made by a copy, entry 1156). QA and both PRODs run
-  `RELEASE_3900X_20261215_215358` (engine `1aa985112c27`), Python 3.15.3; **all four trees hold 89 methods in 33
-  families**; results through Powerball 1595 and Oz Lotto 1713. The operations manual is edition 4
+  `RELEASE_3900X_20261216_104146` (engine `1aa985112c27`), Python 3.15.3; **all four trees hold 90 methods in 34
+  families** (the 3900X's PROD and QA on your word until Powerball 1596: their output was not kept, entry 1217);
+  results through Powerball 1595 and Oz Lotto 1713. The operations manual is edition 4
   (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`; R-041 released, with a guide to the helper BATs before section 1).
 - **Your PC:** nothing is in progress and nothing is authorised. After each draw, each PROD's `Run_Research.bat` as
   usual (QA's and DEV's when you wish).
@@ -103,13 +104,12 @@ over from H-1 v107 at entry 1181).
   (SHA-256 `0bf7825cca95b4651f507f4d11609f0d82313fc661e8c041a2ae7f2b4c0f2273`) and its blurb beside it
   (SHA-256 `9c343cf349c8f8f390c4ca858e3c4ffef68a205c0c0dac9df3090e5cfd5266a3`).
   H-1 v111 (entry 1213) and earlier are history.
-- **For the reviewer: H-2 v101 with Claude's addendum, until a new reviewer chat writes H-2 v102** (the
-  reviewer's chat ended on 16 December; entry 1219):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v101_20261216.md`
-  (SHA-256 `0385251667ca9b9262f48f3776cdda90c8f3ff9f3c4a1b41ec0cc3186fe6fed7`), its blurb beside it
-  (SHA-256 `128b4aba4464e69db55711f9671dec5371710bc3a5df8ecd231453dfb95c41b4`), and
-  `exchange/Claude_Addendum_To_H2_v101_For_New_Reviewer_Chat_20261216.md`
-  (SHA-256 `918591e5c691bca730515e41d4d096ac09212a4646580dfa915000bc6c3832ec`). H-2 v100 and earlier are history.
+- **For the reviewer: H-2 v102, or its later one when published** (written by the new reviewer chat that took
+  over on 16 December; ratified as committed under RAT-153; recorded by Claude in entry 1221):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v102_20261216.md`
+  (SHA-256 `be83300aa3712ec47e273e19afc5d2536810a0cb29c23f017582981699e33bf2`) and its blurb beside it
+  (SHA-256 `3883b45875fdf6395dbe6df183afdaaa14bc5d77ae77c73582d0d9fc687119ce`). H-2 v101 with Claude's addendum
+  (entry 1219) and earlier are history.
 
 ## Reviewer status
 

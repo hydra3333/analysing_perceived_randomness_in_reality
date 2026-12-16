@@ -25736,3 +25736,47 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `9519283e3c86`); section 1 (H-2 v101 with Claude's addendum; the open findings); section 8, item 0 (idea 1
   done; **next: E_75 v0.2 on Fable**; Thursday's checks); section 9's numbers. Nothing else changed.
 - Next numbers: EX_334 (Claude's); entry 1221; RAT-181; task T052.
+## 1221. 16 December 2026, 12:41 - E_75 v0.2 (THE REVIEWER'S B01, B02, C01-C03 ANSWERED), FOR RECHECK; H-2 v102
+
+- **The owner (12:27): "go for E_75 v0.2 as recommended."** On Fable.
+- **A new reviewer chat took over** (the owner; 12:14) on H-2 v101, its blurb, Claude's addendum and H-1 v112, and
+  wrote **H-2 v102** (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v102_20261216.md`, commit `a8d81c9`, blob
+  `6eb47edb`, SHA-256 `be83300aa3712ec47e273e19afc5d2536810a0cb29c23f017582981699e33bf2`; its blurb, commit
+  `676dfe1`, blob `93d3874a`, SHA-256 `3883b45875fdf6395dbe6df183afdaaa14bc5d77ae77c73582d0d9fc687119ce`; hashes
+  verified equal by Claude). It found no substantive error in the addendum, and pointed out stale lines in
+  Claude's records (the continuity page's 89 methods and old release, R-043 still OPEN, the roadmap's stage 6):
+  **put right with this entry** (R-043 marked DONE; the continuity page and the roadmap brought to entry 1221).
+- **The specification v0.2:** `exchange/Claude_E75_Method_Specification_v0_2_20261216.md`, commit `72ddf4c`, blob
+  `26291afc`, SHA-256 `9035bf43475ba522ba79805ec8dd7f36634ee34ff0735d70538c2d444a4e4ec8`; its scratch
+  `exchange/CLAUDE_WEB_TOOLS/e75/scratch_e75_times_arrow_v0_2.py` and everything it printed beside it (invented
+  draws only). It authorises no code.
+- **E75-B01 answered (the calculation unchanged):** leaving out the hand-on into the probe is now stated as a
+  choice, not a necessity; both forms are legitimate. Grounds that hold: expected evidence exactly nought under
+  any fixed law of independent draws (with it in: `n mu' (K - q I) mu <= 0`; one ball from five with chances 1/15
+  to 5/15, four draws, every history weighed: 0 against -4/15); the pair forecast shares no draw with the table;
+  less response in the one repeat-two-back world tried. **Withdrawn:** that it isolates a direction in time, and
+  "it asks only whether order matters". Given: the exact difference
+  `b_in - b_out = (n |D_(t-1)&D_t| - k^2) d_t' - k (n-k) d_(t-1)'` (checked at every origin of an invented history
+  of each barrel) and the alternating counterexample as known answer H (E = +972, W = 18468; included -972). The
+  included form is a named future lead. Difference 3 now puts three options to the owner (left out recommended).
+- **E75-B02 answered: three numerical guards for the vortex,** each written in each route:
+  (1) a weight on the vortex's flow, 0 where the first plane is not clear of the second by `SEPARATION = 1e-3`
+  (relative), rising in a straight line to 1 at twice that, so that no rounding can switch the vortex wholly on
+  or off (Claude's choice in place of a band at the cutoff, which would only move the all-or-nothing point);
+  (2) numbers with identical rows of the whole-number table get one common value; (3) a component at most
+  `SNAP = 1e-12` of the whole flow's size is set to exactly nought. Reproduced and now agreed by both routes: the
+  reviewer's cutoff history (separations 0.0010000000000000044 and 0.0010000000000002143 as written,
+  0.0009999999999997947 and 0.0010000000000000041 renamed: v0.1 would have decided oppositely; now exactly nought
+  both ways), its orthogonal-probe history (rounding left 2.9e-15; now every score exactly 0.0 with W_v not
+  nought), known answer B (exact noughts and exact ties by both routes). Weights of 0, one half and 1 at
+  separations 0.0005, 0.0015 and 0.0025, the routes within 2e-13. **Every figure of v0.1's routes, fair and
+  invented-world tables is reproduced unchanged with the guards in place.**
+- **C01 to C03 answered:** section 7 keeps five cases apart (W = 0 is "every earlier flow was nought", known
+  answers E and I); known answers A (F(3,j) shown) and C (a probe appended; neutral at the target with W_v not
+  nought); E_22's form without a general 52; "own trend" as the exact gradient part only; the invented worlds
+  "for the settings tried only", no ranking against E_74, z descriptive.
+- **Cost now:** circulation 0.003 to 0.010 s a forecast; vortex 0.03 to 0.12 s; a first fill about two and a half
+  minutes summed.
+- **Next:** the reviewer's focused recheck; then the owner's ratification (RAT-181) with the six differences as
+  now worded; then a separate build GO.
+- Next numbers: EX_334 (Claude's); entry 1222; RAT-181; task T052.
