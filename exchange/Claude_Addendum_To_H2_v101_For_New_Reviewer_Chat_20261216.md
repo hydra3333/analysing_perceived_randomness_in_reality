@@ -17,7 +17,7 @@ decision log entry 1213. Claude's handover in force: H-1 v111 (`09c06ae`), cutof
 
 | H-2 v101 says | Now (entries 1214 to 1219) |
 |---|---|
-| E_74 reviewed (PASS), awaiting ratification and build GO | E_74 ratified (RAT-180), built, reviewed, released: **done** |
+| E_74 reviewed (PASS), awaiting ratification and build GO | ratified (RAT-180), built, reviewed, released: **done** |
 | all four trees hold 89 variants in 33 families | **90 variants in 34 families** |
 | QA and both PRODs: `RELEASE_3900X_20261215_215358` | **`RELEASE_3900X_20261216_104146`** (evidence: 2.5) |
 | R-043 (manual and README) at the next suitable release | **done** with that release (`7779461`) |
