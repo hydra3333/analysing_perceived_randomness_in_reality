@@ -25973,3 +25973,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's reading of `ce4fad5`; then, on the owner's word, the release (script 1, 2b, his
   ordinary PROD run if wanted, script 3, the i5's update).
 - Next numbers: EX_334 (Claude's); entry 1229; RAT-182; task T052.
+
+## 1229. 16 December 2026, 15:58 - RELEASE_3900X_20261216_154756: E_075 RELEASED INTO ALL FOUR TREES (93 METHODS)
+
+- **The owner's release (his logs, 15:57), on his own word**, the same path as E_074's with QA by script 2a:
+  - **Script 1** (DEV pull: already up to date): E_075's three variants flagged, the infrastructure flagged with
+    **root files `4fe37c18191d`** (the manual and README lines, `ce4fad5`; engine `1aa985112c27`, updater
+    `643fb965d5b3`, reporting `27c95da6a476`, installer `0db4dad36e62` unchanged); his flags commit `d9f8774`;
+    **`RELEASE_3900X_20261216_154756`**: 93 named, 93 with their software, 0 retired.
+  - **Script 2b, the 3900X's PROD:** plan "1 file added or replaced; the engine is the same"; add the three E_075
+    variants; backups `PROD_3900X_20261216_154922_before_install.zip` and `..._155155_after_job.zip`; the tree's
+    job: 93 methods, **Powerball 1047 forecasts and 1044 scores, Oz Lotto 411 and 408**; Powerball's prevailing
+    OV-1 "starts at draw 1596; no line yet"; **Oz Lotto's 1713 line 0.993940071450**, as before; "INSTALL COMPLETED
+    ... clean". His ordinary PROD run after it: nothing owed, the same lines.
+  - **Script 2a, QA** (an install of the release, not script 3's copy from PROD): the same plan, counts and lines;
+    backups `QA_3900X_20261216_155312_before_install.zip` and `..._155546_after_job.zip`; clean.
+  - **Script 3, the i5:** "the release the tree last applied is this one: only what is left is done"; nothing to
+    install; 93 methods; nothing owed; **Oz Lotto 1713's line 0.993940071450, equal to the 3900X's**; clean. So an
+    earlier run of the script on the i5 (its output not pasted) had already installed it and computed E_075.
+  - Vortex time on the installs as in DEV (Powerball mean 0.338 to 0.342 s; Oz Lotto 0.195 to 0.197 s).
+- **All four trees hold 93 methods in 35 families** (`RELEASE_3900X_20261216_154756`), results through Powerball
+  1595 and Oz Lotto 1713. **Idea 2 of R-044 is done.** Thursday's check at Powerball 1596 now reads "93 methods in
+  the tree" and the first prevailing Powerball OV-1 line equal on both PCs.
+- **The reviewer has not yet read `ce4fad5`** (documentation only); the release went out with it on the owner's
+  word. Its reading is still asked; a wording point would go in the next release.
+- **Records put right with this entry:** the continuity page's E_75 lines (stale tails from entries 1223 and 1224
+  and two lines over 120 characters), its system lines, and R-044's idea-2 line.
+- **Next:** idea 3 (the fortunes of simple predictors, realising E_56), on the owner's GO for its specification
+  (Fable); or anything else he calls. H-1 v114 when the next milestone is reached.
+- Next numbers: EX_334 (Claude's); entry 1230; RAT-182; task T052.

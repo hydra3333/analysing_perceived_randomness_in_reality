@@ -10,9 +10,9 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 12:41 (entries 1116 to 1221: seven families released on 14 December; E_73 and
-E_40 on 15 December; R-040 done and E_74 released on 16 December; four trees at 90 methods; E_75 in specification;
-a new Claude chat took over from H-1 v107 at entry 1181).
+**Last updated:** 16 December 2026, 16:05 (entries 1116 to 1229: seven families released on 14 December; E_73 and
+E_40 on 15 December; R-040 done, and E_74 and E_75 released on 16 December; four trees at 93 methods; a new Claude
+chat took over from H-1 v107 at entry 1181).
 
 ## For the owner: NOW
 
@@ -24,12 +24,11 @@ a new Claude chat took over from H-1 v107 at entry 1181).
   declares it to read the earlier draws of the same game's other barrel (for idea 7). **Idea 1, E_74 (avalanche
   susceptibility), is done:** ratified (RAT-180), built, reviewed and released into all four trees as
   `RELEASE_3900X_20261216_104146` with R-043's manual lines (entry 1217): **90 methods in 34 families.**
-  **In hand: idea 2, time's arrow, E_75: ratified (RAT-181, entry 1224;
-  `doc/Predictive_Randomness_E75_Method_Specification_v0_5.md`) and built in DEV as E_075 (commit `ed686c1`): three
-  variants (the circulation with the last hand-on left out, its vortex, and the circulation with it included, by
-  your decision of 16 December). Code review FINAL PASS (entry 1227); your DEV run next, then the release (93
-  methods in 35 families; the manual and README lines are written). Then your ratification (RAT-181, six differences), then a separate build GO; 93
-  methods in 35 families once installed.** The papers:
+  **Idea 2, E_75 (time's arrow), is done:** ratified (RAT-181;
+  `doc/Predictive_Randomness_E75_Method_Specification_v0_5.md`), built as E_075 with three variants (the
+  circulation with the last hand-on left out, its vortex, and the circulation with it included, by your decision
+  of 16 December), reviewed, and released into all four trees as `RELEASE_3900X_20261216_154756` with its manual
+  and README lines (entry 1229): **93 methods in 35 families.** Next, on your GO: idea 3. The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
@@ -38,8 +37,8 @@ a new Claude chat took over from H-1 v107 at entry 1181).
   **Repulsive clocks kept as a future lead (R-042),** for the priorities reconsideration after R-040.
 - **R-043 is done** (entry 1216): the manual's Appendix B and DEV's README give 90 methods in 34 families, and
   went out with `RELEASE_3900X_20261216_104146`.
-- **Powerball 1596 (Thursday):** after each PROD's ordinary run, the first prevailing OV-1 line of Powerball should
-  read the same on both PCs (the same check as Oz Lotto 1713's).
+- **Powerball 1596 (Thursday):** after each PROD's ordinary run, "93 methods in the tree", and the first prevailing
+  OV-1 line of Powerball should read the same on both PCs (the same check as Oz Lotto 1713's, which agreed).
 - **Your sequence of 15 December (entry 1179):** 1. E_73 (done); 2. E_40 (done); 3. R-040 (done); 4. priorities
   reconsidered (with R-042): waits behind the R-040 programme unless you call it. E_62 stays unselected; every other
   candidate retained. Your preference (entry 1174): imaginative, far-out hypotheses, rigorously tested.
@@ -48,9 +47,8 @@ a new Claude chat took over from H-1 v107 at entry 1181).
 - **The system:** DEV (`E:\...\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`), QA (`G:\a_p_r_i_r_QA`) and
   PROD (`G:\a_p_r_i_r_PROD`) on the 3900X, backups in `T:\a_p_r_i_r_backups\<TREE>`; the i5-4670's PROD
   (`E:\a_p_r_i_r\a_p_r_i_r_PROD`, PC name I4670, made by a copy, entry 1156). QA and both PRODs run
-  `RELEASE_3900X_20261216_104146` (engine `1aa985112c27`), Python 3.15.3; **all four trees hold 90 methods in 34
-  families** (the 3900X's PROD and QA on your word until Powerball 1596: their output was not kept, entry 1217);
-  results through Powerball 1595 and Oz Lotto 1713. The operations manual is edition 4
+  `RELEASE_3900X_20261216_154756` (engine `1aa985112c27`), Python 3.15.3; **all four trees hold 93 methods in 35
+  families** (entry 1229; every install's output seen); results through Powerball 1595 and Oz Lotto 1713. The operations manual is edition 4
   (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`; R-041 released, with a guide to the helper BATs before section 1).
 - **Your PC:** nothing is in progress and nothing is authorised. After each draw, each PROD's `Run_Research.bat` as
   usual (QA's and DEV's when you wish).
