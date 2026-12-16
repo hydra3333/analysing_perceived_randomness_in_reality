@@ -46,8 +46,8 @@ Claude chat took over from H-1 v107 at entry 1181).
   (`exchange/Claude_E76_Method_Specification_v0_1_20261216.md`, entry 1244; three variants: the last 2 draws,
   the last 8, the whole history): the reviewer's CONDITIONAL PASS (entry 1247; one blocker, E76-B01, in the
   second route's refusal), so v0.2 is next (Claude, on Fable), then the reviewer's recheck, your ratification and
-  a separate build GO.** **Your phase space and Hilbert space question (R-046, entry 1246):** a joint discussion like the Smith
-  chart's, to be raised after Mobius memory has been built. The papers:
+  a separate build GO.** **Your phase space and Hilbert space question (R-046, entry 1246):** a joint
+  discussion like the Smith chart's, to be raised after Mobius memory has been built. The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
