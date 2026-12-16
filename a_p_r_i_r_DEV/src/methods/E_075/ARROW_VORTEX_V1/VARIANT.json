@@ -1,0 +1,23 @@
+{
+  "family": "E_075",
+  "variant": "ARROW_VORTEX_V1",
+  "title": "E_75 - Time's Arrow (the circulation of appearances)",
+  "description": "Variant ARROW_VORTEX_V1: the flow of ARROW_CIRCULATION_V1 projected onto the strongest plane of the circulation table (the top two-dimensional invariant subspace), times a weight that is 0 where that plane is not clear of the next by 1e-3 (relative) and 1 from 2e-3; numbers with identical rows of the table get one common value, and rounding-sized components (1e-12 of the whole flow) are set to nought; its evidence and scale taken from that flow less its mean; one strength kappa = G/V of either sign; score = kappa times the guarded flow, in floating point; its fixed settings are the ARROW_VORTEX_V1 line of E_075/variants.py; the calculation is E_075/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_075/__init__.py",
+    "E_075/core_v1.py",
+    "E_075/variants.py"
+  ]
+}

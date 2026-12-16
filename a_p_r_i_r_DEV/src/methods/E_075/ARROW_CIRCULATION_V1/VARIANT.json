@@ -1,0 +1,23 @@
+{
+  "family": "E_075",
+  "variant": "ARROW_CIRCULATION_V1",
+  "title": "E_75 - Time's Arrow (the circulation of appearances)",
+  "description": "Variant ARROW_CIRCULATION_V1: for every pair of numbers, the net count over earlier consecutive draws of \"i, then j\" less \"j, then i\", with the part explained by levels alone (the own trend) taken out exactly; before each draw the flow toward each number is the circulation out of the numbers just drawn, from the hand-ons that ended before that draw (the hand-on into it left out); one strength kappa = G/V, fitted over every earlier origin from the accepted start, of either sign; score = kappa times the flow, an exact ratio of whole numbers; its fixed settings are the ARROW_CIRCULATION_V1 line of E_075/variants.py; the calculation is E_075/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_075/__init__.py",
+    "E_075/core_v1.py",
+    "E_075/variants.py"
+  ]
+}
