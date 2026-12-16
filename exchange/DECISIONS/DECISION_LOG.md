@@ -26473,3 +26473,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `b0740586`, SHA-256 `441a92318adb674b34901aafa2331cbe1cc4780f46935784accf2a5608ea9e91`): entries 1244 to 1247,
   E_76 v0.1 and this review, R-046. The owner may add the previous chat's last message as his own addendum.
 - Next numbers: EX_334 (Claude's); entry 1248; RAT-184; task T052.
+
+## 1248. 16 December 2026, 22:52 - E_76 v0.2: THE SECOND ROUTE EXACT TOO (E76-B01); C01 TO C03; THE NEW REVIEWER CHAT
+
+- **The new reviewer chat's takeover (relayed by the owner, 20:56; "chat 28"):** H-2 v106, Claude's addendum, H-1
+  v116 and the records through 1247 read; it concurs with its predecessor's CONDITIONAL PASS of E_76 v0.1 "on
+  mathematical and static-review grounds"; B01 stands; the three variants and the exact main route supported; v0.2
+  to proceed on the existing specification authority; no build authority. The owner's "go" on Fable (22:41).
+- **E_76 v0.2** (`exchange/Claude_E76_Method_Specification_v0_2_20261216.md`, commit `db89f4c`; built from v0.1 by
+  named replacements, `exchange/CLAUDE_WEB_TOOLS/e76/make_e76_v0_2.py`; focused scratch
+  `scratch_e76_b01.py` and its output beside it; invented draws only). Its section 0B settles each finding:
+  - **E76-B01, accepted and reproduced. Route 2 is now exact for all three variants and `verify` requires equal
+    floats** (no tolerance, no threshold, no floor on V; route 1 unchanged). Windows: the compact draw-space form
+    in whole numbers over the scale `n K^m`, `K = k (n - k)` (integer recursions P, Q, w of section 5A).
+    Whole history: the transposed product `S = den^e (H_1 ... H_e)` grown by right multiplication with the
+    actual row and column sums, G and V added up as fractions of their true size (5B). The floating compact form
+    stays as a test only. Evidence: the reviewer's nine cases (104 identical draws, each real barrel and
+    variant) refused by both routes; eight other degenerate histories, 12,288 toy forecasts or refusals (2,942
+    neutral with V positive), 900 more toy cases and 171 prefixes of the real barrels: the same floats or the
+    same refusal every time.
+  - **The price:** the whole-history variant's second route costs 0.50 s (Powerball main, cloud), so that variant
+    takes about 1.0 s a Powerball forecast in the cloud, perhaps 2 s natively: the slowest method. **Difference 8
+    puts a choice to the owner: (a) both routes exact (recommended); (b) the floating form as everyday verifier
+    with the exact route as a fallback** (about 0.4 s; a third calculation and a threshold without proof).
+  - C01: the E_75 comparison names `ARROW_CIRCULATION_V1`, "equal weights", the factor `4 (a.b) / q^2`; reversal
+    is a property of the raw field, and **reversing every product leaves the scores unchanged**, so the
+    product's direction is tested at the raw field; the one-ball wording. C02: the trace's exact expectation
+    `(1 - 2/(n-1))^m`; "strongly mixed by this diagnostic"; the two exact facts about G; claims limited to the
+    worlds tried. C03: the own-law worlds' scaling; scratch ties; "every prefix" is the build's; a wrong scale as
+    the planted fault. New known answers G to J (neutral with V positive; V nought with a target field;
+    palindromes and cancellation; the reviewer's counterexample). Eight differences in 0A.
+- For the reviewer's recheck, then the owner's ratification (RAT-184 if given) and a separate build GO.
+- Next numbers: EX_334 (Claude's); entry 1249; RAT-184; task T052.
