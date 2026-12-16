@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 18:07 (entries 1116 to 1237: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 18:31 (entries 1116 to 1238: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74 and E_75 released on 16 December; four trees at 93 methods; a new Claude
 chat took over from H-1 v107 at entry 1181).
 
@@ -32,7 +32,8 @@ chat took over from H-1 v107 at entry 1181).
   ratified (RAT-182; `doc/Predictive_Randomness_E56_Method_Specification_v0_4.md`) and built in DEV as E_056
   (commit `38405fc`, entry 1235): four variants (memories of 1 draw, 13 draws and everything, and, by your
   decision, the direct first-order control). The reviewer's code review: FINAL PASS (`86c9a71`, entry 1237).
-  Next, on your acceptance and separate GO, your DEV run; then the release (97 methods in 36 families).** The papers:
+  Your DEV run as predicted (entry 1238); the manual's and README's lines committed. Next, on your word, the
+  release (97 methods in 36 families).** The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
@@ -144,4 +145,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1238; RAT-183; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1239; RAT-183; task T052. The decision log's last entry is the authority.

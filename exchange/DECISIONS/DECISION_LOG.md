@@ -26222,3 +26222,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   times guessed, not read; the real times are 17:47 to 17:49 (the commits). Times are now read from the clock.
 - **Waiting for the owner:** his acceptance of the E_056 build and his separate GO for DEV's native run; then the
   release. Thursday 17 December's check unchanged. Next numbers: EX_334 (Claude's); entry 1238; RAT-183; task T052.
+
+## 1238. 16 December 2026, 18:31 - E_056: DEV'S NATIVE RUN AS PREDICTED; THE MANUAL'S AND README'S LINES (2ebf90e)
+
+- **The owner's log (18:29), his run on his own word:** `git pull --ff-only` to `3b4d130`; `Backup.bat`
+  (`DEV_3900X_20261216_181010_on_demand.zip`); `Run_Research.bat --no-update`, 18:16 to 18:24:
+  - each of E_056's four variants "is not in the last record: worked as usual" in both games; 10 workers, all
+    VERIFIED on their planned cores; **97 methods in the tree; no REBUILD;**
+  - **Powerball (through 1595): 1396 forecasts and 1392 scores (4 x 349 and 4 x 348); Oz Lotto (through 1713): 548
+    and 544 (4 x 137 and 4 x 136)**, exactly as predicted;
+  - every held report made again (stale, as expected): 13,084 and 5,265 report files; the prevailing OV-1 lines
+    1592 to 1595 (score 1.100754792892) and 1709 to 1713 (1.000262468747), the same as after E_074's and E_075's
+    DEV runs; no warning; `DEV_3900X_20261216_182115_after_job.zip`; "The job finished." **Accepted as DEV's
+    native evidence.**
+- **Speed:** Powerball means 0.039 to 0.041 s a call for the three fortunes variants and 0.024 s for the direct
+  (longest 0.08 s); Oz Lotto 0.017 to 0.018 s and 0.012 s. About twice Claude's cloud figure (under 0.02 s), the
+  same direction as E_075's; among the quick methods. A new draw adds about 0.15 s of E_056 calculation a game.
+- **The manual's Appendix B and DEV's README** (`2ebf90e`; `exchange/CLAUDE_WEB_TOOLS/e56/e56_doc_edits.py`, named
+  replacements): Appendix B to "97 variants in 36 families" with E_56 as item 36 (four variants, each needs 104);
+  the catalogue's E_56 (Adaptive Temporal Method Mixtures) taken out of "catalogued, not built", as E_40's was,
+  since idea 3 realises it; the R-040 line (3: built, E_56); the edition line; the README (E_075 released; E_056
+  built and reviewed; 97 in 36). Checked: Appendix B against every VARIANT.json (97 names, 36 families, none
+  missing or extra); no added line over 120 characters; file-form tests OK (31). **The root-files fingerprint
+  changes**, so the release carries E_056 and the root files. For the reviewer's reading.
+- **Next:** on the owner's word, the release (script 1, 2b, his ordinary PROD run if wanted, 2a, the i5's script
+  3). Expected in PROD and QA: E_056's four variants added; 97 methods; Powerball 1396 forecasts and 1392 scores,
+  Oz Lotto 548 and 544; Powerball's prevailing line still to start at 1596; Oz Lotto 1713's line 0.993940071450.
+- Next numbers: EX_334 (Claude's); entry 1239; RAT-183; task T052.
