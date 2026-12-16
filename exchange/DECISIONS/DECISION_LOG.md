@@ -25692,3 +25692,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stands clear; the verifier's changed form.
 - **Next:** the reviewer's review of v0.1; then the owner's ratification (RAT-181) and, separately, a build GO.
 - Next numbers: EX_334 (Claude's); entry 1219; RAT-181; task T052.
+## 1219. 16 December 2026, 11:58 - E_75 v0.1: THE REVIEWER'S CONDITIONAL PASS; ITS CHAT ENDED; CLAUDE'S ADDENDUM
+
+- **The reviewer's review of E_75 v0.1** (`exchange/ChatGPT_E75_Specification_v0_1_Review_20261216.md`, commit
+  `60e3d3a`, blob `968c9eae`, SHA-256 `09086deca0269ede4f6ac9a9e9029029585ab12edbfe15b4cff8d82a78db27c3`; read in
+  full): **CONDITIONAL PASS.** Passed: the circulation formula, pre-probe indexing, scaling, the revised energy
+  identity, known answers A and B, two variants, no grid, no new dependency.
+  - **E75-B01:** the owner had questioned leaving out the hand-on into the probe draw, and the reviewer found his
+    scepticism warranted. Including it is legitimate and not leakage; leaving it out gives expected evidence of
+    exactly nought under any fixed law of independent draws, but does **not** isolate a direction in time from
+    reversible dependence: 110 draws alternating between two balls (a reversible process) give E = +972 left out
+    and -972 included, both W = 18468. Keep the algorithm; correct the rationale; give the exact increment
+    identity and the counterexample; keep the included form as a named future lead.
+  - **E75-B02:** the vortex's cutoff and its zero are not numerically safe as written (a legal history exactly at
+    the 1e-3 cutoff gives opposite decisions by the two routes; a flow that is mathematically nought comes out at
+    about 2e-15 and would rank numbers by roundoff; known answer B's exact ties are split by one route). A small
+    explicit scale-invariant numerical policy with regression fixtures is required; no elaborate framework.
+  - **C01 to C03:** W = 0 does not need identical draws (108 of ball 0, then 1, then 2); small corrections to
+    known answers A and C and the E_22 wording; the invented worlds describe the settings tried only.
+- **Claude accepts all of it.** Reproduced: the alternating counterexample (E = +972, W = 18468, either phase) and
+  the C01 history (refused for W = 0 with a target flow that is not nought). Claude's sentence "it asks only
+  whether order matters" and the "why" of section 2.2 claimed more than is true. Next: v0.2 on Fable (the
+  circulation's algorithm unchanged), then the focused recheck, then the owner (RAT-181). No build GO.
+- **The reviewer's chat ended** after that review (the owner, 11:56), its last handover H-2 v101 (cutoff entry
+  1213). **At the owner's request Claude checked it and wrote an addendum,** not an edit of the reviewer's file:
+  `exchange/Claude_Addendum_To_H2_v101_For_New_Reviewer_Chat_20261216.md`, commit `4ee9004`, blob `b671f650`,
+  SHA-256 `183e434f41f4a0bbd1267987d5171f208f922f5252fb6f662edae8e207a63dbe`:
+  what H-2 v101 says that is no longer true; entries 1214 to 1219; the reviewer's own two later papers and
+  its two chat-only verdicts (08:57, 10:45); the evidence gap of entry 1217; where E_75 stands; a reading list. A
+  new reviewer chat takes over on H-2 v101, its blurb and the addendum, and writes H-2 v102 (precedent: entry 655).
+- Next numbers: EX_334 (Claude's); entry 1220; RAT-181; task T052.
