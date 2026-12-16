@@ -26415,3 +26415,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   blurb `0a4c172`, blob `4a0e2fbb`, SHA-256 `42606f2c8b808250e6e290a78257843e5127fe5d2f7d6a8174b6a58f59b27f74`);
   ratified as committed under RAT-153. H-2 v105 is history. H-1 v116 is still owed (next time on Opus).
 - Next numbers: EX_334 (Claude's); entry 1245; RAT-184; task T052.
+
+## 1245. 16 December 2026, 20:21 - H-1 v116 (SECTION 6R: E_56 RELEASED; THE SMITH CHART; RAT-183; E_76 v0.1)
+
+- **Asked for by the owner (20:19, "yes please full update handover now"), written on Opus:**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v116.md` (commit `c8b9b63`, blob `07caec71`, SHA-256
+  `989a6f2b4a8428ceb894a9f96d7b46e38f6c1b927c8484eba00c34b2eee406a4`) and its introductory blurb (blob `0bf0f7a6`,
+  SHA-256 `4685dfa31665679f86e3abc7c8475b088a68c3f47c8197a69ebef381f15a2a03`); built from H-1 v115 by named
+  replacements (`exchange/CLAUDE_WEB_TOOLS/h1v116/build_h1v116.py`). **Status: RATIFIED under RAT-153** as committed.
+- **What changed:** a new section 6R (entries 1236 to 1244: E_056's code review, DEV run and release; the Smith
+  chart discussion, its four corrections and the reviewer's correction of its own evidence; RAT-183; E_76 v0.1;
+  how the process went); section 0 (the manual: DEV's copy at 97, the trees' at 93 until the next release);
+  section 1 (H-2 v106 in force; findings); section 5 (the release in force: 97 methods in 36 families); section 7
+  (the trees, the handovers, the Smith chart and E_76 papers); section 8, item 0 (the programme of ten; idea 4 in
+  hand and its next steps with the expected counts; Thursday's check at 97); section 9's numbers. **v115's two
+  slips are corrected** (it named H-2 v103 and gave 19:30). Nothing else changed.
+- The roadmap's stage 6 line and the continuity page brought up to date with it.
+- Next numbers: EX_334 (Claude's); entry 1246; RAT-184; task T052.
