@@ -1,0 +1,23 @@
+{
+  "family": "E_056",
+  "variant": "FORTUNES_DIRECT_V1",
+  "title": "E_56 - The Fortunes of Simple Predictors (follow or fade)",
+  "description": "Variant FORTUNES_DIRECT_V1, the first-order control: the three rules of thumb of the family (LAST, RECENT, LONG, on spans that share no draw), each centred and scaled to unit fair variance; each rule weighted by its mean success over the earlier origins at which it spoke (0 if it has not yet spoken); the score is the sum over the rules of weight times scaled value, as it stands, with no fortunes and no strength fitted on top; floating point; its fixed settings are the FORTUNES_DIRECT_V1 line of E_056/variants.py; the calculation is E_056/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_056/__init__.py",
+    "E_056/core_v1.py",
+    "E_056/variants.py"
+  ]
+}

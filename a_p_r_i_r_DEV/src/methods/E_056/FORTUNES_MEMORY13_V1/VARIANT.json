@@ -1,0 +1,23 @@
+{
+  "family": "E_056",
+  "variant": "FORTUNES_MEMORY13_V1",
+  "title": "E_56 - The Fortunes of Simple Predictors (follow or fade)",
+  "description": "Variant FORTUNES_MEMORY13_V1: the three rules of thumb of the family (LAST, RECENT, LONG, on spans that share no draw), each centred and scaled to unit fair variance; each rule's fortune is the discounted sum of its earlier successes, lambda 12/13 (memory about 13 draws), taken in only after each draw is scored; the feature is the sum over the rules of fortune times scaled value; one strength kappa = G/V of either sign (follow or fade); score = kappa times the feature, floating point; its fixed settings are the FORTUNES_MEMORY13_V1 line of E_056/variants.py; the calculation is E_056/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_056/__init__.py",
+    "E_056/core_v1.py",
+    "E_056/variants.py"
+  ]
+}
