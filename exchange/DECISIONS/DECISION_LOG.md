@@ -25897,3 +25897,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   code review, then the owner's separate GO for the DEV run and release, with the manual's lines; Thursday's check);
   section 9's numbers. Nothing else changed.
 - Next numbers: EX_334 (Claude's); entry 1226; RAT-182; task T052.
+
+## 1226. 16 December 2026, 15:22 - E_075 CODE REVIEW: CONDITIONAL PASS; B01, C01 AND C02 CORRECTED (3bf7f11)
+
+- **The reviewer's code review of `ed686c1`** (`exchange/ChatGPT_RAT181_E075_Code_Review_20261216.md`, commit
+  `3033c06`, blob `62add675`, SHA-256 `8af200f0db979e649a70eb55620ab33e9657e32cb38c6a6ccb1776c101ad057a`):
+  **CONDITIONAL PASS**; the scientific calculation and the additive-only boundary PASS; its own oracle passed
+  4,572 prefix identity assertions and flow comparisons. Three local findings, all accepted:
+  - **E75-B01:** both routes called the same final score functions, though section 5 says the routes share no
+    part of the calculation. **Corrected:** route 2 now has its own: `_scores_by_fractions` (the strength
+    G / V as an exact Fraction times a / n^2, rounded once: the same rational as route 1's, so equal to the last
+    bit) and `_vortex_scores_by_strength` (kappa times each component, +0.0 for a nought), each with its own
+    refusal. A new test keeps a wrong scale or sign in route 1's scoring through compute and verify and requires
+    verify to refuse, for all three variants; planting "route 2 shares route 1's scoring" makes it fail.
+  - **E75-C01:** the reviewer's fixtures added: evidence 0 with W 12 and target flow (-3, 0, 1, 1, 1) for both
+    circulations (route 2: 0, 300, (-15, 0, 5, 5, 5)): every score +0.0, no refusal; each route's vortex score
+    arithmetic at evidence 0.0 and -0.0; the wrong-state test now per circulation variant, with the energy cause
+    asserted through verify.
+  - **E75-C02:** the vortex helper no longer compares score noughts (rounding may leave the evidence exactly 0.0 by
+    one route and about 1e-16 by the other: the reviewer's toy [[3],[2],[1],[0]], now a test); it compares the
+    guarded flow's noughts exactly. Known answer B's opposite values +3/-3 are now within rounding (exact pair
+    ties and noughts kept), also with numbers 3 and 4 renamed.
+- **Code `3bf7f11`** (`core_v1.py` blob `5f730852`; tests blob `187c7fc6`, 34 tests, all OK); planted-fault tool
+  `6a5c003` (blob `b68baf3d`): **33 faults, all caught**, the six new ones included. pyflakes and file form clean.
+  The whole suite was not rerun: only E_075's own two files changed; its tests and the file-form tests pass.
+  A first version of the B01 test applied the fault only while the record was made and so could not see sharing;
+  the plant showed it, and the test now holds the fault through verify.
+- **Next:** the reviewer's focused recheck; then, on the owner's separate GO, DEV's native run and the release.
+- Next numbers: EX_334 (Claude's); entry 1227; RAT-182; task T052.
