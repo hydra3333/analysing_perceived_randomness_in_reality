@@ -26015,3 +26015,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the release (its output was not pasted; the later run owed nothing); and an over-long line in the system
   paragraph. Lesson for Claude: at each record update, read the whole page, not only the lines being changed.
 - Next numbers: EX_334 (Claude's); entry 1231; RAT-182; task T052.
+
+## 1231. 16 December 2026, 16:16 - H-1 v114 (SECTION 6P); THE OWNER'S GO FOR IDEA 3'S SPECIFICATION (E_56)
+
+- **The owner (16:14): "please update handover then go e_56".** On Opus:
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v114.md` (commit `f9a1bc2`, blob `d32426f3`, SHA-256
+  `525b3e2ae3e2b510c7612aeccedb7d7df6419cc234d03955b06f7e7de2eecb6e`) and its introductory blurb (blob `6dc84f3d`,
+  SHA-256 `677a8e69cfba064a817e4c7018ed060058bd16823f2ef9eab67652ed91be8022`); built from H-1 v113 by named
+  replacements (`exchange/CLAUDE_WEB_TOOLS/h1v114/build_h1v114.py`). **Status: RATIFIED under RAT-153** as committed.
+  What changed: a new section 6P (entries 1225 to 1230); sections 0, 1, 5, 7, 8 (item 0: idea 3, its agreed form
+  and open points) and 9's numbers. Nothing else changed.
+- **The owner's GO for idea 3's specification** (the fortunes of simple predictors, a self-contained realisation of
+  E_56). It is design and statistical work: by the model rule Claude asks for Fable (High) and holds until the
+  owner's go on it.
+- Next numbers: EX_334 (Claude's); entry 1232; RAT-182; task T052.

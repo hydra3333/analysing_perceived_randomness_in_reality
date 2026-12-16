@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 16:15 (entries 1116 to 1230: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 16:30 (entries 1116 to 1231: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74 and E_75 released on 16 December; four trees at 93 methods; a new Claude
 chat took over from H-1 v107 at entry 1181).
 
@@ -28,7 +28,8 @@ chat took over from H-1 v107 at entry 1181).
   `doc/Predictive_Randomness_E75_Method_Specification_v0_5.md`), built as E_075 with three variants (the
   circulation with the last hand-on left out, its vortex, and the circulation with it included, by your decision
   of 16 December), reviewed, and released into all four trees as `RELEASE_3900X_20261216_154756` with its manual
-  and README lines (entry 1229): **93 methods in 35 families.** Next, on your GO: idea 3. The papers:
+  and README lines (entry 1229): **93 methods in 35 families.** **Idea 3 (the fortunes of simple predictors, E_56):
+  your GO for its specification (16:14, entry 1231); Claude writes v0.1 on Fable.** The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
@@ -98,12 +99,12 @@ chat took over from H-1 v107 at entry 1181).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v113** (H-1 v112 with section 6O and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1225):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v113.md`
-  (SHA-256 `7e701c555bb2e45b613f5d4dede390a6a21c90d914c58f40acb67669651ee989`) and its blurb beside it
-  (SHA-256 `1011d4bce1531a9a7a23463adec210d3b358ebaf1e9dcffcc5a94069cd091afd`).
-  H-1 v111 (entry 1213) and earlier are history.
+- **For Claude: H-1 v114** (H-1 v113 with section 6P and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1231):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v114.md`
+  (SHA-256 `525b3e2ae3e2b510c7612aeccedb7d7df6419cc234d03955b06f7e7de2eecb6e`) and its blurb beside it
+  (SHA-256 `677a8e69cfba064a817e4c7018ed060058bd16823f2ef9eab67652ed91be8022`).
+  H-1 v113 (entry 1225) and earlier are history.
 - **For the reviewer: H-2 v102, or its later one when published** (written by the new reviewer chat that took
   over on 16 December; ratified as committed under RAT-153; recorded by Claude in entry 1221):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v102_20261216.md`
@@ -140,4 +141,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1231; RAT-182; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1232; RAT-182; task T052. The decision log's last entry is the authority.
