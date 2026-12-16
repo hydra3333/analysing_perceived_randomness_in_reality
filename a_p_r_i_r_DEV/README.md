@@ -73,10 +73,12 @@ same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_P
   number's own rhythm) and E_037 (splines), released into QA and PROD on 14 December 2026; E_013 (state-space drift),
   E_035 (singular spectrum analysis) and E_072 (the gap-sequence spline), released on 14 December 2026; E_027
   (nearest neighbour of historical draw sets, RAT-176), released on 14 December 2026.
-- **E_073, the path-memory field on the ring of the numbers (RAT-177, 15 December 2026):** three variants, built and
-  reviewed in DEV (code review PASS). DEV holds 86 methods in 32 families; `OPERATIONS_MANUAL.md` Appendix B lists
-  them, and its guide before section 1 gives the order of the helper BATs (`exchange\OWNER_SCRIPTS\`) that put a
-  release into the trees.
+- **E_073, the path-memory field on the ring of the numbers (RAT-177, 15 December 2026):** three variants, built,
+  reviewed and released on 15 December 2026. `OPERATIONS_MANUAL.md` Appendix B lists every method, and its guide
+  before section 1 gives the order of the helper BATs (`exchange\OWNER_SCRIPTS\`) that put a release into the trees.
+- **E_040, pulse-coupled clocks (RAT-178, 15 December 2026):** three variants, released on 15 December 2026.
+- **E_074, avalanche susceptibility (RAT-180, 16 December 2026):** the first idea of the R-040 programme (RAT-179),
+  one variant, built and reviewed in DEV (code review PASS). DEV holds 90 methods in 34 families.
 
 ## The settings file, and how a tree knows which tree it is
 
