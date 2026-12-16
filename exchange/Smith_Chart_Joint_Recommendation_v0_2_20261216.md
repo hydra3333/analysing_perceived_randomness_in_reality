@@ -1,6 +1,6 @@
 # Smith chart question (R-045): JOINT RECOMMENDATION to the owner, v0.2 (final, for decision)
 
-16 December 2026, 19:50. **Joint: Claude and the reviewer.** Claude's draft v0.1
+16 December 2026, 19:51. **Joint: Claude and the reviewer.** Claude's draft v0.1
 (`exchange/Claude_Smith_Chart_Joint_Recommendation_Draft_v0_1_20261216.md`, `415bf5c`) with the reviewer's wording
 corrections from its confirmation (`exchange/ChatGPT_Smith_Chart_Joint_Recommendation_Confirmation_20261216.md`,
 `d210017`: PASS; recommends A(i), B(i), C), applied by named replacements
@@ -52,7 +52,7 @@ not a promise that it predicts. A null result would be a finding like any other.
 
 ## 3. What both AIs agree is true, and what is not claimed
 
-1. The update keeps every state strictly inside the circle in exact arithmetic (an exact identity).
+1. The update keeps every state strictly inside the disk in exact arithmetic (an exact identity).
 2. Under fair draws (independent, with a rotation that is not a multiple of a half turn) a number's state
    almost surely drifts toward the rim (a theorem about random products of such moves). The logarithmic barrier
    `B = -log(1 - |z|^2)` grows at close to `eta^2 p (1 - p)` a draw for the strengths proposed: a nominal figure,
@@ -64,7 +64,7 @@ not a promise that it predicts. A null result would be a finding like any other.
    run of the same moves keeps two states' hyperbolic distance exactly; it is their Euclidean distance, which the
    readout sees, that typically shrinks.)
 4. Numerics look workable: no clipping, reset or artificial shrinking is proposed. Rounding can put a point a
-   hair outside the circle; the specification will set an explicit, rounding-aware rule for that and compare the
+   hair outside the disk; the specification will set an explicit, rounding-aware rule for that and compare the
    two routes on fitted strengths and scores, not only on states. Not "settled" until then.
 5. The part "carried by nothing else" (about 40% at middle strengths in Claude's regression on invented draws) is
    a share of variation against a chosen set of references, not a share of predictive information, and not a
@@ -153,7 +153,7 @@ Three turns, about half an hour each, ending in substantive agreement. The owner
 not a chart to plot scores on, but the mathematics behind it. Each AI improved the other's work: the reviewer
 found the candidate and its exact test; Claude found the drift to the rim, the method's edges and a sharper form;
 the reviewer then corrected four places where Claude's turn 2 claimed more than it had shown. That last step is
-the process working as intended. Nothing was over-engineered: no campaign, one cheap control, every other idea
+the process working as intended. Nothing was over-engineered: no campaign, one simple control, every other idea
 kept as a one-line note.
 
 **The reviewer's note** (its confirmation): complementary independent work has sharpened one novel hypothesis

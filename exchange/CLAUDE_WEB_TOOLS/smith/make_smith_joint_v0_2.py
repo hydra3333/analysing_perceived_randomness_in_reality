@@ -133,7 +133,7 @@ t = swap(t, '''## 8. How the process went (Claude)''', '''## 8. How the process 
 **Claude:**''')
 t = swap(t, 'strictly inside the circle in exact arithmetic', 'strictly inside the disk in exact arithmetic')
 t = swap(t, 'hair outside the circle;', 'hair outside the disk;')
-t = swap(t, 'no campaign, one cheap control,', 'no campaign, one control expected to be cheap,')
+t = swap(t, 'no campaign, one cheap control,', 'no campaign, one simple control,')
 assert t.isascii()
 bad = [(i + 1, len(l)) for i, l in enumerate(t.split('\n')) if len(l) > 120 and not l.startswith('|')]
 if bad:
