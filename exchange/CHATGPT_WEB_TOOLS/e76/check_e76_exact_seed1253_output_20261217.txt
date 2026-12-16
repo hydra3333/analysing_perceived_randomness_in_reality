@@ -1,0 +1,1 @@
+{"cases":60,"fields":4720,"refused":24,"neutral":9,"nonneutral":27}
