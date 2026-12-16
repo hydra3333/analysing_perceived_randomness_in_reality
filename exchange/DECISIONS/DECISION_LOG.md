@@ -26249,3 +26249,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   3). Expected in PROD and QA: E_056's four variants added; 97 methods; Powerball 1396 forecasts and 1392 scores,
   Oz Lotto 548 and 544; Powerball's prevailing line still to start at 1596; Oz Lotto 1713's line 0.993940071450.
 - Next numbers: EX_334 (Claude's); entry 1239; RAT-183; task T052.
+
+## 1239. 16 December 2026, 19:12 - E_056 RELEASED (THE OWNER'S WORD: "IT WENT OK"); IDEA 3 DONE; THE REVIEWER'S PASS
+
+- **The reviewer (19:10): DEV's native evidence and the documentation commit `2ebf90e`: PASS.** It agrees with
+  taking the catalogue's E_56 out of "catalogued, not built", asking (non-blocking) that its wider form, a
+  time-varying mixture of the installed methods' stored forecasts, stay a lead for later, as E_56 v0.4 sections
+  2.6 and 9 say. **Done:** Appendix B item 36 now calls E_056 "a concrete form of the catalogue's E_56" and keeps
+  the wider form as a lead (`35be407`; `exchange/CLAUDE_WEB_TOOLS/e56/e56_doc_edits_2.py`; file-form tests OK).
+  No performance work recommended.
+- **The release, on the owner's own word (19:11, "no logs it went ok"):** script 1's flags commit `804dc8f`
+  (18:30: E_056's four variants flagged installable) came one minute before the manual's and README's lines
+  (`2ebf90e`, 18:31), so **this release carries E_056 without them**; they and `35be407` go with the next
+  release (its script 1 will show the root files changed). No log was pasted: the release's name and its counts
+  were not seen by Claude. Taken as: **all four trees at 97 methods in 36 families**, results through Powerball
+  1595 and Oz Lotto 1713. Thursday's check (Powerball 1596) confirms it on both PCs: "97 methods in the tree" and
+  the first prevailing Powerball OV-1 line equal.
+- **The owner's cheat sheet** (`doc/rollout_cheat_sheet.txt`, his commit `04405b8`): his own release steps
+  (QA by script 3's copy from PROD). Claude's two notes to him: `start "" /d "<folder>" cmd /k` to open a window
+  in a folder; a typo in a commented-out line. `git add -A` takes the whole repository's changes (only his file
+  this time).
+- **Idea 3 of R-044 is done** (E_56: specified, ratified, built, reviewed, run and released on 16 December). Next:
+  idea 4 (reflection memory), its specification on Fable, on the owner's GO; the reviewer's held "Smith chart"
+  discussion may now be relayed, at his direction. Records updated: the continuity page, R-044, the roadmap.
+- Next numbers: EX_334 (Claude's); entry 1240; RAT-183; task T052.

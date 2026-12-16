@@ -1111,8 +1111,8 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
    **DONE: E_075 (three variants: the last hand-on left out, its vortex, and the last hand-on included, by the
    owner's decision of 16 December) released into all four trees (entry 1229).**
 3. **The fortunes of simple predictors** (Claude's; a realisation of E_56): follow or fade a predictor's run.
-   **E_56: ratified (RAT-182) and built as E_056 (four variants: three memories and the direct first-order
-   control, by the owner's decision of 16 December); code review next (entry 1235).**
+   **E_56: ratified (RAT-182), built as E_056 (four variants: three memories and the direct first-order
+   control, by the owner's decision of 16 December), reviewed and released on 16 December (entry 1239).**
 4. **Reflection memory** (the reviewer's): ordered products of reflections; the last two, a middle length, all.
 5. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
 6. **Growing surface** (Claude's): the squared local slope of the counts on the ring, with its linear reference.
@@ -1122,4 +1122,4 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
 9. **Binary syndromes** (the reviewer's): a parity law on whole sets; very limited sensitivity of the ranking in
    the typical states tested; last.
 
-Status: OPEN (ideas 1 and 2 done, released 16 December 2026; idea 3 in specification; ideas 4 to 9 waiting).
+Status: OPEN (ideas 1 to 3 done, released 16 December 2026; ideas 4 to 9 waiting).
