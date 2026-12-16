@@ -26107,3 +26107,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused recheck; then the owner's ratification (RAT-182) with the five differences;
   then a separate build GO (Opus).
 - Next numbers: EX_334 (Claude's); entry 1234; RAT-182; task T052.
+
+## 1234. 16 December 2026, 17:17 - E_56 v0.3: A FOURTH VARIANT, FORTUNES_DIRECT_V1 (THE OWNER'S DECISION)
+
+- **The owner (17:09)**, before relaying v0.2, asked whether there was some reason both AIs did not want the
+  scratch-only direct first-order comparison as a variant. Claude: none of substance. The reviewer had proposed it
+  as a yardstick for the invented draws and recommended no fourth production variant; Claude had followed, for
+  scope. On reflection Claude changed its recommendation to option (b): on the real draws the direct comparator
+  is the matched first-order control for the three memories (the same three rules), which neither the full
+  memory (E56-B01) nor the installed first-order families (other rules) provide; its cost is small and it is
+  additive. **The owner (17:11): "ok option b, please adjust things including the blurb to include the 4th
+  variant."** On Fable.
+- **E_56 v0.3** (`exchange/Claude_E56_Method_Specification_v0_3_20261216.md`, commit `9120766`, blob `98d8e0f3`,
+  SHA-256 `cec68b0ca1fcb6007ded2f37f1bd10c4884d4ce679c6743e916c5690ff37dacb`; scratch
+  `exchange/CLAUDE_WEB_TOOLS/e56/scratch_e56_fortunes_v0_3.py`, blob `79e446ed`; its output, blob `7aae3f3d`):
+  v0.2 with **`FORTUNES_DIRECT_V1`** and nothing else changed. The reviewer's own formula, unchanged:
+  `b_m(t)` = rule m's summed earlier successes over the number of earlier origins at which it spoke (0 if none);
+  `h_t(j) = sum over m of b_m(t) s_m(j, t)`; **score = h at the target, as it stands** (no fortunes, no strength
+  fitted on top; each `b_m` is the ordinary one-step strength for that rule alone). Its own two routes (carried
+  draw to draw; from the cumulative incidence); refusal only if no rule has spoken (not with two or more draws).
+- **Checked on invented draws:** every line of v0.1's and v0.2's output printed again unchanged (timings and one
+  heading apart). The direct variant: by hand on known answer A's draws, scores 11/12, 47/24, -23/24 three times
+  (both routes within 7e-16); on the reviewer's toy 95/48, 5/24, -35/48 three times; its routes within 8e-15 (24
+  runs); fair hits at chance in the three barrels (one row more than two standard errors off, at chance again
+  with 1,500 histories); cost under 0.01 s a forecast.
+- **v0.2 was not relayed to the reviewer:** v0.3 goes to it in its place, for one recheck of B01, C01 to C03 and
+  the fourth variant. The reviewer recommended against a fourth production variant on grounds of scope and
+  called installing one the owner's optional decision; v0.3 says so in 0A item 4.
+- **Differences for the owner (0A):** five; items 1 (four variants) and 4 (both comparators installed) changed.
+  After installation the trees would hold 97 methods in 36 families (eleven family files and one test file).
+- **Next:** the reviewer's focused recheck of v0.3; then the owner's ratification (RAT-182); then a separate build
+  GO (Opus).
+- Next numbers: EX_334 (Claude's); entry 1235; RAT-182; task T052.
