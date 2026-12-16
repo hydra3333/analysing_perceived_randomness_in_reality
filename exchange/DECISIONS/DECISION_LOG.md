@@ -25659,3 +25659,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Idea 1 of the R-040 programme is done** (R-044). Next, on the owner's GO: idea 2, time's arrow, its
   specification on Fable.
 - Next numbers: EX_334 (Claude's); entry 1218; RAT-181; task T052.
+## 1218. 16 December 2026, 11:33 - THE OWNER'S GO FOR IDEA 2 (TIME'S ARROW); E_75 SPECIFICATION v0.1, FOR REVIEW
+
+- **The owner (11:04, "what is next ?"; 11:05, on Fable: "go"):** GO for the specification of idea 2 of the R-040
+  programme, time's arrow (R-044). The specification only.
+- **The specification (on Fable):** `exchange/Claude_E75_Method_Specification_v0_1_20261216.md`, commit `9900e30`,
+  blob `46a6c634`, SHA-256 `a57cf5d2f82a99f21975a815d52ea8898096387acfc89a232e4d7cf37a9a09e5`; its scratch and
+  everything it printed in `exchange/CLAUDE_WEB_TOOLS/e75/` (invented draws only). It authorises no code.
+- **The method:** for every ordered pair of numbers, "i at one draw, j at the next" less "j then i" over the
+  earlier pairs of consecutive draws (the hand-ons); each number's own trend taken out exactly (its closed form is
+  an end effect); the flow toward j is the circulation out of the last draw's numbers; one strength fitted over
+  every earlier draw, of either sign. **Family `E_075` proposed, two variants, minimum 104:**
+  `ARROW_CIRCULATION_V1` (the whole circulation; whole numbers, each score one whole number over another;
+  the two routes equal to the last bit) and `ARROW_VORTEX_V1` (the flow projected onto the one strongest plane;
+  numpy; the usual tolerance; neutral where no plane stands clear by one part in a thousand).
+- **A design finding, and a change from the turn 1 form:** the hand-on into the last (probe) draw is left out of
+  the table. With it in, the flow carries a fixed "avoid what came two draws back" piece, and a world of "repeat
+  two draws back", which has no direction, gave z of -1.72 on average (200 invented histories) against +0.08 as
+  specified; hot numbers -0.32 against -0.10. As specified, the evidence has expectation exactly nought under any
+  fixed law of independent draws (antisymmetry).
+- **The routes:** route 1 the raw counts with the own trend's closed form (the plane by eigenvectors of M M');
+  route 2 the centred form built by outer products (the plane by singular vectors), which for the circulation
+  must also satisfy the reviewer's energy identity in a changed form (one more term, for adjacent hand-ons):
+  `4 n^3 E = ||C_T||^2 - sum ||A_t||^2 - 2 sum <A_(t-1), A_t>`; exact on 18 of 18 invented histories.
+- **Invented draws, said plainly:** fair hits at chance in all three barrels, both variants; sensitivity lower
+  than E_74's: a one-plane direction (rock-paper-scissors) moving chances by about 12% seen in Powerball's main
+  barrel (1.45 and 1.46 against 1.40), about 6% not, about 19% plainly (1.55, 1.61; the vortex sharper); Oz Lotto
+  about 20%; the one-ball barrel close to blind; a many-plane conveyor seen by the circulation only; repeats and
+  hot numbers not seen. Cost: hundredths of a second a forecast.
+- **Six differences listed for the owner** (section 0A): the identity; two variants, the several-lag variant kept
+  for later; the last hand-on left out; no fading (every hand-on equal; exact); the vortex's rule when no plane
+  stands clear; the verifier's changed form.
+- **Next:** the reviewer's review of v0.1; then the owner's ratification (RAT-181) and, separately, a build GO.
+- Next numbers: EX_334 (Claude's); entry 1219; RAT-181; task T052.
