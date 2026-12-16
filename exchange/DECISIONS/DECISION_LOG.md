@@ -26196,3 +26196,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   section 8, item 0 (the code review, then the owner's separate GO for the DEV run and release, with the expected
   counts and the manual's lines; Thursday's check); section 9's numbers. Nothing else changed.
 - Next numbers: EX_334 (Claude's); entry 1237; RAT-183; task T052.
+
+## 1237. 16 December 2026, 18:07 - E_056 CODE REVIEW FINAL PASS; H-2 v104 IN FORCE; TWO SLIPS OF CLAUDE'S PUT RIGHT
+
+- **The reviewer's code review of `38405fc`** (`exchange/ChatGPT_RAT182_E056_Code_Review_20261216.md`, commit
+  `86c9a71`, blob `b7f7638d`, SHA-256 `a1713fb5f7c7d6ddb2e8e39a7b55a3602673a7c0ed1b41a1475fede4715069e4`): **FINAL
+  PASS**; all four variants PASS; rule 1119 PASS (exactly 12 files added, none changed); no blocking finding, no
+  correction or rerun asked; a static review of source and tests, with Claude's reported checks taken as reported.
+  Recommends the owner's acceptance and his separate GO for DEV's native run (`--no-update`), then the usual
+  release with the manual's Appendix B and README lines (97 methods in 36 families once installed).
+- **Its non-blocking point (section 5), accepted by Claude as correct (read against the tool):** two of the 25
+  planted faults were described more narrowly than what they plant. Corrected descriptions, for the record:
+  "a fortune updated before its draw is scored" (and its direct twin, "the current success in the weight") adds
+  an early update **without removing the later one**: it plants a premature **and** duplicated update; "direct: a
+  fitted strength multiplied on" switches the direct variant's settings to the full-memory fortunes form: it plants
+  **wrong dispatch**, not an isolated multiplier on the direct feature (the held wrong-scale test and the direct
+  known answers already cover wrong scaling). Both were caught. No new plant, no rerun.
+- **H-2 v104 is the reviewer's handover in force** (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v104_20261216.md`,
+  commit `39d77a8`, blob `5f39056c`, SHA-256 `9414ef1fc8cd8b816057710c4bfaba0c60959acbb520c602e464c08a91562421`;
+  blurb `91279be`, blob `9b181421`, SHA-256 `44e907af651398b04cb4c6b41a0e0494e590d493bebced7fc5ea4784d976fd90`);
+  ratified as committed under RAT-153. H-2 v103 is history.
+- **Two slips of Claude's in H-1 v115** (committed, kept as it is; the next H-1 puts them right): (1) it names
+  H-2 v103 as in force, though v104 had been pushed at 17:28, before v115 was built (Claude fetched but did not
+  look for a newer H-2); (2) its header and blurb give 19:30, and the continuity page gave 19:20 and 19:35: clock
+  times guessed, not read; the real times are 17:47 to 17:49 (the commits). Times are now read from the clock.
+- **Waiting for the owner:** his acceptance of the E_056 build and his separate GO for DEV's native run; then the
+  release. Thursday 17 December's check unchanged. Next numbers: EX_334 (Claude's); entry 1238; RAT-183; task T052.
