@@ -25948,3 +25948,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the owner's DEV run and its output; the reviewer's reading of `ce4fad5`; then, on his word, the release
   (script 1, 2b, his ordinary PROD run if wanted, script 3, the i5's update).
 - Next numbers: EX_334 (Claude's); entry 1228; RAT-182; task T052.
+
+## 1228. 16 December 2026, 15:44 - E_075: DEV'S NATIVE RUN AS PREDICTED; ITS SPEED
+
+- **The owner's log (15:43):** `git pull --ff-only` to `1941dd2` (the corrections and the reviewer's
+  confirmation; the manual's lines, `ce4fad5`, come with the release's pull); `Backup.bat`
+  (`DEV_3900X_20261216_152700_on_demand.zip`); `Run_Research.bat --no-update`, 15:31 to 15:39:
+  - each of E_075's three variants "is not in the last record: worked as usual" in both games; 10 workers, all
+    VERIFIED on their planned cores; **93 methods in the tree; no REBUILD;**
+  - **Powerball (through 1595): 1047 forecasts and 1044 scores (3 x 349 and 3 x 348); Oz Lotto (through 1713): 411
+    and 408 (3 x 137 and 3 x 136)**, exactly as predicted;
+  - every held report made again (stale, as expected): 13,084 and 5,265 report files; the prevailing OV-1 lines
+    1592 to 1595 (score 1.100754792892) and 1709 to 1713 (1.000262468747), as after E_074's run; no warning;
+    `DEV_3900X_20261216_153627_after_job.zip`; "The job finished." **Accepted as DEV's native evidence.**
+- **Speed (the owner asked whether it is slow):** method time, summed over workers: Powerball `ARROW_VORTEX_V1`
+  118.1 s for 349 calls (mean 0.338 s, longest 0.60 s), each circulation 12.4 s (mean 0.035 s); Oz Lotto vortex
+  27.0 s for 137 (mean 0.197 s), circulations 2.4 s (0.018 s). Beside the recorded others on this PC: E_033 1.15 to
+  1.47 s a call, E_011 0.24 s, E_074 0.084 s, E_027 0.006 s. So the vortex is the second slowest recorded, the
+  circulations among the quick. **About two to three times Claude's cloud estimate** (0.09 s plus 0.12 s for the
+  two routes at full length, one process), where E_074 ran faster here than in the cloud; the cause is not known
+  (perhaps numpy's small linear-algebra and array calls under ten pinned workers). **Cost in use: small:** a new
+  draw adds about 0.7 s of E_075 calculation a game; the job took 8 minutes against E_074's 7, mostly the reports.
+  Recorded as an observation (like E33-COST01); no change proposed.
+- **Next:** the reviewer's reading of `ce4fad5`; then, on the owner's word, the release (script 1, 2b, his
+  ordinary PROD run if wanted, script 3, the i5's update).
+- Next numbers: EX_334 (Claude's); entry 1229; RAT-182; task T052.
