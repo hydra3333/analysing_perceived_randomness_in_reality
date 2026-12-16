@@ -26605,3 +26605,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   three variants "not in the last record: worked as usual", Powerball 1047 forecasts and 1044 scores, Oz Lotto
   411 and 408; the whole-history variant the slowest method.
 - Next numbers: EX_334 (Claude's); entry 1253; RAT-185; task T052.
+
+## 1253. 17 December 2026, 00:10 - E_076: DEV'S NATIVE RUN AS PREDICTED; THE MANUAL'S AND README'S LINES (dc5a220)
+
+- **The owner's log (00:09), his run:** `git pull --ff-only` to `bf65254`; `Backup.bat`
+  (`DEV_3900X_20261216_234915_on_demand.zip`); `Run_Research.bat --no-update`, 23:58 to 00:06:
+  - each of E_076's three variants "is not in the last record: worked as usual" in both games; 10 workers, all
+    VERIFIED on their planned cores; **100 methods in the tree; no REBUILD;**
+  - **Powerball (through 1595): 1047 forecasts and 1044 scores (3 x 349 and 3 x 348); Oz Lotto (through 1713): 411
+    and 408 (3 x 137 and 3 x 136)**, exactly as predicted;
+  - every held report made again (stale, as expected): 13,084 and 5,265 report files; the prevailing OV-1 lines
+    1592 to 1595 (1.100754792892) and 1709 to 1713 (1.000262468747), the same as after E_056's DEV run; no warning;
+    `DEV_3900X_20261217_000312_after_job.zip`; "The job finished." **Accepted as DEV's native evidence.**
+- **Speed, natively:** Powerball (both barrels, both routes) last 2 mean 0.022 s, last 8 0.093 s, **whole 0.593 s
+  (longest 1.30 s)**; Oz Lotto 0.012, 0.050 and 0.355 s. The whole-history variant is the slowest method but
+  **about 0.6 s a Powerball forecast, not the 2 s estimated**: for this family the PC ran faster than the cloud
+  (cloud 1.0 s), unlike E_075 and E_056. The job took 8 minutes, as E_056's did.
+- **The manual's Appendix B and DEV's README** (`dc5a220`; `exchange/CLAUDE_WEB_TOOLS/e76/e76_doc_edits.py`, named
+  replacements): Appendix B to "100 variants in 37 families" with E_76 as item 37 (three variants, each needs 104);
+  the R-040 programme as amended by RAT-183 (ten ideas; 4 built, E_76; 5 Mobius memory); the edition line; the
+  README (E_056 released; E_076 built and reviewed; 100 in 37). Checked: Appendix B against every VARIANT.json
+  (100 names, 37 families, none missing or extra); no added line over 120; file-form tests OK. **These and E_056's
+  waiting lines (`2ebf90e`, `35be407`) go with this release, provided script 1 is run after `dc5a220`.**
+- **Next:** on the owner's word, the release (script 1, 2b, his PROD run if wanted, 2a, the i5's script 3).
+  Expected in PROD and QA: E_076's three variants added; 100 methods; Powerball 1047 forecasts and 1044 scores,
+  Oz Lotto 411 and 408; Powerball's prevailing line still to start at 1596; Oz Lotto 1713's line 0.993940071450.
+- Next numbers: EX_334 (Claude's); entry 1254; RAT-185; task T052.
