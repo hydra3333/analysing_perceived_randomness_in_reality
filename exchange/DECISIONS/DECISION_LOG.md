@@ -25722,3 +25722,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   its two chat-only verdicts (08:57, 10:45); the evidence gap of entry 1217; where E_75 stands; a reading list. A
   new reviewer chat takes over on H-2 v101, its blurb and the addendum, and writes H-2 v102 (precedent: entry 655).
 - Next numbers: EX_334 (Claude's); entry 1220; RAT-181; task T052.
+## 1220. 16 December 2026, 12:07 - H-1 v112 (SECTION 6N: E_74 RELEASED; E_75 v0.1 REVIEWED; THE REVIEWER'S CHAT ENDED)
+
+- **Asked for by the owner (12:05), who will also refer the reviewer to it for the latest status:**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v112.md` (commit `84e5451`, blob `11f1bc6c`, SHA-256
+  `0bf7825cca95b4651f507f4d11609f0d82313fc661e8c041a2ae7f2b4c0f2273`) and its introductory blurb (blob `3a6201a4`,
+  SHA-256 `9c343cf349c8f8f390c4ca858e3c4ffef68a205c0c0dac9df3090e5cfd5266a3`); built from H-1 v111 by named replacements
+  (`exchange/CLAUDE_WEB_TOOLS/h1v112/build_h1v112.py`). **Status: RATIFIED under RAT-153** as committed.
+- **What changed:** a new section 6N (entries 1213 to 1219: RAT-180; E_074 as built; the code review and the log
+  slip with its lesson; DEV's run; R-043; the release and its evidence gap; the GO for idea 2; E_75 v0.1 with its
+  formulas; the reviewer's CONDITIONAL PASS with E75-B01, B02 and C01 to C03; the reviewer's chat ended; how the
+  process went); sections 0, 5 and 7 (90 methods in 34 families; `RELEASE_3900X_20261216_104146`; root files
+  `9519283e3c86`); section 1 (H-2 v101 with Claude's addendum; the open findings); section 8, item 0 (idea 1
+  done; **next: E_75 v0.2 on Fable**; Thursday's checks); section 9's numbers. Nothing else changed.
+- Next numbers: EX_334 (Claude's); entry 1221; RAT-181; task T052.

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 11:59 (entries 1116 to 1219: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 12:07 (entries 1116 to 1220: seven families released on 14 December; E_73 and
 E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
 over from H-1 v107 at entry 1181).
 
@@ -97,18 +97,19 @@ over from H-1 v107 at entry 1181).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v111** (H-1 v110 with section 6M and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1213; on Opus):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v111.md`
-  (SHA-256 `fd647bf8a413946c152d740983ddf55180d8e302f03b83e90a2641fc57def1c5`) and its blurb beside it
-  (SHA-256 `7991a813e9136cf90351a9ae58e5c9e56a740086a5ba1b296251148640ec4229`).
-  H-1 v110 (entry 1204) and earlier are history.
-- **For the reviewer: H-2 v101, or its later one when published** (written by the reviewer through RAT-179 and
-  its E_74 review, ratified as committed under RAT-153; recorded by Claude in entry 1214):
+- **For Claude: H-1 v112** (H-1 v111 with section 6N and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1220):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v112.md`
+  (SHA-256 `0bf7825cca95b4651f507f4d11609f0d82313fc661e8c041a2ae7f2b4c0f2273`) and its blurb beside it
+  (SHA-256 `9c343cf349c8f8f390c4ca858e3c4ffef68a205c0c0dac9df3090e5cfd5266a3`).
+  H-1 v111 (entry 1213) and earlier are history.
+- **For the reviewer: H-2 v101 with Claude's addendum, until a new reviewer chat writes H-2 v102** (the
+  reviewer's chat ended on 16 December; entry 1219):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v101_20261216.md`
-  (SHA-256 `0385251667ca9b9262f48f3776cdda90c8f3ff9f3c4a1b41ec0cc3186fe6fed7`) and its blurb beside it
-  (SHA-256 `128b4aba4464e69db55711f9671dec5371710bc3a5df8ecd231453dfb95c41b4`). H-2 v100 (entry 1212) and earlier
-  are history.
+  (SHA-256 `0385251667ca9b9262f48f3776cdda90c8f3ff9f3c4a1b41ec0cc3186fe6fed7`), its blurb beside it
+  (SHA-256 `128b4aba4464e69db55711f9671dec5371710bc3a5df8ecd231453dfb95c41b4`), and
+  `exchange/Claude_Addendum_To_H2_v101_For_New_Reviewer_Chat_20261216.md`
+  (SHA-256 `918591e5c691bca730515e41d4d096ac09212a4646580dfa915000bc6c3832ec`). H-2 v100 and earlier are history.
 
 ## Reviewer status
 
