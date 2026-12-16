@@ -25611,3 +25611,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `Run_Research.bat --no-update`. Expected: 90 methods; E_074 "not in the last record: worked as usual" in both
   games; no REBUILD; E_074 Powerball 349 forecasts and 348 scores, Oz Lotto 137 and 136.
 - Next numbers: EX_334 (Claude's); entry 1216; RAT-181; task T052.
+## 1216. 16 December 2026, 10:31 - E_074: DEV'S NATIVE RUN AS PREDICTED; R-043 DONE (MANUAL AND README, 90/34)
+
+- **The reviewer confirmed (08:57)** the N01 comment (only that docstring) and the decision log's restoration (the
+  whole log at `5a70d79` an exact prefix of `406f597`, 2,374,556 bytes; nothing lost). Its PASS stands.
+- **The owner (08:58): "yes. it is in progress now"**: the build accepted, and his go for DEV's pull, backup and one
+  job. His log (10:29): `git pull --ff-only` to `406f597` (the six files expected); `Backup.bat`
+  (`DEV_3900X_20261216_085617_on_demand.zip`); `Run_Research.bat --no-update`, 09:01 to 09:08:
+  - "E_074/AVALANCHE_PROBE_V1 is not in the last record: worked as usual" in both games; 10 workers, all VERIFIED
+    on their planned cores; 90 methods; **no REBUILD**;
+  - **Powerball (through 1595): 349 forecasts and 348 scores; Oz Lotto (through 1713): 137 and 136**, exactly as
+    predicted (entries 1214, 1215); E_074's calculation 29.4 s for 349 calls (mean 0.084 s) and 7.0 s for 137 (mean
+    0.051 s), about 0.8 of the cloud's figures;
+  - every held report made again (stale, as expected: the methods changed): 13,084 and 5,265 report files; the
+    prevailing OV-1 lines 1592 to 1595 (score 1.100754792892) and 1709 to 1713 (1.000262468747); no warning;
+    `DEV_3900X_20261216_090529_after_job.zip`; "The job finished." **Accepted as DEV's native evidence.**
+- **R-043 done** (`7779461`, by named replacements, `exchange/CLAUDE_WEB_TOOLS/r043/r043_edits.py`): the manual's
+  Appendix B to "90 variants in 34 families", with E_40 (three variants, as 23) and E_74 (one, as 34), the later
+  entries renumbered, E_40 taken off the catalogued list, the R-040 programme (R-044) added after the research
+  leads, and the edition line; the README's status lines (E_073 and E_040 released; E_074 built, 90/34). Checked:
+  Appendix B against every VARIANT.json (90 names and minima equal, 34 families); file form clean; no new line over
+  120 characters. **The root-files fingerprint changes (`66864d45c25f` to `9519283e3c86`)**; the engine, updater,
+  reporting and installer fingerprints are unchanged, so the release carries E_074 and the root files and no tree
+  recalculates anything but E_074.
+- **Next:** the reviewer's check of R-043's wording; then, on the owner's word, the release: his `git pull`, script 1
+  (expected: E_074 and the root files flagged), 2b into PROD (one variant added), his ordinary PROD run if wanted,
+  script 3 (QA copied from PROD), and the i5's update. Each step on his go.
+- Next numbers: EX_334 (Claude's); entry 1217; RAT-181; task T052.
