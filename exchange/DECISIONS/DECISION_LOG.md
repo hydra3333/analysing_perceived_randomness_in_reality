@@ -26577,3 +26577,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   forecasts and 3 x 348 = 1044 scores, Oz Lotto 3 x 137 = 411 and 3 x 136 = 408; the whole-history variant the
   slowest method); then the release with the manual's and README's lines for E_076 and E_056's waiting lines.
 - Next numbers: EX_334 (Claude's); entry 1252; RAT-185; task T052.
+
+## 1252. 16 December 2026, 23:45 - E_076: THE REVIEWER'S FINAL CODE REVIEW PASS; E76-C04 ANSWERED; EVIDENCE CORRECTED
+
+- **The reviewer's code review of `2a08ac8`** (`exchange/ChatGPT_E76_Code_Review_20261216.md`, commit
+  `372c7edb`, blob `0a1ad488`, SHA-256 `0806677f37948300e599d8d57344cfba274a1f86ef681ba7507f13f0a6dd863c`):
+  **FINAL CODE REVIEW PASS.** All three variants and both exact routes PASS; B01 stays closed; rule 1119 PASS (11
+  files added, none changed or deleted); template impact none; no new dependency. Its own executed arithmetic
+  check (an independent transcription of the reviewed arithmetic against a separate exact oracle; it could not
+  download the source): 75 of 75 history and variant comparisons, 5,150 exact fields with G and V, 36 refusals, 7
+  neutral, 32 non-neutral, no discrepancy. Recommends the owner's GO for DEV's native run.
+- **E76-C04 (non-blocking), accepted: two planted faults were mislabelled.** The plant called "both routes,
+  windows: the product in the opposite order" changed route 1 alone (it flipped route 1's field), and the plant
+  before it reversed only the forward pass. Both are real faults and were caught, but they were not the
+  simultaneous two-route reversal claimed. **Answered in `e4d88e8`:** the two plants renamed for what they do
+  (the forward pass taken newest first; route 1's field sign flipped), and a true both-route reversal added
+  (route 2's weights flipped in the same plant): caught, by the raw-field tests only (known answers A, B, C, F, G,
+  H and the floating compact form; no route-agreement test fails, as expected, since the scores cannot show
+  it). The tool now plants several places for one fault and can run a chosen few. The reviewer's section 2 point
+  also done: the core's header now says the routes share the input checks **and** `reflection_scale` and `_u`
+  (a docstring only; E_076's 28 tests OK; `core_v1.py` now blob `39709a0f`).
+- **The reviewer's evidence correction (its section 3), recorded at its request:** the figures of its v0.2
+  recheck (`7318907c`: "54 cases, 5,436 fields") cannot be substantiated from an execution trace in its chat and
+  are not to be relied on; the fresh 75 / 5,150 result above replaces them. The mathematical review, Claude's
+  own checks and RAT-184 are unaffected. The historic paper stands.
+- **For the owner:** a GO for DEV's native run (recommended by both AIs). Expect 100 methods, no REBUILD, E_076's
+  three variants "not in the last record: worked as usual", Powerball 1047 forecasts and 1044 scores, Oz Lotto
+  411 and 408; the whole-history variant the slowest method.
+- Next numbers: EX_334 (Claude's); entry 1253; RAT-185; task T052.
