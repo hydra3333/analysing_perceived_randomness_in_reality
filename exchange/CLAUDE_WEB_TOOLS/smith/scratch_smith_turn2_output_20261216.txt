@@ -1,0 +1,80 @@
+S1 the exact toy (n 5, k 1, theta pi/2, boosts 2/5 and -1/10)
+  A z = (-384156051349940/728869537515041) + (-284699115304560/728869537515041) i   |z|^2 = 313676791629200/728869537515041   linear = -1/2 + -1/2 i   matrix route equal: True
+  B z = (-280127228509940/767518038315041) + (-438114999904560/767518038315041) i   |z|^2 = 352325292429200/767518038315041   linear = -1/2 + -1/2 i   matrix route equal: True
+
+S2 the barrier B = -log(1 - |z|^2) after a fair history (median over numbers, 20 histories);
+   "rim" = share of states a plain double holds within 1e-12 of |z| = 1; theta = one turn a mean wait (2 pi k/n)
+  Powerball main  T 450 eta 0.05   B    0.12   per draw 0.0003   eta^2 p(1-p) 0.0004   rim 0.00
+  Powerball main  T 450 eta 0.10   B    0.59   per draw 0.0013   eta^2 p(1-p) 0.0016   rim 0.00
+  Powerball main  T 450 eta 0.20   B    2.74   per draw 0.0061   eta^2 p(1-p) 0.0064   rim 0.00
+  Powerball main  T 450 eta 0.30   B    6.35   per draw 0.0141   eta^2 p(1-p) 0.0144   rim 0.00
+  Powerball main  T 450 eta 0.50   B   17.84   per draw 0.0396   eta^2 p(1-p) 0.0400   rim 0.06
+  Powerball main  T 450 eta 1.00   B   68.75   per draw 0.1528   eta^2 p(1-p) 0.1600   rim 1.00
+  Oz Lotto main   T 240 eta 0.05   B    0.05   per draw 0.0002   eta^2 p(1-p) 0.0003   rim 0.00
+  Oz Lotto main   T 240 eta 0.10   B    0.22   per draw 0.0009   eta^2 p(1-p) 0.0013   rim 0.00
+  Oz Lotto main   T 240 eta 0.20   B    1.04   per draw 0.0043   eta^2 p(1-p) 0.0051   rim 0.00
+  Oz Lotto main   T 240 eta 0.30   B    2.52   per draw 0.0105   eta^2 p(1-p) 0.0114   rim 0.00
+  Oz Lotto main   T 240 eta 0.50   B    7.37   per draw 0.0307   eta^2 p(1-p) 0.0317   rim 0.00
+  Oz Lotto main   T 240 eta 1.00   B   28.73   per draw 0.1197   eta^2 p(1-p) 0.1268   rim 0.59
+  Powerball ball  T 450 eta 0.05   B    0.04   per draw 0.0001   eta^2 p(1-p) 0.0001   rim 0.00
+  Powerball ball  T 450 eta 0.10   B    0.16   per draw 0.0004   eta^2 p(1-p) 0.0005   rim 0.00
+  Powerball ball  T 450 eta 0.20   B    0.69   per draw 0.0015   eta^2 p(1-p) 0.0019   rim 0.00
+  Powerball ball  T 450 eta 0.30   B    1.67   per draw 0.0037   eta^2 p(1-p) 0.0043   rim 0.00
+  Powerball ball  T 450 eta 0.50   B    4.73   per draw 0.0105   eta^2 p(1-p) 0.0119   rim 0.00
+  Powerball ball  T 450 eta 1.00   B   19.14   per draw 0.0425   eta^2 p(1-p) 0.0475   rim 0.13
+
+S3 forgetting: two fair histories of 450 draws (35, 7), independent for the first 450 - L draws and
+   identical for the last L; the median distance |w - w'| between the two states of the same number
+  eta 0.10   L = 0, 5, 10, 20, 40, 80, 160:  0.885  0.808  0.834  0.816  0.723  0.729  0.558
+  eta 0.20   L = 0, 5, 10, 20, 40, 80, 160:  1.193  1.215  1.127  1.075  0.992  0.747  0.420
+  eta 0.30   L = 0, 5, 10, 20, 40, 80, 160:  1.297  1.243  1.112  0.996  0.776  0.514  0.116
+  eta 0.50   L = 0, 5, 10, 20, 40, 80, 160:  1.400  1.029  1.020  0.570  0.266  0.052  0.003
+  eta 1.00   L = 0, 5, 10, 20, 40, 80, 160:  1.431  0.659  0.322  0.056  0.003  0.000  0.000
+
+S4 how much of the Mobius feature (in-phase x = Re w, quadrature y = Im w, each less the barrel mean) is
+   already fixed by other things; Powerball main (35, 7), 30 fair histories of 450, targets 105 to 450
+  theta: one turn a mean wait
+    eta    |w| med   linear   last 8   last 12   age+prev gap   own clocks   all together   (x ; y)
+    0.05   0.265    0.99;0.99   0.03;0.03   0.05;0.05   0.04;0.04   0.06;0.06   0.99;0.99
+    0.10   0.517    0.90;0.90   0.04;0.04   0.06;0.06   0.05;0.05   0.08;0.08   0.91;0.91
+    0.20   0.872    0.54;0.54   0.07;0.07   0.10;0.11   0.09;0.09   0.14;0.14   0.58;0.59
+    0.30   0.985    0.28;0.28   0.12;0.12   0.16;0.18   0.14;0.16   0.22;0.23   0.42;0.43
+    0.50   1.000    0.10;0.10   0.24;0.26   0.32;0.35   0.30;0.32   0.40;0.42   0.46;0.48
+    1.00   1.000    0.03;0.03   0.57;0.59   0.67;0.72   0.67;0.70   0.39;0.44   0.69;0.74
+  theta: quarter turn a draw
+    eta    |w| med   linear   last 8   last 12   age+prev gap   own clocks   all together   (x ; y)
+    0.05   0.267    0.99;0.99   0.03;0.03   0.05;0.05   0.04;0.04   0.00;0.00   0.99;0.99
+    0.10   0.522    0.90;0.90   0.04;0.04   0.06;0.06   0.05;0.05   0.00;0.01   0.91;0.91
+    0.20   0.879    0.53;0.53   0.07;0.07   0.10;0.10   0.08;0.09   0.01;0.01   0.56;0.56
+    0.30   0.986    0.25;0.26   0.12;0.12   0.17;0.17   0.14;0.15   0.01;0.02   0.36;0.36
+    0.50   1.000    0.09;0.10   0.25;0.26   0.33;0.34   0.30;0.33   0.03;0.04   0.38;0.39
+    1.00   1.000    0.03;0.03   0.51;0.56   0.64;0.68   0.64;0.68   0.09;0.11   0.65;0.69
+
+S5 the response readout h = log(|1 + a1 w|^2 / |1 + a0 w|^2) against the in-phase readout Re w:
+   mean rank correlation within a draw (35, 7; 10 histories; targets 105 to 450)
+  eta 0.05   mean 0.9998   lowest 0.9969
+  eta 0.10   mean 0.9993   lowest 0.9958
+  eta 0.20   mean 0.9986   lowest 0.9902
+  eta 0.30   mean 0.9988   lowest 0.9910
+  eta 0.50   mean 0.9997   lowest 0.9913
+  eta 1.00   mean 1.0000   lowest 0.9997
+
+S6 the matched FADING linear reference: l -> rho R l + d, memory m = 1 / (1 - rho) draws; the best m of
+   10, 20, 40, 80, 160, 320, none; share of the Mobius feature it fixes, alone and with its cubic terms
+   (35, 7; theta one turn a mean wait; 30 fair histories of 450; targets 105 to 450)   (x ; y)
+  eta 0.05   best memory none   linear 0.99;0.99   with cubic and fifth-order terms 0.99;0.99
+  eta 0.10   best memory  320   linear 0.91;0.91   with cubic and fifth-order terms 0.92;0.92
+  eta 0.20   best memory  160   linear 0.71;0.71   with cubic and fifth-order terms 0.75;0.75
+  eta 0.30   best memory   80   linear 0.58;0.59   with cubic and fifth-order terms 0.62;0.62
+  eta 0.50   best memory   20   linear 0.50;0.52   with cubic and fifth-order terms 0.54;0.55
+  eta 1.00   best memory   10   linear 0.50;0.56   with cubic and fifth-order terms 0.56;0.60
+
+S7 everything at once: the best fading linear oscillator with its cubic and fifth-order terms, the three
+   own clocks and the group means of the last 12 own draws; the share of the Mobius feature left over
+   (35, 7; theta one turn a mean wait; 30 fair histories of 450; targets 105 to 450)   (x ; y)
+  eta 0.05   left over 0.01;0.01
+  eta 0.10   left over 0.07;0.07
+  eta 0.20   left over 0.25;0.25
+  eta 0.30   left over 0.38;0.37
+  eta 0.50   left over 0.45;0.44
+  eta 1.00   left over 0.31;0.26
