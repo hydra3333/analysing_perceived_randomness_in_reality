@@ -1,0 +1,108 @@
+KNOWN ANSWERS
+  A. five numbers, one a draw, draws 0 0 0 1 (a rule that marks one number scores it 2 and the others -1/2)
+     full memory: by hand: fortunes LAST 7/2, RECENT 3/2; G = 1, V = 40; scores ['1/32', '5/32', '-1/16', '-1/16', '-1/16']; both routes within 2.8e-17 of them (route 1 G 1, V 40)
+     memory 13: by hand: fortunes LAST 1031/338, RECENT 35/26; G = 14/13, V = 6452/169; scores ['5523/167752', '25683/167752', '-5201/83876', '-5201/83876', '-5201/83876']; both routes within 5.6e-17 of them (route 1 G 1.07692307692, V 38.1775147929)
+     memory 1: by hand: fortunes LAST -1/2, RECENT -1/2; G = 2, V = 20; scores ['-3/40', '-3/40', '1/20', '1/20', '1/20']; both routes within 1.4e-17 of them (route 1 G 2, V 20)
+  B. every possible next draw enumerated (39 active rule-origins in toy barrels): the success has mean 0 within 5.4e-16 and variance 1 within 4.4e-16
+  C. 110 identical draws of seven from 35 (memory 13): G = 121113 (above nought: follow); fortunes [75.79, 75.789, 75.767]; the seven best-scored numbers are [1, 2, 3, 4, 5, 6, 7]
+  D. 110 draws alternating between balls 0 and 1 (memory 13): G = 21509.8; fortunes [-2.982, 38.994, 39.24]; the last ball was 1; uniquely best-scored: [0]; routes within 6.8e-16
+  D. 111 draws alternating between balls 0 and 1 (memory 13): G = 21746.5; fortunes [-2.982, 38.995, 39.256]; the last ball was 0; uniquely best-scored: [1]; routes within 6.8e-16
+  E. the reviewer's toy (successes (0.5, -1.0, 2.0, 0.0, -0.3), lambda 0.9): sum of L a = -2.0063500000000003; by squares only -2.0063500000000003
+  G. the reviewer's toy (five numbers, one a draw, draws 0 0 1 0, full memory): running totals ['1', '3/2', '0']; G = -11/4, V = 55/8; feature ['37/8', '1/4', '-13/8', '-13/8', '-13/8']; scores ['-37/20', '-1/10', '13/20', '13/20', '13/20'] (routes within 1.1e-16): number 0 is uniquely WORST; the direct first-order comparator: mean successes ['1/3', '3/4', '0'], feature ['95/48', '5/24', '-35/48', '-35/48', '-35/48']: number 0 is BEST
+  F. two draws [[0], [1]]: refused: no earlier origin had a feature that was not nought: no strength can be fitted
+  F. two draws [[0, 1], [2, 3]]: refused: no earlier origin had a feature that was not nought: no strength can be fitted
+  F. which rules have something to say at the first origins (35 numbers, seven a draw): LAST from origin 2, RECENT from origin 3, LONG from origin 15 (origin t forecasts draw t)
+THE TWO ROUTES (invented fair histories; lengths 104 to full; every variant)
+  Powerball main: 24 runs: the routes' scores differ by at most 8.5e-15 of the largest score; their G and V by at most 7.5e-15 (relative); in one full-length forecast 4 of 35 numbers shared a score with another
+  Powerball ball: 24 runs: the routes' scores differ by at most 1.4e-14 of the largest score; their G and V by at most 5.4e-15 (relative); in one full-length forecast 3 of 20 numbers shared a score with another
+  Oz Lotto main: 24 runs: the routes' scores differ by at most 1.5e-13 of the largest score; their G and V by at most 1.5e-13 (relative); in one full-length forecast 7 of 47 numbers shared a score with another
+  every prefix of 3 to 130 draws of one history (memory 13): scores, G and V agree within 6.7e-14 (absolute for scores and G, relative for V)
+FAIR DRAWS (200 invented histories a barrel; hits a draw of the top and worst lists; z = G / sqrt(V))
+  Powerball main, memory 1: top 1.4043, worst 1.3977 (chance 1.4000; standard error 0.0039); z mean +0.14, sd 1.11; strength above nought in 54% of scored origins
+  Powerball main, memory 13: top 1.3989, worst 1.3995 (chance 1.4000; standard error 0.0036); z mean -0.06, sd 0.96; strength above nought in 45% of scored origins
+  Powerball main, full memory: top 1.4051, worst 1.3985 (chance 1.4000; standard error 0.0040); z mean -0.23, sd 1.04; strength above nought in 40% of scored origins
+  Powerball ball, memory 1: top 0.0504, worst 0.0490 (chance 0.0500; standard error 0.0009); z mean +0.00, sd 1.01; strength above nought in 47% of scored origins
+  Powerball ball, memory 13: top 0.0509, worst 0.0487 (chance 0.0500; standard error 0.0009); z mean -0.05, sd 1.00; strength above nought in 43% of scored origins
+  Powerball ball, full memory: top 0.0508, worst 0.0497 (chance 0.0500; standard error 0.0009); z mean -0.31, sd 1.09; strength above nought in 38% of scored origins
+  Oz Lotto main, memory 1: top 1.0532, worst 1.0403 (chance 1.0426; standard error 0.0054); z mean +0.03, sd 1.05; strength above nought in 48% of scored origins
+  Oz Lotto main, memory 13: top 1.0418, worst 1.0408 (chance 1.0426; standard error 0.0053); z mean -0.02, sd 1.02; strength above nought in 48% of scored origins
+  Oz Lotto main, full memory: top 1.0418, worst 1.0389 (chance 1.0426; standard error 0.0054); z mean -0.27, sd 1.01; strength above nought in 39% of scored origins
+  Oz Lotto main, memory 1, 1500 histories: top 1.0409, worst 1.0419 (chance 1.0426; standard error 0.0020); z mean +0.006, sd 1.00
+  Powerball main, memory 1, 1500 histories: top 1.4001, worst 1.3991 (chance 1.4000; standard error 0.0013); z mean +0.002, sd 1.01
+THE PANEL (design comparisons; Powerball main sizes)
+  panel spans: mean size of the correlation between two rules' values across the numbers, origins 104 on: LAST with RECENT 0.14, LAST with LONG 0.14, RECENT with LONG 0.13
+     the same at the ninth origin: LAST with RECENT 0.15, LAST with LONG 0.00, RECENT with LONG 0.00
+  panel turn1: mean size of the correlation between two rules' values across the numbers, origins 104 on: minus age with last 13 0.59, minus age with all 0.19, minus age with last draw 0.47, last 13 with all 0.25, last 13 with last draw 0.28, all with last draw 0.15
+     the same at the ninth origin: minus age with last 13 0.71, minus age with all 0.71, minus age with last draw 0.58, last 13 with all 1.00, last 13 with last draw 0.34, all with last draw 0.34
+  memory 13 in the world "fair" (strength 0.0): spans: top 1.395, z -0.06; turn1: top 1.402, z -0.02; spans, each success less its own running mean: top 1.390, z -0.05
+  memory 13 in the world "repeat, then avoid, the last draw: turns of 26" (strength 0.5): spans: top 1.490, z +2.80; turn1: top 1.494, z +2.57; spans, each success less its own running mean: top 1.485, z +2.81
+  memory 13 in the world "follow, then shun, the recently drawn: turns of 26" (strength 0.12): spans: top 1.428, z +1.10; turn1: top 1.410, z +1.17; spans, each success less its own running mean: top 1.429, z +1.14
+  memory 13 in the world "hot numbers, fixed" (strength 0.3): spans: top 1.467, z +1.68; turn1: top 1.458, z +1.38; spans, each success less its own running mean: top 1.437, z +0.61
+THE MEMORY (design comparison; Powerball main sizes; 40 histories a world; top / worst hits, z, share of origins with the strength above nought)
+  "fair" (weight e^0.0):
+     memory 1: 1.408 / 1.393, z -0.2, 41%; memory 2: 1.409 / 1.380, z -0.3, 42%; memory 4: 1.400 / 1.380, z -0.3, 47%; memory 13: 1.408 / 1.384, z -0.1, 49%; memory 26: 1.395 / 1.401, z -0.1, 48%; memory 52: 1.396 / 1.406, z -0.1, 52%; memory full: 1.411 / 1.401, z -0.3, 45%
+  "repeat, then avoid, the last draw: turn about each draw" (weight e^0.5):
+     memory 1: 1.467 / 1.328, z -2.4, 3%; memory 2: 1.428 / 1.371, z -1.3, 17%; memory 4: 1.411 / 1.387, z -0.8, 31%; memory 13: 1.416 / 1.393, z -0.3, 38%; memory 26: 1.413 / 1.401, z -0.2, 42%; memory 52: 1.404 / 1.399, z -0.1, 47%; memory full: 1.423 / 1.384, z -0.1, 50%
+  "repeat, then avoid, the last draw: turns of 26" (weight e^0.5):
+     memory 1: 1.507 / 1.349, z +2.9, 98%; memory 2: 1.547 / 1.297, z +4.2, 99%; memory 4: 1.557 / 1.274, z +4.8, 100%; memory 13: 1.500 / 1.326, z +3.0, 100%; memory 26: 1.442 / 1.384, z +1.6, 91%; memory 52: 1.427 / 1.405, z +0.9, 73%; memory full: 1.437 / 1.397, z +0.5, 60%
+  "repeat or avoid the last draw: random turns (mean 20 draws)" (weight e^0.5):
+     memory 1: 1.482 / 1.356, z +2.5, 95%; memory 2: 1.523 / 1.313, z +3.7, 99%; memory 4: 1.539 / 1.283, z +4.3, 100%; memory 13: 1.530 / 1.300, z +4.1, 99%; memory 26: 1.505 / 1.328, z +3.4, 98%; memory 52: 1.477 / 1.357, z +2.6, 95%; memory full: 1.434 / 1.407, z +0.8, 59%
+  "hot numbers, fixed" (weight e^0.3):
+     memory 1: 1.426 / 1.406, z +0.5, 67%; memory 2: 1.448 / 1.398, z +0.9, 71%; memory 4: 1.445 / 1.396, z +1.2, 67%; memory 13: 1.466 / 1.387, z +1.8, 67%; memory 26: 1.483 / 1.373, z +2.2, 74%; memory 52: 1.507 / 1.370, z +2.6, 76%; memory full: 1.511 / 1.360, z +2.9, 80%
+  "repeat the last draw, always" (weight e^0.3):
+     memory 1: 1.501 / 1.394, z +2.4, 96%; memory 2: 1.535 / 1.373, z +2.8, 97%; memory 4: 1.554 / 1.360, z +3.4, 98%; memory 13: 1.619 / 1.330, z +4.5, 99%; memory 26: 1.655 / 1.332, z +5.1, 100%; memory 52: 1.680 / 1.329, z +5.5, 100%; memory full: 1.696 / 1.326, z +5.4, 100%
+INVENTED WORLDS, Powerball main (40 histories a row; top / worst hits a draw; z; share of origins with the strength above nought)
+  hot numbers, fixed, weight e^0.15 (chances moved 5.1%; chance 1.400): memory 1: 1.408 / 1.407, z +0.3, 58%; memory 13: 1.413 / 1.405, z +0.1, 57%; full memory: 1.402 / 1.402, z +0.5, 55%
+  hot numbers, fixed, weight e^0.30 (chances moved 10.4%; chance 1.400): memory 1: 1.430 / 1.428, z +0.4, 65%; memory 13: 1.462 / 1.397, z +1.5, 77%; full memory: 1.515 / 1.364, z +2.7, 82%
+  hot numbers, a new set every 52 draws, weight e^0.30 (chances moved 10.4%; chance 1.400): memory 1: 1.408 / 1.412, z -0.1, 36%; memory 13: 1.406 / 1.412, z -0.1, 43%; full memory: 1.407 / 1.403, z +0.0, 47%
+  hot numbers, a new set every 52 draws, weight e^0.60 (chances moved 21.8%; chance 1.400): memory 1: 1.428 / 1.418, z +0.9, 76%; memory 13: 1.488 / 1.354, z +2.6, 95%; full memory: 1.539 / 1.315, z +3.3, 98%
+  repeat the last draw, always, weight e^0.15 (chances moved 5.1%; chance 1.400): memory 1: 1.438 / 1.425, z +0.7, 65%; memory 13: 1.447 / 1.406, z +1.0, 72%; full memory: 1.500 / 1.395, z +2.1, 84%
+  repeat the last draw, always, weight e^0.30 (chances moved 10.4%; chance 1.400): memory 1: 1.499 / 1.414, z +2.1, 96%; memory 13: 1.596 / 1.336, z +4.1, 100%; full memory: 1.688 / 1.326, z +5.3, 100%
+  repeat, then avoid, the last draw: turns of 26, weight e^0.25 (chances moved 8.2%; chance 1.400): memory 1: 1.407 / 1.407, z +0.5, 63%; memory 13: 1.409 / 1.392, z +0.7, 76%; full memory: 1.415 / 1.396, z -0.7, 32%
+  repeat, then avoid, the last draw: turns of 26, weight e^0.50 (chances moved 16.4%; chance 1.400): memory 1: 1.481 / 1.354, z +2.7, 98%; memory 13: 1.502 / 1.345, z +2.9, 98%; full memory: 1.424 / 1.409, z +0.4, 63%
+  repeat or avoid the last draw: random turns (mean 20 draws), weight e^0.25 (chances moved 8.2%; chance 1.400): memory 1: 1.425 / 1.399, z +0.8, 69%; memory 13: 1.445 / 1.386, z +1.2, 73%; full memory: 1.421 / 1.402, z +0.3, 53%
+  repeat or avoid the last draw: random turns (mean 20 draws), weight e^0.50 (chances moved 16.4%; chance 1.400): memory 1: 1.479 / 1.351, z +2.6, 94%; memory 13: 1.521 / 1.294, z +4.3, 98%; full memory: 1.428 / 1.390, z +0.8, 61%
+  repeat, then avoid, the last draw: turn about each draw, weight e^0.25 (chances moved 8.2%; chance 1.400): memory 1: 1.402 / 1.390, z -0.6, 32%; memory 13: 1.409 / 1.403, z -0.3, 45%; full memory: 1.408 / 1.400, z -0.3, 45%
+  repeat, then avoid, the last draw: turn about each draw, weight e^0.50 (chances moved 16.4%; chance 1.400): memory 1: 1.461 / 1.340, z -2.3, 5%; memory 13: 1.404 / 1.402, z -0.3, 40%; full memory: 1.405 / 1.411, z +0.3, 54%
+  follow, then shun, the recently drawn: turns of 26, weight e^0.06 (chances moved 4.9%; chance 1.400): memory 1: 1.409 / 1.408, z +0.2, 57%; memory 13: 1.402 / 1.406, z +0.3, 61%; full memory: 1.412 / 1.399, z -0.3, 40%
+  follow, then shun, the recently drawn: turns of 26, weight e^0.12 (chances moved 9.9%; chance 1.400): memory 1: 1.419 / 1.390, z +0.9, 71%; memory 13: 1.413 / 1.387, z +1.0, 80%; full memory: 1.403 / 1.401, z -0.6, 35%
+INVENTED WORLDS, Powerball ball (40 histories a row; top / worst hits a draw; z; share of origins with the strength above nought)
+  hot numbers, fixed, weight e^0.42 (chances moved 18.9%; chance 0.050): memory 1: 0.054 / 0.048, z +0.3, 55%; memory 13: 0.058 / 0.050, z +0.8, 66%; full memory: 0.055 / 0.049, z +0.9, 63%
+  hot numbers, fixed, weight e^0.84 (chances moved 41.7%; chance 0.050): memory 1: 0.064 / 0.063, z +1.5, 81%; memory 13: 0.078 / 0.044, z +4.3, 97%; full memory: 0.087 / 0.042, z +5.3, 98%
+  hot numbers, a new set every 52 draws, weight e^0.84 (chances moved 41.7%; chance 0.050): memory 1: 0.053 / 0.055, z +0.4, 61%; memory 13: 0.055 / 0.052, z +1.0, 76%; full memory: 0.060 / 0.051, z +1.1, 71%
+  hot numbers, a new set every 52 draws, weight e^1.68 (chances moved 93.2%; chance 0.050): memory 1: 0.080 / 0.066, z +3.9, 100%; memory 13: 0.109 / 0.037, z +8.9, 100%; full memory: 0.117 / 0.032, z +9.0, 100%
+  repeat the last draw, always, weight e^0.42 (chances moved 11.1%; chance 0.050): memory 1: 0.052 / 0.048, z +0.8, 64%; memory 13: 0.059 / 0.056, z +0.5, 59%; full memory: 0.064 / 0.054, z +1.2, 78%
+  repeat the last draw, always, weight e^0.84 (chances moved 26.9%; chance 0.050): memory 1: 0.053 / 0.053, z +1.5, 80%; memory 13: 0.083 / 0.055, z +2.7, 95%; full memory: 0.103 / 0.050, z +4.1, 97%
+  repeat, then avoid, the last draw: turns of 26, weight e^0.70 (chances moved 16.1%; chance 0.050): memory 1: 0.049 / 0.051, z +0.6, 61%; memory 13: 0.057 / 0.053, z +0.4, 60%; full memory: 0.059 / 0.050, z +0.6, 58%
+  repeat, then avoid, the last draw: turns of 26, weight e^1.40 (chances moved 37.4%; chance 0.050): memory 1: 0.059 / 0.048, z +2.6, 91%; memory 13: 0.083 / 0.057, z +3.2, 94%; full memory: 0.094 / 0.048, z +3.3, 95%
+  repeat or avoid the last draw: random turns (mean 20 draws), weight e^0.70 (chances moved 16.0%; chance 0.050): memory 1: 0.053 / 0.053, z +0.5, 67%; memory 13: 0.057 / 0.051, z +0.8, 75%; full memory: 0.056 / 0.053, z +0.2, 61%
+  repeat or avoid the last draw: random turns (mean 20 draws), weight e^1.40 (chances moved 35.8%; chance 0.050): memory 1: 0.059 / 0.050, z +2.8, 88%; memory 13: 0.087 / 0.047, z +4.1, 96%; full memory: 0.084 / 0.051, z +2.9, 84%
+  repeat, then avoid, the last draw: turn about each draw, weight e^0.70 (chances moved 16.1%; chance 0.050): memory 1: 0.051 / 0.049, z -0.0, 40%; memory 13: 0.053 / 0.054, z +0.1, 44%; full memory: 0.055 / 0.054, z +0.1, 35%
+  repeat, then avoid, the last draw: turn about each draw, weight e^1.40 (chances moved 37.4%; chance 0.050): memory 1: 0.048 / 0.053, z -0.0, 45%; memory 13: 0.075 / 0.055, z +1.8, 85%; full memory: 0.092 / 0.053, z +3.2, 91%
+  follow, then shun, the recently drawn: turns of 26, weight e^0.17 (chances moved 17.1%; chance 0.050): memory 1: 0.055 / 0.052, z +0.6, 69%; memory 13: 0.051 / 0.055, z +0.7, 69%; full memory: 0.049 / 0.054, z -0.0, 44%
+  follow, then shun, the recently drawn: turns of 26, weight e^0.34 (chances moved 36.2%; chance 0.050): memory 1: 0.062 / 0.054, z +1.4, 83%; memory 13: 0.063 / 0.051, z +2.0, 96%; full memory: 0.059 / 0.057, z +0.7, 62%
+INVENTED WORLDS, Oz Lotto main (40 histories a row; top / worst hits a draw; z; share of origins with the strength above nought)
+  hot numbers, fixed, weight e^0.15 (chances moved 5.3%; chance 1.043): memory 1: 1.049 / 1.027, z -0.1, 43%; memory 13: 1.056 / 1.044, z -0.4, 31%; full memory: 1.056 / 1.044, z -0.5, 27%
+  hot numbers, fixed, weight e^0.30 (chances moved 10.9%; chance 1.043): memory 1: 1.061 / 1.075, z +0.4, 64%; memory 13: 1.082 / 1.028, z +0.8, 62%; full memory: 1.103 / 1.038, z +0.8, 63%
+  hot numbers, a new set every 52 draws, weight e^0.30 (chances moved 10.9%; chance 1.043): memory 1: 1.039 / 1.051, z +0.3, 65%; memory 13: 1.039 / 1.033, z +0.3, 63%; full memory: 1.040 / 1.041, z -0.1, 56%
+  hot numbers, a new set every 52 draws, weight e^0.60 (chances moved 23.1%; chance 1.043): memory 1: 1.085 / 1.064, z +1.0, 80%; memory 13: 1.109 / 1.043, z +1.9, 85%; full memory: 1.124 / 1.002, z +1.9, 91%
+  repeat the last draw, always, weight e^0.15 (chances moved 4.8%; chance 1.043): memory 1: 1.057 / 1.041, z +0.6, 68%; memory 13: 1.089 / 1.057, z +0.7, 74%; full memory: 1.116 / 1.055, z +1.2, 71%
+  repeat the last draw, always, weight e^0.30 (chances moved 10.0%; chance 1.043): memory 1: 1.114 / 1.057, z +1.3, 82%; memory 13: 1.202 / 1.016, z +2.5, 94%; full memory: 1.275 / 1.025, z +3.2, 99%
+  repeat, then avoid, the last draw: turns of 26, weight e^0.25 (chances moved 7.8%; chance 1.043): memory 1: 1.071 / 1.030, z +0.6, 71%; memory 13: 1.064 / 1.048, z +0.4, 62%; full memory: 1.046 / 1.056, z -0.2, 35%
+  repeat, then avoid, the last draw: turns of 26, weight e^0.50 (chances moved 15.9%; chance 1.043): memory 1: 1.126 / 1.012, z +1.6, 97%; memory 13: 1.113 / 1.018, z +1.8, 99%; full memory: 1.064 / 1.051, z +0.3, 47%
+  repeat or avoid the last draw: random turns (mean 20 draws), weight e^0.25 (chances moved 7.8%; chance 1.043): memory 1: 1.066 / 1.046, z +0.5, 65%; memory 13: 1.068 / 1.052, z +0.8, 72%; full memory: 1.060 / 1.031, z -0.3, 40%
+  repeat or avoid the last draw: random turns (mean 20 draws), weight e^0.50 (chances moved 15.5%; chance 1.043): memory 1: 1.110 / 1.036, z +1.7, 90%; memory 13: 1.130 / 0.999, z +2.6, 97%; full memory: 1.072 / 1.046, z +0.6, 68%
+  repeat, then avoid, the last draw: turn about each draw, weight e^0.25 (chances moved 7.6%; chance 1.043): memory 1: 1.041 / 1.035, z -0.3, 38%; memory 13: 1.041 / 1.045, z -0.1, 49%; full memory: 1.070 / 1.045, z -0.2, 45%
+  repeat, then avoid, the last draw: turn about each draw, weight e^0.50 (chances moved 15.1%; chance 1.043): memory 1: 1.080 / 1.010, z -1.5, 13%; memory 13: 1.040 / 1.042, z -0.4, 37%; full memory: 1.067 / 1.051, z -0.1, 45%
+  follow, then shun, the recently drawn: turns of 26, weight e^0.06 (chances moved 5.2%; chance 1.043): memory 1: 1.052 / 1.032, z +0.6, 64%; memory 13: 1.036 / 1.043, z +0.1, 50%; full memory: 1.054 / 1.050, z -0.3, 34%
+  follow, then shun, the recently drawn: turns of 26, weight e^0.12 (chances moved 10.5%; chance 1.043): memory 1: 1.053 / 1.041, z +0.8, 75%; memory 13: 1.045 / 1.029, z +0.8, 76%; full memory: 1.071 / 1.050, z -0.3, 40%
+THE DIRECT FIRST-ORDER COMPARATOR (scratch only; Powerball main sizes; 40 histories a world; the same histories for all four; top / worst hits a draw; for the memories also the share of origins with the strength above nought)
+  "fair" (weight e^0.0; chance 1.400): direct: 1.395 / 1.409; memory 1: 1.407 / 1.404 (40%); memory 13: 1.397 / 1.402 (36%); full memory: 1.404 / 1.399 (32%)
+  "hot numbers, fixed" (weight e^0.3; chance 1.400): direct: 1.532 / 1.352; memory 1: 1.429 / 1.419 (62%); memory 13: 1.459 / 1.388 (75%); full memory: 1.509 / 1.377 (75%)
+  "repeat the last draw, always" (weight e^0.3; chance 1.400): direct: 1.690 / 1.323; memory 1: 1.506 / 1.406 (82%); memory 13: 1.612 / 1.347 (97%); full memory: 1.688 / 1.323 (100%)
+  "repeat, then avoid, the last draw: turns of 26" (weight e^0.5; chance 1.400): direct: 1.424 / 1.400; memory 1: 1.501 / 1.358 (96%); memory 13: 1.484 / 1.341 (99%); full memory: 1.429 / 1.394 (50%)
+  "repeat, then avoid, the last draw: turn about each draw" (weight e^0.5; chance 1.400): direct: 1.408 / 1.399; memory 1: 1.460 / 1.307 (2%); memory 13: 1.406 / 1.406 (38%); full memory: 1.419 / 1.391 (39%)
+COST (this workspace; one forecast of one barrel at full length)
+  Powerball main: route 1 0.008 s, route 2 0.006 s
+  Powerball ball: route 1 0.005 s, route 2 0.006 s
+  Oz Lotto main: route 1 0.005 s, route 2 0.003 s
