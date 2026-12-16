@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 17 December 2026, 00:30 (entries 1116 to 1255: seven families released on 14 December; E_73 and
+**Last updated:** 17 December 2026, 00:37 (entries 1116 to 1256: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 on 17 December; four trees at
 100 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -131,13 +131,13 @@ E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December
   (SHA-256 `e75941f8e834b5ac8487d57523bebd3b5b9d486bc88ae0cf34acdd0da915d46c`) and its blurb beside it
   (SHA-256 `77f3a219ca03d09724d22051171361541584a829409f4caf507ec6328bdd48b1`).
   H-1 v116 (entry 1245) and earlier are history.
-- **For the reviewer: H-2 v106, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1244):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v106_20261216.md`
-  (SHA-256 `91255a28290f9eccd05865715fdd0b901672a923a5f7f27595b6644f7e04a0b1`) and its blurb beside it
-  (SHA-256 `42606f2c8b808250e6e290a78257843e5127fe5d2f7d6a8174b6a58f59b27f74`). H-2 v105 (entry 1241) and earlier
-  are history. **With Claude's addendum** `exchange/Claude_Addendum_To_H2_v106_20261216.md` (entry 1247), for
-  the new reviewer chat that took over when the previous one ended (20:33).
+- **For the reviewer: H-2 v107, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1256; it takes in Claude's addendum to H-2 v106):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v107_20261217.md`
+  (SHA-256 `b891144fccf5affc39a0e580aa54c8097cc7cdff39d28746a8dea152671d7608`) and its blurb beside it
+  (SHA-256 `948b16cb5fe05dbc567aadb5a0b3481f05edd0ca8ebf20360bf3b26301ffc91a`). H-2 v106 with Claude's addendum
+  (entries 1244, 1247) and earlier are history. Read the reviewer's "executed" figures as its section 6CD.5 says
+  (entry 1256).
 
 ## Reviewer status
 
@@ -168,4 +168,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1256; RAT-185; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1257; RAT-185; task T052. The decision log's last entry is the authority.

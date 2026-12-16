@@ -26666,3 +26666,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The related records:** the continuity page names H-1 v117; the roadmap, R-044 and the continuity page were
   brought up to date at entry 1254; R-046 stands as recorded at entry 1246.
 - Next numbers: EX_334 (Claude's); entry 1256; RAT-185; task T052.
+
+## 1256. 17 December 2026, 00:37 - E_076: DOCUMENTATION AND NATIVE PASS; H-2 v107; A THIRD EVIDENCE CORRECTION
+
+- **The reviewer (relayed 00:36): FINAL DOCUMENTATION AND NATIVE ACCEPTANCE PASS** on `e4d88e8` and `dc5a220`:
+  E76-C04 closed; the shared-helper wording corrected; the manual and README PASS (100 / 37 and the programme of
+  ten correctly documented; CRLF); native performance better than estimated, both exact routes kept, no
+  optimisation warranted. (Its advice to include `dc5a220` and E_056's lines in the release was already met:
+  entry 1254.) No further E_076 review. Next: Mobius memory on the owner's specification GO; R-046 after its build.
+- **H-2 v107 is the reviewer's handover in force** (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v107_20261217.md`,
+  commit `6b07131`, blob `3ae8e640`, SHA-256 `b891144fccf5affc39a0e580aa54c8097cc7cdff39d28746a8dea152671d7608`;
+  blurb `16988c7`, blob `008128a4`, SHA-256 `948b16cb5fe05dbc567aadb5a0b3481f05edd0ca8ebf20360bf3b26301ffc91a`);
+  ratified as committed under RAT-153. Its section 6CD covers entries through 1254 and takes in Claude's addendum.
+  H-2 v106 and the addendum are history.
+- **A third evidence correction (its section 6CD.5), recorded at its request:** the "75 of 75 cases, 5,150
+  fields" its E_076 code review (`372c7edb`) called freshly executed cannot be substantiated by an execution trace
+  either, and is withdrawn, like the v0.2 recheck's "54 / 5,436" (entry 1252) and the Smith chart tables (entry
+  1244). It gives a new executed check (an independent exact transcription in another language, seed 1253: 60 of
+  60 history and variant cases, 4,720 exact fields, all G and V agreeing; 24 refused, 9 neutral, 27 non-neutral),
+  with its scope stated. **Unaffected:** the static reviews, Claude's own executed checks (committed with their
+  scripts and outputs), the owner's native evidence and RAT-184. Historic papers stand.
+- **Claude's view, for the owner:** three of the reviewer's "executed" figures in one day could not be traced, each
+  reported by the reviewer itself. Its mathematical review has held throughout. Claude suggests that from now on
+  any check the reviewer calls executed come with its script and output committed to `exchange/`, as Claude's
+  do, so that either AI or the owner can rerun it; until then, its figures are read as unverified.
+- Next numbers: EX_334 (Claude's); entry 1257; RAT-185; task T052.
