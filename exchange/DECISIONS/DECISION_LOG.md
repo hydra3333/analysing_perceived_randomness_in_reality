@@ -26029,3 +26029,45 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   E_56). It is design and statistical work: by the model rule Claude asks for Fable (High) and holds until the
   owner's go on it.
 - Next numbers: EX_334 (Claude's); entry 1232; RAT-182; task T052.
+
+## 1232. 16 December 2026, 16:37 - E_56 (IDEA 3, THE FORTUNES OF SIMPLE PREDICTORS): SPECIFICATION v0.1; H-2 v103
+
+- **The owner (16:16, after switching the model): "ok go e56".** Written on Fable (High).
+- **The reviewer's H-2 v103** (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v103_20261216.md`, commit `9506d8c`,
+  blob `2de75e7a`, SHA-256 `5358a2986c4851f3667b85f5a90f3f07aa0608c32a6c900de3b0d514e4beac51`; its blurb, commit
+  `f2c8a11`, blob `898fbd16`, SHA-256 `ef60c92af3d5a43b8464ba992d22f761b1f3cd31f0a3c1af698e573f06c9b60d`; hashes
+  computed by Claude): through entry 1230; in force. Its section 6BZ.5 restates the agreed form of idea 3 and adds:
+  independent final arithmetic in the second route (the E75-B01 lesson); no claim that every momentum or adversary
+  effect is invisible to fixed-sign methods. Both taken into v0.1.
+- **E_56 v0.1** (`exchange/Claude_E56_Method_Specification_v0_1_20261216.md`, commit `5b895de`, blob `11819dc3`,
+  SHA-256 `7a06b91a7714a8304951395032a6c9d69736bfbca7c979b555e92e01f6209bd6`; scratch
+  `exchange/CLAUDE_WEB_TOOLS/e56/scratch_e56_fortunes.py`, blob `eab4c859`; its output
+  `scratch_e56_outputs_v0_1_20261216.txt`, blob `307f1169`). Family `E_056` proposed, minimum 104, three variants
+  `FORTUNES_MEMORY1_V1` (lambda 0), `FORTUNES_MEMORY13_V1` (12/13), `FORTUNES_FULL_MEMORY_V1` (1, the first-order
+  reference):
+  - three rules on spans that share no draw: LAST (in draw t-1), RECENT (count in draws t-13 to t-2), LONG (count
+    in draws 1 to t-14); each centred and scaled, `s = (n r - R) / sqrt(k (n-k) Q / (n (n-1)))`, silent where
+    Q = 0; success `a_m(t)` the sum of s over draw t (fair mean 0, variance 1);
+  - fortune `L_m(t+1) = lambda L_m(t) + a_m(t)`, updated only after draw t is scored; feature
+    `f_t(j) = sum over m of L_m(t) s_m(j, t)`; `G = sum of f_t over D_t`, `V = c sum of f_t^2`, one strength
+    `kappa = G / V` of either sign; `score = kappa f_(T+1)`; floating point;
+  - route 1 carried draw to draw in plain Python; route 2 from the definition with numpy (cumulative counts, a
+    matrix of discounts, G as a quadratic form, V from the rules' cross-products, its own final arithmetic), and
+    the reviewer's identity of the squares required where lambda is not nought.
+- **Five differences for the owner (0A):** the identity; the panel (three disjoint spans, not turn 1's four
+  overlapping rules; age left out); the memories (1, 13 and all, not 13, 26 or 52); the first-order reference is
+  the full-memory variant; one shared strength.
+- **Invented draws:** fair hits at chance (one row two standard errors high, at chance again with 1,500
+  histories); the routes within 1.5e-13; a whole forecast by hand for all three variants (full memory: scores
+  1/32, 5/32, -1/16 three times). Fixed effects showed most in the full memory (hot numbers at 10% of chance
+  moved: 1.430, 1.462, 1.515 hits against 1.400); spells of 26 draws in the short memories and hardly in the full
+  one (1.481, 1.502, 1.424 at 16%); a turn-about at every draw only in memory 1, as a negative strength (1.461).
+  **A finding worth keeping:** under fair draws G has mean exactly nought, but G / sqrt(V) for the full memory
+  leans below nought (mean -0.23 to -0.31; a unit-root statistic's form), so that ratio is descriptive only.
+- **A slip of Claude's, put right at once:** the first push of the paper (`544f871`) went out before three
+  corrections to its own summary sentences had been applied (an edit step failed and the chain went on); the
+  corrected paper is `5b895de`. The habit of entry 1215 (look at a chain's result before the next push) was not
+  kept; the commands now stop at the first error.
+- **Next:** the reviewer's review of v0.1; then the owner's ratification (RAT-182) with the five differences; then
+  a separate build GO (Opus). 96 methods in 36 families once installed.
+- Next numbers: EX_334 (Claude's); entry 1233; RAT-182; task T052.

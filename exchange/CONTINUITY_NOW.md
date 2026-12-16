@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 16:30 (entries 1116 to 1231: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 17:25 (entries 1116 to 1232: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74 and E_75 released on 16 December; four trees at 93 methods; a new Claude
 chat took over from H-1 v107 at entry 1181).
 
@@ -29,7 +29,8 @@ chat took over from H-1 v107 at entry 1181).
   circulation with the last hand-on left out, its vortex, and the circulation with it included, by your decision
   of 16 December), reviewed, and released into all four trees as `RELEASE_3900X_20261216_154756` with its manual
   and README lines (entry 1229): **93 methods in 35 families.** **Idea 3 (the fortunes of simple predictors, E_56):
-  your GO for its specification (16:14, entry 1231); Claude writes v0.1 on Fable.** The papers:
+  specification v0.1 written (entry 1232; `exchange/Claude_E56_Method_Specification_v0_1_20261216.md`) and with
+  the reviewer; then your ratification (RAT-182, five differences), then a separate build GO.** The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
@@ -71,7 +72,7 @@ chat took over from H-1 v107 at entry 1181).
 
 | What | Where it is kept |
 |---|---|
-| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (93 methods in 35 families after 16 December; E_73, E_40 and R-040 done; the R-040 programme, R-044, ideas 1 and 2 released, idea 3 next on the owner's GO)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
+| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (93 methods in 35 families after 16 December; E_73, E_40 and R-040 done; the R-040 programme, R-044, ideas 1 and 2 released, idea 3, E_56, specified at v0.1 and with the reviewer)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
 | Stage 6's discussions: future method priorities (the draft `doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md`, read only now); the two AIs' roles and a reversal trial (entry 292; the reviewer's new-method workflow of 30 November); minimal coding-practice improvements (entry 299) | `exchange/OWNER_REMINDERS.md`; the roadmap's stage 6; H-1 v98 section 8 |
 | **Chosen (entry 1179): E_73 then E_40** (both released 15 December; notes: `exchange/Claude_E73_E40_Selection_Notes_20261215.md`), then R-040 (done; its programme R-044 is worked ahead of these, entry 1211). The research candidates kept for later (E_62 with its link to E_73, E_66, E_69, E_64, E_43, E_25, E_49, E_36, E_39, E_37's shortlist items 4 and 5, E_20's long-lag form, E_34, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
@@ -105,16 +106,16 @@ chat took over from H-1 v107 at entry 1181).
   (SHA-256 `525b3e2ae3e2b510c7612aeccedb7d7df6419cc234d03955b06f7e7de2eecb6e`) and its blurb beside it
   (SHA-256 `677a8e69cfba064a817e4c7018ed060058bd16823f2ef9eab67652ed91be8022`).
   H-1 v113 (entry 1225) and earlier are history.
-- **For the reviewer: H-2 v102, or its later one when published** (written by the new reviewer chat that took
-  over on 16 December; ratified as committed under RAT-153; recorded by Claude in entry 1221):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v102_20261216.md`
-  (SHA-256 `be83300aa3712ec47e273e19afc5d2536810a0cb29c23f017582981699e33bf2`) and its blurb beside it
-  (SHA-256 `3883b45875fdf6395dbe6df183afdaaa14bc5d77ae77c73582d0d9fc687119ce`). H-2 v101 with Claude's addendum
-  (entry 1219) and earlier are history.
+- **For the reviewer: H-2 v103, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1232):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v103_20261216.md`
+  (SHA-256 `5358a2986c4851f3667b85f5a90f3f07aa0608c32a6c900de3b0d514e4beac51`) and its blurb beside it
+  (SHA-256 `ef60c92af3d5a43b8464ba992d22f761b1f3cd31f0a3c1af698e573f06c9b60d`). H-2 v102 (entry 1221) and earlier
+  are history.
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v102 at this writing; a new reviewer chat took over on 16 December).
+- A ChatGPT chat working from its own H-2 (v103 at this writing; a new reviewer chat took over on 16 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,
@@ -141,4 +142,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1232; RAT-182; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1233; RAT-182; task T052. The decision log's last entry is the authority.
