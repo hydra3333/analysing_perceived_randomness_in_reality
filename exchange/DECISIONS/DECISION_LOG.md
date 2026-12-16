@@ -26181,3 +26181,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's code review of `38405fc`; then, on the owner's separate GO, DEV's native run and the
   release, with the manual's Appendix B and DEV's README lines for E_056 (97 methods in 36 families). H-1 v115 now.
 - Next numbers: EX_334 (Claude's); entry 1236; RAT-183; task T052.
+
+## 1236. 16 December 2026, 17:49 - H-1 v115 (SECTION 6Q: E_56 SPECIFIED, RATIFIED AND BUILT)
+
+- **Asked for by the owner (17:27, "... then update handover"), written on Opus:**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v115.md` (commit `cff266a`, blob `95b698ea`, SHA-256
+  `a1fd5febd4d92b8154eb68e34d4491b7648706560cf70732b8f6b07b0bcf35a9`) and its introductory blurb (blob `4967e1f3`,
+  SHA-256 `821a1b6bb28514ef12ea2ebe020bd1c45dd4558ab9d559360d971ca5c11ba8ce`); built from H-1 v114 by named
+  replacements (`exchange/CLAUDE_WEB_TOOLS/h1v115/build_h1v115.py`). **Status: RATIFIED under RAT-153** as committed.
+- **What changed:** a new section 6Q (entries 1231 to 1235: E_56 v0.1 to v0.3, the reviewer's review and
+  confirmation, the owner's question and option (b), RAT-182 and E_056 as built and checked, how the process
+  went); section 1 (H-2 v103 in force; E_56's specification findings closed, its code review awaited); section 7
+  (DEV's source at 97 methods in 36 families, the installed trees at 93 in 35; E_56's papers; the handovers);
+  section 8, item 0 (the code review, then the owner's separate GO for the DEV run and release, with the expected
+  counts and the manual's lines; Thursday's check); section 9's numbers. Nothing else changed.
+- Next numbers: EX_334 (Claude's); entry 1237; RAT-183; task T052.
