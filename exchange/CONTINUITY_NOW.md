@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 20:29 (entries 1116 to 1246: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 20:35 (entries 1116 to 1247: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December; four trees at 97 methods; a new
 Claude chat took over from H-1 v107 at entry 1181).
 
@@ -44,8 +44,9 @@ Claude chat took over from H-1 v107 at entry 1181).
   three variants at its specification (memories 26 and 52, a linear control at 52). You gave the GO for idea
   4's specification (reflection memory): written as E_76 v0.1
   (`exchange/Claude_E76_Method_Specification_v0_1_20261216.md`, entry 1244; three variants: the last 2 draws,
-  the last 8, the whole history), with the reviewer for review; then your ratification, then a separate build
-  GO.** **Your phase space and Hilbert space question (R-046, entry 1246):** a joint discussion like the Smith
+  the last 8, the whole history): the reviewer's CONDITIONAL PASS (entry 1247; one blocker, E76-B01, in the
+  second route's refusal), so v0.2 is next (Claude, on Fable), then the reviewer's recheck, your ratification and
+  a separate build GO.** **Your phase space and Hilbert space question (R-046, entry 1246):** a joint discussion like the Smith
   chart's, to be raised after Mobius memory has been built. The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
@@ -127,7 +128,8 @@ Claude chat took over from H-1 v107 at entry 1181).
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v106_20261216.md`
   (SHA-256 `91255a28290f9eccd05865715fdd0b901672a923a5f7f27595b6644f7e04a0b1`) and its blurb beside it
   (SHA-256 `42606f2c8b808250e6e290a78257843e5127fe5d2f7d6a8174b6a58f59b27f74`). H-2 v105 (entry 1241) and earlier
-  are history. (H-1 v115 still names v103: a slip of Claude's, entry 1237.)
+  are history. **With Claude's addendum** `exchange/Claude_Addendum_To_H2_v106_20261216.md` (entry 1247), for
+  the new reviewer chat that took over when the previous one ended (20:33).
 
 ## Reviewer status
 
@@ -158,4 +160,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1247; RAT-184; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1248; RAT-184; task T052. The decision log's last entry is the authority.

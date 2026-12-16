@@ -26452,3 +26452,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (discussion only) on what phase-space and Hilbert-space mathematics could add, **to be raised once Mobius
   memory (idea 5) has been built** (Claude raises it then; nothing before). The programme's order is unchanged.
 - Next numbers: EX_334 (Claude's); entry 1247; RAT-184; task T052.
+
+## 1247. 16 December 2026, 20:34 - E_76 v0.1: THE REVIEWER'S CONDITIONAL PASS (E76-B01); A NEW REVIEWER CHAT; ADDENDUM
+
+- **The reviewer's review of E_76 v0.1** (`exchange/ChatGPT_E76_Specification_v0_1_Review_20261216.md`, commit
+  `973fe88`, blob `a5de9eda`, SHA-256 `e0d4cba883e32b66e389e017d264a52d1d5bff8d85f6eb65b2a3805870aeadb9`):
+  **CONDITIONAL PASS**; the variants, the exact main route ("strongly agree"), the compact second route and the
+  identity supported; all six differences supported with qualifications. **E76-B01 (blocking):** route 2's
+  refusal `V <= 0` cannot tell an exactly zero field from cancellation noise; executed counterexample, 104
+  identical draws in each real barrel: every field exactly nought, but route 2 gives V of 1e-30 to 1e-23 and
+  finite non-neutral scores in all nine cases. Route 1 is not at fault. **C01** (the E_75 comparison is with
+  `ARROW_CIRCULATION_V1`; reversal negates the raw field, not necessarily the fitted scores; one-ball wording),
+  **C02** (the trace's exact expectation `(1 - 2/(n-1))^m`; "strongly mixed by this diagnostic"; claims limited
+  to the worlds tested), **C03** (own-law worlds scale per origin; scratch ties are not the engine's; per-label
+  tolerance; one planted fault re-described). Its own executed checks agree with Claude's (toy C exactly; 3,384
+  prefix comparisons within tolerance). It asks for v0.2 with focused B01 evidence. **Claude's first reading:
+  B01 is right** (a float route cannot see an exact nought); v0.2 is design work, on Fable.
+- **The reviewer chat ended while working (the owner, 20:33);** a new one takes over on H-2 v106 and its blurb
+  with **Claude's addendum** `exchange/Claude_Addendum_To_H2_v106_20261216.md` (commit `a56db95`, blob
+  `b0740586`, SHA-256 `441a92318adb674b34901aafa2331cbe1cc4780f46935784accf2a5608ea9e91`): entries 1244 to 1247,
+  E_76 v0.1 and this review, R-046. The owner may add the previous chat's last message as his own addendum.
+- Next numbers: EX_334 (Claude's); entry 1248; RAT-184; task T052.
