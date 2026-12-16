@@ -26071,3 +26071,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's review of v0.1; then the owner's ratification (RAT-182) with the five differences; then
   a separate build GO (Opus). 96 methods in 36 families once installed.
 - Next numbers: EX_334 (Claude's); entry 1233; RAT-182; task T052.
+
+## 1233. 16 December 2026, 17:06 - E_56 v0.1 REVIEWED (CONDITIONAL PASS); v0.2 ANSWERS E56-B01 AND C01 TO C03
+
+- **The reviewer's review of v0.1** (`exchange/ChatGPT_E56_Specification_v0_1_Review_20261216.md`, commit
+  `9106b40`, blob `e6cd7bbd`, SHA-256 `9225f67912fc8428ccb1d504b6f82b5c0ad800ac912f9182ea75c3d54ea941c2`; read in
+  full): **CONDITIONAL PASS; all three algorithms PASS;** the three variants, the panel and the memories
+  retained; differences 1, 2, 3 and 5 agreed, 4 to be amended. Its own execution: 18 full calculations, 4,572
+  prefix identities, 48 enumerated rule-origins, known answer A's fractions, the proof that V > 0 for a real
+  barrel, and 400 fair histories a barrel confirming the full memory's leaning ratio (-0.28, -0.26, -0.17).
+  - **E56-B01, accepted:** the full-memory variant is the same second-order mechanism with lambda 1, not a pure
+    first-order reference: its sign comes from G and can turn its running totals round (its toy: n 5, k 1, draws
+    0 0 1 0: totals 1 and 3/2, G -11/4, V 55/8, number 0 scored worst; reproduced exactly by Claude). Remedy:
+    keep all three variants; call it a non-fading comparator; add a direct first-order comparator in the scratch
+    only, `b_m(t)` the mean earlier success of rule m and `h_t = sum of b_m s_m`; no fourth variant.
+  - **C01 to C03, accepted:** what independence of the rules means; rules can coincide by accident; G is a sum of
+    lag products, not a centred autocovariance; "can" and "may"; the ratio is of the unit-root type, an
+    observation and not a theorem; one convention for the identity's tolerance and a fault the identity itself
+    must catch; V = 0 named for what it is; "nothing was tuned" said accurately.
+- **The owner (16:59)**, after a discussion of his own with the reviewer, noted its remark that TOP lists
+  persistently below chance and WORST lists above would be a valuable inverse-predictive finding which the
+  existing evaluation is built to show. Claude agrees, and added that E_56 already fits its own direction.
+  He switched the model to Fable for this revision.
+- **E_56 v0.2** (`exchange/Claude_E56_Method_Specification_v0_2_20261216.md`, commit `b40545b`, blob `621bce2e`,
+  SHA-256 `5aa05e55bb9f7fa9183e68958f3257b8b58afd8ef1af272f7879edac4ff6874b`; scratch
+  `exchange/CLAUDE_WEB_TOOLS/e56/scratch_e56_fortunes_v0_2.py`, blob `7157b439`; its output, blob `bd098dec`):
+  **no formula, setting or variant changed; every line of v0.1's output printed again unchanged** (timings
+  apart). New: known answer G (the reviewer's toy) and the section "direct". On the same invented histories
+  (Powerball main sizes, chance 1.400; direct, memory 1, memory 13, full memory): fixed hot numbers 1.532, 1.429,
+  1.459, 1.509; repeat the last draw always 1.690, 1.506, 1.612, 1.688; repeat then avoid in turns of 26: 1.424,
+  1.501, 1.484, 1.429; turn about each draw 1.408, 1.460 (fading), 1.406, 1.419; fair 1.395, 1.407, 1.397, 1.404.
+- **Difference 4 as amended, for the owner:** the full memory kept as a non-fading comparator and the direct
+  first-order comparator in the scratch only (option (a), recommended by both AIs); option (b), also to install
+  the direct comparator as a fourth variant, is his to choose.
+- **Next:** the reviewer's focused recheck; then the owner's ratification (RAT-182) with the five differences;
+  then a separate build GO (Opus).
+- Next numbers: EX_334 (Claude's); entry 1234; RAT-182; task T052.

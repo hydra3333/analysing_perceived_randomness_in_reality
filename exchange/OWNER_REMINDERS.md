@@ -1111,7 +1111,7 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
    **DONE: E_075 (three variants: the last hand-on left out, its vortex, and the last hand-on included, by the
    owner's decision of 16 December) released into all four trees (entry 1229).**
 3. **The fortunes of simple predictors** (Claude's; a realisation of E_56): follow or fade a predictor's run.
-   **E_56: v0.1 with the reviewer (entry 1232).**
+   **E_56: v0.2 with the reviewer for its focused recheck (entry 1233).**
 4. **Reflection memory** (the reviewer's): ordered products of reflections; the last two, a middle length, all.
 5. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
 6. **Growing surface** (Claude's): the squared local slope of the counts on the ring, with its linear reference.
