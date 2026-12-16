@@ -1141,4 +1141,7 @@ Turn 3 (the reviewer): `exchange/ChatGPT_Smith_Chart_Joint_Discussion_Turn_3_202
 corrections of turn 2 accepted. Turn 4 (Claude's draft joint recommendation):
 `exchange/Claude_Smith_Chart_Joint_Recommendation_Draft_v0_1_20261216.md`.
 
-Status: OPEN (the reviewer confirms or amends the draft; then the owner decides A to C).
+The reviewer's PASS (`exchange/ChatGPT_Smith_Chart_Joint_Recommendation_Confirmation_20261216.md`); the final
+joint recommendation: `exchange/Smith_Chart_Joint_Recommendation_v0_2_20261216.md`.
+
+Status: OPEN (the owner decides A to C; both AIs recommend A(i), B(i), C).

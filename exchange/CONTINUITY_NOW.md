@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 19:47 (entries 1116 to 1241: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 19:51 (entries 1116 to 1242: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December; four trees at 97 methods; a new
 Claude chat took over from H-1 v107 at entry 1181).
 
@@ -38,9 +38,9 @@ Claude chat took over from H-1 v107 at entry 1181).
   (R-045, entry 1240): a joint discussion, turn 1 the reviewer's, turn 2 Claude's
   (`exchange/Claude_Smith_Chart_Joint_Discussion_Turn_2_20261216.md`): one new family supported in a sharper
   form (a "Mobius memory"), a second idea declined, place suggested after reflection memory. The reviewer's
-  turn 3 agrees (entry 1241); Claude's draft joint recommendation
-  (`exchange/Claude_Smith_Chart_Joint_Recommendation_Draft_v0_1_20261216.md`) is with the reviewer, then comes
-  to you for decisions A to C. Nothing changes until you decide.** The papers:
+  turn 3 agrees (entry 1241); the reviewer passed Claude's draft (entry 1242). **The final joint recommendation,
+  `exchange/Smith_Chart_Joint_Recommendation_v0_2_20261216.md`, awaits your decisions A to C** (both AIs
+  recommend A(i), B(i), C). Nothing changes until you decide.** The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
@@ -152,4 +152,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1242; RAT-183; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1243; RAT-183; task T052. The decision log's last entry is the authority.

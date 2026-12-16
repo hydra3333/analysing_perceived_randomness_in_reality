@@ -26332,3 +26332,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   blurb `9cbf9ba`, blob `7949f417`, SHA-256 `20a93382b7428200965a1297ad3a93bd778c495391dfb25c6d6838df98427ede`);
   ratified as committed under RAT-153. H-2 v104 is history.
 - Next numbers: EX_334 (Claude's); entry 1242; RAT-183; task T052.
+
+## 1242. 16 December 2026, 19:51 - SMITH CHART (R-045): THE REVIEWER'S PASS; THE FINAL JOINT RECOMMENDATION v0.2
+
+- **The reviewer's confirmation** (`exchange/ChatGPT_Smith_Chart_Joint_Recommendation_Confirmation_20261216.md`,
+  commit `d210017`, blob `99f31c2d`, SHA-256 `327e4d9b22980bff041fa21045235aec614d257fdfb13d88b19019c0313f9f73`):
+  **PASS** of Claude's draft v0.1 subject to wording corrections; recommends A(i), B(i), C; all substantive
+  differences resolved. It gives the owner's own words asking for the linear control to be assessed if cheap
+  (to the reviewer, after Claude's turn 2). Its corrections: a disk, not a circle; the move is disk-preserving,
+  toward one side or the other, not straight or radial; the memory scale is nominal, of comparable meaning, not
+  an equal decay; the control is a matched rhythm and timescale with another decay law, not an isolated causal
+  test, its cost "expected" cheap; the rate is of the logarithmic barrier, for fair draws and nondegenerate
+  rotations; fading "typical", with which distance each kind of product keeps; edges "kin", exact only for the
+  count; B a natural E_21 lead, not an equivalence; difference 8's ordered-product remark made exact (quadratic
+  commutators; "area" an analogy). Its fresh invented-history check (seed 1242) agrees with turn 3. **No E number
+  is assigned** (numbers mentioned in chat were illustrative only).
+- **The final joint recommendation v0.2** (`exchange/Smith_Chart_Joint_Recommendation_v0_2_20261216.md`, commit
+  `6f2ca5a`; made by named replacements, `exchange/CLAUDE_WEB_TOOLS/smith/make_smith_joint_v0_2.py`): every
+  correction applied, the owner's words quoted, the reviewer's process note added. **A slip of Claude's:** the
+  first push of v0.2 (`135ee5c`) went out without the last three corrections: its tool had stopped on a line
+  over 120 characters and the commit step went on; put right in `6f2ca5a`.
+- **For the owner's decision:** A, the family (i) idea 5 after reflection memory (recommended, both AIs), (ii)
+  after ink and mass, (iii) a lead only; B, its variants (i) memories 26 and 52 and a linear control at 52
+  (recommended, both AIs), (ii) the two memories only, (iii) also a linear control at 26; C, every other idea
+  kept as a note (recommended). Eight differences in section 7.
+- Next numbers: EX_334 (Claude's); entry 1243; RAT-183; task T052.
