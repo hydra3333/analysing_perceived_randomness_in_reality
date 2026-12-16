@@ -26545,3 +26545,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   equivalent-mutant plants dropped and the per-origin and exact G and V checks named; the time a tree
   approximate); no algorithm changed; tool `exchange/CLAUDE_WEB_TOOLS/e76/make_e76_v0_3.py`.
 - Next numbers: EX_334 (Claude's); entry 1251; RAT-185; task T052.
+
+## 1251. 16 December 2026, 23:33 - E_076 BUILT (RAT-184): THREE VARIANTS, BOTH ROUTES EXACT; FOR THE REVIEWER
+
+- **Built on Opus on the owner's GO (entry 1250), commit `2a08ac8`:** `a_p_r_i_r_DEV/src/methods/E_076/`
+  (`__init__.py`; `core_v1.py`, blob `c7826316`, SHA-256
+  `b8c439ab37fd2a61072c2b8385de6c141e282009d84937326044fdf57012123c`, 435 lines; `variants.py`, blob `abf164f1`;
+  folders `REFLECT_LAST2_V1`, `REFLECT_LAST8_V1`, `REFLECT_WHOLE_V1`, each `method.py` and `VARIANT.json`);
+  `a_p_r_i_r_DEV/tests/test_research_method_E_076.py` (blob `02153537`, 28 tests); the planted-fault tool
+  `exchange/CLAUDE_WEB_TOOLS/e76/plant_e076_faults.py` (blob `55eb1637`).
+  - `VariantSettings(minimum_earlier_draws=104, length=2 | 8 | None)`; `METHOD_ID = 'E_76'`.
+  - Route 1: `reflection_scale`, `window_by_reflections` (forward and backward vectors), `whole_by_reflections`
+    (`M = den^e R` on the left, the row and column identity); `_scores_route_1`, one correctly rounded division.
+  - Route 2: `window_by_overlaps` (P, Q, w over `n K^m`), `whole_by_transpose` (S on the right, actual sums, G and
+    V as fractions); its own scoring and exact `V = 0` refusal. `verify` demands equal floats, +0.0 included.
+- **Checks (cloud, invented draws):** known answers A to J exactly (raw fields as fractions; the direction of the
+  product tested there); fields at every origin, G and V and the scores equal between the routes at every prefix of
+  toy barrels and of the three real barrels; degenerate histories (the reviewer's counterexample refused by both
+  routes in every real barrel); the floating compact form within its tolerance; the properties of 2.2; no leakage;
+  a fault held in route 1's scoring refused by verify; the minimum; verify's refusals; the template's interface
+  check. Equal to the ratified scratch's scores at full length in all three barrels and variants. **24 planted
+  faults, 24 caught, none broken** (each compiled first; the two equivalent mutants not planted). The engine finds
+  **100 variants in 37 families, none refused**, and loads all three. pyflakes clean; file form clean (the
+  VARIANT.json descriptions run over 120 characters, as every family's do). **The whole suite: 1,540 tests OK, 5
+  skipped (870 s).**
+- **Cost (cloud, one forecast at full invented length, route 1 + route 2):** Powerball main last 2 0.011 + 0.004 s,
+  last 8 0.052 + 0.018 s, whole 0.302 + 0.518 s; the Powerball whole 0.068 + 0.141 s; Oz Lotto whole 0.152 + 0.269 s.
+  As the ratified figures.
+- **Next:** the reviewer's code review of `2a08ac8`; then, on the owner's separate GO, his DEV run (expect 100
+  methods, E_076's three variants "not in the last record: worked as usual", no REBUILD; Powerball 3 x 349 = 1047
+  forecasts and 3 x 348 = 1044 scores, Oz Lotto 3 x 137 = 411 and 3 x 136 = 408; the whole-history variant the
+  slowest method); then the release with the manual's and README's lines for E_076 and E_056's waiting lines.
+- Next numbers: EX_334 (Claude's); entry 1252; RAT-185; task T052.
