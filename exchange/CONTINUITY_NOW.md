@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 18:00 (entries 1116 to 1234: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 19:20 (entries 1116 to 1235: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74 and E_75 released on 16 December; four trees at 93 methods; a new Claude
 chat took over from H-1 v107 at entry 1181).
 
@@ -29,10 +29,10 @@ chat took over from H-1 v107 at entry 1181).
   circulation with the last hand-on left out, its vortex, and the circulation with it included, by your decision
   of 16 December), reviewed, and released into all four trees as `RELEASE_3900X_20261216_154756` with its manual
   and README lines (entry 1229): **93 methods in 35 families.** **Idea 3 (the fortunes of simple predictors, E_56):
-  specification v0.3 (entry 1234; `exchange/Claude_E56_Method_Specification_v0_3_20261216.md`) answers the
-  reviewer's CONDITIONAL PASS of v0.1 and adds, by your decision, a fourth variant (the direct first-order
-  control); it is with the reviewer for a focused recheck; then your ratification (RAT-182, five differences),
-  then a separate build GO; 97 methods in 36 families once installed.** The papers:
+  ratified (RAT-182; `doc/Predictive_Randomness_E56_Method_Specification_v0_4.md`) and built in DEV as E_056
+  (commit `38405fc`, entry 1235): four variants (memories of 1 draw, 13 draws and everything, and, by your
+  decision, the direct first-order control). With the reviewer for its code review; then, on your separate GO,
+  your DEV run and the release (97 methods in 36 families).** The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's
@@ -74,7 +74,7 @@ chat took over from H-1 v107 at entry 1181).
 
 | What | Where it is kept |
 |---|---|
-| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (93 methods in 35 families after 16 December; E_73, E_40 and R-040 done; the R-040 programme, R-044, ideas 1 and 2 released, idea 3, E_56, specified at v0.3 (four variants) and with the reviewer)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
+| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (93 methods in 35 families after 16 December; E_73, E_40 and R-040 done; the R-040 programme, R-044, ideas 1 and 2 released, idea 3, E_56, ratified and built in DEV, four variants, with the reviewer for code review)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
 | Stage 6's discussions: future method priorities (the draft `doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md`, read only now); the two AIs' roles and a reversal trial (entry 292; the reviewer's new-method workflow of 30 November); minimal coding-practice improvements (entry 299) | `exchange/OWNER_REMINDERS.md`; the roadmap's stage 6; H-1 v98 section 8 |
 | **Chosen (entry 1179): E_73 then E_40** (both released 15 December; notes: `exchange/Claude_E73_E40_Selection_Notes_20261215.md`), then R-040 (done; its programme R-044 is worked ahead of these, entry 1211). The research candidates kept for later (E_62 with its link to E_73, E_66, E_69, E_64, E_43, E_25, E_49, E_36, E_39, E_37's shortlist items 4 and 5, E_20's long-lag form, E_34, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
@@ -144,4 +144,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1235; RAT-182; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1236; RAT-183; task T052. The decision log's last entry is the authority.

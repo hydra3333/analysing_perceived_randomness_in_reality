@@ -26139,3 +26139,45 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused recheck of v0.3; then the owner's ratification (RAT-182); then a separate build
   GO (Opus).
 - Next numbers: EX_334 (Claude's); entry 1235; RAT-182; task T052.
+
+## 1235. 16 December 2026, 17:48 - RAT-182: E_56 RATIFIED (v0.4) WITH ITS BUILD GO; E_056 BUILT IN DEV (OPUS)
+
+- **The reviewer's confirmation of v0.3** (`exchange/ChatGPT_E56_Specification_v0_3_Confirmation_20261216.md`,
+  commit `f3ec5ef`, blob `045a51a9`, SHA-256 `6c8ec93d539ddb01fe8572bc727b4d412682930aca3b5b9b3378e4f6608003fe`):
+  **FINAL PASS;** B01 and C01 to C03 closed; `FORTUNES_DIRECT_V1` PASS; the owner's option (b) supported without
+  reservation (its earlier scratch-only advice was economy of scope); all five differences agreed; four points of
+  wording polish for the ratified copy (no algorithm or test change); a compact neutral fixture for the direct
+  variant offered (n 4, k 2, draws {0,1}, {0,2}: every score +0.0, not refused), taken into the tests.
+- **The owner (17:27): "if you concur then go for build. then update handover."** Claude concurs. **RAT-182:** E_56
+  ratified with the five differences of its section 0A (identity `E_056`, four variants, minimum 104; three rules
+  on spans that share no draw; memories 1, 13 and all; both comparators installed, the non-fading full memory and
+  the direct first-order control; one shared strength for the three fortune variants), **and the build GO.**
+- **The ratified copy:** `doc/Predictive_Randomness_E56_Method_Specification_v0_4.md` (commit `21e4180`, blob
+  `5cabae84`, SHA-256 `c5d33eb8a31b38a29ce22ed6b06c0ad30361daa997cb76422aee9afed97e6302`): v0.3 with the status lines
+  and the reviewer's polish, by named replacements (`exchange/CLAUDE_WEB_TOOLS/e56/make_e56_v0_4.py`).
+- **Code `38405fc`** (on Opus): `a_p_r_i_r_DEV/src/methods/E_056/` (`__init__.py`, `core_v1.py` blob `7e4d0c81`,
+  `variants.py` blob `17e68c32`, and four variant folders each with `method.py` and `VARIANT.json`), made from
+  the template; `a_p_r_i_r_DEV/tests/test_research_method_E_056.py` (blob `f93b4eb4`, 26 tests). Route 1
+  (`compute`): `_Spans` (rolling counts), `scaled_by_counts` (whole-number centring), `fortunes_by_counts` and
+  `direct_by_counts`, final arithmetic `_strength_scores` and `_direct_scores`. Route 2 (`verify`):
+  `rule_tables` (cumulative incidence), `_discounts` (the matrix of powers of lambda), `fortunes_by_definition`
+  (G as a quadratic form, V from the Gram matrices, the identity of the squares required for lambda above nought)
+  and `direct_by_definition`, with its own final arithmetic `_scores_by_strength` and inline direct scoring.
+  numpy and the standard library; no new dependency; nothing existing changed (entry 1119); no engine, updater,
+  reporting, installer or root file touched.
+- **Checks (cloud, invented draws only):** known answers A (all four variants) and G exact to 1e-15; the routes
+  within 1.4e-14 (fortunes) and 7.7e-15 (direct) of the largest score on full-length histories, and within the
+  tolerance at every prefix; route 1 against the ratified scratch within 6.2e-15. **25 planted faults, all caught,
+  none broken** (`exchange/CLAUDE_WEB_TOOLS/e56/plant_e056_faults.py`, blob `36fa4fd9`: each planted file is
+  compiled first, so a plant that does not compile is reported as broken, never as caught); pyflakes clean; the
+  engine finds **97 variants in 36 families**, none refused, and loads the four; whole suite **1,512 OK, 5 skipped**
+  (1,249 by discovery and the 13 path-needing modules, 263, with the source folders on the path).
+- **Found and put right during the build:** a comparison of Claude's own required bit-equality with the scratch,
+  where production sums G as the specification says (the feature over the numbers drawn) and the scratch as fortune
+  times success, the same sum in another order: now a tolerance. And a planted fault in the identity test was
+  inert (it changed the weight of the first draw's success, which is always nought, every rule being silent at
+  the first origin); moved to the last draw's success, where the identity itself catches it.
+- **Cost (cloud):** under 0.02 s a forecast by either route; a first fill well under a minute summed for the four.
+- **Next:** the reviewer's code review of `38405fc`; then, on the owner's separate GO, DEV's native run and the
+  release, with the manual's Appendix B and DEV's README lines for E_056 (97 methods in 36 families). H-1 v115 now.
+- Next numbers: EX_334 (Claude's); entry 1236; RAT-183; task T052.
