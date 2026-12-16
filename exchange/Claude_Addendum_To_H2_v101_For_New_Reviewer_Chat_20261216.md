@@ -19,7 +19,7 @@ decision log entry 1213. Claude's handover in force: H-1 v111 (`09c06ae`), cutof
 |---|---|
 | E_74 reviewed (PASS), awaiting ratification and build GO | E_74 ratified (RAT-180), built, reviewed, released: **done** |
 | all four trees hold 89 variants in 33 families | **90 variants in 34 families** |
-| QA and both PRODs: `RELEASE_3900X_20261215_215358` | **`RELEASE_3900X_20261216_104146`** (see 2.5 for the evidence) |
+| QA and both PRODs: `RELEASE_3900X_20261215_215358` | **`RELEASE_3900X_20261216_104146`** (evidence: 2.5) |
 | R-043 (manual and README) at the next suitable release | **done** with that release (`7779461`) |
 | no GO for ideas 2 to 9 of R-044 | **idea 2 (time's arrow) has its specification GO; E_75 v0.1 reviewed** |
 | next numbers: entry 1214, RAT-180 | **entry 1220, RAT-181**, task T052, EX_334 (Claude's) |
