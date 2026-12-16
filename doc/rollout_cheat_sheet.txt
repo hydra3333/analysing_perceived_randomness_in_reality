@@ -1,0 +1,40 @@
+The 3900X:
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+git pull
+cd /d D:\DELETE_ME\a_p_r_i_r_transfer
+
+D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat
+
+REM also start another CMD window for the git commands
+start cmd /k /d "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV"
+D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
+
+REM PROD
+cd /d G:\a_p_r_i_r_PROD
+run_research.bat --no-update
+
+REM QA update
+REM cd /d D:\DELETE_ME\a_p_r_i_r_t_transfer
+REM D:\DELETE_ME\a_p_r_i_r_transfer\2a_Update_QA_3900X.bat
+
+REM QA from PROD
+cd /d G:\a_p_r_i_r_QA
+D:\DELETE_ME\a_p_r_i_r_transfer\3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat
+
+cd /d G:\a_p_r_i_r_QA
+run_research.bat --no-update
+
+
+
+The i4670: 
+
+Copy the new release ZIP into  E:\a_p_r_i_r\a_p_r_i_r_transfer  and run 
+
+cd /d E:\a_p_r_i_r\a_p_r_i_r_transfer
+E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat
+
+cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD
+run_research.bat --no-update
+
+
