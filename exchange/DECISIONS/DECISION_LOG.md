@@ -25818,3 +25818,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused recheck of v0.3 (B03, the wording, and the third variant); then the owner's
   ratification (RAT-181) with the six differences as now worded; then a separate build GO.
 - Next numbers: EX_334 (Claude's); entry 1223; RAT-181; task T052.
+
+## 1223. 16 December 2026, 14:08 - E_75 v0.3 RECHECKED (ALGORITHMS PASS); v0.4 MAKES THE TEXT CORRECTIONS
+
+- **The reviewer's recheck of v0.3** (`exchange/ChatGPT_E75_Specification_v0_3_Review_20261216.md`, commit
+  `8cc8216`, blob `46fccdb4`, SHA-256 `0d333177c4715453ba3b6561ada52434272190affbd4a4338527f1d49e2ee80d`):
+  **all three variants' algorithms and E75-B03 PASS; the owner's option (c) agreed without reservation** (its
+  earlier "not a third variant now" was scope economy, not an objection); CONDITIONAL PASS on the text only.
+  Independent execution of its own: 6,858 identity assertions over 3,429 prefixes; known answers J, B, I, E and
+  K, and the vortex's B, C and F, confirmed. It answered Claude's four questions correctly.
+- **E75-C04, accepted:** v0.3 said that on the alternating history both circulations score the other ball
+  highest. At 110 draws the left-out form is neutral (its table at the probe is exactly nought) and only the
+  included form favours the other ball; at 109 and 111 draws the reverse. Claude reproduced the reviewer's
+  figures exactly (109: +954/18126 and -972/18468; 110: +972/18468 and -972/18468; 111: +972/18468 and
+  -990/18810). The scratch had printed the ranking for the included form only. **E75-C05, accepted:** the
+  attribution from comparing the two circulations qualified; the fixed-law property scoped to the left-out
+  circulation and the vortex before its snap; one energy identity per circulation, none for the vortex; the
+  repeat-two-back world ran the circulations only; and smaller points.
+- **E_75 v0.4** (`exchange/Claude_E75_Method_Specification_v0_4_20261216.md`, commit `9cdcbdc`, blob `3a602406`,
+  SHA-256 `ffabfa8d31ef5ada11acc76063b989f57e654b39e6204ddbe03fbe5f13813147`; scratch
+  `exchange/CLAUDE_WEB_TOOLS/e75/scratch_e75_times_arrow_v0_4.py`, blob `d86814aa`; its output
+  `scratch_e75_outputs_v0_4_20261216.txt`, blob `6b7bf81a`): text corrections only; no algorithm, setting or
+  figure changes. 0A items 3, 5 and 6 reworded, nothing of substance; the six differences otherwise as at v0.3.
+- **Next:** the reviewer's brief confirmation of v0.4; then the owner's ratification (RAT-181) with the six
+  differences; then a separate build GO (93 methods in 35 families once installed).
+- Next numbers: EX_334 (Claude's); entry 1224; RAT-181; task T052.
