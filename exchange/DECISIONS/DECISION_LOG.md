@@ -26531,3 +26531,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   separate build GO. On ratification Claude writes the ratified edition into `doc/` (v0.3: v0.2 with the status
   lines and the points above, nothing else).
 - Next numbers: EX_334 (Claude's); entry 1250; RAT-184; task T052.
+
+## 1250. 16 December 2026, 23:07 - RAT-184: E_76 (REFLECTION MEMORY) RATIFIED WITH OPTION 8(a); BUILD GO
+
+- **The owner (23:05): "yes to your joint recommendation and go to build now".** **RAT-184:** E_76 v0.2
+  (`exchange/Claude_E76_Method_Specification_v0_2_20261216.md`, `db89f4c`) ratified with the eight differences
+  of its section 0A and **option 8(a), both routes exact**, after the reviewer's FINAL SPECIFICATION PASS
+  (`7318907c`; entry 1249). **The build GO given with it** (Claude builds on Opus); no run or release authorised
+  by it.
+- **The ratified edition:** `doc/Predictive_Randomness_E76_Method_Specification_v0_3.md` (commit `754ddb3`,
+  blob `6ee6adfc`, SHA-256 `a6f3c22c64a6bc52ddd5ea2e3d2a4ff49704a24fe921ac820f44b00eb084b238`): v0.2 with the
+  status lines and the reviewer's non-blocking points (the E_75 wording; the scope of the two exact facts; two
+  equivalent-mutant plants dropped and the per-origin and exact G and V checks named; the time a tree
+  approximate); no algorithm changed; tool `exchange/CLAUDE_WEB_TOOLS/e76/make_e76_v0_3.py`.
+- Next numbers: EX_334 (Claude's); entry 1251; RAT-185; task T052.
