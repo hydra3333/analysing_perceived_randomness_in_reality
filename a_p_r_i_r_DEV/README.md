@@ -78,7 +78,11 @@ same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_P
   before section 1 gives the order of the helper BATs (`exchange\OWNER_SCRIPTS\`) that put a release into the trees.
 - **E_040, pulse-coupled clocks (RAT-178, 15 December 2026):** three variants, released on 15 December 2026.
 - **E_074, avalanche susceptibility (RAT-180, 16 December 2026):** the first idea of the R-040 programme (RAT-179),
-  one variant, built and reviewed in DEV (code review PASS). DEV holds 90 methods in 34 families.
+  one variant, released on 16 December 2026.
+- **E_075, time's arrow (RAT-181, 16 December 2026):** the second idea of the R-040 programme, three variants (the
+  circulation of appearances between consecutive draws with the last hand-on left out, its strongest whirl, and
+  the circulation with the last hand-on in), built and reviewed in DEV (code review PASS). DEV holds 93 methods in
+  35 families.
 
 ## The settings file, and how a tree knows which tree it is
 

@@ -5,7 +5,7 @@ release, the receiver and the checklists: section 11), **and 14 December 2026** 
 methods; the examples' QA folder and transfer folder; two wording points), **and 15 December 2026** (R-041: the
 helper BATs' guide before section 1; Appendix B to 86 methods with E_027 and E_073; section 5's success line; the
 reviewer's two wording points), **and 16 December 2026** (R-043: Appendix B to 90 methods with E_040 and E_074,
-and the R-040 programme among the leads). Written by the Claude web chat from the
+and the R-040 programme among the leads; then 93 methods with E_075). Written by the Claude web chat from the
 code of build stages B1 and B2 (DEV, the integrated design RAT-163 with RAT-164 to RAT-166). It replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
 and Git, not here.
@@ -1412,7 +1412,7 @@ set PYTHONPATH=src;src\methods;tests
 
 ## Appendix B. Families and methods
 
-**Implemented in DEV: 90 variants in 34 families.** A tree holds those installed in it. "Needs n" is the number of
+**Implemented in DEV: 93 variants in 35 families.** A tree holds those installed in it. "Needs n" is the number of
 earlier draws a variant needs before it forecasts (the same in both games). All but E_31 use the draws as unordered
 sets; **E_31 reads the main numbers in the order drawn** (the owner's standing assumption that the published sequence
 is the drawn order). These are short reminders: each family's design note or specification in `doc\` defines it
@@ -1596,6 +1596,17 @@ exactly.
     draws (an exact ratio of whole numbers).
     1. `E_074/AVALANCHE_PROBE_V1` - the one variant. Needs 104.
 
+35. **E_75 Time's Arrow (the circulation of appearances; RAT-181):** for every pair of numbers, the net count over
+    the earlier pairs of consecutive draws of "i, then j" less "j, then i", with the part explained by levels alone
+    taken out exactly (the circulation); before each draw a number's flow is the circulation out of the numbers
+    just drawn, and its score that flow times one strength fitted to the earlier draws, of either sign.
+    1. `E_075/ARROW_CIRCULATION_V1` - the whole circulation, the hand-on into the last earlier draw left out (an
+       exact ratio of whole numbers). Needs 104.
+    2. `E_075/ARROW_VORTEX_V1` - only the strongest plane (whirl) of that circulation, weighted by how clearly it
+       stands clear of the next (floating point). Needs 104.
+    3. `E_075/ARROW_CIRCULATION_LATEST_V1` - the whole circulation with the hand-on into the last earlier draw
+       included (an exact ratio of whole numbers). Needs 104.
+
 **Catalogued, not built** (the R2 catalogue,
 `doc\Predictive_Randomness_Experimental_Method_Specifications_R2_v0_5.md`, section 7, holds each profile; which come
 next is for the discussion on method priorities, not this manual):
@@ -1638,8 +1649,9 @@ permission to build, not an order; origins and detail in
 
 **The R-040 programme** (RAT-179, 16 December 2026; `exchange\OWNER_REMINDERS.md`, R-044): nine new hypotheses
 from both AIs, worked through one at a time ahead of the earlier selections, each on its own GO: 1 avalanche
-susceptibility (built: E_74); 2 time's arrow; 3 the fortunes of simple predictors (realising E_56); 4 reflection
-memory; 5 record envelope; 6 growing surface; 7 barrel echo (realising E_67); 8 ink and mass; 9 binary syndromes.
+susceptibility (built: E_74); 2 time's arrow (built: E_75); 3 the fortunes of simple predictors (realising
+E_56); 4 reflection memory; 5 record envelope; 6 growing surface; 7 barrel echo (realising E_67); 8 ink and mass;
+9 binary syndromes.
 
 The owner's Method A is E_17 (log-age variant), its wider recurrence-gap research retained; Method B is E_45,
 including its proposed forbidden-ordinal-patterns investigation (R-001). Other variants of an existing family keep
