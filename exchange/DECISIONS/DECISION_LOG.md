@@ -26002,3 +26002,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** idea 3 (the fortunes of simple predictors, realising E_56), on the owner's GO for its specification
   (Fable); or anything else he calls. H-1 v114 when the next milestone is reached.
 - Next numbers: EX_334 (Claude's); entry 1230; RAT-182; task T052.
+
+## 1230. 16 December 2026, 16:01 - THE REVIEWER'S STATUS CHECK: PASS; THE CONTINUITY PAGE TIDIED
+
+- **The reviewer (16:01), on Claude's status blurb:** the manual and README lines (`ce4fad5`): PASS (given
+  already); the native and release evidence of entries 1228 and 1229: PASS on the recorded evidence, and it agrees
+  no performance work now; R-044 and the roadmap correct; Thursday's check at Powerball 1596 agreed; E_56 (idea 3)
+  awaits the owner's GO for its specification.
+- **It found stale items in `exchange/CONTINUITY_NOW.md`, all put right with this entry:** the numbers line (entry
+  1188, RAT-178); the reviewer status (H-2 v97); the live-obligations table (83 methods; E_73 and E_40 in hand;
+  R-040 and R-041 OPEN); "every install's output seen", which overstated the evidence for the i5's first run of
+  the release (its output was not pasted; the later run owed nothing); and an over-long line in the system
+  paragraph. Lesson for Claude: at each record update, read the whole page, not only the lines being changed.
+- Next numbers: EX_334 (Claude's); entry 1231; RAT-182; task T052.
