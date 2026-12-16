@@ -1,0 +1,23 @@
+{
+  "family": "E_076",
+  "variant": "REFLECT_LAST2_V1",
+  "title": "E_76 - Reflection Memory (does the order of the draws leave a direction?)",
+  "description": "Variant REFLECT_LAST2_V1, the product of the last 2 older draws: the newest hand-on between consecutive older draws, weighted by how alike those two draws were: each earlier draw a reflection H = I - (2/q) d d^T of the space of the numbers (d its centred indicator, q = k (n - k) / n); the product R of the 2 draws before the last earlier draw, oldest first; the field (R - R^T) d read against the last earlier draw; one strength G / V of either sign fitted over every earlier origin; both routes exact (whole numbers, one correctly rounded division); its fixed settings are the REFLECT_LAST2_V1 line of E_076/variants.py; the calculation is E_076/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_076/__init__.py",
+    "E_076/core_v1.py",
+    "E_076/variants.py"
+  ]
+}
