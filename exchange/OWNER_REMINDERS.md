@@ -1109,7 +1109,7 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
    cascade one more grain would cause. **DONE: E_074 released into all four trees (entry 1217).**
 2. **Time's arrow** (Claude's): the circulation of appearances between consecutive draws; its dominant vortex.
    **E_75: v0.3 (three variants: the last hand-on left out, its vortex, and the last hand-on included, by the
-   owner's decision of 16 December): ratified (RAT-181) and built as E_075 (entry 1224); code review next.**
+   owner's decision of 16 December): ratified (RAT-181), built as E_075, code review FINAL PASS (entry 1227); DEV run, then release.**
 3. **The fortunes of simple predictors** (Claude's; a realisation of E_56): follow or fade a predictor's run.
 4. **Reflection memory** (the reviewer's): ordered products of reflections; the last two, a middle length, all.
 5. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.

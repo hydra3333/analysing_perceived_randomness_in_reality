@@ -27,8 +27,8 @@ a new Claude chat took over from H-1 v107 at entry 1181).
   **In hand: idea 2, time's arrow, E_75: ratified (RAT-181, entry 1224;
   `doc/Predictive_Randomness_E75_Method_Specification_v0_5.md`) and built in DEV as E_075 (commit `ed686c1`): three
   variants (the circulation with the last hand-on left out, its vortex, and the circulation with it included, by
-  your decision of 16 December). With the reviewer for its code review; then, on your separate GO, your DEV run
-  and release (93 methods in 35 families). Then your ratification (RAT-181, six differences), then a separate build GO; 93
+  your decision of 16 December). Code review FINAL PASS (entry 1227); your DEV run next, then the release (93
+  methods in 35 families; the manual and README lines are written). Then your ratification (RAT-181, six differences), then a separate build GO; 93
   methods in 35 families once installed.** The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).

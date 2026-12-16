@@ -25925,3 +25925,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the plant showed it, and the test now holds the fault through verify.
 - **Next:** the reviewer's focused recheck; then, on the owner's separate GO, DEV's native run and the release.
 - Next numbers: EX_334 (Claude's); entry 1227; RAT-182; task T052.
+
+## 1227. 16 December 2026, 15:28 - E_075 ACCEPTED (CODE FINAL PASS); THE OWNER'S GO FOR DEV'S RUN; MANUAL AND README
+
+- **The reviewer's focused recheck** (`exchange/ChatGPT_RAT181_E075_Code_Review_Confirmation_20261216.md`, commit
+  `1941dd2`, blob `ae28fe2f`, SHA-256 `9b8e913e0238fcb12fb0f2730ab05aeb1b6457480b0b0bf022efe3c3f5fb5a43`):
+  **FINAL PASS of `3bf7f11`**; E75-B01, C01 and C02 closed; no outstanding finding; nothing more asked before
+  native execution. It notes that the guarded noughts agreeing on the test histories is not a universal theorem at
+  the snap boundary, as the ratified numerical policy already says.
+- **The owner (15:26): "if you concur then ratified and go to build."** Claude concurs: **E_075 accepted.** The
+  build being done, Claude read his words as **his go for DEV's pull, a backup and one research job**, as for
+  E_074, and said so with the step sheet (`git pull --ff-only`; `Backup.bat`; `Run_Research.bat --no-update`),
+  asking him not to run it if that was not meant. Expected: 93 methods, no REBUILD, E_075's three variants "not in
+  the last record: worked as usual" in both games, Powerball 349 forecasts and 348 scores, Oz Lotto 137 and 136.
+- **The manual's Appendix B and DEV's README** (`ce4fad5`; `exchange/CLAUDE_WEB_TOOLS/e75/e75_doc_edits.py`, named
+  replacements): Appendix B to "93 variants in 35 families" with E_75 as item 35 (three variants, each needs 104);
+  the R-040 programme line (2 time's arrow: built, E_75); the edition line; the README (E_074 released; E_075 built
+  and reviewed; 93 in 35). Checked: Appendix B against every VARIANT.json (93 names and minima equal, 35
+  families); no added line over 120 characters; file-form tests OK. **The root-files fingerprint changes** (as at
+  R-043), so the release carries E_075 and the root files; no tree recalculates anything but E_075. For the
+  reviewer's reading.
+- **Next:** the owner's DEV run and its output; the reviewer's reading of `ce4fad5`; then, on his word, the release
+  (script 1, 2b, his ordinary PROD run if wanted, script 3, the i5's update).
+- Next numbers: EX_334 (Claude's); entry 1228; RAT-182; task T052.
