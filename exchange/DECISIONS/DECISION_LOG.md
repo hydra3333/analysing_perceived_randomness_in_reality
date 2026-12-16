@@ -26631,3 +26631,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Expected in PROD and QA: E_076's three variants added; 100 methods; Powerball 1047 forecasts and 1044 scores,
   Oz Lotto 411 and 408; Powerball's prevailing line still to start at 1596; Oz Lotto 1713's line 0.993940071450.
 - Next numbers: EX_334 (Claude's); entry 1254; RAT-185; task T052.
+
+## 1254. 17 December 2026, 00:28 - E_076 RELEASED (THE OWNER'S WORD); IDEA 4 DONE; 100 METHODS IN 37 FAMILIES
+
+- **The owner (00:27): "all of the PROD and QA install etc worked as did the i4670."** No log pasted: the release's
+  name and counts were not seen by Claude. His flags commit `1f86772` (00:10) came **after** the manual's and
+  README's lines (`dc5a220`, an ancestor of it): it flags E_076's three variants and the infrastructure
+  (`src/I_AM_INSTALLABLE`, for the root files' new fingerprint). So **this release carries E_076 and the
+  documentation lines of both E_056 (`2ebf90e`, `35be407`) and E_076.** Taken as: **all four trees at 100 methods
+  in 37 families**, results through Powerball 1595 and Oz Lotto 1713. His cheat sheet updated (`b9024c8`).
+- **Idea 4 of R-044 is done** (E_76: specified, reviewed with one blocker and its exact answer, ratified with
+  option 8(a), built, reviewed, run and released on 16 and 17 December). Next: idea 5, Mobius memory (RAT-183;
+  the joint recommendation v0.2 is its starting paper), on the owner's GO for its specification (Fable).
+- **Thursday 17 December (Powerball 1596):** on both PCs' ordinary PROD runs, "100 methods in the tree" and the
+  first prevailing Powerball OV-1 line equal on both (this confirms the release, whose logs Claude did not see).
+- Records updated: the continuity page, R-044, the roadmap.
+- Next numbers: EX_334 (Claude's); entry 1255; RAT-185; task T052.

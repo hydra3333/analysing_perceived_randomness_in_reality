@@ -10,9 +10,9 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 17 December 2026, 00:10 (entries 1116 to 1253: seven families released on 14 December; E_73 and
-E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December; four trees at 97 methods; a new
-Claude chat took over from H-1 v107 at entry 1181).
+**Last updated:** 17 December 2026, 00:28 (entries 1116 to 1254: seven families released on 14 December; E_73 and
+E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 on 17 December; four trees at
+100 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
 ## For the owner: NOW
 
@@ -51,7 +51,8 @@ Claude chat took over from H-1 v107 at entry 1181).
   (entry 1250; `doc/Predictive_Randomness_E76_Method_Specification_v0_3.md`). Built in DEV as E_076 (`2a08ac8`,
   entry 1251: three variants, every check passed, 100 methods in 37 families in DEV's source). The reviewer's
   FINAL CODE REVIEW PASS (entry 1252). Your DEV run as predicted (entry 1253); the manual's and README's lines
-  committed. Next, on your word, the release (100 methods in 37 families), with script 1 run after those lines.**
+  committed. **Released into all four trees on your word (entry 1254): 100 methods in 37 families, with the
+  manual's and README's lines of E_056 and E_076. Idea 4 done.** Next: idea 5, Mobius memory, on your GO (Fable).**
   **Your phase space and Hilbert space question (R-046, entry 1246):** a joint
   discussion like the Smith chart's, to be raised after Mobius memory has been built. The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
@@ -62,7 +63,7 @@ Claude chat took over from H-1 v107 at entry 1181).
   **Repulsive clocks kept as a future lead (R-042),** for the priorities reconsideration after R-040.
 - **R-043 is done** (entry 1216): the manual's Appendix B and DEV's README give 90 methods in 34 families, and
   went out with `RELEASE_3900X_20261216_104146`.
-- **Powerball 1596 (Thursday):** after each PROD's ordinary run, "97 methods in the tree", and the first prevailing
+- **Powerball 1596 (Thursday):** after each PROD's ordinary run, "100 methods in the tree", and the first prevailing
   OV-1 line of Powerball should read the same on both PCs (the same check as Oz Lotto 1713's, which agreed).
 - **Your sequence of 15 December (entry 1179):** 1. E_73 (done); 2. E_40 (done); 3. R-040 (done); 4. priorities
   reconsidered (with R-042): waits behind the R-040 programme unless you call it. E_62 stays unselected; every other
@@ -73,7 +74,8 @@ Claude chat took over from H-1 v107 at entry 1181).
   PROD (`G:\a_p_r_i_r_PROD`) on the 3900X, backups in `T:\a_p_r_i_r_backups\<TREE>`; the i5-4670's PROD
   (`E:\a_p_r_i_r\a_p_r_i_r_PROD`, PC name I4670, made by a copy, entry 1156). QA and both PRODs run
   the release of 16 December 18:30 (E_056; its name not seen; engine `1aa985112c27` unchanged), Python 3.15.3;
-  **all four trees hold 97 methods in 36 families** (entry 1239: on the owner's word, no log seen);
+  **all four trees hold 100 methods in 37 families** (E_076's release, entry 1254: on the owner's word, no log
+  seen; E_056's, entry 1239, likewise);
   results through Powerball 1595 and Oz Lotto 1713. The operations manual is edition 4
   (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`; with a guide to the helper BATs before section 1; Appendix B at 93).
 - **Your PC:** nothing is in progress and nothing is authorised. After each draw, each PROD's `Run_Research.bat` as
@@ -166,4 +168,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1254; RAT-185; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1255; RAT-185; task T052. The decision log's last entry is the authority.

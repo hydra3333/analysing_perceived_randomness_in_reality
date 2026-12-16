@@ -1114,7 +1114,7 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
    **E_56: ratified (RAT-182), built as E_056 (four variants: three memories and the direct first-order
    control, by the owner's decision of 16 December), reviewed and released on 16 December (entry 1239).**
 4. **Reflection memory** (the reviewer's): ordered products of reflections; the last two, a middle length, all.
-   **Specification GO given (entry 1243); in hand.**
+   **E_76: ratified (RAT-184, option 8(a)), built as E_076, reviewed and released on 17 December (entry 1254).**
 5. **Mobius memory** (from the owner's Smith chart question, R-045; added by RAT-183, entry 1243): each number's
    past read as a line that turns a wave back; memories 26 and 52 and a linear fading control at 52.
 6. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
@@ -1125,8 +1125,8 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
 10. **Binary syndromes** (the reviewer's): a parity law on whole sets; very limited sensitivity of the ranking in
     the typical states tested; last.
 
-Status: OPEN (ten ideas since RAT-183; ideas 1 to 3 done, released 16 December 2026; idea 4 in specification;
-ideas 5 to 10 waiting).
+Status: OPEN (ten ideas since RAT-183; ideas 1 to 4 done, released 16 and 17 December 2026; ideas 5 to 10
+waiting).
 
 ## R-045  The owner's Smith chart question: can its concepts be reused here (for example "i space")?
 
