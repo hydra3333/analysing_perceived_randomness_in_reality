@@ -25843,3 +25843,42 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's brief confirmation of v0.4; then the owner's ratification (RAT-181) with the six
   differences; then a separate build GO (93 methods in 35 families once installed).
 - Next numbers: EX_334 (Claude's); entry 1224; RAT-181; task T052.
+
+## 1224. 16 December 2026, 14:50 - RAT-181: E_75 RATIFIED (v0.5) WITH ITS BUILD GO; E_075 BUILT IN DEV (OPUS)
+
+- **The reviewer's confirmation of v0.4** (`exchange/ChatGPT_E75_Specification_v0_4_Confirmation_20261216.md`,
+  commit `841c1a9`, blob `21990ee3`, SHA-256 `0e945eda0b72d2b25bf7256e05b5ae898e575cff021573bdc8a94961c364e960`):
+  **FINAL PASS**; C04 and C05 met; B01 to B03 and C01 to C05 closed; all three variants and the six differences
+  recommended. One reading note, not a blocker: rounding the scratch's unnormalised ranking key may make ties.
+- **The owner (14:11): "If you concur then it is now ratified, and GO to build."** Claude concurs. **RAT-181:** E_75
+  ratified with the six differences of its section 0A (identity `E_075`, three variants `ARROW_CIRCULATION_V1`,
+  `ARROW_VORTEX_V1`, `ARROW_CIRCULATION_LATEST_V1`, minimum 104; the several-lag variant not built; both forms of
+  the last hand-on; every hand-on counted equally from the accepted start; the vortex's weight, equal rows, snap and
+  centred moments; one energy identity per circulation, none for the vortex), **and the build GO.**
+- **The ratified copy:** `doc/Predictive_Randomness_E75_Method_Specification_v0_5.md` (commit `7f755cb`, blob
+  `6f36304d`, SHA-256 `79cdfb93b64d8ced347a6fd4ad8673f63ddd20d5c27a4e3b4cba22d7b88a3665`): v0.4 with its status
+  lines alone changed (`exchange/CLAUDE_WEB_TOOLS/e75/make_e75_v0_5.py`).
+- **Code `ed686c1`** (on Opus): `a_p_r_i_r_DEV/src/methods/E_075/` (`__init__.py`, `core_v1.py` blob `5ae7065a`,
+  `variants.py` blob `dbe0796e`, and three variant folders each with `method.py` and `VARIANT.json`), made from
+  the template; `a_p_r_i_r_DEV/tests/test_research_method_E_075.py` (blob `994eae9a`, 31 tests). Route 1
+  (`compute`): the raw counts F, the own trend by its closed form, whole-number flows and sums; for the vortex the
+  plane from the eigenvectors of M M'. Route 2 (`verify`): the centred form C built from u = n x - k, each
+  circulation's energy identity required exactly; for the vortex the plane from the SVD of C. Each route writes the
+  guards and the centred moments in its own code. numpy and the standard library; no new dependency; nothing
+  existing changed (entry 1119); no engine, updater, reporting, installer or root file touched.
+- **Checks (cloud, invented draws only):** both circulations equal to the scratch and between routes to the last
+  bit (12 of 12 full-length histories); vortex routes within 2.4e-14 of the largest score; known answers A to K
+  by both routes; **27 planted faults, all caught** (`exchange/CLAUDE_WEB_TOOLS/e75/plant_e075_faults.py`, blob
+  `fa82706f`); pyflakes clean; the engine finds **93 variants in 35 families**, none refused, and loads the three;
+  whole suite 1,483 OK and 5 skipped (1,220 by discovery, and the 13 modules that need the source folders on the
+  path, 263, run with them, as at E_074). Found and put right before the commit: two docstring examples (known
+  answer A's first score; K's one-draw evidence); and the test of the vortex's routes now uses verify's own
+  absolute floor, because where the evidence is nought in exact arithmetic (a 6-draw history of the ball barrel)
+  rounding leaves scores of about 1e-16 of either sign (specification 2.4, "what the guards do not promise").
+- **Cost, roughly (cloud):** one forecast of one barrel at full length: circulations about 0.01 s a route; vortex
+  about 0.09 s route 1 and 0.12 s route 2. A first fill is about two to three minutes of summed calculation for the
+  three variants, then about a second a draw.
+- **Next:** the reviewer's code review of `ed686c1`; then, on the owner's separate GO, his DEV run and release, as
+  for E_074; the manual's Appendix B and DEV's README lines for E_075 (93 methods in 35 families) at that release.
+  Nothing runs on the owner's PC before his GO.
+- Next numbers: EX_334 (Claude's); entry 1225; RAT-182; task T052.
