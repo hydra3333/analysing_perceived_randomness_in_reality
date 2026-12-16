@@ -84,8 +84,11 @@ same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_P
   the circulation with the last hand-on in), released on 16 December 2026.
 - **E_056, the fortunes of simple predictors (RAT-182, 16 December 2026):** the third idea of the R-040 programme,
   four variants (three simple rules weighted by their fortunes over a memory of 1 draw, of 13 draws and of every
-  draw, and the direct first-order control), built and reviewed in DEV (code review PASS). DEV holds 97 methods in
-  36 families.
+  draw, and the direct first-order control), released on 16 December 2026.
+- **E_076, reflection memory (RAT-184, 16 December 2026):** the fourth idea of the R-040 programme, three variants
+  (each earlier draw a reflection of the space of the numbers; the product of the last 2, of the last 8 and of
+  every older draw, read against the last earlier draw; both routes exact), built and reviewed in DEV (code review
+  PASS). DEV holds 100 methods in 37 families.
 
 ## The settings file, and how a tree knows which tree it is
 
