@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 22:52 (entries 1116 to 1248: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 23:03 (entries 1116 to 1249: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December; four trees at 97 methods; a new
 Claude chat took over from H-1 v107 at entry 1181).
 
@@ -46,9 +46,9 @@ Claude chat took over from H-1 v107 at entry 1181).
   (`exchange/Claude_E76_Method_Specification_v0_1_20261216.md`, entry 1244; three variants: the last 2 draws,
   the last 8, the whole history): the reviewer's CONDITIONAL PASS (entry 1247; one blocker, E76-B01, in the
   second route's refusal). **v0.2 answers it (entry 1248,
-  `exchange/Claude_E76_Method_Specification_v0_2_20261216.md`): the checking calculation is exact too. It is
-  with the new reviewer chat for its recheck; then your ratification, with one choice about the whole-history
-  variant's cost (its section 0A, difference 8), and a separate build GO.**
+  `exchange/Claude_E76_Method_Specification_v0_2_20261216.md`): the checking calculation is exact too. The
+  reviewer's FINAL SPECIFICATION PASS (entry 1249). Waiting for your ratification, RAT-184, with option 8(a),
+  both routes exact (both AIs recommend it); then a separate build GO.**
   **Your phase space and Hilbert space question (R-046, entry 1246):** a joint
   discussion like the Smith chart's, to be raised after Mobius memory has been built. The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
@@ -163,4 +163,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1249; RAT-184; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1250; RAT-184; task T052. The decision log's last entry is the authority.

@@ -26505,3 +26505,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     palindromes and cancellation; the reviewer's counterexample). Eight differences in 0A.
 - For the reviewer's recheck, then the owner's ratification (RAT-184 if given) and a separate build GO.
 - Next numbers: EX_334 (Claude's); entry 1249; RAT-184; task T052.
+
+## 1249. 16 December 2026, 23:03 - E_76 v0.2: THE REVIEWER'S FINAL SPECIFICATION PASS; FOR THE OWNER'S RAT-184
+
+- **The reviewer's focused recheck** (`exchange/ChatGPT_E76_Specification_v0_2_Focused_Recheck_20261216.md`,
+  commit `7318907c`, blob `ff86f964`, SHA-256 `ed8987275f046439a35b867e3cf895a4252e9c57a837dad3f837b8e4f873608c`):
+  **FINAL SPECIFICATION PASS. B01 and C01 to C03 closed; all eight differences supported; option 8(a), both
+  routes exact, strongly recommended.** 5A's mathematics confirmed; 5B "sufficiently independent" with its own
+  rational accumulation and scoring and the test-only compact form; exact score equality agreed. Its own fresh
+  execution: 54 of 54 history and variant comparisons, 5,436 exact field comparisons, 18 refusals, 15 neutral,
+  21 non-neutral, all agreeing. Rule 1119 PASS at specification level; template impact none; no new dependency.
+- **Its non-blocking points (section 4), accepted by Claude, for the ratified edition and the build's tests:**
+  - C01: the older-to-older term is also present in `ARROW_CIRCULATION_LATEST_V1`, but is not that variant's
+    newest term (the precise wording replaces "it is not a term of LATEST");
+  - C02: "E[G] = 0 under fixed bias" is a statement about expected evidence, not a guarantee against every
+    finite-sample association; the repeat/avoid fact needs a law that depends only on overlap with the probe;
+  - C03: keep explicit per-origin field checks and exact physical G and V checks in the tests, beside the score
+    equality; **two planted faults in v0.2's list are equivalent mutants and are dropped:** the identity
+    `den^e` used for S's row sums (mathematically equal on a correct S; the independence of the actual-sum route
+    is shown by reading the source or by an isolated test on a deliberately perturbed S) and any common scaling
+    of every field (it cancels in the scores); plant genuine wrong scales (the final den alone; a wrong rescaling
+    at one origin) and catch a global reversal at the raw field.
+  - Cost: Claude's "about 14 minutes" a tree is approximate work, not a measured wall-clock time.
+- **For the owner:** RAT-184 (ratification of E_76 v0.2 with option 8(a)), recommended by both AIs; then a
+  separate build GO. On ratification Claude writes the ratified edition into `doc/` (v0.3: v0.2 with the status
+  lines and the points above, nothing else).
+- Next numbers: EX_334 (Claude's); entry 1250; RAT-184; task T052.
