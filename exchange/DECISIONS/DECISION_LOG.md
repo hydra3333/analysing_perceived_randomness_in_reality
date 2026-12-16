@@ -26307,3 +26307,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's turn 3; then one joint recommendation for the owner with its list of differences.
   H-1 v116 is still owed (offered at entry 1239; the owner chose this turn first).
 - Next numbers: EX_334 (Claude's); entry 1241; RAT-183; task T052.
+
+## 1241. 16 December 2026, 19:47 - SMITH CHART (R-045): TURN 3 AGREES; CLAUDE'S DRAFT JOINT RECOMMENDATION; H-2 v105
+
+- **The reviewer's turn 3** (`exchange/ChatGPT_Smith_Chart_Joint_Discussion_Turn_3_20261216.md`, commit
+  `8c1e935`, blob `48038ef0`, SHA-256 `24ffeacbca575ab12498c2814496d51215b259ef098980c4bc090b517ef1dc2c`):
+  substantive agreement: one family (Mobius memory), memories 26 and 52, one joint two-number fit, **one
+  installed linear control at 52 (recommended; it reports that the owner asked for such a control to be assessed
+  if cheap)**, place after reflection memory, candidate B kept as a note under E_21. Its own invented-history
+  checks (all three barrels, two routes at every prefix) support the settings. **Four corrections of Claude's
+  turn 2, accepted by Claude:** the numerical risk is not settled until specification (rounding can leave a
+  point a hair outside the circle; an explicit rule then, no clipping); fading is typical, not guaranteed draw by
+  draw (single moves can stretch: the map expands near one side of the rim); "about 40% new" is a share of
+  variation against chosen references, not of predictive information; the "area" remark on ordered products
+  holds only to leading order in suitable coordinates. Its other points (rate is nominal, not a constant; A5
+  monotone at a fixed radius, not identical) agree with turn 2 as qualified.
+- **Turn 4, Claude's draft joint recommendation** (on Opus: a write-up of what both AIs agreed, no new design):
+  `exchange/Claude_Smith_Chart_Joint_Recommendation_Draft_v0_1_20261216.md` (commit `415bf5c`): the family; three
+  variants; what is and is not claimed; what is kept; the list of ten; decisions A (the family, place 5,
+  recommended), B (three variants, recommended), C (the rest kept as notes, recommended); eight differences, the
+  eighth being turn 2's four overstatements. For the reviewer's confirmation, then the owner's decision.
+- **H-2 v105 is the reviewer's handover in force** (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v105_20261216.md`,
+  commit `9043dda`, blob `7464dbdb`, SHA-256 `e1125020b2c77b48af92aeb7139473b57489f32661f54dd96cd3194f3de3434d`;
+  blurb `9cbf9ba`, blob `7949f417`, SHA-256 `20a93382b7428200965a1297ad3a93bd778c495391dfb25c6d6838df98427ede`);
+  ratified as committed under RAT-153. H-2 v104 is history.
+- Next numbers: EX_334 (Claude's); entry 1242; RAT-183; task T052.

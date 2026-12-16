@@ -1137,4 +1137,8 @@ control), declined the second idea (its question is the catalogue's E_21) and fo
 suggest a place after reflection memory. Leads noted, not proposed: a note on compact against non-compact
 memories for idea 4's specification; memory with a rhythm in the logarithm of elapsed draws (under E_34, E_39).
 
-Status: OPEN (turn 3, the reviewer's, next; then a joint recommendation to the owner).
+Turn 3 (the reviewer): `exchange/ChatGPT_Smith_Chart_Joint_Discussion_Turn_3_20261216.md`: agreement, with four
+corrections of turn 2 accepted. Turn 4 (Claude's draft joint recommendation):
+`exchange/Claude_Smith_Chart_Joint_Recommendation_Draft_v0_1_20261216.md`.
+
+Status: OPEN (the reviewer confirms or amends the draft; then the owner decides A to C).
