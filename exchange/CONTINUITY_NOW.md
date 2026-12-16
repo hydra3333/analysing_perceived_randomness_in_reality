@@ -99,11 +99,11 @@ a new Claude chat took over from H-1 v107 at entry 1181).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v112** (H-1 v111 with section 6N and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1220):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v112.md`
-  (SHA-256 `0bf7825cca95b4651f507f4d11609f0d82313fc661e8c041a2ae7f2b4c0f2273`) and its blurb beside it
-  (SHA-256 `9c343cf349c8f8f390c4ca858e3c4ffef68a205c0c0dac9df3090e5cfd5266a3`).
+- **For Claude: H-1 v113** (H-1 v112 with section 6O and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1225):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v113.md`
+  (SHA-256 `7e701c555bb2e45b613f5d4dede390a6a21c90d914c58f40acb67669651ee989`) and its blurb beside it
+  (SHA-256 `1011d4bce1531a9a7a23463adec210d3b358ebaf1e9dcffcc5a94069cd091afd`).
   H-1 v111 (entry 1213) and earlier are history.
 - **For the reviewer: H-2 v102, or its later one when published** (written by the new reviewer chat that took
   over on 16 December; ratified as committed under RAT-153; recorded by Claude in entry 1221):

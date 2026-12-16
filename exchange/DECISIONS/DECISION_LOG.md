@@ -25882,3 +25882,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   for E_074; the manual's Appendix B and DEV's README lines for E_075 (93 methods in 35 families) at that release.
   Nothing runs on the owner's PC before his GO.
 - Next numbers: EX_334 (Claude's); entry 1225; RAT-182; task T052.
+
+## 1225. 16 December 2026, 15:08 - H-1 v113 (SECTION 6O: E_75 v0.2 TO v0.4, THE THIRD VARIANT, RAT-181, E_075 BUILT)
+
+- **Asked for by the owner (15:06, "yes write handover now"), written on Opus:**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v113.md` (commit `02cbb78`, blob `8ffe16be`, SHA-256
+  `7e701c555bb2e45b613f5d4dede390a6a21c90d914c58f40acb67669651ee989`) and its introductory blurb (blob `3e780f3e`,
+  SHA-256 `1011d4bce1531a9a7a23463adec210d3b358ebaf1e9dcffcc5a94069cd091afd`); built from H-1 v112 by named
+  replacements (`exchange/CLAUDE_WEB_TOOLS/h1v113/build_h1v113.py`). **Status: RATIFIED under RAT-153** as committed.
+- **What changed:** a new section 6O (entries 1220 to 1224: H-2 v102; E_75 v0.2 and B03; the owner's third variant
+  and v0.3; C04, C05 and v0.4; the FINAL PASS; RAT-181 and E_075 as built and checked; how the process went);
+  section 1 (H-2 v102 in force; no open specification findings; the code review awaited); section 7 (DEV's source at
+  93 methods in 35 families, the installed trees at 90 in 34; E_75's papers; the handovers); section 8, item 0 (the
+  code review, then the owner's separate GO for the DEV run and release, with the manual's lines; Thursday's check);
+  section 9's numbers. Nothing else changed.
+- Next numbers: EX_334 (Claude's); entry 1226; RAT-182; task T052.
