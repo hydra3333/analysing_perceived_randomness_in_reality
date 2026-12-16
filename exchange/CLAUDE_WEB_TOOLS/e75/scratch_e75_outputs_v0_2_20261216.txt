@@ -1,0 +1,82 @@
+KNOWN ANSWERS
+  A. five numbers, two a draw, draws [[0, 1], [1, 2], [2, 3], [0, 3], [1, 2]]
+     flow before draw 2 (probe: draw 1): [0, 0, 0, 0, 0]
+     flow before draw 3 (probe: draw 2): [0, 0, 0, 0, 0]
+     flow before draw 4 (probe: draw 3): [1, -3, -2, 2, 2]
+     flow before draw 5 (probe: draw 4): [4, 4, -4, -4, 0]
+     flow before draw 6 (probe: draw 5): [-7, -8, 8, 9, -2]
+     E = 3, W = 86; scores [-0.813953488372093, -0.9302325581395349, 0.9302325581395349, 1.0465116279069768, -0.23255813953488372]; second route equal: True
+  B. three pairs in turn, ten draws: flow at the target [0, 0, 32, 32, -32, -32]; E = 224, W = 8960; scores [0.0, 0.0, 3.0, 3.0, -3.0, -3.0]
+     singular values of the table: [55.425625842, 55.425625842, 0.0, 0.0, 0.0, 0.0] (one plane)
+     vortex scores, route 1: [0.0, 0.0, 3.0, 3.0, -3.0, -3.0]
+     vortex scores, route 2: [0.0, 0.0, 3.000000000000001, 3.000000000000001, -3.000000000000001, -3.000000000000001]
+     exact noughts and exact ties in both routes: True; the routes differ by at most 8.9e-16
+  C. one ball a draw, balls 0 1 2 3 4 5 0 and then the probe 1: singular values of the table before the probe [34.641016151, 34.641016151, 34.641016151, 34.641016151, 0.0, 0.0] (two equal planes); weight by eigh 0.0; vortex scores all exactly 0.0: route 1 True, route 2 True, with W_v = 132.912 and 53164.7 (not nought); the circulation's scores are not all nought: True
+  D. the draws in reverse order give minus the table: True
+  E. 110 identical draws: circulation_route1 refuses: every earlier flow was nought: no strength can be fitted
+  E. 110 identical draws: circulation_route2 refuses: every earlier flow was nought (second route)
+  E. 110 identical draws: vortex_route1 refuses: no earlier origin gave a vortex flow
+  E. 110 identical draws: vortex_route2 refuses: no earlier origin gave a vortex flow (second route)
+  F. (as written) whole flow at the target has 2 entries not nought; separation 0.6667; projection before the guards: largest size 0.00e+00; vortex scores all exactly 0.0: route 1 True, route 2 True; W_v = 23704.3, 9.48172e+06; circulation scores not all nought: True
+  F. (renamed by the reviewer's permutation) whole flow at the target has 2 entries not nought; separation 0.6667; projection before the guards: largest size 2.93e-15; vortex scores all exactly 0.0: route 1 True, route 2 True; W_v = 23704.3, 9.48172e+06; circulation scores not all nought: True
+  G. (as written) separation exactly 0.001: by eigh 0.0010000000000000044, by SVD np.float64(0.0010000000000002143); v0.1's rule (clear if above 0.001) would say: eigh clear, SVD clear; v0.2: weights 8.67e-16 and 2.23e-13; vortex flow at the target all exactly nought: route 1 True, route 2 True
+  G. (renamed by the reviewer's permutation) separation exactly 0.001: by eigh 0.0009999999999997947, by SVD np.float64(0.0010000000000000041); v0.1's rule (clear if above 0.001) would say: eigh not clear, SVD clear; v0.2: weights 0.00e+00 and 8.67e-16; vortex flow at the target all exactly nought: route 1 True, route 2 True
+  G. whirls 2000 and 1999 strong: separation 0.000500, weight 0.000000; the two routes' vortex flows differ by 0.0e+00 of the largest
+  G. whirls 2000 and 1997 strong: separation 0.001500, weight 0.500000; the two routes' vortex flows differ by 1.7e-13 of the largest
+  G. whirls 2000 and 1995 strong: separation 0.002500, weight 1.000000; the two routes' vortex flows differ by 3.6e-16 of the largest
+THE REVIEWER'S FINDINGS REPRODUCED (E75-B01, C01)
+  B01. 110 draws alternating between two balls (starting with ball 0): left out E = +972, W = 18468; included E = -972, W = 18468
+  B01. 110 draws alternating between two balls (starting with ball 1): left out E = +972, W = 18468; included E = -972, W = 18468
+  B01. Powerball main: included less left out = (n |overlap| - k^2) d_t - k (n-k) d_(t-1) at 451 of 451 origins
+  B01. Powerball ball: included less left out = (n |overlap| - k^2) d_t - k (n-k) d_(t-1) at 451 of 451 origins
+  B01. Oz Lotto main: included less left out = (n |overlap| - k^2) d_t - k (n-k) d_(t-1) at 238 of 238 origins
+  B01. independent draws of one ball from five with chances 1/15 .. 5/15, four draws, every history weighed exactly: mean E left out = 0, included = -4/15
+  C01. 108 draws of ball 0, then 1, then 2: E = 0, W = 0 (refused), yet the flow at the target is not nought: True; the draws are not all the same set
+THE TWO ROUTES
+  Powerball main: circulation: scores equal to the last bit, sums and flows equal exactly, and the energy identity held, in 6 of 6 invented histories; vortex: the two routes' scores differ by at most 4.4e-14 of the largest score
+  Powerball ball: circulation: scores equal to the last bit, sums and flows equal exactly, and the energy identity held, in 6 of 6 invented histories; vortex: the two routes' scores differ by at most 7.1e-15 of the largest score
+  Oz Lotto main: circulation: scores equal to the last bit, sums and flows equal exactly, and the energy identity held, in 6 of 6 invented histories; vortex: the two routes' scores differ by at most 6.9e-14 of the largest score
+  Powerball main: relative separation of the first plane from the second over 1796 origins: least 1.0e-02, median 0.12; origins at or under 0.001: 0
+  Powerball ball: relative separation of the first plane from the second over 1796 origins: least 2.0e-02, median 0.19; origins at or under 0.001: 0
+  Oz Lotto main: relative separation of the first plane from the second over 944 origins: least 3.0e-02, median 0.13; origins at or under 0.001: 0
+DESIGN: why the last transition is left out of the matrix (z at the end; fair gives mean 0, sd 1)
+  Powerball main, fair (weight e^0.0): as specified: z mean +0.02 (sd 0.94); with the transition into the probe draw included (turn 1's form): z mean +0.02 (sd 0.93)
+  Powerball main, hot numbers (weight e^0.5): as specified: z mean -0.10 (sd 0.97); with the transition into the probe draw included (turn 1's form): z mean -0.32 (sd 0.95)
+  Powerball main, repeat two back (weight e^0.3): as specified: z mean +0.08 (sd 0.98); with the transition into the probe draw included (turn 1's form): z mean -1.72 (sd 1.00)
+  Powerball main, repeat the last draw (weight e^0.3): as specified: z mean +0.02 (sd 1.06); with the transition into the probe draw included (turn 1's form): z mean +0.02 (sd 1.06)
+DESIGN: the sum of the transitions against their average (rock-paper-scissors world, strength 0.10)
+  the sum (as specified): top 1.505, worst 1.291, z +3.36
+  the average: top 1.483, worst 1.313, z +2.08
+FAIR DRAWS (hits of the top and worst lists; the evidence z at the end)
+  Powerball main, circulation: top 1.4030, worst 1.4040 (chance 1.4000; standard error 0.0035); z mean +0.03, sd 0.92
+  Powerball main, vortex: top 1.3968, worst 1.4022 (chance 1.4000; standard error 0.0035); z mean -0.05, sd 0.90
+  Powerball ball, circulation: top 0.0504, worst 0.0502 (chance 0.0500; standard error 0.0008); z mean +0.00, sd 1.04
+  Powerball ball, vortex: top 0.0501, worst 0.0496 (chance 0.0500; standard error 0.0009); z mean -0.08, sd 0.93
+  Oz Lotto main, circulation: top 1.0465, worst 1.0381 (chance 1.0426; standard error 0.0050); z mean -0.07, sd 1.04
+  Oz Lotto main, vortex: top 1.0416, worst 1.0462 (chance 1.0426; standard error 0.0053); z mean -0.08, sd 0.97
+INVENTED WORLDS (every draw drawn exactly from a product-weight law; they inform and never gate)
+  Powerball main, rock-paper-scissors 0.04: chances moved 5.7% (chance 1.400); circulation: top 1.408, worst 1.377, z +0.6, strength positive in 65%; vortex: top 1.401, worst 1.393, z +0.4, strength positive in 75%
+  Powerball main, rock-paper-scissors 0.08: chances moved 11.9% (chance 1.400); circulation: top 1.452, worst 1.345, z +2.1, strength positive in 98%; vortex: top 1.464, worst 1.345, z +2.6, strength positive in 95%
+  Powerball main, rock-paper-scissors 0.12: chances moved 18.7% (chance 1.400); circulation: top 1.552, worst 1.264, z +4.6, strength positive in 100%; vortex: top 1.608, worst 1.192, z +6.9, strength positive in 100%
+  Powerball main, conveyor 0.25: chances moved 8.6% (chance 1.400); circulation: top 1.408, worst 1.390, z +0.6, strength positive in 75%; vortex: top 1.397, worst 1.410, z +0.4, strength positive in 68%
+  Powerball main, conveyor 0.5: chances moved 17.9% (chance 1.400); circulation: top 1.456, worst 1.371, z +1.8, strength positive in 100%; vortex: top 1.405, worst 1.399, z +0.8, strength positive in 82%
+  Powerball main, repeat the last draw 0.3: chances moved 10.4% (chance 1.400); circulation: top 1.401, worst 1.390, z +0.0, strength positive in 50%; vortex: top 1.417, worst 1.395, z +0.0, strength positive in 48%
+  Powerball main, hot numbers 0.3: chances moved 10.4% (chance 1.400); circulation: top 1.408, worst 1.402, z +0.0, strength positive in 50%; vortex: top 1.411, worst 1.405, z -0.3, strength positive in 35%
+  Powerball ball, rock-paper-scissors 0.08: chances moved 6.5% (chance 0.050); circulation: top 0.052, worst 0.051, z -0.0, strength positive in 42%; vortex: top 0.048, worst 0.048, z +0.1, strength positive in 50%
+  Powerball ball, rock-paper-scissors 0.16: chances moved 13.0% (chance 0.050); circulation: top 0.051, worst 0.050, z +0.6, strength positive in 70%; vortex: top 0.049, worst 0.049, z +0.1, strength positive in 52%
+  Powerball ball, rock-paper-scissors 0.24: chances moved 19.4% (chance 0.050); circulation: top 0.054, worst 0.048, z +0.9, strength positive in 82%; vortex: top 0.051, worst 0.048, z +0.7, strength positive in 72%
+  Powerball ball, conveyor 0.7: chances moved 21.0% (chance 0.050); circulation: top 0.053, worst 0.051, z +0.6, strength positive in 72%; vortex: top 0.049, worst 0.050, z +0.5, strength positive in 65%
+  Powerball ball, conveyor 1.4: chances moved 57.8% (chance 0.050); circulation: top 0.095, worst 0.043, z +3.9, strength positive in 100%; vortex: top 0.060, worst 0.047, z +2.1, strength positive in 95%
+  Powerball ball, repeat the last draw 0.7: chances moved 21.0% (chance 0.050); circulation: top 0.045, worst 0.045, z -0.0, strength positive in 48%; vortex: top 0.044, worst 0.048, z +0.1, strength positive in 42%
+  Powerball ball, hot numbers 0.3: chances moved 13.1% (chance 0.050); circulation: top 0.050, worst 0.048, z -0.2, strength positive in 40%; vortex: top 0.055, worst 0.051, z -0.1, strength positive in 42%
+  Oz Lotto main, rock-paper-scissors 0.04: chances moved 6.4% (chance 1.043); circulation: top 1.012, worst 1.043, z +0.1, strength positive in 52%; vortex: top 1.042, worst 1.036, z +0.2, strength positive in 60%
+  Oz Lotto main, rock-paper-scissors 0.08: chances moved 13.2% (chance 1.043); circulation: top 1.056, worst 1.013, z +0.9, strength positive in 82%; vortex: top 1.039, worst 1.023, z +0.9, strength positive in 82%
+  Oz Lotto main, rock-paper-scissors 0.12: chances moved 20.7% (chance 1.043); circulation: top 1.134, worst 0.946, z +2.5, strength positive in 100%; vortex: top 1.164, worst 0.925, z +3.2, strength positive in 100%
+  Oz Lotto main, conveyor 0.25: chances moved 8.2% (chance 1.043); circulation: top 1.058, worst 1.045, z +0.3, strength positive in 60%; vortex: top 1.051, worst 1.021, z -0.0, strength positive in 45%
+  Oz Lotto main, conveyor 0.5: chances moved 17.4% (chance 1.043); circulation: top 1.046, worst 1.018, z +0.5, strength positive in 65%; vortex: top 1.049, worst 1.039, z +0.5, strength positive in 65%
+  Oz Lotto main, repeat the last draw 0.3: chances moved 10.0% (chance 1.043); circulation: top 1.038, worst 1.033, z +0.0, strength positive in 62%; vortex: top 1.046, worst 1.043, z -0.0, strength positive in 55%
+  Oz Lotto main, hot numbers 0.3: chances moved 10.9% (chance 1.043); circulation: top 1.056, worst 1.046, z +0.2, strength positive in 52%; vortex: top 1.059, worst 1.076, z +0.1, strength positive in 52%
+COST (this workspace; one forecast of one barrel at full length)
+  Powerball main: circulation route 1 0.010 s, route 2 0.007 s; vortex route 1 0.07 s, route 2 0.12 s; 349 targets in a first fill
+  Powerball ball: circulation route 1 0.003 s, route 2 0.005 s; vortex route 1 0.03 s, route 2 0.08 s; 349 targets in a first fill
+  Oz Lotto main: circulation route 1 0.008 s, route 2 0.005 s; vortex route 1 0.07 s, route 2 0.11 s; 136 targets in a first fill
