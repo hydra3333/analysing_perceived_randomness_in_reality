@@ -25638,3 +25638,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (expected: E_074 and the root files flagged), 2b into PROD (one variant added), his ordinary PROD run if wanted,
   script 3 (QA copied from PROD), and the i5's update. Each step on his go.
 - Next numbers: EX_334 (Claude's); entry 1217; RAT-181; task T052.
+## 1217. 16 December 2026, 11:04 - E_074 RELEASED: RELEASE_3900X_20261216_104146 IN ALL TREES (90 METHODS, 34 FAMILIES)
+
+- **The reviewer's documentation check of R-043 (10:45): PASS** (Appendix B parsed independently: 90 unique
+  variants, 34 families, the 86 earlier names and minima unchanged; one remark only: E_74's short summary leaves
+  out the height-one exception, which the specification covers; no correction). It recommended the release.
+- **Script 1 (the owner; flags `44ba0bf`, 10:41):** E_074/AVALANCHE_PROBE_V1 flagged (fingerprint `369e4bba...`;
+  IN_PLACE_SINCE 1595 and 1713); the infrastructure flag with the root files only changed (`66864d45c25f` to
+  `9519283e3c86`); **`RELEASE_3900X_20261216_104146`** (90 methods named, 90 with their software, none left out).
+- **Scripts 2b (3900X PROD) and 3 (QA copied from PROD):** run by the owner, who reports both done; **their output
+  was not kept**, so Claude has not seen it. Their evidence will come from his ordinary runs at Powerball 1596
+  (both PCs: "90 methods in the tree", E_074 present, and the first prevailing Powerball line equal on both PCs).
+- **The i5 (I4670 PROD; output seen):** the release's own check passed; plan: 1 infrastructure file replaced (the
+  manual; a PROD tree holds no README), the engine the same, add E_074; backup
+  `PROD_I4670_20261216_105532_before_install.zip`; the installed record names 90 methods; its job: E_074 "not in the
+  last record: worked as usual" in both games, **Powerball 349 forecasts and 348 scores, Oz Lotto 137 and 136**
+  (as DEV), no REBUILD; the prevailing Oz Lotto line 1713 still 0.993940071450; Powerball's first line at 1596;
+  "INSTALL COMPLETED ... clean"; `PROD_I4670_20261216_105936_after_job.zip`. A further `--no-update` run wrote
+  nothing (0 forecasts, 0 scores), clean (`PROD_I4670_20261216_110107_after_job.zip`).
+- **Idea 1 of the R-040 programme is done** (R-044). Next, on the owner's GO: idea 2, time's arrow, its
+  specification on Fable.
+- Next numbers: EX_334 (Claude's); entry 1218; RAT-181; task T052.

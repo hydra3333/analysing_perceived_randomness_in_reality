@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 16 December 2026, 08:47 (entries 1116 to 1214: seven families released on 14 December; E_73 and
+**Last updated:** 16 December 2026, 11:04 (entries 1116 to 1217: seven families released on 14 December; E_73 and
 E_40 specified, built and released on 15 December; four trees at 89 methods; R-040 under way; a new Claude chat took
 over from H-1 v107 at entry 1181).
 
@@ -21,10 +21,10 @@ over from H-1 v107 at entry 1181).
   selections, each step on its own GO (`exchange/OWNER_REMINDERS.md`, R-044, holds the list and where it stands):
   1 avalanche susceptibility; 2 time's arrow; 3 the fortunes of simple predictors; 4 reflection memory; 5 record
   envelope; 6 growing surface; 7 barrel echo; 8 ink and mass; 9 binary syndromes. You also permitted a family that
-  declares it to read the earlier draws of the same game's other barrel (for idea 7). **In hand: idea 1, E_74
-  (avalanche susceptibility): ratified (RAT-180, `doc/Predictive_Randomness_E74_Method_Specification_v0_2.md`)
-  and built in DEV as E_074 (entry 1214; one variant; 20 tests; 21 planted faults caught; whole suite OK);
-  with the reviewer for its code review;** then your acceptance and a go for DEV's run, then the release. The papers:
+  declares it to read the earlier draws of the same game's other barrel (for idea 7). **Idea 1, E_74 (avalanche
+  susceptibility), is done:** ratified (RAT-180), built, reviewed and released into all four trees as
+  `RELEASE_3900X_20261216_104146` with R-043's manual lines (entry 1217): **90 methods in 34 families.**
+  **Next: idea 2, time's arrow, its specification on Fable, on your GO.** The papers:
   `exchange/*R040*` (two turn 1 papers, two turn 2 challenges, the reviewer's answers, the joint list and the
   reviewer's agreement).
 - **Done on 15 December:** E_73 ratified (RAT-177), built as `E_073` and released (entries 1184 to 1192); R-041's

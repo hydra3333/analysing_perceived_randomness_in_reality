@@ -1105,7 +1105,7 @@ usual gate kept and each step on its own GO; he may pause it, reorder it or call
 the two turn 2 challenges beside them (`exchange/*R040*`).
 
 1. **Avalanche susceptibility** (the reviewer's): a sandpile on the ring of labels; a number's score is the
-   cascade one more grain would cause. **E_74: ratified (RAT-180); E_074 built, in code review (entry 1214).**
+   cascade one more grain would cause. **DONE: E_074 released into all four trees (entry 1217).**
 2. **Time's arrow** (Claude's): the circulation of appearances between consecutive draws; its dominant vortex.
 3. **The fortunes of simple predictors** (Claude's; a realisation of E_56): follow or fade a predictor's run.
 4. **Reflection memory** (the reviewer's): ordered products of reflections; the last two, a middle length, all.
@@ -1117,4 +1117,4 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
 9. **Binary syndromes** (the reviewer's): a parity law on whole sets; very limited sensitivity of the ranking in
    the typical states tested; last.
 
-Status: OPEN (idea 1 in specification; ideas 2 to 9 waiting, each for its own GO).
+Status: OPEN (idea 1 done, released 16 December 2026; idea 2 next, on the owner's GO; ideas 3 to 9 waiting).
