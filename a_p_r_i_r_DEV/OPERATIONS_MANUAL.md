@@ -5,8 +5,9 @@ release, the receiver and the checklists: section 11), **and 14 December 2026** 
 methods; the examples' QA folder and transfer folder; two wording points), **and 15 December 2026** (R-041: the
 helper BATs' guide before section 1; Appendix B to 86 methods with E_027 and E_073; section 5's success line; the
 reviewer's two wording points), **and 16 December 2026** (R-043: Appendix B to 90 methods with E_040 and E_074,
-and the R-040 programme among the leads; then 93 methods with E_075). Written by the Claude web chat from the
-code of build stages B1 and B2 (DEV, the integrated design RAT-163 with RAT-164 to RAT-166). It replaces edition 3,
+and the R-040 programme among the leads; then 93 methods with E_075, and 97 with E_056). Written by the Claude
+web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with RAT-164 to RAT-166). It
+replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
 and Git, not here.
 **Status: in use, under RAT-165.** It describes DEV's software; each tree holds the copy of this manual that its last
@@ -1412,7 +1413,7 @@ set PYTHONPATH=src;src\methods;tests
 
 ## Appendix B. Families and methods
 
-**Implemented in DEV: 93 variants in 35 families.** A tree holds those installed in it. "Needs n" is the number of
+**Implemented in DEV: 97 variants in 36 families.** A tree holds those installed in it. "Needs n" is the number of
 earlier draws a variant needs before it forecasts (the same in both games). All but E_31 use the draws as unordered
 sets; **E_31 reads the main numbers in the order drawn** (the owner's standing assumption that the published sequence
 is the drawn order). These are short reminders: each family's design note or specification in `doc\` defines it
@@ -1607,6 +1608,19 @@ exactly.
     3. `E_075/ARROW_CIRCULATION_LATEST_V1` - the whole circulation with the hand-on into the last earlier draw
        included (an exact ratio of whole numbers). Needs 104.
 
+36. **E_56 The Fortunes of Simple Predictors (realising the catalogue's E_56; RAT-182):** three simple rules, each
+    scaled to mean nought and variance one under fair draws: LAST (in the last earlier draw), RECENT (how often in
+    the 12 draws before that) and LONG (how often in all the earlier draws before those); a rule's success at a
+    draw is the sum of its scaled values over the numbers drawn.
+    1. `E_056/FORTUNES_MEMORY1_V1` - each rule weighted by its success at the last earlier draw alone; the weighted
+       sum times one strength fitted to the earlier draws, of either sign (floating point). Needs 104.
+    2. `E_056/FORTUNES_MEMORY13_V1` - the same with fading fortunes (each earlier success counted down by 12/13 a
+       draw). Needs 104.
+    3. `E_056/FORTUNES_FULL_MEMORY_V1` - the same with every earlier success counted in full (a non-fading
+       comparator, not a first-order reference). Needs 104.
+    4. `E_056/FORTUNES_DIRECT_V1` - the first-order control: each rule weighted by its mean success over the
+       earlier draws at which it spoke, the weighted sum ranked as it stands, with no strength fitted. Needs 104.
+
 **Catalogued, not built** (the R2 catalogue,
 `doc\Predictive_Randomness_Experimental_Method_Specifications_R2_v0_5.md`, section 7, holds each profile; which come
 next is for the discussion on method priorities, not this manual):
@@ -1629,7 +1643,7 @@ next is for the discussion on method priorities, not this manual):
 7. **Machine learning, external signals and ensembles:** E_49 Regularized Logistic Event Forecasts; E_50
    Random-Forest Conditional Patterns; E_51 Boosted-Tree Interaction Discovery; E_52 Reservoir Computing for Latent
    Dynamics; E_53 Evolutionary Symbolic Regression; E_54 External-Date Covariate Synchrony; E_55
-   Complementarity-Aware Multi-Method Combination; E_56 Adaptive Temporal Method Mixtures.
+   Complementarity-Aware Multi-Method Combination.
 8. **Pilot-wave (de Broglie-Bohm) inspired:** E_60 Post-Change Non-Equilibrium Relaxation Analogue; E_61 with hidden
    places (deferred); E_62 Guided-Particle Circulation with Reinjection.
 
@@ -1649,9 +1663,9 @@ permission to build, not an order; origins and detail in
 
 **The R-040 programme** (RAT-179, 16 December 2026; `exchange\OWNER_REMINDERS.md`, R-044): nine new hypotheses
 from both AIs, worked through one at a time ahead of the earlier selections, each on its own GO: 1 avalanche
-susceptibility (built: E_74); 2 time's arrow (built: E_75); 3 the fortunes of simple predictors (realising
-E_56); 4 reflection memory; 5 record envelope; 6 growing surface; 7 barrel echo (realising E_67); 8 ink and mass;
-9 binary syndromes.
+susceptibility (built: E_74); 2 time's arrow (built: E_75); 3 the fortunes of simple predictors (built: E_56);
+4 reflection memory; 5 record envelope; 6 growing surface; 7 barrel echo (realising E_67); 8 ink and mass; 9 binary
+syndromes.
 
 The owner's Method A is E_17 (log-age variant), its wider recurrence-gap research retained; Method B is E_45,
 including its proposed forbidden-ordinal-patterns investigation (R-001). Other variants of an existing family keep

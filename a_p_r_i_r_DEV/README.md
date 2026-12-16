@@ -81,8 +81,11 @@ same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_P
   one variant, released on 16 December 2026.
 - **E_075, time's arrow (RAT-181, 16 December 2026):** the second idea of the R-040 programme, three variants (the
   circulation of appearances between consecutive draws with the last hand-on left out, its strongest whirl, and
-  the circulation with the last hand-on in), built and reviewed in DEV (code review PASS). DEV holds 93 methods in
-  35 families.
+  the circulation with the last hand-on in), released on 16 December 2026.
+- **E_056, the fortunes of simple predictors (RAT-182, 16 December 2026):** the third idea of the R-040 programme,
+  four variants (three simple rules weighted by their fortunes over a memory of 1 draw, of 13 draws and of every
+  draw, and the direct first-order control), built and reviewed in DEV (code review PASS). DEV holds 97 methods in
+  36 families.
 
 ## The settings file, and how a tree knows which tree it is
 
