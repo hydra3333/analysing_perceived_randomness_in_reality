@@ -26691,3 +26691,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   any check the reviewer calls executed come with its script and output committed to `exchange/`, as Claude's
   do, so that either AI or the owner can rerun it; until then, its figures are read as unverified.
 - Next numbers: EX_334 (Claude's); entry 1257; RAT-185; task T052.
+
+## 1257. 17 December 2026, 00:39 - THE OWNER'S STANDING RULE: AN "EXECUTED" CHECK COMES WITH ITS SCRIPT AND OUTPUT
+
+- **The owner (00:39): "yes"** to Claude's recommendation of entry 1256. **Standing rule, for both AIs:** any check
+  either AI describes as executed has its script and its printed output committed to `exchange/` (Claude's under
+  `exchange/CLAUDE_WEB_TOOLS/`; the reviewer's beside its papers), so that either AI or the owner can rerun it. A
+  figure without them is read as unverified; reasoning and static review are judged as such. It changes no
+  decision already taken and creates no new gate.
+- The reviewer is to be told (Claude's paste block of entry 1256). The next handovers of both AIs carry the rule.
+- Next numbers: EX_334 (Claude's); entry 1258; RAT-185; task T052.
