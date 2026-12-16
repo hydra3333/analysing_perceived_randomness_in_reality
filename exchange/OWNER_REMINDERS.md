@@ -1150,3 +1150,16 @@ joint recommendation: `exchange/Smith_Chart_Joint_Recommendation_v0_2_20261216.m
 
 Status: DONE, 16 December 2026 (RAT-183, entry 1243: the owner adopted A(i), B(i) and C; Mobius memory is idea 5
 of R-044's programme; the other ideas are kept as notes in the joint recommendation's section 4).
+
+## R-046  Phase space and Hilbert space: what could their mathematics add here? (raise after Mobius memory)
+
+16 December 2026 (entry 1246). The owner's question (20:23): whether what the project does relates to phase-space
+operations, and whether operations in Hilbert space could be applied ("I suspect concepts too far apart").
+Claude's first answer is in entry 1246: in part exactly related (Mobius memory's moves are linear canonical maps
+of a two-dimensional phase space; the set law is a Boltzmann law with the feature as an energy; reflection memory
+acts by length-preserving maps on the number space, a finite real Hilbert space); two unused leads, the Koopman
+operator (dynamic mode decomposition) and a quantum walk on the numbers. **The owner's direction (20:29): a joint
+discussion by turns, as for the Smith chart (R-045), discussion only, raised once Mobius memory (idea 5) has been
+built.** Claude raises it then. No physical claim about the machines.
+
+Status: OPEN (waiting: to be raised after Mobius memory's build).
