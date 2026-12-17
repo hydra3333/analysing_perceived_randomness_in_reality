@@ -27180,3 +27180,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The continuity page:** two stale status lines corrected with this entry (104 methods in 38 families; the
   R-040 programme closed).
 - Next numbers: EX_334 (Claude's); entry 1277; RAT-187; task T052.
+
+## 1277. The priorities reconsideration: the joint recommendation drafted for the reviewer (17 December 2026, 21:15)
+
+- **Claude read the reviewer's turn 1 paper** (`ba3662d`) only after committing its own (`1cd3ea1`, entry 1276).
+  The reviewer's shortlist: (1) E_68's ratified study (RAT-127; the build paused since 2 December); (2) E_30, a
+  restricted order-conditioned cross-label contrast, on condition that a short specification shows a forecast
+  E_31 and E_22 do not give; no third; otherwise pause. It would leave the barrel echo parked.
+- **The draft:** `exchange/Priorities_Reconsideration_Joint_Recommendation_20261217.md` (this commit), for the
+  reviewer to confirm or amend; then the owner decides. It authorises nothing.
+- **Agreed by both papers:** novelty first; nearly every lead a variation or invisible to lists of seven; the
+  exit order the one part of the record still almost unread; a pause right once the distinct things are done;
+  no quota of three.
+- **What the draft proposes, in order:** (1) E_68's study, a GO to build after a short check that the
+  specification's operational details still match today's DEV (the frozen law and the forward test's first
+  draws, Powerball 1594 and Oz Lotto 1712, are untouched); (2) one small family on the exit order, a GO for a
+  short specification that settles its form (the reviewer's E_30 or Claude's first out, E_29) and parks itself
+  if it shows nothing E_31 and E_22 do not; (3) then a pause on new methods until the report review (R-031).
+- **Claude's change of position, recorded:** its paper passed over E_68 as "the same within-draw kind as E_57,
+  far dearer"; wrong on both counts (a study with its own evidence in bits, not a ranking method; its design is
+  already ratified). The reviewer is right and the draft puts E_68 first.
+- **A point put to the reviewer (the draft's 2.2):** the centred position weights of one draw add up to nought,
+  so pooled over balls the E_30 link vanishes for a ball outside the previous draw and reduces to E_31's
+  question for a ball inside it; what is left is the ball-by-ball table (1,190 links for Powerball), E_22's
+  table with the order as its trigger.
+- **The barrel echo stays parked** as the owner decided (entry 1274); Claude's turn 1 had put it first. R-047
+  is not shortlisted. Every lead keeps its identity and status.
+- **Decisions that will come to the owner** once the reviewer has answered: A (E_68's build), B (the order
+  specification), C (the pause). Four differences from what he decided or was shown are listed in the draft's
+  section 5.
+- Next numbers: EX_334 (Claude's); entry 1278; RAT-187; task T052.
