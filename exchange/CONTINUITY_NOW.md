@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 17 December 2026, 16:11 (entries 1116 to 1268: seven families released on 14 December; E_73 and
+**Last updated:** 17 December 2026, 16:11 (entries 1116 to 1269: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 on 17 December; four trees at
 100 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -67,7 +67,10 @@ E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December
   four variants, 28 tests, 37 planted faults caught; 104 methods in 38 families in DEV's source). The
   reviewer's FINAL CODE REVIEW PASS; your DEV run exactly as predicted (entry 1266: 1,396 / 1,392 and
   548 / 544); **released into all four trees on your word (entry 1268): 104 methods in 38 families. Idea 5
-  done.** Next: R-046 with the reviewer (discussion by turns), then idea 6 on your GO.**
+  done.** **R-046 is open (entry 1269): the reviewer's turn 1 (a candidate, "orthogonal pair memory") and
+  Claude's turn 2 (`exchange/Claude_R046_Joint_Discussion_Turn_2_20261217.md`: the candidate is correct, low
+  expected yield, keep the programme's order); the reviewer's turn 3 next, then a joint recommendation to
+  you.** Then idea 6 on your GO.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -185,4 +188,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1269; RAT-186; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1270; RAT-186; task T052. The decision log's last entry is the authority.

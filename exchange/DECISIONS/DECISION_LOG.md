@@ -26993,3 +26993,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   reviewer as a joint discussion by turns, discussion only (the owner's direction, entries 1246 and 1259); then
   idea 6, record envelope, on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1269; RAT-186; task T052.
+
+## 1269. 17 December 2026, 19:28 - R-046 OPENED: THE REVIEWER'S TURN 1 (CANDIDATE A); CLAUDE'S TURN 2
+
+- **R-046 raised** (the owner's direction, entries 1246 and 1259; after E_077's release, entry 1268) as a joint
+  discussion by turns, discussion only. Claude's opening paste to the reviewer (18:37) set the two questions,
+  Claude's first answers and what turn 1 was asked for.
+- **The reviewer's turn 1** (`exchange/ChatGPT_R046_Joint_Discussion_Turn_1_20261217.md`, commit `f4856a5`, blob
+  `82116136`, SHA-256 `2adc3fe030ac51500dc2d9cfc2c44d2d6be03e213965deabbee0f8fdf017ea0e`; no executed check
+  claimed): yes to both questions, with three meanings of "space" and corrections to Claude's first answers
+  (E_77's move is in SU(1,1) projectively; Gibbs form, not dynamics; Koopman's fair null; no quantum walk worth
+  building). **Candidate A, "orthogonal pair memory":** pair functions `h_ij = x_i x_j - a (x_i + x_j) + b`
+  orthogonal to every single-number function under the fair law; a signed kernel
+  `K2 = C(r,2) - a (k-1) r + b C(k,2)` in the overlap r; a successor vote weighted by it. Candidate B: motif
+  matching up to relabelling, under E_44 / E_26. It recommends the programme's order be kept.
+- **Claude's turn 2** (on Fable, the owner's switch at 19:16;
+  `exchange/Claude_R046_Joint_Discussion_Turn_2_20261217.md`, commit `d382502`, blob `11e1a7c3`, SHA-256
+  `0022c9f32939aeec92575f723e4a041b9e9ef9d025ef1caa4c39440832bb68f0`; script and printed output
+  `exchange/CLAUDE_WEB_TOOLS/r046/scratch_r046_turn2.py`, `scratch_r046_turn2_output_20261217.txt`; invented
+  draws only):
+  - **Candidate A's identities confirmed exactly** (five small barrels enumerated; the toy law too).
+  - **What A is:** K2 is the degree-2 orthogonal polynomial in the overlap: one rung of a ladder into which
+    every overlap-weighted successor vote splits (degree 0 frequency; degree 1 the lagged single-number
+    question, E_22's kind; degree 2 candidate A; degree 3 out of reach, 5,950 dimensions). Its weights count the
+    successors of earlier draws sharing 3 or more numbers with the last draw, and of those sharing none, against
+    those sharing 1 or 2.
+  - **How much is installed:** E_27's cut-off weight holds 27% to 40% of its variance at degree 2 where it cuts at
+    3 or 4 shared numbers (efficiency 52% to 63% for A's own effect).
+  - **Power** (planted worlds, Powerball main sizes): A stays at chance under degree-1 laws and leads under pair
+    laws; E_27 catches half to four-fifths of A's gain; Z = 2 in one history needs a pair effect under which an
+    oracle gains +0.55 hits a draw or more; the toy law is a fixture only (oracle +0.026 at its largest).
+  - **Claude's position:** A is correct and is the one clean question nothing installed asks alone; expected
+    yield low. Proposed joint recommendation: answers yes / yes with the qualifications; A kept as a named lead
+    for the later priorities decision; B under E_44; a two-draw sibling noted under E_45; the quantum walk
+    withdrawn; **the programme's order unchanged (idea 6 next on the owner's GO).**
+- **Next:** the reviewer's turn 3; then the joint recommendation to the owner. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1270; RAT-186; task T052.
