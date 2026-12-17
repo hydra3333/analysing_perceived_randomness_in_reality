@@ -1129,8 +1129,8 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
 10. **Binary syndromes** (the reviewer's): a parity law on whole sets; very limited sensitivity of the ranking in
     the typical states tested; last.
 
-Status: OPEN (ten ideas since RAT-183; ideas 1 to 5 done, released 16 and 17 December 2026; R-046 next, then
-idea 6 on the owner's GO; ideas 6 to 10 waiting).
+Status: OPEN (ten ideas since RAT-183; ideas 1 to 5 done, released 16 and 17 December 2026; R-046 done; idea 6,
+record envelope: specification GO given 17 December, entry 1271; ideas 7 to 10 waiting).
 
 ## R-045  The owner's Smith chart question: can its concepts be reused here (for example "i space")?
 
@@ -1174,4 +1174,23 @@ analogue prediction), E_71 (non-local means, R-002), R-001 (forbidden ordinal pa
 deterministic premise against the fair-draw null; whole draws never truly recur, per-number patterns do. The joint
 discussion covers this too.
 
-Status: OPEN (waiting: to be raised after Mobius memory's build).
+Status: DONE, CLOSED (17 December 2026, RAT-186, entry 1271): the joint discussion of three turns (entries 1269,
+1270) and the joint recommendation `exchange/R046_Joint_Recommendation_20261217.md`, adopted by the owner. Yes
+to both questions (the physics out of reach; the overlap geometry exact; pattern matching installed in several
+forms); the ladder of overlap degrees recorded; one named lead kept (R-047); the quantum walk withdrawn; the
+programme's order unchanged.
+
+## R-047  Orthogonal Pair Memory: a named lead for the priorities decision (from R-046, RAT-186)
+
+17 December 2026 (entry 1271). The reviewer's candidate A of R-046, checked exactly by both AIs: the pure
+degree-2 lag-one successor vote. Each earlier hand-on votes its successor with the signed weight
+`K2(r) = C(r,2) - a (k-1) r + b C(k,2)`, r the numbers its earlier draw shares with the last draw,
+`a = (k-1)/(n-2)`, `b = k(k-1)/((n-1)(n-2))`: do two numbers of the last draw, acting together, bear on the
+next draw beyond what each does alone? Nothing installed asks it purely; E_27 mixes it in. Cheap and exact;
+expected yield low at the present lengths. If ever specified (provisional): two directly ranked variants (a
+pure degree-1 control, the pure degree-2 vote), exact arithmetic in both routes, the hand-on into the last draw
+left out, minimum 104, the Powerball barrel neutral (all-nought scores, E_031's precedent), nothing shared
+changed, E_027 untouched. Beside it: candidate B (motifs up to relabelling) under E_44 / E_26; the two-draw
+sibling under E_45. Papers: `exchange/*R046*`; scripts `exchange/CLAUDE_WEB_TOOLS/r046/`,
+`exchange/CHATGPT_WEB_TOOLS/r046/`. **Consider it in the priorities reconsideration** (with R-042); no rank,
+E number, date or GO assigned. Status: OPEN (a research lead).

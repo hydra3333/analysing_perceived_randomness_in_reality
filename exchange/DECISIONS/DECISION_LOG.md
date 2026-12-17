@@ -27055,3 +27055,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   approval (the new lead; the walk withdrawn; two overstatements of Claude's turn 2 corrected).
 - **For the owner:** adopt it (recommended). On adoption R-046 closes. Nothing is authorised by it.
 - Next numbers: EX_334 (Claude's); entry 1271; RAT-186; task T052.
+
+## 1271. 17 December 2026, 20:04 - RAT-186: R-046'S JOINT RECOMMENDATION ADOPTED; R-046 CLOSED; GO FOR IDEA 6
+
+- **The owner (20:03): "i accept all three and adopt the joint recommendation. Go for idea 6."**
+- **RAT-186:** the joint recommendation `exchange/R046_Joint_Recommendation_20261217.md` (commit `ba79a92`, blob
+  `22f39e5f`, SHA-256 `6475515f1d93382947ce83b07cccdd71c460fa34274c143da9060327c43d8d5c`) is adopted with its
+  three listed differences: (1) **Orthogonal Pair Memory** (the pure degree-2 lag-one successor vote) is a named
+  lead for the later priorities decision: no E number, no build, not inserted into the programme; (2) the quantum
+  walk is withdrawn as a separate lead; (3) the two corrections to Claude's turn 2. Candidate B stays under
+  E_44 / E_26; the two-draw sibling is a note under E_45. The ladder of overlap degrees is recorded as the
+  discussion's finding. **R-046 is closed** (`exchange/OWNER_REMINDERS.md`; the lead is filed as R-047).
+- **GO for idea 6, record envelope: its specification** (on Fable; the owner had switched). It authorises the
+  specification only; then the reviewer's review, his ratification and a separate build GO, as for every idea.
+- Next numbers: EX_334 (Claude's); entry 1272; RAT-187; task T052.
