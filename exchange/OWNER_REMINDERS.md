@@ -1119,7 +1119,7 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
    past read as a line that turns a wave back; memories 26 and 52 and a linear fading control at 52.
    **Specification GO given (entry 1260). v0.1: the reviewer's CONDITIONAL PASS; the owner approved a fourth
    variant, what Mobius 52 holds beyond the control (entry 1262). Ratified as RAT-185 with the build GO
-   (entry 1263); built in DEV as E_077 (entry 1264); with the reviewer for code review.**
+   (entry 1263); built in DEV as E_077 (entry 1264); FINAL CODE REVIEW PASS, GO for the DEV run (1265).**
 6. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
 7. **Growing surface** (Claude's): the squared local slope of the counts on the ring, with its linear reference.
 8. **Barrel echo** (Claude's; a realisation of E_67): Powerball only; reads the other barrel's earlier draws, as

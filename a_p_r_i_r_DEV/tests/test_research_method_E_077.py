@@ -230,6 +230,11 @@ class KnownAnswers(unittest.TestCase):
                           'beta_b')
         evidence, variance = e77.evidence_arrays(rows_2, table, 0.3)
         self.assert_close(list(evidence), g, 'G_b route 2')
+        self.assert_close([variance[0, 0], variance[0, 1], variance[1, 1]],
+                          [float(fr('62594861184/28629855479875')), float(fr('49784564898/28629855479875')),
+                           float(fr('1034665746471/458077687678000'))], 'V_b route 2')
+        self.assert_close(list(e77._solve_2(evidence, variance, 'V')),
+                          [float(fr('-207955/12744')), float(fr('13280/1593'))], 'beta_b route 2')
         scores = [float(fr(v)) for v in ('-194041707181/245422451040', '55624852897/122711225520',
                                           '-31594943207/30677806380', '348624372049/245422451040',
                                           '-6536412503/122711225520')]
@@ -305,10 +310,14 @@ class TheRoutes(unittest.TestCase):
                     evidence, variance = e77.evidence_arrays(rows_2, table, constant)
                     self.assertLess(np.abs(np.array(g) - evidence).max(), 1e-11 * max(1, np.abs(evidence).max()))
                     self.assertLess(np.abs(constant * np.array(s) - variance).max(), 1e-11 * np.abs(variance).max())
-            b_1, rows_1, _, _, _ = residual_rows_route_1(draws, 1, size)
-            b_2, rows_2, _, _, _ = residual_rows_route_2(draws, 1, size)
+            b_1, rows_1, _, _, places_1 = residual_rows_route_1(draws, 1, size)
+            b_2, rows_2, _, _, table_2 = residual_rows_route_2(draws, 1, size)
             self.assertLess(np.abs(b_1 - b_2).max(), 1e-11, name)
             self.assertLess(np.abs(rows_1 - rows_2).max(), 1e-11, name)
+            g, s = e77.sums_plain(rows_1.tolist(), rows_1.tolist(), places_1)       # the residual G and V
+            evidence, variance = e77.evidence_arrays(rows_2, table_2, constant)
+            self.assertLess(np.abs(np.array(g) - evidence).max(), 1e-11 * max(1, np.abs(evidence).max()), name)
+            self.assertLess(np.abs(constant * np.array(s) - variance).max(), 1e-11 * np.abs(variance).max(), name)
 
     def test_stress_histories_at_104_and_1000_draws_every_variant(self):
         generator = random.Random(7703)
@@ -477,10 +486,23 @@ class TheFourthVariant(unittest.TestCase):
                                           ('plus another', base + other, 'scored'), ('another', other, 'scored')):
             first, second = self.fixture_outcomes(features_m, base, draws, 35, 7)
             self.assertEqual(assert_outcomes_agree(self, first, second, label), wanted, label)
+        # a control whose own V cannot be inverted (nought everywhere, or along one line): refused by both routes
+        line = base.copy()
+        line[:, :, 1] = 0.0
+        for label, control in (('a control of noughts', np.zeros_like(base)), ('a control along one line', line)):
+            first, second = self.fixture_outcomes(other, control, draws, 35, 7)
+            self.assertEqual(assert_outcomes_agree(self, first, second, label), 'refused', label)
         # Near a copy (a hundred-thousandth of another table) the routes may disagree: the specification discloses
         # it. Whatever each route does, it refuses or gives finite scores; a disagreement is refused by verify.
         for outcome in self.fixture_outcomes(base + 1e-5 * other, base, draws, 35, 7):
             self.assertTrue(outcome == REFUSED or all(math.isfinite(v) for v in outcome.values()))
+
+    def test_a_failed_solve_in_route_2_is_a_refusal(self):
+        draws = invented(random.Random(7712), 35, 7, 150)
+        with mock.patch.object(e77.numpy.linalg, 'solve', side_effect=np.linalg.LinAlgError('planted')):
+            for variant in (M52, L52, BEY):
+                with self.assertRaisesRegex(MethodFailed, 'the solve failed', msg=variant):
+                    e77.scores_by_route_2(VARIANTS[variant], draws, 0, 34)
 
     def test_b_is_fitted_afresh_for_every_forecast(self):
         generator = random.Random(7707)

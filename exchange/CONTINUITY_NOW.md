@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 17 December 2026, 16:11 (entries 1116 to 1264: seven families released on 14 December; E_73 and
+**Last updated:** 17 December 2026, 16:11 (entries 1116 to 1265: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 on 17 December; four trees at
 100 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -64,8 +64,8 @@ E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December
   being what Mobius 52 holds beyond the control; a guard at the rim of the disk; ten differences in its section
   0A): the reviewer's FINAL SPECIFICATION PASS; **ratified by you as RAT-185 with the build GO (entry 1263;
   `doc/Predictive_Randomness_E77_Method_Specification_v0_3.md`). Built in DEV as E_077 (`02a2b3d`, entry 1264:
-  four variants, 28 tests, 37 planted faults caught; 104 methods in 38 families in DEV's source); with the
-  reviewer for code review; then your DEV run and release on your GOs.**
+  four variants, 28 tests, 37 planted faults caught; 104 methods in 38 families in DEV's source). The
+  reviewer's FINAL CODE REVIEW PASS; your GO for the DEV run (entry 1265); release on your word after it.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -145,11 +145,11 @@ E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December
   (SHA-256 `e75941f8e834b5ac8487d57523bebd3b5b9d486bc88ae0cf34acdd0da915d46c`) and its blurb beside it
   (SHA-256 `77f3a219ca03d09724d22051171361541584a829409f4caf507ec6328bdd48b1`).
   H-1 v116 (entry 1245) and earlier are history.
-- **For the reviewer: H-2 v108, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1258; its section 6CE holds the evidence rule):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v108_20261217.md`
-  (SHA-256 `e8cfbc28782cb8f15d4cff8e9002800f557d49b71ef58d08340542fef674860e`) and its blurb beside it
-  (SHA-256 `f6b8db54a19fe886388404304c74ee95f500f02fc655ec272d323e7d2e7ce5eb`). H-2 v107 (entry 1256) and earlier
+- **For the reviewer: H-2 v109, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1265; its section 6CF covers entries to 1264):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v109_20261217.md`
+  (SHA-256 `e1b98ef98580d6f111d9e1b11bf5fce2b2ec5b140189f60598872d7c558a3986`) and its blurb beside it
+  (SHA-256 `e019312db9f3559ee47719e071cf28d774a3eac0747f8d72b54bdc587ed5410c`). H-2 v108 (entry 1258) and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
@@ -183,4 +183,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1265; RAT-186; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1266; RAT-186; task T052. The decision log's last entry is the authority.

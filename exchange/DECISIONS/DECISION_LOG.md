@@ -26896,3 +26896,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Powerball 1,396 forecasts and 1,392 scores, Oz Lotto 548 and 544, for the four new variants); release on his
   word with the manual's and README's lines. After the build: R-046 is raised (entries 1246, 1259).
 - Next numbers: EX_334 (Claude's); entry 1265; RAT-186; task T052.
+
+## 1265. 17 December 2026, 16:29 - E_077: REVIEWER'S FINAL CODE REVIEW PASS; C03 SETTLED; GO FOR THE DEV RUN; H-2 v109
+
+- **The reviewer's code review of `02a2b3d` against the ratified v0.3** (`exchange/ChatGPT_E77_Code_Review_20261217.md`,
+  commit `70f1efa`, blob `4f3fa0cd`, SHA-256 `003f92b030c9398f9dd8cb74800ddca15bce214e71a73e4fb7bbe7acd4d3c057`):
+  **FINAL CODE REVIEW PASS**, no blockers; both independent routes and all four variants pass; rule 1119 PASS (15
+  additions, nothing modified or deleted); template impact none; no new dependency; Claude's evidence accepted
+  (28 tests, 37 plants caught); the whole DEV suite unverified, the additive-family testing scope accepted.
+  Expected at the unchanged history (Powerball 1595, Oz Lotto 1713): 104 methods in 38 families, no REBUILD;
+  Powerball 1,396 forecasts and 1,392 scores, Oz Lotto 548 and 544.
+- **Its nonblocking C03, settled by Claude before the run** (commit below; no scientific code changed):
+  (a) the four VARIANT.json descriptions now say the guard holds a Mobius state to the disk and every state
+  finite; the control's state is not a disk state (it said otherwise for the linear and fourth variants); done
+  now because the description is fingerprinted, so that the DEV run sees the final files. (b) Noted: the
+  specification's example "rotation applied after the move" was not planted as such (the plants are "readout
+  read before the rotation" and "control stepped from the unrotated state"); no claim is made that it was
+  tested; the raw known answers pin the move order. (c) Added to the tests: route 2's V_b and beta_b of known
+  answer F against the exact fractions; the residual G and V compared across the routes at 300 draws; a control
+  of noughts and one along a line refused by both routes; a failed numpy solve in route 2 refused (29 tests, OK:
+  `exchange/CLAUDE_WEB_TOOLS/e77/test_e077_output_c03_20261217.txt`). The build's stress tests print no shape
+  or trace share; those figures are the scratch's. The engine still finds 104 variants in 38 families.
+- **The owner (16:26): "if you concur then GO for the native DEV run."** Claude concurs. **GO for the DEV run**
+  of E_077 (Backup, then Run_Research with --no-update, on DEV). Release needs his separate word after native
+  acceptance, with the manual's and README's lines. H-1 v118 after the DEV run (his word).
+- **H-2 v109** (the reviewer's, ratified as committed under RAT-153; section 6CF covers entries to 1264 and this
+  code review): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v109_20261217.md` (commit `3999741`, blob
+  `62514bbe`, SHA-256 `e1b98ef98580d6f111d9e1b11bf5fce2b2ec5b140189f60598872d7c558a3986`) and its blurb beside it
+  (commit `990b397`, blob `54fdd10e`, SHA-256 `e019312db9f3559ee47719e071cf28d774a3eac0747f8d72b54bdc587ed5410c`).
+  H-2 v108 (entry 1258) and earlier are history.
+- **R-046** follows the release of E_077.
+- Next numbers: EX_334 (Claude's); entry 1266; RAT-186; task T052.
