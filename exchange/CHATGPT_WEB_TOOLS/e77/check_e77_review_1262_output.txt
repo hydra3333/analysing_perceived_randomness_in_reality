@@ -1,0 +1,24 @@
+{
+  "out": {
+    "baseCases": 90,
+    "baseMaxToleranceFraction": 0.00020469737016526324,
+    "beyondCases": 30,
+    "beyondMaxToleranceFraction": 0.0065775235182906015,
+    "beyondRefusals": 0,
+    "minResidualShape": 0.05901022830047535,
+    "minResidualTraceFraction": 0.026369992980048187,
+    "maxQIdentityError": 7.962626114021987e-10,
+    "maxRimExcess": 4.440892098500626e-16
+  },
+  "discrepancies": [],
+  "toyFair": {
+    "histories": 729,
+    "usable": 729,
+    "refused": 0,
+    "meanG": [
+      0.0016463063395269107,
+      -0.013539636394590408
+    ]
+  },
+  "rimExpansionFactorAtRepellingPoint": 5.527308627470178
+}
