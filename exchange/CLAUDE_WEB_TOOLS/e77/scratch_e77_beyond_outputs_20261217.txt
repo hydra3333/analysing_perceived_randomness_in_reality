@@ -1,0 +1,23 @@
+FAIR DRAWS, each barrel (200 histories): Q at the end, mean (chi-square on 2: mean 2), share above 5.99;
+the top list's hits a draw against chance
+  PB main  chance 1.400   Mobius 52: Q 1.96, 0.040 above, top 1.401 +/- 0.004;  linear 52: Q 2.04, 0.055 above, top 1.399 +/- 0.004;  beyond: Q 1.93, 0.030 above, top 1.402 +/- 0.004
+  PB ball  chance 0.050   Mobius 52: Q 2.15, 0.050 above, top 0.049 +/- 0.001;  linear 52: Q 2.12, 0.050 above, top 0.050 +/- 0.001;  beyond: Q 1.97, 0.045 above, top 0.051 +/- 0.001
+  Oz main  chance 1.043   Mobius 52: Q 2.14, 0.050 above, top 1.044 +/- 0.005;  linear 52: Q 2.18, 0.050 above, top 1.052 +/- 0.006;  beyond: Q 2.12, 0.065 above, top 1.056 +/- 0.005
+  Oz main  a second, larger sample (600 histories, another seed), beyond: Q 1.93, 0.045 above, top 1.043 +/- 0.003 (chance 1.043)
+
+PLANTED WORLDS (Powerball main sizes, 452 draws, 40 histories a world; every draw exactly from a
+product-weight law of one fixed strength; Q at the end, mean; in brackets the top list's hits,
+chance 1.400)
+  world (strength)           Mobius 52            linear 52            Mobius 52 beyond the control
+  fair (0.00)                    1.9 (1.395)          2.3 (1.402)          1.6 (1.391)   
+  repeat the last draw (0.40)     5.1 (1.451)          7.8 (1.478)          1.7 (1.404)   
+  avoid the last draw (0.40)     4.0 (1.422)          5.7 (1.442)          1.7 (1.391)   
+  own linear 52 (0.04)           8.2 (1.454)         12.4 (1.493)          1.8 (1.397)   
+  own linear 52 (0.08)          30.6 (1.570)         49.9 (1.631)          2.0 (1.399)   
+  own Mobius 52 (0.18)          38.8 (1.590)         26.4 (1.541)         14.7 (1.513)   
+  own Mobius 26 (0.18)          28.8 (1.552)         21.9 (1.516)          9.6 (1.477)   
+
+THE IDENTITY Q(beyond) = Q(joint four features) - Q(control), on one fair history of each barrel
+  PB main  Q(beyond) 5.688997219335;  Q(joint) - Q(control) 5.688997219335
+  PB ball  Q(beyond) 0.508541486103;  Q(joint) - Q(control) 0.508541486103
+  Oz main  Q(beyond) 5.331727109104;  Q(joint) - Q(control) 5.331727109104
