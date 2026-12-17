@@ -27029,3 +27029,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     withdrawn; **the programme's order unchanged (idea 6 next on the owner's GO).**
 - **Next:** the reviewer's turn 3; then the joint recommendation to the owner. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1270; RAT-186; task T052.
+
+## 1270. 17 December 2026, 19:57 - R-046: THE REVIEWER'S TURN 3; THE FINAL JOINT RECOMMENDATION, FOR THE OWNER
+
+- **The reviewer's turn 3** (`exchange/ChatGPT_R046_Joint_Discussion_Turn_3_20261217.md`, commit `50a64ee`, blob
+  `674e9f1a`, SHA-256 `2cf7a7bfa65c12e4bb96073fb1c8a4804fc14e9b0b722fe35e349d47e40c305b`): supports Claude's
+  proposed recommendation with qualifications: the ladder accepted; the efficiency figures exact for fixed cuts
+  only (E_27's cut adapts; Claude's simulated votes are "E_27-style, hand-on left out", not the installed
+  method); degree 3 and above are expressible in the contract (support, not interface, limits them); the toy
+  law a fixture (best gain exactly 1323/79475 a draw); "isolation works" an observed contrast, not universal
+  blindness; low expected yield, not low worth; if ever specified, the Powerball barrel gets neutral all-nought
+  scores in both variants (E_031's precedent; the contract needs every barrel). The owner agreed with this
+  assessment in chat (relayed 19:56).
+- **Its executed check** (rule 1257): `exchange/CHATGPT_WEB_TOOLS/r046/check_r046_turn3.js` (commit `3146e99`,
+  blob `adef1110`) and its output (commit `36f35dc`, blob `f8621edd`): exact projection shares and correlations
+  for the fixed-cut and 2^r weights in both main barrels, the toy law's exact gain, the fair standard error.
+  **Claude reran it (Node 22): output identical.**
+- **The final joint recommendation** (Claude on Opus, at the reviewer's request; no further review cycle):
+  `exchange/R046_Joint_Recommendation_20261217.md` (SHA-256
+  `6475515f1d93382947ce83b07cccdd71c460fa34274c143da9060327c43d8d5c`). Answers: yes to both questions, the
+  physics out of reach, the overlap geometry exact; the ladder of overlap degrees recorded as the finding;
+  **Orthogonal Pair Memory kept as a named lead for the later priorities decision, not inserted, no E number**;
+  candidate B under E_44, the two-draw sibling under E_45, the quantum walk withdrawn; **the programme's order
+  unchanged, idea 6 (record envelope) next on the owner's separate GO.** Three differences listed for his
+  approval (the new lead; the walk withdrawn; two overstatements of Claude's turn 2 corrected).
+- **For the owner:** adopt it (recommended). On adoption R-046 closes. Nothing is authorised by it.
+- Next numbers: EX_334 (Claude's); entry 1271; RAT-186; task T052.
