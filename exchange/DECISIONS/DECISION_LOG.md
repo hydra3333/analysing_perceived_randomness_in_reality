@@ -26836,3 +26836,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused recheck of v0.2; the owner's ratification (RAT-185); a separate build GO
   (Opus). H-1 v118 is owed (v117 covers entries to 1254): proposed after the ratification.
 - Next numbers: EX_334 (Claude's); entry 1263; RAT-185; task T052.
+
+## 1263. 17 December 2026, 15:34 - RAT-185: E_77 MOBIUS MEMORY RATIFIED (FOUR VARIANTS); BUILD GO
+
+- **The reviewer's focused recheck of v0.2** (`exchange/ChatGPT_E77_Specification_v0_2_Focused_Recheck_20261217.md`,
+  commit `4be5519`, blob `3aab347f`, SHA-256
+  `0cd4e21a9ff7d5965d2873e45216b0cd9459f684288d772f8cb25bcd37823a0c`): **FINAL SPECIFICATION PASS.** E77-B01,
+  B02, C01 and C02 closed; all ten differences supported, item 9 (direct residual rows in both routes) in
+  particular; the disclosed numerical limits and the stress-test scope accepted; rule 1119 PASS; template impact
+  none; no new dependency; 104 methods in 38 families once installed. A static recheck (no new execution; its
+  earlier check `19750f3`/`e3a50e4` stands, rerun by Claude at entry 1262). Wording points for the ratified copy
+  (its section 4), no further review cycle. For the build: finite checks in both routes and in the comparison
+  helper (a NaN in max() is no mismatch detector); numerical solve failures to MethodFailed / ValueError; the
+  closed B formula as specified, tested, without claiming bit identity with the scratch; the near-copy fixture
+  kept as failure-handling evidence (a mismatched finite record refused), not as a reproduction on every runtime.
+- **The owner (15:32): "if you concur then go for build."** Claude concurs. **RAT-185: E_77 v0.2 ratified with the
+  ten differences of its section 0A, and the build GO given with it** (as at RAT-184).
+- **Ratified copy:** `doc/Predictive_Randomness_E77_Method_Specification_v0_3.md` (SHA-256
+  `3527b072d5bc35af9ddbc3cf86ff607fc64226aa7aa70c6a1a732357f6a0f5f5`): v0.2 with the status lines and
+  the reviewer's wording points, by `exchange/CLAUDE_WEB_TOOLS/e77/make_e77_v0_3.py`. No algorithm, rule or
+  variant changed. v0.2 stays in `exchange/` as passed.
+- **Next:** the build on Opus (`a_p_r_i_r_DEV/src/methods/E_077/`, its tests, a planted-fault tool); the
+  reviewer's code review; then the owner's DEV run and release on his separate GOs. R-046 is raised after the
+  build.
+- Next numbers: EX_334 (Claude's); entry 1264; RAT-186; task T052.
