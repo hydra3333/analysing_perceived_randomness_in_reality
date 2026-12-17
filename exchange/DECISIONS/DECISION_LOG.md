@@ -26701,3 +26701,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   decision already taken and creates no new gate.
 - The reviewer is to be told (Claude's paste block of entry 1256). The next handovers of both AIs carry the rule.
 - Next numbers: EX_334 (Claude's); entry 1258; RAT-185; task T052.
+
+## 1258. 17 December 2026, 14:10 - H-2 v108 (THE EVIDENCE RULE TAKEN IN); THE REVIEWER'S CHECK REPRODUCED BY CLAUDE
+
+- **The reviewer (relayed 14:09):** the standing rule of entry 1257 agreed in full and taken into **H-2 v108**,
+  section 6CE (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v108_20261217.md`, commit `81205d6`, blob `c9ba9c5a`,
+  SHA-256 `e8cfbc28782cb8f15d4cff8e9002800f557d49b71ef58d08340542fef674860e`; blurb `b613b28`, blob `69cb0bff`,
+  SHA-256 `f6b8db54a19fe886388404304c74ee95f500f02fc655ec272d323e7d2e7ce5eb`); **H-2 v108 is in force**, ratified
+  as committed under RAT-153; H-2 v107 is history.
+- **Its first committed check under the rule:** `exchange/CHATGPT_WEB_TOOLS/e76/check_e76_exact_seed1253.js`
+  (commit `272433b`, blob `e497ba6a`, SHA-256 `7fe47bab4a27141d43d3330b21e3490eda0da25232cfd3349048d904bb67b849`)
+  and its output `check_e76_exact_seed1253_output_20261217.txt` (commit `d3a612b`, blob `69b8316f`): an
+  independent exact transcription of E_076's arithmetic in JavaScript BigInt against a direct vector oracle,
+  invented histories, seed 1253; 60 cases, 4,720 exact fields with G and V, 24 refused, 9 neutral, 27 non-neutral.
+- **Claude reran it in the cloud (Node.js 22.23.5): exit 0, and its output is identical to the committed output**
+  (line endings aside). So the reviewer's seed-1253 figures are now **verified**, not only reported: the rule
+  working as intended on its first use.
+- Next numbers: EX_334 (Claude's); entry 1259; RAT-185; task T052.
