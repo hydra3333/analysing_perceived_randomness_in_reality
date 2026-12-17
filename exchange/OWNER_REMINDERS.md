@@ -1162,4 +1162,12 @@ operator (dynamic mode decomposition) and a quantum walk on the numbers. **The o
 discussion by turns, as for the Smith chart (R-045), discussion only, raised once Mobius memory (idea 5) has been
 built.** Claude raises it then. No physical claim about the machines.
 
+**Widened (entry 1259, the owner's "yes", 14:21): pattern matching over snapshots.** The owner asked whether, seeing
+the draws as a series of snapshots, the project already does pattern matching (a GAIS answer pointed to phase
+space reconstruction and recurrence quantification analysis). Installed: E_45 (nearest analogue; his Method B),
+E_27, E_41 (context tree), E_48 (cross-mapping), E_46 (S-map). Catalogued, not built: E_44 (recurrence-plot
+analogue prediction), E_71 (non-local means, R-002), R-001 (forbidden ordinal patterns). Cautions to carry: the
+deterministic premise against the fair-draw null; whole draws never truly recur, per-number patterns do. The joint
+discussion covers this too.
+
 Status: OPEN (waiting: to be raised after Mobius memory's build).

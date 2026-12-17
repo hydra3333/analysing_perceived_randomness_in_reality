@@ -26718,3 +26718,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (line endings aside). So the reviewer's seed-1253 figures are now **verified**, not only reported: the rule
   working as intended on its first use.
 - Next numbers: EX_334 (Claude's); entry 1259; RAT-185; task T052.
+
+## 1259. 17 December 2026, 14:21 - R-046 WIDENED: PATTERN MATCHING OVER SNAPSHOTS (THE OWNER'S QUESTION)
+
+- **The owner (14:19):** if sequential draws are seen as a set of snapshots, do our methods already do pattern
+  matching? He relayed a GAIS answer that equidistant snapshots of objects in phase space give patterns fit for
+  matching (phase space reconstruction; recurrence quantification analysis; recurring motifs).
+- **Claude's answer (in the chat):** yes, in five installed families: E_45 (nearest analogue of the last 2 or 3
+  draws; the owner's Method B), E_27 (nearest earlier draw sets), E_41 (context tree over each number's own
+  recent history), E_48 (cross-mapping of each other number's recent pattern) and E_46 (S-map, nearer states
+  weighted more); catalogued, not built: E_44 (recurrence-plot analogue prediction), E_71 (non-local means,
+  R-002) and R-001 (forbidden ordinal patterns, under E_45). Two cautions: GAIS's premise is a deterministic
+  system, while under fair draws matches are chance resemblances (the null these methods test); and whole draws
+  never truly recur (about 6.7 million Powerball main draws against about 450 held), so per-number patterns
+  (E_41) have more grip than whole-draw matches.
+- **The owner (14:21): "yes"** to adding this to R-046. **R-046 now also covers pattern matching over snapshots**
+  (what is installed, E_44 and its recurrence plots, E_71, R-001), to be discussed with it after Mobius memory is
+  built. No change to the programme.
+- Next numbers: EX_334 (Claude's); entry 1260; RAT-185; task T052.
