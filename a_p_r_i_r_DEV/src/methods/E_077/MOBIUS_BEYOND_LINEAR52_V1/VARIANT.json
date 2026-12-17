@@ -1,0 +1,23 @@
+{
+  "family": "E_077",
+  "variant": "MOBIUS_BEYOND_LINEAR52_V1",
+  "title": "E_77 - Mobius Memory (does a number keep a rhythm in which events act on one another?)",
+  "description": "Variant MOBIUS_BEYOND_LINEAR52_V1, what Mobius 52 holds beyond the control: Mobius 52's readouts less B times the control's, B = S_ML S_LL^-1 fitted afresh for each target over its earlier origins, and the fit made on what is left (refused also when the control's V cannot be inverted): every number of a barrel a complex state, from 0, turned after each draw by R = exp(2 pi i k/n) (one turn every average wait of a number) and then moved according to whether it was drawn; the readout w = R * state as the next draw meets it, its two coordinates centred over the barrel; two strengths beta = V^-1 G fitted over every earlier origin (one Newton step from the fair law, c = k (n - k) / (n (n - 1))); the score beta . readout; refused by E_040's rule when V cannot be inverted; a guard stops a forecast whose state is not finite or leaves the disk by more than 1e-9; both routes floating point, within max(1e-9 relative, 1e-12); its fixed settings are the MOBIUS_BEYOND_LINEAR52_V1 line of E_077/variants.py; the calculation is E_077/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 104,
+    "OZLOTTO": 104
+  },
+  "observation_view": "UNORDERED_SET",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_077/__init__.py",
+    "E_077/core_v1.py",
+    "E_077/variants.py"
+  ]
+}
