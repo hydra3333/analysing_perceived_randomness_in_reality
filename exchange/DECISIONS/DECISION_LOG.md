@@ -26953,3 +26953,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** release of E_077 into QA and both PRODs on the owner's word (his helper BATs), with these lines;
   then H-1 v118 (his word: after the DEV run), and R-046 (after the release).
 - Next numbers: EX_334 (Claude's); entry 1267; RAT-186; task T052.
+
+## 1267. 17 December 2026, 17:03 - H-1 v118 (SECTION 6T: THE EVIDENCE RULE; R-046 WIDENED; E_77 TO ITS DEV RUN)
+
+- **On the owner's word (16:26, "H-1 v118 after dev run"), written on Opus:**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v118.md` (SHA-256
+  `f9730f24fd0ab43645432da40b150aa0f7233b2bc3b42b2e3bf3dc29938d0e83`) and its introductory blurb (SHA-256
+  `b3679eb025ca86b668b6ebf390cb6e2e2e8f4713c35e5a717c3b4c8ba3a0c905`); built from H-1 v117 by named replacements
+  (`exchange/CLAUDE_WEB_TOOLS/h1v118/build_h1v118.py`). **Status: RATIFIED under RAT-153** as committed.
+- **What changed:** a new section 6T (entries 1255 to 1266: E_076's documentation PASS and the third evidence
+  correction; the owner's evidence rule; H-2 v108 and the reproduced check; R-046 widened; E_77 v0.1, the
+  comparison question, the review and E77-B01/B02, the owner's option (a), v0.2, RAT-185, the build and the
+  testing-scope point, the code review and C03, the DEV run; how the process went); section 0 (the manual: DEV's
+  copy at 104, the trees' at 100 until the release); section 1 (H-2 v109; the evidence rule; E_77's passes);
+  section 7 (DEV at 104 in 38; the handovers; E_77's papers and the reviewer's checks); section 8, item 0 (idea 5
+  built, its release next on the owner's word; R-046 after it; then idea 6; the testing and evidence rules;
+  Thursday's check); section 9's numbers. Nothing else changed.
+- **The related records:** the continuity page names H-1 v118.
+- Next numbers: EX_334 (Claude's); entry 1268; RAT-186; task T052.
