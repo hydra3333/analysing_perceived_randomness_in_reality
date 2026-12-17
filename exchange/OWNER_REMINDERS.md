@@ -1122,6 +1122,7 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
    (entry 1263); built in DEV as E_077 (entry 1264); FINAL CODE REVIEW PASS (1265); DEV run as predicted
    (1266); released into all four trees (1268): 104 methods in 38 families. Done.**
 6. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
+   **Specification GO given (entry 1271); E_78 v0.1 with the reviewer (entry 1272).**
 7. **Growing surface** (Claude's): the squared local slope of the counts on the ring, with its linear reference.
 8. **Barrel echo** (Claude's; a realisation of E_67): Powerball only; reads the other barrel's earlier draws, as
    the owner permitted for a family that declares it (entry 1211, B).

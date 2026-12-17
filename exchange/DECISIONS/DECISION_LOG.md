@@ -27069,3 +27069,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **GO for idea 6, record envelope: its specification** (on Fable; the owner had switched). It authorises the
   specification only; then the reviewer's review, his ratification and a separate build GO, as for every idea.
 - Next numbers: EX_334 (Claude's); entry 1272; RAT-187; task T052.
+
+## 1272. 17 December 2026, 20:18 - E_78 (RECORD ENVELOPE, IDEA 6) SPECIFICATION v0.1, FOR THE REVIEWER
+
+- **On the owner's GO (entry 1271), on Fable:** `exchange/Claude_E78_Method_Specification_v0_1_20261217.md`
+  (SHA-256 `34164dfceb001b889834a5bebe29b366c1f3eab6e13d5719617d9f5cd7282377`); script and printed output
+  `exchange/CLAUDE_WEB_TOOLS/e78/scratch_e78_envelope.py`, `scratch_e78_outputs_v0_1_20261217.txt`; invented draws
+  only. The reviewer's idea CG4 in the per-number form of the joint list.
+- **The method:** each number's lifetime surplus is a whole-number walk C (up n - k when drawn, down k when not)
+  with record low L and high U; the state is `a = C - L`, `b = U - C`; the feature `F(a, b) = log(w1) - log(w0)`,
+  the weights of "drawn next" and "not drawn next" over fair futures of H = 8 draws, each path weighted by the
+  product of the soft penalty `n / (n + distance outside [L, U])`; exactly nought when both records are out of
+  reach. One strength `kappa = G / V` of either sign (positive: the envelope holds; negative: records are pushed
+  on). Minimum 104. Identity E_78, folder `E_078`.
+- **Two variants proposed:** `RECORD_ENVELOPE_H8_V1` and **`ENVELOPE_BEYOND_SURPLUS_H8_V1`** (the feature less
+  its straight-line part on the lifetime surplus, `b = S_fz / S_zz` fitted afresh for every target). The second
+  is new to the joint list and proposed because the plain feature is -0.55 to -0.60 correlated with the lifetime
+  surplus and responds to fixed hot numbers (Q 7.9) and to a runaway-frequency world (Q 208 to 239), where the
+  second stays near chance in Q (1.0; 4.1) and still finds the envelope's own laws (142 to 375). **The
+  look-ahead of one draw is not carried** (0.93 to 0.97 correlated with H = 8; 4 to 8 distinct scores a draw).
+- **Routes:** route 1 plain Python (forward propagation of weighted mass per distinct state, `fsum`); route 2
+  numpy (the whole table by backward recursion, cumulative walks); floating point, the usual tolerance; refusal
+  `V <= 1e-12`. Each route run on its own and compared: worst 0.0014 of the tolerance over prefixes 1 to 130;
+  features within 3.6e-15 of exact fractions.
+- **Disclosed:** kin of E_1; a weak response to repeat / avoid the last draw (Q 5.5 to 9.6, both variants); a
+  memory that never fades; in the runaway world the second variant's TOP list ran below chance (1.25).
+- **Seven differences in its section 0A,** with the owner's choice at item 4: (a) the two variants (recommended);
+  (b) the plain one alone; (c) a residual with three controls.
+- **Next:** the reviewer's review; then the owner's ratification (RAT-187) and a separate build GO. 106 methods
+  in 39 families once installed.
+- Next numbers: EX_334 (Claude's); entry 1273; RAT-187; task T052.
