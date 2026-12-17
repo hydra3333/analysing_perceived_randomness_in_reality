@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 17 December 2026, 16:11 (entries 1116 to 1274: seven families released on 14 December; E_73 and
+**Last updated:** 17 December 2026, 16:11 (entries 1116 to 1275: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 on 17 December; four trees at
 100 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -74,7 +74,8 @@ E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December
   closed; Orthogonal Pair Memory a named lead (R-047).** **Idea 6, record envelope: your GO given (entry 1271);
   specified as E_78 v0.1 (entry 1272); **parked by you as a named lead (R-048, entry 1273), not sent for review;
   no E number held.** **Ideas 7 to 10 parked by you too (entry 1274): the R-040 programme is closed, five
-  built, five parked.** Next: the priorities reconsideration, when you call it.**
+  built, five parked.** **You called the priorities reconsideration (entry 1275): each AI's independent turn 1
+  (novelty first; a shortlist of at most three, or none), then a joint recommendation for your decision.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -192,4 +193,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1275; RAT-187; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1276; RAT-187; task T052. The decision log's last entry is the authority.

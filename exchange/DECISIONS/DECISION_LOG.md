@@ -27128,3 +27128,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   methods in 38 families), five parked (idea 6 as R-048; ideas 7 to 10 in R-044 itself). Its leads, with R-042
   and R-047, go to the priorities reconsideration when the owner calls it.
 - Next numbers: EX_334 (Claude's); entry 1275; RAT-187; task T052.
+
+## 1275. 17 December 2026, 20:47 - THE OWNER CALLS THE PRIORITIES RECONSIDERATION
+
+- **The owner (20:47): "option 1"**: the priorities reconsideration he deferred on 15 December (entry 1179, step
+  4), now that the R-040 programme is closed (entry 1274). Claude's other options were a pause (which Claude had
+  recommended for now) and something of his own.
+- **Its form, kept lean (Claude's proposal):** (1) each AI writes, independently and in parallel, one short turn 1
+  paper: every open lead tested first for novelty (what would it ask that the 104 installed methods do not, and
+  how distinctly), then cost and expected yield; ending in a shortlist of at most three, in order, **or "none:
+  pause"** as a legitimate answer; (2) Claude drafts the joint recommendation from the two, the reviewer
+  confirms or amends; (3) the owner decides, with the usual list of differences. No method is specified or
+  built by it; each pick would then take the usual path on its own GO.
+- **The open leads in scope:** R-042 (repulsive clocks); R-047 (Orthogonal Pair Memory); R-048 (record envelope);
+  ideas 7 to 10 of R-040 (growing surface, barrel echo, ink and mass, binary syndromes); the catalogued and
+  unbuilt families of the R2 catalogue and the manual's Appendix B leads (E_44, E_71 last by the owner's
+  direction, and the rest); R-001 (under E_45); and any new idea either AI judges stronger than all of these.
+- Next numbers: EX_334 (Claude's); entry 1276; RAT-187; task T052.
