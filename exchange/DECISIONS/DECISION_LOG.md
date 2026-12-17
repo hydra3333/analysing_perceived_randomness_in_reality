@@ -26860,3 +26860,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   reviewer's code review; then the owner's DEV run and release on his separate GOs. R-046 is raised after the
   build.
 - Next numbers: EX_334 (Claude's); entry 1264; RAT-186; task T052.
+
+## 1264. 17 December 2026, 16:11 - E_077 MOBIUS MEMORY BUILT IN DEV (RAT-185): FOUR VARIANTS; FOR CODE REVIEW
+
+- **Built on Opus, on the build GO of entry 1263** (commit `02a2b3d`; coding practices met):
+  `a_p_r_i_r_DEV/src/methods/E_077/` (`__init__.py`; `core_v1.py`, blob `9a634f5f`; `variants.py`, blob
+  `fd9d7ea1`; the folders `MOBIUS_MEMORY26_V1`, `MOBIUS_MEMORY52_V1`, `LINEAR_MEMORY52_V1` and
+  `MOBIUS_BEYOND_LINEAR52_V1`, each with `method.py` and `VARIANT.json`) and
+  `a_p_r_i_r_DEV/tests/test_research_method_E_077.py` (blob `2c7580d5`, 28 tests). Nothing existing changed
+  (rule 1119); no new dependency (route 2 uses numpy, as other families).
+- **Route 1:** scalar recurrences in Python complex numbers with the guard at every move; math.fsum over the
+  numbers; closed 2 by 2 formulas for B (section 3A, as specified) and for the fit; residual rows. **Route 2:**
+  the rescaled ordered matrix product (guard on every state and on |P_11|); the control by convolution; numpy
+  sums; its own trace, det and rule; B and beta by numpy.linalg.solve (a failed solve becomes MethodFailed); its
+  own residual rows and scores. Finite checks in both routes and in verify (the reviewer's point at entry 1263).
+- **Evidence** (the rule of entry 1257; invented draws only), under `exchange/CLAUDE_WEB_TOOLS/e77/`:
+  - `test_e077_output_20261217.txt` (blob `3279b4b2`): the 28 tests, OK. Among them: known answers A to G by
+    both routes, the raw readouts of A to C in each route separately; each route's outcome taken on its own at
+    every prefix from 1 to 120 draws of the three barrels and on all 4,096 six-draw toy histories, all four
+    variants (both refused, or both finite and within the tolerance); the routes' workings compared; stress
+    histories at 104 and 1,000 draws (all variants) and 3,000 (as specified), largest modulus within 1 + 1e-9;
+    the floor; the guard fixtures; the fourth variant's identities, refusal fixtures and B fitted afresh;
+    conjugate rotation; renaming to the bit; the minimum; verify; the interface check.
+  - `plant_e077_faults.py` (blob `1bad3c0a`) and its output `plant_e077_faults_output_20261217.txt` (blob
+    `6167cae2`): **37 planted faults, each compiled first, all caught, none broken.** Not planted, as specified:
+    the product's rescaling removed.
+- **The engine finds 104 variants in 38 families,** none refused. The whole DEV suite was run in the cloud once
+  and once more: 1,318 tests; 13 test modules cannot be imported here (`No module named '_common'` in a shared
+  fixture: how the cloud runs the suite, not E_077). On the owner's question (16:01) Claude agreed the whole
+  suite is not needed for a family that changes nothing shared; future builds run the family's own tests and the
+  engine's discovery here.
+- **Cost here** (one forecast at full invented length, route 1 + route 2): about 0.01 to 0.03 s for the first
+  three variants and 0.03 to 0.07 s for the fourth.
+- **Next:** the reviewer's code review; then the owner's DEV run on his separate GO (expected: 104 methods;
+  Powerball 1,396 forecasts and 1,392 scores, Oz Lotto 548 and 544, for the four new variants); release on his
+  word with the manual's and README's lines. After the build: R-046 is raised (entries 1246, 1259).
+- Next numbers: EX_334 (Claude's); entry 1265; RAT-186; task T052.

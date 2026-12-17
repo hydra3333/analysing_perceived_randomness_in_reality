@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 17 December 2026, 15:34 (entries 1116 to 1263: seven families released on 14 December; E_73 and
+**Last updated:** 17 December 2026, 16:11 (entries 1116 to 1264: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 on 17 December; four trees at
 100 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -63,8 +63,9 @@ E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December
   (entry 1262). E_77 v0.2 (`exchange/Claude_E77_Method_Specification_v0_2_20261217.md`: four variants, the fourth
   being what Mobius 52 holds beyond the control; a guard at the rim of the disk; ten differences in its section
   0A): the reviewer's FINAL SPECIFICATION PASS; **ratified by you as RAT-185 with the build GO (entry 1263;
-  `doc/Predictive_Randomness_E77_Method_Specification_v0_3.md`). Being built in DEV on Opus.** The trees would
-  then hold 104 methods in 38 families.**
+  `doc/Predictive_Randomness_E77_Method_Specification_v0_3.md`). Built in DEV as E_077 (`02a2b3d`, entry 1264:
+  four variants, 28 tests, 37 planted faults caught; 104 methods in 38 families in DEV's source); with the
+  reviewer for code review; then your DEV run and release on your GOs.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -182,4 +183,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1264; RAT-186; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1265; RAT-186; task T052. The decision log's last entry is the authority.
