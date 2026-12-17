@@ -1,0 +1,73 @@
+1. THE IDENTITIES OF TURN 1, SECTION 4, EXACTLY (every legal set enumerated; fractions)
+  n 6 k 2 (15 sets): E h = 0 True; E[x_l h_ij] = 0 for every l True; rows sum to 0 True; pair dot = closed form in r True
+      K2 against 1 and against r under the overlap law: 0, 0; K2 is a multiple of the degree-2 ladder polynomial: True
+      the Gram matrix of K2 over all sets: 9 equal non-zero eigenvalues (1.000000 to 1.000000), the rest nought; C(n,2) - n = 9
+  n 6 k 3 (20 sets): E h = 0 True; E[x_l h_ij] = 0 for every l True; rows sum to 0 True; pair dot = closed form in r True
+      K2 against 1 and against r under the overlap law: 0, 0; K2 is a multiple of the degree-2 ladder polynomial: True
+      the Gram matrix of K2 over all sets: 9 equal non-zero eigenvalues (2.000000 to 2.000000), the rest nought; C(n,2) - n = 9
+  n 7 k 3 (35 sets): E h = 0 True; E[x_l h_ij] = 0 for every l True; rows sum to 0 True; pair dot = closed form in r True
+      K2 against 1 and against r under the overlap law: 0, 0; K2 is a multiple of the degree-2 ladder polynomial: True
+      the Gram matrix of K2 over all sets: 14 equal non-zero eigenvalues (3.000000 to 3.000000), the rest nought; C(n,2) - n = 14
+  n 8 k 4 (70 sets): E h = 0 True; E[x_l h_ij] = 0 for every l True; rows sum to 0 True; pair dot = closed form in r True
+      K2 against 1 and against r under the overlap law: 0, 0; K2 is a multiple of the degree-2 ladder polynomial: True
+      the Gram matrix of K2 over all sets: 20 equal non-zero eigenvalues (6.000000 to 6.000000), the rest nought; C(n,2) - n = 20
+  n 7 k 5 (21 sets): E h = 0 True; E[x_l h_ij] = 0 for every l True; rows sum to 0 True; pair dot = closed form in r True
+      K2 against 1 and against r under the overlap law: 0, 0; K2 is a multiple of the degree-2 ladder polynomial: True
+      the Gram matrix of K2 over all sets: 14 equal non-zero eigenvalues (1.000000 to 1.000000), the rest nought; C(n,2) - n = 14
+  the toy law (n 7, k 3, eps 1/2): rows sum to 1 True; no negative mass True; the fair law is stationary True;
+      largest lag-one covariance between any two single numbers: 0; u = h02 - h03 - h12 + h13 True
+      the expected field of candidate A at a query Q is nought except at numbers 4 and 5, opposite there, and proportional to u(Q): True (the constant: [Fraction(3, 245)])
+
+2. WHAT K2 IS: THE DEGREE-2 RUNG OF THE LADDER OF OVERLAP KERNELS; ITS WEIGHTS
+  Powerball main (n 35, k 7): K2 is 1/2 times the degree-2 ladder polynomial at every r: True
+      r:                         0         1         2         3         4         5         6         7
+      chance of r:         0.17608   0.39217   0.30692   0.10657   0.01705   0.00118   0.00003   0.00000
+      weight K2(r):          0.786    -0.305    -0.396     0.513     2.422     5.332     9.241    14.150
+      share of variance:     0.304     0.102     0.134     0.079     0.280     0.094     0.007     0.000
+      dimensions of the degree-1, 2, 3 spaces of functions of a set: 34, 560, 5950
+  Oz Lotto main (n 47, k 7): K2 is 1/2 times the degree-2 ladder polynomial at every r: True
+      r:                         0         1         2         3         4         5         6         7
+      chance of r:         0.29644   0.42722   0.21971   0.05086   0.00550   0.00026   0.00000   0.00000
+      weight K2(r):          0.426    -0.374    -0.174     1.026     3.226     6.426    10.626    15.826
+      share of variance:     0.222     0.247     0.027     0.221     0.236     0.044     0.002     0.000
+      dimensions of the degree-1, 2, 3 spaces of functions of a set: 46, 1034, 15134
+
+3. HOW OVERLAP WEIGHTS ALREADY IN USE SPREAD OVER THE LADDER (share of the centred weight's variance at
+   each degree; its square root is the efficiency for a transfer of that degree, against the pure kernel)
+   E_27 keeps the earlier draws at or above the overlap of its 12th (or 3rd) nearest, every tie kept: with
+   some 450 draws of Powerball main that is typically r >= 3 (12) and r >= 4 (3); with some 240 of Oz Lotto
+   main, r >= 2 or 3 (12) and r >= 3 (3).
+  Powerball main
+      the degree-1 kernel (r)                            d1 1.000  d2 0.000  d3 0.000  d4 0.000  d5 0.000
+      K2 (candidate A)                                   d1 0.000  d2 1.000  d3 0.000  d4 0.000  d5 0.000
+      1 if r >= 2 (a nearest-neighbour rule)             d1 0.719  d2 0.004  d3 0.139  d4 0.114  d5 0.023
+      1 if r >= 3 (a nearest-neighbour rule)             d1 0.477  d2 0.269  d3 0.019  d4 0.124  d5 0.098
+      1 if r >= 4 (a nearest-neighbour rule)             d1 0.144  d2 0.358  d3 0.238  d4 0.003  d5 0.184
+      2^r (a vote doubling for each number shared)       d1 0.784  d2 0.189  d3 0.025  d4 0.002  d5 0.000
+  Oz Lotto main
+      the degree-1 kernel (r)                            d1 1.000  d2 0.000  d3 0.000  d4 0.000  d5 0.000
+      K2 (candidate A)                                   d1 0.000  d2 1.000  d3 0.000  d4 0.000  d5 0.000
+      1 if r >= 2 (a nearest-neighbour rule)             d1 0.694  d2 0.023  d3 0.195  d4 0.078  d5 0.009
+      1 if r >= 3 (a nearest-neighbour rule)             d1 0.331  d2 0.397  d3 0.004  d4 0.193  d5 0.069
+      1 if r >= 4 (a nearest-neighbour rule)             d1 0.068  d2 0.273  d3 0.361  d4 0.023  d5 0.231
+      2^r (a vote doubling for each number shared)       d1 0.806  d2 0.173  d3 0.020  d4 0.001  d5 0.000
+
+4. PLANTED WORLDS, Powerball main sizes (n 35, k 7), 452 draws, targets from the 105th; every draw exactly
+   from a product-weight law whose log-weights are strength x a function of the previous draw only (each
+   number's function scaled to unit standard deviation under fair draws). Mean hits a draw of the TOP
+   ticket less chance (1.400), +/- its standard error over the histories; in brackets the WORST ticket's.
+   The oracle ranks by the planted log-weights themselves: the most any method could get.
+   world, strength                              oracle                  degree 1                K2 (candidate A)        E_27 rule, 12           E_27 rule, 3          
+   fair                                         +0.008+/-0.009 (+0.003)  -0.008+/-0.008 (-0.002)  +0.008+/-0.007 (-0.002)  +0.004+/-0.008 (+0.003)  -0.011+/-0.010 (+0.001)
+   repeat the last draw, 0.20                   +0.495+/-0.009 (-0.124)  +0.103+/-0.009 (-0.074)  +0.014+/-0.009 (-0.004)  +0.066+/-0.008 (-0.048)  +0.052+/-0.009 (-0.041)
+   dense linear lag (degree 1), 0.20            +0.327+/-0.008 (-0.297)  +0.078+/-0.008 (-0.058)  -0.000+/-0.007 (+0.006)  +0.057+/-0.007 (-0.053)  +0.032+/-0.008 (-0.034)
+   ring pair (degree 2), 0.20                   +0.238+/-0.007 (-0.204)  -0.004+/-0.007 (+0.005)  +0.034+/-0.008 (-0.015)  +0.028+/-0.010 (-0.013)  +0.027+/-0.008 (-0.019)
+   ring pair (degree 2), 0.40                   +0.553+/-0.010 (-0.415)  +0.027+/-0.007 (-0.014)  +0.122+/-0.009 (-0.084)  +0.098+/-0.007 (-0.052)  +0.081+/-0.009 (-0.051)
+   dense pair (degree 2), 0.20                  +0.325+/-0.008 (-0.296)  -0.014+/-0.008 (-0.003)  +0.023+/-0.008 (-0.026)  +0.017+/-0.006 (-0.018)  +0.014+/-0.008 (-0.016)
+   dense pair (degree 2), 0.40                  +0.689+/-0.009 (-0.570)  +0.013+/-0.009 (-0.005)  +0.072+/-0.008 (-0.060)  +0.036+/-0.008 (-0.049)  +0.038+/-0.010 (-0.036)
+   dense pair (degree 2), 0.80                  +1.355+/-0.010 (-0.922)  -0.003+/-0.007 (+0.015)  +0.247+/-0.008 (-0.199)  +0.118+/-0.008 (-0.107)  +0.150+/-0.009 (-0.114)
+   the toy law of turn 1, eps 1 (its largest)   +0.026+/-0.009 (-0.006)  +0.013+/-0.008 (-0.006)  +0.008+/-0.007 (-0.008)  +0.020+/-0.008 (-0.003)  +0.016+/-0.008 (-0.007)
+   For scale: one ticket over the 348 targets of one history has a standard error of about 0.051 hits a
+   draw, so a mean excess of 0.10 a draw is about Z = 2 for one history.
+
+[104 s]
