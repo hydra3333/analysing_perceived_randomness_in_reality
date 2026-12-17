@@ -26736,3 +26736,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (what is installed, E_44 and its recurrence plots, E_71, R-001), to be discussed with it after Mobius memory is
   built. No change to the programme.
 - Next numbers: EX_334 (Claude's); entry 1260; RAT-185; task T052.
+
+## 1260. 17 December 2026, 14:35 - E_77 (MOBIUS MEMORY, IDEA 5) SPECIFICATION v0.1, FOR THE REVIEWER
+
+- **The owner (14:22): "go now for idea 5, Mobius memory please"** (on Fable). No build, run or release
+  authorised by it.
+- **E_77 v0.1** (`exchange/Claude_E77_Method_Specification_v0_1_20261217.md`, commit `0f2aea2`; scratch and printed
+  output in `exchange/CLAUDE_WEB_TOOLS/e77/`, invented draws only, under the rule of entry 1257). From the joint
+  recommendation v0.2 (RAT-183). **For the reviewer's review; no code authorised.**
+  - Per number a complex state from 0; rotation `R = exp(i 2 pi p)` (one turn a mean wait); after each draw
+    `w = R z`, `z <- (w + a) / (1 + a w)`, `a = tanh(eta (1 - p))` drawn, `tanh(-eta p)` not,
+    `eta = 1 / sqrt(m p (1 - p))`; the control `l <- rho R l + d`, `rho = 51/52`. Readout: the state as the next
+    draw meets it, real and imaginary parts centred over the barrel; `beta = V^-1 G` (two numbers, E_040's fit);
+    `score = beta . f`.
+  - **Variants `MOBIUS_MEMORY26_V1`, `MOBIUS_MEMORY52_V1`, `LINEAR_MEMORY52_V1`; each needs 104; identity E_77,
+    folder `E_077`;** 103 methods in 38 families once installed.
+  - **Both routes floating point** (route 1 the scalar recurrence with exactly rounded sums over the numbers; route
+    2 the rescaled ordered 2 by 2 matrix product for the Mobius forms, the closed-form convolution for the
+    control, its own fit), tolerance max(1e-9 relative, 1e-12). **Why E76-B01 cannot recur:** nothing is decided
+    by an exact nought; the one refusal is E_040's wide-margin rule on V (`trace > 1e-12`,
+    `det > 1e-9 (trace/2)^2`), and V's shape was 0.02 to 1.0 in every history of three or more draws tried,
+    degenerate ones included; one- and two-draw histories refused by both routes.
+  - **No rule at the rim:** carried as computed, never clipped; largest modulus 1 + 5.0e-13 in 3,000 invented
+    draws; routes agree to 0.0011 of the tolerance at every prefix tried.
+  - Found: the scores are exactly the same whichever way the state is turned (the sense of rotation is pinned at
+    the raw state only); the control's two readouts fix about half the variance of each Mobius readout; each
+    variant sees the others' planted worlds at 53% to 75% of the Q; all three respond weakly to a repeat or
+    avoidance of the last draw; fair draws give Q as chi-square on 2 and lists at chance; known answers in exact
+    Gaussian rationals (the reviewer's toy; a three-draw and an eight-draw forecast). Cost about 0.01 s a
+    forecast. Seven differences in its section 0A.
+- Next numbers: EX_334 (Claude's); entry 1261; RAT-185; task T052.
