@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 17 December 2026, 14:46 (entries 1116 to 1261: seven families released on 14 December; E_73 and
+**Last updated:** 17 December 2026, 15:22 (entries 1116 to 1262: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 on 17 December; four trees at
 100 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -58,7 +58,12 @@ E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December
   control), with the reviewer for review; then your ratification and a separate build GO.** **Your comparison
   question (entry 1261):** how the Mobius forms are to be compared with the control; options (a) to (d) and a
   candidate fourth variant ("Mobius 52 beyond the control") are with the reviewer in
-  `exchange/Claude_E77_Comparison_Question_Turn_1_20261217.md`; you lean to (a); your decision follows its reply.
+  `exchange/Claude_E77_Comparison_Question_Turn_1_20261217.md`; you leaned to (a).
+  **The reviewer: CONDITIONAL PASS of v0.1, and a strong recommendation of (a). You approved (a) at 15:02
+  (entry 1262). E_77 v0.2 (`exchange/Claude_E77_Method_Specification_v0_2_20261217.md`: four variants, the fourth
+  being what Mobius 52 holds beyond the control; a guard at the rim of the disk; ten differences in its section
+  0A) is with the reviewer for a focused recheck; then your ratification (RAT-185) and a separate build GO. The
+  trees would then hold 104 methods in 38 families.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -176,4 +181,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1262; RAT-185; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1263; RAT-185; task T052. The decision log's last entry is the authority.

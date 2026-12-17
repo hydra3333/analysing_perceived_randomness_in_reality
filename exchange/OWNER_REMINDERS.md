@@ -1117,7 +1117,8 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
    **E_76: ratified (RAT-184, option 8(a)), built as E_076, reviewed and released on 17 December (entry 1254).**
 5. **Mobius memory** (from the owner's Smith chart question, R-045; added by RAT-183, entry 1243): each number's
    past read as a line that turns a wave back; memories 26 and 52 and a linear fading control at 52.
-   **Specification GO given; E_77 v0.1 with the reviewer (entry 1260).**
+   **Specification GO given (entry 1260). v0.1: the reviewer's CONDITIONAL PASS; the owner approved a fourth
+   variant, what Mobius 52 holds beyond the control (entry 1262). E_77 v0.2 with the reviewer for recheck.**
 6. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
 7. **Growing surface** (Claude's): the squared local slope of the counts on the ring, with its linear reference.
 8. **Barrel echo** (Claude's; a realisation of E_67): Powerball only; reads the other barrel's earlier draws, as

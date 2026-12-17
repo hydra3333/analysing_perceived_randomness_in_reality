@@ -26792,3 +26792,47 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Handling proposed:** the reviewer reviews v0.1 and answers this in one turn; Claude then writes one v0.2 with
   the review's findings and the owner's decision on the comparison (one more line of its section 0A).
 - Next numbers: EX_334 (Claude's); entry 1262; RAT-185; task T052.
+
+## 1262. 17 December 2026, 15:22 - E_77: REVIEWER'S CONDITIONAL PASS OF v0.1; OWNER APPROVES A FOURTH VARIANT; v0.2
+
+- **The reviewer's review of v0.1 and its answer to the comparison question**
+  (`exchange/ChatGPT_E77_Specification_v0_1_Review_And_Comparison_Turn_2_20261217.md`, commit `968c42a`, blob
+  `5d82175e`, SHA-256 `fa91d91c79fcc9ec0f0bcf18b3ad30d214ddef8f297b5b8ec81fb385c155db96`): **CONDITIONAL PASS.**
+  It supports all seven differences of v0.1's section 0A subject to its findings; rule 1119 PASS at design
+  level; template impact none; no new dependency; **it strongly recommends option (a), the fourth variant.**
+  - **E77-B01** (blocks the specification's closure): v0.1's "an excursion outside the disk does not grow" is
+    false (the local factor reaches 5.53); a simple numerical guard is recommended; section 5 claimed too much
+    for the floor; the scratch's helper caught both routes in one `try`, so it did not show matching refusals.
+  - **E77-B02** (for the fourth variant): its meaning stated too strongly ("blind"); `E[G_b] = 0` does not hold in
+    a finite history even under fair draws (its exhaustive toy: mean (0.0016, -0.0135)); two refusals; B by a
+    solve; fixtures and a known answer; B fitted per target, never kept.
+  - **E77-C01** (wording: variance not information; kinships as analogies; findings limited to the worlds
+    tried) and **E77-C02** (two "equivalent mutants" were not equivalent; each planted fault to name its scope).
+  - **Option (d)**, a paired hit-count contrast, offered as a later lead for reporting, not for now.
+  - **Its executed check** (the rule of entry 1257): `exchange/CHATGPT_WEB_TOOLS/e77/check_e77_review_1262.js`
+    (`19750f3`, blob `40a50aea`) and `check_e77_review_1262_output.txt` (`e3a50e4`, blob `a21510ac`): 90 base
+    and 30 residual comparisons, no discrepancy. **Claude ran the script again (Node 22): the output was
+    identical to the committed one.**
+- **The owner (15:02): "if you concur then option (a) Fourth residual variant, approved and go."** Claude
+  concurs with every finding. **Decision: option (a). The fourth variant `MOBIUS_BEYOND_LINEAR52_V1` joins
+  E_77.** No code is authorised by it; the specification's ratification (RAT-185) is still to come.
+- **E_77 v0.2** (`exchange/Claude_E77_Method_Specification_v0_2_20261217.md`, SHA-256
+  `5dea94993401bd42f9d49a0d394cb02d424189f90ff9f01d531d5b48aaded53c`; built from v0.1 by named replacements,
+  `exchange/CLAUDE_WEB_TOOLS/e77/make_e77_v0_2.py`; evidence `scratch_e77_v0_2.py` and
+  `scratch_e77_v0_2_outputs_20261217.txt` beside it; invented draws only). Four variants, 104 methods in 38
+  families once installed. Ten differences in its section 0A; section 0B says where each finding is settled.
+  - **The rim:** v0.1's claim withdrawn; a guard in both routes (a state not finite, a denominator zero or not
+    finite, or a Mobius modulus above `1 + 1e-9`, is MethodFailed). Largest modulus met: 1 + 2.8e-12.
+  - **The fourth variant** (sections 2.6 and 3A): `B = S_ML S_LL^-1`; residual rows `r = f_M - B f_L`; the usual
+    fit on the rows; two refusals (the control's V, then V_b); its meaning in the reviewer's words.
+  - **One departure from the reviewer's recommendation, for its recheck:** residual rows in both routes, not the
+    subtraction (Schur) in route 1. In fixtures near the floor the subtraction gave a negative trace and a figure
+    a third too large; on fair histories the two agree to 7e-15. The subtraction formulas are kept as tests.
+  - **Each route run on its own, then compared:** at every prefix from 1 to 130 draws, in stress histories and
+    over 16,384 toy histories, both refused or both scored within the tolerance, all four variants.
+  - **Disclosed:** given Mobius features that are the control plus a hundred-thousandth of another table, both
+    routes score and disagree, so `verify` would refuse; on constant or alternating histories of 3,000 draws
+    the fourth variant's routes agree only to 0.66 of the tolerance (0.08 or better up to 1,000 draws).
+- **Next:** the reviewer's focused recheck of v0.2; the owner's ratification (RAT-185); a separate build GO
+  (Opus). H-1 v118 is owed (v117 covers entries to 1254): proposed after the ratification.
+- Next numbers: EX_334 (Claude's); entry 1263; RAT-185; task T052.
