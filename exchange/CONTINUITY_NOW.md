@@ -10,9 +10,9 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 17 December 2026, 16:11 (entries 1116 to 1275: seven families released on 14 December; E_73 and
-E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 on 17 December; four trees at
-100 methods; a new Claude chat took over from H-1 v107 at entry 1181).
+**Last updated:** 17 December 2026, 21:12 (entries 1116 to 1276: seven families released on 14 December; E_73 and
+E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
+four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
 ## For the owner: NOW
 
@@ -76,6 +76,9 @@ E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December
   no E number held.** **Ideas 7 to 10 parked by you too (entry 1274): the R-040 programme is closed, five
   built, five parked.** **You called the priorities reconsideration (entry 1275): each AI's independent turn 1
   (novelty first; a shortlist of at most three, or none), then a joint recommendation for your decision.**
+  **Both turn 1 papers are in (the reviewer's at `ba3662d`; Claude's at entry 1276: barrel echo, then first out
+  (E_29), then Orthogonal Pair Memory only if a third is wanted; then pause). Next: Claude drafts the joint
+  recommendation, the reviewer confirms or amends, you decide. Nothing is authorised.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -121,7 +124,7 @@ E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December
 
 | What | Where it is kept |
 |---|---|
-| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (100 methods in 37 families after 17 December; E_73, E_40 and R-040 done; the R-040 programme, R-044, ten ideas since RAT-183, ideas 1 to 4 released (E_74, E_75, E_56, E_76); idea 5, Mobius memory, next, on the owner's GO)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
+| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (104 methods in 38 families after 17 December; E_73, E_40 and R-040 done; the R-040 programme, R-044, closed at entry 1274: five ideas built (E_74, E_75, E_56, E_76, E_77), five parked; the priorities reconsideration called at entry 1275)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
 | Stage 6's discussions: future method priorities (the draft `doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md`, read only now); the two AIs' roles and a reversal trial (entry 292; the reviewer's new-method workflow of 30 November); minimal coding-practice improvements (entry 299) | `exchange/OWNER_REMINDERS.md`; the roadmap's stage 6; H-1 v98 section 8 |
 | **Chosen (entry 1179): E_73 then E_40** (both released 15 December; notes: `exchange/Claude_E73_E40_Selection_Notes_20261215.md`), then R-040 (done; its programme R-044 is worked ahead of these, entry 1211). The research candidates kept for later (E_62 with its link to E_73, E_66, E_69, E_64, E_43, E_25, E_49, E_36, E_39, E_37's shortlist items 4 and 5, E_20's long-lag form, E_34, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
@@ -155,11 +158,11 @@ E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December
   (SHA-256 `f9730f24fd0ab43645432da40b150aa0f7233b2bc3b42b2e3bf3dc29938d0e83`) and its blurb beside it
   (SHA-256 `b3679eb025ca86b668b6ebf390cb6e2e2e8f4713c35e5a717c3b4c8ba3a0c905`).
   H-1 v117 (entry 1255) and earlier are history.
-- **For the reviewer: H-2 v109, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1265; its section 6CF covers entries to 1264):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v109_20261217.md`
-  (SHA-256 `e1b98ef98580d6f111d9e1b11bf5fce2b2ec5b140189f60598872d7c558a3986`) and its blurb beside it
-  (SHA-256 `e019312db9f3559ee47719e071cf28d774a3eac0747f8d72b54bdc587ed5410c`). H-2 v108 (entry 1258) and earlier
+- **For the reviewer: H-2 v110, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1276; commit `e6f8f74`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v110_20261217.md`
+  (SHA-256 `2b4bb71f35d609016ee9f6e52039665308ae27d09e9d932f1d139c94c529efe1`) and its blurb beside it
+  (SHA-256 `25b43152b2fa65ae4bedac22c89c9bd9759a80a5e8bda1466d3b23f00f0c757b`). H-2 v109 (entry 1265) and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
@@ -193,4 +196,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1276; RAT-187; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1277; RAT-187; task T052. The decision log's last entry is the authority.

@@ -27145,3 +27145,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   unbuilt families of the R2 catalogue and the manual's Appendix B leads (E_44, E_71 last by the owner's
   direction, and the rest); R-001 (under E_45); and any new idea either AI judges stronger than all of these.
 - Next numbers: EX_334 (Claude's); entry 1276; RAT-187; task T052.
+
+## 1276. Claude's independent turn 1 for the priorities reconsideration; H-2 v110 recorded (17 December 2026, 21:12)
+
+- **The paper:** `exchange/Claude_Priorities_Reconsideration_Turn_1_20261217.md` (this commit), written on the
+  owner's "go" of 20:53 (Fable) without opening the reviewer's turn 1 paper (`ba3662d`, committed 20:57 and
+  already in the repository). No draw was read.
+- **Its test, novelty first:** (1) does the lead read a part of the record that no installed method reads;
+  (2) if not, is it a new kind of question or a variation of an installed one; (3) can the lists show its
+  effect at all; only then cost and yield.
+- **Its finding:** two parts of the record are open and unread: the other barrel (the barrel echo, idea 8 of
+  R-040, the lead E_67) and the exit order beyond E_31's one question (the catalogue's E_29). Two are closed by
+  rules (Oz Lotto's supplementary numbers, MRD-03; the dates, the hard rule). Every other lead reads what the
+  installed methods read: a variation, or invisible to the lists.
+- **Its shortlist, in order:** (1) barrel echo; (2) first out (E_29); (3) Orthogonal Pair Memory (R-047), only if
+  a third is wanted. Its recommendation: build 1 then 2, each small and exact, then pause method development
+  until the report review (R-031); "none: pause now" is stated as a reasonable answer.
+- **Honest sizes** (arithmetic on the games' rules; script and output under
+  `exchange/CLAUDE_WEB_TOOLS/priorities/`): for Z = 2 today with the favoured numbers known in advance, an echoed
+  label about 50 per cent likelier (66 per cent in the second barrel); first-out favourites about 60 per cent
+  likelier to leave first; a broad tilt about 7 per cent. Three more methods move Powerball's yardstick from
+  4.485 to 4.491.
+- **Four differences from what the owner decided or was shown** (the paper's section 7): idea 8 was parked
+  today and is here first; E_29 is "not in this family now" in the ratified E_12/E_28/E_31 specification and is
+  here a family of its own; R-042 is kept by the owner's direction and is here not shortlisted; R-047 was filed
+  without rank and is here third.
+- **It authorises nothing.** Next: Claude drafts the joint recommendation from the two papers; the reviewer
+  confirms or amends; the owner decides.
+- **H-2 v110 recorded** (the reviewer's handover, ratified as committed under RAT-153):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v110_20261217.md` (commit `e6f8f74`; SHA-256
+  `2b4bb71f35d609016ee9f6e52039665308ae27d09e9d932f1d139c94c529efe1`) and its introductory blurb beside it
+  (commit `176badf`; SHA-256 `25b43152b2fa65ae4bedac22c89c9bd9759a80a5e8bda1466d3b23f00f0c757b`). H-2 v109
+  (entry 1265) is history.
+- **The continuity page:** two stale status lines corrected with this entry (104 methods in 38 families; the
+  R-040 programme closed).
+- Next numbers: EX_334 (Claude's); entry 1277; RAT-187; task T052.

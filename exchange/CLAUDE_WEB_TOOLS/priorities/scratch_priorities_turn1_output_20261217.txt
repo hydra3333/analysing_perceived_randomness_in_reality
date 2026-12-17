@@ -1,0 +1,35 @@
+1. The game yardstick (two-sided 5 per cent over every test of the game)
+   POWERBALL methods 104  tests   6864  yardstick 4.485
+   POWERBALL methods 107  tests   7062  yardstick 4.491
+   POWERBALL methods 110  tests   7260  yardstick 4.497
+   POWERBALL methods 208  tests  13728  yardstick 4.631
+   OZ_LOTTO  methods 104  tests   4888  yardstick 4.412
+   OZ_LOTTO  methods 107  tests   5029  yardstick 4.418
+   OZ_LOTTO  methods 110  tests   5170  yardstick 4.424
+   OZ_LOTTO  methods 208  tests   9776  yardstick 4.560
+
+2. The size of effect that gives Z = 2 today, the favoured numbers known in advance (an oracle)
+   scored draws for a method that needs 104 earlier draws: Powerball 348, Oz Lotto 136
+   POWERBALL sd of matches 0.9604; gain needed 0.1030 matches a draw
+      broad tilt on the seven ticket numbers        : each   7.4 per cent likelier
+      one ticket number only (an echo of one label) :  51.5 per cent likelier
+      seven first-out favourites                    : each  62.5 per cent likelier first
+   OZ_LOTTO  sd of matches 0.8784; gain needed 0.1506 matches a draw
+      broad tilt on the seven ticket numbers        : each  14.4 per cent likelier
+      one ticket number only (an echo of one label) : 101.1 per cent likelier
+      seven first-out favourites                    : each 116.3 per cent likelier first
+   POWERBALL second barrel: the one pick must hit 0.0734 against 0.0500;
+      with 4 echoed labels on average, each must be  66.1 per cent likelier
+
+3. First out against drawn at all (one ball, one fair draw of k from n)
+   a bias at the first exit alone: the ball is (1 + D) times as likely to leave first; later exits fair
+   7 of 35: correlation of the first-out and drawn counts 0.343;
+      covariance of (k x first less drawn) with drawn 0 (exactly nought)
+      sharpness against the drawn count: first-out count 2.92 times, (k x first less drawn) 2.74 times
+   7 of 47: correlation of the first-out and drawn counts 0.352;
+      covariance of (k x first less drawn) with drawn 0 (exactly nought)
+      sharpness against the drawn count: first-out count 2.84 times, (k x first less drawn) 2.66 times
+
+4. The constant-strength Plackett-Luce score: share of its variance that comes from the exit order
+   7 of 35: total 0.193725, fixed by drawn-or-not 0.192915, from the order 0.000811 = 0.42 per cent
+   7 of 47: total 0.145544, fixed by drawn-or-not 0.145229, from the order 0.000316 = 0.22 per cent
