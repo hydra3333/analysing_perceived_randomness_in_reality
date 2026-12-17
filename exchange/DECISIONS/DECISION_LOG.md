@@ -27114,3 +27114,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   **R-048**, a named lead for the priorities decision beside R-042 and R-047. R-044: idea 6 parked.
 - **Next:** idea 7, growing surface (Claude's idea 4 of R-040), its specification on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1274; RAT-187; task T052.
+
+## 1274. 17 December 2026, 20:43 - IDEAS 7 TO 10 PARKED (THE OWNER); THE R-040 PROGRAMME CLOSED
+
+- **Claude's triage (20:32, in chat), on the owner's test of novelty:** idea 7 (growing surface) moderate, kin of
+  E_73 and E_61, assumes the ring of labels; idea 8 (barrel echo) the most distinct left (no installed family
+  reads the other barrel; E_67); idea 9 (ink and mass) low as mathematics, the only physical story; idea 10
+  (binary syndromes) distinct but nearly invisible to the lists. Claude recommended idea 8 next and idea 7 parked.
+- **The owner (20:42): "ok park 7 8 9 10."** Ideas 7 to 10 are parked as named leads, unspecified, no E numbers;
+  each keeps its turn 1 page, its challenge and the joint list's entry (`exchange/*R040*`). The permission of
+  RAT-179 B (a family may read the same game's other barrel, for barrel echo) stays on record, unused.
+- **The R-040 programme (R-044) is closed:** five ideas built and released (E_74, E_75, E_56, E_76, E_77; 104
+  methods in 38 families), five parked (idea 6 as R-048; ideas 7 to 10 in R-044 itself). Its leads, with R-042
+  and R-047, go to the priorities reconsideration when the owner calls it.
+- Next numbers: EX_334 (Claude's); entry 1275; RAT-187; task T052.

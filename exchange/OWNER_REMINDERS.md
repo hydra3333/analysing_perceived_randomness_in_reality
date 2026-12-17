@@ -1133,6 +1133,9 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
 
 Status: OPEN (ten ideas since RAT-183; ideas 1 to 5 done, released 16 and 17 December 2026; R-046 done; idea 6,
 record envelope parked (R-048); idea 7 next on the owner's GO; ideas 7 to 10 waiting).
+**DONE, CLOSED (17 December 2026, entry 1274): ideas 7 to 10 parked by the owner ("ok park 7 8 9 10") as named
+leads, unspecified, no E numbers, after Claude's triage for novelty. Five built and released (ideas 1 to 5),
+five parked (6 as R-048; 7 to 10 here). The leads go to the priorities reconsideration, with R-042 and R-047.**
 
 ## R-045  The owner's Smith chart question: can its concepts be reused here (for example "i space")?
 
