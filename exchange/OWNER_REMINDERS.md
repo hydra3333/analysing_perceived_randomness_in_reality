@@ -1122,7 +1122,8 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
    (entry 1263); built in DEV as E_077 (entry 1264); FINAL CODE REVIEW PASS (1265); DEV run as predicted
    (1266); released into all four trees (1268): 104 methods in 38 families. Done.**
 6. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
-   **Specification GO given (entry 1271); E_78 v0.1 with the reviewer (entry 1272).**
+   **Specified as E_78 v0.1 (entry 1272), then PARKED by the owner (entry 1273) as a named lead, R-048; not
+   reviewed; no E number held.**
 7. **Growing surface** (Claude's): the squared local slope of the counts on the ring, with its linear reference.
 8. **Barrel echo** (Claude's; a realisation of E_67): Powerball only; reads the other barrel's earlier draws, as
    the owner permitted for a family that declares it (entry 1211, B).
@@ -1131,7 +1132,7 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
     the typical states tested; last.
 
 Status: OPEN (ten ideas since RAT-183; ideas 1 to 5 done, released 16 and 17 December 2026; R-046 done; idea 6,
-record envelope: specification GO given 17 December, entry 1271; ideas 7 to 10 waiting).
+record envelope parked (R-048); idea 7 next on the owner's GO; ideas 7 to 10 waiting).
 
 ## R-045  The owner's Smith chart question: can its concepts be reused here (for example "i space")?
 
@@ -1195,3 +1196,12 @@ changed, E_027 untouched. Beside it: candidate B (motifs up to relabelling) unde
 sibling under E_45. Papers: `exchange/*R046*`; scripts `exchange/CLAUDE_WEB_TOOLS/r046/`,
 `exchange/CHATGPT_WEB_TOOLS/r046/`. **Consider it in the priorities reconsideration** (with R-042); no rank,
 E number, date or GO assigned. Status: OPEN (a research lead).
+
+## R-048  Record envelope (idea 6 of R-044): parked by the owner as a named lead
+
+17 December 2026 (entries 1271 to 1273). Specified on the owner's GO as E_78 v0.1
+(`exchange/Claude_E78_Method_Specification_v0_1_20261217.md`, `34ab95a`; scratch and output in
+`exchange/CLAUDE_WEB_TOOLS/e78/`), then parked before review: the plain feature is largely lifetime frequency and
+recency (42% to 50% of its variance fixed by them; it responds to fixed hot numbers and runaway frequency); the
+distinct part, the envelope beyond the lifetime surplus, is a narrow question. Unreviewed; no E number held.
+**Consider it in the priorities reconsideration** (with R-042 and R-047). Status: OPEN (a research lead).

@@ -27099,3 +27099,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's review; then the owner's ratification (RAT-187) and a separate build GO. 106 methods
   in 39 families once installed.
 - Next numbers: EX_334 (Claude's); entry 1273; RAT-187; task T052.
+
+## 1273. 17 December 2026, 20:32 - IDEA 6 PARKED (THE OWNER): RECORD ENVELOPE A NAMED LEAD (R-048); IDEA 7 NEXT
+
+- **The owner (20:22) doubted that idea 6 was worth progressing as promisingly novel.** Claude's view (in chat):
+  partly agreed: the least structurally novel idea of the programme so far; 42% to 50% of the plain feature's
+  variance is fixed by the lifetime count, "drawn at the last draw" and "draws since last drawn", which installed
+  families already use (E_1, E_2, E_9, E_17); the distinct part (the envelope beyond the lifetime surplus) is a
+  narrow question with an awkward limit in drifting worlds. Options: park it (recommended); build only the
+  second variant; ask the reviewer's view first; go on as specified.
+- **The owner (20:32): "park it."** E_78 v0.1 (`exchange/Claude_E78_Method_Specification_v0_1_20261217.md`,
+  `34ab95a`) was **not sent to the reviewer**; it stays in `exchange/` with its scratch and output, unreviewed,
+  as the starting point if the lead is ever taken up. **No E number is held** (E_78 is free again). Filed as
+  **R-048**, a named lead for the priorities decision beside R-042 and R-047. R-044: idea 6 parked.
+- **Next:** idea 7, growing surface (Claude's idea 4 of R-040), its specification on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1274; RAT-187; task T052.
