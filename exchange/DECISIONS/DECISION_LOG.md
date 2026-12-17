@@ -26927,3 +26927,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   H-2 v108 (entry 1258) and earlier are history.
 - **R-046** follows the release of E_077.
 - Next numbers: EX_334 (Claude's); entry 1266; RAT-186; task T052.
+
+## 1266. 17 December 2026, 17:00 - E_077: THE OWNER'S DEV RUN AS PREDICTED; THE MANUAL'S AND README'S LINES
+
+- **The owner's DEV run** (16:46 to 16:54, on the GO of entry 1265; his log, pasted at 16:59): `git pull` to
+  `d1e17cd`; backup `DEV_3900X_20261217_163758_on_demand.zip`; `Run_Research.bat --no-update`; 10 of 10 workers
+  verified on their planned cores. The four E_077 variants "not in the last record: worked as usual"; **104 methods
+  in the tree** in both games; no REBUILD. **Powerball: 1,396 forecasts, 1,392 scores; Oz Lotto: 548 and 544:
+  exactly as predicted** (entries 1264, 1265). No failure or refusal reported. Reports held were stale (the methods
+  changed) and were remade: 13,084 and 5,265 report files. Prevailing OV-1 lines: Powerball draws 1592 to 1595,
+  score (numerical lower bound) 1.100754792892; Oz Lotto draws 1709 to 1713, 1.000262468747; reference line 40
+  not reached in either. Backup after the job: `DEV_3900X_20261217_165204_after_job.zip`. **Accepted.**
+- **Native cost** (method calculation time, summed over calls): Powerball 70.4 s for 1,396 calls; means
+  MOBIUS_BEYOND_LINEAR52_V1 0.081 s (longest 0.14), MOBIUS_MEMORY52_V1 0.048, MOBIUS_MEMORY26_V1 0.047,
+  LINEAR_MEMORY52_V1 0.026. Oz Lotto 13.3 s for 548 calls; means 0.040, 0.022, 0.021, 0.014. About two to three
+  times the cloud's single-forecast figures (with ten workers sharing the PC); small beside E_076's whole-history
+  variant (0.593 s).
+- **The manual's and README's lines** (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`: the edition line, Appendix B to
+  104 variants in 38 families, item 38 for E_77, the R-040 programme's idea 5 built; `a_p_r_i_r_DEV/README.md`:
+  E_076 released, E_077 built, reviewed and run, 104 in 38), by
+  `exchange/CLAUDE_WEB_TOOLS/e77/e77_doc_edits.py` (named replacements; no line over 120 added; the file-form tests
+  OK, 31). Committed now so that they go with the release.
+- **The 13 import errors of entry 1264 explained:** the suite was run without the PYTHONPATH the manual sets
+  (`src;src\methods;tests`); with it, the file-form tests import and pass. Environmental, as stated.
+- **Next:** release of E_077 into QA and both PRODs on the owner's word (his helper BATs), with these lines;
+  then H-1 v118 (his word: after the DEV run), and R-046 (after the release).
+- Next numbers: EX_334 (Claude's); entry 1267; RAT-186; task T052.

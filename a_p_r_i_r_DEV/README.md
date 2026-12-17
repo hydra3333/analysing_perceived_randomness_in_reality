@@ -87,8 +87,11 @@ same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_P
   draw, and the direct first-order control), released on 16 December 2026.
 - **E_076, reflection memory (RAT-184, 16 December 2026):** the fourth idea of the R-040 programme, three variants
   (each earlier draw a reflection of the space of the numbers; the product of the last 2, of the last 8 and of
-  every older draw, read against the last earlier draw; both routes exact), built and reviewed in DEV (code review
-  PASS). DEV holds 100 methods in 37 families.
+  every older draw, read against the last earlier draw; both routes exact), released on 17 December 2026.
+- **E_077, Mobius memory (RAT-185, 17 December 2026):** the fifth idea of the R-040 programme, from the owner's Smith
+  chart question; four variants (each number a point in a disk, turned each draw by one rotation and moved by the
+  disk's own moves, at memory scales 26 and 52; the fading linear control at 52; and what Mobius 52 holds beyond
+  the control), built and reviewed in DEV (code review PASS) and run there. DEV holds 104 methods in 38 families.
 
 ## The settings file, and how a tree knows which tree it is
 

@@ -5,7 +5,8 @@ release, the receiver and the checklists: section 11), **and 14 December 2026** 
 methods; the examples' QA folder and transfer folder; two wording points), **and 15 December 2026** (R-041: the
 helper BATs' guide before section 1; Appendix B to 86 methods with E_027 and E_073; section 5's success line; the
 reviewer's two wording points), **and 16 December 2026** (R-043: Appendix B to 90 methods with E_040 and E_074,
-and the R-040 programme among the leads; then 93 methods with E_075, 97 with E_056, and 100 with E_076).
+and the R-040 programme among the leads; then 93 methods with E_075, 97 with E_056, and 100 with E_076), **and 17
+December 2026** (104 methods with E_077).
 Written by the Claude web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with
 RAT-164 to RAT-166). It replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
@@ -1413,7 +1414,7 @@ set PYTHONPATH=src;src\methods;tests
 
 ## Appendix B. Families and methods
 
-**Implemented in DEV: 100 variants in 37 families.** A tree holds those installed in it. "Needs n" is the number of
+**Implemented in DEV: 104 variants in 38 families.** A tree holds those installed in it. "Needs n" is the number of
 earlier draws a variant needs before it forecasts (the same in both games). All but E_31 use the draws as unordered
 sets; **E_31 reads the main numbers in the order drawn** (the owner's standing assumption that the published sequence
 is the drawn order). These are short reminders: each family's design note or specification in `doc\` defines it
@@ -1634,6 +1635,21 @@ exactly.
     3. `E_076/REFLECT_WHOLE_V1` - the product of every draw before it (strongly mixed); the costliest method
        installed. Needs 104.
 
+38. **E_77 Mobius Memory (RAT-185; idea 5 of the R-040 programme, from the owner's Smith chart question):** every
+    number carries a point in a disk, starting at the centre, turned after each draw by one rotation (one turn for
+    every average wait of a number) and then moved one way if drawn and the other if not; where it stands depends
+    on the order of the number's appearances. Its two coordinates, read as the next draw meets them, are fitted to
+    the earlier draws with two strengths (a strength and a phase of the rhythm). Both routes floating point,
+    within max(1e-9 relative, 1e-12); a guard refuses a forecast whose state is not finite, or whose Mobius state
+    leaves the disk by more than 1e-9.
+    1. `E_077/MOBIUS_MEMORY26_V1` - the disk's own (Mobius) moves at a memory scale of 26 draws. Needs 104.
+    2. `E_077/MOBIUS_MEMORY52_V1` - the same at a memory scale of 52 draws. Needs 104.
+    3. `E_077/LINEAR_MEMORY52_V1` - the control: a fading linear wave of the same rhythm at 52 draws, with no
+       interaction between events. Needs 104.
+    4. `E_077/MOBIUS_BEYOND_LINEAR52_V1` - what Mobius 52 holds beyond the control: its readouts less the part a
+       straight-line fit on the control's readouts gives over the earlier draws (refitted for every target). The
+       comparison of the Mobius form with the control, made as a forecast. Needs 104.
+
 **Catalogued, not built** (the R2 catalogue,
 `doc\Predictive_Randomness_Experimental_Method_Specifications_R2_v0_5.md`, section 7, holds each profile; which come
 next is for the discussion on method priorities, not this manual):
@@ -1677,7 +1693,7 @@ permission to build, not an order; origins and detail in
 **The R-040 programme** (RAT-179, amended by RAT-183, 16 December 2026; `exchange\OWNER_REMINDERS.md`, R-044):
 ten new hypotheses from both AIs, worked through one at a time ahead of the earlier selections, each on its own
 GO: 1 avalanche susceptibility (built: E_74); 2 time's arrow (built: E_75); 3 the fortunes of simple predictors
-(built: E_56); 4 reflection memory (built: E_76); 5 Mobius memory (from the owner's Smith chart question, R-045);
+(built: E_56); 4 reflection memory (built: E_76); 5 Mobius memory (built: E_77; from the Smith chart, R-045);
 6 record envelope; 7 growing surface; 8 barrel echo (realising E_67); 9 ink and mass; 10 binary syndromes.
 
 The owner's Method A is E_17 (log-age variant), its wider recurrence-gap research retained; Method B is E_45,
