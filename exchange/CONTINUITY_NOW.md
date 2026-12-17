@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 17 December 2026, 21:15 (entries 1116 to 1277: seven families released on 14 December; E_73 and
+**Last updated:** 17 December 2026, 21:53 (entries 1116 to 1278: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -79,8 +79,10 @@ four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 11
   **Both turn 1 papers are in (the reviewer's at `ba3662d`; Claude's at entry 1276). The joint recommendation is
   drafted (entry 1277; `exchange/Priorities_Reconsideration_Joint_Recommendation_20261217.md`): E_68's study
   first (a GO to build), then one small family on the exit order (a GO for a short specification), then a pause
-  on new methods until the report review; the barrel echo stays parked. Next: the reviewer confirms or amends;
-  then your decisions A, B and C. Nothing is authorised.**
+  on new methods until the report review; the barrel echo stays parked. **Your lean (entry 1278): A and B, and
+  in place of the pause a new C: reopen NL-means (E_71) for assessment in one form, the space-time block, its
+  shape yet to be settled (the draft's section 8).** Next: the reviewer answers on A, B and C; then you decide.
+  Nothing is authorised.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -198,4 +200,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1278; RAT-187; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1279; RAT-187; task T052. The decision log's last entry is the authority.

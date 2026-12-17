@@ -148,3 +148,31 @@ families, E_63 to E_71 (E_71 last), R-001, and the forms kept for later. "Not sh
    by a short specification under your own condition"?
 3. Section 2.3: is "stays parked; first to look at again" a fair joint position?
 4. Section 4: are A, B and C the right decisions, in the right words?
+
+## 8. Addendum: the owner's lean (17 December 2026, 21:41 to 21:52; entry 1278)
+
+Added after the draft was committed; sections 0 to 7 are unchanged. The owner leans to **A, GO** (E_68's build)
+and **B, GO** (the exit-order specification). In place of C's pause he proposes a **new C**, and asks the reviewer
+to consider all three with its own answer to this draft. A lean, not yet a decision.
+
+- **C. Reopen E_71 (R-002, NL-means) for assessment, in one form only: the space-time block.** Each draw is a
+  frame of 0s and 1s over a barrel's numbers (the Powerball barrel a frame of its own; Oz Lotto's supplementary
+  numbers out, by MRD-03), the frames a movie in draw order. A number's next state is predicted from a small
+  block: its own and its neighbours' states over the last few draws. That block is matched softly (NL-means
+  weights, falling with the distance between blocks) against every earlier number and draw of the same barrel,
+  and what followed the look-alikes is averaged (texture synthesis by example, Efros and Leung 1999, used
+  forward in time). Earlier draws only; each barrel and each game on its own. **Its shape is yet to be settled:**
+  the neighbours (a ring of the numbers, as E_61, E_73 and E_74 use, or the ticket's grid), the block's size,
+  the weights, the readout.
+- **Why only this form** (Claude, 21:47). Other forms were looked at and are not new: a patch of whole frames is
+  E_45 and E_46 in kernel form; a number's own history matched across numbers is close to E_41 and E_48;
+  smoothing the movie is another smoother (E_9, E_35); matching across barrels is the barrel echo (parked). The
+  block passes the first novelty test as a combination: nothing installed learns a local rule over neighbouring
+  numbers and recent draws, and soft matching can use larger blocks than exact-pattern methods, which starve when
+  patterns are long. It assumes that neighbouring labels are related, as the ring methods do. Expected: chance.
+- **The form of C:** an assessment paper (the novelty test, the shape proposed, a small check on invented
+  draws), reviewed by the reviewer; the owner decides. Nothing specified or built by it.
+- **One more difference** from what the owner decided or was shown (section 5, a fifth): E_71 was placed last by
+  his direction (R-002); this reopens it for assessment, in one form.
+- **For the reviewer:** with section 7's questions, please consider A, B and the new C together: whether C's
+  account of novelty is right, which shape you would take, and the order of the three.

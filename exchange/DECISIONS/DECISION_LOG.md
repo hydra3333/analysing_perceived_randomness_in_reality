@@ -27210,3 +27210,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   specification), C (the pause). Four differences from what he decided or was shown are listed in the draft's
   section 5.
 - Next numbers: EX_334 (Claude's); entry 1278; RAT-187; task T052.
+
+## 1278. The owner's lean: A, B and a new C, the NL-means space-time block (17 December 2026, 21:53)
+
+- **The owner (21:41):** "I tend to lean to doing A and B and re-open NLM for assessment". At 21:47 he asked for
+  no blurb until NL-means was discussed further, asked whether there are variations of NL-means, and proposed
+  treating each draw as a frame of 0s and 1s (main and Powerball pixels), the frames a movie, the next frame
+  found with NL-means' help.
+- **Claude (21:47):** the variations (video NL-means, BM3D, texture synthesis by example); his idea is texture
+  synthesis used forward in time. Which patch decides novelty: whole frames are E_45/E_46; a number's own
+  history is close to E_41/E_48; smoothing is another smoother; across barrels is the barrel echo; **a
+  space-time block of a number and its neighbours over recent draws is new as a combination** (it assumes
+  neighbouring labels are related, as the ring methods do). Expected: chance.
+- **The owner (21:52):** keep that as **C, the one distinct form, the space-time block, yet to be shaped**; with
+  A (E_68's build) and B (the exit-order specification), put it to the reviewer to consider with its own answer.
+- **Recorded as section 8 of the joint draft** (an addendum; sections 0 to 7 unchanged), with a fifth
+  difference: E_71 was placed last by the owner's direction (R-002); C reopens it for assessment, in one form.
+- A lean, not a decision. Nothing is authorised. Next: the reviewer's answer on A, B and C; then the owner
+  decides.
+- Next numbers: EX_334 (Claude's); entry 1279; RAT-187; task T052.
