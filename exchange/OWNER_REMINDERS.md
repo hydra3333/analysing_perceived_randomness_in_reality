@@ -1120,7 +1120,7 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
    **Specification GO given (entry 1260). v0.1: the reviewer's CONDITIONAL PASS; the owner approved a fourth
    variant, what Mobius 52 holds beyond the control (entry 1262). Ratified as RAT-185 with the build GO
    (entry 1263); built in DEV as E_077 (entry 1264); FINAL CODE REVIEW PASS (1265); DEV run as predicted
-   (1266). Release on the owner's word.**
+   (1266); released into all four trees (1268): 104 methods in 38 families. Done.**
 6. **Record envelope** (the reviewer's; per number): a number at its own record surplus or deficit.
 7. **Growing surface** (Claude's): the squared local slope of the counts on the ring, with its linear reference.
 8. **Barrel echo** (Claude's; a realisation of E_67): Powerball only; reads the other barrel's earlier draws, as
@@ -1129,8 +1129,8 @@ the two turn 2 challenges beside them (`exchange/*R040*`).
 10. **Binary syndromes** (the reviewer's): a parity law on whole sets; very limited sensitivity of the ranking in
     the typical states tested; last.
 
-Status: OPEN (ten ideas since RAT-183; ideas 1 to 4 done, released 16 and 17 December 2026; idea 5 in
-specification; ideas 6 to 10 waiting).
+Status: OPEN (ten ideas since RAT-183; ideas 1 to 5 done, released 16 and 17 December 2026; R-046 next, then
+idea 6 on the owner's GO; ideas 6 to 10 waiting).
 
 ## R-045  The owner's Smith chart question: can its concepts be reused here (for example "i space")?
 

@@ -26971,3 +26971,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Thursday's check); section 9's numbers. Nothing else changed.
 - **The related records:** the continuity page names H-1 v118.
 - Next numbers: EX_334 (Claude's); entry 1268; RAT-186; task T052.
+
+## 1268. 17 December 2026, 17:49 - E_077 RELEASED INTO ALL FOUR TREES (THE OWNER'S WORD): 104 METHODS; IDEA 5 DONE
+
+- **The owner (17:48): "yes it is installed everywhere."** E_077 (four variants) is released into QA and PROD on
+  the 3900X and the i5's PROD. His flags commit `f8b7f6c` ("DEV: installable flags", 17:07) came after the
+  documentation commit `a60d160`, so the release carried the manual's and README's lines (Appendix B at 104 in
+  38). The release's name and logs were not seen by Claude; on his word, as for E_056 and E_076. Supporting:
+  his PROD ranking workbook for Powerball through draw 1595 (sent 17:35) reads "Tree: PROD" with 208 tracks,
+  E_077's eight among them. **All four trees: 104 methods in 38 families. Idea 5 of the programme done.**
+- **The owner's questions on that workbook (17:35, 17:48), answered in the chat:** the pale tan, tan and deep tan
+  fills of the "At a glance" sheet mark a Z of 2, 2.5 and 3 or more from nought either way (blue, beyond the
+  game's yardstick 4.49, none); the sign: a TOP ticket's positive Z and a WORST ticket's negative Z are the
+  method doing better than luck; the strongest, E_074/AVALANCHE_PROBE_V1 WORST MR7.MAIN +3.39, is the
+  inverse-predictive direction, below the yardstick; across 5,824 figures 89, 20 and 4 at 2, 2.5 and 3 against
+  about 265, 72 and 16 ideal (for scale only). `powerball_above_luck_so_far` is the running Powerball hits
+  less 1 in 20 a draw. Prize-win totals are `prizes` and `MR0.W1` to `MR0.W9`; no running count by draw
+  exists (adding one would be a shared reporting change, for a joint assessment and the owner's decision; Claude
+  recommends leaving it unless he wants it charted). No decision taken.
+- **Next:** R-046 (phase space and Hilbert space, widened to pattern matching over snapshots), raised with the
+  reviewer as a joint discussion by turns, discussion only (the owner's direction, entries 1246 and 1259); then
+  idea 6, record envelope, on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1269; RAT-186; task T052.
