@@ -26766,3 +26766,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     Gaussian rationals (the reviewer's toy; a three-draw and an eight-draw forecast). Cost about 0.01 s a
     forecast. Seven differences in its section 0A.
 - Next numbers: EX_334 (Claude's); entry 1261; RAT-185; task T052.
+
+## 1261. 17 December 2026, 14:46 - E_77: THE OWNER'S COMPARISON QUESTION; A CANDIDATE FOURTH VARIANT; TO THE REVIEWER
+
+- **The owner (14:40), on v0.1's statement that the interesting result would be a difference between the Mobius
+  forms and the control:** "how do we compare the results ? another variant but that would mean another
+  prediction set rather than a comparison report ... what to do ?" Claude's options: (a) a fourth variant whose
+  forecast is the comparison (recommended); (b) leave the three, read side by side; (c) a general comparison
+  report in the reporting system (shared code; not now). **The owner (14:43): "i lean to your recommended option
+  (a)"**, and asked that the situation and the options go to the reviewer for its other options and its
+  recommendation, with its review of the design. **No decision yet.**
+- **Claude's turn 1** (`exchange/Claude_E77_Comparison_Question_Turn_1_20261217.md`, commit `55582ad`; script and
+  printed output `exchange/CLAUDE_WEB_TOOLS/e77/scratch_e77_beyond.py`, `scratch_e77_beyond_outputs_20261217.txt`;
+  invented draws only). **The candidate, `MOBIUS_BEYOND_LINEAR52_V1`:** with `f_M` (Mobius 52's readouts) and
+  `f_L` (the control's) and the blocks of their joint V over the earlier origins, `B = V_ML V_LL^-1`,
+  `G_b = G_M - B G_L`, `V_b = V_MM - B V_LM`, `beta_b = V_b^-1 G_b`, `score = beta_b . (f_M - B f_L)`; its
+  `Q_b` is exactly `Q(joint) - Q(control)`, the score test for adding the Mobius readouts to the control.
+  - On fair draws (three barrels, 200 histories each; 600 more for Oz Lotto): Q means 1.93 to 2.12; lists at
+    chance.
+  - Planted worlds (Powerball main sizes): at chance where the control's own law made the draws (Q 2.0 where the
+    control reads 49.9 and Mobius 52 reads 30.6) and under a repeat or avoidance of the last draw (1.7); it
+    responds where a Mobius law made the draws (14.7 against Mobius 52's own 38.8; 9.6 in a Mobius 26 world).
+  - Limits stated: "beyond" means beyond the straight-line span of this control's two readouts; less power than
+    Mobius 52 itself; informative, not an isolated test of cause.
+- **Handling proposed:** the reviewer reviews v0.1 and answers this in one turn; Claude then writes one v0.2 with
+  the review's findings and the owner's decision on the comparison (one more line of its section 0A).
+- Next numbers: EX_334 (Claude's); entry 1262; RAT-185; task T052.
