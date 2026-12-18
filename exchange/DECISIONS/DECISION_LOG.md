@@ -27448,3 +27448,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (NL-means) was reopened for assessment in one form and is now closed, answered by MATRIX_A.
 - **Order of work (the draft's):** A first (the compatibility check, then the build), then B.
 - The existing programme resumes with these. Next numbers: EX_334 (Claude's); entry 1286; RAT-188; task T052.
+
+## 1286. E_68 study: the compatibility check against today's DEV (18 December 2026, 20:36)
+
+- **On the owner's "go now" (20:34)**, for decision A of RAT-187: `exchange/Claude_E68_Compatibility_Check_20261218.md`
+  (this commit), by reading the code at `7a44184`. Nothing was run or changed.
+- **Result: compatible; no substantive change needed.** The engine calls the ratified specification names
+  (`enter_tree`, `tree_lock`, `results_on_file`, `permitted_view`, `read_outcome`) exist with the expected
+  signatures and behaviour; the frozen table, `lowest_step` and E_61's `place` are as pinned; `studies\` lies
+  outside every fingerprint and every release, so nothing moves and no tree is rebuilt; a backup holds the
+  study's folders and today's data copy leaves `results\studies\` alone.
+- **One retired name translated:** section 5's `Copy_From_PROD.bat data DEV` (retired in build stage B1) is read
+  as today's `Copy_From_Backup.bat <a PROD or QA backup> <DEV> data`; same meaning. **Two notes for the build:**
+  the study checks `results/studies` and its own folder with the engine's `check_real_folder`; its own tests
+  apply the project's text-form checks to `studies\E_068\`, which the shared check does not reach.
+- The frozen law, the bands, the forward first draws and every scientific choice are unchanged.
+- **Next:** the build (Opus), then the reviewer's code review; running it in DEV needs the owner's separate GO.
+- Next numbers: EX_334 (Claude's); entry 1287; RAT-188; task T052.
