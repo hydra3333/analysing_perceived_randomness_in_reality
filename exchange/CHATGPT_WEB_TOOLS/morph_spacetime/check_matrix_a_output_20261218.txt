@@ -1,0 +1,22 @@
+Python 3.12.16, NumPy 2.3.5; seed 20261218; no real data.
+12 layouts, 99 arms. WARM=40, eta=0.2, rho=0.9.
+LOCAL: 3243 candidate scores match explicit past-only oracle; future-suffix changes bit-identical.
+All 99 arms: same predictions and scores for complete shared scored prefix; 14 origins in 55 frames.
+HEAT: 168 readouts agree with independently reconstructed edge diffusion (ties allowed); mass recurrence holds.
+Fair one-ticket mean 1.042553191, SD of 189-origin mean 0.063892570.
+FAIR: 12 matched original seeds, all 99 arms, 230 frames, 189 origins; subset only.
+Grand mean 1.041673; min/max arm means 0.996914/1.082011.
+DRIFT/EXCLUSION: all 20 original seeds each; 7x7 and layout-free arms only.
+CURVE LINE2/A 7x7        2.407 2.377
+CURVE LINE2/B 7x7        2.711 2.371
+CURVE LINE4/A 7x7        1.482 2.425
+CURVE LINE4/B 7x7        1.498 2.476
+HEAT 7x7                 1.242 2.838
+LOCAL4 7x7               1.665 2.070
+CENTRE 7x7               1.514 2.922
+LOCAL8 7x7               1.770 2.019
+FADING                   1.499 2.046
+ANALOG                   1.705 2.287
+FREQ                     1.278 1.257
+LAST                     1.192 3.057
+PASS; only printed synthetic diagnostics; no real-file code path invoked.
