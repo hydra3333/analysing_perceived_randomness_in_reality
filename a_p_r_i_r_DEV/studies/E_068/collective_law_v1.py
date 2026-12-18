@@ -110,7 +110,7 @@ def cosine_digest() -> str:
 
 
 def lowest_step(earlier_count: int) -> int:
-    """The slowest step a history allows: two full turns (1024 / m draws) must fit in it.
+    """Route 1's slowest step a history allows: two full turns (1024 / m draws) must fit in it.
 
     earlier_count: the number of earlier draws the law is fitted from, for example 104.
     Returns ceiling(1024 / earlier_count), for example 10 for 104 and 3 for 450.
@@ -119,8 +119,8 @@ def lowest_step(earlier_count: int) -> int:
 
 
 def ring_place(position: int, ring_size: int) -> int:
-    """Where a ring position sits on the table's 512 steps: the nearest step to 512 * position / ring_size (E_61's
-    rule, section 2.3).
+    """Route 1's rounding: where a ring position sits on the table's 512 steps, the nearest step to
+    512 * position / ring_size (E_61's rule, section 2.3).
 
     position: 0 to ring_size - 1.  ring_size: n, the barrel's count of numbers.
     Returns 0 to 511, for example 128 for position 5 of a ring of 20.
@@ -129,8 +129,8 @@ def ring_place(position: int, ring_size: int) -> int:
 
 
 def candidate_steps(earlier_count: int) -> list:
-    """The candidate steps for a history of earlier_count draws (section 3, step 2), in the order route 1 tries them:
-    0, then lowest_step to 256, then -lowest_step to -255 (256 counted once).
+    """Route 1's candidate steps for a history of earlier_count draws (section 3, step 2), in the order route 1
+    tries them: 0, then lowest_step to 256, then -lowest_step to -255 (256 counted once).
     Returns, for 104 draws, [0, 10, 11, ..., 256, -10, -11, ..., -255]."""
     first = lowest_step(earlier_count)
     return [0] + list(range(first, NYQUIST + 1)) + [-step for step in range(first, NYQUIST)]
@@ -215,11 +215,11 @@ class FrozenLaw:
         return self.weights[self.crest * total_place % self.ring_size]
 
     def chance_of_total(self, total_place: int) -> Fraction:
-        """The exact chance of one set whose total place is s, for example Fraction(19, 40)."""
+        """Route 1's exact chance of one set whose total place is s, for example Fraction(19, 40)."""
         return Fraction(self.weight_of_total(total_place), self.normaliser)
 
     def factor_of_total(self, total_place: int) -> Fraction:
-        """The factor of a set of total place s: its chance over the fair chance 1 / C(n, k), for example
+        """Route 1's factor of a set of total place s: its chance over the fair chance 1 / C(n, k), for example
         Fraction(19, 10)."""
         return Fraction(self.weight_of_total(total_place) * comb(self.ring_size, self.drawn_count), self.normaliser)
 
@@ -230,7 +230,8 @@ class FrozenLaw:
 
 
 def weights_and_floor(earlier_count: int, ring_size: int, zc: int, zs: int) -> tuple:
-    """The weights of section 3, step 5, for ring positions a = 0 .. n - 1.
+    """Route 1's weights of section 3, step 5, for ring positions a = 0 .. n - 1 (route 2 has its own,
+    weights_route_2).
 
     amp(a) = 2 (zc COSINE[place(a)] + zs COSINE[place(a) - 128]); floor = max(9 T 10^12, 10 peak);
     W(a) = floor + 9 amp(a). Returns (weights as a tuple, floor, capped), for example for the stepping ball on a
@@ -371,6 +372,22 @@ def counts_route_2(ring_size: int, drawn_count: int) -> list:
     return counts
 
 
+def ring_place_route_2(position: int, ring_size: int) -> int:
+    """Route 2's own rounding of a ring position onto the table's steps: 512 * position / ring_size as an exact
+    fraction, plus a half, rounded down, taken round the circle. For example 128 for position 5 of a ring of 20."""
+    return int(Fraction(STEPS * position, ring_size) + Fraction(1, 2)) % STEPS
+
+
+def candidates_route_2(earlier_count: int) -> list:
+    """Route 2's own candidate steps: 0, and every step m from -255 to 256 whose size is at least the smallest
+    whole number of steps that makes two full turns (1024 steps) in earlier_count draws. 256 is in the list once
+    (-256 is the same step). For 104 draws the smallest is 10, so 0, -255 .. -10 and 10 .. 256."""
+    slowest = 1
+    while slowest * earlier_count < 2 * STEPS:
+        slowest += 1
+    return [step for step in range(-(NYQUIST - 1), NYQUIST + 1) if step == 0 or abs(step) >= slowest]
+
+
 def search_route_2(totals: list, ring_size: int, crest: int) -> tuple:
     """The chosen step and arrow sum by total place (section 6): each total place's list of lags, every
     candidate's power listed, the choice made over the list.
@@ -381,51 +398,81 @@ def search_route_2(totals: list, ring_size: int, crest: int) -> tuple:
     lags_by_total = {}
     for index, total in enumerate(totals):
         lags_by_total.setdefault(total, []).append(earlier_count - index)
-    groups = [(ring_place(crest * total % ring_size, ring_size), lags) for total, lags in sorted(lags_by_total.items())]
+    groups = [(ring_place_route_2(crest * total % ring_size, ring_size), lags)
+              for total, lags in sorted(lags_by_total.items())]
     listed = []
-    for step in candidate_steps(earlier_count):
+    for step in candidates_route_2(earlier_count):
         zc = zs = 0
         for place, lags in groups:
             for lag in lags:
                 index = (place + step * lag) % STEPS
                 zc += COSINE[index]
-                zs += COSINE[(index - QUARTER) % STEPS]
+                zs += COSINE[(index + 3 * QUARTER) % STEPS]      # the sine: a quarter turn back is three forward
         listed.append((zc * zc + zs * zs, step, zc, zs))
     greatest = max(power for power, _, _, _ in listed)
     chosen = min((entry for entry in listed if entry[0] == greatest), key=lambda entry: (abs(entry[1]), entry[1] < 0))
     return chosen[1], chosen[2], chosen[3]
 
 
+def amps_route_2(ring_size: int, zc: int, zs: int) -> list:
+    """Route 2's own amp(a) for ring positions a = 0 .. n - 1: 2 * zc * COSINE[place] + 2 * zs * the sine at
+    place, with route 2's rounding. For example [0, 208000000000000, 0, -208000000000000] for the stepping ball."""
+    amps = []
+    for position in range(ring_size):
+        place = ring_place_route_2(position, ring_size)
+        amps.append(2 * zc * COSINE[place] + 2 * zs * COSINE[(place + 3 * QUARTER) % STEPS])
+    return amps
+
+
 def law_route_2(earlier_draws, low: int, high: int, crest: int, counts=None) -> FrozenLaw:
-    """One crest's law for the target after earlier_draws, by route 2. Arguments and refusals as law_route_1;
-    counts from counts_route_2. Its normaliser is floor * C(n, k) + 9 * the sum of N[s] * amp((h s) mod n)."""
+    """One crest's law for the target after earlier_draws, by route 2, which shares only the frozen constants and
+    the argument checks with route 1. Arguments and refusals as law_route_1; counts from counts_route_2.
+    Its floor is 10 times the greatest size of amp when that exceeds 9 * T * 10^12 (capped), else 9 * T * 10^12;
+    its weights are floor + 9 * amp; its normaliser is floor * C(n, k) + 9 * the sum of N[s] * amp((h s) mod n)."""
     ring_size, drawn_count = check_draws(earlier_draws, low, high)
     check_crest(crest)
     if counts is None:
         counts = counts_route_2(ring_size, drawn_count)
     totals = [total_place_route_2(draw, low, ring_size) for draw in earlier_draws]
     step, zc, zs = search_route_2(totals, ring_size, crest)
-    weights, floor, capped = weights_and_floor(len(earlier_draws), ring_size, zc, zs)
-    amps = [(weight - floor) // CAP_NUMERATOR for weight in weights]
+    amps = amps_route_2(ring_size, zc, zs)
+    greatest_size = max(max(amps), -min(amps))
+    plain = CAP_NUMERATOR * len(earlier_draws) * UNIT2
+    capped = CAP_DENOMINATOR * greatest_size > plain
+    floor = CAP_DENOMINATOR * greatest_size if capped else plain
+    weights = tuple(floor + CAP_NUMERATOR * amp for amp in amps)
     normaliser = (floor * comb(ring_size, drawn_count)
                   + CAP_NUMERATOR * sum(counts[total] * amps[crest * total % ring_size] for total in range(ring_size)))
     return FrozenLaw(crest, ring_size, drawn_count, len(earlier_draws), step, zc, zs, floor, capped, weights,
                      normaliser)
 
 
+def chance_route_2(law: FrozenLaw, total_place: int) -> Fraction:
+    """Route 2's own exact chance of one set of total place s under route 2's law: its weight over Z."""
+    return Fraction(law.weights[(law.crest * total_place) % law.ring_size], law.normaliser)
+
+
 def factor_route_2(law: FrozenLaw, observed, low: int, high: int) -> Fraction:
-    """The factor of the observed set under a law, by route 2's total. Refuses as factor_route_1."""
+    """The factor of the observed set under route 2's own law, by route 2's total and its own arithmetic: the
+    set's chance times C(n, k). Refuses as factor_route_1."""
     check_set(observed, low, high, law.drawn_count, 'the observed set')
-    return law.factor_of_total(total_place_route_2(observed, low, law.ring_size))
+    return chance_route_2(law, total_place_route_2(observed, low, law.ring_size)) * comb(law.ring_size,
+                                                                                          law.drawn_count)
 
 
-def laws_agree(first: FrozenLaw, second: FrozenLaw, counts) -> bool:
-    """True when the two routes' frozen laws are equal (section 6): the step, zc, zs, the floor, and the exact
-    chance of every total place s with N[s] > 0."""
-    if first.description() != second.description() or first.crest != second.crest:
+def laws_agree(first: FrozenLaw, second: FrozenLaw, counts_1, counts_2) -> bool:
+    """True when route 1's law (first) and route 2's law (second) are equal (section 6): the two routes' counts,
+    the law's identity (crest, n, k, T), the step, zc, zs, the floor, capped, and the exact chance of every total
+    place s with N[s] > 0, each route's chance by its own arithmetic."""
+    if list(counts_1) != list(counts_2):
         return False
-    return all(first.chance_of_total(total) == second.chance_of_total(total)
-               for total in range(first.ring_size) if counts[total] > 0)
+    identity = ('crest', 'ring_size', 'drawn_count', 'earlier_count')
+    if [getattr(first, name) for name in identity] != [getattr(second, name) for name in identity]:
+        return False
+    if first.description() != second.description():
+        return False
+    return all(first.chance_of_total(total) == chance_route_2(second, total)
+               for total in range(first.ring_size) if counts_1[total] > 0)
 
 
 # ---------------------------------------------------------------------------------------------------------------

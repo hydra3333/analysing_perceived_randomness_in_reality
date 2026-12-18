@@ -27540,3 +27540,46 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's code review of this commit (the owner relays when he asks for the blurb). Running it in
   DEV needs the owner's separate GO. Then B (the exit-order specification, Fable).
 - Next numbers: EX_334 (Claude's); entry 1290; RAT-188; task T052.
+
+## 1290. E_68 build corrected for the reviewer's E68B-C01 to C04 (19 December 2026, 00:30)
+
+- **The reviewer's code review of `3f5626c` (owner relay 00:22):** CONDITIONAL PASS, E68B-C01 to C04
+  (`exchange/ChatGPT_E68_Study_Build_Code_Review_20261218.md`); N-1 isolation, the formulas, exactness, the
+  mixture, the forward starts, the bands, the lock and the fingerprints PASS. Claude checked each finding against
+  RAT-127 and agrees with all four: each is what the specification says, and none asks for more than it needs.
+  Claude confirmed `f8132462` as the ratification commit (the specification's SHA-256 at it is the ratified one).
+- **C01, the routes made independent (section 6).** Route 2 now has its own rounding (`ring_place_route_2`, an
+  exact fraction plus a half), its own candidates (`candidates_route_2`, its own slowest step), its own sine
+  (three quarter turns forward), its own amp, cap, floor, weights and normaliser, and its own chance and factor
+  (`chance_route_2`, `factor_route_2`). The routes share only the frozen constants, the argument checks, the
+  passive `FrozenLaw` container and `comb`. `laws_agree` compares both routes' counts, the law's identity, the
+  description and every reachable chance, each route by its own arithmetic. The program keeps both laws of each
+  crest until the factors are compared, each from its own law, and checks the two routes' counts once a game.
+- **C02, the continuity guard made strict.** A digest-valid earlier CSV must be ASCII, every line CRLF, the header,
+  one whole line for every draw from the first target to its last + 1, the last alone NEXT; scored lines equal
+  byte for byte, the NEXT line's law part equal; its TXT's last draw must be its name's. Anything else is
+  CONTINUITY UNCERTAIN, never an unhandled error.
+- **C03.** Every report records the ratification commit as well as the path and SHA-256. A missing study file
+  is a refusal (no "MISSING" hash). The README's fair-game sentence now says what is true (the wealth's mean
+  factor is 1; the expected evidence in bits falls or stays level), with the two-game bound. The add-only study
+  record is opened: `exchange/E68_STUDY/E68_Study_Record.md` (no run yet).
+- **C04.** The README states exactly which refusals are console only (exit 2: before the safe log exists) and
+  which are a game's (exit 3, logged), linked report names (planned or earlier) and `.writing` among the latter.
+  A refused game's log line keeps its last draw once its results were read (`-` before).
+- **Files (SHA-256):** `studies/E_068/collective_law_v1.py`
+  `fe4d260cbf33f8437d7295f5d905f203426e6948434188f8ea0068668b71da26`; `studies/E_068/study_e68.py`
+  `156a8a9ed1c29b2b801bc22a1868752ab9b909f30e0f694d53267dc27ab4c7d8`; `studies/E_068/README_E68_STUDY.md`
+  `64de95ef8d0c6957451e706d55f6c753cf2883953039250d19631e746468c53f`; `Run_Study_E68.bat` unchanged
+  `e33911f634b60d9e3e613932a6e29bc768bc3883a2785e7b72deb3432b4671b7`; `tests/test_research_study_E_068.py`
+  `f582ab184fc6dced00a386c734b3c10618bd2c1cf5ed7e81b3b62fa31265f2a2`. Coding practices met.
+- **Checks executed (`exchange/CLAUDE_WEB_TOOLS/e68_build/`, the `_r1` outputs):** 52 tests pass (was 43), about
+  35 s. New: route 2's own rounding and candidates equal route 1's (rings 2 to 59; T 104 to 1099); known answers
+  in route 2 by its own chance and factor; a slow-drift check; seven route-2-only planted faults (rounding,
+  step 0, the slowest step, the cap, the sine's sign, the factor without C(n, k), the counts), each caught; a
+  route 2 fault stops the game at its first target before any outcome is read; each route scores with its own law
+  objects; the counts compared; seven malformed digest-valid earlier CSVs and a wrong TXT last draw, each
+  CONTINUITY UNCERTAIN; linked planned and earlier report names refused and not followed; a missing study file;
+  the logged last draw. The end-to-end invented run gives **the same CSV byte for byte as before** (SHA-256
+  `b2686225...7bdff78`): the science is unchanged. About 49 s for both games.
+- **Next:** the reviewer's focused recheck (blurb on the owner's word). No DEV run is authorised.
+- Next numbers: EX_334 (Claude's); entry 1291; RAT-188; task T052.

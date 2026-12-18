@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 18 December 2026, 23:22 (entries 1116 to 1289: seven families released on 14 December; E_73 and
+**Last updated:** 19 December 2026, 00:30 (entries 1116 to 1290: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -102,7 +102,8 @@ four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 11
   B yes (one exit-order specification), C closed as answered by MATRIX_A. The programme resumes: A first.**
   **E_68's compatibility check is done (entry 1286): compatible, no substantive change. You kept the forward
   start draws, the law and the bands as ratified (entry 1287). **Built in DEV (entry 1289): `studies/E_068/`
-  and its 43 tests. Next: the reviewer's code review; running it in DEV needs your separate GO.**
+  and its tests. The reviewer's CONDITIONAL PASS (E68B-C01 to C04) is corrected (entry 1290). Next: the
+  reviewer's recheck; running it in DEV needs your separate GO.**
   Nothing is authorised.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has

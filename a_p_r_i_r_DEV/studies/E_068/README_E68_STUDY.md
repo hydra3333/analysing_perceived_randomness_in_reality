@@ -12,8 +12,10 @@ It is not installed in QA or PROD by any command, and no fingerprint covers `stu
 Each draw's seven main numbers have a **total place** on the ring of the barrel's numbers: the sum of their ring
 positions (number minus the lowest number), counted round the ring. The study asks whether the total place moves
 round the ring in a steady rhythm from draw to draw. At every draw it fits, from the earlier draws only, a wave of
-one, two or three crests round the ring (three bets), and lets each bet stake on the next total place. A fair game
-makes every bet lose, on average. The evidence is the fixed equal mixture of the three bets' wealths, in bits.
+one, two or three crests round the ring (three bets), and lets each bet stake on the next total place. Under fair
+draws each bet's expected wealth stays where it was (its factor's mean, given the earlier draws, is exactly 1),
+while its expected evidence in bits falls or stays level at every draw; a particular fair run need not fall
+steadily. The evidence is the fixed equal mixture of the three bets' wealths, in bits.
 
 ## How to run it (the project owner only; only in DEV)
 
@@ -44,8 +46,8 @@ It writes only under `results\studies\E_068\` of the DEV tree:
   file: the draw; the reading (`PAST`, `FORWARD`, or `NEXT` for the unscored draw after the last on file); the
   number of earlier draws; each crest's law (`step`, `zc`, `zs`, `floor`, `capped`); each crest's factor as an
   exact fraction (empty on `NEXT`); each crest's bits, the mixture's bits and the mixture's peak so far.
-- `E68_STUDY_<GAME>_to_<last draw>.txt`: the study's identity (study ID, specification, the frozen table's and the
-  study files' SHA-256), the results file read, the CSV's SHA-256, the two readings' summaries with their bands,
+- `E68_STUDY_<GAME>_to_<last draw>.txt`: the study's identity (study ID; the specification, its ratification
+  commit `f8132462` and its SHA-256; the frozen table's and the four study files' SHA-256), the results file read, the CSV's SHA-256, the two readings' summaries with their bands,
   and the laws fixed for the draw after the last on file.
 - `E68_STUDY_LOG.txt`: one line for every run that got as far as holding the lock: the time of day, the games asked
   for, each game's last draw and its status (`DONE`, `LEFT AS IS`, `REFUSED` with the reason,
@@ -61,7 +63,8 @@ makes the same CSV and TXT, byte for byte; if both already exist it leaves them 
 - **The forward test** (from Powerball draw 1594 and Oz Lotto draw 1712, fixed at ratification; the wealths start
   again at 1 there): its bound holds. Under fair draws, the chance that one game's mixture ever reaches 2^b is at
   most 2^-b. `EMPTY` while no forward draw is on file.
-- **Each game on its own**; the games are never pooled.
+- **Each game on its own**; the games are never pooled. With two games, the chance under fair draws that either
+  forward trajectory ever reaches 2^b is at most twice 2^-b (2 in 1,024 for 10 bits, 2 in 1,048,576 for 20).
 - **The bands**, from the mixture's peak:
 
 | Peak | The forward test says | The past reading says |
@@ -81,21 +84,28 @@ never names a ticket.
 
 - **0**: every game asked for was `DONE` or `LEFT AS IS`.
 - **2**: refused before any game's work: a wrong word on the command line, the tree is not DEV, its lock is held,
-  or an output folder or file is a link or not ordinary. The reason is printed; no log line is written and nothing
-  is written but the lock while it was held.
-- **3**: a game was `REFUSED` (its results could not be read; fewer than 105 draws; the two routes differed; the
-  frozen table is damaged; a report of that name exists with other bytes; a `.writing` file is left from an earlier
-  fault) or its continuity is uncertain. That game has no new report; the log line gives the reason.
+  or one of the output folders (`results`, `results\studies`, `results\studies\E_068`) or the log's name is a
+  link or not ordinary. These are told on the console only: there is no safe log yet, so no log line is written,
+  and nothing is written but the lock while it was held.
+- **3**: a game was `REFUSED` or its continuity is uncertain. That game has no new report; the log line (the safe
+  log exists by then) gives the reason and the game's last draw once its results were read (`-` if they could
+  not be read). A game is refused when: its results could not be read; it has fewer than 105 draws; the two
+  routes' counts, laws or factors differed; the frozen table is damaged; one of the four study files is missing;
+  one of its report names (a planned one or an earlier one) is a link or not an ordinary file (never followed);
+  a report of that name exists with other bytes; a `.writing` file is left from an earlier fault.
 
 A STOP is a STOP: nothing is retried or worked round.
 
 ## CONTINUITY UNCERTAIN, and what the owner does
 
 Before it writes, the study compares this run with the game's latest earlier report that a successful run made
-(its TXT and CSV both present, the CSV matching the digest the TXT records). The study's identity, the
-specification, the table and the study files' SHA-256 must be this run's; every CSV line of that report must equal
-this run's line for the same draw (its `NEXT` line: the law's part); and the results must not now end before it.
-Otherwise the study writes no report for that game and says `CONTINUITY UNCERTAIN`.
+(its TXT and CSV both present, the CSV matching the digest the TXT records; one that does not is noted and not
+counted). The study's identity (the specification, its commit, the table and the four study files' SHA-256) must be
+this run's; its TXT's last draw must be the one its name gives; its CSV must have exactly the form the study writes
+(ASCII, every line ending CRLF, the header, one whole line for every draw from the game's first target to its last
+draw + 1, the last alone its `NEXT` line); every scored line must equal this run's line for the same draw byte for
+byte, and its `NEXT` line's law part this run's; and the results must not now end before it. Otherwise the study
+writes no report for that game and says `CONTINUITY UNCERTAIN`.
 
 - **Results that now end earlier** (for example after a restore): bring DEV's data up to date again, then run again.
 - **A changed study file** (any of this folder's four files, this README included): the old evidence path is not

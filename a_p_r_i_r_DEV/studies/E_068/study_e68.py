@@ -65,8 +65,9 @@ BOTH = 'BOTH'
 # Constants of the study: never inferred from a file and never given on a command line.
 FORWARD_FIRST_DRAWS = {'POWERBALL': 1594, 'OZLOTTO': 1712}
 # The ratified specification, as every report names it (section 5).
-SPECIFICATION = ('doc/Predictive_Randomness_E68_Study_Specification_v0_2.md (RAT-127, entry 610; '
-                 'candidate c5f1588)')
+SPECIFICATION = 'doc/Predictive_Randomness_E68_Study_Specification_v0_2.md (RAT-127, decision log entry 610)'
+# The commit that ratified it (its candidate, read by the reviewer, was c5f1588).
+SPECIFICATION_COMMIT = 'f8132462308ca01deea755a1fb3119fbcd4f9d03 (the ratification; candidate c5f1588)'
 SPECIFICATION_SHA256 = '4257a95f0b08e0ab9854684acaf914e44c88a58d9990f6cd4fecf4a4d59269b3'
 # The width the TXT report's paragraphs are wrapped to; their further lines begin with two spaces.
 REPORT_WIDTH = 116
@@ -112,7 +113,13 @@ NOTING_BITS, STRONG_BITS = 10, 20
 
 
 class GameRefused(Exception):
-    """A game's run cannot go on: its reason is logged and no report is written for it."""
+    """A game's run cannot go on: its reason is logged and no report is written for it.
+
+    last_draw: the game's last draw on file once its results were read (the log gives it), or None before that."""
+
+    def __init__(self, reason: str, last_draw: int | None = None):
+        super().__init__(reason)
+        self.last_draw = last_draw
 
 
 class GameUncertain(Exception):
@@ -190,28 +197,30 @@ def fraction_text(value: Fraction) -> str:
 
 
 def laws_for_target(earlier_draws, low: int, high: int, counts_1: list, counts_2: list, target: int) -> list:
-    """Both routes' laws for the three crests; refuses (GameRefused) if any part differs (section 6).
-    Returns route 1's three FrozenLaws (equal to route 2's)."""
-    laws = []
+    """Both routes' laws for the three crests, each from its own arithmetic; refuses (GameRefused) if any part
+    differs (section 6). Returns three pairs (route 1's FrozenLaw, route 2's FrozenLaw), kept until the factors
+    have been compared; the report gives the agreed description."""
+    pairs = []
     for crest in law.CRESTS:
         first = law.law_route_1(earlier_draws, low, high, crest, counts_1)
         second = law.law_route_2(earlier_draws, low, high, crest, counts_2)
-        if not law.laws_agree(first, second, counts_1):
+        if not law.laws_agree(first, second, counts_1, counts_2):
             raise GameRefused(f'STOP: the two routes\' laws differ at draw {target}, crest {crest} '
                               f'(route 1 {first.description()}, route 2 {second.description()}). Nothing is '
                               f'written; this is a fault in the study\'s code, for Claude to find.')
-        laws.append(first)
-    return laws
+        pairs.append((first, second))
+    return pairs
 
 
-def factors_for_target(laws, observed, low: int, high: int, target: int) -> list:
-    """The three factors of the observed set by both routes; refuses (GameRefused) if they differ."""
+def factors_for_target(pairs, observed, low: int, high: int, target: int) -> list:
+    """The three factors of the observed set, route 1's from its own law and route 2's from its own law; refuses
+    (GameRefused) if they differ. Returns route 1's three factors (equal to route 2's)."""
     factors = []
-    for frozen in laws:
-        first = law.factor_route_1(frozen, observed, low, high)
-        second = law.factor_route_2(frozen, observed, low, high)
+    for first_law, second_law in pairs:
+        first = law.factor_route_1(first_law, observed, low, high)
+        second = law.factor_route_2(second_law, observed, low, high)
         if first != second:
-            raise GameRefused(f'STOP: the two routes\' factors differ at draw {target}, crest {frozen.crest} '
+            raise GameRefused(f'STOP: the two routes\' factors differ at draw {target}, crest {first_law.crest} '
                               f'({first} against {second}). Nothing is written.')
         factors.append(first)
     return factors
@@ -246,12 +255,15 @@ def compute_game(tree_root: Path, game_id: str, first_forward: int | None = None
     count = results.last_draw - results.first_draw + 1
     if count < FEWEST_DRAWS:
         raise GameRefused(f'{count} draws are on file; the study needs at least {FEWEST_DRAWS} (104 earlier draws '
-                          f'and a first target).')
+                          f'and a first target).', results.last_draw)
     barrel = get_profile(game_id).barrels[0]
     low, high = barrel.low, barrel.high
     ring_size = high - low + 1
     counts_1 = law.counts_route_1(ring_size, barrel.selected)
     counts_2 = law.counts_route_2(ring_size, barrel.selected)
+    if counts_1 != counts_2:
+        raise GameRefused(f'STOP: the two routes\' counts of sets by total place differ for {barrel.selected} of '
+                          f'{ring_size}. Nothing is written; a fault in the study\'s code.', results.last_draw)
     readings = {PAST: Reading(PAST), FORWARD: Reading(FORWARD)}
     lines, next_laws = [], None
     try:
@@ -259,7 +271,8 @@ def compute_game(tree_root: Path, game_id: str, first_forward: int | None = None
             view = permitted_view(results, method_id=VIEW_METHOD_ID, variant_id=law.STUDY_ID, target=target,
                                   observation_view=VIEW_KIND, include_dates=False)
             earlier = [[int(number) for number in row] for row in view.main]
-            laws = laws_for_target(earlier, low, high, counts_1, counts_2, target)
+            pairs = laws_for_target(earlier, low, high, counts_1, counts_2, target)
+            laws = [first for first, _ in pairs]
             reading = readings[FORWARD if target >= first_forward else PAST]
             if target > results.last_draw:
                 next_laws = laws
@@ -267,14 +280,16 @@ def compute_game(tree_root: Path, game_id: str, first_forward: int | None = None
                 name = NEXT
             else:
                 observed = list(read_outcome(results, target)['MAIN'])
-                factors = factors_for_target(laws, observed, low, high, target)
+                factors = factors_for_target(pairs, observed, low, high, target)
                 reading.score(target, factors)
                 factor_fields = [fraction_text(factor) for factor in factors]
                 name = reading.name
             lines.append(','.join([str(target), name, str(len(earlier))] + law_fields(laws) + factor_fields
                                   + reading.bits_fields()))
+    except GameRefused as refusal:
+        raise GameRefused(str(refusal), results.last_draw) from refusal
     except (law.StudyRefused, ResultsRefused, ValueError) as refusal:
-        raise GameRefused(f'the calculation refused: {refusal}') from refusal
+        raise GameRefused(f'the calculation refused: {refusal}', results.last_draw) from refusal
     return GameWork(game_id, results, low, high, lines, readings, next_laws, first_forward)
 
 
@@ -287,11 +302,17 @@ def identity_lines() -> list:
     """The lines that tie a report to this study's identity (section 5; section 15, clarification 3): the study
     ID, the specification, the frozen table and each study file's SHA-256."""
     lines = [f'Study ID: {law.STUDY_ID}', f'Specification: {SPECIFICATION}',
-             f'Specification SHA-256: {SPECIFICATION_SHA256}', f'Frozen cosine table SHA-256: {law.cosine_digest()}']
+             f'Specification commit: {SPECIFICATION_COMMIT}', f'Specification SHA-256: {SPECIFICATION_SHA256}',
+             f'Frozen cosine table SHA-256: {law.cosine_digest()}']
     for name in STUDY_FILES:
-        path = STUDY_FOLDER / name
-        lines.append(f'Study file {name} SHA-256: {file_sha256(path) if path.is_file() else "MISSING"}')
+        lines.append(f'Study file {name} SHA-256: {file_sha256(STUDY_FOLDER / name)}')
     return lines
+
+
+def missing_study_files() -> list:
+    """The study's own files that are not ordinary files beside this program (every report records each one's
+    SHA-256, so a run with one missing is refused), for example [] or ['README_E68_STUDY.md']."""
+    return [name for name in STUDY_FILES if is_link(STUDY_FOLDER / name) or not (STUDY_FOLDER / name).is_file()]
 
 
 def report_names(game_id: str, last_draw: int) -> tuple:
@@ -414,33 +435,49 @@ def earlier_reports(folder: Path, game_id: str) -> tuple:
 def check_continuity(work: GameWork, latest) -> None:
     """The continuity guard (section 5, S68-C04; section 15, clarification 3) against the latest earlier report.
 
-    latest: (last draw, csv path, txt path, fields) or None. Refuses (GameUncertain) when its identity is not this
-    run's, the accepted results now end before its last draw, or any of its lines differs from this run's (its
-    NEXT line: in the law's part only)."""
+    latest: (last draw, csv path, txt path, fields) or None. The earlier CSV must have exactly the form this
+    program writes: ASCII, every line ending CRLF, the header, then one line a target from the game's first target
+    to its last draw + 1, each with every column, the last one alone its NEXT line. Each scored line must equal this
+    run's line for that draw byte for byte; its NEXT line's law part (LAW_COLUMNS) must equal this run's.
+    Refuses (GameUncertain): the results now end before it; its TXT's last draw is not its name's; its identity is
+    not this run's; its CSV is not of that form; any line differs.
+    """
     if latest is None:
         return
     last_draw, csv_path, txt_path, fields = latest
     if last_draw > work.results.last_draw:
         raise GameUncertain(f'the accepted results now end at draw {work.results.last_draw}, before the earlier '
                             f'report {txt_path.name}')
+    if fields.get('Last draw read') != str(last_draw):
+        raise GameUncertain(f'{txt_path.name} records "Last draw read: {fields.get("Last draw read")}", not the '
+                            f'draw its name gives')
     for line in identity_lines():
         start, rest = line.split(': ', 1)
         if fields.get(start) != rest:
             raise GameUncertain(f'{txt_path.name} records "{start}: {fields.get(start)}", this run "{rest}"; a '
                                 f'changed study is not certified silently (the owner reviews it)')
-    mine = {line.split(',', 1)[0]: line for line in work.lines}
-    earlier_lines = csv_path.read_bytes().decode('ascii', errors='replace').splitlines()
-    if not earlier_lines or earlier_lines[0] != ','.join(CSV_COLUMNS):
-        raise GameUncertain(f'{csv_path.name} has another header line than this run')
-    for line in earlier_lines[1:]:
-        draw = line.split(',', 1)[0]
-        if draw not in mine:
-            raise GameUncertain(f'{csv_path.name} holds draw {draw}, which this run does not')
-        if line.split(',')[1] == NEXT:
-            old, new = line.split(','), mine[draw].split(',')
-            if [old[i] for i in LAW_COLUMNS] != [new[i] for i in LAW_COLUMNS]:
-                raise GameUncertain(f'{csv_path.name}: the law it fixed for draw {draw} is not the law this run '
-                                    f'used')
+    data = csv_path.read_bytes()
+    header = (','.join(CSV_COLUMNS) + '\r\n').encode('ascii')
+    if not data.isascii() or not data.startswith(header) or not data.endswith(b'\r\n'):
+        raise GameUncertain(f'{csv_path.name} is not ASCII, or lacks this program\'s header or final line end')
+    earlier_lines = data[len(header):-2].split(b'\r\n')
+    if any(b'\r' in line or b'\n' in line for line in earlier_lines):
+        raise GameUncertain(f'{csv_path.name} has a line that does not end CRLF')
+    first_target = work.results.first_draw + law.MINIMUM_EARLIER_DRAWS
+    expected = list(range(first_target, last_draw + 2))
+    if len(earlier_lines) != len(expected):
+        raise GameUncertain(f'{csv_path.name} holds {len(earlier_lines)} lines; draws {first_target} to '
+                            f'{last_draw + 1} are {len(expected)}')
+    mine = {int(line.split(',', 1)[0]): line.encode('ascii') for line in work.lines}
+    for draw, line in zip(expected, earlier_lines):
+        parts = line.split(b',')
+        if len(parts) != len(CSV_COLUMNS) or parts[0] != str(draw).encode('ascii'):
+            raise GameUncertain(f'{csv_path.name}: the line for draw {draw} is missing or not whole')
+        if draw == last_draw + 1:
+            ours = mine[draw].split(b',')
+            if parts[1] != NEXT.encode('ascii') or [parts[i] for i in LAW_COLUMNS] != [ours[i] for i in LAW_COLUMNS]:
+                raise GameUncertain(f'{csv_path.name}: the law it fixed for draw {draw} (its NEXT line) is not the '
+                                    f'law this run used')
         elif line != mine[draw]:
             raise GameUncertain(f'{csv_path.name}: its line for draw {draw} differs from this run\'s')
 
@@ -486,10 +523,14 @@ def run_game(tree_root: Path, folder: Path, game_id: str) -> tuple:
     'LEFT AS IS', 'REFUSED' or 'CONTINUITY UNCERTAIN'; text the reason or the notes, for the log and console."""
     if law.cosine_digest() != law.COSINE_SHA256:
         return 'REFUSED', None, 'the frozen table\'s SHA-256 is not the pinned one; the study\'s file is damaged'
+    missing = missing_study_files()
+    if missing:
+        return 'REFUSED', None, (f'the study\'s own file {", ".join(missing)} is missing beside study_e68.py (each '
+                                 f'report records every study file\'s SHA-256); take the study\'s files from Git again')
     try:
         work = compute_game(tree_root, game_id)
     except GameRefused as refusal:
-        return 'REFUSED', None, str(refusal)
+        return 'REFUSED', refusal.last_draw, str(refusal)
     try:
         status, notes = write_reports(folder, work)
     except GameRefused as refusal:

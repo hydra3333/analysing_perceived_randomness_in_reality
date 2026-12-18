@@ -109,22 +109,32 @@ def known_answer_faults(module) -> list:
     def routes(history, low, high, crest):
         first = module.law_route_1(history, low, high, crest)
         second = module.law_route_2(history, low, high, crest)
-        counts = module.counts_route_1(high - low + 1, len(history[0]))
-        check(f'routes agree crest {crest}', module.laws_agree(first, second, counts), True)
+        size, drawn = high - low + 1, len(history[0])
+        agree = module.laws_agree(first, second, module.counts_route_1(size, drawn), module.counts_route_2(size, drawn))
+        check(f'routes agree crest {crest}', agree, True)
         return first
 
     def chances(frozen):
         return [frozen.chance_of_total(total) for total in range(frozen.ring_size)]
+
+    def chances_2(history, crest):
+        frozen = module.law_route_2(history, 1, 4, crest)
+        return [module.chance_route_2(frozen, total) for total in range(4)]
 
     def q():
         laws = [routes(history_q(), 1, 4, crest) for crest in (1, 2, 3)]
         check('Q crest 1', laws[0].description(), (128, 0, 104_000_000, 2080 * E12, True))
         check('Q crest 1 weights', laws[0].weights, (2080 * E12, 3952 * E12, 2080 * E12, 208 * E12))
         check('Q crest 1 law', chances(laws[0]), [Fraction(1, 4), Fraction(19, 40), Fraction(1, 4), Fraction(1, 40)])
+        check('Q crest 1 law, route 2', chances_2(history_q(), 1),
+              [Fraction(1, 4), Fraction(19, 40), Fraction(1, 4), Fraction(1, 40)])
         check('Q crest 2', laws[1].description()[:3], (256, -104_000_000, 0))
         check('Q crest 3', laws[2].description()[:3], (-128, 0, -104_000_000))
         check('Q to position 1', [module.factor_route_1(frozen, [2], 1, 4) for frozen in laws], [Fraction(19, 10)] * 3)
-        to_three = [module.factor_route_2(frozen, [4], 1, 4) for frozen in laws]
+        laws_2 = [module.law_route_2(history_q(), 1, 4, crest) for crest in (1, 2, 3)]
+        check('Q to position 1, route 2', [module.factor_route_2(frozen, [2], 1, 4) for frozen in laws_2],
+              [Fraction(19, 10)] * 3)
+        to_three = [module.factor_route_2(frozen, [4], 1, 4) for frozen in laws_2]
         check('Q to position 3', to_three, [Fraction(1, 10), Fraction(19, 10), Fraction(1, 10)])
         wealths = module.Wealths()
         wealths.multiply(to_three)
@@ -138,6 +148,8 @@ def known_answer_faults(module) -> list:
         check('R crest 1 law', chances(laws[0]), [Fraction(19, 40), Fraction(1, 4), Fraction(1, 40), Fraction(1, 4)])
         check('R crest 2 law', chances(laws[1]), [Fraction(19, 40), Fraction(1, 40), Fraction(19, 40),
                                                   Fraction(1, 40)])
+        check('R crest 2 law, route 2', chances_2(history_r(), 2), [Fraction(19, 40), Fraction(1, 40),
+                                                                    Fraction(19, 40), Fraction(1, 40)])
 
     def u():
         frozen = routes(history_u(), 1, 4, 1)
@@ -145,6 +157,10 @@ def known_answer_faults(module) -> list:
         check('U weights', frozen.weights, (1404 * E12, 1404 * E12, 468 * E12, 468 * E12))
         check('U law', chances(frozen), [Fraction(3, 8), Fraction(3, 8), Fraction(1, 8), Fraction(1, 8)])
         check('U factors', [module.factor_route_1(frozen, [position + 1], 1, 4) for position in range(4)],
+              [Fraction(3, 2), Fraction(3, 2), Fraction(1, 2), Fraction(1, 2)])
+        second = module.law_route_2(history_u(), 1, 4, 1)
+        check('U route 2', (second.description(), second.weights), (frozen.description(), frozen.weights))
+        check('U factors, route 2', [module.factor_route_2(second, [position + 1], 1, 4) for position in range(4)],
               [Fraction(3, 2), Fraction(3, 2), Fraction(1, 2), Fraction(1, 2)])
 
     def p():
@@ -175,7 +191,14 @@ def known_answer_faults(module) -> list:
                   [192_130] * 5 + [192_129] * 2)
             check(f'{route.__name__} 7 of 47', set(route(47, 7)), {1_338_117})
 
-    for name, work in (('Q', q), ('R', r), ('U', u), ('P', p), ('M', m), ('counts', counts)):
+    def slow():
+        # One ball drifting one place a draw on a ring of 85 (about 6 of the table's steps a draw): slower than
+        # two turns in 104 draws allows, so no step under 10 may be chosen, by either route.
+        history = [[(-lag) % 85 + 1] for lag in range(104, 0, -1)]
+        frozen = routes(history, 1, 85, 1)
+        check('slow drift: no step under the slowest', 0 < abs(frozen.step) < 10, False)
+
+    for name, work in (('Q', q), ('R', r), ('U', u), ('P', p), ('M', m), ('counts', counts), ('slow', slow)):
         safely(name, work)
     return faults
 
@@ -190,6 +213,7 @@ def listing_faults(module, seed=7) -> list:
         high = low + ring_size - 1
         history = [sorted(generator.sample(range(low, high + 1), drawn)) for _ in range(104)]
         counts = module.counts_route_1(ring_size, drawn)
+        counts_2 = module.counts_route_2(ring_size, drawn)
         fair = Fraction(1, comb(ring_size, drawn))
         for crest in (1, 2, 3):
             try:
@@ -198,7 +222,7 @@ def listing_faults(module, seed=7) -> list:
             except Exception as error:
                 faults.append(f'ring {ring_size} drawn {drawn} crest {crest}: {type(error).__name__}: {error}')
                 continue
-            if not module.laws_agree(first, second, counts):
+            if not module.laws_agree(first, second, counts, counts_2):
                 faults.append(f'ring {ring_size} drawn {drawn} crest {crest}: the routes differ')
             total_chance = Fraction(0)
             mean_factor = Fraction(0)
@@ -206,7 +230,8 @@ def listing_faults(module, seed=7) -> list:
                 total = sum(number - low for number in chosen) % ring_size
                 chance = first.chance_of_total(total)
                 factor = module.factor_route_1(first, list(chosen), low, high)
-                if module.factor_route_2(second, list(chosen), low, high) != factor:
+                if module.factor_route_2(second, list(chosen), low, high) != factor or \
+                        module.chance_route_2(second, total) != chance:
                     faults.append(f'ring {ring_size} crest {crest}: factors differ for {chosen}')
                 if not chance > 0 or not Fraction(1, 19) <= factor <= 19 or factor != chance / fair:
                     faults.append(f'ring {ring_size} crest {crest}: chance {chance}, factor {factor} for {chosen}')
@@ -271,6 +296,14 @@ class TheFrozenConstants(unittest.TestCase):
         for low, high, _ in REAL_BARRELS.values():
             for number in range(low, high + 1):
                 self.assertEqual(law.ring_place(number - low, high - low + 1), e61.place(number, low, high))
+                self.assertEqual(law.ring_place_route_2(number - low, high - low + 1), e61.place(number, low, high))
+
+    def test_route_2s_own_rounding_and_candidates_equal_route_1s(self):
+        for ring_size in range(2, 60):
+            for position in range(ring_size):
+                self.assertEqual(law.ring_place_route_2(position, ring_size), law.ring_place(position, ring_size))
+        for count in range(104, 1100):
+            self.assertEqual(sorted(law.candidates_route_2(count)), sorted(law.candidate_steps(count)), count)
 
 
 class TheChoice(unittest.TestCase):
@@ -301,10 +334,12 @@ class TheChoice(unittest.TestCase):
             self.assertEqual(law.search_route_1([5] * 104)[0], 0)
             self.assertEqual(law.search_route_2([1] * 104, 4, 1)[0], 0)
         with mock.patch.object(law, 'candidate_steps', lambda count: [-7, 7, -3]), \
+                mock.patch.object(law, 'candidates_route_2', lambda count: [-7, 7, -3]), \
                 mock.patch.object(law, 'COSINE', (0,) * 512):
             self.assertEqual(law.search_route_1([5] * 104)[0], -3)
             self.assertEqual(law.search_route_2([1] * 104, 4, 1)[0], -3)
         with mock.patch.object(law, 'candidate_steps', lambda count: [-7, 7]), \
+                mock.patch.object(law, 'candidates_route_2', lambda count: [-7, 7]), \
                 mock.patch.object(law, 'COSINE', (0,) * 512):
             self.assertEqual(law.search_route_1([5] * 104)[0], 7)
             self.assertEqual(law.search_route_2([1] * 104, 4, 1)[0], 7)
@@ -406,6 +441,18 @@ class PlantedFaultsInTheLaw(unittest.TestCase):
             'self.by_crest = [wealth * factor for wealth, factor in zip(self.by_crest, factors)]',
             'self.by_crest = [wealth * sum(factors) / len(factors) for wealth in self.by_crest]'),
         'the mixture as the best crest': ('return sum(self.by_crest) / len(CRESTS)', 'return max(self.by_crest)'),
+        'route 2 alone: its rounding': ('int(Fraction(STEPS * position, ring_size) + Fraction(1, 2))',
+                                        'int(Fraction(STEPS * position, ring_size))'),
+        'route 2 alone: step 0 dropped': ('if step == 0 or abs(step) >= slowest]', 'if abs(step) >= slowest]'),
+        'route 2 alone: its slowest step': ('while slowest * earlier_count < 2 * STEPS:',
+                                            'while slowest * earlier_count < STEPS:'),
+        'route 2 alone: the cap left out': ('capped = CAP_DENOMINATOR * greatest_size > plain', 'capped = False'),
+        "route 2 alone: the sine's sign": ('2 * zs * COSINE[(place + 3 * QUARTER) % STEPS])',
+                                           '2 * zs * COSINE[(place + QUARTER) % STEPS])'),
+        'route 2 alone: its factor without C(n, k)': (
+            'return chance_route_2(law, total_place_route_2(observed, low, law.ring_size)) * comb(law.ring_size,',
+            'return chance_route_2(law, total_place_route_2(observed, low, law.ring_size)) * max(1,'),
+        'route 2 alone: its counts': ('counts.append(value // ring_size)', 'counts.append(value // ring_size + 1)'),
     }
 
     def test_every_planted_fault_in_the_law_is_caught(self):
@@ -516,6 +563,8 @@ class TheProgram(TreeCase):
         self.assertIn(f'CSV SHA-256: {hashlib.sha256(self.csv_path().read_bytes()).hexdigest()}', text)
         self.assertIn(f'Study ID: {law.STUDY_ID}', text)
         self.assertIn(f'Frozen cosine table SHA-256: {TABLE_SHA256}', text)
+        self.assertIn('Specification commit: f8132462308ca01deea755a1fb3119fbcd4f9d03 (the ratification', text)
+        self.assertIn('Specification SHA-256: 4257a95f0b08e0ab9854684acaf914e44c88a58d9990f6cd4fecf4a4d59269b3', text)
         for name in study_e68.STUDY_FILES:
             self.assertIn(f'Study file {name} SHA-256: '
                           f'{hashlib.sha256((STUDY / name).read_bytes()).hexdigest()}', text)
@@ -688,6 +737,77 @@ class TheProgramRefuses(TreeCase):
             self.assert_game_refused(self.run_study(), "the two routes' laws differ")
         self.assertFalse(self.csv_path().exists())
 
+    def test_a_route_2_fault_stops_the_game_at_its_first_target_before_any_outcome_is_read(self):
+        read = []
+        with mock.patch.object(law, 'ring_place_route_2', lambda position, size: (position * 512 // size) % 512), \
+                mock.patch.object(study_e68, 'read_outcome', lambda *arguments: read.append(arguments) or {}):
+            self.assert_game_refused(self.run_study(), f"{GAME} to {LAST}: REFUSED: STOP: the two routes' laws "
+                                                       f"differ at draw {FIRST_TARGET}")
+        self.assertEqual(read, [], 'no outcome read')
+        self.assertFalse(self.csv_path().exists())
+
+    def test_each_routes_factor_comes_from_its_own_law(self):
+        made, used = {1: [], 2: []}, {1: [], 2: []}
+        originals = {1: (law.law_route_1, law.factor_route_1), 2: (law.law_route_2, law.factor_route_2)}
+
+        def recorder(route):
+            make, factor = originals[route]
+
+            def making(*arguments, **keywords):
+                frozen = make(*arguments, **keywords)
+                made[route].append(frozen)              # kept alive, so identities stay unique
+                return frozen
+
+            def factoring(frozen, *arguments):
+                used[route].append(frozen)
+                return factor(frozen, *arguments)
+            return making, factoring
+
+        (make_1, factor_1), (make_2, factor_2) = recorder(1), recorder(2)
+        with mock.patch.object(law, 'law_route_1', make_1), mock.patch.object(law, 'factor_route_1', factor_1), \
+                mock.patch.object(law, 'law_route_2', make_2), mock.patch.object(law, 'factor_route_2', factor_2):
+            self.assertEqual(self.run_study(), 0)
+        scored = 3 * (LAST - FIRST_TARGET + 1)
+        self.assertEqual((len(used[1]), len(used[2])), (scored, scored))
+        def among(frozen, objects):
+            return any(frozen is other for other in objects)
+
+        self.assertTrue(all(among(frozen, made[1]) for frozen in used[1]), 'route 1 scores with its own laws')
+        self.assertTrue(all(among(frozen, made[2]) for frozen in used[2]), 'route 2 scores with its own laws')
+        self.assertFalse(any(among(frozen, made[1]) for frozen in used[2]), 'never with route 1\'s law')
+
+    def test_counts_that_differ_stop_the_game(self):
+        with mock.patch.object(law, 'counts_route_2', lambda size, drawn: [0] * size):
+            self.assert_game_refused(self.run_study(), f"{GAME} to {LAST}: REFUSED: STOP: the two routes' counts")
+
+    def test_the_last_draw_is_logged_once_read_and_a_dash_before(self):
+        fixtures.write_results(self.tree, GAME, FIRST_TARGET - 1, version=2)
+        self.assert_game_refused(self.run_study(), f'{GAME} to {FIRST_TARGET - 1}: REFUSED')
+        (self.tree / 'source_data' / f'{GAME}_results_master_ledger.csv').unlink()
+        self.assert_game_refused(self.run_study(), f'{GAME} to -: REFUSED')
+
+    def test_a_missing_study_file_is_refused(self):
+        with mock.patch.object(study_e68, 'STUDY_FILES', study_e68.STUDY_FILES + ('NOT_THERE.md',)):
+            self.assert_game_refused(self.run_study(), 'NOT_THERE.md is missing')
+        self.assertFalse(self.csv_path().exists())
+
+    def test_a_linked_report_name_planned_or_earlier_is_refused_for_the_game_and_not_followed(self):
+        outside = self.root / 'outside.txt'
+        outside.write_bytes(b'not the study\'s\r\n')
+        self.out.mkdir(parents=True)
+        try:
+            os.symlink(outside, self.txt_path())
+        except (OSError, NotImplementedError):
+            self.skipTest('this machine cannot make a symbolic link to a file')
+        self.assert_game_refused(self.run_study(), 'is a link or a junction')
+        self.assertEqual(outside.read_bytes(), b'not the study\'s\r\n')
+        self.assertFalse(self.csv_path().exists())
+        os.unlink(self.txt_path())
+        os.symlink(outside, self.out / f'E68_STUDY_{GAME}_to_{LAST - 1}.txt')
+        self.assert_game_refused(self.run_study(), 'is a link or a junction')
+        self.assertEqual(outside.read_bytes(), b'not the study\'s\r\n')
+        self.assertFalse(self.csv_path().exists())
+
     def test_factors_that_differ_stop_the_game(self):
         with mock.patch.object(law, 'factor_route_2', lambda *arguments: Fraction(2)):
             self.assert_game_refused(self.run_study(), "the two routes' factors differ")
@@ -721,6 +841,53 @@ class TheContinuityGuard(TreeCase):
         self.assertEqual(self.run_study(), study_e68.EXIT_GAME_NOT_DONE)
         self.assertIn('CONTINUITY UNCERTAIN', self.log_lines()[-1])
         self.assertFalse(self.csv_path(LAST + 1).exists())
+
+    def rewrite_earlier(self, change):
+        """Change the earlier CSV by `change` (bytes to bytes) and record its new digest in its TXT, as a run that
+        wrote it would have."""
+        data = self.csv_path().read_bytes()
+        changed = change(data)
+        self.csv_path().write_bytes(changed)
+        text = self.txt_path().read_bytes().replace(hashlib.sha256(data).hexdigest().encode(),
+                                                    hashlib.sha256(changed).hexdigest().encode())
+        self.txt_path().write_bytes(text)
+
+    def assert_uncertain(self, words):
+        self.assertEqual(self.run_study(), study_e68.EXIT_GAME_NOT_DONE)
+        self.assertIn('CONTINUITY UNCERTAIN', self.log_lines()[-1])
+        self.assertIn(words, self.log_lines()[-1])
+        self.assertFalse(self.csv_path(LAST + 1).exists())
+
+    def test_a_digest_valid_earlier_csv_of_any_other_form_is_continuity_uncertain(self):
+        header = (','.join(study_e68.CSV_COLUMNS) + '\r\n').encode('ascii')
+        changes = {
+            'header only': (lambda data: header, 'lines; draws'),
+            'a scored line dropped': (lambda data: data.replace(data.split(b'\r\n')[3] + b'\r\n', b'', 1),
+                                      'lines; draws'),
+            'a line cut short': (lambda data: data.replace(b',PAST,', b'', 1), 'missing or not whole'),
+            'line feeds only': (lambda data: data.replace(b'\r\n', b'\n'), 'final line end'),
+            'one line feed only': (lambda data: data.replace(b'\r\n', b'\n', 2).replace(b'\n', b'\r\n', 1),
+                                   'does not end CRLF'),
+            'the NEXT line dropped': (lambda data: data[:data.rindex(b'\r\n', 0, len(data) - 2) + 2],
+                                      'lines; draws'),
+            'the NEXT law altered': (lambda data: data[:data.rindex(b'\r\n', 0, len(data) - 2) + 2]
+                                     + data[data.rindex(b'\r\n', 0, len(data) - 2) + 2:].replace(b',NEXT,', b',NEXT,1',
+                                                                                                    1),
+                                     'not the law this run used'),
+        }
+        for name, (change, words) in changes.items():
+            with self.subTest(name):
+                self.first_run_then_longer()
+                self.rewrite_earlier(change)
+                self.assert_uncertain(words)
+                shutil.rmtree(self.out)
+                fixtures.write_results(self.tree, GAME, LAST, version=1)
+
+    def test_a_txt_whose_last_draw_is_not_its_names_is_continuity_uncertain(self):
+        self.first_run_then_longer()
+        self.txt_path().write_bytes(self.txt_path().read_bytes().replace(f'Last draw read: {LAST}'.encode(),
+                                                                         f'Last draw read: {LAST - 1}'.encode()))
+        self.assert_uncertain('not the draw its name gives')
 
     def test_an_earlier_report_whose_csv_does_not_match_its_digest_is_not_a_record(self):
         self.first_run_then_longer()
