@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 18 December 2026, 22:59 (entries 1116 to 1287: seven families released on 14 December; E_73 and
+**Last updated:** 18 December 2026, 23:03 (entries 1116 to 1288: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -176,12 +176,12 @@ four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 11
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v118** (H-1 v117 with section 6T and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1267):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v118.md`
-  (SHA-256 `f9730f24fd0ab43645432da40b150aa0f7233b2bc3b42b2e3bf3dc29938d0e83`) and its blurb beside it
-  (SHA-256 `b3679eb025ca86b668b6ebf390cb6e2e2e8f4713c35e5a717c3b4c8ba3a0c905`).
-  H-1 v117 (entry 1255) and earlier are history.
+- **For Claude: H-1 v119** (H-1 v118 with section 6U and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1288):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v119.md`
+  (SHA-256 `0eefb638ea22044c779b8853a8e3902a55665e96a7385d668ebd74cdc788286a`) and its blurb beside it
+  (SHA-256 `30a565b65d6442c17f0bf9294fc22df58c95e5720cc967bd5601d56d33178d46`).
+  H-1 v118 (entry 1267) and earlier are history.
 - **For the reviewer: H-2 v116, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1283; commit `c7fea03`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v116_20261218.md`
@@ -220,4 +220,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1288; RAT-188; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1289; RAT-188; task T052. The decision log's last entry is the authority.

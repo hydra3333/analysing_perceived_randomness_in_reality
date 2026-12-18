@@ -27484,3 +27484,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   own small text-form test of `studies\E_068\`.
 - Nothing in RAT-127's specification changes. Next: E_68's build on the owner's "go".
 - Next numbers: EX_334 (Claude's); entry 1288; RAT-188; task T052.
+
+## 1288. H-1 v119: section 6U (E_077 released to E_68's build GO) (18 December 2026, 23:03)
+
+- **The owner (23:00): "go for 1. go for 2."** Item 1, written first: **H-1 v119**,
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v119.md`
+  (SHA-256 `0eefb638ea22044c779b8853a8e3902a55665e96a7385d668ebd74cdc788286a`)
+  and its introductory blurb beside it
+  (SHA-256 `30a565b65d6442c17f0bf9294fc22df58c95e5720cc967bd5601d56d33178d46`),
+  built from v118 by named replacements (`exchange/CLAUDE_WEB_TOOLS/h1v119/build_h1v119.py`). New section 6U
+  covers entries 1267 to 1287; sections 0, 1, 5, 7, 8 and 9 are brought up to date (all four trees at 104 in 38;
+  R-046 and the R-040 programme closed; the priorities, RAT-187; the morph exploration halted; the reviewer on
+  H-2 v116; E_68's check passed, build next). Ratified as committed under RAT-153. H-1 v118 (entry 1267) is
+  history.
+- Item 2, E_68's build, follows (Opus).
+- Next numbers: EX_334 (Claude's); entry 1289; RAT-188; task T052.
