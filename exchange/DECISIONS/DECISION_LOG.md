@@ -27366,3 +27366,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (parked as a research idea).
 - **Next:** the reviewer's view (a blurb to the owner); then the owner's GO for brief limited modelling (Fable).
 - Next numbers: EX_334 (Claude's); entry 1283; RAT-187; task T052.
+
+## 1283. MORPH_SPACETIME_MATRIX_A: brief limited modelling; the sub-project status paper (18 December 2026, 19:14)
+
+- **The reviewer's two papers after entry 1282:** its reply on the groundwork
+  (`exchange/ChatGPT_MORPH_SPACETIME_MATRIX_A_Groundwork_Reply_20261218.md`, `81df7e6`: agrees; "stay put" on a
+  fixed grid is LAST; heat as a mass-conserving graph diffusion with a no-spreading comparator; on 1x47 with no
+  wrap only the interior equals C; like-with-like at edges; a centroid translation; no wrap; report the best over
+  all arms) and its physical-analogue desk research
+  (`exchange/ChatGPT_Morph_Physical_Analogue_Research_20261218.md`, `74e982c`: park physical-parameter transfer;
+  the symmetric exclusion walk is the closest analogue, usable only as an invented sanity-check world).
+- **The owner's choices (19:01):** the learned local rule is in, with both 4 and 8 neighbours as separate arms;
+  like-with-like at edges; the centre-of-mass shift; the analogue arm run anyway; one drifting world on 7x7.
+  Claude took these as the GO for the modelling and added the reviewer's exclusion-walk world as a second
+  invented world.
+- **The prover:** `exchange/CLAUDE_WEB_TOOLS/morph_spacetime/prover_matrix_a.py` and its output (this commit;
+  rule 1257; author-executed; SUGGESTIVE; Oz Lotto main numbers, draws 1474 to 1703, the latest ten unread).
+  12 layouts, 99 arms (48 curve, 12 heat, 1 fading, 12 + 11 local rule, 12 centre shift, 1 analogue, FREQ,
+  LAST); 189 predictions; 200 invented fair histories; settings fixed beforehand (spreading 0.2, fade 0.9).
+- **Result: within chance.** Arm means 0.905 to 1.233 against chance 1.043. The best of the 99 (curve LINE2,
+  linking B, layout 24x2) sat +2.96 spreads above its fair mean; the best arm of a fair history sits at +2.29
+  (middle value) and reaches +2.96 in 12 per cent of fair histories. The lowest sat at -2.18 (fair: -2.29).
+- **The arms see spatial memory when it exists** (invented worlds on 7x7; fair 1.043): drifting world, curve
+  LINE2/B 2.71; exclusion-walk world, heat 2.84, centre shift 2.92, local rule 2.0 to 2.1, LAST 3.06.
+- **The sub-project status paper** the owner asked for, "in case something breaks":
+  `exchange/MORPH_SPACETIME_Subproject_Status_Paper_20261218.md` (this commit). It gathers entries 1279 to 1283:
+  the mechanics, the coordinate rules, every finding with its figures, the evidence index and how to rerun, the
+  retained ideas and the open decisions.
+- **Open for the owner:** his verdict on MATRIX_A (Claude's recommendation: record it as a within-chance null).
+- **H-2 v116 recorded** (the reviewer's handover, ratified as committed under RAT-153):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v116_20261218.md` (commit `c7fea03`; SHA-256
+  `8243e4fcb6ff8af577de7e36cbc0857a71776924dd210007ed18bf21c72dd4c3`) and its introductory blurb beside it
+  (commit `d768c89`; SHA-256 `825d58840a8feb25713f7424657606621998dbd1c94dc398a3de7931e029365c`). H-2 v114 and
+  v115 are history.
+- Nothing is authorised. No E number. The existing programme stays paused; A, B and C wait.
+- Next numbers: EX_334 (Claude's); entry 1284; RAT-187; task T052.

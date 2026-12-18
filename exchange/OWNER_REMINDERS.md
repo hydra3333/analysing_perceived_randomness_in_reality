@@ -1226,3 +1226,7 @@ was taken on them. No E number; nothing authorised. Status: OPEN (the owner deci
    (provers on his Oz Lotto file; all within chance) and then said **NO to MORPH_SPACETIME_POLAR_A**: explored,
    a within-chance null. Still retained: MATRIX_A (his lean: next), HISTORICAL_STATE, LEARNED_RELATIONAL_GEOMETRY,
    and places by rank among the numbers. Status: OPEN (MATRIX_A next, on the owner's word).
+   **Update 18 December 2026 (entries 1282 and 1283):** MATRIX_A modelled briefly (12 layouts, 99 arms): within
+   chance; the owner's verdict open. The whole sub-project as it stands is in
+   `exchange/MORPH_SPACETIME_Subproject_Status_Paper_20261218.md`. The physical-analogue idea: parked on the
+   reviewer's desk research. Status: OPEN (the owner's verdict on MATRIX_A; then his choice of what next).

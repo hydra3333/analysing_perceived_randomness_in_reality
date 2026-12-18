@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 18 December 2026, 18:49 (entries 1116 to 1282: seven families released on 14 December; E_73 and
+**Last updated:** 18 December 2026, 19:14 (entries 1116 to 1283: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -94,7 +94,10 @@ four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 11
   are paused at your word. Your lean: MORPH_SPACETIME_MATRIX_A next.** **Your NO to MORPH_SPACETIME_POLAR_A
   (entry 1281): explored, a within-chance null; MATRIX_A and the other leads retained.** **MATRIX_A groundwork
   agreed in discussion (entry 1282): 13 matrices (12 distinct), approaches 1, 3, 4 (C folded in), 5 and a
-  centroid variant; next the reviewer's view, then your GO for brief limited modelling.** A, B and C wait.
+  centroid variant.** **MATRIX_A modelled (entry 1283): 99 arms on 12 layouts, within chance; the arms do see
+  planted memory. Your verdict on MATRIX_A is open. The whole sub-project is described in
+  `exchange/MORPH_SPACETIME_Subproject_Status_Paper_20261218.md` (read it first if a chat is lost).** A, B and
+  C wait.
   Nothing is authorised.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
@@ -175,11 +178,11 @@ four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 11
   (SHA-256 `f9730f24fd0ab43645432da40b150aa0f7233b2bc3b42b2e3bf3dc29938d0e83`) and its blurb beside it
   (SHA-256 `b3679eb025ca86b668b6ebf390cb6e2e2e8f4713c35e5a717c3b4c8ba3a0c905`).
   H-1 v117 (entry 1255) and earlier are history.
-- **For the reviewer: H-2 v114, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1279; commit `fbd01f6`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v114_20261218.md`
-  (SHA-256 `3e1a43e1c1e1fb470a288b07ef48ce37fb7d273dcdf9ed6898a8ab64d4485f63`) and its blurb beside it
-  (SHA-256 `8caf51bb6db03fcfff8d280975dcdf6696efeb9b6408386a39aacb413c62c576`). H-2 v110 (entry 1276) and earlier
+- **For the reviewer: H-2 v116, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1283; commit `c7fea03`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v116_20261218.md`
+  (SHA-256 `8243e4fcb6ff8af577de7e36cbc0857a71776924dd210007ed18bf21c72dd4c3`) and its blurb beside it
+  (SHA-256 `825d58840a8feb25713f7424657606621998dbd1c94dc398a3de7931e029365c`). H-2 v114 (entry 1279) and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
@@ -213,4 +216,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1283; RAT-187; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1284; RAT-187; task T052. The decision log's last entry is the authority.

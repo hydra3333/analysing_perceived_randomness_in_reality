@@ -1,0 +1,142 @@
+Output of prover_matrix_a.py, 18 December 2026, on the owner's attached copy of the accepted OZLOTTO
+results file (argument: 200). SUGGESTIVE only: measures, no draw outcomes. Author-executed.
+
+Python 3.13.18, numpy 2.5.3. Oz Lotto draws read: 1474 to 1703 (230); the latest 10 left unread.
+99 arms on 12 layouts; 189 predictions scored (draws 1515 to 1703). Spreading 0.2, fade 0.9.
+
+1. Every arm on the real draws, beside 200 invented fair histories. Chance: mean 1.043.
+   arm                       mean worst best  3+  prize draws (division: draws)   fair mean +/- spread  spreads
+   CURVE LINE2/A 1x47       1.090    0    4  14  6: 2, 7: 3                     1.039 +/- 0.065    +0.8
+   CURVE LINE2/B 1x47       1.101    0    4  16  6: 3, 7: 2                     1.052 +/- 0.063    +0.8
+   CURVE LINE4/A 1x47       1.026    0    4  14  6: 2, 7: 3                     1.046 +/- 0.064    -0.3
+   CURVE LINE4/B 1x47       1.085    0    4  14  6: 1, 7: 2                     1.045 +/- 0.061    +0.7
+   HEAT 1x47                1.026    0    4  11  6: 2, 7: 2                     1.041 +/- 0.066    -0.2
+   LOCAL4 1x47              0.963    0    4   8  6: 1, 7: 2                     1.046 +/- 0.064    -1.3
+   CENTRE 1x47              1.005    0    3   9  7: 4                           1.052 +/- 0.066    -0.7
+   CURVE LINE2/A 2x24       1.053    0    4  11  6: 2, 7: 3                     1.039 +/- 0.062    +0.2
+   CURVE LINE2/B 2x24       1.026    0    5  11  5: 1, 6: 2, 7: 1               1.043 +/- 0.062    -0.3
+   CURVE LINE4/A 2x24       0.979    0    4  14  6: 2, 7: 2                     1.039 +/- 0.063    -1.0
+   CURVE LINE4/B 2x24       0.915    0    3   5  none                           1.039 +/- 0.065    -1.9
+   HEAT 2x24                1.079    0    5   9  5: 1, 6: 2, 7: 3               1.043 +/- 0.069    +0.5
+   LOCAL4 2x24              0.989    0    3   6  7: 1                           1.043 +/- 0.062    -0.9
+   CENTRE 2x24              1.042    0    4  13  6: 1, 7: 4                     1.046 +/- 0.062    -0.1
+   LOCAL8 2x24              1.005    0    4  10  6: 2, 7: 1                     1.035 +/- 0.058    -0.5
+   CURVE LINE2/A 3x16       1.074    0    5  15  5: 1, 7: 1                     1.043 +/- 0.061    +0.5
+   CURVE LINE2/B 3x16       1.011    0    4   7  6: 3                           1.041 +/- 0.067    -0.4
+   CURVE LINE4/A 3x16       0.989    0    5  10  5: 1, 7: 1                     1.047 +/- 0.064    -0.9
+   CURVE LINE4/B 3x16       0.921    0    4  10  6: 1, 7: 3                     1.052 +/- 0.066    -2.0
+   HEAT 3x16                1.037    0    4  11  6: 3, 7: 4                     1.043 +/- 0.068    -0.1
+   LOCAL4 3x16              0.905    0    3  12  7: 2                           1.043 +/- 0.063    -2.2
+   CENTRE 3x16              1.111    0    4  13  6: 1, 7: 2                     1.039 +/- 0.064    +1.1
+   LOCAL8 3x16              0.958    0    4   8  6: 2, 7: 2                     1.030 +/- 0.065    -1.1
+   CURVE LINE2/A 4x12       1.106    0    3  11  7: 1                           1.044 +/- 0.063    +1.0
+   CURVE LINE2/B 4x12       1.042    0    4  11  6: 2, 7: 1                     1.044 +/- 0.064    -0.0
+   CURVE LINE4/A 4x12       1.106    0    5  11  5: 1, 6: 1                     1.039 +/- 0.066    +1.0
+   CURVE LINE4/B 4x12       0.974    0    4  10  6: 2, 7: 1                     1.041 +/- 0.063    -1.1
+   HEAT 4x12                1.079    0    5  10  5: 1, 6: 2, 7: 3               1.043 +/- 0.067    +0.5
+   LOCAL4 4x12              1.021    0    4  11  6: 1, 7: 5                     1.042 +/- 0.061    -0.3
+   CENTRE 4x12              1.079    0    4  12  6: 1, 7: 6                     1.044 +/- 0.062    +0.6
+   LOCAL8 4x12              1.069    0    4   8  6: 1, 7: 3                     1.043 +/- 0.063    +0.4
+   CURVE LINE2/A 5x10       1.053    0    4  14  6: 1, 7: 6                     1.046 +/- 0.058    +0.1
+   CURVE LINE2/B 5x10       1.069    0    4  14  6: 1, 7: 5                     1.044 +/- 0.060    +0.4
+   CURVE LINE4/A 5x10       1.042    0    4  11  6: 1, 7: 3                     1.052 +/- 0.064    -0.2
+   CURVE LINE4/B 5x10       0.989    0    3   8  none                           1.047 +/- 0.063    -0.9
+   HEAT 5x10                1.058    0    5  11  5: 1, 6: 2, 7: 3               1.042 +/- 0.067    +0.2
+   LOCAL4 5x10              0.952    0    3   4  7: 1                           1.045 +/- 0.063    -1.5
+   CENTRE 5x10              1.111    0    3  11  7: 4                           1.045 +/- 0.062    +1.1
+   LOCAL8 5x10              1.005    0    4  10  6: 1, 7: 1                     1.042 +/- 0.061    -0.6
+   CURVE LINE2/A 6x8        1.069    0    4  12  6: 2, 7: 4                     1.044 +/- 0.067    +0.4
+   CURVE LINE2/B 6x8        1.143    0    4  16  6: 4, 7: 4                     1.038 +/- 0.064    +1.6
+   CURVE LINE4/A 6x8        1.069    0    3   8  7: 1                           1.052 +/- 0.061    +0.3
+   CURVE LINE4/B 6x8        1.090    0    4  14  6: 3, 7: 2                     1.043 +/- 0.065    +0.7
+   HEAT 6x8                 1.058    0    4  11  6: 3, 7: 4                     1.043 +/- 0.068    +0.2
+   LOCAL4 6x8               1.122    0    3  17  7: 5                           1.035 +/- 0.068    +1.3
+   CENTRE 6x8               1.069    0    4   7  6: 1, 7: 1                     1.050 +/- 0.064    +0.3
+   LOCAL8 6x8               1.111    0    4  13  6: 1, 7: 2                     1.039 +/- 0.065    +1.1
+   CURVE LINE2/A 7x7        1.069    0    4  16  6: 1, 7: 3                     1.043 +/- 0.065    +0.4
+   CURVE LINE2/B 7x7        1.085    0    4  12  6: 3, 7: 3                     1.039 +/- 0.063    +0.7
+   CURVE LINE4/A 7x7        1.021    0    4   6  6: 1, 7: 1                     1.043 +/- 0.060    -0.4
+   CURVE LINE4/B 7x7        0.995    0    4   9  6: 2, 7: 2                     1.046 +/- 0.064    -0.8
+   HEAT 7x7                 1.111    0    5  13  5: 1, 6: 2, 7: 5               1.041 +/- 0.070    +1.0
+   LOCAL4 7x7               1.026    0    3   7  7: 1                           1.047 +/- 0.056    -0.4
+   CENTRE 7x7               1.122    0    4  11  6: 2, 7: 3                     1.054 +/- 0.067    +1.0
+   LOCAL8 7x7               1.016    0    3  11  7: 3                           1.045 +/- 0.068    -0.4
+   CURVE LINE2/A 8x6        1.042    0    3  10  7: 1                           1.041 +/- 0.070    +0.0
+   CURVE LINE2/B 8x6        1.069    0    4   8  6: 2, 7: 1                     1.046 +/- 0.069    +0.3
+   CURVE LINE4/A 8x6        1.026    0    4  15  6: 1, 7: 5                     1.043 +/- 0.065    -0.3
+   CURVE LINE4/B 8x6        1.101    0    4  14  6: 1, 7: 3                     1.048 +/- 0.067    +0.8
+   HEAT 8x6                 1.079    0    5  12  5: 1, 6: 2, 7: 4               1.045 +/- 0.067    +0.5
+   LOCAL4 8x6               1.148    0    3  13  7: 3                           1.040 +/- 0.064    +1.7
+   CENTRE 8x6               1.042    0    3  12  7: 6                           1.045 +/- 0.069    -0.0
+   LOCAL8 8x6               0.984    0    3   5  7: 3                           1.041 +/- 0.065    -0.9
+   CURVE LINE2/A 10x5       1.063    0    4  10  6: 2, 7: 4                     1.046 +/- 0.060    +0.3
+   CURVE LINE2/B 10x5       1.079    0    4  17  6: 2, 7: 6                     1.052 +/- 0.059    +0.5
+   CURVE LINE4/A 10x5       0.989    0    3   8  7: 3                           1.034 +/- 0.065    -0.7
+   CURVE LINE4/B 10x5       1.026    0    4  12  6: 1, 7: 2                     1.042 +/- 0.067    -0.2
+   HEAT 10x5                1.111    0    5  14  5: 1, 6: 2, 7: 5               1.042 +/- 0.068    +1.0
+   LOCAL4 10x5              0.963    0    4   8  6: 1                           1.046 +/- 0.067    -1.2
+   CENTRE 10x5              0.984    0    4   3  6: 1, 7: 2                     1.050 +/- 0.065    -1.0
+   LOCAL8 10x5              0.963    0    4  11  6: 1, 7: 3                     1.038 +/- 0.060    -1.2
+   CURVE LINE2/A 12x4       1.138    0    3  12  7: 2                           1.042 +/- 0.060    +1.6
+   CURVE LINE2/B 12x4       1.079    0    4   7  6: 1, 7: 1                     1.053 +/- 0.067    +0.4
+   CURVE LINE4/A 12x4       0.995    0    3   7  7: 1                           1.042 +/- 0.062    -0.8
+   CURVE LINE4/B 12x4       1.005    0    3   6  7: 1                           1.051 +/- 0.069    -0.7
+   HEAT 12x4                1.063    0    5  12  5: 1, 6: 2, 7: 3               1.042 +/- 0.067    +0.3
+   LOCAL4 12x4              1.074    0    3  10  7: 1                           1.046 +/- 0.066    +0.4
+   CENTRE 12x4              0.989    0    4   3  6: 1                           1.044 +/- 0.064    -0.9
+   LOCAL8 12x4              0.931    0    3   4  none                           1.042 +/- 0.073    -1.5
+   CURVE LINE2/A 16x3       1.074    0    4  12  6: 1, 7: 1                     1.044 +/- 0.066    +0.5
+   CURVE LINE2/B 16x3       1.148    0    4  17  6: 1, 7: 4                     1.050 +/- 0.063    +1.6
+   CURVE LINE4/A 16x3       1.032    0    4   9  6: 1, 7: 2                     1.034 +/- 0.056    -0.0
+   CURVE LINE4/B 16x3       1.048    0    4   8  6: 2, 7: 2                     1.039 +/- 0.066    +0.1
+   HEAT 16x3                1.095    0    5  11  5: 1, 6: 2, 7: 4               1.041 +/- 0.067    +0.8
+   LOCAL4 16x3              1.021    0    3  13  7: 6                           1.041 +/- 0.065    -0.3
+   CENTRE 16x3              0.963    0    4   7  6: 1, 7: 3                     1.051 +/- 0.065    -1.3
+   LOCAL8 16x3              1.053    0    4  13  6: 2, 7: 4                     1.044 +/- 0.069    +0.1
+   CURVE LINE2/A 24x2       1.148    0    4  12  6: 1, 7: 6                     1.043 +/- 0.065    +1.6
+   CURVE LINE2/B 24x2       1.233    0    4  15  6: 1, 7: 3                     1.050 +/- 0.062    +3.0
+   CURVE LINE4/A 24x2       0.984    0    3   9  7: 2                           1.051 +/- 0.064    -1.0
+   CURVE LINE4/B 24x2       1.032    0    4  11  6: 2, 7: 5                     1.051 +/- 0.066    -0.3
+   HEAT 24x2                1.085    0    5  12  5: 1, 6: 2, 7: 4               1.042 +/- 0.069    +0.6
+   LOCAL4 24x2              1.048    0    3  10  7: 3                           1.040 +/- 0.065    +0.1
+   CENTRE 24x2              0.995    0    3  10  7: 4                           1.045 +/- 0.064    -0.8
+   LOCAL8 24x2              1.011    0    4  13  6: 1, 7: 5                     1.041 +/- 0.070    -0.4
+   FADING                   1.016    0    3   7  7: 3                           1.042 +/- 0.067    -0.4
+   ANALOG                   1.037    0    3  15  7: 3                           1.035 +/- 0.061    +0.0
+   FREQ                     1.074    0    4  15  6: 1, 7: 3                     1.028 +/- 0.069    +0.7
+   LAST                     1.074    0    5  12  5: 1, 6: 2, 7: 4               1.042 +/- 0.069    +0.5
+
+2. By kind of arm (real draws): how many arms, their means, and the best arm in spreads
+   CURVE LINE2   24 arms; means 1.011 to 1.233; best CURVE LINE2/B 24x2 at +3.0; lowest -0.4
+   CURVE LINE4   24 arms; means 0.915 to 1.106; best CURVE LINE4/A 4x12 at +1.0; lowest -2.0
+   HEAT          12 arms; means 1.026 to 1.111; best HEAT 10x5 at +1.0; lowest -0.2
+   LOCAL4        12 arms; means 0.905 to 1.148; best LOCAL4 8x6 at +1.7; lowest -2.2
+   LOCAL8        11 arms; means 0.931 to 1.111; best LOCAL8 6x8 at +1.1; lowest -1.5
+   CENTRE        12 arms; means 0.963 to 1.122; best CENTRE 3x16 at +1.1; lowest -1.3
+   FADING         1 arms; means 1.016 to 1.016; best FADING at -0.4; lowest -0.4
+   ANALOG         1 arms; means 1.037 to 1.037; best ANALOG at +0.0; lowest +0.0
+   FREQ           1 arms; means 1.074 to 1.074; best FREQ at +0.7; lowest +0.7
+   LAST           1 arms; means 1.074 to 1.074; best LAST at +0.5; lowest +0.5
+
+3. The best of all 99 arms on the real draws: CURVE LINE2/B 24x2 at +2.96 spreads.
+   In the invented fair histories the best arm of a history sat at +2.29 (middle value);
+   it reached +2.96 or more in 12 per cent of fair histories.
+   The lowest real arm sat at -2.18; the lowest of a fair history at -2.29 (middle value).
+
+4. Can the arms see spatial memory when it is really there? Two invented worlds on the 7x7 layout,
+   20 histories each; mean matches a draw (fair is 1.043). The 7x7 arms and the layout-free arms:
+   arm                       DRIFT   EXCLUSION
+   CURVE LINE2/A 7x7         2.407    2.377
+   CURVE LINE2/B 7x7         2.711    2.371
+   CURVE LINE4/A 7x7         1.482    2.425
+   CURVE LINE4/B 7x7         1.498    2.476
+   HEAT 7x7                  1.242    2.838
+   LOCAL4 7x7                1.665    2.070
+   CENTRE 7x7                1.514    2.922
+   LOCAL8 7x7                1.770    2.019
+   FADING                    1.499    2.046
+   ANALOG                    1.705    2.287
+   FREQ                      1.278    1.257
+   LAST                      1.192    3.057
+
+Done in 455 s.
