@@ -27334,3 +27334,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Nothing is authorised. No E number. The existing programme stays paused; A, B and C (entries 1277 to 1279)
   wait.
 - Next numbers: EX_334 (Claude's); entry 1282; RAT-187; task T052.
+
+## 1282. MORPH_SPACETIME_MATRIX_A: groundwork agreed in discussion, for the reviewer (18 December 2026, 18:49)
+
+- **A separate experiment** (the owner's words): outside the installed system; no E number; nothing authorised.
+  The owner expects a null and wants a brief, limited look.
+- **The matrices (the owner's definition):** numbers 1 to 47 filled row by row, left to right, into the smallest
+  rectangle that holds them, no row or column removable: 1x47, 2x24, 3x16, 4x12, 5x10, 6x8, 7x7, 8x6, 10x5,
+  12x4, 16x3, 24x2, 47x1 (rows x columns). 13 matrices, 12 distinct (1x47 and 47x1 are both the number line).
+  Filled row by row, a pair such as 2x24 and 24x2 is not a transpose; true transposes are a later variant.
+- **The picture:** each matrix stacked over draws as on/off frames (seven ticked cells a draw), draw number the
+  only time axis. A matrix changes only where cells sit; approaches that use only which numbers are ticked give
+  identical results on all matrices.
+- **Approaches, discussed and agreed in outline (owner and Claude):**
+  1. curves: link ticked cells frame to frame, fit curves through actual points, read the next frame, name the
+     nearest free cell;
+  3. a diffusing, fading heat map: each tick adds heat to its cell, heat spreads to neighbours and fades each
+     draw; the seven hottest cells;
+  4. the learned local rule: the NL-means space-time block (C of entries 1277 to 1279) folded in, on each
+     matrix's neighbourhood (on 1x47 exactly C; on 2D matrices up to eight neighbours over three draws, the
+     centre's own states matched exactly, the neighbours' softly);
+  5. chaos-theory analogues on whole frames: identical on all matrices and expected to match E_45: run once;
+  6. (the owner, 18:49, if cheap) a centroid variant: each frame's centre of mass (and spread) on each matrix,
+     its next value forecast by a short curve or by analogues of its own recent path, then the cells nearest
+     it named.
+  Edges: cells off the grid or empty count as never ticked, no wrap (Claude's recommendation; the owner's choice
+  open). Controls: frequency, repeat the last draw; fair invented histories; one planted drifting or circling
+  world. Oz Lotto main numbers first, the latest ten draws unread; suggestive only.
+- **Set aside or parked:** flow or Navier-Stokes models (seven dots give no field to estimate); the owner's idea
+  of finding an existing simple physical system with a known model and parameters to map onto as an analogue
+  (parked as a research idea).
+- **Next:** the reviewer's view (a blurb to the owner); then the owner's GO for brief limited modelling (Fable).
+- Next numbers: EX_334 (Claude's); entry 1283; RAT-187; task T052.
