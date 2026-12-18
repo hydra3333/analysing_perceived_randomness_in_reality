@@ -5,10 +5,15 @@
 # leaves the latest ten draws unread (the owner's holdout). Anything it shows from real draws is SUGGESTIVE.
 # The same measures are run on invented fair histories of the same length, to show what chance looks like.
 #
-# Coordinates (the history-based rule under discussion; illustrative settings, nothing tuned):
+# Two coordinate rules, run as two separate experiments (illustrative settings, nothing tuned):
+# rule "history" (positions from each number's own past; every number has one before the draw):
 #   age  = draws since the number last appeared;  wait = the gap between its last two appearances
 #   angle = half a turn x min(age, CAP) / CAP;  radius = RING + min(wait, CAP);  a point exists once a number
 #   has appeared twice. A draw's seven points are its numbers' positions just before that draw.
+# rule "order" (the owner's drawn-order rule; positions exist only for the drawn numbers, from that draw alone):
+#   radius = RING + value gap to the next number drawn (the 7th wraps to the 1st)
+#   angle  = half a turn x (value gap to the opposite number in the drawn order: 1st-7th, 2nd-6th, 3rd-5th)
+#            / (n - 1); the 4th drawn has no partner: its angle is half a turn x (its own value - 1) / (n - 1)
 # Maps (as in the four-draw demonstration): one map a number; a flat start worth ALPHA observations; each time
 #   a number is drawn, one unit hill (width SIGMA) is added where it sat; each map is normalised to 1.
 # Three ways of running the maps:
@@ -16,7 +21,7 @@
 #   RESEEDED  the finished ONCE maps carried back to the first draw as the seed, then every draw added again
 #             (so maps at draw t already hold every draw, the target included: in-sample)
 #   FADING    as ONCE, but all earlier hill mass is multiplied by FADE before each draw is added
-# Run: python -I -B prover_map_evolution.py <results_master.csv> [n_numbers] [invented histories] [holdout]
+# Run: python -I -B prover_map_evolution.py <results_master.csv> [n_numbers] [invented histories] [holdout] [rule]
 import csv
 import math
 import sys
@@ -26,18 +31,40 @@ import numpy as np
 
 K, CAP, RING, SIGMA, ALPHA, LAMBDA, FADE, WARM = 7, 40, 10, 1.5, 1.0, 0.25, 0.98, 40
 SEED = 20261218
-RAD = RING + CAP + 1
-IX, IY = np.meshgrid(np.arange(-RAD, RAD), np.arange(RAD))
-INSIDE = (IX + 0.5) ** 2 + (IY + 0.5) ** 2 <= RAD * RAD
-CELL = np.full(INSIDE.shape, -1)
-CELL[INSIDE] = np.arange(INSIDE.sum())
-GX, GY = (IX[INSIDE] + 0.5).astype(float), (IY[INSIDE] + 0.5).astype(float)
-G = GX.size
-BASE = 1.0 / G
+RULE = 'history'
+RAD = G = BASE = CELL = GX = GY = None
+
+
+def build_grid(rad):
+    global RAD, G, BASE, CELL, GX, GY
+    RAD = rad
+    ix, iy = np.meshgrid(np.arange(-RAD, RAD), np.arange(RAD))
+    inside = (ix + 0.5) ** 2 + (iy + 0.5) ** 2 <= RAD * RAD
+    CELL = np.full(inside.shape, -1)
+    CELL[inside] = np.arange(inside.sum())
+    GX, GY = (ix[inside] + 0.5).astype(float), (iy[inside] + 0.5).astype(float)
+    G = GX.size
+    BASE = 1.0 / G
+
+
+def positions_order(draws, n):
+    """The owner's drawn-order rule: for each draw, {number: (x, y)} for its seven numbers only."""
+    out = []
+    for d in draws:
+        pos = {}
+        for p, b in enumerate(d):
+            r = RING + abs(b - d[(p + 1) % K])
+            gap = (b - 1) if p == K - 1 - p else abs(b - d[K - 1 - p])
+            theta = math.pi * gap / (n - 1)
+            pos[b] = (r * math.cos(theta), r * math.sin(theta))
+        out.append(pos)
+    return out
 
 
 def positions(draws, n):
     """For each draw index t: {number: (x, y)} for every number that has appeared twice before t."""
+    if RULE == 'order':
+        return positions_order(draws, n)
     seen, out = {j: [] for j in range(1, n + 1)}, []
     for t, d in enumerate(draws):
         pos = {}
@@ -103,7 +130,7 @@ def run(draws, n, detail=False):
             pts = [pos[t][j] for j in asked]
             for k, (s, c) in state.items():
                 score[k].append(len(name_numbers(pts, s, c, seen_count, t, n) & set(asked)) * K / len(asked))
-            if detail:                                            # each number is where it is known to be now
+            if detail and RULE == 'history':                      # each number is where it is known to be now
                 got = 0
                 for j in asked:
                     here = [q for q in pos[t] if pos[t][q] == pos[t][j]]
@@ -132,7 +159,8 @@ def run(draws, n, detail=False):
     info = {'hill_gap': float(np.abs(once / cnt[:, None] - res / rcnt[:, None]).sum(1).max()),
             'map_gap': float((0.5 * np.abs(m_once - m_res).sum(1)).mean()),
             'flat_once': float((ALPHA / (cnt + ALPHA)).mean()), 'flat_res': float((ALPHA / (rcnt + ALPHA)).mean()),
-            'change': change, 'nearest': float(np.mean(nearest)), 'scored': len(score['ONCE']),
+            'change': change, 'nearest': float(np.mean(nearest)) if nearest else None,
+            'scored': len(score['ONCE']),
             'hills': float(cnt.mean())}
     return means, info
 
@@ -143,12 +171,18 @@ def main():
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 47
     worlds = int(sys.argv[3]) if len(sys.argv) > 3 else 200
     holdout = int(sys.argv[4]) if len(sys.argv) > 4 else 10
+    global RULE
+    RULE = sys.argv[5] if len(sys.argv) > 5 else 'history'
+    assert RULE in ('history', 'order')
+    build_grid(RING + CAP + 1 if RULE == 'history' else RING + n)
     with open(path, newline='') as handle:
         rows = list(csv.DictReader(handle))
     rows = rows[:len(rows) - holdout]
     draws = [[int(r[f'Drawn_{i}']) for i in range(1, K + 1)] for r in rows]
     print(f'Python {sys.version.split()[0]}, numpy {np.__version__}. Draws read: {rows[0]["Draw_Number"]} to'
           f' {rows[-1]["Draw_Number"]} ({len(draws)}); the latest {holdout} on file left unread. {K} of {n}.')
+    if RULE == 'order':
+        print('Coordinate rule: ORDER (the drawn-order rule; the published order is taken as the drawn order).')
     print(f'Settings (illustrative): cap {CAP}, ring {RING}, hill width {SIGMA}, flat start worth {ALPHA},'
           f' frequency weight {LAMBDA}, fade {FADE};')
     print(f'grid {G} cells; scoring starts at draw {WARM + 1} on file.')
@@ -173,7 +207,9 @@ def main():
     rng = np.random.default_rng(SEED)
     inv = {k: [] for k in real}
     for _ in range(worlds):
-        fake = [sorted(int(x) + 1 for x in rng.choice(n, K, replace=False)) for _ in range(len(draws))]
+        fake = [[int(x) + 1 for x in rng.choice(n, K, replace=False)] for _ in range(len(draws))]
+        if RULE == 'history':
+            fake = [sorted(d) for d in fake]
         for k, v in run(fake, n).items():
             inv[k].append(v)
     print(f'3. Can the maps name the numbers at their true positions? Mean numbers right of {K} a draw'
@@ -186,9 +222,13 @@ def main():
               f' real sits {z:+.1f} spreads from the invented mean')
     print('   (RESEEDED maps already hold the draw being named, on real and invented histories alike.)')
     print()
-    print('4. For comparison: each number is at a position known before the draw. Naming a true point by the')
-    print(f'   number that is known to be there gets {info["nearest"]:.2f} of {K} right (shared places split).')
-    print()
+    if RULE == 'history':
+        print('4. For comparison: each number is at a position known before the draw. Naming a true point by the')
+        print(f'   number that is known to be there gets {info["nearest"]:.2f} of {K} right (shared places split).')
+        print()
+    else:
+        print('4. Not applicable: under this rule a number has no position until its draw has happened.')
+        print()
     print(f'Done in {time.time() - start:.0f} s.')
 
 

@@ -1,0 +1,28 @@
+Output of prover_map_evolution.py, 18 December 2026, on the owner's attached copy of the accepted OZLOTTO
+results file (arguments: 47 500 10 order). SUGGESTIVE only: measures, no draw outcomes. Author-executed.
+
+Python 3.13.18, numpy 2.5.3. Draws read: 1474 to 1703 (230); the latest 10 on file left unread. 7 of 47.
+Coordinate rule: ORDER (the drawn-order rule; the published order is taken as the drawn order).
+Settings (illustrative): cap 40, ring 10, hill width 1.5, flat start worth 1.0, frequency weight 0.25, fade 0.98;
+grid 5108 cells; scoring starts at draw 41 on file.
+
+1. Does re-seeding change the hills? (real draws)
+   hills a number by the end: 34.3 on average
+   largest difference between a number's hills, ONCE against RESEEDED: 1.46e-16 (0 = identical shape)
+   the flat start's share of a map: ONCE 2.9 per cent, RESEEDED 1.5 per cent
+   difference between the finished maps, ONCE against RESEEDED: 1.1 per cent of a map's mass, on average
+
+2. How much does a number's map change when it is drawn? (real draws; share of the map's mass moved)
+   ONCE     draw 46: 12; draw 91: 7; draw 136: 5; draw 181: 3; draw 226: 3 per cent
+   FADING   draw 46: 16; draw 91: 13; draw 136: 12; draw 181: 11; draw 226: 11 per cent
+
+3. Can the maps name the numbers at their true positions? Mean numbers right of 7 a draw (190 draws scored).
+   Any 7 numbers picked without knowledge average 1.043. Invented: 500 fair histories.
+   ONCE     real 1.216; invented fair mean 1.272, spread 0.066; real sits -0.8 spreads from the invented mean
+   RESEEDED real 2.226; invented fair mean 2.210, spread 0.079; real sits +0.2 spreads from the invented mean
+   FADING   real 1.168; invented fair mean 1.235, spread 0.065; real sits -1.0 spreads from the invented mean
+   (RESEEDED maps already hold the draw being named, on real and invented histories alike.)
+
+4. Not applicable: under this rule a number has no position until its draw has happened.
+
+Done in 97 s.
