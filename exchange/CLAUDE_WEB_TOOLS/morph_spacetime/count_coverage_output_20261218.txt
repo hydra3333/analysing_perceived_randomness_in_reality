@@ -1,0 +1,12 @@
+Output of count_coverage.py, 18 December 2026, on the owner's attached copies of the accepted results files
+(POWERBALL through draw 1596, OZLOTTO through draw 1713). SUGGESTIVE only; counts, no draw outcomes.
+
+POWERBALL main barrel (7 of 35): 453 draws (1144 to 1596); numbers never drawn: none
+   every number had appeared by draw 1168 (the 25th draw on file)
+   times drawn: fewest 74 (number [31]), most 106 (number [9]), fair average 90.6
+POWERBALL Powerball barrel (1 of 20): 453 draws (1144 to 1596); numbers never drawn: none
+   every number had appeared by draw 1227 (the 84th draw on file)
+   times drawn: fewest 13 (number [12]), most 32 (number [2]), fair average 22.6
+OZLOTTO main barrel (7 of 47): 240 draws (1474 to 1713); numbers never drawn: none
+   every number had appeared by draw 1498 (the 25th draw on file)
+   times drawn: fewest 25 (number [15]), most 53 (number [21]), fair average 35.7
