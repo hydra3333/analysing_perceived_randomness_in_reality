@@ -16,6 +16,14 @@ grid 5108 cells; scoring starts at draw 41 on file.
    ONCE     draw 46: 12; draw 91: 7; draw 136: 5; draw 181: 3; draw 226: 3 per cent
    FADING   draw 46: 16; draw 91: 13; draw 136: 12; draw 181: 11; draw 226: 11 per cent
 
+5. How spread out is a number's map? (real draws, ONCE; averages over the numbers)
+   share of the half-disk a map in effect covers (100 = perfectly flat), and its peak against flat:
+   after draw 46: covers 9 per cent; peak 64 times the flat level
+   after draw 91: covers 11 per cent; peak 44 times the flat level
+   after draw 136: covers 14 per cent; peak 37 times the flat level
+   after draw 181: covers 15 per cent; peak 33 times the flat level
+   after draw 226: covers 17 per cent; peak 30 times the flat level
+
 3. Can the maps name the numbers at their true positions? Mean numbers right of 7 a draw (190 draws scored).
    Any 7 numbers picked without knowledge average 1.043. Invented: 500 fair histories.
    ONCE     real 1.216; invented fair mean 1.272, spread 0.066; real sits -0.8 spreads from the invented mean
@@ -25,4 +33,4 @@ grid 5108 cells; scoring starts at draw 41 on file.
 
 4. Not applicable: under this rule a number has no position until its draw has happened.
 
-Done in 97 s.
+Done in 95 s.

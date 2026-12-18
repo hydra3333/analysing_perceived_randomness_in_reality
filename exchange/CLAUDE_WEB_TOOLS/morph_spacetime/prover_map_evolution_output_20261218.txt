@@ -1,5 +1,5 @@
 Output of prover_map_evolution.py, 18 December 2026, on the owner's attached copy of the accepted OZLOTTO
-results file (arguments: 47 500). SUGGESTIVE only: measures, no draw outcomes. Author-executed.
+results file (arguments: 47 500 10 history). SUGGESTIVE only: measures, no draw outcomes. Author-executed.
 
 Python 3.13.18, numpy 2.5.3. Draws read: 1474 to 1703 (230); the latest 10 on file left unread. 7 of 47.
 Settings (illustrative): cap 40, ring 10, hill width 1.5, flat start worth 1.0, frequency weight 0.25, fade 0.98;
@@ -15,6 +15,14 @@ grid 4092 cells; scoring starts at draw 41 on file.
    ONCE     draw 46: 16; draw 91: 7; draw 136: 5; draw 181: 3; draw 226: 2 per cent
    FADING   draw 46: 19; draw 91: 12; draw 136: 11; draw 181: 10; draw 226: 9 per cent
 
+5. How spread out is a number's map? (real draws, ONCE; averages over the numbers)
+   share of the half-disk a map in effect covers (100 = perfectly flat), and its peak against flat:
+   after draw 46: covers 9 per cent; peak 87 times the flat level
+   after draw 91: covers 8 per cent; peak 70 times the flat level
+   after draw 136: covers 8 per cent; peak 64 times the flat level
+   after draw 181: covers 8 per cent; peak 59 times the flat level
+   after draw 226: covers 9 per cent; peak 57 times the flat level
+
 3. Can the maps name the numbers at their true positions? Mean numbers right of 7 a draw (190 draws scored).
    Any 7 numbers picked without knowledge average 1.043. Invented: 500 fair histories.
    ONCE     real 1.121; invented fair mean 1.050, spread 0.063; real sits +1.1 spreads from the invented mean
@@ -25,4 +33,4 @@ grid 4092 cells; scoring starts at draw 41 on file.
 4. For comparison: each number is at a position known before the draw. Naming a true point by the
    number that is known to be there gets 6.29 of 7 right (shared places split).
 
-Done in 77 s.
+Done in 86 s.

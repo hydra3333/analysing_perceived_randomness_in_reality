@@ -123,7 +123,7 @@ def run(draws, n, detail=False):
              'FADING': [np.zeros((n, G)), np.zeros(n)]}
     seen_count = np.zeros(n)
     score = {k: [] for k in state}
-    nearest, change = [], {k: {} for k in ('ONCE', 'FADING')}
+    nearest, change, spread = [], {k: {} for k in ('ONCE', 'FADING')}, {}
     for t in range(T):
         if t >= WARM:
             asked = [j for j in draws[t] if j in pos[t]]
@@ -149,6 +149,11 @@ def run(draws, n, detail=False):
                                                            - before[j]).sum() for j in hills[t]]))
         for j in draws[t]:
             seen_count[j - 1] += 1
+        if detail and t in (45, 90, 135, 180, 225):               # how spread out is a number's map by now?
+            s1, c1 = state['ONCE']
+            m = (s1 + ALPHA * BASE) / (c1[:, None] + ALPHA)
+            area = np.exp(-(m * np.log(m)).sum(1)) / G            # share of the half-disk the map in effect covers
+            spread[t] = (float(area.mean()), float((m.max(1) / BASE).mean()))
     means = {k: float(np.mean(v)) for k, v in score.items()}
     if not detail:
         return means
@@ -160,7 +165,7 @@ def run(draws, n, detail=False):
             'map_gap': float((0.5 * np.abs(m_once - m_res).sum(1)).mean()),
             'flat_once': float((ALPHA / (cnt + ALPHA)).mean()), 'flat_res': float((ALPHA / (rcnt + ALPHA)).mean()),
             'change': change, 'nearest': float(np.mean(nearest)) if nearest else None,
-            'scored': len(score['ONCE']),
+            'scored': len(score['ONCE']), 'spread': spread,
             'hills': float(cnt.mean())}
     return means, info
 
@@ -203,6 +208,11 @@ def main():
         marks = [t for t in (45, 90, 135, 180, 225) if t in ch]
         print(f'   {k:8s} ' + '; '.join(f'draw {t + 1}: {100 * np.mean([ch[q] for q in ch if abs(q - t) <= 5]):.0f}'
                                        for t in marks) + ' per cent')
+    print()
+    print('5. How spread out is a number\'s map? (real draws, ONCE; averages over the numbers)')
+    print('   share of the half-disk a map in effect covers (100 = perfectly flat), and its peak against flat:')
+    for t, (area, peak) in sorted(info['spread'].items()):
+        print(f'   after draw {t + 1}: covers {100 * area:.0f} per cent; peak {peak:.0f} times the flat level')
     print()
     rng = np.random.default_rng(SEED)
     inv = {k: [] for k in real}
