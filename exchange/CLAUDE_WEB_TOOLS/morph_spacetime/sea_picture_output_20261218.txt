@@ -1,0 +1,20 @@
+Output of sea_picture.py, 18 December 2026, on the owner's attached copy of the accepted OZLOTTO results
+file. SUGGESTIVE only: a description of the maps, no draw outcomes. Author-executed.
+
+Draws read: 1474 to 1703 (230); the latest 10 on file left unread. Each draw added once.
+A hill is a round two-dimensional bell (Gaussian), width 1.5 grid units, total volume 1.
+DRAWN-ORDER rule
+   a perfectly flat sea would give every number 2.1 per cent at every point
+   area where the leader holds under 4.3 per cent (in effect flat): 4 per cent of the half-disk
+   area where the leader holds over half: 19.5 per cent of the half-disk
+   highest point of the sea: the leader holds 96 per cent
+   numbers that lead somewhere with at least 4.3 per cent: 47 of 47
+   where the points themselves fall (weighted by all maps together), the leader holds 19 per cent on average
+HISTORY rule
+   a perfectly flat sea would give every number 2.1 per cent at every point
+   area where the leader holds under 4.3 per cent (in effect flat): 47 per cent of the half-disk
+   area where the leader holds over half: 10.6 per cent of the half-disk
+   highest point of the sea: the leader holds 88 per cent
+   numbers that lead somewhere with at least 4.3 per cent: 47 of 47
+   where the points themselves fall (weighted by all maps together), the leader holds 9 per cent on average
+Wrote sea_picture.png
