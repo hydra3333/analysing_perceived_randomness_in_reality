@@ -27465,3 +27465,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - The frozen law, the bands, the forward first draws and every scientific choice are unchanged.
 - **Next:** the build (Opus), then the reviewer's code review; running it in DEV needs the owner's separate GO.
 - Next numbers: EX_334 (Claude's); entry 1287; RAT-188; task T052.
+
+## 1287. E_68: the owner's questions on the forward start, the law and the bands; all kept (18 December 2026, 22:59)
+
+- **The owner (20:46) challenged the forward start draws** (Powerball 1594, Oz Lotto 1712), and asked for the
+  frozen law and the evidence bands in brief, and whether the study's own text-form test should stay. At 22:56 he
+  asked whether the forward start is a hangover, since every calculation is free of look-ahead from draw 0.
+- **Claude's answer:** freedom from look-ahead is about a forecast's inputs and holds for every draw, so E_68
+  computes and reports the whole walk forward from the first draw. The forward start guards against a different
+  risk: the rule was chosen on 2 December after months of reports on those same past draws (a "garden of forking
+  paths"), and the bet's bound (fair draws reach 20 bits less than one time in a million) holds only on draws the
+  rule could not have been shaped by. Hence the past reading is indicative and the forward test decides. This is
+  the same idea as the sealed Mode H records and the untouched holdout. The rule is valid on 1594 and 1712 even
+  though the code is built after them, because it was frozen before they were drawn and nothing has been
+  computed since.
+- **The owner (22:59) approved all four recommendations:** (1) keep the forward start draws as ratified;
+  (2) the frozen law and (3) the evidence bands unchanged (explanations given; no change); (4) keep the study's
+  own small text-form test of `studies\E_068\`.
+- Nothing in RAT-127's specification changes. Next: E_68's build on the owner's "go".
+- Next numbers: EX_334 (Claude's); entry 1288; RAT-188; task T052.
