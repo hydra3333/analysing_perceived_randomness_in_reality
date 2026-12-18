@@ -27401,3 +27401,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   v115 are history.
 - Nothing is authorised. No E number. The existing programme stays paused; A, B and C wait.
 - Next numbers: EX_334 (Claude's); entry 1284; RAT-187; task T052.
+
+## 1284. MATRIX_A a within-chance null; the owner halts the morph spacetime lines (18 December 2026, 19:50)
+
+- **The owner (19:49):** "OK To record null result and CALL A HALT TO THOSE LINES OF ENQUIRy." He asked that
+  learned relational geometry be put on the list, to be reviewed later with the rest.
+- **Recorded:** MORPH_SPACETIME_MATRIX_A is a within-chance null (entry 1283: 99 arms on 12 layouts; the best
+  at +2.96 spreads where the best of 99 in a fair history reaches that 12 per cent of the time; the arms see
+  planted spatial memory). With POLAR_A (entry 1281), **the morph spacetime lines of enquiry are halted**: no
+  further work on them unless the owner reopens them. The record stays in
+  `exchange/MORPH_SPACETIME_Subproject_Status_Paper_20261218.md` and
+  `exchange/CLAUDE_WEB_TOOLS/morph_spacetime/`.
+- **Bearing on C (the NL-means space-time block of entries 1277 to 1279):** MATRIX_A's local-rule arms are C's
+  form on every layout (on 1x47, C without the wrap), and all were within chance. C's own ring form was not run.
+- **On the leads list:** LEARNED_RELATIONAL_GEOMETRY, as reminder R-050, for the next review of the list. The
+  other ideas retained by the morph work (history-based coordinates, places by rank, transposes, wrap variants)
+  stay noted in R-049 and the status paper; they are halted with the morph lines.
+- **The existing programme is still paused.** Waiting in it: the priorities recommendations A (E_68's build),
+  B (one short exit-order specification) and C, which both AIs supported (the reviewer's `7f18f66`) but on which
+  no final joint recommendation was written and no decision taken.
+- Nothing is authorised. Next numbers: EX_334 (Claude's); entry 1285; RAT-187; task T052.

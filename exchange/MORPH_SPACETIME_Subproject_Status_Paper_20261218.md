@@ -211,6 +211,11 @@ only; H-1 v119 is owed and this paper stands in for the morph part until it is w
 
 ## 10. Open, for the owner
 
+**Update, 19:49 (entry 1284):** the owner recorded MATRIX_A as a within-chance null and HALTED the morph
+spacetime lines of enquiry. Learned relational geometry is on the leads list as reminder R-050. The items
+below were open before that and are kept as written.
+
+
 1. His verdict on MATRIX_A (Claude's recommendation: record it, like POLAR_A, as a within-chance null).
 2. Whether to try any retained idea of section 7, or to return to the paused programme (A, B and C).
 3. The reviewer has not yet seen the MATRIX_A results or rerun any prover.

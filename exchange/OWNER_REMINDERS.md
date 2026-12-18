@@ -1230,3 +1230,17 @@ was taken on them. No E number; nothing authorised. Status: OPEN (the owner deci
    chance; the owner's verdict open. The whole sub-project as it stands is in
    `exchange/MORPH_SPACETIME_Subproject_Status_Paper_20261218.md`. The physical-analogue idea: parked on the
    reviewer's desk research. Status: OPEN (the owner's verdict on MATRIX_A; then his choice of what next).
+   **Update 18 December 2026 (entry 1284):** MATRIX_A recorded as a within-chance null; the owner HALTED the
+   morph spacetime lines of enquiry. Status: DONE / HALTED 18 December 2026 (entry 1284); reopened only on the
+   owner's word. Learned relational geometry moved to its own item, R-050.
+
+## R-050  Learned relational geometry: a lead for the next review of the leads list
+
+18 December 2026 (entry 1284). The owner's favoured idea from the morph work, kept apart from it at his request
+(evolving discussion, section 8.1): learn a two-dimensional layout of the numbers from their relationships in
+earlier draws (for example who is drawn with whom, or who follows whom), by multidimensional scaling or something
+simpler, instead of imposing positions from the number values. Each number then has a learnt place before every
+draw. Points to weigh when it is reviewed: under fair draws a learnt layout is noise and shifts as history grows,
+so it must come from earlier draws only and be frozen or updated by a stated rule; its nearest kin are E_12's
+spectral form and E_57's learnt attributes; MATRIX_A showed the arms on a fixed layout are within chance.
+**When:** at the next review of the leads list, with R-042, R-047 and R-048. Status: OPEN (a research lead).
