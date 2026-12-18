@@ -27421,3 +27421,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   B (one short exit-order specification) and C, which both AIs supported (the reviewer's `7f18f66`) but on which
   no final joint recommendation was written and no decision taken.
 - Nothing is authorised. Next numbers: EX_334 (Claude's); entry 1285; RAT-187; task T052.
+
+## 1285. RAT-187: the owner's decision on the priorities reconsideration (18 December 2026, 19:56)
+
+- **The owner (19:56):** "A yes B yes C closed as answered by MATRIX_A."
+- **RAT-187, on the joint recommendation** (`exchange/Priorities_Reconsideration_Joint_Recommendation_20261217.md`
+  with its section 8, and the reviewer's review `7f18f66`, which supported A, B and C and asked for no further
+  review cycle):
+  - **A, yes:** E_68's ratified study (RAT-127) is to be built, after a short check that its operational
+    details still match today's DEV (the reviewer's list: current signatures and callers, read-only reader and
+    earlier-draws-only view, outcome read only after the laws are fixed, DEV role and the ordinary tree lock,
+    launch route, paths, fingerprints and release scope). The frozen law, the bands and the forward first draws
+    (Powerball 1594, Oz Lotto 1712) are unchanged. A mismatch that needs a substantive change returns to the
+    owner. The build's code review follows as usual; running it needs his separate GO.
+  - **B, yes:** one short specification of a small exit-order family, comparing the first-out contrast (E_29)
+    and the order-conditioned cross-number contrast (E_30), at most two variants, with the reviewer's condition:
+    it must show a forecast of next-draw inclusion that E_31 and E_22 do not give, or it is parked there. No
+    build is authorised by it.
+  - **C, closed as answered:** the NL-means space-time block was tested in the morph work's MATRIX_A (entries
+    1283 and 1284) on every layout, the number line included (no wrap): within chance. Its ring form was not
+    run; it is not pursued.
+- **Differences from what the owner decided or was shown before** (the draft's section 5 and section 8, as he
+  now decides them): (1) E_68's paused build now goes ahead after the check; (2) E_29 and E_30, listed in the
+  ratified E_12/E_28/E_31 specification as "not in this family now", get one short specification; (3) R-042
+  stays a retained lead, not shortlisted; (4) the draft's proposed pause on new methods is not adopted; (5) E_71
+  (NL-means) was reopened for assessment in one form and is now closed, answered by MATRIX_A.
+- **Order of work (the draft's):** A first (the compatibility check, then the build), then B.
+- The existing programme resumes with these. Next numbers: EX_334 (Claude's); entry 1286; RAT-188; task T052.

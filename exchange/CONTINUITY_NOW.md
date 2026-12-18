@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 18 December 2026, 19:50 (entries 1116 to 1284: seven families released on 14 December; E_73 and
+**Last updated:** 18 December 2026, 19:56 (entries 1116 to 1285: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -97,8 +97,9 @@ four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 11
   centroid variant.** **MATRIX_A modelled (entry 1283): 99 arms on 12 layouts, within chance; the arms do see
   planted memory. You recorded it as a null and halted the morph lines (entry 1284); learned relational
   geometry is on the leads list as R-050. The whole sub-project is described in
-  `exchange/MORPH_SPACETIME_Subproject_Status_Paper_20261218.md` (read it first if a chat is lost).** A, B and
-  C wait.
+  `exchange/MORPH_SPACETIME_Subproject_Status_Paper_20261218.md` (read it first if a chat is lost).**
+  **Your decision on the priorities (RAT-187, entry 1285): A yes (E_68's build after the compatibility check),
+  B yes (one exit-order specification), C closed as answered by MATRIX_A. The programme resumes: A first.**
   Nothing is authorised.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
@@ -217,4 +218,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1285; RAT-187; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1286; RAT-188; task T052. The decision log's last entry is the authority.
