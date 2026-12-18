@@ -1208,3 +1208,17 @@ E number, date or GO assigned. Status: OPEN (a research lead).
 recency (42% to 50% of its variance fixed by them; it responds to fixed hot numbers and runaway frequency); the
 distinct part, the envelope beyond the lifetime surplus, is a narrow question. Unreviewed; no E number held.
 **Consider it in the priorities reconsideration** (with R-042 and R-047). Status: OPEN (a research lead).
+
+## R-049  Morph spacetime exploration (the owner's ideas of 18 December 2026) and its retained leads
+
+18 December 2026 (entry 1279). The owner paused the programme to explore MORPH_SPACETIME_POLAR_A and
+MORPH_SPACETIME_MATRIX_A (his name: MORPHED_SPACETIME_GEOMETRY_PROBABILITY_MAPS). The reviewer's papers:
+`exchange/Morph_Spacetime_Evolving_Discussion_20261218.md`, the subproject proposal, the proposed algorithms and
+the four-draw demonstration (`exchange/CHATGPT_WEB_TOOLS/morph_spacetime/`). Claude's assessment:
+`exchange/Claude_MORPHED_SPACETIME_GEOMETRY_PROBABILITY_MAPS_Assessment_20261218.md` (park POLAR_A's near/far
+plane and maps; try the morph idea on the number line first; invented draws only at first). **Leads the owner
+asked not to lose:** MATRIX_A (fixed matrix layouts); the HISTORICAL_STATE variation (coordinates from each
+number's own history); LEARNED_RELATIONAL_GEOMETRY (a learnt 2D layout of the numbers, his separate and
+favoured lead). **Also waiting behind the pause:** the priorities recommendations A (E_68's build), B (the
+exit-order specification) and C (the NL-means space-time block assessment), entries 1277 to 1279; no decision
+was taken on them. No E number; nothing authorised. Status: OPEN (the owner decides the next step).

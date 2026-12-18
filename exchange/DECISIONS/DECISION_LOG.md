@@ -27229,3 +27229,49 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - A lean, not a decision. Nothing is authorised. Next: the reviewer's answer on A, B and C; then the owner
   decides.
 - Next numbers: EX_334 (Claude's); entry 1279; RAT-187; task T052.
+
+## 1279. The programme paused; Claude's assessment of the morph spacetime proposal (18 December 2026, 14:25)
+
+- **The reviewer's answer to the joint priorities draft** (`7f18f66`,
+  `exchange/ChatGPT_Priorities_Reconsideration_Joint_Draft_Review_20261217.md`), brought by the owner at 09:20:
+  it supports A (E_68's build after a focused compatibility check), B (one short exit-order specification) and
+  the revised C (an assessment only of the NL-means space-time block, its preferred shape a 3 by 3 patch with
+  the centre's own history matched exactly). Claude read it and agreed. **No final joint recommendation was
+  written: the owner paused ("pause after examining this whilst I explore another related idea").** A, B and C
+  remain recommendations; nothing is decided or authorised.
+- **The owner paused the existing programme indefinitely (18 December)** to explore, with the reviewer, two
+  related ideas: MORPH_SPACETIME_POLAR_A and MORPH_SPACETIME_MATRIX_A, under his preferred name
+  MORPHED_SPACETIME_GEOMETRY_PROBABILITY_MAPS. The reviewer's papers (its commits through `8130628`):
+  `exchange/Morph_Spacetime_Evolving_Discussion_20261218.md`, the experimental subproject proposal v0.1, the
+  proposed algorithms v0.1, the assessment brief v0.2, and a four-invented-draw demonstration under
+  `exchange/CHATGPT_WEB_TOOLS/morph_spacetime/`.
+- **The owner asked for Claude's independent assessment and advice (14:00; "go" at 14:01, Fable).** Advice
+  only: no specification, code or implementation is authorised; no E number; no real draw.
+- **Claude's paper:** `exchange/Claude_MORPHED_SPACETIME_GEOMETRY_PROBABILITY_MAPS_Assessment_20261218.md`
+  (this commit). **Its evidence** (rule 1257): `exchange/CLAUDE_WEB_TOOLS/morph_spacetime/`
+  `scratch_morph_assessment.py` and `scratch_morph_assessment_output_20261218.txt`; invented draws only;
+  author-executed, not yet checked by the reviewer. The reviewer's demonstration was rerun: output identical
+  but for the Python version line; picture byte-identical.
+- **Its findings.** The mechanics are sound. Following a draw's points through time is a new kind of question
+  here. POLAR_A's near/far plane is blind to a draw's place on the number line (exact), and a hit needs the
+  exact number; the 47 maps restore it only faintly. Given the next draw's true points the maps returned 1.24
+  of 7 (chance 1.04); an exact decoder knowing the whole next shape would average 1.9. In an invented world
+  where nine in ten numbers step steadily, the polar arms scored 1.12 to 1.13 and a plain arm following the
+  sorted numbers along the line 4.12. Mature maps contain the target's own hills: 1.67 in-sample against 1.34
+  with them removed. The competitive matching is "closest pair first" (identical in every transition checked).
+- **Its advice.** A: park POLAR_A's near/far plane and maps, with the reason recorded (recommended). B: try the
+  morph idea where the number is kept, the number line first (MATRIX_A's 1-by-47 member), as a small standalone
+  experiment on invented draws first (recommended). C: the reviewer reruns the scratch first (recommended).
+  Training: valid as defined, but train on invented worlds, freeze, then one forward pass over real history; a
+  ten-draw holdout cannot decide (it needs 1.60 hits a draw for Z = 2); repeated passes only memorise; no saved
+  maps or snapshots (a 240-draw history rebuilds in well under a second). Six departures from the proposal are
+  listed in the paper's section 11.
+- **Retained, not assessed:** MATRIX_A, the HISTORICAL_STATE variation and LEARNED_RELATIONAL_GEOMETRY (the
+  paper's section 9). **Reminder R-049 added** so that none of this is lost.
+- **H-2 v114 recorded** (the reviewer's handover, ratified as committed under RAT-153):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v114_20261218.md` (commit `fbd01f6`; SHA-256
+  `3e1a43e1c1e1fb470a288b07ef48ce37fb7d273dcdf9ed6898a8ab64d4485f63`) and its introductory blurb beside it
+  (commit `eb09167`; SHA-256 `8caf51bb6db03fcfff8d280975dcdf6696efeb9b6408386a39aacb413c62c576`). H-2 v111 to
+  v113 (18 December) and v110 (entry 1276) are history.
+- Nothing is authorised. The owner and the reviewer consider the advice; the owner decides.
+- Next numbers: EX_334 (Claude's); entry 1280; RAT-187; task T052.

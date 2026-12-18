@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 17 December 2026, 21:53 (entries 1116 to 1278: seven families released on 14 December; E_73 and
+**Last updated:** 18 December 2026, 14:25 (entries 1116 to 1279: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -81,7 +81,12 @@ four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 11
   first (a GO to build), then one small family on the exit order (a GO for a short specification), then a pause
   on new methods until the report review; the barrel echo stays parked. **Your lean (entry 1278): A and B, and
   in place of the pause a new C: reopen NL-means (E_71) for assessment in one form, the space-time block, its
-  shape yet to be settled (the draft's section 8).** Next: the reviewer answers on A, B and C; then you decide.
+  shape yet to be settled (the draft's section 8).** The reviewer supports A, B and C (`7f18f66`). **You then
+  paused the whole programme indefinitely (18 December, entry 1279) to explore the morph spacetime ideas
+  (MORPHED_SPACETIME_GEOMETRY_PROBABILITY_MAPS; reminder R-049). Claude's assessment is in
+  (`exchange/Claude_MORPHED_SPACETIME_GEOMETRY_PROBABILITY_MAPS_Assessment_20261218.md`): park POLAR_A's
+  near/far plane and maps; try the morph idea on the number line first, invented draws only; the reviewer to
+  rerun Claude's scratch. Next: you and the reviewer consider it; you decide. A, B and C wait.
   Nothing is authorised.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
@@ -162,11 +167,11 @@ four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 11
   (SHA-256 `f9730f24fd0ab43645432da40b150aa0f7233b2bc3b42b2e3bf3dc29938d0e83`) and its blurb beside it
   (SHA-256 `b3679eb025ca86b668b6ebf390cb6e2e2e8f4713c35e5a717c3b4c8ba3a0c905`).
   H-1 v117 (entry 1255) and earlier are history.
-- **For the reviewer: H-2 v110, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1276; commit `e6f8f74`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v110_20261217.md`
-  (SHA-256 `2b4bb71f35d609016ee9f6e52039665308ae27d09e9d932f1d139c94c529efe1`) and its blurb beside it
-  (SHA-256 `25b43152b2fa65ae4bedac22c89c9bd9759a80a5e8bda1466d3b23f00f0c757b`). H-2 v109 (entry 1265) and earlier
+- **For the reviewer: H-2 v114, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1279; commit `fbd01f6`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v114_20261218.md`
+  (SHA-256 `3e1a43e1c1e1fb470a288b07ef48ce37fb7d273dcdf9ed6898a8ab64d4485f63`) and its blurb beside it
+  (SHA-256 `8caf51bb6db03fcfff8d280975dcdf6696efeb9b6408386a39aacb413c62c576`). H-2 v110 (entry 1276) and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
@@ -200,4 +205,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1279; RAT-187; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1280; RAT-187; task T052. The decision log's last entry is the authority.
