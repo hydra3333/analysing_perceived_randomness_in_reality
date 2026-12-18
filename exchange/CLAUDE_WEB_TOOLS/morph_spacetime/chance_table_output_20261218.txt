@@ -1,0 +1,22 @@
+Oz Lotto, one ticket of 7 numbers against 7 drawn from 47: 62,891,499 equally likely outcomes
+Main numbers matched (supplementaries aside):
+   0 matched:  29.64401 per cent   (1 draw in 3.4)
+   1 matched:  42.72224 per cent   (1 draw in 2.3)
+   2 matched:  21.97144 per cent   (1 draw in 4.6)
+   3 matched:   5.08598 per cent   (1 draw in 19.7)
+   4 matched:   0.54984 per cent   (1 draw in 181.9)
+   5 matched:   0.02604 per cent   (1 draw in 3,839.5)
+   6 matched:   0.00045 per cent   (1 draw in 224,612.5)
+   7 matched:   0.00000 per cent   (1 draw in 62,891,499.0)
+   average matched a draw: 1.0426 (= 49/47)
+Prize divisions (the project's rules; a ticket wins at most one, the highest it qualifies for):
+   division 1:   0.00000 per cent   (1 draw in 62,891,499.0)
+   division 2:   0.00003 per cent   (1 draw in 2,994,833.3)
+   division 3:   0.00041 per cent   (1 draw in 242,824.3)
+   division 4:   0.00381 per cent   (1 draw in 26,270.5)
+   division 5:   0.02224 per cent   (1 draw in 4,496.7)
+   division 6:   0.54984 per cent   (1 draw in 181.9)
+   division 7:   1.41048 per cent   (1 draw in 70.9)
+   any prize: 1.987 per cent (1 draw in 50.3); no prize: 98.013 per cent
+In 220 scored draws, chance expects about:
+   229 main matches in all; 4.4 draws with any prize; 1.2 division 6; 3.1 division 7; 0.06 of divisions 1 to 5 together
