@@ -1,0 +1,55 @@
+Output of prover_chain.py, 18 December 2026, on the owner's attached copy of the accepted OZLOTTO results
+file (argument: 200). SUGGESTIVE only: measures, no draw outcomes. Author-executed.
+
+Python 3.13.18, numpy 2.5.3. Oz Lotto draws read: 1474 to 1703 (230); the latest 10 left unread.
+Every number has a place from draw 37 on file; predictions scored: 190 (draws 1514 to 1703).
+
+1. Do the curves point at the right places? Mean squared miss a point (intersections paired afresh
+   with the actual next points; smaller is better):
+   STAY/A                      79.9
+   STAY/B                      79.9
+   LINE2/A                    241.3
+   LINE2/B                    194.1
+   LINE4/A                    103.3
+   LINE4/B                     93.1
+   SEVEN PLACES AT RANDOM      68.1
+
+2. Main numbers matched a draw, real draws, beside 200 invented fair histories.
+   Chance: mean 1.043; in 190 draws expect about 11 draws with 3 or more matched and 3.8 prize draws.
+   arm (curve/linking/naming)   mean  worst best  3+   prizes (division: draws)    invented fair      real, in
+                                                                                  mean +/- spread    spreads
+   STAY/A/KNOWN                1.174    0    4   15   6: 2, 7: 3                  1.040 +/- 0.063    +2.1
+   STAY/B/KNOWN                1.174    0    4   15   6: 2, 7: 3                  1.040 +/- 0.063    +2.1
+   LINE2/A/KNOWN               1.137    0    4   16   6: 1, 7: 8                  1.038 +/- 0.065    +1.5
+   LINE2/B/KNOWN               1.100    0    4   10   6: 1, 7: 4                  1.040 +/- 0.065    +0.9
+   LINE4/A/KNOWN               1.200    0    4   15   6: 3, 7: 4                  1.049 +/- 0.068    +2.2
+   LINE4/B/KNOWN               1.079    0    4   11   6: 2, 7: 5                  1.041 +/- 0.073    +0.5
+   STAY/A/MAPS                 1.011    0    4   12   6: 3, 7: 4                  1.052 +/- 0.067    -0.6
+   STAY/B/MAPS                 1.011    0    4   12   6: 3, 7: 4                  1.052 +/- 0.067    -0.6
+   LINE2/A/MAPS                1.079    0    4   13   6: 1, 7: 3                  1.043 +/- 0.062    +0.6
+   LINE2/B/MAPS                0.989    0    4    3   6: 1                        1.037 +/- 0.067    -0.7
+   LINE4/A/MAPS                1.142    0    4   16   6: 4, 7: 1                  1.047 +/- 0.063    +1.5
+   LINE4/B/MAPS                1.074    0    3   12   7: 3                        1.043 +/- 0.066    +0.5
+   FREQ                        1.074    0    4   15   6: 1, 7: 3                  1.041 +/- 0.060    +0.5
+   LAST                        1.074    0    5   12   5: 1, 6: 2, 7: 4            1.056 +/- 0.065    +0.3
+
+3. How the matches fell, real draws (draws with 0, 1, 2, 3, 4, 5+ matched); chance expects, in 190 draws:
+   chance                      56.3   81.2   41.7    9.7    1.0    0.1
+   STAY/A/KNOWN                  43     88     44     13      2      0
+   STAY/B/KNOWN                  43     88     44     13      2      0
+   LINE2/A/KNOWN                 47     87     40     15      1      0
+   LINE2/B/KNOWN                 50     82     48      9      1      0
+   LINE4/A/KNOWN                 45     80     50     12      3      0
+   LINE4/B/KNOWN                 55     78     46      9      2      0
+   STAY/A/MAPS                   60     83     35      9      3      0
+   STAY/B/MAPS                   60     83     35      9      3      0
+   LINE2/A/MAPS                  58     73     46     12      1      0
+   LINE2/B/MAPS                  56     84     47      2      1      0
+   LINE4/A/MAPS                  44     95     35     12      4      0
+   LINE4/B/MAPS                  54     80     44     12      0      0
+   FREQ                          58     76     41     14      1      0
+   LAST                          56     80     42      9      2      1
+
+14 arms were tried. In the invented fair histories the best arm of a history sat +1.5 spreads up
+on average (middle value), and at or above +2.5 in 8 per cent of histories.
+Done in 320 s.

@@ -27275,3 +27275,46 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   v113 (18 December) and v110 (entry 1276) are history.
 - Nothing is authorised. The owner and the reviewer consider the advice; the owner decides.
 - Next numbers: EX_334 (Claude's); entry 1280; RAT-187; task T052.
+
+## 1280. The owner's clarification session on the morph idea; provers on his Oz Lotto file (18 December 2026, 17:34)
+
+- **The owner paused replies to the reviewer (14:54)** while he clarified MORPH_SPACETIME_POLAR_A with Claude,
+  a step at a time. Claude's block of entry 1279 for the reviewer is not known to have been sent.
+- **Mechanics the owner settled:** coordinates come from the actual draw; each draw's actual points are linked
+  to the previous draw's actual points; curves are fitted through actual points only and read one draw ahead;
+  each intersection is named through the probability maps with bumping; **a prediction is scored against the
+  draw it predicted and used for nothing else**; the maps are updated only from actual numbers at their actual
+  places (never from anything predicted); the maps start flat and each actual draw is added once.
+- **Coordinate rules discussed.** (i) Positions in drawn order alone: every draw gives the same fixed points.
+  (ii) The owner's drawn-order rule: radius = value gap to the next number drawn (7th wraps to 1st); angle =
+  value gap to the opposite number in the drawn order (1st-7th, 2nd-6th, 3rd-5th); the 4th drawn takes its angle
+  from its own value. (iii) Angle = own value for all (keeps the number; not what the owner is after).
+  (iv) Claude's history-based rule: angle = draws since the number last appeared, radius = its previous wait;
+  every number has a place before the draw. **The owner: treat (ii) and (iv) as two separate experiments; stay
+  with (iv) unless a better rule is found; he notes (iv) uses timing information.** Noted for later: places by
+  rank among the 47 instead of raw waits (spreads the plane evenly).
+- **The owner supplied his copies of both accepted results files in the chat** (Powerball through 1596, Oz
+  Lotto through 1713) and asked for counts and provers on them. They are not committed. Everything worked out
+  from them is SUGGESTIVE; the provers leave the latest ten draws unread. Scripts and printed outputs are under
+  `exchange/CLAUDE_WEB_TOOLS/morph_spacetime/` (rule 1257); author-executed, not yet checked by the reviewer.
+- **What was found** (Oz Lotto main numbers, draws 1474 to 1703, unless said):
+  - `count_coverage.py`: every number of every barrel has been drawn; all had appeared twice by the 28th
+    (Powerball main), 88th (Powerball barrel) and 36th (Oz Lotto) draw on file; longest waits 39, 135, 39.
+  - `prover_map_evolution.py` (both rules): re-seeding the maps leaves every number's hills identical (to 1e-16)
+    and only halves the flat start's share; re-seeded maps name more numbers (1.53, and 2.23 under rule (ii))
+    but invented fair histories gain the same (1.49, 2.21): self-recognition, not skill. Maps alone, given the
+    true positions, name 1.12 of 7 (rule iv) and 1.22 (rule ii) against 1.04 blind; the known places of rule
+    (iv) name 6.29. Under rule (ii) the maps flatten slowly (9 to 17 per cent of the half-disk); under (iv) not.
+  - `sea_picture.py` and `sea_picture.png`: the overlay of all maps is not flat under either rule; under (ii)
+    its strong rim belongs to the end numbers (arithmetic); under (iv) half the plane is unused and the strong
+    islands are rare places one number once sat.
+  - `chance_table.py`: chance for one Oz Lotto ticket, from the project's division rules (mean 49/47; any prize
+    1 draw in 50).
+  - `prover_chain.py` (this commit; rule iv; two linkings, three curve rules, two ways of naming, two controls;
+    190 predictions; 200 invented fair histories): the curves' intersections miss the actual next points by
+    more than seven places picked at random (squared miss 80 to 241 against 68); mean matches 0.99 to 1.20,
+    worst 0, best 4 (5 once for "repeat the last draw"); the best arm sits +2.2 spreads above its fair mean,
+    where the best of 14 arms in a fair history sits +1.5 on average. Nothing is distinguishable from chance.
+- **The owner's lean (17:25):** after this report, to proceed to the companion MORPH_SPACETIME_MATRIX_A.
+- Nothing is authorised. No E number. The existing programme stays paused.
+- Next numbers: EX_334 (Claude's); entry 1281; RAT-187; task T052.
