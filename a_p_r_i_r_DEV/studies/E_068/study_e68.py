@@ -1,0 +1,560 @@
+"""E_68 study: the walk-forward program (the owner runs it in DEV with Run_Study_E68.bat).
+
+What this file is for
+    For each game asked for, it reads the accepted results once through the engine's own reader, walks forward
+    over every target from the game's 105th draw to the draw after the last on file, fixes the three crests' laws
+    from the earlier draws only (both routes, which must agree), reads the target's own draw only then, and keeps
+    the three wealths and their mixture for the past reading and the forward test apart. It writes one CSV and one
+    TXT report a game under results/studies/E_068/ of the DEV tree, never replacing an earlier report, checks
+    continuity with the latest earlier report first, and logs one line for every run.
+
+Which part of the specification it carries out
+    doc/Predictive_Randomness_E68_Study_Specification_v0_2.md (RAT-127): section 4 (the two readings, the forward
+    test's first draws, the bands), section 5 (where it runs, reading, determinism, writing, the order of work,
+    the continuity guard, the log), section 6 (the two routes compared before the outcome is read), section 8
+    (the program's refusals) and section 15's three clarifications. The compatibility check of entry 1286
+    (exchange/Claude_E68_Compatibility_Check_20261218.md) translated one retired command name.
+
+Which of the project's own modules it uses
+    collective_law_v1          the law, both routes, the wealths and bits (this study's own pure module)
+    research.tree_lock         enter_tree (the DEV tree, its settings and working folders), tree_lock (the tree's
+                               own lock, held for the whole run), check_real_folder (the output folders),
+                               LaunchRefused
+    research.settings          SettingsRefused
+    research.reader            results_on_file (the accepted results, read once a game), permitted_view (the
+                               draws before a target and nothing else), ResultsRefused, LedgerFault
+    research.scoring           read_outcome (the target's own draw, read only after its laws are fixed)
+    research.windows_text      windows_lines (every text file ends its lines CRLF)
+    _common.game_profiles      get_profile (the main barrel's lowest and highest numbers)
+
+What uses it
+    studies/E_068/Run_Study_E68.bat (the owner's launcher) and tests/test_research_study_E_068.py.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import stat
+import sys
+import textwrap
+from datetime import datetime
+from fractions import Fraction
+from pathlib import Path
+
+# This study's folder (<DEV>/studies/E_068) and the DEV tree it lies in.
+STUDY_FOLDER = Path(__file__).resolve().parent
+DEV_ROOT = STUDY_FOLDER.parents[1]
+# The folders Python imports from: the engine and the methods' common code of the DEV tree, and this study's folder.
+IMPORT_FOLDERS = (DEV_ROOT / 'src', DEV_ROOT / 'src' / 'methods', STUDY_FOLDER)
+for _folder in reversed(IMPORT_FOLDERS):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
+
+import collective_law_v1 as law                                          # noqa: E402  (after the path lines)
+from _common.game_profiles import get_profile                            # noqa: E402
+from research.reader import LedgerFault, ResultsRefused, permitted_view, results_on_file   # noqa: E402
+from research.scoring import read_outcome                                # noqa: E402
+from research.settings import SettingsRefused                            # noqa: E402
+from research.tree_lock import LaunchRefused, check_real_folder, enter_tree, tree_lock    # noqa: E402
+from research.windows_text import windows_lines                          # noqa: E402
+
+# The games, in the order the study runs them, and the word for both.
+GAMES = ('POWERBALL', 'OZLOTTO')
+BOTH = 'BOTH'
+# The forward test's first draws, fixed at ratification (RAT-127, section 15, Q1; kept by the owner, entry 1287).
+# Constants of the study: never inferred from a file and never given on a command line.
+FORWARD_FIRST_DRAWS = {'POWERBALL': 1594, 'OZLOTTO': 1712}
+# The ratified specification, as every report names it (section 5).
+SPECIFICATION = ('doc/Predictive_Randomness_E68_Study_Specification_v0_2.md (RAT-127, entry 610; '
+                 'candidate c5f1588)')
+SPECIFICATION_SHA256 = '4257a95f0b08e0ab9854684acaf914e44c88a58d9990f6cd4fecf4a4d59269b3'
+# The width the TXT report's paragraphs are wrapped to; their further lines begin with two spaces.
+REPORT_WIDTH = 116
+# The study's own files, whose SHA-256 every report records (section 5; section 15, clarification 3).
+STUDY_FILES = ('collective_law_v1.py', 'study_e68.py', 'Run_Study_E68.bat', 'README_E68_STUDY.md')
+# Where the study writes, from the tree root; the folders above it are checked too (section 5).
+OUTPUT_FOLDERS = ('results', 'results/studies', 'results/studies/E_068')
+# The study's log, one line a run (section 5).
+LOG_NAME = 'E68_STUDY_LOG.txt'
+# A new file is written under its name with this ending and renamed when whole (section 5).
+WRITING_SUFFIX = '.writing'
+# The names the permitted view stores for the study (section 5); they register no method.
+VIEW_METHOD_ID = 'E_68'
+VIEW_KIND = 'UNORDERED_SET'
+# What the lock file says holds it, for whoever finds it.
+LOCK_PURPOSE = 'E_68 study'
+# The earliest-first count of draws a game must have: 104 earlier draws and its first target.
+FEWEST_DRAWS = law.MINIMUM_EARLIER_DRAWS + 1
+# The readings' names, as the CSV gives them.
+PAST, FORWARD, NEXT = 'PAST', 'FORWARD', 'NEXT'
+# The CSV's columns (section 5): the draw, the reading, T, each crest's law, each crest's factor, the bits.
+CSV_COLUMNS = (['draw', 'reading', 'earlier_draws']
+               + [f'crest{crest}_{part}' for crest in law.CRESTS for part in ('step', 'zc', 'zs', 'floor', 'capped')]
+               + [f'crest{crest}_factor' for crest in law.CRESTS]
+               + [f'crest{crest}_bits' for crest in law.CRESTS] + ['mixture_bits', 'mixture_peak_bits'])
+# The columns of a line that are the frozen law (compared on an earlier report's NEXT line): draw, T, the laws.
+LAW_COLUMNS = [0, 2] + list(range(3, 3 + 5 * len(law.CRESTS)))
+# Exit codes: every game done or left as it was; refused before any game's work; a game not done.
+EXIT_DONE = 0
+EXIT_REFUSED = 2
+EXIT_GAME_NOT_DONE = 3
+# Windows' mark of a reparse point (a link or a junction) in a file's attributes.
+REPARSE_POINT = 0x400
+# The bands of section 4.4, by reading: under 10 bits, 10 to under 20, 20 or more.
+BANDS = {FORWARD: ('Did not reach the noting band.',
+                   'Worth noting; not a finding (anytime bound 1 in 1,024 for one game). The test goes on.',
+                   'Strong evidence against the fair law by this declared test (anytime bound 1 in 1,048,576 for '
+                   'one game), put to the owner.'),
+         PAST: ('Exploratory: did not reach the noting band.',
+                'Exploratory: reached the 10-bit band; warrants attention only.',
+                'Exploratory: reached the 20-bit band; warrants attention only; the forward test decides.')}
+NOTING_BITS, STRONG_BITS = 10, 20
+
+
+class GameRefused(Exception):
+    """A game's run cannot go on: its reason is logged and no report is written for it."""
+
+
+class GameUncertain(Exception):
+    """The continuity guard found the earlier record and this run disagree: CONTINUITY UNCERTAIN, for the owner."""
+
+
+class Reading:
+    """One reading's evidence (section 4.1): the three wealths and their mixture from 1, the draws it scored, the
+    mixture's peak and lowest with the draws they were first reached at (None: the start).
+
+    For example after one draw with factors (1/10, 19/10, 1/10): mixture 7/10, peak 1 at the start, lowest 7/10
+    at that draw."""
+
+    def __init__(self, name: str):
+        self.name = name
+        self.wealths = law.Wealths()
+        self.draws = []
+        self.peak, self.peak_draw = Fraction(1), None
+        self.lowest, self.lowest_draw = Fraction(1), None
+
+    def score(self, draw: int, factors: list) -> None:
+        """Multiply in one draw's three factors and keep the peak and the lowest (first reached)."""
+        self.wealths.multiply(factors)
+        self.draws.append(draw)
+        mixture = self.wealths.mixture()
+        if mixture > self.peak:
+            self.peak, self.peak_draw = mixture, draw
+        if mixture < self.lowest:
+            self.lowest, self.lowest_draw = mixture, draw
+
+    def bits_fields(self) -> list:
+        """The CSV's bits: each crest's, the mixture's and the mixture's peak, for example
+        ['0.926', '0.926', '0.926', '0.926', '0.926']."""
+        return ([law.bits_text(wealth) for wealth in self.wealths.by_crest]
+                + [law.bits_text(self.wealths.mixture()), law.bits_text(self.peak)])
+
+    def band(self) -> str:
+        """The band of section 4.4 for this reading's peak, decided on the exact fraction."""
+        texts = BANDS[self.name]
+        if law.reached(self.peak, STRONG_BITS):
+            return texts[2]
+        return texts[1] if law.reached(self.peak, NOTING_BITS) else texts[0]
+
+    def summary(self, first_forward: int) -> str:
+        """One plain paragraph for the TXT report, or EMPTY when the reading has no draw."""
+        title = ('PAST reading (exploratory; indicative)' if self.name == PAST
+                 else f'FORWARD test (declared first draw {first_forward})')
+        if not self.draws:
+            return f'{title}: EMPTY (no draw of this reading is on file).'
+        crests = ', '.join(law.bits_text(wealth) for wealth in self.wealths.by_crest)
+        return (f'{title}: draws {self.draws[0]} to {self.draws[-1]} ({len(self.draws)} scored). Mixture: final '
+                f'{law.bits_text(self.wealths.mixture())} bits; peak {law.bits_text(self.peak)} bits, first reached '
+                f'{where(self.peak_draw)}; lowest {law.bits_text(self.lowest)} bits, first reached '
+                f'{where(self.lowest_draw)}. Crests 1, 2, 3 final (description only): {crests} bits. Band: '
+                f'{self.band()}')
+
+
+def where(draw) -> str:
+    """'at draw 1300', or 'at the start' when the value was never passed."""
+    return 'at the start' if draw is None else f'at draw {draw}'
+
+
+def law_fields(laws) -> list:
+    """The CSV's law columns for the three crests: step, zc, zs, floor, capped (YES or NO) each."""
+    fields = []
+    for frozen in laws:
+        step, zc, zs, floor, capped = frozen.description()
+        fields += [str(step), str(zc), str(zs), str(floor), 'YES' if capped else 'NO']
+    return fields
+
+
+def fraction_text(value: Fraction) -> str:
+    """An exact fraction as the CSV gives it, for example '19/10' or '1/1'."""
+    return f'{value.numerator}/{value.denominator}'
+
+
+def laws_for_target(earlier_draws, low: int, high: int, counts_1: list, counts_2: list, target: int) -> list:
+    """Both routes' laws for the three crests; refuses (GameRefused) if any part differs (section 6).
+    Returns route 1's three FrozenLaws (equal to route 2's)."""
+    laws = []
+    for crest in law.CRESTS:
+        first = law.law_route_1(earlier_draws, low, high, crest, counts_1)
+        second = law.law_route_2(earlier_draws, low, high, crest, counts_2)
+        if not law.laws_agree(first, second, counts_1):
+            raise GameRefused(f'STOP: the two routes\' laws differ at draw {target}, crest {crest} '
+                              f'(route 1 {first.description()}, route 2 {second.description()}). Nothing is '
+                              f'written; this is a fault in the study\'s code, for Claude to find.')
+        laws.append(first)
+    return laws
+
+
+def factors_for_target(laws, observed, low: int, high: int, target: int) -> list:
+    """The three factors of the observed set by both routes; refuses (GameRefused) if they differ."""
+    factors = []
+    for frozen in laws:
+        first = law.factor_route_1(frozen, observed, low, high)
+        second = law.factor_route_2(frozen, observed, low, high)
+        if first != second:
+            raise GameRefused(f'STOP: the two routes\' factors differ at draw {target}, crest {frozen.crest} '
+                              f'({first} against {second}). Nothing is written.')
+        factors.append(first)
+    return factors
+
+
+class GameWork:
+    """A game's whole computed run, before anything is written: its CSV lines, readings, next laws and results.
+
+    game_id: for example 'POWERBALL'.  results: the engine's ResultsOnFile.  low, high: the main barrel.
+    lines: the CSV's data lines, oldest target first.  readings: {PAST: Reading, FORWARD: Reading}.
+    next_laws: the three FrozenLaws for the draw after the last on file.  first_forward: the declared first draw.
+    """
+
+    def __init__(self, game_id, results, low, high, lines, readings, next_laws, first_forward):
+        self.game_id, self.results, self.low, self.high = game_id, results, low, high
+        self.lines, self.readings, self.next_laws, self.first_forward = lines, readings, next_laws, first_forward
+
+
+def compute_game(tree_root: Path, game_id: str, first_forward: int | None = None) -> GameWork:
+    """Walk one game forward (sections 3 to 6), computing everything before anything is written.
+
+    tree_root: the DEV tree.  game_id: 'POWERBALL' or 'OZLOTTO'.  first_forward: the forward test's first draw;
+    None (always, outside the tests) gives the declared constant FORWARD_FIRST_DRAWS[game_id].
+    Returns the GameWork. Refuses (GameRefused): the reader refuses the results; fewer than 105 draws; the two
+    routes differ; the pure module refuses a draw.
+    """
+    first_forward = FORWARD_FIRST_DRAWS[game_id] if first_forward is None else first_forward
+    try:
+        results = results_on_file(Path(tree_root), game_id)
+    except (ResultsRefused, LedgerFault, ValueError, OSError) as refusal:
+        raise GameRefused(f'the accepted results could not be read: {refusal}') from refusal
+    count = results.last_draw - results.first_draw + 1
+    if count < FEWEST_DRAWS:
+        raise GameRefused(f'{count} draws are on file; the study needs at least {FEWEST_DRAWS} (104 earlier draws '
+                          f'and a first target).')
+    barrel = get_profile(game_id).barrels[0]
+    low, high = barrel.low, barrel.high
+    ring_size = high - low + 1
+    counts_1 = law.counts_route_1(ring_size, barrel.selected)
+    counts_2 = law.counts_route_2(ring_size, barrel.selected)
+    readings = {PAST: Reading(PAST), FORWARD: Reading(FORWARD)}
+    lines, next_laws = [], None
+    try:
+        for target in range(results.first_draw + law.MINIMUM_EARLIER_DRAWS, results.last_draw + 2):
+            view = permitted_view(results, method_id=VIEW_METHOD_ID, variant_id=law.STUDY_ID, target=target,
+                                  observation_view=VIEW_KIND, include_dates=False)
+            earlier = [[int(number) for number in row] for row in view.main]
+            laws = laws_for_target(earlier, low, high, counts_1, counts_2, target)
+            reading = readings[FORWARD if target >= first_forward else PAST]
+            if target > results.last_draw:
+                next_laws = laws
+                factor_fields = [''] * len(law.CRESTS)
+                name = NEXT
+            else:
+                observed = list(read_outcome(results, target)['MAIN'])
+                factors = factors_for_target(laws, observed, low, high, target)
+                reading.score(target, factors)
+                factor_fields = [fraction_text(factor) for factor in factors]
+                name = reading.name
+            lines.append(','.join([str(target), name, str(len(earlier))] + law_fields(laws) + factor_fields
+                                  + reading.bits_fields()))
+    except (law.StudyRefused, ResultsRefused, ValueError) as refusal:
+        raise GameRefused(f'the calculation refused: {refusal}') from refusal
+    return GameWork(game_id, results, low, high, lines, readings, next_laws, first_forward)
+
+
+def file_sha256(path: Path) -> str:
+    """The SHA-256 of a file's bytes, for example '4257a95f...'."""
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def identity_lines() -> list:
+    """The lines that tie a report to this study's identity (section 5; section 15, clarification 3): the study
+    ID, the specification, the frozen table and each study file's SHA-256."""
+    lines = [f'Study ID: {law.STUDY_ID}', f'Specification: {SPECIFICATION}',
+             f'Specification SHA-256: {SPECIFICATION_SHA256}', f'Frozen cosine table SHA-256: {law.cosine_digest()}']
+    for name in STUDY_FILES:
+        path = STUDY_FOLDER / name
+        lines.append(f'Study file {name} SHA-256: {file_sha256(path) if path.is_file() else "MISSING"}')
+    return lines
+
+
+def report_names(game_id: str, last_draw: int) -> tuple:
+    """The two reports' file names, for example ('E68_STUDY_POWERBALL_to_1596.csv', '..._to_1596.txt')."""
+    stem = f'E68_STUDY_{game_id}_to_{last_draw}'
+    return f'{stem}.csv', f'{stem}.txt'
+
+
+def csv_bytes(work: GameWork) -> bytes:
+    """The CSV report's bytes: a header line and one line a target, ASCII, every line ending CRLF."""
+    return windows_lines('\n'.join([','.join(CSV_COLUMNS)] + work.lines) + '\n').encode('ascii')
+
+
+def txt_bytes(work: GameWork, csv_name: str, csv_digest: str) -> bytes:
+    """The TXT report's bytes (section 5): identity, the results read, the CSV's digest, each reading's summary
+    with its band, and the laws fixed for the draw after the last on file. ASCII, every line ending CRLF."""
+    results = work.results
+    next_draw = results.last_draw + 1
+    lines = [f'E_68 study report: {work.game_id}, main barrel {work.low} to {work.high}, through draw '
+             f'{results.last_draw}', ''] + identity_lines() + [
+        f'Forward test\'s first draw (declared at ratification): {work.first_forward}',
+        f'Results file SHA-256: {results.sha256}',
+        f'Results file ledger version and draws: {results.version}; {results.first_draw} to {results.last_draw}',
+        f'Last draw read: {results.last_draw}',
+        f'CSV report: {csv_name}',
+        f'CSV SHA-256: {csv_digest}',
+        '']
+    lines += paragraph(
+        'How to read it: every scored line was computed after its draw, from the frozen specification; no forecast '
+        'file made before a draw is claimed. NEXT is the next draw not on file, which need not be a draw not yet '
+        'drawn; it is an unscored law and the next report\'s continuity anchor. DEV\'s accepted results are as '
+        'current as the owner\'s last data copy into DEV (Copy_From_Backup.bat <a PROD or QA backup> <DEV> data).')
+    lines += [''] + paragraph(work.readings[PAST].summary(work.first_forward))
+    lines += [''] + paragraph(work.readings[FORWARD].summary(work.first_forward))
+    lines += ['', f'The laws fixed for draw {next_draw}, the next draw not on file (not scored):']
+    for frozen in work.next_laws:
+        step, zc, zs, floor, capped = frozen.description()
+        lines.append(f'  crest {frozen.crest}: step {step}, zc {zc}, zs {zs}, floor {floor}, capped '
+                     f'{"YES" if capped else "NO"}')
+    lines += [''] + paragraph('Neither reading is a probability that draws are fair, a p-value of the wave model or '
+                              'proof of a wave. The study never names a ticket.')
+    return windows_lines('\n'.join(lines) + '\n').encode('ascii')
+
+
+def paragraph(text: str) -> list:
+    """A paragraph of the TXT report as lines of at most REPORT_WIDTH characters, the further ones indented by two
+    spaces (so that no further line can be read as one of the report's 'name: value' lines)."""
+    return textwrap.wrap(text, REPORT_WIDTH, subsequent_indent='  ', break_long_words=False, break_on_hyphens=False)
+
+
+def is_link(path: Path) -> bool:
+    """True if a name is a link, a junction or another reparse point (never followed)."""
+    try:
+        status = os.lstat(path)
+    except FileNotFoundError:
+        return False
+    return stat.S_ISLNK(status.st_mode) or bool(getattr(status, 'st_file_attributes', 0) & REPARSE_POINT)
+
+
+def check_file_name(path: Path) -> None:
+    """Refuse (LaunchRefused) a name in the output folder that is a link, or exists and is not an ordinary file."""
+    if is_link(path):
+        raise LaunchRefused(f'{path} is a link or a junction; the study follows none. Remove it (it is not the '
+                            f'study\'s) and run the study again.')
+    if path.exists() and not path.is_file():
+        raise LaunchRefused(f'{path} exists and is not an ordinary file. Move it away and run the study again.')
+
+
+def prepare_output_folder(tree_root: Path) -> Path:
+    """Check the output folders and the log's name (section 15, clarification 2), make the folders that are
+    missing, and return the study's output folder. Called with the tree's lock held. Refuses (LaunchRefused) as
+    check_real_folder and check_file_name do; nothing has been written when it refuses."""
+    for relative in OUTPUT_FOLDERS:
+        check_real_folder(tree_root, relative)
+    folder = Path(tree_root).joinpath(*OUTPUT_FOLDERS[-1].split('/'))
+    folder.mkdir(parents=True, exist_ok=True)
+    for relative in OUTPUT_FOLDERS:
+        check_real_folder(tree_root, relative)
+    check_file_name(folder / LOG_NAME)
+    return folder
+
+
+def read_report_identity(txt_path: Path) -> dict:
+    """The fields an earlier TXT report records, by the start of their lines: 'Study ID', 'Specification', the
+    table and each study file's SHA-256, 'Last draw read', 'CSV SHA-256'. Returns {line start: rest}."""
+    fields = {}
+    for line in txt_path.read_bytes().decode('ascii', errors='replace').splitlines():
+        if ': ' in line and not line.startswith(' '):
+            start, rest = line.split(': ', 1)
+            fields.setdefault(start, rest)
+    return fields
+
+
+def earlier_reports(folder: Path, game_id: str) -> tuple:
+    """The game's earlier reports a successful run made: both files present, ordinary files, and the CSV's
+    recorded digest equal to the CSV (section 15, clarification 3). Returns (sorted list of (last draw, csv path,
+    txt path, fields), notes on incomplete ones), for example ([(1595, ..., ..., {...})], [])."""
+    prefix = f'E68_STUDY_{game_id}_to_'
+    found, notes = [], []
+    for txt_path in sorted(folder.glob(f'{prefix}*.txt')):
+        last_text = txt_path.name[len(prefix):-len('.txt')]
+        if not last_text.isdigit():
+            continue
+        csv_path = txt_path.with_suffix('.csv')
+        check_file_name(txt_path)
+        check_file_name(csv_path)
+        fields = read_report_identity(txt_path)
+        if not csv_path.is_file() or fields.get('CSV SHA-256') != file_sha256(csv_path):
+            notes.append(f'{txt_path.name}: its CSV is missing or does not match its recorded digest; not counted '
+                         f'as an earlier record')
+            continue
+        found.append((int(last_text), csv_path, txt_path, fields))
+    for csv_path in sorted(folder.glob(f'{prefix}*.csv')):
+        check_file_name(csv_path)
+        if not csv_path.with_suffix('.txt').is_file():
+            notes.append(f'{csv_path.name}: its TXT report is missing; not counted as an earlier record')
+    return sorted(found), notes
+
+
+def check_continuity(work: GameWork, latest) -> None:
+    """The continuity guard (section 5, S68-C04; section 15, clarification 3) against the latest earlier report.
+
+    latest: (last draw, csv path, txt path, fields) or None. Refuses (GameUncertain) when its identity is not this
+    run's, the accepted results now end before its last draw, or any of its lines differs from this run's (its
+    NEXT line: in the law's part only)."""
+    if latest is None:
+        return
+    last_draw, csv_path, txt_path, fields = latest
+    if last_draw > work.results.last_draw:
+        raise GameUncertain(f'the accepted results now end at draw {work.results.last_draw}, before the earlier '
+                            f'report {txt_path.name}')
+    for line in identity_lines():
+        start, rest = line.split(': ', 1)
+        if fields.get(start) != rest:
+            raise GameUncertain(f'{txt_path.name} records "{start}: {fields.get(start)}", this run "{rest}"; a '
+                                f'changed study is not certified silently (the owner reviews it)')
+    mine = {line.split(',', 1)[0]: line for line in work.lines}
+    earlier_lines = csv_path.read_bytes().decode('ascii', errors='replace').splitlines()
+    if not earlier_lines or earlier_lines[0] != ','.join(CSV_COLUMNS):
+        raise GameUncertain(f'{csv_path.name} has another header line than this run')
+    for line in earlier_lines[1:]:
+        draw = line.split(',', 1)[0]
+        if draw not in mine:
+            raise GameUncertain(f'{csv_path.name} holds draw {draw}, which this run does not')
+        if line.split(',')[1] == NEXT:
+            old, new = line.split(','), mine[draw].split(',')
+            if [old[i] for i in LAW_COLUMNS] != [new[i] for i in LAW_COLUMNS]:
+                raise GameUncertain(f'{csv_path.name}: the law it fixed for draw {draw} is not the law this run '
+                                    f'used')
+        elif line != mine[draw]:
+            raise GameUncertain(f'{csv_path.name}: its line for draw {draw} differs from this run\'s')
+
+
+def write_new_file(path: Path, data: bytes) -> None:
+    """Write a new file under a temporary name ending .writing and rename it when whole (section 5)."""
+    temporary = path.with_name(path.name + WRITING_SUFFIX)
+    with open(temporary, 'xb') as handle:
+        handle.write(data)
+    os.rename(temporary, path)
+
+
+def write_reports(folder: Path, work: GameWork) -> tuple:
+    """The order of work of section 5 for one game, after everything is computed: refuse a leftover .writing file
+    or an existing report with other bytes; check continuity against the latest earlier report (so that results
+    that now end before it are CONTINUITY UNCERTAIN even when this run's reports exist); leave identical reports;
+    write what is missing.
+
+    Returns (status, notes), status 'DONE' or 'LEFT AS IS'. Refuses (GameRefused, GameUncertain)."""
+    csv_name, txt_name = report_names(work.game_id, work.results.last_draw)
+    leftovers = sorted(path.name for path in folder.glob(f'E68_STUDY_{work.game_id}_to_*{WRITING_SUFFIX}'))
+    if leftovers:
+        raise GameRefused(f'{leftovers[0]} is left from an earlier fault; look at it, remove it, and run again')
+    new_csv = csv_bytes(work)
+    new_txt = txt_bytes(work, csv_name, hashlib.sha256(new_csv).hexdigest())
+    planned = ((folder / csv_name, new_csv), (folder / txt_name, new_txt))
+    for path, data in planned:
+        check_file_name(path)
+        if path.exists() and path.read_bytes() != data:
+            raise GameRefused(f'{path.name} exists with other bytes; it is kept and nothing is written')
+    reports, notes = earlier_reports(folder, work.game_id)
+    check_continuity(work, reports[-1] if reports else None)
+    if all(path.exists() for path, _ in planned):
+        return 'LEFT AS IS', notes
+    for path, data in planned:
+        if not path.exists():
+            write_new_file(path, data)
+    return 'DONE', notes
+
+
+def run_game(tree_root: Path, folder: Path, game_id: str) -> tuple:
+    """Compute one game and write its reports. Returns (status, last draw or None, text): status 'DONE',
+    'LEFT AS IS', 'REFUSED' or 'CONTINUITY UNCERTAIN'; text the reason or the notes, for the log and console."""
+    if law.cosine_digest() != law.COSINE_SHA256:
+        return 'REFUSED', None, 'the frozen table\'s SHA-256 is not the pinned one; the study\'s file is damaged'
+    try:
+        work = compute_game(tree_root, game_id)
+    except GameRefused as refusal:
+        return 'REFUSED', None, str(refusal)
+    try:
+        status, notes = write_reports(folder, work)
+    except GameRefused as refusal:
+        return 'REFUSED', work.results.last_draw, str(refusal)
+    except GameUncertain as doubt:
+        return 'CONTINUITY UNCERTAIN', work.results.last_draw, f'{doubt}; no report written, earlier ones kept'
+    except LaunchRefused as refusal:
+        return 'REFUSED', work.results.last_draw, str(refusal)
+    return status, work.results.last_draw, '; '.join(notes)
+
+
+def append_log(folder: Path, line: str) -> None:
+    """Add one line to the study's log, ASCII, ending CRLF; the log's name was checked under the lock."""
+    check_file_name(folder / LOG_NAME)
+    with open(folder / LOG_NAME, 'ab') as handle:
+        handle.write(windows_lines(line.encode('ascii', errors='replace').decode('ascii') + '\n').encode('ascii'))
+
+
+def games_asked(arguments: list) -> list:
+    """The games the command line asks for: POWERBALL, OZLOTTO or BOTH (the default). Refuses (ValueError)."""
+    if not arguments:
+        return list(GAMES)
+    if len(arguments) == 1 and arguments[0].upper() in GAMES + (BOTH,):
+        word = arguments[0].upper()
+        return list(GAMES) if word == BOTH else [word]
+    raise ValueError(f'the study takes one word, POWERBALL, OZLOTTO or BOTH (the default), not '
+                     f'{" ".join(arguments)!r}. For example: Run_Study_E68.bat BOTH')
+
+
+def main(arguments: list, tree_folder: Path = DEV_ROOT) -> int:
+    """Run the study (section 5). arguments: the words after the launcher, for example ['BOTH']. tree_folder: the
+    DEV tree (the tests give a fixture tree). Returns the exit code: 0 every game done or left as it was, 2
+    refused before any game's work (the words, the tree, the lock or an unsafe output path: console only, no log
+    line, nothing written but the lock while it was held), 3 a game refused or its continuity uncertain.
+    """
+    try:
+        games = games_asked(arguments)
+        settings = enter_tree(Path(tree_folder), must_be='DEV')
+    except (ValueError, SettingsRefused, LaunchRefused) as refusal:
+        print(f'E_68 study REFUSED: {refusal}', file=sys.stderr)
+        return EXIT_REFUSED
+    when = datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')
+    print(f'E_68 study ({law.STUDY_ID}) in the {settings.role} tree {settings.tree_root}: {", ".join(games)}.')
+    try:
+        with tree_lock(settings.tree_root, LOCK_PURPOSE, when):
+            folder = prepare_output_folder(settings.tree_root)
+            print(f'Reports go to {folder}.')
+            outcomes = []
+            for game_id in games:
+                print(f'{game_id}: walking forward (both routes at every target; this can take some minutes).')
+                status, last_draw, text = run_game(settings.tree_root, folder, game_id)
+                outcomes.append((game_id, status, last_draw, text))
+                print(f'{game_id}: {status}' + (f' (to draw {last_draw})' if last_draw else '')
+                      + (f': {text}' if text else ''))
+            append_log(folder, ' | '.join([when, law.STUDY_ID, 'asked ' + ' '.join(games)] + [
+                f'{game_id} to {last_draw if last_draw else "-"}: {status}' + (f': {text}' if text else '')
+                for game_id, status, last_draw, text in outcomes]))
+    except LaunchRefused as refusal:
+        print(f'E_68 study REFUSED: {refusal}', file=sys.stderr)
+        return EXIT_REFUSED
+    done = all(status in ('DONE', 'LEFT AS IS') for _, status, _, _ in outcomes)
+    print('E_68 study finished: ' + ('every game done or left as it was.' if done else
+                                     'a game was refused or its continuity is uncertain; see above and the log.'))
+    return EXIT_DONE if done else EXIT_GAME_NOT_DONE
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

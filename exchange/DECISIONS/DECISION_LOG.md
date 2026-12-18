@@ -27499,3 +27499,44 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   history.
 - Item 2, E_68's build, follows (Opus).
 - Next numbers: EX_334 (Claude's); entry 1289; RAT-188; task T052.
+
+## 1289. E_68 study built in DEV (RAT-127; coding practices met) (18 December 2026, 23:22)
+
+- **The owner's "go for 2" (23:00): E_68's build, done (Opus).** From the ratified specification
+  `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md` (RAT-127) as checked at entry 1286. New files, all
+  under `a_p_r_i_r_DEV/` (UTF-8, no BOM, no NUL, CRLF; SHA-256):
+  - `studies/E_068/collective_law_v1.py`, the pure law, both routes, wealths and bits:
+    `34ba1e039e5d815df3610612753a5f2e532fc9a184f22fa5dfffd08a7c4e0adc`
+  - `studies/E_068/study_e68.py`, the walk-forward program:
+    `17cf92aa3baeda74693ab3e0088842c6476ec53ed6eb0ead3f01eff4fbf0c1bf`
+  - `studies/E_068/Run_Study_E68.bat`, the launcher (DEV's Python, `-I -B`; POWERBALL, OZLOTTO or BOTH):
+    `e33911f634b60d9e3e613932a6e29bc768bc3883a2785e7b72deb3432b4671b7`
+  - `studies/E_068/README_E68_STUDY.md`, how to run and read it:
+    `8af966f5e34121ad793698b4435c94051977e5711b091468283a9fb90c47c534`
+  - `tests/test_research_study_E_068.py`, 43 tests:
+    `087da106f246b9442d9297c0368f00b01a37c2628e7470b67fd9488633ff3f20`
+- **Checks executed (script and output in `exchange/CLAUDE_WEB_TOOLS/e68_build/`).** The study's 43 tests pass in
+  about 22 seconds: every known answer of section 7 in both routes; the counts against listing every set on every
+  ring of 2 to 13; the law against listing every set on rings of 9, 11 and 12 (sums to exactly 1, fair mean of the
+  factor exactly 1, factors within 1/19 and 19); the table's SHA-256 and equality with `wave_fit_v1` and E_61's
+  place; the tie rule, step 256 once, step 0, the bands' ends, a threshold reached exactly; every refusal of
+  section 8; the program on invented trees (determinism byte for byte, LEFT AS IS, the PAST/FORWARD split and
+  restart, EMPTY, NEXT with no outcome read, earlier draws only, the continuity guard, a held lock, linked folders
+  and files, nothing written outside its folder); every planted fault of section 9.1, each one named replacement
+  in a copy of the study's own source, caught; the invented worlds (seed 3): a planted wave 47.146 bits, the same
+  draws scrambled 0.254, a fair world 2.524. An end-to-end run on an invented tree at the real files' lengths took
+  about 46 seconds for both games on the cloud machine.
+- **The whole DEV suite was not run:** nothing shared changed. `studies\` is a new folder beside `src\`, `deploy\`
+  and `tests\`; the one new test file uses the fixtures unchanged; no fingerprint moves (section 10); no existing
+  file was edited.
+- **Differences from what the owner decided or was shown (one line each; none changes the science):**
+  1. Exit codes: 0 every game done or left as it was; 2 refused before any game's work; 3 a game refused or
+     CONTINUITY UNCERTAIN (the specification names no codes).
+  2. The README is one of the four study files whose SHA-256 each report records, so a README edit alone makes the
+     next run CONTINUITY UNCERTAIN until the owner moves the old reports aside (the README says how).
+  3. A rerun recomputes the whole game (about a minute) before it decides LEFT AS IS (section 5's order of work).
+  4. The continuity guard runs before LEFT AS IS, so results that now end before a later report are reported even
+     when this run's own reports already exist.
+- **Next:** the reviewer's code review of this commit (the owner relays when he asks for the blurb). Running it in
+  DEV needs the owner's separate GO. Then B (the exit-order specification, Fable).
+- Next numbers: EX_334 (Claude's); entry 1290; RAT-188; task T052.

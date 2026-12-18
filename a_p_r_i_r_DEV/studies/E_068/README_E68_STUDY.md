@@ -1,0 +1,123 @@
+# The E_68 study: the collective two-wave law on the ring of the numbers
+
+The study of `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md` (ratified, RAT-127, decision log entry
+610). Study ID `E68_RING_TOTAL_PHASE_STUDY_V1`. This README is the study's documentation until the operations
+manual's next refresh corrects its catalogue line for E_68 (specification section 10).
+
+It is a **study, not a method**: it makes no forecast record, no score, no ranking report and no installable flag.
+It is not installed in QA or PROD by any command, and no fingerprint covers `studies\`.
+
+## What it asks
+
+Each draw's seven main numbers have a **total place** on the ring of the barrel's numbers: the sum of their ring
+positions (number minus the lowest number), counted round the ring. The study asks whether the total place moves
+round the ring in a steady rhythm from draw to draw. At every draw it fits, from the earlier draws only, a wave of
+one, two or three crests round the ring (three bets), and lets each bet stake on the next total place. A fair game
+makes every bet lose, on average. The evidence is the fixed equal mixture of the three bets' wealths, in bits.
+
+## How to run it (the project owner only; only in DEV)
+
+From a Command Prompt, in the DEV tree's `studies\E_068\` folder:
+
+    Run_Study_E68.bat BOTH          (or POWERBALL, or OZLOTTO; BOTH is the default)
+
+It uses DEV's own Python (`.venv`, `-I -B`); nothing is installed. It refuses any tree but DEV. It takes DEV's
+ordinary lock (`records\TREE.lock`) for the whole run, so it never runs beside a research job, a copy, a restore
+or another study run, and refuses if the lock is held. It takes about a minute a game: it works out every target's
+three laws twice, by two independent routes, which must agree before the target's draw is read.
+
+The local runner never runs it (no task file names it).
+
+**DEV's results are as current as the last data copy into DEV**:
+`Copy_From_Backup.bat <a PROD or QA backup> <the DEV tree> data` replaces DEV's `source_data` and
+`results\research` and leaves `results\studies` alone. The report names the last draw it read.
+
+## What it reads and writes
+
+It reads each game's accepted results once, through the engine's own reader, and for each target only the draws
+before it (the engine's permitted view), then that target's own draw once its laws are fixed. No date is used: the
+draw number is the only time axis.
+
+It writes only under `results\studies\E_068\` of the DEV tree:
+
+- `E68_STUDY_<GAME>_to_<last draw>.csv`: one line a target, from the game's 105th draw to the draw after the last on
+  file: the draw; the reading (`PAST`, `FORWARD`, or `NEXT` for the unscored draw after the last on file); the
+  number of earlier draws; each crest's law (`step`, `zc`, `zs`, `floor`, `capped`); each crest's factor as an
+  exact fraction (empty on `NEXT`); each crest's bits, the mixture's bits and the mixture's peak so far.
+- `E68_STUDY_<GAME>_to_<last draw>.txt`: the study's identity (study ID, specification, the frozen table's and the
+  study files' SHA-256), the results file read, the CSV's SHA-256, the two readings' summaries with their bands,
+  and the laws fixed for the draw after the last on file.
+- `E68_STUDY_LOG.txt`: one line for every run that got as far as holding the lock: the time of day, the games asked
+  for, each game's last draw and its status (`DONE`, `LEFT AS IS`, `REFUSED` with the reason,
+  `CONTINUITY UNCERTAIN`).
+
+Reports for different last draws are kept side by side and never replaced. A run with the same results and code
+makes the same CSV and TXT, byte for byte; if both already exist it leaves them (`LEFT AS IS`).
+
+## How to read it
+
+- **The past reading** (draws from the 105th to the draw before the forward test's first): exploratory and
+  indicative only. The study was designed after these draws existed, so no error bound is claimed for it.
+- **The forward test** (from Powerball draw 1594 and Oz Lotto draw 1712, fixed at ratification; the wealths start
+  again at 1 there): its bound holds. Under fair draws, the chance that one game's mixture ever reaches 2^b is at
+  most 2^-b. `EMPTY` while no forward draw is on file.
+- **Each game on its own**; the games are never pooled.
+- **The bands**, from the mixture's peak:
+
+| Peak | The forward test says | The past reading says |
+|---|---|---|
+| Under 10 bits | Did not reach the noting band. | Exploratory: did not reach the noting band. |
+| 10 bits, under 20 | Worth noting; not a finding (1 in 1,024 for one game). The test goes on. | Exploratory: reached the 10-bit band; warrants attention only. |
+| 20 bits or more | Strong evidence against the fair law by this declared test (1 in 1,048,576 for one game), put to the owner. | Exploratory: reached the 20-bit band; warrants attention only; the forward test decides. |
+
+Neither reading is a probability that draws are fair, a p-value of the wave model or proof of a wave. A negative
+reading is the bets' loss, not evidence of fairness. The three crests' own figures are description only. The study
+never names a ticket.
+
+- **NEXT** is the next draw not on file, which need not be a draw not yet drawn. It is a genuine
+  before-the-draw forecast only when the owner establishes that it was made before that draw.
+
+## Exit codes and refusals
+
+- **0**: every game asked for was `DONE` or `LEFT AS IS`.
+- **2**: refused before any game's work: a wrong word on the command line, the tree is not DEV, its lock is held,
+  or an output folder or file is a link or not ordinary. The reason is printed; no log line is written and nothing
+  is written but the lock while it was held.
+- **3**: a game was `REFUSED` (its results could not be read; fewer than 105 draws; the two routes differed; the
+  frozen table is damaged; a report of that name exists with other bytes; a `.writing` file is left from an earlier
+  fault) or its continuity is uncertain. That game has no new report; the log line gives the reason.
+
+A STOP is a STOP: nothing is retried or worked round.
+
+## CONTINUITY UNCERTAIN, and what the owner does
+
+Before it writes, the study compares this run with the game's latest earlier report that a successful run made
+(its TXT and CSV both present, the CSV matching the digest the TXT records). The study's identity, the
+specification, the table and the study files' SHA-256 must be this run's; every CSV line of that report must equal
+this run's line for the same draw (its `NEXT` line: the law's part); and the results must not now end before it.
+Otherwise the study writes no report for that game and says `CONTINUITY UNCERTAIN`.
+
+- **Results that now end earlier** (for example after a restore): bring DEV's data up to date again, then run again.
+- **A changed study file** (any of this folder's four files, this README included): the old evidence path is not
+  silently certified. If the change is not scientific (a correction to wording, a message or this README), the owner
+  reviews that the scientific part is identical (the two routes, the constants, the readings and the CSV's lines),
+  then moves the game's earlier reports out of `results\studies\E_068\` into a folder of his choosing (kept, not
+  deleted) and runs the study again: it then has no earlier report to compare with and starts the record afresh from
+  the same draws, which must give the same lines. A substantive change to the law is a separately named study with
+  its own forward accounting; V1's record is kept.
+- **Lines that differ** with nothing changed: a fault, for Claude to find. Nothing is overwritten.
+
+## The record
+
+`exchange/E68_STUDY/E68_Study_Record.md` (add-only): the owner may commit a run's small TXT report, or paste its
+summary, and Claude writes the findings assessment by the bands, read by the reviewer. The CSV is never committed.
+
+## The files
+
+| File | What it is |
+|---|---|
+| `collective_law_v1.py` | the pure law and evidence module: both routes, its own frozen constants; reads no file |
+| `study_e68.py` | the walk-forward program |
+| `Run_Study_E68.bat` | its launcher |
+| `README_E68_STUDY.md` | this file |
+| `tests\test_research_study_E_068.py` (in the tree's `tests\`) | its tests |
