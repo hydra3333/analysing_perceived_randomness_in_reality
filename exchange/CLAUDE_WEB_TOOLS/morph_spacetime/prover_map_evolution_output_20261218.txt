@@ -1,0 +1,28 @@
+Output of prover_map_evolution.py, 18 December 2026, on the owner's attached copy of the accepted OZLOTTO
+results file (arguments: 47 500). SUGGESTIVE only: measures, no draw outcomes. Author-executed.
+
+Python 3.13.18, numpy 2.5.3. Draws read: 1474 to 1703 (230); the latest 10 on file left unread. 7 of 47.
+Settings (illustrative): cap 40, ring 10, hill width 1.5, flat start worth 1.0, frequency weight 0.25, fade 0.98;
+grid 4092 cells; scoring starts at draw 41 on file.
+
+1. Does re-seeding change the hills? (real draws)
+   hills a number by the end: 32.3 on average
+   largest difference between a number's hills, ONCE against RESEEDED: 2.54e-16 (0 = identical shape)
+   the flat start's share of a map: ONCE 3.1 per cent, RESEEDED 1.6 per cent
+   difference between the finished maps, ONCE against RESEEDED: 1.3 per cent of a map's mass, on average
+
+2. How much does a number's map change when it is drawn? (real draws; share of the map's mass moved)
+   ONCE     draw 46: 16; draw 91: 7; draw 136: 5; draw 181: 3; draw 226: 2 per cent
+   FADING   draw 46: 19; draw 91: 12; draw 136: 11; draw 181: 10; draw 226: 9 per cent
+
+3. Can the maps name the numbers at their true positions? Mean numbers right of 7 a draw (190 draws scored).
+   Any 7 numbers picked without knowledge average 1.043. Invented: 500 fair histories.
+   ONCE     real 1.121; invented fair mean 1.050, spread 0.063; real sits +1.1 spreads from the invented mean
+   RESEEDED real 1.526; invented fair mean 1.487, spread 0.070; real sits +0.6 spreads from the invented mean
+   FADING   real 0.989; invented fair mean 1.066, spread 0.069; real sits -1.1 spreads from the invented mean
+   (RESEEDED maps already hold the draw being named, on real and invented histories alike.)
+
+4. For comparison: each number is at a position known before the draw. Naming a true point by the
+   number that is known to be there gets 6.29 of 7 right (shared places split).
+
+Done in 77 s.
