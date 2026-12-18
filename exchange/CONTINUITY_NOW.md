@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 18 December 2026, 17:34 (entries 1116 to 1280: seven families released on 14 December; E_73 and
+**Last updated:** 18 December 2026, 17:40 (entries 1116 to 1281: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -91,7 +91,8 @@ four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 11
   rule); provers on your Oz Lotto file (suggestive; scripts and outputs in
   `exchange/CLAUDE_WEB_TOOLS/morph_spacetime/`) show re-seeding the maps does not train them, the maps alone
   name about 1.1 to 1.2 of 7, and the whole chain is indistinguishable from chance. Replies to the reviewer
-  are paused at your word. Your lean: MORPH_SPACETIME_MATRIX_A next.** A, B and C wait.
+  are paused at your word. Your lean: MORPH_SPACETIME_MATRIX_A next.** **Your NO to MORPH_SPACETIME_POLAR_A
+  (entry 1281): explored, a within-chance null; MATRIX_A and the other leads retained.** A, B and C wait.
   Nothing is authorised.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
@@ -210,4 +211,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1281; RAT-187; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1282; RAT-187; task T052. The decision log's last entry is the authority.

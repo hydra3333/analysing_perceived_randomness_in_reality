@@ -1222,3 +1222,7 @@ number's own history); LEARNED_RELATIONAL_GEOMETRY (a learnt 2D layout of the nu
 favoured lead). **Also waiting behind the pause:** the priorities recommendations A (E_68's build), B (the
 exit-order specification) and C (the NL-means space-time block assessment), entries 1277 to 1279; no decision
 was taken on them. No E number; nothing authorised. Status: OPEN (the owner decides the next step).
+   **Update 18 December 2026 (entries 1280 and 1281):** the owner clarified the idea step by step with Claude
+   (provers on his Oz Lotto file; all within chance) and then said **NO to MORPH_SPACETIME_POLAR_A**: explored,
+   a within-chance null. Still retained: MATRIX_A (his lean: next), HISTORICAL_STATE, LEARNED_RELATIONAL_GEOMETRY,
+   and places by rank among the numbers. Status: OPEN (MATRIX_A next, on the owner's word).

@@ -27318,3 +27318,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner's lean (17:25):** after this report, to proceed to the companion MORPH_SPACETIME_MATRIX_A.
 - Nothing is authorised. No E number. The existing programme stays paused.
 - Next numbers: EX_334 (Claude's); entry 1281; RAT-187; task T052.
+
+## 1281. The owner's NO to MORPH_SPACETIME_POLAR_A: explored, a within-chance null (18 December 2026, 17:40)
+
+- **The owner (17:40):** "let's call a NO to MORPH_SPACETIME_POLAR_A. Well worth exploring and getting
+  effectively the "within chance" null results !"
+- **Recorded as a null finding, not a discard of the morph idea.** The evidence: Claude's assessment (entry
+  1279) and the provers of entry 1280, all under `exchange/CLAUDE_WEB_TOOLS/morph_spacetime/` (suggestive;
+  author-executed; not yet checked by the reviewer). In short: the near/far plane cannot show a draw's place;
+  the maps name about 1.1 to 1.2 of 7 even at the true positions; re-seeding the maps does not train them; the
+  whole chain (both coordinate rules discussed, curves, linking, naming) is indistinguishable from chance.
+- **Retained, unchanged:** MORPH_SPACETIME_MATRIX_A (the owner's lean: next), the HISTORICAL_STATE coordinates,
+  LEARNED_RELATIONAL_GEOMETRY, and the idea of places by rank among the numbers (reminder R-049).
+- **The reviewer has not yet been told** of entries 1279 to 1281: replies to it are paused at the owner's word.
+- Nothing is authorised. No E number. The existing programme stays paused; A, B and C (entries 1277 to 1279)
+  wait.
+- Next numbers: EX_334 (Claude's); entry 1282; RAT-187; task T052.
