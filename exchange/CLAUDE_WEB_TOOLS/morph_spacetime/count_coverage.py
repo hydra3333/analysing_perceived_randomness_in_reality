@@ -22,6 +22,23 @@ def report(name, size, draws):
     print(f'   every number had appeared by draw {complete_at} (the {complete_at - draws[0][0] + 1}th draw on file)')
     print(f'   times drawn: fewest {low} (number {[j for j in range(1, size + 1) if count[j] == low]}),'
           f' most {high} (number {[j for j in count if count[j] == high]}), fair average {per:.1f}')
+    # Edge cases for coordinates taken from a number's own history (added for the owner's second question):
+    # age = draws since it last appeared; previous wait = the gap between its last two appearances.
+    seen, twice_at, longest = {j: [] for j in range(1, size + 1)}, None, 0
+    for index, (number, values) in enumerate(draws):
+        for j in values:
+            if seen[j]:
+                longest = max(longest, index - seen[j][-1])
+            seen[j].append(index)
+        if twice_at is None and all(len(v) >= 2 for v in seen.values()):
+            twice_at = index + 1
+    end = len(draws)
+    state = Counter((end - v[-1], v[-1] - v[-2]) for v in seen.values())
+    print(f'   every number had appeared twice by the {twice_at}th draw on file;'
+          f' longest wait between two appearances: {longest} draws')
+    print(f'   after the last draw: longest current absence {max(end - v[-1] for v in seen.values())} draws')
+    print(f'   after the last draw: the {size} numbers sit at {len(state)} distinct (age, previous wait) positions,'
+          f' at most {max(state.values())} sharing one')
 
 
 def rows(path):
