@@ -27807,3 +27807,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   owner's decision, each marked; how a study reaches QA and PROD; costs and order of work; eleven differences.
   **Put to the owner for his formal decision.** Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1304; RAT-188; task T052.
+
+## 1304. RAT-188: the owner ratifies the joint recommendation on E_68 in PROD; build GO on Opus (20 December, 00:55)
+
+- **The owner (00:55): "yes approved as rat-188, build on opus please".** **RAT-188** ratifies
+  `exchange/E68_In_PROD_Joint_Recommendation_20261220.md` (entry 1303) as committed: all thirteen items and its
+  eleven differences. In short: the studies run after every clean ordinary `Run_Research.bat` (help and non-clean
+  jobs skip them; the job's code kept); installs, copies and report-only runs unchanged; the studies live in the
+  reporting part (`src\reporting\studies\<study>\`); a new root command `Run_Studies.bat` holds the one list, one
+  line per study with its warning bound to it, REM to switch off, exit 0 or 1; each study keeps its own small BAT;
+  no status per study; E_68 runs in every tree, the 3900X PROD's reading the project's, the installed check first in
+  QA and PROD; plain-English lines; E_68's continuity identity narrowed to its two Python files (all four still
+  required); RAT-127's operational amendment to be recorded before first operational use; DEV's old reports moved
+  aside once; backups unchanged; the evidence of item 13 with one Windows check by a local-runner task.
+- **Build GO on Opus** (the reviewer extra vigilant). The one engine line (`Run_Studies.bat` in
+  `code_identity.LAUNCHER_FILES`) means DEV's proof and one recalculation per tree at the release, as accepted.
+  A PASS will authorise no run or release: each needs the owner's own word.
+- Next numbers: EX_334 (Claude's); entry 1305; RAT-189; task T052.
