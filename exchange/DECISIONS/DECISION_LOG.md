@@ -27583,3 +27583,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `b2686225...7bdff78`): the science is unchanged. About 49 s for both games.
 - **Next:** the reviewer's focused recheck (blurb on the owner's word). No DEV run is authorised.
 - Next numbers: EX_334 (Claude's); entry 1291; RAT-188; task T052.
+
+## 1291. E_68 corrected build: the reviewer's FINAL PASS; the first DEV run put to the owner (19 December 2026, 20:17)
+
+- **The reviewer's focused recheck of `656618eb` (owner relay 20:17):** FINAL PASS; E68B-C01 to C04 closed; no
+  E68B-C05; no further correction cycle (`exchange/ChatGPT_E68_Study_Build_Focused_Recheck_20261219.md`,
+  `57e7c63e`). It verified the five files' SHA-256 and text form and read the 52-test evidence and the unchanged
+  invented CSV digest; it ran nothing.
+- **Claude's read of it:** agreed. Its one clarification (C02) is right and asks for nothing: the guard compares
+  continuity of ordinary successful reports (every scored line byte for byte, the NEXT line's law part); it is
+  not a tamper-proof ledger, and an earlier NEXT line's factor and evidence fields cannot be compared as a whole
+  row once that draw is scored. No change is needed, and building more would be over-engineering.
+- **Put to the owner: his separate GO for the first real DEV run** (only the owner runs it; no install, release,
+  flag or production change). The FINAL PASS authorises no run.
+- Next numbers: EX_334 (Claude's); entry 1292; RAT-188; task T052.
