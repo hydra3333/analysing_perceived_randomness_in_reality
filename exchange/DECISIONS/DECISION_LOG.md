@@ -27654,3 +27654,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the owner runs helper 4, then the study again: Powerball should then be DONE to 1596 (a new report
   beside the one to 1595, the longer record passing the continuity guard) and Oz Lotto LEFT AS IS.
 - Next numbers: EX_334 (Claude's); entry 1295; RAT-188; task T052.
+
+## 1295. Helper 4 run: DEV's data copied from PROD; the W3 notices explained (19 December 2026, 23:09)
+
+- **The owner ran helper 4 (22:52 to 23:05):** backup `PROD_3900X_20261217_214146_after_job.zip` (pairs accepted:
+  Powerball 1596, Oz Lotto 1713), release `RELEASE_3900X_20261217_170733`; DEV backed up first
+  (`DEV_3900X_20261219_225246_before_copy_of_data.zip`); data copied; DEV's own job then ended "exit code 0:
+  clean", results through Powerball 1596 and Oz Lotto 1713; backup `DEV_3900X_20261219_230239_after_job.zip`.
+- **The W3 notices (about 64 a game, each said again at the end) are the expected ones** the plan announced:
+  each tree keeps its own `IN_PLACE_SINCE`; the copy of data brought PROD's record (counted from Powerball 1596,
+  Oz Lotto 1713) while DEV's own start files (in Git) say earlier starts (Powerball 1591 or 1593, Oz Lotto 1708
+  to 1711). W3 claims no cause and puts nothing back; DEV's files govern; the job's new record holds DEV's starts.
+- **Noted for the assessment of entry 1292 (no change now):** about 250 identical notice lines after a copy of
+  data into DEV bury the lines that matter.
+- **Next:** the owner reruns the E_68 study (Powerball expected DONE to 1596, Oz Lotto LEFT AS IS).
+- Next numbers: EX_334 (Claude's); entry 1296; RAT-188; task T052.
