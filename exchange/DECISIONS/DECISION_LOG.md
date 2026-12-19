@@ -27755,3 +27755,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   unchanged), the costs and order of work, and eight differences. **Next:** the reviewer's review of the draft;
   then the owner's formal decision. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1301; RAT-188; task T052.
+
+## 1301. E_68 in PROD: the owner's points folded into the draft as r1 (20 December 2026, 00:20)
+
+- **The owner (00:17, 00:18), checking his reading of the draft:** installs and copies start their own job, but by
+  C1 they are left as they are; `Run_Research.bat` must not run the study after `--help` or the like; **he would
+  like to run the studies at any time, through one top-level command that runs every study, reports an error and
+  carries on**; perhaps a launcher per study for any study with special needs; and "something simple in
+  run_studies, no multitasking or anything complex".
+- **Draft r1** (`exchange/E68_In_PROD_Joint_Recommendation_DRAFT_20261220.md`, revised in place, its revision note
+  at the top): item 1, `Run_Research.bat` stays thin and hands the job's code and words to a Python runner, which
+  skips the studies after a help request or a job that was not clean; `Run_Reports.bat` unchanged (a reports run
+  changes nothing the study reads); item 7, no launcher per study; **item 10, a root `Run_Studies.bat` (all studies,
+  or one named)**, with its cost checked in the code: the root commands are listed in `src/research/code_identity.py`
+  (engine), so a new one changes the engine once (DEV's proof and one recalculation in every tree; the owner called
+  that an accepted cost at entry 898); alternative (b), a word read by an existing launcher, no engine change;
+  **item 11, the runner kept simple:** one study after another from a fixed list, each failure a separate warning,
+  then the next; any study's own setup in its own Python, not a BAT. Differences 5, 9 and 10 updated.
+- **Next:** the reviewer's review of draft r1 (it replaces the blurb of entry 1300); then the owner's formal
+  decision. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1302; RAT-188; task T052.
