@@ -27638,3 +27638,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the owner takes it up.
 - **Order:** the first E_68 DEV run first (the owner's GO, 22:45), then the helper.
 - Next numbers: EX_334 (Claude's); entry 1294; RAT-188; task T052.
+
+## 1294. First E_68 DEV run (DEV's Powerball one draw behind); owner helper 4 written (19 December 2026, 22:50)
+
+- **The first E_68 DEV run (the owner, 22:49):** exit as expected, "every game done or left as it was":
+  POWERBALL DONE to draw 1595; OZLOTTO DONE to draw 1713. DEV's Powerball data is one draw behind PROD's (1596).
+  The two reports to 1595 and 1713 are kept as they are; their readings are not yet assessed.
+- **Owner helper 4, as decided at entry 1293 and asked again by the owner (22:50):**
+  `exchange/OWNER_SCRIPTS/4_DEV_Copy_From_PROD_DATA_3900X.bat`, made from helper 3 by named replacements only:
+  the target is the DEV tree; the scope is `data` (in the plan and in the copy), never software; its wording says
+  DEV. Everything else is helper 3's: the newest correctly named PROD after-job backup and release ZIP (or ones
+  named), the release's own check, `Copy_From_Backup --check` with the tree, the plan (`--show`), a Y/N before
+  each stage, stop at the first non-zero exit; it deletes nothing, retries nothing and never uses `--older`. The
+  copy leaves DEV's `results\studies` alone (manual 11.3).
+- **Next:** the owner runs helper 4, then the study again: Powerball should then be DONE to 1596 (a new report
+  beside the one to 1595, the longer record passing the continuity guard) and Oz Lotto LEFT AS IS.
+- Next numbers: EX_334 (Claude's); entry 1295; RAT-188; task T052.
