@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 19 December 2026, 22:42 (entries 1116 to 1292: seven families released on 14 December; E_73 and
+**Last updated:** 19 December 2026, 23:13 (entries 1116 to 1296: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 1181).
 
@@ -103,7 +103,8 @@ four trees at 104 methods; a new Claude chat took over from H-1 v107 at entry 11
   **E_68's compatibility check is done (entry 1286): compatible, no substantive change. You kept the forward
   start draws, the law and the bands as ratified (entry 1287). **Built in DEV (entry 1289): `studies/E_068/`
   and its tests. The reviewer's CONDITIONAL PASS (E68B-C01 to C04) is corrected (entry 1290). Next: the
-  reviewer's FINAL PASS followed (entry 1291). Next: your separate GO for the first DEV run.** Also open
+  reviewer's FINAL PASS followed (entry 1291). **First runs assessed (entry 1296): no band reached in either
+  game, the expected null; the forward test goes on with your reruns.** Also open
   (entry 1292): your joint assessment of commands that are hard to find (`Copy_From_Backup` first); on
   Fable (High), on your go; an assessment only.
   Nothing is authorised.**

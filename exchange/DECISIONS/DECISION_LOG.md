@@ -27669,3 +27669,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   data into DEV bury the lines that matter.
 - **Next:** the owner reruns the E_68 study (Powerball expected DONE to 1596, Oz Lotto LEFT AS IS).
 - Next numbers: EX_334 (Claude's); entry 1296; RAT-188; task T052.
+
+## 1296. First E_68 study runs assessed: no evidence of the wave, the expected null (19 December 2026, 23:13)
+
+- **Run 2 (the owner, 23:09, after the data copy of entry 1295):** Powerball DONE to draw 1596; Oz Lotto REFUSED
+  ("E68_STUDY_OZLOTTO_to_1713.txt exists with other bytes"). The refusal is specified (section 5) and harmless:
+  the copy gave DEV PROD's Oz Lotto results file, with the same draws but another SHA-256 and ledger version, which
+  the TXT records; the CSV was identical (checked first, not named), so the science is the same. Run 1's Oz Lotto
+  report to 1713 stands; the next Oz Lotto draw on file gives a report to 1714 checked against it. No change.
+- **Assessment (in `exchange/E68_STUDY/E68_Study_Record.md`, add-only, "Run 1 ... and run 2"):** neither game
+  reached the noting band in either reading. PAST (exploratory): Powerball -12.684 bits final, peak 0.372, over 346
+  draws; Oz Lotto -4.472 final, peak 0.617, over 134. FORWARD: Powerball 3 draws, -0.105 final, peak 0.000; Oz Lotto
+  2 draws, 0.061 final and peak. **No evidence of a collective two-wave rhythm of the total place on the ring: the
+  expected null.** The forward test goes on as the owner reruns the study after new draws.
+- **Next:** the reviewer reads the assessment (blurb on the owner's word); H-1 v120 (entries 1289 to 1296) is
+  due; then B, the exit-order specification (Fable).
+- Next numbers: EX_334 (Claude's); entry 1297; RAT-188; task T052.
