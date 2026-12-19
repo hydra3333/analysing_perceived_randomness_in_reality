@@ -73,6 +73,12 @@ job, with something useful in plain English he can read**, and asked whether tha
 - **The job's own summary is untouched** (no engine change); the study's lines follow it on the console, and the
   study's TXT stays the record.
 - **A release into all four trees**, through the owner's helpers; no recalculation. The i5's PROD runs it too.
+- **Backups and copies (the owner, 23:38): a copy of `software` or `both` into QA must carry it too.** So the
+  tree backup (`Backup.bat` and every backup a command makes) holds `studies\` with the software, and
+  `Copy_From_Backup` brings it with `software` and `both` (its plan says so); a copy of `data` alone leaves it
+  alone, and leaves `results\studies\` alone as it does now. The owner's helper 3 (PROD into QA) then needs no
+  change of its own. The study's reports under `results\studies\` stay each tree's own: never copied between
+  trees (each tree computes its own from its own accepted results).
 - **The manual:** `Run_Research.bat` now ends with the study; where the reports are; how to read the line.
 - **R-051** (commands that are hard to find) stays a separate assessment; this question could be answered first
   because it is narrower and the owner wants it.
