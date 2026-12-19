@@ -1244,3 +1244,19 @@ draw. Points to weigh when it is reviewed: under fair draws a learnt layout is n
 so it must come from earlier draws only and be frozen or updated by a stated rule; its nearest kin are E_12's
 spectral form and E_57's learnt attributes; MATRIX_A showed the arms on a fixed layout are within chance.
 **When:** at the next review of the leads list, with R-042, R-047 and R-048. Status: OPEN (a research lead).
+
+## R-051  Commands that are hard to find: a joint assessment (Copy_From_Backup first)
+
+19 December 2026 (entries 1292 and 1295). Looking for `Copy_From_Backup.bat` in DEV's top folder to refresh DEV's
+data, the owner found it absent: by design (RAT-163, S7) it exists only in an unpacked release (in DEV its source
+is `installer\start\`), and Claude's steps and E_68's README had not said so. **The owner's decision (entry
+1292): a joint assessment by Claude and the reviewer, toward a joint recommendation for his formal decision, of
+(a) giving every tree a root command for the routine uses of `Copy_From_Backup` (a copy of data into a tree that
+exists; `--check` of a backup), and (b) any other useful command that is hard to find.** The first inventory is in
+entry 1292 (the two start programs; DEV's `compare_science_with_backup.py`, `method_template\diagnose.py`, the
+test suite's typed command, `studies\E_068\Run_Study_E68.bat`, `cpu_topology_tester\`; the owner's helpers
+outside the tree). Meanwhile the owner chose one more helper (entry 1293): `4_DEV_Copy_From_PROD_DATA_3900X.bat`.
+**Kept with it (entry 1295):** after a copy of data into DEV, the job prints about 250 identical W3 start notices
+(expected; each said twice), which bury the lines that matter. Shared code and the ratified design would be
+touched, so the owner's rule of 14 December applies (pause, joint assessment, his decision). Design work: on Fable
+by his rule. **When:** on the owner's word. Status: OPEN.

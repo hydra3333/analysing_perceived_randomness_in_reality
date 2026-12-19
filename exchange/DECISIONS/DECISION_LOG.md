@@ -27703,3 +27703,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** H-1 v120 and the documents it names (the owner's word, 23:17). B waits: the owner's Fable allowance is
   nearly spent; the options are to be weighed when B begins.
 - Next numbers: EX_334 (Claude's); entry 1298; RAT-188; task T052.
+
+## 1298. H-1 v120 and the documents it names (19 December 2026, 23:24)
+
+- **The owner's word (23:17):** after the reviewer's response and any action arising, update the handover and all
+  related or mentioned documents. Done on Opus, by named replacements on H-1 v119
+  (`exchange/CLAUDE_WEB_TOOLS/h1v120/build_h1v120.py`): **H-1 v120**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v120.md` with a new section 6V (entries 1288 to 1297) and its stale lines
+  put right in sections 0, 1, 7, 8 and 9 (E_68's study built, passed, run and assessed; helper 4; R-051; the
+  reviewer on H-2 v120; B next with the owner's Fable allowance nearly spent), and its introductory blurb (which also
+  corrects v119's blurb, which named the v118 file). SHA-256 in `exchange/CONTINUITY_NOW.md`.
+- **Also brought up to date:** `exchange/CONTINUITY_NOW.md` (its E_68 passage rewritten clean, both handovers);
+  `exchange/OWNER_REMINDERS.md` (**R-051**, commands that are hard to find, with the W3 notice flood);
+  `doc/ROADMAP.md` (stage 6's latest). The manual is not changed (a root file; its stale lines wait for the next
+  release, H-1 v120 section 0).
+- **Status:** H-1 v120 is ratified as committed under RAT-153.
+- **Next:** B, the exit-order specification, on the owner's word; the model to be decided with him then.
+- Next numbers: EX_334 (Claude's); entry 1299; RAT-188; task T052.
