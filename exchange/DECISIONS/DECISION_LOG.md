@@ -27923,3 +27923,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `doc/`); (3) DEV's old E_68 reports moved aside by the owner; (4) DEV's proof (manual 6.3) for the engine line;
   (5) helper 1 and the release into QA and both PRODs. The FINAL PASS authorises none of them.
 - Next numbers: EX_334 (Claude's); entry 1308; RAT-189; task T052.
+
+## 1308. RAT-189: the owner ratifies RAT-127's operational amendment; the order of the remaining gates (20 Dec, 02:10)
+
+- **The owner (02:10): "yes to 1 ratify the operational amendment ... as RAT-189. yes to 2 we do it in the morning.
+  3 ok. 4 ok. 5 ok, when ready."**
+- **RAT-189** ratifies `exchange/Claude_RAT127_Operational_Amendment_v0_1_20261220.md` as committed (SHA-256
+  `ccf1a3845159b033903946e5ada6177602705589b6bcdae66d51df31519ff563`; the reviewer's FINAL PASS `76ec2d91`). Copied
+  unchanged below a status block into `doc/Predictive_Randomness_E68_Operational_Amendment_RAT189.md` (SHA-256
+  `f6a056f20fe8a44e5a4827f12362ad718742bef6ed7dbdac0b7fd8277e6798dc`). The scientific specification (RAT-127) is
+  unchanged. (The study's TXT names RAT-188's joint recommendation, which this amendment writes down; no code change.)
+- **The order the owner approved:** (2) task T052, the native Windows BAT check and the full DEV suite, written and
+  run in the morning; then, when ready, (3) DEV's old E_68 reports moved aside by him, (4) DEV's proof (manual 6.3)
+  for the engine line, (5) helper 1 and the release into QA and both PRODs. Claude gives the commands at each step.
+  H-1 v121 (entries 1299 onward) to be written at the start of the next session, before T052.
+- Next numbers: EX_334 (Claude's); entry 1309; RAT-190; task T052.
