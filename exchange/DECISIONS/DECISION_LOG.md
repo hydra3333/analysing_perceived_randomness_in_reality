@@ -27627,3 +27627,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   owner's go. Wording to correct at the study's next real change: the README's and the TXT report's mention of
   `Copy_From_Backup.bat` should say "from an unpacked release".
 - Next numbers: EX_334 (Claude's); entry 1293; RAT-188; task T052.
+
+## 1293. Owner: one more owner helper for PROD data into DEV; the E_68 run first (19 December 2026, 22:45)
+
+- **The owner's decision (22:45):** "yes to one more owner helper": a helper BAT in `exchange\OWNER_SCRIPTS\`
+  that copies PROD's newest after-job backup into DEV, scope `data` (in the manner of helper 3, which copies PROD
+  into QA). No change to shared code, fingerprints or the ratified design. Claude writes it after the E_68 run,
+  or at once if that run shows DEV's data is behind.
+- **The wider look at other commands that are hard to find (entry 1292)** is not dropped by this; it waits until
+  the owner takes it up.
+- **Order:** the first E_68 DEV run first (the owner's GO, 22:45), then the helper.
+- Next numbers: EX_334 (Claude's); entry 1294; RAT-188; task T052.
