@@ -27791,3 +27791,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   for the owner, the chain as section 3, costs and order of work, eleven differences. Still for the reviewer's
   review (no blurb yet, by the owner's word at 00:24), then the owner's formal decision. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1303; RAT-188; task T052.
+
+## 1303. E_68 in PROD: the reviewer agrees r2 with small amendments; the joint recommendation (20 December, 00:52)
+
+- **The reviewer's turn 4** (`exchange/ChatGPT_E68_In_PROD_Turn_4_20261220.md`, `be1fbea4`): r2 agreed; C1 agreed
+  (its receiver hook withdrawn), C2 agreed, C3 agreed with a deliberate Windows check of the BATs; no further design
+  round. Claude checked each amendment and accepts all: the job's code saved first and a non-zero code skipping the
+  word scan; help as any word beginning `-h` (grouped `-hh` included) or `--h`/`--he`/`--hel`/`--help`; **a study's
+  call and its warning bound into one line (a call to a label), so REM-ing it leaves no stale check**;
+  `Run_Studies.bat` exiting 0 or 1 on its own; **two identity lists** (the two Python files for continuity; all four
+  files required as present); both games read after a one-game job; refusals before the log said plainly; section
+  3's engine wording made exact. Claude found no over-engineering in them: each closes a real fault or a stated
+  ambiguity, and the Windows check is one small local-runner task.
+- **The joint recommendation** `exchange/E68_In_PROD_Joint_Recommendation_20261220.md`: thirteen items for the
+  owner's decision, each marked; how a study reaches QA and PROD; costs and order of work; eleven differences.
+  **Put to the owner for his formal decision.** Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1304; RAT-188; task T052.
