@@ -27775,3 +27775,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's review of draft r1 (it replaces the blurb of entry 1300); then the owner's formal
   decision. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1302; RAT-188; task T052.
+
+## 1302. E_68 in PROD: draft r2 agreed in shape with the owner (20 December 2026, 00:45)
+
+- **The owner and Claude (00:24 to 00:44) simplified r1:** no Python runner (the help check is one FOR line in
+  `Run_Research.bat`, which also catches argparse's shortened `--h`, `--he`, `--hel`; `/?` is already an error exit
+  2); **`Run_Studies.bat` the one list of studies, a study switched off by REM-ing its line**; each study keeps its
+  own small BAT, called only by `Run_Studies.bat`; no status per study (the list is the switch; a study rides on the
+  reporting part's INFRA approval); a study's identity narrowed to its scientific files (E_68: the law module and
+  the program), a scientific change made as a new study. The owner asked how new or updated study code reaches QA
+  and PROD; Claude showed the chain in the code (flag over every file under `src\reporting\`, the release's
+  refusal unless approved, the install's file-by-file plan, the installed record's check). **The owner: "I am happy
+  now" (00:44).**
+- **Draft r2** (`exchange/E68_In_PROD_Joint_Recommendation_DRAFT_20261220.md`, replaces r1 whole): twelve items
+  for the owner, the chain as section 3, costs and order of work, eleven differences. Still for the reviewer's
+  review (no blurb yet, by the owner's word at 00:24), then the owner's formal decision. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1303; RAT-188; task T052.
