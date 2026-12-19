@@ -128,6 +128,15 @@ loudly, goes on with the results the tree holds, and ends with exit code 1. A me
 writes no line; it is reported, and the job goes on with the others (exit code 1 again). An ordinary
 job leaves alone the stored results of a method the tree has no software for, and counts them nowhere.
 
+## The studies (`Run_Studies.bat`, `src\reporting\studies\`; RAT-188)
+
+A study is not a method: it makes no forecast for the rankings, but measures one declared question over the
+draws and reports its evidence. Each lives in `src\reporting\studies\<study>\` (its program, its small BAT and its
+README) and is listed, one line each, in the root's `Run_Studies.bat`, which `Run_Research.bat` calls after every
+clean job (and which can be run at any time). Each study writes only under `results\studies\<study>\` of its own
+tree. Today there is one, E_68 (`src\reporting\studies\E_068\README_E68_STUDY.md`). A study rides on the
+reporting part's approval (`Make_Installable.bat INFRA`) and travels in every release with it.
+
 ## The reports (`Run_Reports.bat`, `src\reporting\`)
 
 `Run_Reports.bat [LAST | DRAW <n> | ALL [--workbooks]] [--game POWERBALL|OZLOTTO|BOTH]`

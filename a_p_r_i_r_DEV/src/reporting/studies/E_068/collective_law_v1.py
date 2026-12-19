@@ -19,7 +19,7 @@ Which of the project's own modules it uses
     and that its ring_place equals E_61's place; this module imports neither.)
 
 What uses it
-    studies/E_068/study_e68.py (the study's program) and tests/test_research_study_E_068.py.
+    src/reporting/studies/E_068/study_e68.py (the study's program) and tests/test_research_study_E_068.py.
 """
 from __future__ import annotations
 

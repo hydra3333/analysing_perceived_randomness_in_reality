@@ -1,11 +1,12 @@
 # The E_68 study: the collective two-wave law on the ring of the numbers
 
 The study of `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md` (ratified, RAT-127, decision log entry
-610). Study ID `E68_RING_TOTAL_PHASE_STUDY_V1`. This README is the study's documentation until the operations
-manual's next refresh corrects its catalogue line for E_68 (specification section 10).
+610), run in every tree by its operational amendment **RAT-188** (decision log entry 1304;
+`exchange/E68_In_PROD_Joint_Recommendation_20261220.md`). Study ID `E68_RING_TOTAL_PHASE_STUDY_V1`.
 
-It is a **study, not a method**: it makes no forecast record, no score, no ranking report and no installable flag.
-It is not installed in QA or PROD by any command, and no fingerprint covers `studies\`.
+It is a **study, not a method**: it makes no forecast record, no score, no ranking report and no installable flag of
+its own. It lies in the reporting part (`src\reporting\studies\E_068\`), so it travels in every release with that
+part and is checked in QA and PROD with it.
 
 ## What it asks
 
@@ -17,41 +18,46 @@ draws each bet's expected wealth stays where it was (its factor's mean, given th
 while its expected evidence in bits falls or stays level at every draw; a particular fair run need not fall
 steadily. The evidence is the fixed equal mixture of the three bets' wealths, in bits.
 
-## How to run it (the project owner only; only in DEV)
+## How it runs
 
-From a Command Prompt, in the DEV tree's `studies\E_068\` folder:
+**By itself, after every clean research job, in every tree.** `Run_Research.bat` calls the tree's
+`Run_Studies.bat` after a job that ended with 0 (not after a help request or a job that did not end cleanly), and
+`Run_Studies.bat` calls this study's `Run_Study_E68.bat`. **Or at any time:** `Run_Studies.bat` in the tree's root.
+Nobody needs to run `Run_Study_E68.bat` itself.
 
-    Run_Study_E68.bat BOTH          (or POWERBALL, or OZLOTTO; BOTH is the default)
+It uses the tree's own Python (`.venv`, `-I -B`); nothing is installed. It takes the tree's ordinary lock
+(`records\TREE.lock`) for the whole run, so it never runs beside a research job, a copy, a restore or another study
+run, and refuses if the lock is held. In a QA or a PROD it first checks the tree's installed software against its
+record (the check every command makes), before it computes anything. It takes about a minute: it works out every
+target's three laws twice, by two independent routes, which must agree before the target's draw is read.
 
-It uses DEV's own Python (`.venv`, `-I -B`); nothing is installed. It refuses any tree but DEV. It takes DEV's
-ordinary lock (`records\TREE.lock`) for the whole run, so it never runs beside a research job, a copy, a restore
-or another study run, and refuses if the lock is held. It takes about a minute a game: it works out every target's
-three laws twice, by two independent routes, which must agree before the target's draw is read.
-
-The local runner never runs it (no task file names it).
-
-**DEV's results are as current as the last data copy into DEV**:
-`Copy_From_Backup.bat <a PROD or QA backup> <the DEV tree> data` replaces DEV's `source_data` and
-`results\research` and leaves `results\studies` alone. The report names the last draw it read.
+**Which reading counts:** the 3900X PROD's is the project's; the i5's PROD is a cross-check at equal histories; QA's
+and DEV's are rehearsal and development. Four trees are not four independent tests.
 
 ## What it reads and writes
 
-It reads each game's accepted results once, through the engine's own reader, and for each target only the draws
-before it (the engine's permitted view), then that target's own draw once its laws are fixed. No date is used: the
+It reads each game's accepted results (this tree's own; both games, whichever game the research job before it
+worked; it fetches nothing) once, through the engine's own reader, and for each target only the draws before it
+(the engine's permitted view), then that target's own draw once its laws are fixed. No date is used: the
 draw number is the only time axis.
 
-It writes only under `results\studies\E_068\` of the DEV tree:
+It writes only under `results\studies\E_068\` of its own tree (never copied between trees):
 
 - `E68_STUDY_<GAME>_to_<last draw>.csv`: one line a target, from the game's 105th draw to the draw after the last on
   file: the draw; the reading (`PAST`, `FORWARD`, or `NEXT` for the unscored draw after the last on file); the
   number of earlier draws; each crest's law (`step`, `zc`, `zs`, `floor`, `capped`); each crest's factor as an
   exact fraction (empty on `NEXT`); each crest's bits, the mixture's bits and the mixture's peak so far.
 - `E68_STUDY_<GAME>_to_<last draw>.txt`: the study's identity (study ID; the specification, its ratification
-  commit `f8132462` and its SHA-256; the frozen table's and the four study files' SHA-256), the results file read, the CSV's SHA-256, the two readings' summaries with their bands,
-  and the laws fixed for the draw after the last on file.
+  commit `f8132462` and its SHA-256; its operational amendment RAT-188; the frozen table's SHA-256 and those of the
+  two files that carry the science, `collective_law_v1.py` and `study_e68.py`), the results file read, the CSV's
+  SHA-256, the two readings' summaries with their bands, and the laws fixed for the draw after the last on file.
 - `E68_STUDY_LOG.txt`: one line for every run that got as far as holding the lock: the time of day, the games asked
   for, each game's last draw and its status (`DONE`, `LEFT AS IS`, `REFUSED` with the reason,
   `CONTINUITY UNCERTAIN`).
+
+**On the console**, after its run, a few plain lines for each game: the forward test first, then the exploratory
+past reading, for example `E_68 POWERBALL through 1596. Forward test, 3 draws: now -0.105 bits, peak 0.000 bits:
+the 10-bit threshold has not been reached.`
 
 Reports for different last draws are kept side by side and never replaced. A run with the same results and code
 makes the same CSV and TXT, byte for byte; if both already exist it leaves them (`LEFT AS IS`).
@@ -83,10 +89,11 @@ never names a ticket.
 ## Exit codes and refusals
 
 - **0**: every game asked for was `DONE` or `LEFT AS IS`.
-- **2**: refused before any game's work: a wrong word on the command line, the tree is not DEV, its lock is held,
-  or one of the output folders (`results`, `results\studies`, `results\studies\E_068`) or the log's name is a
-  link or not ordinary. These are told on the console only: there is no safe log yet, so no log line is written,
-  and nothing is written but the lock while it was held.
+- **2**: refused before any game's work: a wrong word on the command line, the tree's settings refused, its lock
+  is held, a QA's or a PROD's installed software not as recorded, or one of the output folders (`results`,
+  `results\studies`, `results\studies\E_068`) or the log's name is a link or not ordinary. These are told on the
+  console only: there is no safe log yet, so no log line is written, and nothing is written but the lock while it
+  was held.
 - **3**: a game was `REFUSED` or its continuity is uncertain. That game has no new report; the log line (the safe
   log exists by then) gives the reason and the game's last draw once its results were read (`-` if they could
   not be read). A game is refused when: its results could not be read; it has fewer than 105 draws; the two
@@ -100,21 +107,23 @@ A STOP is a STOP: nothing is retried or worked round.
 
 Before it writes, the study compares this run with the game's latest earlier report that a successful run made
 (its TXT and CSV both present, the CSV matching the digest the TXT records; one that does not is noted and not
-counted). The study's identity (the specification, its commit, the table and the four study files' SHA-256) must be
-this run's; its TXT's last draw must be the one its name gives; its CSV must have exactly the form the study writes
-(ASCII, every line ending CRLF, the header, one whole line for every draw from the game's first target to its last
-draw + 1, the last alone its `NEXT` line); every scored line must equal this run's line for the same draw byte for
-byte, and its `NEXT` line's law part this run's; and the results must not now end before it. Otherwise the study
-writes no report for that game and says `CONTINUITY UNCERTAIN`.
+counted). The study's identity (the specification, its commit and amendment, the table, and the SHA-256 of the two
+files that carry the science) must be this run's; its TXT's last draw must be the one its name gives; its CSV must
+have exactly the form the study writes (ASCII, every line ending CRLF, the header, one whole line for every draw from
+the game's first target to its last draw + 1, the last alone its `NEXT` line); every scored line must equal this
+run's line for the same draw byte for byte, and its `NEXT` line's law part this run's; and the results must not now
+end before it. Otherwise the study writes no report for that game and says `CONTINUITY UNCERTAIN`.
 
-- **Results that now end earlier** (for example after a restore): bring DEV's data up to date again, then run again.
-- **A changed study file** (any of this folder's four files, this README included): the old evidence path is not
-  silently certified. If the change is not scientific (a correction to wording, a message or this README), the owner
-  reviews that the scientific part is identical (the two routes, the constants, the readings and the CSV's lines),
-  then moves the game's earlier reports out of `results\studies\E_068\` into a folder of his choosing (kept, not
-  deleted) and runs the study again: it then has no earlier report to compare with and starts the record afresh from
-  the same draws, which must give the same lines. A substantive change to the law is a separately named study with
-  its own forward accounting; V1's record is kept.
+- **Results that now end earlier** (for example after a restore): bring the tree's data up to date again, then run
+  again.
+- **A changed scientific file** (`collective_law_v1.py` or `study_e68.py`, even a message in it): the old evidence
+  path is not silently certified. If the change is not scientific, the owner reviews that the scientific part is
+  identical (the two routes, the constants, the readings and the CSV's lines), then moves the game's earlier reports
+  out of `results\studies\E_068\` into a folder of his choosing (kept, not deleted), in each tree, and the study
+  runs again: it then has no earlier report to compare with and starts the record afresh from the same draws, which
+  must give the same lines. A change to the science itself is made as a new study (a new ID, folder and line in
+  `Run_Studies.bat`), with its own forward accounting; V1's record is kept. **A change to this README or to
+  `Run_Study_E68.bat` alone changes nothing of the identity** (RAT-188 item 9), though all four files must be present.
 - **Lines that differ** with nothing changed: a fault, for Claude to find. Nothing is overwritten.
 
 ## The record
@@ -126,8 +135,8 @@ summary, and Claude writes the findings assessment by the bands, read by the rev
 
 | File | What it is |
 |---|---|
-| `collective_law_v1.py` | the pure law and evidence module: both routes, its own frozen constants; reads no file |
-| `study_e68.py` | the walk-forward program |
-| `Run_Study_E68.bat` | its launcher |
+| `collective_law_v1.py` | the pure law and evidence module: both routes, its own frozen constants; reads no file (identity) |
+| `study_e68.py` | the walk-forward program (identity) |
+| `Run_Study_E68.bat` | its small launcher, called only by the tree's `Run_Studies.bat` |
 | `README_E68_STUDY.md` | this file |
-| `tests\test_research_study_E_068.py` (in the tree's `tests\`) | its tests |
+| `tests\test_research_study_E_068.py` (in DEV's `tests\`) | its tests |

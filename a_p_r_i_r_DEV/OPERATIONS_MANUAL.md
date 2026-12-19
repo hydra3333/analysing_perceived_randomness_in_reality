@@ -6,7 +6,8 @@ methods; the examples' QA folder and transfer folder; two wording points), **and
 helper BATs' guide before section 1; Appendix B to 86 methods with E_027 and E_073; section 5's success line; the
 reviewer's two wording points), **and 16 December 2026** (R-043: Appendix B to 90 methods with E_040 and E_074,
 and the R-040 programme among the leads; then 93 methods with E_075, 97 with E_056, and 100 with E_076), **and 17
-December 2026** (104 methods with E_077).
+December 2026** (104 methods with E_077), **and 20 December 2026** (RAT-188: the studies, `Run_Studies.bat`, run
+after every clean research job; the R-040 programme's and E_68's lines brought up to date).
 Written by the Claude web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with
 RAT-164 to RAT-166). It replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
@@ -145,17 +146,18 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 |---|---|---|
 | `ENVIRONMENT.ini` | the tree's settings (section 5) | no |
 | `ENVIRONMENT.example.ini` | the settings' form, each line explained | yes |
-| `*.bat` and `*.py` at the root | the launchers, each a BAT with its Python program; the environment scripts | yes |
+| `*.bat` and `*.py` at the root | the launchers, each a BAT with its Python program; the environment scripts; `Run_Studies.bat`, the one list of the tree's studies (RAT-188) | yes |
 | `OPERATIONS_MANUAL.md` | this manual | yes (the master) |
 | `REPORT_SETTINGS.example.ini`, `REPORT_SETTINGS.ini` | the report settings explained; the tree's own, if made (section 3) | the example only |
 | `src\research\` | the engine: reading results, forecasting, scoring, OV-1, the job | yes |
-| `src\reporting\` | the reporting part | yes |
+| `src\reporting\` | the reporting part, with `studies\` (each study's files, for example `studies\E_068\`; RAT-188) | yes |
 | `src\updater\` | the results updater | yes |
 | `src\methods\` | the methods (Appendix B), `_shared\` helpers, `_common\` with `GAME_DEFINITIONS.json` | yes |
 | `src\I_AM_INSTALLABLE` | the infrastructure's flag | yes |
 | `source_data\` | the accepted results (`<GAME>_results_master.csv` and its ledger), `grabs\`, `backups\` | no |
 | `results\research\<GAME>\` | each method's `forecasts.jsonl` and `scores.jsonl` (under `variants\`), the OV-1 series, `reports\`, the game's record `SCIENCE_IDENTITY.json` | no |
 | `results\research\INFRASTRUCTURE` | the engine fingerprint the results were made with | no |
+| `results\studies\<study>\` | a study's reports and log, this tree's own (never copied between trees) | no |
 | `records\` | `TREE.lock` while a command runs; `JOB_LOG.jsonl`, one line a job; in QA and PROD `INSTALLED.json`, the installed record | no |
 | `.venv\` | the tree's Python environment | no |
 
@@ -1170,12 +1172,40 @@ Run_Research.bat [--game {POWERBALL | OZLOTTO | BOTH}] [--no-update]
                        next job that works it. Accepted results (source_data) are never deleted.
   --under-lock KEY     Given only by the receiver (section 11). Never type it.
 
+  Then (RAT-188): after a job that ended with 0, unless help was asked for, it runs Run_Studies.bat
+  (the studies, below); otherwise one line says why the studies were skipped. Its exit code is always
+  the research job's own, whatever the studies did.
+
   Exit: 0 finished, 1 not cleanly or a game stopped, 2 refused, 3 workers failed, 4 Ctrl+C, 5 lock kept.
 
   Examples:
     Run_Research.bat
     Run_Research.bat --no-update
     Run_Research.bat --game OZLOTTO --rebuild E_009/EXP_DECAY_5_6_V1
+```
+
+### Run_Studies.bat (every tree; RAT-188)
+
+```
+Run_Studies.bat
+
+  Runs this tree's studies one after another, from the list inside it: today E_68 (the collective
+  two-wave law on the ring; its README is src\reporting\studies\E_068\README_E68_STUDY.md). Each study
+  reads this tree's accepted results (both games, whatever game the job before it worked), takes the
+  tree's lock, in a QA or a PROD first checks the installed software, writes only under its own
+  results\studies\<study>\ folder, and prints a few plain lines: for E_68 the forward test first, then
+  the exploratory past reading, for example
+    E_68 POWERBALL through 1596. Forward test, 3 draws: now -0.105 bits, peak 0.000 bits: the 10-bit
+    threshold has not been reached.
+  A study that does not end cleanly gets a WARNING line, and the next study still runs.
+  Run_Research.bat calls it after every clean job; run it yourself at any time (about a minute).
+  To switch a study off: in DEV, put rem in front of its one line in Run_Studies.bat, and release.
+  Never edit the list in an installed tree.
+
+  Exit: 0 every study switched on ended cleanly (or none is on), 1 any did not.
+
+  Example:
+    Run_Studies.bat
 ```
 
 ### Run_Results_Updater.bat (every tree; only you run it)
@@ -1685,7 +1715,9 @@ permission to build, not an order; origins and detail in
 3. E_65 Independently noisy positions (pilot-wave inspired; to specify).
 4. E_66 Two-dimensional torus (pilot-wave inspired; to specify).
 5. E_67 Cross-barrel field coupling (pilot-wave inspired; to specify).
-6. E_68 Full configuration-space / entangled wave (pilot-wave inspired; to specify).
+6. E_68 Full configuration-space / entangled wave (pilot-wave inspired): built as a study, not a method (RAT-127;
+   run in every tree after each clean job, RAT-188; `Run_Studies.bat`). First readings (19 December 2026): no band
+   reached in either game, the expected null so far; its forward test is open.
 7. E_69 Topological data analysis / persistent homology (historical GAIS lead; deferred).
 8. E_70 Algorithmic information / normality in multiple bases (historical GAIS lead; related to E_41).
 9. E_71 Pattern-spotting by non-local means (NL-means) (deferred, R-002; last, by the owner's direction).
@@ -1693,8 +1725,9 @@ permission to build, not an order; origins and detail in
 **The R-040 programme** (RAT-179, amended by RAT-183, 16 December 2026; `exchange\OWNER_REMINDERS.md`, R-044):
 ten new hypotheses from both AIs, worked through one at a time ahead of the earlier selections, each on its own
 GO: 1 avalanche susceptibility (built: E_74); 2 time's arrow (built: E_75); 3 the fortunes of simple predictors
-(built: E_56); 4 reflection memory (built: E_76); 5 Mobius memory (built: E_77; from the Smith chart, R-045);
-6 record envelope; 7 growing surface; 8 barrel echo (realising E_67); 9 ink and mass; 10 binary syndromes.
+(built: E_56); 4 reflection memory (built: E_76); 5 Mobius memory (built: E_77; from the Smith chart, R-045).
+**The programme closed on 17 December 2026:** ideas 6 record envelope, 7 growing surface, 8 barrel echo (realising
+E_67), 9 ink and mass and 10 binary syndromes were parked by the owner as named leads (R-048 and the reminders).
 
 The owner's Method A is E_17 (log-age variant), its wider recurrence-gap research retained; Method B is E_45,
 including its proposed forbidden-ordinal-patterns investigation (R-001). Other variants of an existing family keep

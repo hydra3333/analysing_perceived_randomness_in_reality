@@ -27824,3 +27824,51 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `code_identity.LAUNCHER_FILES`) means DEV's proof and one recalculation per tree at the release, as accepted.
   A PASS will authorise no run or release: each needs the owner's own word.
 - Next numbers: EX_334 (Claude's); entry 1305; RAT-189; task T052.
+
+## 1305. RAT-188 built in DEV: the studies after every clean job; Run_Studies.bat (20 December 2026, 01:15)
+
+- **Built on Opus** (the owner's GO, entry 1304; coding practices met). In `a_p_r_i_r_DEV/` (UTF-8, no BOM, no NUL,
+  CRLF; SHA-256):
+  - **E_68 moved into the reporting part** (git mv, nothing else of the old folder left; DEV's `studies\` gone):
+    `src/reporting/studies/E_068/collective_law_v1.py` (only its header's path)
+    `dc2bc0398528bd6ddd31fdfe66a22668d4a622c5a8b39508dd0307a0b8a978f5`; `study_e68.py`
+    `db496d8a0473316c0797b226eeb69bcb02a825aa5066c2ada5dd8d2a551904be` (the tree four folders up; any role; in QA
+    and PROD the existing installed check under the lock before any work, console only if refused; the plain lines
+    of item 8, forward then past, on DONE and LEFT AS IS, a plain line for a refused game; `IDENTITY_FILES` the two
+    Python files for the TXT and continuity, `STUDY_FILES` all four still required; the operational amendment named
+    in every report; the tree-neutral report text); `Run_Study_E68.bat`
+    `a1987391f9774e121103d334467a5aea0f214858933650df056d841209800dfb`; `README_E68_STUDY.md`
+    `6cbb50385d793a6b7e0396d3464644f0b6fe3399ea7a637e5c0043c8451dfad7`.
+  - **`Run_Studies.bat`** (new root command) `2d647a11f1df21f22d718b5287043cbedd6d77dfb0a5dbcb44383055cd6fbc9d`: the
+    one list; one line per study (`call :study "<BAT>" <name>`), the label owning the call and its warning; REM the
+    line to switch the study off; exit 0 or 1; no words, no Python.
+  - **`Run_Research.bat`** `6068a20ba7ace9d568761c2602793842d784fabf647ac4710758cbd6257e5f29`: the job's code saved
+    on the next line; a non-zero code skips the studies with a plain line before any word is read; a SHIFT loop over
+    the words skips them for help (a word beginning `-h`, or `--h`, `--he`, `--hel`, `--help`; it stops at the first
+    empty word); otherwise `call "%ROOT%Run_Studies.bat"`; always `exit /b %CODE%`.
+  - **The one engine line:** `src/research/code_identity.py`
+    `1e6a51a4199e30147e95f1433dc8e14ef5489ffd45970485b91653477d518118`, `Run_Studies.bat` added to `LAUNCHER_FILES`
+    (and so to the release's root files and the installed record).
+  - **Tests:** `tests/test_research_study_E_068.py` `5907723c9a82eebe1e0e8760177bbf74602dbc5744be2eae17e123173b8d1699`
+    (62 tests: moved; a QA tree without its record refused before any work, a QA tree as recorded run; the two
+    identity lists; a release carrying the study in the reporting part and `Run_Studies.bat` in the root part; the
+    one-line list; the plain lines and bands); `tests/test_research_tree_commands.py`
+    `2f87e9e224ad09e6b3ac71ca607f5300ccd6030ca4acb7278da67978efb1e878` (twelve root files; `Run_Research.bat`'s
+    new ending).
+  - **Documents:** `OPERATIONS_MANUAL.md` `32e6872d4b727e2429e90f423abcb51af82b8320b05ccfedf3731ea43a7dece9` (the
+    edition line; the folders table; `Run_Research.bat`'s note; a new `Run_Studies.bat` entry; the stale R-040 and
+    E_68 lines put right); `README.md` `ce9c81033a120ccaef204d3637598e50ef532f718ba0c1f9aeb5149e77615a90` (a short
+    section on the studies). **The amendment candidate (item 10):**
+    `exchange/Claude_RAT127_Operational_Amendment_v0_1_20261220.md`, for the owner's ratification before first
+    operational use.
+- **Checks executed (`exchange/CLAUDE_WEB_TOOLS/e68_build/`, the `_rat188` files):** the study's 62 tests OK; the
+  targeted shared modules (tree commands, identity, installed record, release, command start, file form twice, game
+  definitions, look-first, updater, reports) 271 tests OK in about 2 minutes. **The whole suite was not run in the
+  cloud** (the owner's question, 00:58): the shared change is one name in a list, one BAT and new reporting files;
+  the full suite is to run natively on the owner's PC by the local runner with the Windows check of item 13. The
+  end-to-end invented run from the new place: **the Powerball CSV byte-identical to the build's** (SHA-256
+  `b2686225...7bdff78`), the plain lines printed, the invented worlds unchanged.
+- **Next:** the reviewer's code review (blurb on the owner's word); the amendment's ratification; the local-runner
+  task (task T052: the Windows BAT check and the full suite); DEV's old E_68 reports moved aside; DEV's proof (manual
+  6.3); the release. Each on the owner's word; nothing is authorised by a PASS.
+- Next numbers: EX_334 (Claude's); entry 1306; RAT-189; task T052.

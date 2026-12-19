@@ -11,8 +11,10 @@ label sets themselves (the independent oracle of section 6). The invented worlds
 seeds, not statistical proofs.
 
 Which of the project's own modules it uses
-    studies/E_068/collective_law_v1   the pure law, both routes, the wealths and bits
-    studies/E_068/study_e68           the walk-forward program
+    src/reporting/studies/E_068/collective_law_v1   the pure law, both routes, the wealths and bits
+    src/reporting/studies/E_068/study_e68           the walk-forward program (any tree, RAT-188)
+    research.installed_record         record_of, write_record, methods_now (a QA tree's record, made here)
+    installer.layout                  part_files, ROOT_FILES (what a release carries)
     _shared/wave_fit_v1               the table and lowest_step the study's copies must equal
     E_061/core_v1                     place, which ring_place must equal on both real barrels
     research_fixtures (tests/)        invented trees and invented results
@@ -27,6 +29,8 @@ import shutil
 import sys
 import tempfile
 import types
+from contextlib import redirect_stdout
+from io import StringIO
 import unittest
 from fractions import Fraction
 from itertools import combinations
@@ -35,8 +39,9 @@ from pathlib import Path
 from unittest import mock
 
 DEV_ROOT = Path(__file__).resolve().parents[1]
-STUDY = DEV_ROOT / 'studies' / 'E_068'
-for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'tests', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src', STUDY):
+STUDY = DEV_ROOT / 'src' / 'reporting' / 'studies' / 'E_068'
+for _folder in (DEV_ROOT, DEV_ROOT / 'deploy', DEV_ROOT / 'tests', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src',
+                STUDY):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 
@@ -46,6 +51,8 @@ import research_fixtures as fixtures                        # noqa: E402
 import study_e68                                            # noqa: E402
 from _shared import wave_fit_v1                             # noqa: E402
 from E_061 import core_v1 as e61                            # noqa: E402
+from installer import layout                                # noqa: E402
+from research import installed_record                       # noqa: E402
 
 # The pinned SHA-256 of the frozen table (section 2.3).
 TABLE_SHA256 = '8f4425a979028a1030991445770e04b1d342f714e7ccbc3f2ba3f161c58ba3f0'
@@ -565,7 +572,8 @@ class TheProgram(TreeCase):
         self.assertIn(f'Frozen cosine table SHA-256: {TABLE_SHA256}', text)
         self.assertIn('Specification commit: f8132462308ca01deea755a1fb3119fbcd4f9d03 (the ratification', text)
         self.assertIn('Specification SHA-256: 4257a95f0b08e0ab9854684acaf914e44c88a58d9990f6cd4fecf4a4d59269b3', text)
-        for name in study_e68.STUDY_FILES:
+        self.assertIn('Operational amendment: RAT-188 (decision log entry 1304)', text)
+        for name in study_e68.IDENTITY_FILES:
             self.assertIn(f'Study file {name} SHA-256: '
                           f'{hashlib.sha256((STUDY / name).read_bytes()).hexdigest()}', text)
         header = self.csv_path().read_bytes().split(b'\r\n')[0].decode('ascii')
@@ -664,18 +672,39 @@ class TheProgramRefuses(TreeCase):
         self.assertFalse((self.out / study_e68.LOG_NAME).exists(), 'no log line for a refusal before the lock')
         self.assertFalse(self.csv_path().exists())
 
-    def test_a_wrong_word_another_role_and_a_held_lock_are_refused_on_the_console_only(self):
+    def test_a_wrong_word_and_a_held_lock_are_refused_on_the_console_only(self):
         self.assert_console_only(self.run_study('BOTH', 'EXTRA'))
         self.assert_console_only(self.run_study('ALL'))
-        qa = fixtures.make_tree(self.root / 'other', 'QA')
-        fixtures.write_results(qa, GAME, LAST)
-        self.assertEqual(self.run_study(tree=qa), study_e68.EXIT_REFUSED)
-        self.assertFalse((qa / 'results' / 'studies').exists())
         lock = self.tree / 'records' / 'TREE.lock'
         lock.parent.mkdir(parents=True, exist_ok=True)
         lock.write_bytes(b'another command\r\n')
         self.assert_console_only(self.run_study())
         self.assertEqual(lock.read_bytes(), b'another command\r\n', 'the lock it did not take is left alone')
+
+    def qa_tree(self, recorded: bool) -> Path:
+        """An invented QA tree with invented results; with its installed record, if recorded, made for exactly its
+        software as the receiver would write it."""
+        qa = fixtures.make_tree(self.root / 'other', 'QA')
+        fixtures.write_results(qa, GAME, LAST)
+        if recorded:
+            installed_record.write_record(qa, installed_record.record_of(
+                qa, 'RELEASE_3900X_20261220_010000', 'ab' * 32, installed_record.methods_now(qa)))
+        return qa
+
+    def test_a_qa_tree_without_its_installed_record_is_refused_on_the_console_only_before_any_work(self):
+        qa = self.qa_tree(recorded=False)
+        printed = StringIO()
+        with redirect_stdout(printed), mock.patch.object(sys, 'stderr', printed):
+            self.assertEqual(self.run_study(tree=qa), study_e68.EXIT_REFUSED)
+        self.assertIn('STOP', printed.getvalue())
+        self.assertIn('no log line', printed.getvalue())
+        self.assertFalse((qa / 'results' / 'studies').exists(), 'nothing computed or written')
+        self.assertFalse((qa / 'records' / 'TREE.lock').exists(), 'the lock released')
+
+    def test_a_qa_tree_whose_software_is_as_recorded_runs_the_study_rat_188(self):
+        qa = self.qa_tree(recorded=True)
+        self.assertEqual(self.run_study(tree=qa), 0)
+        self.assertTrue((qa / 'results' / 'studies' / 'E_068' / f'E68_STUDY_{GAME}_to_{LAST}.csv').is_file())
 
     def test_a_linked_output_folder_or_log_is_refused_on_the_console_only(self):
         elsewhere = self.root / 'elsewhere'
@@ -895,10 +924,10 @@ class TheContinuityGuard(TreeCase):
         self.assertEqual(self.run_study(), 0)
         self.assertIn('not counted as an earlier record', self.log_lines()[-1])
 
-    def test_a_changed_study_file_is_continuity_uncertain(self):
+    def test_a_changed_scientific_file_is_continuity_uncertain(self):
         self.first_run_then_longer()
         text = self.txt_path().read_bytes()
-        digest = hashlib.sha256((STUDY / 'README_E68_STUDY.md').read_bytes()).hexdigest().encode()
+        digest = hashlib.sha256((STUDY / 'collective_law_v1.py').read_bytes()).hexdigest().encode()
         self.txt_path().write_bytes(text.replace(digest, b'1' * 64))
         self.assertEqual(self.run_study(), study_e68.EXIT_GAME_NOT_DONE)
         self.assertIn('a changed study is not certified silently', self.log_lines()[-1])
@@ -975,11 +1004,105 @@ class PlantedFaultsInTheProgram(TreeCase):
                 self.assertFalse(check(faulty), f'the planted fault "{name}" was not caught')
 
 
+class TheIdentityAndTheRelease(unittest.TestCase):
+    """RAT-188 items 3, 4 and 9: the identity covers the two scientific files while all four must be present; a
+    release carries the study in the reporting part and Run_Studies.bat in the root part."""
+
+    def test_the_identity_names_the_two_scientific_files_and_not_the_readme_or_the_bat(self):
+        self.assertEqual(study_e68.IDENTITY_FILES, ('collective_law_v1.py', 'study_e68.py'))
+        text = '\n'.join(study_e68.identity_lines())
+        for name in study_e68.IDENTITY_FILES:
+            self.assertIn(f'Study file {name} SHA-256: {hashlib.sha256((STUDY / name).read_bytes()).hexdigest()}',
+                          text)
+        self.assertNotIn('README_E68_STUDY.md', text)
+        self.assertNotIn('Run_Study_E68.bat', text)
+
+    def test_a_readme_or_bat_change_leaves_the_identity_alone_and_a_python_change_moves_it(self):
+        before = study_e68.identity_lines()
+        real_sha = study_e68.file_sha256
+
+        def altered(name):
+            def sha(path):
+                return '0' * 64 if Path(path).name == name else real_sha(path)
+            return sha
+
+        for name in ('README_E68_STUDY.md', 'Run_Study_E68.bat'):
+            with mock.patch.object(study_e68, 'file_sha256', altered(name)):
+                self.assertEqual(study_e68.identity_lines(), before, name)
+        for name in study_e68.IDENTITY_FILES:
+            with mock.patch.object(study_e68, 'file_sha256', altered(name)):
+                self.assertNotEqual(study_e68.identity_lines(), before, name)
+
+    def test_all_four_files_are_still_required(self):
+        self.assertEqual(set(study_e68.STUDY_FILES) - set(study_e68.IDENTITY_FILES),
+                         {'README_E68_STUDY.md', 'Run_Study_E68.bat'})
+        self.assertEqual(study_e68.missing_study_files(), [])
+        with mock.patch.object(study_e68, 'STUDY_FOLDER', STUDY.parent):
+            self.assertEqual(study_e68.missing_study_files(), list(study_e68.STUDY_FILES))
+
+    def test_a_release_carries_the_study_in_the_reporting_part_and_run_studies_in_the_root_part(self):
+        parts = layout.part_files(DEV_ROOT)
+        for name in study_e68.STUDY_FILES:
+            self.assertIn(f'src/reporting/studies/E_068/{name}', parts['reporting'])
+            self.assertNotIn(f'src/reporting/studies/E_068/{name}', parts['engine'])
+        self.assertIn('Run_Studies.bat', layout.ROOT_FILES)
+        self.assertIn('Run_Studies.bat', parts['root'])
+        self.assertFalse((DEV_ROOT / 'studies').exists(), 'the old place is gone')
+
+    def test_run_studies_lists_e68_on_one_line_with_its_warning_bound_to_it(self):
+        text = (DEV_ROOT / 'Run_Studies.bat').read_bytes().decode('ascii')
+        self.assertIn('\r\ncall :study "src\\reporting\\studies\\E_068\\Run_Study_E68.bat" E_68\r\n', text)
+        self.assertIn(':study\r\n', text)
+        self.assertIn('if errorlevel 1 goto :study_failed\r\n', text)
+        self.assertTrue(text.endswith('exit /b 0\r\n'))
+        self.assertTrue((STUDY / 'Run_Study_E68.bat').read_bytes().decode('ascii').count('..\\..\\..\\..'), 1)
+
+
+class ThePlainLines(TreeCase):
+    """RAT-188 item 8: after its run the study prints the forward test, then the exploratory past reading."""
+
+    def printed_run(self, *words):
+        printed = StringIO()
+        with redirect_stdout(printed):
+            code = self.run_study(*words)
+        return code, printed.getvalue()
+
+    def test_the_forward_test_then_the_past_reading_in_plain_words_on_done_and_left_as_is(self):
+        for expected in ('DONE', 'LEFT AS IS'):
+            code, printed = self.printed_run()
+            self.assertEqual(code, 0)
+            self.assertIn(f'{GAME}: {expected}', printed)
+            forward = printed.index(f'E_68 {GAME} through {LAST}. Forward test, {LAST - FORWARD_AT + 1} draws: now ')
+            past = printed.index(f'E_68 {GAME} through {LAST}. Past reading (exploratory), '
+                                 f'{FORWARD_AT - FIRST_TARGET} draws: now ')
+            self.assertLess(forward, past)
+            self.assertIn('the 10-bit threshold has not been reached.', printed)
+
+    def test_an_empty_forward_test_and_a_refused_game_are_said_plainly(self):
+        with mock.patch.dict(study_e68.FORWARD_FIRST_DRAWS, {GAME: LAST + 5}):
+            code, printed = self.printed_run()
+        self.assertIn(f'E_68 {GAME} through {LAST}. Forward test: EMPTY (no draw of it is on file yet).', printed)
+        self.out.joinpath(f'E68_STUDY_{GAME}_to_{LAST}.csv').write_bytes(b'other\r\n')
+        code, printed = self.printed_run()
+        self.assertEqual(code, study_e68.EXIT_GAME_NOT_DONE)
+        self.assertIn(f'E_68 {GAME}: REFUSED; no reading this time', printed)
+
+    def test_the_bands_plain_words(self):
+        reading = study_e68.Reading(study_e68.FORWARD)
+        reading.draws = [1, 2]
+        for peak, words in ((Fraction(1023), 'has not been reached'), (Fraction(1024), 'noting band has been'),
+                            (Fraction(2 ** 20), 'the 20-bit band has been reached')):
+            reading.peak = peak
+            self.assertIn(words, study_e68.plain_line(GAME, 9, reading))
+
+
 class TheFilesForm(unittest.TestCase):
-    """The study's own files and this test file are in the project's text form (UTF-8, no BOM, no NUL, CRLF)."""
+    """The study's own files, Run_Studies.bat and this test file are in the project's text form (UTF-8, no BOM, no
+    NUL, CRLF)."""
 
     def test_the_study_files_pass_the_file_form_check(self):
-        names = [f'studies/E_068/{name}' for name in study_e68.STUDY_FILES] + ['tests/test_research_study_E_068.py']
+        names = ([f'src/reporting/studies/E_068/{name}' for name in study_e68.STUDY_FILES]
+                 + ['Run_Studies.bat', 'Run_Research.bat', 'tests/test_research_study_E_068.py'])
         self.assertEqual(file_form.faults_of_files(DEV_ROOT, names), [])
         for name in names:
             data = (DEV_ROOT / name).read_bytes()

@@ -1,0 +1,73 @@
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/tmpc0u7ky_d/tree_DEV: POWERBALL, OZLOTTO.
+Reports go to /tmp/tmpc0u7ky_d/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1596)
+OZLOTTO: walking forward (both routes at every target; this takes about a minute).
+OZLOTTO: DONE (to draw 1713)
+E_68 POWERBALL through 1596. Forward test, 3 draws: now -0.238 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1596. Past reading (exploratory), 346 draws: now -12.156 bits, peak 2.171 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1713. Forward test, 2 draws: now 0.124 bits, peak 0.124 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1713. Past reading (exploratory), 134 draws: now -4.878 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+first run: exit 0, 91.2 s
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/tmpc0u7ky_d/tree_DEV: POWERBALL, OZLOTTO.
+Reports go to /tmp/tmpc0u7ky_d/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1596)
+OZLOTTO: walking forward (both routes at every target; this takes about a minute).
+OZLOTTO: LEFT AS IS (to draw 1713)
+E_68 POWERBALL through 1596. Forward test, 3 draws: now -0.238 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1596. Past reading (exploratory), 346 draws: now -12.156 bits, peak 2.171 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1713. Forward test, 2 draws: now 0.124 bits, peak 0.124 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1713. Past reading (exploratory), 134 draws: now -4.878 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+second run (left as is): exit 0, 86.0 s
+  E68_STUDY_LOG.txt: 264 bytes
+  E68_STUDY_OZLOTTO_to_1713.csv: 37948 bytes
+  E68_STUDY_OZLOTTO_to_1713.txt: 2719 bytes
+  E68_STUDY_POWERBALL_to_1596.csv: 107659 bytes
+  E68_STUDY_POWERBALL_to_1596.txt: 2731 bytes
+E_68 study report: POWERBALL, main barrel 1 to 35, through draw 1596
+
+Study ID: E68_RING_TOTAL_PHASE_STUDY_V1
+Specification: doc/Predictive_Randomness_E68_Study_Specification_v0_2.md (RAT-127, decision log entry 610)
+Specification commit: f8132462308ca01deea755a1fb3119fbcd4f9d03 (the ratification; candidate c5f1588)
+Specification SHA-256: 4257a95f0b08e0ab9854684acaf914e44c88a58d9990f6cd4fecf4a4d59269b3
+Operational amendment: RAT-188 (decision log entry 1304), exchange/E68_In_PROD_Joint_Recommendation_20261220.md
+Frozen cosine table SHA-256: 8f4425a979028a1030991445770e04b1d342f714e7ccbc3f2ba3f161c58ba3f0
+Study file collective_law_v1.py SHA-256: dc2bc0398528bd6ddd31fdfe66a22668d4a622c5a8b39508dd0307a0b8a978f5
+Study file study_e68.py SHA-256: db496d8a0473316c0797b226eeb69bcb02a825aa5066c2ada5dd8d2a551904be
+Forward test's first draw (declared at ratification): 1594
+Results file SHA-256: 0ed098b6a896f190b9f675eeb58b5961cd28ff8a42fea6070317ed8d4f3e3c61
+Results file ledger version and draws: 1; 1144 to 1596
+Last draw read: 1596
+CSV report: E68_STUDY_POWERBALL_to_1596.csv
+CSV SHA-256: b2686225201b08c498f44906cbfe27dd21a6c3284a254245627bb64667bdff78
+
+How to read it: every scored line was computed after its draw, from the frozen specification; no forecast file made
+  before a draw is claimed. NEXT is the next draw not on file, which need not be a draw not yet drawn; it is an
+  unscored law and the next report's continuity anchor. The results read are this tree's own accepted results,
+  through the last draw named above; each game is read whole, whichever game the research job before it worked.
+
+PAST reading (exploratory; indicative): draws 1248 to 1593 (346 scored). Mixture: final -12.156 bits; peak 2.171
+  bits, first reached at draw 1295; lowest -13.234 bits, first reached at draw 1581. Crests 1, 2, 3 final
+  (description only): -18.172, -13.158, -10.843 bits. Band: Exploratory: did not reach the noting band.
+
+FORWARD test (declared first draw 1594): draws 1594 to 1596 (3 scored). Mixture: final -0.238 bits; peak 0.000 bits,
+  first reached at the start; lowest -0.335 bits, first reached at draw 1594. Crests 1, 2, 3 final (description
+  only): -0.594, -0.117, -0.061 bits. Band: Did not reach the noting band.
+
+The laws fixed for draw 1597, the next draw not on file (not scored):
+  crest 1: step -156, zc -7930980, zs 47921092, floor 4077000000000000, capped NO
+  crest 2: step -94, zc 49284831, zs 7228634, floor 4077000000000000, capped NO
+  crest 3: step -97, zc -54965167, zs -30117117, floor 4077000000000000, capped NO
+
+Neither reading is a probability that draws are fair, a p-value of the wave model or proof of a wave. The study
+  never names a ticket.
+
+2026-12-20 01:08 | E68_RING_TOTAL_PHASE_STUDY_V1 | asked POWERBALL OZLOTTO | POWERBALL to 1596: DONE | OZLOTTO to 1713: DONE
+2026-12-20 01:10 | E68_RING_TOTAL_PHASE_STUDY_V1 | asked POWERBALL OZLOTTO | POWERBALL to 1596: LEFT AS IS | OZLOTTO to 1713: LEFT AS IS
+
+invented world wave (seed 3, ring of 12, 3 drawn, 60 targets): mixture peak 47.146 bits
+invented world scrambled (seed 3, ring of 12, 3 drawn, 60 targets): mixture peak 0.254 bits
+invented world fair (seed 3, ring of 12, 3 drawn, 60 targets): mixture peak 2.524 bits

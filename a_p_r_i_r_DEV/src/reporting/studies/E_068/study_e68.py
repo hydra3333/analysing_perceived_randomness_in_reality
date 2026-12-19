@@ -1,34 +1,40 @@
-"""E_68 study: the walk-forward program (the owner runs it in DEV with Run_Study_E68.bat).
+"""E_68 study: the walk-forward program (run by Run_Studies.bat, itself called after every clean research job).
 
 What this file is for
     For each game asked for, it reads the accepted results once through the engine's own reader, walks forward
     over every target from the game's 105th draw to the draw after the last on file, fixes the three crests' laws
     from the earlier draws only (both routes, which must agree), reads the target's own draw only then, and keeps
     the three wealths and their mixture for the past reading and the forward test apart. It writes one CSV and one
-    TXT report a game under results/studies/E_068/ of the DEV tree, never replacing an earlier report, checks
-    continuity with the latest earlier report first, and logs one line for every run.
+    TXT report a game under results/studies/E_068/ of the tree it lies in (any role), never replacing an earlier
+    report, checks continuity with the latest earlier report first, logs one line for every run, and prints a few
+    plain lines for each game: the forward test, then the exploratory past reading. In a QA or a PROD it first
+    checks the tree's installed software against its record, under the lock.
 
 Which part of the specification it carries out
     doc/Predictive_Randomness_E68_Study_Specification_v0_2.md (RAT-127): section 4 (the two readings, the forward
     test's first draws, the bands), section 5 (where it runs, reading, determinism, writing, the order of work,
     the continuity guard, the log), section 6 (the two routes compared before the outcome is read), section 8
-    (the program's refusals) and section 15's three clarifications. The compatibility check of entry 1286
-    (exchange/Claude_E68_Compatibility_Check_20261218.md) translated one retired command name.
+    (the program's refusals) and section 15's three clarifications; with RAT-188 (decision log entry 1304;
+    exchange/E68_In_PROD_Joint_Recommendation_20261220.md), the operational amendment: it lies in the reporting
+    part, runs in every tree, checks a QA's or a PROD's installed software first, prints plain lines (item 8), and
+    its continuity identity covers its two scientific files while all four of its files must be present (item 9).
 
 Which of the project's own modules it uses
     collective_law_v1          the law, both routes, the wealths and bits (this study's own pure module)
-    research.tree_lock         enter_tree (the DEV tree, its settings and working folders), tree_lock (the tree's
+    research.tree_lock         enter_tree (the tree, its settings and working folders), tree_lock (the tree's
                                own lock, held for the whole run), check_real_folder (the output folders),
                                LaunchRefused
     research.settings          SettingsRefused
     research.reader            results_on_file (the accepted results, read once a game), permitted_view (the
                                draws before a target and nothing else), ResultsRefused, LedgerFault
     research.scoring           read_outcome (the target's own draw, read only after its laws are fixed)
+    research.installed_record  check, SoftwareDiffers (a QA's or a PROD's software against its record)
     research.windows_text      windows_lines (every text file ends its lines CRLF)
     _common.game_profiles      get_profile (the main barrel's lowest and highest numbers)
 
 What uses it
-    studies/E_068/Run_Study_E68.bat (the owner's launcher) and tests/test_research_study_E_068.py.
+    src/reporting/studies/E_068/Run_Study_E68.bat (its launcher, called only by the tree's Run_Studies.bat) and
+    tests/test_research_study_E_068.py.
 """
 from __future__ import annotations
 
@@ -41,17 +47,18 @@ from datetime import datetime
 from fractions import Fraction
 from pathlib import Path
 
-# This study's folder (<DEV>/studies/E_068) and the DEV tree it lies in.
+# This study's folder (<tree>/src/reporting/studies/E_068) and the tree it lies in, four folders up.
 STUDY_FOLDER = Path(__file__).resolve().parent
-DEV_ROOT = STUDY_FOLDER.parents[1]
-# The folders Python imports from: the engine and the methods' common code of the DEV tree, and this study's folder.
-IMPORT_FOLDERS = (DEV_ROOT / 'src', DEV_ROOT / 'src' / 'methods', STUDY_FOLDER)
+TREE_ROOT = STUDY_FOLDER.parents[3]
+# The folders Python imports from: the engine and the methods' common code of the tree, and this study's folder.
+IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', STUDY_FOLDER)
 for _folder in reversed(IMPORT_FOLDERS):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 
 import collective_law_v1 as law                                          # noqa: E402  (after the path lines)
 from _common.game_profiles import get_profile                            # noqa: E402
+from research.installed_record import SoftwareDiffers, check as check_installed   # noqa: E402
 from research.reader import LedgerFault, ResultsRefused, permitted_view, results_on_file   # noqa: E402
 from research.scoring import read_outcome                                # noqa: E402
 from research.settings import SettingsRefused                            # noqa: E402
@@ -69,10 +76,19 @@ SPECIFICATION = 'doc/Predictive_Randomness_E68_Study_Specification_v0_2.md (RAT-
 # The commit that ratified it (its candidate, read by the reviewer, was c5f1588).
 SPECIFICATION_COMMIT = 'f8132462308ca01deea755a1fb3119fbcd4f9d03 (the ratification; candidate c5f1588)'
 SPECIFICATION_SHA256 = '4257a95f0b08e0ab9854684acaf914e44c88a58d9990f6cd4fecf4a4d59269b3'
+# Its operational amendment (where and when the study runs; its identity narrowed), as every report names it.
+OPERATIONAL_AMENDMENT = 'RAT-188 (decision log entry 1304), exchange/E68_In_PROD_Joint_Recommendation_20261220.md'
+# The roles whose software is checked against an installed record before the study computes anything.
+ROLES_WITH_A_RECORD = ('QA', 'PROD')
 # The width the TXT report's paragraphs are wrapped to; their further lines begin with two spaces.
 REPORT_WIDTH = 116
-# The study's own files, whose SHA-256 every report records (section 5; section 15, clarification 3).
+# The study's own files, every one required present and an ordinary file before a game's work (section 15,
+# clarification 3, as RAT-188 item 9 keeps it).
 STUDY_FILES = ('collective_law_v1.py', 'study_e68.py', 'Run_Study_E68.bat', 'README_E68_STUDY.md')
+# The files that carry the study's science: their SHA-256 is its continuity identity in every report (RAT-188 item
+# 9). A wording change to the README or the BAT leaves the identity alone; a change to either of these trips the
+# continuity guard. A change to the science itself is made as a new study.
+IDENTITY_FILES = ('collective_law_v1.py', 'study_e68.py')
 # Where the study writes, from the tree root; the folders above it are checked too (section 5).
 OUTPUT_FOLDERS = ('results', 'results/studies', 'results/studies/E_068')
 # The study's log, one line a run (section 5).
@@ -177,6 +193,24 @@ class Reading:
                 f'{self.band()}')
 
 
+# The plain words of each band for the owner's console line (RAT-188 item 8), by the peak.
+PLAIN_BANDS = ('the 10-bit threshold has not been reached', 'the 10-bit noting band has been reached (worth noting; '
+               'not a finding)', 'the 20-bit band has been reached: strong evidence by this test, for the owner')
+
+
+def plain_line(game_id: str, last_draw: int, reading: Reading) -> str:
+    """One plain line for the owner's console (RAT-188 item 8), for example 'E_68 POWERBALL through 1596. Forward
+    test, 3 draws: now -0.105 bits, peak 0.000 bits: the 10-bit threshold has not been reached.' The past reading is
+    named exploratory; a reading with no draw says EMPTY."""
+    title = 'Forward test' if reading.name == FORWARD else 'Past reading (exploratory)'
+    if not reading.draws:
+        return f'E_68 {game_id} through {last_draw}. {title}: EMPTY (no draw of it is on file yet).'
+    level = 2 if law.reached(reading.peak, STRONG_BITS) else 1 if law.reached(reading.peak, NOTING_BITS) else 0
+    return (f'E_68 {game_id} through {last_draw}. {title}, {len(reading.draws)} draws: now '
+            f'{law.bits_text(reading.wealths.mixture())} bits, peak {law.bits_text(reading.peak)} bits: '
+            f'{PLAIN_BANDS[level]}.')
+
+
 def where(draw) -> str:
     """'at draw 1300', or 'at the start' when the value was never passed."""
     return 'at the start' if draw is None else f'at draw {draw}'
@@ -242,7 +276,7 @@ class GameWork:
 def compute_game(tree_root: Path, game_id: str, first_forward: int | None = None) -> GameWork:
     """Walk one game forward (sections 3 to 6), computing everything before anything is written.
 
-    tree_root: the DEV tree.  game_id: 'POWERBALL' or 'OZLOTTO'.  first_forward: the forward test's first draw;
+    tree_root: the tree.  game_id: 'POWERBALL' or 'OZLOTTO'.  first_forward: the forward test's first draw;
     None (always, outside the tests) gives the declared constant FORWARD_FIRST_DRAWS[game_id].
     Returns the GameWork. Refuses (GameRefused): the reader refuses the results; fewer than 105 draws; the two
     routes differ; the pure module refuses a draw.
@@ -299,12 +333,14 @@ def file_sha256(path: Path) -> str:
 
 
 def identity_lines() -> list:
-    """The lines that tie a report to this study's identity (section 5; section 15, clarification 3): the study
-    ID, the specification, the frozen table and each study file's SHA-256."""
+    """The lines that tie a report to this study's identity (section 5; section 15, clarification 3, as RAT-188
+    item 9 narrows it): the study ID, the specification and its amendment, the frozen table and the SHA-256 of each
+    file that carries the science (IDENTITY_FILES)."""
     lines = [f'Study ID: {law.STUDY_ID}', f'Specification: {SPECIFICATION}',
              f'Specification commit: {SPECIFICATION_COMMIT}', f'Specification SHA-256: {SPECIFICATION_SHA256}',
+             f'Operational amendment: {OPERATIONAL_AMENDMENT}',
              f'Frozen cosine table SHA-256: {law.cosine_digest()}']
-    for name in STUDY_FILES:
+    for name in IDENTITY_FILES:
         lines.append(f'Study file {name} SHA-256: {file_sha256(STUDY_FOLDER / name)}')
     return lines
 
@@ -343,8 +379,9 @@ def txt_bytes(work: GameWork, csv_name: str, csv_digest: str) -> bytes:
     lines += paragraph(
         'How to read it: every scored line was computed after its draw, from the frozen specification; no forecast '
         'file made before a draw is claimed. NEXT is the next draw not on file, which need not be a draw not yet '
-        'drawn; it is an unscored law and the next report\'s continuity anchor. DEV\'s accepted results are as '
-        'current as the owner\'s last data copy into DEV (Copy_From_Backup.bat <a PROD or QA backup> <DEV> data).')
+        'drawn; it is an unscored law and the next report\'s continuity anchor. The results read are this tree\'s '
+        'own accepted results, through the last draw named above; each game is read whole, whichever game the '
+        'research job before it worked.')
     lines += [''] + paragraph(work.readings[PAST].summary(work.first_forward))
     lines += [''] + paragraph(work.readings[FORWARD].summary(work.first_forward))
     lines += ['', f'The laws fixed for draw {next_draw}, the next draw not on file (not scored):']
@@ -519,27 +556,31 @@ def write_reports(folder: Path, work: GameWork) -> tuple:
 
 
 def run_game(tree_root: Path, folder: Path, game_id: str) -> tuple:
-    """Compute one game and write its reports. Returns (status, last draw or None, text): status 'DONE',
-    'LEFT AS IS', 'REFUSED' or 'CONTINUITY UNCERTAIN'; text the reason or the notes, for the log and console."""
+    """Compute one game and write its reports. Returns (status, last draw or None, text, plain lines): status
+    'DONE', 'LEFT AS IS', 'REFUSED' or 'CONTINUITY UNCERTAIN'; text the reason or the notes, for the log and
+    console; the plain lines of RAT-188 item 8 (the forward test, then the past reading) on DONE and LEFT AS IS,
+    [] otherwise."""
     if law.cosine_digest() != law.COSINE_SHA256:
-        return 'REFUSED', None, 'the frozen table\'s SHA-256 is not the pinned one; the study\'s file is damaged'
+        return 'REFUSED', None, 'the frozen table\'s SHA-256 is not the pinned one; the study\'s file is damaged', []
     missing = missing_study_files()
     if missing:
-        return 'REFUSED', None, (f'the study\'s own file {", ".join(missing)} is missing beside study_e68.py (each '
-                                 f'report records every study file\'s SHA-256); take the study\'s files from Git again')
+        return 'REFUSED', None, (f'the study\'s own file {", ".join(missing)} is missing beside study_e68.py (all '
+                                 f'four of its files must be there); install the release again, or in DEV take '
+                                 f'them from Git again'), []
     try:
         work = compute_game(tree_root, game_id)
     except GameRefused as refusal:
-        return 'REFUSED', refusal.last_draw, str(refusal)
+        return 'REFUSED', refusal.last_draw, str(refusal), []
     try:
         status, notes = write_reports(folder, work)
     except GameRefused as refusal:
-        return 'REFUSED', work.results.last_draw, str(refusal)
+        return 'REFUSED', work.results.last_draw, str(refusal), []
     except GameUncertain as doubt:
-        return 'CONTINUITY UNCERTAIN', work.results.last_draw, f'{doubt}; no report written, earlier ones kept'
+        return 'CONTINUITY UNCERTAIN', work.results.last_draw, f'{doubt}; no report written, earlier ones kept', []
     except LaunchRefused as refusal:
-        return 'REFUSED', work.results.last_draw, str(refusal)
-    return status, work.results.last_draw, '; '.join(notes)
+        return 'REFUSED', work.results.last_draw, str(refusal), []
+    plain = [plain_line(game_id, work.results.last_draw, work.readings[name]) for name in (FORWARD, PAST)]
+    return status, work.results.last_draw, '; '.join(notes), plain
 
 
 def append_log(folder: Path, line: str) -> None:
@@ -557,40 +598,63 @@ def games_asked(arguments: list) -> list:
         word = arguments[0].upper()
         return list(GAMES) if word == BOTH else [word]
     raise ValueError(f'the study takes one word, POWERBALL, OZLOTTO or BOTH (the default), not '
-                     f'{" ".join(arguments)!r}. For example: Run_Study_E68.bat BOTH')
+                     f'{" ".join(arguments)!r}. Run_Studies.bat runs it with no word (both games).')
 
 
-def main(arguments: list, tree_folder: Path = DEV_ROOT) -> int:
-    """Run the study (section 5). arguments: the words after the launcher, for example ['BOTH']. tree_folder: the
-    DEV tree (the tests give a fixture tree). Returns the exit code: 0 every game done or left as it was, 2
-    refused before any game's work (the words, the tree, the lock or an unsafe output path: console only, no log
-    line, nothing written but the lock while it was held), 3 a game refused or its continuity uncertain.
+def software_refusal(settings) -> str | None:
+    """In a QA or a PROD, the tree's software against its installed record (the existing check the commands make at
+    their start; RAT-188 item 7). Returns None if it is as recorded or the tree is DEV, else the STOP's words."""
+    if settings.role not in ROLES_WITH_A_RECORD:
+        return None
+    try:
+        check_installed(settings.tree_root)
+    except SoftwareDiffers as stop:
+        return f'STOP: {stop}'
+    except Exception as fault:              # reading the methods' declarations can be refused too: said, not raised
+        return f'REFUSED: the installed software could not be checked: {type(fault).__name__}: {fault}'
+    return None
+
+
+def main(arguments: list, tree_folder: Path = TREE_ROOT) -> int:
+    """Run the study (section 5, as RAT-188 amends it: in any tree). arguments: the words after the launcher, for
+    example [] or ['BOTH']. tree_folder: the tree (the tests give a fixture tree). Returns the exit code: 0 every
+    game done or left as it was, 2 refused before any game's work (the words, the tree's settings, the lock, the
+    installed software of a QA or a PROD, or an unsafe output path: console only, no log line, nothing written but
+    the lock while it was held), 3 a game refused or its continuity uncertain.
     """
     try:
         games = games_asked(arguments)
-        settings = enter_tree(Path(tree_folder), must_be='DEV')
+        settings = enter_tree(Path(tree_folder))
     except (ValueError, SettingsRefused, LaunchRefused) as refusal:
-        print(f'E_68 study REFUSED: {refusal}', file=sys.stderr)
+        print(f'E_68 study REFUSED (before its log could be opened, so no log line): {refusal}', file=sys.stderr)
         return EXIT_REFUSED
     when = datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')
     print(f'E_68 study ({law.STUDY_ID}) in the {settings.role} tree {settings.tree_root}: {", ".join(games)}.')
     try:
         with tree_lock(settings.tree_root, LOCK_PURPOSE, when):
+            stop = software_refusal(settings)
+            if stop:
+                print(f'E_68 study REFUSED (before its log could be opened, so no log line): {stop}', file=sys.stderr)
+                return EXIT_REFUSED
             folder = prepare_output_folder(settings.tree_root)
             print(f'Reports go to {folder}.')
-            outcomes = []
+            outcomes, plain = [], []
             for game_id in games:
-                print(f'{game_id}: walking forward (both routes at every target; this can take some minutes).')
-                status, last_draw, text = run_game(settings.tree_root, folder, game_id)
+                print(f'{game_id}: walking forward (both routes at every target; this takes about a minute).')
+                status, last_draw, text, lines = run_game(settings.tree_root, folder, game_id)
                 outcomes.append((game_id, status, last_draw, text))
                 print(f'{game_id}: {status}' + (f' (to draw {last_draw})' if last_draw else '')
                       + (f': {text}' if text else ''))
+                plain += lines or [f'E_68 {game_id}: {status}; no reading this time (the reason is above and in '
+                                   f'{folder / LOG_NAME}).']
             append_log(folder, ' | '.join([when, law.STUDY_ID, 'asked ' + ' '.join(games)] + [
                 f'{game_id} to {last_draw if last_draw else "-"}: {status}' + (f': {text}' if text else '')
                 for game_id, status, last_draw, text in outcomes]))
     except LaunchRefused as refusal:
-        print(f'E_68 study REFUSED: {refusal}', file=sys.stderr)
+        print(f'E_68 study REFUSED (before its log could be opened, so no log line): {refusal}', file=sys.stderr)
         return EXIT_REFUSED
+    for line in plain:
+        print(line)
     done = all(status in ('DONE', 'LEFT AS IS') for _, status, _, _ in outcomes)
     print('E_68 study finished: ' + ('every game done or left as it was.' if done else
                                      'a game was refused or its continuity is uncertain; see above and the log.'))

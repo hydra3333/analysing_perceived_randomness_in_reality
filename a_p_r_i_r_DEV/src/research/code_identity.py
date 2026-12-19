@@ -43,9 +43,10 @@ STORED_NAME = 'INFRASTRUCTURE'
 # four environment BATs, plain and alone (S1 sections 1 and 4, S6 section 4, as RAT-171 has them), and
 # requirements.txt, the list of required packages the dependency BAT writes and the other programs read. Their
 # fingerprint is one of the parts the installed record of a QA or a PROD names, so a changed or missing list is seen
-# there too; DEV's own launchers stay in DEV and are not among them.
+# there too; DEV's own launchers stay in DEV and are not among them. Run_Studies.bat (RAT-188, decision log entry
+# 1304), the one list of the tree's studies, is among them: Run_Research.bat calls it after a clean job.
 LAUNCHER_FILES = ('Run_Research.bat', 'Run_Reports.bat', 'Run_Results_Updater.bat', 'Backup.bat',
-                  'Retire_Method.bat', 'Reinstate_Method.bat',
+                  'Retire_Method.bat', 'Reinstate_Method.bat', 'Run_Studies.bat',
                   'create_venv.bat', 'install_upgrade_dependencies_into_venv.bat', 'activate_venv.bat',
                   'deactivate_venv.bat', 'requirements.txt')
 # What the launchers' fingerprint says of a launcher that is not there.

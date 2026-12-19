@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 19 December 2026, 23:24 (entries 1116 to 1298: seven families released on 14 December; E_73 and
+**Last updated:** 20 December 2026, 01:15 (entries 1116 to 1305: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -105,7 +105,10 @@ over from H-1 v107 at entry 1181).
   the reviewer's FINAL PASS after E68B-C01 to C04 (entries 1290, 1291), run by you (helper 4 brought DEV's data
   up to date, entries 1294, 1295) and assessed (entries 1296, 1297): no band reached in either game, the
   expected null so far; the forward test stays open as you rerun it after new draws (the record:
-  `exchange/E68_STUDY/E68_Study_Record.md`).** **Next: B, the exit-order specification, on your word** (design
+  `exchange/E68_STUDY/E68_Study_Record.md`).** **RAT-188 (entries 1299 to 1305): E_68 to run in every tree after
+  each clean job, by a new root `Run_Studies.bat`; built in DEV (entry 1305); next its code review, the RAT-127
+  amendment's ratification, a local-runner task (Windows BAT check, full suite), DEV's proof, the release.**
+  **Then: B, the exit-order specification, on your word** (design
   work; your Fable allowance is nearly spent: we weigh the options then). **Also open, on your word: R-051, the
   joint assessment of commands that are hard to find** (entry 1292; `Copy_From_Backup` first; the W3 notice
   flood after a data copy). Nothing is authorised.

@@ -4,6 +4,10 @@ rem The research job (the simple scheme v0.2, section 5).
 rem Usage: Run_Research.bat [--game POWERBALL^|OZLOTTO^|BOTH] [--no-update] [--rebuild family/variant ...] [--rebuild-all]
 rem It starts src\research_command.py with the word "research", by this tree's own Python, in isolated mode and
 rem writing no cache; what is typed after the command is passed on unchanged. The tree is the folder this file is in.
+rem Then (RAT-188): after a job that ended cleanly (exit code 0), and unless help was asked for (a word beginning
+rem -h, or --h, --he, --hel or --help: help ends with 0 and runs no job), it calls Run_Studies.bat; otherwise it
+rem says why the studies were skipped. It always ends with the research job's own exit code, whatever the studies
+rem did. (The scan of the words stops at the first empty word.)
 set "ROOT=%~dp0"
 set "PY=%ROOT%.venv\Scripts\python.exe"
 set "TOOL=%ROOT%src\research_command.py"
@@ -11,7 +15,32 @@ if not exist "%ROOT%ENVIRONMENT.ini" goto :missing_settings
 if not exist "%PY%" goto :missing_venv
 if not exist "%TOOL%" goto :missing_tool
 "%PY%" -I -B -u "%TOOL%" research %*
-exit /b %ERRORLEVEL%
+set "CODE=%ERRORLEVEL%"
+if not "%CODE%"=="0" goto :skipped_job
+:scan_words
+if "%~1"=="" goto :run_studies
+set "WORD=%~1"
+if /i "%WORD:~0,2%"=="-h" goto :skipped_help
+if /i "%WORD%"=="--h" goto :skipped_help
+if /i "%WORD%"=="--he" goto :skipped_help
+if /i "%WORD%"=="--hel" goto :skipped_help
+if /i "%WORD%"=="--help" goto :skipped_help
+shift /1
+goto :scan_words
+:run_studies
+if not exist "%ROOT%Run_Studies.bat" goto :no_studies_command
+call "%ROOT%Run_Studies.bat"
+goto :done
+:skipped_job
+echo The studies were skipped: the research job did not end cleanly (exit code %CODE%). They run after the next clean job, or with Run_Studies.bat.
+goto :done
+:skipped_help
+echo The studies were skipped: help was asked for, so no research job ran.
+goto :done
+:no_studies_command
+echo WARNING: Run_Studies.bat is missing beside this launcher, so the studies did not run. Install the release again.
+:done
+exit /b %CODE%
 :missing_settings
 echo REFUSED: ENVIRONMENT.ini is missing beside this launcher, so this folder is not a tree. Write it from ENVIRONMENT.example.ini. 1>&2
 exit /b 2

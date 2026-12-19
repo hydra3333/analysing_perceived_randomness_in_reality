@@ -416,16 +416,23 @@ class MakeInstallableAndWhoUses(fx.JobCase):
                 text = (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii')
                 self.assertIn(f'set "TOOL=%ROOT%{folder}\\{program}"\r\n', text)
                 self.assertIn(f'"%PY%" -I -B -u "%TOOL%" {word} %*\r\n', text)
-                self.assertIn('exit /b %ERRORLEVEL%\r\n', text)
+                if name == 'Run_Research':         # RAT-188: the studies after a clean job; the job's code kept
+                    self.assertIn(f'"%PY%" -I -B -u "%TOOL%" {word} %*\r\nset "CODE=%ERRORLEVEL%"\r\n', text)
+                    self.assertIn('call "%ROOT%Run_Studies.bat"\r\n', text)
+                    self.assertIn(':done\r\nexit /b %CODE%\r\n', text)
+                else:
+                    self.assertIn('exit /b %ERRORLEVEL%\r\n', text)
                 self.assertIn(word, words)
                 self.assertEqual(text.count('\r\n'), text.count('\n'))
                 self.assertFalse((TREE_OF_THIS_FILE / f'{name}.py').exists(), 'no Python program beside it')
 
     def test_each_root_file_that_runs_is_there(self):
-        # The list of root files that run (RAT-171: ten BATs and requirements.txt) names exactly the files a tree's
+        # The list of root files that run (RAT-171: ten BATs and requirements.txt; RAT-188 added Run_Studies.bat)
+        # names exactly the files a tree's
         # root has, so that a release ships them and the installed record covers them; none of the removed Python
         # programs is listed.
-        self.assertEqual(len(code_identity.LAUNCHER_FILES), 11)
+        self.assertEqual(len(code_identity.LAUNCHER_FILES), 12)
+        self.assertIn('Run_Studies.bat', code_identity.LAUNCHER_FILES)
         self.assertEqual([name for name in code_identity.LAUNCHER_FILES if not name.endswith('.bat')],
                          ['requirements.txt'])
         for name in code_identity.LAUNCHER_FILES:
