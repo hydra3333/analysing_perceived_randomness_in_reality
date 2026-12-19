@@ -27597,3 +27597,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Put to the owner: his separate GO for the first real DEV run** (only the owner runs it; no install, release,
   flag or production change). The FINAL PASS authorises no run.
 - Next numbers: EX_334 (Claude's); entry 1292; RAT-188; task T052.
+
+## 1292. Owner: a joint assessment of commands that are hard to find, Copy_From_Backup first (19 December 2026, 22:42)
+
+- **What happened (22:35 to 22:42).** Going to refresh DEV's data before the first E_68 run, the owner looked for
+  `Copy_From_Backup.bat` in the DEV tree's top folder and did not find it. Claude's steps and the study's README
+  had named the command without saying that it exists only in an unpacked release (manual section 11.3; in DEV
+  its source lies in `installer\start\`). Nothing is missing from DEV, and no tree (QA and PROD included) has it
+  at its root; that is the ratified design (RAT-163, S7).
+- **The owner's point, which Claude accepts in part:** a routine command should not be buried in a subfolder or
+  live only in an unpacked release (his releases are unpacked under `D:\DELETE_ME\`, a folder kept to be emptied).
+  S7's reasons hold for an install and for a copy of software (an empty target; the tree's own code is replaced;
+  the target's `.venv` may not exist; the release's code is checked first). They do not apply to a copy of `data`
+  into a tree that exists, or to `--check` of a backup.
+- **The owner's decision (22:42): option 2, widened.** A joint assessment by Claude and the reviewer, toward a
+  joint recommendation for his formal decision, of (a) giving every tree a root command for the routine uses of
+  `Copy_From_Backup`, and (b) **any other useful command that is hard to find** (in a subfolder, without its own
+  launcher, or outside the tree). It is an assessment only: nothing is designed, built, released or run by it.
+  Shared code and the ratified design are touched, so the owner's rule of 14 December applies (pause, joint
+  assessment, his formal decision).
+- **The first inventory (facts only; the script-free listing is in Claude's reply of 22:42):** below the top folder
+  or without a launcher: `Copy_From_Backup` and `Install_Release` (release only); in DEV,
+  `deploy\compare_science_with_backup.py`, `method_template\diagnose.py`, the test suite's typed command,
+  `studies\E_068\Run_Study_E68.bat` and `cpu_topology_tester\`; outside the tree, the five helpers of
+  `exchange\OWNER_SCRIPTS\`. Every subcommand of `research_command.py` (6) and `dev_command.py` (3) has its BAT.
+- **Not affected:** the first E_68 DEV run still waits only for the owner's GO; it needs no copy if DEV's data
+  already reaches Powerball 1596 and Oz Lotto 1713 (the run says which last draw it read).
+- **Model:** the assessment is design work on a subsystem: Claude suggested Fable (High) and holds for the
+  owner's go. Wording to correct at the study's next real change: the README's and the TXT report's mention of
+  `Copy_From_Backup.bat` should say "from an unpacked release".
+- Next numbers: EX_334 (Claude's); entry 1293; RAT-188; task T052.
