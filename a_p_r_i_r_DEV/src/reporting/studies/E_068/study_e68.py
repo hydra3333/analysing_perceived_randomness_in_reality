@@ -6,7 +6,8 @@ What this file is for
     from the earlier draws only (both routes, which must agree), reads the target's own draw only then, and keeps
     the three wealths and their mixture for the past reading and the forward test apart. It writes one CSV and one
     TXT report a game under results/studies/E_068/ of the tree it lies in (any role), never replacing an earlier
-    report, checks continuity with the latest earlier report first, logs one line for every run, and prints a few
+    report, checks continuity with the latest earlier report first, logs one line for every run that reached the
+    games' work (a refusal before it is told on the console only, even under the lock), and prints a few
     plain lines for each game: the forward test, then the exploratory past reading. In a QA or a PROD it first
     checks the tree's installed software against its record, under the lock.
 
@@ -193,22 +194,30 @@ class Reading:
                 f'{self.band()}')
 
 
-# The plain words of each band for the owner's console line (RAT-188 item 8), by the peak.
-PLAIN_BANDS = ('the 10-bit threshold has not been reached', 'the 10-bit noting band has been reached (worth noting; '
-               'not a finding)', 'the 20-bit band has been reached: strong evidence by this test, for the owner')
+# The plain words of each band for the owner's console line (RAT-188 item 8), by reading and by the peak (under 10
+# bits, 10 to under 20, 20 or more). Only the forward test can give evidence; the past reading's upper bands warrant
+# attention only (RAT-127 section 4.4, as the TXT's bands say).
+PLAIN_BANDS = {FORWARD: ('the 10-bit threshold has not been reached',
+                         'the 10-bit noting band has been reached (worth noting; not a finding)',
+                         'the 20-bit band has been reached: strong evidence by this declared test, for the owner'),
+               PAST: ('the 10-bit threshold has not been reached',
+                      'exploratory: the 10-bit band has been reached; this warrants attention only',
+                      'exploratory: the 20-bit band has been reached; this warrants attention only, and the forward '
+                      'test decides')}
 
 
 def plain_line(game_id: str, last_draw: int, reading: Reading) -> str:
     """One plain line for the owner's console (RAT-188 item 8), for example 'E_68 POWERBALL through 1596. Forward
-    test, 3 draws: now -0.105 bits, peak 0.000 bits: the 10-bit threshold has not been reached.' The past reading is
-    named exploratory; a reading with no draw says EMPTY."""
+    test, 3 draws: now -0.105 bits, peak 0.000 bits: the 10-bit threshold has not been reached.' The band is decided
+    by the peak, on the exact fraction, in the reading's own words (the past reading is exploratory at every band);
+    a reading with no draw says EMPTY."""
     title = 'Forward test' if reading.name == FORWARD else 'Past reading (exploratory)'
     if not reading.draws:
         return f'E_68 {game_id} through {last_draw}. {title}: EMPTY (no draw of it is on file yet).'
     level = 2 if law.reached(reading.peak, STRONG_BITS) else 1 if law.reached(reading.peak, NOTING_BITS) else 0
     return (f'E_68 {game_id} through {last_draw}. {title}, {len(reading.draws)} draws: now '
             f'{law.bits_text(reading.wealths.mixture())} bits, peak {law.bits_text(reading.peak)} bits: '
-            f'{PLAIN_BANDS[level]}.')
+            f'{PLAIN_BANDS[reading.name][level]}.')
 
 
 def where(draw) -> str:

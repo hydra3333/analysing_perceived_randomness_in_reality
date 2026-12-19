@@ -6,7 +6,7 @@ operating parts of the ratified study specification `doc/Predictive_Randomness_E
 (RAT-127; ratified in commit `f8132462`; SHA-256 `4257a95f0b08e0ab9854684acaf914e44c88a58d9990f6cd4fecf4a4d59269b3`),
 which keeps its identity and is not edited. **Nothing in the science changes:** the study ID, the law, the two
 routes, the frozen table, the forward start draws (Powerball 1594, Oz Lotto 1712), the mixture, the bands and their
-reading are as ratified. To be recorded (ratified) before the study's first operational use in QA or PROD.
+reading are as ratified. To be recorded (ratified) before the study's first operational use, in any tree.
 
 ## What is amended
 
@@ -28,13 +28,16 @@ reading are as ratified. To be recorded (ratified) before the study's first oper
    3900X PROD's;** the i5's PROD is a cross-check at equal histories; QA's and DEV's are rehearsal and development.
 5. **The continuity identity (section 15, clarification 3).** A report's identity covers the SHA-256 of the two files
    that carry the science, `collective_law_v1.py` and `study_e68.py`, with the study ID, the specification (path,
-   ratification commit, SHA-256), this amendment and the frozen table. All four files (with
+   ratification commit, SHA-256), the frozen table, and the line "Operational amendment: RAT-188 (decision log
+   entry 1304), exchange/E68_In_PROD_Joint_Recommendation_20261220.md", which names the ratified joint
+   recommendation this amendment writes down (not a later ratification of this paper). All four files (with
    `Run_Study_E68.bat` and `README_E68_STUDY.md`) must still be present as ordinary files before a game's work. A
    change to the science itself is made as a new study (a new ID, folder and line), never as an edit of V1.
-6. **Plain lines (section 5, the reports).** After its run the study prints, for each game, one plain line for the
-   forward test and then one for the exploratory past reading (draws scored, current and peak bits, the band reached
-   by the peak; EMPTY, REFUSED and CONTINUITY UNCERTAIN said plainly). The TXT and CSV reports are unchanged in form,
-   but for the identity lines of item 5.
+6. **Plain lines (section 5, the reports).** After its run the study prints, for each game it read: one plain line
+   for the forward test and then one for the exploratory past reading (draws scored, current and peak bits, the
+   band reached by the peak in that reading's own words, the past reading never as evidence; EMPTY said plainly);
+   for a game refused or with its continuity uncertain, one plain status line instead. The TXT and CSV reports are
+   unchanged in form, but for the identity lines of item 5.
 
 ## Differences from what the owner decided or was shown
 

@@ -1,0 +1,5 @@
+before: exit 0
+after: exit 0
+POWERBALL: before b2686225201b08c498f44906cbfe27dd21a6c3284a254245627bb64667bdff78  after b2686225201b08c498f44906cbfe27dd21a6c3284a254245627bb64667bdff78  IDENTICAL
+OZLOTTO: before 0ccc0a2ace56a8e48fba0afb06a7a493e84d8520fc7a0fd6093b2e49d384e26e  after 0ccc0a2ace56a8e48fba0afb06a7a493e84d8520fc7a0fd6093b2e49d384e26e  IDENTICAL
+RESULT: both games byte-identical

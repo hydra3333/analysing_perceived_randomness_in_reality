@@ -20,10 +20,11 @@ steadily. The evidence is the fixed equal mixture of the three bets' wealths, in
 
 ## How it runs
 
-**By itself, after every clean research job, in every tree.** `Run_Research.bat` calls the tree's
-`Run_Studies.bat` after a job that ended with 0 (not after a help request or a job that did not end cleanly), and
-`Run_Studies.bat` calls this study's `Run_Study_E68.bat`. **Or at any time:** `Run_Studies.bat` in the tree's root.
-Nobody needs to run `Run_Study_E68.bat` itself.
+**By itself, after every clean ordinary research job, in every tree, while its line in `Run_Studies.bat` is
+switched on.** `Run_Research.bat` calls the tree's `Run_Studies.bat` after a job that ended with 0 (not after a help
+request or a job that did not end cleanly), and `Run_Studies.bat` calls this study's `Run_Study_E68.bat`. The job an
+install or a copy runs, and `Run_Reports.bat`, do not run it; the next ordinary research job does. **Or at any
+time:** `Run_Studies.bat` in the tree's root. Nobody needs to run `Run_Study_E68.bat` itself.
 
 It uses the tree's own Python (`.venv`, `-I -B`); nothing is installed. It takes the tree's ordinary lock
 (`records\TREE.lock`) for the whole run, so it never runs beside a research job, a copy, a restore or another study
@@ -51,9 +52,10 @@ It writes only under `results\studies\E_068\` of its own tree (never copied betw
   commit `f8132462` and its SHA-256; its operational amendment RAT-188; the frozen table's SHA-256 and those of the
   two files that carry the science, `collective_law_v1.py` and `study_e68.py`), the results file read, the CSV's
   SHA-256, the two readings' summaries with their bands, and the laws fixed for the draw after the last on file.
-- `E68_STUDY_LOG.txt`: one line for every run that got as far as holding the lock: the time of day, the games asked
-  for, each game's last draw and its status (`DONE`, `LEFT AS IS`, `REFUSED` with the reason,
-  `CONTINUITY UNCERTAIN`).
+- `E68_STUDY_LOG.txt`: one line for every run that got as far as starting the games' work: the time of day, the
+  games asked for, each game's last draw and its status (`DONE`, `LEFT AS IS`, `REFUSED` with the reason,
+  `CONTINUITY UNCERTAIN`). A refusal before that, even one made while the lock is held (a QA's or a PROD's installed
+  software not as recorded, or an output folder or the log's name not safe), is told on the console only.
 
 **On the console**, after its run, a few plain lines for each game: the forward test first, then the exploratory
 past reading, for example `E_68 POWERBALL through 1596. Forward test, 3 draws: now -0.105 bits, peak 0.000 bits:
@@ -87,6 +89,11 @@ never names a ticket.
   before-the-draw forecast only when the owner establishes that it was made before that draw.
 
 ## Exit codes and refusals
+
+**What the owner sees:** `Run_Studies.bat` ends with 0 if every study switched on ended cleanly, or 1 if any did
+not (with a WARNING line naming the study); `Run_Research.bat` always ends with the research job's own exit code,
+whatever the studies did. The codes below are E_68's own, which `Run_Studies.bat` reads; nobody needs to act on them
+directly.
 
 - **0**: every game asked for was `DONE` or `LEFT AS IS`.
 - **2**: refused before any game's work: a wrong word on the command line, the tree's settings refused, its lock

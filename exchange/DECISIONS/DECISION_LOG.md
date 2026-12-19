@@ -27872,3 +27872,40 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   task (task T052: the Windows BAT check and the full suite); DEV's old E_68 reports moved aside; DEV's proof (manual
   6.3); the release. Each on the owner's word; nothing is authorised by a PASS.
 - Next numbers: EX_334 (Claude's); entry 1306; RAT-189; task T052.
+
+## 1306. RAT-188 build corrected for R188-C01 to C05 (20 December 2026, 01:46)
+
+- **The reviewer's code review of `408bbcf4`** (`exchange/ChatGPT_RAT188_Build_Review_20261220.md`, `7a7bc24a`):
+  CONDITIONAL PASS; R188-C01 to C05; H-2 v121 (`fd2ec7bf`, blurb `406ecfb0`). Claude checked each against RAT-188,
+  RAT-127 and the code and agrees with all five; none adds machinery beyond its fault.
+- **C01 (important):** the console's band words are now per reading (`PLAIN_BANDS[FORWARD]`, `PLAIN_BANDS[PAST]`):
+  a past peak at 10 or 20 bits says "exploratory ... warrants attention only" (20: "and the forward test decides"),
+  never evidence. Tested for both readings at under 10, 10 and 20 bits with the final value below the peak.
+- **C02:** `Run_Research.bat` passes over an explicitly empty word (`""`) instead of taking it as the end of the
+  words (the raw `%1` compared only when `%~1` is empty), so `--rebuild "" --help` cannot start the studies.
+- **C03:** `Run_Studies.bat` saves each study's exit code on the line after its call and compares it with 0 (a
+  negative code, as from a crashed program, now counts as a failure); `set "ERRORLEVEL="` under `setlocal` in both
+  BATs so no variable of that name masks the real code; the closing line is neutral (no second WARNING).
+- **C04:** `exchange/CLAUDE_WEB_TOOLS/e68_build/compare_old_new_csv_rat188.py` and its output: the reviewed code
+  before the move (`656618eb`) and the moved code, on the same invented histories, give **byte-identical CSVs for
+  both games** (Powerball `b2686225...7bdff78`, Oz Lotto `0ccc0a2a...d384e26e`).
+- **C05:** the study README (the owner's codes first: `Run_Studies.bat` 0/1, the research job's own code kept; E_68's
+  0/2/3 labelled internal; the log's line only once the games' work starts, a refusal before it console only even
+  under the lock; "clean ordinary jobs while switched on", not the receiver's job or `Run_Reports.bat`); the module
+  header; the manual (lock, then the installed check, then the results read; which jobs run it); the amendment
+  (before first operational use in any tree; item 5 says the TXT names the ratified joint recommendation, not a
+  later ratification; item 6 separates readings from a refused game's status line). Plus the reviewer's suggested
+  test: an unexpected check failure in a PROD tree refused on the console only.
+- **Files (SHA-256):** `Run_Research.bat` `ebf252ec4b6d1aff7bfacaebd542ba9bfb357ca7b24d0bcf549ff4fcdee20e46`;
+  `Run_Studies.bat` `21cbb573cf4df5d62ad48c51a74ae8718741b585840dc40e2a5100376139b648`; `study_e68.py`
+  `ed44fcfd15c59a2531a713ea07c0da2c2cf58b9937dae91524cea11c4f9ad1ce`; `README_E68_STUDY.md`
+  `701bdb210d74246a15aba112092992ae1cc7005af577ac25027ef945f615818c`; the test
+  `ecc1c3acc4ddb1523af069ec1fdf4b04ef69264f2d06cd96d8bc9dd3f056b27f`; `OPERATIONS_MANUAL.md`
+  `1c3dc8270a102dc7db417b4c3bc2d58e309ca49ee67984cf83b700689d8eee3f`; the amendment candidate
+  `ccf1a3845159b033903946e5ada6177602705589b6bcdae66d51df31519ff563`. Unchanged: `collective_law_v1.py`,
+  `Run_Study_E68.bat`, `code_identity.py`. Coding practices met.
+- **Checks executed:** the study's tests 64 OK (`test_research_study_E_068_output_rat188_r1.txt`); tree commands and
+  file form OK. T052 will add: `"" --help` and `--rebuild "" --help` with a job returning 0 (no study, outer 0); a
+  stand-in study `exit /b -1` (its warning, the next study still run, `Run_Studies.bat` 1, the research job 0).
+- **Next:** the reviewer's focused recheck (blurb on the owner's word). Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1307; RAT-189; task T052.

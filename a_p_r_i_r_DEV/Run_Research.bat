@@ -1,5 +1,6 @@
 @echo off
 setlocal DisableDelayedExpansion
+set "ERRORLEVEL="
 rem The research job (the simple scheme v0.2, section 5).
 rem Usage: Run_Research.bat [--game POWERBALL^|OZLOTTO^|BOTH] [--no-update] [--rebuild family/variant ...] [--rebuild-all]
 rem It starts src\research_command.py with the word "research", by this tree's own Python, in isolated mode and
@@ -7,7 +8,7 @@ rem writing no cache; what is typed after the command is passed on unchanged. Th
 rem Then (RAT-188): after a job that ended cleanly (exit code 0), and unless help was asked for (a word beginning
 rem -h, or --h, --he, --hel or --help: help ends with 0 and runs no job), it calls Run_Studies.bat; otherwise it
 rem says why the studies were skipped. It always ends with the research job's own exit code, whatever the studies
-rem did. (The scan of the words stops at the first empty word.)
+rem did. An empty word typed as "" is passed over, not taken as the end of the words.
 set "ROOT=%~dp0"
 set "PY=%ROOT%.venv\Scripts\python.exe"
 set "TOOL=%ROOT%src\research_command.py"
@@ -18,7 +19,11 @@ if not exist "%TOOL%" goto :missing_tool
 set "CODE=%ERRORLEVEL%"
 if not "%CODE%"=="0" goto :skipped_job
 :scan_words
-if "%~1"=="" goto :run_studies
+if not "%~1"=="" goto :look_at_word
+if "%1"=="" goto :run_studies
+shift /1
+goto :scan_words
+:look_at_word
 set "WORD=%~1"
 if /i "%WORD:~0,2%"=="-h" goto :skipped_help
 if /i "%WORD%"=="--h" goto :skipped_help

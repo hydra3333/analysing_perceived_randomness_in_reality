@@ -1191,14 +1191,15 @@ Run_Studies.bat
 
   Runs this tree's studies one after another, from the list inside it: today E_68 (the collective
   two-wave law on the ring; its README is src\reporting\studies\E_068\README_E68_STUDY.md). Each study
-  reads this tree's accepted results (both games, whatever game the job before it worked), takes the
-  tree's lock, in a QA or a PROD first checks the installed software, writes only under its own
-  results\studies\<study>\ folder, and prints a few plain lines: for E_68 the forward test first, then
-  the exploratory past reading, for example
+  takes the tree's lock, in a QA or a PROD then checks the installed software, then reads this tree's
+  accepted results (both games, whatever game the job before it worked; nothing fetched), writes only
+  under its own results\studies\<study>\ folder, and prints a few plain lines: for E_68 the forward
+  test first, then the exploratory past reading, for example
     E_68 POWERBALL through 1596. Forward test, 3 draws: now -0.105 bits, peak 0.000 bits: the 10-bit
     threshold has not been reached.
   A study that does not end cleanly gets a WARNING line, and the next study still runs.
-  Run_Research.bat calls it after every clean job; run it yourself at any time (about a minute).
+  Run_Research.bat calls it after every clean ordinary job (not the job an install or a copy runs, and
+  not Run_Reports.bat); run it yourself at any time (about a minute).
   To switch a study off: in DEV, put rem in front of its one line in Run_Studies.bat, and release.
   Never edit the list in an installed tree.
 

@@ -6,7 +6,9 @@ rem results\studies\<study>\ folder and says what it found in a few plain lines.
 rem The list: one line per study, call :study "<its BAT, from the tree root>" <its name>. To switch a study off, put
 rem rem in front of its line: that one line holds both the study's call and its warning, so nothing of it is left.
 rem The list is changed in DEV and released; never edit it in an installed tree.
-rem Exit code: 0 if every study switched on ended cleanly (or none is on); 1 if any did not.
+rem Exit code: 0 if every study switched on ended cleanly (or none is on); 1 if any did not. A study's own exit code
+rem is compared with 0, so a negative one (a crashed program) counts as not clean too.
+set "ERRORLEVEL="
 set "ROOT=%~dp0"
 set "FAILED=0"
 echo STUDIES - START - the studies of this tree, one after another.
@@ -14,7 +16,7 @@ rem ---- the list --------------------------------------------------------------
 call :study "src\reporting\studies\E_068\Run_Study_E68.bat" E_68
 rem ---- the end of the list ---------------------------------------------------------------------------------------
 if "%FAILED%"=="0" goto :all_clean
-echo STUDIES - END - WARNING: at least one study did not end cleanly; its lines above say why.
+echo STUDIES - END - not every study ended cleanly (see the WARNING line above for each one).
 exit /b 1
 :all_clean
 echo STUDIES - END - every study switched on ended cleanly.
@@ -24,13 +26,14 @@ exit /b 0
 rem One study: its BAT (from the tree root) and its name. A failure is warned and noted, and the list carries on.
 if not exist "%ROOT%%~1" goto :study_missing
 call "%ROOT%%~1"
-if errorlevel 1 goto :study_failed
+set "RC=%ERRORLEVEL%"
+if not "%RC%"=="0" goto :study_failed
 exit /b 0
 :study_missing
 echo WARNING: study %~2 could not start: "%ROOT%%~1" is missing. Install the release again (in DEV: from Git).
 set "FAILED=1"
 exit /b 0
 :study_failed
-echo WARNING: study %~2 did not end cleanly (exit code %ERRORLEVEL%); its lines above say why.
+echo WARNING: study %~2 did not end cleanly (exit code %RC%); its lines above say why.
 set "FAILED=1"
 exit /b 0

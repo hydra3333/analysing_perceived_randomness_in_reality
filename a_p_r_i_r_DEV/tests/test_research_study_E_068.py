@@ -706,6 +706,21 @@ class TheProgramRefuses(TreeCase):
         self.assertEqual(self.run_study(tree=qa), 0)
         self.assertTrue((qa / 'results' / 'studies' / 'E_068' / f'E68_STUDY_{GAME}_to_{LAST}.csv').is_file())
 
+    def test_an_unexpected_check_failure_in_a_prod_tree_is_refused_on_the_console_only(self):
+        prod = fixtures.make_tree(self.root / 'prod', 'PROD')
+        fixtures.write_results(prod, GAME, LAST)
+        printed = StringIO()
+
+        def broken(tree_root):
+            raise RuntimeError('the declarations could not be read')
+
+        with redirect_stdout(printed), mock.patch.object(sys, 'stderr', printed), \
+                mock.patch.object(study_e68, 'check_installed', broken):
+            self.assertEqual(self.run_study(tree=prod), study_e68.EXIT_REFUSED)
+        self.assertIn('REFUSED: the installed software could not be checked: RuntimeError', printed.getvalue())
+        self.assertFalse((prod / 'results' / 'studies').exists())
+        self.assertFalse((prod / 'records' / 'TREE.lock').exists())
+
     def test_a_linked_output_folder_or_log_is_refused_on_the_console_only(self):
         elsewhere = self.root / 'elsewhere'
         elsewhere.mkdir()
@@ -1053,9 +1068,17 @@ class TheIdentityAndTheRelease(unittest.TestCase):
         text = (DEV_ROOT / 'Run_Studies.bat').read_bytes().decode('ascii')
         self.assertIn('\r\ncall :study "src\\reporting\\studies\\E_068\\Run_Study_E68.bat" E_68\r\n', text)
         self.assertIn(':study\r\n', text)
-        self.assertIn('if errorlevel 1 goto :study_failed\r\n', text)
+        self.assertIn('call "%ROOT%%~1"\r\nset "RC=%ERRORLEVEL%"\r\nif not "%RC%"=="0" goto :study_failed\r\n', text)
+        self.assertNotIn('if errorlevel', text, 'a negative exit code must not pass as clean (R188-C03)')
+        self.assertIn('set "ERRORLEVEL="\r\n', text)
         self.assertTrue(text.endswith('exit /b 0\r\n'))
         self.assertTrue((STUDY / 'Run_Study_E68.bat').read_bytes().decode('ascii').count('..\\..\\..\\..'), 1)
+
+    def test_run_research_passes_over_an_explicit_empty_word_before_help_r188_c02(self):
+        text = (DEV_ROOT / 'Run_Research.bat').read_bytes().decode('ascii')
+        self.assertIn(':scan_words\r\nif not "%~1"=="" goto :look_at_word\r\nif "%1"=="" goto :run_studies\r\n'
+                      'shift /1\r\ngoto :scan_words\r\n', text)
+        self.assertLess(text.index('if not "%CODE%"=="0" goto :skipped_job'), text.index(':scan_words'))
 
 
 class ThePlainLines(TreeCase):
@@ -1087,13 +1110,24 @@ class ThePlainLines(TreeCase):
         self.assertEqual(code, study_e68.EXIT_GAME_NOT_DONE)
         self.assertIn(f'E_68 {GAME}: REFUSED; no reading this time', printed)
 
-    def test_the_bands_plain_words(self):
-        reading = study_e68.Reading(study_e68.FORWARD)
-        reading.draws = [1, 2]
-        for peak, words in ((Fraction(1023), 'has not been reached'), (Fraction(1024), 'noting band has been'),
-                            (Fraction(2 ** 20), 'the 20-bit band has been reached')):
-            reading.peak = peak
-            self.assertIn(words, study_e68.plain_line(GAME, 9, reading))
+    def test_the_bands_plain_words_for_both_readings_decided_by_the_peak_r188_c01(self):
+        expected = {
+            study_e68.FORWARD: ('has not been reached', 'noting band has been reached (worth noting; not a finding)',
+                                'strong evidence by this declared test'),
+            study_e68.PAST: ('has not been reached', 'exploratory: the 10-bit band has been reached; this warrants '
+                             'attention only', 'exploratory: the 20-bit band has been reached; this warrants '
+                             'attention only, and the forward test decides')}
+        for name, words in expected.items():
+            for level, peak in enumerate((Fraction(1023), Fraction(1024), Fraction(2 ** 20))):
+                reading = study_e68.Reading(name)
+                reading.draws = [1, 2]
+                reading.wealths.by_crest = [Fraction(1, 2)] * 3      # the final value below the peak
+                reading.peak = peak
+                line = study_e68.plain_line(GAME, 9, reading)
+                self.assertIn(words[level], line, (name, level))
+                self.assertIn(f'now -1.000 bits, peak {law.bits_text(peak)} bits', line)
+                if name == study_e68.PAST:
+                    self.assertNotIn('evidence', line, 'a past reading is never evidence')
 
 
 class TheFilesForm(unittest.TestCase):
