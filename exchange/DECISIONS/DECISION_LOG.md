@@ -27720,3 +27720,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Status:** H-1 v120 is ratified as committed under RAT-153.
 - **Next:** B, the exit-order specification, on the owner's word; the model to be decided with him then.
 - Next numbers: EX_334 (Claude's); entry 1299; RAT-188; task T052.
+
+## 1299. Owner: run E_68 automatically in PROD; options put to the reviewer (19 December 2026, 23:38)
+
+- **The owner (23:32 to 23:36):** E_68 should not sit in DEV "unremembered to be run"; he leans to running it in
+  PROD (and QA) automatically after each research job, with plain-English output, and asked for the options, with
+  Claude's latest recommendations, to be put to the reviewer.
+- **Claude's turn 1** `exchange/Claude_E68_In_PROD_Options_Turn_1_20261219.md` (written on Opus; the reviewer is
+  asked to be extra vigilant): facts checked in the code (only the engine's fingerprint makes a tree recalculate;
+  anything under `src\` outside methods, updater and reporting is engine, so "declaring studies infrastructure"
+  under `src\` would recalculate everything; the study refuses non-DEV trees and takes the tree lock itself).
+  **Recommendation: R1 with S1:** one line in `Run_Research.bat` after a clean job calls the study and ignores its
+  exit code; a new release part `studies` (no recalculation); RAT-127 amended (every tree; PROD's reading the
+  project's); one plain line per reading on the console. S2 (studies inside the root part) if S1's code is spread
+  wide. Its list of differences has five lines. Shared code and a ratified specification would change: the owner's
+  rule of 14 December applies.
+- **Next:** the reviewer's turn; then a joint recommendation for the owner's decision. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1300; RAT-188; task T052.
