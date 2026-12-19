@@ -68,3 +68,16 @@ it says nothing yet and goes on; its bound holds whenever it is read (under fair
 game ever to reach 10 bits). **Finding: no evidence of a collective two-wave rhythm of the total place on the ring,
 in either game: the expected null.** The laws fixed for the next draws (Powerball 1597, Oz Lotto 1714) are in the
 reports, unscored. The forward test grows as the owner reruns the study after new draws; no rerun is scheduled.
+
+### Addendum to runs 1 and 2 (19 December 2026, 23:21; the reviewer's reading, decision log entry 1297)
+
+The reviewer concurred with the assessment above and asked for two additions; nothing above is changed.
+
+- **The lowest evidence points (section 4.4), from the same TXTs:** Powerball PAST -13.520 bits, first reached at
+  draw 1584; Powerball FORWARD -0.216 bits, at draw 1594; Oz Lotto PAST -4.472 bits, at draw 1711; Oz Lotto FORWARD
+  0.000 bits, at the start (the mixture never fell below its starting wealth in the two forward draws).
+- **Wording, more exact than "the bets lost, as ... expected" above:** under fair draws each bet's expected wealth
+  stays constant, while its expected evidence in bits declines or stays level; the past readings' losses are
+  consistent with that.
+- **The finding, as it stands:** no evidence of a collective two-wave rhythm under the declared E_68 test so far.
+  The exploratory readings are consistent with the expected null. The forward study remains open.

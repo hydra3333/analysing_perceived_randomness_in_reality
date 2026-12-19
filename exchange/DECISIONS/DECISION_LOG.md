@@ -27685,3 +27685,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer reads the assessment (blurb on the owner's word); H-1 v120 (entries 1289 to 1296) is
   due; then B, the exit-order specification (Fable).
 - Next numbers: EX_334 (Claude's); entry 1297; RAT-188; task T052.
+
+## 1297. The reviewer concurs with E_68's first assessment; its addendum appended (19 December 2026, 23:21)
+
+- **The reviewer's reading (owner relay 23:21; H-2 v120 `abb0509d`, blurb `9a7cfe16`):** concurs with the
+  assessment of entry 1296 and with no change for the Oz Lotto refusal (the CSV-first comparison shows the CSVs
+  byte-identical; the next draw gives a fresh name and the normal continuity checks). No build finding, software
+  correction or scientific change. It asked for two refinements, which Claude agrees with and has made as an
+  addendum to the add-only study record (nothing above it changed): the lowest evidence points of section 4.4
+  (Powerball PAST -13.520 at 1584, FORWARD -0.216 at 1594; Oz Lotto PAST -4.472 at 1711, FORWARD 0.000 at the
+  start, from the TXT), and more exact wording (expected wealth constant under fair draws, expected evidence in
+  bits declining or level). **The finding as it stands:** no evidence of a collective two-wave rhythm under the
+  declared E_68 test so far; the exploratory readings are consistent with the expected null; the forward study
+  remains open.
+- It asks that H-1 v120 keep the deferred command-discoverability assessment and the repeated W3 notices under
+  entry 1292. Ready for RAT-187 B when the owner wishes.
+- **Next:** H-1 v120 and the documents it names (the owner's word, 23:17). B waits: the owner's Fable allowance is
+  nearly spent; the options are to be weighed when B begins.
+- Next numbers: EX_334 (Claude's); entry 1298; RAT-188; task T052.
