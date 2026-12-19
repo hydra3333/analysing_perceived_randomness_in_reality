@@ -27909,3 +27909,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stand-in study `exit /b -1` (its warning, the next study still run, `Run_Studies.bat` 1, the research job 0).
 - **Next:** the reviewer's focused recheck (blurb on the owner's word). Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1307; RAT-189; task T052.
+
+## 1307. RAT-188 corrected build: the reviewer's FINAL PASS (20 December 2026, 02:03)
+
+- **The reviewer's focused recheck of `a9fc4129`** (`exchange/ChatGPT_RAT188_Focused_Recheck_20261220.md`,
+  `76ec2d91`): FINAL PASS; R188-C01 to C05 closed; no new finding; no further correction cycle. It accepted the
+  amendment candidate for the owner's consideration. Claude agrees.
+- **What remains, each on the owner's word:** (1) task T052 for the local runner: the native Windows check of the
+  two BATs (no words, help in its forms, `"" --help`, `--rebuild "" --help`, one game, a rebuild word, a job ending
+  0 then 1, a stand-in study failing and one ending `exit /b -1` followed by another study, a REM-ed study,
+  `Run_Studies.bat`'s own code) and the full DEV suite, in a throwaway folder under `D:\DELETE_ME`; (2) the RAT-127
+  operational amendment ratified (`exchange/Claude_RAT127_Operational_Amendment_v0_1_20261220.md`, then into
+  `doc/`); (3) DEV's old E_68 reports moved aside by the owner; (4) DEV's proof (manual 6.3) for the engine line;
+  (5) helper 1 and the release into QA and both PRODs. The FINAL PASS authorises none of them.
+- Next numbers: EX_334 (Claude's); entry 1308; RAT-189; task T052.
