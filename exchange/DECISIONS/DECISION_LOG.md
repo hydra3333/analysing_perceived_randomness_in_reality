@@ -27737,3 +27737,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   rule of 14 December applies.
 - **Next:** the reviewer's turn; then a joint recommendation for the owner's decision. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1300; RAT-188; task T052.
+
+## 1300. E_68 in PROD: the reviewer's turn 2 checked; Claude's joint recommendation draft (20 December 2026, 00:06)
+
+- **The reviewer's turn 2** (`exchange/ChatGPT_E68_In_PROD_Options_Turn_2_20261219.md`, `19d8fdcc`): R1 extended to
+  the receiver's job, and **S4, the study inside the reporting part** (`src/reporting/studies/E_068/`): S1 would
+  change `src/research/installed_record.py` (engine), so one full recalculation; S2 leaves an integrity gap.
+- **Claude checked each fact in the code and agrees** (installed record's part list in the engine; reporting part
+  recursive and already carried, checked and copied; the receiver runs its own job; help exits 0). **Claude added
+  one cost:** a reporting-part change makes every report held stale, so each tree remakes its reports once per
+  study edit (minutes). **Claude's challenges:** C1 the receiver path is not needed (the next ordinary run catches
+  the study up whole; simplicity first); C2 drop the separate launcher (it would be buried in `src\`); C3 the
+  evidence proportionate (existing installer tests cover reporting files; new proofs named).
+- **The draft** `exchange/E68_In_PROD_Joint_Recommendation_DRAFT_20261220.md`: nine items for the owner (R1 after
+  every clean ordinary job; the receiver path disputed; S4; every tree, the 3900X PROD's reading the project's;
+  RAT-127 amended operationally; plain-English lines; the launcher dropped; DEV's old reports moved aside; backups
+  unchanged), the costs and order of work, and eight differences. **Next:** the reviewer's review of the draft;
+  then the owner's formal decision. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1301; RAT-188; task T052.
