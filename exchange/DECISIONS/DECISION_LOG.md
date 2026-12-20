@@ -28280,3 +28280,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** RAT-187's B (the exit-order specification; design work; the owner's Fable allowance ran out today: weigh the
   options when he wishes) and R-051, each on the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1327; RAT-191; task T053.
+
+## 1327. RAT-187 B: the exit-order specification v0.1 (turn 1) written (20 December 2026, 20:10)
+
+- **On the owner's "Lets start that now please"** (about 19:35), for B of RAT-187 (entry 1285): written on Opus
+  (the Fable allowance ran out at 15:49); the reviewer is asked to be extra vigilant.
+  `exchange/Claude_Exit_Order_Specification_v0_1_20261220.md` (SHA-256 `2586bf555b80dafa...`), with its evidence
+  under `exchange/CLAUDE_WEB_TOOLS/exit_order/` (two scripts, a shared module and both outputs; entry 1257's rule).
+- **The two forms:** E_29 `FIRST_OUT_V1` (seven times a ball's first-out count less its drawn count) and E_30
+  `EXIT_LINK_V1` (for each ordered pair, the slope of the second ball's next appearance on the first ball's exit
+  position, centred within the ball; the last draw's positions centred on the fair middle). Both read E_31's
+  drawn-order view, need 52 earlier draws, are exact, and give the Powerball barrel nought (one ball, no order).
+- **The reviewer's condition:** both meet it. Exact: given the sets, both forms' mean scores are nought (all 7,776
+  orderings of three small histories); E_22's evidence for a cross-exit law is exactly nought while E_30's is not;
+  a pure order bias leaves every ball's inclusion fair (the reviewer's limit). Invented worlds (1,000 each; author's
+  exploratory evidence, not a gate): in its own world each form's TOP rises and WORST falls while E_22 and E_31 do
+  not move (Powerball size: E_29 1.478 / 1.388 at worth 2, frequency 1.432 / 1.389; E_30 1.459 / 1.340).
+  E_30's relationship is new in kind; E_29's is a lasting favourite that frequency sees diluted. Size: Z about 0.8
+  to 1.6 on Powerball and 0.3 to 0.7 on Oz Lotto even in these gross worlds.
+- **Recommended (for the owner after the reviewer):** D1(i) both forms; D2(i) two catalogue families of one variant
+  each. Five differences listed (section 9), one a correction of the joint recommendation's "uncorrelated" wording.
+- Nothing is authorised; no build. **Next:** the reviewer's review (the blurb when the owner asks).
+- Next numbers: EX_334 (Claude's); entry 1328; RAT-191; task T053.

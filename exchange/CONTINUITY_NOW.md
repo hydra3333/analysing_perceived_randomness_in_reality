@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 20 December 2026, 19:30 (entries 1116 to 1326: seven families released on 14 December; E_73 and
+**Last updated:** 20 December 2026, 20:10 (entries 1116 to 1327: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -113,8 +113,10 @@ over from H-1 v107 at entry 1181).
   E_68 refuses after an update that adds no draw (entry 1314); the fix ratified as RAT-190 (entries 1315 to
   1319), built (entry 1320), its checker corrected (entry 1322), FINAL PASS (entry 1323); DEV's transition
   PASS (entry 1324); released into QA and both PRODs (entry 1326): complete.**
-  **Then: B, the exit-order specification, on your word** (design
-  work; your Fable allowance is nearly spent: we weigh the options then). **Also open, on your word: R-051, the
+  **B, the exit-order specification: v0.1 (turn 1) written on Opus (entry 1327;
+  `exchange/Claude_Exit_Order_Specification_v0_1_20261220.md`): E_29 FIRST_OUT and E_30 EXIT_LINK both meet the
+  reviewer's condition; recommended both, as two families of one variant each. With the reviewer (extra vigilant),
+  then your decisions D1 and D2; no build authorised.** **Also open, on your word: R-051, the
   joint assessment of commands that are hard to find** (entry 1292; `Copy_From_Backup` first; the W3 notice
   flood after a data copy). Nothing is authorised.
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern

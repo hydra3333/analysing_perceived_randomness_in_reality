@@ -1,0 +1,78 @@
+1. The fair reference given the sets: every score averages to exactly nought over all orders
+   (barrel 1..6, three drawn, five earlier draws; every one of the (3!)^5 = 7776 orderings enumerated)
+   history: random sets (seed 20261220): [[1, 5, 6], [3, 4, 6], [2, 3, 5], [1, 2, 5], [1, 3, 5]]
+      FIRST_OUT: orderings 7776; largest |mean score| over the six balls = 0 (exactly nought)
+      CROSS    : orderings 7776; largest |mean score| over the six balls = 0 (exactly nought)
+      E_22 lag 1: distinct score sets over all orderings: 1 (blind to the order, as it must be)
+   history: one ball in every draw (1 always drawn): [[1, 2, 3], [1, 4, 5], [1, 2, 6], [1, 3, 4], [1, 5, 6]]
+      FIRST_OUT: orderings 7776; largest |mean score| over the six balls = 0 (exactly nought)
+      CROSS    : orderings 7776; largest |mean score| over the six balls = 0 (exactly nought)
+      E_22 lag 1: distinct score sets over all orderings: 1 (blind to the order, as it must be)
+   history: "2 follows 1" every time (an E_22 world): [[1, 3, 4], [1, 2, 5], [2, 3, 6], [1, 4, 5], [2, 3, 6]]
+      FIRST_OUT: orderings 7776; largest |mean score| over the six balls = 0 (exactly nought)
+      CROSS    : orderings 7776; largest |mean score| over the six balls = 0 (exactly nought)
+      E_22 lag 1: distinct score sets over all orderings: 1 (blind to the order, as it must be)
+
+2. FIRST_OUT under fair draws, one draw of k from n: covariance of (k x first less drawn) with drawn
+   7 of 35: covariance 0 (exactly nought); so the contrast reads nothing that the drawn count reads
+   7 of 47: covariance 0 (exactly nought); so the contrast reads nothing that the drawn count reads
+
+3. What reaches inclusion: exact laws on one draw of 3 from 6 (ball 1 the favourite), every ordered draw
+   first-out favourite, 8/5 times as likely to leave first, the rest fair:
+      ball 1: E[contrast] 2/11 = (k-1)(nq-1)/(n-1) = 2/11
+              P(drawn) 6/11 = q + (1-q)(k-1)/(n-1) = 6/11 (fair 1/2)
+      ball 2: E[contrast] -2/55; P(drawn) 27/55
+   first-out favourite, 2 times as likely to leave first, the rest fair:
+      ball 1: E[contrast] 2/7 = (k-1)(nq-1)/(n-1) = 2/7
+              P(drawn) 4/7 = q + (1-q)(k-1)/(n-1) = 4/7 (fair 1/2)
+      ball 2: E[contrast] -2/35; P(drawn) 17/35
+   pure order bias: the set fair, ball 1 three times as likely to leave first among the balls drawn:
+      ball 1: E[contrast] 2/5 (> 0: the contrast sees it); P(drawn) 1/2 = 1/2 exactly
+      ball 2: E[contrast] -2/25; P(drawn) 1/2: every ball is drawn at the fair rate, so no ranking of any
+      method can gain in the scored sets (the reviewer's limit)
+   the worlds of the invented-worlds table: seven favourites with worth w at the first exit, the other balls 1:
+      7 of 35, w = 8/5: first-out chance 1.429 times fair; drawn 0.2101 (fair 0.2000)
+         TOP of the seven favourites (an oracle) 1.471 (fair 1.400)
+      7 of 35, w = 2: first-out chance 1.667 times fair; drawn 0.2157 (fair 0.2000)
+         TOP of the seven favourites (an oracle) 1.510 (fair 1.400)
+      7 of 47, w = 8/5: first-out chance 1.469 times fair; drawn 0.1576 (fair 0.1489)
+         TOP of the seven favourites (an oracle) 1.103 (fair 1.043)
+      7 of 47, w = 2: first-out chance 1.741 times fair; drawn 0.1626 (fair 0.1489)
+         TOP of the seven favourites (an oracle) 1.138 (fair 1.043)
+
+4. A cross-number exit law: E_22's and E_30's expected evidence from one step (draw of 3 from 6)
+   the previous draw fair; when ball 1 left at position p of it, ball 2 is in the next draw with chance
+   k/n + e (k+1-2p)/(k-1); the rest of the next set uniform from the others, its order uniform
+   e = 1/10: E_22 evidence 0 (exactly nought: the rate of 2 after 1 is unchanged)
+      E_30 evidence -1/15 (not nought; negative because an early exit has a negative weight)
+      own-position echo on ball 1 1/75 (-1/5 of E_30's: the fixed draw size)
+   e = 1/5: E_22 evidence 0 (exactly nought: the rate of 2 after 1 is unchanged)
+      E_30 evidence -2/15 (not nought; negative because an early exit has a negative weight)
+      own-position echo on ball 1 2/75 (-1/5 of E_30's: the fixed draw size)
+
+5. A constant-strength (Plackett-Luce) favourite: the sharpness of each count, per draw and unit of log worth
+   (expected shift over standard deviation; the contrast is no frequency method)
+   7 of 35: drawn count 0.4392; first-out contrast 0.0170 (3.9 per cent of the drawn count's)
+   7 of 47: drawn count 0.3811; first-out contrast 0.0107 (2.8 per cent of the drawn count's)
+
+6. Symmetry: reversing the order of every earlier draw
+   history [[3, 2, 4], [6, 1, 5], [5, 1, 3], [5, 1, 2], [1, 6, 4], [4, 1, 2], [1, 5, 4], [1, 5, 6]]
+   CROSS unchanged: True; FIRST_OUT unchanged: False
+
+7. The yardstick if two methods are added (two-sided 5 per cent over every test of the game)
+   POWERBALL methods 104  tests  6864  yardstick 4.485
+   POWERBALL methods 106  tests  6996  yardstick 4.489
+   OZ_LOTTO  methods 104  tests  4888  yardstick 4.412
+   OZ_LOTTO  methods 106  tests  4982  yardstick 4.416
+
+8. Worked examples (barrel 1..5, three drawn, six earlier draws, each in the order drawn)
+   draws D_1 .. D_6: [[3, 1, 4], [1, 5, 2], [2, 3, 5], [4, 1, 3], [5, 2, 1], [1, 4, 2]]
+   FIRST_OUT: k x first-out count less drawn count: 1: 1, 2: -1, 3: 0, 4: 0, 5: 0
+   CROSS links g_ij (rows i = trigger, columns j = 1..5; the diagonal is not used):
+      1:   .        0   -1/4    1/4   -1/4
+      2:  -1/4    .        0   -1/4    1/4
+      3:     0      0    .        0      0
+      4:     0      0      0    .        0
+      5:     0   -1/4    1/4      0    .  
+   CROSS weights of D_6 (2p - 4): 1: -2, 4: 0, 2: 2
+   CROSS scores: 1: -1/2, 2: 0, 3: 1/2, 4: -1, 5: 1
