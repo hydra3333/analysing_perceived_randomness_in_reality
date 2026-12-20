@@ -28073,3 +28073,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   amendment of RAT-127 sections 5 and 8. Five differences listed.
 - **Next:** the reviewer (blurb on the owner's word); then the owner's ratification.
 - Next numbers: EX_334 (Claude's); entry 1316; RAT-190; task T053.
+
+## 1316. The owner's choice for the fix: option A, the old E_68 reports deleted; paper v0.2 (20 Dec, 16:10)
+
+- **The owner (15:57): "option A modified - delete them as not useful any more".** Written into
+  `exchange/Claude_E68_Same_Draws_Fix_Design_v0_2_20261220.md` (SHA-256
+  `7e4097746f5a5baa3a8386d6d01ef591fcdec59abe4d937c960678e3e329eb61`; v0.1 left as committed): in DEV the reports go
+  first into `D:\DELETE_ME\E68_DEV_reports_before_RAT190` for the comparison with the new code, then that folder is
+  deleted; in QA and each PROD the E_68 reports are deleted right after the install (the log stays); each tree's
+  backups still hold them; the gate 3 folder on T: may go too, at his word. The README's "(kept, not deleted)"
+  becomes "moves aside or deletes". Differences listed: six.
+- **Next:** the reviewer (blurb on the owner's word, extra vigilant: written on Opus after Fable ran out); then the
+  owner's ratification of RAT-190.
+- Next numbers: EX_334 (Claude's); entry 1317; RAT-190; task T053.
