@@ -28056,3 +28056,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   it; or an amendment (RAT-190) so that a same-draw report whose CSV is identical and whose TXT differs only in the
   two results-file lines is LEFT AS IS, clean; or drop the ledger version from the TXT.
 - Next numbers: EX_334 (Claude's); entry 1315; RAT-190; task T053.
+
+## 1315. The owner: "i need a fix"; the design paper and RAT-190 candidate (20 December 2026, 16:05)
+
+- **The owner (15:46): "i need a fix"** for entry 1314. Begun on Fable (High), which ran out after one read-only
+  step (nothing written; the owner asked that nothing be mangled: the repository clean at `8ec8696f`, every E_68
+  file, both root BATs and the study's tests at their reviewed SHA-256s); continued on Opus, the reviewer to be
+  extra vigilant (the owner's standing rule).
+- **The paper** `exchange/Claude_E68_Same_Draws_Fix_Design_v0_1_20261220.md` (SHA-256
+  `e9ea299f317ff6056c98da96466b8f86b6cf3af1ec19f10e940d74349db38460`): **F1**, when the planned CSV exists with this
+  run's bytes and the TXT differs only in its two results-file lines (the SHA-256; the ledger version, the draws the
+  same), both are left and the game is LEFT AS IS, clean, the log naming both versions; everything else refused as
+  now; one function and one check in `study_e68.py`, eight tests, the README; the reporting part only (no
+  recalculation). **The one choice:** A (recommended), move each tree's E_68 reports aside once (the identity
+  changes); or B, certify the old program's SHA-256 in the continuity guard. **RAT-190 candidate:** an operational
+  amendment of RAT-127 sections 5 and 8. Five differences listed.
+- **Next:** the reviewer (blurb on the owner's word); then the owner's ratification.
+- Next numbers: EX_334 (Claude's); entry 1316; RAT-190; task T053.
