@@ -1260,3 +1260,25 @@ outside the tree). Meanwhile the owner chose one more helper (entry 1293): `4_DE
 (expected; each said twice), which bury the lines that matter. Shared code and the ratified design would be
 touched, so the owner's rule of 14 December applies (pause, joint assessment, his decision). Design work: on Fable
 by his rule. **When:** on the owner's word. Status: OPEN.
+
+## R-052  A throw-away relational database of the results, and a joint view on choosing the current "best" 3 methods
+
+20 December 2026 (entry 1329). In a diversion during RAT-187 B, the owner asked about portable SQL databases that
+Python can reach. Claude's answer (in the chat; nothing installed or run): **SQLite** first (part of Python, one
+file, no server; views, read-only; foreign keys enforced once `PRAGMA foreign_keys = ON` is set on each
+connection; ALTER TABLE limited, so a schema change means rebuilding the table, which does not matter for a
+database rebuilt each time), **DuckDB** second (`pip install duckdb`; analytical; can query the CSVs in place),
+chDB a distant third. For querying by hand: the official `sqlite3.exe` shell (one download, no install),
+`python -m sqlite3` (Python 3.12 on), and the portable "DB Browser for SQLite"; the owner likes the last two. The
+project's own records stay as text (Git, the reviewer, SHA-256 and byte-for-byte proofs rely on that).
+**The owner parked it (21:30):** he has in mind "querying (potentially throw-away perhaps all data reloaded after
+every run_research) a relational db and asking for your joint thoughts on uses of that eg in regard to *somehow*
+analysing all of the rankings results (eg columns in the latest workbook for at-a-glance tab and/or others of
+better) to *somehow* recommend the current "best" top 3 methods." **To weigh when it is taken up** (Claude's
+first notes, not decisions): picking the best 3 of 104 from the same results is a selection with a winner's
+curse, so any such list needs the project's own guards (the game yardstick, one ranking, no pooling of games,
+draw number as the only time axis, the sealed Mode H records untouched) and is best checked forward on later
+draws, as E_68's forward test is; the database would be a tool beside the trees, rebuilt from their reports, not
+part of the release; a reporting change or a new dependency is a change to shared code (the owner's rule of 14
+December). A joint discussion (Claude and the reviewer) toward a recommendation. **When:** on the owner's word,
+after RAT-187 B is settled. Status: OPEN (parked).

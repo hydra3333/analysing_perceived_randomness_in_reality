@@ -28327,3 +28327,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Nothing is authorised. **Next:** the reviewer's focused recheck (the blurb when the owner asks), then the owner's
   ratification and D1, D2.
 - Next numbers: EX_334 (Claude's); entry 1329; RAT-191; task T053.
+
+## 1329. RAT-187 B v0.2: the reviewer's FINAL PASS; R-052 parked (20 December 2026, 21:35)
+
+- **The reviewer:** FINAL PASS on v0.2 (`exchange/ChatGPT_Exit_Order_Specification_Focused_Recheck_20261220.md`,
+  `dec802c7`): EO-C01 to C04 closed, no new blocking finding; recommends RAT-191, D1(i) and D2(i); no build or run
+  authorised. It reran the v0.2 check (sections 1 to 3 the same) and added the installed E_22 mask route at lag 1
+  (both routes agree at lags 1 and 1-4): cite that review beside Claude's script for the full two-route statement.
+  Its readings: section 3.1's independence is a sufficient hypothesis; section 5's "neither moved" is an
+  observation near chance in those worlds. H-2 v126 is `f334ad7c` (blurb `0fecfcfd`).
+- **The failed check of entry 1328** (asked by the reviewer): the line-length check on that entry's heading (121
+  characters); the heading was shortened in `95c743a3`.
+- **Waiting for the owner:** ratify v0.2 as RAT-191 (recommended), D1(i) both forms and D2(i) two families E_29
+  `FIRST_OUT_V1` and E_30 `EXIT_LINK_V1` (both recommended by both AIs, and his lean); the variant names are his.
+  No build is authorised by any of these.
+- **R-052 parked (21:30)** in `exchange/OWNER_REMINDERS.md`: a throw-away relational database of the results
+  (SQLite or DuckDB) and a joint view on choosing the current "best" 3 methods; on his word, after RAT-187 B.
+- Next numbers: EX_334 (Claude's); entry 1330; RAT-191; task T053.
