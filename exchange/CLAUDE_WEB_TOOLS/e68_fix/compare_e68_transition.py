@@ -1,22 +1,33 @@
 """RAT-190's transition comparison (decision log entry 1319;
-doc/Predictive_Randomness_E68_Operational_Amendment_RAT190.md, sections 3 and 4): a tree's superseded E_68 report
-pairs, moved aside, against the pairs the new program has made since in that tree. Read only: it changes nothing
-anywhere. An outside check for this transition, never a relaxation of the study's continuity guard.
+doc/Predictive_Randomness_E68_Operational_Amendment_RAT190.md, sections 3 and 4), corrected for the reviewer's build
+review (R190B-C01, C02): a tree's disputed E_68 report pairs, moved aside, against the pairs the new program has made
+since in that tree. Read only: it changes nothing anywhere. An outside check for this transition, never a relaxation
+of the study's continuity guard.
 
-Usage (the owner, with DEV's Python, after Run_Studies.bat has made the new pairs):
-    python -I -B compare_e68_transition.py <folder of the moved-aside pairs> <the tree's results\\studies\\E_068>
+Usage (the owner, with DEV's Python, after Run_Studies.bat has made the new pairs; Claude gives the expected list from
+the tree's folder listing and E68_STUDY_LOG.txt, shown before anything was moved):
+    python -I -B compare_e68_transition.py <moved-aside folder> <the tree's results\\studies\\E_068> GAME:LAST ...
+for example ... D:\\DELETE_ME\\E68_DEV_reports_before_RAT190 results\\studies\\E_068 POWERBALL:1596 OZLOTTO:1713
 
-For each game, the newest new CSV is the reference. Every moved-aside pair must be whole (its CSV and its TXT), and:
-- its CSV: the same header, ASCII, every line ending CRLF; every scored line (PAST or FORWARD) equal to the
-  reference's line for that draw, byte for byte; exactly one NEXT line, its law part (draw, earlier_draws and each
-  crest's step, zc, zs, floor and capped) equal to the reference's line for that draw, NEXT again or since scored;
-- its TXT, when its last draw is the reference's: byte for byte the new TXT of that name, but for the verified
-  identity change (the `Study file study_e68.py SHA-256:` value, from the RAT-188 program's to the program in the tree,
-  and the `Operational amendment:` line, from RAT-188's words to RAT-190's) and the two values RAT-190 allows (the
-  results file's SHA-256, 64 lower-case hexadecimal digits, and the ledger version, a whole number from 1 without a
-  leading zero), each at its place.
-The study log's last line must say DONE for both games at the reference's last draws. It prints counts only, never a
-value, and ends TRANSITION CHECK PASS (exit 0) or DIFFERENT and why (exit 1).
+What it requires, each failure ending DIFFERENT with its reason (never a traceback):
+- the moved-aside folder exists and holds exactly the expected pairs, each whole (its CSV and its TXT), and nothing
+  else of the study's reports; at least one pair is expected;
+- both games' new pairs exist in the tree, each whole, each CSV matching the digest its own TXT records;
+- every moved-aside CSV matches the digest its own TXT records;
+- for an expected pair whose last draw is the newest new pair's last draw (a same-range pair): its CSV byte for byte
+  the new CSV, header and final CRLF included; its TXT byte for byte the new TXT but for the verified identity change
+  (the `Study file study_e68.py SHA-256:` value, from the RAT-188 program's to the program in the tree, and the
+  `Operational amendment:` line, from RAT-188's words to RAT-190's) and the two values RAT-190 allows (the results
+  file's SHA-256, 64 lower-case hexadecimal digits, and the ledger version, a whole number from 1 without a leading
+  zero), each at its place: RESOLVED;
+- an expected pair with an earlier last draw can only be checked as a prefix (rows in order, one a draw from the
+  game's first target to its last draw, each scored row equal to the new CSV's, then exactly one NEXT row at last +
+  1 with every column, its law part equal to the new CSV's row for that draw): PREFIX ONLY, which is NOT resolved and
+  gives no authority to delete it;
+- the study log's last line says DONE for both games at the new pairs' last draws.
+It prints counts only, never a value, and ends TRANSITION CHECK PASS (exit 0) only when every expected pair is
+RESOLVED and every check holds; otherwise DIFFERENT and why (exit 1). An unresolved pair is kept (moved to
+T:\\a_p_r_i_r_kept\\), never deleted.
 """
 import hashlib
 import re
@@ -33,16 +44,43 @@ NEW_AMENDMENT = b'Operational amendment: RAT-188 (decision log entry 1304) and R
 PROGRAM_LABEL = b'Study file study_e68.py SHA-256: '
 SHA_LABEL = b'\r\nResults file SHA-256: '
 VERSION_LABEL = b'\r\nResults file ledger version and draws: '
+DIGEST = re.compile(rb'\r\nCSV SHA-256: ([0-9a-f]{64})\r\n')
+REPORT = re.compile(r'E68_STUDY_(POWERBALL|OZLOTTO)_to_([1-9][0-9]*)\.(csv|txt)')
 
 
-def csv_lines(path: Path):
-    """The header and lines of a study CSV; ValueError if it is not ASCII with every line ending CRLF."""
-    data = path.read_bytes()
+class Different(Exception):
+    """A check that did not hold: the comparison ends DIFFERENT with this reason."""
+
+
+def report_pairs(folder: Path) -> dict:
+    """The study's report pairs in a folder: {(game, last draw): (csv path, txt path)}. Raises Different if a report
+    is without its partner."""
+    found = {}
+    for path in sorted(folder.iterdir()):
+        match = REPORT.fullmatch(path.name)
+        if match:
+            found.setdefault((match.group(1), int(match.group(2))), set()).add(match.group(3))
+    for key, kinds in found.items():
+        if kinds != {'csv', 'txt'}:
+            raise Different(f'{key[0]} to {key[1]} in {folder}: its CSV or its TXT is missing')
+    return {key: (folder / f'E68_STUDY_{key[0]}_to_{key[1]}.csv', folder / f'E68_STUDY_{key[0]}_to_{key[1]}.txt')
+            for key in found}
+
+
+def check_digest(csv_path: Path, txt_path: Path) -> None:
+    """The CSV's SHA-256 must be the one its own TXT records."""
+    match = DIGEST.search(txt_path.read_bytes())
+    if not match or match.group(1).decode('ascii') != hashlib.sha256(csv_path.read_bytes()).hexdigest():
+        raise Different(f'{csv_path.name} does not match the digest its TXT records')
+
+
+def csv_rows(data: bytes, name: str) -> tuple:
+    """The header and rows of a study CSV; Different if it is not ASCII with every line ending CRLF."""
     if not data.isascii() or not data.endswith(b'\r\n'):
-        raise ValueError(f'{path.name} is not ASCII or lacks its final CRLF')
+        raise Different(f'{name} is not ASCII or lacks its final CRLF')
     lines = data[:-2].split(b'\r\n')
     if any(b'\r' in line or b'\n' in line for line in lines):
-        raise ValueError(f'{path.name} has a line that does not end CRLF')
+        raise Different(f'{name} has a line that does not end CRLF')
     return lines[0], lines[1:]
 
 
@@ -53,15 +91,9 @@ def law_columns(header: bytes) -> list:
             if name in ('draw', 'earlier_draws') or re.fullmatch(r'crest\d+_(' + '|'.join(LAW_PARTS) + ')', name)]
 
 
-def last_of(path: Path) -> int:
-    """The last draw a report's name gives, for example 1596 for E68_STUDY_POWERBALL_to_1596.csv."""
-    return int(path.stem.rsplit('_to_', 1)[1])
-
-
 def old_txt_expected(new_txt: bytes, program_sha: bytes, kept_txt: bytes):
     """The bytes the kept TXT must have: the new TXT with the identity change undone and the kept TXT's two
-    results-file values put in their places, each checked for its form; None if the new TXT is not as expected or
-    a value is not in its form."""
+    results-file values put in their places, each checked for its form; None if anything is not as expected."""
     if new_txt.count(NEW_AMENDMENT) != 1 or new_txt.count(PROGRAM_LABEL + program_sha) != 1:
         return None
     text = new_txt.replace(NEW_AMENDMENT, OLD_AMENDMENT).replace(PROGRAM_LABEL + program_sha,
@@ -82,84 +114,113 @@ def old_txt_expected(new_txt: bytes, program_sha: bytes, kept_txt: bytes):
     return text[:sha_at] + old_sha + text[sha_at + 64:version_at] + match.group(0) + text[version_end:]
 
 
-def compare_game(game: str, kept: Path, new: Path, program_sha: bytes) -> tuple:
-    """Compare every moved-aside pair of one game with the new pairs; returns (faults, the reference's last draw)."""
-    new_csvs = sorted(new.glob(f'E68_STUDY_{game}_to_*.csv'), key=last_of)
-    kept_csvs = sorted(kept.glob(f'E68_STUDY_{game}_to_*.csv'), key=last_of)
-    kept_txts = sorted(kept.glob(f'E68_STUDY_{game}_to_*.txt'), key=last_of)
-    print(f'{game}: moved-aside pairs {[p.stem for p in kept_csvs]}; new CSVs {[p.name for p in new_csvs]}')
-    if not new_csvs:
-        return [f'{game}: no new CSV in the tree'], None
-    if [p.stem for p in kept_csvs] != [p.stem for p in kept_txts]:
-        return [f'{game}: a moved-aside CSV or TXT is without its partner'], None
-    reference = new_csvs[-1]
-    header, lines = csv_lines(reference)
-    columns = law_columns(header)
-    by_draw = {int(line.split(b',', 1)[0]): line for line in lines}
-    print(f'  reference {reference.name}: {len(lines)} lines; law part {len(columns)} columns')
-    faults = []
-    for path in kept_csvs:
-        kept_header, kept_lines = csv_lines(path)
-        if kept_header != header:
-            faults.append(f'{path.name}: its header differs')
-            continue
-        scored = equal = nexts = 0
-        for line in kept_lines:
-            parts = line.split(b',')
-            draw = int(parts[0])
-            ours = by_draw.get(draw)
-            if ours is None:
-                faults.append(f'{path.name}: the new report has no line for draw {draw}')
-                continue
-            if parts[1] == b'NEXT':
-                nexts += 1
-                ours_parts = ours.split(b',')
-                same = [parts[i] for i in columns] == [ours_parts[i] for i in columns]
-                print(f'  {path.name}: NEXT law for draw {draw}: {"same" if same else "DIFFERENT"} '
-                      f'(that draw is {ours_parts[1].decode("ascii")} in the new report)')
-                if not same:
-                    faults.append(f'{path.name}: the NEXT law for draw {draw} differs')
-            else:
-                scored += 1
-                equal += line == ours
-        print(f'  {path.name}: {len(kept_lines)} lines; scored {scored}, equal byte for byte {equal}; '
-              f'NEXT lines {nexts}')
-        if equal != scored:
-            faults.append(f'{path.name}: {scored - equal} scored lines differ')
-        if nexts != 1:
-            faults.append(f'{path.name}: {nexts} NEXT lines, not one')
-        if last_of(path) == last_of(reference):
-            new_txt = reference.with_suffix('.txt').read_bytes()
-            kept_txt = path.with_suffix('.txt').read_bytes()
-            expected = old_txt_expected(new_txt, program_sha, kept_txt)
-            same = expected is not None and expected == kept_txt
-            print(f'  {path.with_suffix(".txt").name}: against the new TXT, but for the identity change and the two '
-                  f'values: {"same" if same else "DIFFERENT"}')
-            if not same:
-                faults.append(f'{path.with_suffix(".txt").name}: differs from the new TXT beyond what is allowed')
-    return faults, last_of(reference)
+def full_comparison(kept: tuple, new: tuple, program_sha: bytes) -> None:
+    """A same-range pair: the CSVs equal byte for byte; the TXTs equal but for what RAT-190's transition allows."""
+    if kept[0].read_bytes() != new[0].read_bytes():
+        raise Different(f'{kept[0].name}: not byte for byte the new CSV')
+    expected = old_txt_expected(new[1].read_bytes(), program_sha, kept[1].read_bytes())
+    if expected is None or expected != kept[1].read_bytes():
+        raise Different(f'{kept[1].name}: differs from the new TXT beyond what is allowed')
+
+
+def prefix_comparison(kept_csv: Path, new_csv: Path, last: int) -> int:
+    """An earlier pair: rows in order from the game's first target to `last`, each equal to the new CSV's, then one
+    NEXT row at last + 1 with every column, its law part equal. Returns the rows compared. Raises Different."""
+    header, rows = csv_rows(kept_csv.read_bytes(), kept_csv.name)
+    new_header, new_rows = csv_rows(new_csv.read_bytes(), new_csv.name)
+    if header != new_header:
+        raise Different(f'{kept_csv.name}: its header differs')
+    columns, width = law_columns(header), len(header.split(b','))
+    by_draw = {int(row.split(b',', 1)[0]): row for row in new_rows}
+    first = int(new_rows[0].split(b',', 1)[0])
+    if [int(row.split(b',', 1)[0]) for row in rows] != list(range(first, last + 2)):
+        raise Different(f'{kept_csv.name}: its rows are not one a draw, in order, from {first} to {last + 1}')
+    for row in rows[:-1]:
+        if row != by_draw.get(int(row.split(b',', 1)[0])):
+            raise Different(f'{kept_csv.name}: a scored row differs from the new CSV\'s')
+    nexts = [row for row in rows if row.split(b',')[1:2] == [b'NEXT']]
+    final = rows[-1].split(b',')
+    if len(nexts) != 1 or final[1] != b'NEXT' or len(final) != width:
+        raise Different(f'{kept_csv.name}: not exactly one whole NEXT row, last')
+    ours = by_draw.get(last + 1, b'').split(b',')
+    if len(ours) != width or [final[i] for i in columns] != [ours[i] for i in columns]:
+        raise Different(f'{kept_csv.name}: its NEXT law for draw {last + 1} differs from the new CSV\'s row')
+    return len(rows)
+
+
+def compare(moved: Path, folder: Path, expected: list) -> list:
+    """Every check of the module's text. Returns the lines of the result; raises Different on the first failure."""
+    if not expected:
+        raise Different('no expected pair was given (GAME:LAST ...)')
+    if not moved.is_dir():
+        raise Different(f'the moved-aside folder {moved} does not exist')
+    if not folder.is_dir():
+        raise Different(f'the study folder {folder} does not exist')
+    kept, new = report_pairs(moved), report_pairs(folder)
+    print(f'moved aside: {sorted(f"{g}:{n}" for g, n in kept)}; expected: {sorted(f"{g}:{n}" for g, n in expected)}')
+    if sorted(kept) != sorted(expected):
+        raise Different('the moved-aside pairs are not exactly the expected ones')
+    program = folder.resolve().parents[2] / 'src' / 'reporting' / 'studies' / 'E_068' / 'study_e68.py'
+    if not program.is_file():
+        raise Different(f'the program {program} is not there')
+    program_sha = hashlib.sha256(program.read_bytes()).hexdigest().encode('ascii')
+    print(f'the program in the tree: SHA-256 {program_sha[:12].decode()}...')
+    newest = {}
+    for game in GAMES:
+        lasts = sorted(last for g, last in new if g == game)
+        if not lasts:
+            raise Different(f'no new {game} pair in the tree')
+        newest[game] = lasts[-1]
+        check_digest(*new[(game, newest[game])])
+    unresolved, lines = [], []
+    for game, last in sorted(expected):
+        pair = kept[(game, last)]
+        check_digest(*pair)
+        reference = new[(game, newest[game])]
+        if last == newest[game]:
+            full_comparison(pair, reference, program_sha)
+            lines.append(f'{game} to {last}: RESOLVED (CSV byte for byte; TXT but for the identity change and the two '
+                         f'values)')
+        else:
+            rows = prefix_comparison(pair[0], reference[0], last)
+            lines.append(f'{game} to {last}: PREFIX ONLY ({rows} rows agree with {game} to {newest[game]}): NOT '
+                         f'resolved; keep it')
+            unresolved.append(f'{game} to {last}')
+    log = folder / 'E68_STUDY_LOG.txt'
+    last_line = log.read_bytes().decode('ascii', 'replace').splitlines()[-1] if log.is_file() else ''
+    for game in GAMES:
+        if f'{game} to {newest[game]}: DONE' not in last_line:
+            raise Different(f'the study log\'s last line does not say {game} to {newest[game]}: DONE')
+    lines.append('the study log\'s last line: DONE for both games')
+    if unresolved:
+        raise Different('not resolved: ' + ', '.join(unresolved) + ' (' + '; '.join(lines) + ')')
+    return lines
 
 
 def main(arguments) -> int:
-    """Compare both games and print the result. Returns the exit code."""
-    kept, new = Path(arguments[0]), Path(arguments[1])
-    program = new.resolve().parents[2] / 'src' / 'reporting' / 'studies' / 'E_068' / 'study_e68.py'
-    program_sha = hashlib.sha256(program.read_bytes()).hexdigest().encode('ascii')
-    print(f'the program in the tree: {program} (SHA-256 {program_sha[:12].decode()}...)')
-    faults, lasts = [], {}
-    for game in GAMES:
-        game_faults, lasts[game] = compare_game(game, kept, new, program_sha)
-        faults += game_faults
-    log = new / 'E68_STUDY_LOG.txt'
-    last_line = log.read_bytes().decode('ascii', 'replace').splitlines()[-1] if log.is_file() else ''
-    print(f'the study log\'s last line: {last_line}')
-    for game in GAMES:
-        if lasts[game] is not None and f'{game} to {lasts[game]}: DONE' not in last_line:
-            faults.append(f'the log\'s last line does not say {game} to {lasts[game]}: DONE')
-    if faults:
-        for fault in faults:
-            print(f'DIFFERENT: {fault}')
+    """Run the comparison and print the result. Returns the exit code."""
+    if len(arguments) < 2:
+        print('DIFFERENT: give the moved-aside folder, the study folder and the expected pairs (GAME:LAST ...)')
         return 1
+    try:
+        expected = []
+        for word in arguments[2:]:
+            game, _, last = word.partition(':')
+            if game not in GAMES or not re.fullmatch(r'[1-9][0-9]*', last):
+                raise Different(f'{word!r} is not GAME:LAST (POWERBALL or OZLOTTO, then a draw)')
+            expected.append((game, int(last)))
+        lines = compare(Path(arguments[0]), Path(arguments[1]), expected)
+    except Different as reason:
+        print(f'DIFFERENT: {reason}')
+        return 1
+    except OSError as fault:
+        print(f'DIFFERENT: a file could not be read: {fault}')
+        return 1
+    except (ValueError, IndexError) as fault:
+        print(f'DIFFERENT: a report is not in the form the study writes ({type(fault).__name__}: {fault})')
+        return 1
+    for line in lines:
+        print(line)
     print('TRANSITION CHECK PASS')
     return 0
 

@@ -1,0 +1,26 @@
+Bases: pairs made by the RAT-188 program at ledger version 4, refused by it after NO_CHANGE (version 5).
+positive control, both games: exit 0 (expected 0): as expected
+    TRANSITION CHECK PASS
+positive control, one game moved (the other deleted as undisputed): exit 0 (expected 0): as expected
+    TRANSITION CHECK PASS
+damaged TXT control (a summary byte): exit 1 (expected 1): as expected
+    DIFFERENT: E68_STUDY_POWERBALL_to_1255.txt: differs from the new TXT beyond what is allowed
+reordered scored rows, the TXT left alone: exit 1 (expected 1): as expected
+    DIFFERENT: E68_STUDY_POWERBALL_to_1255.csv does not match the digest its TXT records
+reordered scored rows, the TXT digest made to match: exit 1 (expected 1): as expected
+    DIFFERENT: E68_STUDY_POWERBALL_to_1255.csv: not byte for byte the new CSV
+a missing scored row, the digest made to match: exit 1 (expected 1): as expected
+    DIFFERENT: E68_STUDY_POWERBALL_to_1255.csv: not byte for byte the new CSV
+a non-law field filled on NEXT, the digest made to match: exit 1 (expected 1): as expected
+    DIFFERENT: E68_STUDY_POWERBALL_to_1255.csv: not byte for byte the new CSV
+an empty moved folder: exit 1 (expected 1): as expected
+    DIFFERENT: the moved-aside pairs are not exactly the expected ones
+a moved folder that does not exist: exit 1 (expected 1): as expected
+    DIFFERENT: the moved-aside folder /tmp/e68cases/cases/a_moved_folder_that_does_not_exist/no_such_folder does not exist
+a missing expected pair (only Powerball moved, both expected): exit 1 (expected 1): as expected
+    DIFFERENT: the moved-aside pairs are not exactly the expected ones
+a disputed older pair with no same-range reference: exit 1 (expected 1): as expected
+    DIFFERENT: not resolved: POWERBALL to 1254 (POWERBALL to 1254: PREFIX ONLY (8 rows agree with POWERBALL to 1255): NOT resolved; keep it; the study log's last line: DONE for both games)
+malformed input (a word that is not GAME:LAST): exit 1 (expected 1): as expected
+    DIFFERENT: 'POWERBALL:x' is not GAME:LAST (POWERBALL or OZLOTTO, then a draw)
+DEMONSTRATION AS EXPECTED

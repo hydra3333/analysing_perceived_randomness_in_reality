@@ -68,17 +68,17 @@ Reports for different last draws are kept side by side and never replaced. A run
 accepted results, their ledger version included, makes the same CSV and TXT, byte for byte; if both already exist it
 leaves them (`LEFT AS IS`).
 
-**The same draw range from another version of the results file (RAT-190).** An update that finds no new draw still
-adds a line to the game's ledger, so its version goes up by one; a copy of the data between trees can change the
-results file's bytes. The report the study would then make for the same last draw differs from the one on disk only
-in the TXT's `Results file SHA-256` and the version in `Results file ledger version and draws`. When the CSV on disk
-is this run's byte for byte and the TXT differs only in those two values (each at its place and in its form: 64
-lower-case hexadecimal digits, and a whole number from 1 without a leading zero; the draw range and every other byte
-the same), the study leaves both as they are, after the continuity guard below has passed, and says `LEFT AS IS`
-with what it found, for example `stored ledger version 4, read version 5, results SHA-256 the same, same draw range
-and identical E_68 CSV, original TXT retained`. That shows the same E_68 output for the same draw range, not the
-same draws (two different sets of numbers can have the same total place); the TXT kept describes the results file
-it was made from.
+**The same draw range from another version of the results file (RAT-190).** An update that finds no new draw still adds
+a line to the game's ledger, so its version goes up by one, and the report the study would then make for the same last
+draw differs from the one on disk only in the version in the TXT's `Results file ledger version and draws`. A copy of
+the data between trees may change the results file's bytes, and so the TXT's `Results file SHA-256`, and may change the
+version (one or both); if it changes the E_68 CSV too, the study refuses as before. When the CSV on disk is this run's
+byte for byte and the TXT differs only in those two values (each at its place and in its form: 64 lower-case hexadecimal
+digits, and a whole number from 1 without a leading zero; the draw range and every other byte the same), the study
+leaves both as they are, after the continuity guard below has passed, and says `LEFT AS IS` with what it found, for
+example `stored ledger version 4, read version 5, results SHA-256 the same, same draw range and identical E_68 CSV,
+original TXT retained`. That shows the same E_68 output for the same draw range, not the same draws (two different sets
+of numbers can have the same total place); the TXT kept describes the results file it was made from.
 
 ## How to read it
 

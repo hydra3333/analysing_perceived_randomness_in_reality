@@ -1,0 +1,905 @@
+Python: 3.13.18; modules: test_research_study_E_068, test_research_file_form, test_research_file_form_utf8, test_research_release, test_research_identity, test_research_installed_record
+.....E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp47iqwkp8/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp47iqwkp8/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.488 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now -0.673 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp47iqwkp8/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp47iqwkp8/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.353 bits, peak 0.354 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now -0.673 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp47iqwkp8/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp47iqwkp8/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.177 bits, peak 0.222 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp47iqwkp8/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp47iqwkp8/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 3 draws: now -0.368 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 5 draws: now 0.222 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp47iqwkp8/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp47iqwkp8/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 5 draws: now -0.628 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 3 draws: now 0.722 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp_6o88w1n/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp_6o88w1n/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp_6o88w1n/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp_6o88w1n/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp_6o88w1n/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp_6o88w1n/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now 0.211 bits, peak 0.220 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.......E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp4ffhwqdm/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp4ffhwqdm/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp4ffhwqdm/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp4ffhwqdm/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1256): E68_STUDY_POWERBALL_to_1255.txt records "Study file collective_law_v1.py SHA-256: 1111111111111111111111111111111111111111111111111111111111111111", this run "dc2bc0398528bd6ddd31fdfe66a22668d4a622c5a8b39508dd0307a0b8a978f5"; a changed study is not certified silently (the owner reviews it); no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmp4ffhwqdm/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1256): E68_STUDY_POWERBALL_to_1255.csv holds 1 lines; draws 1248 to 1256 are 9; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1256): E68_STUDY_POWERBALL_to_1255.csv holds 8 lines; draws 1248 to 1256 are 9; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1256): E68_STUDY_POWERBALL_to_1255.csv: the line for draw 1248 is missing or not whole; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1256): E68_STUDY_POWERBALL_to_1255.csv is not ASCII, or lacks this program's header or final line end; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1256): E68_STUDY_POWERBALL_to_1255.csv has a line that does not end CRLF; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1256): E68_STUDY_POWERBALL_to_1255.csv holds 8 lines; draws 1248 to 1256 are 9; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdmcfkmzv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1256): E68_STUDY_POWERBALL_to_1255.csv: the law it fixed for draw 1256 (its NEXT line) is not the law this run used; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpdmcfkmzv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpmpy6k98_/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpmpy6k98_/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpmpy6k98_/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpmpy6k98_/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1256)
+E_68 POWERBALL through 1256. Forward test, 5 draws: now -0.894 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1256. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpz4bjwdbp/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpz4bjwdbp/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpz4bjwdbp/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpz4bjwdbp/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1256): E68_STUDY_POWERBALL_to_1255.txt records "Last draw read: 1254", not the draw its name gives; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpz4bjwdbp/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp08a46a2n/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp08a46a2n/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp08a46a2n/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp08a46a2n/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1256): E68_STUDY_POWERBALL_to_1255.csv: its line for draw 1248 differs from this run's; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmp08a46a2n/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp3uav_05a/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp3uav_05a/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp3uav_05a/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp3uav_05a/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1256): E68_STUDY_POWERBALL_to_1255.txt: its CSV is missing or does not match its recorded digest; not counted as an earlier record
+E_68 POWERBALL through 1256. Forward test, 5 draws: now -0.894 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1256. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpqa_hp_lp/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpqa_hp_lp/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1256)
+E_68 POWERBALL through 1256. Forward test, 5 draws: now -0.894 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1256. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpqa_hp_lp/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpqa_hp_lp/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1255): the accepted results now end at draw 1255, before the earlier report E68_STUDY_POWERBALL_to_1256.txt; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpqa_hp_lp/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+...................E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpybli8_5y/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpybli8_5y/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpybli8_5y/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpybli8_5y/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now 0.211 bits, peak 0.220 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpjzrns8up/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpjzrns8up/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp_cpzighb/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp_cpzighb/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test: EMPTY (no draw of it is on file yet).
+E_68 POWERBALL through 1255. Past reading (exploratory), 8 draws: now -0.177 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmplt0twonv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmplt0twonv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmplt0twonv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmplt0twonv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1256)
+E_68 POWERBALL through 1256. Forward test, 5 draws: now -0.894 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1256. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpi1rnealz/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpi1rnealz/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmplg9jpqsj/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmplg9jpqsj/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpo65h78yd/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpo65h78yd/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp5aix_v9q/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp5aix_v9q/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp5aix_v9q/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp5aix_v9q/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp5aix_v9q/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp5aix_v9q/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp6ilvr4_v/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp6ilvr4_v/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED: the frozen table's SHA-256 is not the pinned one; the study's file is damaged
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmp6ilvr4_v/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpuq3fu1c8/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpuq3fu1c8/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.csv.writing is left from an earlier fault; look at it, remove it, and run again
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpuq3fu1c8/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study REFUSED (before its log could be opened, so no log line): /tmp/t190b/tmpt4zms4iz/tree_DEV/results/studies is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+E_68 study REFUSED (before its log could be opened, so no log line): /tmp/t190b/tmpt4zms4iz/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt is a link or a junction; the study follows none. Remove it (it is not the study's) and run the study again.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpt4zms4iz/tree_DEV: POWERBALL.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpt4zms4iz/tree_DEV: POWERBALL.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp8yfr7kji/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp8yfr7kji/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): /tmp/t190b/tmp8yfr7kji/tree_DEV/results/studies/E_068/E68_STUDY_POWERBALL_to_1255.txt is a link or a junction; the study follows none. Remove it (it is not the study's) and run the study again.
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmp8yfr7kji/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp8yfr7kji/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp8yfr7kji/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): /tmp/t190b/tmp8yfr7kji/tree_DEV/results/studies/E_068/E68_STUDY_POWERBALL_to_1254.txt is a link or a junction; the study follows none. Remove it (it is not the study's) and run the study again.
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmp8yfr7kji/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpqkp8yyqi/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpqkp8yyqi/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED: the study's own file NOT_THERE.md is missing beside study_e68.py (all four of its files must be there); install the release again, or in DEV take them from Git again
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpqkp8yyqi/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the QA tree /tmp/t190b/tmpuvo5lals/other_QA: POWERBALL.
+Reports go to /tmp/t190b/tmpuvo5lals/other_QA/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+..E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp_f4cl9jy/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp_f4cl9jy/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.csv exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmp_f4cl9jy/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpv1c0rdz_/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpv1c0rdz_/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): STOP: the two routes' laws differ at draw 1248, crest 1 (route 1 (175, 19942955, -12118586, 936000000000000, False), route 2 (175, 19834814, -12213761, 936000000000000, False)). Nothing is written; this is a fault in the study's code, for Claude to find.
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpv1c0rdz_/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study REFUSED (before its log could be opened, so no log line): the study takes one word, POWERBALL, OZLOTTO or BOTH (the default), not 'BOTH EXTRA'. Run_Studies.bat runs it with no word (both games).
+E_68 study REFUSED (before its log could be opened, so no log line): the study takes one word, POWERBALL, OZLOTTO or BOTH (the default), not 'ALL'. Run_Studies.bat runs it with no word (both games).
+E_68 study REFUSED (before its log could be opened, so no log line): a process of this tree is running: /tmp/t190b/tmp0xiv5tmf/tree_DEV/records/TREE.lock exists. Another command holds it, or an earlier one was killed and left it. Wait for it to finish. If you are sure nothing of this tree is running, delete that one file by hand and run the command again; nothing ends a process for you.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp0xiv5tmf/tree_DEV: POWERBALL.
+..E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmps4sm8b8a/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmps4sm8b8a/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): STOP: the two routes' counts of sets by total place differ for 7 of 35. Nothing is written; a fault in the study's code.
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmps4sm8b8a/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpaffon66g/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpaffon66g/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpk2ur1cnv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpk2ur1cnv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): STOP: the two routes' factors differ at draw 1248, crest 1 (2629325447285182316/2056701757513299487 against 2). Nothing is written.
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpk2ur1cnv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp1dyn6s5g/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp1dyn6s5g/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1247): 104 draws are on file; the study needs at least 105 (104 earlier draws and a first target).
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmp1dyn6s5g/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp6hg7jpms/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp6hg7jpms/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED: the accepted results could not be read: /tmp/t190b/tmp6hg7jpms/tree_DEV/source_data/POWERBALL_results_master.csv or its ledger POWERBALL_results_master_ledger.csv: missing or unsafe source file. Both files must be ordinary files in this tree; restore them from a backup.
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmp6hg7jpms/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpwygaiyzl/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpwygaiyzl/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): STOP: the two routes' laws differ at draw 1248, crest 1 (route 1 (175, 19942955, -12118586, 936000000000000, False), route 2 (175, 19942956, -12118586, 936000000000000, False)). Nothing is written; this is a fault in the study's code, for Claude to find.
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpwygaiyzl/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpk64c5blb/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpk64c5blb/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1247): 104 draws are on file; the study needs at least 105 (104 earlier draws and a first target).
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpk64c5blb/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpk64c5blb/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpk64c5blb/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED: the accepted results could not be read: /tmp/t190b/tmpk64c5blb/tree_DEV/source_data/POWERBALL_results_master.csv or its ledger POWERBALL_results_master_ledger.csv: missing or unsafe source file. Both files must be ordinary files in this tree; restore them from a backup.
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpk64c5blb/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpj5kgk5z_/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpj5kgk5z_/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpj5kgk5z_/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpj5kgk5z_/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.csv exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpj5kgk5z_/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpc67qzo_w/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpc67qzo_w/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpc67qzo_w/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpc67qzo_w/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 1, results SHA-256 changed, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpc67qzo_w/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpc67qzo_w/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 4, results SHA-256 changed, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdk5lbpne/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdk5lbpne/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpdk5lbpne/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpdk5lbpne/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 3, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp3fkzy24a/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp3fkzy24a/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp3fkzy24a/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp3fkzy24a/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.csv exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmp3fkzy24a/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpd2x8d0yv/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpd2x8d0yv/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp49d9eczt/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp49d9eczt/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmp49d9eczt/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmp49d9eczt/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmp49d9eczt/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpl6d7anxl/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpl6d7anxl/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpvpd_mncb/tree_DEV: POWERBALL, OZLOTTO.
+Reports go to /tmp/t190b/tmpvpd_mncb/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+OZLOTTO: walking forward (both routes at every target; this takes about a minute).
+OZLOTTO: DONE (to draw 1584)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1584. Forward test, 3 draws: now 0.362 bits, peak 0.362 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1584. Past reading (exploratory), 4 draws: now -1.621 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpvpd_mncb/tree_DEV: POWERBALL, OZLOTTO.
+Reports go to /tmp/t190b/tmpvpd_mncb/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+OZLOTTO: walking forward (both routes at every target; this takes about a minute).
+OZLOTTO: REFUSED (to draw 1584): E68_STUDY_OZLOTTO_to_1584.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpvpd_mncb/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpp5vw75bk/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpp5vw75bk/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpp5vw75bk/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpp5vw75bk/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1256)
+E_68 POWERBALL through 1256. Forward test, 5 draws: now -0.894 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1256. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpp5vw75bk/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpp5vw75bk/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1255): the accepted results now end at draw 1255, before the earlier report E68_STUDY_POWERBALL_to_1256.txt; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpp5vw75bk/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+..E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1256)
+E_68 POWERBALL through 1256. Forward test, 5 draws: now -0.894 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1256. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: CONTINUITY UNCERTAIN (to draw 1255): the accepted results now end at draw 1255, before the earlier report E68_STUDY_POWERBALL_to_1256.txt; no report written, earlier ones kept
+E_68 POWERBALL: CONTINUITY UNCERTAIN; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 2, results SHA-256 changed, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 01, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt: its CSV is missing or does not match its recorded digest; not counted as an earlier record
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: REFUSED (to draw 1255): E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written
+E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1256)
+E_68 POWERBALL through 1256. Forward test, 5 draws: now -0.894 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1256. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpb4ailo27/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpb4ailo27/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 6, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+.E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpiyv10w2p/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpiyv10w2p/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1255)
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpiyv10w2p/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpiyv10w2p/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 2, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/t190b/tmpiyv10w2p/tree_DEV: POWERBALL.
+Reports go to /tmp/t190b/tmpiyv10w2p/tree_DEV/results/studies/E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1255): stored ledger version 1, read version 3, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1255. Forward test, 4 draws: now -0.507 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1255. Past reading (exploratory), 4 draws: now 0.482 bits, peak 0.722 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+...............................................................................................................................
+----------------------------------------------------------------------
+Ran 202 tests in 84.996s
+
+OK
+TESTS RUN 202; FAILURES 0; ERRORS 0; SKIPPED 0; 85 s
