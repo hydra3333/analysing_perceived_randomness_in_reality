@@ -1,0 +1,27 @@
+RAT-190's DEV transition, run by the project owner on the 3900X in DEV, 20 December 2026 (pasted at 18:03 and 18:06
+ACDT). Before it: git pull; the folder listing and E68_STUDY_LOG.txt shown to Claude (two pairs, POWERBALL to 1596 and
+OZLOTTO to 1713, written 11:56, LEFT AS IS 12:42, refused 15:03 and 15:41 after the updater's NO_CHANGE; no .writing
+file); both moved into D:\DELETE_ME\E68_DEV_reports_before_RAT190. Output as pasted:
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>Run_Studies.bat
+STUDIES - START - the studies of this tree, one after another.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: POWERBALL, OZLOTTO.
+Reports go to E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\results\studies\E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1596)
+OZLOTTO: walking forward (both routes at every target; this takes about a minute).
+OZLOTTO: DONE (to draw 1713)
+E_68 POWERBALL through 1596. Forward test, 3 draws: now -0.105 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1596. Past reading (exploratory), 346 draws: now -12.684 bits, peak 0.372 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1713. Forward test, 2 draws: now 0.061 bits, peak 0.061 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1713. Past reading (exploratory), 134 draws: now -4.472 bits, peak 0.617 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+STUDIES - END - every study switched on ended cleanly.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B ..\exchange\CLAUDE_WEB_TOOLS\e68_fix\compare_e68_transition.py D:\DELETE_ME\E68_DEV_reports_before_RAT190 results\studies\E_068 POWERBALL:1596 OZLOTTO:1713
+moved aside: ['OZLOTTO:1713', 'POWERBALL:1596']; expected: ['OZLOTTO:1713', 'POWERBALL:1596']
+the program in the tree: SHA-256 18227967fa5b...
+OZLOTTO to 1713: RESOLVED (CSV byte for byte; TXT but for the identity change and the two values)
+POWERBALL to 1596: RESOLVED (CSV byte for byte; TXT but for the identity change and the two values)
+the study log's last line: DONE for both games
+TRANSITION CHECK PASS

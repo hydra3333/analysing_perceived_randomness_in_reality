@@ -28230,3 +28230,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the log; move the disputed pairs into `D:\DELETE_ME\E68_DEV_reports_before_RAT190`; `Run_Studies.bat`; the checker
   with the expected list; delete that folder only on TRANSITION CHECK PASS. Then the release and each tree's check.
 - Next numbers: EX_334 (Claude's); entry 1324; RAT-191; task T053.
+
+## 1324. RAT-190 in DEV: the transition comparison PASS (20 December 2026, 18:10)
+
+
+- **The owner's run in DEV:** pull; the listing and log shown to Claude: exactly two pairs, POWERBALL to 1596 and
+  OZLOTTO to 1713 (written 11:56, LEFT AS IS 12:42, refused 15:03 and 15:41 after the NO_CHANGE), no `.writing` file;
+  Claude confirmed the expected list POWERBALL:1596 OZLOTTO:1713; both moved into
+  `D:\DELETE_ME\E68_DEV_reports_before_RAT190`; `Run_Studies.bat`: both DONE, the readings unchanged (Powerball forward
+  -0.105, past -12.684; Oz Lotto forward 0.061, past -4.472), the clean END line; `compare_e68_transition.py` with that
+  list: the program in the tree `18227967fa5b` (RAT-190's), **both pairs RESOLVED (CSV byte for byte; TXT but for the
+  identity change and the two values), the log DONE for both: TRANSITION CHECK PASS.** Output:
+  `exchange/CLAUDE_WEB_TOOLS/e68_fix/dev_transition_owner_output_20261220.txt`. Claude confirmed it; the owner may now
+  delete that D: folder.
+- **Next, on the owner's word:** optionally a DEV `Run_Research.bat` with the updater (the real case: LEFT AS IS
+  expected); then the release (helper 1; QA and the 3900X PROD; the i4670), each tree's listing and log shown to Claude
+  right after its install, before any study runs.
+- Next numbers: EX_334 (Claude's); entry 1325; RAT-191; task T053.
