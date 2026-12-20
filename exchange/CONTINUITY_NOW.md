@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 20 December 2026, 17:10 (entries 1116 to 1320: seven families released on 14 December; E_73 and
+**Last updated:** 20 December 2026, 16:50 (entries 1116 to 1321: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -101,7 +101,7 @@ over from H-1 v107 at entry 1181).
   `exchange/MORPH_SPACETIME_Subproject_Status_Paper_20261218.md` (read it first if a chat is lost).**
   **Your decision on the priorities (RAT-187, entry 1285): A yes (E_68's build after the compatibility check),
   B yes (one exit-order specification), C closed as answered by MATRIX_A.**
-  **A is done (H-1 v121, 6V): E_68's study built in DEV (now `src/reporting/studies/E_068/`, entry 1305),
+  **A is done (H-1 v122, 6V): E_68's study built in DEV (now `src/reporting/studies/E_068/`, entry 1305),
   the reviewer's FINAL PASS after E68B-C01 to C04 (entries 1290, 1291), run by you (helper 4 brought DEV's data
   up to date, entries 1294, 1295) and assessed (entries 1296, 1297): no band reached in either game, the
   expected null so far; the forward test stays open as you rerun it after new draws (the record:
@@ -189,17 +189,17 @@ over from H-1 v107 at entry 1181).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v121** (H-1 v120 with section 6W and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1309):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v121.md`
-  (SHA-256 `ef4d0f176824a5cff9b80957530378a0b03161a3942ed8781118faf20174a3c9`) and its blurb beside it
-  (SHA-256 `40d27df39b18e7527f9396fb502fd08a5653b872a60e521d76556b376c7931ab`).
-  H-1 v120 (entry 1298) and earlier are history.
-- **For the reviewer: H-2 v121, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1306; commit `fd2ec7bf`, blurb `406ecfb0`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v121_20261220.md`
-  (SHA-256 `15818c7cc84439ef399efffc3038c1873cc7cac98096281d50813c516ef98525`) and its blurb beside it
-  (SHA-256 `44ae1edaf416602a6257fb18568b90db2c29fc7b9797da015127f58cc043e2a5`). H-2 v120 and earlier
+- **For Claude: H-1 v122** (H-1 v121 with section 6X and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1321):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v122.md`
+  (SHA-256 `7ced1cba85dd1d915ca55ccf1c5427c026b2c0ec842afe6b58c3a1c1f28b2fc0`) and its blurb beside it
+  (SHA-256 `39be6790af40b01c752c6c09f6a5d0c9fa086e9332b4c19b6feba23d8917b539`).
+  H-1 v121 (entry 1309) and earlier are history.
+- **For the reviewer: H-2 v123, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1321; commit `376e8c7c`, blurb `aacd70c3`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v123_20261220.md`
+  (SHA-256 `ab5e1ffd2d67e5f0d19d8b7821181778b19bf59143b66ae41ef9de0f8e82c92b`) and its blurb beside it
+  (SHA-256 `ff63617746424f59b1be5e27fdf16e3eb17c1ad6fb68b7305031586040623fed`). H-2 v122 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).

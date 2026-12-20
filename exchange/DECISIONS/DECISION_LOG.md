@@ -28170,3 +28170,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer reads the commit (extra vigilant); then DEV's check and transition comparison, the release and
   each tree's check, each on the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1321; RAT-191; task T053.
+
+## 1321. H-1 v122; the reviewer's H-2 v123 recorded (20 December 2026, 16:50)
+
+
+- **The owner's "yes" (16:44)** to a handover refresh while the reviewer reads RAT-190's build. On Opus, by named
+  replacements on H-1 v121 (`exchange/CLAUDE_WEB_TOOLS/h1v122/build_h1v122.py`): **H-1 v122**
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v122.md` (SHA-256
+  `7ced1cba85dd1d915ca55ccf1c5427c026b2c0ec842afe6b58c3a1c1f28b2fc0`) with a new section 6X (entries 1309 to 1320: T052,
+  gates 3 to 5, the NO_CHANGE refusal, RAT-190's design, reviews, ratification and build, how the process went) and its
+  stale lines put right in sections 0, 1, 7, 8 and 9 (the manual in every tree; the reviewer on H-2 v123 with RAT-190's
+  build review owed; RAT-190's documents and evidence; item 1 now RAT-190's steps, the i4670's given separately; the
+  numbers); its blurb (SHA-256 `39be6790af40b01c752c6c09f6a5d0c9fa086e9332b4c19b6feba23d8917b539`). Ratified as
+  committed under RAT-153.
+- **The reviewer's H-2 v123** (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v123_20261220.md`, `376e8c7c`, SHA-256
+  `ab5e1ffd2d67e5f0d19d8b7821181778b19bf59143b66ae41ef9de0f8e82c92b`; blurb `aacd70c3`, SHA-256
+  `ff63617746424f59b1be5e27fdf16e3eb17c1ad6fb68b7305031586040623fed`) recorded here (H-2 v122 `790ff475` before it).
+- Next numbers: EX_334 (Claude's); entry 1322; RAT-191; task T053.
