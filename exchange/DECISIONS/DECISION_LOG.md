@@ -28302,3 +28302,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   each. Five differences listed (section 9), one a correction of the joint recommendation's "uncorrelated" wording.
 - Nothing is authorised; no build. **Next:** the reviewer's review (the blurb when the owner asks).
 - Next numbers: EX_334 (Claude's); entry 1328; RAT-191; task T053.
+
+## 1328. RAT-187 B: the reviewer's CONDITIONAL PASS on v0.1; v0.2 for a focused recheck (20 December 2026, 20:55)
+
+- **The owner (20:29):** "i lean to your recommendations in D1 and D2", relaying the reviewer's turn 2.
+- **The reviewer:** CONDITIONAL PASS (`exchange/ChatGPT_Exit_Order_Specification_Review_20261220.md`, `b5cc8ea8`;
+  its script `exchange/ChatGPT_Exit_Order_Check_20261220.py`, `13bc4338`). Both of Claude's scripts rerun with
+  identical output. Both forms meet the condition; keep both formulas, the linear E_30 weight and no shrinkage;
+  D1(i) and D2(i) recommended; no further simulation or redesign. EO-C01 (condition on the whole sequence of sets,
+  orders independent; an exact counterexample), EO-C02 (state the laws and quantities), EO-C03 (exact separation
+  examples in place of categorical blindness) and EO-C04 (evidence wording, shrinkage note, build-time tests).
+  The reviewer's H-2 v125 is `622768ec` (blurb `768f70fc`).
+- **Claude's check of the review:** the reviewer's script rerun here (same output); its examples rebuilt
+  independently from its descriptions with the installed E_022 and E_031 modules (both routes; E_22 lags 1 and 1-4;
+  E_31 PREV and LAST): same TOPs, E_31 all nought, everything installed identical across each pair; 102 of the 104
+  installed methods read the unordered view, the other two are E_31's. The counterexample (mean 1/3), the
+  within-ball-centred remark and the restated laws (q = 8/33; -1/15 and the slope -1/20; the echo 1/75) all
+  confirmed. Every finding accepted; nothing in them adds complexity beyond wording and one section of examples.
+- **v0.2:** `exchange/Claude_Exit_Order_Specification_v0_2_20261220.md` (SHA-256 `97dbf5b6a6802d97...`), with
+  `exchange/CLAUDE_WEB_TOOLS/exit_order/exit_order_separation_check.py` and its output, committed in `2a65e415`.
+  Section 4A new; sections 0, 2, 3, 4, 5, 7, 8 and 9 (item 4 now a clarification) amended. Section 8 adds the
+  ratification as RAT-191. (`2a65e415` went without this entry and the continuity update: a failed check in the
+  same command stopped them but not the commit; they follow in the next commit.)
+- Nothing is authorised. **Next:** the reviewer's focused recheck (the blurb when the owner asks), then the owner's
+  ratification and D1, D2.
+- Next numbers: EX_334 (Claude's); entry 1329; RAT-191; task T053.
