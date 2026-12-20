@@ -28259,3 +28259,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next, on the owner's word:** the release: helper 1; QA (`2a`) and the 3900X PROD (`2b`), each tree's listing and
   log shown to Claude right after its install, before any study runs; then the i4670.
 - Next numbers: EX_334 (Claude's); entry 1326; RAT-191; task T053.
+
+## 1326. RAT-190 released into QA and both PRODs; each tree's check done (20 December 2026, 19:30)
+
+
+- **Release** `RELEASE_3900X_20261220_181849` (helper 1; the owner's flag commit `be8d39d7`, reporting `570792214c17`):
+  in each tree "2 files added or replaced", the engine the same, nothing recalculated, reports remade, the install's job
+  exit 0.
+- **QA** (`G:\a_p_r_i_r_QA`, results to Powerball 1595): no E_68 folder (never run): nothing to delete.
+  `Run_Studies.bat`: both DONE; Powerball forward 2 draws -0.182, past -12.684; Oz Lotto 0.061 and -4.472.
+- **3900X PROD** (`G:\a_p_r_i_r_PROD`): two pairs from one run at 14:23, both DONE, never refused, no `.writing` file:
+  undisputed, deleted directly (the log kept). `Run_Studies.bat`: both DONE; **the project's reading: Powerball forward
+  3 draws -0.105 bits (peak 0.000), past -12.684 (peak 0.372); Oz Lotto forward 2 draws 0.061 (peak 0.061), past -4.472
+  (peak 0.617)**; no band reached.
+- **i4670 PROD** (`E:\a_p_r_i_r\a_p_r_i_r_PROD`): two pairs from one run at 15:45, both DONE, never refused: deleted
+  directly (the log kept). `Run_Studies.bat`: both DONE, the same readings as the 3900X PROD.
+- **RAT-190 is complete in every tree.** From now on an E_68 run after an updater run with no new draw says LEFT AS IS
+  (shown in DEV, entry 1325). E_68's forward test grows after each clean job; Claude appends readings to the add-only
+  record when the owner brings a TXT.
+- **Next:** RAT-187's B (the exit-order specification; design work; the owner's Fable allowance ran out today: weigh the
+  options when he wishes) and R-051, each on the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1327; RAT-191; task T053.
