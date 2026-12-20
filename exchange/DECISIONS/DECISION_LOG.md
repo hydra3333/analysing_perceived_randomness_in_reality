@@ -27952,3 +27952,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Status:** H-1 v121 is ratified as committed under RAT-153.
 - **Next:** task T052 (Claude writes it; the owner runs it with his GO).
 - Next numbers: EX_334 (Claude's); entry 1310; RAT-190; task T052.
+
+## 1310. Task T052 written: the native Windows check of the two BATs, then DEV's whole suite (20 December, 11:20)
+
+- **The owner's gate 2 (entry 1308).** On Opus. `CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T052.md` (SHA-256
+  `b23f20f62313473c6adb883ed504fe1904ed1015956a1822a17381578b730797`) and its program `TASK_T052_bat_check.py` (blob
+  `6452123a`, SHA-256 `88aaf61b52492bbc974c2255a2cfd4f77975078b30efd55d060786e500820935`), rulebook v0.10 section 2A,
+  in `D:\DELETE_ME\a_p_r_i_r\T052`. Steps: the checks; a copy of DEV's software (725 files at `a9fc4129`);
+  **`build`:** a scratch tree `bat_DEV` with `Run_Research.bat` and `create_venv.bat` byte for byte (each against
+  its reviewed SHA-256), a stand-in `src\research_command.py` (prints its words, ends with a set code), stand-in
+  study BATs, and versions of `Run_Studies.bat` differing from the committed one only in the list (and the
+  committed one unchanged); its settings file (REHEARSAL_HELPER `settings`); its `.venv` by its own
+  `create_venv.bat` (no download; the dependency script not run); **`cases`:** 25 cases by `cmd.exe /d /s /c`,
+  every line and exit code compared: no words, help in six forms and first, `"" --help`, `--rebuild "" --help`,
+  one game, a rebuild word, rebuild-all, a trailing empty word, jobs ending 1 and 2, a job ending 1 with help typed,
+  a set `ERRORLEVEL=0` variable (R188-C03), a failing study (the job's 0 kept), `Run_Studies.bat` missing, the
+  mixed list (3, a REM-ed study after it, -1, a missing BAT), all clean, none switched on, the committed file
+  itself. Every `Run_Research.bat` case carries `--no-update` (rule 7(a)); `Run_Studies.bat`, newer than the
+  rulebook, is treated as rule 7(c). Then **DEV's whole suite natively** (1633 tests; skips allowed: the POSIX
+  test, and the two E_068 tests that need a symbolic link to a file, which Windows allows only with Developer
+  Mode or as administrator). About 3 minutes, then about 25 to 30 for the suite.
+- **Checks executed in the cloud** (`exchange/CLAUDE_WEB_TOOLS/t052/`, scripts and outputs): `build` on DEV's
+  committed files (BUILD PASS; each version's only change is its list; every case's expected lines); **the whole
+  suite as the helper runs it: 1633 tests, 2 failures, 5 skipped (743 s)**; the two failures are the Ctrl+C
+  tests, because that run was started in the background, where the shell ignores Ctrl+C for its children (both
+  tests check exactly that it is not ignored); **run again in the foreground, both pass.** Both existed at
+  TASK_T051 and passed there natively. The five cloud skips are platform skips (Windows placement, the 3900X's
+  8 and 10 workers, the POSIX test as root).
+- **Next:** the owner's GO for T052 (the borrowed interpreter, as for T048 to T051): `git pull --ff-only`, a new
+  Claude Code conversation, `Do inbox\TASK_T052.md`. Then the report to the reviewer.
+- Next numbers: EX_334 (Claude's); entry 1311; RAT-190; task T053.

@@ -1,0 +1,8 @@
+test_ctrl_c_while_the_job_runs_ends_no_process_and_the_wait_goes_on_until_the_job_has_ended (test_research_job_under_lock.WaitingForTheDestinationsJob.test_ctrl_c_while_the_job_runs_ends_no_process_and_the_wait_goes_on_until_the_job_has_ended) ... ok
+test_a_ctrl_c_during_an_ordinary_placement (test_research_worker_placement.ThePoolStep.test_a_ctrl_c_during_an_ordinary_placement) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.332s
+
+OK
+TESTS RUN 2; FAILURES 0; ERRORS 0

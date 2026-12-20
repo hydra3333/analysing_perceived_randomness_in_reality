@@ -1,0 +1,126 @@
+Run_Research.bat in the copy of DEV's software: SHA-256 ebf252ec4b6d1aff7bfacaebd542ba9bfb357ca7b24d0bcf549ff4fcdee20e46
+Run_Studies.bat in the copy of DEV's software: SHA-256 21cbb573cf4df5d62ad48c51a74ae8718741b585840dc40e2a5100376139b648
+create_venv.bat in the copy of DEV's software: SHA-256 2eabc541774d42b04bf93c3da5e06a4aaccf788320113eff9041398ed914a428
+copied byte for byte: /tmp/t052_build/bat_DEV/Run_Research.bat
+copied byte for byte: /tmp/t052_build/bat_DEV/create_venv.bat
+the stand-in job: /tmp/t052_build/bat_DEV/src/research_command.py
+the stand-in studies: S1 (3), S2 (3), S3 (0), S4 (-1), S5 (0), SR (0), SF (3) in /tmp/t052_build/bat_DEV/stand_in_studies; S6 not made
+Run_Studies.bat version MIXED: SHA-256 9d374c30f56007e89616843563b5b22d0386b9444eb93a39234136bff985a501; its list: ['call :study "stand_in_studies\\S1.bat" S1', 'rem call :study "stand_in_studies\\S2.bat" S2', 'call :study "stand_in_studies\\S3.bat" S3', 'call :study "stand_in_studies\\S4.bat" S4', 'call :study "stand_in_studies\\S5.bat" S5', 'call :study "stand_in_studies\\S6.bat" S6']
+Run_Studies.bat version CLEAN: SHA-256 c311817e72e8544f47722212d1d479ec9bcfb2b7ee1594c4432dea5195742e57; its list: ['rem call :study "stand_in_studies\\S1.bat" S1', 'call :study "stand_in_studies\\S3.bat" S3', 'call :study "stand_in_studies\\S5.bat" S5']
+Run_Studies.bat version NONE: SHA-256 a6d08a9a41f537ba91b263e1606ebb0fef92105b58b5301dfd5b3314d8d1b8ca; its list: ['rem call :study "stand_in_studies\\S1.bat" S1']
+Run_Studies.bat version ONE_CLEAN: SHA-256 06dca659b66c3a9807e5d1d9ce26d4fb73cc5f27b2fbb8e1f3cdb74ed48b0ba8; its list: ['call :study "stand_in_studies\\SR.bat" SR']
+Run_Studies.bat version ONE_FAILING: SHA-256 398cd9b8a7ddcf6f1269128c9873644d6dc5b9ad9c35891b83845b44d75242b3; its list: ['call :study "stand_in_studies\\SF.bat" SF']
+Run_Studies.bat version COMMITTED: SHA-256 21cbb573cf4df5d62ad48c51a74ae8718741b585840dc40e2a5100376139b648; its list: ['call :study "src\\reporting\\studies\\E_068\\Run_Study_E68.bat" E_68 (as committed)']
+every version differs from the committed Run_Studies.bat only in its list of studies
+BUILD PASS
+Run_Studies_CLEAN.bat: lines changed from the committed file: ['-call :study "src\\reporting\\studies\\E_068\\Run_Study_E68.bat" E_68', '+rem call :study "stand_in_studies\\S1.bat" S1', '+call :study "stand_in_studies\\S3.bat" S3', '+call :study "stand_in_studies\\S5.bat" S5']
+Run_Studies_COMMITTED.bat: lines changed from the committed file: []
+Run_Studies_MIXED.bat: lines changed from the committed file: ['-call :study "src\\reporting\\studies\\E_068\\Run_Study_E68.bat" E_68', '+call :study "stand_in_studies\\S1.bat" S1', '+rem call :study "stand_in_studies\\S2.bat" S2', '+call :study "stand_in_studies\\S3.bat" S3', '+call :study "stand_in_studies\\S4.bat" S4', '+call :study "stand_in_studies\\S5.bat" S5', '+call :study "stand_in_studies\\S6.bat" S6']
+Run_Studies_NONE.bat: lines changed from the committed file: ['-call :study "src\\reporting\\studies\\E_068\\Run_Study_E68.bat" E_68', '+rem call :study "stand_in_studies\\S1.bat" S1']
+Run_Studies_ONE_CLEAN.bat: lines changed from the committed file: ['-call :study "src\\reporting\\studies\\E_068\\Run_Study_E68.bat" E_68', '+call :study "stand_in_studies\\SR.bat" SR']
+Run_Studies_ONE_FAILING.bat: lines changed from the committed file: ['-call :study "src\\reporting\\studies\\E_068\\Run_Study_E68.bat" E_68', '+call :study "stand_in_studies\\SF.bat" SF']
+R01 research ['--no-update'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update']; exit code 0
+    STUDIES - START - the studies of this tree, one after another.
+    STAND-IN STUDY SR: ran; ending with exit code 0
+    STUDIES - END - every study switched on ended cleanly.
+R02 research ['--no-update', '-h'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '-h']; exit code 0
+    The studies were skipped: help was asked for, so no research job ran.
+R03 research ['--no-update', '-hh'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '-hh']; exit code 0
+    The studies were skipped: help was asked for, so no research job ran.
+R04 research ['--no-update', '--h'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '--h']; exit code 0
+    The studies were skipped: help was asked for, so no research job ran.
+R05 research ['--no-update', '--he'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '--he']; exit code 0
+    The studies were skipped: help was asked for, so no research job ran.
+R06 research ['--no-update', '--hel'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '--hel']; exit code 0
+    The studies were skipped: help was asked for, so no research job ran.
+R07 research ['--no-update', '--help'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '--help']; exit code 0
+    The studies were skipped: help was asked for, so no research job ran.
+R08 research ['--help', '--no-update'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--help', '--no-update']; exit code 0
+    The studies were skipped: help was asked for, so no research job ran.
+R09 research ['--no-update', '""', '--help'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '', '--help']; exit code 0
+    The studies were skipped: help was asked for, so no research job ran.
+R10 research ['--no-update', '--rebuild', '""', '--help'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '--rebuild', '', '--help']; exit code 0
+    The studies were skipped: help was asked for, so no research job ran.
+R11 research ['--no-update', '--game', 'POWERBALL'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '--game', 'POWERBALL']; exit code 0
+    STUDIES - START - the studies of this tree, one after another.
+    STAND-IN STUDY SR: ran; ending with exit code 0
+    STUDIES - END - every study switched on ended cleanly.
+R12 research ['--no-update', '--rebuild', 'E_001/E_001_V1'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '--rebuild', 'E_001/E_001_V1']; exit code 0
+    STUDIES - START - the studies of this tree, one after another.
+    STAND-IN STUDY SR: ran; ending with exit code 0
+    STUDIES - END - every study switched on ended cleanly.
+R13 research ['--no-update', '--rebuild-all', '--game', 'OZLOTTO'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '--rebuild-all', '--game', 'OZLOTTO']; exit code 0
+    STUDIES - START - the studies of this tree, one after another.
+    STAND-IN STUDY SR: ran; ending with exit code 0
+    STUDIES - END - every study switched on ended cleanly.
+R14 research ['--no-update', '--game', 'BOTH', '""'] job 0 version ONE_CLEAN {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update', '--game', 'BOTH', '']; exit code 0
+    STUDIES - START - the studies of this tree, one after another.
+    STAND-IN STUDY SR: ran; ending with exit code 0
+    STUDIES - END - every study switched on ended cleanly.
+R15 research ['--no-update'] job 1 version ONE_CLEAN {}: exit 1
+    STAND-IN JOB: words ['research', '--no-update']; exit code 1
+    The studies were skipped: the research job did not end cleanly (exit code 1). They run after the next clean job, or with Run_Studies.bat.
+R16 research ['--no-update', '--help'] job 1 version ONE_CLEAN {}: exit 1
+    STAND-IN JOB: words ['research', '--no-update', '--help']; exit code 1
+    The studies were skipped: the research job did not end cleanly (exit code 1). They run after the next clean job, or with Run_Studies.bat.
+R17 research ['--no-update', '--not-a-word'] job 2 version ONE_CLEAN {}: exit 2
+    STAND-IN JOB: words ['research', '--no-update', '--not-a-word']; exit code 2
+    The studies were skipped: the research job did not end cleanly (exit code 2). They run after the next clean job, or with Run_Studies.bat.
+R18 research ['--no-update'] job 1 version ONE_CLEAN {'ERRORLEVEL': '0'}: exit 1
+    STAND-IN JOB: words ['research', '--no-update']; exit code 1
+    The studies were skipped: the research job did not end cleanly (exit code 1). They run after the next clean job, or with Run_Studies.bat.
+R19 research ['--no-update'] job 0 version ONE_FAILING {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update']; exit code 0
+    STUDIES - START - the studies of this tree, one after another.
+    STAND-IN STUDY SF: ran; ending with exit code 3
+    WARNING: study SF did not end cleanly (exit code 3); its lines above say why.
+    STUDIES - END - not every study ended cleanly (see the WARNING line above for each one).
+R20 research ['--no-update'] job 0 version None {}: exit 0
+    STAND-IN JOB: words ['research', '--no-update']; exit code 0
+    WARNING: Run_Studies.bat is missing beside this launcher, so the studies did not run. Install the release again.
+S01 studies [] job 0 version MIXED {}: exit 1
+    STUDIES - START - the studies of this tree, one after another.
+    STAND-IN STUDY S1: ran; ending with exit code 3
+    WARNING: study S1 did not end cleanly (exit code 3); its lines above say why.
+    STAND-IN STUDY S3: ran; ending with exit code 0
+    STAND-IN STUDY S4: ran; ending with exit code -1
+    WARNING: study S4 did not end cleanly (exit code -1); its lines above say why.
+    STAND-IN STUDY S5: ran; ending with exit code 0
+    WARNING: study S6 could not start: "{ROOT}stand_in_studies\S6.bat" is missing. Install the release again (in DEV: from Git).
+    STUDIES - END - not every study ended cleanly (see the WARNING line above for each one).
+S02 studies [] job 0 version MIXED {'ERRORLEVEL': '0'}: exit 1
+    STUDIES - START - the studies of this tree, one after another.
+    STAND-IN STUDY S1: ran; ending with exit code 3
+    WARNING: study S1 did not end cleanly (exit code 3); its lines above say why.
+    STAND-IN STUDY S3: ran; ending with exit code 0
+    STAND-IN STUDY S4: ran; ending with exit code -1
+    WARNING: study S4 did not end cleanly (exit code -1); its lines above say why.
+    STAND-IN STUDY S5: ran; ending with exit code 0
+    WARNING: study S6 could not start: "{ROOT}stand_in_studies\S6.bat" is missing. Install the release again (in DEV: from Git).
+    STUDIES - END - not every study ended cleanly (see the WARNING line above for each one).
+S03 studies [] job 0 version CLEAN {}: exit 0
+    STUDIES - START - the studies of this tree, one after another.
+    STAND-IN STUDY S3: ran; ending with exit code 0
+    STAND-IN STUDY S5: ran; ending with exit code 0
+    STUDIES - END - every study switched on ended cleanly.
+S04 studies [] job 0 version NONE {}: exit 0
+    STUDIES - START - the studies of this tree, one after another.
+    STUDIES - END - every study switched on ended cleanly.
+S05 studies [] job 0 version COMMITTED {}: exit 1
+    STUDIES - START - the studies of this tree, one after another.
+    WARNING: study E_68 could not start: "{ROOT}src\reporting\studies\E_068\Run_Study_E68.bat" is missing. Install the release again (in DEV: from Git).
+    STUDIES - END - not every study ended cleanly (see the WARNING line above for each one).
