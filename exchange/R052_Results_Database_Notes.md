@@ -63,6 +63,31 @@ living system.
     the database promises.
   - Neither is recommended.
 
+## 3A. Settings the owner wants (21:40; his preferences for when this is taken up, not a build decision)
+
+- **In the create file:** `PRAGMA foreign_keys = ON;`, `PRAGMA recursive_triggers = ON;`, and **`STRICT` on every
+  table**, for enforcement.
+- **While loading:** `PRAGMA journal_mode = OFF;` and `PRAGMA synchronous = OFF;`. The owner: "our db is single
+  access". It is safe here because a failed load is rebuilt from nothing. Then `PRAGMA optimize;` at the end of the
+  load.
+- **Not used:** WAL mode, and changes to the cache or memory settings. The database is loaded once and then only
+  read, by one user.
+- **One thing to keep in mind.** `foreign_keys` and `recursive_triggers` last only for the connection that sets
+  them; `STRICT`, `user_version` and the journal mode are stored in the file.
+  - So the loader, the check file and every session by hand (`sqlite3.exe`; DB Browser does it itself, as far as is
+    known) each start with `PRAGMA foreign_keys = ON;`.
+  - The create file's own setting covers only its own run.
+- **Data types are to be agreed and chosen with care** (the owner). STRICT tables allow only INTEGER, REAL, TEXT,
+  BLOB and ANY. Claude's first notes, to be agreed:
+  - draw numbers and counts: INTEGER, with CHECK (> 0) or (>= 0);
+  - game, method, variant and barrel names: TEXT, with CHECK against their known values or a foreign key to a small
+    table of them;
+  - SHA-256 values: TEXT, with CHECK (length 64, lower-case hex);
+  - yes/no values: INTEGER, with CHECK (IN (0, 1));
+  - figures the reports print as decimals: REAL, or TEXT where the exact printed form must survive (decided column by
+    column against the reports);
+  - no date columns that anything is ordered by: the draw number is the only time axis.
+
 ## 4. Choosing the current "best" 3 methods: first notes to weigh (Claude's; not decisions)
 
 - **A selection from many has a winner's curse.** Picking the best 3 of 104 from the same results flatters them.
@@ -86,3 +111,4 @@ RAT-187 B is settled.
 ## Change log
 
 - 20 December 2026: written (entry 1330), from the chat of 21:10 to 21:35 and R-052 (entry 1329).
+- 20 December 2026: section 3A added, the owner's settings of 21:40 (entry 1331).

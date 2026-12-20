@@ -28357,3 +28357,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   subfolder is fine (Git keeps the history anyway). R-052 now points to the notes.
 - **Still waiting for the owner:** RAT-191 (exit order v0.2, the reviewer's FINAL PASS), D1(i) and D2(i).
 - Next numbers: EX_334 (Claude's); entry 1331; RAT-191; task T053.
+
+## 1331. R-052 notes: the owner's database settings recorded (20 December 2026, 21:45)
+
+- **The owner (21:40):** in the creation file `foreign_keys` on, `recursive_triggers` on and STRICT tables "for
+  enforcement (we need to agree and ensure our datatypes are very well chosen)"; while loading `journal_mode = OFF`
+  and `synchronous = OFF`; "our db is single access".
+- **Done:** section 3A of `exchange/R052_Results_Database_Notes.md`, with Claude's note that `foreign_keys` and
+  `recursive_triggers` last only for the connection that sets them (so the loader, the check file and every session
+  by hand set `foreign_keys` too), and first notes on data types to be agreed. Still parked; nothing run.
+- Next numbers: EX_334 (Claude's); entry 1332; RAT-191; task T053.
