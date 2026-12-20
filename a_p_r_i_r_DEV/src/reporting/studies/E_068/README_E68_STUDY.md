@@ -2,7 +2,9 @@
 
 The study of `doc/Predictive_Randomness_E68_Study_Specification_v0_2.md` (ratified, RAT-127, decision log entry
 610), run in every tree by its operational amendment **RAT-188** (decision log entry 1304;
-`exchange/E68_In_PROD_Joint_Recommendation_20261220.md`). Study ID `E68_RING_TOTAL_PHASE_STUDY_V1`.
+`exchange/E68_In_PROD_Joint_Recommendation_20261220.md`), with **RAT-190** (decision log entry 1319;
+`doc/Predictive_Randomness_E68_Operational_Amendment_RAT190.md`) for a report whose results file has changed only in
+its version or its bytes. Study ID `E68_RING_TOTAL_PHASE_STUDY_V1`.
 
 It is a **study, not a method**: it makes no forecast record, no score, no ranking report and no installable flag of
 its own. It lies in the reporting part (`src\reporting\studies\E_068\`), so it travels in every release with that
@@ -49,9 +51,10 @@ It writes only under `results\studies\E_068\` of its own tree (never copied betw
   number of earlier draws; each crest's law (`step`, `zc`, `zs`, `floor`, `capped`); each crest's factor as an
   exact fraction (empty on `NEXT`); each crest's bits, the mixture's bits and the mixture's peak so far.
 - `E68_STUDY_<GAME>_to_<last draw>.txt`: the study's identity (study ID; the specification, its ratification
-  commit `f8132462` and its SHA-256; its operational amendment RAT-188; the frozen table's SHA-256 and those of the
-  two files that carry the science, `collective_law_v1.py` and `study_e68.py`), the results file read, the CSV's
-  SHA-256, the two readings' summaries with their bands, and the laws fixed for the draw after the last on file.
+  commit `f8132462` and its SHA-256; its operational amendments RAT-188 and RAT-190; the frozen table's SHA-256 and
+  those of the two files that carry the science, `collective_law_v1.py` and `study_e68.py`), the results file read,
+  the CSV's SHA-256, the two readings' summaries with their bands, and the laws fixed for the draw after the last on
+  file.
 - `E68_STUDY_LOG.txt`: one line for every run that got as far as starting the games' work: the time of day, the
   games asked for, each game's last draw and its status (`DONE`, `LEFT AS IS`, `REFUSED` with the reason,
   `CONTINUITY UNCERTAIN`). A refusal before that, even one made while the lock is held (a QA's or a PROD's installed
@@ -61,8 +64,21 @@ It writes only under `results\studies\E_068\` of its own tree (never copied betw
 past reading, for example `E_68 POWERBALL through 1596. Forward test, 3 draws: now -0.105 bits, peak 0.000 bits:
 the 10-bit threshold has not been reached.`
 
-Reports for different last draws are kept side by side and never replaced. A run with the same results and code
-makes the same CSV and TXT, byte for byte; if both already exist it leaves them (`LEFT AS IS`).
+Reports for different last draws are kept side by side and never replaced. A run with the same code and the same
+accepted results, their ledger version included, makes the same CSV and TXT, byte for byte; if both already exist it
+leaves them (`LEFT AS IS`).
+
+**The same draw range from another version of the results file (RAT-190).** An update that finds no new draw still
+adds a line to the game's ledger, so its version goes up by one; a copy of the data between trees can change the
+results file's bytes. The report the study would then make for the same last draw differs from the one on disk only
+in the TXT's `Results file SHA-256` and the version in `Results file ledger version and draws`. When the CSV on disk
+is this run's byte for byte and the TXT differs only in those two values (each at its place and in its form: 64
+lower-case hexadecimal digits, and a whole number from 1 without a leading zero; the draw range and every other byte
+the same), the study leaves both as they are, after the continuity guard below has passed, and says `LEFT AS IS`
+with what it found, for example `stored ledger version 4, read version 5, results SHA-256 the same, same draw range
+and identical E_68 CSV, original TXT retained`. That shows the same E_68 output for the same draw range, not the
+same draws (two different sets of numbers can have the same total place); the TXT kept describes the results file
+it was made from.
 
 ## How to read it
 
@@ -106,7 +122,8 @@ directly.
   not be read). A game is refused when: its results could not be read; it has fewer than 105 draws; the two
   routes' counts, laws or factors differed; the frozen table is damaged; one of the four study files is missing;
   one of its report names (a planned one or an earlier one) is a link or not an ordinary file (never followed);
-  a report of that name exists with other bytes; a `.writing` file is left from an earlier fault.
+  a report of that name exists with other bytes (but for a TXT left under RAT-190, above); a `.writing` file is
+  left from an earlier fault.
 
 A STOP is a STOP: nothing is retried or worked round.
 

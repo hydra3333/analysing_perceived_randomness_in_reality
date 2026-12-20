@@ -12,8 +12,10 @@ seeds, not statistical proofs.
 
 Which of the project's own modules it uses
     src/reporting/studies/E_068/collective_law_v1   the pure law, both routes, the wealths and bits
-    src/reporting/studies/E_068/study_e68           the walk-forward program (any tree, RAT-188)
+    src/reporting/studies/E_068/study_e68           the walk-forward program (any tree, RAT-188; RAT-190)
     research.installed_record         record_of, write_record, methods_now (a QA tree's record, made here)
+    research.reader                   sound_last_line (a ledger's last line, to continue it as the updater does)
+    updater.results_updater           ledger_line (the NO_CHANGE line written in the updater's own form)
     installer.layout                  part_files, ROOT_FILES (what a release carries)
     _shared/wave_fit_v1               the table and lowest_step the study's copies must equal
     E_061/core_v1                     place, which ring_place must equal on both real barrels
@@ -53,6 +55,8 @@ from _shared import wave_fit_v1                             # noqa: E402
 from E_061 import core_v1 as e61                            # noqa: E402
 from installer import layout                                # noqa: E402
 from research import installed_record                       # noqa: E402
+from research.reader import sound_last_line                 # noqa: E402
+from updater.results_updater import ledger_line             # noqa: E402
 
 # The pinned SHA-256 of the frozen table (section 2.3).
 TABLE_SHA256 = '8f4425a979028a1030991445770e04b1d342f714e7ccbc3f2ba3f161c58ba3f0'
@@ -572,7 +576,8 @@ class TheProgram(TreeCase):
         self.assertIn(f'Frozen cosine table SHA-256: {TABLE_SHA256}', text)
         self.assertIn('Specification commit: f8132462308ca01deea755a1fb3119fbcd4f9d03 (the ratification', text)
         self.assertIn('Specification SHA-256: 4257a95f0b08e0ab9854684acaf914e44c88a58d9990f6cd4fecf4a4d59269b3', text)
-        self.assertIn('Operational amendment: RAT-188 (decision log entry 1304)', text)
+        self.assertIn('Operational amendment: RAT-188 (decision log entry 1304) and RAT-190 (decision log entry 1319)',
+                      text)
         for name in study_e68.IDENTITY_FILES:
             self.assertIn(f'Study file {name} SHA-256: '
                           f'{hashlib.sha256((STUDY / name).read_bytes()).hexdigest()}', text)
@@ -954,6 +959,248 @@ class TheContinuityGuard(TreeCase):
         self.assertEqual(self.run_study(), study_e68.EXIT_GAME_NOT_DONE)
         self.assertIn('CONTINUITY UNCERTAIN', self.log_lines()[-1])
         self.assertIn('now end at draw', self.log_lines()[-1])
+
+
+class TheSameDrawRangeFromAnotherVersion(TreeCase):
+    """RAT-190: a TXT report that differs from this run's only in the results file's SHA-256 and ledger version,
+    each at its place and in its form, beside a CSV that is this run's byte for byte, is left as it is (LEFT AS IS,
+    the log saying what was found); anything else is refused as before, and the continuity guard still comes first."""
+
+    def results_raw(self, game=GAME):
+        return (self.tree / 'source_data' / f'{game}_results_master.csv').read_bytes()
+
+    def write_raw(self, raw, version, game=GAME):
+        """Put results bytes and a ledger naming them (the updater's form, its last line `version`) in the tree."""
+        last = int(raw.rstrip(b'\n').split(b'\n')[-1].split(b',', 1)[0])
+        (self.tree / 'source_data' / f'{game}_results_master.csv').write_bytes(raw)
+        (self.tree / 'source_data' / f'{game}_results_master_ledger.csv').write_bytes(
+            fixtures.ledger_bytes(game, raw, last, version))
+
+    def append_no_change(self, game=GAME):
+        """Add the line the updater's no-new-draw branch adds: the version one up, the results file named as before."""
+        ledger = self.tree / 'source_data' / f'{game}_results_master_ledger.csv'
+        last = sound_last_line(ledger.read_bytes())
+        row = {'version': int(last['version']) + 1, 'utc': '2026-12-20T04:29:26+00:00', 'action': 'NO_CHANGE',
+               'master_sha256': last['master_sha256'], 'first_draw': last['first_draw'],
+               'last_draw': last['last_draw'], 'draw_count': last['draw_count'], 'added_count': 0,
+               'grab_file': last['grab_file'], 'grab_sha256': last['grab_sha256'],
+               'tool_version': last['tool_version'], 'tool_sha256': last['tool_sha256'],
+               'note': '25 overlapping draws matched'}
+        ledger.write_bytes(ledger.read_bytes() + ledger_line(row))
+
+    def equal_total_raw(self, raw, draw, same=True):
+        """The results bytes with one draw's main numbers replaced by another legal set: with the same total (so
+        the same total place, same=True) or with a total one higher (same=False). Its date and extra unchanged."""
+        rows = raw.split(b'\n')
+        at = next(i for i, row in enumerate(rows) if row.startswith(f'{draw},'.encode()))
+        fields = rows[at].decode('ascii').split(',')
+        main = [int(n) for n in fields[2:9]]
+        high = REAL_BARRELS[GAME][1]
+        for a, c in combinations(main, 2):
+            for b in range(1, high + 1):
+                d = a + c - b + (0 if same else 1)
+                if (b not in main and 1 <= d <= high and d not in main and d != b
+                        and sorted(main) != sorted(set(main) - {a, c} | {b, d})):
+                    new = [b if n == a else d if n == c else n for n in main]
+                    rows[at] = ','.join(fields[:2] + [str(n) for n in new] + fields[9:]).encode('ascii')
+                    return b'\n'.join(rows)
+        raise AssertionError('no replacement found')
+
+    def first_pair(self):
+        self.assertEqual(self.run_study(), 0)
+        return self.csv_path().read_bytes(), self.txt_path().read_bytes()
+
+    def assert_left(self, pair, words):
+        self.assertEqual(self.run_study(), 0)
+        self.assertEqual((self.csv_path().read_bytes(), self.txt_path().read_bytes()), pair)
+        self.assertIn(f'{GAME} to {LAST}: LEFT AS IS: {words}', self.log_lines()[-1])
+
+    def assert_refused(self, pair):
+        self.assertEqual(self.run_study(), study_e68.EXIT_GAME_NOT_DONE)
+        self.assertIn(f'{GAME} to {LAST}: REFUSED', self.log_lines()[-1])
+        self.assertIn('exists with other bytes', self.log_lines()[-1])
+        self.assertEqual((self.csv_path().read_bytes(), self.txt_path().read_bytes()), pair)
+
+    def test_after_a_no_change_update_both_reports_are_left_and_the_readings_printed(self):
+        pair = self.first_pair()
+        self.append_no_change()
+        printed = StringIO()
+        with redirect_stdout(printed):
+            self.assert_left(pair, 'stored ledger version 1, read version 2, results SHA-256 the same, same draw range '
+                                   'and identical E_68 CSV, original TXT retained')
+        said = printed.getvalue()
+        self.assertIn(f'{GAME}: LEFT AS IS (to draw {LAST}): stored ledger version 1, read version 2', said)
+        self.assertIn(f'E_68 {GAME} through {LAST}. Forward test', said)
+        self.assertIn('E_68 study finished: every game done or left as it was.', said)
+
+    def test_two_no_change_updates_in_turn_are_each_compared_with_the_original_txt(self):
+        pair = self.first_pair()
+        self.append_no_change()
+        self.assert_left(pair, 'stored ledger version 1, read version 2, results SHA-256 the same')
+        self.append_no_change()
+        self.assert_left(pair, 'stored ledger version 1, read version 3, results SHA-256 the same')
+
+    def test_a_lower_version_from_a_copy_is_left(self):
+        fixtures.write_results(self.tree, GAME, LAST, version=3)
+        pair = self.first_pair()
+        fixtures.write_results(self.tree, GAME, LAST, version=2)
+        self.assert_left(pair, 'stored ledger version 3, read version 2, results SHA-256 the same')
+
+    def test_a_changed_sha256_with_the_same_e68_output_is_left_and_named(self):
+        pair = self.first_pair()
+        raw = self.equal_total_raw(self.results_raw(), 1200)
+        self.assertNotEqual(raw, self.results_raw())
+        self.write_raw(raw, 1)
+        self.assert_left(pair, 'stored ledger version 1, read version 1, results SHA-256 changed, same draw range '
+                               'and identical E_68 CSV')
+        self.write_raw(raw, 4)
+        self.assert_left(pair, 'stored ledger version 1, read version 4, results SHA-256 changed')
+
+    def test_a_replacement_that_changes_the_csv_is_refused(self):
+        pair = self.first_pair()
+        self.write_raw(self.equal_total_raw(self.results_raw(), 1250, same=False), 2)
+        self.assert_refused(pair)
+
+    def test_a_txt_with_anything_else_different_is_refused_and_nothing_changes(self):
+        csv, txt = self.first_pair()
+        self.append_no_change()
+        sha = hashlib.sha256(self.results_raw()).hexdigest().encode()
+        version_line = f'Results file ledger version and draws: 1; 1144 to {LAST}'.encode()
+        sha_line = b'Results file SHA-256: ' + sha
+        self.assertIn(version_line, txt)
+        self.assertIn(sha_line, txt)
+        faults = {
+            'a SHA-256 one digit short': txt.replace(sha, sha[:-1]),
+            'a SHA-256 one digit long': txt.replace(sha, sha + b'0'),
+            'a SHA-256 in upper case': txt.replace(sha, sha.upper()),
+            'a SHA-256 with a letter that is not hexadecimal': txt.replace(sha, b'g' + sha[1:]),
+            'an empty version': txt.replace(version_line, version_line.replace(b': 1;', b': ;')),
+            'a version with a leading zero': txt.replace(version_line, version_line.replace(b': 1;', b': 01;')),
+            'a version with a sign': txt.replace(version_line, version_line.replace(b': 1;', b': +1;')),
+            'a version with a letter': txt.replace(version_line, version_line.replace(b': 1;', b': 1a;')),
+            'a version of nought': txt.replace(version_line, version_line.replace(b': 1;', b': 0;')),
+            'a changed draw range': txt.replace(version_line, version_line.replace(b'1144 to', b'1145 to')),
+            'the two lines swapped': txt.replace(sha_line, b'@').replace(version_line, sha_line).replace(b'@',
+                                                                                                          version_line),
+            'the SHA-256 line twice': txt.replace(sha_line, sha_line + b'\r\n' + sha_line),
+            'a changed identity line': txt.replace(b'Study ID: ', b'Study ID:  '),
+            'a changed summary': txt.replace(b'Mixture: final', b'Mixture:  final', 1),
+            'a bare line feed': txt.replace(b'\r\n', b'\n', 1),
+            'no final line end': txt[:-2],
+            'a line added': txt + b'one more line\r\n',
+            'a line removed': txt.replace(sha_line + b'\r\n', b''),
+        }
+        for name, changed in faults.items():
+            with self.subTest(name):
+                self.assertNotEqual(changed, txt)
+                self.txt_path().write_bytes(changed)
+                self.assert_refused((csv, changed))
+
+    def test_a_changed_csv_is_refused_as_before(self):
+        csv, txt = self.first_pair()
+        self.append_no_change()
+        changed = csv.replace(b',PAST,', b',PAST ,', 1)
+        self.csv_path().write_bytes(changed)
+        self.assert_refused((changed, txt))
+
+    def test_a_txt_with_other_bytes_beside_no_csv_is_refused(self):
+        csv, txt = self.first_pair()
+        self.csv_path().unlink()
+        self.append_no_change()
+        self.assertEqual(self.run_study(), study_e68.EXIT_GAME_NOT_DONE)
+        self.assertIn('exists with other bytes', self.log_lines()[-1])
+        self.assertEqual(self.txt_path().read_bytes(), txt)
+        self.assertFalse(self.csv_path().exists())
+
+    def test_results_rolled_back_to_an_eligible_earlier_pair_are_continuity_uncertain(self):
+        pair = self.first_pair()
+        fixtures.write_results(self.tree, GAME, LAST + 1, version=2)
+        self.assertEqual(self.run_study(), 0)
+        self.assertTrue(self.csv_path(LAST + 1).exists())
+        fixtures.write_results(self.tree, GAME, LAST, version=3)
+        self.assertEqual(self.run_study(), study_e68.EXIT_GAME_NOT_DONE)
+        self.assertIn(f'{GAME} to {LAST}: CONTINUITY UNCERTAIN', self.log_lines()[-1])
+        self.assertEqual((self.csv_path().read_bytes(), self.txt_path().read_bytes()), pair)
+
+    def test_one_game_left_while_the_other_is_refused_ends_with_exit_3(self):
+        other = 'OZLOTTO'
+        other_last = fixtures.get_profile(other).first_draw + 110
+        fixtures.write_results(self.tree, other, other_last)
+        with mock.patch.dict(study_e68.FORWARD_FIRST_DRAWS, {other: other_last - 2}):
+            self.assertEqual(self.run_study('BOTH'), 0)
+            other_txt = self.out / f'E68_STUDY_{other}_to_{other_last}.txt'
+            self.append_no_change()
+            self.append_no_change(other)
+            other_txt.write_bytes(other_txt.read_bytes().replace(b'Study ID: ', b'Study ID:  '))
+            self.assertEqual(self.run_study('BOTH'), study_e68.EXIT_GAME_NOT_DONE)
+        self.assertIn(f'{GAME} to {LAST}: LEFT AS IS: stored ledger version 1, read version 2', self.log_lines()[-1])
+        self.assertIn(f'{other} to {other_last}: REFUSED', self.log_lines()[-1])
+
+    def test_the_check_itself_on_bytes(self):
+        this_run = (b'head\r\nResults file SHA-256: ' + b'a' * 64 + b'\r\nResults file ledger version and draws: 5; '
+                    b'1 to 9\r\ntail\r\n')
+        self.assertEqual(study_e68.same_output_as_on_disk(this_run.replace(b': 5;', b': 4;'), this_run), ('4', False))
+        self.assertEqual(study_e68.same_output_as_on_disk(this_run.replace(b'a' * 64, b'b' * 64), this_run),
+                         ('5', True))
+        self.assertEqual(study_e68.same_output_as_on_disk(
+            this_run.replace(b'a' * 64, b'0' * 64).replace(b': 5;', b': 12;'), this_run), ('12', True))
+        self.assertIsNone(study_e68.same_output_as_on_disk(this_run.replace(b'tail', b'tall'), this_run))
+        self.assertIsNone(study_e68.same_output_as_on_disk(this_run.replace(b'head', b'Head'), this_run))
+        self.assertIsNone(study_e68.same_output_as_on_disk(this_run, this_run.replace(b'Results file SHA', b'X')))
+
+    def rat190_rules_hold(self, module) -> bool:
+        """RAT-190's rules on one program: a version-only change left; a SHA-256 in upper case, a version with a
+        leading zero, a changed summary and a TXT beside no CSV refused, nothing changed; and results rolled back
+        under a later report CONTINUITY UNCERTAIN."""
+        if self.out.exists():
+            shutil.move(str(self.out), str(self.root / f'run_{len(list(self.root.iterdir()))}'))
+        fixtures.write_results(self.tree, GAME, LAST, version=1)
+        if self.run_study(module=module) != 0:
+            return False
+        csv, txt = self.csv_path().read_bytes(), self.txt_path().read_bytes()
+        self.append_no_change()
+        if self.run_study(module=module) != 0 or self.txt_path().read_bytes() != txt:
+            return False
+        sha = hashlib.sha256(self.results_raw()).hexdigest().encode()
+        for changed in (txt.replace(sha, sha.upper()), txt.replace(b'draws: 1;', b'draws: 01;'),
+                        txt.replace(b'Mixture: final', b'Mixture:  final', 1)):
+            self.txt_path().write_bytes(changed)
+            if self.run_study(module=module) != study_e68.EXIT_GAME_NOT_DONE or self.txt_path().read_bytes() != changed:
+                return False
+        self.txt_path().write_bytes(txt)
+        self.csv_path().unlink()
+        if self.run_study(module=module) != study_e68.EXIT_GAME_NOT_DONE or self.csv_path().exists():
+            return False
+        self.csv_path().write_bytes(csv)
+        fixtures.write_results(self.tree, GAME, LAST + 1, version=5)
+        if self.run_study(module=module) != 0:
+            return False
+        fixtures.write_results(self.tree, GAME, LAST, version=6)
+        return (self.run_study(module=module) == study_e68.EXIT_GAME_NOT_DONE
+                and 'CONTINUITY UNCERTAIN' in self.log_lines()[-1])
+
+    def test_the_real_program_keeps_rat190s_rules_and_every_planted_fault_is_caught(self):
+        self.assertTrue(self.rat190_rules_hold(study_e68))
+        faults = {
+            "the SHA-256's form not checked": (
+                'if len(old_sha) != 64 or any(byte not in SHA256_DIGITS for byte in old_sha):',
+                'if len(old_sha) != 64:'),
+            'a version with a leading zero taken': (
+                "if not old_version or old_version.startswith(b'0'):", 'if not old_version:'),
+            'the rest of the TXT not compared': (
+                'if rebuilt != on_disk:', 'if rebuilt[:sha_at] != on_disk[:sha_at]:'),
+            'the CSV beside it not required': (
+                '(folder / csv_name).is_file() and (folder / csv_name).read_bytes() == new_csv', 'True'),
+            'the continuity guard skipped when a TXT is left': (
+                '    check_continuity(work, reports[-1] if reports else None)\n    if all(',
+                '    if left_note is None:\n        check_continuity(work, reports[-1] if reports else None)\n'
+                '    if all('),
+        }
+        for name, (old, new) in faults.items():
+            with self.subTest(name):
+                faulty = planted(STUDY / 'study_e68.py', old, new, name.replace(' ', '_').replace("'", ''))
+                faulty.FORWARD_FIRST_DRAWS[GAME] = FORWARD_AT
+                self.assertFalse(self.rat190_rules_hold(faulty), f'the planted fault "{name}" was not caught')
 
 
 class PlantedFaultsInTheProgram(TreeCase):

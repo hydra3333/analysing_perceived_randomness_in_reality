@@ -18,7 +18,10 @@ Which part of the specification it carries out
     (the program's refusals) and section 15's three clarifications; with RAT-188 (decision log entry 1304;
     exchange/E68_In_PROD_Joint_Recommendation_20261220.md), the operational amendment: it lies in the reporting
     part, runs in every tree, checks a QA's or a PROD's installed software first, prints plain lines (item 8), and
-    its continuity identity covers its two scientific files while all four of its files must be present (item 9).
+    its continuity identity covers its two scientific files while all four of its files must be present (item 9);
+    and with RAT-190 (decision log entry 1319; doc/Predictive_Randomness_E68_Operational_Amendment_RAT190.md): a
+    TXT report that differs from this run's only in the results file's SHA-256 and ledger version, beside a CSV
+    that is this run's byte for byte, is left as it is (same_output_as_on_disk).
 
 Which of the project's own modules it uses
     collective_law_v1          the law, both routes, the wealths and bits (this study's own pure module)
@@ -77,8 +80,10 @@ SPECIFICATION = 'doc/Predictive_Randomness_E68_Study_Specification_v0_2.md (RAT-
 # The commit that ratified it (its candidate, read by the reviewer, was c5f1588).
 SPECIFICATION_COMMIT = 'f8132462308ca01deea755a1fb3119fbcd4f9d03 (the ratification; candidate c5f1588)'
 SPECIFICATION_SHA256 = '4257a95f0b08e0ab9854684acaf914e44c88a58d9990f6cd4fecf4a4d59269b3'
-# Its operational amendment (where and when the study runs; its identity narrowed), as every report names it.
-OPERATIONAL_AMENDMENT = 'RAT-188 (decision log entry 1304), exchange/E68_In_PROD_Joint_Recommendation_20261220.md'
+# Its operational amendments, as every report names them: RAT-188 (where and when the study runs, its identity
+# narrowed; exchange/E68_In_PROD_Joint_Recommendation_20261220.md) and RAT-190 (a report for the same draw range
+# read from another version of the results file; doc/Predictive_Randomness_E68_Operational_Amendment_RAT190.md).
+OPERATIONAL_AMENDMENT = 'RAT-188 (decision log entry 1304) and RAT-190 (decision log entry 1319)'
 # The roles whose software is checked against an installed record before the study computes anything.
 ROLES_WITH_A_RECORD = ('QA', 'PROD')
 # The width the TXT report's paragraphs are wrapped to; their further lines begin with two spaces.
@@ -96,6 +101,12 @@ OUTPUT_FOLDERS = ('results', 'results/studies', 'results/studies/E_068')
 LOG_NAME = 'E68_STUDY_LOG.txt'
 # A new file is written under its name with this ending and renamed when whole (section 5).
 WRITING_SUFFIX = '.writing'
+# The two values of a TXT report that may differ from this run's when its CSV is this run's (RAT-190): each follows
+# its label at the start of a line; the SHA-256 is 64 lower-case hexadecimal digits, the version a positive decimal
+# integer without a leading zero, ended by '; ' and the draw range.
+RESULTS_SHA_LABEL = b'\r\nResults file SHA-256: '
+RESULTS_VERSION_LABEL = b'\r\nResults file ledger version and draws: '
+SHA256_DIGITS = b'0123456789abcdef'
 # The names the permitted view stores for the study (section 5); they register no method.
 VIEW_METHOD_ID = 'E_68'
 VIEW_KIND = 'UNORDERED_SET'
@@ -536,11 +547,56 @@ def write_new_file(path: Path, data: bytes) -> None:
     os.rename(temporary, path)
 
 
+def same_output_as_on_disk(on_disk: bytes, this_run: bytes) -> tuple | None:
+    """RAT-190: whether a TXT report on disk differs from this run's TXT only in the results file's SHA-256 and
+    ledger version, each at its own place and in its own form, every other byte the same (both labels, the draw
+    range, every CRLF and the final line end). The caller has already found the CSV beside it to be this run's.
+
+    on_disk: the TXT on disk. this_run: the TXT this run would write. Returns (the version on disk as text, whether
+    the SHA-256 differs), for example ('4', False), or None when anything else differs. The two old values are
+    found at the places this run's TXT gives, checked for their form, put into this run's bytes, and the result
+    compared with the TXT on disk exactly: no line splitting and no number conversion.
+    """
+    if this_run.count(RESULTS_SHA_LABEL) != 1 or this_run.count(RESULTS_VERSION_LABEL) != 1:
+        return None
+    sha_at = this_run.index(RESULTS_SHA_LABEL) + len(RESULTS_SHA_LABEL)
+    version_at = this_run.index(RESULTS_VERSION_LABEL) + len(RESULTS_VERSION_LABEL)
+    version_end = this_run.find(b'; ', version_at)
+    if not sha_at + 64 <= version_at < version_end:
+        return None
+    old_sha = on_disk[sha_at:sha_at + 64]
+    if len(old_sha) != 64 or any(byte not in SHA256_DIGITS for byte in old_sha):
+        return None
+    middle = this_run[sha_at + 64:version_at]
+    if on_disk[sha_at + 64:version_at] != middle:
+        return None
+    rest = on_disk[version_at:]
+    digits = 0
+    while digits < len(rest) and rest[digits:digits + 1].isdigit():
+        digits += 1
+    old_version = rest[:digits]
+    if not old_version or old_version.startswith(b'0'):
+        return None
+    rebuilt = this_run[:sha_at] + old_sha + middle + old_version + this_run[version_end:]
+    if rebuilt != on_disk:
+        return None
+    return old_version.decode('ascii'), old_sha != this_run[sha_at:sha_at + 64]
+
+
+def same_output_note(stored_version: str, read_version, sha_changed: bool) -> str:
+    """The log's and the console's words for a report left under RAT-190, for example 'stored ledger version 4,
+    read version 5, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained'."""
+    return (f'stored ledger version {stored_version}, read version {read_version}, results SHA-256 '
+            f'{"changed" if sha_changed else "the same"}, same draw range and identical E_68 CSV, original TXT '
+            f'retained')
+
+
 def write_reports(folder: Path, work: GameWork) -> tuple:
     """The order of work of section 5 for one game, after everything is computed: refuse a leftover .writing file
-    or an existing report with other bytes; check continuity against the latest earlier report (so that results
-    that now end before it are CONTINUITY UNCERTAIN even when this run's reports exist); leave identical reports;
-    write what is missing.
+    or an existing report with other bytes, but for a TXT that RAT-190 leaves (same_output_as_on_disk, beside a CSV
+    that is this run's); check continuity against the latest earlier report (so that results that now end before
+    it are CONTINUITY UNCERTAIN even when this run's reports exist); leave identical reports; write what is
+    missing.
 
     Returns (status, notes), status 'DONE' or 'LEFT AS IS'. Refuses (GameRefused, GameUncertain)."""
     csv_name, txt_name = report_names(work.game_id, work.results.last_draw)
@@ -550,14 +606,20 @@ def write_reports(folder: Path, work: GameWork) -> tuple:
     new_csv = csv_bytes(work)
     new_txt = txt_bytes(work, csv_name, hashlib.sha256(new_csv).hexdigest())
     planned = ((folder / csv_name, new_csv), (folder / txt_name, new_txt))
+    left_note = None
     for path, data in planned:
         check_file_name(path)
         if path.exists() and path.read_bytes() != data:
-            raise GameRefused(f'{path.name} exists with other bytes; it is kept and nothing is written')
+            kept = None
+            if path.name == txt_name and (folder / csv_name).is_file() and (folder / csv_name).read_bytes() == new_csv:
+                kept = same_output_as_on_disk(path.read_bytes(), data)
+            if kept is None:
+                raise GameRefused(f'{path.name} exists with other bytes; it is kept and nothing is written')
+            left_note = same_output_note(kept[0], work.results.version, kept[1])
     reports, notes = earlier_reports(folder, work.game_id)
     check_continuity(work, reports[-1] if reports else None)
     if all(path.exists() for path, _ in planned):
-        return 'LEFT AS IS', notes
+        return 'LEFT AS IS', notes + ([left_note] if left_note else [])
     for path, data in planned:
         if not path.exists():
             write_new_file(path, data)

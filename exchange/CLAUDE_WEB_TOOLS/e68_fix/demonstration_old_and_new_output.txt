@@ -1,0 +1,29 @@
+1. Each program makes its own reports (results at ledger version 4):
+  RAT-188 program: exit 0; log: POWERBALL to 1255: DONE | OZLOTTO to 1584: DONE
+  RAT-190 program: exit 0; log: POWERBALL to 1255: DONE | OZLOTTO to 1584: DONE
+2. A NO_CHANGE line added to both games' ledgers (version 5), and each program runs again:
+  RAT-188 program: exit 3; log: POWERBALL to 1255: REFUSED: E68_STUDY_POWERBALL_to_1255.txt exists with other bytes; it is kept and nothing is written | OZLOTTO to 1584: REFUSED: E68_STUDY_OZLOTTO_to_1584.txt exists with other bytes; it is kept and nothing is written
+  RAT-190 program: exit 0; log: POWERBALL to 1255: LEFT AS IS: stored ledger version 4, read version 5, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained | OZLOTTO to 1584: LEFT AS IS: stored ledger version 4, read version 5, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+3. The two programs' CSVs, byte for byte:
+  E68_STUDY_POWERBALL_to_1255.csv: identical
+  E68_STUDY_OZLOTTO_to_1584.csv: identical
+4. The transition on the RAT-188 program's tree: its pairs moved aside, the RAT-190 program run there:
+  RAT-190 program: exit 0; log: POWERBALL to 1255: DONE | OZLOTTO to 1584: DONE
+  the transition comparison, as the pairs are:
+    the program in the tree: /tmp/e68demo/RAT188_DEV/src/reporting/studies/E_068/study_e68.py (SHA-256 18227967fa5b...)
+    POWERBALL: moved-aside pairs ['E68_STUDY_POWERBALL_to_1255']; new CSVs ['E68_STUDY_POWERBALL_to_1255.csv']
+      reference E68_STUDY_POWERBALL_to_1255.csv: 9 lines; law part 17 columns
+      E68_STUDY_POWERBALL_to_1255.csv: NEXT law for draw 1256: same (that draw is NEXT in the new report)
+      E68_STUDY_POWERBALL_to_1255.csv: 9 lines; scored 8, equal byte for byte 8; NEXT lines 1
+      E68_STUDY_POWERBALL_to_1255.txt: against the new TXT, but for the identity change and the two values: same
+    OZLOTTO: moved-aside pairs ['E68_STUDY_OZLOTTO_to_1584']; new CSVs ['E68_STUDY_OZLOTTO_to_1584.csv']
+      reference E68_STUDY_OZLOTTO_to_1584.csv: 8 lines; law part 17 columns
+      E68_STUDY_OZLOTTO_to_1584.csv: NEXT law for draw 1585: same (that draw is NEXT in the new report)
+      E68_STUDY_OZLOTTO_to_1584.csv: 8 lines; scored 7, equal byte for byte 7; NEXT lines 1
+      E68_STUDY_OZLOTTO_to_1584.txt: against the new TXT, but for the identity change and the two values: same
+    the study log's last line: 2026-12-20 16:41 | E68_RING_TOTAL_PHASE_STUDY_V1 | asked POWERBALL OZLOTTO | POWERBALL to 1255: DONE | OZLOTTO to 1584: DONE
+    TRANSITION CHECK PASS
+  the transition comparison, with one byte of a moved-aside TXT changed:
+      E68_STUDY_POWERBALL_to_1255.txt: against the new TXT, but for the identity change and the two values: DIFFERENT
+    DIFFERENT: E68_STUDY_POWERBALL_to_1255.txt: differs from the new TXT beyond what is allowed
+DEMONSTRATION AS EXPECTED
