@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 20 December 2026, 16:50 (entries 1116 to 1321: seven families released on 14 December; E_73 and
+**Last updated:** 20 December 2026, 17:15 (entries 1116 to 1322: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -111,7 +111,7 @@ over from H-1 v107 at entry 1181).
   entry 1309): task T052 (PASS, entry 1311; the reviewer confirmed); DEV's old E_68 reports moved aside
   (done, identical, entry 1312); DEV's proof (SAME, entry 1313); the release (done, entry 1314). Open:
   E_68 refuses after an update that adds no draw (entry 1314); the fix ratified as RAT-190 (entries 1315 to
-  1319) and built (entry 1320); the reviewer's reading next.**
+  1319), built (entry 1320), its checker corrected (entry 1322); the reviewer's recheck next.**
   **Then: B, the exit-order specification, on your word** (design
   work; your Fable allowance is nearly spent: we weigh the options then). **Also open, on your word: R-051, the
   joint assessment of commands that are hard to find** (entry 1292; `Copy_From_Backup` first; the W3 notice

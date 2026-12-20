@@ -28187,3 +28187,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `ab5e1ffd2d67e5f0d19d8b7821181778b19bf59143b66ae41ef9de0f8e82c92b`; blurb `aacd70c3`, SHA-256
   `ff63617746424f59b1be5e27fdf16e3eb17c1ad6fb68b7305031586040623fed`) recorded here (H-2 v122 `790ff475` before it).
 - Next numbers: EX_334 (Claude's); entry 1322; RAT-191; task T053.
+
+## 1322. The reviewer's CONDITIONAL PASS on RAT-190's build; the corrections (20 December 2026, 17:15)
+
+
+- **The reviewer** (`exchange/ChatGPT_RAT190_Build_Review_20261220.md`, `6546cb4c`; H-2 v124 `88ef2ba1`, blurb
+  `674bf747`): F1 in `study_e68.py` PASSES (the amendment, the byte substitution, the continuity ordering, the logging,
+  the science unchanged); hold the transition pending the checker. **R190B-C01** the transition comparison did not
+  establish whole-CSV equality for a same-range pair (swapped or missing scored rows, a non-law NEXT field could pass);
+  **C02** an empty or absent moved folder could pass, an older disputed pair could pass without its TXT compared;
+  require the expected inventory and distinguish unresolved pairs; **C03** the README must say a data copy *may* produce
+  only the two metadata differences.
+- **Claude's reading:** all three right; C01 and C02 were real gaps in my checker. **Corrections** (`c88a1e77`, "coding
+  practices met"): `compare_e68_transition.py` (SHA-256
+  `685a74157e1759808627b23d90e0ace97655d8fce35c68fb492507f211da6016`) now takes the expected pairs (GAME:LAST, from the
+  tree's listing and log shown before the move), requires the moved folder to exist and hold exactly those pairs, whole;
+  both games' new pairs whole; every CSV against its own TXT's digest; a same-range pair: the CSV byte for byte and the
+  TXT as before: RESOLVED; an earlier pair: an ordered prefix check, PREFIX ONLY, NOT resolved, kept; the log DONE for
+  both; malformed input or a read fault: DIFFERENT with a reason, never a traceback. README (SHA-256
+  `36a1262aecb24ca15d86b8239f13bee782cf57735fd350354e2d2b6540bfc001`): the copy case worded as "may", one or both
+  values, the refusal standing if the CSV changes. `study_e68.py` and its tests unchanged.
+- **Checks executed** (`exchange/CLAUDE_WEB_TOOLS/e68_fix/`): `demonstration_transition_cases.py` and its output: twelve
+  cases, each as expected (PASS for both games and for one game moved with the other deleted; DIFFERENT for a damaged
+  TXT, swapped scored rows with the digest left and with it matched, a missing scored row, a filled NEXT factor, an
+  empty and an absent moved folder, a missing expected pair, a disputed older pair (PREFIX ONLY, not resolved),
+  malformed input; no traceback). `run_tests_rat190_r1_output.txt`: 202 tests OK. (The first demonstration's step 4 used
+  the first checker, `a285e42e`; the new demonstration replaces it.)
+- **A correction to entry 1320:** its time should read about 16:40, not 17:10.
+- **Next:** the reviewer's focused recheck (blurb on the owner's word); then DEV's check and transition, the release and
+  each tree's check, each on the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1323; RAT-191; task T053.
