@@ -28217,3 +28217,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused recheck (blurb on the owner's word); then DEV's check and transition, the release and
   each tree's check, each on the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1323; RAT-191; task T053.
+
+## 1323. RAT-190's build: the reviewer's FINAL PASS (20 December 2026, 18:00)
+
+
+- **The reviewer** (`exchange/ChatGPT_RAT190_Build_Focused_Recheck_20261220.md`, `b6c16faf`): FINAL PASS on `c88a1e77`;
+  R190B-C01 to C03 closed; the twelve demonstration outcomes and the 202 tests accepted; `study_e68.py` and its tests
+  confirmed unchanged from `a285e42e`; no further correction cycle. For the rollout: each expected inventory from the
+  pre-move listing and log; DEV's anticipated POWERBALL:1596 and OZLOTTO:1713 confirmed against those records; a checker
+  PASS covers the identified pairs only; unrelated files, the logs, `.writing` files and unresolved pairs kept.
+- **Next, on the owner's word:** DEV's step (H-1 v122 section 8, item 1 (b)): pull; show Claude the folder listing and
+  the log; move the disputed pairs into `D:\DELETE_ME\E68_DEV_reports_before_RAT190`; `Run_Studies.bat`; the checker
+  with the expected list; delete that folder only on TRANSITION CHECK PASS. Then the release and each tree's check.
+- Next numbers: EX_334 (Claude's); entry 1324; RAT-191; task T053.
