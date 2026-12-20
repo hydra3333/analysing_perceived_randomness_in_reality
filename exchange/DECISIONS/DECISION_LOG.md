@@ -28086,3 +28086,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer (blurb on the owner's word, extra vigilant: written on Opus after Fable ran out); then the
   owner's ratification of RAT-190.
 - Next numbers: EX_334 (Claude's); entry 1317; RAT-190; task T053.
+
+## 1317. The reviewer's CONDITIONAL PASS on the fix's design; paper v0.3 for its focused recheck (20 Dec, 16:30)
+
+- **The reviewer** (`exchange/ChatGPT_E68_RAT190_Design_Review_20261220.md`, `002c6031`; H-2 v123 `376e8c7c`, blurb
+  `aacd70c3`): CONDITIONAL PASS, F1 with the owner's modified option A supported; it acknowledged missing the NO_CHANGE
+  interaction at RAT-188. **R190-C01** withdraw the advice to ignore "exists with other bytes" (the same words come from
+  genuine faults); **C02** an identical CSV does not establish identical draws (equal ring totals), allow the SHA-256 to
+  change, keep the draw range exact, drop "later" and "same draws"; **C03** two validated values substituted at their
+  places for an exact byte comparison, every other byte kept, the continuity guard before success, its RAT-190 wording;
+  **C04** the evidence proportionate, with variations (malformed values, repeated NO_CHANGE, SHA-only, a lower version,
+  an equal-total substitution, rollback, mixed games); **C05** the deletion limited to superseded pairs and to this
+  transition (the README not generalised), DEV's comparison confirmed for pairs, counts, one NEXT per pair and DONE
+  before deletion, the rollout expectation DONE then LEFT AS IS, no promise of backup coverage, the ratification
+  reference entry 1304.
+- **Claude's reading:** all five right; none adds weight for its own sake. **Paper v0.3**
+  `exchange/Claude_E68_Same_Draws_Fix_Design_v0_3_20261220.md` (SHA-256
+  `7869a765e2cf4db49b506effdc8a61822bb47025390c48046c47c3273b35d079`) meets each (its section 9); nine differences
+  listed. Claude checked that the updater's `ledger_line` imports without a browser, so the tests can write the
+  NO_CHANGE line in its own form. Claude withdrew the earlier advice to the owner directly.
+- **Next:** the reviewer's focused recheck (blurb on the owner's word); then the owner's ratification of RAT-190.
+- Next numbers: EX_334 (Claude's); entry 1318; RAT-190; task T053.
