@@ -1,0 +1,33 @@
+Gate 3 of RAT-188, run by the project owner on the 3900X in DEV, 20 December 2026 (pasted by him at 11:57 ACDT).
+Before it, he moved DEV's earlier E_68 reports (Powerball to 1595 and to 1596, Oz Lotto to 1713, each CSV and TXT)
+into T:\a_p_r_i_r_kept\E68_DEV_reports_before_RAT188, leaving E68_STUDY_LOG.txt in place. The script is
+compare_kept_with_new.py beside this file (commit 635432f7). Output as pasted:
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>Run_Studies.bat
+STUDIES - START - the studies of this tree, one after another.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: POWERBALL, OZLOTTO.
+Reports go to E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\results\studies\E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: DONE (to draw 1596)
+OZLOTTO: walking forward (both routes at every target; this takes about a minute).
+OZLOTTO: DONE (to draw 1713)
+E_68 POWERBALL through 1596. Forward test, 3 draws: now -0.105 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1596. Past reading (exploratory), 346 draws: now -12.684 bits, peak 0.372 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1713. Forward test, 2 draws: now 0.061 bits, peak 0.061 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1713. Past reading (exploratory), 134 draws: now -4.472 bits, peak 0.617 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+STUDIES - END - every study switched on ended cleanly.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>.venv\Scripts\python.exe -I -B ..\exchange\CLAUDE_WEB_TOOLS\e68_gate3\compare_kept_with_new.py T:\a_p_r_i_r_kept\E68_DEV_reports_before_RAT188 results\studies\E_068
+POWERBALL: kept CSVs ['E68_STUDY_POWERBALL_to_1595.csv', 'E68_STUDY_POWERBALL_to_1596.csv']; new CSVs ['E68_STUDY_POWERBALL_to_1596.csv']
+  reference E68_STUDY_POWERBALL_to_1596.csv: 350 lines; law part 17 columns
+  E68_STUDY_POWERBALL_to_1595.csv: NEXT law for draw 1596: same (that draw is FORWARD in the new report)
+  E68_STUDY_POWERBALL_to_1595.csv: 349 lines; scored 348, equal byte for byte 348
+  E68_STUDY_POWERBALL_to_1596.csv: NEXT law for draw 1597: same (that draw is NEXT in the new report)
+  E68_STUDY_POWERBALL_to_1596.csv: 350 lines; scored 349, equal byte for byte 349
+OZLOTTO: kept CSVs ['E68_STUDY_OZLOTTO_to_1713.csv']; new CSVs ['E68_STUDY_OZLOTTO_to_1713.csv']
+  reference E68_STUDY_OZLOTTO_to_1713.csv: 137 lines; law part 17 columns
+  E68_STUDY_OZLOTTO_to_1713.csv: NEXT law for draw 1714: same (that draw is NEXT in the new report)
+  E68_STUDY_OZLOTTO_to_1713.csv: 137 lines; scored 136, equal byte for byte 136
+the study log's last line: 2026-12-20 11:56 | E68_RING_TOTAL_PHASE_STUDY_V1 | asked POWERBALL OZLOTTO | POWERBALL to 1596: DONE | OZLOTTO to 1713: DONE
+GATE 3 COMPARISON PASS

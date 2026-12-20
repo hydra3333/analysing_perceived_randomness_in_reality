@@ -27998,3 +27998,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   reports moved aside; (4) DEV's proof (manual 6.3); (5) helper 1 and the release. The report goes to the reviewer
   (blurb on the owner's word). The owner may delete `D:\DELETE_ME\a_p_r_i_r\T052` once the reviewer has read it.
 - Next numbers: EX_334 (Claude's); entry 1312; RAT-190; task T053.
+
+## 1312. RAT-188 gate 3: DEV's old E_68 reports moved aside; the moved code's reports identical (20 Dec, 12:00)
+
+- **The owner's go (11:51), after the reviewer's confirmation of T052** (`exchange/ChatGPT_T052_Evidence_Review_
+  20261220.md`, `faaa411a`: RAT-188 item 13 complete; no technical hold on gates 3 to 5; for gate 3 keep every old
+  report pair, compare each scored line and each NEXT law at its target, including a target since scored, and check
+  the study's own outcome apart from any job's exit code; H-2 v122 `790ff475`, blurb `f04ba5c2`).
+- **Done by the owner in DEV:** the three old report pairs moved, kept, into
+  `T:\a_p_r_i_r_kept\E68_DEV_reports_before_RAT188` (the log left in place); `Run_Studies.bat`: Powerball DONE to
+  1596, Oz Lotto DONE to 1713, the clean END line; then Claude's read-only
+  `exchange/CLAUDE_WEB_TOOLS/e68_gate3/compare_kept_with_new.py` (`635432f7`): **every kept scored line equal byte
+  for byte (348, 349, 136), every kept NEXT law equal at its draw (1596 now scored FORWARD; 1597 and 1714 still
+  NEXT); the log's last line DONE for both games; GATE 3 COMPARISON PASS** (output
+  `gate3_owner_run_output_20261220.txt`). The readings are unchanged (E68_Study_Record.md, run 3 appended).
+- **Next: gate 4, DEV's proof (manual 6.3)** for the one engine line, on the owner's word; then gate 5.
+- Next numbers: EX_334 (Claude's); entry 1313; RAT-190; task T053.

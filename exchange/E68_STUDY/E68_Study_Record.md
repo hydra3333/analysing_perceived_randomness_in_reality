@@ -81,3 +81,13 @@ The reviewer concurred with the assessment above and asked for two additions; no
   consistent with that.
 - **The finding, as it stands:** no evidence of a collective two-wave rhythm under the declared E_68 test so far.
   The exploratory readings are consistent with the expected null. The forward study remains open.
+
+### Run 3: after the move into the reporting part (20 December 2026, 11:56; RAT-188 gate 3, decision log entry 1312)
+
+The owner moved DEV's earlier reports (Powerball to 1595 and to 1596, Oz Lotto to 1713) aside, kept, into
+`T:\a_p_r_i_r_kept\E68_DEV_reports_before_RAT188`, and ran the moved study with `Run_Studies.bat`: Powerball DONE to
+1596, Oz Lotto DONE to 1713 (the refusal of run 2 gone, as expected with no earlier report to compare). **Every
+scored line of the three kept CSVs equals the new reports' line byte for byte (348, 349 and 136 lines), and each kept
+NEXT law equals the new reports' law for that draw (Powerball 1596, now scored FORWARD; Powerball 1597 and Oz Lotto
+1714, still NEXT)** (`exchange/CLAUDE_WEB_TOOLS/e68_gate3/`). The readings are those of runs 1 and 2, unchanged: no
+band reached in either reading of either game. The forward record continues from the same draws.
