@@ -28417,3 +28417,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (coding from a ratified specification). The code review follows; the DEV run and any release each need the
   owner's separate word.
 - Next numbers: EX_334 (Claude's); entry 1335; RAT-192; task T053.
+
+## 1335. RAT-191 built: E_029 FIRST_OUT_V1 and E_030 EXIT_LINK_V1 in DEV (20 December 2026, 23:05)
+
+- **On the owner's build GO (entry 1334)**, on Opus, from the ratified
+  `doc/Predictive_Randomness_E29_E30_Method_Specification_v0_3.md` and the method template, with E_031's handling of
+  the drawn-order view: commit `6c157d6c` ("coding practices met"). Two families, one variant each, both games, the
+  `OPERATOR_DRAWN_ORDER` view, 52 earlier draws, scores only:
+  - `src/methods/E_029/` (`FIRST_OUT_V1`): k times each ball's first-out count less its drawn count. First route
+    draw by draw; second route ball by ball, with its closed forms (first exits add up to T, entries to k T).
+    `core_v1.py` SHA-256 `cae5b825e68c0ca6...`.
+  - `src/methods/E_030/` (`EXIT_LINK_V1`): the weight 2p - (k + 1); each link the slope of the follower's next
+    appearance on the trigger's weight over its library occasions, centred within the ball, nought when V = 0; the
+    score the sum over the last draw's other balls of weight times link. First route by running moments; second by
+    explicit occasion lists, with its closed forms (centred weights add up to nought; a trigger's links add up to
+    minus its own sum). Exact fractions throughout. `core_v1.py` SHA-256 `f0bb939eec6f7928...`.
+- **Tests** (`tests/test_research_method_E_029.py`, 32; `tests/test_research_method_E_030.py`, 39): the template's
+  generic cases with E_031's drawn-order replacements (one variant: "another variant" is NOT_THIS_V1); the known
+  answers by both routes (section 7's toy, E_30's links too, and section 4A's histories worked by hand); each file's
+  own plain reading (E_30's by the textbook covariance over variance); the fair reference by enumerating all 7,776
+  independent orderings (and, for E_30, with the earlier orders fixed); the separation examples; sums (E_29 nought;
+  E_30 minus the own links, which proves the diagonal left out); the one-ball barrel; renaming; order sensitivity;
+  reversal (E_30 unchanged, E_29 not); the build-time tests (V = 0 with repeated positions and a trigger seen once,
+  two distinct positions with a hand slope of -1/4, the last draw a set in the library and weights in the score);
+  refusals; and planted faults (E_29 15, E_30 16), each caught.
+- **Testing, assessed (entry 1264):** nothing shared changed, so not the whole suite: the two families, E_031, and
+  the shared modules that read every method folder or every file (file form, forecasts, installed record, identity,
+  job workers, release, tree commands, method template): **356 tests OK, 1 skip** (the 3900X-only worker test),
+  57 s (`exchange/CLAUDE_WEB_TOOLS/e29_e30/run_tests_e29_e30.py` and its output).
+- **The manual and README:** Appendix B now 106 variants in 40 families, E_29 and E_30 inserted as items 19 and 20
+  (the later families renumbered 21 to 40), the drawn-order sentence, and the catalogue line narrowed to the
+  unbuilt rest of E_29 and E_30; the README's paragraph (and E_077's stale status line put right).
+- **Next:** the reviewer's code review (the blurb on the owner's word); then the DEV run and any release, each on
+  his word. A DEV run adds two methods (106 in 40 families): each new method's forecasts are computed once; no
+  engine file changed, so nothing else recalculates.
+- Next numbers: EX_334 (Claude's); entry 1336; RAT-192; task T053.
