@@ -28247,3 +28247,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   expected); then the release (helper 1; QA and the 3900X PROD; the i4670), each tree's listing and log shown to Claude
   right after its install, before any study runs.
 - Next numbers: EX_334 (Claude's); entry 1325; RAT-191; task T053.
+
+## 1325. RAT-190's live check in DEV: LEFT AS IS after an update with no new draw (20 December 2026, 18:17)
+
+- **The owner** deleted `D:\DELETE_ME\E68_DEV_reports_before_RAT190` and ran `Run_Research.bat` with the updater:
+  both games "added 0" (a NO_CHANGE line each); the job remade DEV's reports once (the reporting part changed; 13109
+  and 5259 report files, 0 forecasts or scores written); then **E_68: POWERBALL and OZLOTTO LEFT AS IS, "stored
+  ledger version 5, read version 6, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT
+  retained"**, the readings unchanged, the clean END line. The case of 15:03 now ends cleanly. Output:
+  `exchange/CLAUDE_WEB_TOOLS/e68_fix/dev_live_check_owner_output_20261220.txt`.
+- **Next, on the owner's word:** the release: helper 1; QA (`2a`) and the 3900X PROD (`2b`), each tree's listing and
+  log shown to Claude right after its install, before any study runs; then the i4670.
+- Next numbers: EX_334 (Claude's); entry 1326; RAT-191; task T053.

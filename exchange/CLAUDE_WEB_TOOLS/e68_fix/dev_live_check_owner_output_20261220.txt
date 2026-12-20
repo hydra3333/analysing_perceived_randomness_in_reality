@@ -1,0 +1,57 @@
+RAT-190 live check in DEV by the project owner, 20 December 2026 (attached at 18:17 ACDT): the D: folder deleted, then
+Run_Research.bat with the updater (no new draw). Output as attached:
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>rmdir /s /q D:\DELETE_ME\E68_DEV_reports_before_RAT190
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>Run_Research.bat
+RESEARCH JOB - START - 2026-12-20 18:08 - the DEV tree at E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+About to work: POWERBALL, OZLOTTO
+WORKERS: 10 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 1936
+AVAILABLE: this Python may use 24 of 24 logical processors (the most workers: 24); 12 physical cores (12 with two or more threads) in 4 level-3 cache group(s) (3 3 3 3 cores); no die records
+REQUESTED: 10 workers on 10 physical cores: cores 0 6 3 9 1 7 4 10 2 8; per cache group 3 2 3 2; no die records; the split by die is UNVERIFIED
+APPLIED: 10 of 10 workers VERIFIED on their planned cores (processes 5292 14092 24640 18300 4076 3156 20928 23824 24080 21652)
+POWERBALL: fetching new official results with the results updater
+[MASTER] POWERBALL: UPDATE: fetching from 2026-07-01 in 1 search
+[MASTER] POWERBALL: search 1 of 1: 2026-06-30 to 2026-12-20
+[MASTER] removed an older download: POWERBALL_grab_draws_1572-1596_as_at_20261220_042926Z.csv
+[MASTER] POWERBALL: checked 25 overlapping draws (all matched), added 0, warnings 0
+[MASTER]   grab kept: POWERBALL_grab_draws_1572-1596_as_at_20261220_073837Z.csv
+POWERBALL: results on file through draw 1596; 104 methods in the tree
+POWERBALL: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 452 tables, 172.7 s (longest 0.58 s, draw 1532); prevailing 5 tables, 1.6 s (longest 0.45 s, draw 1594).
+POWERBALL ranking reports: 350 calculated, 349 of 452 delivered; in flight: draw 1501 0 s since handed out; draw 1494 0 s since handed out; draw 1502 0 s since handed out; draw 1504 0 s since handed out; draw 1496 0 s since handed out; draw 1497 0 s since handed out; draw 1503 0 s since handed out; draw 1498 0 s since handed out; draw 1499 0 s since handed out; draw 1500 0 s since handed out; 60 s so far.
+POWERBALL: reports held are stale: the reporting part changed
+POWERBALL: the fair-law walks' calculation time, for the walks received, summed where they ran (not the job's elapsed time): 4 walks, 87.0 s (longest 32.9 s).
+POWERBALL: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 452 draws, 337.6 s (longest 13.6 s, draw 1596).
+POWERBALL: finished. Results on file through draw 1596; written: 0 forecasts, 0 scores, 0 series files, 13109 report files. prevailing OV-1: lines for draws 1592 to 1596; score (numerical lower bound) 1.336636809066; reference line 40: not reached
+OZLOTTO: fetching new official results with the results updater
+[MASTER] OZLOTTO: UPDATE: fetching from 2026-07-01 in 1 search
+[MASTER] OZLOTTO: search 1 of 1: 2026-06-30 to 2026-12-20
+[MASTER] removed an older download: OZLOTTO_grab_draws_1690-1713_as_at_20261220_043017Z.csv
+[MASTER] OZLOTTO: checked 24 overlapping draws (all matched), added 0, warnings 0
+[MASTER]   grab kept: OZLOTTO_grab_draws_1690-1713_as_at_20261220_074205Z.csv
+OZLOTTO: results on file through draw 1713; 104 methods in the tree
+OZLOTTO: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 239 tables, 76.8 s (longest 0.54 s, draw 1583); prevailing 5 tables, 1.6 s (longest 0.39 s, draw 1713).
+OZLOTTO: reports held are stale: the reporting part changed
+OZLOTTO: the fair-law walks' calculation time, for the walks received, summed where they ran (not the job's elapsed time): 4 walks, 16.2 s (longest 6.0 s).
+OZLOTTO: the ranking reports' calculation time, for the draws received, summed where they were made (not the job's elapsed time): 239 draws, 94.4 s (longest 5.6 s, draw 1713).
+OZLOTTO: finished. Results on file through draw 1713; written: 0 forecasts, 0 scores, 0 series files, 5259 report files. prevailing OV-1: lines for draws 1709 to 1713; score (numerical lower bound) 1.000262468747; reference line 40: not reached
+Backup made: T:\a_p_r_i_r_backups\DEV\DEV_3900X_20261220_181314_after_job.zip
+RESEARCH JOB - END - 2026-12-20 18:16 - the DEV tree at E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+POWERBALL: finished. Results on file through draw 1596; written: 0 forecasts, 0 scores, 0 series files, 13109 report files. prevailing OV-1: lines for draws 1592 to 1596; score (numerical lower bound) 1.336636809066; reference line 40: not reached
+OZLOTTO: finished. Results on file through draw 1713; written: 0 forecasts, 0 scores, 0 series files, 5259 report files. prevailing OV-1: lines for draws 1709 to 1713; score (numerical lower bound) 1.000262468747; reference line 40: not reached
+The job finished.
+STUDIES - START - the studies of this tree, one after another.
+E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: POWERBALL, OZLOTTO.
+Reports go to E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\results\studies\E_068.
+POWERBALL: walking forward (both routes at every target; this takes about a minute).
+POWERBALL: LEFT AS IS (to draw 1596): stored ledger version 5, read version 6, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+OZLOTTO: walking forward (both routes at every target; this takes about a minute).
+OZLOTTO: LEFT AS IS (to draw 1713): stored ledger version 5, read version 6, results SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained
+E_68 POWERBALL through 1596. Forward test, 3 draws: now -0.105 bits, peak 0.000 bits: the 10-bit threshold has not been reached.
+E_68 POWERBALL through 1596. Past reading (exploratory), 346 draws: now -12.684 bits, peak 0.372 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1713. Forward test, 2 draws: now 0.061 bits, peak 0.061 bits: the 10-bit threshold has not been reached.
+E_68 OZLOTTO through 1713. Past reading (exploratory), 134 draws: now -4.472 bits, peak 0.617 bits: the 10-bit threshold has not been reached.
+E_68 study finished: every game done or left as it was.
+STUDIES - END - every study switched on ended cleanly.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>
