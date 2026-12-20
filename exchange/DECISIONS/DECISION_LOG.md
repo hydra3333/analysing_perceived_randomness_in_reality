@@ -28126,3 +28126,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   as well. Eleven differences listed.
 - **Next:** the owner's ratification of RAT-190 (v0.4, with or without the amendment line); then the build on Opus.
 - Next numbers: EX_334 (Claude's); entry 1319; RAT-190; task T053.
+
+## 1319. RAT-190: the owner ratifies the E_68 same-draw-range fix (20 December 2026, 16:30)
+
+
+- **The owner (16:30): "yes I ratify RAT-190, with the amendment line added as recommended"**, after asking whether it
+  affects anything but the study installed today (Claude: no; one program file of the E_68 study, its tests and README;
+  no method, result, updater, engine, BAT or recalculation; in the trees only E_68's own report files).
+- **RAT-190** ratifies `exchange/Claude_E68_Same_Draws_Fix_Design_v0_4_20261220.md` as committed (SHA-256
+  `74b528e92fceccc7de3c6c0ee6d4698629194eb5422992f3ccdcf91f563f5e7a`), with section 4's addition accepted (the TXT's
+  `Operational amendment:` line names RAT-190 as well). Copied unchanged below a status block into
+  `doc/Predictive_Randomness_E68_Operational_Amendment_RAT190.md` (SHA-256
+  4aa32c731f0bd5eeab09f15187af4065e592595c2480c8dfa63df0d5fc859976). The eleven differences approved with it.
+- **Build GO on Opus** (the owner's earlier word: "if you can safely continue then please do so"; the reviewer extra
+  vigilant at the build review). Then the reviewer reads the commit; then DEV's check and transition comparison; then
+  the release and each tree's check, each on the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1320; RAT-191; task T053.
