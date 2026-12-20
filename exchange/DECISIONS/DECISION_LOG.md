@@ -28452,3 +28452,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   his word. A DEV run adds two methods (106 in 40 families): each new method's forecasts are computed once; no
   engine file changed, so nothing else recalculates.
 - Next numbers: EX_334 (Claude's); entry 1336; RAT-192; task T053.
+
+## 1336. The reviewer's chat ended; a new reviewer to be inducted (21 December 2026, 00:50)
+
+- **The owner (00:49):** "chatgpt died. i will induct a new one tomorrow." The reviewer chat ended after its FINAL
+  PASS on the exit-order specification and before the code review of E_029 and E_030.
+- **For the new reviewer:** its handover in force is H-2 v126 (`f334ad7c`, blurb `0fecfcfd`, entry 1334). Owed to
+  it after induction: the code review of RAT-191's build (commit `6c157d6c`, entry 1335; the request blurb was
+  written at 00:45 and can be given again), and the news already sent at 22:15 (RAT-191 ratified, H-1 v123,
+  the build GO), which H-2 v126 predates.
+- Nothing else is waiting; nothing runs until the code review has passed and the owner gives his word.
+- Next numbers: EX_334 (Claude's); entry 1337; RAT-192; task T053.
