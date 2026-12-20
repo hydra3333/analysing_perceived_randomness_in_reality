@@ -28396,3 +28396,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   method template, both routes exact; a coding task from a ratified specification, so Opus), its code review, the
   DEV run and any release each need the owner's separate word.
 - Next numbers: EX_334 (Claude's); entry 1334; RAT-192; task T053.
+
+## 1334. H-1 v123; the reviewer's H-2 v126; the owner's GO to build E_029 and E_030 (20 December 2026, 22:10)
+
+- **The owner (21:52):** "yes to 1 . blurb for reviewer next. yes to 2." (1: a handover refresh first; 2: the build
+  of RAT-191's two families.)
+- **H-1 v123** (on Opus, by named replacements on H-1 v122, `exchange/CLAUDE_WEB_TOOLS/h1v123/build_h1v123.py`):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v123.md`
+  (SHA-256 `e0efe099ecfff57557f2dc5413961ef133adc8e99db8ab41af139878950f2412`), with a new section 6Y (entries 1321 to
+  1334: RAT-190's build review and rollout, the exit order from v0.1 to RAT-191, R-052 and its notes, how the process
+  went) and its stale lines put right in sections 1, 7, 8 and 9 (the reviewer on H-2 v126 and what is owed to it;
+  RAT-191's documents and R-052's notes; item 0 and item 1 now the build; R-052 as item 2b; the numbers); its blurb
+  (SHA-256 `6aedf27773061650e8f07fd9d25fe4b49f66141b5cf95b8f6cac9d05b60122aa`), which also restores a phrase lost
+  from v122's blurb ("QA and PROD on the 3900X and the i5's PROD run Python 3.15.3"). Ratified as committed under
+  RAT-153.
+- **The reviewer's H-2 v126** (`doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v126_20261220.md`, `f334ad7c`, SHA-256
+  `0aba260a926a903594cf432fdcfe76532c50b1fc20f15104468076d4be813c3e`; blurb `0fecfcfd`, SHA-256
+  `7761c607532bc4a3580e6ccb7ee491523cfc4d6de08be3081d297e60b0b043c5`) recorded here (H-2 v125 `622768ec` before it).
+- **The build GO (RAT-191):** E_029 `FIRST_OUT_V1` and E_030 `EXIT_LINK_V1` in DEV from the method template, on Opus
+  (coding from a ratified specification). The code review follows; the DEV run and any release each need the
+  owner's separate word.
+- Next numbers: EX_334 (Claude's); entry 1335; RAT-192; task T053.
