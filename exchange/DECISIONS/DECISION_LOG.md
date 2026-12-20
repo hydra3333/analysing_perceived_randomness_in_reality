@@ -28142,3 +28142,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   vigilant at the build review). Then the reviewer reads the commit; then DEV's check and transition comparison; then
   the release and each tree's check, each on the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1320; RAT-191; task T053.
+
+## 1320. RAT-190 built in DEV (20 December 2026, 17:10)
+
+
+- **On Opus, commit `a285e42e` ("coding practices met").** `study_e68.py` (SHA-256
+  `18227967fa5b48aee1185b63084a326c96e318448e5e78c5f1929d7fd98efa93`): `same_output_as_on_disk` (the two values found at
+  the places this run's TXT gives, the SHA-256 checked as 64 lower-case hexadecimal digits, the version as digits
+  without a leading zero, both substituted into this run's bytes and compared exactly), used only in `write_reports`'s
+  other-bytes check for the TXT beside a CSV that is this run's; the continuity guard still before any success, no early
+  return; the note in the existing notes channel (console and log): "stored ledger version 4, read version 5, results
+  SHA-256 the same, same draw range and identical E_68 CSV, original TXT retained"; `OPERATIONAL_AMENDMENT` now "RAT-188
+  (decision log entry 1304) and RAT-190 (decision log entry 1319)" (the owner's accepted addition).
+  `collective_law_v1.py` untouched. README (SHA-256 `3df0507563636558d0ca744394a0133335db7d7f610c8ee5d438c61d32dc29ae`):
+  the F1 exception in "What it writes" and exit 3; its procedure for a changed study unchanged. Tests (SHA-256
+  `1767123aee636adc53aab3b8614c2aba23d41d395990cd17ab3ea7dcb0824933`): a new class of twelve tests (every case of v0.4
+  section 4, the NO_CHANGE line written by the updater's own `ledger_line`) and five planted faults in a copy of the
+  program, each caught.
+- **Checks executed** (`exchange/CLAUDE_WEB_TOOLS/e68_fix/`, scripts and outputs): the study's module and the shared
+  modules a study file could touch (file form, UTF-8 form, release, identity, installed record): **202 tests OK**
+  (`run_tests_rat190_output.txt`); **the demonstration** on invented trees (`demonstration_old_and_new_output.txt`):
+  after a NO_CHANGE line, the RAT-188 program REFUSED both games (exit 3), the RAT-190 program LEFT AS IS both (exit 0);
+  the two programs' CSVs byte-identical; the transition comparison (`compare_e68_transition.py`, SHA-256
+  `caf99a61e3e5cf17d4d57ac689641162797c261f5b620dbe1304e65a3c7ac5ea`) PASS on the RAT-188 pairs moved aside and
+  DIFFERENT with one byte of a moved TXT changed. No whole suite (one study's files; nothing shared); no local-runner
+  task (no BAT change).
+- **Next:** the reviewer reads the commit (extra vigilant); then DEV's check and transition comparison, the release and
+  each tree's check, each on the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1321; RAT-191; task T053.
