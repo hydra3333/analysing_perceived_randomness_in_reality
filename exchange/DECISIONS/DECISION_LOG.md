@@ -28107,3 +28107,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   NO_CHANGE line in its own form. Claude withdrew the earlier advice to the owner directly.
 - **Next:** the reviewer's focused recheck (blurb on the owner's word); then the owner's ratification of RAT-190.
 - Next numbers: EX_334 (Claude's); entry 1318; RAT-190; task T053.
+
+## 1318. The reviewer's FINAL PASS on the fix's design; paper v0.4 for the owner's ratification (20 Dec, 16:35)
+
+
+- **The reviewer** (`exchange/ChatGPT_E68_RAT190_Focused_Recheck_20261220.md`, `65643dd8`): FINAL PASS on v0.3, R190-C01
+  to C05 closed, F1 and the evidence accepted, ratification recommended with one clarification: before any deletion,
+  check each tree's superseded pairs and log; a disputed pair (one the log shows refused) is moved aside and compared
+  with the new program's pair (CSV byte for byte; TXT byte for byte but for the verified identity change and the two F1
+  values), an outside transition check, never a relaxation of the guard; an unresolved pair kept; the logs and
+  `.writing` files kept; no blanket clean-up; no recovery of the owner's lost console outputs needed. The owner
+  confirmed he copied no data since helper 4 (19 December).
+- **Paper v0.4** `exchange/Claude_E68_Same_Draws_Fix_Design_v0_4_20261220.md` (SHA-256
+  `74b528e92fceccc7de3c6c0ee6d4698629194eb5422992f3ccdcf91f563f5e7a`): v0.3 with that clarification in sections 3, 5 and
+  6, a transition comparison script to be written with the build
+  (`exchange/CLAUDE_WEB_TOOLS/e68_fix/compare_e68_transition.py`, replacing the gate 3 script for this transition), and
+  one small addition for the owner to accept or not (recommended): the TXT's `Operational amendment:` line names RAT-190
+  as well. Eleven differences listed.
+- **Next:** the owner's ratification of RAT-190 (v0.4, with or without the amendment line); then the build on Opus.
+- Next numbers: EX_334 (Claude's); entry 1319; RAT-190; task T053.
