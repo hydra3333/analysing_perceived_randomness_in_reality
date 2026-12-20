@@ -1,0 +1,23 @@
+{
+  "family": "E_030",
+  "variant": "EXIT_LINK_V1",
+  "title": "E_30 - Draw-Order Transition Signatures (the cross-number exit link)",
+  "description": "Variant EXIT_LINK_V1: for each ordered pair, the slope of the second ball's next appearance on the first ball's exit weight 2p - (k + 1), summed over the last draw's balls; its fixed settings are the EXIT_LINK_V1 line of E_030/variants.py; the calculation is E_030/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "OPERATOR_DRAWN_ORDER",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_030/__init__.py",
+    "E_030/core_v1.py",
+    "E_030/variants.py"
+  ]
+}

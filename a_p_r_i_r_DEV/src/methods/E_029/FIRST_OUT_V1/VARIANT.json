@@ -1,0 +1,23 @@
+{
+  "family": "E_029",
+  "variant": "FIRST_OUT_V1",
+  "title": "E_29 - Physical Draw Position Preferences (the first-out contrast)",
+  "description": "Variant FIRST_OUT_V1: each ball's accumulated first-out excess (k times its first-out count less its drawn count); its fixed settings are the FIRST_OUT_V1 line of E_029/variants.py; the calculation is E_029/core_v1.py",
+  "games": [
+    "POWERBALL",
+    "OZLOTTO"
+  ],
+  "minimum_earlier_draws": {
+    "POWERBALL": 52,
+    "OZLOTTO": 52
+  },
+  "observation_view": "OPERATOR_DRAWN_ORDER",
+  "files": [
+    "method.py"
+  ],
+  "helpers": [
+    "E_029/__init__.py",
+    "E_029/core_v1.py",
+    "E_029/variants.py"
+  ]
+}

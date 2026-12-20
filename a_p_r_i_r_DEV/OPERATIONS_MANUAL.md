@@ -7,7 +7,8 @@ helper BATs' guide before section 1; Appendix B to 86 methods with E_027 and E_0
 reviewer's two wording points), **and 16 December 2026** (R-043: Appendix B to 90 methods with E_040 and E_074,
 and the R-040 programme among the leads; then 93 methods with E_075, 97 with E_056, and 100 with E_076), **and 17
 December 2026** (104 methods with E_077), **and 20 December 2026** (RAT-188: the studies, `Run_Studies.bat`, run
-after every clean research job; the R-040 programme's and E_68's lines brought up to date).
+after every clean research job; the R-040 programme's and E_68's lines brought up to date; then 106 methods with
+E_029 and E_030, RAT-191).
 Written by the Claude web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with
 RAT-164 to RAT-166). It replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
@@ -1445,11 +1446,11 @@ set PYTHONPATH=src;src\methods;tests
 
 ## Appendix B. Families and methods
 
-**Implemented in DEV: 104 variants in 38 families.** A tree holds those installed in it. "Needs n" is the number of
-earlier draws a variant needs before it forecasts (the same in both games). All but E_31 use the draws as unordered
-sets; **E_31 reads the main numbers in the order drawn** (the owner's standing assumption that the published sequence
-is the drawn order). These are short reminders: each family's design note or specification in `doc\` defines it
-exactly.
+**Implemented in DEV: 106 variants in 40 families.** A tree holds those installed in it. "Needs n" is the number of
+earlier draws a variant needs before it forecasts (the same in both games). All but E_29, E_30 and E_31 use the draws
+as unordered sets; **E_29, E_30 and E_31 read the main numbers in the order drawn** (the owner's standing assumption
+that the published sequence is the drawn order). These are short reminders: each family's design note or
+specification in `doc\` defines it exactly.
 
 1. **E_1 Historical Appearance Frequency:** how often each number has been drawn in all earlier draws.
    1. `E_001/FULL_HISTORY_RAW_COUNTS_V1` - the raw counts. Needs 1.
@@ -1537,22 +1538,33 @@ exactly.
     1. `E_028/SUMMARY_SUM_B3_V1` - the summary: the total of the numbers. Needs 52.
     2. `E_028/SUMMARY_EDGE_B3_V1` - how far the numbers lie from the middle of the range. Needs 52.
     3. `E_028/SUMMARY_ODD_B3_V1` - how many numbers are odd. Needs 52.
-19. **E_31 Plackett-Luce Sequential Selection (the order carried forward):** does the position a ball came out in say
+19. **E_29 Physical Draw Position Preferences (the first-out contrast; RAT-191):** is any ball a favourite to leave
+    the machine first? k times each ball's first-out count less its drawn count (each label's accumulated first-out
+    excess); under fair orders it reads nothing the drawn count reads. Silent on the Powerball (one ball has no
+    order).
+    1. `E_029/FIRST_OUT_V1` - the first-out contrast over every earlier draw. Needs 52.
+20. **E_30 Draw-Order Transition Signatures (the cross-number exit link; RAT-191):** does where one ball left the
+    last draw change another ball's chance in the next? For each ordered pair, the slope of the second ball's next
+    appearance on the first ball's exit weight 2p - (k + 1) (-6 for the first of seven out, +6 for the last),
+    learnt over the first ball's earlier appearances; summed over the last draw's balls. Both routes exact; silent
+    on the Powerball.
+    1. `E_030/EXIT_LINK_V1` - the linear exit weight, unshrunk slopes. Needs 52.
+21. **E_31 Plackett-Luce Sequential Selection (the order carried forward):** does the position a ball came out in say
     anything about the next draw? Each exit position's rate of being drawn next, as its excess over all the classified
     balls together; silent on the Powerball.
     1. `E_031/ORDER_PREV_V1` - the previous draw's exit positions (other balls score nought). Needs 52.
     2. `E_031/ORDER_LAST_V1` - each ball's exit position at its latest appearance. Needs 52.
-20. **E_33 Fourier and Harmonic Occurrence Forecasts (each number's own rhythm):** the step of E_58's fixed grid
+22. **E_33 Fourier and Harmonic Occurrence Forecasts (each number's own rhythm):** the step of E_58's fixed grid
     whose least-squares wave best fits each number's 0/1 history, read at the target.
     1. `E_033/HARMONIC_OWN_W52_V1` - the latest 52 draws. Needs 52.
     2. `E_033/HARMONIC_OWN_W104_V1` - the latest 104 draws. Needs 104.
     3. `E_033/HARMONIC_OWN_FULL_V1` - every earlier draw. Needs 104.
-21. **E_35 Singular Spectrum Analysis:** each number's history over every earlier draw reduced to its three leading
+23. **E_35 Singular Spectrum Analysis:** each number's history over every earlier draw reduced to its three leading
     components and continued one draw by the recurrent forecast; the history's mean where three components are not
     well defined (which includes every simpler history, such as a strict alternation).
     1. `E_035/SSA_L52_R3_FULL_V1` - embedding 52, all earlier draws. Needs 104.
     2. `E_035/SSA_L26_R3_FULL_V1` - embedding 26, all earlier draws. Needs 104.
-22. **E_37 Spline and Local-Polynomial Extrapolation:** a parametric spline of each number's recent path (its recent
+24. **E_37 Spline and Local-Polynomial Extrapolation:** a parametric spline of each number's recent path (its recent
     rate against its absence) extended one draw, or a penalised B-spline of its 0/1 history read one draw past the
     data.
     1. `E_037/PARAM_SPLINE_M26_V1` - the path over the latest 26 draws. Needs 38.
@@ -1561,7 +1573,7 @@ exactly.
     4. `E_037/PSPLINE_SLOPE_W104_V1` - its slope, the latest 104 draws. Needs 104.
     5. `E_037/PSPLINE_END_FULL_V1` - its value, every earlier draw. Needs 104.
     6. `E_037/PSPLINE_SLOPE_FULL_V1` - its slope, every earlier draw. Needs 104.
-23. **E_40 Nonlinear Phase and Periodicity Maps (pulse-coupled clocks; RAT-178):** every number carries a clock on an
+25. **E_40 Nonlinear Phase and Periodicity Maps (pulse-coupled clocks; RAT-178):** every number carries a clock on an
     exact dial of 2^20 whole steps that turns once round in a fixed period (1/2, 1 or 2 times n/k draws: one
     choice a forecast); a drawn clock is sent back toward the top, and in the coupled variants first tugs the
     undrawn clocks toward its phase (tug 1/8, 1/4 or 1/2); the score reads each clock's phase at the target by a
@@ -1571,48 +1583,48 @@ exactly.
     2. `E_040/PCO_COUPLED_IDENTICAL_RESET_V1` - coupled clocks; a drawn clock goes right back to the top. Needs 104.
     3. `E_040/PCO_COUPLED_HALF_RESET_V1` - coupled clocks; a drawn clock keeps half its distance from the top.
        Needs 104.
-24. **E_41 Context-Tree and Compression Prediction:** every pattern of a number's own recent drawn/not-drawn history,
+26. **E_41 Context-Tree and Compression Prediction:** every pattern of a number's own recent drawn/not-drawn history,
     short against long weighed by how well each has predicted (context-tree weighting, one tree a barrel).
     1. `E_041/CTW_D8_V1` - each number's last 8 draws. Needs 52.
     2. `E_041/CTW_D12_V1` - each number's last 12 draws. Needs 52.
-25. **E_45 Delay-Embedded Nearest-Analogue Forecast (the owner's Method B):** the numbers that followed the past
+27. **E_45 Delay-Embedded Nearest-Analogue Forecast (the owner's Method B):** the numbers that followed the past
     situations most like the latest draws.
     1. `E_045/ANALOG_E2_K3_V1` - a situation: the last 2 draws; the 3 nearest (ties included) vote, a vote doubling
        for each further number shared. Needs 52.
     2. `E_045/ANALOG_E3_K4_V1` - the last 3 draws and the 4 nearest. Needs 52.
-26. **E_46 Local S-Map Nonlinear State Forecast (S-map-inspired):** each number's "was in the next draw" fitted on how
+28. **E_46 Local S-Map Nonlinear State Forecast (S-map-inspired):** each number's "was in the next draw" fitted on how
     like the present each past situation of the last 2 draws was, read at "exactly like now".
     1. `E_046/SMAP_E2_GLOBAL_V1` - every past situation weighted equally. Needs 52.
     2. `E_046/SMAP_E2_LOCAL_V1` - each weighted (3/2) to the power of its likeness to the present. Needs 52.
-27. **E_48 Cross-Mapping of Potentially Connected Processes (the internal form):** for every other number, the earlier
+29. **E_48 Cross-Mapping of Potentially Connected Processes (the internal form):** for every other number, the earlier
     times its own recent pattern was as it is now; a number scores its excess rate after those times, shrunk where
     few (prior 52), added over the other numbers.
     1. `E_048/XMAP_E2_C52_V1` - patterns over the last 2 draws. Needs 52.
     2. `E_048/XMAP_E3_C52_V1` - patterns over the last 3 draws. Needs 52.
-28. **E_57 Fixed-Size Determinantal Seven-Set Model (fermion-style; pilot-wave inspired):** a law for the whole draw
+30. **E_57 Fixed-Size Determinantal Seven-Set Model (fermion-style; pilot-wave inspired):** a law for the whole draw
     in which alike numbers avoid each other, restricted to one hidden attribute the draws keep steady; the Powerball
     barrel by frequency.
     1. `E_057/DPP_BALANCE_DYNAMIC_V1` - the law tilted against the latest draw's lean on the attribute; each number
        scored by its exact chance under it. Needs 104.
     2. `E_057/DPP_RIVALS_STATIC_V1` - each number's place on the attribute: the two ends are groups of rivals (a test
        of how evenly a ticket hits). Needs 104.
-29. **E_58 Unconditioned Coupled Latent-Wave Field (pilot-wave inspired):** one shared rhythm, each number rising and
+31. **E_58 Unconditioned Coupled Latent-Wave Field (pilot-wave inspired):** one shared rhythm, each number rising and
     falling on it with its own timing, both from all earlier draws.
     1. `E_058/DBB_PILOT_WAVE_ALL_V1` - timings from all earlier draws. Needs 104.
-30. **E_59 Draw-Conditioned Coupled Latent-Wave Field (pilot-wave inspired):** as E_58, each number's timing
+32. **E_59 Draw-Conditioned Coupled Latent-Wave Field (pilot-wave inspired):** as E_58, each number's timing
     re-estimated at every draw from the latest draws only.
     1. `E_059/DBB_PILOT_WAVE_W104_V1` - timings from the latest 104 draws. Needs 104.
     2. `E_059/DBB_PILOT_WAVE_W52_V1` - timings from the latest 52 draws. Needs 104.
-31. **E_61 Guided-Particle Circulation on the ring of the numbers (pilot-wave inspired):** the numbers round a ring,
+33. **E_61 Guided-Particle Circulation on the ring of the numbers (pilot-wave inspired):** the numbers round a ring,
     the highest next to 1; a wave travelling round it either way favours a run of neighbours that moves each draw.
     1. `E_061/DBB_LABEL_RING_K1_V1` - one crest. Needs 104.
     2. `E_061/DBB_LABEL_RING_K3_V1` - the best of one, two or three crests. Needs 104.
-32. **E_72 Gap-Sequence Spline (E_37's third idea, a family of its own):** a penalised spline of the gaps between a
+34. **E_72 Gap-Sequence Spline (E_37's third idea, a family of its own):** a penalised spline of the gaps between a
     number's appearances predicts the gap now in progress; the score is how overdue the number is by that prediction,
     log((absence + 1) / predicted gap) (a ranking heuristic, not a chance).
     1. `E_072/GAP_SPLINE_FULL_V1` - every completed gap. Needs 52.
     2. `E_072/GAP_SPLINE_LAST26_V1` - the latest 26 completed gaps. Needs 52.
-33. **E_73 Path-Memory Field on the ring of the numbers (pilot-wave inspired; RAT-177):** every earlier draw leaves
+35. **E_73 Path-Memory Field on the ring of the numbers (pilot-wave inspired; RAT-177):** every earlier draw leaves
     a fading wave on the ring (the highest next to 1) that spreads round it; the memory and the number of waves that
     fit the past best (one fixed grid, one choice a forecast) give each number its share of the field at the target.
     A barrel whose history the field cannot fit is refused, not guessed.
@@ -1622,14 +1634,14 @@ exactly.
     3. `E_073/DBB_PATH_MEMORY_WAVE_INT_V1` - spreading waves, read by their intensity (the squared modulus of the
        complex field, less its mean). Needs 104.
 
-34. **E_74 Avalanche Susceptibility (a sandpile on the ring of the numbers; RAT-180):** the numbers round a ring (the
+36. **E_74 Avalanche Susceptibility (a sandpile on the ring of the numbers; RAT-180):** the numbers round a ring (the
     highest next to 1); each earlier draw drops a grain on each drawn number; a place of three grains topples, one
     to each neighbour and one lost; a number's probe is the cascade one more grain there would cause (the run of
     full places that holds it), and its score that probe less the mean, times one strength fitted to the earlier
     draws (an exact ratio of whole numbers).
     1. `E_074/AVALANCHE_PROBE_V1` - the one variant. Needs 104.
 
-35. **E_75 Time's Arrow (the circulation of appearances; RAT-181):** for every pair of numbers, the net count over
+37. **E_75 Time's Arrow (the circulation of appearances; RAT-181):** for every pair of numbers, the net count over
     the earlier pairs of consecutive draws of "i, then j" less "j, then i", with the part explained by levels alone
     taken out exactly (the circulation); before each draw a number's flow is the circulation out of the numbers
     just drawn, and its score that flow times one strength fitted to the earlier draws, of either sign.
@@ -1640,7 +1652,7 @@ exactly.
     3. `E_075/ARROW_CIRCULATION_LATEST_V1` - the whole circulation with the hand-on into the last earlier draw
        included (an exact ratio of whole numbers). Needs 104.
 
-36. **E_56 The Fortunes of Simple Predictors (a concrete form of the catalogue's E_56; RAT-182):** three simple
+38. **E_56 The Fortunes of Simple Predictors (a concrete form of the catalogue's E_56; RAT-182):** three simple
     rules, each scaled to mean nought and variance one under fair draws: LAST (in the last earlier draw), RECENT
     (how often in the 12 draws before that) and LONG (how often in all the earlier draws before those); a rule's
     success at a draw is the sum of its scaled values over the numbers drawn. The catalogue's wider E_56 (Adaptive
@@ -1655,7 +1667,7 @@ exactly.
     4. `E_056/FORTUNES_DIRECT_V1` - the first-order control: each rule weighted by its mean success over the
        earlier draws at which it spoke, the weighted sum ranked as it stands, with no strength fitted. Needs 104.
 
-37. **E_76 Reflection Memory (RAT-184; idea 4 of the R-040 programme):** each earlier draw is a mirror (a
+39. **E_76 Reflection Memory (RAT-184; idea 4 of the R-040 programme):** each earlier draw is a mirror (a
     reflection) in the space of the numbers; the mirrors applied in the order the draws came, less the same mirrors
     applied in the opposite order, read against the last earlier draw, give a field over the numbers (reversing
     the older draws turns it upside down); one strength of either sign, fitted to the earlier draws. Both routes
@@ -1666,7 +1678,7 @@ exactly.
     3. `E_076/REFLECT_WHOLE_V1` - the product of every draw before it (strongly mixed); the costliest method
        installed. Needs 104.
 
-38. **E_77 Mobius Memory (RAT-185; idea 5 of the R-040 programme, from the owner's Smith chart question):** every
+40. **E_77 Mobius Memory (RAT-185; idea 5 of the R-040 programme, from the owner's Smith chart question):** every
     number carries a point in a disk, starting at the centre, turned after each draw by one rotation (one turn for
     every average wait of a number) and then moved one way if drawn and the other if not; where it stands depends
     on the order of the number's appearances. Its two coordinates, read as the next draw meets them, are fitted to
@@ -1691,10 +1703,10 @@ next is for the discussion on method priorities, not this manual):
 3. **Recurrence and event process:** E_20 Self-Exciting or Self-Inhibiting Occurrence; E_21 Cross-Number Recurrence
    Synchrony.
 4. **Within-draw, set structure and drawn order:** E_23 Pair Co-Occurrence Propensities; E_24 Higher-Order Triplet
-   Interactions; E_25 Graph-Based Number Association; E_26 Draw-Level Geometry and Summary States; E_29
-   Physical Draw Position Preferences; E_30 Draw-Order Transition
-   Signatures; E_31 with one constant strength a ball (not built: frequency in disguise); E_32 Permutation/Ordinal
-   Structure of Draw Order.
+   Interactions; E_25 Graph-Based Number Association; E_26 Draw-Level Geometry and Summary States; E_29 beyond
+   its built form (exit positions other than the first); E_30 beyond its built form (neighbour pairs, distances and
+   reversals within one draw's order); E_31 with one constant strength a ball (not built: frequency in disguise);
+   E_32 Permutation/Ordinal Structure of Draw Order.
 5. **Spectral, curve fitting and long memory:** E_34 Wavelet-Localized Cycles; E_36 Gaussian-Process Next-Step Curves;
    E_38 Empirical Mode Decomposition; E_39 Detrended Fluctuation and Long-Memory Features.
 6. **Information theory and nonlinear dynamics:** E_42 Conditional Mutual Information Features; E_43 Transfer-Entropy
