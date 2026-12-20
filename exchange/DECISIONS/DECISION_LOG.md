@@ -28367,3 +28367,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `recursive_triggers` last only for the connection that sets them (so the loader, the check file and every session
   by hand set `foreign_keys` too), and first notes on data types to be agreed. Still parked; nothing run.
 - Next numbers: EX_334 (Claude's); entry 1332; RAT-191; task T053.
+
+## 1332. R-052 notes: data types and the start-up file (20 December 2026, 21:50)
+
+- **The owner (21:45):** a `.sqliterc` beside the database, copied from a master kept with the SQL definitions,
+  sessions starting in the database's folder; and no unsigned byte, double integer or double float types?
+- **Done:** section 3A of `exchange/R052_Results_Database_Notes.md` extended. SQLite's INTEGER is signed 64-bit
+  (stored in 0 to 8 bytes as needed) and REAL is an 8-byte double; an unsigned byte is INTEGER with a CHECK. The
+  shell reads `.sqliterc` only from the home folder, so the master is used through `-init` from a two-line launcher
+  beside the database. Still parked; nothing run.
+- Next numbers: EX_334 (Claude's); entry 1333; RAT-191; task T053.

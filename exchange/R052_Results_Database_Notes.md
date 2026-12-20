@@ -87,6 +87,25 @@ living system.
   - figures the reports print as decimals: REAL, or TEXT where the exact printed form must survive (decided column by
     column against the reports);
   - no date columns that anything is ordered by: the draw number is the only time axis.
+  - exact fractions (if a column must keep one): two INTEGER columns, numerator and denominator, or TEXT "p/q".
+- **SQLite's types are not as narrow as they look** (21:45, the owner's question).
+  - INTEGER is a signed 64-bit integer, stored in 0 to 8 bytes as the value needs. Small values take one byte or
+    none.
+  - REAL is an 8-byte IEEE double.
+  - So "double INT" and "double float" are what you get anyway. An unsigned byte is INTEGER with
+    CHECK (x BETWEEN 0 AND 255), and it takes one byte or less.
+  - What is truly missing: unsigned 64-bit integers, an exact DECIMAL type (NUMERIC is not allowed in STRICT
+    tables), and a native date type. None of them is needed here.
+- **Start-up settings for sessions by hand** (the owner, 21:45: a `.sqliterc` beside the database, copied from a
+  master kept with the SQL definition files).
+  - `sqlite3.exe` reads `.sqliterc` only from the user's home folder (`%USERPROFILE%` on Windows), not from the
+    database's folder.
+  - So the master is used through the shell's `-init` option. A two-line launcher `.bat` beside the database would
+    run `sqlite3.exe -init "%~dp0project.sqliterc" "%~dp0results.db"` from that folder.
+  - That gives what the owner wants: the same start-up commands (`PRAGMA foreign_keys = ON;`, `.mode box`, and so
+    on) and the database's folder as the starting folder.
+  - DB Browser does not read `.sqliterc`. It has its own preferences: foreign keys on, and, as far as is known, a
+    box for SQL to run after opening a database.
 
 ## 4. Choosing the current "best" 3 methods: first notes to weigh (Claude's; not decisions)
 
@@ -112,3 +131,4 @@ RAT-187 B is settled.
 
 - 20 December 2026: written (entry 1330), from the chat of 21:10 to 21:35 and R-052 (entry 1329).
 - 20 December 2026: section 3A added, the owner's settings of 21:40 (entry 1331).
+- 20 December 2026: section 3A extended: data types and the start-up file (entry 1332).
