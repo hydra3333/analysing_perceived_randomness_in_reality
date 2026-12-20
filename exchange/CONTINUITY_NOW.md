@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 20 December 2026, 11:20 (entries 1116 to 1310: seven families released on 14 December; E_73 and
+**Last updated:** 20 December 2026, 11:44 (entries 1116 to 1311: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -108,7 +108,7 @@ over from H-1 v107 at entry 1181).
   `exchange/E68_STUDY/E68_Study_Record.md`).** **RAT-188 (entries 1299 to 1305): E_68 to run in every tree after
   each clean job, by a new root `Run_Studies.bat`; built in DEV (entries 1305, 1306), the reviewer's FINAL PASS
   (entry 1307); RAT-189 ratified the RAT-127 amendment (entry 1308). Next, in order (H-1 v121 written first,
-  entry 1309): task T052 (the Windows BAT check and the full suite; written, entry 1310, for your GO); DEV's old
+  entry 1309): task T052 (the Windows BAT check and the full suite: PASS, entry 1311; to the reviewer); DEV's old
   E_68 reports moved aside; DEV's proof; the release.**
   **Then: B, the exit-order specification, on your word** (design
   work; your Fable allowance is nearly spent: we weigh the options then). **Also open, on your word: R-051, the

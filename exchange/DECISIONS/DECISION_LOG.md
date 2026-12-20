@@ -27982,3 +27982,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the owner's GO for T052 (the borrowed interpreter, as for T048 to T051): `git pull --ff-only`, a new
   Claude Code conversation, `Do inbox\TASK_T052.md`. Then the report to the reviewer.
 - Next numbers: EX_334 (Claude's); entry 1311; RAT-190; task T053.
+
+## 1311. Task T052: PASS on Windows (20 December 2026, 11:44)
+
+- **The local runner's report** `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T052.md` (`d9b97175`, pushed by the
+  owner): **RESULT: PASS.** Windows 11 Pro 10.0.26300, DEV's Python 3.15.3. Claude read it whole against the task:
+  every step as expected; **all 25 BAT cases PASS** (both BATs byte for byte as reviewed; help in every form and
+  `"" --help` and `--rebuild "" --help` skip the studies; a trailing empty word does not; jobs ending 1 and 2 skip
+  them with their own code; a set `ERRORLEVEL=0` masks nothing; a failing study and a missing `Run_Studies.bat`
+  leave the job's 0; the mixed list gives exactly the three warnings, `-1` included, nothing from the REM-ed
+  study; the committed file itself warns for a missing study BAT and exits 1). **DEV's whole suite at `a9fc4129`:
+  1633 tests, 0 failures, 0 errors, 3 skips, 1420.797 s:** the POSIX test, and the two E_068 tests that need a
+  symbolic link to a file, which this PC does not allow (both run and pass in the cloud, entry 1310). No deviation.
+- **RAT-188's evidence item 13 is complete.** Remaining gates, each on the owner's word: (3) DEV's old E_68
+  reports moved aside; (4) DEV's proof (manual 6.3); (5) helper 1 and the release. The report goes to the reviewer
+  (blurb on the owner's word). The owner may delete `D:\DELETE_ME\a_p_r_i_r\T052` once the reviewer has read it.
+- Next numbers: EX_334 (Claude's); entry 1312; RAT-190; task T053.
