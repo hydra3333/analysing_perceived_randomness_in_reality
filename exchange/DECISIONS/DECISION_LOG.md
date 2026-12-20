@@ -28014,3 +28014,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `gate3_owner_run_output_20261220.txt`). The readings are unchanged (E68_Study_Record.md, run 3 appended).
 - **Next: gate 4, DEV's proof (manual 6.3)** for the one engine line, on the owner's word; then gate 5.
 - Next numbers: EX_334 (Claude's); entry 1313; RAT-190; task T053.
+
+## 1313. RAT-188 gate 4: DEV's proof RESULT: SAME (20 December 2026, 13:15)
+
+- **The owner's go (12:07) and his run in DEV:** `Backup.bat` (`DEV_3900X_20261220_115923_on_demand.zip`);
+  `Make_Installable.bat INFRA` (engine `821891e4459b`, updater `643fb965d5b3`, reporting `def38e2e6913`, root files
+  `67a172418459`, installer `0db4dad36e62`), committed by him (`02370435`, after a pull for entry 1312); Claude
+  computed the engine, updater and reporting fingerprints from the committed code: equal. (The root-files
+  fingerprint on his disk differs from the committed files', as it did at the flag of 17 December: a root file
+  there, most likely `requirements.txt`, which his dependency script writes, is not Git's copy. Not the engine; no
+  action.) Then `Run_Research.bat --no-update` and the comparison.
+- **`compare_science_with_backup.py`: RESULT: SAME**, every criterion of manual 6.3 met: the engine fingerprints
+  differ (backup `1aa985112c27`, tree `821891e4459b`); METHODS 104 and 104, missing 0, unexpected 0, changed 0;
+  every list missing 0, unexpected 0, changed 0 (Powerball 39176 forecasts, 39072 scores, OV-1 5 and 452 lines; Oz
+  Lotto 17024, 16920, 5 and 239); **TIME used on every forecast and score line** (all were computed again); the
+  same Python 3.15.3 and packages; no allowance widened (the program unchanged). Output:
+  `exchange/CLAUDE_WEB_TOOLS/rat188_proof/dev_proof_compare_output_20261220.txt`. MEASURE (manual 6.3 step 6) was
+  not done, at Claude's recommendation (no reporting code changed: only the study's four files were added under
+  `src\reporting\studies\`; the job remade the reports anyway).
+- **Next: gate 5,** on the owner's word: helper 1 (flag and release), then QA and both PRODs from the release by
+  his helpers (one recalculation in each tree; reports remade; E_68 then runs after each tree's clean job, the
+  3900X PROD's reading the project's).
+- Next numbers: EX_334 (Claude's); entry 1314; RAT-190; task T053.
