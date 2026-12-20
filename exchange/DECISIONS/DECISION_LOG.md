@@ -28036,3 +28036,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   his helpers (one recalculation in each tree; reports remade; E_68 then runs after each tree's clean job, the
   3900X PROD's reading the project's).
 - Next numbers: EX_334 (Claude's); entry 1314; RAT-190; task T053.
+
+## 1314. RAT-188 gate 5: released into QA and both PRODs; E_68 refuses after an update that adds no draw (20 Dec)
+
+- **Gate 5 done (the owner, 15:45): "IT IS INSTALLED EVERYWHERE"** (helper 1, then QA and both PRODs from the
+  release). RAT-188 and RAT-189 are now in every tree. A correction to entry 1313: the owner's flag commit is
+  `9ddf55be` on GitHub (rebased from `02370435`).
+- **Found after it, in DEV (owner's run 14:58, `Run_Research.bat` with the updater):** both games' results updater
+  ran with no new draw ("added 0"), which appends a NO_CHANGE line to each ledger (`results_updater.py`: the
+  version goes up by one; the results file and its SHA are unchanged). E_68's TXT records the ledger version
+  (`study_e68.py txt_bytes`), so the report it would write for the same last draw differs from the one on disk by
+  that line, and the study, which never overwrites a report (RAT-127 section 5), REFUSED both games: "exists with
+  other bytes", exit 3, WARNING; the CSV (the science) identical; nothing damaged, nothing written.
+  `Run_Studies.bat` again: the same. **Since RAT-188 runs the study after every clean job, this happens in every
+  tree after every run with the updater between draws** (until a draw makes a new report name); entry 1296 saw it
+  once, as harmless; neither AI saw that running it automatically would make it routine.
+- **Options put to the owner** (no fix is designed or built yet; a study change is a reporting-part change only,
+  no recalculation, but it makes every tree's E_68 reports CONTINUITY UNCERTAIN once, to be moved aside): live with
+  it; or an amendment (RAT-190) so that a same-draw report whose CSV is identical and whose TXT differs only in the
+  two results-file lines is LEFT AS IS, clean; or drop the ledger version from the TXT.
+- Next numbers: EX_334 (Claude's); entry 1315; RAT-190; task T053.
