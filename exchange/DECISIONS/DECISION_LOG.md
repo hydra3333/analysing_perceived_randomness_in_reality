@@ -27938,3 +27938,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   for the engine line, (5) helper 1 and the release into QA and both PRODs. Claude gives the commands at each step.
   H-1 v121 (entries 1299 onward) to be written at the start of the next session, before T052.
 - Next numbers: EX_334 (Claude's); entry 1309; RAT-190; task T052.
+
+## 1309. H-1 v121 at the start of the session (20 December 2026, 10:36)
+
+- **As recorded at entry 1308**, before T052. On Opus, by named replacements on H-1 v120
+  (`exchange/CLAUDE_WEB_TOOLS/h1v121/build_h1v121.py`): **H-1 v121** `doc/HANDOVER/Claude_Primary_Handover_H1_v121.md`
+  (SHA-256 `ef4d0f176824a5cff9b80957530378a0b03161a3942ed8781118faf20174a3c9`) with a new section 6W (entries 1298
+  to 1308: the owner's ask, the design path and its corrections, RAT-188 built and passed, RAT-189, the order of the
+  remaining gates, and that until gate 3 a DEV research job's study step says CONTINUITY UNCERTAIN, a WARNING only)
+  and its stale lines put right in sections 0, 1, 7, 8 and 9 (the manual's DEV copy ahead of the trees'; the reviewer
+  on H-2 v121; E_68's new place; the gates as item 1; the numbers); its introductory blurb (SHA-256
+  `40d27df39b18e7527f9396fb502fd08a5653b872a60e521d76556b376c7931ab`). `exchange/CONTINUITY_NOW.md` updated.
+- **Status:** H-1 v121 is ratified as committed under RAT-153.
+- **Next:** task T052 (Claude writes it; the owner runs it with his GO).
+- Next numbers: EX_334 (Claude's); entry 1310; RAT-190; task T052.
