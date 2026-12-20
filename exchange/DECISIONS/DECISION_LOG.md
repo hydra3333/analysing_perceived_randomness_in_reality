@@ -28377,3 +28377,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   shell reads `.sqliterc` only from the home folder, so the master is used through `-init` from a two-line launcher
   beside the database. Still parked; nothing run.
 - Next numbers: EX_334 (Claude's); entry 1333; RAT-191; task T053.
+
+## 1333. RAT-191 RATIFIED: the exit order, E_29 FIRST_OUT_V1 and E_30 EXIT_LINK_V1 (20 December 2026, 21:49)
+
+- **The owner (21:49):** "yes ratify per your joint recommendations", after both D1 and D2 were shown in full.
+- **RAT-191:** the exit-order specification v0.2 (the reviewer's FINAL PASS, `dec802c7`; entry 1329) is ratified,
+  with **D1(i) both forms**, **D2(i) two catalogue families, E_29 `FIRST_OUT_V1` and E_30 `EXIT_LINK_V1`** (the
+  names as proposed) and the **five differences** of its section 9: (1) two families of one variant each, not "a
+  small exit-order family"; (2) E_29 takes the first-exit cell that E_31's specification 4.4 set aside as noise;
+  (3) both narrower than their catalogue entries, the rest of each a retained lead; (4) the joint recommendation's
+  "uncorrelated" a clarification, not a correction; (5) the earlier "60 per cent" size assumed known favourites.
+- **The ratified copy:** `doc/Predictive_Randomness_E29_E30_Method_Specification_v0_3.md`
+  (SHA-256 `6c82bd3d2b09fd7b...`), made by `exchange/CLAUDE_WEB_TOOLS/exit_order/make_v0_3.py`: v0.2 with its status
+  lines and the reviewer's non-blocking points of `dec802c7` (independence a sufficient hypothesis; the 52-draw
+  extension of the counterexample; the two-route E_22 statement citing the recheck; "neither moved" an observation
+  near chance). No algorithm changed. v0.2 stays in `exchange/` as passed.
+- **RAT-187 B is complete.** **No build is authorised:** the build (two new families, E_029 and E_030, from the
+  method template, both routes exact; a coding task from a ratified specification, so Opus), its code review, the
+  DEV run and any release each need the owner's separate word.
+- Next numbers: EX_334 (Claude's); entry 1334; RAT-192; task T053.

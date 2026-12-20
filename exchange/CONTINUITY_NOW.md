@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 20 December 2026, 21:50 (entries 1116 to 1332: seven families released on 14 December; E_73 and
+**Last updated:** 20 December 2026, 21:55 (entries 1116 to 1333: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -117,8 +117,10 @@ over from H-1 v107 at entry 1181).
   `exchange/Claude_Exit_Order_Specification_v0_1_20261220.md`): E_29 FIRST_OUT and E_30 EXIT_LINK both meet the
   reviewer's condition; recommended both, as two families of one variant each. The reviewer's CONDITIONAL PASS
   (EO-C01 to C04, entry 1328); you lean to D1(i) and D2(i); v0.2 written
-  (`exchange/Claude_Exit_Order_Specification_v0_2_20261220.md`): the reviewer's FINAL PASS (entry 1329). Waiting
-  for your ratification (RAT-191) and D1, D2; no build authorised.** **Parked: R-052** (a throw-away database of
+  (`exchange/Claude_Exit_Order_Specification_v0_2_20261220.md`): the reviewer's FINAL PASS (entry 1329). **RATIFIED
+  as RAT-191 (entry 1333): both forms, as E_29 FIRST_OUT_V1 and E_30 EXIT_LINK_V1; the ratified copy
+  `doc/Predictive_Randomness_E29_E30_Method_Specification_v0_3.md`. RAT-187 B complete. Next, on your word: the
+  build (Opus).** **Parked: R-052** (a throw-away database of
   the results and choosing the current "best" 3 methods; living notes
   `exchange/R052_Results_Database_Notes.md`). **Also open, on your word: R-051, the
   joint assessment of commands that are hard to find** (entry 1292; `Copy_From_Backup` first; the W3 notice
