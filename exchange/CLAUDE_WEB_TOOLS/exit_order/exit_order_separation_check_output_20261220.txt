@@ -1,0 +1,39 @@
+0. The installed methods by the view they read (every VARIANT.json in DEV):
+   OPERATOR_DRAWN_ORDER: 2 (E_031/ORDER_LAST_V1, E_031/ORDER_PREV_V1)
+   UNORDERED_SET: 102 (102 variants)
+
+1. Two histories with the same sets and different orders (EO-C03): what every installed order-reading family
+   and E_22 give, and what each proposed form gives
+   E_29, 1..35: E_22 (lags 1 and 1-4), E_31 (PREV and LAST, both routes) and frequency
+      identical for the two histories; E_31 all nought: True
+      TOP [1, 2, 8, 9, 15, 16, 22]  against  [3, 4, 10, 11, 17, 18, 24]: disjoint True
+      positive scores: 7 and 7; values ['-13', '0', '29', '36', '78']
+   E_30, 1..35: E_22 (lags 1 and 1-4), E_31 (PREV and LAST, both routes) and frequency
+      identical for the two histories; E_31 all nought: True
+      TOP [8, 9, 10, 11, 12, 13, 14]  against  [15, 16, 17, 18, 19, 20, 21]: disjoint True
+      WORST [15, 16, 17, 18, 19, 20, 21] against [8, 9, 10, 11, 12, 13, 14] (no tie: True)
+      E_29 identical for the two: True; score values ['-1', '0', '1']
+   E_29, 1..47: E_22 (lags 1 and 1-4), E_31 (PREV and LAST, both routes) and frequency
+      identical for the two histories; E_31 all nought: True
+      TOP [1, 2, 8, 9, 15, 16, 22]  against  [3, 4, 10, 11, 17, 18, 24]: disjoint True
+      positive scores: 7 and 7; values ['-13', '0', '29', '36', '78']
+   E_30, 1..47: E_22 (lags 1 and 1-4), E_31 (PREV and LAST, both routes) and frequency
+      identical for the two histories; E_31 all nought: True
+      TOP [8, 9, 10, 11, 12, 13, 14]  against  [15, 16, 17, 18, 19, 20, 21]: disjoint True
+      WORST [15, 16, 17, 18, 19, 20, 21] against [8, 9, 10, 11, 12, 13, 14] (no tie: True)
+      E_29 identical for the two: True; score values ['-1', '0', '1']
+
+2. EO-C01: the fair reference needs the orders independent from draw to draw, given all the sets
+   the reviewer's sets 123, 123, 145, orders uniform one by one but tied together: mean score of ball 2 1/3
+   the within-ball centred last-draw weight also averages to nought given the sets (independent orders),
+   as the reviewer showed by exchangeability; the fair-middle weight is kept for the stronger statement:
+      sets [[1, 5, 6], [3, 4, 6], [2, 3, 5], [1, 2, 5], [1, 3, 5]]: orderings 7776; largest |mean| 0
+      sets [[1, 3, 4], [1, 2, 5], [2, 3, 6], [1, 4, 5], [2, 3, 6]]: orderings 7776; largest |mean| 0
+
+3. EO-C02: the laws of section 3, stated exactly (one draw of 3 from 6)
+   first-out favourite: worth 8/5 against five unit worths at the first exit, the other two fair: q = 8/33
+   pure order bias: among the three drawn, first-exit worth 3 against 1 and 1: first chance 3/5;
+      contrast (3 x 3/5 - 1)/2 = 2/5
+   cross law, e = 1/10: E[I (Y - k/n)] = 0; E[I w Y] = -1/15 = -(k/n) e Var(w)/(k-1) = -1/15 (Var(w) = 8/3)
+      population slope of Y on w given I = 1: -1/20 = -e/(k-1) = -1/20
+      own echo E[I w (1 in next)] = 1/75, -1/(n-1) of E[I w Y]: True
