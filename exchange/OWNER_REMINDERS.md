@@ -1282,3 +1282,5 @@ draws, as E_68's forward test is; the database would be a tool beside the trees,
 part of the release; a reporting change or a new dependency is a change to shared code (the owner's rule of 14
 December). A joint discussion (Claude and the reviewer) toward a recommendation. **When:** on the owner's word,
 after RAT-187 B is settled. Status: OPEN (parked).
+**The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
+detail as it develops, the owner's schema-files approach of 21:35 among it.

@@ -28344,3 +28344,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **R-052 parked (21:30)** in `exchange/OWNER_REMINDERS.md`: a throw-away relational database of the results
   (SQLite or DuckDB) and a joint view on choosing the current "best" 3 methods; on his word, after RAT-187 B.
 - Next numbers: EX_334 (Claude's); entry 1330; RAT-191; task T053.
+
+## 1330. R-052: its living notes started, with the owner's schema-files approach (20 December 2026, 21:45)
+
+- **The owner (21:35):** keep "a file of table/view/constraint/etc and other sql commands we use to recreate the db
+  and check it for integrity", fix by updating that file, versioned inside, predecessors to an archive subfolder
+  with the old version in the name; "I'd like a separate evolving doc for this so reminders etc and point to it."
+- **Done:** `exchange/R052_Results_Database_Notes.md` (living; nothing decided, installed or run). Claude's comment
+  there: agreed; the SQL files are the source of truth and the database is always rebuilt from nothing (so SQLite's
+  limited ALTER TABLE never matters and no migrations are needed); `PRAGMA user_version` records the version; the
+  check file runs `integrity_check`, `foreign_key_check` and counts against the source reports; the archive
+  subfolder is fine (Git keeps the history anyway). R-052 now points to the notes.
+- **Still waiting for the owner:** RAT-191 (exit order v0.2, the reviewer's FINAL PASS), D1(i) and D2(i).
+- Next numbers: EX_334 (Claude's); entry 1331; RAT-191; task T053.
