@@ -28463,3 +28463,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the build GO), which H-2 v126 predates.
 - Nothing else is waiting; nothing runs until the code review has passed and the owner gives his word.
 - Next numbers: EX_334 (Claude's); entry 1337; RAT-192; task T053.
+
+## 1337. H-2 v126's blurb, version a, for inducting the new reviewer (21 December 2026, 11:40)
+
+- **The owner (11:31)** took H-2 v126's blurb (299 bytes) for a stub left when the reviewer's chat ended, and asked
+  for v125's blurb to be updated with the news and saved as "216_a" (v126, version a).
+- **Checked:** the v126 blurb is complete, not a stub. The reviewer's blurbs have been short pointers since v120 (v119
+  2,033 bytes, v120 700, v121 416, v122 to v126 about 300 each), and H-2 v126 itself is complete (it ends "END.").
+- **Done, at the owner's request:**
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v126_20261220_introductory_blurb_a.md`
+  (SHA-256 `36a08ba98201d47ad4eb1f55d80dc560fc75d0f929f141b9320fd48d7de6e55e`): written by the Claude web chat; the
+  reviewer's v126 blurb word for word (newer than v125's, which it supersedes), then the news since H-2 v126 (the
+  paste of 11:30). The reviewer's own file is unchanged.
+- Next numbers: EX_334 (Claude's); entry 1338; RAT-192; task T053.
