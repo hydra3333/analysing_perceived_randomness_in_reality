@@ -28588,3 +28588,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner (23:08):** "after this I think r-052 starting with drafting an agreed data model." The order: R-051's
   turn 2 on Fable from midday 22 December, then R-052 (a data model for a new tool is design work: on Fable too).
 - Next numbers: EX_334 (Claude's); entry 1343; RAT-192; task T053.
+
+## 1343. RAT-191 released into the i5's PROD: all four trees at 106 methods in 40 families (21 December 2026, 23:25)
+
+- **The owner's i5 PROD** (`E:\a_p_r_i_r\a_p_r_i_r_PROD`; his log, pasted at 23:12): after helper 3's install
+  (its own log not seen by Claude; on the owner's word), `Run_Research.bat --no-update` at 22:50: **106 methods in
+  the tree** in both games, results through Powerball 1596 and Oz Lotto 1713, **nothing owed** (0 forecasts, 0
+  scores: the install's own job had made the two methods' results). 4 workers, not placed (one cache group).
+  Prevailing OV-1: Powerball 1.046498532613, Oz Lotto 0.993940071450, the same to every printed digit as the 3900X
+  PROD's (entry 1340). Backup `PROD_I4670_20261221_225134_after_job.zip`. E_68 LEFT AS IS in both games, its
+  readings unchanged, no band reached.
+- **RAT-191 complete:** E_029 FIRST_OUT_V1 and E_030 EXIT_LINK_V1 specified, reviewed, built, reviewed, run in DEV
+  and released; **all four trees (DEV, QA, the 3900X PROD, the i5's PROD) hold 106 methods in 40 families.**
+- **Next:** R-051 turn 2 on Fable (midday 22 December); then R-052, starting with an agreed data model.
+- Next numbers: EX_334 (Claude's); entry 1344; RAT-192; task T053.
