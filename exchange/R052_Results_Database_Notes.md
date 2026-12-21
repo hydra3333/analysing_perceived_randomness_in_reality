@@ -122,6 +122,14 @@ living system.
 - **Changes to the shared code need the joint assessment** and the owner's decision (his rule of 14 December). That
   covers any change to the reports, or a new dependency in a tree.
 
+## 4A. The owner's draft data model (21 December 2026)
+
+`doc/draft_data_model_thoughts` (`b1eb20e3`): his discussion starter, "not actual rules or determinations":
+separate databases for Powerball and Oz Lotto; the draw number as the major key; a draw table (drawn or not,
+the numbers in the order drawn), a table of method variants, and a table of their TOP and WORST predictions
+(draw number, variant, type); outer joins and holes; an in-memory clone; estimates for five years of data. For
+the joint discussion when R-052 is taken up.
+
 ## 5. Next
 
 A joint discussion (Claude and the reviewer) toward a recommendation for the owner's decision, on his word, after
@@ -132,3 +140,4 @@ RAT-187 B is settled.
 - 20 December 2026: written (entry 1330), from the chat of 21:10 to 21:35 and R-052 (entry 1329).
 - 20 December 2026: section 3A added, the owner's settings of 21:40 (entry 1331).
 - 20 December 2026: section 3A extended: data types and the start-up file (entry 1332).
+- 21 December 2026: section 4A, the owner's draft data model (entry 1341).

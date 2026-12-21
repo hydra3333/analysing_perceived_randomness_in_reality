@@ -28547,3 +28547,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next (the owner, 22:49): R-051**, the joint assessment of commands that are hard to find. Design work: by his
   rule, Claude flags Fable and waits for his word.
 - Next numbers: EX_334 (Claude's); entry 1341; RAT-192; task T053.
+
+## 1341. R-051 turn 1: the factual inventory of commands that are hard to find (21 December 2026, 23:15)
+
+- **The owner (22:49):** R-051 next; (22:51) "fable not back until tomorrow midday so (b)": the factual inventory on
+  Opus now, the options and recommendation on Fable later. The reviewer is to be extra vigilant.
+- **Turn 1:** `exchange/Claude_R051_Commands_Inventory_Turn_1_20261221.md` (SHA-256 `efe4c0a19bd0a02e...`), with
+  `exchange/CLAUDE_WEB_TOOLS/r051/inventory_commands.py` and its output (DEV at `1317f2cf`, and the release
+  `RELEASE_3900X_20261221_221916`). Facts only: 11 commands in every tree's top folder, 3 more in DEV's; 2 only at
+  the top of an unpacked release (`Install_Release`, `Copy_From_Backup`); 1 inside every tree below the top (E_68's
+  launcher, called by `Run_Studies.bat`); 3 DEV programs typed with DEV's Python; the CPU tester outside every
+  install; the owner's 6 helpers outside every tree. Every command has its Appendix A entry but E_68's launcher, the
+  CPU tester and helper 4; the manual's guide still says "five helper BATs". `Copy_From_Backup`'s uses set against
+  S7's reasons (a data copy and `--check` not protected by them); the W3 notices of entry 1295. No recommendation.
+- **The owner's note (`b1eb20e3`, 22:52):** `doc/draft_data_model_thoughts`, a discussion starter for R-052's data
+  model (separate databases a game; the draw number as the major key; tables of draws, variants and their TOP and
+  WORST predictions; outer joins, holes, an in-memory clone). Pointed to from R-052's notes; parked with R-052.
+- **Next:** the reviewer's turn on the inventory (the blurb on the owner's word); Claude's turn 2 on Fable, from
+  midday tomorrow.
+- Next numbers: EX_334 (Claude's); entry 1342; RAT-192; task T053.

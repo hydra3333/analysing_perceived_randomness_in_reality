@@ -1,0 +1,213 @@
+R-051 inventory: where each command lives, whether a tree holds it, and where the manual describes it
+(release ZIP read: /mnt/user-data/uploads/5e45e3fe-RELEASE_3900X_20261221_221916.zip)
+
+Run_Research.bat
+  lives: DEV root; started: typed
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 19 mention(s); Appendix A heading: ### Run_Research.bat (every tree)
+    in: ## 10. The first install (binding; each step on its own GO)
+    in: ## 2. After each draw
+    in: ## Putting a release into the trees with the helper BATs (the usual or
+    in: ### 11.2 Install_Release
+    in: ### 11.4 The checklists
+    in: ### 6.1 The path of a change
+  DEV README: 4 mention(s)
+Run_Studies.bat
+  lives: DEV root; started: typed; and by Run_Research.bat
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 8 mention(s); Appendix A heading: ### Run_Studies.bat (every tree; RAT-188)
+    in: ## 1. The system in brief
+    in: ## Appendix B. Families and methods
+    in: ### Run_Research.bat (every tree)
+    in: ### Run_Studies.bat (every tree; RAT-188)
+    in: (before the first heading)
+  DEV README: 2 mention(s)
+Run_Results_Updater.bat
+  lives: DEV root; started: typed (the owner only)
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 7 mention(s); Appendix A heading: ### Run_Results_Updater.bat (every tree; only you run it)
+    in: ## 2. After each draw
+    in: ### 8.4 How to remove a left lock by hand
+    in: ### 9.3 Messages
+    in: ### Run_Results_Updater.bat (every tree; only you run it)
+  DEV README: 4 mention(s)
+Run_Reports.bat
+  lives: DEV root; started: typed
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 22 mention(s); Appendix A heading: ### Run_Reports.bat (every tree)
+    in: ## 1. The system in brief
+    in: ## 2. After each draw
+    in: ## 3. Reading the results
+    in: ## 5. Settings, Python and worker processes
+    in: ### 11.4 The checklists
+    in: ### 6.3 The proof that a change moved no science (DEV only; binding)
+  DEV README: 6 mention(s)
+Backup.bat
+  lives: DEV root; started: typed; and by the jobs and installs
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 21 mention(s); Appendix A heading: ### Backup.bat (every tree)
+    in: ## 10. The first install (binding; each step on its own GO)
+    in: ## 2. After each draw
+    in: ## 7. Backups
+    in: ## Putting a release into the trees with the helper BATs (the usual or
+    in: ### 11.3 Copy_From_Backup
+    in: ### 11.4 The checklists
+  DEV README: 3 mention(s)
+Retire_Method.bat
+  lives: DEV root; started: typed
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 9 mention(s); Appendix A heading: ### Retire_Method.bat, Reinstate_Method.bat (every tree)
+    in: ## 4. Methods
+    in: ### 8.4 How to remove a left lock by hand
+    in: ### 9.3 Messages
+    in: ### Retire_Method.bat, Reinstate_Method.bat (every tree)
+  DEV README: 0 mention(s)
+Reinstate_Method.bat
+  lives: DEV root; started: typed
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 7 mention(s); Appendix A heading: ### Retire_Method.bat, Reinstate_Method.bat (every tree)
+    in: ## 4. Methods
+    in: ### 8.4 How to remove a left lock by hand
+    in: ### 9.3 Messages
+    in: ### Retire_Method.bat, Reinstate_Method.bat (every tree)
+  DEV README: 0 mention(s)
+create_venv.bat
+  lives: DEV root; started: typed
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 8 mention(s); Appendix A heading: ### The environment scripts (every tree; run by hand, from a window with no environment active)
+    in: ## 10. The first install (binding; each step on its own GO)
+    in: ## 5. Settings, Python and worker processes
+    in: ### 11.2 Install_Release
+    in: ### 11.4 The checklists
+    in: ### 9.3 Messages
+    in: ### The environment scripts (every tree; run by hand, from a window wi
+  DEV README: 1 mention(s)
+install_upgrade_dependencies_into_venv.bat
+  lives: DEV root; started: typed
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 8 mention(s); Appendix A heading: ### The environment scripts (every tree; run by hand, from a window with no environment active)
+    in: ## 5. Settings, Python and worker processes
+    in: ### 11.2 Install_Release
+    in: ### 11.4 The checklists
+    in: ### 9.3 Messages
+    in: ### The environment scripts (every tree; run by hand, from a window wi
+  DEV README: 1 mention(s)
+activate_venv.bat
+  lives: DEV root; started: typed
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 2 mention(s); Appendix A heading: ### The environment scripts (every tree; run by hand, from a window with no environment active)
+    in: ### The environment scripts (every tree; run by hand, from a window wi
+  DEV README: 0 mention(s)
+deactivate_venv.bat
+  lives: DEV root; started: typed
+  in every tree's top folder (release tree/ root): True; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 1 mention(s); Appendix A heading: ### The environment scripts (every tree; run by hand, from a window with no environment active)
+    in: ### The environment scripts (every tree; run by hand, from a window wi
+  DEV README: 0 mention(s)
+Make_Installable.bat
+  lives: DEV root; started: typed; and by helper 1
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 12 mention(s); Appendix A heading: ### Make_Installable.bat (DEV only)
+    in: ## 10. The first install (binding; each step on its own GO)
+    in: ## 4. Methods
+    in: ## Putting a release into the trees with the helper BATs (the usual or
+    in: ### 11.1 A release
+    in: ### 6.1 The path of a change
+    in: ### 6.3 The proof that a change moved no science (DEV only; binding)
+  DEV README: 3 mention(s)
+Make_Release.bat
+  lives: DEV root; started: typed; and by helper 1
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 9 mention(s); Appendix A heading: ### Make_Release.bat (DEV only)
+    in: ## 10. The first install (binding; each step on its own GO)
+    in: ## 5. Settings, Python and worker processes
+    in: ## Putting a release into the trees with the helper BATs (the usual or
+    in: ### 11.1 A release
+    in: ### 6.1 The path of a change
+    in: ### 9.3 Messages
+  DEV README: 2 mention(s)
+Who_Uses.bat
+  lives: DEV root; started: typed
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 7 mention(s); Appendix A heading: ### Who_Uses.bat (DEV only)
+    in: ## 1. The system in brief
+    in: ## 4. Methods
+    in: ### 6.1 The path of a change
+    in: ### 9.3 Messages
+    in: ### Who_Uses.bat (DEV only)
+  DEV README: 3 mention(s)
+Install_Release.bat
+  lives: DEV installer\start\ (copied to the top of every release); started: typed; and by helpers 2a, 2b, 3
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: True; elsewhere inside a tree (under tree/): False
+  the manual: 14 mention(s); Appendix A heading: ### Install_Release.bat (from an unpacked release)
+    in: ## Putting a release into the trees with the helper BATs (the usual or
+    in: ### 11.1 A release
+    in: ### 11.2 Install_Release
+    in: ### 11.4 The checklists
+    in: ### 6.1 The path of a change
+    in: ### 9.3 Messages
+  DEV README: 0 mention(s)
+Copy_From_Backup.bat
+  lives: DEV installer\start\ (copied to the top of every release); started: typed; and by helpers 3_QA and 4
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: True; elsewhere inside a tree (under tree/): False
+  the manual: 10 mention(s); Appendix A heading: ### Copy_From_Backup.bat (from an unpacked release)
+    in: ## Putting a release into the trees with the helper BATs (the usual or
+    in: ### 11.3 Copy_From_Backup
+    in: ### 11.4 The checklists
+    in: ### 9.3 Messages
+    in: ### Copy_From_Backup.bat (from an unpacked release)
+  DEV README: 0 mention(s)
+compare_science_with_backup.py
+  lives: DEV deploy\; started: typed with DEV's Python
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 5 mention(s); Appendix A heading: ### compare_science_with_backup.py (DEV only)
+    in: ## 10. The first install (binding; each step on its own GO)
+    in: ### 6.3 The proof that a change moved no science (DEV only; binding)
+    in: ### 9.3 Messages
+    in: ### compare_science_with_backup.py (DEV only)
+  DEV README: 2 mention(s)
+diagnose.py
+  lives: DEV method_template\; started: typed with DEV's Python
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 4 mention(s); Appendix A heading: ### method_template\diagnose.py (DEV only)
+    in: ## 4. Methods
+    in: ### method_template\diagnose.py (DEV only)
+  DEV README: 1 mention(s)
+unittest discover
+  lives: DEV tests\ (the test suite); started: typed with DEV's Python
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 1 mention(s); Appendix A heading: ### The test suite (DEV only)
+    in: ### The test suite (DEV only)
+  DEV README: 1 mention(s)
+Run_Study_E68.bat
+  lives: src\reporting\studies\E_068\ (in every tree with src); started: typed
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): True
+  the manual: 0 mention(s); Appendix A heading: none
+  DEV README: 0 mention(s)
+worker_spreading_probe.py
+  lives: DEV cpu_topology_tester\; started: typed
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 0 mention(s); Appendix A heading: none
+  DEV README: 0 mention(s)
+hwmonitor_log_summary.py
+  lives: DEV cpu_topology_tester\; started: typed
+  in every tree's top folder (release tree/ root): False; at the top of the unpacked release: False; elsewhere inside a tree (under tree/): False
+  the manual: 0 mention(s); Appendix A heading: none
+  DEV README: 0 mention(s)
+
+The owner's helpers (outside every tree; master copies in exchange/OWNER_SCRIPTS/; run from
+D:\DELETE_ME\a_p_r_i_r_transfer or the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer):
+  1_Flag_And_Release_3900X.bat: manual mentions 2; calls Make_Installable.bat, Make_Release.bat
+    1_Flag_And_Release_3900X.bat - the owner's helper (R-039, decision log entries 1160, 1167): pull, flag, your o
+  2a_Update_QA_3900X.bat: manual mentions 2; calls Install_Release.bat
+    2a_Update_QA_3900X.bat - the owner's helper (R-039, decision log entries 1160, 1167): install the newest relea
+  2b_Update_PROD_3900X.bat: manual mentions 2; calls Install_Release.bat
+    2b_Update_PROD_3900X.bat - the owner's helper (R-039, decision log entries 1160, 1167): install the newest rel
+  3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat: manual mentions 2; calls Copy_From_Backup.bat, Install_Release.bat
+    3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat - the owner's helper (R-039, decision log entries 1160, 1167):
+  3_Update_PROD_I4670.bat: manual mentions 2; calls Install_Release.bat
+    3_Update_PROD_I4670.bat - the owner's helper (R-039, decision log entries 1160, 1167): install the newest rele
+  4_DEV_Copy_From_PROD_DATA_3900X.bat: manual mentions 0; calls Copy_From_Backup.bat, Install_Release.bat
+    4_DEV_Copy_From_PROD_DATA_3900X.bat - the owner's helper (decision log entry 1293): copy the DATA of PROD's ne
+
+installer/layout.py ROOT_FILES (a tree's top-folder files) names Copy_From_Backup: False
