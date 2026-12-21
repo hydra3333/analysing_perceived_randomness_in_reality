@@ -7,7 +7,7 @@ methods. Updated in place by the Claude web chat as the idea develops; Git keeps
 here is a decision or part of the living system. **Section 0 is the current statement; sections 1 to 4A are its
 history and notes.**
 
-## 0. Objectives and what must be in place (21 December 2026; for the reviewer's additions, then the owner)
+## 0. Objectives and what must be in place (21 and 22 December 2026; for the owner's decisions in 0.4)
 
 **The owner's objectives (23:30, his words):** "have a fully-filled-in consistent relational db "as at" a draw
 number which can be used for data mining and answering questions like
@@ -29,42 +29,133 @@ number which can be used for data mining and answering questions like
   late querying for that draw and prior, the next draw it all gets rebuilt". It is always rebuilt from nothing (the
   schema files of section 3), never altered in place.
 
-**Claude's notes on them (to weigh, not decisions):**
-- "As at" a draw is per game: one database a game (the owner's draft), each knowing its own last draw.
-- One-way: it never writes into a tree, and the trees' text records stay the truth.
-- A load report: what was read, the counts, and every hole or inconsistency found, with what to do about it.
-- For (a), the project's guards belong to how a choice is made and tested, not to the database: the game
-  yardstick, TOP and WORST from one ranking, games never pooled, the draw number as the only time axis, a choice
-  checked on later draws.
+### 0.1 The reviewer's framing (proposed 22 December 2026, `61d54577`; for the owner's decision)
 
-**What must be in place for a good fill (Claude's checklist, 23:15):**
-- **A. A consistent source:** the latest "after job" backup ZIP of one PROD, a snapshot taken as a clean job ended;
-  reading it touches no tree and needs no lock.
-- **B. All results processed:** a clean job with nothing owed (the after-job backup gives it); the loader checks
-  that every list was made by the installed software and that the last draw is the same everywhere.
-- **C. No holes, defined:**
-  - the draws are consecutive by draw number;
-  - each variant forecasts one per draw from its first target to the next undrawn draw (a NO_FORECAST record
-    counts as present);
-  - every drawn target is scored;
-  - a retired variant ends at its retirement draw;
-  - the inner-against-outer join counts are the cross-check.
-- **D. Descriptions:** each `VARIANT.json` (title, description, games, minimum, view), the manual's Appendix B, each
-  start file (`IN_PLACE_SINCE`) and retirement, and each family's specification.
-- **E. A field inventory:** what each forecast and score line holds (per-number scores, ranking, TOP and WORST,
-  matches by measure), and what the workbook's "At a glance" columns come from. Claude recommends loading the
-  reports' figures as they stand, since they are the reviewed numbers, and recomputing in SQL only for labelled
-  exploration.
-- **F. Sizing:**
-  - A rough estimate: Powerball about 106 variants x 400 targets, so about 42,000 forecasts; about 2.3 million rows
-    if every number's score is kept; Oz Lotto about 0.9 million. Five more years of weekly draws adds about 260
-    draws a game. So likely tens to a few hundred MB.
-  - Then measure: count a backup ZIP's lines and bytes (read-only), load once on disk (time and size), extrapolate.
-  - Then decide between in memory and on disk.
-- **G. Practicalities:**
-  - the database and loader runs under `D:\DELETE_ME\`, the schema and check files in the repository;
-  - `sqlite3.sqlite_version` 3.37 or later for STRICT tables;
-  - the loader reads the files itself, importing no project code, so no shared code changes.
+The reviewer's paper `exchange/ChatGPT_R052_Aims_And_Evidence_20261221.md` keeps every one of the owner's words above
+and places them at their level. **Claude supports it** (section 0.5).
+- **Aim:** let the owner investigate how forecasting methods behave, individually and together, and use the
+  evidence to decide what to investigate, develop or use next, including questions not anticipated, without first
+  assembling and reconciling the files himself.
+- **Research objectives:**
+  - O1, compare methods fairly: which variants did well or badly, on which measures, over which draws, and with how
+    much evidence, like with like, with differences in coverage exposed;
+  - O2, discover relationships that could inform development: where methods agree, disagree, duplicate or
+    complement one another, or fail together;
+  - O3, test whether a pattern helps on later draws: keep the evidence used to form a choice apart from the outcomes
+    used to assess it, allowing for inverse effects and for no useful difference.
+- **Data-quality objective, O4:** know what evidence exists, what is missing or contradictory and why, and trace a
+  surprising answer back to its draws, forecasts, outcomes and definitions.
+- **The first use case:** which three variants, if any, merit consideration for the next draw of a game, and why.
+  Three individual leaders and a useful group of three are different questions (three variants issuing the same
+  TOP ticket add no coverage together); both stay possible. No selection formula yet.
+- **The owner's (a) to (g) at their level:**
+  - (a) is the first application of O1 and O3;
+  - (b) is O2 together with ease of use;
+  - (c) is O4, and a load report is one way to meet it;
+  - (d) is a required way of asking, SQL and Python giving the same meanings;
+  - (e) is usability: a current diagram and a short data dictionary are deliverables;
+  - (f) is a desired quality: a memory clone is a candidate technique;
+  - (g) is traceability: the loader specification is a later deliverable.
+  The owner's own decisions (relational, Mode H excluded, kept until the next draw, rebuilt from nothing; SQLite, one
+  database a game, versioned SQL files, his settings) stand with the status he gave each.
+- **A test for the documentation:** can the owner tell what one row means, what it joins to, what a blank signifies,
+  which way is favourable, and how many distinct draws lie under a figure?
+
+### 0.2 What "as at" a draw promises (proposed)
+
+- For one game, N is the last accepted result in the named source. The database holds the history through N as
+  that source holds it, with the next target N+1 where due.
+- A question about an earlier draw D uses that history through D. **It is the present method versions' history,
+  not necessarily what was held or chosen at D.** Rebuilds, corrected results, reinstatement and changed versions can
+  rewrite what survives.
+- So three questions are kept apart:
+  - what the present version shows, looking back, through D;
+  - what was actually available or chosen then, which needs surviving evidence from that time;
+  - how a stated rule performed on later draws. A walk forward over history stays exploratory if the rule was
+    devised after seeing that history.
+- To study a choice made after 1590 for 1591: use outcomes and measures through 1590 only. A ranking through 1596,
+  filtered to the variants that existed at 1590, still holds six later results.
+- No archive or persistent log of choices is added. Two builds at the same N can differ after a correction, so each
+  build names its source.
+
+### 0.3 What must be in place (A to G, Claude's checklist corrected after the reviewer)
+
+- **The source (A):**
+  - one completed after-job backup of one named PROD; the 3900X PROD is proposed as the normal reference, so that
+    the source never switches silently between PCs;
+  - two trees are never mixed to fill a gap;
+  - a ZIP's name and time do not certify what it holds.
+- **Processing, and its evidence (B):**
+  - the job log (`records/JOB_LOG.jsonl`) shows which games the job covered and how each ended. An after-job backup
+    is also made after a stopped or incomplete job, and a one-game job says nothing new about the other game.
+  - Zero lines written is neither required nor enough.
+  - The science and each report are complete or not separately. The studies run after the backup, so E_68 is
+    outside the first promise.
+- **A hole is an absent fact that was due (C):** the expected population is worked out on its own, not from the rows
+  that exist. For each installed variant, F is the game's first draw plus its minimum earlier draws, and R is its
+  retirement draw, which is excluded.
+  - accepted draws: one result each from the game's first draw through N, none for N+1;
+  - for each target T from F through N+1, and before R if retired: exactly one TARGET record, which may be
+    NO_FORECAST;
+  - a FORECAST at T up to N has one matching SCORE (its forecast digest checked);
+  - a FORECAST at N+1 has no result and no score;
+  - **NO_FORECAST is present but never scored:** its reason is kept (INSUFFICIENT_HISTORY and METHOD_FAILED
+    differ, and the second deserves attention);
+  - `IN_PLACE_SINCE` governs prevailing OV-1, not where a variant's history begins. Reinstatement can fill gaps.
+  - **Join counts cannot prove completeness.** Equal inner and outer counts miss a variant missing from both sides,
+    duplicates and wrong pairings. The test compares the expected keys with the actual keys both ways, checks
+    uniqueness and the score-to-forecast digests, and reconciles the outcomes with the accepted draws. Example:
+    entry 1339's 804 targets and 802 scores were exactly right.
+  - The owner is told which kind each finding is: expected absence, recorded inability, missing required data,
+    contradiction, or optional material unavailable. A missing fact is never filled with nought, no tree is
+    repaired, and an incomplete answer is never shown as complete.
+- **Descriptions and records (D, E):** the reviewer's source map (its section 4, D and E) is the starting point for
+  the field inventory, which will cover the game definitions and the results master with its ledger, each
+  `VARIANT.json` and its fingerprint, the forecast and score lines, the OV-1 series, and the report files and their
+  guides. Three cautions:
+  - **forecast probability vectors are not stored;**
+  - "At a glance" adds two shading counts (`tests_at_plus_2`, `tests_at_minus_2`) to the Rankings columns, and track
+    rows and whole-method rows must not be joined naively;
+  - **report retention varies:** a missing old workbook need not be a hole, and today's cumulative values are never
+    substituted for an earlier endpoint's.
+- **Sizing (F), feasibility work and not an objective:**
+  - The reviewer's arithmetic ceilings: 106 x 454 Powerball target slots and 106 x 241 Oz Lotto slots, times 55 and
+    47 candidate numbers for every number's score (TOP and WORST share one ranking: no factor of two). 260 more draws
+    add at most about 1.52 million and 1.30 million candidate entries.
+  - Measure representative questions on disk first (load time, query time, peak memory, index cost) before deciding
+    about memory. 24 GB is a ceiling, not a goal.
+  - A memory copy never replaces the checked snapshot on disk.
+- **Practicalities (G):**
+  - The SQL files define the structure, the source records supply the evidence, and the loader's mapping connects
+    them. A reader of its own is an option, but no forecasting, scoring or report engine is reimplemented.
+  - A failed rebuild is never mistaken for a checked database, and the last good one stays identifiable by its
+    endpoint.
+  - No write-back, no pooling or alignment of the games, no calendar time axis, no Mode H.
+
+### 0.4 Questions for the owner (with the recommendations)
+
+1. **Accept the framing of 0.1** (the aim, O1 to O4, the first use case, your (a) to (g) kept at their level) as the
+   statement R-052 works to? **Yes (recommended).**
+2. **"As at":** the present versions' history through an earlier draw D, with surviving evidence from that time
+   labelled where it exists? **Yes (recommended).** Rebuilding every earlier state exactly is another objective and
+   cannot be promised from one current backup.
+3. **Coverage:** complete draw-level evidence plus the report figures currently available, with an explicit coverage
+   statement, rather than every reported measure at every earlier endpoint? **Yes (recommended);** any historical
+   measure a first study truly needs is named then.
+4. **"Three":** three individual leaders or a group judged together? **Keep both possible (recommended)**, and decide
+   in the selection discussion.
+
+### 0.5 Claude's reading of the reviewer's paper (22 December 2026)
+
+- **Right throughout, and it sharpens the aims.** Three of the corrections are to Claude's own checklist: the
+  after-job backup is no proof of a clean job; NO_FORECAST is never scored; join counts prove nothing about
+  completeness.
+- **The "as at" distinction (0.2) is the most important point.** Without it, a later question could quietly mix
+  later results into an earlier choice.
+- **One caution against more than is needed in B.** The engine already accepts or remakes each list against the
+  installed software, so for the first scope the loader checks the job log's ending for each game and its own
+  expected-key test (C). It does not re-run the engine's identity reconciliations, which would duplicate the
+  engine's own checks. To be confirmed in the data model's discussion.
 
 ## 1. The owner's idea, in his words
 
@@ -192,11 +283,11 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-1. The reviewer's additions to section 0.
-2. On Opus: the field inventory (E) and a read-only counting script (F); the script runs on the owner's PC against a
-   backup ZIP, on his go.
-3. On Fable, after R-051's turn 2: the data model draft, from the owner's note (section 4A), with its list of
-   differences; then the reviewer; then the owner's decision.
+1. The owner's decisions on section 0.4.
+2. On Opus: the field inventory (from the reviewer's source map) and a read-only counting script; the script runs on
+   the owner's PC against a backup ZIP, on his go.
+3. On Fable, after R-051's turn 2: the data model draft, from the owner's note (section 4A) and section 0, with its
+   list of differences; then the reviewer; then the owner's decision.
 
 ## Change log
 
@@ -206,3 +297,5 @@ the joint discussion when R-052 is taken up.
 - 21 December 2026: section 4A, the owner's draft data model (entry 1341).
 - 21 December 2026: R-052 started; section 0, the owner's objectives and the prerequisites; Mode H excluded; the
   lifetime revised; the title and section 5 updated (entry 1344).
+- 22 December 2026: sections 0.1 to 0.5 from the reviewer's paper `61d54577` (the framing, "as at", the
+  checklist corrected, the owner's questions, Claude's reading); section 5 updated (entry 1345).

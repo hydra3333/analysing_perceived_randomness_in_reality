@@ -28620,3 +28620,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's additions; the field inventory and a counting script on Opus; the data model on Fable
   after R-051's turn 2.
 - Next numbers: EX_334 (Claude's); entry 1345; RAT-192; task T053.
+
+## 1345. R-052: the reviewer's aims and evidence paper taken into the notes; four questions for the owner (22 Dec 2026)
+
+- **The reviewer** (`exchange/ChatGPT_R052_Aims_And_Evidence_20261221.md`, `61d54577`; discussion only): one aim,
+  research objectives O1 compare fairly, O2 discover relationships for development, O3 test on later draws, and
+  O4 data quality and traceability; the owner's (a) to (g) kept at their level; the first use case distinguishing
+  three individual leaders from a useful group of three; what "as at" promises (the present versions' history, not
+  what was held at an earlier draw); corrections to Claude's checklist (an after-job ZIP is no proof of a clean
+  job; NO_FORECAST is present but never scored; retirement excludes its draw; join counts prove nothing about
+  completeness; probability vectors are not stored; "At a glance" adds two shading counts; report retention
+  varies); a source map for the field inventory; arithmetic ceilings for sizing; three questions to settle first.
+- **Claude's reading:** right throughout; the "as at" distinction is the most important point. One caution against
+  doing more than needed: the engine already accepts or remakes each list against the installed software, so the
+  first loader checks the job log's ending and its own expected-key test, without re-running the engine's
+  identity reconciliations (to be confirmed with the data model).
+- **Done:** section 0 of `exchange/R052_Results_Database_Notes.md` now holds the owner's words unchanged, then 0.1
+  the framing, 0.2 "as at", 0.3 the checklist corrected, 0.4 four questions for the owner (accept the framing;
+  "as at" as present-version history; coverage as draw-level evidence plus the current report figures; keep both
+  readings of "three"), each recommended, and 0.5 Claude's reading.
+- **Next:** the owner's answers to 0.4; the field inventory on Opus; the data model on Fable after R-051's turn 2.
+- Next numbers: EX_334 (Claude's); entry 1346; RAT-192; task T053.
