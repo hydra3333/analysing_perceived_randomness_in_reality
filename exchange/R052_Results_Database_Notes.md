@@ -3,9 +3,9 @@
 **What this is.** The one evolving place for R-052 (`exchange/OWNER_REMINDERS.md`): the owner's idea of a relational
 database built from the trees' results, to query by hand and to help a joint view on choosing the current "best" 3
 methods. Updated in place by the Claude web chat as the idea develops; Git keeps the history. **Status: STARTED**
-(the owner, 21 December 2026, 23:15; parked from 20 December, 21:30). Nothing is installed, built or run, and nothing
-here is a decision or part of the living system. **Section 0 is the current statement; sections 1 to 4A are its
-history and notes.**
+(the owner, 21 December 2026, 23:15; parked from 20 December, 21:30). **Section 0 is the current statement, decided
+by the owner on 22 December (entry 1347);** sections 1 to 4A are its history and notes. Nothing is installed, built
+or run, and nothing here is part of the living system.
 
 ## 0. Objectives and what must be in place (21 and 22 December 2026; for the owner's decisions in 0.4)
 
@@ -162,7 +162,12 @@ files, is O4.
     endpoint.
   - No write-back, no pooling or alignment of the games, no calendar time axis, no Mode H.
 
-### 0.4 Questions for the owner (with the recommendations)
+### 0.4 Questions for the owner (with the recommendations), and his answers (22 December, 10:01)
+
+**His answers:** "1. yes 2. yes 3. yes although historical scores and rankings would be handy; we should
+list what is in and what is excluded as an informed choice before design. 4. yes." And on 0.1: "table 1 I
+prefer claude's set of objectives with whatever we had (with your diifferences) classified into those and
+the other table" (Claude's reading: 0.1's two tables stand as made; entry 1347).
 
 1. **Accept the framing of 0.1** (the aim, O1 to O4, the first use case, your words in its two tables) with its list
    of differences, as the statement R-052 works to? **Yes (recommended).** You like the aim and objectives so far
@@ -314,9 +319,8 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-1. The owner's decisions on section 0.4.
-2. On Opus: the field inventory (from the reviewer's source map) and a read-only counting script; the script runs on
-   the owner's PC against a backup ZIP, on his go.
+1. On Opus: the field inventory, with the list of what is in and what is excluded (his answer 3), for his informed
+   choice before design; then a read-only counting script, run on the owner's PC against a backup ZIP, on his go.
 3. On Fable, after R-051's turn 2: the data model draft, from the owner's note (section 4A) and section 0, with its
    list of differences; then the reviewer; then the owner's decision.
 
@@ -332,3 +336,4 @@ the joint discussion when R-052 is taken up.
   checklist corrected, the owner's questions, Claude's reading); section 5 updated (entry 1345).
 - 22 December 2026, 10:00: 0.1's mapping split into two tables (objectives, and the owner's other words,
   decisions and preferences) at his suggestion, with its list of differences (entry 1346).
+- 22 December 2026, 10:01: the owner's answers to 0.4 recorded; section 5 updated (entry 1347).

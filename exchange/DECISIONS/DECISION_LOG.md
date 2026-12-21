@@ -28655,3 +28655,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Still open:** the owner's answers to 0.4 (1 the framing with its differences, 2 "as at", 3 coverage, 4 "three").
 - CONTINUITY_NOW's time of 10:15 in entry 1345's commit was ahead of the clock; corrected to 10:00.
 - Next numbers: EX_334 (Claude's); entry 1347; RAT-192; task T053.
+
+## 1347. R-052: the owner's answers to section 0.4 (22 Dec 2026, 10:01)
+
+- **The owner:** "1. yes 2. yes 3. yes although historical scores and rankings would be handy; we should list what
+  is in and what is excluded as an informed choice before design. 4. yes." And: "table 1 I prefer claude's set of
+  objectives with whatever we had (with your diifferences) classified into those and the other table".
+- **So decided:** (1) section 0.1 is R-052's statement: the aim, O1 to O4, the first use case, and his words in its
+  two tables as made, with its list of differences; (2) "as at" means the present method versions' history through
+  an earlier draw, with surviving evidence from that time labelled where it exists; (3) coverage is the draw-level
+  evidence plus the report figures available, and before any design a list of what is in and what is excluded is
+  put to him for an informed choice, historical scores and rankings among the items; (4) "three" keeps both
+  meanings (leaders, or a group) until the selection discussion.
+- Claude's reading of the table remark (the two tables stand as made) is said to him, for correction if wrong.
+- **Next:** the field inventory with the in and out list, on Opus (no Fable needed: facts from the code).
+- Next numbers: EX_334 (Claude's); entry 1348; RAT-192; task T053.
