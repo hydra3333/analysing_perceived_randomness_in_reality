@@ -28670,3 +28670,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Claude's reading of the table remark (the two tables stand as made) is said to him, for correction if wrong.
 - **Next:** the field inventory with the in and out list, on Opus (no Fable needed: facts from the code).
 - Next numbers: EX_334 (Claude's); entry 1348; RAT-192; task T053.
+
+## 1348. R-052: the field inventory and coverage v0.1, the in and out list for the owner's choice (22 Dec 2026)
+
+- **Written:** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_1_20261222.md`, from a static reading of the
+  code at `d59029c4` and two scripts in `exchange/CLAUDE_WEB_TOOLS/r052/` with their outputs (the three ranking CSVs'
+  columns from the reporting code: Powerball 615, 216 and 32, Oz Lotto 466, 122 and 32; and the size ceilings).
+  No data file read; no tree touched.
+- **Content:**
+  - the source: one after-job ZIP of one named PROD (the 3900X proposed), read from the ZIP; a game accepted by its
+    job-log ending and its SCIENCE_IDENTITY.json, compared as the reporting part already does (reused, not rewritten);
+  - every record kind's fields marked in or out with reasons: dates and line times out; Mode H's holdout out;
+    every number's forecast score and rank in; envelopes' before-or-after flag and origin in; OV-1 in whole; the
+    ranking CSVs, their column guides (the dictionary) and REPORT_INVENTORY.json in; text reports, workbooks,
+    next/, ov1/ print-outs and studies out; lists with no installed software out of the first scope;
+  - historical scores already in full; historical rankings held in the source for every draw its reports hold,
+    always remade from the present software and science (fits "as at"); options R1 every held draw (recommended,
+    subject to the count), R2 latest only, R3 chosen columns;
+  - size ceilings; the counting script's content; five questions with recommendations; a list of differences.
+- **Next:** the reviewer's check (blurb when the owner asks); then the owner's choices; then the counting script.
+- Next numbers: EX_334 (Claude's); entry 1349; RAT-192; task T053.

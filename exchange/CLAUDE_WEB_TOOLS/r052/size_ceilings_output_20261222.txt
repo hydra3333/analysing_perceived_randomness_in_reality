@@ -1,0 +1,16 @@
+== POWERBALL: draws with results 453 (1144 to 1596), next 1597
+TARGET lines                48,124
+number entries           2,646,820
+SCORE lines                 48,018
+OV-1 lines                     906
+R1 track rows               96,036
+R1 method rows              48,018
+R1 hit-rate rows         1,344,504
+== OZLOTTO: draws with results 240 (1474 to 1713), next 1714
+TARGET lines                25,546
+number entries           1,200,662
+SCORE lines                 25,440
+OV-1 lines                     480
+R1 track rows               50,880
+R1 method rows              25,440
+R1 hit-rate rows           559,680

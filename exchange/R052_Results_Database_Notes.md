@@ -319,9 +319,10 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-1. On Opus: the field inventory, with the list of what is in and what is excluded (his answer 3), for his informed
-   choice before design; then a read-only counting script, run on the owner's PC against a backup ZIP, on his go.
-3. On Fable, after R-051's turn 2: the data model draft, from the owner's note (section 4A) and section 0, with its
+1. The field inventory with the in and out list: `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_1_20261222.md`
+   (entry 1348), for the reviewer, then the owner's choices in its section 6.
+2. Then a read-only counting script, run on the owner's PC against a backup ZIP, on his go.
+4. On Fable, after R-051's turn 2: the data model draft, from the owner's note (section 4A) and section 0, with its
    list of differences; then the reviewer; then the owner's decision.
 
 ## Change log
@@ -337,3 +338,4 @@ the joint discussion when R-052 is taken up.
 - 22 December 2026, 10:00: 0.1's mapping split into two tables (objectives, and the owner's other words,
   decisions and preferences) at his suggestion, with its list of differences (entry 1346).
 - 22 December 2026, 10:01: the owner's answers to 0.4 recorded; section 5 updated (entry 1347).
+- 22 December 2026: the field inventory and coverage v0.1 written; section 5 updated (entry 1348).
