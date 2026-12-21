@@ -1281,6 +1281,7 @@ draw number as the only time axis, the sealed Mode H records untouched) and is b
 draws, as E_68's forward test is; the database would be a tool beside the trees, rebuilt from their reports, not
 part of the release; a reporting change or a new dependency is a change to shared code (the owner's rule of 14
 December). A joint discussion (Claude and the reviewer) toward a recommendation. **When:** on the owner's word,
-after RAT-187 B is settled. Status: OPEN (parked).
+after RAT-187 B is settled. Status: OPEN (parked). **STARTED 21 December 2026, 23:15 (entry 1344):** the
+owner's objectives (a) to (g) and the prerequisites are in the living notes' section 0.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.

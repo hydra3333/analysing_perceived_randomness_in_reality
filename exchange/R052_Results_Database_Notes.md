@@ -1,10 +1,70 @@
-# R-052: a throw-away relational database of the results (living notes)
+# R-052: a relational database of the results "as at" a draw (living notes)
 
 **What this is.** The one evolving place for R-052 (`exchange/OWNER_REMINDERS.md`): the owner's idea of a relational
 database built from the trees' results, to query by hand and to help a joint view on choosing the current "best" 3
-methods. Updated in place by the Claude web chat as the idea develops; Git keeps the history. **Status: PARKED** (the
-owner, 20 December 2026, 21:30). Nothing is installed, built or run, and nothing here is a decision or part of the
-living system.
+methods. Updated in place by the Claude web chat as the idea develops; Git keeps the history. **Status: STARTED**
+(the owner, 21 December 2026, 23:15; parked from 20 December, 21:30). Nothing is installed, built or run, and nothing
+here is a decision or part of the living system. **Section 0 is the current statement; sections 1 to 4A are its
+history and notes.**
+
+## 0. Objectives and what must be in place (21 December 2026; for the reviewer's additions, then the owner)
+
+**The owner's objectives (23:30, his words):** "have a fully-filled-in consistent relational db "as at" a draw
+number which can be used for data mining and answering questions like
+- (a) 'choosing the current "best" 3 methods'
+- (b) informing method/variant development by having a db handy, without having to parse a large set of disk files,
+  to make queried data susceptible to pre-development development analysis
+- (c) make holes and inconsistencies visible so these can be rectified
+- (d) make it queryable not only via python by also by user specified sql queries
+- (e) making the available data understandable by having an up to date data model with a data model diagram and
+  related brief documentation
+- (f) potentially make queries very fast by having a cloned in-memory db
+- (g) (eventually) having a spec for the db loader which maps records and fields to existing data files"
+
+**Also the owner's (23:30):**
+- (a) is "only a current focus, we may find other uses for the db".
+- **Mode H is excluded: "dead to me never to arise again, not in the DB".** The sealed Mode H records are not loaded
+  and not modelled.
+- **Its lifetime (revised from "throw-away"):** "once safely built for a draw and confirmed safe, it can stay for
+  late querying for that draw and prior, the next draw it all gets rebuilt". It is always rebuilt from nothing (the
+  schema files of section 3), never altered in place.
+
+**Claude's notes on them (to weigh, not decisions):**
+- "As at" a draw is per game: one database a game (the owner's draft), each knowing its own last draw.
+- One-way: it never writes into a tree, and the trees' text records stay the truth.
+- A load report: what was read, the counts, and every hole or inconsistency found, with what to do about it.
+- For (a), the project's guards belong to how a choice is made and tested, not to the database: the game
+  yardstick, TOP and WORST from one ranking, games never pooled, the draw number as the only time axis, a choice
+  checked on later draws.
+
+**What must be in place for a good fill (Claude's checklist, 23:15):**
+- **A. A consistent source:** the latest "after job" backup ZIP of one PROD, a snapshot taken as a clean job ended;
+  reading it touches no tree and needs no lock.
+- **B. All results processed:** a clean job with nothing owed (the after-job backup gives it); the loader checks
+  that every list was made by the installed software and that the last draw is the same everywhere.
+- **C. No holes, defined:**
+  - the draws are consecutive by draw number;
+  - each variant forecasts one per draw from its first target to the next undrawn draw (a NO_FORECAST record
+    counts as present);
+  - every drawn target is scored;
+  - a retired variant ends at its retirement draw;
+  - the inner-against-outer join counts are the cross-check.
+- **D. Descriptions:** each `VARIANT.json` (title, description, games, minimum, view), the manual's Appendix B, each
+  start file (`IN_PLACE_SINCE`) and retirement, and each family's specification.
+- **E. A field inventory:** what each forecast and score line holds (per-number scores, ranking, TOP and WORST,
+  matches by measure), and what the workbook's "At a glance" columns come from. Claude recommends loading the
+  reports' figures as they stand, since they are the reviewed numbers, and recomputing in SQL only for labelled
+  exploration.
+- **F. Sizing:**
+  - A rough estimate: Powerball about 106 variants x 400 targets, so about 42,000 forecasts; about 2.3 million rows
+    if every number's score is kept; Oz Lotto about 0.9 million. Five more years of weekly draws adds about 260
+    draws a game. So likely tens to a few hundred MB.
+  - Then measure: count a backup ZIP's lines and bytes (read-only), load once on disk (time and size), extrapolate.
+  - Then decide between in memory and on disk.
+- **G. Practicalities:**
+  - the database and loader runs under `D:\DELETE_ME\`, the schema and check files in the repository;
+  - `sqlite3.sqlite_version` 3.37 or later for STRICT tables;
+  - the loader reads the files itself, importing no project code, so no shared code changes.
 
 ## 1. The owner's idea, in his words
 
@@ -132,8 +192,11 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-A joint discussion (Claude and the reviewer) toward a recommendation for the owner's decision, on his word, after
-RAT-187 B is settled.
+1. The reviewer's additions to section 0.
+2. On Opus: the field inventory (E) and a read-only counting script (F); the script runs on the owner's PC against a
+   backup ZIP, on his go.
+3. On Fable, after R-051's turn 2: the data model draft, from the owner's note (section 4A), with its list of
+   differences; then the reviewer; then the owner's decision.
 
 ## Change log
 
@@ -141,3 +204,5 @@ RAT-187 B is settled.
 - 20 December 2026: section 3A added, the owner's settings of 21:40 (entry 1331).
 - 20 December 2026: section 3A extended: data types and the start-up file (entry 1332).
 - 21 December 2026: section 4A, the owner's draft data model (entry 1341).
+- 21 December 2026: R-052 started; section 0, the owner's objectives and the prerequisites; Mode H excluded; the
+  lifetime revised; the title and section 5 updated (entry 1344).

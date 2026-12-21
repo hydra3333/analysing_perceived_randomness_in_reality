@@ -28602,3 +28602,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and released; **all four trees (DEV, QA, the 3900X PROD, the i5's PROD) hold 106 methods in 40 families.**
 - **Next:** R-051 turn 2 on Fable (midday 22 December); then R-052, starting with an agreed data model.
 - Next numbers: EX_334 (Claude's); entry 1344; RAT-192; task T053.
+
+## 1344. R-052 started: the owner's objectives and the prerequisites (21 December 2026, 23:40)
+
+- **The owner (23:15):** "lets start r052 now", asking first for the objectives and what must be in place for a good
+  fill. Claude flagged the data model itself for Fable and answered the two requirement questions on Opus.
+- **The owner's objectives (23:30), recorded word for word** in section 0 of
+  `exchange/R052_Results_Database_Notes.md`: a fully filled-in, consistent relational database "as at" a draw number,
+  for data mining and questions such as (a) choosing the current best 3 methods (only a current focus), (b)
+  informing method development without parsing many files, (c) making holes and inconsistencies visible, (d) SQL
+  queries as well as Python, (e) an up-to-date data model with a diagram and brief documentation, (f) possibly an
+  in-memory clone, (g) eventually a loader specification mapping records and fields to the files. **Mode H is
+  excluded** ("dead to me never to arise again, not in the DB"). **Its lifetime revised:** kept for querying that
+  draw and earlier until the next draw's rebuild, always rebuilt from nothing.
+- **Claude's prerequisites checklist (A to G)** is recorded with them: a consistent source (an after-job backup ZIP),
+  all results processed, holes defined, descriptions, a field inventory, a sizing plan, practicalities.
+- **Next:** the reviewer's additions; the field inventory and a counting script on Opus; the data model on Fable
+  after R-051's turn 2.
+- Next numbers: EX_334 (Claude's); entry 1345; RAT-192; task T053.
