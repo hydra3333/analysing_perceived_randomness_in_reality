@@ -1,3 +1,7 @@
+Following on from chat '28. analysing_perceived_randomness_in_reality' which just ceased with the message 'You've reached the maximum length for this conversation, but you can keep talking by starting a new chat'.  
+This chat will soon be renamed to '29. analysing_perceived_randomness_in_reality'.
+You are now authorized to use the permissions you had into github project hydra3333/analysing_perceived_randomness_in_reality on the same basis that you did previously.
+
 # H-2 v126 | 20 December 2026 - introductory blurb, version a (21 December 2026)
 
 Version a was written by the Claude web chat at the project owner's request (21 December 2026, 11:31), for inducting
@@ -20,6 +24,7 @@ Welcome. Your predecessor's chat ended at about 00:49 on 21 December (entry 1336
 exit-order specification v0.2 (dec802c7) and after writing H-2 v126. Read H-2 v126 first; this covers what has happened
 since. Most of it was written on Opus 5.5 (the owner's Fable allowance is spent), so the owner asks you to be extra
 vigilant in what follows.
+
 
 1. **RAT-191 RATIFIED** (entry 1333, 20 December, 21:49). The owner: "yes ratify per your joint recommendations".
    - The exit-order specification v0.2, with D1(i) both forms and D2(i) two catalogue families: E_29 FIRST_OUT_V1 and
