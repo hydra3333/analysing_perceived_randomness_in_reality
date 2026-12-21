@@ -1,0 +1,8 @@
+Python: 3.12.16; modules: test_research_method_E_029, test_research_method_E_030, test_research_method_E_031, test_research_file_form, test_research_file_form_utf8, test_research_forecasts, test_research_installed_record, test_research_identity, test_research_job_workers, test_research_release, test_research_tree_commands, test_research_method_template
+........................................................................................................................................................................................................s...........................................................................................................................................................
+----------------------------------------------------------------------
+Ran 356 tests in 106.295s
+
+OK (skipped=1)
+TESTS RUN 356; FAILURES 0; ERRORS 0; SKIPPED 1; 107 s
+SKIPPED: test_research_job_workers.JobWithWorkersTests.test_eight_and_ten_placed_workers_write_the_same: needs a PC that places 8 and 10 workers (the 3900X; RAT-154 section 8.3 requires it there)
