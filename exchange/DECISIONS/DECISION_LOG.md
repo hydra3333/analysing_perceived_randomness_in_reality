@@ -28641,3 +28641,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   readings of "three"), each recommended, and 0.5 Claude's reading.
 - **Next:** the owner's answers to 0.4; the field inventory on Opus; the data model on Fable after R-051's turn 2.
 - Next numbers: EX_334 (Claude's); entry 1346; RAT-192; task T053.
+
+## 1346. R-052: 0.1's mapping split into two tables at the owner's suggestion (22 Dec 2026)
+
+- **The owner (09:55):** "I like the chatgpt suggested aim and objectives so far, approach of a table of objectives
+  filled in with "Place in the discussion" seems handy and could be separated into tables objectives and other."
+- **Done:** in `exchange/R052_Results_Database_Notes.md` section 0.1, table 1 holds his words that are objectives
+  ((a), (b), (c), (g)) and table 2 his other words, decisions and preferences ("as at", (d), (e), (f), Mode H
+  excluded, the lifetime, rebuilt from versioned SQL files, SQLite, separate databases a game as a draft rule, his
+  settings), each with its place in the discussion. (g) could sit in either; it is with the objectives because its
+  purpose is traceability (O4). A list of differences from what he wrote or was shown before is added (his rule of
+  12 December), and question 1 of 0.4 now asks him to accept the framing with that list.
+- **Still open:** the owner's answers to 0.4 (1 the framing with its differences, 2 "as at", 3 coverage, 4 "three").
+- CONTINUITY_NOW's time of 10:15 in entry 1345's commit was ahead of the clock; corrected to 10:00.
+- Next numbers: EX_334 (Claude's); entry 1347; RAT-192; task T053.

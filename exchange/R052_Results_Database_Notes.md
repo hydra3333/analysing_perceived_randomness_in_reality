@@ -48,16 +48,46 @@ and places them at their level. **Claude supports it** (section 0.5).
 - **The first use case:** which three variants, if any, merit consideration for the next draw of a game, and why.
   Three individual leaders and a useful group of three are different questions (three variants issuing the same
   TOP ticket add no coverage together); both stay possible. No selection formula yet.
-- **The owner's (a) to (g) at their level:**
-  - (a) is the first application of O1 and O3;
-  - (b) is O2 together with ease of use;
-  - (c) is O4, and a load report is one way to meet it;
-  - (d) is a required way of asking, SQL and Python giving the same meanings;
-  - (e) is usability: a current diagram and a short data dictionary are deliverables;
-  - (f) is a desired quality: a memory clone is a candidate technique;
-  - (g) is traceability: the loader specification is a later deliverable.
-  The owner's own decisions (relational, Mode H excluded, kept until the next draw, rebuilt from nothing; SQLite, one
-  database a game, versioned SQL files, his settings) stand with the status he gave each.
+
+**The owner's words at their level, in two tables (his suggestion, 22 December, 09:55).**
+
+Table 1: the owner's words that are objectives.
+
+| The owner's words (23:30; shortened, in full above) | Place in the discussion |
+|---|---|
+| (a) choosing the current "best" 3 methods; "only a current focus" | The first use case, applying O1 and O3 |
+| (b) informing method/variant development without parsing many disk files | O2, together with ease of use |
+| (c) holes and inconsistencies visible, so they can be rectified | O4; a load report is one way to meet it (0.3, C) |
+| (g) a loader specification mapping records and fields to the files | O4 (traceability); a later deliverable |
+
+Table 2: the owner's other words, decisions and preferences.
+
+| The owner's words (shortened), decisions and preferences | Place in the discussion |
+|---|---|
+| "fully-filled-in consistent ... "as at" a draw number" | The standard for trusting the evidence (0.2, 0.3) |
+| (d) queryable by Python and by his own SQL | Required ways of asking; both give the same meanings |
+| (e) an up-to-date data model, diagram and brief documentation | Usability; diagram and a short dictionary to deliver |
+| (f) very fast queries from a cloned in-memory database | A desired quality; a clone is a candidate, to be measured |
+| Mode H "not in the DB" | His decision |
+| Kept for that draw and earlier; rebuilt from nothing at the next draw | His decision |
+| Relational; rebuilt from versioned SQL files, the old ones archived | His approach (section 3) |
+| SQLite, with the official shell and DB Browser for SQLite | His preference (section 2) |
+| Separate databases for Powerball and Oz Lotto | A "(rule)" in his draft, itself a discussion starter (4A) |
+| Foreign keys, recursive triggers, STRICT; fast loading settings; `-init` | His preferences for when it is built (3A) |
+
+(g) could sit in either table: it is placed with the objectives because its purpose, tracing a figure back to its
+files, is O4.
+
+**Differences from what the owner wrote or was shown before (one line each):**
+- His (a) to (g) are kept word for word, but grouped under an aim and four objectives that the reviewer wrote.
+- (a) now spans two objectives, O1 (compare) and O3 (judged on later draws), and "three" may mean leaders or a group.
+- (f) becomes a desired quality settled by measuring, not a commitment to a memory copy.
+- (g) is placed as traceability (O4), with the loader specification as its later deliverable.
+- "As at" is read as the present method versions' history (0.2), not as what was known at each earlier draw.
+- "Fully filled in" is judged by an expected-key test (0.3, C), not by comparing inner and outer join counts as his
+  draft suggested.
+- Separate databases a game stays a draft rule, not yet decided.
+
 - **A test for the documentation:** can the owner tell what one row means, what it joins to, what a blank signifies,
   which way is favourable, and how many distinct draws lie under a figure?
 
@@ -134,8 +164,9 @@ and places them at their level. **Claude supports it** (section 0.5).
 
 ### 0.4 Questions for the owner (with the recommendations)
 
-1. **Accept the framing of 0.1** (the aim, O1 to O4, the first use case, your (a) to (g) kept at their level) as the
-   statement R-052 works to? **Yes (recommended).**
+1. **Accept the framing of 0.1** (the aim, O1 to O4, the first use case, your words in its two tables) with its list
+   of differences, as the statement R-052 works to? **Yes (recommended).** You like the aim and objectives so far
+   (22 December, 09:55) and asked for the two tables, which are now in 0.1.
 2. **"As at":** the present versions' history through an earlier draw D, with surviving evidence from that time
    labelled where it exists? **Yes (recommended).** Rebuilding every earlier state exactly is another objective and
    cannot be promised from one current backup.
@@ -299,3 +330,5 @@ the joint discussion when R-052 is taken up.
   lifetime revised; the title and section 5 updated (entry 1344).
 - 22 December 2026: sections 0.1 to 0.5 from the reviewer's paper `61d54577` (the framing, "as at", the
   checklist corrected, the owner's questions, Claude's reading); section 5 updated (entry 1345).
+- 22 December 2026, 10:00: 0.1's mapping split into two tables (objectives, and the owner's other words,
+  decisions and preferences) at his suggestion, with its list of differences (entry 1346).
