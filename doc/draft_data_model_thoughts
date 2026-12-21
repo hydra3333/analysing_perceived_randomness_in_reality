@@ -1,0 +1,38 @@
+thinking about sqlite DB ..
+
+A start at thoughts (not actual rules or determinations etc, a discussion starter for analysis,
+contributing to a (mostly) 3rd normal form database structure. This is in no way intended to be
+an actual database structure, only a possibly-incorrect start at a data model.
+
+[databases]
+(rule) separate databases for powerball, ozlotto
+
+[keys]
+a  major key is draw number
+(possible rule) a draw record must exist for for official as-drawn draw results and for predictions to link to and 
+(possible rule) every per-method variant has a unique ID key
+table [draw record table] key [draw number] (also contains boolean has_drawn_results) (also has as-drawn draw results in drawn order which may be null initially)
+table [official as-drawn draw results] key [draw number]
+table [per-method variants draw predictions] likely composite key [draw number, per-method variant unique ID key, type (TOP,WORST)]
+
+[tables]
+there is a draw record table containing unique relevant information about a draw whether drawn or yet to be drawn and if it has then the in draw2n order numbers drawn
+there is a table of per-method variants with a unique ID key containing a 1-line description, a longer description, and other relevant information about it
+there is a table of per-method variants draw predictions of two types of prediction (TOP, WORST)
+
+[record existence considerations]
+predicted numbers for a draw are per-method variant and of two types per-method variant (TOP, WORST)
+predicted numbers can exist before official as-drawn draw results
+some per-method variants may not make any prediction for a draw
+
+
+[notes]
+there will be a lot of outer joins ... what does sqlite deliver for the outer join record-is-missing fields ? nulls ?
+possibly confirm db consistency by comaring count of some inner joins vs count of the same as outer joins
+there concept of holes needs dealing with ... perhaps detect/report/inform-howto-fix/abort
+a db ok disk can be retained; 
+a db can be cloned to in-memory for RAM speed access (our limit would be 24Gb of 32Gb) and cloned back to disk if need be;
+we need to do some estimates based on 5 years of data, or perhaps tests and then estimates, do see what is achievable;
+
+
+
