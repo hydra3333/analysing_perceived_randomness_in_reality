@@ -28566,3 +28566,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's turn on the inventory (the blurb on the owner's word); Claude's turn 2 on Fable, from
   midday tomorrow.
 - Next numbers: EX_334 (Claude's); entry 1342; RAT-192; task T053.
+
+## 1342. R-051: the reviewer's factual review accepted for turn 2; R-052 next after it (21 December 2026, 23:20)
+
+- **The reviewer** (`exchange/ChatGPT_R051_Commands_Inventory_Review_20261221.md`, `3b1bc043`): counts and locations
+  PASS; section 2 needs factual corrections, carried into Claude's turn 2 (no rewrite or recheck of turn 1).
+  R051-F01 callers and manual details (jobs and installs call the backup function, not `Backup.bat`; helpers 3_QA
+  and 4 also call `Install_Release.bat --check`; no helper has an Appendix A entry; section 1's BAT-and-Python
+  pairing is stale); **F02** stage 2 runs the release's own program and reader on the tree's `.venv` Python, so a
+  root shortcut keeps the dependency on a release and a self-contained tree command must say where its receiver and
+  reader come from (S7 v0.7 r5 sections 2, 3, 5; RAT-167; REQ-18, REQ-25; RAT-168); **F03** the exact directions
+  (data: PROD to DEV or QA, QA to DEV only; software: PROD to QA; both: PROD to QA or PROD; no data-only copy into
+  PROD); **F04** keep the bare `--check` usable with no healthy tree, and its exit 0 does not establish accepted
+  pairs; **F05** discoverability of tasks, not only BATs; editing `code_identity.py` or `research_job.py` changes
+  the engine fingerprint and can mean a full rebuild, even for presentation; **F06** the W3 lines are similar, not
+  identical; REQ-10 and REQ-15 require each fact, its remedy and the repeat at the end; W3 covers other cases too.
+- **Claude's check:** F02 and F03 confirmed in the code (`installer/start_programs.py hand_over`: the same start
+  program from the same unpacked release, run by the tree's `.venv` Python; `installer/copying.py ALLOWED`). Turn
+  1's section 2 was wrong to say a data copy started from a tree would be checked by "that tree's own software",
+  and imprecise on the directions. All six findings accepted for turn 2.
+- **The owner (23:08):** "after this I think r-052 starting with drafting an agreed data model." The order: R-051's
+  turn 2 on Fable from midday 22 December, then R-052 (a data model for a new tool is design work: on Fable too).
+- Next numbers: EX_334 (Claude's); entry 1343; RAT-192; task T053.

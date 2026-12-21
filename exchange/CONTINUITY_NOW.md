@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 21 December 2026, 23:15 (entries 1116 to 1341: seven families released on 14 December; E_73 and
+**Last updated:** 21 December 2026, 23:20 (entries 1116 to 1342: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -125,8 +125,8 @@ over from H-1 v107 at entry 1181).
   (entry 1336); the new reviewer inducted (entry 1338) and its code review PASS for both families (`0cb4e39f`,
   entry 1338). Your DEV run exactly as predicted (entry 1339): 106 methods; Powerball 804 forecasts, 802 scores;
   Oz Lotto 378 and 376. Released into QA and the 3900X PROD, as predicted (entry 1340); the i5's PROD under way.
-  R-051 turn 1, the factual inventory (on Opus, entry 1341), for the reviewer; turn 2 with options on Fable from
-  midday 22 December.** **Parked: R-052** (a throw-away database of
+  R-051 turn 1, the factual inventory (on Opus, entry 1341); the reviewer's facts F01 to F06 accepted (entry
+  1342); turn 2 with options on Fable from midday 22 December; then R-052, starting with an agreed data model.** **Parked: R-052** (a throw-away database of
   the results and choosing the current "best" 3 methods; living notes
   `exchange/R052_Results_Database_Notes.md`). **Also open, on your word: R-051, the
   joint assessment of commands that are hard to find** (entry 1292; `Copy_From_Backup` first; the W3 notice
