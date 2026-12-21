@@ -28528,3 +28528,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   methods' forecasts, for its own draws (a tree through Powerball 1596 and Oz Lotto 1713 writes the same 804 and 802,
   378 and 376; QA, through Powerball 1595, writes 802 and 800 for Powerball).
 - Next numbers: EX_334 (Claude's); entry 1340; RAT-192; task T053.
+
+## 1340. RAT-191 released into QA and the 3900X PROD, as predicted; the i5's PROD under way (21 December 2026, 22:55)
+
+- **The owner's word** (his release after the DEV run; his log, pasted at 22:49): `RELEASE_3900X_20261221_221916`
+  (made 22:19:16 after his flags commit `d59029c4`; 106 methods named, 106 with their software; Claude checked the ZIP
+  he sent: its 502 `src` files byte for byte DEV's, only DEV's `IN_PLACE_SINCE` markers left out, the manual DEV's).
+  Both installs: the engine the same, one infrastructure file replaced, E_029/FIRST_OUT_V1 and E_030/EXIT_LINK_V1
+  added; backups before; the tree's own job without fetching; exit code 0, clean.
+  - **QA** (`G:`; Powerball through 1595, Oz Lotto 1713): **Powerball 802 forecasts, 800 scores; Oz Lotto 378 and
+    376, as predicted** (entry 1339). Backups `QA_3900X_20261221_222247_before_install.zip` and
+    `..._222653_after_job.zip`.
+  - **The 3900X PROD** (`G:`; through 1596 and 1713): **804 and 802; 378 and 376, as predicted.** Backups
+    `PROD_3900X_20261221_224156_before_install.zip` and `..._224614_after_job.zip`. The owner then ran
+    `Run_Research.bat --no-update` there: nothing owed (0 written in both games), and the studies: E_68 LEFT AS IS in
+    both games, its readings unchanged, no band reached.
+- **Waiting:** the i5's PROD (helper 3, under way). Then all four trees at 106 methods in 40 families.
+- **Next (the owner, 22:49): R-051**, the joint assessment of commands that are hard to find. Design work: by his
+  rule, Claude flags Fable and waits for his word.
+- Next numbers: EX_334 (Claude's); entry 1341; RAT-192; task T053.
