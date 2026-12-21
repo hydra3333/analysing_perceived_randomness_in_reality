@@ -92,10 +92,12 @@ same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_P
   chart question; four variants (each number a point in a disk, turned each draw by one rotation and moved by the
   disk's own moves, at memory scales 26 and 52; the fading linear control at 52; and what Mobius 52 holds beyond
   the control), released on 17 December 2026.
-- **E_029 and E_030, the exit order (RAT-191, 20 December 2026):** RAT-187's B; two families on the drawn-order view
-  as E_031: E_029 `FIRST_OUT_V1` (is any ball a favourite to leave first? its accumulated first-out excess) and E_030
-  `EXIT_LINK_V1` (does where one ball left change another ball's next chance? a slope for each ordered pair, from the
-  order alone); both routes exact; built in DEV, for the reviewer's code review. DEV holds 106 methods in 40 families.
+- **E_029 and E_030, the exit order (RAT-191, 20 December 2026):** RAT-187's B; two families on the drawn-order view as
+  E_031: E_029 `FIRST_OUT_V1` (is any ball a favourite to leave first? its accumulated first-out excess) and E_030
+  `EXIT_LINK_V1` (does where one ball left change another ball's next chance? a slope for each ordered pair, learnt from
+  the first ball's exit weights and whether the second is in the next draw; a ball's score adds up each other last-draw
+  ball's slope times its exit weight); both routes exact; built in DEV, code review PASS (21 December 2026). DEV holds
+  106 methods in 40 families.
 
 ## The settings file, and how a tree knows which tree it is
 

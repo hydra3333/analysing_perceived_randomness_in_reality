@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 21 December 2026, 11:40 (entries 1116 to 1337: seven families released on 14 December; E_73 and
+**Last updated:** 21 December 2026, 12:05 (entries 1116 to 1338: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -122,8 +122,9 @@ over from H-1 v107 at entry 1181).
   `doc/Predictive_Randomness_E29_E30_Method_Specification_v0_3.md`. RAT-187 B complete. H-1 v123 written; your
   build GO given (entry 1334): E_029 and E_030 built in DEV (`6c157d6c`, entry 1335; 356 tests OK), for the
   reviewer's code review; then the DEV run and any release, each on your word.** **The reviewer's chat ended
-  (entry 1336): a new reviewer to be inducted from H-2 v126 with its blurb version a (entry 1337), then given
-  the code review request.** **Parked: R-052** (a throw-away database of
+  (entry 1336); the new reviewer inducted (entry 1338) and its code review PASS for both families (`0cb4e39f`,
+  entry 1338). Next: your GO for the DEV run (`Run_Research.bat --no-update`; predicted Powerball 804 forecasts,
+  802 scores; Oz Lotto 378 and 376).** **Parked: R-052** (a throw-away database of
   the results and choosing the current "best" 3 methods; living notes
   `exchange/R052_Results_Database_Notes.md`). **Also open, on your word: R-051, the
   joint assessment of commands that are hard to find** (entry 1292; `Copy_From_Backup` first; the W3 notice

@@ -20,7 +20,8 @@ MODULES = ['test_research_method_E_029', 'test_research_method_E_030', 'test_res
 
 
 def main():
-    """Run the named modules once and print the counts."""
+    """Run the named modules once and print the counts; returns 0 if every test passed, else 1 (the exit code, since
+    21 December 2026, after the reviewer's note that it did not carry a failure)."""
     tree, temporary = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
     temporary.mkdir(parents=True, exist_ok=True)
     os.environ['TMP'] = os.environ['TEMP'] = os.environ['TMPDIR'] = str(temporary)
@@ -35,7 +36,8 @@ def main():
           f'SKIPPED {len(result.skipped)}; {time.monotonic() - started:.0f} s')
     for test, why in result.skipped:
         print(f'SKIPPED: {test.id()}: {why}')
+    return 0 if result.wasSuccessful() else 1
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

@@ -28476,3 +28476,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   reviewer's v126 blurb word for word (newer than v125's, which it supersedes), then the news since H-2 v126 (the
   paste of 11:30). The reviewer's own file is unchanged.
 - Next numbers: EX_334 (Claude's); entry 1338; RAT-192; task T053.
+
+## 1338. RAT-191's build: the reviewer's PASS; its clarifications made; the DEV run next (21 December 2026, 12:05)
+
+- **The new reviewer's induction** (11:39 to 11:42): H-2 v126 with its blurb version a (entry 1337; the owner added
+  his usual opening lines in `85bda48d`); seven induction questions from Claude, all answered right from H-2 v126,
+  the repository and the decision log.
+- **The reviewer's code review: PASS for both families** (`exchange/ChatGPT_RAT191_E29_E30_Build_Review_20261221.md`
+  with its evidence `exchange/CHATGPT_WEB_TOOLS/e29_e30/`, commit `0cb4e39f`): an independent exact oracle (55
+  invented histories, 41,998 links and 1,276 scores a family, exact agreement); the four digests match; all 31
+  planted faults discriminate, their mechanisms traced; Claude's runner rerun unmodified under Python 3.12.16 (356
+  counted, 355 passed, the 3900X-only skip); discovery 106 variants in 40 families, none refused; engine identity
+  excludes the two method folders. Coding practices met in substance; template impact NONE; the assessed test scope
+  sufficient; no Windows rerun; no correction cycle. Recommends the owner's GO for the DEV run.
+- **Claude's reading of it:** right throughout. Its finding 5 (non-blocking) is right: the manual's item 19 said the
+  contrast "reads nothing the drawn count reads" (better: its expected score is nought for any fixed history of
+  sets); item 20 and the README read as if slopes were summed alone, and "from the order alone" left out the next
+  draws' numbers. Its note that the runner did not carry a failure into its exit code is right, and so is its note
+  that the E_029 test named for "the drawn count not weighted by k" removes k from the first-out term.
+- **Done (this commit):** the manual's items 19 and 20 and the README's paragraph reworded as the reviewer suggests
+  (root files only: no method's files or fingerprint change); the E_029 test renamed
+  `test_the_first_out_count_not_weighted_by_k_is_caught`; the runner now exits 1 on any failure. Rerun: 356 tests,
+  0 failures, 1 skip, exit 0 (`run_tests_e29_e30_output_20261221.txt`). The E_030 manifest's description keeps its
+  shorthand (the reviewer requested no manifest change; a change would alter the method's fingerprint).
+- **The DEV run, predicted** (on unchanged data through Powerball 1596 and Oz Lotto 1713, with `--no-update`): each
+  new variant forecasts every target with 52 earlier draws and the next draw. Powerball: 453 draws (1144 to 1596), so
+  402 forecasts and 401 scores a variant, **804 forecasts and 802 scores**; Oz Lotto: 240 draws (1474 to 1713), so
+  189 and 188 a variant, **378 forecasts and 376 scores**. The same arithmetic matches E_077's run of entry 1266
+  (Powerball 4 x 349 with 452 draws; Oz Lotto 4 x 137). The reports are remade (the methods changed); E_68 LEFT AS
+  IS for both games (no new draw).
+- **Next:** the owner's GO for the DEV run (recommended by both AIs); then the release, on his word.
+- Next numbers: EX_334 (Claude's); entry 1339; RAT-192; task T053.

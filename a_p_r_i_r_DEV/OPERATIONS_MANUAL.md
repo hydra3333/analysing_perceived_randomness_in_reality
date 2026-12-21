@@ -1538,16 +1538,16 @@ specification in `doc\` defines it exactly.
     1. `E_028/SUMMARY_SUM_B3_V1` - the summary: the total of the numbers. Needs 52.
     2. `E_028/SUMMARY_EDGE_B3_V1` - how far the numbers lie from the middle of the range. Needs 52.
     3. `E_028/SUMMARY_ODD_B3_V1` - how many numbers are odd. Needs 52.
-19. **E_29 Physical Draw Position Preferences (the first-out contrast; RAT-191):** is any ball a favourite to leave
-    the machine first? k times each ball's first-out count less its drawn count (each label's accumulated first-out
-    excess); under fair orders it reads nothing the drawn count reads. Silent on the Powerball (one ball has no
-    order).
+19. **E_29 Physical Draw Position Preferences (the first-out contrast; RAT-191):** is any ball a favourite to leave the
+    machine first? k times each ball's first-out count less its drawn count (each label's accumulated first-out excess).
+    Under fair orders its expected score is nought for any fixed history of sets. Silent on the Powerball (one ball has
+    no order).
     1. `E_029/FIRST_OUT_V1` - the first-out contrast over every earlier draw. Needs 52.
-20. **E_30 Draw-Order Transition Signatures (the cross-number exit link; RAT-191):** does where one ball left the
-    last draw change another ball's chance in the next? For each ordered pair, the slope of the second ball's next
-    appearance on the first ball's exit weight 2p - (k + 1) (-6 for the first of seven out, +6 for the last),
-    learnt over the first ball's earlier appearances; summed over the last draw's balls. Both routes exact; silent
-    on the Powerball.
+20. **E_30 Draw-Order Transition Signatures (the cross-number exit link; RAT-191):** does where one ball left the last
+    draw change another ball's chance in the next? For each ordered pair, a slope learnt over the first ball's earlier
+    appearances: how its exit weight 2p - (k + 1) (-6 for the first of seven out, +6 for the last) went with the second
+    ball's being in the next draw. A ball's score: for each other ball of the last draw, its learnt slope times its exit
+    weight there, added up. Both routes exact; silent on the Powerball.
     1. `E_030/EXIT_LINK_V1` - the linear exit weight, unshrunk slopes. Needs 52.
 21. **E_31 Plackett-Luce Sequential Selection (the order carried forward):** does the position a ball came out in say
     anything about the next draw? Each exit position's rate of being drawn next, as its excess over all the classified

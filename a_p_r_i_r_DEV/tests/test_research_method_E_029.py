@@ -524,7 +524,7 @@ class PlantedFaultsInTheCalculationAreCaught(unittest.TestCase):
     def test_the_first_out_count_without_the_drawn_count_is_caught(self):
         self.caught(('Fraction(width * first[number] - drawn[number])', 'Fraction(width * first[number])'))
 
-    def test_the_drawn_count_not_weighted_by_k_is_caught(self):
+    def test_the_first_out_count_not_weighted_by_k_is_caught(self):
         self.caught(('Fraction(width * first[number] - drawn[number])', 'Fraction(first[number] - drawn[number])'))
 
     def test_the_second_route_reading_the_second_exit_is_caught(self):
