@@ -28507,3 +28507,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   IS for both games (no new draw).
 - **Next:** the owner's GO for the DEV run (recommended by both AIs); then the release, on his word.
 - Next numbers: EX_334 (Claude's); entry 1339; RAT-192; task T053.
+
+## 1339. RAT-191: the owner's DEV run of E_029 and E_030, exactly as predicted (21 December 2026, 21:50)
+
+- **The owner's GO (18:48) and run** (his log, pasted at 21:47): `git pull` to `375bb9c3`; backup
+  `DEV_3900X_20261221_184902_on_demand.zip`; `Run_Research.bat --no-update` (19:00 to 19:16); 10 of 10 workers
+  verified on their planned cores. Both new variants "not in the last record: worked as usual" in both games;
+  **106 methods in the tree**. **Powerball: 804 forecasts, 802 scores; Oz Lotto: 378 and 376: exactly as predicted**
+  (entry 1338). No failure or refusal. The methods' own time: Powerball 11.9 s (E_030 9.6 s for 402 calls, mean
+  0.024 s; E_029 2.3 s), Oz Lotto 4.3 s. Reports held were stale (the methods changed) and were remade: 13,113 and
+  5,263 report files (17 December: 13,084 and 5,265; since then Powerball has one more draw, and RAT-188 moved E_68's
+  two files a game out of the reports into the studies). Prevailing OV-1: Powerball draws 1592 to 1596, numerical
+  lower bound 1.336636809066; Oz Lotto 1709 to 1713, 1.000262468747; reference line 40 not reached in either.
+  Backup after the job: `DEV_3900X_20261221_190822_after_job.zip`.
+- **The studies:** E_68 LEFT AS IS in both games (stored ledger version 5, read 6, the results' SHA-256 the same, the
+  same draw range, identical CSV); its readings unchanged (Powerball forward -0.105 bits over 3 draws, past -12.684;
+  Oz Lotto forward 0.061 over 2, past -4.472); no band reached. **Accepted.**
+- **Next:** the release of E_029 and E_030 (with the manual's and README's lines) into QA and both PRODs, on the
+  owner's word, by his helpers as for E_077 (entry 1268). Each tree's next research job computes only the two new
+  methods' forecasts, for its own draws (a tree through Powerball 1596 and Oz Lotto 1713 writes the same 804 and 802,
+  378 and 376; QA, through Powerball 1595, writes 802 and 800 for Powerball).
+- Next numbers: EX_334 (Claude's); entry 1340; RAT-192; task T053.
