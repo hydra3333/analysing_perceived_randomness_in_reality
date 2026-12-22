@@ -29593,3 +29593,57 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Still waiting for the owner's go:** Claude's answers to the reviewer's B1 to B8 and the revision of both
   papers, on Fable (entry 1387). Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1389; RAT-193; task T053.
+
+## 1389. R-052 stage 3: Claude's response to the joint review; both papers revised to v0.3 (23 Dec 2026)
+
+- **The owner's "go" (03:33), on Fable.** Claude answered the reviewer's joint review (`d5dec404`) finding by finding:
+  `exchange/Claude_R052_Stage_3_Response_To_Joint_Review_20261223.md`. **All of B1 to B8 are answered, nearly all
+  accepted; none changes the architecture and none reopens an owner decision.** Both papers are revised together,
+  each built from v0.2 by named replacements:
+  - paper A, `exchange/Claude_R052_Stage_3_Model_And_Loader_Design_v0_3_20261223.md`;
+  - paper B, `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_3_20261223.md`.
+- **Claude's own errors, named in the response:** "inspection only" for Oz Lotto's supplementary numbers, against
+  RAT-192, the same narrowing corrected once before (B1); a check of a CSV's rows against the same CSV, which a
+  whole track missing would pass (B2); WORST's order unstated: it is taken from the back in reverse (B3); the
+  field-report generator lost a second reference on one field (B4); paper B had four comparisons at opening and
+  paper A five (B5); "`INSTALLED.json` is not changed, in form or content" (its content changes with every release;
+  the form and reader do not); and "`enter_tree` checks the Python running" (it does not: the command program
+  does, and the database's programs will make the same check).
+- **The model, sketch v0.2** (`exchange/CLAUDE_WEB_TOOLS/r052/model_sketch_v0_2.sql`, committed at `205d5b1f`): 38
+  STRICT tables, 8 views, 378 fields, 38 enforced references. New tables: `variant_game`, `report_inventory`,
+  `report_setting`, `report_endpoint`, `supplied_object`. New views: `v_draw_sorted`, `v_forecast_number_hit`,
+  `v_ticket_number_hit`, `v_track_division_wins`, `v_results_version_unmatched`; `v_target_coverage` now gives every
+  variant a row at every draw in seven states. The file opens with the header block the owner asked for.
+- **Generated, so that they cannot differ from the SQL:** the diagrams, references and keys
+  (`exchange/Claude_R052_Stage_3_DMD_v0_2_20261223.md`, by `make_dmd.py`) and the field report
+  (`exchange/Claude_R052_Stage_3_Field_Report_v0_2_20261223.md`, by `make_field_report_v0_2.py`), from the sketch and
+  `dictionary_seed_v0_2.py`, which gives every field its origin, source and meaning.
+- **Executed (scripts and outputs committed; invented rows; Linux, SQLite 3.53.1, Python 3.13):**
+  `check_model_sketch_v0_2.py`, every line yes: the names, the dictionary complete both ways, the views on planted
+  rows, fifteen refusals each for its expected cause, his planted objects told from the supplied ones. **Its
+  first runs found two real faults of the sketch, both corrected:** a CHECK that a loaded report is current and
+  valid passed when either was unknown; and a table keyed by one whole number took an empty key and gave it a
+  number (such tables are now WITHOUT ROWID). `list_report_headings.py`: the reporting part's own column lists
+  for both games (615, 216 and 32 headings for Powerball; 466, 122 and 32 for Oz Lotto), none repeated, no two
+  fields the same but for case. `check_sql_practices.py` on the sketch v0.2 as well as v0.1 (it now takes the
+  sketch's name; with none its output is as before).
+- **The loader, in paper A:** coverage section 6 cited as the authority; the roster made by the loader first; a
+  rule for each ranking CSV by draw and kind (7.2A), with the expected keys worked out independently from the
+  roster and each method's first target, currency by `reporting/inventory.staleness`, and held, pending, present,
+  current, valid and loaded kept apart.
+- **Delivery and working, in paper B:** the route unchanged and now supported by the reviewer's own reading; one
+  list of supplied files for everything; `--readonly`; a file of SQL run all or nothing; no database made by a
+  mistyped name; saving back from memory made exact; the 75% of RAM check written in (entry 1384); the SQL
+  header and four practices written in (entries 1386, 1388); what a tree backup cannot promise of a database
+  being written; a check that the loader fits the reporting part after a copy of software.
+- **Weighed and changed, not simply taken (the response, section 4):** unit, emptiness and domain are given where
+  not plain, not as seven columns for every field; "single access" in memory is a check at the moment of saving,
+  not a lock; the RAM check falls back to the RAM Windows reports as usable before declining.
+- **Three small choices added for the owner, each with a recommendation:** F1 a ranking CSV that is absent, stale
+  or faulty is left out with its reason and the rest loaded; F2 `DB_QUERY.bat` may change the database unless
+  told `--readonly`; F3 saving back from memory never overwrites a file changed meanwhile.
+- **Not executed:** anything on Windows or in a tree; the Mermaid text was not rendered; no load of a real file;
+  no timing, size or memory.
+- **Next:** the reviewer's focused recheck, on the owner's "blurb now"; then his ratification of the two papers
+  together, with his formal decision on the installer change and his answers to D1 to D9, E1 to E9, F1 to F3.
+- Next numbers: EX_334 (Claude's); entry 1390; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.

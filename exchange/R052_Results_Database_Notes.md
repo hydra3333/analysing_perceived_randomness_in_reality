@@ -834,3 +834,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 03:28: the reviewer's CONDITIONAL PASS on both v0.2 papers relayed (B1 to B8); H-2 v134;
   the 3900X PROD's reports complete, as relayed (entry 1387).
 - 23 December 2026, 03:33: the owner's yes to the four SQL practices; for paper B's revision (entry 1388).
+- 23 December 2026, 03:55: the response to the joint review and both papers v0.3; the sketch v0.2, with its
+  generated diagrams and field report (entry 1389). The current papers are the `v0_3` files.

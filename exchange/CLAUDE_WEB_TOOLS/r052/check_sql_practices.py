@@ -13,14 +13,15 @@ What it shows, each as yes or NO:
   9. Python can switch off SQLite's acceptance of double-quoted strings on a connection, and then a misspelt
      quoted name is an error;
  10. the longest names, against the 30 characters some guides ask for (a limit of other databases, not SQLite's).
-Run:  python -I -B exchange/CLAUDE_WEB_TOOLS/r052/check_sql_practices.py
+Run:  python -I -B exchange/CLAUDE_WEB_TOOLS/r052/check_sql_practices.py [model_sketch_v0_2.sql]
 """
 import re
 import sqlite3
 import sys
 from pathlib import Path
 
-SKETCH = Path(__file__).resolve().parent / 'model_sketch_v0_1.sql'
+# The sketch read: v0.1 unless another of the sketches beside this file is named on the command line.
+SKETCH = Path(__file__).resolve().parent / (sys.argv[1] if len(sys.argv) > 1 else 'model_sketch_v0_1.sql')
 KEYWORDS = set("""
 ABORT ACTION ADD AFTER ALL ALTER ALWAYS ANALYZE AND AS ASC ATTACH AUTOINCREMENT BEFORE BEGIN BETWEEN BY
 CASCADE CASE CAST CHECK COLLATE COLUMN COMMIT CONFLICT CONSTRAINT CREATE CROSS CURRENT CURRENT_DATE
@@ -60,7 +61,8 @@ def main() -> int:
     names = [name for _, name, _ in objects]
     for _, name, _ in objects:
         names += [row[1] for row in database.execute(f'PRAGMA table_info({name})')]
-    print(f'SQLite {sqlite3.sqlite_version}; the sketch: {len(objects)} tables and views, {len(names)} names in all')
+    label = SKETCH.name if len(sys.argv) > 1 else 'the sketch'
+    print(f'SQLite {sqlite3.sqlite_version}; {label}: {len(objects)} tables and views, {len(names)} names in all')
 
     clash = sorted(name for name in names if name.upper() in KEYWORDS)
     show(f'1. no name is an SQLite keyword{": " + ", ".join(clash) if clash else ""}', not clash)
