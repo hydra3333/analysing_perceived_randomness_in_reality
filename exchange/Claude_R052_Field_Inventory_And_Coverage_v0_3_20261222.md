@@ -233,9 +233,11 @@ this coverage; **(e)** presentation only.
   - the mean frozen place of the numbers drawn, for each barrel: (b), from the stored ranking;
   - the mean mid-rank of the numbers drawn, for each barrel: (b), from the stored scores and their ties;
   - **MR10's and MR10.BOTTOM's gain at the draw, and luck's expectation of each "from the method's own ties": (c).**
-    These four figures a draw are worked out only by the reviewed reporting code, and are written only to this
-    sheet (RAT-92 decided "no CSV of them"). **Choice 5 is about them.** Their totals through each endpoint are IN,
-    in the methods CSV (MR10 and MR10.BOTTOM: observed and expected a draw, excess, probabilities, Z).
+    The reviewed reporting code works these four figures out for every scored draw at every report run
+    (`reporting/method_table.py`, `barrel_draw`), to make the methods table's totals. Only the workbook writes them
+    out draw by draw (RAT-92 decided "no CSV of them"). **Choice 5 is about them.** Their totals through each
+    endpoint are IN, in the methods CSV (MR10 and MR10.BOTTOM: observed and expected a draw, excess,
+    probabilities, Z).
 - **The Numbers sheet (RAT-80):** the actual numbers, each method's two tickets, the matches, the division, the
   next forecast and the statuses are all (a) or (b), **provided choice 4a is yes**. If 4a is no, the three
   supplementary numbers and which number matched one are (d).
@@ -355,10 +357,20 @@ game, the layout of the `DB` folder, how a database is built, and every name.
    looking and ticket checking only; or match counts and divisions only (v0.2's position).
 5. **4b. The workbook is not read; the views of section 3 are supplied?** **Yes (recommended).**
 6. **5. MR10's and MR10.BOTTOM's gain and luck, draw by draw (section 3, class (c)): wanted as reviewed values?**
-   **Yes (recommended), with the means left to the design.** The candidates: the loader asks the reviewed reporting
-   code for them; or it reads the two Draw detail sheets of the latest workbook, which hold every scored draw; or
-   a later reviewed change has the reports write those two sheets as CSVs as well. If no: their totals through
-   each endpoint are still IN, and the draw-by-draw figures are not held.
+   **Yes (recommended). The recommended means, M-1: the loader calls the reporting part's own reviewed code** for
+   each scored draw's figures and puts them straight into the database. The code is used, not copied, so nothing
+   is duplicated and the figures are the workbook's own by construction. The same call gives every row of both
+   Draw detail sheets, so their other columns (the running totals above luck, the mean mid-rank, the mean frozen
+   place, D) can come as reviewed values as well, in place of section 3's views for them. The alternatives:
+   - M-1b, the same call written first to a CSV in the database's area and loaded from there (the owner's
+     thought): one more file, and a figure that can be looked at before it is loaded;
+   - M-2, read the Draw detail sheets of the latest workbook: needs a spreadsheet reader the trees do not have,
+     and a workbook that is present and current;
+   - M-3, have the reports write those sheets as CSVs too: a change to the reporting part that reverses RAT-92's
+     decision and makes every report again once;
+   - M-4, work the figures out afresh in the loader or in SQL: the calculation would then exist twice. Not
+     recommended.
+   If no: the totals through each endpoint are still IN, and the draw-by-draw figures are not held.
 7. **A reporting failure does not stop a game's science being loaded (section 6)?** **Yes (recommended).**
 
 ## 8. Sizes
@@ -377,7 +389,8 @@ rows for Powerball. Column counts are widths, not numbers of independent tests. 
 - The roster is taken from the installed record in QA and PROD, and from the declarations in DEV.
 - The workbook is classed sheet by sheet; v0.2 named three figures and called the rest duplicates.
 - Views (derived, labelled) are part of what is supplied; v0.2 left derivations to chance.
-- MR10's draw-by-draw gains and luck are a new choice (5): reviewed values held nowhere but the workbook.
+- MR10's draw-by-draw gains and luck are a new choice (5): reviewed values written out nowhere but the workbook.
+- For them the loader would call the reporting part's reviewed code (M-1): the facility then depends on it.
 - H1 is paired with a way to complete the history (`Run_Reports.bat ALL`, his GO); v0.2 only showed the gaps.
 - The studies' reports are deferred, no longer excluded for a reason that has gone.
 - A reporting failure no longer blocks loading a game's science: a narrow change to the position v0.4.

@@ -165,4 +165,71 @@ by itself: a rule about forecasting inputs was read as a rule about the database
 the last one's exclusions. The guard he has asked for is the right remedy, and section 5 is Claude's first use of
 it.
 
+## 10. Addendum, 22 December 2026, 20:50: MR10's draw-by-draw figures, and R-052-DMD (entry 1364)
+
+### 10.1 The owner's question on MR10, and Claude's recommendation to the reviewer
+
+**The owner (20:16):** "I suppose that means it is only ever calculated during workbook creation which seems a tad
+odd ? ... if so is the loader able to work it out and pop it into a local csv to load into the DB or perhaps insert
+it directly into the DB (although that potentially means duplicated code) ?"
+
+**The fact, corrected.** It is not calculated only for the workbook. `reporting/method_table.py` works out every
+scored draw's figures for every method at every report run (`MethodHistory`, `barrel_draw`: the mid-rank total, the
+frozen place total, MR10's and MR10.BOTTOM's gain with its fair mean and variance, and D), and keeps them as running
+totals for the methods CSV. Only the workbook writes the draw-by-draw rows out (`draw_detail.method_values`). So the
+figures exist in every run; they are just not put in a file the loader could read.
+
+**The calculation itself is short:** a number's weight is 1 / log2(1 + r) of its mid-rank r (from the bottom for
+MR10.BOTTOM); a draw's gain is the sum of the weights of the numbers drawn; luck is the count drawn times the mean
+weight. But it rests on the engine's own grouping of equal scores and on floating-point sums, so a second copy of
+it could differ from the reviewed one in a tie or in the last digit.
+
+**Options (v0.3 section 7, item 6):**
+- **M-1 (recommended): the loader calls the reporting part's reviewed code** and inserts the rows directly. Used,
+  not copied: no duplicated code, and the workbook's own figures by construction. It needs the game's records as the
+  reporting part reads them (`report_inputs.load_game`), which the loader is likely to use for acceptance anyway.
+  The cost is a dependency: the facility calls named functions of the reporting part, so a test must fail if they
+  change, and a change to the reporting part becomes a reason to rebuild the database (it is already one of the
+  four markers, through the report inventory's "made from").
+- **M-1b: the same call, written to a CSV in the database's area, then loaded.** The owner's thought. One more file;
+  a figure he can look at before it is loaded; one uniform way of loading. Sound, and a matter of taste at design.
+- **M-2: read the latest workbook's Draw detail sheets.** The trees can write a workbook but have nothing to read
+  one. Not recommended.
+- **M-3: have the reports write those sheets as CSVs too.** It reverses RAT-92's "no CSV of them", changes the
+  reporting part (his rule of 14 December) and makes every report again once. The fallback if M-1 proves awkward.
+- **M-4: work it out afresh in the loader or SQL.** Duplicated code. Not recommended.
+
+**A simplification M-1 brings.** The same call returns every row of both Draw detail sheets. So the running totals
+above luck, the mean mid-rank, the mean frozen place and D can be loaded as reviewed values too, and v0.3's views
+for those four are then not needed. Fewer definitions to write and to check against the workbook.
+
+**One rule to state if M-1 is adopted:** the facility may call the reporting part's and the engine's reviewed code,
+read-only; it never copies it; and nothing of them ever calls the facility (C7).
+
+### 10.2 R-052-DMD (`exchange/ChatGPT_R052_DMD_Design_Requirement_20261222.md`, `0554e627`)
+
+**Accepted in full,** as a stage 3 requirement on the model and loader paper: a predominantly 3NF model with
+reasoned, recorded departures; a Crow's Foot diagram with keys, cardinality and optionality at both ends, the
+joining fields named at both ends, identifying and non-identifying links told apart, and views shown apart from
+tables; a compact field report for every supplied table, view and field, with more words where a field is
+obscure; all kept consistent with the SQL. It is in the living notes (section 0.10) and the roadmap (stages 3
+and 4). It applies to supplied structures only.
+
+**Three notes for the design, none a commitment:**
+- **3NF and the ranking CSVs.** A track's row at an endpoint repeats the same parts (observed, expected, the tail
+  probabilities, the Z bounds) for each of 28 measures. The 3NF shape is one row for each track, endpoint and
+  measure, with the parts as its columns, and a small table of the measures themselves (what each is, its
+  direction, whether it is tested). That table is also where the DMD's "particular attention to statistical
+  measures" naturally sits. The wide form can then be a supplied view. Whether to store wide, long or both is the
+  model paper's first real decision.
+- **The diagram without installing anything.** A text diagram kept beside the SQL can be drawn in Crow's Foot
+  notation by GitHub itself (Mermaid's entity-relationship form: minimum and maximum at both ends, solid and dashed
+  lines for identifying and non-identifying links, key markers on fields, a label on each link for the joining
+  fields). To be tried against the requirement at design; a drawing made in the cloud workspace and committed as a
+  picture is the alternative.
+- **The field report from the database itself.** SQLite can list every table, field, key and foreign key. If each
+  field's meaning, unit and source are kept in a small dictionary table loaded from the same SQL files, the field
+  report is a query's output, it cannot drift from the structure, the owner can query it, and one test finds a
+  field with no entry. An option to examine, as the requirement says; no extra tool.
+
 END.

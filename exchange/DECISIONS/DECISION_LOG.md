@@ -29031,3 +29031,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused review and its v0.4 amendments; then the owner's inspection of the list and his
   seven choices; then the count on his GO. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1364; RAT-192; task T053.
+
+## 1364. R-052: the owner's requirement R-052-DMD; MR10's draw-by-draw figures and the loader (22 Dec 2026)
+
+- **R-052-DMD** (`exchange/ChatGPT_R052_DMD_Design_Requirement_20261222.md`, `0554e627`; the owner with the reviewer):
+  a predominantly 3NF model with reasoned selective denormalisation; a Crow's Foot entity relationship diagram
+  showing keys, cardinality and optionality at both ends, the joining fields at both ends, composite pairings,
+  identifying and non-identifying relationships, and views apart from tables; a separate compact field report for
+  every supplied table, view, field and computed field, short for plain fields and fuller for obscure ones, with
+  particular care for measures and rankings; all kept consistent with the SQL; supplied structures only. A stage 3
+  requirement elaborating R1, R4 and R5; no new stage or approval. **Claude accepts it in full**; it is in the
+  living notes (section 0.10) and the roadmap (stages 3 and 4).
+- **The owner (20:16), on MR10's draw-by-draw gains:** "I suppose that means it is only ever calculated during
+  workbook creation which seems a tad odd ? ... is the loader able to work it out and pop it into a local csv to
+  load into the DB or perhaps insert it directly into the DB (although that potentially means duplicated code) ?"
+- **Claude, on Fable 5.2 (a static reading of `reporting/method_table.py` and `draw_detail.py`):** it is calculated
+  at every report run, for every scored draw (`MethodHistory`, `barrel_draw`), to make the methods table's totals;
+  only the workbook writes the rows out. **Recommended to the reviewer, M-1:** the loader calls the reporting
+  part's reviewed code and inserts the rows directly: used, not copied, so no duplicated code. The same call
+  gives every row of both Draw detail sheets, so the running totals above luck, the mean mid-rank, the mean frozen
+  place and D can be reviewed values as well, in place of views. Alternatives: M-1b the same call through a CSV
+  (the owner's thought); M-2 read the workbook (no reader in the trees); M-3 have the reports write those sheets as
+  CSVs (reverses RAT-92; a change to shared code); M-4 work it out afresh (duplicated code; not recommended).
+- **Done:** the coverage list v0.3 amended in place (section 3's fact; section 7 item 6; its differences), since
+  the reviewer has not yet been sent it; section 10 added to Claude's turn 7 response, with three notes on the DMD
+  for design time (the ranking CSVs' 3NF shape; a text diagram that GitHub draws; a dictionary table that makes
+  the field report a query).
+- Next numbers: EX_334 (Claude's); entry 1365; RAT-192; task T053.

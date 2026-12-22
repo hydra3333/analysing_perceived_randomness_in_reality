@@ -486,8 +486,11 @@ nothing is authorised by being listed. The model column is Claude's planning not
     transition, the file-form and rulebook lines, backups, Git in DEV.
   One database a game is an option to assess, not a decision. A scratch experiment, if a question cannot be settled
   on paper, needs its own authority.
-- **4. Build and review in DEV.** The facility with his versioned SQL, settings, prefixes, NULL conventions, the
-  diagram and the short dictionary; any installer and delivery change; the manual; the examples; tests on invented
+  **The model paper meets R-052-DMD (section 0.10):** a predominantly 3NF model, its Crow's Foot diagram and its
+  compact field report, presented together with the source mapping.
+- **4. Build and review in DEV.** The facility with his versioned SQL, settings, prefixes, NULL conventions, and
+  the diagram and field report of R-052-DMD reconciled with the SQL as built;
+  any installer and delivery change; the manual; the examples; tests on invented
   data (the questions behind O2 to O5; C7's isolation; a failed build leaving the last good one; report-only
   changes; old records and backups; his personal files surviving an upgrade). The reviewer reviews the whole
   change before any trial or release. Nothing checks or monitors his own analyses.
@@ -507,6 +510,50 @@ nothing is authorised by being listed. The model column is Claude's planning not
 
 **Agreed between the AIs:** the count stays a separate small stage; the two design papers go together with the model
 leading.
+
+### 0.10 R-052-DMD: a predominantly 3NF model, a Crow's Foot diagram and a compact field report (entry 1364)
+
+The owner's design requirement, worked out with the reviewer on 22 December 2026 and recorded in
+`exchange/ChatGPT_R052_DMD_Design_Requirement_20261222.md` (`0554e627`). It elaborates R1, R4 and R5 of the position,
+belongs to stage 3's model and loader paper, and adds no stage or approval. The name is a reference within R-052.
+The owner knows relational modelling, ERDs and DMD field reports of the 1980s and 1990s.
+
+- **The model:** predominantly third normal form. What one row means and its candidate keys are stated. Selective
+  denormalisation is allowed where it is justified; each deliberate departure says briefly what is repeated or
+  combined, why it helps, which value is the authority and how the load keeps the two consistent. No register of
+  exceptions.
+- **The diagram (ERD or DMD), in Crow's Foot notation with a small legend:**
+  - tables with their primary keys, foreign keys, every part of a composite key in order, and relevant alternate
+    keys;
+  - the minimum and maximum at both ends of every relationship;
+  - the joining fields named at both ends, with the pairings of a composite link made explicit, and several links
+    to one table told apart by their roles;
+  - identifying and non-identifying relationships told apart;
+  - supplied views shown apart from tables, with their sources; logical joins told apart from enforced foreign
+    keys;
+  - kept uncluttered: field lists go in the report; an overview and detail diagrams if the model needs them.
+- **The compact field report,** for every supplied table, view, field and computed field:
+  - close vertical spacing; about one short row for a plain field; more words where a field is esoteric,
+    ambiguous or deceptively familiar (a forecast score against an outcome score; a frozen place against a tied
+    mid-rank; division zero against an unscored ticket);
+  - for a table or view: name, prefix, purpose, what one row means, keys, relationships, and for a view its
+    sources, joins, selection and aggregation, and where a join can multiply counts;
+  - for a field: exact name, type, key role, what it refers to, whether it can be NULL; domain, range, units,
+    constraints, and what zero, NULL or a source's placeholder means; its meaning in plain words; its source or
+    derivation;
+  - for measures and rankings: the population compared, the denominator, which direction is better, the window in
+    draws, ties and bounds.
+- **Consistency:** the model, diagrams, report, source mapping and SQL are presented together at stage 3 and
+  reconciled with the SQL as built at stage 4. Generating them from the SQL or from shared metadata is an option to
+  examine; no tool is mandated.
+- **The test:** the owner can follow a composite join from either end, tell how many rows can match, read a measure
+  and its missing values, and trace it to its source, without reverse-engineering the Python or SQL.
+- **Scope:** the supplied structures only. The owner's own research tables and free work area are unrestricted.
+
+**Claude's notes for the design (turn 7, section 10.2; none a commitment):** the ranking CSVs' natural 3NF shape is
+one row for each track, endpoint and measure, with a small table of the measures; GitHub can draw a Crow's Foot
+diagram from text kept beside the SQL; the field report could be the output of a query on a small dictionary
+table inside the database.
 
 ## 1. The owner's idea, in his words
 
@@ -676,3 +723,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 22 December 2026, 19:50: RESUMED; the inventory v0.2; the draft roadmap in 0.9; section 5 (entry 1362).
 - 22 December 2026, 20:30: the coverage list v0.3; the roadmap's revision 2 (0.9); the standing direction
   against unintended narrowing (section 5) (entry 1363).
+- 22 December 2026, 20:50: R-052-DMD in section 0.10 and in the roadmap's stages 3 and 4 (entry 1364).
