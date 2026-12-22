@@ -26,7 +26,7 @@ SHA-256 `d7b0c83301cb758ef5c90c69d54142280d3d37daa9883968963b682ea6170856`.
 - **C3, silent miscounts.** `held` and `pending` must be lists of whole numbers, each once, checked before a set is
   made; `methods` a list of methods; a first target and `reported_to` whole numbers or null; `complete` true or
   false. Only the fields used are checked, and a damaged file's own words are not printed. A span of more than
-  10,000 draws is refused before anything is walked. A ranking file is counted only under the reports' exact
+  10,000 draws is refused before it is expanded. A ranking file is counted only under the reports' exact
   spelling (`d` and the draw as five ASCII digits at least, the same in the folder and the name); any other name is
   listed under "NAMES NOT RECOGNISED" and counts nowhere. With one spelling recognised, two names cannot stand for
   one draw and kind, so no size can be replaced.

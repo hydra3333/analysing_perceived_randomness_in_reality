@@ -29254,3 +29254,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `exchange/CONTINUITY_NOW.md`.
 - **Next:** the reviewer's focused recheck; then the owner's GO to run the count in DEV. No run is authorised.
 - Next numbers: EX_334 (Claude's); entry 1376; RAT-193; task T053.
+
+## 1376. R-052 stage 2: the count script passed; the owner asked for his GO; H-2 v133 recorded (22 Dec 2026)
+
+- **The reviewer** (`exchange/ChatGPT_R052_Stage_2_Count_Focused_Recheck_20261222.md`, `4132acf6`; a static review):
+  **PASS** on the script as committed at `a29ccf4a`. C1 to C3 closed; C4 and C5 accepted. The owner may be asked for
+  his GO to run it in DEV: start idle, start no other command during it, discard the result if anything overlaps.
+- **Its notes, none needing a change now:** the over-long span is checked before it is expanded, though the rankings
+  folder has by then been listed (Claude's response said "before anything is walked": corrected there); some special
+  Windows reparse points may be resolved by Python before they can be seen, so no universal detection is promised; if
+  the planted-fault program is used again, a fault should count as caught only when the suite finished and a named
+  test failed.
+- **For reading the count at stage 3:** file presence, inventory coverage, eligibility, validity and freshness stay
+  distinct. Missing CSVs do not by themselves justify reducing the agreed coverage. No automatic `Run_Reports.bat
+  ALL`.
+- **H-2 v133** recorded as the reviewer's handover in force (`29d7065c`, blurb `aa1d5e22`), in
+  `exchange/CONTINUITY_NOW.md`.
+- **The owner is asked for his GO** to run the count in DEV on the 3900X. Until he gives it, no run is authorised.
+  Claude on Opus 5.6.
+- Next numbers: EX_334 (Claude's); entry 1377; RAT-193; task T053.

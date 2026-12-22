@@ -748,7 +748,8 @@ the joint discussion when R-052 is taken up.
 **Stage 1 of the roadmap (section 0.9) is DONE.** The owner said yes to every recommendation on the coverage list v0.5
 (entry 1373, RAT-192), choice 6 on the basis that its figures are stored in the database. **Next, stage 2: the
 count.** The script is written, reviewed and corrected (entries 1374 and
-1375, `exchange/CLAUDE_WEB_TOOLS/r052/count_ranking_csvs.py`); the reviewer rechecks it; it runs in DEV only on his GO.
+1375, `exchange/CLAUDE_WEB_TOOLS/r052/count_ranking_csvs.py`); the reviewer has passed it (1376);
+it runs in DEV only on his GO.
 It compares the files with the inventory; it cannot say which draws should have a CSV.
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended

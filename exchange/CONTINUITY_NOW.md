@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 22 December 2026, 22:58 (entries 1116 to 1375: seven families released on 14 December; E_73 and
+**Last updated:** 22 December 2026, 23:53 (entries 1116 to 1376: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -147,8 +147,8 @@ over from H-1 v107 at entry 1181).
   `exchange/Claude_R052_DMD_Companion_Keys_And_Tall_View_20261222.md`. **Your
   standing direction to both AIs (entry 1363): guard against unintended narrowing.** **Stage 1 is DONE: you
   said yes to all (entry 1373, RAT-192). NEXT, stage 2: the
-  count script is written and corrected after review (entries 1374, 1375); the reviewer's recheck, then your
-  GO to run it in DEV.** Nothing is authorised.
+  count script is written and has passed review (entries 1374 to 1376); your GO
+  to run it in DEV.** Nothing is authorised.
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -228,11 +228,11 @@ over from H-1 v107 at entry 1181).
   (SHA-256 `08f204ee5efb6089d89737dd659b1cc23747885fc204619c4529c57c1d9bd158`) and its blurb beside it
   (SHA-256 `5e755574161fe36da1b05e0ff33b9ce1cb1ca22a07598a65b94826380482e22b`).
   H-1 v124 (entry 1358) and earlier are history.
-- **For the reviewer: H-2 v132, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1375; commit `8763618d`, blurb `a67aa3f0`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v132_20261222.md`
-  (SHA-256 `fdd64faa226edff0e47a3ab03cb5e22ddd95bd01e07e1c94a47e7b7594a518bc`) and its blurb beside it
-  (SHA-256 `892cce6d3284ba99c37c1b466c98070f2d90e9352981218545a991d20f55c0af`). H-2 v131 and earlier
+- **For the reviewer: H-2 v133, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1376; commit `29d7065c`, blurb `aa1d5e22`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v133_20261222.md`
+  (SHA-256 `488ab0ccff15e1be9a0ed7aaddd8df6be26141860e078b3c12aeae2017ec3502`) and its blurb beside it
+  (SHA-256 `4dd0fec120bd566d8519fbb154b447635469abdbdddf81515bf497a15db0c699`). H-2 v132 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
