@@ -216,7 +216,7 @@ obscure; all kept consistent with the SQL. It is in the living notes (section 0.
 and 4). It applies to supplied structures only.
 
 **Three notes for the design, none a commitment:**
-- **3NF and the ranking CSVs. WITHDRAWN at 21:10 (entry 1365); kept as history.** The owner showed that the values
+- **3NF and the ranking CSVs. WITHDRAWN at 21:03 (entry 1365); kept as history.** The owner showed that the values
   belong to the key draw + method + type, so one row for each key is already normalised. Read instead
   `exchange/Claude_R052_DMD_Companion_Keys_And_Tall_View_20261222.md`. The withdrawn note:
   a track's row at an endpoint repeats the same parts (observed, expected, the tail

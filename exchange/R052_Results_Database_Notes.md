@@ -554,13 +554,16 @@ The owner knows relational modelling, ERDs and DMD field reports of the 1980s an
 diagram from text kept beside the SQL; the field report could be the output of a query on a small dictionary
 table inside the database.
 
-**The ranking values (entry 1365; `exchange/Claude_R052_DMD_Companion_Keys_And_Tall_View_20261222.md`, with an
-example):**
-- stored as one row for each game + draw + method + type (TOP or WORST), the measures and rankings as columns; this
-  is properly normalised;
-- rankings named `xxx_RANKING_yyy` (the owner's rule), read as what is ranked, then by what, for him to confirm;
-- a supplied **tall view** gives the same values with one row for each measure, for questions across measures;
-- the values of one draw alone and the running result as at a draw are in separate tables.
+**The ranking values: a worked example only (entries 1365 and 1366;
+`exchange/Claude_R052_DMD_Companion_Keys_And_Tall_View_20261222.md`).** Names, keys, tables and views all stay open for
+stage 3 and the owner's agreement. Claude's recommendations to it:
+- one row for each game + draw + method + type (TOP or WORST), the measures and rankings as columns;
+- a supplied **tall view** of the same values, one row for each measure, for questions across measures (the owner,
+  on seeing the example: "that is good !");
+- the values of one draw alone and the running result as at a draw in separate tables.
+
+**Ranking names, not settled:** the owner has in mind the table's acronym, then `_RANKING_`, then the thing (21:08);
+the reviewer is asked what was agreed and for its proposal.
 
 ## 1. The owner's idea, in his words
 
@@ -731,4 +734,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 22 December 2026, 20:30: the coverage list v0.3; the roadmap's revision 2 (0.9); the standing direction
   against unintended narrowing (section 5) (entry 1363).
 - 22 December 2026, 20:50: R-052-DMD in section 0.10 and in the roadmap's stages 3 and 4 (entry 1364).
-- 22 December 2026, 21:10: 0.10: the ranking values' key, the ranking names and the tall view (entry 1365).
+- 22 December 2026, 21:03: 0.10: the ranking values' key, the ranking names and the tall view (entry 1365).
+- 22 December 2026, 21:10: 0.10: the example settles nothing; the ranking pattern corrected, open (entry 1366).

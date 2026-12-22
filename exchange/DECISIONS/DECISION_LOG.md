@@ -29074,3 +29074,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `exchange/CLAUDE_WEB_TOOLS/r052/` (`tall_view_example`). The notes' section 0.10 is corrected.
 - Claude on Opus 5.6. No design, count or build is authorised. The reviewer has not yet been sent the turn 7 papers.
 - Next numbers: EX_334 (Claude's); entry 1366; RAT-192; task T053.
+
+## 1366. R-052: the ranking names are not settled; the example settles nothing (22 Dec 2026)
+
+- **The owner (21:08), on Claude's reading of `xxx_RANKING_yyy`:** "not what I thought, more like tablenameacronum (as
+  agreed with reviewer, ask reviewer about it) _RANKING_thing and that is not settled." Claude's reading in entry 1365
+  is withdrawn. The table acronym at the front of every field was already in the position (v0.4).
+- **The reviewer (`556091f1`)** links Claude's example from R-052-DMD as an example only: names, keys, and stored and
+  view forms stay open for stage 3 and the owner's agreement. Claude agrees; entry 1365's "direction" is to be read
+  as Claude's recommendation, with the owner's liking of the tall view.
+- **Done:** the companion paper, its script and output, and the notes' section 0.10 corrected. Claude adds one
+  qualification for the reviewer: Z and the logs follow from other columns, so storing them is strictly a selective
+  denormalisation.
+- **The owner asked for the reviewer's blurb now.** It asks for the focused review of the coverage list v0.3, the turn
+  7 response, the roadmap and the companion paper, and for the reviewer's account of the naming pattern.
+- Claude on Opus 5.6. Nothing is authorised. Next numbers: EX_334 (Claude's); entry 1367; RAT-192; task T053.

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 22 December 2026, 21:10 (entries 1116 to 1365: seven families released on 14 December; E_73 and
+**Last updated:** 22 December 2026, 21:10 (entries 1116 to 1366: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -136,7 +136,7 @@ over from H-1 v107 at entry 1181).
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
   its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v124 written.**
   **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.** (H-1 v124 still names it as next: this
-  note and the decision log are later.) **R-052 is RESUMED (entries 1362 to 1365; the ranking values' key and tall view:
+  note and the decision log are later.) **R-052 is RESUMED (entries 1362 to 1366; a worked example, settling nothing:
   `exchange/Claude_R052_DMD_Companion_Keys_And_Tall_View_20261222.md`):** the one coverage list
   (`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_3_20261222.md`: what you would have, what not and why,
   what can be derived; seven choices, among them the Oz Lotto supplementary numbers IN) and the roadmap
