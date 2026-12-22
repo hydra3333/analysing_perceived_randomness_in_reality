@@ -29349,3 +29349,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   key; a report's file-level facts leave the wide row for a table of their own.
 - **Next:** paper B (delivery into each tree), then the reviewer's review of both, on the owner's "blurb now".
 - Next numbers: EX_334 (Claude's); entry 1380; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.
+
+## 1380. R-052 stage 3, paper B written for review: delivery into each tree, and working in `DB` (23 Dec 2026)
+
+- **The second of stage 3's two linked papers,** for the reviewer's review with paper A (entry 1379) and then the
+  owner's: `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_1_20261223.md`. A proposal: nothing is built,
+  installed or run in any tree, and no name is settled.
+- **It proposes a change to shared software (the installer), so the owner's rule of 14 December applies:** a joint
+  assessment and his formal decision. The paper's section 6 is Claude's side of that assessment.
+- **Recommended route B (the position's P3): the facility is a part of its own in `DB`, outside `src`,** with a
+  record of its own (`records\INSTALLED_DB.json`). The installer and DEV's tools learn one more part; **no engine
+  file is edited,** so no forecast, score or report is made again in any tree, and `records\INSTALLED.json` keeps
+  its form, so every record and backup valid today stays valid (F4 met by making no transition).
+  - Route A (in the reporting part, P2): no installer change, but every change to the database software would
+    make every report stale. Route C (under `src`, P1): edits `code_identity.py` and `installed_record.py`, so
+    every tree makes everything again once and the record's form changes.
+  - **Read in the code, and what decided it:** the E_68 study's launcher and program already start outside the
+    command program, enter the tree, take its lock and check the installed software themselves; and DEV's
+    approval compares fingerprints key by key (`method_flags.installable_state`), so one more needs no engine edit.
+- **How the owner works (completing paper A's section 8), shown by execution:** his research database is the main
+  one and the checked database is attached read-only. Unprefixed names find the checked tables; his new tables
+  go to his file; every write to the checked database is refused by SQLite itself; a rebuild never touches his
+  file. **Two limits found by running it:** no foreign key works from his table to a checked table across two
+  files (with foreign keys on, SQLite then refuses every row), and a stored view of his cannot name a checked
+  table (a TEMP view can). In memory, the checked copy can be changed and is never saved; his database alone is
+  saved back. The whole-copy way (K-1) is kept.
+- **Executed (scripts and outputs committed):** `check_working_arrangement.py` and `check_gitignore_pattern.py`
+  under `exchange/CLAUDE_WEB_TOOLS/r052/`, on invented rows and names in temporary folders, Linux, SQLite 3.53.1,
+  Python 3.13. **Read, not executed:** every statement about the installer, the release, the backup and the copy
+  programs. **Not executed:** anything on Windows or in a tree; the SQLite shell; any timing, size or memory.
+- **Nine questions for the owner (E1 to E9), each with a recommendation and its alternative:** the route; DEV's
+  approval through the existing INFRA; the SQLite shell not shipped in the first version; backups carrying `DB`
+  whole, measured at the trial; a copy of software leaving `DB` alone; a build that would hold less stopping unless
+  he says `REPLACE`; the i5 joining the trial through a scratch copy with no installation; three lines for the
+  local runner's rulebook; the names. Its list of differences has ten lines.
+- **Stage 3's two papers are now both written.** Next: the reviewer's review of both, on the owner's "blurb now".
+- Next numbers: EX_334 (Claude's); entry 1381; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.

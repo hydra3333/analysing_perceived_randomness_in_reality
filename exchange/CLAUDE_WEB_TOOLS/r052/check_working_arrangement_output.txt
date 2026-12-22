@@ -1,0 +1,32 @@
+SQLite 3.53.1
+
+1 to 4. His database is main; the checked one is attached read-only.
+  a name with no prefix finds the checked table: 3 draws
+  his new table is in his own file: True; in the checked file: False
+  a write to the checked database, 'INSERT INTO draw VALUES (9999, 0)':
+    refused (attempt to write a readonly database)
+  a write to the checked database, 'DELETE FROM checked.draw':
+    refused (attempt to write a readonly database)
+  a write to the checked database, 'CREATE TABLE checked.sneak (a INTEGER)':
+    refused (attempt to write a readonly database)
+  a write to the checked database, 'DROP TABLE checked.draw':
+    refused (attempt to write a readonly database)
+  his table joined to the checked data: [(1145, 1, 'look again')]
+  a table of his with a foreign key to a checked table, given a draw that exists: refused (no such table: main.draw)
+    (SQLite looks for the parent in his own file only: no foreign key works across two files)
+  a stored view of his that names a checked table: refused (view my_view cannot reference objects in database checked)
+  a TEMP view that does the same: 3 rows (it lasts for the session; his own .sql file makes it again)
+
+5. In memory: the checked database copied in, his tables made there, his file alone saved.
+  the copy in memory holds 3 draws
+  a write to the copy in memory: NOT REFUSED
+    (the copy in memory can be changed; the checked file cannot, and no supplied tool saves the copy)
+  saved and opened again: 2 notes, 2 results; his file holds only ['my_note', 'my_result']
+
+6. The whole-copy way (K-1): everything in one file of his.
+  a stored view of his over the copied tables: made
+  his foreign key, given a draw that does not exist: refused (FOREIGN KEY constraint failed)
+
+The checked file has the same SHA-256 after all of this as before it: True
+
+WORKING ARRANGEMENT - END - as the paper says

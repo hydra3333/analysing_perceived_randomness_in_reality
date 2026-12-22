@@ -757,7 +757,11 @@ history with `Run_Reports.bat ALL` is the owner's later decision; Claude suggest
 loader, is written for review (entry 1379):** `exchange/Claude_R052_Stage_3_Model_And_Loader_Design_v0_1_20261223.md`,
 with its field report, and the model as SQL run in SQLite on invented rows (`exchange/CLAUDE_WEB_TOOLS/r052/`:
 `model_sketch_v0_1.sql`, `check_model_sketch.py` and its output). Nine questions for the owner, D1 to D9, each with a
-recommendation; no name is settled. **Next: paper B, delivery into each tree;** then the reviewer's review of both.
+recommendation; no name is settled. **Paper B, delivery into each tree and how the owner works in `DB`, is written
+too (entry 1380):** `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_1_20261223.md`: route B recommended
+(a part of its own in `DB`, the installer changed and the engine not), his research database as the main one with
+the checked one attached read-only, and nine questions, E1 to E9. **Next: the reviewer's review of both papers;**
+then the owner's ratification of the two together, with his formal decision on the installer change.
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -813,3 +817,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 00:12: stage 2 done, the owner's count in DEV; section 5 (entry 1377).
 - 23 December 2026, 00:13: the count in the 3900X PROD; section 5 (entry 1378).
 - 23 December 2026, 00:29: stage 3, paper A (the model and the loader) written for review; section 5 (entry 1379).
+- 23 December 2026, 00:39: stage 3, paper B (delivery, and working in `DB`) written for review; section 5 (entry 1380).

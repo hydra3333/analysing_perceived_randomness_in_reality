@@ -1,0 +1,24 @@
+The rules:
+  /DB/*
+  !/DB/system/
+  !/DB/examples/
+  !/DB/DB_BUILD.bat
+  !/DB/DB_QUERY.bat
+  !/DB/DB_README.md
+  __pycache__/
+Git would keep:
+  DB/DB_BUILD.bat
+  DB/DB_QUERY.bat
+  DB/DB_README.md
+  DB/examples/example_first_look.sql
+  DB/system/db_build.py
+  DB/system/model_POWERBALL_v1.sql
+Git ignores:
+  DB/DB_mine.bat
+  DB/my_query.sql
+  DB/my_research_POWERBALL.sqlite
+  DB/DB_POWERBALL.sqlite
+  DB/DB_POWERBALL_BUILD_REPORT.txt
+  DB/archived/old_idea.sql
+  DB/system/__pycache__/db_build.pyc
+IGNORE RULES - END - only the supplied files are kept
