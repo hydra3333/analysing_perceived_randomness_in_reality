@@ -7,7 +7,7 @@ methods. Updated in place by the Claude web chat as the idea develops; Git keeps
 by the owner on 22 December (entry 1347);** sections 1 to 4A are its history and notes. Nothing is installed, built
 or run, and nothing here is part of the living system.
 
-## 0. Objectives and what must be in place (21 and 22 December 2026; for the owner's decisions in 0.4)
+## 0. Objectives and what must be in place (21 and 22 December 2026; 0.6 is the structure now proposed)
 
 **The owner's objectives (23:30, his words):** "have a fully-filled-in consistent relational db "as at" a draw
 number which can be used for data mining and answering questions like
@@ -60,7 +60,7 @@ rest.
 |---|---|---|
 | **O1** compare fairly | (a) the current "best" 3 | "Three": three leaders or a group, both kept open* |
 | | | Like with like; every figure shows its draws and coverage |
-| | | Rankings at every draw the reports hold (R1, proposed) |
+| | | Rankings at every draw the reports hold (H1, proposed) |
 | **O2** relationships | (b) informing development | Every number's score and rank kept, not only TOP and WORST* |
 | | | Shared and unique picks between variants, at number level |
 | **O3** later draws | (a) the "best" 3, judged later | "As at" means today's versions looking back (decided)* |
@@ -207,6 +207,170 @@ the other table" (Claude's reading: 0.1's two tables stand as made; entry 1347).
   expected-key test (C). It does not re-run the engine's identity reconciliations, which would duplicate the
   engine's own checks. To be confirmed in the data model's discussion.
 
+### 0.6 Aims, objectives and requirements: the owner's structure, completed (proposed, 22 December 2026)
+
+**The owner's proposal (11:12, his words; only wrapped, and a tab shown as a space):**
+
+> Aims:
+> To enable the owner to investigate the behaviour and performance of forecasting methods, individually and
+> collectively, and use the resulting evidence to inform decisions about their development, evaluation and use.
+> Importantly, you should be able to investigate questions neither AI nor you have yet thought of, without repeatedly
+> assembling and reconciling hundreds of files.
+>
+> Objective - Purpose
+> O1. Data Mining Tool - design and implement an easily understandable and usable relational database and toolset to
+> facilitate answering existing/new/novel questions from the Owner and from AI
+> Requirements and within those actions/tasks/etc
+> R1 design database to be easily understandable and queryable
+> A1 implement agreed pragma and other "settings"
+> A2 human understandable names indicating content, for tables, views, fields, computed fields, using standard naming
+> conventions (fields start with an acronym_ denoting which table it belongs to)
+> A3 where reasonable, fields contain CONSTRAINT denoting range limits and NOT NULL if appropriate
+> A4 etc
+> R2 provide a toolset for queries the Owner and from AI and how to keep it up to date (eg cmd sql tool)
+> R3 provide examples of data mining and toolset use and queries for the owner and AI
+> R4 provide very brief documentation clarifying the database design
+> A1 list of tables and views with brief explanation of each meaning and example
+> A2 clarify on when NULL values ay exist (eg in views) and how to regard/treat them in queries
+> R5 provide, with agreed specs, a robust data validation and loader tool which identifies issues during loading and
+> acrts accordingly (eg aborts noisily upon agreed conditions with advice on how to fix the issues arising)
+> O2. Discovery - Help identify relationships, patterns, complementary behaviours, duplication, weaknesses and
+> opportunities for developing new methods or approaches or studies
+> Requirements/tasks/etc
+> O3. Predictive usefulness - Investigate whether historically observed behaviours provide useful information about
+> subsequent draws.
+> Requirements/tasks/etc
+> O4. Comparative performance - Establish which methods perform well or poorly, under what circumstances, over which
+> draws and with how much supporting evidence.
+> Requirements/tasks/etc
+> O5. Data quality and traceability - Establish what evidence exists, identify omissions and inconsistencies, and
+> trace findings back to their underlying records.
+> Requirements/tasks/etc
+
+He also classified his earlier items: (a) initial research application; (d) functional requirement; (e) deliverables;
+(f) fast queries a performance requirement, the in-memory clone a possible implementation technique; (g) a design
+deliverable; "fully filled-in and consistent" acceptance criteria; SQLite, STRICT tables and PRAGMAs technical choices;
+counting files and measuring sizes investigation tasks.
+
+**The working structure (Claude's completion; "+" marks Claude's additions, all for the reviewer and the owner).**
+
+**Aim.** As the owner wrote it: to let the owner investigate the behaviour and performance of forecasting methods,
+individually and collectively, and use the evidence to inform their development, evaluation and use, including
+questions not yet thought of, without repeatedly assembling and reconciling hundreds of files.
+
+**The first application ((a), an initial research application).** Which three variants, if any, merit consideration
+for the next draw of a game, and why. Three leaders or a group of three, both kept open (decided). It draws on O4 and
+O3, and on O2 for a group.
+
+**O1. Data mining tool.** Design and implement an easily understood, usable relational database and toolset that
+answer existing, new and novel questions from the owner and from AI.
+- **R1. A design that is easy to understand and to query.**
+  - A1 the agreed PRAGMAs and other settings (technical choices): foreign keys and recursive triggers on, STRICT
+    tables, the fast settings while loading only (3A).
+  - A2 human-understandable names for tables, views, fields and computed fields, by one naming convention: each field
+    begins with its table's short prefix (for example `drw_`).
+  - A3 constraints where reasonable: CHECK for ranges, NOT NULL where a value must exist, + a foreign key for every
+    reference.
+  - +A4 data types chosen with care: signed 64-bit integers, 8-byte doubles, text where an exact printed form must
+    survive (3A).
+  - +A5 one database a game (his draft rule; to be decided with the model).
+- **R2. Query tools for the owner and for AI, and how they are kept current ((d), a functional requirement).**
+  - +A1 the official `sqlite3` shell started by a launcher beside the database with its `-init` file; DB Browser for
+    SQLite; Python's `sqlite3`. All three give the same meanings.
+  - +A2 a route for AI's questions. Neither AI can reach a database on the owner's PC, and the local runner's rulebook
+    forbids it reading results. So AI writes a query file, the owner runs it with the launcher, and he pastes or
+    attaches the output.
+- **R3. Examples of mining and of the tools,** for the owner and AI: + including the first application and an "as at"
+  question (a choice for draw D+1 from the draws through D only).
+- **R4. Very brief documentation of the design ((e), deliverables).**
+  - A1 every table and view: what one row means, and an example.
+  - A2 when NULL can appear (outer joins, views, undefined report values) and how to treat it.
+  - +A3 the data model diagram, kept current with the SQL files.
+  - +A4 the dictionary of report columns, from the reports' own column guides.
+  - + Its acceptance test: the owner can tell what a row means, what it joins to, what a blank signifies, which way is
+    favourable, and how many distinct draws lie under a figure.
+- **R5. A robust validating loader, to agreed specifications.**
+  - +A1 the loader specification ((g), a design deliverable): each table's rows and fields mapped to the source files.
+  - +A2 a game is accepted for loading only if its job ended clean (the job log) and its science identity exists and
+    agrees with the files (the reporting part's own comparison, reused).
+  - +A3 the expected-key test in both directions, uniqueness, every score's forecast digest, and every outcome against
+    the accepted draw.
+  - +A4 a load report that names each finding's kind (expected absence, recorded inability, missing required data,
+    contradiction, optional material unavailable) and where it is, and stops noisily on the agreed conditions with
+    advice on the fix.
+  - + Acceptance criteria, "fully filled-in and consistent": A2 and A3 pass, with no contradiction and no missing
+    required data.
+- **+R6. Build and lifetime (the owner's decisions).** Built from nothing, from versioned SQL files (old versions
+  archived) and one source backup ZIP. Kept for querying that draw and earlier; rebuilt at the next draw. A failed
+  build is never mistaken for a good one; the last good one is known by its endpoint.
+- **+R7. Speed ((f), a performance requirement).** Typical questions answer fast enough to explore interactively.
+  Measured on disk first; an in-memory copy is a possible technique, chosen by measurement.
+  - A1 the counting script (an investigation task): counts and file sizes from one backup ZIP.
+  - A2 a trial load measuring load time, size and query times (an investigation task, after the model).
+
+**O2. Discovery.** Help identify relationships, patterns, complementary behaviour, duplication, weaknesses and
+opportunities for new methods, approaches or studies.
+- +R8 every number's score and rank at every target, with TOP and WORST in their recorded order, so that variants'
+  picks can be compared number by number (shared and unique picks).
+- +R9 every variant's identity, description, version (fingerprint), games, minimum earlier draws and view.
+
+**O3. Predictive usefulness.** Investigate whether historically observed behaviour gives useful information about
+later draws.
+- +R10 "as at" (decided): every fact carries its draw number, and a question through draw D uses only facts through D:
+  the present versions' history looking back.
+- +R11 each forecast says whether its target's result was already on file when it was made.
+- +R12 the examples and guidance keep the evidence that forms a choice apart from the outcomes that judge it. A rule
+  devised after seeing the history stays exploratory; inverse effects and no difference are allowed for.
+
+**O4. Comparative performance.** Establish which methods perform well or poorly, under what circumstances, over which
+draws and with how much supporting evidence.
+- +R13 every outcome score of every scored forecast (matches and prize divisions).
+- +R14 the reviewed ranking figures at the draws the reports hold, with the reports' own coverage (H1, proposed).
+- +R15 every comparison can show its common draws, the draws left out, and why.
+
+**O5. Data quality and traceability.** Establish what evidence exists, identify omissions and inconsistencies, and trace
+findings back to their underlying records.
+- +R16 the build's identity: the source ZIP and its SHA-256, the tree and PC, each game's last draw N with its results
+  version, the job log's ending and the release.
+- +R17 every fact traceable to its file and line, by its keys and digests, with its provenance (results version, where
+  computed).
+- R5's checks serve O5 as well.
+
+**+Constraints (decided rules the design must keep).**
+- C1 Mode H is not in the database.
+- C2 The games are never pooled or aligned.
+- C3 The draw number is the only time axis: dates and write-times are left out (proposed).
+- C4 Read-only: nothing is ever written into a tree, and nothing flows back from the database.
+- C5 One source a build: never two trees mixed, never a live tree.
+- C6 The reviewed programs' figures remain the project's results. Anything worked out by a query is exploratory,
+  "suggestive", until a reviewed program produces it.
+
+**+Scope.** What is loaded and what is left out: the field inventory's list
+(`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_1_20261222.md`, section 2), once the owner chooses.
+
+**Where the owner's classified items sit:**
+
+| Item | His classification | Where in the structure |
+|---|---|---|
+| (a) choosing the best three methods | Initial research application | The first application (O4, O3, O2) |
+| (d) SQL and Python access | Functional requirement | O1 R2 |
+| (e) diagram and documentation | Deliverables | O1 R4 |
+| (f) fast queries | Performance requirement | O1 R7 |
+| (f) in-memory clone | Possible implementation technique | O1 R7, chosen by measurement |
+| (g) loader specification | Design deliverable | O1 R5 A1 |
+| Fully filled-in and consistent | Acceptance criteria | O1 R5 (acceptance); serves O5 |
+| SQLite, STRICT tables, PRAGMAs | Technical choices | O1 R1 A1 |
+| Counting files, measuring sizes | Investigation tasks | O1 R7 A1 and A2 |
+
+**Differences from what the owner decided or was shown before (one line each):**
+- The objectives are renumbered: the reviewer's O1 to O4 become O4, O2, O3 and O5, and the owner's new O1 is the tool.
+- The field inventory's options R1, R2 and R3 for historical rankings become H1, H2 and H3, so that R stays for
+  requirements.
+- The naming convention, with each field prefixed by its table's acronym, is the owner's new requirement.
+- Claude's additions: R6 and R7 restate the owner's own decisions and (f); R2 A2 (the route for AI's questions) is
+  new; the constraints restate decided rules, with C6 from the project's standing rule on "suggestive" findings.
+- When agreed, this section replaces 0.1's tables, which use the old numbering.
+
 ## 1. The owner's idea, in his words
 
 - 21:30: "querying (potentially throw-away perhaps all data reloaded after every run_research) a relational db and
@@ -333,8 +497,9 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-1. The field inventory with the in and out list: `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_1_20261222.md`
-   (entry 1348), for the reviewer, then the owner's choices in its section 6.
+1. With the reviewer: the structure of 0.6 (the owner's aims, objectives and requirements, Claude's completion),
+   and the field inventory with its in and out list
+   (`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_1_20261222.md`, entry 1348); then the owner's choices.
 2. Then a read-only counting script, run on the owner's PC against a backup ZIP, on his go.
 4. On Fable, after R-051's turn 2: the data model draft, from the owner's note (section 4A) and section 0, with its
    list of differences; then the reviewer; then the owner's decision.
@@ -355,3 +520,5 @@ the joint discussion when R-052 is taken up.
 - 22 December 2026: the field inventory and coverage v0.1 written; section 5 updated (entry 1348).
 - 22 December 2026, 10:45: 0.1's tables recast with the objectives as rows and everything fitted to them,
   the owner's layout (entry 1349).
+- 22 December 2026, 11:30: 0.6 added, the owner's structure of aims, objectives, requirements and tasks with
+  Claude's completion, for the reviewer; the inventory's options renamed H1 to H3 (entry 1350).

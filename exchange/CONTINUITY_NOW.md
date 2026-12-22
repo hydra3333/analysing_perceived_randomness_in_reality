@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 22 December 2026, 10:10 (entries 1116 to 1348: seven families released on 14 December; E_73 and
+**Last updated:** 22 December 2026, 11:30 (entries 1116 to 1350: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -128,8 +128,9 @@ over from H-1 v107 at entry 1181).
   1343): all four trees at 106 methods in 40 families; RAT-191 complete.
   R-051 turn 1, the factual inventory (on Opus, entry 1341); the reviewer's facts F01 to F06 accepted (entry
   1342); turn 2 with options on Fable from midday 22 December. R-052 started (entry 1344); the reviewer's aims
-  and evidence in its notes, section 0 decided (1345 to 1347); the field inventory and in/out list (1348) for the
-  reviewer, then your choices; the model on Fable
+  and evidence in its notes, section 0 decided (1345 to 1347); the field inventory and in/out list (1348) and
+  your structure of aims, objectives and requirements, completed in notes 0.6 (1350), for the reviewer, then
+  your choices; the model on Fable
   after R-051.** **Parked: R-052** (a throw-away database of
   the results and choosing the current "best" 3 methods; living notes
   `exchange/R052_Results_Database_Notes.md`). **Also open, on your word: R-051, the

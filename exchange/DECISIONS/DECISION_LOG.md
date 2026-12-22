@@ -28702,3 +28702,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   words and decisions and Claude's proposed exclusions, each attributed. The differences list gains one line for
   the field inventory's proposals.
 - Next numbers: EX_334 (Claude's); entry 1350; RAT-192; task T053.
+
+## 1350. R-052: the owner's structure of aims, objectives and requirements, completed for the reviewer (22 Dec 2026)
+
+- **The owner (11:12):** a structure "arising from very old knowledge": an aim; objectives O1 Data Mining Tool (with
+  requirements R1 to R5 and tasks), O2 Discovery, O3 Predictive usefulness, O4 Comparative performance, O5 Data quality
+  and traceability; and a classification of his earlier items (initial application, functional requirement,
+  deliverables, performance requirement, implementation technique, design deliverable, acceptance criteria,
+  technical choices, investigation tasks). He asked whether it is reasonable and complete, to be changed or extended
+  with the reviewer, and how the rest fits.
+- **Claude's reading:** reasonable, and an improvement: the earlier framing had research objectives but no objective
+  for the tool itself, so (d), (e), (g), the loader and the settings had no objective to belong to. The five
+  objectives look complete for what is known. What the structure lacked was around them, not in them: constraints
+  (the decided rules), scope (the inventory's list), build and lifetime, speed, and a route for AI's questions.
+- **Done:** `exchange/R052_Results_Database_Notes.md` 0.6 holds his proposal word for word, then the working structure
+  with Claude's additions marked: R6 build and lifetime, R7 speed, R2 A2 the route for AI's questions, requirements
+  R8 to R17 under O2 to O5 from the decided points and the inventory, constraints C1 to C6, scope, a table placing his
+  classified items, and a list of differences. The inventory's options for historical rankings are renamed H1 to H3
+  (paper, size script and its output), so that R stays for requirements.
+- **Next:** the reviewer's joint work on 0.6 and its check of the inventory (blurb when the owner asks); then the
+  owner's choices.
+- Next numbers: EX_334 (Claude's); entry 1351; RAT-192; task T053.

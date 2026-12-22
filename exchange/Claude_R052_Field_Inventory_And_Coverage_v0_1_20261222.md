@@ -1,7 +1,9 @@
 # R-052 field inventory and coverage: what is in and what is excluded (v0.1)
 
 The Claude web chat, 22 December 2026. For the reviewer's check, then the owner's informed choice before any design
-(his answer 3, entry 1347). Not a data model, and nothing here is built, installed or run.
+(his answer 3, entry 1347). Not a data model, and nothing here is built, installed or run. The options for
+historical rankings are named H1 to H3 (renamed from R1 to R3 on 22 December, entry 1350, so that R stays
+for requirements).
 
 **Basis.** A static reading of the living system's code at `d59029c4` (the last commit that changed
 `a_p_r_i_r_DEV/src`), and one executed script, `exchange/CLAUDE_WEB_TOOLS/r052/report_columns.py`, whose printed output
@@ -175,11 +177,11 @@ One header, then one TARGET line for each target from the first target upward. E
   - which draws are held depends on whether the reports were ever made for ALL draws in that tree. The counting
     script will say.
 
-- **R1 (recommended, subject to the count):** every held draw's three CSVs, every column, as found. The reviewed
+- **H1 (recommended, subject to the count):** every held draw's three CSVs, every column, as found. The reviewed
   figures at every draw, none recomputed; the largest option (section 4).
-- **R2:** the latest draw's CSVs only. The smallest; earlier rankings would be worked out by hand from the scores, as
+- **H2:** the latest draw's CSVs only. The smallest; earlier rankings would be worked out by hand from the scores, as
   exploratory, and could differ from the reports' own figures.
-- **R3:** every held draw, chosen columns only. Smaller than R1, but it needs a choice of measures now, before any
+- **H3:** every held draw, chosen columns only. Smaller than H1, but it needs a choice of measures now, before any
   study has asked.
 
 If some draws are not held and are wanted, filling them is an ordinary `Run_Reports.bat` ALL in that PROD, on the
@@ -198,11 +200,11 @@ output is `size_ceilings_output_20261222.txt` beside it):
 | Number entries (55 or 47 a forecast) | 2.65 million | 1.20 million |
 | SCORE lines | 48,018 | 25,440 |
 | OV-1 lines (two series) | 906 | 480 |
-| R1: track rows (212 a draw) x columns | 96,036 x 615 | 50,880 x 466 |
-| R1: method rows (106 a draw) x columns | 48,018 x 216 | 25,440 x 122 |
-| R1: hit-rate rows (212 x 14 or 11 a draw) | 1.34 million | 0.56 million |
+| H1: track rows (212 a draw) x columns | 96,036 x 615 | 50,880 x 466 |
+| H1: method rows (106 a draw) x columns | 48,018 x 216 | 25,440 x 122 |
+| H1: hit-rate rows (212 x 14 or 11 a draw) | 1.34 million | 0.56 million |
 
-R1's track table is the widest item. SQLite allows 2,000 columns a table by default, so 615 fit. Whether it is kept
+H1's track table is the widest item. SQLite allows 2,000 columns a table by default, so 615 fit. Whether it is kept
 wide or turned into rows of (draw, track, measure, value) is a data-model question.
 
 ## 5. The counting script (next, on the owner's go)
@@ -225,7 +227,7 @@ Measuring a trial load (load time, size on disk, query times) comes after the mo
 ## 6. Questions for the owner (with the recommendations)
 
 1. **Accept the in and out list of section 2** as R-052's coverage, each "out" with its reason? **Yes (recommended).**
-2. **Historical rankings:** R1, every held draw's three CSVs, as found, subject to the count? **R1 (recommended).**
+2. **Historical rankings:** H1, every held draw's three CSVs, as found, subject to the count? **H1 (recommended).**
 3. **Dates and times out:** the results' Date column, and the time each line was written? **Yes (recommended);** the
    before-or-after flag carries the meaning, and the draw number stays the only time axis.
 4. **Lists with no installed software out** of the first scope, counted and named in the load report? **Yes
@@ -239,7 +241,7 @@ Measuring a trial load (load time, size on disk, query times) comes after the mo
   for the number-level questions of O2.
 - His draft checked completeness by comparing inner and outer join counts; here a game is accepted by its job-log
   ending and its science identity, and the expected-key test (notes 0.3, C) finds holes.
-- "The report figures available" is read as every draw the source's reports hold, not only the latest (option R1).
+- "The report figures available" is read as every draw the source's reports hold, not only the latest (option H1).
 - Dates and times are left out, although his draft did not mention them.
 - Lists with no installed software are left out of the first scope.
 - The build reads a backup ZIP, never a live tree.
