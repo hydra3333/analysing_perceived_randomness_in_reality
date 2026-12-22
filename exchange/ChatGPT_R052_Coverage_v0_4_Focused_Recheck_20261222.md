@@ -1,10 +1,13 @@
 # R-052 | Focused recheck of coverage v0.4 and position amendment A-7
 
+**Update, 22 December 2026. PASS for coverage v0.5.** See section 6. Sections 3 and 4 below
+incorporate entry 1370. The original review of v0.4 is preserved at ebf957e3.
+
 ChatGPT reviewer, 22 December 2026. Static reading on main at 59975d74, entries 1367-1369,
 coverage v0.4 against v0.3, turn 8, the corrected companion, notes 0.9, 0.11 and 5, and the
 cited project source. Paths below are relative to a_p_r_i_r_DEV. No data, count, run or test.
 
-**CONDITIONAL PASS.** Ready for owner inspection. Two corrections before unqualified agreement
+**v0.4 verdict, superseded by section 6. CONDITIONAL PASS.** Ready for owner inspection. Two corrections before unqualified agreement
 on the affected choices. No new stage or broad rewrite. Revision 2 of the roadmap stands,
 including the second PC provision. Choice 3 and one database for each game are settled.
 
@@ -109,7 +112,10 @@ This replaces conflicting wording on choice 3 and database layout in position v0
 reviewer's amendment sheet at 9dc2ea3a, including A-6. The six remaining choices are proposals.
 
 > Each game has a separate database. Include only officially recognised variants present in
-> this tree, supporting that game and active and unretired for that game at build time. Keep
+> this tree that support the game and are active at build time. Retirement is one status
+> per variant in that tree. A valid I_AM_RETIRED file excludes the variant from both
+> databases regardless of the game-specific starting draws. An invalid or unreadable
+> retirement file is a validation fault. Keep
 > their legitimate present-version history. Exclude absent-software and retired records and
 > report rows, naming and counting omissions only in the validation report. No exclusion table.
 > Invalid declarations, unresolved eligibility and missing due records are faults.
@@ -118,8 +124,8 @@ reviewer's amendment sheet at 9dc2ea3a, including A-6. The six remaining choices
 > even where an old member has no individual rows in the database. R18 concerns included
 > variants, expected targets and availability. The full source still undergoes validation.
 
-**Operational qualification.** The owner decides inclusion game by game. The current retire
-command normally acts across games, with a different boundary for each. A missing game entry
+**Operational qualification.** REQ-13 (baseline v1.4 r1) and S5 section 0 distinguish a single
+retirement decision from its two starting draws. Game support is separate. A missing game entry
 in an existing retirement file is settled by the job, not evidence of active status
 (research/method_status.py:235-260, method_flags.py:203-231, research_job.py:461-475).
 No change to retirement commands is implied. A missing bookkeeping start is distinct from
@@ -136,14 +142,16 @@ sequence check reads only the first field.
 For all required draws through N expect exactly one valid result. A gap, duplicate or
 invalid result is a fault. N+1 has no result and can have forecasts. A recorded NO_FORECAST
 concerns one variant and says nothing about whether a draw occurred. Check expected versus
-actual keys independently of result rows. If a Boolean is useful, expose it on checked
-data without letting false disguise a gap. Do not infer N from a forecast or report.
+actual keys independently of result rows. The owner requires a stored, non-null Boolean
+has_drawn_results in the draw record. Set it at import, true through N and false at N+1.
+Constrain it to valid Boolean values. No view substitutes for it. Never infer N from a forecast
+or report.
 
 For stage 3 both reviewers of the model should give recommendations and brief reasons on
 the owner's remaining draft_data_model_thoughts. Cover draw number as a key, drawn and
 pending draw records, result separation and status, variant identity and descriptions,
 forecast keys including readout, barrel and label where applicable, outer-join NULLs and
-holes. No physical schema is settled. Keep the five-year estimate and disk/memory trial.
+holes. Other physical choices remain open. Keep the five-year estimate and disk/memory trial.
 
 ## 5. Six recommendations and differences for the owner
 
@@ -163,6 +171,42 @@ Changes for the owner since the previous review:
 - Include three fair variances under 6. Full historical shading summaries may be unavailable.
 - Keep draw gaps distinct from pending results. No new controls on personal work.
 
-Next: correct the one list and let the owner decide. Stage 2 still needs a separate GO.
+## 6. Confirmation of v0.5 at d5703c23 (entry 1370, 22 December 2026)
+
+**PASS. The owner can now make the six choices on coverage v0.5.** Static review of the
+revised inventory, turn 9, notes 0.11, 0.12 and 5, companion section 1, requirements and
+source. No operational data or execution. Both blockers closed. No further review round
+is needed for these choices.
+
+- B1 closed by sections 2.0, 2.7, 2.8 and 7. Keep foreign_lists_ignored validation-only.
+  Identity and inventory digests and included entries preserve provenance. OV-1 stays whole.
+- B2 closed by section 6. Require the latest local covering entry, independent science and
+  roster checks and no inference of copy order from draw number alone.
+- A-7 and the stored Boolean are confirmed above. Notes 0.12 cover the discussion starter.
+  Both AIs should give brief reasons in stage 3. Evaluate draw number as a key for both draw
+  and result records. Existing expected-key checks and the mandatory memory trial still stand.
+  The companion now states the complete 3NF condition. Names remain illustrative.
+
+**Three additions.** Accept the separate backup warning. The note has started and note only
+(src/research/research_job.py:1222-1239,1298-1302). Accept blocking both games on unresolved
+discovery refusal because the roster cannot be established (1250-1259). A supported-games
+declaration that validly excludes one game is different.
+
+Accept the shared lock and identity checks without extra machinery. Qualify turn 9 section 3.
+The lock excludes concurrent loads. It is not kept on every unsuccessful job return
+(installer/receiver.py:325-351). The identity is absent between removal and republication
+(research_job.py:457-458,991-998). An interruption can also precede removal for either game
+or follow republication before the job log is written (1291-1304). Neither the identity nor
+the old same-N log proves job order. Follow normal recovery if completion is known to be in doubt.
+
+**Minor wording only.** In inventory section 4 use "every statistical column" and replace
+"CALC, or not held" with "CALC under 6, otherwise D and both means as views, gains and
+variances unavailable draw by draw". Sections 3 and 7 already state the intended fallback.
+Notes 0.11 should point to v0.5. No change to scope.
+
+**Recommendations confirmed.** Yes to 1 as corrected, 2 subject to the count and B1 exception,
+4 with the research extension and forecasting boundary, 5 without workbook import, 6 with
+all three variances and M-1 preferred while keeping M-1b open, and 7 for an isolated reporting
+failure only. Choice 3 is settled. Stage 2 requires a separate owner GO.
 
 END.
