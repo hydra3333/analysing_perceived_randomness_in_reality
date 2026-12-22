@@ -762,7 +762,9 @@ too (entry 1380):** `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0
 (a part of its own in `DB`, the installer changed and the engine not), his research database as the main one with
 the checked one attached read-only, and nine questions, E1 to E9. **The owner's direction since (entry 1381):
 one database for each game with everything in it, his research saved within it; the two-file arrangement is not
-wanted. Next: his answer on each build making a new file, both papers to v0.2, the reviewer's review of both;** then
+wanted. His "yes" (entry 1382): each build makes a new file, never overwriting one, named
+`DB_<GAME>_d<last draw>_<yyyymmdd>_<hhmmssmmm>.sqlite`. Both papers are revised to v0.2 (same names, `v0_2`); the v0.1
+files are superseded. Next: the reviewer's review of both v0.2 papers;** then
 the owner's ratification of the two together, with his formal decision on the installer change.
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
@@ -821,3 +823,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 00:29: stage 3, paper A (the model and the loader) written for review; section 5 (entry 1379).
 - 23 December 2026, 00:39: stage 3, paper B (delivery, and working in `DB`) written for review; section 5 (entry 1380).
 - 23 December 2026, 02:50: the owner's direction: one database for each game, his research in it (entry 1381).
+- 23 December 2026, 03:00: a new file for each build (his "yes"); both stage 3 papers to v0.2 (entry 1382).

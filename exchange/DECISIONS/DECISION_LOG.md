@@ -29412,3 +29412,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Not executed:** anything on Windows, on a real database or with the SQLite shell; any size or timing.
 - **Next:** his answer on the new-file rule, then paper A v0.2 and paper B v0.2, then "blurb now".
 - Next numbers: EX_334 (Claude's); entry 1382; RAT-193; task T053. Nothing is authorised. Claude on Opus 5.6.
+
+## 1382. R-052 stage 3: the owner's "yes" on a new file for each build; both papers revised to v0.2 (23 Dec 2026)
+
+- **The owner's words (02:56),** to Claude's question whether each build should make a new file and never overwrite
+  one: "yes to each build makes new per-game DB files and never overwrites an existing ones using the draw number
+  like you said and perhaps a datetime string appended in the format we previously agreed eg like
+  yyyymmdd_hhmmsshhh ?" Claude said the project's backups and releases use `yyyymmdd_hhmmss`, and that no
+  millisecond form was found agreed in this project; his reply (02:57): "add millisecs please".
+- **So a built database is named `DB_<GAME>_d<last draw>_<yyyymmdd>_<hhmmssmmm>.sqlite`,** for example
+  `DB_POWERBALL_d1596_20261223_025612347.sqlite`: the PC's local time of the build, to the millisecond. The stamp
+  identifies a build; nothing is ordered, windowed or charted by it. Backups and releases keep their own form.
+- **He was glad of one point in particular:** that the tools tell which objects are his because the supplied
+  definition does not make them, so no naming rule is asked of him.
+- **Both stage 3 papers are revised to v0.2,** which replace v0.1 (entries 1379 and 1380; no one had reviewed them;
+  the v0.1 files stay in the repository):
+  - `exchange/Claude_R052_Stage_3_Model_And_Loader_Design_v0_2_20261223.md` (paper A): one database for each game
+    with his research in it (section 8 rewritten, D7 decided by him); a build never overwrites, replaces or
+    removes a database (sections 1 and 7.1); the build's stamp proposed as a field of the `build` row (D6,
+    for his decision); the four kinds of backing up; three consequences stated (he can change the project's
+    data too; a reviewed study uses a database as built; every database kept is a whole copy).
+  - `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_2_20261223.md` (paper B): the two-file arrangement
+    removed; the replacement step, the `REPLACE` word and the open-file check removed; a fifth command,
+    `DB_SAVE.bat` (SCHEMA, TABLE, ALL, MINE); commands take the database file he names and nothing picks one for
+    him (the new E6); backups carry every database kept, his research in it (E4, now weightier); the delivery
+    route (B, an installer change and no engine change) and the installed record are unchanged.
+- **This changes the reviewer's position at A-4** (no supplied tool writes to a checked database after it has
+  passed): by the owner's direction the tools write his work into the database he names. Both papers say so in
+  their lists of differences, for the reviewer.
+- **The model sketch and field report stay at v0.1;** the `build` row's stamp field is not in the sketch yet.
+- **Nothing new was executed for this entry;** the checks are those of entries 1379 to 1381.
+- **Next:** the reviewer's review of both v0.2 papers, on the owner's "blurb now"; H-1 is due an update first
+  (it ends at entry 1372).
+- Next numbers: EX_334 (Claude's); entry 1383; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.
