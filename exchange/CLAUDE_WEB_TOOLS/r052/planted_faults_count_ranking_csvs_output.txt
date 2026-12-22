@@ -1,0 +1,11 @@
+python -I -B exchange/CLAUDE_WEB_TOOLS/r052/planted_faults_count_ranking_csvs.py  (Python 3.13.18, Linux; DEV source at d59029c4)
+as expected: no fault planted: every test passed
+as expected: C2: failing to look at a path is taken as nothing being there: 1 test(s) failed: test_a_folder_that_cannot_be_looked_at_or_listed_is_never_counted_as_empty
+as expected: C2: a lock that cannot be looked at lets the count start: 1 test(s) failed: test_a_lock_that_cannot_be_looked_at_stops_the_count
+as expected: C2: a link or junction is no longer refused: 2 test(s) failed: test_a_link_is_refused_and_neither_followed_nor_passed_over, test_a_windows_junction_or_other_reparse_point_is_seen_as_redirected
+as expected: C3: a list of draws is no longer checked before it becomes a set: 1 test(s) failed: test_a_field_of_the_wrong_kind_is_refused_before_it_can_miscount
+as expected: C3: a span of any length is walked through: 1 test(s) failed: test_a_span_too_long_for_any_game_is_refused_at_once
+as expected: C3: a draw folder spelt another way is counted: 1 test(s) failed: test_only_the_exact_spelling_is_counted_and_other_names_are_shown
+as expected: C1: a reversed span is used as if it were a span: 1 test(s) failed: test_a_span_that_is_reversed_or_has_no_first_target_is_unavailable
+PLANTED FAULTS - END - every fault was caught
+exit code 0

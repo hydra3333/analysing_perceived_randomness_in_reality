@@ -1,0 +1,70 @@
+python -I -B exchange/CLAUDE_WEB_TOOLS/r052/test_count_ranking_csvs.py --sample  (Python 3.13.18, Linux; DEV source at d59029c4)
+(an invented tree: one methods CSV removed at Powerball 1155; a workbook alone at 1161)
+
+R-052 COUNT - START - <the invented tree> - reads names, sizes and each report inventory; writes nothing
+
+POWERBALL
+  the report inventory: draws held 11: 1150 to 1160
+    draws pending 0: none
+    reported_to: 1160; its "complete" flag: true
+  comparison span only (the earliest first target of any method, through reported_to): 1150 through 1160, 11 draws
+    (it does not say which draws qualified for a report, or which CSVs should exist)
+  tracks (TOP and WORST) (rank_..._d<draw>.csv): 11 files, 0.0 MB
+    draws with a file: 11: 1150 to 1160
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  whole methods (rank_..._d<draw>_methods.csv): 10 files, 0.0 MB
+    draws with a file: 10: 1150 to 1154, 1156 to 1160
+    in the comparison span, no file: 1: 1155
+    held by the inventory, no file: 1: 1155
+  hit rates (rank_..._d<draw>_hit_rates.csv): 11 files, 0.0 MB
+    draws with a file: 11: 1150 to 1160
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  draws with all three CSVs present and not empty: 10
+  draws held by the inventory with all three CSVs present and not empty (presence only): 10 of 11
+  draws with a workbook and none of the three CSVs: 1161
+  workbooks: 1 file, 0.0 MB; text reports: 0 files, 0.0 MB
+  forecast lists: 1 file, 0.0 MB
+  score lists: 1 file, 0.0 MB
+  OV-1 folder, every file in it: 1 file, 0.0 MB
+    (the lists are those of every variant with stored results, whether or not it would be loaded)
+
+OZLOTTO
+  the report inventory: draws held 3: 1480 to 1482
+    draws pending 0: none
+    reported_to: 1482; its "complete" flag: true
+  comparison span only (the earliest first target of any method, through reported_to): 1480 through 1482, 3 draws
+    (it does not say which draws qualified for a report, or which CSVs should exist)
+  tracks (TOP and WORST) (rank_..._d<draw>.csv): 3 files, 0.0 MB
+    draws with a file: 3: 1480 to 1482
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  whole methods (rank_..._d<draw>_methods.csv): 3 files, 0.0 MB
+    draws with a file: 3: 1480 to 1482
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  hit rates (rank_..._d<draw>_hit_rates.csv): 3 files, 0.0 MB
+    draws with a file: 3: 1480 to 1482
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  draws with all three CSVs present and not empty: 3
+  draws held by the inventory with all three CSVs present and not empty (presence only): 3 of 3
+  draws with a workbook and none of the three CSVs: none
+  workbooks: 0 files, 0.0 MB; text reports: 0 files, 0.0 MB
+  forecast lists: 1 file, 0.0 MB
+  score lists: 1 file, 0.0 MB
+  OV-1 folder, every file in it: 1 file, 0.0 MB
+    (the lists are those of every variant with stored results, whether or not it would be loaded)
+
+Not checked here: the actual scored endpoints, the CSV settings, and whether any file is current or valid.
+A file that is present is only that. An absent file is an observation, not an instruction to run anything.
+The sizes are those of the source files: they give neither row counts nor the size of a database or of its memory.
+If any command was started in this tree while the count ran, discard this count and run it again.
+R-052 COUNT - END - both games counted
+
+
+python -I -B -S exchange/CLAUDE_WEB_TOOLS/r052/count_ranking_csvs.py /nowhere/at/all ; exit code:
+R-052 COUNT - START - /nowhere/at/all - reads names, sizes and each report inventory; writes nothing
+REFUSED: /nowhere/at/all is not there. Give the folder of a tree that holds results.
+exit code 2

@@ -29234,3 +29234,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Windows, and not on any real tree. "Coding practices met."
 - **Next:** the reviewer reads it; then the owner's GO to run it in DEV. No run is authorised. Claude on Opus 5.6.
 - Next numbers: EX_334 (Claude's); entry 1375; RAT-193; task T053.
+
+## 1375. R-052 stage 2: the count script corrected after review; H-2 v132 recorded (22 Dec 2026)
+
+- **The reviewer** (`exchange/ChatGPT_R052_Stage_2_Count_Review_20261222.md`, `b5dca39b`; a static review): a
+  conditional pass, three corrections before the owner is asked for his GO. C1: the inventory cannot show which draws
+  should have CSVs, so "due" overclaims. C2: a path that cannot be looked at was taken as absent, a lock among them;
+  links and junctions were followed or skipped. C3: wrong containers, an over-long span and alias names could miscount
+  in silence. C4 and C5, not blocking: the tests, and one more figure.
+- **Claude, on Fable 5.2: all accepted.** The script corrected in place
+  (`exchange/CLAUDE_WEB_TOOLS/r052/count_ranking_csvs.py`,
+  SHA-256 `d7b0c83301cb758ef5c90c69d54142280d3d37daa9883968963b682ea6170856`); 24 tests; a planted-fault
+  run in which each of seven undone corrections makes a test fail; a sample of the output. All executed on invented
+  files only, on Linux, with their outputs committed beside them. Nothing was run on Windows or on a real tree. The
+  answer: `exchange/Claude_R052_Stage_2_Count_Response_20261222.md`. "Coding practices met."
+- **A correction to what the owner was told at 22:35:** the count cannot show "which draws should have" a CSV; it
+  compares the files with a span and with the draws the inventory holds, and says what it did not check.
+- **H-2 v132** recorded as the reviewer's handover in force (`8763618d`, blurb `a67aa3f0`), in
+  `exchange/CONTINUITY_NOW.md`.
+- **Next:** the reviewer's focused recheck; then the owner's GO to run the count in DEV. No run is authorised.
+- Next numbers: EX_334 (Claude's); entry 1376; RAT-193; task T053.

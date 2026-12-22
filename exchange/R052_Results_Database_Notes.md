@@ -747,8 +747,9 @@ the joint discussion when R-052 is taken up.
 
 **Stage 1 of the roadmap (section 0.9) is DONE.** The owner said yes to every recommendation on the coverage list v0.5
 (entry 1373, RAT-192), choice 6 on the basis that its figures are stored in the database. **Next, stage 2: the
-count.** The script is written and tested on invented files (entry 1374,
-`exchange/CLAUDE_WEB_TOOLS/r052/count_ranking_csvs.py`); the reviewer reads it; it runs in DEV only on his GO.
+count.** The script is written, reviewed and corrected (entries 1374 and
+1375, `exchange/CLAUDE_WEB_TOOLS/r052/count_ranking_csvs.py`); the reviewer rechecks it; it runs in DEV only on his GO.
+It compares the files with the inventory; it cannot say which draws should have a CSV.
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -800,3 +801,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 22 December 2026, 22:18: the reviewer's PASS on v0.5; section 5 (entry 1371).
 - 22 December 2026, 22:30: stage 1 done: the owner's yes to the coverage list v0.5 (entry 1373, RAT-192).
 - 22 December 2026, 22:36: the count script written; section 5 (entry 1374).
+- 22 December 2026, 22:58: the count script corrected after review; section 5 (entry 1375).
