@@ -28954,3 +28954,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   M-1, keep the newest release ZIP where it is not emptied; M-2, helper 4 says how to make a release. A-0 stands as
   the least; with M-1, or replaced by A-4, it answers the gap. For the reviewer, then the owner.
 - Next numbers: EX_334 (Claude's); entry 1361; RAT-192; task T053.
+
+## 1361. R-051 CLOSED by the owner: no longer needed (22 December 2026, 19:19)
+
+- **The owner:** "I think we skip it. if necessary I can manually restore the full tree from a backup and re-create the
+  venv and dependencies and then Bob's Your Uncle; for DEV I'd lose all my latest programming work so restoring
+  somehow form GIT would be better and somehow extracting data into the tree form a backup would have to be done
+  (there's a helper in delete_me for that ? I think we can call R051 no longer needed ?"
+- **Claude agrees; R-051 is closed.** The options paper (`exchange/Claude_R051_Options_Turn_2_20261222.md`) was not
+  reviewed or decided; its blurb is not to be sent. Nothing was built. No root command, A-4, index or change to the
+  W3 notices is owed. Three stale lines of the manual are put right when it is next changed for another reason.
+- **The routes that make it unnecessary (from the manual, 11.4, and DEV's `.gitignore`; not rehearsed):**
+  - QA or a PROD: unpack its backup into an empty folder of the tree's name, build `.venv`, then
+    `Run_Research.bat --no-update`.
+  - DEV lost: the software, tests and start files from Git; from DEV's own newest backup, unpacked elsewhere, the
+    things Git leaves out: `ENVIRONMENT.ini`, `REPORT_SETTINGS.ini` if there is one, `source_data`, `results` and
+    `records`; then `.venv`, then `Run_Research.bat --no-update`.
+  - DEV's data refreshed from PROD: helper 4 (the transfer folder; master copy in `exchange/OWNER_SCRIPTS/`). It needs
+    a release ZIP in the transfer folder; if none is left, helper 1 makes one.
+- **Next, the owner's choice:** resume R-052, or the joint review of the research leads.
+- Next numbers: EX_334 (Claude's); entry 1362; RAT-192; task T053.

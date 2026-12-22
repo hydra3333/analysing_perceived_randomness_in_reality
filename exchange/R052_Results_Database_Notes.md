@@ -575,7 +575,7 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-**PAUSED (entry 1358).** R-051 proceeds first, separately. Section 0.8 gives the order of work for the resumption.
+**PAUSED (entry 1358).** R-051, which was to go first, is closed (entry 1361). Section 0.8 gives the order of work for the resumption.
 
 ## Change log
 

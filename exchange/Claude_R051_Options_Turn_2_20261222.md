@@ -2,7 +2,8 @@
 
 The Claude web chat, 22 December 2026, 19:10. Written on Fable 5.2. For the reviewer's review, then the project
 owner's formal decision (his rule of 14 December: shared code and a ratified design are in question).
-**Status: PROPOSED. Nothing here is built, released or run.**
+**Status: CLOSED UNREVIEWED by the owner on 22 December 2026, 19:19 (entry 1361): R-051 is no longer needed.
+Nothing here was decided, built, released or run.**
 
 **It follows** turn 1 (`exchange/Claude_R051_Commands_Inventory_Turn_1_20261221.md`) and takes in the reviewer's
 R051-F01 to F06 (`exchange/ChatGPT_R051_Commands_Inventory_Review_20261221.md`, `3b1bc043`; entry 1342).

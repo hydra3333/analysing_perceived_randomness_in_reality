@@ -1264,8 +1264,10 @@ factual inventory; the reviewer's R051-F01 to F06 accepted). **22 December 2026 
 R-052 are designed, built and released separately** (the owner); entry 1354's shared groundwork is withdrawn.
 R-051 owes R-052 nothing but to avoid making it harder. **Turn 2 written (entry 1359):**
 `exchange/Claude_R051_Options_Turn_2_20261222.md` (no new command in the trees; helper 4 documented; a task index
-in the manual; the W3 notices' closing order changed at the next engine change). **Next: the reviewer's review,
-then the owner's decision.**
+in the manual; the W3 notices' closing order changed at the next engine change). **DONE, CLOSED (22 December 2026,
+19:19, entry 1361): the owner: "I think we can call R051 no longer needed".** Nothing was built. Three stale lines
+of the manual (six helpers, not five; section 1's BAT and Python pairing; helper 4 missing) are put right when the
+manual is next changed for another reason.
 
 ## R-052  A throw-away relational database of the results, and a joint view on choosing the current "best" 3 methods
 
