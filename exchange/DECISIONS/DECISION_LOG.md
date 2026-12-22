@@ -28797,3 +28797,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **A standing caution for R-052's design, from this:** no automated admin checks or controls on the owner's
   analyses.
 - Next numbers: EX_334 (Claude's); entry 1354; RAT-192; task T053.
+
+## 1354. R-051 and R-052 overlap in the installer and identity changes: R-051 to carry the groundwork (22 Dec 2026)
+
+- **The owner (16:06):** "indicates to me that perhaps R-051 and R-052 may overlaps in the installer changes being
+  considered ? If they do then perhaps you and reviewer figure out in which way and what and then propose R-051
+  contains the relevant changes which built on or relied on by R-052 ?"
+- **Claude's first assessment (from the code at `d59029c4`; for the joint assessment, not a design):** they do
+  overlap, in four places.
+  - **The list of root commands** (`research/code_identity.py`, `LAUNCHER_FILES`, a file of the engine): R-051's root
+    command for copying data in and for `--check`, and R-052's launchers, are both additions to it.
+  - **What a release carries and how a tree receives it** (`installer/layout.py` `PARTS` and `ROOT_FILES`, the
+    receiver, the release's check, DEV's approval in `deploy/`, the installed record): R-051's F02 asks where a
+    tree's own copy command gets its receiver and reader from, which is a new thing carried into a tree; R-052's
+    facility is another.
+  - **Other edits of engine files** that share the one full rebuild: R-051's W3 notices (`research_job.py`), and for
+    R-052 the engine's exclusion of a new part, and `backup.py` if the database area were ever left out of backups.
+  - **The manual and the commands' inventory.**
+- **So proposed:** R-051's turn 2 (options, on Fable) carries a section on the groundwork both share, with options
+  from "none: each release makes its own changes and its own rebuild" upward, assessed with the reviewer, so that
+  the same installer change is designed once and R-052 builds on R-051's pattern. Proportion matters: the owner is
+  unfussed about a rebuild (entry 1352), so groundwork is proposed only where it is nearly free or avoids designing
+  one thing twice. Shared code is touched, so his rule of 14 December applies: joint assessment, his decision.
+- **Order confirmed by this:** R-051 before R-052's design.
+- Next numbers: EX_334 (Claude's); entry 1355; RAT-192; task T053.

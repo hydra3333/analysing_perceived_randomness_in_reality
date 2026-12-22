@@ -1259,7 +1259,9 @@ outside the tree). Meanwhile the owner chose one more helper (entry 1293): `4_DE
 **Kept with it (entry 1295):** after a copy of data into DEV, the job prints about 250 identical W3 start notices
 (expected; each said twice), which bury the lines that matter. Shared code and the ratified design would be
 touched, so the owner's rule of 14 December applies (pause, joint assessment, his decision). Design work: on Fable
-by his rule. **When:** on the owner's word. Status: OPEN.
+by his rule. **When:** on the owner's word. Status: OPEN. **22 December 2026 (entry 1354):** turn 2 also carries
+the installer and identity groundwork that R-052 shares (the list of root commands, what a release carries, the
+edits of engine files), at the owner's suggestion; R-051 comes before R-052's design.
 
 ## R-052  A throw-away relational database of the results, and a joint view on choosing the current "best" 3 methods
 

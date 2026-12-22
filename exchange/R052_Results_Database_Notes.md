@@ -401,6 +401,9 @@ findings back to their underlying records.
   - a part of its own under `src` with its own fingerprint, as the updater and reporting have, is Claude's lean:
     it costs one full rebuild in each tree at the first release, which the owner is "unfussed" about
     (15:58); afterwards a change to the facility alone recalculates nothing.
+- **Overlap with R-051 (the owner, 16:06; entry 1354):** both change the list of root commands, what a release
+  carries and how a tree receives it, and files of the engine. R-051's turn 2 carries the shared groundwork,
+  assessed with the reviewer, and R-052's design builds on it. R-051 therefore comes first.
 - **Not decided:** the detailed in and out list (inventory v0.2 to come), one database a game, where the area lies,
   the component's route, when a database is built, and everything of the data model.
 
@@ -560,3 +563,4 @@ the joint discussion when R-052 is taken up.
   directions since 0.6, Claude's turn 3); section 5 rewritten (entry 1351).
 - 22 December 2026, 16:05: 0.7 amended for the owner's replies on CA-01 and the rebuild (entry 1352).
 - 22 December 2026, 16:10: CA-12 cut down to a free work area and installed things (entry 1353).
+- 22 December 2026, 16:15: 0.7 notes the overlap with R-051 (entry 1354).
