@@ -50,7 +50,8 @@ All accepted. Checked in the code:
 
 ## 3. Amendments to the draft (requests A, C and E)
 
-- **CA-01. A new constraint, C7: one way only.** No method, engine, updater, report or study ever reads the database
+- **CA-01 (REVISED by the owner at 15:58: read section 8 instead).** As first written: a new constraint,
+  C7: one way only. No method, engine, updater, report or study ever reads the database
   or anything in its area. The area will hold outcomes through draw N inside the same tree as the methods, so
   method-facing N-1 isolation must not rest on good manners. One sentence in the constraints, and one test when it
   is built (nothing under `src/methods`, `src/research` or `src/reporting` imports the component or opens its area).
@@ -208,5 +209,52 @@ then the design on Fable, including the route of section 4.2 and the area's plac
 - The owner and the reviewer working directly moved faster than relaying each point through Claude.
 - A risk to close: three papers now describe the structure (notes 0.6, the review, the draft). The proposal of
   section 1 item 4 brings them back to one.
+
+## 8. Addendum, 22 December 2026, 16:05: the owner's two replies (entry 1352)
+
+**The owner (15:58), on CA-01:** "sort of. I can imagine future studies etc accessing it in addition to an evolving
+set of hopefully-well-named sql/py things which gets developed and perhaps sit in a db area for future use (and get
+deployed if deemed good enough to keep even if only to research and prove a negative/null."
+**On the rebuild:** "I am unfussed about a rebuild".
+
+**CA-01 revised. C7 protects the forecasts, not the database.**
+- No forecasting method, and nothing the engine hands to a method, ever reads the database or its area.
+  Method-facing N-1 isolation is untouched. One test when it is built: nothing under `src/methods` or `src/research`
+  imports the component or opens its area.
+- **Studies and saved analyses may read it.** That is what it is for.
+- A study whose figures are to count as results stays a reviewed program, as E_68's is. The checked build it reads is
+  then part of what it rests on, so it reads only a build that passed R5 and is current (CA-08).
+- A note for the design, not a requirement now: a study that reads the database needs it built first, which bears
+  on when a database is built (section 4.5).
+
+**CA-12 (new). A kept library of analyses, in two tiers.**
+- **Working:** the owner's own SQL and Python in the area. Installs and copies never touch it; backups carry it.
+- **Kept:** an analysis judged worth keeping, a null result included, is given a clear name and a few lines saying
+  what it asks and how to read its answer. It then becomes part of the component and travels the ordinary route:
+  DEV, the reviewer's reading, a release, QA, each PROD.
+- Adding or changing a kept analysis changes the component alone. Nothing is recalculated.
+- It extends the draft's R2 A3 and R3: the worked examples are simply the first kept analyses.
+
+**Section 4.2, Claude's lean changed.** With the owner unfussed about one rebuild, **P1 is the simpler choice**: a
+part of its own under `src` with its own fingerprint, as the updater and the reporting part already have, at the cost
+of one full rebuild in each tree at the first release. P3 stays on the table only if the design finds a reason for
+it. R-051 no longer needs to come first on this account; the owner returns to it next anyway.
+
+**The owner's question to the reviewer** ("isn't the installer smart enough to know only a readme had changed and not
+start a rebuild/recalculate and if it is then this could perhaps be the same ?"). Yes, and that is the mechanism
+P1 uses:
+- Every part has its own fingerprint: the engine, each method, the updater, the reporting part and the root files.
+  After an install the tree's job runs, compares each stored fingerprint with the software now in the tree, and makes
+  again only what depends on a part that changed.
+- A change to the manual alone changes the root files' fingerprint, which no research job reads, so nothing is
+  recalculated. (The README is not carried by a release at all; the manual is the true example.)
+- A change to the reporting part alone makes the reports again and no forecast. A change to the updater alone makes
+  nothing again.
+- The database facility as a part of its own behaves the same way: a change to it alone would at most rebuild the
+  database. The one rebuild of everything comes only from teaching the engine's own file about the new part.
+
+**Two more differences for the owner's list (section 6):**
+- CA-01 as revised allows studies and saved analyses to read the database; only methods and the engine may not.
+- CA-12 adds the kept library and its route into a release.
 
 END.

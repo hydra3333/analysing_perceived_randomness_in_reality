@@ -391,11 +391,15 @@ findings back to their underlying records.
   `bdf5e9cf`) are accepted in full; five correct errors of Claude's.
 - **Claude's response:** `exchange/Claude_R052_Turn_3_Response_To_Consolidated_Draft_20261222.md`: the draft accepted
   with eleven amendments (CA-01 to CA-11) and an assessment of R19 against the code. The main points:
-  - a new constraint, nothing in the science ever reads the database (CA-01);
+  - a new constraint as the owner revised it (15:58): no forecasting method, and nothing the engine hands a
+    method, ever reads the database; studies and saved analyses may (CA-01, the paper's section 8);
+  - a kept library of well-named analyses, nulls included, promoted into the component and released by the
+    ordinary route, beside the owner's working queries in the area (CA-12, his idea);
   - the loader reads the tree under the tree's own lock, so the ZIP proposal is withdrawn;
   - a "current or stale" message at query time, without a new identity system (CA-08);
-  - any new root command changes the engine's fingerprint once, R-051's included, so R-051 is settled first;
-  - two routes stay open for a separate component (a part of its own under `src`, or a folder outside `src`).
+  - a part of its own under `src` with its own fingerprint, as the updater and reporting have, is Claude's lean:
+    it costs one full rebuild in each tree at the first release, which the owner is "unfussed" about
+    (15:58); afterwards a change to the facility alone recalculates nothing.
 - **Not decided:** the detailed in and out list (inventory v0.2 to come), one database a game, where the area lies,
   the component's route, when a database is built, and everything of the data model.
 
@@ -553,3 +557,4 @@ the joint discussion when R-052 is taken up.
   Claude's completion, for the reviewer; the inventory's options renamed H1 to H3 (entry 1350).
 - 22 December 2026, 15:40: 0.7 added (the reviewer's consolidated draft as the base text, the owner's
   directions since 0.6, Claude's turn 3); section 5 rewritten (entry 1351).
+- 22 December 2026, 16:05: 0.7 amended for the owner's replies on CA-01 and the rebuild (entry 1352).

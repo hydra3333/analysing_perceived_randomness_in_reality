@@ -28761,3 +28761,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's reply and its draft v0.2; the owner's acceptance; then R-052 pauses and R-051's turn 2
   (options, on Fable) resumes. At R-052's resumption: inventory v0.2, the coverage choice, the counting script.
 - Next numbers: EX_334 (Claude's); entry 1352; RAT-192; task T053.
+
+## 1352. R-052: the owner on CA-01 (studies may read the database) and on a rebuild ("unfussed") (22 Dec 2026, 15:58)
+
+- **The owner, on CA-01:** "sort of. I can imagine future studies etc accessing it in addition to an evolving set
+  of hopefully-well-named sql/py things which gets developed and perhaps sit in a db area for future use (and get
+  deployed if deemed good enough to keep even if only to research and prove a negative/null." **On the rebuild:**
+  "I am unfussed about a rebuild, I did suggest to reviewer "having said that isn't the installer smart enough to
+  know only a readme had changed and not start a rebuild/recalculate and if it is then this could perhaps be the
+  same ?"". "no blurb yet."
+- **Done, as section 8 of `exchange/Claude_R052_Turn_3_Response_To_Consolidated_Draft_20261222.md`:**
+  - CA-01 revised: C7 forbids only forecasting methods, and anything the engine hands a method, from reading the
+    database (one test); studies and saved analyses may read it; a study whose figures are to count stays a reviewed
+    program and reads only a checked, current build;
+  - CA-12 new: two tiers, the owner's working queries in the area, and a kept library of named analyses (nulls
+    included) that joins the component and travels DEV, review, release, QA, PROD; no recalculation;
+  - Claude's lean is now P1 (a part of its own under `src`, one full rebuild in each tree at the first release);
+    R-051 need not come first on that account;
+  - his question answered: yes, each part has its own fingerprint and only what depends on a changed part is made
+    again (the manual is the true example; the README is not in a release); the facility as its own part behaves
+    the same way.
+- Notes 0.7 amended. The reviewer has not yet been sent turn 3; the blurb waits for the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1353; RAT-192; task T053.

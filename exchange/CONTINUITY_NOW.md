@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 22 December 2026, 15:40 (entries 1116 to 1351: seven families released on 14 December; E_73 and
+**Last updated:** 22 December 2026, 16:05 (entries 1116 to 1352: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -131,7 +131,7 @@ over from H-1 v107 at entry 1181).
   and evidence in its notes, section 0 decided (1345 to 1347); the field inventory and in/out list (1348) and
   your structure of aims, objectives and requirements in notes 0.6 (1350); the reviewer's consolidated draft
   (R18, R19; your directions: the prevailing tree, an in-tree area, everything portable, no recalculation)
-  answered by Claude's turn 3 (1351, notes 0.7). Next: the reviewer's v0.2, your acceptance, then R-052 pauses
+  answered by Claude's turn 3 (1351, 1352, notes 0.7). Next: the reviewer's v0.2, your acceptance, then R-052 pauses
   and R-051's turn 2 (on Fable) resumes.** **Parked: R-052** (a throw-away database of
   the results and choosing the current "best" 3 methods; living notes
   `exchange/R052_Results_Database_Notes.md`). **Also open, on your word: R-051, the
