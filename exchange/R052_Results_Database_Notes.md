@@ -749,6 +749,9 @@ the joint discussion when R-052 is taken up.
 on the basis that its figures are stored in the database. Stage 2: the owner's count in DEV on 23 December (entry
 1377): all three ranking CSVs present for every draw held, Powerball 1145 to 1596 (452) and Oz Lotto 1475 to 1714
 (240), about 1.5 GB of source files in all; no gaps, so nothing to fill. Presence only: the loader checks the rest.
+**The 3900X PROD differs (entry 1378):** its lists are complete, but it holds ranking CSVs for the latest draws only
+(Powerball 1595 and 1596; Oz Lotto 1712 to 1714). The design must serve both and say what a tree lacks. Filling PROD's
+history with `Run_Reports.bat ALL` is the owner's later decision; Claude suggests leaving it until stage 6.
 
 **Next, stage 3: the design,** two linked papers, the model and loader leading, on Fable, on the owner's go.
 
@@ -804,3 +807,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 22 December 2026, 22:36: the count script written; section 5 (entry 1374).
 - 22 December 2026, 22:58: the count script corrected after review; section 5 (entry 1375).
 - 23 December 2026, 00:12: stage 2 done, the owner's count in DEV; section 5 (entry 1377).
+- 23 December 2026, 00:13: the count in the 3900X PROD; section 5 (entry 1378).

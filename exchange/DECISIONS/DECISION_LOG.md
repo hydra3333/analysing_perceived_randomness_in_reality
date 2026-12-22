@@ -29293,3 +29293,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Claude suggests Fable to the owner and waits for his go. No design, build, install or run is authorised by this
   entry. Claude on Opus 5.6.
 - Next numbers: EX_334 (Claude's); entry 1378; RAT-193; task T053.
+
+## 1378. R-052: the same count in the 3900X PROD: the latest reports only (23 Dec 2026)
+
+- **The owner asked (00:11) "can we run it against prod ?"** and ran it himself (00:13), with DEV's Python and PROD's
+  folder. The reviewer's PASS was for DEV; the script is the same and only reads. Output kept whole in
+  `exchange/CLAUDE_WEB_TOOLS/r052/count_ranking_csvs_PROD_3900X_20261223_output.txt`.
+- **What PROD holds:** the three ranking CSVs for Powerball 1595 and 1596 and for Oz Lotto 1712 to 1714 only, all
+  present and not empty; the inventory's `complete` flag false in both games. Its forecast and score lists are there
+  for all 106 variants. So PROD has the science, but its past ranking reports have not been made: it has only ever
+  been asked for the latest.
+- **Not a fault.** `LAST` is the ordinary way of a tree's reports; DEV's `ALL` was once asked for and has been kept
+  since.
+- **What it means for the design:** a database built in PROD today would hold every forecast, score and draw-by-draw
+  figure, and ranking histories of 2 and 3 draws, shown as such. DEV's holds the whole history. The facility must
+  work, and say what it lacks, in both cases. The trees differ, so "works in the prevailing tree" needs this said
+  plainly in stage 3.
+- **The option C-1 (the owner's later decision, nothing needed now):** `Run_Reports.bat ALL` in PROD. Gain: the whole
+  ranking history there. Cost: about 2.6 GB more reports by DEV's sizes, some minutes for the run, and the same
+  minutes again at each release that makes every report stale, since `ALL` is then kept. **Claude recommends waiting**
+  until the release stage (6), when the database first goes to PROD; the design and the trial use DEV. QA and the i5's
+  PROD were not counted.
+- Next numbers: EX_334 (Claude's); entry 1379; RAT-193; task T053. Nothing is authorised. Claude on Opus 5.6.
