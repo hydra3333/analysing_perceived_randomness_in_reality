@@ -2,14 +2,15 @@
 
 **What this is.** The one evolving place for R-052 (`exchange/OWNER_REMINDERS.md`): the owner's idea of a relational
 database built from the trees' results, to query by hand and to help a joint view on choosing the current "best" 3
-methods. Updated in place by the Claude web chat as the idea develops; Git keeps the history. **Status: PAUSED on
-22 December 2026 (entry 1358), at an agreed conceptual position.** **R-052's statement is now the reviewer's
+methods. Updated in place by the Claude web chat as the idea develops; Git keeps the history. **Status: RESUMED on
+22 December 2026, 19:22 (entry 1362), after its pause at an agreed conceptual position (entry 1358) and R-051's
+closure (entry 1361). Section 0.9 is the draft roadmap.** **R-052's statement is the reviewer's
 position paper v0.4,** `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_4_20261222.md` (`01c5993d`),
 agreed in concept by the owner; section 0.8 below says what that covers and what comes next. Sections 0 to 0.7 and 1
 to 4A are its history and the owner's own words. Nothing is installed, built or run, and nothing here is part of the
 living system.
 
-## 0. Objectives and what must be in place (21 and 22 December 2026; 0.8 is the pause point)
+## 0. Objectives and what must be in place (21 and 22 December 2026; 0.8 the position, 0.9 the roadmap)
 
 **The owner's objectives (23:30, his words):** "have a fully-filled-in consistent relational db "as at" a draw
 number which can be used for data mining and answering questions like
@@ -449,6 +450,52 @@ findings back to their underlying records.
   out list; the owner's coverage choice; the counting script, on his go; then the design, on Fable, looking first at
   what R-051 actually delivered.
 
+### 0.9 Draft roadmap, in larger steps (22 December 2026, 19:50; Claude's draft for joint agreement; entry 1362)
+
+The owner (19:22): "I'd like to see a jointly agreed draft roadmap for r052 as well (larger steps rather than
+smaller)." Each stage ends at a decision or GO of his. Nothing in it is authorised by being listed.
+
+| Stage | What is done | It ends with | Model |
+|---|---|---|---|
+| 1. Coverage | The one in and out list (inventory v0.2), checked by the reviewer | His choice of coverage | Either |
+| 2. Count | A small read-only count in one tree | H1 confirmed or revisited | Opus |
+| 3. Design | The data model; the loader and its checks; the `DB` folder and delivery | His ratification | Fable |
+| 4. Build in DEV | SQL files, loader, launchers, examples, short documents, tests | The code review | Opus |
+| 5. Trial in DEV | The first real database: load report, sizes, times, the examples | His judgment: usable | Opus |
+| 6. Release | The installer's change, if needed; QA, then both PRODs; the manual | It is in every tree | Opus |
+| 7. First use | Choosing three: how to judge, the queries, a check on later draws | His reading of it | Fable |
+
+**What each stage holds.**
+- **1. Coverage (now).** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_2_20261222.md`: four choices, each with
+  a recommendation.
+- **2. Count (on his GO).** Real numbers in place of the arithmetic ceilings: draws, lines by status, sizes, and
+  above all how many report endpoints a tree retains. A count, not a second loader. Run by him in a tree, or by
+  the local runner on a scratch copy of DEV's data under `D:\DELETE_ME` (its rulebook's section 2A allows that by a
+  task file); chosen at the time.
+- **3. Design (the largest piece of thinking).** Two papers, each with its list of differences, reviewed and then
+  ratified:
+  - the data model and the loader: tables, keys, names with their prefixes, the diagram, views, NULLs, one database
+    a game, the mapping of every field to its file, the checks and the coverage information (R1, R4, R5, R18);
+  - the infrastructure: the `DB` folder's supplied files and how a release carries them, routes P1 and P3, the
+    installed record's transition, the commands, the file-form and rulebook lines, backups, Git in DEV (R2, R19;
+    needs I1 to I9).
+  If a question cannot be settled on paper (wide or long report tables, say), a throwaway trial load in scratch
+  settles it before ratification.
+- **4. Build in DEV (the largest piece of work; on his GO).** From the ratified papers. Tests on invented data,
+  among them C7's isolation test. No real data is needed to build.
+- **5. Trial in DEV (on his GO).** The first database from DEV's real evidence. The load report, R7's measurements,
+  the worked examples run and read. An in-memory copy is tried only if the measurements call for it, within 75% of
+  physical RAM. Corrections go back through stage 4.
+- **6. Release (on his GO).** As any release. If engine files are touched, one full rebuild in each tree.
+- **7. First use.** The owner's first application: which three variants, if any. A joint discussion of how to
+  judge (a statistical design question: the winner's curse, the game's yardstick, later draws), then the queries,
+  an exploratory reading, and a check on draws that come afterwards.
+- **Afterwards, each on its own merits:** analyses worth keeping join the supplied examples; a study that reads the
+  database is specified and reviewed as a study.
+
+**Open for the joint agreement:** whether stage 3's two papers go together or the model first; and whether stage 2
+is worth doing separately or folds into stage 5's trial.
+
 ## 1. The owner's idea, in his words
 
 - 21:30: "querying (potentially throw-away perhaps all data reloaded after every run_research) a relational db and
@@ -575,7 +622,8 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-**PAUSED (entry 1358).** R-051, which was to go first, is closed (entry 1361). Section 0.8 gives the order of work for the resumption.
+**RESUMED (entry 1362).** Stage 1 of the roadmap (section 0.9): the reviewer's check of the inventory v0.2 and of
+the roadmap; then the owner's four coverage choices (the inventory's section 3) and his view of the roadmap.
 
 ## Change log
 
@@ -606,3 +654,4 @@ the joint discussion when R-052 is taken up.
 - 22 December 2026, 17:20: R-051 and R-052 kept separate; 75% of physical RAM (entry 1357).
 - 22 December 2026, 18:30: PAUSED at the reviewer's position v0.4; 0.8 added; the status and section 5
   rewritten (entry 1358).
+- 22 December 2026, 19:50: RESUMED; the inventory v0.2; the draft roadmap in 0.9; section 5 (entry 1362).

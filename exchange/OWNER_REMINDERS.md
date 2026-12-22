@@ -1296,6 +1296,8 @@ where they stand); to pause once the owner accepts the reviewer's draft v0.2, th
 inventory v0.2, his coverage choice, the counting script and the design. **PAUSED on 22 December 2026 (entry
 1358)** at the reviewer's position v0.4
 (`exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_4_20261222.md`), agreed in concept by the owner:
-a `DB` folder in each tree where he works, his own files free of any control. Status: OPEN (paused).
+a `DB` folder in each tree where he works, his own files free of any control. **RESUMED on 22 December 2026
+(entry 1362):** the one in and out list (`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_2_20261222.md`) for
+his coverage choice, and a draft roadmap of seven larger stages (the notes' section 0.9). Status: OPEN.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.

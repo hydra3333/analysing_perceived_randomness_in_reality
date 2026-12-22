@@ -28974,3 +28974,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     a release ZIP in the transfer folder; if none is left, helper 1 makes one.
 - **Next, the owner's choice:** resume R-052, or the joint review of the research leads.
 - Next numbers: EX_334 (Claude's); entry 1362; RAT-192; task T053.
+
+## 1362. R-052 RESUMED: the field inventory v0.2 and a draft roadmap (22 December 2026, 19:50)
+
+- **The owner (19:22):** "ok to resume R052 with the small next step then blurb ... on R051 and R052 ... I'd like
+  to see a jointly agreed draft roadmap for r052 as well (larger steps rather than smaller)." Written on Fable 5.2.
+- **The small next step:** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_2_20261222.md`, the one in and out
+  list: v0.1 with the reviewer's F09 to F13 applied and brought into line with the position v0.4. The main changes:
+  the prevailing tree under its lock and three acceptance checks replace the backup ZIP; Oz Lotto's raw
+  supplementary numbers out (the recorded match counts and divisions in); no stored status field; actual
+  fingerprints, not the release's name; a number's frozen place kept apart from a tied score's mid-rank; the OV-1
+  series whole and exact; H1 worded as every validated, current ranking CSV at the retained endpoints, read by
+  heading and never by position; the workbook-only figures named as not imported. **Four choices for the owner,**
+  each recommended: the list; H1 subject to the count; lists with no installed software named and counted apart;
+  the two exclusions accepted knowingly. Its sections 6 and 7 list the differences and the changes from v0.1.
+- **The draft roadmap** (`exchange/R052_Results_Database_Notes.md`, section 0.9), seven larger stages, each ending
+  at his decision or GO: 1 coverage; 2 a read-only count; 3 design (two papers: the model and loader; the
+  infrastructure), ratified; 4 build in DEV; 5 trial on DEV's real evidence; 6 release; 7 the first use, choosing
+  three. Open for joint agreement: stage 3's papers together or the model first; stage 2 separate or folded into
+  stage 5. For the reviewer's agreement or amendment.
+- The notes' status is RESUMED; CONTINUITY_NOW and OWNER_REMINDERS updated.
+- Next numbers: EX_334 (Claude's); entry 1363; RAT-192; task T053.
