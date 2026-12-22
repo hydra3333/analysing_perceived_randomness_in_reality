@@ -1,0 +1,76 @@
+SQLite 3.53.1; the sketch v0.2: 38 tables, 8 views, 378 fields, 38 enforced references
+
+1. Structure and names
+  yes  every table is STRICT
+  yes  every table and view has its own acronym (46 of 46)
+  yes  every field of every table AND view begins with its acronym
+  yes  the definition carries its version (2) and the facility's mark
+
+2. The dictionary seed against the sketch, both ways
+  yes  every field has an entry (378 fields)
+  yes  every entry has a field (378 entries)
+  yes  every entry has an origin, a source and a meaning
+  yes  every field that may be empty says what empty means
+
+3. Invented rows, and the supplied views on them
+  yes  no foreign key is broken, and SQLite finds the database sound
+  yes  v_target_coverage gives every variant a row at every draw, in the seven states planted
+         E_901/A_V1, draws 1144 to 1147:
+             not yet due
+             FORECAST, scored
+             HOLE: a FORECAST with no score
+             FORECAST, pending: the draw has no result yet
+         E_901/B_V1, draws 1144 to 1147:
+             not yet due
+             NO_FORECAST: METHOD_FAILED
+             HOLE: no line
+             CONTRADICTION: a score for a draw with no result
+         E_902/C_V1, draws 1144 to 1147:
+             not yet due
+             CONTRADICTION: a line before the first target
+             CONTRADICTION: a NO_FORECAST with a score
+             FORECAST, pending: the draw has no result yet
+  yes  v_draw_wide: a drawn draw on one row in recorded order, supplementaries apart; a pending draw all empty
+  yes  v_draw_sorted: the mains in rising order, as a score line holds them
+  yes  v_forecast_number_hit: a main hit; a miss; a supplementary (which one, and not a main hit); pending unknown
+  yes  v_ticket_number_hit: the tickets in their recorded order, WORST from the last place backwards
+  yes  v_track_division_wins: one win in division 9 for the TOP track, none shown for no prize
+  yes  v_results_version_unmatched: every record whose version has no ledger line is listed (8 and 3)
+
+4. What must be refused, each for its own cause
+  yes  the stored Boolean takes 0 or 1 only
+         CHECK constraint failed: drw_has_drawn_results IN (0, 1)
+  yes  a forecast needs its draw
+         FOREIGN KEY constraint failed
+  yes  one answer only for a draw and variant
+         UNIQUE constraint failed: forecast.fct_drw_number, forecast.fct_var_identity
+  yes  a FORECAST has no reason
+         CHECK constraint failed: (fct_status = 'FORECAST') = (fct_reason IS NULL)
+  yes  a ticket number is one of its forecast's numbers
+         FOREIGN KEY constraint failed
+  yes  two numbers cannot share a frozen place
+         UNIQUE constraint failed: forecast_number.fnm_drw_number, forecast_number.fnm_var_identity
+  yes  a ticket result needs its scoring
+         FOREIGN KEY constraint failed
+  yes  a report that is loaded has no reason for not being loaded
+         CHECK constraint failed: (rcv_is_loaded = 1) = (rcv_reason IS NULL)
+  yes  a report that is loaded is present, current and valid
+         CHECK constraint failed: rcv_is_loaded = 0 OR (rcv_file_is_present = 1 AND rcv_is_current 
+  yes  STRICT: text is not taken for a whole number
+         cannot store TEXT value in INTEGER column draw.drw_number
+  yes  a draw number is never empty
+         NOT NULL constraint failed: draw.drw_number
+  yes  a Powerball comes from the Powerball barrel
+         CHECK constraint failed: (dnm_role = 'POWERBALL') = (dnm_bar_id = 'POWERBALL')
+  yes  a number is drawn once in a barrel at a draw: a supplementary is not also a main
+         UNIQUE constraint failed: drawn_number.dnm_drw_number, drawn_number.dnm_bar_id, drawn_numb
+  yes  a variant's identity is its family and name
+         CHECK constraint failed: var_identity = var_family || '/' || var_name
+  yes  family and name are a key of their own
+         UNIQUE constraint failed: variant.var_family, variant.var_name
+
+5. His own objects, told from the supplied ones
+  yes  exactly his four objects are found (a table, an index, a view, a trigger), and none of SQLite's own
+  yes  SQLite's own objects are there (18, sqlite_stat1 among them) and are never taken for his
+
+MODEL SKETCH v0.2 - END - every line yes
