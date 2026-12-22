@@ -406,6 +406,13 @@ findings back to their underlying records.
   reconsidered with that overlap in hand. The needs I1 to I9 and where each meets R-051 are in section 9 of
   Claude's turn-3 paper. R-051 is asked to settle, reusably: how a root command is added; how a new part is
   carried into a tree, verified and named; which edits of engine files share its release.
+- **The near-final position (17:10; entry 1356):** the reviewer's
+  `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_2_20261222.md` (`1b8f91ea`) reconciles every
+  paper in three parts (requirements; infrastructure needs and the hand-off to R-051; what is open, with one
+  list of differences). Claude concurs, with five precise edits
+  (`exchange/Claude_R052_Turn_5_Concurrence_With_Position_v0_2_20261222.md`). The owner's thought of 16:58, a
+  separate category "DB" beside INFRA that the installer recognises, is the same route (P1) in his terms.
+  Awaiting the reviewer's v0.3 and the owner's acceptance.
 - **Not decided:** the detailed in and out list (inventory v0.2 to come), one database a game, where the area lies,
   the component's route, when a database is built, and everything of the data model.
 
@@ -569,3 +576,4 @@ the joint discussion when R-052 is taken up.
 - 22 December 2026, 16:15: 0.7 notes the overlap with R-051 (entry 1354).
 - 22 December 2026, 16:40: the owner's sequence (known state, pause, R-051 reconsidered) in 0.7 and section 5
   (entry 1355).
+- 22 December 2026, 17:10: 0.7 points to the reviewer's position v0.2 and Claude's concurrence (entry 1356).

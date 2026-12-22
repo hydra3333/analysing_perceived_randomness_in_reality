@@ -28840,3 +28840,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   named; which engine edits share its release.
 - Notes 0.7 and section 5 updated. The reviewer has not been sent turn 3 yet; the blurb waits for the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1356; RAT-192; task T053.
+
+## 1356. R-052 turn 5: Claude concurs with the reviewer's near-final position v0.2, with five edits (22 Dec 2026)
+
+- **The reviewer:** `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_2_20261222.md` (`1b8f91ea`): one
+  paper in three parts (aim, O1 to O5, R1 to R19, C1 to C7; infrastructure needs I1 to I9 and the hand-off to R-051
+  with code findings F1 to F8; three questions, the deferrals and one list of differences). It accepts CA-01 as
+  revised, CA-02 to CA-11 and CA-12 as cut down, and supports P1.
+- **The owner (16:58), before reading it:** "I am beginning to think that maybe there could be a separate category
+  for DB stuff maybe "DB" or something, similar in some ways to INFRA (and perhaps even having a bat or three living
+  in root ... or not if that is more than simple to manage) which the installer recognises as separate and does
+  separate things with ?" This is P1 in his own terms.
+- **Claude** (`exchange/Claude_R052_Turn_5_Concurrence_With_Position_v0_2_20261222.md`): concurs; the three questions
+  agreed, each confirmed in the code (Q1 say which evidence matches instead of "current"; Q2 a game must positively
+  finish, since a STOPPED game leaves the failed list empty, `research_job.py` 1271 to 1281; Q3 R-051 prepares only
+  what its solution needs, and the installed record's exact four parts, `installed_record.py` 41 and 98 to 99, mean
+  that whoever changes the parts keeps today's records and backups readable). Five edits: E1 `research_command.py`
+  is an engine file, so a new command word there also changes the engine; E2 C7's test simplified (the area absent,
+  then holding arbitrary files: forecasts byte for byte the same); E3 the transition as one requirement; E4 the
+  owner's "DB" category recorded, with two design questions (its own approval as INFRA has; BATs at the root or in
+  its folder); E5 the wording for Q1.
+- **Next:** the reviewer's v0.3; the owner's acceptance; R-052 pauses; H-1 v124; R-051 reconsidered against Part 2.
+- Next numbers: EX_334 (Claude's); entry 1357; RAT-192; task T053.
