@@ -215,4 +215,49 @@ benefit without any of that.
 4. Does W-1 keep REQ-10 and REQ-15 whole, and is deferring it sound?
 5. Anything over-engineered here, or anything the owner decided that is missing?
 
+## 9. Addendum, 22 December 2026, 19:25: the gap behind R-051, and what sections 0 to 6 under-weighted
+
+**The owner (19:06 to 19:12):** "why did r051 arise ? A lack of importing from backup into something ?"; "of itself I
+would not have raised it unless it did something important that was missing as a native command. what is the gaps
+?"; "ask ... if it remembers they gap I thought existed (whether it did or not) as the basis for asking for this
+change, because I would not have wasted effort for nothing."
+
+**What the record of that evening says (entry 1292, written at 22:42 on 19 December).** He looked for
+`Copy_From_Backup.bat` in DEV's top folder to refresh DEV's data before the first E_68 run and did not find it. His
+point, as recorded: "a routine command should not be buried in a subfolder or live only in an unpacked release (his
+releases are unpacked under `D:\DELETE_ME\`, a folder kept to be emptied)". Claude accepted it in part: S7's reasons
+for the release hold for an install and a copy of software, not for a copy of data into a tree that exists or for
+`--check`. Entry 1292 is Claude's record of his point, not his words verbatim.
+
+**So the gap he saw was real, and it is this:** every tree can make a backup by itself (`Backup.bat`), but nothing in
+any tree can read one. Copying data in, checking or inspecting a backup, and the check step of a restore all need an
+unpacked release, whose only part in those tasks is to supply the program. The owner's releases lie in a folder
+meant to be emptied. If it has been emptied, helper 4 stops ("no correctly named RELEASE_3900X_... .zip"), and a new
+release has to be made from DEV before DEV's own data can be refreshed or a backup looked into.
+
+**Sections 0 to 6 treated R-051 as a matter of finding the command. That was too narrow.** A-0 hides the typing; it
+does not remove the dependency. Three ways to remove or soften it, for the reviewer to assess with the rest:
+
+- **A-4 (new; not yet designed or checked in detail): a DEV-only native command** for a copy of data into DEV and
+  for `--check`, using DEV's own `installer\` code. DEV is the one tree that holds the installer's source.
+  - For: it closes the gap for the routine case (refreshing DEV) with no release. As far as Claude can tell, it
+    touches no engine file, needs no release and recalculates nothing: DEV-only launchers and `deploy\` are in no
+    fingerprint.
+  - Against: the copy would run DEV's installer code as it stands in Git, not a checked release. That needs a small,
+    explicit DEV-only exception to REQ-18 ("inside the release"). The backup before replacement, the plan, the
+    lock, the pair checks and the allowed directions all stay.
+  - Not covered: QA and both PRODs hold no installer folder and would still need a release. Those cases are rare.
+  - To be checked: whether `installer/copying.py` and `installer/start_programs.py` can be used from DEV's own layout
+    without a release (today the start program expects `tree\src` and `RELEASE.json` beside it), and where the
+    backup is staged.
+- **M-1 (no rule changed): keep the newest release ZIP somewhere that is not emptied,** and have helper 4 look there
+  as well. A habit and a line in a helper.
+- **M-2 (no rule changed): helper 4, on finding no release, says exactly how to make one** (helper 1) and stops.
+
+**Claude's revised view.** The recommendation of A-0 stands as the least that should be done, but it does not answer
+the gap by itself. Either M-1 with A-0, or A-4, does. The choice between them is the owner's, after the reviewer has
+checked A-4 against the code and the requirements. Question 1 of section 6 is to be read with this section.
+
+**One more difference for section 7:** A-4 would be a DEV-only exception to REQ-18.
+
 END.

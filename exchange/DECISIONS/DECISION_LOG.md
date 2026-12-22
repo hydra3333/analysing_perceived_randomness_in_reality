@@ -28936,3 +28936,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's review (blurb when the owner asks); then his decision; then the manual's and the
   helper's changes as an ordinary commit.
 - Next numbers: EX_334 (Claude's); entry 1360; RAT-192; task T053.
+
+## 1360. R-051: the gap behind it, as recorded; the options paper's section 9 (22 Dec 2026, 19:25)
+
+- **The owner (19:06 to 19:12):** "why did r051 arise ? A lack of importing from backup into something ?"; "of itself
+  I would not have raised it unless it did something important that was missing as a native command. what is the
+  gaps ?"; and he asks that the basis for the request be recalled, "because I would not have wasted effort for
+  nothing."
+- **The record (entry 1292, 19 December, 22:42):** his point was that a routine command should not live only in an
+  unpacked release under a folder kept to be emptied. **The gap is real:** every tree can make a backup, but nothing
+  in a tree can read one; copying data in, checking a backup and a restore's check all need an unpacked release
+  whose only part is to supply the program. If the releases' folder has been emptied, helper 4 stops and a release
+  must be made first.
+- **Claude's turn 2 was too narrow** (it treated R-051 as discoverability). Section 9 added to
+  `exchange/Claude_R051_Options_Turn_2_20261222.md`: A-4, a DEV-only native command for a copy of data into DEV and
+  for `--check` using DEV's own installer code (a small DEV-only exception to REQ-18; not yet designed or checked);
+  M-1, keep the newest release ZIP where it is not emptied; M-2, helper 4 says how to make a release. A-0 stands as
+  the least; with M-1, or replaced by A-4, it answers the gap. For the reviewer, then the owner.
+- Next numbers: EX_334 (Claude's); entry 1361; RAT-192; task T053.
