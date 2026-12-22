@@ -29542,3 +29542,37 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   design answers before ratification. Also its H-2 v134 (`05245d23`, blurb `22dfa9a6`). Answering it is design
   work: Claude asks the owner for his go, on Fable.
 - Next numbers: EX_334 (Claude's); entry 1387; RAT-193; task T053. Nothing is authorised.
+
+## 1387. R-052 stage 3: the reviewer's CONDITIONAL PASS relayed; H-2 v134; PROD's reports now complete (23 Dec 2026)
+
+- **The owner relayed (03:27) the reviewer's joint review of both v0.2 papers:**
+  `exchange/ChatGPT_R052_Stage_3_Joint_Design_Review_20261223.md` (`d5dec404`), reviewed at `183b96c6`.
+  **CONDITIONAL PASS: the architecture is supported; no restart; revise both papers together, with a
+  finding-by-finding response for a focused recheck before the owner is asked to ratify.**
+- **It supports:** route B (its P3), subject to B7 and B8 and the owner's formal decision; the one-file working
+  arrangement; a new file at every build; the 75% of RAM check (unknown RAM or too large a file refuses memory
+  mode only). It accepts entries 1381 to 1384 without reopening them, and reports no fundamental disagreement on
+  D1 to D9 and E1 to E9. Its reading agrees that a change to the database part alone need not move the engine's,
+  a method's, the updater's or the reporting part's fingerprint.
+- **B1 to B8 need design answers before ratification** (in its words, briefly): B1 restore the full research scope
+  and complete the coverage-to-field correspondence; B2 define when a CSV is usable, and derive the expected keys
+  independently (a whole track missing from a CSV would pass paper A's row check); B3 finish the loader's
+  contract; B4 bring the diagrams and field report to R-052-DMD; B5 one opening contract, with the reporting
+  fingerprint, and a read-only route for running SQL; B6 protect his work in the one file (a consistent backup,
+  MINE against the build's own definition, saving back from memory); B7 ownership and collisions (the shell's
+  place, unowned files, failure reports); B8 compatibility after a copy of software. Also N1 to N4, not blocking.
+- **One of them is Claude's repeated error, seen at once:** paper A's section 6 says of Oz Lotto's supplementary
+  numbers "inspection only". RAT-192 permits inspection, prize checks and exploratory pattern research, with
+  forecasting untouched. The same narrowing was corrected once before in the coverage rounds.
+- **A fact relayed by the reviewer, from the owner:** after entry 1378 the owner ran `Run_Reports.bat ALL` in the
+  3900X PROD and counted again with DEV's Python: Powerball through 1596, 452 of 452 held endpoints with all three
+  CSVs present and not empty, `complete` true, nothing pending; Oz Lotto through 1714, 240 of 240 likewise. **The
+  output is not in the repository, so here the figures are as relayed, not verified** (entry 1257's rule). Entry
+  1378 stands as the earlier state. Paper A's section 10 is to be corrected; the sparse history stays a test case.
+  Presence shows neither soundness nor currency.
+- **H-2 v134 recorded as the reviewer's handover in force** (`05245d23`, blurb `22dfa9a6`), in
+  `exchange/CONTINUITY_NOW.md` with its SHA-256 values.
+- **Next:** Claude's answers to B1 to B8 and both papers revised together. Design work: Claude suggested Fable and
+  waits for the owner's go. The reviewer's recommendations will be weighed against his decisions and for
+  over-engineering, as it asks. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1388; RAT-193; task T053.

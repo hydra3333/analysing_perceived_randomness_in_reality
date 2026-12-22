@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 03:27 (entries 1116 to 1386: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 03:28 (entries 1116 to 1387: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -163,9 +163,11 @@ over from H-1 v107 at entry 1181).
   of physical RAM before loading it into memory; to be written into paper B at its next revision. NEXT: the reviewer's review of both
   v0.2 papers (the paste was given to you at entry 1385); then your ratification of the two together.** Nothing
   is authorised. **Your yes (entry 1386): a header block in every supplied `.sql` file. Open for your answer:
-  four small SQL practices Claude recommends (entry 1386). THE REVIEWER'S STAGE 3 REVIEW HAS ARRIVED
-  (`exchange/ChatGPT_R052_Stage_3_Joint_Design_Review_20261223.md`): CONDITIONAL PASS, B1 to B8 to answer; its
-  H-2 v134 is published. NEXT: Claude's answers and both papers revised, on Fable, on your go.**
+  four small SQL practices Claude recommends (entry 1386). THE REVIEWER'S STAGE 3 REVIEW, RELAYED BY YOU (entry
+  1387; `exchange/ChatGPT_R052_Stage_3_Joint_Design_Review_20261223.md`): CONDITIONAL PASS, the architecture
+  supported, B1 to B8 to answer; H-2 v134 in force. You have since run `Run_Reports.bat ALL` in the 3900X PROD
+  (as relayed; the count's output is not in the repository). NEXT: Claude's answers and both papers revised
+  together, on Fable, on your go; then the reviewer's focused recheck; then your ratification.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -245,11 +247,11 @@ over from H-1 v107 at entry 1181).
   (SHA-256 `5a34c44452bbab5f4ecf5c9dd9331461967ce7ec14bbbf73520e55d5239280d8`) and its blurb beside it
   (SHA-256 `64c8bf86895504faf31bed38ddd418b0832fbe931bde95985b7a642d970fbd1e`).
   H-1 v125 (entry 1372) and earlier are history.
-- **For the reviewer: H-2 v133, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1376; commit `29d7065c`, blurb `aa1d5e22`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v133_20261222.md`
-  (SHA-256 `488ab0ccff15e1be9a0ed7aaddd8df6be26141860e078b3c12aeae2017ec3502`) and its blurb beside it
-  (SHA-256 `4dd0fec120bd566d8519fbb154b447635469abdbdddf81515bf497a15db0c699`). H-2 v132 and earlier
+- **For the reviewer: H-2 v134, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1387; commit `05245d23`, blurb `22dfa9a6`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v134_20261223.md`
+  (SHA-256 `6a5262b0a6c9c7d9a9aa1ef985b5c4027e641ad518a48d280ed4a7e49ccc32da`) and its blurb beside it
+  (SHA-256 `7b1eb765e966ad871b731b351577a1a6a0feba4efc82a460fd80c35943b699bf`). H-2 v133 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
