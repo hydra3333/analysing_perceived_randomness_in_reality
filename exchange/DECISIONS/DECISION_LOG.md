@@ -29089,3 +29089,37 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner asked for the reviewer's blurb now.** It asks for the focused review of the coverage list v0.3, the turn
   7 response, the roadmap and the companion paper, and for the reviewer's account of the naming pattern.
 - Claude on Opus 5.6. Nothing is authorised. Next numbers: EX_334 (Claude's); entry 1367; RAT-192; task T053.
+
+## 1367. R-052: the focused review answered; the owner's rule of inclusion; the roadmap jointly agreed (22 Dec 2026)
+
+- **The reviewer** (`exchange/ChatGPT_R052_Focused_Review_And_Position_Amendments_20261222.md`, `9dc2ea3a`; a static
+  review): concurs with roadmap revision 2; the coverage list v0.3 a conditional pass, with F01 to F05 to be
+  corrected before the owner is asked for final choices and F06 to F11 not blocking; all seven recommendations
+  broadly concurred with; A-1 to A-6 accepted with qualifications, as an amendment sheet to its position v0.4.
+- **The owner decided choice 3, to Claude.** 21:21: "only data/reports with prevailing active methods/variants should
+  be included everything else omitted." 21:25: "confirming for research confirming we are only interested in active
+  and unretired since we retire/remove things for a reason." And: "One consequence to address in the design is
+  that historical report rankings may include subsequently retired variants. We should preserve the meaning of the
+  original reported rankings and distinguish them from any rankings calculated over the active population alone."
+  The reviewer, relayed at 21:26: "Agreed. I'll treat that as your settled R-052 coverage direction and apply it in
+  subsequent reviews." Both AIs had recommended keeping retired variants in, marked; he decided otherwise.
+- **Claude, on Fable 5.2 (a static reading of every line the review cites; nothing executed):** all eleven
+  findings accepted. Five errors of Claude's own found and corrected: probabilities promised for MR10 (those
+  cells are empty by design); "worked out at every report run" (only when a run has ranking reports to make);
+  "one call gives both Draw detail sheets" (two functions); "each log is of its P" (the logarithm is the value
+  held); "coverage stays complete after ALL" (the endpoints, not the CSV files).
+  - `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_4_20261222.md`, the one list, replacing v0.3: a fourth
+    origin, CALC (worked out at the build by reviewed code); the fair reference; the conditions on which each
+    sheet's content exists; ALL against CSV availability; the reviewer's wording for the supplementary numbers;
+    acceptance that reads every failure a job recorded; the owner's rule in section 2.0, with what is forgone and
+    one caution (figures over the active variants alone are figures over survivors); choices numbered 1 to 7, six
+    of them open.
+  - `exchange/Claude_R052_Turn_8_Response_To_Focused_Review_20261222.md`: the answer to each finding; six points where
+    Claude would do it differently or adds (D-1 to D-6, among them each draw's fair variances under choice 6); a
+    proposed amendment A-7 for the owner's rule.
+  - The companion paper's qualification on 3NF corrected as the reviewer gave it; the reviewer's reply on naming
+    recorded (`<acronym>_RANKING_<full sort identifier>` favoured; nothing settled).
+  - The living notes: the roadmap jointly agreed (0.9), with the reviewer's line on the second PC; the rule (0.11).
+- **Next:** the reviewer's focused recheck of v0.4, section 2.0's wording above all; then the owner's inspection and
+  his six remaining choices; then the count on his separate GO. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1368; RAT-192; task T053.

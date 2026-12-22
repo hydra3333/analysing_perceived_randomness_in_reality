@@ -1,6 +1,6 @@
 # R-052 | The ranking values: one row for each key, ranking names, and the tall view
 
-**From:** Claude (web chat), 22 December 2026, 21:03, corrected 21:10, on Opus 5.6.
+**From:** Claude (web chat), 22 December 2026, 21:03, corrected 21:10 (Opus 5.6) and 21:29 (Fable 5.2).
 **To:** the project owner and the reviewer.
 **Companion to:** `ChatGPT_R052_DMD_Design_Requirement_20261222.md` (`0554e627`, the reviewer's file, not edited).
 **Status: a worked example only.** It settles no name, key, table, view or schema: all of them are open for stage 3
@@ -22,10 +22,19 @@ P_lo, log P_lo, the excess sigma, the deficit sigma and Z. The names follow a pa
 its own about the whole key. So the width of the row is no breach of third normal form: that depends on the keys and
 on what determines what, not on the number of columns.
 
-**One qualification, for the reviewer to check.** Some of the columns can be worked out from others in the same row:
-Z is the excess sigma less the deficit sigma, and each log is of its P (kept because it holds tails too small for
-an ordinary number). Strictly, a stored value that others determine is a departure from 3NF. Claude would keep them
-as the reports' reviewed values, recorded as a selective denormalisation under R-052-DMD with the CSV as authority.
+**One qualification, as the reviewer corrected it (F10 of `9dc2ea3a`).** A table breaches 3NF where one non-key
+column determines another: a functional dependency whose determinant is not a superkey. That a value can be worked
+out is not enough to show it. What the code does (`reporting/fair_laws.py`, `Tails`; `reporting/ranking_reports.py`,
+`chance_and_log`):
+- the four logarithms and `kind` are the values held. Each sigma is made from a logarithm, `Z_low` is the low excess
+  sigma less the high deficit sigma, and `Z_high` is the opposite ends. So the sigmas and Z are determined by
+  other columns of the row. Keeping them is a reasonable, documented redundancy: they are the reports' own values;
+- a chance is made from its logarithm, not the other way about. It is undefined when too small for an ordinary
+  number, while its logarithm still holds it; an unknown end of a bound has neither; a true nought has a logarithm
+  of minus infinity. A stored chance cannot in general give back its logarithm, so both are kept exactly;
+- a rank depends on the other rows and the tie rules. It is never recalculated from one row;
+- stage 3 also looks at the endpoint's repeated counts, the two sets of yardsticks, event definitions and fair
+  rates, scored counts and `low_n`, and rates beside their inputs.
 
 | mrs_game | mrs_draw | mrs_method | mrs_type | mrs_MR7_MAIN_observed | mrs_MR7_MAIN_Z_low | mrs_RANKING_MR7_MAIN_Z | mrs_MR7_PB_observed | mrs_MR7_PB_Z_low | mrs_RANKING_MR7_PB_Z |
 |---|---|---|---|---|---|---|---|---|---|
@@ -44,8 +53,10 @@ as the reports' reviewed values, recorded as a selective denormalisation under R
 - **Illustration only:** with an invented acronym `mrs`, the CSV's `MR7.MAIN.Z.rank` might be
   `mrs_RANKING_MR7_MAIN_Z`. The thing has to name both the measure and the sort, because one measure can have
   several rankings (Z, RATE, RAW). The field report gives each field's CSV heading whatever the name.
-- **For the reviewer:** the owner says this was agreed with you in outline. Please say what was agreed and propose or
-  correct the pattern; it is then settled with the owner at stage 3.
+- **The reviewer's reply (`9dc2ea3a`):** what was agreed earlier is the table acronym at the front of each field;
+  no ranking pattern was settled. It favours `<acronym>_RANKING_<full sort identifier>`, as in the illustration
+  above, with a distinctive sort such as MR1-T kept identifiable and a check for names that collide once
+  punctuation and case are changed. **Still open,** for the owner at stage 3.
 
 ## 3. The tall view: the same values, one row for each measure
 
@@ -85,6 +96,12 @@ WHERE  mrt_game = 'POWERBALL' AND mrt_draw = 1600 AND mrt_Z_low > 2;     -- A, T
   row. They belong once, in a table with key game + draw. Repeating them for convenience would be a selective
   denormalisation under R-052-DMD; a view can show them alongside instead.
 - **Whole-method values** (the methods CSV) have the key game + draw + method, with no type: a table of their own.
+- **The owner's rule of 22 December (21:21, 21:25):** only active, unretired variants are loaded. A reported rank
+  keeps its meaning, over the report's own population, which can include variants since retired. A ranking over
+  the active variants alone is a different thing and is named apart, so the naming pattern must tell the two apart.
+- **The example's limits (the reviewer's F09):** it shows two measures. It establishes neither speed nor a lossless
+  mapping of every special column. A sort that a measure does not have is kept distinct from a missing observation.
+  If builds are ever compared, the build is part of what identifies a row.
 - **A small table describing the measures** (what each is, its direction, whether it is tested) is still useful to
   the field report. It is not needed for normalisation.
 
@@ -101,5 +118,8 @@ works, not how fast it is on the real quantity: the in-memory trial (stage 5) ca
 - The separate table of ranks that Claude suggested at 20:22 is dropped: ranks are columns.
 - **Corrected at 21:10:** the ranking pattern (section 2); the example's names now begin with a table acronym; the
   whole paper marked as an example that settles nothing; the qualification on Z and the logs (section 1).
+
+- **Corrected at 21:29:** the qualification of section 1, as the reviewer corrected it; the reviewer's reply on
+  naming; the owner's rule and the example's limits (section 4).
 
 END.

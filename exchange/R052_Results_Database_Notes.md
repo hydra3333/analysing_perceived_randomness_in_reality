@@ -4,8 +4,10 @@
 database built from the trees' results, to query by hand and to help a joint view on choosing the current "best" 3
 methods. Updated in place by the Claude web chat as the idea develops; Git keeps the history. **Status: RESUMED on
 22 December 2026, 19:22 (entry 1362), after its pause at an agreed conceptual position (entry 1358) and R-051's
-closure (entry 1361). Section 0.9 is the draft roadmap, and the one coverage list is
-`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_3_20261222.md` (entry 1363).**
+closure (entry 1361). Section 0.9 is the roadmap, jointly agreed by the two AIs
+for the owner (entry 1367), and the one coverage list is
+`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_4_20261222.md` (entry 1367). Section 0.11 is the owner's rule of
+inclusion.**
 **R-052's statement is the reviewer's
 position paper v0.4,** `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_4_20261222.md` (`01c5993d`),
 agreed in concept by the owner; section 0.8 below says what that covers and what comes next. Sections 0 to 0.7 and 1
@@ -452,7 +454,7 @@ findings back to their underlying records.
   out list; the owner's coverage choice; the counting script, on his go; then the design, on Fable, looking first at
   what R-051 actually delivered.
 
-### 0.9 Draft roadmap, in larger steps (revision 2, 22 December 2026, 20:30; entry 1363)
+### 0.9 Draft roadmap, in larger steps (revision 2, 22 December 2026, 20:30; entry 1363; jointly agreed, entry 1367)
 
 The owner (19:22): "I'd like to see a jointly agreed draft roadmap for r052 as well (larger steps rather than
 smaller)." **This revision** takes in the reviewer's amendments (`861852fa` and its relay) and the owner's direction
@@ -463,7 +465,7 @@ nothing is authorised by being listed. The model column is Claude's planning not
 
 | Stage | Work | Outcome | Model |
 |---|---|---|---|
-| 1. Coverage | Both AIs reconcile the one list (v0.3); he inspects it | His coverage choices | Either |
+| 1. Coverage | Both AIs reconcile the one list (v0.4); he inspects it | His coverage choices | Either |
 | 2. Count | On GO: one small read-only count in a named tree or scratch copy | H1 confirmed, or its trade-off | Opus |
 | 3. Design | Two linked papers, the model and loader leading | His ratification | Fable |
 | 4. Build and review | On GO: the facility, any installer change, manual, examples, tests | The code review | Opus |
@@ -472,7 +474,8 @@ nothing is authorised by being listed. The model column is Claude's planning not
 | 7. First investigations | Choosing three, and whatever else he asks | His reading of each | Fable |
 
 **What each stage holds.**
-- **1. Coverage (now).** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_3_20261222.md`: what he would have,
+- **1. Coverage (now).** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_4_20261222.md`
+  (v0.3 before it; choice 3 since decided, six remain): what he would have,
   what he would not and why, what can be derived, and seven choices, each with a recommendation.
 - **2. Count.** Actual statuses, files and sizes, and above all the report endpoints held, by kind of file, with the
   gaps shown; what that means for memory. A count describes one tree, is not a second loader, and predicts neither
@@ -510,6 +513,11 @@ nothing is authorised by being listed. The model column is Claude's planning not
 
 **Agreed between the AIs:** the count stays a separate small stage; the two design papers go together with the model
 leading.
+
+**Jointly agreed as the draft roadmap to put to the owner (22 December 2026; the reviewer's concurrence,
+`exchange/ChatGPT_R052_Focused_Review_And_Position_Amendments_20261222.md`, `9dc2ea3a`; entry 1367).** No eighth
+stage. One line is added to stage 3 at the reviewer's request: the design says how the second PC takes part in
+the stage 5 trial without an early PROD installation. Stage 1 is still under way.
 
 ### 0.10 R-052-DMD: a predominantly 3NF model, a Crow's Foot diagram and a compact field report (entry 1364)
 
@@ -562,8 +570,28 @@ stage 3 and the owner's agreement. Claude's recommendations to it:
   on seeing the example: "that is good !");
 - the values of one draw alone and the running result as at a draw in separate tables.
 
-**Ranking names, not settled:** the owner has in mind the table's acronym, then `_RANKING_`, then the thing (21:08);
-the reviewer is asked what was agreed and for its proposal.
+**Ranking names, not settled:** the owner has in mind the table's acronym, then `_RANKING_`, then the thing (21:08).
+The reviewer (`9dc2ea3a`): only the acronym at the front was agreed before; it favours
+`<acronym>_RANKING_<full sort identifier>`. Open, for the owner at stage 3. Reported rankings and any ranking over
+the active variants alone must be told apart by name (0.11).
+
+### 0.11 The owner's rule of inclusion (22 December 2026, 21:21 and 21:25; entry 1367)
+
+- **His words:** "only data/reports with prevailing active methods/variants should be included everything else
+  omitted." "confirming for research confirming we are only interested in active and unretired since we
+  retire/remove things for a reason." "One consequence to address in the design is that historical report rankings
+  may include subsequently retired variants. We should preserve the meaning of the original reported rankings and
+  distinguish them from any rankings calculated over the active population alone."
+- **The reviewer (relayed, 21:26):** "Agreed. I'll treat that as your settled R-052 coverage direction and apply it in
+  subsequent reviews."
+- **So:** a variant is loaded for a game when its software is in the tree and it is not retired in that game.
+  Stored results with no method software, and a retired variant's records and report rows, are omitted entirely
+  and are named and counted in the loader's validation report only. No table or register for them.
+- **Reported rankings keep their meaning:** a reported rank, count or yardstick is held as reported, over the
+  report's own population. A ranking over the active variants alone is labelled apart.
+- **Both AIs had recommended keeping retired variants in, marked.** He decided otherwise. The coverage list v0.4,
+  section 2.0, states what is forgone and one caution (figures over the active variants alone are figures over
+  survivors).
 
 ## 1. The owner's idea, in his words
 
@@ -691,9 +719,11 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-**Stage 1 of the roadmap (section 0.9).** The reviewer's focused review of the coverage list v0.3 and of Claude's
-turn 7 (`exchange/Claude_R052_Turn_7_Response_Coverage_v0_3_And_Roadmap_20261222.md`), and its amendments to the
-position v0.4; then the owner inspects the list and makes its seven choices; then the count, on his GO.
+**Stage 1 of the roadmap (section 0.9), still under way.** The reviewer's focused review is in (`9dc2ea3a`:
+the roadmap agreed; the coverage list v0.3 a conditional pass, F01 to F05 to be corrected). Claude's corrected
+list is v0.4, with its turn 8 response (`exchange/Claude_R052_Turn_8_Response_To_Focused_Review_20261222.md`). Next:
+the reviewer's focused recheck of v0.4; then the owner inspects the list and makes the six choices that remain
+(choice 3 is decided, section 0.11); then the count, on his separate GO.
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -736,3 +766,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 22 December 2026, 20:50: R-052-DMD in section 0.10 and in the roadmap's stages 3 and 4 (entry 1364).
 - 22 December 2026, 21:03: 0.10: the ranking values' key, the ranking names and the tall view (entry 1365).
 - 22 December 2026, 21:10: 0.10: the example settles nothing; the ranking pattern corrected, open (entry 1366).
+- 22 December 2026, 21:29: the roadmap jointly agreed (0.9); the owner's rule of inclusion (0.11); the coverage
+  list v0.4 and the turn 8 response; section 5 (entry 1367).
