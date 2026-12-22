@@ -28995,3 +28995,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   stage 5. For the reviewer's agreement or amendment.
 - The notes' status is RESUMED; CONTINUITY_NOW and OWNER_REMINDERS updated.
 - Next numbers: EX_334 (Claude's); entry 1363; RAT-192; task T053.
+
+## 1363. R-052: the owner's four directions of the evening; the coverage list v0.3; the roadmap revised (22 Dec 2026)
+
+- **The reviewer** (`exchange/ChatGPT_R052_Inventory_v0_2_And_Roadmap_Review_20261222.md`, `861852fa`, F01 to F11; its
+  relay with G01 to G11; H-2 v130, `c1cf69c8`, blurb `f655d4e6`): R-051's closure acknowledged; **it withdrew its
+  own F09 exclusion of Oz Lotto's raw supplementary numbers** (RAT-80, entry 438, already shows them in the
+  workbook; the owner remembered rightly); gaps in v0.2; a seven-stage roadmap agreed with amendments.
+- **The owner's directions, as the reviewer relays his words:**
+  - **A standing direction for both AIs: guard against unintended narrowing** of aims, options, approaches and
+    information (losing content between papers; an example read as exhaustive; a preference read as a decision; a
+    deferral read as a rejection; leaving out what has no known use today; a forecasting rule read as a research
+    rule; the first application limiting the facility). Where narrowing is worthwhile: the reason, the
+    consequences and what is forgone. KISS kept: judgment, not machinery.
+  - **Supplementary numbers:** "i can imagine research probing to see if supps have any patterns."
+  - **Per-variant statistics:** "Also the per-variant stats stuff including measures and rankings etc is important
+    to me for future research avenues."
+  - **The trial:** "Step 5 must include the in-memory clone with a possibility of re-cloning back to disk DB if we
+    create some research tables and/or populate them whilst using the in-memory DB."
+- **Claude, on Fable 5.2 (a static reading; nothing executed):**
+  - `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_3_20261222.md`, the one list, replacing v0.2: what he would
+    have, what not and why (each "out" deferred or barred by a named rule), what can be derived (views), the
+    workbook classed sheet by sheet, per-variant statistics mapped to their sources, the three populations of
+    ranking history with `Run_Reports.bat ALL` as the way to complete it, and **seven choices**, each recommended:
+    the list; H1; lists with no software apart; **4a the three supplementary numbers IN with an extended use (his
+    express decision; forecasts untouched)**; 4b the workbook not read; 5 MR10's draw-by-draw gains and luck as
+    reviewed values; a reporting failure not blocking a game's science.
+  - `exchange/Claude_R052_Turn_7_Response_Coverage_v0_3_And_Roadmap_20261222.md`: F01 to F11 and G01 to G11 accepted;
+    six gaps found independently (the studies' reports; the ledger's lines; luck as a view; one database a game not
+    settled by the rule against pooling; the job log's timings; foreign lists); the in-memory trial and three ways
+    of keeping his research tables (K-1 save as; K-2 a research database of his own; K-3 not recommended); Claude's
+    own audit of narrowing, both ways; six amendments to the position v0.4 (A-1 to A-6), among them a reworded R6.
+  - The roadmap's revision 2 in `exchange/R052_Results_Database_Notes.md` section 0.9, with the in-memory clone part
+    of stage 5, and the standing direction recorded in its section 5.
+- **Next:** the reviewer's focused review and its v0.4 amendments; then the owner's inspection of the list and his
+  seven choices; then the count on his GO. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1364; RAT-192; task T053.

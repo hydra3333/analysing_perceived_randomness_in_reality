@@ -4,7 +4,9 @@
 database built from the trees' results, to query by hand and to help a joint view on choosing the current "best" 3
 methods. Updated in place by the Claude web chat as the idea develops; Git keeps the history. **Status: RESUMED on
 22 December 2026, 19:22 (entry 1362), after its pause at an agreed conceptual position (entry 1358) and R-051's
-closure (entry 1361). Section 0.9 is the draft roadmap.** **R-052's statement is the reviewer's
+closure (entry 1361). Section 0.9 is the draft roadmap, and the one coverage list is
+`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_3_20261222.md` (entry 1363).**
+**R-052's statement is the reviewer's
 position paper v0.4,** `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_4_20261222.md` (`01c5993d`),
 agreed in concept by the owner; section 0.8 below says what that covers and what comes next. Sections 0 to 0.7 and 1
 to 4A are its history and the owner's own words. Nothing is installed, built or run, and nothing here is part of the
@@ -450,51 +452,61 @@ findings back to their underlying records.
   out list; the owner's coverage choice; the counting script, on his go; then the design, on Fable, looking first at
   what R-051 actually delivered.
 
-### 0.9 Draft roadmap, in larger steps (22 December 2026, 19:50; Claude's draft for joint agreement; entry 1362)
+### 0.9 Draft roadmap, in larger steps (revision 2, 22 December 2026, 20:30; entry 1363)
 
 The owner (19:22): "I'd like to see a jointly agreed draft roadmap for r052 as well (larger steps rather than
-smaller)." Each stage ends at a decision or GO of his. Nothing in it is authorised by being listed.
+smaller)." **This revision** takes in the reviewer's amendments (`861852fa` and its relay) and the owner's direction
+of the same evening: "Step 5 must include the in-memory clone with a possibility of re-cloning back to disk DB if we
+create some research tables and/or populate them whilst using the in-memory DB." Revision 1 (entry 1362) is in
+Git. The stages are not seven new permission ceremonies: his ordinary decisions and GOs apply where shown, and
+nothing is authorised by being listed. The model column is Claude's planning note.
 
-| Stage | What is done | It ends with | Model |
+| Stage | Work | Outcome | Model |
 |---|---|---|---|
-| 1. Coverage | The one in and out list (inventory v0.2), checked by the reviewer | His choice of coverage | Either |
-| 2. Count | A small read-only count in one tree | H1 confirmed or revisited | Opus |
-| 3. Design | The data model; the loader and its checks; the `DB` folder and delivery | His ratification | Fable |
-| 4. Build in DEV | SQL files, loader, launchers, examples, short documents, tests | The code review | Opus |
-| 5. Trial in DEV | The first real database: load report, sizes, times, the examples | His judgment: usable | Opus |
-| 6. Release | The installer's change, if needed; QA, then both PRODs; the manual | It is in every tree | Opus |
-| 7. First use | Choosing three: how to judge, the queries, a check on later draws | His reading of it | Fable |
+| 1. Coverage | Both AIs reconcile the one list (v0.3); he inspects it | His coverage choices | Either |
+| 2. Count | On GO: one small read-only count in a named tree or scratch copy | H1 confirmed, or its trade-off | Opus |
+| 3. Design | Two linked papers, the model and loader leading | His ratification | Fable |
+| 4. Build and review | On GO: the facility, any installer change, manual, examples, tests | The code review | Opus |
+| 5. DEV trial | On GO: real evidence; the in-memory clone; research tables kept | His judgment: usable | Opus |
+| 6. Release | On GO: QA first, then each PROD; shown working on both PCs | It is in every tree | Opus |
+| 7. First investigations | Choosing three, and whatever else he asks | His reading of each | Fable |
 
 **What each stage holds.**
-- **1. Coverage (now).** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_2_20261222.md`: four choices, each with
-  a recommendation.
-- **2. Count (on his GO).** Real numbers in place of the arithmetic ceilings: draws, lines by status, sizes, and
-  above all how many report endpoints a tree retains. A count, not a second loader. Run by him in a tree, or by
-  the local runner on a scratch copy of DEV's data under `D:\DELETE_ME` (its rulebook's section 2A allows that by a
-  task file); chosen at the time.
-- **3. Design (the largest piece of thinking).** Two papers, each with its list of differences, reviewed and then
-  ratified:
-  - the data model and the loader: tables, keys, names with their prefixes, the diagram, views, NULLs, one database
-    a game, the mapping of every field to its file, the checks and the coverage information (R1, R4, R5, R18);
-  - the infrastructure: the `DB` folder's supplied files and how a release carries them, routes P1 and P3, the
-    installed record's transition, the commands, the file-form and rulebook lines, backups, Git in DEV (R2, R19;
-    needs I1 to I9).
-  If a question cannot be settled on paper (wide or long report tables, say), a throwaway trial load in scratch
-  settles it before ratification.
-- **4. Build in DEV (the largest piece of work; on his GO).** From the ratified papers. Tests on invented data,
-  among them C7's isolation test. No real data is needed to build.
-- **5. Trial in DEV (on his GO).** The first database from DEV's real evidence. The load report, R7's measurements,
-  the worked examples run and read. An in-memory copy is tried only if the measurements call for it, within 75% of
-  physical RAM. Corrections go back through stage 4.
-- **6. Release (on his GO).** As any release. If engine files are touched, one full rebuild in each tree.
-- **7. First use.** The owner's first application: which three variants, if any. A joint discussion of how to
-  judge (a statistical design question: the winner's curse, the game's yardstick, later draws), then the queries,
-  an exploratory reading, and a check on draws that come afterwards.
-- **Afterwards, each on its own merits:** analyses worth keeping join the supplied examples; a study that reads the
-  database is specified and reviewed as a study.
+- **1. Coverage (now).** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_3_20261222.md`: what he would have,
+  what he would not and why, what can be derived, and seven choices, each with a recommendation.
+- **2. Count.** Actual statuses, files and sizes, and above all the report endpoints held, by kind of file, with the
+  gaps shown; what that means for memory. A count describes one tree, is not a second loader, and predicts neither
+  final size nor speed. By the owner in a tree, or by an expressly authorised scratch task of the local runner
+  within its rulebook (it cannot read a real tree's settings or records). If the count shows gaps in the ranking
+  history, the owner may choose to run `Run_Reports.bat ALL` in that tree (the list's section 5, option C-1).
+- **3. Design.** One stage, two papers, each with its list of differences, reviewed, then ratified together:
+  - the questions to be answered, the data model, the mapping of every field to its source, the loader and its
+    checks, the views, the coverage information, and how his research tables are kept (K-1, K-2);
+  - the `DB` folder's supplied files and their delivery (routes P1 and P3), the commands, the installed record's
+    transition, the file-form and rulebook lines, backups, Git in DEV.
+  One database a game is an option to assess, not a decision. A scratch experiment, if a question cannot be settled
+  on paper, needs its own authority.
+- **4. Build and review in DEV.** The facility with his versioned SQL, settings, prefixes, NULL conventions, the
+  diagram and the short dictionary; any installer and delivery change; the manual; the examples; tests on invented
+  data (the questions behind O2 to O5; C7's isolation; a failed build leaving the last good one; report-only
+  changes; old records and backups; his personal files surviving an upgrade). The reviewer reviews the whole
+  change before any trial or release. Nothing checks or monitors his own analyses.
+- **5. DEV trial.** The first database from DEV's real evidence: answers with the draws behind them, omissions,
+  per-variant statistics in use, times, storage, the effect on backups. **And the in-memory clone, on each machine
+  within 75% of its physical RAM:** clone in; show the copy is faithful; the same queries on both; research tables
+  created and filled in memory; saved back to disk; reopened and found; what a rebuild does to them. If a clone
+  does not fit, that is reported with alternatives. Whether memory becomes the routine way of working is decided
+  after the trial. Defects go back through stage 4.
+- **6. Release.** QA first, then each PROD on the normal authority. Portability, the evidence checks and the
+  preservation of his files are shown on both PCs. No installer code that stage 4 did not review.
+- **7. First investigations.** Choosing three is the first, not a condition of delivery and not a limit: the
+  yardstick and the rule are set before later outcomes are looked at; both meanings of three stay open, and "none"
+  is a possible answer. Research on the measures and rankings themselves, the supplementary numbers (if he so
+  decides), and anything else he asks stand beside it. A study that is to count is specified and reviewed as a
+  study. Deciding what the database holds commissions no study.
 
-**Open for the joint agreement:** whether stage 3's two papers go together or the model first; and whether stage 2
-is worth doing separately or folds into stage 5's trial.
+**Agreed between the AIs:** the count stays a separate small stage; the two design papers go together with the model
+leading.
 
 ## 1. The owner's idea, in his words
 
@@ -622,8 +634,15 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-**RESUMED (entry 1362).** Stage 1 of the roadmap (section 0.9): the reviewer's check of the inventory v0.2 and of
-the roadmap; then the owner's four coverage choices (the inventory's section 3) and his view of the roadmap.
+**Stage 1 of the roadmap (section 0.9).** The reviewer's focused review of the coverage list v0.3 and of Claude's
+turn 7 (`exchange/Claude_R052_Turn_7_Response_Coverage_v0_3_And_Roadmap_20261222.md`), and its amendments to the
+position v0.4; then the owner inspects the list and makes its seven choices; then the count, on his GO.
+
+**A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
+narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
+whole, a preference as a decision or a deferral as a rejection, leave something out because no use is known today,
+or let a rule made for forecasting inputs decide what research may look at. Where narrowing is worthwhile, say
+why, what follows and what is forgone. It is a matter of judgment, with KISS kept: no registers or machinery.
 
 ## Change log
 
@@ -655,3 +674,5 @@ the roadmap; then the owner's four coverage choices (the inventory's section 3) 
 - 22 December 2026, 18:30: PAUSED at the reviewer's position v0.4; 0.8 added; the status and section 5
   rewritten (entry 1358).
 - 22 December 2026, 19:50: RESUMED; the inventory v0.2; the draft roadmap in 0.9; section 5 (entry 1362).
+- 22 December 2026, 20:30: the coverage list v0.3; the roadmap's revision 2 (0.9); the standing direction
+  against unintended narrowing (section 5) (entry 1363).

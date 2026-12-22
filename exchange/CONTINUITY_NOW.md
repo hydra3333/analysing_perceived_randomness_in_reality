@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 22 December 2026, 19:50 (entries 1116 to 1362: seven families released on 14 December; E_73 and
+**Last updated:** 22 December 2026, 20:30 (entries 1116 to 1363: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -136,10 +136,12 @@ over from H-1 v107 at entry 1181).
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
   its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v124 written.**
   **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.** (H-1 v124 still names it as next: this
-  note and the decision log are later.) **R-052 is RESUMED (entry 1362):** its one in and out list
-  (`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_2_20261222.md`) and a draft roadmap of seven larger
-  stages (its notes, section 0.9) are for the reviewer. **NEXT: the reviewer's check, then your four coverage
-  choices and your view of the roadmap.** Nothing is authorised.
+  note and the decision log are later.) **R-052 is RESUMED (entries 1362, 1363):** the one coverage list
+  (`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_3_20261222.md`: what you would have, what not and why,
+  what can be derived; seven choices, among them the Oz Lotto supplementary numbers IN) and the roadmap
+  (its notes, section 0.9; the in-memory clone is part of the stage 5 trial) are for the reviewer. **Your
+  standing direction to both AIs (entry 1363): guard against unintended narrowing.** **NEXT: the reviewer's
+  focused review, then your inspection of the list and its seven choices.** Nothing is authorised.
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
