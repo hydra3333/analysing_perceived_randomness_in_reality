@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 03:11 (entries 1116 to 1385: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 03:27 (entries 1116 to 1386: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -162,7 +162,10 @@ over from H-1 v107 at entry 1181).
   1383): an in-memory route for the SQLite shell. Your yes (entry 1384): the tools check a database's size against 75%
   of physical RAM before loading it into memory; to be written into paper B at its next revision. NEXT: the reviewer's review of both
   v0.2 papers (the paste was given to you at entry 1385); then your ratification of the two together.** Nothing
-  is authorised.
+  is authorised. **Your yes (entry 1386): a header block in every supplied `.sql` file. Open for your answer:
+  four small SQL practices Claude recommends (entry 1386). THE REVIEWER'S STAGE 3 REVIEW HAS ARRIVED
+  (`exchange/ChatGPT_R052_Stage_3_Joint_Design_Review_20261223.md`): CONDITIONAL PASS, B1 to B8 to answer; its
+  H-2 v134 is published. NEXT: Claude's answers and both papers revised, on Fable, on your go.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:

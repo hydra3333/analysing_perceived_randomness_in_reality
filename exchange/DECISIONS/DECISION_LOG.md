@@ -29500,3 +29500,45 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   at A-4, and that the 75% of RAM check is not yet in paper B.
 - **Next:** the reviewer's review. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1386; RAT-193; task T053. Claude on Fable 5.2.
+
+## 1386. R-052: a header block in every `.sql` file (the owner's yes); common SQL practice looked at (23 Dec 2026)
+
+- **The owner (03:21):** "when it comes to coding also please be aware of our coding standards." Claude will read
+  `doc/CODING_PRACTICES_v0_1.md` and the file-form standard again in full before stage 4's first line, and told him
+  that neither mentions SQL (paper B, 10.1, proposes the file form and a comment rule).
+- **The owner (03:23):** "yes to the header block in every sql file ... also can you briefly research common
+  appropriate standards for sql files to see if anything else should be done ?"
+- **Decided: every supplied `.sql` file opens with a plain-English header,** on the pattern of the coding practices'
+  section 1: what the file is for; which game and which version of the definition; which part of the design it
+  carries out; what runs it, and after what; whether it is written by hand or made by a tool, and which.
+- **What Claude read (the web, 23 December):** Simon Holywell's SQL style guide (sqlstyle.guide), the most cited of
+  the general guides; SQLite's own "Quirks, Caveats, and Gotchas" and its keyword list (sqlite.org); the GitLab and
+  other guides in passing. The general guides disagree on layout and on singular against plural names, and agree
+  on: no reserved words as names, keywords in capitals, one consistent style, comments where needed.
+- **The sketch read against them, by execution** (`exchange/CLAUDE_WEB_TOOLS/r052/check_sql_practices.py` and its
+  output; Linux, SQLite 3.53.1; invented rows): no name is one of SQLite's 147 keywords; every keyword is in
+  capitals; no double-quoted text; every table STRICT, which also refuses an empty key part; no view says
+  `SELECT *`; a field is found whatever the case of its name; a refused CHECK already names its rule; and Python
+  can switch off SQLite's acceptance of double-quoted strings on a connection.
+- **Claude's recommendations, put to the owner for his answer (none adopted yet):**
+  1. supplied SQL always names its fields: every INSERT lists them and no supplied view says `SELECT *`
+     (recommended);
+  2. text in single quotes only in supplied SQL, and the supplied tools switch off double-quoted strings while
+     running supplied SQL, so a misspelt name is an error and not a silent string; his own sessions are left at
+     SQLite's default (recommended);
+  3. a short page in `DB_README.md`: where SQLite differs from Access, SQL Server and Oracle (recommended);
+  4. these few rules kept by one small test in DEV, grown from the check above; no linter (recommended).
+- **Looked at and not recommended, with the reason:** a 30-character limit on names (another database's limit;
+  the names come from the reports' own headings); lower-case names only (his `_RANKING_` pattern and the reports'
+  names; SQLite does not distinguish case in names); a name for every CHECK (SQLite already shows the rule);
+  plural table names (the guides disagree); decimal types in place of REAL (STRICT has none; exact fractions are
+  kept as text beside the number); a linter such as SQLFluff (a package to install, for a handful of rules).
+- **Noted:** the table names are plain English words (`draw`, `sort`, `event`). SQLite's keyword page advises care
+  with such names, since a later version may add keywords. None clashes today; the names are not settled; the
+  test of item 4 would say so if one ever did.
+- **Arrived in the repository while this was written, not yet relayed by the owner and not yet answered:** the
+  reviewer's stage 3 review, `exchange/ChatGPT_R052_Stage_3_Joint_Design_Review_20261223.md` (`d5dec404`):
+  CONDITIONAL PASS; it supports route B, the one-file arrangement and a new file at every build; B1 to B8 need
+  design answers before ratification. Also its H-2 v134 (`05245d23`, blurb `22dfa9a6`). Answering it is design
+  work: Claude asks the owner for his go, on Fable.
+- Next numbers: EX_334 (Claude's); entry 1387; RAT-193; task T053. Nothing is authorised.

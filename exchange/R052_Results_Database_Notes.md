@@ -829,3 +829,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 03:08: the owner's yes to a check of 75% of physical RAM before loading into memory; for
   paper B's next revision (entry 1384).
 - 23 December 2026, 03:11: H-1 v126 written; the paste for the reviewer on both v0.2 papers given (entry 1385).
+- 23 December 2026, 03:27: the owner's yes to a header block in every `.sql` file; common SQL practice read
+  against the sketch; four recommendations open; the reviewer's stage 3 review arrived (entry 1386).
