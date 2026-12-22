@@ -520,5 +520,5 @@ the joint discussion when R-052 is taken up.
 - 22 December 2026: the field inventory and coverage v0.1 written; section 5 updated (entry 1348).
 - 22 December 2026, 10:45: 0.1's tables recast with the objectives as rows and everything fitted to them,
   the owner's layout (entry 1349).
-- 22 December 2026, 11:30: 0.6 added, the owner's structure of aims, objectives, requirements and tasks with
+- 22 December 2026, 11:15: 0.6 added, the owner's structure of aims, objectives, requirements and tasks with
   Claude's completion, for the reviewer; the inventory's options renamed H1 to H3 (entry 1350).
