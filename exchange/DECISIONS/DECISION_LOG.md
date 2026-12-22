@@ -29216,3 +29216,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   roadmap is done.** Next, stage 2: Claude proposes the count (what it reads, where it runs); it needs his
   separate GO. No count, design, build, install or run is authorised. Claude on Opus 5.6.
 - Next numbers: EX_334 (Claude's); entry 1374; RAT-193; task T053.
+
+## 1374. R-052 stage 2: the count script written and tested on invented files; not yet run (22 Dec 2026)
+
+- **The owner (22:35):** "yes" to Claude writing the count script for DEV as described (one small read-only script,
+  run by him; the report inventory, and names and sizes only; nothing written; the reviewer reads it; then his GO).
+- **Written:** `exchange/CLAUDE_WEB_TOOLS/r052/count_ranking_csvs.py`
+  (SHA-256 `1373b8dced66e7795e801dbe389d06eb2bdbc25b0da71034dbf98600506a9576`),
+  standard library only. For each game and each of the three kinds of ranking CSV: the draws with a file, the draws
+  due without one, those the inventory holds without one, empty files and total size; draws with a workbook and no
+  CSV; and the sizes of the lists and OV-1 series. It refuses while a command holds the tree's lock.
+- **One thing the description did not say:** the draws that should have a CSV are worked out from the inventory itself
+  (the earliest first target of any method, to the draw last reported), so no forecast or score is opened.
+- **Tested:** `test_count_ranking_csvs.py`, 11 tests on an invented tree, all passed, none skipped; output in
+  `test_count_ranking_csvs_output.txt`. One watches every file the script opens (only the two inventories) and shows
+  the tree unchanged; one checks the names and the inventory's form against DEV's own modules. Run on Linux; not on
+  Windows, and not on any real tree. "Coding practices met."
+- **Next:** the reviewer reads it; then the owner's GO to run it in DEV. No run is authorised. Claude on Opus 5.6.
+- Next numbers: EX_334 (Claude's); entry 1375; RAT-193; task T053.

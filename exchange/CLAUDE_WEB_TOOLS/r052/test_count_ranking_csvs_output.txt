@@ -1,0 +1,18 @@
+python -I -B exchange/CLAUDE_WEB_TOOLS/r052/test_count_ranking_csvs.py  (Python 3.13.18, Linux, DEV source at d59029c4)
+test_a_complete_tree_has_nothing_missing (__main__.TestCount.test_a_complete_tree_has_nothing_missing) ... ok
+test_a_damaged_inventory_stops_that_game_alone (__main__.TestCount.test_a_damaged_inventory_stops_that_game_alone) ... ok
+test_a_draw_never_asked_for_is_due_but_not_held (__main__.TestCount.test_a_draw_never_asked_for_is_due_but_not_held) ... ok
+test_a_misplaced_file_is_never_counted_as_a_csv (__main__.TestCount.test_a_misplaced_file_is_never_counted_as_a_csv) ... ok
+test_a_missing_csv_is_named_by_its_kind_and_draw (__main__.TestCount.test_a_missing_csv_is_named_by_its_kind_and_draw) ... ok
+test_a_missing_inventory_is_said_and_nothing_is_guessed (__main__.TestCount.test_a_missing_inventory_is_said_and_nothing_is_guessed) ... ok
+test_a_workbook_without_a_csv_is_named (__main__.TestCount.test_a_workbook_without_a_csv_is_named) ... ok
+test_a_working_command_a_wrong_folder_and_no_folder_are_refused (__main__.TestCount.test_a_working_command_a_wrong_folder_and_no_folder_are_refused) ... ok
+test_an_empty_file_is_said (__main__.TestCount.test_an_empty_file_is_said) ... ok
+test_only_the_inventories_are_opened_and_nothing_is_written (__main__.TestCount.test_only_the_inventories_are_opened_and_nothing_is_written)
+An audit hook sees every file opened in this process; the tree is the same, byte for byte, afterwards. ... ok
+test_the_names_and_the_form_are_those_of_the_reporting_part (__main__.TestCount.test_the_names_and_the_form_are_those_of_the_reporting_part) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.278s
+
+OK
