@@ -413,6 +413,9 @@ findings back to their underlying records.
   (`exchange/Claude_R052_Turn_5_Concurrence_With_Position_v0_2_20261222.md`). The owner's thought of 16:58, a
   separate category "DB" beside INFRA that the installer recognises, is the same route (P1) in his terms.
   Awaiting the reviewer's v0.3 and the owner's acceptance.
+- **The owner (17:13; entry 1357):** he leans to keeping R-051 and R-052 completely separate as the safer way
+  (Claude recommends it: edit E6), and sets the ceiling for trialling an in-memory copy at 75% of physical
+  RAM on every machine (E7).
 - **Not decided:** the detailed in and out list (inventory v0.2 to come), one database a game, where the area lies,
   the component's route, when a database is built, and everything of the data model.
 
@@ -577,3 +580,4 @@ the joint discussion when R-052 is taken up.
 - 22 December 2026, 16:40: the owner's sequence (known state, pause, R-051 reconsidered) in 0.7 and section 5
   (entry 1355).
 - 22 December 2026, 17:10: 0.7 points to the reviewer's position v0.2 and Claude's concurrence (entry 1356).
+- 22 December 2026, 17:20: R-051 and R-052 kept separate; 75% of physical RAM (entry 1357).

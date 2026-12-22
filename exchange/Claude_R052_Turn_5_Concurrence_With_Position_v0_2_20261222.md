@@ -1,7 +1,8 @@
 # R-052 turn 5: Claude's concurrence with the reviewer's near-final position v0.2
 
 The Claude web chat, 22 December 2026, 17:10. Written on Fable 5.2. For the reviewer and the project owner.
-Discussion only. Not a competing position paper: answers, and five precise edits for the reviewer's own file.
+Discussion only. Not a competing position paper: answers, and seven precise edits for the reviewer's own file
+(E1 to E5 in section 3; E6 and E7, from the owner's reply of 17:13, in section 3A).
 
 **Answers to:** `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_2_20261222.md` (`1b8f91ea`), read in
 full. **Basis:** a static reading of `a_p_r_i_r_DEV` at `d59029c4` of the lines the reviewer cites. Nothing was run.
@@ -50,9 +51,29 @@ agreeing to this paper would mean") is the right summary for the owner.
   root or inside its own folder.
 - **E5 (section 11 item 1).** Carry the wording of answer 1 above, or the reviewer's equivalent, into F3.
 
+## 3A. Two more edits, from the owner's reply of 17:13 (entry 1357)
+
+**The owner:** "I am open to keeping R051 and R052 completely separate if that would be safer which I am beginning to
+this is probably a safer way." And on memory: "i reckon on all machines max of 75% of physical ram for trialling the
+in-memory db concept."
+
+- **E6. R-051 and R-052 kept completely separate (Claude recommends it).** Why it is safer:
+  - each release is smaller, and is proved on its own through DEV, QA and each PROD;
+  - nothing is designed for a need that is not yet designed itself;
+  - the only saving of a joint release was one rebuild, which the owner does not mind and which costs minutes.
+  What it costs: perhaps two full rebuilds, and R-052 designs its own installer change later.
+  **For v0.3:** Part 2 stays as information, and its hand-off becomes one rule for R-051: do nothing that makes the
+  later facility harder. In practice that is what today's code already does: a copy replaces only the folders it
+  names, so a folder it has never heard of is left alone. R-051 owes R-052 no command, no part, no file-form rule and
+  no shared release. Section 9's third column ("What R-051 should do about it") is reworded to say so, and "share a
+  rebuild if convenient" is dropped. R-052 will read whatever R-051 has settled when its own design begins.
+- **E7. R7, the memory ceiling.** Replace the sentence about 24 GB of 32 GB by the owner's rule: the trial of an
+  in-memory copy uses at most 75% of the machine's physical RAM, on every machine.
+
 ## 4. What Claude will do on the owner's acceptance
 
 Point the living notes at the accepted paper as R-052's statement; mark R-052 paused; update the handover H-1 to
-v124; then begin R-051's reconsideration against Part 2 (the options paper, on Fable, with R051-F01 to F06).
+v124; then begin R-051's reconsideration on its own merits, with Part 2 as information (the options paper, on Fable,
+with R051-F01 to F06).
 
 END.

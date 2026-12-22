@@ -28862,3 +28862,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   its folder); E5 the wording for Q1.
 - **Next:** the reviewer's v0.3; the owner's acceptance; R-052 pauses; H-1 v124; R-051 reconsidered against Part 2.
 - Next numbers: EX_334 (Claude's); entry 1357; RAT-192; task T053.
+
+## 1357. R-051 and R-052 kept separate; 75% of physical RAM for the in-memory trial (22 Dec 2026, 17:13)
+
+- **The owner:** "looking good. I am open to keeping R051 and R052 completely separate if that would be safer which I
+  am beginning to this is probably a safer way." And: "i reckon on all machines max of 75% of physical ram for
+  trialling the in-memory db concept."
+- **Claude recommends the separation** (E6 in `exchange/Claude_R052_Turn_5_Concurrence_With_Position_v0_2_20261222.md`
+  section 3A): each release smaller and proved on its own; nothing designed for a need not yet designed; the only
+  saving of a joint release was one rebuild, which he does not mind. Cost: perhaps two rebuilds, and R-052 designs
+  its own installer change later. For the reviewer's v0.3: Part 2 stays as information; R-051's one rule is to do
+  nothing that makes the later facility harder (today's copies already replace only the folders they name); R-051
+  owes R-052 no command, part, file-form rule or shared release. This supersedes entry 1354's shared groundwork and
+  narrows entry 1355's "reconsider/redesign R051 to accommodate" to that one rule.
+- **E7:** R7's memory sentence becomes his rule: at most 75% of the machine's physical RAM, on every machine.
+- Next numbers: EX_334 (Claude's); entry 1358; RAT-192; task T053.
