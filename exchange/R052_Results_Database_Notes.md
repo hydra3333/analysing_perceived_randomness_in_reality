@@ -824,3 +824,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 00:39: stage 3, paper B (delivery, and working in `DB`) written for review; section 5 (entry 1380).
 - 23 December 2026, 02:50: the owner's direction: one database for each game, his research in it (entry 1381).
 - 23 December 2026, 03:00: a new file for each build (his "yes"); both stage 3 papers to v0.2 (entry 1382).
+- 23 December 2026, 03:07: tabled by the owner until after the trial, not rejected: an in-memory route for the
+  SQLite shell. Open: a 75% of RAM check before loading into memory (entry 1383).

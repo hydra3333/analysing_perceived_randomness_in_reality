@@ -29445,3 +29445,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's review of both v0.2 papers, on the owner's "blurb now"; H-1 is due an update first
   (it ends at entry 1372).
 - Next numbers: EX_334 (Claude's); entry 1383; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.
+
+## 1383. R-052: working in memory; the SQLite shell's in-memory route tabled by the owner (23 Dec 2026)
+
+- **The owner asked (03:05)** whether there is a BAT to clone a database into RAM, honouring the 75% rule, and back
+  down again when finished, recalling that it must be within the one Python program since the copy in RAM goes
+  when the program ends. Claude confirmed that: loading, working and saving happen inside one run. The v0.2
+  design has it as `DB_QUERY.bat <database> <file.sql> --memory [--save]` and, for his own scripts,
+  `DB_PYTHON.bat` with the supplied helper (`memory=True`, saving back whenever the script chooses). Not built:
+  stage 4, with the trial at stage 5.
+- **Two gaps Claude told him of:** v0.2 has the 75% of physical RAM limit measured at the trial but not checked
+  by the tool before it loads; and an interactive session in memory (the SQLite shell, if he adds it) is not
+  covered, `DB_OPEN.bat` having no memory option.
+- **His words (03:07) on the second:** "i don't know about SQLite shell ram approach, lets table that afterward
+  uinless it is key to design it in now". Claude's answer: it is not key. The database file is the same either
+  way, the shell is already his to add later (paper B, E3), and an in-memory option for it can be added then
+  with no change to the model, the loader or the delivery. **Tabled, not rejected:** to be raised again after the
+  trial.
+- **Open, for his answer:** Claude's recommendation that the supplied tools check the database's size against 75%
+  of the PC's physical RAM before loading it into memory, and refuse plainly if it will not fit.
+- Next numbers: EX_334 (Claude's); entry 1384; RAT-193; task T053. Nothing is authorised.
