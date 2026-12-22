@@ -29465,3 +29465,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Open, for his answer:** Claude's recommendation that the supplied tools check the database's size against 75%
   of the PC's physical RAM before loading it into memory, and refuse plainly if it will not fit.
 - Next numbers: EX_334 (Claude's); entry 1384; RAT-193; task T053. Nothing is authorised.
+
+## 1384. R-052: the owner's yes to a check of 75% of physical RAM before loading into memory (23 Dec 2026)
+
+- **The owner's words (03:08):** "yes to the ram size check", to Claude's recommendation of entry 1383.
+- **The design, as it will be written into paper B at its next revision** (its section 4, with `--memory`, and the
+  supplied helper's `memory=True`), and put to the reviewer with the v0.2 papers meanwhile:
+  - Before a supplied tool loads a database into memory, it compares the database file's size with 75% of the
+    PC's physical RAM, as Windows reports the RAM installed.
+  - If the file is larger, it loads nothing, says both figures plainly, and says the database can still be
+    worked on as a file.
+  - It is a guard and not a guarantee: his queries' own working memory, and whatever else the PC is running,
+    come on top. The trial (stage 5) still measures the real peak on both PCs.
+  - The RAM is read from Windows by Python's standard library, with no added package.
+- **Not executed:** nothing was run for this entry; reading the RAM on Windows is first tried at stage 4.
+- This adds to paper B v0.2 and takes nothing from it; it joins that paper's list of differences when revised.
+- Next numbers: EX_334 (Claude's); entry 1385; RAT-193; task T053. Nothing is authorised.

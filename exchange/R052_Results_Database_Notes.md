@@ -826,3 +826,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 03:00: a new file for each build (his "yes"); both stage 3 papers to v0.2 (entry 1382).
 - 23 December 2026, 03:07: tabled by the owner until after the trial, not rejected: an in-memory route for the
   SQLite shell. Open: a 75% of RAM check before loading into memory (entry 1383).
+- 23 December 2026, 03:08: the owner's yes to a check of 75% of physical RAM before loading into memory; for
+  paper B's next revision (entry 1384).
