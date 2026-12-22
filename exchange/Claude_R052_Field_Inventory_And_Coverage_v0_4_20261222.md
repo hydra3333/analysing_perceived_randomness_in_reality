@@ -83,10 +83,11 @@ omitted." "... we are only interested in active and unretired since we retire/re
   results it left out in its own column (`foreign_lists_ignored`). So:
   - **a reported rank, count or yardstick is IN exactly as reported.** It is never renumbered, and it is labelled
     as reported over the report's own population at that endpoint, which can include variants since retired;
-  - **a ranking over the active variants alone is a different thing:** a labelled view or a new analysis, never put
-    in place of the reported one, and never given the reported one's name;
-  - **for the design (stage 3):** how the database shows, at each endpoint, the size of the report's population and
-    how many of its rows are not loaded, so that a gap in the reported ranks can be read for what it is.
+  - **gaps in the reported ranks are accepted (the owner, 21:37: "no renumbering, gaps in sequence are ok").** No
+    renumbered or active-only ranking is supplied. A gap can also come from a tie (1, 1, 3). Nothing need be built
+    to explain gaps: the report's own `tracks` and `methods` counts are IN and give its population;
+  - if the owner ever ranks the active variants alone in a query of his own, that is a different thing from the
+    reported ranking.
 - **Both OV-1 series are kept whole, as stored.** A line belongs to a draw and its cohort, not to a variant, and
   cannot be remade without a member. A retired member is then named in old cohorts with no records of its own
   here; the design says how that is shown.
@@ -441,7 +442,7 @@ two parts. Some columns belong to no tested measure (MR0's wins by division, for
   recalculated from one row, and is never carried over to a subset. A comparison on common draws, or within a
   chosen group, is a new, labelled analysis with its own sample;
 - **the reported population can include variants since retired, whose rows are not loaded (2.0).** The reported
-  ranks keep their original meaning. A ranking over the active variants alone is labelled as that;
+  ranks keep their original meaning, gaps included. No active-only ranking is supplied;
 - OV-1's exact text, the roster, retirement, the unknown PC, the before and after flag and unavailable history
   keep the distinctions of section 2.
 
@@ -539,8 +540,8 @@ R-052 coverage direction and apply it in subsequent reviews." It has not yet see
    (section 5): no automatic run, and no reduction. H2 would keep only the latest endpoint and H3 chosen columns;
    either would cut off research on the measures themselves.
 3. **Decided: his rule of inclusion (2.0).** Kept in the numbering so that the seven stay seven. What remains is a
-   matter for the design, at his direction: the reported rankings keep their original meaning and are told apart
-   from any ranking over the active variants alone.
+   matter for the design, at his direction: the reported rankings keep their original meaning. Gaps are accepted and
+   nothing is renumbered (21:37).
 4. **The supplementary numbers.** The proposed wording of his decision (the reviewer's, which corrects v0.3's, F04):
    *Keep the games separate, without pooling or aligning draw numbers. Keep Oz Lotto's three supplementary numbers
    in recorded order, apart from the seven mains, for inspection, checking prizes, and exploratory research into
@@ -590,7 +591,7 @@ rows for Powerball. Column counts are widths, not numbers of independent tests. 
 - His rule of 21:21 and 21:25 is recorded as decided: active, unretired variants only; everything else omitted.
 - Omitted results appear only in the validation report; v0.3 had them "named and counted apart", deferred.
 - Retired variants are omitted too. Both AIs had recommended keeping them, marked; he decided otherwise.
-- Reported ranks stay as reported, over the report's own population; an active-only ranking is labelled apart.
+- Reported ranks stay as reported, over the report's own population, gaps included; nothing is renumbered (21:37).
 - Both OV-1 series are kept whole though old cohorts can name a retired member (for him to see; design to show).
 - A caution is stated, not a change: figures over the active variants alone are figures over survivors.
 - A fourth origin, CALC, is named: values the reviewed code works out at the build, held in no file.

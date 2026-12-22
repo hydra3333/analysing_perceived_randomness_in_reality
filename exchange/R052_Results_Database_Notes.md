@@ -572,8 +572,7 @@ stage 3 and the owner's agreement. Claude's recommendations to it:
 
 **Ranking names, not settled:** the owner has in mind the table's acronym, then `_RANKING_`, then the thing (21:08).
 The reviewer (`9dc2ea3a`): only the acronym at the front was agreed before; it favours
-`<acronym>_RANKING_<full sort identifier>`. Open, for the owner at stage 3. Reported rankings and any ranking over
-the active variants alone must be told apart by name (0.11).
+`<acronym>_RANKING_<full sort identifier>`. Open, for the owner at stage 3.
 
 ### 0.11 The owner's rule of inclusion (22 December 2026, 21:21 and 21:25; entry 1367)
 
@@ -588,7 +587,8 @@ the active variants alone must be told apart by name (0.11).
   Stored results with no method software, and a retired variant's records and report rows, are omitted entirely
   and are named and counted in the loader's validation report only. No table or register for them.
 - **Reported rankings keep their meaning:** a reported rank, count or yardstick is held as reported, over the
-  report's own population. A ranking over the active variants alone is labelled apart.
+  report's own population. **Gaps are accepted (21:37): "no renumbering, gaps in sequence are ok".** No renumbered
+  or active-only ranking is supplied.
 - **Both AIs had recommended keeping retired variants in, marked.** He decided otherwise. The coverage list v0.4,
   section 2.0, states what is forgone and one caution (figures over the active variants alone are figures over
   survivors).
@@ -768,3 +768,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 22 December 2026, 21:10: 0.10: the example settles nothing; the ranking pattern corrected, open (entry 1366).
 - 22 December 2026, 21:29: the roadmap jointly agreed (0.9); the owner's rule of inclusion (0.11); the coverage
   list v0.4 and the turn 8 response; section 5 (entry 1367).
+- 22 December 2026, 21:38: 0.11: gaps in reported ranks accepted, nothing renumbered (entry 1368).

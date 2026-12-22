@@ -97,8 +97,8 @@ WHERE  mrt_game = 'POWERBALL' AND mrt_draw = 1600 AND mrt_Z_low > 2;     -- A, T
   denormalisation under R-052-DMD; a view can show them alongside instead.
 - **Whole-method values** (the methods CSV) have the key game + draw + method, with no type: a table of their own.
 - **The owner's rule of 22 December (21:21, 21:25):** only active, unretired variants are loaded. A reported rank
-  keeps its meaning, over the report's own population, which can include variants since retired. A ranking over
-  the active variants alone is a different thing and is named apart, so the naming pattern must tell the two apart.
+  keeps its meaning, over the report's own population, which can include variants since retired. Gaps in the
+  sequence are accepted and nothing is renumbered (21:37), so the database holds one kind of ranking only.
 - **The example's limits (the reviewer's F09):** it shows two measures. It establishes neither speed nor a lossless
   mapping of every special column. A sort that a measure does not have is kept distinct from a missing observation.
   If builds are ever compared, the build is part of what identifies a row.

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 22 December 2026, 21:29 (entries 1116 to 1367: seven families released on 14 December; E_73 and
+**Last updated:** 22 December 2026, 21:38 (entries 1116 to 1368: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -138,7 +138,7 @@ over from H-1 v107 at entry 1181).
   **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.** (H-1 v124 still names it as next: this
   note and the decision log are later.) **R-052 is RESUMED (entries 1362 to 1367), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
-  (entry 1367): active, unretired variants only;** reported rankings keep their original meaning. The one coverage
+  (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all. The one coverage
   list is now `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_4_20261222.md` (what you would have, what not and
   why, what can be derived; six choices remain, among them the Oz Lotto supplementary numbers IN), answering the
   reviewer's focused review (`9dc2ea3a`) with `exchange/Claude_R052_Turn_8_Response_To_Focused_Review_20261222.md`. A

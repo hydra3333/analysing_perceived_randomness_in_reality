@@ -29123,3 +29123,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused recheck of v0.4, section 2.0's wording above all; then the owner's inspection and
   his six remaining choices; then the count on his separate GO. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1368; RAT-192; task T053.
+
+## 1368. R-052: gaps in the reported ranks are accepted; nothing is renumbered (22 Dec 2026)
+
+- **The owner (21:36):** with one row for each draw, method and type and only active methods loaded, a non-active
+  method's ranking cannot appear; only a gap in the numbering can. Claude confirmed it, and suggested a view that
+  renumbers the active rows. **The owner (21:37):** "no renumbering, gaps in sequence are ok".
+- **So:** reported ranks are held as reported, gaps included. No renumbered or active-only ranking is supplied, and
+  nothing is built to explain gaps: the report's own counts (`tracks`, `methods`) are held in any case.
+- **Done:** the coverage list v0.4 (2.0, 4, 7, 9), the turn 8 response, the companion paper and the notes (0.10, 0.11)
+  amended in place, since the reviewer has not yet been sent them. Claude on Opus 5.6 for this entry.
+- Next numbers: EX_334 (Claude's); entry 1369; RAT-192; task T053. Nothing is authorised.

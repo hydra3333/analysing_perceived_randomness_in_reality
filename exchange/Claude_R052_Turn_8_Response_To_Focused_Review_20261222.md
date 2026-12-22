@@ -89,9 +89,10 @@ subsequent reviews."
   in that game. Named and counted in the validation report only. No table, no register;
 - an active variant with unreadable declarations or missing results is a failure, never an omission;
 - a reported rank, count or yardstick is IN as reported, over the report's own population, never renumbered;
-- a ranking over the active variants alone is a labelled view or new analysis, never given the reported one's name;
+- gaps in the reported ranks are accepted and no renumbered or active-only ranking is supplied (the owner, 21:37:
+  "no renumbering, gaps in sequence are ok");
 - both OV-1 series stay whole as stored, though an old cohort can name a retired member;
-- for stage 3: how each endpoint shows its population's size and how many of its rows are not loaded.
+- the report's own `tracks` and `methods` counts, IN as reported, give its population. Nothing further is built.
 
 **This supersedes** your choice 3 wording ("Officially retired methods whose software remains installed: include")
 and my own recommendation. **Two things I ask you to weigh:**
@@ -116,8 +117,8 @@ and my own recommendation. **Two things I ask you to weigh:**
 Accepted as you worded it in your section 5, A-1 to A-6. One further amendment now follows from the owner's rule:
 
 - **A-7 (new). Coverage and R18.** Only active, unretired variants are loaded. What is omitted is named and counted
-  in the validation report. Reported rankings keep their original meaning, over the report's own population; a
-  ranking over the active population alone is always labelled apart.
+  in the validation report. Reported rankings keep their original meaning, over the report's own population, with
+  any gaps left as they are. No renumbered ranking is supplied.
 
 ## 8. The roadmap
 
