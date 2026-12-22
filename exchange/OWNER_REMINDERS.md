@@ -1259,9 +1259,10 @@ outside the tree). Meanwhile the owner chose one more helper (entry 1293): `4_DE
 **Kept with it (entry 1295):** after a copy of data into DEV, the job prints about 250 identical W3 start notices
 (expected; each said twice), which bury the lines that matter. Shared code and the ratified design would be
 touched, so the owner's rule of 14 December applies (pause, joint assessment, his decision). Design work: on Fable
-by his rule. **When:** on the owner's word. Status: OPEN. **22 December 2026 (entry 1354):** turn 2 also carries
-the installer and identity groundwork that R-052 shares (the list of root commands, what a release carries, the
-edits of engine files), at the owner's suggestion; R-051 comes before R-052's design.
+by his rule. **When:** on the owner's word. Status: OPEN. **Turn 1 done** (21 December, entries 1341 and 1342: the
+factual inventory; the reviewer's R051-F01 to F06 accepted). **22 December 2026 (entries 1357, 1358): R-051 and
+R-052 are designed, built and released separately** (the owner); entry 1354's shared groundwork is withdrawn.
+R-051 owes R-052 nothing but to avoid making it harder. **Next: turn 2, the options paper, on Fable.**
 
 ## R-052  A throw-away relational database of the results, and a joint view on choosing the current "best" 3 methods
 
@@ -1287,6 +1288,9 @@ after RAT-187 B is settled. Status: OPEN (parked). **STARTED 21 December 2026, 2
 owner's objectives (a) to (g) and the prerequisites are in the living notes' section 0. **22 December 2026 (entries
 1345 to 1351):** aim, objectives O1 to O5 and requirements R1 to R19 nearly agreed (the notes' section 0.7 says
 where they stand); to pause once the owner accepts the reviewer's draft v0.2, then resume after R-051 with the
-inventory v0.2, his coverage choice, the counting script and the design.
+inventory v0.2, his coverage choice, the counting script and the design. **PAUSED on 22 December 2026 (entry
+1358)** at the reviewer's position v0.4
+(`exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_4_20261222.md`), agreed in concept by the owner:
+a `DB` folder in each tree where he works, his own files free of any control. Status: OPEN (paused).
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.

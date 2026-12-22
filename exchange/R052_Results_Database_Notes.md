@@ -2,12 +2,14 @@
 
 **What this is.** The one evolving place for R-052 (`exchange/OWNER_REMINDERS.md`): the owner's idea of a relational
 database built from the trees' results, to query by hand and to help a joint view on choosing the current "best" 3
-methods. Updated in place by the Claude web chat as the idea develops; Git keeps the history. **Status: STARTED**
-(the owner, 21 December 2026, 23:15; parked from 20 December, 21:30). **Section 0 is the current statement, decided
-by the owner on 22 December (entry 1347);** sections 1 to 4A are its history and notes. Nothing is installed, built
-or run, and nothing here is part of the living system.
+methods. Updated in place by the Claude web chat as the idea develops; Git keeps the history. **Status: PAUSED on
+22 December 2026 (entry 1358), at an agreed conceptual position.** **R-052's statement is now the reviewer's
+position paper v0.4,** `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_4_20261222.md` (`01c5993d`),
+agreed in concept by the owner; section 0.8 below says what that covers and what comes next. Sections 0 to 0.7 and 1
+to 4A are its history and the owner's own words. Nothing is installed, built or run, and nothing here is part of the
+living system.
 
-## 0. Objectives and what must be in place (21 and 22 December 2026; 0.7 says where the structure stands)
+## 0. Objectives and what must be in place (21 and 22 December 2026; 0.8 is the pause point)
 
 **The owner's objectives (23:30, his words):** "have a fully-filled-in consistent relational db "as at" a draw
 number which can be used for data mining and answering questions like
@@ -419,6 +421,34 @@ findings back to their underlying records.
 - **Not decided:** the detailed in and out list (inventory v0.2 to come), one database a game, where the area lies,
   the component's route, when a database is built, and everything of the data model.
 
+### 0.8 PAUSED: the agreed position, and where R-052 resumes (22 December 2026, 18:30; entry 1358)
+
+- **The statement:** the reviewer's position v0.4 (`01c5993d`), after its v0.3 (`1e4a0ca2`) took in Claude's edits E1
+  to E7 and closed its three questions. Three parts: the aim, objectives O1 to O5, requirements R1 to R19 and
+  constraints C1 to C7; the infrastructure information; what is open, with one list of differences.
+- **The owner's words** (as the reviewer's turn 6 records them, `964fe477`): "yes to do their
+  designs/implementations separately" (R-051 and R-052), and "yes in concept like that" to this working arrangement:
+  - a largely self-contained `DB` folder immediately beneath the prevailing tree's root; he types `cd DB` once and
+    works there;
+  - `DB` itself is his everyday free work area, for his own `.py`, `.bat` and `.sql` files; no compulsory personal
+    subfolder; an optional `archived` subfolder is entirely his;
+  - supplied BAT, Python and SQL files directly in `DB` carry the prefix `DB_` by convention; managed `system` and
+    `examples` subfolders use ordinary names;
+  - "installed" means supplied and kept up only by the project's own installer; everything stays portable;
+  - the installer manages explicitly named supplied files; it never replaces `DB` wholesale, never takes `DB_*` as
+    proof of ownership, and never overwrites his unrelated work;
+  - no administrative controls, automatic housekeeping or registration of his analyses. KISS.
+- **It is agreement in concept.** No layout, name, route or schema is frozen, and nothing is authorised to be built.
+- **Claude's reading of v0.4:** sound, and nothing in it is disputed. The `DB` folder makes route P3 (the facility
+  outside `src`) a natural candidate beside P1, and it could avoid new root BATs and any new word in
+  `research_command.py`. Three things for the design to remember:
+  - today's copy of software carries `src` and the named root files only, so it would not carry `DB`'s supplied files;
+  - Git in DEV must hold the supplied files in `DB` and ignore everything else there;
+  - C7's test still applies: forecasts byte for byte the same with `DB` absent or holding arbitrary files.
+- **When R-052 resumes, in this order:** the field inventory v0.2 (v0.1 with F09 to F13 applied) as the single in and
+  out list; the owner's coverage choice; the counting script, on his go; then the design, on Fable, looking first at
+  what R-051 actually delivered.
+
 ## 1. The owner's idea, in his words
 
 - 21:30: "querying (potentially throw-away perhaps all data reloaded after every run_research) a relational db and
@@ -545,14 +575,7 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-1. **The known state** (the owner, 16:31): the reviewer's reply to Claude's turn 3 (sections 1 to 9) and its draft
-   v0.2; both AIs agree the infrastructure needs and the overlap with R-051; the owner accepts, with the list of
-   differences. **Then R-052 pauses, and R-051 is reconsidered with the overlap in hand.**
-2. At the resumption: the inventory v0.2 (v0.1 with F09 to F13 applied) as the single in and out list, for the
-   owner's informed choice before design.
-3. Then a read-only counting script, on the owner's go.
-4. Then, on Fable: the design, on what R-051 settled, with the area's place and the data model from the owner's
-   note (section 4A), each paper with its list of differences; then the reviewer; then the owner's decision.
+**PAUSED (entry 1358).** R-051 proceeds first, separately. Section 0.8 gives the order of work for the resumption.
 
 ## Change log
 
@@ -581,3 +604,5 @@ the joint discussion when R-052 is taken up.
   (entry 1355).
 - 22 December 2026, 17:10: 0.7 points to the reviewer's position v0.2 and Claude's concurrence (entry 1356).
 - 22 December 2026, 17:20: R-051 and R-052 kept separate; 75% of physical RAM (entry 1357).
+- 22 December 2026, 18:30: PAUSED at the reviewer's position v0.4; 0.8 added; the status and section 5
+  rewritten (entry 1358).

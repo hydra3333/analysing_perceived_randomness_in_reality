@@ -28877,3 +28877,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   narrows entry 1355's "reconsider/redesign R051 to accommodate" to that one rule.
 - **E7:** R7's memory sentence becomes his rule: at most 75% of the machine's physical RAM, on every machine.
 - Next numbers: EX_334 (Claude's); entry 1358; RAT-192; task T053.
+
+## 1358. R-052 PAUSED at an agreed position; the owner's DB working concept; H-1 v124; R-051 next (22 Dec 2026, 18:30)
+
+- **The reviewer's turn 6** (`exchange/ChatGPT_R052_Turn_6_Owner_Directions_And_R051_20261222.md`, `964fe477`), relayed
+  by the owner: Claude's E1 to E7 are in its position v0.3 (`1e4a0ca2`) and the three questions are closed; v0.4
+  (`exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_4_20261222.md`, `01c5993d`) records the owner's
+  later directions from his discussion with the reviewer.
+- **The owner's words, as the reviewer records them:** "yes to do their designs/implementations separately" (R-051
+  and R-052: separate designs, implementations, assessments and releases), and "yes in concept like that" to this
+  working arrangement for R-052: a largely self-contained `DB` folder immediately beneath the prevailing tree's
+  root; he changes directory into it once and works there; `DB` itself is his everyday free work area (his own
+  `.py`, `.bat` and `.sql` files; no compulsory personal subfolder; an optional `archived` of his own); supplied BAT,
+  Python and SQL files directly in `DB` carry the prefix `DB_` by convention; managed `system` and `examples`
+  subfolders use ordinary names; "installed" means supplied and kept up only by the project's own installer, all of
+  it portable; the installer manages explicitly named supplied files, never replaces `DB` wholesale, never takes
+  `DB_*` as proof of ownership and never overwrites his unrelated work; no administrative controls, housekeeping or
+  registration of his analyses. KISS. **Agreement in concept:** no layout, name, route or schema is frozen, and
+  nothing is authorised to be built.
+- **Claude's reading:** v0.4 is sound; nothing disputed. P3 (outside `src`) becomes a natural candidate beside P1.
+  For the design to remember: today's software copy would not carry `DB`'s supplied files; Git in DEV must hold the
+  supplied files and ignore the rest of `DB`; C7's isolation test still applies.
+- **R-052 is PAUSED.** Its statement is v0.4; the living notes point to it (status, section 0.8, section 5). When it
+  resumes: inventory v0.2 as the single in and out list, the owner's coverage choice, the counting script on his
+  go, then the design on Fable.
+- **H-1 v124** (`doc/HANDOVER/Claude_Primary_Handover_H1_v124.md`, SHA-256 `3aa8e78ddb8aa944...`; its blurb SHA-256
+  `adc87e4fa79f0466...`), built from v123 by `exchange/CLAUDE_WEB_TOOLS/h1v124/build_h1v124.py`: section 6Z (entries
+  1335 to 1358) and its stale lines put right (106 methods in 40 families; the new reviewer chat; R-051 turn 2
+  next; R-052 paused). **The reviewer's H-2 v129** recorded (`5d097984`, SHA-256 `cc2525c4da9eae13...`; its blurb
+  `6a78881a`, SHA-256 `75683a4a74d63741...`; v128, `c1e9b244`, came between).
+  CONTINUITY_NOW's stale "installed handovers" lines put right too.
+- **Next: R-051's turn 2, the options paper, on its own merits** (on Fable; R051-F01 to F06 taken in). R-051 owes
+  R-052 nothing but to avoid making it harder. On the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1359; RAT-192; task T053.

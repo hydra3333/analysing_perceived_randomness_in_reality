@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 22 December 2026, 17:20 (entries 1116 to 1357: seven families released on 14 December; E_73 and
+**Last updated:** 22 December 2026, 18:30 (entries 1116 to 1358: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -132,12 +132,12 @@ over from H-1 v107 at entry 1181).
   your structure of aims, objectives and requirements in notes 0.6 (1350); the reviewer's consolidated draft
   (R18, R19; your directions: the prevailing tree, an in-tree area, everything portable, no recalculation)
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
-  separate (1357). Next: its v0.3, your acceptance, then R-052 pauses
-  and R-051's turn 2 (on Fable) resumes.** **Parked: R-052** (a throw-away database of
-  the results and choosing the current "best" 3 methods; living notes
-  `exchange/R052_Results_Database_Notes.md`). **Also open, on your word: R-051, the
-  joint assessment of commands that are hard to find** (entry 1292; `Copy_From_Backup` first; the W3 notice
-  flood after a data copy). Nothing is authorised.
+  separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
+  (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v124 written.**
+  **NEXT, on your word: R-051's turn 2, the options paper for the commands that are hard to find, on its own
+  merits** (`Copy_From_Backup` from a tree; other hard-to-find tasks; the W3 notices), on Fable. Nothing is
+  authorised.
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -211,17 +211,17 @@ over from H-1 v107 at entry 1181).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v122** (H-1 v121 with section 6X and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1321):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v122.md`
-  (SHA-256 `7ced1cba85dd1d915ca55ccf1c5427c026b2c0ec842afe6b58c3a1c1f28b2fc0`) and its blurb beside it
-  (SHA-256 `39be6790af40b01c752c6c09f6a5d0c9fa086e9332b4c19b6feba23d8917b539`).
-  H-1 v121 (entry 1309) and earlier are history.
-- **For the reviewer: H-2 v123, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1321; commit `376e8c7c`, blurb `aacd70c3`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v123_20261220.md`
-  (SHA-256 `ab5e1ffd2d67e5f0d19d8b7821181778b19bf59143b66ae41ef9de0f8e82c92b`) and its blurb beside it
-  (SHA-256 `ff63617746424f59b1be5e27fdf16e3eb17c1ad6fb68b7305031586040623fed`). H-2 v122 and earlier
+- **For Claude: H-1 v124** (H-1 v123 with section 6Z and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1358):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v124.md`
+  (SHA-256 `3aa8e78ddb8aa9443370f59171b7a9776845b7f4c0805ecc8ce8dd1976567aec`) and its blurb beside it
+  (SHA-256 `adc87e4fa79f046611cba264b30e9a4625cd0f16cba454d749657fa1456bab37`).
+  H-1 v123 (entry 1334) and earlier are history.
+- **For the reviewer: H-2 v129, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1358; commit `5d097984`, blurb `6a78881a`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v129_20261222.md`
+  (SHA-256 `cc2525c4da9eae135e9b4b7f26d00f01c5d830b392c1f0c85011d9c7c0c74be8`) and its blurb beside it
+  (SHA-256 `75683a4a74d63741ff60366ff1f75a7445f8ce37963b2682b76750b5991b5391`). H-2 v128 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
