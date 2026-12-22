@@ -16,6 +16,19 @@ Distinguish the logical relationships from their physical implementation in SQLi
 can serve both purposes where clear. Analytical views can provide convenient combinations without
 requiring duplication in the underlying tables.
 
+### Worked example only - ranking table and tall view
+
+See [Claude's worked example](Claude_R052_DMD_Companion_Keys_And_Tall_View_20261222.md).
+Keep the example in that one place. It illustrates how a stored row can bring several measures
+together and how a view can expose one row per measure. In the example, identifying a view row
+also requires the measure. This logical identifier is distinct from an enforced table key.
+Whether a table satisfies 3NF depends on its keys and functional dependencies, not its width.
+
+The owner clarified on 22 December that the example settles no naming convention, including the
+ranking field pattern. Table, view and field names, key composition, the choice of stored and
+view forms and their physical implementation remain open for stage 3 and owner agreement.
+Carry this distinction forward whenever citing the example.
+
 ## 2. Data Model Diagram (DMD) / Entity Relationship Diagram (ERD)
 
 - Use Crow's Foot notation with a small legend. Show the minimum and maximum at both ends of each
