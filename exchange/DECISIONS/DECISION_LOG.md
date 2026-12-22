@@ -28690,3 +28690,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   - size ceilings; the counting script's content; five questions with recommendations; a list of differences.
 - **Next:** the reviewer's check (blurb when the owner asks); then the owner's choices; then the counting script.
 - Next numbers: EX_334 (Claude's); entry 1349; RAT-192; task T053.
+
+## 1349. R-052: 0.1's tables recast with the objectives as rows (22 Dec 2026, 10:39)
+
+- **The owner:** "I meant a bit like a table of claude's interpreted objectives as a row on one side and on the
+  other side where out stuff fits (your interpreted stuff including differenced) and perhaps where claude fitted out
+  stuff into those objectives." (Claude's reading in entry 1347, that the tables stood as made, was wrong.)
+- **Done:** in `exchange/R052_Results_Database_Notes.md` 0.1, table 1 now has a row for each objective O1 to O4, with
+  the owner's words that serve it and Claude's fitting of the rest (the decided "as at", the field inventory's
+  proposals, the differences, each difference marked *); table 2 holds everything else at its level, the owner's
+  words and decisions and Claude's proposed exclusions, each attributed. The differences list gains one line for
+  the field inventory's proposals.
+- Next numbers: EX_334 (Claude's); entry 1350; RAT-192; task T053.

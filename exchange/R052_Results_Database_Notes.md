@@ -49,34 +49,45 @@ and places them at their level. **Claude supports it** (section 0.5).
   Three individual leaders and a useful group of three are different questions (three variants issuing the same
   TOP ticket add no coverage together); both stay possible. No selection formula yet.
 
-**The owner's words at their level, in two tables (his suggestion, 22 December, 09:55).**
+**The objectives as rows, with everything fitted to them (the owner's layout, 22 December, 10:39).** Items marked *
+differ from what the owner wrote or was shown before (listed below); items marked (proposed) await his choice in the
+field inventory paper (`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_1_20261222.md`, section 6).
 
-Table 1: the owner's words that are objectives.
+Table 1: the objectives (O1 to O4 as defined just above), with the owner's words and Claude's fitting of the
+rest.
 
-| The owner's words (23:30; shortened, in full above) | Place in the discussion |
+| Objective | The owner's words | Claude's fitting, with the differences |
+|---|---|---|
+| **O1** compare fairly | (a) the current "best" 3 | "Three": three leaders or a group, both kept open* |
+| | | Like with like; every figure shows its draws and coverage |
+| | | Rankings at every draw the reports hold (R1, proposed) |
+| **O2** relationships | (b) informing development | Every number's score and rank kept, not only TOP and WORST* |
+| | | Shared and unique picks between variants, at number level |
+| **O3** later draws | (a) the "best" 3, judged later | "As at" means today's versions looking back (decided)* |
+| | | A choice for draw D+1 uses only the draws through D |
+| | | A rule devised after seeing the history stays exploratory |
+| **O4** quality, tracing | (c) holes, inconsistencies | Holes found by expected-versus-actual keys, not join counts* |
+| | (g) a loader specification | A game loaded only if its job ended clean and its science checks* |
+| | | Read from one backup ZIP, never a live tree; each build names it* |
+| | | The load report names each finding's kind and where it is |
+
+Table 2: everything else, at its level.
+
+| Item | Place in the discussion |
 |---|---|
-| (a) choosing the current "best" 3 methods; "only a current focus" | The first use case, applying O1 and O3 |
-| (b) informing method/variant development without parsing many disk files | O2, together with ease of use |
-| (c) holes and inconsistencies visible, so they can be rectified | O4; a load report is one way to meet it (0.3, C) |
-| (g) a loader specification mapping records and fields to the files | O4 (traceability); a later deliverable |
-
-Table 2: the owner's other words, decisions and preferences.
-
-| The owner's words (shortened), decisions and preferences | Place in the discussion |
-|---|---|
-| "fully-filled-in consistent ... "as at" a draw number" | The standard for trusting the evidence (0.2, 0.3) |
-| (d) queryable by Python and by his own SQL | Required ways of asking; both give the same meanings |
-| (e) an up-to-date data model, diagram and brief documentation | Usability; diagram and a short dictionary to deliver |
-| (f) very fast queries from a cloned in-memory database | A desired quality; a clone is a candidate, to be measured |
-| Mode H "not in the DB" | His decision |
-| Kept for that draw and earlier; rebuilt from nothing at the next draw | His decision |
-| Relational; rebuilt from versioned SQL files, the old ones archived | His approach (section 3) |
-| SQLite, with the official shell and DB Browser for SQLite | His preference (section 2) |
-| Separate databases for Powerball and Oz Lotto | A "(rule)" in his draft, itself a discussion starter (4A) |
-| Foreign keys, recursive triggers, STRICT; fast loading settings; `-init` | His preferences for when it is built (3A) |
-
-(g) could sit in either table: it is placed with the objectives because its purpose, tracing a figure back to its
-files, is O4.
+| "fully-filled-in consistent ... "as at" a draw number" (the owner) | The standard for trusting the evidence |
+| (d) queryable by Python and by his own SQL (the owner) | Both ways of asking, with the same meanings |
+| (e) data model, diagram and brief documentation (the owner) | Usability: a diagram; the column guides as dictionary |
+| (f) very fast queries from an in-memory copy (the owner) | A desired quality, settled by measuring* |
+| Mode H "not in the DB" (the owner) | His decision |
+| Kept for that draw and earlier; rebuilt at the next draw (the owner) | His decision |
+| Relational; rebuilt from versioned SQL files, old ones archived (the owner) | His approach (section 3) |
+| SQLite, the official shell, DB Browser for SQLite (the owner) | His preference (section 2) |
+| Separate databases for Powerball and Oz Lotto (the owner's draft) | A draft rule, not yet decided* |
+| Foreign keys, recursive triggers, STRICT, fast loading, `-init` (the owner) | His preferences for the build (3A) |
+| Dates and line write-times left out (Claude) | The draw number stays the only time axis (proposed)* |
+| Lists with no installed software left out (Claude) | Outside the first scope; counted and named (proposed)* |
+| Appendix B and the specifications pointed to, not loaded (Claude) | The dictionary points to them (proposed)* |
 
 **Differences from what the owner wrote or was shown before (one line each):**
 - His (a) to (g) are kept word for word, but grouped under an aim and four objectives that the reviewer wrote.
@@ -87,6 +98,9 @@ files, is O4.
 - "Fully filled in" is judged by an expected-key test (0.3, C), not by comparing inner and outer join counts as his
   draft suggested.
 - Separate databases a game stays a draft rule, not yet decided.
+- From the field inventory (proposed, for his choice): every number's score and rank kept; a game accepted by its
+  job-log ending and its science identity; one backup ZIP as the source; dates and write-times, lists with no
+  installed software, and Appendix B with the specifications left out (the paper's own section 7 lists them).
 
 - **A test for the documentation:** can the owner tell what one row means, what it joins to, what a blank signifies,
   which way is favourable, and how many distinct draws lie under a figure?
@@ -339,3 +353,5 @@ the joint discussion when R-052 is taken up.
   decisions and preferences) at his suggestion, with its list of differences (entry 1346).
 - 22 December 2026, 10:01: the owner's answers to 0.4 recorded; section 5 updated (entry 1347).
 - 22 December 2026: the field inventory and coverage v0.1 written; section 5 updated (entry 1348).
+- 22 December 2026, 10:45: 0.1's tables recast with the objectives as rows and everything fitted to them,
+  the owner's layout (entry 1349).
