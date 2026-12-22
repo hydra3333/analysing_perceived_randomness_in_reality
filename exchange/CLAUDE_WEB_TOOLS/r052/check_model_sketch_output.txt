@@ -1,0 +1,56 @@
+SQLite 3.53.1; the sketch: model_sketch_v0_1.sql
+33 tables, all STRICT: True; 3 views
+table acronyms, each once: True:
+  bld gam bar mhc dvn mea srt evt rsv drw dnm var fct fnm tkn scg tkr mdf rcv trr
+  trk mtr mth hit ovs ovd ovl ovg ovw ovm ovc sfl dic
+fields that do not begin with their table's acronym: 0
+invented rows loaded; foreign keys broken: 0; integrity: ok
+
+Each of these must be refused:
+  refused: has_drawn_results cannot be empty
+      IntegrityError: NOT NULL constraint failed: draw.drw_has_drawn_results
+  refused: has_drawn_results is 0 or 1 only
+      IntegrityError: CHECK constraint failed: drw_has_drawn_results IN (0, 1)
+  refused: STRICT: a draw number is a whole number
+      IntegrityError: datatype mismatch
+  refused: a forecast needs its variant
+      IntegrityError: FOREIGN KEY constraint failed
+  refused: a forecast needs its draw
+      IntegrityError: FOREIGN KEY constraint failed
+  refused: one answer only for a draw and variant
+      IntegrityError: UNIQUE constraint failed: forecast.fct_drw_number, forecast.fct_var_identity
+  refused: a FORECAST has no reason, a NO_FORECAST has one
+      IntegrityError: CHECK constraint failed: (fct_status = 'FORECAST') = (fct_reason IS NULL)
+  refused: a ticket number is a number of that forecast (composite key)
+      IntegrityError: FOREIGN KEY constraint failed
+  refused: a ticket result needs its scoring
+      IntegrityError: FOREIGN KEY constraint failed
+  refused: a type is TOP or WORST
+      IntegrityError: CHECK constraint failed: tkr_type IN ('TOP', 'WORST')
+  refused: two numbers cannot share a frozen place
+      IntegrityError: UNIQUE constraint failed: forecast_number.fnm_drw_number, forecast_number.fnm_var_identity
+  refused: a number is drawn once in a barrel at a draw
+      IntegrityError: UNIQUE constraint failed: drawn_number.dnm_drw_number, drawn_number.dnm_bar_id, drawn_numb
+  refused: a track row needs its ranking
+      IntegrityError: FOREIGN KEY constraint failed
+  refused: a reported rank is 1 or more
+      IntegrityError: CHECK constraint failed: trk_RANKING_MR7_MAIN_Z >= 1
+
+v_draw_wide: draw 1146 is pending, with no numbers (three of the seven mains are shown)
+  drw_number | drw_has_drawn_results | vdw_main_1 | vdw_main_2 | vdw_main_7 | vdw_powerball
+  1144 | 1 | 9 | 3 | 30 | 3
+  1145 | 1 | 21 | 9 | 4 | 11
+  1146 | 0 | NULL | NULL | NULL | NULL
+
+v_target_coverage: scored, a recorded NO_FORECAST, pending at N + 1, and a hole (B_V1 at 1146)
+  vtc_drw_number | vtc_var_identity | vtc_state
+  1145 | E_901/A_V1 | FORECAST, scored
+  1146 | E_901/A_V1 | FORECAST, pending: the draw has no result yet
+  1145 | E_901/B_V1 | NO_FORECAST: METHOD_FAILED
+  1146 | E_901/B_V1 | HOLE: no line
+
+The owner's check of inner against outer joins: 3 with a forecast, 4 expected; they differ by the 1 hole.
+
+A STRICT table of 616 fields: made; its last field reads 2.5. A view of 38 parts: 38 rows, 1 with a value.
+
+MODEL SKETCH - END - as the design says

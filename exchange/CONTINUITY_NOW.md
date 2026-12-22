@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 00:13 (entries 1116 to 1378: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 00:29 (entries 1116 to 1379: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -147,8 +147,11 @@ over from H-1 v107 at entry 1181).
   `exchange/Claude_R052_DMD_Companion_Keys_And_Tall_View_20261222.md`. **Your
   standing direction to both AIs (entry 1363): guard against unintended narrowing.** **Stage 1 is DONE: you
   said yes to all (entry 1373, RAT-192). Stage 2 is DONE:
-  your count in DEV found no gaps (entry 1377). NEXT, stage 3: the design, on Fable,
-  on your go.** Nothing is authorised.
+  your count in DEV found no gaps (entry 1377). Stage 3 is IN PROGRESS (your go, 23 December): paper A, the data
+  model and the loader, is written for review (entry 1379):**
+  `exchange/Claude_R052_Stage_3_Model_And_Loader_Design_v0_1_20261223.md`, with nine questions for you (D1 to D9,
+  each with a recommendation) and its list of differences. **NEXT: paper B (delivery into each tree), then the
+  reviewer's review of both.** Nothing is authorised.
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:

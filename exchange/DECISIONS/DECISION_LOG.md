@@ -29315,3 +29315,37 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   until the release stage (6), when the database first goes to PROD; the design and the trial use DEV. QA and the i5's
   PROD were not counted.
 - Next numbers: EX_334 (Claude's); entry 1379; RAT-193; task T053. Nothing is authorised. Claude on Opus 5.6.
+
+## 1379. R-052 stage 3, paper A written for review: the data model and the loader, v0.1 (23 Dec 2026)
+
+- **The owner's "go" (00:16) for stage 3, on Fable.** Paper A of the two linked papers is written, for the
+  reviewer's review and then his: `exchange/Claude_R052_Stage_3_Model_And_Loader_Design_v0_1_20261223.md`. A proposal:
+  nothing is built, installed or run in any tree, and no name is settled.
+- **The model was written as SQL and run before it was written about:**
+  `exchange/CLAUDE_WEB_TOOLS/r052/model_sketch_v0_1.sql` (SHA-256
+  `cab969543220ecc148373df671da46e810ded04a64d0a738df9a87706ed7ac8c`): 33 STRICT tables in seven groups
+  and 3 sample views, one database for each game. The two wide tables of report values show their fixed fields and
+  one measure as the pattern.
+- **Executed (script and output committed, entry 1257's rule):** `check_model_sketch.py` and
+  `check_model_sketch_output.txt`, on invented rows, on Linux with SQLite 3.53.1. Every table STRICT; 33 acronyms,
+  each once; no field without its table's acronym; no foreign key broken; 14 statements that must be refused were
+  refused; the coverage view told scored, NO_FORECAST, pending and a hole apart; the owner's check of inner against
+  outer joins found the planted hole; a STRICT table of 616 fields and a view of 38 parts worked. **Not executed:**
+  anything on Windows or a real tree, any load of a real file, any timing or size; the diagrams were not rendered.
+- **The compact field report** (`exchange/Claude_R052_Stage_3_Field_Report_v0_1_20261223.md`) is made from the sketch
+  by `make_field_report.py`, so the two cannot differ. Plain fields rely on their names at v0.1, and it says so.
+- **What the paper holds:** the names proposal (acronym first; rankings as acronym, `_RANKING_`, the full sort); three
+  Crow's Foot diagrams in Mermaid with keys, both ends' minimum and maximum, joining fields, and identifying against
+  non-identifying lines; the joins that are real but not enforced, and why; one row's meaning and source for every
+  table; seven deliberate departures from 3NF with the authority for each; the fields easy to misread; eleven
+  supplied views; the loader's seven steps, its checks on the finished database and its validation report; K-2
+  (an attached research database of his own) recommended with K-1 kept; his draft data model answered in fifteen
+  points; sizes as ceilings only.
+- **Nine questions for the owner (D1 to D9), each with a recommendation and the alternative,** and a list of nine
+  differences from what he decided or was shown before (the paper's section 13), among them: a draw's numbers as
+  rows and not columns of the draw record; a score line's copy of the drawn numbers checked and stored once; the
+  time of a build not stored.
+- **Corrected while writing, from running the SQL:** a ticket's numbers need the barrel and the position in their
+  key; a report's file-level facts leave the wide row for a table of their own.
+- **Next:** paper B (delivery into each tree), then the reviewer's review of both, on the owner's "blurb now".
+- Next numbers: EX_334 (Claude's); entry 1380; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.
