@@ -216,7 +216,10 @@ obscure; all kept consistent with the SQL. It is in the living notes (section 0.
 and 4). It applies to supplied structures only.
 
 **Three notes for the design, none a commitment:**
-- **3NF and the ranking CSVs.** A track's row at an endpoint repeats the same parts (observed, expected, the tail
+- **3NF and the ranking CSVs. WITHDRAWN at 21:10 (entry 1365); kept as history.** The owner showed that the values
+  belong to the key draw + method + type, so one row for each key is already normalised. Read instead
+  `exchange/Claude_R052_DMD_Companion_Keys_And_Tall_View_20261222.md`. The withdrawn note:
+  a track's row at an endpoint repeats the same parts (observed, expected, the tail
   probabilities, the Z bounds) for each of 28 measures. The 3NF shape is one row for each track, endpoint and
   measure, with the parts as its columns, and a small table of the measures themselves (what each is, its
   direction, whether it is tested). That table is also where the DMD's "particular attention to statistical

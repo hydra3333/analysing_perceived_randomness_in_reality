@@ -1,0 +1,21 @@
+SQLite 3.53.1
+
+SELECT * FROM method_result
+game | draw | method | type | MR7_MAIN_observed | MR7_MAIN_Z_low | MR7_MAIN_RANKING_Z | MR7_PB_observed | MR7_PB_Z_low | MR7_PB_RANKING_Z
+POWERBALL | 1600 | A | TOP | 310 | 0.6 | 14 | 25 | 2.4 | 2
+POWERBALL | 1600 | A | WORST | 295 | -0.3 | 131 | 12 | -0.8 | 160
+
+SELECT * FROM method_result_tall ORDER BY game, draw, method, type, measure
+game | draw | method | type | measure | observed | Z_low | RANKING_Z
+POWERBALL | 1600 | A | TOP | MR7_MAIN | 310 | 0.6 | 14
+POWERBALL | 1600 | A | TOP | MR7_PB | 25 | 2.4 | 2
+POWERBALL | 1600 | A | WORST | MR7_MAIN | 295 | -0.3 | 131
+POWERBALL | 1600 | A | WORST | MR7_PB | 12 | -0.8 | 160
+
+SELECT method, type, MR7_MAIN_RANKING_Z, MR7_PB_RANKING_Z FROM method_result WHERE game = 'POWERBALL' AND draw = 1600 AND MR7_MAIN_RANKING_Z <= 20
+method | type | MR7_MAIN_RANKING_Z | MR7_PB_RANKING_Z
+A | TOP | 14 | 2
+
+SELECT method, type, measure, Z_low, RANKING_Z FROM method_result_tall WHERE game = 'POWERBALL' AND draw = 1600 AND Z_low > 2
+method | type | measure | Z_low | RANKING_Z
+A | TOP | MR7_PB | 2.4 | 2

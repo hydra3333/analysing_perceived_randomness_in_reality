@@ -29058,3 +29058,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   for design time (the ranking CSVs' 3NF shape; a text diagram that GitHub draws; a dictionary table that makes
   the field report a query).
 - Next numbers: EX_334 (Claude's); entry 1365; RAT-192; task T053.
+
+## 1365. R-052: the ranking values' key, the ranking names and the tall view (22 Dec 2026)
+
+- **The owner (20:32), on Claude's 3NF note:** "my interests lay in the values for a method/draw (including rankings
+  (which must be denoted with field name xxx_RANKING_yyy)) ... these belong to a draw/method/type composite key (where
+  type=TOP/WORST) ?" He was right, and Claude withdrew its note (turn 7 response, section 10.2, first note).
+- **The direction for the model paper:** one row for each game + draw + method + type, the measures and rankings as
+  columns; rankings named by his rule; a supplied **tall view** of the same values, one row for each measure. The
+  owner on the tall view, shown with an example (21:01): "that is good ! thanks. lets document that and include it".
+- **Still for him to confirm:** that `xxx_RANKING_yyy` means what is ranked, then what it is ranked by
+  (`MR7.MAIN.Z.rank` becomes `MR7_MAIN_RANKING_Z`).
+- **Recorded in** `exchange/Claude_R052_DMD_Companion_Keys_And_Tall_View_20261222.md`, a companion to the reviewer's
+  R-052-DMD file (not edited); the example was run in memory on invented values, with its script and output in
+  `exchange/CLAUDE_WEB_TOOLS/r052/` (`tall_view_example`). The notes' section 0.10 is corrected.
+- Claude on Opus 5.6. No design, count or build is authorised. The reviewer has not yet been sent the turn 7 papers.
+- Next numbers: EX_334 (Claude's); entry 1366; RAT-192; task T053.
