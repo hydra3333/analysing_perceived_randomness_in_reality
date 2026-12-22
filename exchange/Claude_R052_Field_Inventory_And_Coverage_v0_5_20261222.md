@@ -6,6 +6,11 @@ choices before any design (his decision 3 of entry 1347). **Everything here is
 provisional until he chooses,** except what section 7 lists as decided. Not a data model. Nothing is built, counted,
 installed or run.
 
+**DECIDED BY THE OWNER, 22 December 2026, 22:29 (entry 1373, RAT-192): yes to every recommendation of section 7.** His
+clarification on choice 6: yes on the basis that the data itself gets into the database. So the figures of choice 6
+are stored values, loaded at the build; they are not left in the workbook, nor offered only as a view. The words
+"provisional", "proposed" and "if no" below are kept as the record of what was put to him.
+
 **This is the one list.** It replaces v0.4, which stays as history; every item of v0.4 is carried here. It is corrected
 for the reviewer's focused recheck (`exchange/ChatGPT_R052_Coverage_v0_4_Focused_Recheck_20261222.md`, `ebf957e3`:
 corrections B1 and B2, and its refinements), for what retirement means (2.0), and for the owner's requirement of a

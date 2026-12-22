@@ -465,7 +465,7 @@ nothing is authorised by being listed. The model column is Claude's planning not
 
 | Stage | Work | Outcome | Model |
 |---|---|---|---|
-| 1. Coverage | Both AIs reconcile the one list (v0.5); he inspects it | His coverage choices | Either |
+| 1. Coverage: DONE | Both AIs reconcile the one list (v0.5); he inspects it | His coverage choices | Either |
 | 2. Count | On GO: one small read-only count in a named tree or scratch copy | H1 confirmed, or its trade-off | Opus |
 | 3. Design | Two linked papers, the model and loader leading | His ratification | Fable |
 | 4. Build and review | On GO: the facility, any installer change, manual, examples, tests | The code review | Opus |
@@ -745,9 +745,9 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-**Stage 1 of the roadmap (section 0.9), with the owner.** The coverage list v0.5 has the reviewer's PASS (`f26de7b3`,
-section 6 of its recheck paper); no further review round is needed. Next: the owner makes the six choices that remain
-(1, 2, 4, 5, 6 and 7; both AIs recommend yes to each); then the count, on his separate GO.
+**Stage 1 of the roadmap (section 0.9) is DONE.** The owner said yes to every recommendation on the coverage list v0.5
+(entry 1373, RAT-192), choice 6 on the basis that its figures are stored in the database. **Next, stage 2: the
+count.** Claude proposes exactly what it reads and where it runs; it runs only on his separate GO.
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -797,3 +797,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 22 December 2026, 22:04: the coverage list v0.5; 0.11 corrected (retirement is of the method in both games); 0.12,
   his draft data model kept for stage 3, with `has_drawn_results` decided (entry 1370).
 - 22 December 2026, 22:18: the reviewer's PASS on v0.5; section 5 (entry 1371).
+- 22 December 2026, 22:30: stage 1 done: the owner's yes to the coverage list v0.5 (entry 1373, RAT-192).

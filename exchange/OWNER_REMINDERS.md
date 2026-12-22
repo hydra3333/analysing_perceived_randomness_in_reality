@@ -1300,7 +1300,7 @@ a `DB` folder in each tree where he works, his own files free of any control. **
 (entry 1362):** the one in and out list (`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_2_20261222.md`) for
 his coverage choice, and a draft roadmap of seven larger stages (the notes' section 0.9). **Later the same day
 (entries 1363 to 1371):** the roadmap jointly agreed; the list is now
-`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md`, passed by the reviewer; his six choices are
-next. Status: OPEN.
+`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md`, passed by the reviewer; **his yes to all
+(entry 1373, RAT-192)**. The count is next, on his GO. Status: OPEN.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.

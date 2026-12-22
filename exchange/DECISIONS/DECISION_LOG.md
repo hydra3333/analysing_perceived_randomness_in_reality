@@ -29191,3 +29191,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `exchange/CLAUDE_WEB_TOOLS/h1v125/build_h1v125.py`. Ratified as committed under RAT-153.
 - **Next:** the owner's six choices on the coverage list v0.5 (put to him at 22:19). Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1373; RAT-192; task T053. Claude on Opus 5.6.
+
+## 1373. RAT-192: R-052's coverage decided; stage 1 done (22 Dec 2026)
+
+- **The owner (22:29):** "yes to your joint recommendations for all 7. clarifying yes to 6 on the basis you said
+  "Yes, if you say yes to 6" meaning the data got into the db."
+- **Decided, on `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md`:**
+  1. the list is the coverage to design for;
+  2. every statistical column of every valid ranking CSV held, active variants' rows, at every draw held (one naming
+     column not imported); subject to the count, with any filling of gaps a separate decision;
+  3. (decided earlier, entry 1367) active, unretired variants only;
+  4. **Oz Lotto's three supplementary numbers in, in the wording of section 7 item 4:** for inspection, checking
+     prizes, and exploratory research into patterns and relationships with recorded outcomes; kept out of
+     forecasting inputs, method views, fits, seeds, permitted-view digests, tie decisions and readouts; no feedback
+     into forecasts. **This extends MRD-03 (evaluator only) and RAT-80 (display)** and changes neither for forecasting;
+  5. the workbook is not read;
+  6. the method figures draw by draw, with the three fair variances, **stored in the database** (his clarification);
+     M-1, calling the reviewed reporting code, preferred at design, and M-1b kept open;
+  7. a clearly isolated report-only failure does not stop a game's validated science being loaded.
+- **What he was told just before (22:23):** which workbook values are in no CSV, and how each reaches the database. Two
+  gaps stand: the summary lines under the shaded tables are deferred; a draw with a workbook but no CSV is shown as
+  having no CSV.
+- **RAT-192** is the number for these decisions together, since item 4 extends a ratified rule. **Stage 1 of the
+  roadmap is done.** Next, stage 2: Claude proposes the count (what it reads, where it runs); it needs his
+  separate GO. No count, design, build, install or run is authorised. Claude on Opus 5.6.
+- Next numbers: EX_334 (Claude's); entry 1374; RAT-193; task T053.
