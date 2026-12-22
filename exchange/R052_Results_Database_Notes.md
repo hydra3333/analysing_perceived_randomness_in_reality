@@ -760,8 +760,10 @@ with its field report, and the model as SQL run in SQLite on invented rows (`exc
 recommendation; no name is settled. **Paper B, delivery into each tree and how the owner works in `DB`, is written
 too (entry 1380):** `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_1_20261223.md`: route B recommended
 (a part of its own in `DB`, the installer changed and the engine not), his research database as the main one with
-the checked one attached read-only, and nine questions, E1 to E9. **Next: the reviewer's review of both papers;**
-then the owner's ratification of the two together, with his formal decision on the installer change.
+the checked one attached read-only, and nine questions, E1 to E9. **The owner's direction since (entry 1381):
+one database for each game with everything in it, his research saved within it; the two-file arrangement is not
+wanted. Next: his answer on each build making a new file, both papers to v0.2, the reviewer's review of both;** then
+the owner's ratification of the two together, with his formal decision on the installer change.
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -818,3 +820,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 00:13: the count in the 3900X PROD; section 5 (entry 1378).
 - 23 December 2026, 00:29: stage 3, paper A (the model and the loader) written for review; section 5 (entry 1379).
 - 23 December 2026, 00:39: stage 3, paper B (delivery, and working in `DB`) written for review; section 5 (entry 1380).
+- 23 December 2026, 02:50: the owner's direction: one database for each game, his research in it (entry 1381).

@@ -29385,3 +29385,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   local runner's rulebook; the names. Its list of differences has ten lines.
 - **Stage 3's two papers are now both written.** Next: the reviewer's review of both, on the owner's "blurb now".
 - Next numbers: EX_334 (Claude's); entry 1381; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.
+
+## 1381. R-052: the owner's direction, one database for each game with everything in it, his research too (23 Dec 2026)
+
+- **The owner's words (02:49),** after asking what the two-file arrangement meant: "I don't like the stated limits nor
+  the need to load 2 DB into memory ... I prefer a single db per game with everything in it and I save my research
+  within the data DB that the research was created from. If I cannot manage that DB and not lose it then I deserve
+  what I get. I hope theres a way to "backup" the schema from the DB and the table data from the DB too."
+- **So K-1's single file is the way of working, and K-2 (a separate research database, attached) is not.** This
+  settles paper A's D7 against Claude's recommendation, and replaces paper A's section 8 and paper B's section 5.
+  The care of a database that holds his research is his; no supplied machinery guards it.
+- **What it means for the design (for the revision of both papers; not yet written):**
+  - Foreign keys and stored views of his over the data tables work, and one file is loaded into memory, not two.
+  - His work is in the data file, so a build must not replace that file. Claude's recommendation, put to him: each
+    build makes a NEW file named by game and last draw, and never overwrites one that exists. Paper B's
+    replacement step and its `REPLACE` word (E6) then go. **His answer is awaited.**
+  - Once he has written in a file, it is his working database: the build's checks speak for the file as built.
+  - Backups of the tree carry `DB` whole (E4), so each database kept adds to every backup: to be measured at the
+    trial, and it now matters more.
+- **Backing up, shown by execution on invented rows** (`exchange/CLAUDE_WEB_TOOLS/r052/check_single_database.py` and its
+  output; Linux, SQLite 3.53.1, Python 3.13): the schema alone as SQL; a table as a CSV; the whole database to
+  another file; his own objects alone (all that the supplied definition does not name), structure and rows, as SQL
+  and into a newer build, with his keys and view working there; one database worked in in memory and saved back
+  whole. The first run marked the whole-database backup as wrong: the check compared the order in which objects are
+  listed, which SQLite's `VACUUM INTO` changes; the content was the same, and the comparison was corrected.
+- **Not executed:** anything on Windows, on a real database or with the SQLite shell; any size or timing.
+- **Next:** his answer on the new-file rule, then paper A v0.2 and paper B v0.2, then "blurb now".
+- Next numbers: EX_334 (Claude's); entry 1382; RAT-193; task T053. Nothing is authorised. Claude on Opus 5.6.

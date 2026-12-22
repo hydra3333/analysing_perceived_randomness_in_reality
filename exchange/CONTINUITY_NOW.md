@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 00:39 (entries 1116 to 1380: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 02:50 (entries 1116 to 1381: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -153,8 +153,10 @@ over from H-1 v107 at entry 1181).
   each with a recommendation) and its list of differences. **Paper B, delivery into each tree and how you work in
   `DB`, is written too (entry 1380):** `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_1_20261223.md`,
   with nine more questions (E1 to E9). It proposes an installer change (no engine change), so your rule of
-  14 December applies: a joint assessment and your formal decision. **NEXT: the reviewer's review of both
-  papers, on your "blurb now"; then your ratification of the two together.** Nothing is authorised.
+  14 December applies: a joint assessment and your formal decision. **Your direction at 02:49
+  (entry 1381): one database for each game with everything in it, your research included; not two files. NEXT:
+  your answer on each build making a new file; both papers revised to v0.2; then the reviewer's review, on your
+  "blurb now"; then your ratification of the two together.** Nothing is authorised.
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:

@@ -1,0 +1,22 @@
+SQLite 3.53.1, Python 3.13.18
+
+1. His tables and view inside the data database
+  yes  a stored view of his over a data table works
+  yes  his foreign key to a data table is enforced (FOREIGN KEY constraint failed)
+
+2. The schema, and a table, written out
+  yes  the schema file alone makes the same empty database
+  yes  a table is written out as a CSV with its headings
+
+3. The whole database backed up
+  yes  the backup is sound and holds everything
+
+4. His work alone, taken to a newer build
+  yes  only his objects are written out: ['shortlist', 'shortlist_by_score', 'shortlist_drawn']
+  yes  the newer database holds his rows exactly, empty values and quotes included
+  yes  his view works there, and no foreign key is broken
+
+5. One database in memory, saved back whole
+  yes  work done in memory is in the file afterwards, beside the data
+
+SINGLE DATABASE - END - all as expected
