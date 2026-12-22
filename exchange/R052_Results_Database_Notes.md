@@ -6,8 +6,8 @@ methods. Updated in place by the Claude web chat as the idea develops; Git keeps
 22 December 2026, 19:22 (entry 1362), after its pause at an agreed conceptual position (entry 1358) and R-051's
 closure (entry 1361). Section 0.9 is the roadmap, jointly agreed by the two AIs
 for the owner (entry 1367), and the one coverage list is
-`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_4_20261222.md` (entry 1367). Section 0.11 is the owner's rule of
-inclusion.**
+`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md` (entry 1370). Section 0.11 is the owner's rule of
+inclusion; 0.12 his draft data model, for stage 3.**
 **R-052's statement is the reviewer's
 position paper v0.4,** `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_4_20261222.md` (`01c5993d`),
 agreed in concept by the owner; section 0.8 below says what that covers and what comes next. Sections 0 to 0.7 and 1
@@ -465,7 +465,7 @@ nothing is authorised by being listed. The model column is Claude's planning not
 
 | Stage | Work | Outcome | Model |
 |---|---|---|---|
-| 1. Coverage | Both AIs reconcile the one list (v0.4); he inspects it | His coverage choices | Either |
+| 1. Coverage | Both AIs reconcile the one list (v0.5); he inspects it | His coverage choices | Either |
 | 2. Count | On GO: one small read-only count in a named tree or scratch copy | H1 confirmed, or its trade-off | Opus |
 | 3. Design | Two linked papers, the model and loader leading | His ratification | Fable |
 | 4. Build and review | On GO: the facility, any installer change, manual, examples, tests | The code review | Opus |
@@ -474,8 +474,8 @@ nothing is authorised by being listed. The model column is Claude's planning not
 | 7. First investigations | Choosing three, and whatever else he asks | His reading of each | Fable |
 
 **What each stage holds.**
-- **1. Coverage (now).** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_4_20261222.md`
-  (v0.3 before it; choice 3 since decided, six remain): what he would have,
+- **1. Coverage (now).** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md`
+  (v0.4 before it; choice 3 since decided, six remain): what he would have,
   what he would not and why, what can be derived, and seven choices, each with a recommendation.
 - **2. Count.** Actual statuses, files and sizes, and above all the report endpoints held, by kind of file, with the
   gaps shown; what that means for memory. A count describes one tree, is not a second loader, and predicts neither
@@ -583,7 +583,10 @@ The reviewer (`9dc2ea3a`): only the acronym at the front was agreed before; it f
   distinguish them from any rankings calculated over the active population alone."
 - **The reviewer (relayed, 21:26):** "Agreed. I'll treat that as your settled R-052 coverage direction and apply it in
   subsequent reviews."
-- **So:** a variant is loaded for a game when its software is in the tree and it is not retired in that game.
+- **So:** a variant is loaded for a game when its software is in the tree, it supports that game, and it is not
+  retired. **Retirement is of the method, in both games (corrected, entry 1370):** REQ-13 keeps one status for a
+  method; only the starting draw differs by game. Claude's example of a method retired in Powerball only was wrong.
+  A variant with a valid retirement file is omitted from both databases.
   Stored results with no method software, and a retired variant's records and report rows, are omitted entirely
   and are named and counted in the loader's validation report only. No table or register for them.
 - **Reported rankings keep their meaning:** a reported rank, count or yardstick is held as reported, over the
@@ -596,6 +599,25 @@ The reviewer (`9dc2ea3a`): only the acronym at the front was agreed before; it f
 - **Both AIs had recommended keeping retired variants in, marked.** He decided otherwise. The coverage list v0.4,
   section 2.0, states what is forgone and one caution (figures over the active variants alone are figures over
   survivors).
+
+### 0.12 The owner's draft data model: for both AIs to examine at stage 3 (entry 1370)
+
+`doc/draft_data_model_thoughts` is his discussion starter, "in no way intended to be an actual database structure".
+**He asks both AIs to examine its remaining proposals at design time and to give recommendations with brief
+reasons.** Two are decided since: **separate databases** for the two games, and **`has_drawn_results`** as a stored
+Boolean in the draw record, set by the loader at import, never NULL and never from a view (the coverage list v0.5,
+section 2.2). The rest, none settled by being listed here:
+- the draw number as a major key;
+- a draw record for every official result and every prediction to link to, whether drawn or yet to be drawn;
+- a draw's results in drawn order in the draw record as well (empty until drawn), beside a table of official results;
+- a unique ID for each method variant, with a one-line description, a longer one and other relevant facts;
+- predictions keyed by draw, variant and type (TOP, WORST); they can exist before the result, and some variants make
+  none for a draw. (The reviewer adds: barrel and number where they apply.)
+- what an outer join gives for a missing record (NULLs), and many outer joins expected;
+- checking consistency by comparing counts of inner joins with the same as outer joins;
+- holes: detect, report, say how to fix, abort;
+- a database kept on disk, cloned to memory and back;
+- size estimates over five years of data, or tests and then estimates.
 
 ## 1. The owner's idea, in his words
 
@@ -723,11 +745,10 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-**Stage 1 of the roadmap (section 0.9), still under way.** The reviewer's focused review is in (`9dc2ea3a`:
-the roadmap agreed; the coverage list v0.3 a conditional pass, F01 to F05 to be corrected). Claude's corrected
-list is v0.4, with its turn 8 response (`exchange/Claude_R052_Turn_8_Response_To_Focused_Review_20261222.md`). Next:
-the reviewer's focused recheck of v0.4; then the owner inspects the list and makes the six choices that remain
-(choice 3 is decided, section 0.11); then the count, on his separate GO.
+**Stage 1 of the roadmap (section 0.9), still under way.** The reviewer's recheck of the coverage list v0.4 is in
+(`ebf957e3`: a conditional pass, two corrections). Claude's corrected list is v0.5, with its turn 9 response
+(`exchange/Claude_R052_Turn_9_Response_To_Focused_Recheck_20261222.md`). Next: the reviewer confirms the corrections;
+the owner inspects the list and makes the six choices that remain; then the count, on his separate GO.
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -774,3 +795,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
   list v0.4 and the turn 8 response; section 5 (entry 1367).
 - 22 December 2026, 21:38: 0.11: gaps in reported ranks accepted, nothing renumbered (entry 1368).
 - 22 December 2026, 21:40: 0.11 and 0.9: a separate database for each game; the OV-1 series whole (entry 1369).
+- 22 December 2026, 22:04: the coverage list v0.5; 0.11 corrected (retirement is of the method in both games); 0.12,
+  his draft data model kept for stage 3, with `has_drawn_results` decided (entry 1370).

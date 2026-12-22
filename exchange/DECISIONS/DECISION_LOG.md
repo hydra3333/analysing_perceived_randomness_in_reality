@@ -29145,3 +29145,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Done:** the coverage list v0.4, the turn 8 response, the companion paper and the notes amended in place; the
   reviewer has not yet been sent them. Claude on Opus 5.6 for this entry.
 - Next numbers: EX_334 (Claude's); entry 1370; RAT-192; task T053. Nothing is authorised.
+
+## 1370. R-052: coverage v0.5; retirement is of the method in both games; the stored has_drawn_results (22 Dec 2026)
+
+- **The reviewer** (`exchange/ChatGPT_R052_Coverage_v0_4_Focused_Recheck_20261222.md`, `ebf957e3`; a static review):
+  v0.4 a conditional pass with two corrections. B1: the track CSV's `foreign_lists_ignored` names omitted methods and
+  must not be imported. B2: the latest job entry counts, and a job log cannot prove that a job followed a copy. D-1 to
+  D-6 accepted, D-2 as amended by B2; A-7 accepted in its own wording; yes to the six remaining choices.
+- **The owner's new requirement (relayed):** "`has_drawn_results` Boolean should be calculated at import time and be a
+  proper value containing field not from a view etc." He also confirms that `doc/draft_data_model_thoughts` is a
+  discussion starter, and asks both AIs to examine its remaining proposals at design time and give recommendations
+  with brief reasons.
+- **Retirement (the reviewer's question for him):** Claude had told him that a variant could be retired in Powerball
+  only and still loaded for Oz Lotto. **That was wrong.** REQ-13 keeps one status for a method, and a retirement
+  starts at the tree's next draw for both games; the command names no game; the job fills in a missing game's
+  draw; a release carries one status. Only the starting draw is recorded for each game. For R-052: a variant with
+  a valid retirement file is omitted from both databases. No change to retirement is proposed.
+- **Claude, on Opus 5.6 (static reading; nothing of the system executed):** B1, B2 and every refinement accepted.
+  `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md` replaces v0.4;
+  `exchange/Claude_R052_Turn_9_Response_To_Focused_Recheck_20261222.md` gives the answers and two additions (a failed
+  backup after a job does not stop a load; a refusal at discovery stops both games). The companion paper's 3NF
+  wording completed. The notes: 0.11 corrected, 0.12 new.
+- **Next:** the reviewer confirms; the owner inspects the list and makes his six choices; then the count on his GO.
+- Next numbers: EX_334 (Claude's); entry 1371; RAT-192; task T053. Nothing is authorised.

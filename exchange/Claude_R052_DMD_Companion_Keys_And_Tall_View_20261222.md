@@ -23,9 +23,10 @@ P_lo, log P_lo, the excess sigma, the deficit sigma and Z. The names follow a pa
 its own about the whole key. So the width of the row is no breach of third normal form: that depends on the keys and
 on what determines what, not on the number of columns.
 
-**One qualification, as the reviewer corrected it (F10 of `9dc2ea3a`).** A table breaches 3NF where one non-key
-column determines another: a functional dependency whose determinant is not a superkey. That a value can be worked
-out is not enough to show it. What the code does (`reporting/fair_laws.py`, `Tails`; `reporting/ranking_reports.py`,
+**One qualification, as the reviewer corrected it (F10 of `9dc2ea3a`).** A table is in 3NF
+when, for every non-trivial functional dependency X -> A, X is a superkey or A belongs to some candidate key. One
+non-key column determining another is the common breach, not the only one. That a value can be worked out is not
+enough to show a breach. What the code does (`reporting/fair_laws.py`, `Tails`; `reporting/ranking_reports.py`,
 `chance_and_log`):
 - the four logarithms and `kind` are the values held. Each sigma is made from a logarithm, `Z_low` is the low excess
   sigma less the high deficit sigma, and `Z_high` is the opposite ends. So the sigmas and Z are determined by
