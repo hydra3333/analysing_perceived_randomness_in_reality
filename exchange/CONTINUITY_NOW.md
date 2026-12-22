@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 22 December 2026, 18:30 (entries 1116 to 1358: seven families released on 14 December; E_73 and
+**Last updated:** 22 December 2026, 19:10 (entries 1116 to 1359: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 104 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -135,9 +135,10 @@ over from H-1 v107 at entry 1181).
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
   its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v124 written.**
-  **NEXT, on your word: R-051's turn 2, the options paper for the commands that are hard to find, on its own
-  merits** (`Copy_From_Backup` from a tree; other hard-to-find tasks; the W3 notices), on Fable. Nothing is
-  authorised.
+  **R-051's turn 2 is written (entry 1359):** `exchange/Claude_R051_Options_Turn_2_20261222.md` recommends no new
+  command in the trees (your helper 4 is the routine command, documented), a "How do I ...?" index in the
+  manual, and the W3 notices left now with one change of order at the next engine change. **NEXT: the
+  reviewer's review, then your decision on its four questions.** Nothing is authorised.
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:

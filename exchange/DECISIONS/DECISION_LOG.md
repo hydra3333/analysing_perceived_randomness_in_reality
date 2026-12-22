@@ -28910,3 +28910,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next: R-051's turn 2, the options paper, on its own merits** (on Fable; R051-F01 to F06 taken in). R-051 owes
   R-052 nothing but to avoid making it harder. On the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1359; RAT-192; task T053.
+
+## 1359. R-051 turn 2: the options paper, on the owner's "yes" (22 Dec 2026, 19:10)
+
+- **The owner (18:34): "yes"** to starting R-051's turn 2. Written on Fable 5.2:
+  `exchange/Claude_R051_Options_Turn_2_20261222.md`. A static reading; no executed check claimed. It takes in
+  R051-F01 to F06 and stands on its own merits (nothing prepared for R-052).
+- **Recommendations, for the reviewer and then the owner's formal decision:**
+  - **(a) A-0: no new command in the trees.** His helper 4 already is the routine command (it finds PROD's newest
+    backup and the newest release, checks both, shows the plan and copies, asking at each stage; answering N after
+    the check is "check only"). The manual says so; helper 4 gains a last question (run the studies, which the
+    copy's own job does not) and a line on where to read the result. A-1, a DEV-only signpost BAT in DEV's top
+    folder, is his call (Claude leans to no). A-2 (a thin root BAT in every tree) and A-3 (a self-contained copy
+    command in every tree) are not recommended: both change REQ-18, and A-3 also the installed record's parts.
+  - **(b) B-1: a one-page "How do I ...?" index at the front of the manual** (fourteen tasks listed), and three
+    stale lines put right (five helpers are six; section 1's BAT and Python pairing; helper 4 missing).
+  - **(c) W-0 now; W-1 with the next engine change.** W-1 says the warnings again before the game endings at a
+    job's end, so the lines that matter come last; REQ-15 is kept to the letter. It is an engine edit (the proof of
+    no moved science, a release, four full rebuilds), too much for presentation alone, so it is to ride with the
+    next change to the engine. W-2 (grouping) is not recommended.
+- **The recommended set changes** the manual, the README and one owner helper: no installer, engine or launcher
+  change, no release needed, nothing recalculated, no requirement changed. Four questions and a list of eight
+  differences are in the paper (the first: entry 1292 asked to assess a root command in every tree; none is
+  recommended).
+- **Next:** the reviewer's review (blurb when the owner asks); then his decision; then the manual's and the
+  helper's changes as an ordinary commit.
+- Next numbers: EX_334 (Claude's); entry 1360; RAT-192; task T053.

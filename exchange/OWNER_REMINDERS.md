@@ -1262,7 +1262,10 @@ touched, so the owner's rule of 14 December applies (pause, joint assessment, hi
 by his rule. **When:** on the owner's word. Status: OPEN. **Turn 1 done** (21 December, entries 1341 and 1342: the
 factual inventory; the reviewer's R051-F01 to F06 accepted). **22 December 2026 (entries 1357, 1358): R-051 and
 R-052 are designed, built and released separately** (the owner); entry 1354's shared groundwork is withdrawn.
-R-051 owes R-052 nothing but to avoid making it harder. **Next: turn 2, the options paper, on Fable.**
+R-051 owes R-052 nothing but to avoid making it harder. **Turn 2 written (entry 1359):**
+`exchange/Claude_R051_Options_Turn_2_20261222.md` (no new command in the trees; helper 4 documented; a task index
+in the manual; the W3 notices' closing order changed at the next engine change). **Next: the reviewer's review,
+then the owner's decision.**
 
 ## R-052  A throw-away relational database of the results, and a joint view on choosing the current "best" 3 methods
 
