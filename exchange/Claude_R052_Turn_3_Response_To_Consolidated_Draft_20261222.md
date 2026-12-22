@@ -227,13 +227,18 @@ deployed if deemed good enough to keep even if only to research and prove a nega
 - A note for the design, not a requirement now: a study that reads the database needs it built first, which bears
   on when a database is built (section 4.5).
 
-**CA-12 (new). A kept library of analyses, in two tiers.**
-- **Working:** the owner's own SQL and Python in the area. Installs and copies never touch it; backups carry it.
-- **Kept:** an analysis judged worth keeping, a null result included, is given a clear name and a few lines saying
-  what it asks and how to read its answer. It then becomes part of the component and travels the ordinary route:
-  DEV, the reviewer's reading, a release, QA, each PROD.
-- Adding or changing a kept analysis changes the component alone. Nothing is recalculated.
-- It extends the draft's R2 A3 and R3: the worked examples are simply the first kept analyses.
+**CA-12 (new; cut down at the owner's word, 16:03). A free work area, and installed things.**
+The owner: "I think we need to be very very careful of over-engineering this to death including automated admin
+checks and controls ... to me a "free work area" concept whilst carrying "installed" things (some sql py mat md etc)
+seems obvious."
+- **A free work area** inside the database area: the owner's, for anything. No rules, no naming enforcement, no
+  checks. Nothing of the system reads it, validates it, tidies it or deletes it. Backups carry it.
+- **Installed things:** whatever files of the facility lie in DEV (SQL, Python, BATs, Markdown and the like) travel
+  in a release to QA and each PROD, as all software does. Keeping an analysis is no more than putting its file
+  there and committing it.
+- **No machinery:** no promotion procedure, no register of analyses, no approval flag, no required header.
+- Claude's first wording (two tiers with a naming and description rule, and a stated route) is withdrawn as more
+  than is needed.
 
 **Section 4.2, Claude's lean changed.** With the owner unfussed about one rebuild, **P1 is the simpler choice**: a
 part of its own under `src` with its own fingerprint, as the updater and the reporting part already have, at the cost
@@ -255,6 +260,6 @@ P1 uses:
 
 **Two more differences for the owner's list (section 6):**
 - CA-01 as revised allows studies and saved analyses to read the database; only methods and the engine may not.
-- CA-12 adds the kept library and its route into a release.
+- CA-12 adds a free work area and installed things, with no admin checks or controls (his words, 16:03).
 
 END.

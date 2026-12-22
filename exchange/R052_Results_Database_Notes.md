@@ -393,8 +393,9 @@ findings back to their underlying records.
   with eleven amendments (CA-01 to CA-11) and an assessment of R19 against the code. The main points:
   - a new constraint as the owner revised it (15:58): no forecasting method, and nothing the engine hands a
     method, ever reads the database; studies and saved analyses may (CA-01, the paper's section 8);
-  - a kept library of well-named analyses, nulls included, promoted into the component and released by the
-    ordinary route, beside the owner's working queries in the area (CA-12, his idea);
+  - a free work area for the owner (no rules, no checks, nothing of the system touches it), and installed
+    things (SQL, Python, Markdown and the like) carried by a release as all software is; no promotion
+    procedure, register or control (CA-12, his words of 16:03);
   - the loader reads the tree under the tree's own lock, so the ZIP proposal is withdrawn;
   - a "current or stale" message at query time, without a new identity system (CA-08);
   - a part of its own under `src` with its own fingerprint, as the updater and reporting have, is Claude's lean:
@@ -558,3 +559,4 @@ the joint discussion when R-052 is taken up.
 - 22 December 2026, 15:40: 0.7 added (the reviewer's consolidated draft as the base text, the owner's
   directions since 0.6, Claude's turn 3); section 5 rewritten (entry 1351).
 - 22 December 2026, 16:05: 0.7 amended for the owner's replies on CA-01 and the rebuild (entry 1352).
+- 22 December 2026, 16:10: CA-12 cut down to a free work area and installed things (entry 1353).

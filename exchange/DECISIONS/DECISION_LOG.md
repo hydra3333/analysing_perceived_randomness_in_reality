@@ -28783,3 +28783,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     the same way.
 - Notes 0.7 amended. The reviewer has not yet been sent turn 3; the blurb waits for the owner's word.
 - Next numbers: EX_334 (Claude's); entry 1353; RAT-192; task T053.
+
+## 1353. R-052: CA-12 cut down at the owner's word: a free work area and installed things (22 Dec 2026, 16:03)
+
+- **The owner:** "I think we need to be very very careful of over-engineering this to death including automated
+  admin checks and controls ... to me a "free work area" concept whilst carrying "installed" things (some sql py mat
+  md etc) seems obvious."
+- **Done:** CA-12 in section 8 of `exchange/Claude_R052_Turn_3_Response_To_Consolidated_Draft_20261222.md` is now: a
+  free work area in the database area (no rules, no naming enforcement, no checks; nothing of the system reads,
+  validates, tidies or deletes it; backups carry it), and installed things (the facility's files in DEV travel in a
+  release as all software does). No promotion procedure, register, approval flag or required header. Claude's first
+  wording is withdrawn as more than needed. Notes 0.7 amended.
+- **A standing caution for R-052's design, from this:** no automated admin checks or controls on the owner's
+  analyses.
+- Next numbers: EX_334 (Claude's); entry 1354; RAT-192; task T053.
