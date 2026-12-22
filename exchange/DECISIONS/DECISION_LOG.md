@@ -29179,3 +29179,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the notes brought up to date. Nothing in the scope changed. H-2 v131 (`d8c6f132`, `248009cc`) noted.
 - **Next:** the owner's choices 1, 2, 4, 5, 6 and 7. Then the count, on his separate GO. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1372; RAT-192; task T053.
+
+## 1372. Handovers: H-1 v125 written; H-2 v131 recorded (22 Dec 2026)
+
+- **The reviewer's relay of its PASS (22:19)** says what entry 1371 records. It asks that **H-2 v131** be recorded as
+  the reviewer's handover in force: `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v131_20261222.md` (`d8c6f132`) and its
+  blurb (`248009cc`). Recorded, with their SHA-256 values, in `exchange/CONTINUITY_NOW.md`. The owner has asked for
+  regular reviewer handovers, so that little is lost when a chat reaches its limit.
+- **Claude's H-1 v125**, for the same reason: v124 was out of date (it gave R-051 as next and R-052 as paused). A new
+  section 6ZA (entries 1359 to 1372) and the stale lines of sections 1, 7, 8 and 9 put right; built by
+  `exchange/CLAUDE_WEB_TOOLS/h1v125/build_h1v125.py`. Ratified as committed under RAT-153.
+- **Next:** the owner's six choices on the coverage list v0.5 (put to him at 22:19). Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1373; RAT-192; task T053. Claude on Opus 5.6.
