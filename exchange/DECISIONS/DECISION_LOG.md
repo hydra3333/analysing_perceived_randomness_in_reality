@@ -29273,3 +29273,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner is asked for his GO** to run the count in DEV on the 3900X. Until he gives it, no run is authorised.
   Claude on Opus 5.6.
 - Next numbers: EX_334 (Claude's); entry 1377; RAT-193; task T053.
+
+## 1377. R-052 stage 2 done: the owner ran the count in DEV; no gaps (23 Dec 2026)
+
+- **The owner ran the count** in DEV on the 3900X, on his own GO, and pasted its output (00:11): both games counted,
+  the script's first run on Windows. Kept whole in
+  `exchange/CLAUDE_WEB_TOOLS/r052/count_ranking_csvs_DEV_20261223_output.txt`.
+- **Powerball:** all three kinds of ranking CSV present for each of 452 draws, 1145 to 1596 (527.5, 78.3 and 418.1
+  MB). **Oz Lotto:** the same for each of 240 draws, 1475 to 1714 (169.1, 19.1 and 140.8 MB). No file absent in either
+  span or among the draws held; none empty; nothing pending; no name unrecognised; no workbook without its CSVs.
+- **What follows:** choice 2 (H1, every held endpoint) stands as decided, on a history with no file absent. No
+  `Run_Reports.bat ALL` is called for in DEV, and options C-1 to C-3 do not arise there. This shows presence only:
+  currency and soundness are the loader's to check. It says nothing of QA or the PRODs.
+- **Sizes of what would be read (source files):** Powerball about 1.14 GB, Oz Lotto about 0.37 GB, 1.5 GB together,
+  nine tenths of it the CSVs. A plain projection at today's size a draw and 106 methods: about 1.05 GB more for five
+  years of weekly draws. These are source sizes, not a database's; the DEV trial (stage 5) measures that, against the
+  limit of 75% of each PC's physical RAM.
+- **Stage 2 is done.** Next, stage 3: the two linked design papers, the model and loader leading. Design work, so
+  Claude suggests Fable to the owner and waits for his go. No design, build, install or run is authorised by this
+  entry. Claude on Opus 5.6.
+- Next numbers: EX_334 (Claude's); entry 1378; RAT-193; task T053.

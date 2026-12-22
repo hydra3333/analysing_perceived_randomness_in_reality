@@ -1,0 +1,63 @@
+(The owner's run in DEV on the 3900X, pasted by him on 23 December 2026 at 00:11; the script as committed at a29ccf4a.)
+
+R-052 COUNT - START - E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV - reads names, sizes and each report inventory; writes nothing
+
+POWERBALL
+  the report inventory: draws held 452: 1145 to 1596
+    draws pending 0: none
+    reported_to: 1596; its "complete" flag: true
+  comparison span only (the earliest first target of any method, through reported_to): 1145 through 1596, 452 draws
+    (it does not say which draws qualified for a report, or which CSVs should exist)
+  tracks (TOP and WORST) (rank_..._d<draw>.csv): 452 files, 527.5 MB
+    draws with a file: 452: 1145 to 1596
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  whole methods (rank_..._d<draw>_methods.csv): 452 files, 78.3 MB
+    draws with a file: 452: 1145 to 1596
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  hit rates (rank_..._d<draw>_hit_rates.csv): 452 files, 418.1 MB
+    draws with a file: 452: 1145 to 1596
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  draws with all three CSVs present and not empty: 452
+  draws held by the inventory with all three CSVs present and not empty (presence only): 452 of 452
+  draws with a workbook and none of the three CSVs: none
+  workbooks: 1 file, 8.5 MB; text reports: 11,752 files, 962.5 MB
+  forecast lists: 106 files, 87.7 MB
+  score lists: 106 files, 23.4 MB
+  OV-1 folder, every file in it: 2 files, 2.8 MB
+    (the lists are those of every variant with stored results, whether or not it would be loaded)
+
+OZLOTTO
+  the report inventory: draws held 240: 1475 to 1714
+    draws pending 0: none
+    reported_to: 1714; its "complete" flag: true
+  comparison span only (the earliest first target of any method, through reported_to): 1475 through 1714, 240 draws
+    (it does not say which draws qualified for a report, or which CSVs should exist)
+  tracks (TOP and WORST) (rank_..._d<draw>.csv): 240 files, 169.1 MB
+    draws with a file: 240: 1475 to 1714
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  whole methods (rank_..._d<draw>_methods.csv): 240 files, 19.1 MB
+    draws with a file: 240: 1475 to 1714
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  hit rates (rank_..._d<draw>_hit_rates.csv): 240 files, 140.8 MB
+    draws with a file: 240: 1475 to 1714
+    in the comparison span, no file: 0: none
+    held by the inventory, no file: 0: none
+  draws with all three CSVs present and not empty: 240
+  draws held by the inventory with all three CSVs present and not empty (presence only): 240 of 240
+  draws with a workbook and none of the three CSVs: none
+  workbooks: 1 file, 3.5 MB; text reports: 4,560 files, 262.3 MB
+  forecast lists: 106 files, 33.7 MB
+  score lists: 106 files, 10.1 MB
+  OV-1 folder, every file in it: 2 files, 1.3 MB
+    (the lists are those of every variant with stored results, whether or not it would be loaded)
+
+Not checked here: the actual scored endpoints, the CSV settings, and whether any file is current or valid.
+A file that is present is only that. An absent file is an observation, not an instruction to run anything.
+The sizes are those of the source files: they give neither row counts nor the size of a database or of its memory.
+If any command was started in this tree while the count ran, discard this count and run it again.
+R-052 COUNT - END - both games counted
