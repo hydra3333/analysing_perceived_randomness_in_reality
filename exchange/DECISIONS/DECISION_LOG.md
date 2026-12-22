@@ -29481,3 +29481,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Not executed:** nothing was run for this entry; reading the RAM on Windows is first tried at stage 4.
 - This adds to paper B v0.2 and takes nothing from it; it joins that paper's list of differences when revised.
 - Next numbers: EX_334 (Claude's); entry 1385; RAT-193; task T053. Nothing is authorised.
+
+## 1385. Handover: H-1 v126 written; the paste for the reviewer on stage 3 (23 Dec 2026)
+
+- **The owner (03:08):** "yes to h1 update and then blurb etc please."
+- **Claude's H-1 v126:** v125 stopped at entry 1372, before the coverage was decided. A new section 6ZB (entries 1373
+  to 1385) and the stale lines of sections 1, 7, 8 and 9 put right: R-052 stages 1 and 2 done; both stage 3 papers
+  at v0.2 on the owner's directions and with the reviewer; the reviewer on H-2 v133; the results through
+  Powerball 1596 and Oz Lotto 1714 in DEV and the 3900X PROD, as the two counts found them. Built from v125 by
+  named replacements, `exchange/CLAUDE_WEB_TOOLS/h1v126/build_h1v126.py`. Ratified as committed under RAT-153.
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v126.md`,
+    SHA-256 `5a34c44452bbab5f4ecf5c9dd9331461967ce7ec14bbbf73520e55d5239280d8`;
+  - its blurb beside it, SHA-256 `64c8bf86895504faf31bed38ddd418b0832fbe931bde95985b7a642d970fbd1e`.
+- **The paste for the reviewer** was given to the owner in the chat with this entry. It asks for one review of both
+  v0.2 papers together, the reviewer's side of the joint assessment of the installer change, its recommendation
+  on each of D1 to D9 and E1 to E9, and a check of Claude's readings of the installer, which were read and not
+  executed. It tells the reviewer of the owner's directions of entries 1381 to 1384, that they change its position
+  at A-4, and that the 75% of RAM check is not yet in paper B.
+- **Next:** the reviewer's review. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1386; RAT-193; task T053. Claude on Fable 5.2.

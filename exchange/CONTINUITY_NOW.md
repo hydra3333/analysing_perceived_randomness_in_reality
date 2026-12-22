@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 03:08 (entries 1116 to 1384: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 03:11 (entries 1116 to 1385: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -134,8 +134,8 @@ over from H-1 v107 at entry 1181).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v125 is in
-  force (entry 1372).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v126 is in
+  force (entry 1385).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -161,7 +161,8 @@ over from H-1 v107 at entry 1181).
   `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_2_20261223.md`. **Tabled by you until after the trial (entry
   1383): an in-memory route for the SQLite shell. Your yes (entry 1384): the tools check a database's size against 75%
   of physical RAM before loading it into memory; to be written into paper B at its next revision. NEXT: the reviewer's review of both
-  v0.2 papers, on your "blurb now"; then your ratification of the two together.** Nothing is authorised.
+  v0.2 papers (the paste was given to you at entry 1385); then your ratification of the two together.** Nothing
+  is authorised.
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -235,12 +236,12 @@ over from H-1 v107 at entry 1181).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v125** (H-1 v124 with section 6ZA and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1372):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v125.md`
-  (SHA-256 `08f204ee5efb6089d89737dd659b1cc23747885fc204619c4529c57c1d9bd158`) and its blurb beside it
-  (SHA-256 `5e755574161fe36da1b05e0ff33b9ce1cb1ca22a07598a65b94826380482e22b`).
-  H-1 v124 (entry 1358) and earlier are history.
+- **For Claude: H-1 v126** (H-1 v125 with section 6ZB and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1385):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v126.md`
+  (SHA-256 `5a34c44452bbab5f4ecf5c9dd9331461967ce7ec14bbbf73520e55d5239280d8`) and its blurb beside it
+  (SHA-256 `64c8bf86895504faf31bed38ddd418b0832fbe931bde95985b7a642d970fbd1e`).
+  H-1 v125 (entry 1372) and earlier are history.
 - **For the reviewer: H-2 v133, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1376; commit `29d7065c`, blurb `aa1d5e22`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v133_20261222.md`
