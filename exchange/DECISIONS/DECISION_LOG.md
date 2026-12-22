@@ -29576,3 +29576,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   waits for the owner's go. The reviewer's recommendations will be weighed against his decisions and for
   over-engineering, as it asks. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1388; RAT-193; task T053.
+
+## 1388. R-052: the owner's yes to the four SQL practices (23 Dec 2026)
+
+- **The owner (03:32):** "yes to the 4 additions." Decided, with the header block of entry 1386, for every supplied
+  `.sql` file and the tools that run them:
+  1. supplied SQL always names its fields: every INSERT lists them, and no supplied view says `SELECT *`;
+  2. text in single quotes only in supplied SQL, and the supplied tools switch off SQLite's acceptance of
+     double-quoted strings while they run supplied SQL, so that a misspelt name is an error; his own sessions
+     are left at SQLite's default;
+  3. a short page in `DB_README.md` on where SQLite differs from Access, SQL Server and Oracle;
+  4. one small test in DEV keeps these rules (and that no name is an SQLite keyword); no linter.
+- **Where they go:** into paper B's section 10.1 at the revision now due, in its list of differences, and to the
+  reviewer with that revision. The file-form line for `.sql` and the amendment to the standard stay as proposed
+  there, for his ratification with the papers.
+- **Still waiting for the owner's go:** Claude's answers to the reviewer's B1 to B8 and the revision of both
+  papers, on Fable (entry 1387). Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1389; RAT-193; task T053.

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 03:28 (entries 1116 to 1387: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 03:33 (entries 1116 to 1388: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -162,8 +162,8 @@ over from H-1 v107 at entry 1181).
   1383): an in-memory route for the SQLite shell. Your yes (entry 1384): the tools check a database's size against 75%
   of physical RAM before loading it into memory; to be written into paper B at its next revision. NEXT: the reviewer's review of both
   v0.2 papers (the paste was given to you at entry 1385); then your ratification of the two together.** Nothing
-  is authorised. **Your yes (entry 1386): a header block in every supplied `.sql` file. Open for your answer:
-  four small SQL practices Claude recommends (entry 1386). THE REVIEWER'S STAGE 3 REVIEW, RELAYED BY YOU (entry
+  is authorised. **Your yes (entries 1386 and 1388): a header block in every supplied `.sql` file, and four small
+  SQL practices (fields always named; single quotes; a page on SQLite's differences; one small test). THE REVIEWER'S STAGE 3 REVIEW, RELAYED BY YOU (entry
   1387; `exchange/ChatGPT_R052_Stage_3_Joint_Design_Review_20261223.md`): CONDITIONAL PASS, the architecture
   supported, B1 to B8 to answer; H-2 v134 in force. You have since run `Run_Reports.bat ALL` in the 3900X PROD
   (as relayed; the count's output is not in the repository). NEXT: Claude's answers and both papers revised
