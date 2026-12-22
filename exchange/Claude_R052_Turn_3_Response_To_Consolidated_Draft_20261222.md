@@ -262,4 +262,59 @@ P1 uses:
 - CA-01 as revised allows studies and saved analyses to read the database; only methods and the engine may not.
 - CA-12 adds a free work area and installed things, with no admin checks or controls (his words, 16:03).
 
+## 9. Addendum, 22 December 2026, 16:40: the known state, R-052's infrastructure needs, and R-051 (entry 1355)
+
+**The owner (16:31):** "how about instead, you and reviewer clarify R052 to a known state to agreed with me (before and
+not including detailed design other than perhaps for "infrastructure" and to clarify the overlap with R051). Then
+with that overlap clarified/defined as best we can then we pause r052 and return to R051 with that clarified
+overlaps and reconsider/redesign R051 to accommodate ?" **Claude agrees.** This replaces entry 1354's proposal that
+R-051's turn 2 work the groundwork out.
+
+**The known state has three parts:**
+1. The aim, objectives and requirements: the reviewer's draft as v0.2 with the agreed amendments (CA-01 as revised,
+   CA-02 to CA-11, CA-12 as cut down), accepted by the owner with its list of differences.
+2. R-052's needs from the tree's infrastructure, and where each meets R-051: the list below, agreed by both AIs and
+   the owner. Needs, not a design.
+3. What is deliberately left open: the in and out list (inventory v0.2), the data model, the loader, the views, one
+   database a game, where exactly the area lies, every name, and when a database is built.
+
+**R-052's infrastructure needs (I1 to I9), each with its meeting point with R-051.**
+
+- **I1. Root commands of its own** (at least: build a game's database; open the query shell). The list of root
+  commands is in an engine file (`code_identity.LAUNCHER_FILES`).
+  **Meets R-051:** yes. R-051's root command for copying data in and for `--check` is an addition to the same list.
+- **I2. A release carries the facility's files and a tree verifies them on receipt:** Python, SQL, BATs, Markdown,
+  a shell start-up file, and one portable program (`sqlite3.exe`).
+  **Meets R-051:** yes. The reviewer's R051-F02 asks where a tree's own copy command gets its receiver and reader
+  from: that too is something new carried into every tree. One way of carrying a new part should serve both.
+- **I3. An identity of its own**, so that a change to the facility alone recalculates nothing, an install can see
+  whether it differs, and the installed record names it.
+  **Meets R-051:** in the engine files. Teaching the engine about a new part, and R-051's change to the W3 notices
+  (`research_job.py`), are both edits of the engine and can share one release and one full rebuild.
+- **I4. An area inside the tree** for generated databases, working files and the owner's free work area. No install,
+  copy of software or copy of data touches it; backups carry it; Git ignores it in DEV.
+  **Meets R-051:** yes. R-051's copy of data must leave the area alone, and it is the commonest thing that makes a
+  database stale. CA-08's one message at query time covers that; R-051 needs no extra step for it.
+- **I5. The file-form standard** (`doc/FILE_FORM_STANDARD_v0_2.md`, RAT-49; `deploy/file_form.py`) names no `.sql`,
+  `.exe` or database kind, and a kind it does not name is refused. The facility's installed files need their kinds
+  named (SQL as CRLF text, the program and a database as binary), and the standard should say that the free work
+  area is outside it, so that the area stays free. A change to a ratified document: the owner's decision.
+  **Meets R-051:** no.
+- **I6. The tree's lock, held for the whole of a load** (`research/tree_lock.py`; used, not changed).
+  **Meets R-051:** no.
+- **I7. The operations manual** gains the facility's commands. **Meets R-051:** yes: its inventory of commands, and
+  whatever it decides about making commands easy to find, cover these too.
+- **I8. The local runner's rulebook** gains one line naming the area as unreadable in a real tree (it holds draw
+  outcomes). The owner ratifies it. **Meets R-051:** no.
+- **I9. Tests** in `tests/` on invented data, and the ordinary route DEV, QA, each PROD. **Meets R-051:** no.
+
+**So R-051, when it is reconsidered, is asked to settle three things in a way R-052 can reuse:**
+- how a root command is added (I1);
+- how a new part is carried into a tree, verified and named in the installed record (I2, I3);
+- which edits of engine files go into its release, so that the one full rebuild is shared where that is easy (I3).
+Everything else in the list is R-052's own.
+
+**One more difference for the owner's list (section 6):** I5 would change a ratified standard, by adding three kinds
+of file and one sentence about the free work area.
+
 END.

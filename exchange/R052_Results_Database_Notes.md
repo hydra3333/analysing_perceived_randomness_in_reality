@@ -401,9 +401,11 @@ findings back to their underlying records.
   - a part of its own under `src` with its own fingerprint, as the updater and reporting have, is Claude's lean:
     it costs one full rebuild in each tree at the first release, which the owner is "unfussed" about
     (15:58); afterwards a change to the facility alone recalculates nothing.
-- **Overlap with R-051 (the owner, 16:06; entry 1354):** both change the list of root commands, what a release
-  carries and how a tree receives it, and files of the engine. R-051's turn 2 carries the shared groundwork,
-  assessed with the reviewer, and R-052's design builds on it. R-051 therefore comes first.
+- **The sequence (the owner, 16:31; entry 1355):** both AIs bring R-052 to a known state agreed with him, without
+  detailed design except its infrastructure needs and its overlap with R-051; R-052 then pauses; R-051 is
+  reconsidered with that overlap in hand. The needs I1 to I9 and where each meets R-051 are in section 9 of
+  Claude's turn-3 paper. R-051 is asked to settle, reusably: how a root command is added; how a new part is
+  carried into a tree, verified and named; which edits of engine files share its release.
 - **Not decided:** the detailed in and out list (inventory v0.2 to come), one database a game, where the area lies,
   the component's route, when a database is built, and everything of the data model.
 
@@ -533,13 +535,14 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-1. The reviewer's reply to Claude's turn 3, and its draft v0.2 with the agreed amendments; the owner accepts it with
-   its list of differences. **Then R-052 pauses and R-051 resumes** (the owner, 22 December, 15:24).
+1. **The known state** (the owner, 16:31): the reviewer's reply to Claude's turn 3 (sections 1 to 9) and its draft
+   v0.2; both AIs agree the infrastructure needs and the overlap with R-051; the owner accepts, with the list of
+   differences. **Then R-052 pauses, and R-051 is reconsidered with the overlap in hand.**
 2. At the resumption: the inventory v0.2 (v0.1 with F09 to F13 applied) as the single in and out list, for the
    owner's informed choice before design.
 3. Then a read-only counting script, on the owner's go.
-4. Then, on Fable: the design, with the component's route (0.7), the area's place and the data model from the
-   owner's note (section 4A), each paper with its list of differences; then the reviewer; then the owner's decision.
+4. Then, on Fable: the design, on what R-051 settled, with the area's place and the data model from the owner's
+   note (section 4A), each paper with its list of differences; then the reviewer; then the owner's decision.
 
 ## Change log
 
@@ -564,3 +567,5 @@ the joint discussion when R-052 is taken up.
 - 22 December 2026, 16:05: 0.7 amended for the owner's replies on CA-01 and the rebuild (entry 1352).
 - 22 December 2026, 16:10: CA-12 cut down to a free work area and installed things (entry 1353).
 - 22 December 2026, 16:15: 0.7 notes the overlap with R-051 (entry 1354).
+- 22 December 2026, 16:40: the owner's sequence (known state, pause, R-051 reconsidered) in 0.7 and section 5
+  (entry 1355).

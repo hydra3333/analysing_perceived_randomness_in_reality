@@ -28821,3 +28821,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   one thing twice. Shared code is touched, so his rule of 14 December applies: joint assessment, his decision.
 - **Order confirmed by this:** R-051 before R-052's design.
 - Next numbers: EX_334 (Claude's); entry 1355; RAT-192; task T053.
+
+## 1355. The owner's sequence: R-052 to a known agreed state, then pause, then R-051 reconsidered (22 Dec 2026, 16:31)
+
+- **The owner:** "how about instead, you and reviewer clarify R052 to a known state to agreed with me (before and not
+  including detailed design other than perhaps for "infrastructure" and to clarify the overlap with R051). Then with
+  that overlap clarified/defined as best we can then we pause r052 and return to R051 with that clarified overlaps
+  and reconsider/redesign R051 to accommodate ?" Claude agrees; it replaces entry 1354's proposal.
+- **Done, as section 9 of `exchange/Claude_R052_Turn_3_Response_To_Consolidated_Draft_20261222.md`:** the known state
+  in three parts (the requirements as the reviewer's v0.2; R-052's infrastructure needs and the overlap; what is left
+  open), and the needs I1 to I9 with where each meets R-051: I1 root commands (meets), I2 a release carries and a
+  tree verifies the facility's files including one portable program (meets, with R051-F02), I3 an identity of its
+  own (meets in the engine files and the shared rebuild), I4 an area no install or copy touches (meets: R-051's
+  copy of data leaves it alone and makes a database stale), I5 the file-form standard names no `.sql`, `.exe` or
+  database kind and refuses unnamed kinds, so it gains them and says the free work area is outside it (a ratified
+  standard: the owner's decision), I6 the tree's lock, I7 the manual (meets), I8 one line in the runner's rulebook,
+  I9 tests. R-051 is asked to settle reusably: how a root command is added; how a new part is carried, verified and
+  named; which engine edits share its release.
+- Notes 0.7 and section 5 updated. The reviewer has not been sent turn 3 yet; the blurb waits for the owner's word.
+- Next numbers: EX_334 (Claude's); entry 1356; RAT-192; task T053.
