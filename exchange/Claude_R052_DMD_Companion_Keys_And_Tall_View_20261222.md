@@ -14,7 +14,8 @@ It was wrong: the owner pointed out that the values belong to a draw, method and
 ## 1. The stored form Claude recommends: one row for each key (open)
 
 **The key:** game + draw + method (family/variant) + type (TOP or WORST). The reports call method + type a "track".
-If the design gives each game its own database, the game need not be in the key; that is still open.
+Since then (21:40) the owner has said that each game has its own database, so the game need not be in the key. The
+example below still shows it. Whether a column for it is kept, as a label or a safeguard, is for stage 3.
 
 A ranking CSV tests each TOP or WORST ticket against luck in 28 ways for Powerball, 21 for Oz Lotto (the measures).
 Each measure has the same 17 kinds of value: observed, expected, kind, and the low and high ends of P_up, log P_up,

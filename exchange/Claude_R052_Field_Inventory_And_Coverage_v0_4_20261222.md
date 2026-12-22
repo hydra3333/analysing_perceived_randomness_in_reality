@@ -68,7 +68,8 @@ omitted." "... we are only interested in active and unretired since we retire/re
 
 - **Included:** the records and report rows of each variant whose software is in the tree now and which is not
   retired in that game. Retirement is recorded game by game, so a variant retired in one game and active in the
-  other is included for the other.
+  other is included for the other. **Each game has its own database (the owner, 21:40: "separate databases per game
+  so if it an active one for a game we import it"),** so each database simply holds that game's active variants.
 - **Omitted entirely, by his decision:**
   - stored results with no corresponding method software in the tree;
   - the forecasts, scores and report rows of a variant that is retired in that game, though its software remains.
@@ -88,9 +89,9 @@ omitted." "... we are only interested in active and unretired since we retire/re
     to explain gaps: the report's own `tracks` and `methods` counts are IN and give its population;
   - if the owner ever ranks the active variants alone in a query of his own, that is a different thing from the
     reported ranking.
-- **Both OV-1 series are kept whole, as stored.** A line belongs to a draw and its cohort, not to a variant, and
-  cannot be remade without a member. A retired member is then named in old cohorts with no records of its own
-  here; the design says how that is shown.
+- **Both OV-1 series are kept whole, as stored (the owner, 21:40: "OK").** A line belongs to a draw and its cohort,
+  not to a variant, and cannot be remade without a member. An old cohort can then name a retired member that has
+  no records of its own here.
 - **A report made from another state of the software** is stale and is not loaded (2.7).
 - **What is forgone, and one caution.** Forgone: the history of retired variants, and any study of what a
   retirement followed. The caution: the active variants are the survivors of his retirements. A figure worked out
@@ -517,8 +518,8 @@ fills a gap from a later ranking. Nothing here authorises a run.
 
 **Already decided, and not asked again:** the prevailing tree as the source; dates and write-times out; "as at" a
 draw means the present versions' history (entry 1347); Mode H out; **choice 3, his rule of inclusion (22 December,
-21:21 and 21:25): active, unretired variants only**. **Not decided by anything here:** one database a game, the
-layout of the `DB` folder, how a database is built, and every name.
+21:21 and 21:25): active, unretired variants only**; **a separate database for each game (21:40)**. **Not decided by
+anything here:** the layout of the `DB` folder, how a database is built, and every name.
 
 | # | The choice | Claude | The reviewer |
 |---|---|---|---|
@@ -592,7 +593,8 @@ rows for Powerball. Column counts are widths, not numbers of independent tests. 
 - Omitted results appear only in the validation report; v0.3 had them "named and counted apart", deferred.
 - Retired variants are omitted too. Both AIs had recommended keeping them, marked; he decided otherwise.
 - Reported ranks stay as reported, over the report's own population, gaps included; nothing is renumbered (21:37).
-- Both OV-1 series are kept whole though old cohorts can name a retired member (for him to see; design to show).
+- Both OV-1 series are kept whole though old cohorts can name a retired member (he agreed, 21:40).
+- A separate database for each game (his word, 21:40); v0.3 had it as not decided.
 - A caution is stated, not a change: figures over the active variants alone are figures over survivors.
 - A fourth origin, CALC, is named: values the reviewed code works out at the build, held in no file.
 - The fair reference is added as CALC, MR11's fair chances included; v0.3 had only the CSVs' yardsticks.

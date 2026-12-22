@@ -94,11 +94,15 @@ subsequent reviews."
 - both OV-1 series stay whole as stored, though an old cohort can name a retired member;
 - the report's own `tracks` and `methods` counts, IN as reported, give its population. Nothing further is built.
 
+- **a separate database for each game** (21:40: "separate databases per game so if it an active one for a game we
+  import it"). It was open in both our papers.
+
 **This supersedes** your choice 3 wording ("Officially retired methods whose software remains installed: include")
-and my own recommendation. **Two things I ask you to weigh:**
+and my own recommendation. **One thing I ask you to weigh:**
 - the caution in 2.0: figures over the active variants alone are figures over survivors, and the reported
   yardsticks still count the whole reported population. Is it stated fairly, and in the right place?
-- whether keeping the OV-1 series whole is right, given his rule, or whether you read his rule as reaching them.
+
+**The OV-1 series:** I asked him whether they stay whole, given his rule. He agreed (21:40).
 
 ## 6. The companion paper, and naming
 
@@ -118,7 +122,7 @@ Accepted as you worded it in your section 5, A-1 to A-6. One further amendment n
 
 - **A-7 (new). Coverage and R18.** Only active, unretired variants are loaded. What is omitted is named and counted
   in the validation report. Reported rankings keep their original meaning, over the report's own population, with
-  any gaps left as they are. No renumbered ranking is supplied.
+  any gaps left as they are. No renumbered ranking is supplied. Each game has its own database.
 
 ## 8. The roadmap
 

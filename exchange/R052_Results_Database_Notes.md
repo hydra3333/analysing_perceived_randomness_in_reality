@@ -280,7 +280,7 @@ answer existing, new and novel questions from the owner and from AI.
     reference.
   - +A4 data types chosen with care: signed 64-bit integers, 8-byte doubles, text where an exact printed form must
     survive (3A).
-  - +A5 one database a game (his draft rule; to be decided with the model).
+  - +A5 one database a game (his draft rule; decided by him since, entry 1369).
 - **R2. Query tools for the owner and for AI, and how they are kept current ((d), a functional requirement).**
   - +A1 the official `sqlite3` shell started by a launcher beside the database with its `-init` file; DB Browser for
     SQLite; Python's `sqlite3`. All three give the same meanings.
@@ -487,8 +487,8 @@ nothing is authorised by being listed. The model column is Claude's planning not
     checks, the views, the coverage information, and how his research tables are kept (K-1, K-2);
   - the `DB` folder's supplied files and their delivery (routes P1 and P3), the commands, the installed record's
     transition, the file-form and rulebook lines, backups, Git in DEV.
-  One database a game is an option to assess, not a decision. A scratch experiment, if a question cannot be settled
-  on paper, needs its own authority.
+  Each game has its own database (the owner, entry 1369). A scratch experiment, if a question cannot be settled on
+  paper, needs its own authority.
   **The model paper meets R-052-DMD (section 0.10):** a predominantly 3NF model, its Crow's Foot diagram and its
   compact field report, presented together with the source mapping.
 - **4. Build and review in DEV.** The facility with his versioned SQL, settings, prefixes, NULL conventions, and
@@ -589,6 +589,10 @@ The reviewer (`9dc2ea3a`): only the acronym at the front was agreed before; it f
 - **Reported rankings keep their meaning:** a reported rank, count or yardstick is held as reported, over the
   report's own population. **Gaps are accepted (21:37): "no renumbering, gaps in sequence are ok".** No renumbered
   or active-only ranking is supplied.
+- **A separate database for each game (21:40):** "separate databases per game so if it an active one for a game we
+  import it." So each database holds that game's active variants, and the game need not be part of a key. The games
+  are never pooled; the two databases can still be opened together to look at a method in both.
+- **Both OV-1 series stay whole as stored (21:40: "OK"),** though an old line can name a retired member.
 - **Both AIs had recommended keeping retired variants in, marked.** He decided otherwise. The coverage list v0.4,
   section 2.0, states what is forgone and one caution (figures over the active variants alone are figures over
   survivors).
@@ -769,3 +773,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 22 December 2026, 21:29: the roadmap jointly agreed (0.9); the owner's rule of inclusion (0.11); the coverage
   list v0.4 and the turn 8 response; section 5 (entry 1367).
 - 22 December 2026, 21:38: 0.11: gaps in reported ranks accepted, nothing renumbered (entry 1368).
+- 22 December 2026, 21:40: 0.11 and 0.9: a separate database for each game; the OV-1 series whole (entry 1369).

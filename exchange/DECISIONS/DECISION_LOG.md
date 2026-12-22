@@ -29134,3 +29134,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Done:** the coverage list v0.4 (2.0, 4, 7, 9), the turn 8 response, the companion paper and the notes (0.10, 0.11)
   amended in place, since the reviewer has not yet been sent them. Claude on Opus 5.6 for this entry.
 - Next numbers: EX_334 (Claude's); entry 1369; RAT-192; task T053. Nothing is authorised.
+
+## 1369. R-052: a separate database for each game; the OV-1 series stay whole (22 Dec 2026)
+
+- **The owner (21:40), on Claude's two readings of his rule:** on retirement by game, "Ah yes, but separate databases
+  per game so if it an active one for a game we import it"; on both OV-1 series staying whole as stored, "OK."
+- **So:** one database for each game, holding that game's active variants. Until now this was his draft rule (21
+  December), carried as not decided in both AIs' papers. The game need not be part of a key. The games are never
+  pooled.
+- **Done:** the coverage list v0.4, the turn 8 response, the companion paper and the notes amended in place; the
+  reviewer has not yet been sent them. Claude on Opus 5.6 for this entry.
+- Next numbers: EX_334 (Claude's); entry 1370; RAT-192; task T053. Nothing is authorised.
