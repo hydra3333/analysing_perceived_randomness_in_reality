@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 22 December 2026, 22:04 (entries 1116 to 1370: seven families released on 14 December; E_73 and
+**Last updated:** 22 December 2026, 22:18 (entries 1116 to 1371: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -145,8 +145,8 @@ over from H-1 v107 at entry 1181).
   reviewer's recheck (`ebf957e3`) with `exchange/Claude_R052_Turn_9_Response_To_Focused_Recheck_20261222.md`. A
   worked example of the ranking values, settling nothing:
   `exchange/Claude_R052_DMD_Companion_Keys_And_Tall_View_20261222.md`. **Your
-  standing direction to both AIs (entry 1363): guard against unintended narrowing.** **NEXT: the reviewer's
-  confirmation of v0.5, then your inspection of the list and its six choices.** Nothing is authorised.
+  standing direction to both AIs (entry 1363): guard against unintended narrowing.** **NEXT: the
+  reviewer has passed v0.5 (entry 1371); your six choices.** Nothing is authorised.
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:

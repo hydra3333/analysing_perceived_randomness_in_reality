@@ -29168,3 +29168,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   wording completed. The notes: 0.11 corrected, 0.12 new.
 - **Next:** the reviewer confirms; the owner inspects the list and makes his six choices; then the count on his GO.
 - Next numbers: EX_334 (Claude's); entry 1371; RAT-192; task T053. Nothing is authorised.
+
+## 1371. R-052: the reviewer passes the coverage list v0.5; the owner's six choices are next (22 Dec 2026)
+
+- **The reviewer** (`f26de7b3`, section 6 of `exchange/ChatGPT_R052_Coverage_v0_4_Focused_Recheck_20261222.md`; a static
+  review): "PASS. The owner can now make the six choices on coverage v0.5." B1 and B2 closed; A-7 reworded for one
+  retirement status for a method; the stored Boolean confirmed; Claude's three additions accepted, with a
+  qualification on what the lock shows after a copy; yes to all six choices. No further review round is needed.
+- **Claude, on Opus 5.6:** its small wording changes made in v0.5, the qualification added to the turn 9 response, and
+  the notes brought up to date. Nothing in the scope changed. H-2 v131 (`d8c6f132`, `248009cc`) noted.
+- **Next:** the owner's choices 1, 2, 4, 5, 6 and 7. Then the count, on his separate GO. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1372; RAT-192; task T053.

@@ -34,14 +34,17 @@ covered.
 
 **Two facts that limit the harm, found while checking, with no new machinery:**
 - **The lock covers the gap.** A copy holds the tree's lock from its first change until its own follow-up job has
-  ended, and keeps the lock if it fails (`installer/copying.py`; `installer/receiver.py`, `job_after_change`,
-  `failed_after_change`). The loader takes the same lock, so it cannot load in between, unless the lock has been
+  ended (`installer/copying.py`; `installer/receiver.py`, `job_after_change`). **Qualified by the reviewer
+  (`f26de7b3`):** the lock is then released even if that job ended badly, except where it could not start or its
+  workers were not proved to have ended. So the lock excludes a load during the copy and its job, and no more.
+  The loader takes the same lock, so it cannot load in between, unless the lock has been
   deleted by hand.
 - **The science identity catches the unfinished job.** A job removes a game's identity when it opens the game and
   writes it again only when that game's science is done. An owner's stop writes no job line, so an older success
   can still be the latest line; but a game left part-way then has no identity and is refused by that.
 
-What remains is a follow-up job stopped by the owner before it opened the second game. That game's copied data must
+What remains, for example, is a follow-up job stopped by the owner before it opened a game, or after the identity
+was written and before the job line (the reviewer). That game's copied data must
 still agree with its own identity, this tree's software and this tree's roster. I state this limit in the list and
 propose nothing for it.
 

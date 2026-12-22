@@ -1,7 +1,8 @@
 # R-052 coverage v0.5: what the database would hold, what it would not, and what can be derived
 
-The Claude web chat, 22 December 2026, 22:04. On Opus 5.6 (v0.4 was on Fable 5.2). For the reviewer's confirmation, then
-the project owner's inspection and choices before any design (his decision 3 of entry 1347). **Everything here is
+The Claude web chat, 22 December 2026, 22:04. On Opus 5.6 (v0.4 was on Fable 5.2). **Confirmed by the reviewer: PASS**
+(`f26de7b3`; small wording changes since, entry 1371). For the project owner's inspection and
+choices before any design (his decision 3 of entry 1347). **Everything here is
 provisional until he chooses,** except what section 7 lists as decided. Not a data model. Nothing is built, counted,
 installed or run.
 
@@ -444,7 +445,7 @@ one draw, IN from the lists; CALC and VIEW as in section 0; NEW, a new calculati
 | Number-level evidence | Every number's score and frozen place at every target | FACT |
 | How number, track and method levels relate | The chain of section 1, by shared keys | VIEW |
 | A measure at a draw with no valid CSV | Section 5's options | REPORT, once made |
-| Method figures draw by draw (MR5, MR10, D) | Choice 6 | CALC, or not held |
+| Method figures draw by draw (MR5, MR10, D) | Choice 6 (if declined: section 3) | CALC, or part VIEW |
 | A new measure of his own | His own query or study | NEW |
 
 **The parts of a measure in the track CSV** (from the committed column list): observed; expected; how its tails
@@ -464,7 +465,8 @@ two parts. Some columns belong to no tested measure (MR0's wins by division, for
   to promise probabilities for MR10. Raw totals and calibrated tails for them are not held and are not promised.
 
 **To be read rightly (F07):**
-- every column is kept, the unranked measures, rank tags, bounds, denominators and the power columns' stated
+- every statistical column is kept (the one exception is in 2.7), the unranked measures,
+  rank tags, bounds, denominators and the power columns' stated
   assumptions included;
 - a count of tests is not a count of sorts, and some events are the same test as a track measure
   (`same_test_as`): 28 and 21 are tests a track, 10 and 5 tests a method;
