@@ -7,7 +7,7 @@ methods. Updated in place by the Claude web chat as the idea develops; Git keeps
 by the owner on 22 December (entry 1347);** sections 1 to 4A are its history and notes. Nothing is installed, built
 or run, and nothing here is part of the living system.
 
-## 0. Objectives and what must be in place (21 and 22 December 2026; 0.6 is the structure now proposed)
+## 0. Objectives and what must be in place (21 and 22 December 2026; 0.7 says where the structure stands)
 
 **The owner's objectives (23:30, his words):** "have a fully-filled-in consistent relational db "as at" a draw
 number which can be used for data mining and answering questions like
@@ -371,6 +371,34 @@ findings back to their underlying records.
   new; the constraints restate decided rules, with C6 from the project's standing rule on "suggestive" findings.
 - When agreed, this section replaces 0.1's tables, which use the old numbering.
 
+### 0.7 Where the structure stands (22 December 2026, 15:40; entry 1351)
+
+- **The base text is now the reviewer's consolidated draft,**
+  `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_1_20261222.md` (`98e7dabf`): the owner's aim and
+  his objectives O1 to O5, requirements R1 to R17 written out, **R18** (unavailable history made visible, under O5)
+  and **R19** (portable, in every tree, no forecast recalculation, under O1). It is proposed as the replacement for
+  0.6's working structure once agreed. 0.6 keeps the owner's own words and stays as history.
+- **The owner's directions since 0.6** (from his discussion with the reviewer, as its paper and relay record them;
+  he told Claude they are "a few decisions on things I think I am clear on which you are still free to challenge"):
+  - the facility works in the prevailing tree (3900X DEV, QA and PROD, and the i5's PROD), on that tree's own
+    research evidence, read-only; the nominated backup ZIP is no longer the routine source;
+  - the databases and working files live in a designated area inside each tree; ordinary backups may carry them;
+  - portability is firm: "I install nothing ... everything must be portable";
+  - a change confined to the database facility must never make the forecasting methods recalculate;
+  - dates and write-times may be left out; any later administrative date is sortable fixed-width text;
+  - unavailable history may be found by the loader's validation, with SQL queries after loading.
+- **The reviewer's findings F01 to F13** (`exchange/ChatGPT_R052_Structure_And_Inventory_Review_20261222.md`,
+  `bdf5e9cf`) are accepted in full; five correct errors of Claude's.
+- **Claude's response:** `exchange/Claude_R052_Turn_3_Response_To_Consolidated_Draft_20261222.md`: the draft accepted
+  with eleven amendments (CA-01 to CA-11) and an assessment of R19 against the code. The main points:
+  - a new constraint, nothing in the science ever reads the database (CA-01);
+  - the loader reads the tree under the tree's own lock, so the ZIP proposal is withdrawn;
+  - a "current or stale" message at query time, without a new identity system (CA-08);
+  - any new root command changes the engine's fingerprint once, R-051's included, so R-051 is settled first;
+  - two routes stay open for a separate component (a part of its own under `src`, or a folder outside `src`).
+- **Not decided:** the detailed in and out list (inventory v0.2 to come), one database a game, where the area lies,
+  the component's route, when a database is built, and everything of the data model.
+
 ## 1. The owner's idea, in his words
 
 - 21:30: "querying (potentially throw-away perhaps all data reloaded after every run_research) a relational db and
@@ -497,12 +525,13 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
-1. With the reviewer: the structure of 0.6 (the owner's aims, objectives and requirements, Claude's completion),
-   and the field inventory with its in and out list
-   (`exchange/Claude_R052_Field_Inventory_And_Coverage_v0_1_20261222.md`, entry 1348); then the owner's choices.
-2. Then a read-only counting script, run on the owner's PC against a backup ZIP, on his go.
-4. On Fable, after R-051's turn 2: the data model draft, from the owner's note (section 4A) and section 0, with its
-   list of differences; then the reviewer; then the owner's decision.
+1. The reviewer's reply to Claude's turn 3, and its draft v0.2 with the agreed amendments; the owner accepts it with
+   its list of differences. **Then R-052 pauses and R-051 resumes** (the owner, 22 December, 15:24).
+2. At the resumption: the inventory v0.2 (v0.1 with F09 to F13 applied) as the single in and out list, for the
+   owner's informed choice before design.
+3. Then a read-only counting script, on the owner's go.
+4. Then, on Fable: the design, with the component's route (0.7), the area's place and the data model from the
+   owner's note (section 4A), each paper with its list of differences; then the reviewer; then the owner's decision.
 
 ## Change log
 
@@ -522,3 +551,5 @@ the joint discussion when R-052 is taken up.
   the owner's layout (entry 1349).
 - 22 December 2026, 11:15: 0.6 added, the owner's structure of aims, objectives, requirements and tasks with
   Claude's completion, for the reviewer; the inventory's options renamed H1 to H3 (entry 1350).
+- 22 December 2026, 15:40: 0.7 added (the reviewer's consolidated draft as the base text, the owner's
+  directions since 0.6, Claude's turn 3); section 5 rewritten (entry 1351).

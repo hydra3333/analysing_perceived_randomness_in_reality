@@ -1282,6 +1282,9 @@ draws, as E_68's forward test is; the database would be a tool beside the trees,
 part of the release; a reporting change or a new dependency is a change to shared code (the owner's rule of 14
 December). A joint discussion (Claude and the reviewer) toward a recommendation. **When:** on the owner's word,
 after RAT-187 B is settled. Status: OPEN (parked). **STARTED 21 December 2026, 23:15 (entry 1344):** the
-owner's objectives (a) to (g) and the prerequisites are in the living notes' section 0.
+owner's objectives (a) to (g) and the prerequisites are in the living notes' section 0. **22 December 2026 (entries
+1345 to 1351):** aim, objectives O1 to O5 and requirements R1 to R19 nearly agreed (the notes' section 0.7 says
+where they stand); to pause once the owner accepts the reviewer's draft v0.2, then resume after R-051 with the
+inventory v0.2, his coverage choice, the counting script and the design.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.

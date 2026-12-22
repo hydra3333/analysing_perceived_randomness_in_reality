@@ -28723,3 +28723,41 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's joint work on 0.6 and its check of the inventory (blurb when the owner asks); then the
   owner's choices.
 - Next numbers: EX_334 (Claude's); entry 1351; RAT-192; task T053.
+
+## 1351. R-052 turn 3: the reviewer's review and consolidated draft answered; the owner's new directions (22 Dec 2026)
+
+- **The reviewer:** `exchange/ChatGPT_R052_Structure_And_Inventory_Review_20261222.md` (`bdf5e9cf`; F01 to F13, both
+  of Claude's scripts reproduced) and `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_1_20261222.md`
+  (`98e7dabf`), a consolidated draft proposed to replace notes 0.6: the owner's aim and O1 to O5, R1 to R17 written
+  out, R18 (unavailable history, under O5) and R19 (portability and operation in every tree, under O1). Its handover
+  H-2 v127 followed (`559a4e84`, `f3fdc7af`).
+- **The owner (15:24):** "Reviewer and I had some back and forth discussion leading to a few decisions on things I
+  think I am clear on which you are still free to challenge though. It seems to me we are substantially closer to
+  finishing (for now) our aims and evolving objectives ... and when we are close enough then we pause the DB
+  exploration and return to was it R-051 ?" His directions, as the reviewer's papers and relay record them: the
+  facility works in the prevailing tree (3900X DEV, QA, PROD and the i5's PROD) on that tree's own evidence,
+  read-only, not from a nominated backup ZIP; its databases and working files in a designated area inside the tree,
+  backups may include them; "I install nothing ... everything must be portable"; a change confined to the facility
+  must not make methods recalculate; dates and write-times may be omitted, any later administrative date as
+  sortable fixed-width text; unavailable history may be found by the loader's validation.
+- **Claude's turn 3** (`exchange/Claude_R052_Turn_3_Response_To_Consolidated_Draft_20261222.md`, on Fable 5.2):
+  - the draft accepted as the base text; F01 to F13 accepted in full, five correcting Claude's errors (a status
+    field that does not exist; Oz Lotto's raw supplementary labels, now out; when the identity is removed; the
+    track CSV's physical column order; the runner rulebook's scope);
+  - `exchange/CLAUDE_WEB_TOOLS/r052/report_columns.py` corrected to print the physical order, new output
+    `report_columns_output_20261222_v2.txt` (first difference at Powerball column 38 and Oz Lotto column 34);
+  - amendments CA-01 to CA-11: C7 nothing in the science ever reads the database; derived answers traced by a kept
+    query file, no query log; one trial measurement; structural ranking checks only; a game accepted by three
+    existing checks; R18 as R5's expected-key work kept; the area outside `src` and the copied folders; a "current
+    or stale" message at query time; a Git ignore entry and one rulebook line; dates as text; DB Browser optional;
+  - R19 against the code: the tree's lock held for the whole read, so the ZIP source is withdrawn; the launcher
+    list lies in the engine, so any new root command (R-051's too) means one full rebuild in each tree (about 15
+    minutes on the 3900X when last measured, TASK_T046); routes P1 (a part of its own under `src`, one rebuild
+    once), P2 (inside reporting, not recommended) and P3 (outside `src`, no rebuild); excluding the area from
+    backups later would cost a rebuild, so measure before the first release; `sqlite3` is in Python's standard
+    library, and `sqlite3.exe` is one portable file the owner downloads once into DEV; an explicit build command
+    first. Claude suggests R-051 is settled before the route is chosen.
+- **Done:** notes 0.7 (where the structure stands) and section 5; CONTINUITY_NOW; OWNER_REMINDERS R-052.
+- **Next:** the reviewer's reply and its draft v0.2; the owner's acceptance; then R-052 pauses and R-051's turn 2
+  (options, on Fable) resumes. At R-052's resumption: inventory v0.2, the coverage choice, the counting script.
+- Next numbers: EX_334 (Claude's); entry 1352; RAT-192; task T053.
