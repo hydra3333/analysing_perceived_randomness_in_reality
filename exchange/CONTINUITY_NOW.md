@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 21:50 (entries 1116 to 1402: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 22:18 (entries 1116 to 1403: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -197,8 +197,9 @@ over from H-1 v107 at entry 1181).
   recommendation and an example (the response, section 5): N1 to N3 (paper A, section 2) and P1 to P6 (paper B,
   section 2). The reviewer has agreed N1, N2 and P1 to P5 as corrected; N3 (what "current" cannot see about a
   report) and P6 (a file already in place with the release's own bytes) are new and go to its final confirmation.
-  A FINDING ABOUT THE REPORTS THEMSELVES is recorded for you in entry 1402; no change is proposed. NEXT: the
-  reviewer's final focused confirmation, on your "blurb now"; then your ratification of the two papers together,
+  A FINDING ABOUT THE REPORTS THEMSELVES (entry 1402): you leave it for now; kept as R-053 (entry 1403). The paste
+  for the reviewer's final focused confirmation is given to you (entry 1403). NEXT: that confirmation; then your
+  ratification of the two papers together,
   with your formal decision on the installer change, EACH OF THE NINE POINTS WITH ITS EXAMPLE, as you asked.
   H-1 v128 is due (v127 ends at entry 1399).**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern

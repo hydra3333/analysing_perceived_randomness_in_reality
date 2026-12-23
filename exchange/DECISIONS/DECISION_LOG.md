@@ -30155,3 +30155,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   papers together, with his formal decision on the installer change, each of the nine points with its example. H-1
   v128 is due (v127 ends at entry 1399).
 - Next numbers: EX_334 (Claude's); entry 1403; RAT-193; task T053. Nothing is authorised.
+
+## 1403. The reports' left-behind file: the owner leaves it for now; the paste for the final confirmation (23 Dec)
+
+- **The owner (22:18), after a plain explanation of entry 1402's finding about the reporting part:** "thanks, leave
+  it. blurb now".
+- **So:** no change to the reporting part now. It is kept as **R-053** in `exchange/OWNER_REMINDERS.md`, to be raised
+  when the reporting part next changes for another reason; the joint assessment and his formal decision come then.
+  This settles nothing about N3, which is his at ratification.
+- **R-052's line in the reminders** still said the count was next; brought up to date.
+- **The paste asking the reviewer for its final focused confirmation of both v0.5 papers was given to him.**
+- **Next:** that confirmation; then his ratification of the two papers together, with his formal decision on the
+  installer change, each of the nine points with its example. H-1 v128 is due.
+- Next numbers: EX_334 (Claude's); entry 1404; RAT-193; task T053. Nothing is authorised.

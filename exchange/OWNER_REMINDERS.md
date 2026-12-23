@@ -1301,6 +1301,22 @@ a `DB` folder in each tree where he works, his own files free of any control. **
 his coverage choice, and a draft roadmap of seven larger stages (the notes' section 0.9). **Later the same day
 (entries 1363 to 1371):** the roadmap jointly agreed; the list is now
 `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md`, passed by the reviewer; **his yes to all
-(entry 1373, RAT-192)**. The count is next, on his GO. Status: OPEN.
+(entry 1373, RAT-192)**. The count was next, on his GO. **23 December 2026 (entries 1377 to 1403):** the count is
+done; stage 3's two design papers are at v0.5, with the reviewer for its final focused confirmation; then his
+ratification. Status: OPEN.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.
+
+## R-053  The reports: an old file can be left behind and taken for current (fix it with the next reporting change)
+
+**Found 23 December 2026 while checking R-052 (entry 1402); it is in the reports themselves, database or not.** A
+reporting run updates the report inventory first and deletes unwanted files afterwards. Draws to be made again are
+marked pending; files only to be deleted are not. If a format (CSV, say) is switched off after a change that makes
+the held reports stale, a run ends between those two steps, and the format is switched on again before another run
+has finished, the old file stays and later ordinary runs take it for current. Forecasts, scores and results are
+not affected. **Cure:** `Run_Reports.bat ALL`. **Until it is fixed:** if a reporting run fails while a format is
+switched off, run that after switching the format on again.
+**The owner (23 December 2026, 22:18): "leave it".** The fix looks small (mark those draws pending too, until the
+deletions are done), but it is shared code, and every tree would make its reports again once. **When:** raise it
+the next time the reporting part is to change for another reason, for a joint assessment and his formal decision
+then. Status: OPEN.
