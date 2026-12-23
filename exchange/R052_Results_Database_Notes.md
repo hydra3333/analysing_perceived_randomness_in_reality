@@ -789,8 +789,18 @@ removes the files it no longer wants. A run that ends in between while a report 
 files that the inventory no longer accounts for; with the format switched on again the reports themselves take
 them for current, until `Run_Reports.bat ALL`. It is shared code: any change is a separate joint assessment and
 the owner's formal decision (left for now, R-053, entry 1403). **The reviewer's final confirmation of v0.5: PASS
-(`e8b32e89`, entry 1404). Next: his ratification of the two together, with his formal decision on the installer
-change.**
+(`e8b32e89`, entry 1404).**
+
+**The owner's directions of 23 December, and v0.6 (entry 1406).** Put the ratification, he asked about P6 and about
+the cases in which his listed files were held back, and gave four directions (his words:
+`exchange/Owner_R052_Stage_3_Install_Release_And_Copy_Directions_20261223.md`): a file that a list names replaces
+whatever is at its path in the other tree, the project's files as his own ("the user knows that the installer
+replaces whatever may be there"); a list at fault stops the release ("I prefer a good known release without
+potential issues in it"); a file of his over an installed project file overwrites it; a copy of software from a
+backup is expected to make a clone, with "a big bold message" where it cannot. P6 is withdrawn. Both papers are
+at v0.6, the same names with `v0_6_20261223`; `exchange/Claude_R052_Stage_3_Owner_Directions_And_v0_6_20261223.md`
+lists everything, with the eight points now put to him (N1 to N3, P1 to P5). **Next: the reviewer's check of what
+v0.6 changes; then his ratification of the two together, with his formal decision on the installer change.**
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -881,3 +891,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
   for the owner; a finding on the reporting part recorded, no change proposed (entry 1402).
 - 23 December 2026, 22:18: the reports' left-behind file left for now, as R-053 (entry 1403).
 - 23 December 2026, 22:22: the reviewer's PASS on both v0.5 papers (entry 1404); H-1 v128 written (entry 1405).
+- 23 December 2026, 23:57: the owner's directions on installing, releasing and copying; P6 withdrawn; both papers
+  at v0.6 (entry 1406).

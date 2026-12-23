@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 22:22 (entries 1116 to 1405: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 23:57 (entries 1116 to 1406: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -195,13 +195,19 @@ over from H-1 v107 at entry 1181).
   held when Claude checked it. BOTH PAPERS ARE NOW AT v0.5 (the same names with `v0_5`), with
   `exchange/Claude_R052_Stage_3_Response_To_Focused_Check_20261223.md`. NINE POINTS ARE FOR YOU, each with a
   recommendation and an example (the response, section 5): N1 to N3 (paper A, section 2) and P1 to P6 (paper B,
-  section 2). Both AIs recommend all nine; N3 (what "current" cannot see about a report) and P6 (a file already
-  in place with the release's own bytes) are the two that were new in v0.5.
+  section 2). Both AIs recommended all nine; N3 (what "current" cannot see about a report) and P6 (a file already
+  in place with the release's own bytes) were the two new in v0.5. (P6 was withdrawn at v0.6: below.)
   A FINDING ABOUT THE REPORTS THEMSELVES (entry 1402): you leave it for now; kept as R-053 (entry 1403). The paste
   for the reviewer's final focused confirmation was given to you (entry 1403). THE REVIEWER'S FINAL CONFIRMATION IS
-  IN: PASS (`e8b32e89`, entry 1404). NEXT: your ratification of the two papers together,
-  with your formal decision on the installer change, EACH OF THE NINE POINTS WITH ITS EXAMPLE, as you asked.
-  H-1 v128 is written (entry 1405).**
+  IN: PASS (`e8b32e89`, entry 1404). H-1 v128 is written (entry 1405). YOUR DIRECTIONS OF 23 DECEMBER (entry 1406;
+  your words in `exchange/Owner_R052_Stage_3_Install_Release_And_Copy_Directions_20261223.md`): a listed file
+  replaces whatever is at its path in the other tree, the project's as yours; a list at fault stops the release;
+  your file over a project file overwrites it; a copy from a backup carries what it can and says loudly what it
+  could not. P6 IS WITHDRAWN. BOTH PAPERS ARE NOW AT v0.6 (the same names with `v0_6_20261223`), with
+  `exchange/Claude_R052_Stage_3_Owner_Directions_And_v0_6_20261223.md`. EIGHT POINTS ARE FOR YOU (N1 to N3, P1 to
+  P5), each with its example (that paper, section 6). The paste for the reviewer's check of what v0.6 changes is
+  given to you. NEXT: that check; then your ratification of the two papers together, with your formal decision on
+  the installer change. H-1 v129 at your ratification.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:

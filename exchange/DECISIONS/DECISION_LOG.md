@@ -30206,3 +30206,56 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **`exchange/CONTINUITY_NOW.md`:** both handovers in force brought up to date (H-2 v137 with it), and its stale
   "Numbers" and reviewer lines.
 - Next numbers: EX_334 (Claude's); entry 1406; RAT-193; task T053. Nothing is authorised.
+
+## 1406. R-052 stage 3: the owner's directions on installing, releasing and copying; both papers at v0.6 (23 Dec 2026)
+
+- **After the reviewer's PASS (entry 1404) Claude put the ratification to the owner,** with nine points (his "yes
+  please", 23:07 on 23 December). He asked to go through P6 and the first line of the differences step by step
+  (23:16), and answered Claude's account of them at 23:42. **His directions, in his own words, are in
+  `exchange/Owner_R052_Stage_3_Install_Release_And_Copy_Directions_20261223.md`. They are not yet ratification:** he
+  ratifies them with the papers.
+  - **A listed file replaces whatever is at its path in the other tree, the project's files as his own:** "no, replace
+    target, I think I tried to flag the user knows that the installer replaces whatever may be there in the target
+    already"; and for an identical file, "do the same as c)". **P6 is withdrawn.**
+  - **A list at fault stops the release:** "I prefer a good known release without potential issues in it".
+  - **A file of his over an installed project file:** "simply overwrite targets on the basis the user knows the
+    consequence and should do their own backups of their own stuff".
+  - **A copy of software from a backup:** "a user would be expecting the target to be a software clone of the source",
+    with "a big bold message" where it cannot be.
+- **Claude agreed and proposed how to carry them out; his "yes" (23:47),** after he asked where the installer's record
+  lives (in each tree's `records` folder, outside `DB`; no list can name it): each path has one owner in that record,
+  the list that last delivered it; "a list at fault" means either list, with its cost said (a wrong line in a `DB`
+  list holds up a methods release too); an empty list of his stays a selection of none; unapproved project `DB` files
+  under a sound list are still left out and the release made; in a copy, a file of his missing from the backup is
+  skipped and the rest carried, the project's `DB` set stays all or none, and a boxed message says what could not be
+  cloned.
+- **What this sets aside:** entry 1398's last line (the project's files kept a stop at a file the record did not
+  name); v0.5's rules that held all of his files back; and two parts of the reviewer's finding 2 of `6f7f44dd` (the
+  two sets kept apart at the destination; the main release independent of a list at fault). They are his to decide.
+  The reviewer is asked whether the amended text has a hole.
+- **Both papers are at v0.6, built from v0.5 by named replacements:**
+  `exchange/Claude_R052_Stage_3_Model_And_Loader_Design_v0_6_20261223.md`,
+  `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_6_20261223.md`, and the covering paper
+  `exchange/Claude_R052_Stage_3_Owner_Directions_And_v0_6_20261223.md`. The sketch, its seed, the diagrams and the
+  field report stay at v0.3.
+  - **Paper B:** the four directions (its 3.2, 6.3, 6.4, 6.5, 7, 9, 13, 15); and from the reviewer's final
+    confirmation, with no change of design: `--csv` through a temporary file, refusing also the database and the SQL
+    file it was given; the saver's wording; a listed file of his travels wherever it lies; the build reports' ending.
+  - **Paper A, wording only,** as that confirmation asked: "current" is current by the inventory and the settings; a
+    left-behind CSV "can survive", where all three of a draw's CSVs were left; check 7 "catches differences in the
+    checked counts", set out for each file; N3's cure ends with building the database again; its sequence was traced
+    in the code, and run by neither AI.
+- **New in v0.6, Claude's, and not yet seen by him (paper B's section 15 lists them):** a folder in a file's way is
+  refused at the install's plan, the one stop left there; after a copy, a file of his that was skipped is no longer
+  named in the target's record; a missing or damaged `DB` record stops nothing and removes nothing; an overlap between
+  the two lists, a fault as before, now stops the release.
+- **Eight points are now for him at ratification:** N1 to N3 and P1 to P5, each with its example (the covering paper,
+  section 6).
+- **Nothing new was executed.** Read for it: `installer/receiver.carry_out`, `installer/copying.copy_from_staged`,
+  `reporting/report_job.RankingPlan`. The installer design has been run in no version; its tests are stage 4's.
+- **Model:** the amendments were written on Fable, after the owner switched to it (23:48).
+- **The paste for the reviewer's check of what v0.6 changes was given to him.** H-1 v128 (entry 1405) ends before this
+  entry: v129 is for his ratification; until then `exchange/CONTINUITY_NOW.md` and this log carry it.
+- **Next:** the reviewer's check; then his ratification of the two papers together, with his formal decision on the
+  installer change.
+- Next numbers: EX_334 (Claude's); entry 1407; RAT-193; task T053. Nothing is authorised.
