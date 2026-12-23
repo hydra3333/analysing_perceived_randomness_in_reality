@@ -508,7 +508,7 @@ nothing is authorised by being listed. The model column is Claude's planning not
 - **7. First investigations.** Choosing three is the first, not a condition of delivery and not a limit: the
   yardstick and the rule are set before later outcomes are looked at; both meanings of three stay open, and "none"
   is a possible answer. Research on the measures and rankings themselves, the supplementary numbers (if he so
-  decides), and anything else he asks stand beside it. A study that is to count is specified and reviewed as a
+  decides; HISTORICAL: he decided yes, RAT-192, choice 4), and anything else he asks stand beside it. A study that is to count is specified and reviewed as a
   study. Deciding what the database holds commissions no study.
 
 **Agreed between the AIs:** the count stays a separate small stage; the two design papers go together with the model
@@ -518,6 +518,11 @@ leading.
 `exchange/ChatGPT_R052_Focused_Review_And_Position_Amendments_20261222.md`, `9dc2ea3a`; entry 1367).** No eighth
 stage. One line is added to stage 3 at the reviewer's request: the design says how the second PC takes part in
 the stage 5 trial without an early PROD installation. Stage 1 is still under way.
+
+**(Marked on 23 December 2026, entry 1400.)** "Stage 1 is still under way" is HISTORICAL: stages 1 and 2 are done
+(section 5). The line about the second PC, and stage 5's "on each machine", are proposed to change with the owner's
+lean E7 (entry 1390): the i5 is installed as any PROD at stage 6 and measured there (paper B v0.4, section 12).
+Not changed until the reviewer agrees and he ratifies.
 
 ### 0.10 R-052-DMD: a predominantly 3NF model, a Crow's Foot diagram and a compact field report (entry 1364)
 
@@ -767,6 +772,14 @@ wanted. His "yes" (entry 1382): each build makes a new file, never overwriting o
 files are superseded. Next: the reviewer's review of both v0.2 papers;** then
 the owner's ratification of the two together, with his formal decision on the installer change.
 
+**Since then (entries 1386 to 1400):** v0.3 answered the reviewer's first review; the owner gave his leans on every
+open question (entries 1390 to 1398; his words in `exchange/Owner_R052_Stage_3_Leans_20261223.md` and
+`..._Leans_Second_Part_20261223.md`) and found two things v0.3 had lost (the approval of `DB`'s own; the archive of
+earlier definitions); the reviewer's second review (`ae0a1842`) and its addendum came in. **Both papers are now at
+v0.4 (entry 1400),** same names with `v0_4`, with Claude's answers to the second review and its reconciliation
+against his earlier decisions. Seven points are put to him (N1, N2, P1 to P5). **Next: the reviewer's focused
+check; then his ratification of the two together, with his formal decision on the installer change.**
+
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
 whole, a preference as a decision or a deferral as a rejection, leave something out because no use is known today,
@@ -850,3 +863,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 19:16: the reviewer's combined reply (`ae0a1842`) and its addendum recorded; H-2 v135
   (entry 1397). Next: H-1, then both papers to v0.4.
 - 23 December 2026, 19:20: a nominated owner file is always replaced (entry 1398); H-1 v127 written (entry 1399).
+- 23 December 2026, 20:25: both papers at v0.4, with the response and the reconciliation (entry 1400).

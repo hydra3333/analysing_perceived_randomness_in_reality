@@ -1,0 +1,25 @@
+SQLite 3.53.1; Python 3.13.18
+
+1. Python's own "run a script" call is not all or nothing
+  yes  a script that fails part way has already kept what went before it (1 row; table "second" made: True)
+
+2. The design's route: one transaction, the file's own transaction control refused
+  yes  a sound file is kept whole
+  yes  a file with its own COMMIT is refused at that statement, and nothing of it is kept ("not authorized")
+  yes  a file with its own SAVEPOINT is refused at that statement, and nothing of it is kept ("not authorized")
+  yes  a file with its own BEGIN is refused at that statement, and nothing of it is kept ("not authorized")
+  yes  a file with its own ATTACH is refused at that statement, and nothing of it is kept ("not authorized")
+  yes  a file that fails part way leaves the database as it was ("no such table: nowhere")
+  yes  a trigger's own BEGIN ... END is not transaction control, and is kept
+  yes  the other database named in the refused ATTACH was never made
+
+3. Read-only
+  yes  an insert, a new table and a delete are each refused by SQLite itself ("attempt to write a readonly database"),
+       and an attach by the authoriser ("not authorized")
+  yes  and the query still answers
+  yes  a name that does not exist is an error, and no empty database is made by opening it
+
+4. The file's own change count
+  yes  a change that leaves the size the same (8192 bytes, then 8192) raises the count in the header (2, then 3)
+
+QUERY ROUTE - END - every line yes

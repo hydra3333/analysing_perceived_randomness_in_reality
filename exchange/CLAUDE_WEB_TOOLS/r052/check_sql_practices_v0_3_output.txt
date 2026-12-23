@@ -1,0 +1,16 @@
+SQLite 3.53.1; model_sketch_v0_3.sql: 54 tables and views, 528 names in all
+  yes  1. no name is an SQLite keyword
+  yes  2. every keyword is in capitals
+  yes  3. no double-quoted text in the sketch
+  yes  4. every table is STRICT (38 tables)
+  yes  5. a STRICT table refuses an empty key part with no NOT NULL written (NOT NULL constraint failed: t_key.a)
+  yes  6. no view says SELECT *
+  yes  7. a field is found whatever the case of its name is written in
+  yes  8. a refused CHECK says which rule refused (CHECK constraint failed: drw_has_drawn_results IN (0, 1))
+  yes  9. by default a misspelt quoted name is taken as a string: True; switched off, it is an error:
+         no such column: "misspelt_name" - should this be a string literal in single-quotes?
+  --   10. names longer than 30 characters: 3 of 528; the longest:
+         mdf_mid_rank_fair_variance_FRACTION (35)
+         trk_MR7_MAIN_deficit_sigma_high (31)
+         vtr_powerball_above_luck_so_far (31)
+SQL PRACTICES - END - every line yes

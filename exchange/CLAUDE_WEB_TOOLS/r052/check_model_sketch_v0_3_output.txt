@@ -1,0 +1,124 @@
+SQLite 3.53.1; the sketch v0.3: 38 tables, 17 views, 38 enforced references;
+484 fields in Powerball's form, 487 with the 3 that are Oz Lotto's own
+
+1. Structure and names (both games' forms)
+  yes  every table is STRICT
+  yes  every table and view has its own acronym (55 of 55)
+  yes  every field of every table AND view begins with its acronym
+  yes  the definition carries its version (3) and the facility's mark
+  yes  the two games' databases differ in one view only, v_draw_wide, under the same name
+  yes  the tables held to one row are found: build, report_inventory
+  yes  every exact fraction has its number beside it under the same name (12 pairs)
+
+2. The dictionary seed against the sketch, both ways
+  yes  every field has an entry (487 fields)
+  yes  every entry has a field (487 entries)
+  yes  every entry has an origin, a source and a meaning
+  yes  every field that may be empty says what empty means
+  yes  every field of a view has a stated type (141 fields), and only a view's field has
+
+3. Invented rows: the valid rows v0.2 would have refused are accepted
+  yes  no foreign key is broken, and SQLite finds the database sound
+  yes  hit rates: a scored row; a scored row whose 3 sigma is "not attainable at this n"; an UNSCORED row with no fair
+       rate of the file's (v0.2 required one)
+  yes  the event's fair chance is there for the unscored track all the same (the event table)
+  yes  an inventory that names a draw outside this database is stored as found (no foreign key)
+  yes  a draw whose inventory facts are not known holds NULLs, apart from a draw that is not held
+
+4. The seventeen supplied views on the planted rows
+  yes  v_target_coverage gives every variant a row at every draw, in the seven states planted
+  yes  v_draw_wide, Powerball's form: key, flag, as_drawn_ball_1 to 7 in drawn order, powerball_ball; a pending draw
+       all empty
+  yes  v_draw_wide, Oz Lotto's form: as_drawn_ball_1 to 7, then as_drawn_supp_ball_1 to 3; no Powerball field
+  yes  v_draw_sorted: the mains in rising order, as a score line holds them
+  yes  v_forecast_number_hit: a main hit; a miss; a supplementary (which one, and not a main hit); pending unknown
+  yes  v_ticket_number_hit: the tickets in their recorded order, WORST from the last place backwards
+  yes  v_forecast_number_rank: two numbers scored equally share mid-rank 1.5 and keep frozen places 1 and 2
+  yes  v_track_division_running: wins THROUGH each draw; the later win at 1146 is not in the row for 1145; a division
+       never won shows 0 with its scored draws
+  yes  v_track_division_running: a track with no scored draw has no row (no chance to win is not nought wins)
+  yes  v_track_running: hits so far less luck (1.4 mains and 0.05 Powerballs a draw), draw by draw
+  yes  v_track_measure: one row a track and measure, an unbounded end kept as infinite, an unscored track empty
+  yes  v_track_rank: one row a SORT, so a measure's two rankings stay apart; ranks as reported, gaps and all
+  yes  v_at_a_glance_counts: at +2 by Z_low, at -2 by Z_high; an interval straddling nought in neither; an unscored
+       track 0, 0
+  yes  v_method_measure and v_method_rank: an approximate measure's tails empty, Z the same at both ends; an undefined
+       Z with its note
+  yes  v_ov1_line_numeric: the exact text read as a number; an undefined Z stays empty
+  yes  v_fair_one_in: each fair chance with its fraction and "one in" odds, of every kind
+  yes  v_results_version_unmatched: every record whose version has no ledger line is listed (11 and 5)
+  yes  each view's stated logical key is unique on the planted rows
+  yes  each view reads exactly the tables and views its contract names
+
+5. What must be refused, each for its own cause
+  yes  the stored Boolean takes 0 or 1 only
+         CHECK constraint failed: drw_has_drawn_results IN (0, 1)
+  yes  a forecast needs its draw
+         FOREIGN KEY constraint failed
+  yes  one answer only for a draw and variant
+         UNIQUE constraint failed: forecast.fct_drw_number, forecast.fct_var_identity
+  yes  a FORECAST has no reason
+         CHECK constraint failed: (fct_status = 'FORECAST') = (fct_reason IS NULL)
+  yes  a ticket number is one of its forecast's numbers
+         FOREIGN KEY constraint failed
+  yes  two numbers cannot share a frozen place
+         UNIQUE constraint failed: forecast_number.fnm_drw_number, forecast_number.fnm_var_identity
+  yes  a ticket result needs its scoring
+         FOREIGN KEY constraint failed
+  yes  a report that is loaded has no reason for not being loaded
+         CHECK constraint failed: (rcv_is_loaded = 1) = (rcv_reason IS NULL)
+  yes  a report that is loaded is present, current and valid
+         CHECK constraint failed: rcv_is_loaded = 0 OR (rcv_file_is_present = 1 AND rcv_is_current 
+  yes  what the inventory says of a draw is known together, or not at all
+         CHECK constraint failed: (rep_is_held IS NULL) = (rep_is_pending IS NULL)
+  yes  STRICT: text is not taken for a whole number
+         cannot store TEXT value in INTEGER column draw.drw_number
+  yes  a draw number is never empty
+         NOT NULL constraint failed: draw.drw_number
+  yes  a Powerball comes from the Powerball barrel
+         CHECK constraint failed: dnm_is_powerball = (dnm_bar_id = 'POWERBALL')
+  yes  the owner's flag follows the role: a main number is not flagged a supplementary
+         CHECK constraint failed: dnm_is_supplementary = (dnm_role = 'SUPPLEMENTARY')
+  yes  the owner's flag follows the role: the Powerball is flagged
+         CHECK constraint failed: dnm_is_powerball = (dnm_role = 'POWERBALL')
+  yes  a supplementary's drawn order runs 1 to 3
+         CHECK constraint failed: dnm_drawn_order <= CASE dnm_role WHEN 'MAIN' THEN 7 WHEN 'SUPPLEM
+  yes  a number is drawn once in a barrel at a draw: a supplementary is not also a main
+         UNIQUE constraint failed: drawn_number.dnm_drw_number, drawn_number.dnm_bar_id, drawn_numb
+  yes  a variant's identity is its family and name
+         CHECK constraint failed: var_identity = var_family || '/' || var_name
+  yes  family and name are a key of their own
+         UNIQUE constraint failed: variant.var_family, variant.var_name
+  yes  E and the fingerprint it was written for are known together
+         CHECK constraint failed: (var_established_drw_number IS NULL) = (var_in_place_fingerprint 
+  yes  hit rates: a scored track has the file's fair rate
+         CHECK constraint failed: (hit_successes IS NULL) = (hit_fair_rate IS NULL)
+  yes  hit rates: an unscored track has none of the file's figures
+         CHECK constraint failed: (hit_successes IS NULL) = (hit_fair_rate IS NULL)
+  yes  hit rates: "attainable" needs the five numbers
+         CHECK constraint failed: (hit_k_3_is_attainable IS 1) = (hit_k_3 IS NOT NULL)
+  yes  hit rates: "not attainable" has none of the five numbers
+         CHECK constraint failed: (hit_k_3_is_attainable IS 1) = (hit_k_3 IS NOT NULL)
+  yes  hit rates: the five cells are numbers together, never some of them
+         CHECK constraint failed: (hit_k_3 IS NULL) = (hit_needed_rate IS NULL) AND (hit_k_3 IS NUL
+  yes  a second row in the one-row build table
+         CHECK constraint failed: bld_id = 1
+  yes  an inventory that was read has its digest
+         CHECK constraint failed: (bld_report_inventory_state = 'READ') = (bld_report_inventory_sha
+  yes  a supplied table has its acronym and its description
+         CHECK constraint failed: (sob_type IN ('table', 'view')) = (sob_acronym IS NOT NULL)
+
+6. The dictionary inside the database, and his own objects told from the supplied ones
+  yes  v_dictionary_report: every field of every table and view, with its table's own words (484 fields of 55 objects)
+         the sketch's dictionary text: 48,135 characters for 484 fields (about 99 a field)
+  yes  every view field has the type the dictionary states, on the planted rows (114 of 138 fields had a value to
+       judge)
+  yes  exactly his four objects are found (a table, an index, a view, a trigger), and none of SQLite's own
+  yes  SQLite's own objects are there (19, sqlite_stat1 among them) and are never taken for his
+
+7. The loading settings belong to the loading connection only
+  yes  while loading: journal off, synchronous 0; a later connection to the same file: journal delete, synchronous 2
+  yes  foreign keys are OFF again on that later connection until it sets them (0); the definition's version stays in
+       the file (3)
+
+MODEL SKETCH v0.3 - END - every line yes

@@ -30019,3 +30019,60 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   - its blurb beside it, SHA-256 `0577a5ecae02542502e021e497e55f95bcdd0b510153c5d4420bc4cc8afffebd`.
 - **Next:** both papers to v0.4, on Fable, on the owner's go. Nothing is authorised.
 - Next numbers: EX_334 (Claude's); entry 1400; RAT-193; task T053.
+
+## 1400. R-052 stage 3: both papers at v0.4; the second review answered; Claude's reconciliation (23 Dec 2026)
+
+- **On the owner's "go" (19:40), on Fable.** Both papers revised together to v0.4, for the reviewer's focused check
+  and then his ratification. **Nothing is ratified, built, installed or run.**
+  - `exchange/Claude_R052_Stage_3_Model_And_Loader_Design_v0_4_20261223.md` (paper A);
+  - `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_4_20261223.md` (paper B);
+  - `exchange/Claude_R052_Stage_3_Response_To_Second_Review_20261223.md`: every finding of `ae0a1842` and of the
+    addendum answered, one by one;
+  - `exchange/Claude_R052_Stage_3_Reconciliation_v0_4_20261223.md`: Claude's own pass over everything the owner
+    decided, leant to or kept open, read in his words;
+  - generated: `exchange/Claude_R052_Stage_3_DMD_v0_3_20261223.md`,
+    `exchange/Claude_R052_Stage_3_Field_Report_v0_3_20261223.md`.
+- **Every lean of the owner's (entries 1390 to 1398) is taken as he gave it,** recorded as a lean, with the list of
+  differences in each paper (A 13, B 15). Among them: his drawn-order field, two flags and one-line view for each
+  game; `_FRACTION`; the dictionary as text and table; `DB` approved by itself (`Make_Installable.bat DB`); two
+  lists in `DB`; his listed files as they stand, replaced always, never removed; Git for everything in DEV's `DB`
+  but the databases; the two SQLite tools shipped; the `DB` software in a copy of software; the latest database
+  when none is named; the i5 as any PROD; the archive of earlier definitions, with the check SQL beside the create.
+- **The model, sketch v0.3** (`exchange/CLAUDE_WEB_TOOLS/r052/model_sketch_v0_3.sql` and one small file a game): 38
+  tables, 38 references, 487 fields, and **all 17 views written and run** (v0.2 had 8). The reviewer's model
+  faults are put right and are lines of the check: an unscored hit-rate row; "not attainable at this n"; an
+  inventory's `reported_to` no longer a foreign key; what an unreadable inventory cannot say stored as not known;
+  one-row tables in the diagrams; a type for every view field; `v_track_division_wins` replaced by wins so far.
+- **Seven points are put to the owner, each with a recommendation:**
+  - **N1 (A 2):** software that does not fit stops the build; one damaged file is left out (the reviewer's);
+  - **N2 (A 2):** no CSV of a pending draw is loaded. **Claude does not follow the reviewer here:** the tree keeps
+    no evidence that separates a finished run with a workbook held open from a stopped run that left an old CSV;
+  - **P1 (B 2):** the latest database for writing commands too, as he leant. **Claude does not follow the
+    reviewer's "a name or the word LATEST", and reverses what it told him earlier in the day,** with its reasons;
+  - **P2, P3 (B 2):** his listed files in a copy of software, and in a release that leaves the project's `DB` out
+    (the reviewer's proposals, and Claude's);
+  - **P4 (B 2):** a save from memory that finds the file changed goes at once to a new stamped file;
+  - **P5 (B 2):** two more ignore lines, for the build's own reports.
+- **Two smaller points where Claude does not follow the reviewer** (the response, 1.3 and 1.7): no list of
+  "additions and removals" at a release, which would need a register of his files; a project file found in place
+  with the release's own bytes is taken as the project's and named in the plan.
+- **The reconciliation found ten things more than the two the owner had found,** most of them a sentence, each now
+  restored or said: the check file beside the create file; "as at D"; keeping an answer; the statement of purpose;
+  M-1b (his thought on choice 6) left without a word; what stage 1 deferred; an example with each table; the
+  diagrams among the delivered files; a graphical tool's own settings and the shell's box mode; a digest's
+  lower-case check. It also names one place where his later word changes an earlier one: "never overwrites his
+  unrelated work" (22 December) against "replaced, always" for a file he lists (entry 1398).
+- **Two lines of the jointly agreed roadmap change with his lean E7** (the notes, 0.9; paper B, 12), for the
+  reviewer's agreement and his: the i5 is measured at stage 6, not stage 5.
+- **Executed (invented rows; Linux, SQLite 3.53.1, Python 3.13), each with its script and printed output under
+  `exchange/CLAUDE_WEB_TOOLS/r052/`:** `check_model_sketch_v0_3.py` (70 lines), `map_report_headings_v0_3.py` (1,483
+  headings, five dispositions), `check_query_route.py` (13 lines: Python's script call is not all or nothing;
+  SQLite's authoriser refuses a file's own transaction control before it acts; read-only; the file's change
+  count), `check_sql_practices.py` on the new sketch. Every line yes. Two lines first said no and are recorded:
+  one check read a view's comment for its sources; Python's hidden transaction met the authoriser on the
+  read-only route. **Read, not executed:** every statement about the reporting part, the installer and the flags.
+  **Not executed:** anything on Windows or in a tree; the installer design; the two tools.
+- **The notes:** section 0.9's two stale lines marked historical (the reviewer's C7).
+- **Next:** the reviewer's focused check, on the owner's "blurb now"; then his ratification of the two papers
+  together, with his formal decision on the installer change. H-1 is due again after that check.
+- Next numbers: EX_334 (Claude's); entry 1401; RAT-193; task T053. Nothing is authorised.
