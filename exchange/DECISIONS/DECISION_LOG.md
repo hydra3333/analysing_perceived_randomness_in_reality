@@ -30711,3 +30711,52 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the second part of slice 3: every source file read whole into rows, each key of each line stored,
   validated or left out by name; then the writing of the database, the checks and the name.
 - Next numbers: EX_334 (Claude's); entry 1421; RAT-194; task T053.
+
+## 1421. R-052 stage 4, slice 3, second part: the stored science read whole into rows (24 Dec 2026)
+
+- **Built (commit `4a939b91`), in `a_p_r_i_r_DEV`, both new:**
+  - `DB/system/db_rows.py`: once a game is accepted, each source file is read whole and turned into rows before any
+    row is written anywhere (paper A 7.1 step 6): the accepted results, each draw's numbers in their published order
+    within each kind, and N + 1 with no result; every line of the ledger as found, the last marked as the one that
+    is certified; each included variant's own row (its E from `IN_PLACE_SINCE` where that is known) and the games
+    its declaration supports; its forecasts, with every number's score and frozen place and both tickets in their
+    recorded order; its scores and ticket results; the method figures, worked out by the reviewed code
+    (`method_table.MethodHistory`), the means as the workbook shows them; both OV-1 series, whole, their large
+    numbers, Z and bound kept as the text supplied; and the files read. **Every key of every line has a known
+    place:** stored, checked against what it must equal, or left out by name (`time`, the one barred key). A key
+    the loader does not know, or a key that is missing, stops the build, naming the file, the line and the key.
+    Of paper A 7.2's checks that need the files: each TARGET line's digest is worked out afresh by the engine's
+    own function, and a score line's copy of the draw is held against the accepted results. It changes nothing.
+  - `tests/test_research_db_rows.py`: 16 tests on a tree of both games made by the engine's fixtures and worked by
+    the real job. **The rows go into the game's own database, with references enforced, and trip none of the 25
+    checks, in both games:** rows made by the real code on invented records, never typed by hand.
+- **Executed, in the cloud only** (`exchange/CLAUDE_WEB_TOOLS/r052_build/`): `run_slice_3_checks.py`, 11 checks, each
+  ended 0 (its second output: pyflakes; the tests 17, 16, 26, 12 and 20, all OK; the form checker over 759 files;
+  both sets of planted faults); `plant_db_rows_faults.py`, **20 planted faults, each caught**. The whole suite was
+  not run (assessed: new files only).
+- **Coding practices met.** No existing file of the living system is changed.
+- **What this answers, from the note on slice 2:** its question 2. The check `method_figure_means` compares REAL
+  values exactly; on rows made by the real code it holds in both games, and the reading is that it must: the
+  workbook's means are the totals over the count drawn (`reporting/draw_detail.py`), and both sides are the
+  correctly rounded quotient of the same two numbers. `mid_rank_total_agrees_with_the_view` holds likewise, on
+  rankings with ties.
+- **Readings made in this part, for the reviewer:**
+  1. **The keys known** are written once, at the head of `db_rows.py`, for each kind of record. Optional: a
+     forecast header's `first_target` (a score header has none); a TARGET content's `barrels` and `reason`; its
+     envelope's `detail` and `rerun`; `pc` (an older line has none, which is kept as an empty value, distinct);
+     a score's `supplementary_matches`; a cohort member's `reason`.
+  2. **An earlier line of the ledger that cannot be stored as it is stops the build** (a version given twice, a
+     draw that is not a whole number, another count of fields), though only the last line is certified. The
+     table's fields are typed; a ledger the updater wrote always fits.
+  3. **`source_file` holds, so far,** the results file and each list and series with the size and SHA-256 the
+     science identity records (which the acceptance has just held against the files), and the ledger with its size
+     alone. The identity itself, the job log, the declarations and the small files are read too; whether they
+     get rows is settled with the writer.
+  4. A seed, if a method ever has one, is stored as text; a series' `bar` is stored as text.
+- **Differences from what the owner decided or was shown:** none known.
+- **Not shown here:** anything on Windows; real stored science (the tests' draws are invented; the toy methods give
+  FORECAST lines and INSUFFICIENT_HISTORY lines, and no METHOD_FAILED line).
+- **Next:** the game's own rows (its definition, the fair reference, the registry), then the writer: a new
+  database under a working name, the rows, `supplied_object`, the dictionary and the `build` row, the checks, the
+  read-only reopening and the name.
+- Next numbers: EX_334 (Claude's); entry 1422; RAT-194; task T053.
