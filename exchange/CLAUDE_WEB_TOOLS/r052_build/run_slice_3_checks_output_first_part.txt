@@ -1,0 +1,103 @@
+
+== pyflakes on the slice's Python
+   python -m pyflakes DB/system/db_acceptance.py tests/test_research_db_acceptance.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   
+
+== pyflakes on the evidence scripts
+   python -m pyflakes exchange/CLAUDE_WEB_TOOLS/r052_build    (in .)
+   exit code 0
+   
+
+== DEV's tool: the made parts against the reporting part
+   python -I -B deploy/db_definitions.py CHECK    (in a_p_r_i_r_DEV)
+   exit code 0
+   DB DEFINITIONS - START - CHECK in /home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV: the made p...
+   DB DEFINITIONS - END - the files are exactly what the reporting part gives.
+
+== the tests of test_research_db_acceptance.py
+   python -B -m unittest discover -s tests -p test_research_db_acceptance.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .................
+   ----------------------------------------------------------------------
+   Ran 17 tests in 14.151s
+   
+   OK
+
+== the tests of test_research_db_definitions.py
+   python -B -m unittest discover -s tests -p test_research_db_definitions.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..........................
+   ----------------------------------------------------------------------
+   Ran 26 tests in 0.919s
+   
+   OK
+
+== the tests of test_research_db_checks.py
+   python -B -m unittest discover -s tests -p test_research_db_checks.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ............
+   ----------------------------------------------------------------------
+   Ran 12 tests in 1.139s
+   
+   OK
+
+== the tests of test_research_db_lists.py
+   python -B -m unittest discover -s tests -p test_research_db_lists.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ....................
+   ----------------------------------------------------------------------
+   Ran 20 tests in 0.039s
+   
+   OK
+
+== the form checker over every tracked or new file of a_p_r_i_r_DEV
+   python -B -c import subprocess, sys; sys.path.insert(0, "deploy"); import file_form;...    (in a_p_r_i_r_DEV)
+   exit code 0
+   757 files of a_p_r_i_r_DEV checked; 0 not in their form
+   FILE FORM - END - every file is in its form
+
+== the planted faults: the roster and the acceptance
+   python -I -B exchange/CLAUDE_WEB_TOOLS/r052_build/plant_db_acceptance_faults.py    (in .)
+   exit code 0
+     the copy as it is: OK
+     caught  a method folder that fails its checks is not a fault
+                 by test_a_method_folder_that_fails_its_checks_is_a_fault_in_both_games
+     caught  a retirement file that cannot be read is taken as a retirement
+                 by test_a_retirement_file_that_cannot_be_read_is_a_fault_never_an_omission
+     caught  a retired variant is included
+                 by test_a_retired_variant_one_of_the_other_game_and_results_with_no_software_are_left_out_and_named
+                 by test_a_retirement_file_with_no_draw_for_the_game_still_retires_and_an_empty_one_too
+     caught  a variant that does not support the game is included
+                 by test_a_retired_variant_one_of_the_other_game_and_results_with_no_software_are_left_out_and_named
+     caught  stored results with no software are not named
+                 by test_a_retired_variant_one_of_the_other_game_and_results_with_no_software_are_left_out_and_named
+     caught  a QA or a PROD is not held to its installed record
+                 by test_a_qa_tree_answers_to_its_installed_record_and_dev_to_none
+     caught  an earlier success excuses a later attempt
+                 by test_an_earlier_success_never_excuses_a_later_attempt_and_a_job_for_the_other_game_changes_nothing
+     caught  any one ending of the game is taken as a clean finish at N
+                 by test_an_earlier_success_never_excuses_a_later_attempt_and_a_job_for_the_other_game_changes_nothing
+                 by test_an_ending_at_another_draw_or_a_game_that_stopped_or_no_ending_refuses
+     caught  a failure that names no game is passed over
+                 by test_a_failure_that_names_no_game_refuses_both_and_another_games_alone_refuses_nothing
+     caught  every failure of the game is set aside, as if all were reports not made
+                 by test_a_failure_that_bears_on_the_game_refuses_with_the_entrys_own_words
+     caught  reports that were not made refuse the science
+                 by test_reports_that_were_not_made_are_set_aside_and_shown_and_a_failed_backup_is_only_shown
+     caught  a recorded block of the prevailing series is not looked at
+                 by test_a_recorded_block_of_the_prevailing_series_refuses_though_the_identitys_comparison_leaves_it_out
+     caught  a fault in the roster does not stop the game
+                 by test_a_method_folder_that_fails_its_checks_is_a_fault_in_both_games
+                 by test_a_qa_tree_answers_to_its_installed_record_and_dev_to_none
+                 by test_a_retirement_file_that_cannot_be_read_is_a_fault_never_an_omission
+     caught  a job log line that is cut short is passed over
+                 by test_a_job_log_cut_short_or_an_entry_without_its_endings_is_not_clear_evidence
+     caught  an entry that does not say how its games ended is read as if it did
+                 by test_a_job_log_cut_short_or_an_entry_without_its_endings_is_not_clear_evidence
+                 by test_an_ending_at_another_draw_or_a_game_that_stopped_or_no_ending_refuses
+     caught  a failed backup after the job is not shown
+                 by test_reports_that_were_not_made_are_set_aside_and_shown_and_a_failed_backup_is_only_shown
+   PLANTED FAULTS - END - 16 of 16 caught
+
+SLICE 3 CHECKS - END - 9 of 9 ended with exit code 0

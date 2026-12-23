@@ -1,0 +1,39 @@
+  the copy as it is: OK
+  caught  a method folder that fails its checks is not a fault
+              by test_a_method_folder_that_fails_its_checks_is_a_fault_in_both_games
+  caught  a retirement file that cannot be read is taken as a retirement
+              by test_a_retirement_file_that_cannot_be_read_is_a_fault_never_an_omission
+  caught  a retired variant is included
+              by test_a_retired_variant_one_of_the_other_game_and_results_with_no_software_are_left_out_and_named
+              by test_a_retirement_file_with_no_draw_for_the_game_still_retires_and_an_empty_one_too
+  caught  a variant that does not support the game is included
+              by test_a_retired_variant_one_of_the_other_game_and_results_with_no_software_are_left_out_and_named
+  caught  stored results with no software are not named
+              by test_a_retired_variant_one_of_the_other_game_and_results_with_no_software_are_left_out_and_named
+  caught  a QA or a PROD is not held to its installed record
+              by test_a_qa_tree_answers_to_its_installed_record_and_dev_to_none
+  caught  an earlier success excuses a later attempt
+              by test_an_earlier_success_never_excuses_a_later_attempt_and_a_job_for_the_other_game_changes_nothing
+  caught  any one ending of the game is taken as a clean finish at N
+              by test_an_earlier_success_never_excuses_a_later_attempt_and_a_job_for_the_other_game_changes_nothing
+              by test_an_ending_at_another_draw_or_a_game_that_stopped_or_no_ending_refuses
+  caught  a failure that names no game is passed over
+              by test_a_failure_that_names_no_game_refuses_both_and_another_games_alone_refuses_nothing
+  caught  every failure of the game is set aside, as if all were reports not made
+              by test_a_failure_that_bears_on_the_game_refuses_with_the_entrys_own_words
+  caught  reports that were not made refuse the science
+              by test_reports_that_were_not_made_are_set_aside_and_shown_and_a_failed_backup_is_only_shown
+  caught  a recorded block of the prevailing series is not looked at
+              by test_a_recorded_block_of_the_prevailing_series_refuses_though_the_identitys_comparison_leaves_it_out
+  caught  a fault in the roster does not stop the game
+              by test_a_method_folder_that_fails_its_checks_is_a_fault_in_both_games
+              by test_a_qa_tree_answers_to_its_installed_record_and_dev_to_none
+              by test_a_retirement_file_that_cannot_be_read_is_a_fault_never_an_omission
+  caught  a job log line that is cut short is passed over
+              by test_a_job_log_cut_short_or_an_entry_without_its_endings_is_not_clear_evidence
+  caught  an entry that does not say how its games ended is read as if it did
+              by test_a_job_log_cut_short_or_an_entry_without_its_endings_is_not_clear_evidence
+              by test_an_ending_at_another_draw_or_a_game_that_stopped_or_no_ending_refuses
+  caught  a failed backup after the job is not shown
+              by test_reports_that_were_not_made_are_set_aside_and_shown_and_a_failed_backup_is_only_shown
+PLANTED FAULTS - END - 16 of 16 caught
