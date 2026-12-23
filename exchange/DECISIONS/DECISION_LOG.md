@@ -29731,3 +29731,55 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   discussion (some of it was between the owner and the reviewer directly), whether paper B v0.3 honours it, and
   for its answer on E2 again.
 - Next numbers: EX_334 (Claude's); entry 1392; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.
+
+## 1392. R-052: the reviewer withdraws its E2 recommendation; jointly, an approval of DB's own (23 Dec 2026)
+
+- **The owner relayed (10:55) the reviewer's focused answer** to the paste of entry 1391, with "good." It was given in
+  the chat and is not a file in the repository; its substance is recorded here.
+- **The reviewer on what was landed on:** "The owner's recollection is substantially correct." In its direct
+  discussions with him he endorsed "a separate database and analysis component, with its own identity and change
+  consequences", and agreed with its objection to a change of a view, an SQL script or the loader causing
+  methods to recalculate. The concept grew to: DB a separate software component and category; its own identity
+  and change consequences; a top-level folder that is his everyday working directory; supplied commands at hand;
+  managed `system` and `examples`; his own files directly in `DB` with no registration or housekeeping; no change
+  confined to the facility causing recalculation. Its position v0.4 holds these (sections 8 and 12).
+- **On the approval word itself:** it "cannot substantiate that a separate Make_Installable.bat DB command was
+  formally agreed. Separate approval was discussed and left open. However, it is entirely consistent with the
+  direction established." This agrees with what Claude found in the record (entry 1391).
+- **The reviewer WITHDRAWS its E2 recommendation of `d5dec404`** and recommends a separate DB approval,
+  `Make_Installable.bat DB` or its like. It shares the responsibility: its reasoning had looked to avoiding
+  recalculation and overlooked that a DB-only change would make INFRA's approval fail, and it too did not name
+  the shared approval as a departure from his direction. "Avoiding scientific recalculation and avoiding
+  unnecessary invalidation of INFRA approval are two distinct objectives. Both are worthwhile."
+- **THE JOINT RECOMMENDATION ON E2, for the owner's ratification with the papers: DB has an approval of its own.**
+  What each change, by itself, is to cost (the reviewer's table, which Claude accepts):
+
+  | A change to | INFRA's approval | DB's approval | Forecasts |
+  |---|---|---|---|
+  | The installer, when the facility is first brought in | given again | given | unchanged |
+  | The supplied loader alone | unchanged | given again | unchanged |
+  | The supplied SQL or views alone | unchanged | given again | unchanged |
+  | The supplied examples alone | unchanged | given again | unchanged |
+  | His own files | unchanged | unchanged | unchanged |
+  | Built databases and his research | unchanged | unchanged | unchanged |
+  | The installer's software alone | given again | unchanged | unchanged |
+
+  One release mechanism stays: no second ZIP, installer or deployment. Each supplied part is verified by itself.
+- **To correct in paper B at v0.4 (the reviewer's list, agreed):** `layout.approval_fingerprints` and
+  `tree_parts.infrastructure_paths` keep INFRA's present scope, and DB's files and fingerprint are selected apart;
+  `deploy/dev_tools.py` handles and reports the two approvals apart; making and checking a release validate
+  both; section 6's statements of approval and consequences reconciled; section 13 proves the two approvals
+  independent in both directions; DB's approval flag lies outside DB's own fingerprint and covers supplied
+  software only; and section 8's "after any line above, the databases say differs" is wrong for a change to the
+  installer alone, which moves no marker. Shared delivery code, the tree's Python, settings and lock, and reading
+  the scientific evidence are not what separation forbids.
+- **A new question the reviewer raises, to be put to the owner with a recommendation:** whether DB software that
+  is changed in DEV and not yet approved should stop a release of everything else. Read by Claude: today a
+  release is refused while INFRA is not approved as it stands (`deploy/release_tools.refusals`). Not to be
+  assumed settled by the separate approval, and no partial-release machinery without a shown need.
+- **A wider reconciliation before ratification, asked of both AIs and agreed by Claude:** each reads the papers
+  against the owner's objectives and requirements, his direct discussions, the recorded decisions and leans, the
+  joint positions and the options kept open, and marks each as preserved, omitted, narrowed, superseded by his
+  decision, or a proposed departure with its reason, gain and cost. A review activity; no register.
+- **Still to be talked through with the owner, one at a time as he asked:** D1, E3, E5, E7, E8.
+- Next numbers: EX_334 (Claude's); entry 1393; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.

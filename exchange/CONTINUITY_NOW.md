@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 10:47 (entries 1116 to 1391: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 10:55 (entries 1116 to 1392: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -171,8 +171,10 @@ over from H-1 v107 at entry 1181).
   Three small choices added for you: F1 to F3. YOUR LEANS on D, E and F are recorded in your words (entry 1390;
   `exchange/Owner_R052_Stage_3_Leans_20261223.md`); six of them differ from the recommendation and are being talked
   through with you (D1, E2, E3, E5, E7, E8). ON E2 YOU WERE RIGHT (entry 1391): DB apart from INFRA is what
-  was landed on; Claude's recommendation is now an approval of DB's own, and the reviewer is being asked what it
-  holds of that discussion. NEXT: your answers on those; both papers to v0.4; the reviewer's
+  was landed on. The reviewer agrees and has withdrawn its E2 answer (entry 1392): JOINTLY RECOMMENDED, an
+  approval of DB's own (`Make_Installable.bat DB`), apart from INFRA's. Both AIs will reconcile the papers
+  against your earlier decisions and leans before ratification. Still to talk through, one at a time: D1, E3,
+  E5, E7, E8, and one new question (unapproved DB software and a release). NEXT: your answers on those; both papers to v0.4; the reviewer's
   focused recheck, on your "blurb now"; then your ratification of the two papers together, with your formal
   decision on the installer change.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern

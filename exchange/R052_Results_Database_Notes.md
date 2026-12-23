@@ -839,3 +839,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 10:32: the owner's leans on D, E and F recorded in his words; not ratification (entry 1390).
 - 23 December 2026, 10:47: the owner's challenge on DB against INFRA upheld; E2 changed to an approval of DB's
   own; the reviewer asked (entry 1391).
+- 23 December 2026, 10:55: the reviewer withdrew its E2 answer; jointly recommended, an approval of DB's own;
+  a wider reconciliation before ratification agreed (entry 1392).
