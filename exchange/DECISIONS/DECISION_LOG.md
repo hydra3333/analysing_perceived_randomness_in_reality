@@ -29783,3 +29783,51 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   decision, or a proposed departure with its reason, gain and cost. A review activity; no register.
 - **Still to be talked through with the owner, one at a time as he asked:** D1, E3, E5, E7, E8.
 - Next numbers: EX_334 (Claude's); entry 1393; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.
+
+## 1393. R-052: the owner's further leans; a lost preference found; Claude's assessment for both AIs (23 Dec 2026)
+
+- **The owner posted back (17:23)** his thoughts on the five points left and on the new question, verbatim in
+  `exchange/Owner_R052_Stage_3_Leans_Second_Part_20261223.md`. Leans, not ratification.
+- **Leans that now agree with the recommendation:** D1 keep the slash in a variant's identity; E5 yes, a copy of
+  software carries the supplied `DB` software too, to keep the two in step (backups carry it already); E7 yes, the
+  i5 is another PROD, installed in the ordinary way after QA and PROD on the 3900X.
+- **E3: ship the `sqlite3.exe` shell; and he asks what else could be shipped (not DB Browser).** Read on sqlite.org's
+  download page today: the Windows x64 tools ZIP (version 3.55.0 as shown) holds the command-line shell,
+  `sqldiff.exe` and `sqlite3_rsync.exe`. Claude's recommendation to him: the shell and `sqldiff.exe` (it shows how
+  two database files differ: two builds, or a database before and after his work); not `sqlite3_rsync.exe` (a copy
+  to another machine over SSH, which nothing here needs).
+- **E8: he asks how the local runner can make a real final test of a loader without reading a real tree, wants it
+  at the least to read DEV's live data and reports and make its own database, and still mildly leans to
+  read-only access to all real trees.** Claude's answer to him: the least he asks is allowed today. The rulebook
+  v0.10, section 2A item 3, lets a task copy by reading the real DEV tree's `source_data`, `results\research` (the
+  reports lie within it) and job log into a scratch tree under `D:\DELETE_ME\`, and run the system there on real
+  draws. For QA and PROD with no new access: he places one of that tree's backup ZIPs under `D:\DELETE_ME\` and the
+  runner unpacks it there; a backup is also a consistent picture, where reading a live tree during a job is not.
+  Recommended: that, with the five `DB` commands allowed in scratch trees. His decision.
+- **The new question (DB software changed in DEV and not approved: does it stop a release?).** His thoughts, for
+  both AIs to reject or improve: no, it should not block, "it is a bit free-form"; perhaps a subfolder of
+  "approved" or "current" installable things; the schema version-controlled, current fixed filenames there, and an
+  "archive" folder of versioned filenames, also installable; then define what is installable, "perhaps everything
+  in the prevailing DEV DB tree at that point in time": the DB software, the archive, the approved folder, "all
+  bat sql py in the DB tree", the portable command-line software, excluding `.sqlite` files.
+- **A lost preference found by this, Claude's omission:** his words of 20 December, 21:35 (the notes, section 1;
+  R6; the position v0.4's "predecessor versions archived"): the definition "versioned perhaps internally and move
+  the predecessors to an archive subfolder with the old version number in the filename". Papers A and B v0.3 keep
+  "versioned SQL" and say nothing of the archive of predecessors. To be restored at v0.4.
+- **Claude's assessment, put to him and to go to the reviewer:**
+  1. **Not blocking: yes, and by a precedent already in the tree.** A method not approved as it stands is left
+     out of a release with its status listed (the manual, 11; `deploy/release_tools.py`); only INFRA stops one. The
+     `DB` part would be left out the same way; each tree keeps the `DB` software it has; the build's own check of
+     fit (paper B, section 9) says so if that software no longer fits. No partial-release machinery.
+  2. **No "approved" folder beside the working one.** The approval already pins the exact bytes of the supplied
+     list; a second copy of each file in DEV would add a promote step for nothing gained.
+  3. **The archive of predecessors: yes, restored as he said it:** the current definition under a fixed name with
+     its version inside; earlier versions in a supplied archive folder with the version in the name; installable,
+     so every tree has the SQL of each version its kept databases were built from (QA and PROD have no Git).
+  4. **What is installable: the supplied list, not "all bat sql py in the DB tree".** Taken literally that would
+     ship his own files: they would overwrite or collide with his files in QA and PROD, and every edit of his in
+     DEV would make `DB`'s approval fail: the administrative control on his analyses that he ruled out. Installable
+     is the software, the archive, the examples, the supplied BATs and guide, and the shell; never a database or
+     a file of his own. A query of his worth having everywhere is copied by hand, or moved into `examples`.
+- **Still his to answer:** E8; and whether point 4 reads his intention rightly.
+- Next numbers: EX_334 (Claude's); entry 1394; RAT-193; task T053. Nothing is authorised.

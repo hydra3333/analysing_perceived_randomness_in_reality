@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 10:55 (entries 1116 to 1392: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 17:26 (entries 1116 to 1393: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -173,8 +173,11 @@ over from H-1 v107 at entry 1181).
   through with you (D1, E2, E3, E5, E7, E8). ON E2 YOU WERE RIGHT (entry 1391): DB apart from INFRA is what
   was landed on. The reviewer agrees and has withdrawn its E2 answer (entry 1392): JOINTLY RECOMMENDED, an
   approval of DB's own (`Make_Installable.bat DB`), apart from INFRA's. Both AIs will reconcile the papers
-  against your earlier decisions and leans before ratification. Still to talk through, one at a time: D1, E3,
-  E5, E7, E8, and one new question (unapproved DB software and a release). NEXT: your answers on those; both papers to v0.4; the reviewer's
+  against your earlier decisions and leans before ratification. Your further leans are recorded (entry 1393;
+  `exchange/Owner_R052_Stage_3_Leans_Second_Part_20261223.md`): D1, E3, E5, E7 now agree with the recommendations.
+  STILL YOURS TO ANSWER: E8 (what the local runner may read), and whether "what is installable" means the
+  supplied list and not your own files. Your preference of 20 December, predecessor definitions archived, was
+  missing from the v0.3 papers and is to be restored. NEXT: your answers on those; both papers to v0.4; the reviewer's
   focused recheck, on your "blurb now"; then your ratification of the two papers together, with your formal
   decision on the installer change.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern

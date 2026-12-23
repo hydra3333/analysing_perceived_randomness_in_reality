@@ -841,3 +841,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
   own; the reviewer asked (entry 1391).
 - 23 December 2026, 10:55: the reviewer withdrew its E2 answer; jointly recommended, an approval of DB's own;
   a wider reconciliation before ratification agreed (entry 1392).
+- 23 December 2026, 17:26: the owner's further leans recorded; the archive of predecessor definitions found
+  missing from the v0.3 papers; Claude's assessment of releases and what is installable (entry 1393).
