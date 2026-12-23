@@ -30168,3 +30168,41 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** that confirmation; then his ratification of the two papers together, with his formal decision on the
   installer change, each of the nine points with its example. H-1 v128 is due.
 - Next numbers: EX_334 (Claude's); entry 1404; RAT-193; task T053. Nothing is authorised.
+
+## 1404. R-052 stage 3: the reviewer's final confirmation: PASS for both v0.5 papers (23 Dec 2026)
+
+- **`exchange/ChatGPT_R052_Stage_3_Final_Confirmation_v0_5_20261223.md` (`e8b32e89`, 22:20): "PASS for joint
+  presentation to the owner".** All four findings of `6f7f44dd` are closed at design level; no further design round
+  is asked for. It is no ratification and no build GO. Read by Claude in full; found on `main` while H-1 v128 was
+  being written.
+- **It accepts the four places where Claude went beyond its review, and recommends all nine points,** N3 as (a). It
+  gives plain versions of the nine examples; those are the ones to put to the owner.
+- **Wording it asks for, which Claude accepts; to go into the ratified text, no change of design:** "current by the
+  inventory and settings"; a left-behind CSV "can survive", and only if all three CSVs of the draw did, since a
+  missing one makes that kind again (Claude finds this in `RankingPlan`); check 7 "catches differences in the checked
+  counts", not "a file made from other science"; N3's sequence was traced in the code, not run, by either AI; the
+  cure is `Run_Reports.bat ALL` with CSV on and then building the affected database again.
+- **Its notes for stage 4** (the columns each file has for check 7; one owner for a path adopted under P6; `--csv`
+  refusing the input database and script under any name; a temporary file first; a live WAL change in the copy
+  test) are not conditions of ratification. Each is checked when stage 4 takes it in.
+- **H-2 v137** is published (`737034ae`, `1f749125`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v137_20261223.md`,
+  SHA-256 `67476c5839f849e5c4f31c4338533034c84c0bb1c9804f6e8d3ad34808a1022e`; its blurb,
+  SHA-256 `2ba965291d9bb3130fea0f659c63170c61b9da7b7982a1c8612ad9b261b12305`.
+- **Next:** the owner's ratification of the two papers together, with his formal decision on the installer change.
+
+## 1405. Handover: H-1 v128 written (23 Dec 2026)
+
+- **Why now:** H-1 v127 ended at entry 1399 and said that the next job was v0.4. On the owner's "yes please" (22:19), so
+  that the design is safe if this chat ends.
+- **H-1 v128:** v127 with a new section 6ZD (entries 1400 to 1405) and the stale lines of sections 1, 6ZC, 7, 8 and 9
+  put right (three of them older: the reviewer's code review of E_029 and E_030 still shown as owed; the runner's last
+  and next tasks, twice). Section 6ZD says where the papers stand, gives the nine points, the reviewer's wording and
+  stage 4 notes, and what to do next. Built from v127 by named replacements,
+  `exchange/CLAUDE_WEB_TOOLS/h1v128/build_h1v128.py`. Ratified as committed under RAT-153.
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v128.md`,
+    SHA-256 `56893a0308d8be242ddf9f2d88a26b7c821b3927158407cb2553551db40436d0`;
+  - its blurb beside it, SHA-256 `afbb2c3c0a591f28ab67a837c796a42e14e14e9eed3dc6d20017442b3c6ace79`.
+- **`exchange/CONTINUITY_NOW.md`:** both handovers in force brought up to date (H-2 v137 with it), and its stale
+  "Numbers" and reviewer lines.
+- Next numbers: EX_334 (Claude's); entry 1406; RAT-193; task T053. Nothing is authorised.

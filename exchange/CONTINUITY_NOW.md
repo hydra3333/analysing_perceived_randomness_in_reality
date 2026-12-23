@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 22:18 (entries 1116 to 1403: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 22:22 (entries 1116 to 1405: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -134,8 +134,8 @@ over from H-1 v107 at entry 1181).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v127 is in
-  force (entry 1399).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v128 is in
+  force (entry 1405).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -195,13 +195,13 @@ over from H-1 v107 at entry 1181).
   held when Claude checked it. BOTH PAPERS ARE NOW AT v0.5 (the same names with `v0_5`), with
   `exchange/Claude_R052_Stage_3_Response_To_Focused_Check_20261223.md`. NINE POINTS ARE FOR YOU, each with a
   recommendation and an example (the response, section 5): N1 to N3 (paper A, section 2) and P1 to P6 (paper B,
-  section 2). The reviewer has agreed N1, N2 and P1 to P5 as corrected; N3 (what "current" cannot see about a
-  report) and P6 (a file already in place with the release's own bytes) are new and go to its final confirmation.
+  section 2). Both AIs recommend all nine; N3 (what "current" cannot see about a report) and P6 (a file already
+  in place with the release's own bytes) are the two that were new in v0.5.
   A FINDING ABOUT THE REPORTS THEMSELVES (entry 1402): you leave it for now; kept as R-053 (entry 1403). The paste
-  for the reviewer's final focused confirmation is given to you (entry 1403). NEXT: that confirmation; then your
-  ratification of the two papers together,
+  for the reviewer's final focused confirmation was given to you (entry 1403). THE REVIEWER'S FINAL CONFIRMATION IS
+  IN: PASS (`e8b32e89`, entry 1404). NEXT: your ratification of the two papers together,
   with your formal decision on the installer change, EACH OF THE NINE POINTS WITH ITS EXAMPLE, as you asked.
-  H-1 v128 is due (v127 ends at entry 1399).**
+  H-1 v128 is written (entry 1405).**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -275,24 +275,24 @@ over from H-1 v107 at entry 1181).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v127** (H-1 v126 with section 6ZC and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1399):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v127.md`
-  (SHA-256 `833df2a0e40963674e0cdabc818e22c8299acc9d85cc1db6d0f91e915608dab2`) and its blurb beside it
-  (SHA-256 `0577a5ecae02542502e021e497e55f95bcdd0b510153c5d4420bc4cc8afffebd`).
-  H-1 v126 (entry 1385) and earlier are history.
-- **For the reviewer: H-2 v135, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1397; commit `40df2bed`, pointers `23dd927c`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v135_20261223.md`
-  (SHA-256 `6ae4580fc01ef892c62e6ad9951f2e524edc2a819fedd9a3c06a83615a2eb834`) and its blurb beside it
-  (SHA-256 `b476e6913a058a2b783c0ca92b6b81df172daf3fa10248d1aae310e974206441`). H-2 v134 and earlier
+- **For Claude: H-1 v128** (H-1 v127 with section 6ZD and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1405):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v128.md`
+  (SHA-256 `56893a0308d8be242ddf9f2d88a26b7c821b3927158407cb2553551db40436d0`) and its blurb beside it
+  (SHA-256 `afbb2c3c0a591f28ab67a837c796a42e14e14e9eed3dc6d20017442b3c6ace79`).
+  H-1 v127 (entry 1399) and earlier are history.
+- **For the reviewer: H-2 v137, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1404; commits `737034ae`, `1f749125`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v137_20261223.md`
+  (SHA-256 `67476c5839f849e5c4f31c4338533034c84c0bb1c9804f6e8d3ad34808a1022e`) and its blurb beside it
+  (SHA-256 `2ba965291d9bb3130fea0f659c63170c61b9da7b7982a1c8612ad9b261b12305`). H-2 v136 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v103 at this writing; a new reviewer chat took over on 16 December).
+- A ChatGPT chat working from its own H-2 (v137 at this writing; the present chat took over on 21 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,
@@ -319,4 +319,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1289; RAT-188; task T052. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1406; RAT-193; task T053. The decision log's last entry is the authority.

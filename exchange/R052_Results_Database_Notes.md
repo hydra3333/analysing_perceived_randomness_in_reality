@@ -788,8 +788,9 @@ not acted on:** `report_job.make_rankings` writes the report inventory, with the
 removes the files it no longer wants. A run that ends in between while a report format is switched off leaves old
 files that the inventory no longer accounts for; with the format switched on again the reports themselves take
 them for current, until `Run_Reports.bat ALL`. It is shared code: any change is a separate joint assessment and
-the owner's formal decision. **Next: the reviewer's final focused confirmation; then his ratification of the two
-together, with his formal decision on the installer change.**
+the owner's formal decision (left for now, R-053, entry 1403). **The reviewer's final confirmation of v0.5: PASS
+(`e8b32e89`, entry 1404). Next: his ratification of the two together, with his formal decision on the installer
+change.**
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -878,3 +879,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 20:35: at ratification each of the seven points is to have an example (entry 1401).
 - 23 December 2026, 21:50: the focused check's four findings checked and upheld; both papers at v0.5; nine points
   for the owner; a finding on the reporting part recorded, no change proposed (entry 1402).
+- 23 December 2026, 22:18: the reports' left-behind file left for now, as R-053 (entry 1403).
+- 23 December 2026, 22:22: the reviewer's PASS on both v0.5 papers (entry 1404); H-1 v128 written (entry 1405).
