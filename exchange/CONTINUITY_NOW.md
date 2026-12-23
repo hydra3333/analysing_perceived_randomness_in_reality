@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 00:45 (entries 1116 to 1411: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 00:46 (entries 1116 to 1412: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -134,8 +134,8 @@ over from H-1 v107 at entry 1181).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v128 is in
-  force (entry 1405).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v129 is in
+  force (entry 1412).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -220,7 +220,8 @@ over from H-1 v107 at entry 1181).
   (entry 1411). R-052'S DESIGN IS RATIFIED AND STAGE 3 IS DONE. The ratified papers:
   `doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md` and
   `doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md`.
-  NEXT: stage 4, the build and its review, ONLY ON YOUR SEPARATE GO. Nothing is authorised.**
+  NEXT: stage 4, the build and its review, ONLY ON YOUR SEPARATE GO. Nothing is authorised. H-1 v129 is written
+  (entry 1412).**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -294,12 +295,12 @@ over from H-1 v107 at entry 1181).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v128** (H-1 v127 with section 6ZD and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1405):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v128.md`
-  (SHA-256 `56893a0308d8be242ddf9f2d88a26b7c821b3927158407cb2553551db40436d0`) and its blurb beside it
-  (SHA-256 `afbb2c3c0a591f28ab67a837c796a42e14e14e9eed3dc6d20017442b3c6ace79`).
-  H-1 v127 (entry 1399) and earlier are history.
+- **For Claude: H-1 v129** (H-1 v128 with section 6ZE and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1412):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v129.md`
+  (SHA-256 `2f43382cb26731a8d78fff59e08524c7e792b4d1805dc6594681a9e61b092e95`) and its blurb beside it
+  (SHA-256 `c6932025b9dcc6a0893e5725559b4334ba1fd59daf4bfe40ce3e9336d9d58cc4`).
+  H-1 v128 (entry 1405) and earlier are history.
 - **For the reviewer: H-2 v139, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1410; commits `ab83c2ae`, `3e988f5d`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v139_20261224.md`
@@ -338,4 +339,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1406; RAT-193; task T053. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1413; RAT-194; task T053. The decision log's last entry is the authority.

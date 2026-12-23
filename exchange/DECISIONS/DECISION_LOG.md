@@ -30385,3 +30385,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the delivery paper's section 13), the installer design and everything on Windows having been run in no version.
 - **R-052's roadmap in the notes (section 0.9) and its reminder are brought up to date.** H-1 v129 follows.
 - Next numbers: EX_334 (Claude's); entry 1412; RAT-194; task T053. Nothing is authorised.
+
+## 1412. Handover: H-1 v129 written (24 Dec 2026)
+
+- **Why now:** R-052's design was ratified (RAT-193, entry 1411), and H-1 v128 ended at entry 1405, before the
+  owner's directions, v0.6, v0.7 and the ratification.
+- **H-1 v129:** v128 with a new section 6ZE (entries 1406 to 1412) and the stale lines of sections 1, 6ZD, 7, 8 and 9
+  put right. Section 6ZE gives the ratified papers and what was ratified with them, the rules the owner directed
+  that must not be lost at the build, the eight points as decided, what to read and do before the first line of
+  stage 4, and three habits the stage taught. Built from v128 by named replacements,
+  `exchange/CLAUDE_WEB_TOOLS/h1v129/build_h1v129.py`. Ratified as committed under RAT-153.
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v129.md`,
+    SHA-256 `2f43382cb26731a8d78fff59e08524c7e792b4d1805dc6594681a9e61b092e95`;
+  - its blurb beside it, SHA-256 `c6932025b9dcc6a0893e5725559b4334ba1fd59daf4bfe40ce3e9336d9d58cc4`.
+- **Next:** stage 4 of R-052, the build and its review, only on the owner's separate GO.
+- Next numbers: EX_334 (Claude's); entry 1413; RAT-194; task T053. Nothing is authorised.

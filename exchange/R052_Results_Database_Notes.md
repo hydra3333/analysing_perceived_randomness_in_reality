@@ -914,3 +914,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 24 December 2026, 00:41: the reviewer's PASS on both v0.7 papers; the ratification put to the owner (entry 1410).
 - 24 December 2026, 00:45: RAT-193: the design ratified, both papers together, v0.8 in `doc/`; stage 3 done
   (entry 1411).
+- 24 December 2026, 00:46: H-1 v129 written (entry 1412).
