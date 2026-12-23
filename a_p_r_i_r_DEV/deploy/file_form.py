@@ -50,6 +50,7 @@ FORM_BY_SUFFIX = {
     '.md': CRLF,        # documents
     '.lock': CRLF,      # lock files (JOB.lock and the like)
     '.jsonl': CRLF,     # line-record files: the lists, both OV-1 series, the job log
+    '.sql': CRLF,       # the results database's SQL: its definitions, checks and examples (R-052)
     '.sh': LF,          # shell scripts of the cloud helpers; none is part of the living project
     '.zip': BINARY,
     '.xlsx': BINARY,    # a ranking report's workbook (RAT-74 A8.3): a ZIP of XML, written by XlsxWriter
