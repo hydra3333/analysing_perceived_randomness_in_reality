@@ -30447,3 +30447,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   lost; this entry is its record.
 - **Next:** slice 2, the definitions in full width.
 - Next numbers: EX_334 (Claude's); entry 1415; RAT-194; task T053.
+
+## 1415. Handover: H-1 v130 written (24 Dec 2026)
+
+- **Why now:** H-1 v129 and its blurb still said that stage 4 waits for the owner's GO. He has given it and is away;
+  a chat taking over must not ask him again, and must know the plan and where the build stands.
+- **H-1 v130:** v129 with a new section 6ZF (entries 1413 to 1415: the GO in his words, the build plan, slice 1
+  built, slice 2 next) and the stale lines of sections 7, 8 and 9 put right. Built from v129 by named replacements,
+  `exchange/CLAUDE_WEB_TOOLS/h1v130/build_h1v130.py`. Ratified as committed under RAT-153.
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v130.md`,
+    SHA-256 `e5f1952cb175d2212d66f06c4e4060fda53099f8a0c13a492f0c6d04fa522122`;
+  - its blurb beside it, SHA-256 `8ba15fe8e20cdc6198732fa40486c15d4bce377e7309e29722bd5c4ded1b8d67`.
+- **Next:** slice 2 of the build, the definitions.
+- Next numbers: EX_334 (Claude's); entry 1416; RAT-194; task T053.
