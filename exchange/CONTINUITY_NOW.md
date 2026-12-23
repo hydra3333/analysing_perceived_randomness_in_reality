@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 20:25 (entries 1116 to 1400: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 20:35 (entries 1116 to 1401: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -191,8 +191,9 @@ over from H-1 v107 at entry 1181).
   earlier decisions (`exchange/Claude_R052_Stage_3_Reconciliation_v0_4_20261223.md`). Every lean of yours is taken
   as you gave it; the separate `DB` approval and the archive are restored. SEVEN POINTS ARE FOR YOU, each with a
   recommendation: N1 and N2 (paper A, section 2), P1 to P5 (paper B, section 2). On N2 and P1 Claude does not
-  follow the reviewer. NEXT: the reviewer's focused check, on your "blurb now"; then your ratification of the two
-  papers together, with your formal decision on the installer change.**
+  follow the reviewer. The paste for the reviewer's focused check is given to
+  you (entry 1401). NEXT: that check; then your ratification of the two papers together, with your formal decision
+  on the installer change. AT RATIFICATION CLAUDE EXPLAINS EACH OF THE SEVEN POINTS WITH AN EXAMPLE, as you asked.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:

@@ -30076,3 +30076,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused check, on the owner's "blurb now"; then his ratification of the two papers
   together, with his formal decision on the installer change. H-1 is due again after that check.
 - Next numbers: EX_334 (Claude's); entry 1401; RAT-193; task T053. Nothing is authorised.
+
+## 1401. R-052 stage 3: the owner on v0.4; what he asks for at ratification; the paste for the focused check (23 Dec)
+
+- **The owner (20:35), on v0.4:** "really nice work. thanks. At future ratification time please clarify the seven
+  points perhaps with an example each. Agreed, "One thing to notice ..." I did change my position, oh well."
+- **So:**
+  - **at ratification, each of N1, N2 and P1 to P5 is put to him in plain words with a short example of its own.**
+    The other choices are put as usual, with a recommendation each;
+  - **he confirms the change of position** that the reconciliation named: a file he lists is replaced, always, in the
+    other trees (entry 1398), which supersedes for listed files "never overwrites his unrelated work" of 22
+    December. His unlisted files keep the full protection.
+- **Still leans, not ratification.** The paste asking the reviewer for its focused check of v0.4 was given to him.
+- **Next:** the reviewer's focused check of the two papers; then his ratification.
+- Next numbers: EX_334 (Claude's); entry 1402; RAT-193; task T053. Nothing is authorised.

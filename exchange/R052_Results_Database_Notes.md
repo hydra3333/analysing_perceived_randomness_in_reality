@@ -864,3 +864,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
   (entry 1397). Next: H-1, then both papers to v0.4.
 - 23 December 2026, 19:20: a nominated owner file is always replaced (entry 1398); H-1 v127 written (entry 1399).
 - 23 December 2026, 20:25: both papers at v0.4, with the response and the reconciliation (entry 1400).
+- 23 December 2026, 20:35: at ratification each of the seven points is to have an example (entry 1401).
