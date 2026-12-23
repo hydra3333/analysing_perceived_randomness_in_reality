@@ -30003,3 +30003,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The project's own files keep their rule** (B7): a file found at a project name that the record does not name
   stops the install before anything changes.
 - Next numbers: EX_334 (Claude's); entry 1399; RAT-193; task T053. Nothing is authorised.
+
+## 1399. Handover: H-1 v127 written (23 Dec 2026)
+
+- **Why now:** H-1 v126 ended at entry 1385, before the two reviews, the owner's leans and the two losses he found;
+  the chat is long, and the next task (both papers to v0.4) is large. Claude had told the owner four times that
+  it was due and did it as routine work, without waiting, when his next message was the clarification of entry
+  1398.
+- **H-1 v127:** v126 with a new section 6ZC (entries 1386 to 1399) and the stale lines of sections 1, 7, 8 and 9 put
+  right. Section 6ZC says where the papers stand, gathers every lean of the owner's with where his words are
+  kept, names the two things lost by v0.3 and the lessons, and lists what v0.4 must do. Built from v126 by named
+  replacements, `exchange/CLAUDE_WEB_TOOLS/h1v127/build_h1v127.py`. Ratified as committed under RAT-153.
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v127.md`,
+    SHA-256 `833df2a0e40963674e0cdabc818e22c8299acc9d85cc1db6d0f91e915608dab2`;
+  - its blurb beside it, SHA-256 `0577a5ecae02542502e021e497e55f95bcdd0b510153c5d4420bc4cc8afffebd`.
+- **Next:** both papers to v0.4, on Fable, on the owner's go. Nothing is authorised.
+- Next numbers: EX_334 (Claude's); entry 1400; RAT-193; task T053.
