@@ -30090,3 +30090,68 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Still leans, not ratification.** The paste asking the reviewer for its focused check of v0.4 was given to him.
 - **Next:** the reviewer's focused check of the two papers; then his ratification.
 - Next numbers: EX_334 (Claude's); entry 1402; RAT-193; task T053. Nothing is authorised.
+
+## 1402. R-052 stage 3: the reviewer's focused check; its four findings checked and upheld; both papers v0.5 (23 Dec)
+
+- **The reviewer's focused check of both v0.4 papers**
+  (`exchange/ChatGPT_R052_Stage_3_Focused_Check_v0_4_20261223.md`, `6f7f44dd`; its summary relayed by the owner at
+  21:31): **CONDITIONAL PASS.** Keep the architecture; four findings before ratification; short amendments suffice; a
+  final focused confirmation, then the two papers together to the owner. It agrees N1, N2 (its exception for a pending
+  workbook withdrawn) and P1 to P5, each as corrected; both roadmap changes; rulebook line 4; and its side of the
+  joint assessment of shared software supports paper B's 6.5, `installer/copying.py` included. **H-2 v136** is
+  published (`74f5deef`, `df60b81e`): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v136_20261223.md`, SHA-256
+  `86ad8fd3f38603949e0f5c8dd32b24eadd8e8fd60b86389db15bea89e02148a8`; its blurb, SHA-256
+  `edb0cb5695ea876a72c765e48095957f1fecb2cf483f37ee6c93021c7cacf99f`.
+- **Claude checked each finding independently, in the code or by execution, before changing either paper. All four
+  hold.**
+  - **1. A CSV the report inventory no longer accounts for.** Confirmed in `reporting/report_job.py`: with the CSV
+    format switched off a held draw is asked for no tables file, so it is neither made nor marked pending, and its old
+    CSV is queued for removal; the inventory, naming the inputs as they now are, is written before the removals. A run
+    that ends between the two leaves an old CSV that passes "held, not pending, not stale". **Two things beyond the
+    review:** the run need not be stopped by hand, since a CSV held open in another program ends it at that file; and
+    once the format is switched on again the reporting part itself takes the survivor for current, until
+    `Run_Reports.bat ALL`.
+  - **2. His last withdrawn file.** Confirmed from v0.4's own text: an empty list left the other tree's record of his
+    files standing, and a copy of software carries what that record names.
+  - **3. Size, time and change count are signs, not proof.** Shown by execution: in WAL mode a committed change left
+    the main file with the same size, count and SHA-256.
+  - **4. Promises that claimed too much.** "Nothing is ever overwritten" (P1), "always made by approved software" (DEV
+    has no installed record) and "a CSV that cannot be written keeps nothing either" were each wrong in a case not
+    tried.
+  - **P5.** Git itself shows v0.4's two ignore patterns catching `DB_my_draft_notes.txt`.
+- **Both papers are at v0.5, by short amendments,** with the response:
+  `exchange/Claude_R052_Stage_3_Model_And_Loader_Design_v0_5_20261223.md`,
+  `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_5_20261223.md`,
+  `exchange/Claude_R052_Stage_3_Response_To_Focused_Check_20261223.md`. The sketch, its seed, the diagrams and the
+  field report stay at v0.3: no SQL changed.
+  - **Paper A:** "current" needs a fourth condition (the CSV format switched on now); its limit is stated in the paper
+    and at the head of every validation report; a seventh check of each loaded file, its counts against the database's
+    own forecasts and scores; "all or nothing" said of the database only; only views the file itself made are tried;
+    the build's reports end `.build_report.txt`.
+  - **Paper B:** his delivered selection, a selection of none included, becomes the other tree's record of his files;
+    a list at fault leaves that record alone; a file of his is never written over an installed project file; a copy
+    records the bytes it delivered; a save from memory goes over the original only for an ordinary closed database,
+    else to a new stamped file; a build in DEV runs the working files; `--csv` cannot write over a database; one
+    ignore line, `/DB/*.build_report.txt`.
+- **Nine points are now for the owner, each with a recommendation and an example** (the response, section 5): N1 to N3
+  (paper A, section 2) and P1 to P6 (paper B, section 2). **New: N3,** what "current" cannot see: (a) accept it, with
+  `Run_Reports.bat ALL` where known or suspected (recommended), or (b) that refresh as a standing step before a build
+  whose reported figures are relied on. **New: P6,** a file already in place with exactly the release's bytes is taken
+  as the project's (recommended; the reviewer asked that it be his decision).
+- **A finding about the reporting part, recorded for the owner; no change is proposed.** `report_job.make_rankings`
+  writes the report inventory before it removes the files it no longer wants. A run that ends in between while a
+  format is switched off leaves old files the inventory no longer accounts for; with the format on again the reports
+  themselves treat them as current. It needs several things together and `Run_Reports.bat ALL` cures it. It is shared
+  code: any change would be a separate joint assessment and his formal decision.
+- **Four places where Claude went beyond or aside from the review, for the reviewer's final confirmation** (the
+  response, section 8): "current" is still said under the four conditions with the limit stated, not "unknown"; check
+  7; his set left out when the project's list cannot be read, and not installed at all when one path of it would cross
+  an installed project file; `--csv` refusing any existing file that is not a `.csv`.
+- **Executed (Linux; SQLite 3.53.1; Python 3.13; Git 2.43.0; temporary folders), each with its script and printed
+  output under `exchange/CLAUDE_WEB_TOOLS/r052/`:** `check_save_indicators.py` (7 lines) and `check_gitignore_v0_5.py`
+  (3 lines). Every line yes. **Read, not executed:** the reporting part's code named above. **Not executed:** the
+  reviewer's sequence itself; anything on Windows or in a tree; the installer design.
+- **Next:** the reviewer's final focused confirmation, on the owner's "blurb now"; then his ratification of the two
+  papers together, with his formal decision on the installer change, each of the nine points with its example. H-1
+  v128 is due (v127 ends at entry 1399).
+- Next numbers: EX_334 (Claude's); entry 1403; RAT-193; task T053. Nothing is authorised.

@@ -1,0 +1,12 @@
+git version 2.43.0
+
+1. The reviewer's finding: v0.4's lines
+  yes  they ignore what a build generates, and ALSO these of the owner's own:
+       DB/DB_POWERBALL_d1596_20261223_025612347_my_notes.txt, DB/DB_my_draft_notes.txt
+
+2. v0.5's lines: *.sqlite   *.sqlite-journal   *.sqlite-wal   *.sqlite-shm   /DB/*.build_report.txt
+  yes  every database, wherever it lies, its three companions, and both kinds of build report are ignored (7 of 7)
+  yes  every one of the project's files and the owner's stays eligible (17 of 17), his notes named after a database
+       and his own CSV among them
+
+GIT IGNORE v0.5 - END - every line yes

@@ -1,0 +1,20 @@
+SQLite 3.53.1; Python 3.13.18
+
+1. An ordinary closed file
+  yes  its header says the ordinary mode (version bytes (1, 1)), and no companion file lies beside it
+
+2. A write in progress in the ordinary mode
+  yes  while it is open a -journal companion lies beside the file (['-journal']); once committed and closed it is gone
+       and the change count has risen (2, then 3)
+
+3. The same file put into WAL mode by another program, and changed there
+  yes  the header now says WAL (journal mode "wal", version bytes (2, 2))
+  yes  a second connection sees the committed change ([(3,)]), yet the main file is byte for byte what it was: the
+       same size (8192, 8192), the same change count (4, 4), the same digest
+  yes  what gives it away is beside the file, not in it: the companions ['-wal', '-shm']
+
+4. A database in memory
+  yes  it reports the journal mode "memory": its rollback journal is kept in memory, not absent
+  yes  loaded by SQLite's own copy route it holds the committed change, whichever file that change lay in
+
+SAVE INDICATORS - END - every line yes

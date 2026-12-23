@@ -777,8 +777,19 @@ open question (entries 1390 to 1398; his words in `exchange/Owner_R052_Stage_3_L
 `..._Leans_Second_Part_20261223.md`) and found two things v0.3 had lost (the approval of `DB`'s own; the archive of
 earlier definitions); the reviewer's second review (`ae0a1842`) and its addendum came in. **Both papers are now at
 v0.4 (entry 1400),** same names with `v0_4`, with Claude's answers to the second review and its reconciliation
-against his earlier decisions. Seven points are put to him (N1, N2, P1 to P5). **Next: the reviewer's focused
-check; then his ratification of the two together, with his formal decision on the installer change.**
+against his earlier decisions. Seven points were put to him (N1, N2, P1 to P5). The reviewer's focused check
+followed (the next paragraph).
+
+**The focused check and v0.5 (entry 1402).** The reviewer's focused check of v0.4 (`6f7f44dd`) was a CONDITIONAL
+PASS with four findings; each held when Claude checked it in the code or by execution. Both papers are at v0.5,
+the same names with `v0_5`, with `exchange/Claude_R052_Stage_3_Response_To_Focused_Check_20261223.md`. Nine points
+are now put to him (N1 to N3, P1 to P6), each with an example. **A finding about the reporting part, recorded and
+not acted on:** `report_job.make_rankings` writes the report inventory, with the inputs as they now are, before it
+removes the files it no longer wants. A run that ends in between while a report format is switched off leaves old
+files that the inventory no longer accounts for; with the format switched on again the reports themselves take
+them for current, until `Run_Reports.bat ALL`. It is shared code: any change is a separate joint assessment and
+the owner's formal decision. **Next: the reviewer's final focused confirmation; then his ratification of the two
+together, with his formal decision on the installer change.**
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -865,3 +876,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 19:20: a nominated owner file is always replaced (entry 1398); H-1 v127 written (entry 1399).
 - 23 December 2026, 20:25: both papers at v0.4, with the response and the reconciliation (entry 1400).
 - 23 December 2026, 20:35: at ratification each of the seven points is to have an example (entry 1401).
+- 23 December 2026, 21:50: the focused check's four findings checked and upheld; both papers at v0.5; nine points
+  for the owner; a finding on the reporting part recorded, no change proposed (entry 1402).

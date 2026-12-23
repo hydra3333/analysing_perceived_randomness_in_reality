@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 20:35 (entries 1116 to 1401: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 21:50 (entries 1116 to 1402: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -189,11 +189,18 @@ over from H-1 v107 at entry 1181).
   `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_4_20261223.md`, with Claude's answers to the second
   review (`exchange/Claude_R052_Stage_3_Response_To_Second_Review_20261223.md`) and its reconciliation against your
   earlier decisions (`exchange/Claude_R052_Stage_3_Reconciliation_v0_4_20261223.md`). Every lean of yours is taken
-  as you gave it; the separate `DB` approval and the archive are restored. SEVEN POINTS ARE FOR YOU, each with a
-  recommendation: N1 and N2 (paper A, section 2), P1 to P5 (paper B, section 2). On N2 and P1 Claude does not
-  follow the reviewer. The paste for the reviewer's focused check is given to
-  you (entry 1401). NEXT: that check; then your ratification of the two papers together, with your formal decision
-  on the installer change. AT RATIFICATION CLAUDE EXPLAINS EACH OF THE SEVEN POINTS WITH AN EXAMPLE, as you asked.**
+  as you gave it; the separate `DB` approval and the archive are restored. The paste for the reviewer's focused
+  check was given to you (entry 1401). THE FOCUSED CHECK IS IN (entry 1402):
+  `exchange/ChatGPT_R052_Stage_3_Focused_Check_v0_4_20261223.md`, CONDITIONAL PASS, four findings, each of which
+  held when Claude checked it. BOTH PAPERS ARE NOW AT v0.5 (the same names with `v0_5`), with
+  `exchange/Claude_R052_Stage_3_Response_To_Focused_Check_20261223.md`. NINE POINTS ARE FOR YOU, each with a
+  recommendation and an example (the response, section 5): N1 to N3 (paper A, section 2) and P1 to P6 (paper B,
+  section 2). The reviewer has agreed N1, N2 and P1 to P5 as corrected; N3 (what "current" cannot see about a
+  report) and P6 (a file already in place with the release's own bytes) are new and go to its final confirmation.
+  A FINDING ABOUT THE REPORTS THEMSELVES is recorded for you in entry 1402; no change is proposed. NEXT: the
+  reviewer's final focused confirmation, on your "blurb now"; then your ratification of the two papers together,
+  with your formal decision on the installer change, EACH OF THE NINE POINTS WITH ITS EXAMPLE, as you asked.
+  H-1 v128 is due (v127 ends at entry 1399).**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
