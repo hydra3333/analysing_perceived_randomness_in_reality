@@ -30760,3 +30760,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   database under a working name, the rows, `supplied_object`, the dictionary and the `build` row, the checks, the
   read-only reopening and the name.
 - Next numbers: EX_334 (Claude's); entry 1422; RAT-194; task T053.
+
+## 1422. R-052 stage 4, slice 3, third part: the game's own rows (24 Dec 2026)
+
+- **Built (commit `390d68c7`), in `a_p_r_i_r_DEV`:**
+  - `DB/system/db_reference.py`, new: the game (its first draw, its count of supplementaries), its barrels, and what
+    fair draws give: the chance of each count of main hits, of each division and of any prize; the fair rate of each
+    kind of success of MR16; luck's hits a draw, mean rank and MR11 chances for each barrel; the bits of surprise;
+    and the registry of the reports' measures, sorts and events. **Each value comes from the same reviewed function
+    the workbook's Fair reference sheet uses** (`workbook.write_fair_reference` read beside it; the coverage
+    paper's 2.1: "each value is mapped once"), and every chance is the exact fraction, kept as a number and as the
+    text `p/q`. The game's dates and times, its old holdout and the website's details are not stored. It reads no
+    stored result.
+  - `tests/test_research_db_reference.py`, new: 6 tests, both games: the rows go into the game's database with
+    references enforced; the fractions add up exactly (the main-hit chances to 1; the divisions to any prize; TOP
+    wins, WORST wins and a tie to 1); each event's fair rate is held against the other rows by the game's rules;
+    each measure and sort of the registry names fields the wide tables have.
+  - `DB/system/db_report_fields.py`, changed: the stem of a field's name is one named function, `stem_of`, used by
+    `field_of` and by the registry. Nothing made from it changes: the tool's CHECK and the 26 tests pass, and slice
+    2's 36 planted faults were run again, each caught.
+  - `tests/test_research_db_rows.py`, changed: its database now holds the game's real rows in place of invented
+    ones; the 25 checks still trip none, in both games.
+- **Executed, in the cloud only** (`exchange/CLAUDE_WEB_TOOLS/r052_build/`): `run_slice_3_checks.py --quick`, 11
+  checks, each ended 0 (its third output: the tests 17, 16, 6, 26, 12 and 20, all OK; the form checker over 761
+  files); `plant_db_reference_faults.py`, **11 planted faults, each caught** (the first run caught 10: an event
+  given another event's fair rate passed, so the test of the fractions was made to hold each event against the
+  divisions and the main-hit chances, and the run repeated). The long planted faults of the first two parts were
+  not run again; their outputs are beside. The whole suite was not run (assessed).
+- **Coding practices met.** No engine, updater, reporting, root or installer file is changed.
+- **Differences from what the owner decided or was shown:** none known.
+- **Slice 3 so far: 39 new tests, 47 planted faults, each caught.** Still to build in it: the writer (a new
+  database under a working name; the rows; `supplied_object`, the dictionary and the `build` row; whether the
+  software fits; the checks; the read-only reopening and the name; the validation report) and the command's start
+  and end. **The reading still owed before them:** paper A 4.5 (types and the owner's settings), 7.3 and 7.4; paper
+  B sections 4, 7 and 9; S1, S2 and the relevant parts of S6 of the integrated design.
+- Next numbers: EX_334 (Claude's); entry 1423; RAT-194; task T053.
