@@ -30795,3 +30795,65 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and end. **The reading still owed before them:** paper A 4.5 (types and the owner's settings), 7.3 and 7.4; paper
   B sections 4, 7 and 9; S1, S2 and the relevant parts of S6 of the integrated design.
 - Next numbers: EX_334 (Claude's); entry 1423; RAT-194; task T053.
+
+## 1423. R-052 stage 4, slice 3, last part: the writer and DB_BUILD; slice 3 is built (24 Dec 2026)
+
+- **Built (commit `c639ca24`), in `a_p_r_i_r_DEV`. With it slice 3 (the loader, science) is whole: a database of a
+  game can be built from a tree's stored science. Cloud only: nothing has run on Windows or in a tree of the
+  owner's, and no install, release, trial or run is authorised by it.**
+  - `DB/DB_BUILD.bat`, new: the launcher, in the form of the existing ones (the tree's own Python, `-I -B -u`, the
+    exit code passed back). `DB/DB_INSTALL_PROJECT.ini`, new: the project's list, naming what exists so far (the
+    folder `system`, the launcher, itself).
+  - `DB/system/db_build.py`, new: the command. The start of every command of a tree (the settings and folders; the
+    tree's own Python; the tree's lock for the whole build; in a QA or a PROD the installed software against its
+    record; the database software of this tree), then each game by itself: accept; a new file under a working
+    name; does the software fit; the rows, parents first, a source at a time; `supplied_object`, the dictionary and
+    the `build` row; the 25 checks and SQLite's own two; the finish; the validation report beside it. A build that
+    fails removes its own working file and leaves `DB_<GAME>_FAILED_<stamp>.build_report.txt`, each finding with
+    its kind. With BOTH each game has its own outcome. Exit codes 0, 2 (refused before any work) and 3 (a game not
+    built). It writes only inside `DB`, and no line to the job log.
+  - `DB/system/db_writer.py`, new: the new file (created so that an existing name is an error; no journal and no
+    waiting for the disk while loading; double-quoted strings refused); rows written whole or refused; what the
+    build made, from the dictionary's one source; the checks; the finish (optimize, close, open again read-only
+    and confirm the mark, the version, the one `build` row and SQLite's own two checks; then a rename that cannot
+    replace a file).
+  - `DB/system/db_software.py`, new: the project's database software of a tree and its fingerprint. In DEV the
+    working files the project's list names, as they stand (the flag left out of its own fingerprint). In a QA or a
+    PROD the set its own record names (`records/INSTALLED_DB.json`), checked whole for its membership and its
+    bytes; anything else refuses, with the remedy.
+  - `DB/system/db_fit.py`, new: the reports' columns against the definition as sets, with their types; the
+    reviewed functions tried against known answers (the fair laws against the game's own rules; the method
+    figures on an invented barrel of four numbers).
+  - `DB/system/db_rows.py`, changed: it hands the science over a source at a time (`science_parts`), so that a
+    large game is never held in memory whole; and each of its 25 refusals says which of the design's five kinds of
+    finding it is. Its 16 tests pass unchanged, and its 20 planted faults were run again, each caught.
+  - `tests/test_research_db_build.py`, new: 32 tests on invented trees worked by the real job.
+  - The headers of five earlier modules say what uses them now (words only).
+- **Executed, in the cloud only** (`exchange/CLAUDE_WEB_TOOLS/r052_build/`): `run_slice_3_checks.py --quick`, its
+  fourth output:
+  12 checks, each ended 0: the tests 17, 16, 6, 32, 26, 12 and 20, all OK; the form checker over 768 files;
+  `plant_db_build_faults.py`, **47 planted faults over the four new modules, each caught** (the first run caught
+  42: five tests were strengthened, none of the code changed, and the run repeated whole);
+  `plant_db_rows_faults.py` again after that module's change, 20 of 20. The whole suite was not run
+  (assessed: new files in the database's own folder and among the tests, and no file of another part changed; the
+  two existing tests that walk the tree for file form were run and pass). It is due before slice 6's commit.
+- **A build at nearer real size, on invented data, in the cloud (not a measurement of his PCs):** Powerball through
+  draw 1596 with 40 toy variants: 1.4 million rows, a file of 123 MB, 54 seconds with another program sharing the
+  two processors, 438 MB of memory at the most (the job that made the tree included).
+- **Coding practices met.** No engine, updater, reporting, root or installer file is changed; nothing under `src`.
+- **Readings taken where the papers leave the detail to the build: fifteen, each set out in section 8 of
+  `exchange/Claude_R052_Stage_4_Slice_3_Reading_Notes_20261224.md`.** Those the reviewer may most want to weigh:
+  the form of DB's installed record as the build reads it (`INSTALLED-DB-1`; slice 6's installer writes it); what
+  is and is not tried of the reviewed functions (`load_game` is not: it reads a whole tree); the four kinds of
+  finding added to the design's five; the science identity and the job log listed in `source_file`.
+- **Interim, until its slice:** the report tables are empty and the validation report says so at its head (slice
+  4); `dic_report_words` is empty (slice 4); until slice 6 no QA or PROD has a record of the database software, so
+  a build there refuses; the start's words on how long a build takes are provisional until the trial.
+- **One question, which holds nothing:** S2 lets a ledger be continued whatever its earlier lines are; the loader
+  stops at an earlier line it cannot store (entry 1421). Stop, as now, or leave the line out and say so? Kept.
+- **Differences from what the owner decided or was shown:** none known, beyond the interim states above.
+- **Model:** this session reports Fable 5.2; the build is Opus work by his standing instruction, and he was told
+  so before his word (entry 1417). No design question has arisen that needs Fable.
+- Next: slice 4 (the loader of the reports), after its reading: S4 of the integrated design again beside the
+  reporting code (the inventory, currency, pending, failure), and paper A 7.2A.
+- Next numbers: EX_334 (Claude's); entry 1424; RAT-194; task T053.
