@@ -30419,3 +30419,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the plan's table up to date, so that another chat can go on from H-1 v129.
 - **Model:** the build is on Opus 5.6.
 - Next numbers: EX_334 (Claude's); entry 1414; RAT-194; task T053.
+
+## 1414. R-052 stage 4, slice 1: the reader of the two lists, built with its tests (24 Dec 2026)
+
+- **`a_p_r_i_r_DEV/deploy/db_lists.py`, new (commit `9e06e23e`):** the one reader of `DB_INSTALL_PROJECT.ini` and
+  `DB_INSTALL_OWNER.ini` (the ratified delivery paper, section 3.2). It reads a list, refuses each entry the design
+  refuses (a wildcard; an absolute path; one that climbs out of `DB` or is `DB` itself; a name Windows keeps for a
+  device, does not allow or treats ambiguously; a database; a cache file; the owner's list itself; an entry again
+  apart from case), resolves a folder entry to every file under it and a file entry to that one file, passes over
+  databases, Python's caches and files still being written, never follows a link or a junction, and finds where
+  the owner's list overlaps the project's. A list at fault resolves to no file at all. The owner's list absent or
+  empty is a selection of none; the project's absent is a fault. It changes nothing on disk. Nothing uses it yet.
+- **`a_p_r_i_r_DEV/tests/test_research_db_lists.py`, new:** 20 tests on invented trees, each named for its rule.
+- **Executed, in the cloud (Linux, Python 3.13):** the 20 tests, OK; pyflakes clean on both files; the file-form
+  check of both (inside the tests); and **16 planted faults, each caught**
+  (`exchange/CLAUDE_WEB_TOOLS/r052_build/plant_db_lists_faults.py` and its output). The whole suite was not run:
+  the slice adds two files and changes none (the owner's direction on proportion).
+- **Coding practices met.** No shared file is changed; nothing under `src/`, `installer/` or the release tools, so
+  INFRA's approval and his releases are untouched.
+- **Two readings of the design made in the code, for the reviewer:** the owner's list may begin with the UTF-8
+  signature (it is his own file, outside the file-form rules; Notepad can add one) and the project's may not; and
+  "a file still being written" is taken as the installer's own unfinished name, `<name>.writing`.
+- **Not shown here:** anything on Windows (names compared without regard to case against a disk that does the
+  same; a junction; a device name). Those are for the runner's tasks.
+- **A slip in the commit itself:** the code was committed a step before this entry, because the command that wrote
+  the entry stopped at its own line-length check and the commit that followed it was not held back. Nothing was
+  lost; this entry is its record.
+- **Next:** slice 2, the definitions in full width.
+- Next numbers: EX_334 (Claude's); entry 1415; RAT-194; task T053.
