@@ -1,0 +1,30 @@
+HEAD 73b0ab95e49ec6dafede9c378d2f11a5168463c0 2026-12-24 01:01:45 +1030
+status ''
+SHA EQUAL     doc/HANDOVER/Claude_Primary_Handover_H1_v130.md
+SHA EQUAL     doc/HANDOVER/Claude_Primary_Handover_H1_v130_introductory_blurb.md
+SHA EQUAL     doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v139_20261224.md
+SHA EQUAL     doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v139_20261224_introductory_blurb.md
+SHA EQUAL     doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md
+SHA EQUAL     doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md
+variants 106 families 40 with I_AM_INSTALLABLE 106 with I_AM_RETIRED 0
+flag-like files seen: ['IN_PLACE_SINCE', 'I_AM_INSTALLABLE']
+decision log: last entry 1416 entries headed 1415 ends CRLF True
+  first 1 missing numbers [626, 1169] duplicated [1108]
+  last "Next numbers" line: - Next numbers: EX_334 (Claude's); entry 1417; RAT-194; task T053.
+continuity page Numbers line: Next: EX_334 (Claude's); entry 1416; RAT-194; task T053. The decision log's last entry is the authority.
+slice 1 commit files: ['9e06e23 R-052 stage 4, slice 1: the reader of the two DB install lists, with its tests (entry 1414)', '', ' a_p_r_i_r_DEV/deploy/db_lists.py                   | 301 +++++++++++++++++++++', ' a_p_r_i_r_DEV/tests/test_research_db_lists.py      | 260 ++++++++++++++++++', ' .../r052_build/plant_db_lists_faults.py            | 119 ++++++++', ' .../r052_build/plant_db_lists_faults_output.txt    |  18 ++', ' 4 files changed, 698 insertions(+)']
+exists a_p_r_i_r_DEV/deploy/db_lists.py
+exists a_p_r_i_r_DEV/tests/test_research_db_lists.py
+ABSENT a_p_r_i_r_DEV/DB
+exists a_p_r_i_r_DEV/Run_Studies.bat
+exists a_p_r_i_r_DEV/deploy/file_form.py
+exists exchange/CLAUDE_WEB_TOOLS/r052/model_sketch_v0_3_POWERBALL.sql
+exists exchange/CLAUDE_WEB_TOOLS/r052/model_sketch_v0_3_OZLOTTO.sql
+exists exchange/CLAUDE_WEB_TOOLS/r052/map_report_headings_v0_3.py
+exists exchange/CLAUDE_WEB_TOOLS/r052/sketch_reader_v0_3.py
+exists exchange/CLAUDE_WEB_TOOLS/r052_build/plant_db_lists_faults.py
+exists doc/draft_data_model_thoughts
+grep db_lists users: a_p_r_i_r_DEV/deploy/db_lists.py
+a_p_r_i_r_DEV/tests/test_research_db_lists.py
+newest H-2: ChatGPT_Reviewer_Handover_H2_v139_20261224.md
+newest H-1: Claude_Primary_Handover_H1_v130.md

@@ -30485,3 +30485,72 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   a small tool ... and then committed", with a test that fails if the committed file and the reports' columns
   differ), 5.3 (the two patterns of a measure), 5.4 (the dictionary's one source), 6 (the views).
 - Next numbers: EX_334 (Claude's); entry 1417; RAT-194; task T053.
+
+## 1417. A new Claude chat takes over from H-1 v130; the owner accepts, with the reviewer's adjustments (24 Dec)
+
+- **A new Claude web chat was started by the owner from H-1 v130's blurb (24 December, 07:36).** Its first reply said
+  what it had read in full, in part and not at all; what it had checked by tool; the state as it understood it; what
+  is and is not authorised; the next deliverable, slice 2; and six points unclear or inconsistent. It designed, built
+  and committed nothing.
+- **Checked by tool, reading only** (the script and what it printed: `exchange/CLAUDE_WEB_TOOLS/takeover_h1v130/`):
+  `main` at `73b0ab95`, nothing uncommitted; six SHA-256 values equal to the recorded ones (H-1 v130 and its blurb,
+  H-2 v139 and its blurb, both ratified R-052 papers v0.8); DEV's source holds 106 variants in 40 families, every one
+  flagged installable, none retired; the log's last entry is 1416 (numbers 626 and 1169 have no heading of the usual
+  form and 1108 has two: left as they are); slice 1's commit `9e06e23e` adds four files and changes none, and nothing
+  else uses the reader. **Executed in the cloud** (Linux, Python 3.13): slice 1's 20 tests, OK. **Read, not
+  executed:** in `installer/layout.py`, the `deploy/` folder is in none of the five fingerprints that INFRA's approval
+  vouches for, so slices 1 to 5 leave the owner's releases working, as the build plan says.
+- **The reviewer's assessment, relayed by the owner at 07:52** (given in the chat, not committed by the reviewer; kept
+  word for word in `exchange/Owner_Relayed_ChatGPT_H1_v130_Takeover_Assessment_20261224.md`): ACCEPT THE TAKEOVER,
+  with adjustments.
+  - Authority: the whole of stage 4 on Opus through slices 2 to 7, no GO between slices; its own reviews at the
+    planned boundaries (after slices 2, 4, 5 and 6, and the whole before any trial) are review opportunities, not
+    conditions of going on; the owner is told before the installer change, without waiting for an acknowledgement; a
+    design question stays a design question: recorded, flagged for Fable and the owner, unaffected work going on.
+  - **Reading before the first line of slice 2:** both ratified papers in full, with their lists of differences,
+    examples, qualifications and tests (A 12, B 13); its four reviews that hold stage 4 notes; the file-form standard
+    in full with its UTF-8 amendment; DEV's README; the integrated design's frame v0.9 r2 and S4; entry 1416 again,
+    beside the sketch, the mapping tool and the reporting part's column functions and writers ("a report column's
+    declared kind alone may not establish everything required for its database representation").
+  - **The rest of H-1 section 0's reading, progressively:** before slice 3, S1, S2, S3, S5 and the relevant parts of
+    S6 of the integrated design, beside their code; before slice 4, S4 again beside the reporting code (the inventory,
+    what is current, pending and failed); before slice 5, the settings, command, lock, backup and operating provisions
+    that apply; before slice 6, the rest of the integrated design (S7 and S8, the amendments, the requirements
+    baseline) and the manual's sections 10 and 11; entries 956 to 1114 as their subjects arise (159 headings and six
+    entries read so far); the research papers of H-1 section 0 item 8 when research resumes; any other source before
+    work that rests on it. Deferred reading is carried forward by name and never shown as done.
+  - Evidence and records: the takeover check committed under the evidence rule; static reading, cloud tests, native
+    Windows tests and operational evidence kept apart in every record; stale factual lines put right, each document
+    under its own authority; the numbering oddities and the owner's two SQLite example files left alone; H-1 refreshed
+    at sensible milestones.
+  - Its standing caution, as reminders and not in place of the ratified papers: nothing narrowed, dropped or reread by
+    accident at the build (the approval of DB's own apart from INFRA; the owner's freedom in his `DB` working area;
+    the two lists and his replacement and copy rules; the archive of predecessors, the check SQL with it; the whole
+    ratified coverage; one database for each game with his research in it; portability, memory and saving with the 75%
+    limit; no forecast made again by a DB-only change); and, equally, no new approvals, registers, restrictions or
+    machinery.
+- **Claude's reading of it:** agreed in full; nothing in it is over-engineered and it adds no approval step. Claude
+  withdrew its own proposal to wait for the owner's acknowledgement before slice 6's commit: his words were "tell me",
+  and the wait was a stop he had not asked for. Claude said that a recommendation relayed without his own words is not
+  yet his decision, and asked for his word.
+- **THE OWNER (07:57), in his words:** "i approve reviewer's recommendations/adjustments to you particularly the
+  reading instructions, on the basis that doing so will lead to a better quality outcome for this project. go to "On
+  your word" steps, noting that I will soon be out for several hours." **So: the takeover is accepted; the reading
+  order of H-1 section 0 is adjusted as above; the GO of entry 1413 stands as it was and is not asked for again.** No
+  install, release, trial or run in a tree of his is authorised.
+- **Said to him about slice 6, for when it comes:** once the installer's files change on `main` and he pulls,
+  `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running it approves the installer
+  change for release; so the reviewer's reading of slice 6 is best in hand before INFRA is flagged. His to weigh; no
+  stop is added.
+- **Stale lines put right with this entry** (facts overtaken by later entries; no decision changed): the continuity
+  page (a new first bullet; the header; the Powerball 1596 bullet; "The system"; three cells of its table; its
+  numbers); reminder R-052's last sentence; the roadmap's Status cells of stages 6 and 8, which Claude keeps under
+  RAT-77 (read whole first); and the build plan gains section 5, a table of where each slice stands, with the reading
+  that goes with each slice.
+- **Not changed, and why:** H-1 v130 is ratified as committed; its section 9 numbers (it was written at entry 1415),
+  section 5's state of the results and section 0 item 2's "all 104" are for H-1 v131. The manual's "five helper BATs"
+  (there are six) and the rulebook's QA on `T:` wait for slice 7 and the rulebook's next version, as recorded before.
+- **Model:** this chat's session reports Fable 5.2. Claude recommended Opus for the reading and the build (in both
+  replies before his word) and cannot see whether he switched.
+- **Next:** the reading named for before slice 2, in full; then slice 2, the definitions.
+- Next numbers: EX_334 (Claude's); entry 1418; RAT-194; task T053.

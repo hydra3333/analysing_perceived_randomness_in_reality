@@ -1306,8 +1306,10 @@ done; stage 3's two design papers reached v0.5 and the reviewer's PASS (entry 14
 on installing, releasing and copying; both papers to v0.6 and v0.7 and the reviewer's PASS. **24 December 2026:
 RAT-193 (entry 1411): the design is ratified, with his formal decision on the installer change; stage 3 is done;
 the ratified papers are `doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md` and
-`doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md`. Next: stage 4, the build and its review, on
-his separate GO.** Status: OPEN.
+`doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md`. Next: stage 4, the build and its review, on his separate GO.** **His GO for stage 4, "large code only" (entry 1413):
+the build is under way by `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`, whose section 5 says where each of
+its seven slices stands; slice 1 built (entry 1414); a new Claude chat took over at entry 1417 and goes on with slice
+2. No install, release, trial or run in a tree is authorised.** Status: OPEN.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.
 

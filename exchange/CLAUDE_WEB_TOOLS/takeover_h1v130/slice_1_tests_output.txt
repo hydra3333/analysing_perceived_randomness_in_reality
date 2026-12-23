@@ -1,0 +1,11 @@
+Slice 1's tests, run again by the chat that took over (cloud, Linux; nothing written in the repository).
+In a_p_r_i_r_DEV, with Python 3.13.18:
+PYTHONPATH=src:src/methods:tests:deploy:. python3 -B -m unittest discover -s tests -p "test_research_db_lists.py"
+
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.050s
+
+OK
+
+exit code 0

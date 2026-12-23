@@ -78,4 +78,26 @@ release or run in any tree.**
 - **Stage 5, the trial in DEV, is his command and needs his separate word.** Nothing here runs anything in a tree of
   his.
 
+## 5. Where each slice stands (kept up to date by each chat; added at entry 1417)
+
+| Slice | State | Entry | Code commit |
+|---|---|---|---|
+| 1 the reader of the two lists | BUILT: 20 tests OK, 16 planted faults caught; cloud only | 1414 | `9e06e23e` |
+| 2 the definitions | NEXT | | |
+| 3 the loader, science | not begun | | |
+| 4 the loader, reports | not begun | | |
+| 5 working in it | not begun | | |
+| 6 delivery (the owner is told first) | not begun | | |
+| 7 the documents | not begun | | |
+
+- **Read by the reviewer:** nothing of stage 4 yet. **Run on Windows:** nothing of stage 4 yet. **Design questions
+  raised by the build:** none yet.
+- **The reading that goes with each slice** (the reviewer's adjustment of H-1 section 0, approved by the owner, entry
+  1417): before slice 3, S1, S2, S3, S5 and the relevant parts of S6 of the integrated design, beside their code;
+  before slice 4, S4 again beside the reporting code (the inventory, what is current, pending and failed); before
+  slice 5, the settings, command, lock, backup and operating provisions that apply; before slice 6, the rest of the
+  integrated design (S7 and S8, the amendments, the requirements baseline) and the manual's sections 10 and 11;
+  entries 956 to 1114 as their subjects arise (159 headings and six entries read so far); the research papers of H-1
+  section 0 item 8 when research resumes; any other source before work that rests on it.
+
 END.

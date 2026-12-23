@@ -10,14 +10,30 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 01:01 (entries 1116 to 1416: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 08:01 (entries 1116 to 1417: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
-over from H-1 v107 at entry 1181).
+over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## For the owner: NOW
 
-- **Now (entry 1211, RAT-179): the R-040 programme.** R-040 is done (turns 1 to 3, entries 1205 to 1210) and you
+- **Now (entry 1417, 24 December): a new Claude chat has taken over from H-1 v130, accepted by you at 07:57 with the
+  reviewer's adjustments** (`exchange/Owner_Relayed_ChatGPT_H1_v130_Takeover_Assessment_20261224.md`). **R-052 stage 4
+  goes on under your GO of entry 1413, with no further GO between slices:** slice 1 of 7 is built; slice 2, the
+  definitions, is next; where each slice stands is in section 5 of
+  `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You are told before slice 6's installer commit, without a
+  wait: once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
+  that approves the installer change for release. A design question the build raises is recorded and flagged for Fable
+  and for you, and the work it does not affect goes on. No install, release, trial or run in a tree of yours is
+  authorised. **The reading order of H-1 section 0 is adjusted, as you approved. Still owed, and not to be shown as
+  done:** before slice 3, S1, S2, S3, S5 and the relevant parts of S6 of the integrated design, beside their code;
+  before slice 4, S4 again beside the reporting code (the inventory, what is current, pending and failed); before
+  slice 5, the settings, command, lock, backup and operating provisions that apply; before slice 6, the rest of the
+  integrated design (S7 and S8, the amendments, the requirements baseline) and the manual's sections 10 and 11;
+  entries 956 to 1114 as their subjects arise (159 headings and six entries read so far); the research papers of H-1
+  section 0 item 8 when research resumes; any other source before work that rests on it. The long bullet below is the
+  history to entry 1416.
+- **Before (entry 1211 on): the R-040 programme.** R-040 is done (turns 1 to 3, entries 1205 to 1210) and you
   adopted its joint ordered list of nine new hypotheses, to be worked through one at a time ahead of the earlier
   selections, each step on its own GO (`exchange/OWNER_REMINDERS.md`, R-044, holds the list and where it stands):
   1 avalanche susceptibility; 2 time's arrow; 3 the fortunes of simple predictors; 4 reflection memory; 5 record
@@ -239,8 +255,8 @@ over from H-1 v107 at entry 1181).
   **Repulsive clocks kept as a future lead (R-042),** for the priorities reconsideration after R-040.
 - **R-043 is done** (entry 1216): the manual's Appendix B and DEV's README give 90 methods in 34 families, and
   went out with `RELEASE_3900X_20261216_104146`.
-- **Powerball 1596 (Thursday):** after each PROD's ordinary run, "100 methods in the tree", and the first prevailing
-  OV-1 line of Powerball should read the same on both PCs (the same check as Oz Lotto 1713's, which agreed).
+- **Powerball 1596: done.** The two PRODs agree (entry 1343: 106 methods in each, and the same OV-1 values for both
+  games), so that check is no longer owed.
 - **Your sequence of 15 December (entry 1179):** 1. E_73 (done); 2. E_40 (done); 3. R-040 (done); 4. priorities
   reconsidered (with R-042): waits behind the R-040 programme unless you call it. E_62 stays unselected; every other
   candidate retained. Your preference (entry 1174): imaginative, far-out hypotheses, rigorously tested.
@@ -248,12 +264,12 @@ over from H-1 v107 at entry 1181).
   (1171, 1173), with your helper BATs (`exchange/OWNER_SCRIPTS/`, R-039 done).
 - **The system:** DEV (`E:\...\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`), QA (`G:\a_p_r_i_r_QA`) and
   PROD (`G:\a_p_r_i_r_PROD`) on the 3900X, backups in `T:\a_p_r_i_r_backups\<TREE>`; the i5-4670's PROD
-  (`E:\a_p_r_i_r\a_p_r_i_r_PROD`, PC name I4670, made by a copy, entry 1156). QA and both PRODs run
-  the release of 16 December 18:30 (E_056; its name not seen; engine `1aa985112c27` unchanged), Python 3.15.3;
-  **all four trees hold 100 methods in 37 families** (E_076's release, entry 1254: on the owner's word, no log
-  seen; E_056's, entry 1239, likewise);
-  results through Powerball 1595 and Oz Lotto 1713. The operations manual is edition 4
-  (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`; with a guide to the helper BATs before section 1; Appendix B at 93).
+  (`E:\a_p_r_i_r\a_p_r_i_r_PROD`, PC name I4670, made by a copy, entry 1156).
+  QA and both PRODs run `RELEASE_3900X_20261221_221916` (RAT-191: E_029 and E_030; entries 1340 and 1343), Python
+  3.15.3; **all four trees hold 106 methods in 40 families**; results through Powerball 1596 and Oz Lotto 1714 in
+  DEV and the 3900X PROD when last looked at (entries 1377 and 1378; QA and the i5's PROD not looked at since).
+  The operations manual is edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`; with a guide to the helper BATs before
+  section 1; Appendix B at 106).
 - **Your PC:** nothing is in progress and nothing is authorised. After each draw, each PROD's `Run_Research.bat` as
   usual (QA's and DEV's when you wish).
 - **The design in force:** the one integrated design, RAT-163, amended by RAT-164 to RAT-171 (the index
@@ -273,9 +289,9 @@ over from H-1 v107 at entry 1181).
 
 | What | Where it is kept |
 |---|---|
-| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (104 methods in 38 families after 17 December; E_73, E_40 and R-040 done; the R-040 programme, R-044, closed at entry 1274: five ideas built (E_74, E_75, E_56, E_76, E_77), five parked; the priorities reconsideration called at entry 1275)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
+| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (106 methods in 40 families after 21 December; E_73, E_40 and R-040 done; the R-040 programme, R-044, closed at entry 1274: five ideas built (E_74, E_75, E_56, E_76, E_77), five parked; the priorities decided, RAT-187: A, E_68's study, and B, the exit order, both done; R-052, the results database, designed (RAT-193) and being built, entries 1413 to 1417)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
 | Stage 6's discussions: future method priorities (the draft `doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md`, read only now); the two AIs' roles and a reversal trial (entry 292; the reviewer's new-method workflow of 30 November); minimal coding-practice improvements (entry 299) | `exchange/OWNER_REMINDERS.md`; the roadmap's stage 6; H-1 v98 section 8 |
-| **Chosen (entry 1179): E_73 then E_40** (both released 15 December; notes: `exchange/Claude_E73_E40_Selection_Notes_20261215.md`), then R-040 (done; its programme R-044 is worked ahead of these, entry 1211). The research candidates kept for later (E_62 with its link to E_73, E_66, E_69, E_64, E_43, E_25, E_49, E_36, E_39, E_37's shortlist items 4 and 5, E_20's long-lag form, E_34, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127, not built; its forward-test start is past) | H-1 v98 section 8 and Appendix H, section H8 |
+| **Chosen (entry 1179): E_73 then E_40** (both released 15 December; notes: `exchange/Claude_E73_E40_Selection_Notes_20261215.md`), then R-040 (done; its programme R-044 is worked ahead of these, entry 1211). The research candidates kept for later (E_62 with its link to E_73, E_66, E_69, E_64, E_43, E_25, E_49, E_36, E_39, E_37's shortlist items 4 and 5, E_20's long-lag form, E_34, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127: built, and run in every tree after each clean job, RAT-188 to RAT-190; its forward test open) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
 | Every new method is made from the method template (RAT-102) | `a_p_r_i_r_DEV/method_template/README.md` |
 | **Released on 14 December:** E_011, E_033 (with RAT-174), E_037 (entry 1143); E_013, E_035, E_072 (1154); E_027 (1171, 1173); `RELEASE_3900X_20261214_184742`; all four trees then at 83 methods (97 since 16 December, entry 1239) | decision log entries 1139 to 1173 |
@@ -285,7 +301,7 @@ over from H-1 v107 at entry 1181).
 | Reporting deferred, definitions kept in R3: MR2, MR3, MR9, MR13, MR15, MR12's Powerball form, MR6 and MR14 (these need stored probability vectors: one rebuild); any addition passes the value principle of RAT-105 section 2 | `doc/Predictive_Randomness_Reporting_Phase_3_Amendment_v0_2.md`; R3 v0.5 section 17 |
 | Reporting postponed, optional: P2-S5 the charts; the Worth inspecting sheet; the tan pointers; blue's second condition; the 5, 10 and 15 counts | the roadmap's stage 1 |
 | **R-035, the consolidation and gap review, MANDATORY, POSTPONED by the owner (entry 1114)** | `exchange/OWNER_REMINDERS.md` R-035 |
-| R-038 (the manual's Appendix B to 81 variants, README, example settings) DONE (entry 1154); R-039 (the owner's helper BATs) DONE (1171); R-040 cross-disciplinary hypothesis discovery DONE (entry 1210); R-041 small manual edits DONE (released 15 December); R-043 (Appendix B to 90) DONE (1216); E_075's manual lines released (1229); **R-044 the R-040 programme, OPEN (ideas 1 and 2 done)**; R-042 repulsive clocks, a lead | `exchange/OWNER_REMINDERS.md` |
+| R-038 (the manual's Appendix B to 81 variants, README, example settings) DONE (entry 1154); R-039 (the owner's helper BATs) DONE (1171); R-040 cross-disciplinary hypothesis discovery DONE (entry 1210); R-041 small manual edits DONE (released 15 December); R-043 (Appendix B to 90) DONE (1216); E_075's manual lines released (1229); **R-044 the R-040 programme, CLOSED (entry 1274: five ideas built, five parked)**; R-042 repulsive clocks, a lead | `exchange/OWNER_REMINDERS.md` |
 | **Contingency arrangements for the AIs' roles** (entry 875): normal; A, Claude near its limit, roles swap; B, Claude exhausted, two ChatGPT conversations; no transition authorised | `exchange/OWNER_REMINDERS.md` R-037; every handover |
 | The owner's other reminders: R-001 (Methods A and B: E_17, E_45, both installed), R-002 (NL-means last), R-006 (performance, at the end), R-014 (a KISS review, when he asks), R-031 (do the WORST tracks lean ahead?), R-032 (workbooks named with their time; parked) | `exchange/OWNER_REMINDERS.md` |
 | Small items for the next edit of each place (none changes behaviour): the manual's header status and its note on QA and PROD; (the manual's items are done); the install plan's repeated list; the runner's rulebook placing QA on `T:`; two old `environment_*.txt` records in `transitory_data`; entry 1108 written twice | H-1 v98 section 6 |
@@ -345,4 +361,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1416; RAT-194; task T053. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1418; RAT-194; task T053. The decision log's last entry is the authority.
