@@ -30333,3 +30333,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** that confirmation; then his ratification of the two papers together, with his formal decision on the
   installer change. H-1 v129 at his ratification.
 - Next numbers: EX_334 (Claude's); entry 1410; RAT-193; task T053. Nothing is authorised.
+
+## 1410. R-052 stage 3: the reviewer's PASS on both v0.7 papers; the ratification put to the owner (24 Dec 2026)
+
+- **`exchange/ChatGPT_R052_Stage_3_v0_7_Confirmation_20261224.md` (`ff1cb2f5`; its summary relayed by the owner at
+  00:41): "PASS for joint ratification".** Both interactions of `b714ef7e` are closed at design level. It supports
+  the owner's four directions, the eight recommendations (N1, N2, N3 (a), P1 to P5; P6 withdrawn) and the shared
+  installer changes of paper B's 6.5, `installer/copying.py` included. No further reviewer turn is needed before he
+  decides. It is no ratification and no build GO, and it reads his words of 00:33 as support for the intent, not
+  as ratification. Read by Claude in full.
+  **H-2 v139** is published (`ab83c2ae`, `3e988f5d`): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v139_20261224.md`,
+  SHA-256 `c8f87a1f73b0acdcfdd4bf19ba3a9b8d4a50b39c308a38a0512f3389cd52f5de`;
+  its blurb, SHA-256 `1a365dd486d82b51bbb1141f68b8684233617b18c34318cfc96a83bf73a0dc12`.
+- **Two wording points, which Claude accepts; they go into the ratified text, with no change of design:**
+  - **paper B, section 9:** "the target keeps its project set" is subject to a file of his that actually arrives
+    over a project path in the same copy; both effects are then said in the one box; "not named" of a skipped file
+    means not named in his section; where a member of the set is missing and its path cannot be told, the box says
+    the set is incomplete and guesses no name; the combined case is a stage 4 test;
+  - **paper A, N3:** "that run and every later one would leave them" becomes "ordinary runs can leave them while
+    all three remain and nothing else makes them again".
+- **Its advice on presenting P3 is taken:** the takeover's consequence is said with it.
+- **The ratification is put to the owner** (four decisions: the two papers with the eight points; the change to
+  shared software, the installer; the runner's four rulebook lines; the two roadmap lines), each with a
+  recommendation. Ratifying starts no build.
+- Next numbers: EX_334 (Claude's); entry 1411; RAT-193; task T053. Nothing is authorised.

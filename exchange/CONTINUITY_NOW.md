@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 00:35 (entries 1116 to 1409: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 00:41 (entries 1116 to 1410: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -213,8 +213,11 @@ over from H-1 v107 at entry 1181).
   FIRST (entry 1409): what is in the release goes into the target, and the housekeeping follows. BOTH PAPERS ARE
   NOW AT v0.7 (the same names with `v0_7_20261224`), with
   `exchange/Claude_R052_Stage_3_Response_To_v0_6_Check_20261224.md`, whose section 3 has the eight examples. The
-  paste for the reviewer's confirmation is given to you. NEXT: that confirmation; then your ratification of the two
-  papers together, with your formal decision on the installer change. H-1 v129 at your ratification.**
+  paste for the reviewer's confirmation was given to you. THE REVIEWER'S PASS ON BOTH v0.7 PAPERS IS IN (entry 1410;
+  `exchange/ChatGPT_R052_Stage_3_v0_7_Confirmation_20261224.md`), with two wording points for the ratified text.
+  THE RATIFICATION IS PUT TO YOU: the two papers with the eight points; your formal decision on the installer
+  change; the runner's four rulebook lines; the two roadmap lines. Ratifying starts no build. H-1 v129 at your
+  ratification.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
@@ -294,18 +297,18 @@ over from H-1 v107 at entry 1181).
   (SHA-256 `56893a0308d8be242ddf9f2d88a26b7c821b3927158407cb2553551db40436d0`) and its blurb beside it
   (SHA-256 `afbb2c3c0a591f28ab67a837c796a42e14e14e9eed3dc6d20017442b3c6ace79`).
   H-1 v127 (entry 1399) and earlier are history.
-- **For the reviewer: H-2 v137, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1404; commits `737034ae`, `1f749125`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v137_20261223.md`
-  (SHA-256 `67476c5839f849e5c4f31c4338533034c84c0bb1c9804f6e8d3ad34808a1022e`) and its blurb beside it
-  (SHA-256 `2ba965291d9bb3130fea0f659c63170c61b9da7b7982a1c8612ad9b261b12305`). H-2 v136 and earlier
+- **For the reviewer: H-2 v139, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1410; commits `ab83c2ae`, `3e988f5d`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v139_20261224.md`
+  (SHA-256 `c8f87a1f73b0acdcfdd4bf19ba3a9b8d4a50b39c308a38a0512f3389cd52f5de`) and its blurb beside it
+  (SHA-256 `1a365dd486d82b51bbb1141f68b8684233617b18c34318cfc96a83bf73a0dc12`). H-2 v138 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v137 at this writing; the present chat took over on 21 December).
+- A ChatGPT chat working from its own H-2 (v139 at this writing; the present chat took over on 21 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,

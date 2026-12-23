@@ -807,8 +807,9 @@ takes over a project path with no project set in the release leaves that tree wi
 copy a skipped file could also be one the project no longer supplies. Both held. The owner's word: "whatever is in
 the release (if "safe: to do) goes into the target and whatever admin needs to happen does happen". Both papers
 are at v0.7, the same names with `v0_7_20261224`, with
-`exchange/Claude_R052_Stage_3_Response_To_v0_6_Check_20261224.md`. **Next: the reviewer's confirmation; then his
-ratification of the two together, with his formal decision on the installer change.**
+`exchange/Claude_R052_Stage_3_Response_To_v0_6_Check_20261224.md`. **The reviewer's PASS on both v0.7 papers (`ff1cb2f5`, entry 1410),** with
+two wording points for the ratified text. **Next: his ratification of the two together, with his formal decision on
+the installer change.**
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -903,3 +904,4 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
   at v0.6 (entry 1406).
 - 24 December 2026, 00:31: the reviewer's check of v0.6, CONDITIONAL PASS, two interactions in paper B (entry 1408).
 - 24 December 2026, 00:35: the owner's word on a takeover; both papers at v0.7 (entry 1409).
+- 24 December 2026, 00:41: the reviewer's PASS on both v0.7 papers; the ratification put to the owner (entry 1410).
