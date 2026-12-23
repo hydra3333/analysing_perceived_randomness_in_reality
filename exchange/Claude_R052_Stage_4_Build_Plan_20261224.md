@@ -84,7 +84,7 @@ release or run in any tree.**
 |---|---|---|---|
 | 1 the reader of the two lists | BUILT: 20 tests OK, 16 planted faults caught; cloud only | 1414 | `9e06e23e` |
 | 2 the definitions | BUILT: both definitions (version 4), 25 check queries, the dictionary source, the rule, the readers, DEV's tool; 38 tests OK, 72 planted faults caught; cloud only. For the reviewer: `exchange/Claude_R052_Stage_4_Slice_2_For_Review_20261224.md` | 1418, 1419 | `31c6b224`, `7994ebd6` |
-| 3 the loader, science | NEXT, after its reading | | |
+| 3 the loader, science | IN PART. BUILT: the roster and the acceptance of a game; 17 tests OK, 16 planted faults caught; cloud only. NEXT: the source files read into rows, then the writing of the database. Reading notes: `exchange/Claude_R052_Stage_4_Slice_3_Reading_Notes_20261224.md` | 1420 | `f0f780f8` |
 | 4 the loader, reports | not begun | | |
 | 5 working in it | not begun | | |
 | 6 delivery (the owner is told first) | not begun | | |

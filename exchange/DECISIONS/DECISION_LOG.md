@@ -30664,3 +30664,50 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reading that goes with slice 3 (S1, S2, S3, S5 and the relevant parts of S6 of the integrated
   design, beside their code), then slice 3, the loader of the science.
 - Next numbers: EX_334 (Claude's); entry 1420; RAT-194; task T053.
+
+## 1420. R-052 stage 4, slice 3, first part: the roster and the acceptance of a game's science (24 Dec 2026)
+
+- **The reading that goes with slice 3, so far:** S3 (the research job) and S5 (retire and reinstate) of the
+  integrated design, whole; the coverage paper's sections 2.0 to 2.6 and 6; paper A 7.1 and 7.2 again; and, beside
+  their code, the readers this part rests on. What was learned is kept in
+  `exchange/Claude_R052_Stage_4_Slice_3_Reading_Notes_20261224.md` (commit `5ab1a5ca`), with the form of every file
+  a loader reads as the job writes it. **Still owed, and not shown as done:** S1, S2 and the relevant parts of S6,
+  before the parts that rest on them (the ledger's rows; the command's start, the lock and the settings).
+- **Built (commit `f0f780f8`), in `a_p_r_i_r_DEV`, both new:**
+  - `DB/system/db_acceptance.py`. **The roster** (paper A 7.1 step 3), made by the loader itself before any
+    reviewed reader is used: included is each variant whose software is in the tree, which supports the game and
+    has no retirement file; left out and named are a retired variant (in both games, whatever draws its file
+    names), a variant that does not support the game, and stored results with no software; a method folder that
+    fails its checks, a retirement file that cannot be read and, in a QA or a PROD, software that is not what the
+    installed record says are faults, never omissions. **Acceptance** (step 2; the coverage paper's section 6):
+    the stored science read and checked by the reporting part's own reader (the results against their ledger, the
+    engine, every method's lists, the science identity against the files); the identity's word on the prevailing
+    series read directly, since the identity's own comparison leaves it out; and the job log judged at the
+    accepted last draw N: the latest entry that covers the game must give it one ending, `<GAME>: finished. Results
+    on file through draw N;`, and record no failure that bears on it. Reports that were not made are set aside and
+    shown (choice 7); a failed backup after the job is only shown. It reads, and changes nothing.
+  - `tests/test_research_db_acceptance.py`: 17 tests on invented trees made by the engine's own fixtures and worked
+    by the real research job, without the updater; each refusal is shown by planting the fault it must find.
+- **Executed, in the cloud only** (`exchange/CLAUDE_WEB_TOOLS/r052_build/`): `run_slice_3_checks.py`, 9 checks, each
+  ended 0 (pyflakes; the tests 17, 26, 12 and 20, all OK; the form checker over 757 files); and
+  `plant_db_acceptance_faults.py`, **16 planted faults, each caught**. The whole suite was not run (assessed: new
+  files only).
+- **Coding practices met.** No existing file of the living system is changed.
+- **Readings made in this part, for the reviewer:**
+  1. **Only the latest entry of the job log that names the game is read** ("an earlier success never excuses a
+     later attempt"); a later job for the other game alone changes nothing for this one.
+  2. **Anything in that entry that names no game refuses the game:** a folder refused at discovery (the design's
+     own case), and also the ending a job writes when its worker processes failed. The second is Claude's reading
+     of "anything unclear stops the load": a game that had already finished in that job is refused too, and the
+     remedy is to run the job again.
+  3. **A job log with a line that is not a whole record is not clear evidence** and refuses both games.
+  4. **An unreadable `IN_PLACE_SINCE` is not a fault** (the engine reads it as "not known", and paper A 7.2 says E
+     is then "not known"); an unreadable retirement file is.
+  5. **A tree that has never run a job** is refused by the reporting part's reader in its own words (the engine
+     marker is missing), not by a message of the loader's.
+- **Differences from what the owner decided or was shown:** none known.
+- **Not shown here:** anything on Windows; a QA or a PROD with a real installed record (the test shows only that one
+  without a record is refused).
+- **Next:** the second part of slice 3: every source file read whole into rows, each key of each line stored,
+  validated or left out by name; then the writing of the database, the checks and the name.
+- Next numbers: EX_334 (Claude's); entry 1421; RAT-194; task T053.
