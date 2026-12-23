@@ -1,0 +1,301 @@
+"""The one reader of the two lists that say which files of DEV's DB folder are installed in the other trees.
+
+What this file is for
+    The results database (R-052) lives in the DB folder of a tree, where the owner also keeps his own work. Two
+    short lists directly in DEV's DB folder say which of its files travel to the other trees: the project's list
+    (DB_INSTALL_PROJECT.ini) and the owner's own (DB_INSTALL_OWNER.ini). This file reads a list, refuses every
+    entry the design refuses, works out the files a list resolves to on disk, and says where the owner's list
+    overlaps the project's. It changes nothing on disk. A list at fault is never read as empty and never gives a
+    part of a set: the reading carries its faults, each in plain words, and the caller refuses on any of them.
+
+Which part of the specification it carries out
+    doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md (RAT-193), section 3.2: the two lists.
+
+Which of the project's own modules it uses
+    file_form (deploy/)     is_link: whether a path is a link, a junction or another reparse point, never followed
+
+What uses it
+    tests/test_research_db_lists.py. To come in stage 4: DEV's approval of DB and its release (deploy/), and the
+    build of a database in DEV, where there is no installed record to say which files are the project's.
+"""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+import file_form
+
+# The folder of a tree that holds the database facility and the owner's own work, from the tree root.
+DB_FOLDER = 'DB'
+# The two lists, directly in that folder. The project's is part of DB's approval and travels; the owner's stays.
+PROJECT_LIST = 'DB_INSTALL_PROJECT.ini'
+OWNER_LIST = 'DB_INSTALL_OWNER.ini'
+# The two sections a list may have, as written between square brackets; compared without regard to case.
+FOLDERS_SECTION = 'Folders'
+FILES_SECTION = 'Files'
+# The two kinds of entry: everything under a folder, to any depth; or one file.
+FOLDER, FILE = 'folder', 'file'
+# A line that begins with one of these is a comment and is passed over.
+COMMENT_STARTS = (';', '#')
+# The UTF-8 signature. The project's list is project text and may not begin with it (RAT-142); the owner's list
+# is his own file, which no file-form rule applies to, so one that Notepad put there is passed over.
+SIGNATURE = '\ufeff'
+# A database and SQLite's three companion files: never an entry and never part of a set, whichever list a
+# folder is on (a database holds draw values and his research, and is built in each tree, not delivered).
+DATABASE_ENDINGS = ('.sqlite', '.sqlite-journal', '.sqlite-wal', '.sqlite-shm')
+# Python's caches, likewise never part of a set.
+CACHE_FOLDER = '__pycache__'
+CACHE_ENDINGS = ('.pyc', '.pyo')
+# A file still being written: the name the installer gives a file while it copies it (installer/planner.py).
+UNFINISHED_ENDINGS = ('.writing',)
+# The names Windows keeps for devices, with or without an extension; a path with one cannot be relied on.
+WINDOWS_DEVICE_NAMES = frozenset(['CON', 'PRN', 'AUX', 'NUL'] + [f'COM{n}' for n in range(1, 10)]
+                                 + [f'LPT{n}' for n in range(1, 10)])
+# The characters Windows does not allow in a file's name. The asterisk and question mark are also the wildcards,
+# which no list may use; the colon is also how a drive is written.
+WINDOWS_FORBIDDEN_CHARACTERS = '<>:"|?*'
+# What the owner does about any fault of a list, said at the end of each one (the design's words).
+WHAT_TO_DO = 'Correct the list, or restore what it names, and run the command again.'
+
+
+@dataclass(frozen=True)
+class Entry:
+    """One entry of a list.  line_number: its line in the list, from 1.  kind: FOLDER or FILE.  written: as the
+    list has it, for example 'a\\b\\c.d.sql'.  path: from the DB folder with forward slashes, 'a/b/c.d.sql'."""
+    line_number: int
+    kind: str
+    written: str
+    path: str
+
+
+@dataclass(frozen=True)
+class Reading:
+    """What reading one list found.  list_name: PROJECT_LIST or OWNER_LIST.  present: whether the list is there.
+    entries: its sound entries, in the list's order.  files: the files they resolve to on disk, from the DB folder
+    with forward slashes, in order, each once; () if the list has any fault.  faults: each fault in plain words,
+    () if the list is sound. An absent owner's list is sound and resolves to no file: a selection of none."""
+    list_name: str
+    present: bool
+    entries: tuple
+    files: tuple
+    faults: tuple
+
+    @property
+    def sound(self) -> bool:
+        """True if the list has no fault. Only a sound reading's files may be used."""
+        return not self.faults
+
+
+def _fault(list_name: str, line_number: int | None, written: str | None, why: str) -> str:
+    """One fault in the project's form: what and where, why, and what to do. For example
+    'DB_INSTALL_OWNER.ini, line 4, "..\\x.sql": it climbs out of the DB folder. Correct the list, ...'."""
+    where = list_name + (f', line {line_number}' if line_number is not None else '')
+    where += f', "{written}"' if written is not None else ''
+    return f'{where}: {why}. {WHAT_TO_DO}'
+
+
+def never_carried(name: str) -> bool:
+    """Whether a file's name marks it as never part of a set: a database or one of SQLite's companions, one of
+    Python's cache files, or a file still being written. For example never_carried('DB_X.sqlite-wal') is True.
+    name: the file's own name, without its folders."""
+    return name.lower().endswith(DATABASE_ENDINGS + CACHE_ENDINGS + UNFINISHED_ENDINGS)
+
+
+def entry_path(written: str) -> tuple:
+    """Bring one entry to a path from the DB folder, or say why it is refused.
+
+    written: the entry as the list has it, with either slash; one slash at its end is allowed.
+    Returns (path, None), for example ('a/b/c.d.sql', None), or (None, why) for an entry the design refuses:
+    a wildcard; an absolute path; one that climbs out of DB or is DB itself; a name Windows keeps for a device,
+    does not allow or treats ambiguously; a database; a file never carried; the owner's list itself.
+    """
+    path = written.replace('\\', '/')
+    if '*' in path or '?' in path:
+        return None, 'it has a wildcard, and a list names each file or folder outright'
+    if path.startswith('/') or (len(path) > 1 and path[1] == ':'):
+        return None, 'it is an absolute path, and an entry is a path from the DB folder'
+    path = path[:-1] if path.endswith('/') else path
+    parts = path.split('/')
+    if path in ('', '.'):
+        return None, 'it is the DB folder itself, and a list names what is inside it'
+    for part in parts:
+        if part == '..':
+            return None, 'it climbs out of the DB folder'
+        if part in ('', '.'):
+            return None, 'it has an empty or a dot part, so the path it means is not plain'
+        if any(character in WINDOWS_FORBIDDEN_CHARACTERS or ord(character) < 32 for character in part):
+            return None, f'"{part}" has a character Windows does not allow in a name'
+        if part != part.rstrip(' .') or part != part.lstrip(' '):
+            return None, (f'"{part}" begins with a space, or ends with a space or a dot, which Windows treats '
+                          f'ambiguously')
+        if part.split('.')[0].upper() in WINDOWS_DEVICE_NAMES:
+            return None, f'"{part}" is a name Windows keeps for a device'
+    if parts[-1].lower().endswith(DATABASE_ENDINGS):
+        return None, 'it is a database or one of its companion files, and a database is never installed from a list'
+    if never_carried(parts[-1]):
+        return None, 'it is a cache file or a file still being written, which is never part of a set'
+    if path.lower() == OWNER_LIST.lower():
+        return None, 'it is the owner\'s list itself, which stays in DEV'
+    return path, None
+
+
+def parse_list(text: str, list_name: str) -> tuple:
+    """Read the lines of a list into entries.
+
+    text: the list's text.  list_name: for the messages.
+    Returns (entries, faults): for example ([Entry(2, 'folder', 'system', 'system'), ...], []). A fault is a line
+    before any section, a section that is neither Folders nor Files, a refused entry, or an entry that is another
+    again apart from case and slashes.
+    """
+    entries, faults, kind, seen = [], [], None, {}
+    for line_number, line in enumerate(text.splitlines(), 1):
+        written = line.strip()
+        if not written or written.startswith(COMMENT_STARTS):
+            continue
+        if written.startswith('[') and written.endswith(']'):
+            section = written[1:-1].strip().lower()
+            kind = {FOLDERS_SECTION.lower(): FOLDER, FILES_SECTION.lower(): FILE}.get(section)
+            if kind is None:
+                faults.append(_fault(list_name, line_number, written, f'a list has two sections, [{FOLDERS_SECTION}] '
+                                     f'and [{FILES_SECTION}], and this is neither'))
+            continue
+        if kind is None:
+            faults.append(_fault(list_name, line_number, written, f'it stands under no section, so it cannot be told '
+                                 f'whether it is a folder or a file; put it under [{FOLDERS_SECTION}] or '
+                                 f'[{FILES_SECTION}]'))
+            continue
+        path, why = entry_path(written)
+        if why:
+            faults.append(_fault(list_name, line_number, written, why))
+            continue
+        if path.lower() in seen:
+            faults.append(_fault(list_name, line_number, written, f'it is the entry of line {seen[path.lower()]} '
+                                 f'again (names are compared without regard to case)'))
+            continue
+        seen[path.lower()] = line_number
+        entries.append(Entry(line_number, kind, written, path))
+    return entries, faults
+
+
+def _link_on_the_way(db_folder: Path, path: str) -> str | None:
+    """The first part of a path from the DB folder that is a link or a junction, or None. For example 'a/b' if
+    DB/a/b is a junction and the entry is 'a/b/c.sql'. The DB folder itself is looked at too ('' is returned)."""
+    if file_form.is_link(db_folder):
+        return ''
+    parts = path.split('/')
+    for count in range(1, len(parts) + 1):
+        if file_form.is_link(db_folder.joinpath(*parts[:count])):
+            return '/'.join(parts[:count])
+    return None
+
+
+def files_of_entry(db_folder: Path, entry: Entry) -> tuple:
+    """The files one sound entry resolves to on disk now.
+
+    db_folder: the tree's DB folder.  entry: a file or a folder entry.
+    Returns (files, why): for example (['my_research_tools/a.py', 'my_research_tools/deep/b.sql'], None); a folder
+    with nothing to carry gives ([], None). Databases, Python's caches and files still being written under a
+    listed folder are passed over. (None, why) if the entry names what is not there, a folder where a file is
+    meant or the reverse, or passes through or holds a link or a junction.
+    """
+    linked = _link_on_the_way(db_folder, entry.path)
+    if linked is not None:
+        return None, f'"{linked or DB_FOLDER}" is a link or a junction, and a list is never followed through one'
+    place = db_folder.joinpath(*entry.path.split('/'))
+    if entry.kind == FILE:
+        if place.is_dir():
+            return None, f'it is under [{FILES_SECTION}] and is a folder; put it under [{FOLDERS_SECTION}]'
+        if not place.is_file():
+            return None, 'no such file is in the DB folder'
+        return [entry.path], None
+    if place.is_file():
+        return None, f'it is under [{FOLDERS_SECTION}] and is a file; put it under [{FILES_SECTION}]'
+    if not place.is_dir():
+        return None, 'no such folder is in the DB folder'
+    found = []
+    for current, folders, names in os.walk(place):
+        folders[:] = sorted(name for name in folders if name != CACHE_FOLDER)
+        relative = Path(current).relative_to(db_folder).as_posix()
+        for name in folders + sorted(names):
+            if file_form.is_link(Path(current) / name):
+                return None, f'"{relative}/{name}" is a link or a junction, and a list is never followed through one'
+        found += [f'{relative}/{name}' for name in sorted(names) if not never_carried(name)]
+    return found, None
+
+
+def read_list(db_folder: Path, list_name: str) -> Reading:
+    """Read one list and resolve it against the disk.
+
+    db_folder: the tree's DB folder.  list_name: PROJECT_LIST or OWNER_LIST.
+    Returns a Reading. The owner's list absent is a sound reading with no file (a selection of none); the
+    project's list absent is a fault. Any fault leaves files empty: a list is never resolved in part. For example
+    Reading('DB_INSTALL_OWNER.ini', True, (Entry(5, 'file', 'prize_analysis.py', 'prize_analysis.py'),),
+    ('prize_analysis.py',), ()).
+    """
+    db_folder, mine = Path(db_folder), list_name == OWNER_LIST
+    place = db_folder / list_name
+    if not place.is_file():
+        if mine:
+            return Reading(list_name, False, (), (), ())
+        return Reading(list_name, False, (), (), (_fault(list_name, None, None, f'the list is not in {db_folder}'),))
+    try:
+        text = place.read_bytes().decode('utf-8')
+    except (OSError, UnicodeDecodeError) as fault:
+        return Reading(list_name, True, (), (), (_fault(list_name, None, None, f'it cannot be read as UTF-8 text '
+                                                        f'({fault})'),))
+    if '\x00' in text or (text.startswith(SIGNATURE) and not mine):
+        return Reading(list_name, True, (), (), (_fault(list_name, None, None, 'it holds a NUL or begins with the '
+                                                        'UTF-8 signature, which no project text file may'),))
+    entries, faults = parse_list(text.removeprefix(SIGNATURE), list_name)
+    files, taken = [], set()
+    for entry in entries:
+        found, why = files_of_entry(db_folder, entry)
+        if why:
+            faults.append(_fault(list_name, entry.line_number, entry.written, why))
+            continue
+        for path in found:
+            if path.lower() not in taken:
+                taken.add(path.lower())
+                files.append(path)
+    if faults:
+        return Reading(list_name, True, tuple(entries), (), tuple(faults))
+    return Reading(list_name, True, tuple(entries), tuple(sorted(files, key=lambda path: (path.lower(), path))), ())
+
+
+def _covers(outer: Entry, inner_path: str) -> bool:
+    """Whether an entry is a path or, being a folder entry, holds it; names compared without regard to case.
+    For example a folder entry 'system' covers 'system/tools/sqlite3.exe' and 'SYSTEM'."""
+    outer_path, inner_path = outer.path.lower(), inner_path.lower()
+    return inner_path == outer_path or (outer.kind == FOLDER and inner_path.startswith(outer_path + '/'))
+
+
+def overlap_faults(owner_entries, project_entries) -> list:
+    """Where the owner's list overlaps the project's: an entry of his that is, lies inside or holds one of the
+    project's. Each is a fault of his list, in plain words; [] if the two are apart. For example his folder
+    entry 'examples' against the project's folder 'examples', or his file 'system/x.py' against it."""
+    faults = []
+    for mine in owner_entries:
+        for theirs in project_entries:
+            if _covers(theirs, mine.path) or _covers(mine, theirs.path):
+                faults.append(_fault(OWNER_LIST, mine.line_number, mine.written, f'it is, lies inside or holds '
+                                     f'"{theirs.written}" of the project\'s list ({PROJECT_LIST}, line '
+                                     f'{theirs.line_number}), and one path cannot be on both lists'))
+                break
+    return faults
+
+
+def read_both(tree_root: Path) -> tuple:
+    """Read the project's list and the owner's of a tree, the owner's also against the project's for overlap.
+
+    tree_root: the tree (DEV).
+    Returns (project, owner), two Readings. An overlap is a fault of the owner's reading, and empties its files.
+    The overlap is looked for among the entries that could be read of each list, so a fault of the project's list
+    is reported by the project's reading and not hidden by this.
+    """
+    db_folder = Path(tree_root) / DB_FOLDER
+    project, owner = read_list(db_folder, PROJECT_LIST), read_list(db_folder, OWNER_LIST)
+    overlaps = overlap_faults(owner.entries, project.entries)
+    if overlaps:
+        owner = Reading(owner.list_name, owner.present, owner.entries, (), owner.faults + tuple(overlaps))
+    return project, owner

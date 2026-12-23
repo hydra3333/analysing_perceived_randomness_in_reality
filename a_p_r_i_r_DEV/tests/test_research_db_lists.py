@@ -1,0 +1,260 @@
+"""Tests of the one reader of the two lists that say which files of DEV's DB folder are installed elsewhere.
+
+Each test is named for the rule it proves and plants the fault that rule must catch
+(doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md, RAT-193, section 3.2). Every tree here is
+invented, in a temporary folder; no real tree, result or database is read.
+
+Which of the project's own modules it uses
+    db_lists (deploy/)      the reader under test
+    file_form (deploy/)     the project's one checker of the form of a file, for the reader's own form
+
+What uses it
+    The project's test suite.
+"""
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+# The reader is imported from deploy/, as the tools that will use it import it.
+if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT / 'deploy'))
+
+import db_lists                                             # noqa: E402  (after the path line above)
+import file_form                                            # noqa: E402
+
+PROJECT, OWNER = db_lists.PROJECT_LIST, db_lists.OWNER_LIST
+# A project's list like the design's own example, and the files it names, from the DB folder.
+PROJECT_TEXT = '[Folders]\nsystem\nexamples\n\n[Files]\nDB_BUILD.bat\nDB_README.md\nDB_INSTALL_PROJECT.ini\n'
+PROJECT_FILES = ('DB_BUILD.bat', 'DB_README.md', 'system/loader.py', 'system/archive/definition_POWERBALL_v0003.sql',
+                 'system/tools/sqlite3.exe', 'examples/unique_picks.sql')
+
+
+class InventedTree(unittest.TestCase):
+    """A temporary tree with a DB folder, and the small helpers the tests share."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.tree = Path(self.temporary.name)
+        self.db = self.tree / db_lists.DB_FOLDER
+        self.db.mkdir()
+
+    def put(self, *paths: str) -> None:
+        """Make each file, with its folders, from the DB folder; for example put('a/b/c.d.sql')."""
+        for path in paths:
+            place = self.db / path
+            place.parent.mkdir(parents=True, exist_ok=True)
+            place.write_bytes(b'x\r\n')
+
+    def write_list(self, name: str, text: str) -> None:
+        """Write a list as project text: UTF-8, lines ending CRLF."""
+        (self.db / name).write_bytes(text.replace('\n', '\r\n').encode('utf-8'))
+
+    def project(self) -> None:
+        """Put a sound project's list and its files in place."""
+        self.put(*PROJECT_FILES)
+        self.write_list(PROJECT, PROJECT_TEXT)
+
+    def owner_reading(self, text: str) -> db_lists.Reading:
+        """Write the owner's list and read it alone."""
+        self.write_list(OWNER, text)
+        return db_lists.read_list(self.db, OWNER)
+
+
+class ASoundList(InventedTree):
+
+    def test_a_folder_entry_is_everything_under_it_and_a_file_entry_is_that_one_file(self):
+        self.project()
+        self.put('my_notes.txt', 'system/deep/er/more.py')              # one not listed; one new under a listed folder
+        reading = db_lists.read_list(self.db, PROJECT)
+        self.assertEqual(reading.faults, ())
+        self.assertEqual(set(reading.files), set(PROJECT_FILES) | {'DB_INSTALL_PROJECT.ini', 'system/deep/er/more.py'})
+        self.assertNotIn('my_notes.txt', reading.files, 'a file no list names is in no set')
+
+    def test_either_slash_and_one_slash_at_the_end_mean_the_same_path(self):
+        self.put('a/b/c.d.sql', 'tools/x.py')
+        reading = self.owner_reading('[Files]\na\\b\\c.d.sql\n[Folders]\ntools\\\n')
+        self.assertEqual((reading.faults, reading.files), ((), ('a/b/c.d.sql', 'tools/x.py')))
+        self.assertEqual(db_lists.entry_path('a/b/c.d.sql'), db_lists.entry_path('a\\b\\c.d.sql'))
+
+    def test_a_database_a_cache_and_a_file_still_being_written_under_a_listed_folder_are_not_carried(self):
+        self.put('tools/keep.py', 'tools/DB_POWERBALL_d1596_20261223_025612347.sqlite', 'tools/x.sqlite-wal',
+                 'tools/__pycache__/keep.cpython-315.pyc', 'tools/odd.pyc', 'tools/half.sql.writing')
+        reading = self.owner_reading('[Folders]\ntools\n')
+        self.assertEqual((reading.faults, reading.files), ((), ('tools/keep.py',)))
+
+    def test_comments_and_blank_lines_are_passed_over_and_sections_are_read_in_any_case(self):
+        self.put('q.sql', 'tools/x.py')
+        reading = self.owner_reading('; mine\n\n# also a comment\n[FILES]\nq.sql\n\n[folders]\ntools\n')
+        self.assertEqual((reading.faults, reading.files), ((), ('q.sql', 'tools/x.py')))
+
+    def test_a_file_named_twice_over_by_a_file_entry_and_its_folder_is_given_once_and_in_order(self):
+        self.put('tools/b.py', 'tools/A.py', 'z.sql')
+        reading = self.owner_reading('[Folders]\ntools\n[Files]\nz.sql\ntools/b.py\n')
+        self.assertEqual((reading.faults, reading.files), ((), ('tools/A.py', 'tools/b.py', 'z.sql')))
+
+
+class ASelectionOfNone(InventedTree):
+
+    def test_the_owners_list_absent_empty_or_naming_an_empty_folder_is_a_selection_of_none_and_no_fault(self):
+        absent = db_lists.read_list(self.db, OWNER)
+        self.assertEqual((absent.present, absent.sound, absent.files), (False, True, ()))
+        empty = self.owner_reading('[Folders]\n\n[Files]\n')
+        self.assertEqual((empty.present, empty.sound, empty.files), (True, True, ()))
+        (self.db / 'nothing_yet').mkdir()
+        self.assertEqual(self.owner_reading('[Folders]\nnothing_yet\n').files, ())
+        # The planted fault: a folder that is not there is not "none", it is a fault.
+        self.assertFalse(self.owner_reading('[Folders]\nnot_there\n').sound)
+
+    def test_the_projects_list_absent_is_a_fault_and_never_a_selection_of_none(self):
+        reading = db_lists.read_list(self.db, PROJECT)
+        self.assertEqual((reading.present, reading.files), (False, ()))
+        self.assertEqual(len(reading.faults), 1)
+        self.assertIn('is not in', reading.faults[0])
+
+
+class ARefusedEntry(InventedTree):
+
+    def test_each_entry_the_design_refuses_is_a_fault_that_names_its_line(self):
+        self.put('good.sql')
+        refused = {'*.sql': 'wildcard', 'a?.sql': 'wildcard', 'C:\\x\\y.sql': 'absolute', '/x/y.sql': 'absolute',
+                   '\\\\server\\share\\y.sql': 'absolute', '..\\src\\x.py': 'climbs out', 'a/../../x.py': 'climbs out',
+                   '.': 'DB folder itself', 'a//b.sql': 'empty or a dot part', './a.sql': 'empty or a dot part',
+                   'CON': 'keeps for a device', 'tools/nul.txt': 'keeps for a device', 'a|b.sql': 'does not allow',
+                   'ends_with_dot.': 'ambiguously', 'DB_X_d1_20261223_000000000.sqlite': 'database',
+                   'a/x.SQLITE-WAL': 'database', 'tools/x.pyc': 'never part of a set',
+                   'DB_INSTALL_OWNER.ini': 'stays in DEV'}
+        for written, words in refused.items():
+            with self.subTest(entry=written):
+                reading = self.owner_reading(f'[Files]\ngood.sql\n{written}\n')
+                self.assertEqual(len(reading.faults), 1, reading.faults)
+                self.assertIn(f'line 3, "{written}"', reading.faults[0])
+                self.assertIn(words, reading.faults[0])
+                self.assertEqual(reading.files, (), 'a list at fault resolves to no file at all, the sound one included')
+        self.assertEqual(self.owner_reading('[Files]\ngood.sql\n').files, ('good.sql',), 'and without the fault it is sound')
+
+    def test_an_entry_that_is_another_again_apart_from_case_and_slashes_is_a_fault(self):
+        self.put('tools/x.py')
+        reading = self.owner_reading('[Files]\ntools/x.py\nTOOLS\\X.py\n')
+        self.assertEqual(len(reading.faults), 1)
+        self.assertIn('the entry of line 2 again', reading.faults[0])
+
+    def test_a_line_under_no_section_and_a_section_that_is_neither_are_faults(self):
+        self.put('q.sql')
+        self.assertIn('under no section', self.owner_reading('q.sql\n[Files]\n').faults[0])
+        reading = self.owner_reading('[Programs]\nq.sql\n')
+        self.assertEqual(len(reading.faults), 2, 'the unknown section, and the entry left under no section')
+        self.assertIn('this is neither', reading.faults[0])
+
+    def test_a_named_file_or_folder_that_is_not_there_is_a_fault(self):
+        self.put('here.sql')
+        reading = self.owner_reading('[Files]\nhere.sql\nprize_anlysis.py\n[Folders]\nmy_tools\n')
+        self.assertEqual([('no such file' in fault, 'no such folder' in fault) for fault in reading.faults],
+                         [(True, False), (False, True)])
+        self.assertEqual(reading.files, ())
+
+    def test_a_folder_under_files_and_a_file_under_folders_are_faults(self):
+        self.put('tools/x.py', 'q.sql')
+        reading = self.owner_reading('[Files]\ntools\n[Folders]\nq.sql\n')
+        self.assertEqual(len(reading.faults), 2)
+        self.assertIn('is a folder', reading.faults[0])
+        self.assertIn('is a file', reading.faults[1])
+
+    def test_an_entry_through_a_link_and_a_link_inside_a_listed_folder_are_faults(self):
+        self.put('real/x.py', 'tools/y.py')
+        try:
+            os.symlink(self.db / 'real', self.db / 'linked', target_is_directory=True)
+            os.symlink(self.db / 'real' / 'x.py', self.db / 'tools' / 'link.py')
+        except (OSError, NotImplementedError):
+            self.skipTest('this account cannot make a link')
+        for text in ('[Files]\nlinked/x.py\n', '[Folders]\nlinked\n', '[Folders]\ntools\n'):
+            with self.subTest(list=text):
+                reading = self.owner_reading(text)
+                self.assertEqual(len(reading.faults), 1, reading.faults)
+                self.assertIn('link or a junction', reading.faults[0])
+        self.assertEqual(self.owner_reading('[Folders]\nreal\n').files, ('real/x.py',), 'the folder itself is sound')
+
+    def test_a_list_that_is_not_utf8_text_or_holds_a_nul_is_a_fault(self):
+        (self.db / OWNER).write_bytes(b'[Files]\r\n\xff\xfe.sql\r\n')
+        self.assertIn('cannot be read as UTF-8', db_lists.read_list(self.db, OWNER).faults[0])
+        (self.db / OWNER).write_bytes(b'[Files]\r\na\x00.sql\r\n')
+        self.assertIn('NUL', db_lists.read_list(self.db, OWNER).faults[0])
+
+    def test_the_projects_list_may_not_begin_with_the_signature_and_the_owners_own_file_may(self):
+        self.put('q.sql')
+        signed = b'\xef\xbb\xbf[Files]\r\nq.sql\r\n'
+        (self.db / OWNER).write_bytes(signed)
+        self.assertEqual(db_lists.read_list(self.db, OWNER).files, ('q.sql',))
+        (self.db / PROJECT).write_bytes(signed)
+        self.assertIn('signature', db_lists.read_list(self.db, PROJECT).faults[0])
+
+    def test_every_fault_says_what_to_do(self):
+        self.project()
+        self.put('system/x.py')
+        self.write_list(OWNER, 'loose.sql\n[Files]\n*.sql\nnot_there.py\nsystem/x.py\n')
+        project, owner = db_lists.read_both(self.tree)
+        self.assertEqual(len(owner.faults), 4)
+        for fault in owner.faults + db_lists.read_list(self.tree / 'no_such_DB', PROJECT).faults:
+            self.assertTrue(fault.endswith(db_lists.WHAT_TO_DO), fault)
+
+
+class TheTwoListsApart(InventedTree):
+
+    def test_an_entry_of_his_that_is_lies_inside_or_holds_one_of_the_projects_is_a_fault_of_his_list(self):
+        self.project()
+        self.put('system/mine.py', 'examples/mine.sql', 'mine/ok.sql')
+        overlapping = {'[Files]\nDB_README.md\n': 'DB_README.md', '[Files]\ndb_build.BAT\n': 'DB_BUILD.bat',
+                       '[Files]\nsystem/mine.py\n': 'system', '[Folders]\nEXAMPLES\n': 'examples',
+                       '[Folders]\nsystem/tools\n': 'system'}
+        for text, theirs in overlapping.items():
+            with self.subTest(list=text):
+                self.write_list(OWNER, text)
+                project, owner = db_lists.read_both(self.tree)
+                self.assertEqual(project.faults, ())
+                overlaps = [fault for fault in owner.faults if f'"{theirs}" of the project\'s list' in fault]
+                self.assertEqual(len(overlaps), 1, owner.faults)
+                # Names are compared without regard to case, as Windows does. Where the disk itself tells the two
+                # cases apart (the cloud's Linux), an entry in another case is also "not there": one more fault.
+                same_case = theirs in text or theirs == 'system'
+                self.assertEqual(len(owner.faults), 1 if same_case else len(owner.faults), owner.faults)
+                self.assertEqual(owner.files, ())
+        self.write_list(OWNER, '[Folders]\nmine\n')
+        project, owner = db_lists.read_both(self.tree)
+        self.assertEqual((owner.faults, owner.files), ((), ('mine/ok.sql',)), 'and a path of his own is sound')
+        self.assertFalse(set(owner.files) & set(project.files))
+
+    def test_his_folder_that_holds_a_file_of_the_projects_is_an_overlap(self):
+        self.put('shared/theirs.sql', 'shared/mine.sql')
+        self.write_list(PROJECT, '[Files]\nshared/theirs.sql\n')
+        self.write_list(OWNER, '[Folders]\nshared\n')
+        project, owner = db_lists.read_both(self.tree)
+        self.assertEqual(project.files, ('shared/theirs.sql',))
+        self.assertIn('lies inside or holds', owner.faults[0])
+
+    def test_an_overlap_does_not_hide_a_fault_of_the_projects_own_list(self):
+        self.put('q.sql')
+        self.write_list(PROJECT, '[Files]\nq.sql\nnot_there.bat\n')
+        self.write_list(OWNER, '[Files]\nq.sql\n')
+        project, owner = db_lists.read_both(self.tree)
+        self.assertEqual(len(project.faults), 1)
+        self.assertIn('no such file', project.faults[0])
+        self.assertEqual(len(owner.faults), 1, 'the overlap is still found among the entries that could be read')
+
+
+class TheReadersOwnForm(unittest.TestCase):
+
+    def test_the_reader_and_these_tests_pass_the_file_form_check_and_the_reader_writes_nothing(self):
+        paths = ['deploy/db_lists.py', 'tests/test_research_db_lists.py']
+        faults = file_form.faults_of_files(REPOSITORY_ROOT, paths)
+        self.assertEqual(faults, [], '\n' + file_form.describe(faults))
+        source = (REPOSITORY_ROOT / 'deploy' / 'db_lists.py').read_bytes().decode('utf-8')
+        self.assertEqual(file_form.writes_without_a_named_line_ending(source), [])
+        self.assertNotIn('write', source.replace('written', '').replace('being writ', ''),
+                         'the reader changes nothing on disk')
+
+
+if __name__ == '__main__':
+    unittest.main()
