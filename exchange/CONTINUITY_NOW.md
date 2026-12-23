@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 19:16 (entries 1116 to 1397: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 19:19 (entries 1116 to 1398: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -183,7 +183,8 @@ over from H-1 v107 at entry 1181).
   in one reply. THE REVIEWER'S REPLY IS IN (entry 1397):
   `exchange/ChatGPT_R052_Stage_3_Leans_Recheck_And_Reconciliation_20261223.md`, CONDITIONAL PASS, with its addendum
   from your discussion (`exchange/Owner_Relayed_R052_Reviewer_Addendum_20261223.md`: Git simplified, two lists, your
-  files left alone when unlisted). NEXT: H-1 (v126 ends at entry 1385), then both papers to v0.4 on Fable, on
+  files left alone when unlisted). Your clarification (entry 1398): a file you nominate is installed or
+  replaced, always; no extra rules. NEXT: H-1 (v126 ends at entry 1385), then both papers to v0.4 on Fable, on
   your go. Your preference of 20 December, predecessor definitions archived, was
   missing from the v0.3 papers and is to be restored. NEXT: your answers on those; both papers to v0.4; the reviewer's
   focused recheck, on your "blurb now"; then your ratification of the two papers together, with your formal

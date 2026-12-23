@@ -29982,3 +29982,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **H-2 v135 recorded as the reviewer's handover in force** (`40df2bed`, pointers `23dd927c`).
 - **Next:** Claude's H-1 (v126 ends at entry 1385), then both papers to v0.4 on Fable, on the owner's go.
 - Next numbers: EX_334 (Claude's); entry 1398; RAT-193; task T053. Nothing is authorised.
+
+## 1398. R-052: the owner's clarification: a nominated file of his is installed or replaced, always (23 Dec 2026)
+
+- **Relayed by the owner (19:18), a supplement to the addendum of entry 1397, its section 5. His words:** "in the
+  example, yes. otherwise too many rules. the user knows it is replaceable by an upgraded version." The reviewer
+  concurs. The rule, a lean for ratification with the papers:
+  - naming a file of his on his list authorises installing it, or replacing whatever is at that path, in the
+    receiving tree: absent, it is installed; present, it is replaced; while it stays listed it is kept up;
+  - taken off the list, the copies already in other trees are left untouched;
+  - listed again, it is replaced, whatever was done to the copy meanwhile;
+  - the same for a file named singly and for one taken in through a listed folder;
+  - no register of history, no special collision rule for his nominated files, no further approval, no prompt;
+  - his unlisted files are never touched; ordinary path safety and separation from the project's files stay.
+- **This crossed with, and supersedes, Claude's recommendation of entry 1397** (replace only where the record shows
+  the installer put those bytes there; otherwise leave the file and say so). Claude withdraws it: his rule is
+  simpler and is his to choose. One thing follows and is to be said in the guide: a nominated file that he edits
+  in a QA or a PROD is overwritten by the next install that brings it. The install's printed plan names each
+  file it will replace, as it does today; that is information, not a prompt.
+- **The project's own files keep their rule** (B7): a file found at a project name that the record does not name
+  stops the install before anything changes.
+- Next numbers: EX_334 (Claude's); entry 1399; RAT-193; task T053. Nothing is authorised.
