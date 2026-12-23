@@ -30357,3 +30357,31 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   shared software, the installer; the runner's four rulebook lines; the two roadmap lines), each with a
   recommendation. Ratifying starts no build.
 - Next numbers: EX_334 (Claude's); entry 1411; RAT-193; task T053. Nothing is authorised.
+
+## 1411. RAT-193: R-052's design ratified, both papers together; the installer change decided (24 Dec 2026)
+
+- **The owner (00:43), to the ratification put at entry 1410: "yes to all".**
+- **RAT-193. Ratified, as recommended by both AIs:**
+  - **A. The two design papers,** as passed by the reviewer at v0.7 (`ff1cb2f5`), with his leans on D1 to D9, E1 to
+    E9 and F1 to F3, his four directions of 23 December (entry 1406), his word of 00:33 (entry 1409), and the eight
+    points: N1; N2; N3, option (a); P1 to P5. (P6 had been withdrawn.) The lists of differences he approved are the
+    model paper's section 13 and the delivery paper's section 15.
+  - **B. His formal decision on the change to shared software, the installer** (the delivery paper's 6.5: the
+    release, install and copy programs, `Make_Installable.bat DB`, and one new refusal of a release, a `DB` list at
+    fault), on the joint assessment of both AIs. Nothing under `src`, no method and no backup program changes.
+  - **C. The four lines for the local runner's rulebook** (the delivery paper's 10.3).
+  - **D. The two changes to R-052's roadmap:** stage 5's trial is in DEV on the 3900X; the i5 is measured at stage
+    6, at its ordinary install.
+- **The ratified text is in `doc/`, v0.8: v0.7 with its status words changed and the wording points of the
+  reviewer's last confirmation taken in (no rule differs):**
+  - `doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md`,
+    SHA-256 `c3578dfd363241fcf5631a17a51690c6f626a85739fed1d74495a0bad1509208`;
+  - `doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md`,
+    SHA-256 `4c480abfe0d0976ef4f8bfecaef79a9f909e78a6c06fa8d5ee847be246b9cb6d`.
+- **Stage 3 of R-052 is DONE. Ratifying authorised no build, install or run:** stage 4, the build and its review,
+  needs his separate GO.
+- **Owed under this ratification, at stage 4:** the rulebook's next version carrying the four lines; the file-form
+  standard's amendment for `.sql`; the manual's lines; every test of the two papers (the model paper's section 12,
+  the delivery paper's section 13), the installer design and everything on Windows having been run in no version.
+- **R-052's roadmap in the notes (section 0.9) and its reminder are brought up to date.** H-1 v129 follows.
+- Next numbers: EX_334 (Claude's); entry 1412; RAT-194; task T053. Nothing is authorised.

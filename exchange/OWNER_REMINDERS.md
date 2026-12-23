@@ -1303,8 +1303,11 @@ his coverage choice, and a draft roadmap of seven larger stages (the notes' sect
 `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md`, passed by the reviewer; **his yes to all
 (entry 1373, RAT-192)**. The count was next, on his GO. **23 December 2026 (entries 1377 to 1403):** the count is
 done; stage 3's two design papers reached v0.5 and the reviewer's PASS (entry 1404). **Entry 1406:** his directions
-on installing, releasing and copying; both papers at v0.6, with the reviewer for a check of those changes; then
-his ratification. Status: OPEN.
+on installing, releasing and copying; both papers to v0.6 and v0.7 and the reviewer's PASS. **24 December 2026:
+RAT-193 (entry 1411): the design is ratified, with his formal decision on the installer change; stage 3 is done;
+the ratified papers are `doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md` and
+`doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md`. Next: stage 4, the build and its review, on
+his separate GO.** Status: OPEN.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.
 

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 00:41 (entries 1116 to 1410: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 00:45 (entries 1116 to 1411: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -215,9 +215,12 @@ over from H-1 v107 at entry 1181).
   `exchange/Claude_R052_Stage_3_Response_To_v0_6_Check_20261224.md`, whose section 3 has the eight examples. The
   paste for the reviewer's confirmation was given to you. THE REVIEWER'S PASS ON BOTH v0.7 PAPERS IS IN (entry 1410;
   `exchange/ChatGPT_R052_Stage_3_v0_7_Confirmation_20261224.md`), with two wording points for the ratified text.
-  THE RATIFICATION IS PUT TO YOU: the two papers with the eight points; your formal decision on the installer
-  change; the runner's four rulebook lines; the two roadmap lines. Ratifying starts no build. H-1 v129 at your
-  ratification.**
+  The ratification was put to you: the two papers with the eight points; your formal decision on the installer
+  change; the runner's four rulebook lines; the two roadmap lines. YOUR "YES TO ALL" (00:43, 24 December): RAT-193
+  (entry 1411). R-052'S DESIGN IS RATIFIED AND STAGE 3 IS DONE. The ratified papers:
+  `doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md` and
+  `doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md`.
+  NEXT: stage 4, the build and its review, ONLY ON YOUR SEPARATE GO. Nothing is authorised.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:

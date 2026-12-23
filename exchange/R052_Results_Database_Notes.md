@@ -524,6 +524,12 @@ the stage 5 trial without an early PROD installation. Stage 1 is still under way
 lean E7 (entry 1390): the i5 is installed as any PROD at stage 6 and measured there (paper B v0.4, section 12).
 Not changed until the reviewer agrees and he ratifies.
 
+**(Ratified on 24 December 2026, RAT-193, entry 1411.)** Both changes stand: stage 5's trial is in DEV on the 3900X,
+the in-memory work included, and the i5 is measured at stage 6, at its ordinary install as another PROD. The line
+added to stage 3 about the second PC is superseded. **Stage 3 is done:** the ratified design is
+`doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md` and
+`doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md`. Stage 4, the build, waits for his GO.
+
 ### 0.10 R-052-DMD: a predominantly 3NF model, a Crow's Foot diagram and a compact field report (entry 1364)
 
 The owner's design requirement, worked out with the reviewer on 22 December 2026 and recorded in
@@ -808,8 +814,9 @@ copy a skipped file could also be one the project no longer supplies. Both held.
 the release (if "safe: to do) goes into the target and whatever admin needs to happen does happen". Both papers
 are at v0.7, the same names with `v0_7_20261224`, with
 `exchange/Claude_R052_Stage_3_Response_To_v0_6_Check_20261224.md`. **The reviewer's PASS on both v0.7 papers (`ff1cb2f5`, entry 1410),** with
-two wording points for the ratified text. **Next: his ratification of the two together, with his formal decision on
-the installer change.**
+two wording points for the ratified text. **RATIFIED: RAT-193 (entry 1411), his "yes to all", with his formal
+decision on the installer change. The ratified text is v0.8 in `doc/`. Next: stage 4, the build, on his separate
+GO.**
 
 **A standing direction of the owner's for both AIs (22 December 2026, entry 1363): guard against unintended
 narrowing.** Do not narrow the aims, lose information when one paper replaces another, treat an example as the
@@ -905,3 +912,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 24 December 2026, 00:31: the reviewer's check of v0.6, CONDITIONAL PASS, two interactions in paper B (entry 1408).
 - 24 December 2026, 00:35: the owner's word on a takeover; both papers at v0.7 (entry 1409).
 - 24 December 2026, 00:41: the reviewer's PASS on both v0.7 papers; the ratification put to the owner (entry 1410).
+- 24 December 2026, 00:45: RAT-193: the design ratified, both papers together, v0.8 in `doc/`; stage 3 done
+  (entry 1411).
