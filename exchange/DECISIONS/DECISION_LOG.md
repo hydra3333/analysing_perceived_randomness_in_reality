@@ -29870,3 +29870,42 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   with the leans, Claude's assessments, and the request for its side of the wider reconciliation; then both
   papers to v0.4.
 - Next numbers: EX_334 (Claude's); entry 1395; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.
+
+## 1395. R-052: all the owner's leans gathered; the paste for the reviewer (23 Dec 2026)
+
+- **The owner (18:00)** asked what `system` holds. Claude: the facility's own machinery, which he would rarely open:
+  the Python programs behind the BATs (the loader, the query runner, the save and open tools, the helper his own
+  scripts import); the definition SQL of each game in its current version; the archive of earlier definitions;
+  the dictionary's source text; the shell's start-up file; `DB`'s approval flag. Not in `system`: the BATs, the
+  guide and the list of what is installable (directly in `DB`), and the examples (their own folder). Where the two
+  shipped tools lie (directly in `DB`, or in `system` as the reviewer's sketch had tools) is open.
+- **The owner (18:02):** "looks good lets go with that. if nothing else hjust now then blurb please." That is his
+  lean on entry 1394's list of what is installable (an editable list directly in `DB`; an entry a file or a whole
+  folder; his own files installable when he lists them, carried as they are; the project's standards for the
+  project's own files only) and on `system` as described. A lean, to be ratified with the papers.
+- **ALL HIS LEANS, IN ONE PLACE** (his words: `exchange/Owner_R052_Stage_3_Leans_20261223.md` and
+  `exchange/Owner_R052_Stage_3_Leans_Second_Part_20261223.md`; entries 1390 to 1395). **None is ratified.**
+  - **As the papers v0.3 recommend:** D1 (the slash kept), D2, D4, D6, D8, E1, E4, E9, F1, F2, F3; D7 is decided.
+  - **Small additions:** D3 a drawn-order field, an `is_supplementary` and an `is_powerball` flag in the one table
+    definition, and a one-line view fitted to each game (`as_drawn_ball_1` ..., `powerball_ball`,
+    `as_drawn_supp_ball_1` ...); D5 the exact text named with `_FRACTION`; D9 the dictionary as a text file and as
+    the table, with descriptions of tables and views as well as fields; F1 said loudly; F3 the saved file takes a
+    new stamp in its name (the stamp inside stays the build's).
+  - **Different from the v0.3 recommendation:** E2 an approval of `DB`'s own (now the joint recommendation, entry
+    1392); E3 ship `sqlite3.exe` and `sqldiff.exe` (not `sqlite3_rsync.exe`, not DB Browser); E5 a copy of software
+    carries the installable `DB` files too; E6 with no database named, the latest of the game is used and named
+    aloud, and none is an error; E7 the i5 is installed as any PROD, after QA and PROD on the 3900X, with no
+    scratch trial first.
+  - **E8 as Claude then recommended (entry 1393):** no new read access for the local runner; DEV by copy into a
+    scratch tree as the rulebook allows today; QA and PROD by a backup ZIP he places under `D:\DELETE_ME\`.
+  - **New:** `DB` software changed and not approved does not stop a release (it is left out, as a method is); no
+    "approved" folder beside the working one; the archive of predecessor definitions restored (his words of
+    20 December); the editable list of what is installable.
+- **The paste for the reviewer** was given to him in the chat with this entry. It asks, in one reply so that both
+  papers are revised once: its assessment of each lean and of Claude's assessments, to reject or improve; its
+  focused recheck of Claude's response to B1 to B8 and of the parts of v0.3 the leans do not touch; and its side
+  of the wider reconciliation against the owner's earlier decisions, with the two losses already found today (the
+  separate approval; the archive of predecessors) named.
+- **Due and said to him three times: H-1.** v126 ends at entry 1385. Routine work, for Opus, before the v0.4
+  revision; until then `exchange/CONTINUITY_NOW.md` and entries 1386 to 1395 carry the state.
+- Next numbers: EX_334 (Claude's); entry 1396; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.

@@ -845,3 +845,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
   missing from the v0.3 papers; Claude's assessment of releases and what is installable (entry 1393).
 - 23 December 2026, 17:59: E3 and E8 as recommended; the owner's editable list of what is installable from `DB`,
   with Claude's assessment (entry 1394).
+- 23 December 2026, 18:03: all the owner's leans gathered (entry 1395); the paste for the reviewer given;
+  both papers go to v0.4 once its reply is in.
