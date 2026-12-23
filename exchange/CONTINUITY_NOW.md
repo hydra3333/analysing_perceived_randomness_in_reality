@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 18:36 (entries 1116 to 1396: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 19:16 (entries 1116 to 1397: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -180,7 +180,11 @@ over from H-1 v107 at entry 1181).
   means). ALL YOUR LEANS ARE GATHERED IN ENTRY 1395, with one more in entry 1396 (your own listed files ship as
   they stand, with no approval); none is ratified. The paste for the reviewer was given
   to you with it: its assessment of your leans, its recheck of v0.3, and its side of the wider reconciliation,
-  in one reply. THEN: both papers to v0.4, once. H-1 is due an update first (v126 ends at entry 1385). Your preference of 20 December, predecessor definitions archived, was
+  in one reply. THE REVIEWER'S REPLY IS IN (entry 1397):
+  `exchange/ChatGPT_R052_Stage_3_Leans_Recheck_And_Reconciliation_20261223.md`, CONDITIONAL PASS, with its addendum
+  from your discussion (`exchange/Owner_Relayed_R052_Reviewer_Addendum_20261223.md`: Git simplified, two lists, your
+  files left alone when unlisted). NEXT: H-1 (v126 ends at entry 1385), then both papers to v0.4 on Fable, on
+  your go. Your preference of 20 December, predecessor definitions archived, was
   missing from the v0.3 papers and is to be restored. NEXT: your answers on those; both papers to v0.4; the reviewer's
   focused recheck, on your "blurb now"; then your ratification of the two papers together, with your formal
   decision on the installer change.**
@@ -263,11 +267,11 @@ over from H-1 v107 at entry 1181).
   (SHA-256 `5a34c44452bbab5f4ecf5c9dd9331461967ce7ec14bbbf73520e55d5239280d8`) and its blurb beside it
   (SHA-256 `64c8bf86895504faf31bed38ddd418b0832fbe931bde95985b7a642d970fbd1e`).
   H-1 v125 (entry 1372) and earlier are history.
-- **For the reviewer: H-2 v134, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1387; commit `05245d23`, blurb `22dfa9a6`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v134_20261223.md`
-  (SHA-256 `6a5262b0a6c9c7d9a9aa1ef985b5c4027e641ad518a48d280ed4a7e49ccc32da`) and its blurb beside it
-  (SHA-256 `7b1eb765e966ad871b731b351577a1a6a0feba4efc82a460fd80c35943b699bf`). H-2 v133 and earlier
+- **For the reviewer: H-2 v135, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1397; commit `40df2bed`, pointers `23dd927c`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v135_20261223.md`
+  (SHA-256 `6ae4580fc01ef892c62e6ad9951f2e524edc2a819fedd9a3c06a83615a2eb834`) and its blurb beside it
+  (SHA-256 `b476e6913a058a2b783c0ca92b6b81df172daf3fa10248d1aae310e974206441`). H-2 v134 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).

@@ -29924,3 +29924,61 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   and verifies them at the other end by the release's own record of their bytes. His everyday editing then never
   touches an approval. The reviewer's view is awaited before Claude recommends either way.
 - Next numbers: EX_334 (Claude's); entry 1397; RAT-193; task T053. Nothing is authorised.
+
+## 1397. R-052 stage 3: the reviewer's combined reply and its addendum; H-2 v135; Claude's first reading (23 Dec)
+
+- **The reviewer's one reply on A, B and C** (`ae0a1842`):
+  `exchange/ChatGPT_R052_Stage_3_Leans_Recheck_And_Reconciliation_20261223.md`.
+  **CONDITIONAL PASS; revise both papers together to v0.4 before ratification.** It supports the
+  architecture and the owner's lean of entry 1396 (his own listed files ship as they stand, with no approval).
+- **Its addendum, from its discussion with the owner, relayed by him at 19:14** and kept word for word in
+  `exchange/Owner_Relayed_R052_Reviewer_Addendum_20261223.md`. Leans and recommendations:
+  1. **Git, simplified:** everything in DEV's `DB` is eligible for Git by default, his own research included,
+     except SQLite databases (`*.sqlite` and its journal, wal and shm files) added to DEV's own `.gitignore`. Git
+     work stays his. Git status, what is installed and what is approved are three separate matters. The review's
+     "only Git-tracked files of a nominated folder travel" is withdrawn.
+  2. **Two lists, his suggestion** ("maybe even 2 .ini files so i do not muck up the system et al one"): for example
+     `DB_INSTALL_PROJECT.ini` and `DB_INSTALL_OWNER.ini`, directly in `DB`, one reader. PROJECT is project software
+     and is part of `DB`'s approval; OWNER is his, may be empty, needs no approval and touches neither approval.
+     This replaces two sections in one file.
+  3. **Project membership by folder:** `system\` and `examples\`, recursively, and the supplied BATs and guide by
+     name. Those two DEV folders are reserved for project material. Releases and installed records still name
+     single files; no folder is replaced wholesale; B7's protections in QA and PROD stand.
+  4. **His list keeps explicit selection:** files at any depth below `DB` (names with several dots too) and
+     folders recursively; no wildcards. Listed files ship as they stand whatever Git says. An edit to a listed
+     file travels with the next release; he understands that.
+  5. **Removal, a change of lean:** a project file taken out of membership is removed where installed; a file of
+     HIS taken off his list is no longer sent or kept up, and the copies already in other trees are LEFT ALONE.
+     This supersedes entry 1394's "removes it when he takes it off the list". Claude is asked for the simplest
+     treatment of listing such a file again.
+  6. The three purposes stay independent: Git; distribution by the two lists; approval of project `DB` software.
+- **The review's blocking findings on v0.3, for v0.4** (it says B1 is substantially restored; B2, B4 and B6 still
+  have blocking defects; B3 and B5 need precise edits; B7 and B8 to be reconciled with the new delivery):
+  - a valid hit-rate row for an unscored track has no fair rate, and the sketch forbids an empty one; five
+    hit-rate columns can hold the words "not attainable at this n", which 7.2A's forms omit;
+  - the draws that can have a report are the set of scored draws below any cutoff, not every draw from the first
+    to N; the inventory's facts can be unknown, which the sketch's 0 or 1 cannot say;
+  - `v_track_division_wins` cannot answer "through draw D"; the other eight views need their contracts now;
+    three references cannot have many children; `trr_tests_in_scope` is misdescribed; one template does not fit
+    every measure; the headings list maps `line` to a name that is not its field;
+  - D8 must check the Powerball too, and the TARGET line's own digest; `fct_rerun_name` has no source in an
+    ordinary envelope; `supplied_object` is written after the final checks;
+  - `--readonly` is no sandbox; "all or nothing" needs embedded transaction control forbidden; F3 must save to a
+    new stamped file while the memory still holds the work, not exit with advice.
+- **Where it departs from the owner's leans, for him to weigh at ratification:** E6: the latest by default for
+  reading and exporting, but for anything that writes an explicit file or the explicit word LATEST. It also asks
+  that his listed files travel in a copy of software, and that they ship even when the project's `DB` is left out.
+- **Spot-checked by Claude in the code before accepting (read, not executed):** `hit_rates.NOT_ATTAINABLE` is that
+  literal; `report_job.scored_draws` is the union of scored draws below the cutoff; `measures.tests_in_scope` adds
+  the methods' tests to the tracks'. All three are as the reviewer says, and each is an error of Claude's v0.3.
+- **Claude's answer to item 5 of the addendum, put to the owner:** one rule for his files at every install, with no
+  history kept: the installer replaces a copy only where its record shows it put those very bytes there; any
+  other file found at that name (made or edited there, or left from an earlier listing) is left alone and named
+  aloud, and the install goes on. Listing a file again then needs nothing special. To take DEV's version he
+  removes or renames the copy and installs again. This is more protective than entry 1394's "replaced at each
+  install", which it would supersede.
+- **Two things Claude adds for v0.4:** the build's own reports and a CSV he exports are "generated" too, and the
+  four ignore lines do not cover them; and his list need not travel: the installed record says what arrived.
+- **H-2 v135 recorded as the reviewer's handover in force** (`40df2bed`, pointers `23dd927c`).
+- **Next:** Claude's H-1 (v126 ends at entry 1385), then both papers to v0.4 on Fable, on the owner's go.
+- Next numbers: EX_334 (Claude's); entry 1398; RAT-193; task T053. Nothing is authorised.

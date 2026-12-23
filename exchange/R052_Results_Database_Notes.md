@@ -847,3 +847,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
   with Claude's assessment (entry 1394).
 - 23 December 2026, 18:03: all the owner's leans gathered (entry 1395); the paste for the reviewer given;
   both papers go to v0.4 once its reply is in.
+- 23 December 2026, 19:16: the reviewer's combined reply (`ae0a1842`) and its addendum recorded; H-2 v135
+  (entry 1397). Next: H-1, then both papers to v0.4.
