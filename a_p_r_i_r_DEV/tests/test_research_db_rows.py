@@ -8,11 +8,13 @@ v0_8.md, RAT-193, sections 7.1, 7.2 and 12). A file at fault is shown by plantin
 tree or result is read.
 
 Which of the project's own modules it uses
-    db_rows, db_acceptance, db_checks (DB/system/)   the reading under test; the acceptance it starts from; the checks
+    db_rows, db_acceptance, db_checks, db_reference (DB/system/)
+                                                     the reading under test; the acceptance it starts from; the
+                                                     checks; the game's own rows
     research_fixtures (tests/)                       invented trees and the job run in them
     research.reader, research.variant_lists, research.method_flags, research.ov1_ledger
                                                      the files as the job writes them, to read and to alter
-    game_profiles, file_form                         the game's barrels; the checker of a file's form
+    file_form (deploy/)                              the checker of a file's form
 
 What uses it
     The project's test suite.
@@ -29,10 +31,10 @@ for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
 
 import db_acceptance                                        # noqa: E402  (after the path lines above)
 import db_checks                                            # noqa: E402
+import db_reference                                         # noqa: E402
 import db_rows                                              # noqa: E402
 import file_form                                            # noqa: E402
 import research_fixtures as fx                              # noqa: E402
-from _common.game_profiles import get_profile               # noqa: E402
 from research import method_flags, ov1_ledger, reader      # noqa: E402
 from research import variant_lists as lists                 # noqa: E402
 from test_research_db_definitions import definition_text, text_of     # noqa: E402
@@ -55,24 +57,13 @@ def insert(database, table: str, rows: list) -> None:
 
 
 def database_with(test, game: str, rows: dict):
-    """A database of the game's definition, references enforced, holding the rows given and the few rows of the
-    game itself that this part of the loader does not make (invented where they are not the profile's own)."""
+    """A database of the game's definition, references enforced, holding the game's own rows (db_reference),
+    the rows given, and an invented build row (the writer's, which is not built yet)."""
     database = sqlite3.connect(':memory:')
     test.addCleanup(database.close)
     database.executescript(definition_text(game))
-    profile = get_profile(game)
-    insert(database, 'game', [{'gam_id': game, 'gam_profile_version': profile.version, 'gam_era_id': profile.era_id,
-                               'gam_first_drw_number': profile.first_draw,
-                               'gam_supplementary_count': profile.raw_supplementary_count, 'gam_fair_any_prize': 0.02,
-                               'gam_fair_any_prize_FRACTION': '1/50', 'gam_fair_bits_a_draw': 0.1}])
-    insert(database, 'barrel', [{
-        'bar_id': barrel.barrel_id, 'bar_low': barrel.low, 'bar_high': barrel.high, 'bar_drawn_count': barrel.selected,
-        'bar_fair_hits_a_draw': 0.5, 'bar_fair_hits_a_draw_FRACTION': '1/2', 'bar_fair_mean_rank': 1.0,
-        'bar_fair_top_wins': 0.25, 'bar_fair_top_wins_FRACTION': '1/4', 'bar_fair_worst_wins': 0.25,
-        'bar_fair_worst_wins_FRACTION': '1/4', 'bar_fair_tie': 0.5, 'bar_fair_tie_FRACTION': '1/2'}
-        for barrel in profile.barrels])
-    insert(database, 'division', [{'dvn_number': number, 'dvn_fair_chance': 0.01, 'dvn_fair_chance_FRACTION': '1/100',
-                                   'dvn_fair_bits': 6.6} for number in range(1, 10)])
+    for table, found in db_reference.reference_rows(game).items():
+        insert(database, table, found)
     for table in TABLES:
         insert(database, table, rows[table])
     insert(database, 'build', [{

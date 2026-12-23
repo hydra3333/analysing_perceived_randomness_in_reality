@@ -127,6 +127,12 @@ class Heading:
     check: str
 
 
+def stem_of(identity: str) -> str:
+    """A heading's, a measure's or a sort's part of a field's name: '.' and '-' written '_'; for example
+    stem_of('MR4.B.2-3.Z') is 'MR4_B_2_3_Z'."""
+    return identity.replace('.', '_').replace('-', '_')
+
+
 def field_of(acronym: str, heading: str) -> str:
     """The field a ROW heading becomes: the table's acronym first, '.' and '-' written '_'; a sort's rank column
     <sort>.rank becomes <acronym>_RANKING_<sort> and its tags column <acronym>_RANKTAGS_<sort> (the owner's
@@ -134,8 +140,8 @@ def field_of(acronym: str, heading: str) -> str:
     field_of('trk', 'MR4.B.2-3.Z.rank') is 'trk_RANKING_MR4_B_2_3_Z'."""
     for ending, word in ((RANK_ENDING, RANK_WORD), (TAGS_ENDING, TAGS_WORD)):
         if heading.endswith(ending):
-            return f'{acronym}_{word}_' + heading[:-len(ending)].replace('.', '_').replace('-', '_')
-    return f'{acronym}_' + heading.replace('.', '_').replace('-', '_')
+            return f'{acronym}_{word}_{stem_of(heading[:-len(ending)])}'
+    return f'{acronym}_{stem_of(heading)}'
 
 
 def report_columns(laws, kind: str) -> list:

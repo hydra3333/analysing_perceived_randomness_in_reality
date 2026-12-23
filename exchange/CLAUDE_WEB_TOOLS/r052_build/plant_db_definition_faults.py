@@ -31,8 +31,7 @@ WORDS = 'DB/system/dictionary_POWERBALL.txt'
 # The words are given with line feeds; the files are CRLF, and are written CRLF again but where a fault says raw.
 FAULTS = [
     ('a "-" of a heading is kept in the field\'s name', RULE,
-     "    return f'{acronym}_' + heading.replace('.', '_').replace('-', '_')",
-     "    return f'{acronym}_' + heading.replace('.', '_')"),
+     "    return identity.replace('.', '_').replace('-', '_')", "    return identity.replace('.', '_')"),
     ('a rank may be nought', RULE, "        return INTEGER, '>= 1'", "        return INTEGER, '>= 0'"),
     ('a yes or no is kept as words', RULE, '    if column.name in YES_NO_HEADINGS:', '    if False:'),
     ('a track\'s "observed" takes the type of a count', RULE,

@@ -25,10 +25,14 @@ from pathlib import Path
 
 DEV = Path('a_p_r_i_r_DEV')
 HERE = 'exchange/CLAUDE_WEB_TOOLS/r052_build'
-NEW_PYTHON = ['DB/system/db_acceptance.py', 'DB/system/db_rows.py', 'tests/test_research_db_acceptance.py',
-              'tests/test_research_db_rows.py']
-TESTS = ['test_research_db_acceptance.py', 'test_research_db_rows.py', 'test_research_db_definitions.py',
-         'test_research_db_checks.py', 'test_research_db_lists.py']
+NEW_PYTHON = ['DB/system/db_acceptance.py', 'DB/system/db_rows.py', 'DB/system/db_reference.py',
+              'DB/system/db_report_fields.py', 'tests/test_research_db_acceptance.py', 'tests/test_research_db_rows.py',
+              'tests/test_research_db_reference.py']
+TESTS = ['test_research_db_acceptance.py', 'test_research_db_rows.py', 'test_research_db_reference.py',
+         'test_research_db_definitions.py', 'test_research_db_checks.py', 'test_research_db_lists.py']
+# The planted faults that take minutes are run when their own part is built, and their outputs are kept beside
+# this file; --quick leaves them out of a later run.
+QUICK = '--quick' in sys.argv
 # The widest line printed, and how many of a check's last lines are kept.
 WIDTH, KEPT = 120, 60
 FORM_CHECK = ('import subprocess, sys; sys.path.insert(0, "deploy"); import file_form; '
@@ -72,10 +76,13 @@ def main() -> int:
                            [python, '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', name], DEV, with_paths))
     results += [run('the form checker over every tracked or new file of a_p_r_i_r_DEV',
                     [python, '-B', '-c', FORM_CHECK], DEV),
-                run('the planted faults: the roster and the acceptance',
-                    [python, '-I', '-B', f'{HERE}/plant_db_acceptance_faults.py'], Path('.')),
-                run('the planted faults: the reading of the files into rows',
-                    [python, '-I', '-B', f'{HERE}/plant_db_rows_faults.py'], Path('.'))]
+                run('the planted faults: the game\'s own rows',
+                    [python, '-I', '-B', f'{HERE}/plant_db_reference_faults.py'], Path('.'))]
+    if not QUICK:
+        results += [run('the planted faults: the roster and the acceptance',
+                        [python, '-I', '-B', f'{HERE}/plant_db_acceptance_faults.py'], Path('.')),
+                    run('the planted faults: the reading of the files into rows',
+                        [python, '-I', '-B', f'{HERE}/plant_db_rows_faults.py'], Path('.'))]
     print(f'\nSLICE 3 CHECKS - END - {sum(results)} of {len(results)} ended with exit code 0'
           + ('' if all(results) else '; NOT every check passed'))
     return 0 if all(results) else 1

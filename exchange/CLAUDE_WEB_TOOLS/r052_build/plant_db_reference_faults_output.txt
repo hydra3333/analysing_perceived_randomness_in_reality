@@ -1,0 +1,32 @@
+  the copy as it is: OK
+  caught  the Powerball barrel is given the main barrel's hits a draw
+              by test_every_chance_is_kept_twice_the_number_and_the_exact_fraction_and_the_fractions_add_up
+              by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+  caught  an exact fraction is kept as a decimal
+              by test_a_planted_fraction_that_is_not_exact_would_be_seen
+              by test_every_chance_is_kept_twice_the_number_and_the_exact_fraction_and_the_fractions_add_up
+              by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+  caught  the chance of no prize is stored as the chance of any prize
+              by test_every_chance_is_kept_twice_the_number_and_the_exact_fraction_and_the_fractions_add_up
+  caught  the count of supplementaries is lost
+              by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+  caught  each barrel is given the other barrel's mean rank
+              by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+  caught  no method measure is marked approximate
+              by test_the_registry_is_the_reports_own_and_fits_the_wide_tables_of_the_definition
+  caught  the method measures are left out of the registry
+              by test_the_registry_is_the_reports_own_and_fits_the_wide_tables_of_the_definition
+              by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+              by test_the_view_of_one_in_odds_reads_every_fair_chance
+  caught  the methods' sorts are left out of the registry
+              by test_the_registry_is_the_reports_own_and_fits_the_wide_tables_of_the_definition
+  caught  a main-hit chance is left out
+              by test_every_chance_is_kept_twice_the_number_and_the_exact_fraction_and_the_fractions_add_up
+              by test_the_module_and_these_tests_are_in_their_form_and_the_module_reads_no_file
+              by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+              by test_the_view_of_one_in_odds_reads_every_fair_chance
+  caught  an event is given the fair rate of any prize
+              by test_every_chance_is_kept_twice_the_number_and_the_exact_fraction_and_the_fractions_add_up
+  caught  a measure's stem keeps its dots
+              by test_the_registry_is_the_reports_own_and_fits_the_wide_tables_of_the_definition
+PLANTED FAULTS - END - 11 of 11 caught
