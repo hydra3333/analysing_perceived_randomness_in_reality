@@ -30308,3 +30308,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   marked as history; three examples reworded (N3, P2, P4).
 - **Put to the owner with a recommendation on each.** No paper is changed yet.
 - Next numbers: EX_334 (Claude's); entry 1409; RAT-193; task T053. Nothing is authorised.
+
+## 1409. R-052 stage 3: the owner's word on a takeover; both papers at v0.7, for the reviewer (24 Dec 2026)
+
+- **Claude put the first interaction of entry 1408 to the owner with its consequence and the alternative.** **His word
+  (00:33):** "I think we are clear on our DB intent, whatever is in the release (if "safe: to do) goes into the target
+  and whatever admin needs to happen does happen." Claude reads it as yes to the reviewer's text, and said so: his
+  file is installed; that tree's project `DB` software is then no longer the approved set, so it builds no database,
+  and its project set does not travel in a copy, until a release brings the project's set.
+- **Both papers are at v0.7, built from v0.6 by named replacements:**
+  `exchange/Claude_R052_Stage_3_Model_And_Loader_Design_v0_7_20261224.md`,
+  `exchange/Claude_R052_Stage_3_Delivery_And_Working_Design_v0_7_20261224.md`, with
+  `exchange/Claude_R052_Stage_3_Response_To_v0_6_Check_20261224.md`.
+  - **Paper B:** the takeover (6.4, 7, 9): the record keeps the approved fingerprint, and the build and a copy check
+    the whole recorded set against it; in a copy a skipped path is left wholly alone, not removed as a file the
+    project no longer supplies (9); a source backup whose `DB` record cannot be read moves no `DB` software and the
+    main software is copied (9); a delivered `DB` file is written through a fresh temporary file, not the installer's
+    fixed `<name>.writing` (6.4, 6.5; read in `installer/planner.copy_file`); words.
+  - **Paper A:** two sentences. "All three" is said of surviving a later reporting run; a build made before that run
+    can meet even one old file.
+- **The eight examples for the owner carry the reviewer's three rewordings** (the response, section 3).
+- **Model:** written on Opus 5.6, the owner not having switched; the reviewer is told, and asked for extra care.
+- **Nothing new was executed.** The paste for the reviewer's confirmation was given to the owner.
+- **Next:** that confirmation; then his ratification of the two papers together, with his formal decision on the
+  installer change. H-1 v129 at his ratification.
+- Next numbers: EX_334 (Claude's); entry 1410; RAT-193; task T053. Nothing is authorised.
