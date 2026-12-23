@@ -113,4 +113,40 @@ The ratified papers govern: paper A section 7 (the loader) and the coverage pape
    BOTH, the exit code. `DB_BUILD.bat` itself is slice 5's.
 - The report tables stay empty until slice 4 (`bld_report_inventory_state` and the coverage rows are slice 4's).
 
+## 6. Read after entry 1420, for the reading of the files into rows
+
+- **Built since these notes began:** `DB/system/db_acceptance.py` (the roster and the acceptance; entry 1420).
+- **`variant_lists.read_list(path, kind)`** returns a `ListOnFile(path, header, lines, torn_bytes)` or None (no
+  file, or no complete line); it refuses (`ListFault`) a line that is not a record, a wrong header, a line of the
+  wrong kind. `check_lists` holds the lines to follow on. A list's lines are `{content, content_digest, envelope,
+  line}` (TARGET) and `{content, envelope, line}` (SCORE).
+- **The digest of a TARGET line's content, afresh:** `research.forecast_engine.content_digest(content)` (paper A
+  7.2: "by the engine's own function").
+- **`Variant`** (`variant_folders`): `family`, `variant`, `folder`, `declaration` (the parsed `VARIANT.json`: title,
+  description, games, minimum earlier draws, observation view), `fingerprint`; `identity`, `supports(game)`,
+  `minimum_earlier_draws(game)`.
+- **`game_profiles.get_profile(game)`:** `version`, `era_id`, `first_draw`, `barrels` (each `barrel_id`, `low`,
+  `high`, `selected`), `raw_supplementary_count`; its dates and times are barred.
+- **`fair_laws.laws_of_game(game)`** is a `GameLaws(game_id, main, powerball, division_chances)`: `main` the exact
+  chance of 0, 1, ... main hits; `powerball` a fraction or None; `division_chances` division 1 first.
+  `method_reports.expected_of(laws, measure)` (MR5: (S + 1) / 2; MR11: nought; None for MR10) and
+  `pair_chances_of(laws, measure)` (TOP wins, WORST wins, a tie; exact). `measures.measures_of`, `sorts_of`,
+  `method_measures_of`, `method_sorts_of` give `Measure(identity, title, ..., tested, ...)` and `Sort(identity,
+  measure, kind, title, ...)`; `hit_rates.events_of(laws)` gives `Event(identity, title, measure, new_test)`.
+- **`method_table.MethodHistory(records)`:** `items[identity]` is a list, in the order of the method's scored draws
+  (`by_method[identity][0]`), of `{barrel: BarrelDraw(rank_total, rank_variance, place_total, gains, difference)}`;
+  `gains` is `{False: (gain, fair mean, fair variance) of MR10, True: the same of MR10.BOTTOM}`;
+  `sizes[barrel]` is (the barrel's size, the numbers drawn). **The means, as the workbook shows them**
+  (`reporting/draw_detail.py`): `rank_total / picked` and `Fraction(place_total, picked)`, `picked` the numbers
+  drawn. Stored as `float` of those, the check `method_figure_means` holds exactly (both are the correctly rounded
+  quotient of the same two numbers).
+- **`ov1_ledger.series_header`** gives `bar` (a whole number), `kernel_version` and six `lambdas` as `p/q`.
+- **Every key of every line has a known place (paper A 7.1).** The plan for the code: for each kind of record
+  (a list's header, a TARGET line, its content, its barrel, its envelope, a SCORE line, an OV-1 header and line,
+  the cohort's member, the audit) one tuple of the keys known, each stored, validated or left out by name (`time`
+  is the one barred key); a record with a key outside its tuple stops the build, naming the file, the line and
+  the key.
+- **A reading recorded with the acceptance (entry 1420):** an unreadable `IN_PLACE_SINCE` is "not known", not a
+  fault; `var_established_drw_number` and `var_in_place_fingerprint` are then both empty.
+
 END.
