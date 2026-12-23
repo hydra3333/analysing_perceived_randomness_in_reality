@@ -30460,3 +30460,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   - its blurb beside it, SHA-256 `8ba15fe8e20cdc6198732fa40486c15d4bce377e7309e29722bd5c4ded1b8d67`.
 - **Next:** slice 2 of the build, the definitions.
 - Next numbers: EX_334 (Claude's); entry 1416; RAT-194; task T053.
+
+## 1416. R-052 stage 4: where this chat stops, and the starting notes for slice 2 (24 Dec 2026)
+
+- **This chat stops the build after slice 1, at a clean boundary, and says so to the owner.** It is very long and has
+  already been summarised once; slice 2 needs the reporting part's column code, the sketch and paper A held together
+  with room to spare, which a new chat has and this one no longer does. Everything is committed; H-1 v130 and its
+  blurb (entry 1415) carry the GO, so a new chat goes straight on without asking him again. **Claude's advice to
+  him: start a new Claude chat from that blurb for slices 2 to 7.**
+- **Read for slice 2, and what was found (nothing is written yet):**
+  - the two wide tables of the sketch show their fixed fields and ONE measure as the pattern, and say so; five tall
+    views (`v_track_measure`, `v_track_rank`, `v_method_measure`, `v_method_rank`, and through them
+    `v_at_a_glance_counts`) are "made by the tool that makes the wide table" (the sketch's own words;
+    `sketch_reader_v0_3.VIEW_CONTRACTS`). The hit-rate table is already whole;
+  - the rule for a field's name is `map_report_headings_v0_3.field_of`, and its `KINDS` table says which headings are
+    a key, kept once, validated or not imported. Slice 2's tool should hold that one rule, not a second copy;
+  - the reporting part gives each column its kind: `ranking_reports.column_definitions(laws)` and its `Column`
+    (a name, a group that is a measure or "core", and a kind: words, count, figure, rate, chance, log, sigma,
+    probability; `FIXED_KINDS`, `TAIL_KINDS`, `RANK_KINDS`), with `method_reports.columns(laws)` and
+    `hit_rates.columns()` for the other two files. A count is INTEGER and the numeric kinds REAL (paper A 4.5);
+  - **to settle in slice 2, by reading the writers:** which "words" columns are yes or no (stored 1 or 0), which
+    counts can be "-" (so may be NULL), and the CHECK each rank gets (at least 1; gaps kept).
+- **Paper A's sections for slice 2:** 3 (names and dispositions), 4.5 and 4.6 (types; the wide tables; "made once by
+  a small tool ... and then committed", with a test that fails if the committed file and the reports' columns
+  differ), 5.3 (the two patterns of a measure), 5.4 (the dictionary's one source), 6 (the views).
+- Next numbers: EX_334 (Claude's); entry 1417; RAT-194; task T053.
