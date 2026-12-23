@@ -1,0 +1,234 @@
+
+== pyflakes on the slice's Python
+   python -m pyflakes DB/system/db_report_fields.py DB/system/db_dictionary.py DB/syste...    (in a_p_r_i_r_DEV)
+   exit code 0
+   
+
+== pyflakes on the evidence scripts
+   python -m pyflakes exchange/CLAUDE_WEB_TOOLS/r052_build    (in .)
+   exit code 0
+   
+
+== DEV's tool: the made parts against the reporting part
+   python -I -B deploy/db_definitions.py CHECK    (in a_p_r_i_r_DEV)
+   exit code 0
+   DB DEFINITIONS - START - CHECK in /home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV: the made p...
+   DB DEFINITIONS - END - the files are exactly what the reporting part gives.
+
+== the tests of test_research_db_definitions.py
+   python -B -m unittest discover -s tests -p test_research_db_definitions.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..........................
+   ----------------------------------------------------------------------
+   Ran 26 tests in 1.027s
+   
+   OK
+
+== the tests of test_research_db_checks.py
+   python -B -m unittest discover -s tests -p test_research_db_checks.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ............
+   ----------------------------------------------------------------------
+   Ran 12 tests in 1.071s
+   
+   OK
+
+== the tests of test_research_db_lists.py
+   python -B -m unittest discover -s tests -p test_research_db_lists.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ....................
+   ----------------------------------------------------------------------
+   Ran 20 tests in 0.052s
+   
+   OK
+
+== the tests of test_research_file_form.py
+   python -B -m unittest discover -s tests -p test_research_file_form.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ............
+   ----------------------------------------------------------------------
+   Ran 12 tests in 5.112s
+   
+   OK
+
+== the tests of test_research_file_form_utf8.py
+   python -B -m unittest discover -s tests -p test_research_file_form_utf8.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ...................
+   ----------------------------------------------------------------------
+   Ran 19 tests in 1.010s
+   
+   OK
+
+== the tests of test_research_game_definitions.py
+   python -B -m unittest discover -s tests -p test_research_game_definitions.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..............
+   ----------------------------------------------------------------------
+   Ran 14 tests in 1.365s
+   
+   OK
+
+== the form checker over every tracked or new file of a_p_r_i_r_DEV
+   python -B -c import subprocess, sys; sys.path.insert(0, "deploy"); import file_form;...    (in a_p_r_i_r_DEV)
+   exit code 0
+   755 files of a_p_r_i_r_DEV checked; 0 not in their form
+   FILE FORM - END - every file is in its form
+
+== the built definitions against the design's sketch
+   python -I -B exchange/CLAUDE_WEB_TOOLS/r052_build/check_definition_against_sketch.py    (in .)
+   exit code 0
+   SQLite 3.55.0
+   POWERBALL: the sketch has 55 tables and views, the built definition 55
+     yes  1. the same tables and views, by name and by kind
+     yes  2. the very same SQL for each of the other 49 tables and views
+     yes  3. track_result: each of the sketch's 36 fields is among the built 600, with its type, NOT NULL and key; th...
+     yes  3. method_result: each of the sketch's 20 fields is among the built 203, with its type, NOT NULL and key; t...
+     yes  4. v_track_measure: the sketch's 21 fields, in its order
+     yes  4. v_track_rank: the sketch's 6 fields, in its order
+     yes  4. v_method_measure: the sketch's 18 fields, in its order
+     yes  4. v_method_rank: the sketch's 5 fields, in its order
+     yes  5. the version moves from 3 to 4; the facility's mark stays 1378891058
+   OZLOTTO: the sketch has 55 tables and views, the built definition 55
+     yes  1. the same tables and views, by name and by kind
+     yes  2. the very same SQL for each of the other 49 tables and views
+     yes  3. track_result: each of the sketch's 36 fields is among the built 451, with its type, NOT NULL and key; th...
+     yes  3. method_result: each of the sketch's 20 fields is among the built 109, with its type, NOT NULL and key; t...
+     yes  4. v_track_measure: the sketch's 21 fields, in its order
+     yes  4. v_track_rank: the sketch's 6 fields, in its order
+     yes  4. v_method_measure: the sketch's 18 fields, in its order
+     yes  4. v_method_rank: the sketch's 5 fields, in its order
+     yes  5. the version moves from 3 to 4; the facility's mark stays 1378891058
+   DEFINITION AGAINST SKETCH - END - every line yes
+
+== the planted faults: the definitions, the dictionary, the rule and the tool
+   python -I -B exchange/CLAUDE_WEB_TOOLS/r052_build/plant_db_definition_faults.py    (in .)
+   exit code 0
+   ... (76 earlier lines not shown)
+                 by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+     caught  a new column with no entry and no pattern is passed over
+                 by test_a_new_report_column_cannot_slip_past
+     caught  a field with two entries is accepted
+                 by test_a_source_not_in_its_form_is_refused_with_its_line
+     caught  a view's field need not state its type
+                 by test_a_source_not_in_its_form_is_refused_with_its_line
+     caught  a table or view described twice is accepted
+                 by test_a_source_not_in_its_form_is_refused_with_its_line
+     caught  a table is not STRICT
+                 by test_each_games_definition_is_valid_strict_sql_of_the_designs_size_and_carries_its_version
+                 by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+     caught  a field of the hit-rate table has another type than the rule gives
+                 by test_each_row_table_is_the_rule_field_for_field_with_its_type_and_whether_it_may_be_empty
+                 by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+     caught  a field of the hit-rate table that is never empty may be empty
+                 by test_each_row_table_is_the_rule_field_for_field_with_its_type_and_whether_it_may_be_empty
+                 by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+                 by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+     caught  a view selects a star
+                 by test_each_games_definition_is_valid_strict_sql_of_the_designs_size_and_carries_its_version
+                 by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+                 by test_no_double_quoted_text_and_no_view_selects_a_star
+                 by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+     caught  a text is in double quotes
+                 by test_no_double_quoted_text_and_no_view_selects_a_star
+                 by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+     caught  a keyword is in small letters
+                 by test_no_name_is_a_keyword_and_every_keyword_is_in_capitals
+                 by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+     caught  the version in the header is not the version in the PRAGMA
+                 by test_each_games_definition_is_valid_strict_sql_of_the_designs_size_and_carries_its_version
+                 by test_every_sql_file_opens_with_the_plain_english_header_naming_its_game_and_version
+                 by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+     caught  a header heading is missing
+                 by test_every_sql_file_opens_with_the_plain_english_header_naming_its_game_and_version
+     caught  one game's hand-written part differs from the other's
+                 by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+     caught  a field has no entry in the dictionary
+                 by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+     caught  a field that may be empty does not say what empty means
+                 by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+     caught  the dictionary says differently from the definition what one row is
+                 by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+     caught  a table is described that the definition has not
+                 by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+     caught  a view's field states another type than its values have
+                 by test_a_tall_view_returns_every_field_of_its_wide_table_under_the_right_measure_or_sort
+     caught  a made entry is changed by hand
+                 by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+                 by test_the_command_says_which_of_three_ends_it_came_to
+                 by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+     caught  .sql is not a kind of project text
+                 by test_sql_is_a_kind_of_project_text_and_every_file_of_this_slice_is_in_its_form
+     caught  a definition is saved with line feeds alone (raw)
+                 by test_sql_is_a_kind_of_project_text_and_every_file_of_this_slice_is_in_its_form
+     caught  a line of a definition is longer than 120 characters
+                 by test_every_sql_file_opens_with_the_plain_english_header_naming_its_game_and_version
+                 by test_sql_is_a_kind_of_project_text_and_every_file_of_this_slice_is_in_its_form
+   PLANTED FAULTS - END - 36 of 36 caught
+
+== the planted faults: the check queries and their reader
+   python -I -B exchange/CLAUDE_WEB_TOOLS/r052_build/plant_db_check_faults.py    (in .)
+   exit code 0
+   ... (24 earlier lines not shown)
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check forecast_scores_never_rise has gone blind (both games)
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check tickets_complete has gone blind (both games)
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check top_is_the_first_places has gone blind (both games)
+                 by test_a_fault_of_one_kind_is_not_blamed_on_the_checks_of_another
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check worst_is_the_last_places_from_the_back has gone blind (both games)
+                 by test_a_fault_of_one_kind_is_not_blamed_on_the_checks_of_another
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check no_forecast_has_nothing_beneath has gone blind (both games)
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check scoring_names_its_forecast has gone blind (both games)
+                 by test_a_fault_of_one_kind_is_not_blamed_on_the_checks_of_another
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check scoring_has_two_results has gone blind (both games)
+                 by test_a_fault_of_one_kind_is_not_blamed_on_the_checks_of_another
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check ticket_result_fields_fit_the_game has gone blind (both games)
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check supplementary_matches_agree_with_the_draw has gone blind (both games)
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check method_figures_complete has gone blind (both games)
+                 by test_a_fault_of_one_kind_is_not_blamed_on_the_checks_of_another
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check method_figure_means has gone blind (both games)
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check mid_rank_total_agrees_with_the_view has gone blind (both games)
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check ov1_six_logs_a_line has gone blind (both games)
+                 by test_a_fault_of_one_kind_is_not_blamed_on_the_checks_of_another
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  the check ov1_a_weight_for_each_main_number has gone blind (both games)
+                 by test_a_fault_of_one_kind_is_not_blamed_on_the_checks_of_another
+                 by test_each_planted_fault_is_found_by_its_check
+     caught  a check speaks on a sound database (pending_draw_has_no_number reads the drawn draws too)
+                 by test_a_fault_of_one_kind_is_not_blamed_on_the_checks_of_another
+                 by test_a_sound_database_of_each_game_trips_no_check_and_breaks_no_reference
+     caught  the two games' check files differ below the header
+                 by test_each_check_file_opens_with_the_header_and_the_two_differ_in_it_alone
+     caught  a column of a check does not begin chk_
+                 by test_every_column_a_check_returns_begins_chk
+     caught  SQL that belongs to no check is passed over
+                 by test_a_file_not_in_its_form_is_refused_with_its_line
+     caught  a check named twice is accepted
+                 by test_a_file_not_in_its_form_is_refused_with_its_line
+     caught  a check need not say what it must return
+                 by test_a_file_not_in_its_form_is_refused_with_its_line
+     caught  a check may be a statement that changes the database
+                 by test_a_file_not_in_its_form_is_refused_with_its_line
+     caught  a check that never ends is dropped without a word
+                 by test_a_file_not_in_its_form_is_refused_with_its_line
+     caught  a file with no check is accepted
+                 by test_a_file_not_in_its_form_is_refused_with_its_line
+     caught  the runner says there are no more rows when there are
+                 by test_a_check_returns_its_first_rows_and_says_whether_there_are_more
+     caught  the runner returns every row, however many
+                 by test_a_check_returns_its_first_rows_and_says_whether_there_are_more
+   PLANTED FAULTS - END - 36 of 36 caught
+
+SLICE 2 CHECKS - END - 13 of 13 ended with exit code 0

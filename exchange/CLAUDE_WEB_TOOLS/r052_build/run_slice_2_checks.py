@@ -8,7 +8,8 @@ What this file is for
     The checks: pyflakes on the slice's Python; DEV's tool (deploy/db_definitions.py CHECK); the slice's tests and
     the tests of what the slice touches (the reader of the two lists, the file form twice, the game definitions,
     which use the form checker); the form checker over every file of a_p_r_i_r_DEV that Git tracks or would
-    track; the built definitions against the design's sketch; and the planted faults.
+    track; the built definitions against the design's sketch; and the planted faults, of both parts of the slice
+    (the second part added the check queries, their reader and their tests).
     The whole DEV suite is NOT run here: the slice adds files in a new folder that no engine, method, reporting
     or installer program reads, and changes one shared line (the kind '.sql' in the form checker's table).
 Which part of the specification it carries out
@@ -26,10 +27,10 @@ from pathlib import Path
 
 DEV = Path('a_p_r_i_r_DEV')
 HERE = 'exchange/CLAUDE_WEB_TOOLS/r052_build'
-NEW_PYTHON = ['DB/system/db_report_fields.py', 'DB/system/db_dictionary.py', 'deploy/db_definitions.py',
-              'tests/test_research_db_definitions.py']
-TESTS = ['test_research_db_definitions.py', 'test_research_db_lists.py', 'test_research_file_form.py',
-         'test_research_file_form_utf8.py', 'test_research_game_definitions.py']
+NEW_PYTHON = ['DB/system/db_report_fields.py', 'DB/system/db_dictionary.py', 'DB/system/db_checks.py',
+              'deploy/db_definitions.py', 'tests/test_research_db_definitions.py', 'tests/test_research_db_checks.py']
+TESTS = ['test_research_db_definitions.py', 'test_research_db_checks.py', 'test_research_db_lists.py',
+         'test_research_file_form.py', 'test_research_file_form_utf8.py', 'test_research_game_definitions.py']
 # The widest line printed, and how many of a check's last lines are kept.
 WIDTH, KEPT = 120, 60
 FORM_CHECK = ('import subprocess, sys; sys.path.insert(0, "deploy"); import file_form; '
@@ -75,7 +76,10 @@ def main() -> int:
                     [python, '-B', '-c', FORM_CHECK], DEV),
                 run('the built definitions against the design\'s sketch',
                     [python, '-I', '-B', f'{HERE}/check_definition_against_sketch.py'], Path('.')),
-                run('the planted faults', [python, '-I', '-B', f'{HERE}/plant_db_definition_faults.py'], Path('.'))]
+                run('the planted faults: the definitions, the dictionary, the rule and the tool',
+                    [python, '-I', '-B', f'{HERE}/plant_db_definition_faults.py'], Path('.')),
+                run('the planted faults: the check queries and their reader',
+                    [python, '-I', '-B', f'{HERE}/plant_db_check_faults.py'], Path('.'))]
     print(f'\nSLICE 2 CHECKS - END - {sum(results)} of {len(results)} ended with exit code 0'
           + ('' if all(results) else '; NOT every check passed'))
     return 0 if all(results) else 1
