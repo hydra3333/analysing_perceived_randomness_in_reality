@@ -83,7 +83,7 @@ release or run in any tree.**
 | Slice | State | Entry | Code commit |
 |---|---|---|---|
 | 1 the reader of the two lists | BUILT: 20 tests OK, 16 planted faults caught; cloud only | 1414 | `9e06e23e` |
-| 2 the definitions | NEXT | | |
+| 2 the definitions | IN PART. BUILT: both definitions (version 4), the dictionary source, the rule, DEV's tool; 26 tests OK, 36 planted faults caught; cloud only. NEXT: the check SQL | 1418 | `31c6b224` |
 | 3 the loader, science | not begun | | |
 | 4 the loader, reports | not begun | | |
 | 5 working in it | not begun | | |

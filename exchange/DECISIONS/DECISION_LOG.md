@@ -30554,3 +30554,74 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   replies before his word) and cannot see whether he switched.
 - **Next:** the reading named for before slice 2, in full; then slice 2, the definitions.
 - Next numbers: EX_334 (Claude's); entry 1418; RAT-194; task T053.
+
+## 1418. R-052 stage 4, slice 2, first part: the definitions in full width, built with their tests (24 Dec 2026)
+
+- **Built (commit `31c6b224`), in `a_p_r_i_r_DEV`, all new but one line:**
+  - `DB/system/definition_POWERBALL.sql` and `definition_OZLOTTO.sql`, **version 4**: 38 tables and 17 views each;
+    1,231 fields for Powerball and 990 for Oz Lotto; `track_result` 600 and 451 fields, `method_result` 203 and 109
+    (the design's own counts, paper A section 4.6). The sketch v0.3 is carried over as it is: 49 of the 55 tables
+    and views have the very same SQL as the sketch, `v_draw_wide` among them (now in each game's one file). The
+    other six (the two wide tables, the four tall views) are made from the reporting part's own columns and lie
+    between lines `GENERATED: BEGIN` and `GENERATED: END`. Each file opens with the plain-English header.
+  - `DB/system/dictionary_POWERBALL.txt` and `dictionary_OZLOTTO.txt`: the dictionary's one source (paper A, 5.4):
+    a line for each of the 55 tables and views saying what one row is, and an entry for every field (1,231 and 990).
+  - `DB/system/db_report_fields.py`: the one rule for what becomes of each heading of the three ranking CSVs (KEY,
+    ONCE, VALIDATED, NOT IMPORTED or ROW), the field a heading becomes, its type, and whether it may be empty. The
+    loader will use the same rule, so the definition and the loader cannot drift apart.
+  - `DB/system/db_dictionary.py`: the reader of the dictionary's source; it refuses a source not in its form.
+  - `deploy/db_definitions.py`: DEV's tool. `CHECK` compares the six made parts, and the made entries of the
+    dictionary, with what the reporting part gives now and changes nothing; `WRITE` puts them in their places.
+  - `tests/test_research_db_definitions.py`: 26 tests, each named for its rule.
+  - `deploy/file_form.py`: one line, `.sql` is CRLF project text (paper B, 10.1). The amendment to the file-form
+    standard in `doc/` is slice 7's, for the owner's ratification.
+- **Executed, in the cloud only (Linux, Python 3.13, SQLite 3.55.0); script and output in
+  `exchange/CLAUDE_WEB_TOOLS/r052_build/`** (`run_slice_2_checks.py`, 11 checks, each ended 0): pyflakes clean; the
+  tool's CHECK; the 26 new tests; the tests of what the slice touches (the reader of the two lists 20, the file form
+  12 and 19, the game definitions 14), all OK; the form checker over all 751 tracked and new files of
+  `a_p_r_i_r_DEV`, none at fault; the built definitions against the sketch, object by object, every line yes
+  (`check_definition_against_sketch.py`); and **36 planted faults, each caught** (`plant_db_definition_faults.py`
+  and its output, which names the tests that caught each). `make_definition_v0004.py` is the record of how the four
+  files were first made; run again on a clean copy it gives the committed bytes.
+- **The whole suite was not run** (assessed, as the owner asks): the slice adds files in a new folder that no engine,
+  method, reporting or installer program reads, and changes one shared line, a new kind in the form checker's table.
+  It is due before slice 6's commit and at the end.
+- **Coding practices met.** No engine, updater, reporting, root or installer file is changed: no fingerprint moves,
+  INFRA's approval and the owner's releases are untouched, and no tree recalculates anything.
+- **Readings of the design made in the build, for the reviewer (none changes a ratified rule):**
+  1. The built definition is version 4. Versions 1 to 3 were the design's sketches; no database was built from them.
+  2. One file a game (paper B, 3.1), so `v_draw_wide` is in each game's definition; the sketch had it apart. A test
+     holds the two games' files equal but for the header, the six made parts and that view.
+  3. A tested measure's `observed` of a track is REAL for every measure, as the sketch's pattern has it, though the
+     reporting part calls it a count where the measure counts. Every other count is INTEGER; a rank is INTEGER and
+     at least 1; `low_n` is 1 or 0.
+  4. A field is NOT NULL only where the writers never write "-" (read in `table_values`, `method_reports.values`
+     and `hit_rates.values`): `scored`, `expected_targets`, `missing`, `grid_tag`, `low_n`; for a track also
+     `main_hits`, `pb_hits`, `prizes`, `made_before`, `made_after` and each division's wins. Every field the sketch
+     showed keeps its NOT NULL (checked).
+  5. `hit_rate` is the sketch's table as written by hand; a test holds it equal to the rule, field for field.
+  6. Columns that sit with a measure and are not one of its standard parts (`MR1.bits` and two more, three of MR8,
+     two of MR17.EQ, MR11's `top_wins`, `worst_wins` and `ties`) are fields of the wide tables only. The tall views
+     keep the design's 17 parts of a track's measure and 15 of a method's.
+  7. The dictionary's source is the seed's form with two more kinds of line: `@` for a table or view, and `%` for a
+     pattern from which the entries of the many like fields are made. There is no catch-all: a new report column
+     with neither an entry nor a pattern is refused by the tool, naming the field, so somebody writes its meaning.
+  8. The rule and the dictionary's reader are in `DB/system` (they are delivered: the loader uses them); the tool
+     that writes files is in `deploy` (DEV only).
+- **Words that are new and want the reviewer's reading** (the design itself says review, not a check, proves a
+  meaning): paper A 5.1's two rewordings are applied (`rcv_is_current`, `bld_database_fingerprint`); for the parts
+  of a track's measure the seed said "as above" for an empty value, which says nothing in a row of the dictionary
+  table, so those words are written out from the code that writes the cells (`tail_cells`, `chance_and_log`,
+  `fair_laws.Tails`: a track has no approximate measure; its sigmas and Z are numbers wherever the measure has a
+  figure); and Claude wrote short entries for the fixed fields the sketch did not show (33 for a Powerball track, 25
+  for an Oz Lotto one, 10 for a method, and three patterns for MR11's own parts), each a pointer beside the reporting
+  part's own words, which the build copies to `dic_report_words`.
+- **Differences from what the owner decided or was shown:** none known. The eight readings above are choices the
+  ratified design left to the build.
+- **Not shown here:** anything on Windows; a built database, or a row loaded by the loader; a type observed for the
+  fields of the other 13 views (the four tall views' are observed on planted rows; the rest come with the loader's
+  tests on rows it makes); the diagrams and the field report regenerated from the built definitions (slice 7).
+- **Still to come in slice 2:** `check_POWERBALL.sql` and `check_OZLOTTO.sql`, the check queries of paper A 7.2, with
+  a planted fault for each; then a note for the reviewer on the whole slice. `DB/system/archive` begins when a
+  version is first replaced.
+- Next numbers: EX_334 (Claude's); entry 1419; RAT-194; task T053.
