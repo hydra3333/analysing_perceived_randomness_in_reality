@@ -30625,3 +30625,42 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   a planted fault for each; then a note for the reviewer on the whole slice. `DB/system/archive` begins when a
   version is first replaced.
 - Next numbers: EX_334 (Claude's); entry 1419; RAT-194; task T053.
+
+## 1419. R-052 stage 4, slice 2, second part: the check queries, built with their tests; slice 2 is whole (24 Dec)
+
+- **Built (commit `7994ebd6`), in `a_p_r_i_r_DEV`, all new:**
+  - `DB/system/check_POWERBALL.sql` and `check_OZLOTTO.sql`, version 4: **25 checks**, the part of paper A's
+    section 7.2 that the database alone can answer. Each is one query that returns the rows at fault and none when
+    the database is sound, under a comment that says what it must return. The two files are the same but for
+    their header: each check reads the game's own rows (its barrels, its count of supplementaries).
+  - `DB/system/db_checks.py`: the reader of a check file, which refuses one not in its form, and the runner of one
+    check, which returns the first rows at fault and says whether there are more. It changes nothing.
+  - `tests/test_research_db_checks.py`: 12 tests. A small sound database of invented rows is made for each game
+    from the game's own definition (three draws and one pending, two variants, forecasts, tickets, scores, method
+    figures, one OV-1 line); it trips no check. Then **43 faults are planted, one at a time (79 plantings over the
+    two games), and each is found by its check**; eleven of them are shown to trip their own check alone.
+- **Executed, in the cloud only** (`exchange/CLAUDE_WEB_TOOLS/r052_build/`): `run_slice_2_checks.py`, 13 checks, each
+  ended 0 (its second output: pyflakes; the tool's CHECK; the tests 26, 12, 20, 12, 19 and 14, all OK; the form
+  checker over 755 files; the definitions against the sketch; both sets of planted faults); and
+  `plant_db_check_faults.py`: each of the 25 checks replaced in turn by a query that returns nothing, one check
+  made to speak on a sound database, and the reader's rules weakened, **36 of 36 caught**. With the first part's
+  36, slice 2 has 72 planted faults, each caught.
+- **The whole suite was not run** (assessed): this part adds files and changes no existing code file.
+- **Coding practices met.** No engine, updater, reporting, root or installer file is changed.
+- **Readings made in this part, for the reviewer:** the check file holds what the database alone can answer, and
+  the loader runs beside it SQLite's own two checks and those that need the files (each TARGET line's digest
+  afresh, the science identity's counts and digests, every line of both OV-1 files, a score line's copy of the
+  draw); one check is added that 7.2 does not name, `one_build_row_and_one_game_row`, because every other check
+  reads those two rows and would pass without having looked if one were missing; a ticket's size is the barrel's
+  drawn count (`readout.py`: `barrel.selected`).
+- **Not yet in the check file:** the fair reference against each CSV's `fair_rate`, and whatever of 7.2A is best
+  asked of the database. They come with slice 4, after its reading; the file's header says so.
+- **For the reviewer:** `exchange/Claude_R052_Stage_4_Slice_2_For_Review_20261224.md`: what slice 2 is, how to check
+  it, the ten readings, the 25 checks against 7.2, the words that want reading, and four questions. It asks for no
+  approval and holds nothing: the build goes on.
+- **Differences from what the owner decided or was shown:** none known.
+- **Not shown here:** anything on Windows; a built database; the time the checks take on a full database (the
+  trial).
+- **Next:** the reading that goes with slice 3 (S1, S2, S3, S5 and the relevant parts of S6 of the integrated
+  design, beside their code), then slice 3, the loader of the science.
+- Next numbers: EX_334 (Claude's); entry 1420; RAT-194; task T053.

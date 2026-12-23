@@ -83,15 +83,16 @@ release or run in any tree.**
 | Slice | State | Entry | Code commit |
 |---|---|---|---|
 | 1 the reader of the two lists | BUILT: 20 tests OK, 16 planted faults caught; cloud only | 1414 | `9e06e23e` |
-| 2 the definitions | IN PART. BUILT: both definitions (version 4), the dictionary source, the rule, DEV's tool; 26 tests OK, 36 planted faults caught; cloud only. NEXT: the check SQL | 1418 | `31c6b224` |
-| 3 the loader, science | not begun | | |
+| 2 the definitions | BUILT: both definitions (version 4), 25 check queries, the dictionary source, the rule, the readers, DEV's tool; 38 tests OK, 72 planted faults caught; cloud only. For the reviewer: `exchange/Claude_R052_Stage_4_Slice_2_For_Review_20261224.md` | 1418, 1419 | `31c6b224`, `7994ebd6` |
+| 3 the loader, science | NEXT, after its reading | | |
 | 4 the loader, reports | not begun | | |
 | 5 working in it | not begun | | |
 | 6 delivery (the owner is told first) | not begun | | |
 | 7 the documents | not begun | | |
 
-- **Read by the reviewer:** nothing of stage 4 yet. **Run on Windows:** nothing of stage 4 yet. **Design questions
-  raised by the build:** none yet.
+- **Read by the reviewer:** nothing of stage 4 yet (a note on slice 2 is ready for it). **Run on Windows:** nothing
+  of stage 4 yet. **Design questions raised by the build:** none yet; four questions for the reviewer are in the
+  note on slice 2, and none holds the build.
 - **The reading that goes with each slice** (the reviewer's adjustment of H-1 section 0, approved by the owner, entry
   1417): before slice 3, S1, S2, S3, S5 and the relevant parts of S6 of the integrated design, beside their code;
   before slice 4, S4 again beside the reporting code (the inventory, what is current, pending and failed); before
