@@ -29647,3 +29647,47 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's focused recheck, on the owner's "blurb now"; then his ratification of the two papers
   together, with his formal decision on the installer change and his answers to D1 to D9, E1 to E9, F1 to F3.
 - Next numbers: EX_334 (Claude's); entry 1390; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.
+
+## 1390. R-052 stage 3: the owner's leans on D, E and F, recorded in his words; not ratification (23 Dec 2026)
+
+- **The owner (09:49)** leaned to Claude's recommendations on F1 to F3 and asked what questions D and E were; Claude
+  had named them often and never set them out in the chat. Claude gave them in plain words, then, at his request,
+  as a block to fill in. **He posted it back at 10:29 with his leans:** kept verbatim in
+  `exchange/Owner_R052_Stage_3_Leans_20261223.md`. They are leans. Nothing here is decided or authorised.
+- **Leans that agree with the papers as they stand:** D2 ("robust lean yes"), D6, D8, E1 (in the `DB` folder), E4,
+  E9, F1 (and say it loudly), F2, F3.
+- **Leans that ask for a change, each small:**
+  - D3: a drawn-order field; an `is_supplementary` and an `is_powerball` flag, both in the one table definition;
+    a one-line view fitted to each game, with names like `as_drawn_ball_1` and `as_drawn_supp_ball_1`;
+  - D4: as recommended; and views to begin `v_` (they do already);
+  - D5: the exact text named as the number with `_FRACTION` added;
+  - D7: he will keep his SQL in files and asks whether the command-line tool can run them (it does: `DB_QUERY.bat`);
+  - D9: unsure; asks how the dictionary is filled, whether tables and views have descriptions too, and suggests
+    both a text file and the table;
+  - E6: when no database is named, default to the latest; none is an error;
+  - F3: the new file takes a new stamp in its name.
+- **Leans that differ from the recommendation, to be talked through with him before the papers change:**
+  - D1: no special characters in a variant's identity: `-` in place of `/`;
+  - E2: an approval word of its own, `Make_Installable.bat DB`, which he recalls as decided or nearly;
+  - E3: ship the shell; he recalls at least two portable tools;
+  - E5: a copy of software carries the database software, for a last-resort full restore into an empty folder;
+  - E7: the i5 is another PROD, installed in the ordinary way after QA and PROD on the 3900X;
+  - E8: the local runner to read the real trees (DEV, QA, PROD), their files and the databases, read-only, and
+    probably to run the loader, with writing limited to scratch.
+- **What Claude checked before answering him (read, not executed):**
+  - E2: no earlier decision for a `DB` approval word is in the log, the notes, the position v0.4 or the review; it
+    appears only as the alternative in Claude's own papers. The approval words are handled in `deploy/dev_tools.py`,
+    which is not the engine;
+  - E3: the position v0.4 has a supplied portable shell (I2, F8) and "DB Browser is optional and is not shipped"
+    (R2 A1); the notes record the two tools he likes, the official `sqlite3.exe` and the portable DB Browser for
+    SQLite;
+  - E5: a restore, by the operations manual's section 11, is the whole backup unpacked into an empty folder, and
+    a backup carries `DB` whole, so that case already brings the database software and his databases back;
+    `Copy_From_Backup.bat` (scopes DATA, SOFTWARE, BOTH in `installer/copying.py`) is the other operation;
+  - D1: all 106 variants' family and variant names use only letters, digits and underscores; the identity with `/`
+    is the engine's own (`research/variant_folders.py`), as the reports and the OV-1 cohort hold it;
+  - E7: the roadmap's stage 5 and 6 lines, and the line added at the reviewer's request about the second PC;
+  - E8: the rulebook's rules 4, 5 and 11 and its section 2A, which already lets a task copy DEV's data into a
+    scratch tree and run there.
+- **Next:** his answers on those six; then both papers to v0.4 on Fable, and the paste for the reviewer.
+- Next numbers: EX_334 (Claude's); entry 1391; RAT-193; task T053. Claude on Fable 5.2 (the owner's switch).

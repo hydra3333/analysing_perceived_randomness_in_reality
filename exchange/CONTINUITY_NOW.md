@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 23 December 2026, 03:55 (entries 1116 to 1389: seven families released on 14 December; E_73 and
+**Last updated:** 23 December 2026, 10:32 (entries 1116 to 1390: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -168,8 +168,11 @@ over from H-1 v107 at entry 1181).
   supported, B1 to B8 to answer; H-2 v134 in force. You have since run `Run_Reports.bat ALL` in the 3900X PROD
   (as relayed; the count's output is not in the repository). DONE (entry 1389): Claude's answers
   (`exchange/Claude_R052_Stage_3_Response_To_Joint_Review_20261223.md`) and BOTH PAPERS AT v0.3 (same names, `v0_3`).
-  Three small choices added for you: F1 to F3. NEXT: the reviewer's focused recheck, on your "blurb now"; then
-  your ratification of the two papers together, with your formal decision on the installer change.**
+  Three small choices added for you: F1 to F3. YOUR LEANS on D, E and F are recorded in your words (entry 1390;
+  `exchange/Owner_R052_Stage_3_Leans_20261223.md`); six of them differ from the recommendation and are being talked
+  through with you (D1, E2, E3, E5, E7, E8). NEXT: your answers on those; both papers to v0.4; the reviewer's
+  focused recheck, on your "blurb now"; then your ratification of the two papers together, with your formal
+  decision on the installer change.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
