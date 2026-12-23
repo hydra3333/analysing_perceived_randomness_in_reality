@@ -30259,3 +30259,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** the reviewer's check; then his ratification of the two papers together, with his formal decision on the
   installer change.
 - Next numbers: EX_334 (Claude's); entry 1407; RAT-193; task T053. Nothing is authorised.
+
+## 1407. R-052 stage 3: the owner has seen Claude's four additions to v0.6; no change to the papers (24 Dec 2026)
+
+- **Entry 1406 listed four things in v0.6 that were Claude's and that he had not yet seen. He asked about each
+  (00:19, 24 December) and, with them explained, takes the papers as they stand:** "ok i'll use the current paste
+  then" (00:25).
+  - **A folder in a file's way is refused at the install's plan.** He asked why, since a folder and a file can share
+    a name. They can share a base name where the file has an extension (`Report` and `Report.pdf`), never the same
+    full name; he checked that himself. The check before starting stays.
+  - **After a copy, a file of his that was skipped is no longer named in the target's record:** internal bookkeeping;
+    it arises only when he has deleted that file in the source tree and the target still has an older copy.
+  - **A missing or damaged `DB` record stops nothing and removes nothing:** only the project's own files that it no
+    longer supplies are ever removed, never his, as he supposed.
+  - **The same file on his list and on the project's list:** no release is made until one list drops it.
+- **Nothing in either v0.6 paper changes. The paste of entry 1406 goes to the reviewer as given;** its line calling
+  the four "not yet seen by the owner" is overtaken by this entry.
+- **Next:** the reviewer's check of what v0.6 changes; then his ratification of the two papers together.
+- Next numbers: EX_334 (Claude's); entry 1408; RAT-193; task T053. Nothing is authorised.
