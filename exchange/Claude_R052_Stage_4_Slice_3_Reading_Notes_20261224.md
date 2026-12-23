@@ -149,4 +149,37 @@ The ratified papers govern: paper A section 7 (the loader) and the coverage pape
 - **A reading recorded with the acceptance (entry 1420):** an unreadable `IN_PLACE_SINCE` is "not known", not a
   fault; `var_established_drw_number` and `var_in_place_fingerprint` are then both empty.
 
+## 7. Where slice 3 stands after entry 1422, and what the writer still needs
+
+- **Built and pushed, each with tests, planted faults and an entry:** `db_acceptance.py` (1420), `db_rows.py`
+  (1421), `db_reference.py` (1422). Together they give, for an accepted game, every row of the science and of
+  the game itself as plain records, `{table: [{field: value}]}`, parents before children; nothing is written yet.
+  The tests put those rows into a database of the game's own definition, references enforced, and all 25 checks
+  pass in both games.
+- **The writer, still to build** (paper A 7.1 steps 4 to 8), in the order it works:
+  1. does the software fit: the reporting part's columns against the definition's wide tables, heading for
+     heading (the rule is `db_report_fields`; a database made from the definition gives the fields by `PRAGMA
+     table_info`), and the reviewed functions tried on small invented inputs with known answers (paper B, 9);
+  2. a new database file under a working name that carries the build's stamp, made from `definition_<GAME>.sql`
+     with SQLite's acceptance of double-quoted strings switched off, and the owner's settings of paper A 4.5;
+  3. the rows: `db_reference.reference_rows`, then `db_rows.science_rows`, in table order; the report tables are
+     slice 4's;
+  4. `supplied_object` (every table and view, with its acronym and what one row is, from the dictionary source's
+     `@` lines) and `dictionary` (every field: its place and type from the database itself, the rest from the
+     source; `dic_report_words` from the reporting part's own words for a column), then the `build` row;
+  5. the checks: the 25 of `check_<GAME>.sql` through `db_checks`, and SQLite's own two;
+  6. `PRAGMA optimize`, close, open once more read-only and confirm; then the name
+     `DB_<GAME>_d<N>_<yyyymmdd>_<hhmmssmmm>.sqlite` by a rename that fails if the name exists; the validation
+     report beside it; on any failure the working file is removed and a report of the failure is left.
+- **Not yet read for the writer, and owed:** paper A 4.5, 7.3 and 7.4; paper B sections 4, 7 and 9; S1, S2 and
+  the relevant parts of S6 of the integrated design; `research_command.start` and `enter_tree`, `tree_lock.py`,
+  `settings.py`.
+- **For the `build` row:** `bld_report_inventory_state` needs the inventory looked at (READ, ABSENT or
+  UNREADABLE) even before slice 4 loads the reports; `bld_database_fingerprint` and `bld_database_release` rest
+  on paper B's sections 6 and 7 (the DB part's own fingerprint and `records/INSTALLED_DB.json`), which slice 6
+  builds: until then the writer needs a fingerprint of the project's DB files worked out in DEV's way.
+- **The evidence scripts** are in `exchange/CLAUDE_WEB_TOOLS/r052_build/`: `run_slice_3_checks.py` (`--quick`
+  leaves out the two long sets of planted faults, about 4 and 8 minutes), and one `plant_db_*_faults.py` for each
+  module.
+
 END.
