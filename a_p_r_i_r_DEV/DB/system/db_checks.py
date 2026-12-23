@@ -22,8 +22,8 @@ Which of the project's own modules it uses
     None: standard library only.
 
 What uses it
-    tests/test_research_db_checks.py. To come in stage 4: the loader, which runs every check on the database it
-    has built and fails the build if one returns a row.
+    db_build.py and db_writer.py (the build runs every check on the database it has made and fails if one returns
+    a row) and tests/test_research_db_checks.py.
 """
 from __future__ import annotations
 

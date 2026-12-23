@@ -182,4 +182,75 @@ The ratified papers govern: paper A section 7 (the loader) and the coverage pape
   leaves out the two long sets of planted faults, about 4 and 8 minutes), and one `plant_db_*_faults.py` for each
   module.
 
+## 8. What was read for the writer and the command, and the readings taken in building them
+
+**Read in full before the code was written:** paper A 4.5 (types and the owner's settings), 7.1 again (the steps),
+7.3 (the validation report) and 7.4 (the comparisons at opening); paper B section 3 (the folder and the two lists),
+section 4 command 1 (`DB_BUILD.bat`), section 7 (DB's own installed record), section 8 and the end of section 9 (what
+a build checks of what it depends on), 10.2 (Git); of the integrated design S1 (the start of every command; the
+installed record), S2 (the results updater) and S6 (settings, names, backups, the environment), each whole; and
+beside them the code: `src/research_command.py`, `research/tree_lock.py`, `research/settings.py`,
+`research/installed_record.py`, `research/backup.put_in_place`, `reporting/inventory.py`, `reporting/method_table.py`
+and the E_68 study's program and launcher, which paper B names as the pattern.
+
+**What the code does where the papers leave the detail to the build** (each is a reading, for the reviewer to weigh;
+none changes a ratified rule that I can see):
+
+1. **The working name** is `DB_<GAME>_BUILDING_<stamp>.sqlite`. It ends `.sqlite`, so Git ignores it and no list can
+   carry it (paper B 3.2, 10.2); it is not of the built form, so it is never "the latest database" (paper B 4).
+2. **Names never replaced.** Before the new file is made, a stamp is looked for whose three names (working, database,
+   report) are all free, up to five times a millisecond apart. The last rename is one that cannot replace a file
+   (as a backup's: Windows' own rename; elsewhere a link, then the working name removed). If the name is taken at
+   that moment the build fails and says so. The `build` row's stamp is the one in the file's name.
+3. **DEV's fingerprint** is one SHA-256 over the lines `<path><TAB><sha256><LF>` of the files the project's list
+   resolves to, in path order, paths from `DB` with forward slashes: "made as the engine's is". The list itself is
+   among them; the approval flag `system/I_AM_INSTALLABLE` is left out of its own fingerprint (paper B 6.2).
+4. **The project's list exists from now** (`DB/DB_INSTALL_PROJECT.ini`): the folder `system`, `DB_BUILD.bat` and the
+   list itself. It names only what is there (a named file that is missing is a fault of the list); the other
+   launchers, the guide, the field reports and `examples` are added as their slices bring them.
+5. **DB's own installed record, as the build reads it** (`records/INSTALLED_DB.json`, paper B section 7): the form
+   name `INSTALLED-DB-1`; a section `project` (the release's name and time, the fingerprint, each file with its
+   SHA-256) or null where no release has brought the set; a section `owner`, which no build reads. **The installer
+   that writes it is slice 6's:** until then no QA or PROD has one, and a build there refuses, naming the remedy (a
+   release that carries DB). The tests make the record themselves.
+6. **Whether the software fits** (`db_fit.py`): the columns are compared as sets with their types, table by table;
+   the reviewed functions tried are the fair laws (against the game's own rules, worked afresh with binomial
+   coefficients: each count of main hits, division 1, luck's hits a draw, luck's mean rank, TOP against WORST) and
+   `method_table.barrel_draw` on an invented barrel of four numbers with a tie, its answers worked by hand in the
+   module. **`report_inputs.load_game` is not tried on an invented input:** it reads a whole tree, and a build
+   writes only inside `DB`; what it gives is held against the stored lines by the loader's own reading and by the
+   25 checks. Said in the module's header.
+7. **The kinds in a failed build's report.** Paper A 7.3 names five (a hole; a contradiction; an unexpected key; a
+   value that is not valid; evidence that is missing or unclear): each of the 25 refusals of `db_rows.py` now says
+   which it is. Four more name what is not a finding in a source file: the stored science is not accepted; the
+   software does not fit this tree; a check on the finished database; the build itself.
+8. **The validation report's head** says plainly that this version loads the science only and the report tables
+   are empty. Slice 4 replaces those two lines with the "RANKING REPORTS LOADED / NOT LOADED" block of 7.3.
+9. **`dic_report_words` is left empty for now:** the guide's words come from a file of the reports
+   (`rank_<GAME>_csv_columns.txt`), which slice 4 reads.
+10. **`source_file` also lists the science identity and the job log** (kinds `SCIENCE_IDENTITY`, `JOB_LOG`), each
+    with its size and SHA-256 as read: both are files the build read, and neither path names a variant. Nothing of
+    their content is stored but the identity's digest and the game's ending (paper A 2.8).
+11. **`bld_report_only_failure`** holds the loader's own fixed sentence, never the job's free text (which could name
+    an omitted variant); a test plants such a name and looks for it in the row.
+12. **Exit codes:** 0 every game asked for was built; 2 refused before any game's work (the word, the settings, the
+    Python, the lock, the installed software, the database software); 3 a game was not built. Ctrl+C ends with one
+    plain line, the working file removed and the lock released, and exit code 3.
+13. **The settings in force are printed in every validation report** (paper A 4.5: "stage 4 prints them on each
+    route"): while loading, and on the closed file opened again read-only.
+14. **The rows are handed over a source at a time** (`db_rows.science_parts`), so a large game is never held in
+    memory whole; each source file is still read and checked whole before a row of it is written.
+15. **What the start says about how long it takes** is "from seconds to some minutes, by the size of its stored
+    science". Paper B asks for "about how long" from the trial's measurements; there is no trial yet (it needs his
+    GO), so the words are provisional. A cloud run on invented data (453 draws, 40 toy variants, 1.4 million rows,
+    a file of 123 MB) took 54 seconds while another program shared the two processors: not a measurement of his PCs.
+
+**A question S2 raises about entry 1421's reading (for the reviewer; it holds nothing).** S2 section 4 step 4 lets
+the updater continue a ledger whose header and last line are sound "whatever" its earlier lines are ("no audit or
+salvage of older history"), and the research job checks only the last line. The loader stores every ledger line and
+stops the build at an earlier line it cannot store (another count of fields, a version that is no number, a version
+twice). So a tree could run research cleanly and still be refused a database, by a damaged line that science never
+reads. Kept as it is for now, because nothing is dropped silently; the alternative is to leave such a line out and
+say so in the validation report. It needs a decision only if the reviewer or the owner prefers the alternative.
+
 END.

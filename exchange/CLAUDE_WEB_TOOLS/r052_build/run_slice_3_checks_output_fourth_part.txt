@@ -1,0 +1,123 @@
+
+== pyflakes on the slice's Python
+   python -m pyflakes DB/system/db_acceptance.py DB/system/db_rows.py DB/system/db_refe...    (in a_p_r_i_r_DEV)
+   exit code 0
+   
+
+== pyflakes on the evidence scripts
+   python -m pyflakes exchange/CLAUDE_WEB_TOOLS/r052_build    (in .)
+   exit code 0
+   
+
+== DEV's tool: the made parts against the reporting part
+   python -I -B deploy/db_definitions.py CHECK    (in a_p_r_i_r_DEV)
+   exit code 0
+   DB DEFINITIONS - START - CHECK in /home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV: the made p...
+   DB DEFINITIONS - END - the files are exactly what the reporting part gives.
+
+== the tests of test_research_db_acceptance.py
+   python -B -m unittest discover -s tests -p test_research_db_acceptance.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .................
+   ----------------------------------------------------------------------
+   Ran 17 tests in 10.128s
+   
+   OK
+
+== the tests of test_research_db_rows.py
+   python -B -m unittest discover -s tests -p test_research_db_rows.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ................
+   ----------------------------------------------------------------------
+   Ran 16 tests in 16.675s
+   
+   OK
+
+== the tests of test_research_db_reference.py
+   python -B -m unittest discover -s tests -p test_research_db_reference.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ......
+   ----------------------------------------------------------------------
+   Ran 6 tests in 0.047s
+   
+   OK
+
+== the tests of test_research_db_build.py
+   python -B -m unittest discover -s tests -p test_research_db_build.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ................................
+   ----------------------------------------------------------------------
+   Ran 32 tests in 9.079s
+   
+   OK
+
+== the tests of test_research_db_definitions.py
+   python -B -m unittest discover -s tests -p test_research_db_definitions.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..........................
+   ----------------------------------------------------------------------
+   Ran 26 tests in 0.793s
+   
+   OK
+
+== the tests of test_research_db_checks.py
+   python -B -m unittest discover -s tests -p test_research_db_checks.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ............
+   ----------------------------------------------------------------------
+   Ran 12 tests in 0.958s
+   
+   OK
+
+== the tests of test_research_db_lists.py
+   python -B -m unittest discover -s tests -p test_research_db_lists.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ....................
+   ----------------------------------------------------------------------
+   Ran 20 tests in 0.032s
+   
+   OK
+
+== the form checker over every tracked or new file of a_p_r_i_r_DEV
+   python -B -c import subprocess, sys; sys.path.insert(0, "deploy"); import file_form;...    (in a_p_r_i_r_DEV)
+   exit code 0
+   768 files of a_p_r_i_r_DEV checked; 0 not in their form
+   FILE FORM - END - every file is in its form
+
+== the planted faults: the game's own rows
+   python -I -B exchange/CLAUDE_WEB_TOOLS/r052_build/plant_db_reference_faults.py    (in .)
+   exit code 0
+     the copy as it is: OK
+     caught  the Powerball barrel is given the main barrel's hits a draw
+                 by test_every_chance_is_kept_twice_the_number_and_the_exact_fraction_and_the_fractions_add_up
+                 by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+     caught  an exact fraction is kept as a decimal
+                 by test_a_planted_fraction_that_is_not_exact_would_be_seen
+                 by test_every_chance_is_kept_twice_the_number_and_the_exact_fraction_and_the_fractions_add_up
+                 by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+     caught  the chance of no prize is stored as the chance of any prize
+                 by test_every_chance_is_kept_twice_the_number_and_the_exact_fraction_and_the_fractions_add_up
+     caught  the count of supplementaries is lost
+                 by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+     caught  each barrel is given the other barrel's mean rank
+                 by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+     caught  no method measure is marked approximate
+                 by test_the_registry_is_the_reports_own_and_fits_the_wide_tables_of_the_definition
+     caught  the method measures are left out of the registry
+                 by test_the_registry_is_the_reports_own_and_fits_the_wide_tables_of_the_definition
+                 by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+                 by test_the_view_of_one_in_odds_reads_every_fair_chance
+     caught  the methods' sorts are left out of the registry
+                 by test_the_registry_is_the_reports_own_and_fits_the_wide_tables_of_the_definition
+     caught  a main-hit chance is left out
+                 by test_every_chance_is_kept_twice_the_number_and_the_exact_fraction_and_the_fractions_add_up
+                 by test_the_module_and_these_tests_are_in_their_form_and_the_module_reads_no_file
+                 by test_the_rows_go_into_each_games_database_and_say_what_the_games_rules_say
+                 by test_the_view_of_one_in_odds_reads_every_fair_chance
+     caught  an event is given the fair rate of any prize
+                 by test_every_chance_is_kept_twice_the_number_and_the_exact_fraction_and_the_fractions_add_up
+     caught  a measure's stem keeps its dots
+                 by test_the_registry_is_the_reports_own_and_fits_the_wide_tables_of_the_definition
+   PLANTED FAULTS - END - 11 of 11 caught
+
+SLICE 3 CHECKS - END - 12 of 12 ended with exit code 0

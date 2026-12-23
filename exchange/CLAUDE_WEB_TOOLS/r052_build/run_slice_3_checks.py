@@ -9,7 +9,8 @@ What this file is for
     (deploy/db_definitions.py CHECK); the slice's tests and the tests of the earlier slices of the database
     (which read the same folder); the form checker over every file of a_p_r_i_r_DEV that Git tracks or would
     track; and the slice's planted faults. It grows with the slice: each part adds its files here.
-    The whole DEV suite is NOT run here: the slice so far adds files and changes no existing one.
+    The whole DEV suite is NOT run here: the slice so far adds files, in the database's own folder and among the
+    tests, and changes no file of any other part.
 Which part of the specification it carries out
     doc/CODING_PRACTICES_v0_1.md, section 6 (proving a change).
 Which of the project's own modules it uses
@@ -26,10 +27,13 @@ from pathlib import Path
 DEV = Path('a_p_r_i_r_DEV')
 HERE = 'exchange/CLAUDE_WEB_TOOLS/r052_build'
 NEW_PYTHON = ['DB/system/db_acceptance.py', 'DB/system/db_rows.py', 'DB/system/db_reference.py',
-              'DB/system/db_report_fields.py', 'tests/test_research_db_acceptance.py', 'tests/test_research_db_rows.py',
-              'tests/test_research_db_reference.py']
+              'DB/system/db_report_fields.py', 'DB/system/db_software.py', 'DB/system/db_fit.py',
+              'DB/system/db_writer.py', 'DB/system/db_build.py', 'tests/test_research_db_acceptance.py',
+              'tests/test_research_db_rows.py', 'tests/test_research_db_reference.py',
+              'tests/test_research_db_build.py']
 TESTS = ['test_research_db_acceptance.py', 'test_research_db_rows.py', 'test_research_db_reference.py',
-         'test_research_db_definitions.py', 'test_research_db_checks.py', 'test_research_db_lists.py']
+         'test_research_db_build.py', 'test_research_db_definitions.py', 'test_research_db_checks.py',
+         'test_research_db_lists.py']
 # The planted faults that take minutes are run when their own part is built, and their outputs are kept beside
 # this file; --quick leaves them out of a later run.
 QUICK = '--quick' in sys.argv
@@ -82,7 +86,9 @@ def main() -> int:
         results += [run('the planted faults: the roster and the acceptance',
                         [python, '-I', '-B', f'{HERE}/plant_db_acceptance_faults.py'], Path('.')),
                     run('the planted faults: the reading of the files into rows',
-                        [python, '-I', '-B', f'{HERE}/plant_db_rows_faults.py'], Path('.'))]
+                        [python, '-I', '-B', f'{HERE}/plant_db_rows_faults.py'], Path('.')),
+                    run('the planted faults: the build (the software, the fit, the writer, the command)',
+                        [python, '-I', '-B', f'{HERE}/plant_db_build_faults.py'], Path('.'))]
     print(f'\nSLICE 3 CHECKS - END - {sum(results)} of {len(results)} ended with exit code 0'
           + ('' if all(results) else '; NOT every check passed'))
     return 0 if all(results) else 1

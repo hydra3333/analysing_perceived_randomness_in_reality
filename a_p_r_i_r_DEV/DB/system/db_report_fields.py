@@ -22,8 +22,8 @@ Which of the project's own modules it uses
 
 What uses it
     deploy/db_definitions.py (DEV: it makes the wide tables and the tall views of the definitions, and holds the
-    committed definitions equal to them) and tests/test_research_db_definitions.py. To come in stage 4: the
-    loader, which compares the tree's reporting part with the definition before any report is read.
+    committed definitions equal to them), db_fit.py (the build compares the tree's reporting part with the
+    definition before anything is loaded) and tests/test_research_db_definitions.py.
 """
 from __future__ import annotations
 

@@ -32,7 +32,7 @@ Which of the project's own modules it uses
     reporting.report_inputs    load_game: the stored science read through the engine's own readers, and checked
 
 What uses it
-    tests/test_research_db_acceptance.py. To come in stage 4: the loader.
+    db_build.py (the build) and tests/test_research_db_acceptance.py.
 """
 from __future__ import annotations
 

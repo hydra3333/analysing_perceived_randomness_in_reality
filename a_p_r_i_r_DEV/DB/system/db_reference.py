@@ -23,7 +23,7 @@ Which of the project's own modules it uses
     db_report_fields (DB/system)   stem_of: a measure's or a sort's part of a field's name
 
 What uses it
-    tests/test_research_db_reference.py. To come in stage 4: the loader's writer.
+    db_build.py (the build), db_fit.py (the names of the measures it tries) and tests/test_research_db_reference.py.
 """
 from __future__ import annotations
 
