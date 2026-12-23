@@ -1,0 +1,81 @@
+# R-052 stage 4: the build plan (how the ratified design is built; no rule of the design is decided here)
+
+The Claude web chat, 24 December 2026, 00:55. Written on Opus 5.6. **The project owner's GO (00:52, 24 December; entry
+1413): "i will be away, so go large code only and we compensate by doing robust reviewing and testing perhaps with
+claude in vscode ... then we download the tools as you say ready for testing."** The design is the ratified pair
+(RAT-193): `doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md` (A) and
+`doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md` (B). This page is the order of work, so that the
+build can go on across chats without his approval between slices. **It authorises nothing that he has not: no install,
+release or run in any tree.**
+
+## 1. How "code only" is taken
+
+- **Claude writes the whole of stage 4 without stopping for his approval between slices.** Each slice is committed to
+  `main` when its own tests pass, with "coding practices met" or its exceptions, and recorded in the decision log.
+- **The compensation he named:** the reviewer's code review of the whole; the test suite; and native Windows evidence
+  from Claude Code on his PC, by task files, in scratch trees under `D:\DELETE_ME` only.
+- **A design question that the build raises is not decided in code.** It is recorded, the simplest reading that
+  changes no ratified rule is taken where there is one, and it is put to him; where there is none, that slice waits
+  and the others go on.
+- **This is many sessions' work, not one.** Each chat ends its part with the decision log,
+  `exchange/CONTINUITY_NOW.md` and this page's table up to date.
+
+## 2. Where the code lives (names are starting points, as ratified)
+
+- **`a_p_r_i_r_DEV/DB/`:** the five BATs, `DB_README.md`, `DB_INSTALL_PROJECT.ini`, the field reports and diagrams;
+  `DB/system/` (the Python programs, `definition_<GAME>.sql`, `check_<GAME>.sql`, `dictionary_<GAME>.txt`,
+  `shell_start.sql`, `archive/`, `tools/`, the approval flag); `DB/examples/`.
+- **`a_p_r_i_r_DEV/deploy/`:** `db_lists.py`, the one reader of the two lists, and the changes to `dev_tools.py`,
+  `dev_command.py`, `release_tools.py`, `file_form.py`.
+- **`a_p_r_i_r_DEV/installer/`:** `layout.py`, `release_check.py`, `planner.py`, `receiver.py`, `copying.py`.
+- **`a_p_r_i_r_DEV/tests/`:** `test_research_db_*.py`, on invented draws and invented trees, each test named for its
+  rule with a planted fault.
+- **Nothing under `src/` changes.** A test holds the four kinds of fingerprint equal before and after (B 6.5).
+
+## 3. The slices, in order
+
+1. **The reader of the two lists** (`deploy/db_lists.py`) and its tests. Shared code touched: none (a new file).
+2. **The definitions:** `definition_<GAME>.sql` and `check_<GAME>.sql` in full width, from the sketch v0.3 and the
+   reporting part's own column lists; the dictionary's source; the test that holds them equal to the reporting part;
+   `.sql` in `deploy/file_form.py`. Shared code touched: one line of `file_form.py`, which is no part of INFRA's
+   approval.
+3. **The loader, science:** results, variants, forecasts, tickets, scores, the method figures (M-1), both OV-1 series;
+   the acceptance conditions; the `build` row; the validation report; `DB_BUILD.bat`. Shared code touched: none.
+4. **The loader, reports:** the inventory, the endpoints, coverage, each CSV's seven checks, the wide tables. Shared
+   code touched: none.
+5. **Working in it:** the status lines; `DB_QUERY.bat` (one transaction, `--readonly`, `--csv`, `--memory` with the
+   size check and the save); `DB_SAVE.bat`; `DB_OPEN.bat`; `DB_PYTHON.bat` and the helper; the examples. Shared code
+   touched: none.
+6. **Delivery, in one commit:** `Make_Installable.bat DB`; the release (a list at fault refuses; the two sets;
+   `RELEASE.json`'s new form); its check; the install (one rule; one owner for each path; a takeover;
+   `records\INSTALLED_DB.json`); the copy from a backup. **Shared code touched: the installer and the release tools.**
+7. **The documents:** `DB_README.md`; the manual's lines; the rulebook's next version with the four lines; the
+   file-form standard's amendment for `.sql`; DEV's ignore lines; the field reports and diagrams generated from the
+   definitions as built. Shared code touched: the manual, a root file.
+
+**Where each slice stands is in the decision log and `exchange/CONTINUITY_NOW.md`.**
+
+- **Why delivery is one commit, and late:** the installer's fingerprint is one of the five that DEV's approval of
+  INFRA vouches for (`installer/layout.approval_fingerprints`). From the moment an installer file changes on `main`
+  and he pulls, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again. So nothing in `installer/`
+  or the release tools changes until slice 6 is whole and tested, and he is told before that commit. Slices 1 to 5 and
+  the `deploy/` files outside the release path leave his releases working.
+- **The manual is a root file,** inside the same approval: slice 7's manual lines go with slice 6's commit or straight
+  after it, for the same reason.
+- **The runner's rulebook comes before the first task file,** since its four lines are what let a task run the `DB`
+  commands in a scratch tree.
+
+## 4. Testing and review
+
+- **In the cloud, on Linux:** each slice's own tests on invented data, pyflakes, and the file-form checker over the
+  files it adds. The whole suite is run before slice 6's commit and at the end; not for a slice that adds files and
+  changes nothing shared (his direction on proportion).
+- **On his PC, by Claude Code:** the tests of A 12 and B 13 that need Windows (paths and locks, the SQLite shell and
+  `sqldiff.exe`, the size check's reading of RAM, WAL companions, a CSV held open, the BATs), in scratch trees. He
+  downloads the SQLite tools ZIP once into DEV first (B section 11); Claude gives the steps then.
+- **The reviewer** reads the code after slices 2, 4, 5 and 6, on his "blurb now", and the whole before any trial. Its
+  stage 4 notes in its four reviews of 23 and 24 December are checked as each is taken in.
+- **Stage 5, the trial in DEV, is his command and needs his separate word.** Nothing here runs anything in a tree of
+  his.
+
+END.

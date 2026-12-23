@@ -30400,3 +30400,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   - its blurb beside it, SHA-256 `c6932025b9dcc6a0893e5725559b4334ba1fd59daf4bfe40ce3e9336d9d58cc4`.
 - **Next:** stage 4 of R-052, the build and its review, only on the owner's separate GO.
 - Next numbers: EX_334 (Claude's); entry 1413; RAT-194; task T053. Nothing is authorised.
+
+## 1413. R-052 stage 4: the owner's GO for the build, "large code only"; the build plan (24 Dec 2026)
+
+- **The owner (00:52), to the choices put at entry 1411:** "1. i will be away, so go large code only and we compensate
+  by doing robust reviewing and testing perhaps with claude in vscode. 2. then we download the tools as you say ready
+  for testing."
+- **So: stage 4 of R-052, the build and its review, is authorised,** to be coded without his approval between slices.
+  No install, release, trial or run in any tree of his is authorised by it. The SQLite tools are downloaded by him
+  when testing on his PC begins.
+- **The build plan:** `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`: where the code lives; seven slices in
+  order; why the installer's changes are one late commit (they disturb INFRA's approval, so `Make_Release.bat` would
+  refuse until it is given again, and he is told first); how it is tested and reviewed. It decides no rule of the
+  design.
+- **Before the first line, as promised:** `doc/CODING_PRACTICES_v0_1.md` read again in full, and the file-form
+  standard's rules with `deploy/file_form.py`.
+- **Said to him plainly:** the stage is many sessions' work. Each ends with this log, `exchange/CONTINUITY_NOW.md` and
+  the plan's table up to date, so that another chat can go on from H-1 v129.
+- **Model:** the build is on Opus 5.6.
+- Next numbers: EX_334 (Claude's); entry 1414; RAT-194; task T053.

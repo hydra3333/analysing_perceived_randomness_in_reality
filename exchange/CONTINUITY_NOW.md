@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 00:46 (entries 1116 to 1412: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 00:55 (entries 1116 to 1413: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181).
@@ -220,8 +220,12 @@ over from H-1 v107 at entry 1181).
   (entry 1411). R-052'S DESIGN IS RATIFIED AND STAGE 3 IS DONE. The ratified papers:
   `doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md` and
   `doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md`.
-  NEXT: stage 4, the build and its review, ONLY ON YOUR SEPARATE GO. Nothing is authorised. H-1 v129 is written
-  (entry 1412).**
+  H-1 v129 is written (entry 1412). YOUR GO FOR STAGE 4 (entry 1413, 00:52 on 24 December): "go large code only",
+  with robust reviewing and testing to follow, and the SQLite tools downloaded when testing on your PC begins.
+  THE BUILD IS UNDER WAY: its plan and seven slices are in `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`;
+  the decision log says where each slice stands. No install, release, trial or run in a tree of yours is
+  authorised. Before the installer's own files change (slice 6) you are told, because `Make_Release.bat` then
+  needs `Make_Installable.bat INFRA` again.**
   **Your phase space and Hilbert space question (R-046, entry 1246; widened at entry 1259 to pattern
   matching over snapshots):** a joint discussion like the Smith chart's, to be raised after Mobius memory has
   been built. The papers:
