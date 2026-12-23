@@ -29691,3 +29691,43 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     scratch tree and run there.
 - **Next:** his answers on those six; then both papers to v0.4 on Fable, and the paste for the reviewer.
 - Next numbers: EX_334 (Claude's); entry 1391; RAT-193; task T053. Claude on Fable 5.2 (the owner's switch).
+
+## 1391. R-052: the owner's challenge on DB against INFRA; what the record shows; E2's recommendation changed (23 Dec)
+
+- **The owner (10:46),** on his lean for the approval question: "Hmm, something has gone wrong somewhere. I recall
+  extensive discussion around use of INFRA etc or not and settling on DB so that for example it was not disturbing
+  infra and causing rebuilds, and it was a work area I put stuff in etc. I am positive we landed on separate from
+  INFRA for goods reasons. Lets ask chatgpt about it now as this is worrying."
+- **What the record shows, read again by Claude:**
+  - his own words of 22 December, 16:58 (entry 1356): "a separate category for DB stuff maybe "DB" or something,
+    similar in some ways to INFRA ... which the installer recognises as separate and does separate things with";
+  - the reviewer's position v0.4 records it as "A separate DB category along the lines of INFRA. Its exact
+    software identity and approval mechanism remain open", and leaves for the design "whether DB needs its own
+    DEV approval like INFRA"; both AIs had agreed "separate software identity" and "no forecast recalculation for
+    changes confined to the facility"; his working concept of `DB` as his everyday work area is entry 1358.
+- **So he is right on the substance.** DB apart from INFRA is what was landed on. The one point the record left
+  open was the approval's mechanism, and his own words point to an approval of DB's own.
+- **What is intact:** paper B's route (E1) is that separate category: its own part in `DB`, its own fingerprint and
+  record, no engine file edited, nothing made again in any tree, and `DB` his work area.
+- **What went wrong, and it is Claude's:**
+  1. paper B's E2 recommended that DB's approval ride on `Make_Installable.bat INFRA`, with an approval of its own
+     as the alternative "not recommended", and **its list of differences did not say that this departs from his
+     idea of 16:58.** His rule of 12 December requires exactly that line. The reviewer agreed with E2 ("Existing
+     INFRA approval") and did not flag it either;
+  2. at 10:29 today Claude told him it had searched and "found no decision for this". It had searched for the
+     command's name, not for the substance, and so missed his recorded words. An open point that his own words
+     lean on was treated as if nothing were there: the narrowing his direction of entry 1363 warns of.
+- **What riding on INFRA would have meant** (no rebuilds either way: those follow the engine's fingerprint, which
+  this route does not touch): every change to the database software alone would have made INFRA's approval fail
+  until given again. That is "disturbing INFRA", as he says.
+- **Claude's recommendation on E2 is changed: an approval of DB's own** (`Make_Installable.bat DB`, its flag with the
+  supplied files in `DB`), so that a change to the database software touches nothing of INFRA's. One thing cannot
+  be avoided by any route: bringing the facility in changes the installer, which INFRA's approval covers, so
+  INFRA is approved once more at that release.
+- **For v0.4, Claude will read paper B through for every other place where DB was tied to INFRA** (it found
+  `approval_fingerprints` and `tree_parts.infrastructure_paths` named in section 6) and separate each, or say why
+  not, in the list of differences.
+- **At his request, a paste for the reviewer** was given with this entry: it asks what the reviewer holds of that
+  discussion (some of it was between the owner and the reviewer directly), whether paper B v0.3 honours it, and
+  for its answer on E2 again.
+- Next numbers: EX_334 (Claude's); entry 1392; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.

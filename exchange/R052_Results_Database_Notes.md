@@ -837,3 +837,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 23 December 2026, 03:55: the response to the joint review and both papers v0.3; the sketch v0.2, with its
   generated diagrams and field report (entry 1389). The current papers are the `v0_3` files.
 - 23 December 2026, 10:32: the owner's leans on D, E and F recorded in his words; not ratification (entry 1390).
+- 23 December 2026, 10:47: the owner's challenge on DB against INFRA upheld; E2 changed to an approval of DB's
+  own; the reviewer asked (entry 1391).
