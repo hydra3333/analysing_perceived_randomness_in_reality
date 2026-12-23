@@ -29909,3 +29909,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Due and said to him three times: H-1.** v126 ends at entry 1385. Routine work, for Opus, before the v0.4
   revision; until then `exchange/CONTINUITY_NOW.md` and entries 1386 to 1395 carry the state.
 - Next numbers: EX_334 (Claude's); entry 1396; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.
+
+## 1396. R-052: the owner leans to his own listed files shipping as they stand, with no approval (23 Dec 2026)
+
+- **The question Claude had put to the reviewer and then told him of** (the paste of entry 1395, A4): if one
+  approval covers the project's files and the files of his own that he lists, an edit to one of his leaves the
+  whole `DB` part unapproved, and so out of the next release, the project's own updates with it. The other way:
+  his listed files ship as they stand, with no approval.
+- **The owner (18:35):** "i lean to ship as they stand given the nature of that folder; lets see what reviewer
+  thinks." A lean. It supersedes the line of entry 1394 that `DB`'s approval covers a listed file of his, which
+  he had accepted before this consequence was put to him.
+- **What it would mean, for v0.4 if the reviewer finds no fault:** `Make_Installable.bat DB` approves the project's
+  own files only; a release takes his listed files as they are in DEV when it is made, names each as it does so,
+  and verifies them at the other end by the release's own record of their bytes. His everyday editing then never
+  touches an approval. The reviewer's view is awaited before Claude recommends either way.
+- Next numbers: EX_334 (Claude's); entry 1397; RAT-193; task T053. Nothing is authorised.
