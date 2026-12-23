@@ -30277,3 +30277,34 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the four "not yet seen by the owner" is overtaken by this entry.
 - **Next:** the reviewer's check of what v0.6 changes; then his ratification of the two papers together.
 - Next numbers: EX_334 (Claude's); entry 1408; RAT-193; task T053. Nothing is authorised.
+
+## 1408. R-052 stage 3: the reviewer's check of v0.6: CONDITIONAL PASS, two interactions in paper B (24 Dec 2026)
+
+- **`exchange/ChatGPT_R052_Stage_3_v0_6_Change_Check_20261224.md` (`b714ef7e`; its summary relayed by the owner at
+  00:31).** Paper A passes. It supports all four of the owner's directions, Claude's four additions, P6's withdrawal
+  and all eight recommendations, and finds nothing else lost or narrowed. **Two interactions between the amended
+  rules of paper B need an answer before ratification;** short amendments and a focused confirmation will do.
+  **H-2 v138** is published (`a31e39cd`, `49e050a4`): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v138_20261224.md`,
+  SHA-256 `e0c006ea274e866d8728a19537cdb4c08b6fa6fc588e467df1df25c955356b82`;
+  its blurb, SHA-256 `1c54867a63ffd936d87c8ccfab6566bb9b6a92cc8d2214825324cbc9f193fe91`.
+- **Claude read it in full and traced both cases on the v0.6 text. Both hold.**
+  - **1. A file of his takes over a project path while the project's set is left out of the release.** The tree's
+    record then lists the project's remaining files, each still matching its digest, though the set that was
+    approved included that file. A build there, and a copy from that tree's backup, would treat a part of the set as
+    the whole. The reviewer: keep the approved fingerprint and check the whole recorded set against it, so that such
+    a tree does not build, and its project set does not travel, until a release brings the project's set; his file
+    is installed all the same. It uses the fingerprint the record already holds; no new record. **A consequence for
+    the owner, to be put to him.** It can arise only for a file named singly on the project's list (`system` and
+    `examples` are the project's whole), and not at all if `Make_Installable.bat DB` is run before the release.
+  - **2. In a copy, a file of his that is skipped can also be a file the project no longer supplies.** Section 9 says
+    the target's copy is left alone; 6.4 would remove it. The reviewer: a skipped path is left wholly alone: not
+    written, not removed, and named in neither section unless the target's own project entry for it still stands.
+- **Its notes for stage 4, each right as far as read:** `installer/planner.copy_file` writes through a fixed
+  `<name>.writing` beside the target (read: it would destroy an unlisted file of that name; `DB` needs a fresh
+  one); an install stopped between its files and its record is finished or restored before a different plan; a
+  source backup whose `DB` record cannot be read: the boxed message, no `DB` software moved, the main software
+  copied; "correct the list or restore what it names"; paper A's "all three" is about surviving a later reporting
+  run, and a build straight after CSV is switched on can meet even one old file; the superseded lines of B 15
+  marked as history; three examples reworded (N3, P2, P4).
+- **Put to the owner with a recommendation on each.** No paper is changed yet.
+- Next numbers: EX_334 (Claude's); entry 1409; RAT-193; task T053. Nothing is authorised.
