@@ -29831,3 +29831,42 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
      a file of his own. A query of his worth having everywhere is copied by hand, or moved into `examples`.
 - **Still his to answer:** E8; and whether point 4 reads his intention rightly.
 - Next numbers: EX_334 (Claude's); entry 1394; RAT-193; task T053. Nothing is authorised.
+
+## 1394. R-052: the owner's leans on E3 and E8; his editable list of what is installable from `DB` (23 Dec 2026)
+
+- **The owner (17:58), leans, not ratification:** "E3 ok good" (ship the `sqlite3.exe` shell and `sqldiff.exe`; not
+  `sqlite3_rsync.exe`, not DB Browser). "E8 per your recommendation" (no new read access for the local runner: DEV
+  by copy into a scratch tree, as the rulebook allows today; QA and PROD by a backup ZIP he places under
+  `D:\DELETE_ME\`; the five `DB` commands allowed in scratch trees).
+- **On what is installable, his words:** "there probably needs to be a known fixed-filename list of folder names
+  and filenames in DB folder, (qualified in the DB tree downward ?) kept and used for the purpose or nominating
+  installable files/folders otherwise the installer has no way of knowing what is to be installed vs my own test
+  stuff in dev ?" with the example `DB\file1.sql`, `DB\file2.bat`, `DB\file3.exe`, `DB\foldername\` ("eveything in
+  that folder ?"), and: "I foresee that could be useful, I could edit that file to add new things I develop that I
+  need to be installed eg more .sql .py .bat etc."
+- **Claude's assessment, put to him:**
+  - **The list is in the design already,** as paper B v0.3's one list of supplied files (`DB\system\SUPPLIED.txt`,
+    paths from `DB` downward). Claude had called it "the supplied list" without showing it to him. Its name and
+    place are his to choose; directly in `DB`, where he can see and edit it, suits his use better than `system`.
+  - **Two things his idea adds, both recommended:**
+    1. **an entry may be a folder,** meaning every file in it (Python's caches apart). The folder is expanded into
+       file names when DEV approves, and the approval prints every file it covers, so a stray file is seen
+       before it ships. A release and the installed record still hold file names only, so the protection of
+       unlisted files in QA and PROD (the reviewer's B7) is unchanged;
+    2. **he may list files of his own,** and so have them installed everywhere.
+  - **What listing a file of his means, to be said plainly in the guide:** it is then kept in Git in DEV; `DB`'s
+    approval covers it, so after he edits it in DEV a release carries it only once `Make_Installable.bat DB` is
+    given again; in QA and PROD the installer keeps it up, replaces it at each install (an edit made to it there
+    is lost, and named first), and removes it when he takes it off the list. A file he does not list stays wholly
+    his and is never touched. Nothing in `DB` can change a forecast, listed or not (C7).
+  - **A refinement, so that his own files carry no burden:** the coding practices, the file-form check, the SQL
+    header and the four SQL practices apply to the project's own files only (those in `system` and `examples`,
+    the supplied BATs and guide, written by Claude and read by the reviewer). A file of his that he lists is
+    carried exactly as it is: no review, no standard, no test of its content.
+- **This changes two lines of the landed position,** to be listed as differences at v0.4 for his ratification:
+  "personal files never enter a release" becomes "only those he lists"; and the supplied set is no longer the
+  project's files alone.
+- **All his leans are now gathered** (entries 1390, 1393, 1394). Next: the paste for the reviewer, on his word,
+  with the leans, Claude's assessments, and the request for its side of the wider reconciliation; then both
+  papers to v0.4.
+- Next numbers: EX_334 (Claude's); entry 1395; RAT-193; task T053. Nothing is authorised. Claude on Fable 5.2.

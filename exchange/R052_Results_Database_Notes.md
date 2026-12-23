@@ -843,3 +843,5 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
   a wider reconciliation before ratification agreed (entry 1392).
 - 23 December 2026, 17:26: the owner's further leans recorded; the archive of predecessor definitions found
   missing from the v0.3 papers; Claude's assessment of releases and what is installable (entry 1393).
+- 23 December 2026, 17:59: E3 and E8 as recommended; the owner's editable list of what is installable from `DB`,
+  with Claude's assessment (entry 1394).
