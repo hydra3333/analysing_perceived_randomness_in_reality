@@ -18,9 +18,11 @@ What this file is for
     It writes only inside the DB folder (and the tree's lock while it runs). It runs no report, no research job and
     no updater, fills no gap, repairs nothing, and writes no line to the job log.
 
-    This version loads the science: the game and its fair reference, the accepted results, the included variants'
-    forecasts, tickets and scores, the method figures and both OV-1 series. The tables of the ranking reports are
-    left empty, and the report says so at its head; the loader of the reports is the next part of the build.
+    This version loads the science (the game and its fair reference, the accepted results, the included variants'
+    forecasts, tickets and scores, the method figures and both OV-1 series) and what the tree's records say of the
+    ranking reports (the inventory, the settings now, every draw as an endpoint, and for each draw and kind of CSV
+    whether it is there and current, with the reason where it is not). The CSVs themselves are not read yet: their
+    tables are empty, and the validation report says so at its head; reading them is the next part of the build.
 
 Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md (RAT-193): section 7.1 (the steps), 7.2 (the
@@ -37,6 +39,7 @@ Which of the project's own modules it uses
     db_acceptance   whether a game's stored science may be loaded, and its roster
     db_fit          whether this software fits the tree's reporting part
     db_reference    the rows of the game itself; db_rows: the rows of its stored science
+    db_report_state the state of the ranking reports by the tree's records, and the report's head
     db_dictionary, db_checks                the readers of the dictionary's source and of the check queries
     db_writer       the new file, the rows, what the build made, the checks, the finish
 
@@ -89,11 +92,6 @@ REPORT_WIDTH = 118
 EXIT_BUILT, EXIT_REFUSED, EXIT_NOT_BUILT = 0, 2, 3
 # The kinds of the files the build itself reads beyond those of db_rows (sfl_kind).
 IDENTITY_FILE, JOB_LOG_FILE = 'SCIENCE_IDENTITY', 'JOB_LOG'
-# What the head of every validation report says of the ranking reports, until their loader is built.
-REPORTS_HEAD = ('RANKING REPORTS NOT LOADED: none. This version of the loader loads the science only; the tables of '
-                'the ranking reports (track_result, method_result, hit_rate and those beside them) are empty.',
-                '  The science is whole: the draws, every included variant\'s forecasts, tickets and scores, the '
-                'method figures and both OV-1 series.')
 # The loader's own words for a report-only failure set aside (bld_report_only_failure): never the job's free text.
 REPORT_ONLY_NOTE = ('The latest research job that covered this game recorded that the reports were not made. Set '
                     'aside: it is not a fault of the science.')
@@ -181,24 +179,11 @@ def text_beside(name: str, game_id: str) -> str:
                                      f'(in DEV: take it from Git).')]) from None
 
 
-def inventory_state(tree_root: Path, game_id: str) -> tuple:
-    """Whether the game's report inventory could be read: ('READ', its SHA-256), ('ABSENT', None) or
-    ('UNREADABLE', None). Only a file that is not there at all is absent."""
-    from reporting import inventory, printouts
-    folder = printouts.reports_root(tree_root, game_id)
-    try:
-        if inventory.read_inventory(folder) is None:
-            return 'ABSENT', None
-        return 'READ', hashlib.sha256(inventory.inventory_path(folder).read_bytes()).hexdigest()
-    except (inventory.InventoryFault, OSError):
-        return 'UNREADABLE', None
-
-
-def build_row(settings, game_id: str, acceptance, software, stamp: str, version: int) -> tuple:
+def build_row(settings, game_id: str, acceptance, software, stamp: str, version: int, reports) -> tuple:
     """The one row of the build table, and the rows of the two files the build itself read for it.
 
     settings: the tree's.  acceptance: the game's, accepted.  software: db_software.Software.  stamp: the build's.
-    version: the definition's version, as the new database carries it.
+    version: the definition's version, as the new database carries it.  reports: db_report_state.ReportState.
     Returns (row, source_file rows), each {field: value}.
     """
     from research import code_identity, installed_record, research_job, science_identity
@@ -207,7 +192,6 @@ def build_row(settings, game_id: str, acceptance, software, stamp: str, version:
     identity_bytes = identity_path.read_bytes()
     log_path = tree_root / research_job.JOB_LOG
     log_bytes = log_path.read_bytes()
-    state, inventory_digest = inventory_state(tree_root, game_id)
     ending = next(str(text) for text in acceptance.job_entry['endings'] if str(text).startswith(f'{game_id}: '))
     release = (None if settings.role == 'DEV'
                else installed_record.read_record(tree_root).get('release', {}).get('name'))
@@ -215,7 +199,8 @@ def build_row(settings, game_id: str, acceptance, software, stamp: str, version:
            'bld_pc': pc_name(), 'bld_last_drw_number': results.last_draw, 'bld_rsv_version': results.version,
            'bld_results_sha256': results.sha256,
            'bld_science_identity_sha256': hashlib.sha256(identity_bytes).hexdigest(),
-           'bld_report_inventory_state': state, 'bld_report_inventory_sha256': inventory_digest,
+           'bld_report_inventory_state': reports.inventory_state,
+           'bld_report_inventory_sha256': reports.inventory_sha256,
            'bld_engine_fingerprint': code_identity.infrastructure_fingerprint(tree_root),
            'bld_reporting_fingerprint': code_identity.reporting_fingerprint(tree_root),
            'bld_definition_version': version, 'bld_loader_version': LOADER_VERSION, 'bld_stamp': stamp,
@@ -257,7 +242,7 @@ def validation_lines(settings, game_id: str, acceptance, facts: dict) -> list:
               f'{facts["database"].parent}.',
               f'Definition version {row["bld_definition_version"]}; loader version {LOADER_VERSION}; SQLite '
               f'{sqlite3.sqlite_version}. Time taken: {facts["seconds"]:.1f} seconds.', '']
-    lines += list(REPORTS_HEAD) + ['', 'THE FIVE CONDITIONS OF ACCEPTANCE']
+    lines += facts['reports_head'] + ['', 'THE FIVE CONDITIONS OF ACCEPTANCE']
     notes = {3: f' The job log says: {row["bld_job_ending"]}',
              5: f' ({facts["checks"]} check queries, and SQLite\'s own two, on the complete database and again on '
                 f'the closed file.)'}
@@ -335,6 +320,7 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
     import db_dictionary
     import db_fit
     import db_reference
+    import db_report_state
     import db_rows
     import db_writer
     found = db_fit.faults(database, game_id)
@@ -356,7 +342,13 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
                           if row.get('var_established_drw_number') is None]
             for table, rows in part.items():
                 db_writer.insert_rows(database, table, rows)
-        row, files = build_row(settings, game_id, acceptance, software, stamp, version)
+        results = acceptance.records.results
+        draws = range(results.first_draw, results.last_draw + 2)
+        reports = db_report_state.look(settings.tree_root, acceptance, draws)
+        for table, rows in db_report_state.state_rows(reports, draws).items():
+            db_writer.insert_rows(database, table, rows)
+        db_writer.insert_rows(database, 'report_coverage', db_report_state.coverage_rows(reports))
+        row, files = build_row(settings, game_id, acceptance, software, stamp, version, reports)
         db_writer.insert_rows(database, 'source_file', files)
         db_writer.describe(database, dictionary)
         db_writer.insert_rows(database, 'build', [row])
@@ -368,7 +360,7 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
     if found:
         raise Failed([(CHECK_FAILED, words) for words in found])
     return {'row': row, 'counts': db_writer.row_counts(database), 'checks': len(checks), 'loading': loading,
-            'unknown_e': unknown_e, 'version': version}
+            'unknown_e': unknown_e, 'version': version, 'reports_head': db_report_state.head_lines(reports)}
 
 
 def build_game(settings, game_id: str, software) -> Outcome:

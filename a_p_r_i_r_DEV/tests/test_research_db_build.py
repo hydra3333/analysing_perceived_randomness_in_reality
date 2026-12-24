@@ -541,8 +541,15 @@ class ABuild(fx.JobCase):
                                  (1, 1, 2, 55))
                 self.assertGreater(min(counts[name] for name in ('forecast', 'scoring', 'ticket_result',
                                                                  'method_draw_figure', 'dictionary')), 0)
-                self.assertEqual([counts[name] for name in ('track_result', 'method_result', 'hit_rate',
-                                                            'report_coverage')], [0, 0, 0, 0])
+                self.assertEqual([counts[name] for name in ('track_result', 'method_result', 'hit_rate')], [0, 0, 0])
+                self.assertEqual((counts['report_inventory'], counts['report_endpoint'], counts['report_coverage']),
+                                 (1, counts['draw'], counts['draw'] * 3), 'every draw of the database, each kind')
+                self.assertEqual(database.execute('SELECT bld_report_inventory_sha256 FROM build').fetchone()[0],
+                                 db_software.sha256_of(tree / 'results' / 'research' / game / 'reports'
+                                                       / 'REPORT_INVENTORY.json'))
+                self.assertEqual(database.execute(
+                    'SELECT count(*), sum(rcv_file_is_present), sum(rcv_is_current) FROM report_coverage WHERE '
+                    'rcv_drw_number = ?', (LAST[game],)).fetchone(), (3, 3, 3))
                 kinds = [kind for kind, in database.execute('SELECT DISTINCT sfl_kind FROM source_file')]
                 self.assertEqual(sorted(kinds), ['FORECASTS', 'JOB_LOG', 'LEDGER', 'OV1', 'RESULTS',
                                                  'SCIENCE_IDENTITY', 'SCORES'])
@@ -569,7 +576,8 @@ class ABuild(fx.JobCase):
         lines = text.split('\r\n')
         self.assertEqual([line for line in lines if len(line) > db_build.REPORT_WIDTH and ' ' in line.strip()], [])
         for words in ('DB_BUILD - POWERBALL - A NEW DATABASE WAS BUILT', f'through draw {LAST[GAME]}',
-                      found['databases'][0], 'RANKING REPORTS NOT LOADED', 'THE FIVE CONDITIONS OF ACCEPTANCE',
+                      found['databases'][0], 'RANKING REPORTS LOADED: 0 files of 0 draws.',
+                      'RANKING REPORTS NOT LOADED', 'why: none was kept', 'THE FIVE CONDITIONS OF ACCEPTANCE',
                       '  5. the checks during and after loading: passed. (25 check queries',
                       'INCLUDED: 2 variants', '  E_901/TOY_A_V1', 'LEFT OUT, AND WHY: 0', 'SET ASIDE OR ONLY SHOWN',
                       'WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN', '  E_901/TOY_B_V1',

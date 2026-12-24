@@ -216,6 +216,7 @@ def accept(tree_root: Path, game_id: str, role: str) -> Acceptance:
     except report_inputs.InputsRefused as refusal:
         found.refusals.append(str(refusal))
         return found
+    found.records.role = role               # as a reports run gives its records the tree's role (report_job)
     found.identity = science_identity.read_identity(tree_root, game_id)
     if found.records.blocked is not None:
         found.refusals.append(f'{game_id}: its science identity records that the prevailing OV-1 series stopped '
