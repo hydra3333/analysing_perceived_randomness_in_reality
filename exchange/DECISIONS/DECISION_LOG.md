@@ -31081,3 +31081,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   RAT-171, the requirements baseline, the manual's sections 10 and 11, paper B sections 6 to 9 beside the installer's
   code). The owner is told before its commit.
 - Next numbers: EX_334 (Claude's); entry 1430; RAT-195; task T053.
+
+## 1430. Handover: H-1 v133 written, at the end of slice 5 (24 Dec 2026)
+
+- **Why now:** slice 5 is whole, RAT-194 and the owner's word on Fable are new, and slice 6 is the delicate one: a chat
+  that took over before it must know what is built, and that the owner is told before the installer's commit.
+- **H-1 v133:** v132 with a new section 6ZI (entries 1428 to 1430) and its stale lines put right: section 0 (item 11),
+  sections 6ZG and 6ZH (what is history), 7, 8 and 9. Built from v132 by named replacements, each found exactly
+  once, every check before any write: `exchange/CLAUDE_WEB_TOOLS/h1v133/make_h1_v133.py`. Ratified as committed under
+  RAT-153.
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v133.md`,
+    SHA-256 `3599962c9d3f7954ecc637edd5d1375f7c9660b35a2be572c11320d452a67c00`;
+  - its blurb beside it, SHA-256 `dc52d21ea4ee15570df5eb818f4f4d08487a343ba237a081426053d583c2a2a0`.
+- **For the owner to look at in the blurb, since it speaks in his voice:** that slices 1 to 5 are built and slice 6 is
+  next, with "tell me before you commit it"; that three notes for the reviewer are written; and his own words of the
+  evening on Fable, in place of "recorded and flagged while unaffected work goes on". The words are his to change.
+- **Not changed:** H-1 v132 stays as committed; nothing of the reviewer's is touched.
+- **Next:** slice 6 of the build, the delivery, after its reading.
+- Next numbers: EX_334 (Claude's); entry 1431; RAT-195; task T053.
