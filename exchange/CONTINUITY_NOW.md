@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 18:23 (entries 1116 to 1428: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 19:21 (entries 1116 to 1429: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -25,12 +25,13 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   from a tree's stored science, in the cloud's tests only; slice 4, the loader of the reports, is built
   too (entries 1425 and 1426: every ranking CSV that is there, current and valid is loaded, and the
   rest are named with the reason), with a note for the reviewer on slices 3 and 4; slice 5, working in
-  the database, is next;
+  the database, is built too (entry 1429: the status at every opening, DB_QUERY, DB_SAVE, DB_OPEN, DB_PYTHON
+  and twelve examples), with a note for the reviewer; slice 6, the delivery, is next;
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You are told before slice 6's installer commit, without a
   wait: once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
-  that approves the installer change for release. A design question the build raises is recorded and flagged for Fable
-  and for you, and the work it does not affect goes on. No install, release, trial or run in a tree of yours is
+  that approves the installer change for release. A design question that needs Fable stops
+  the work until your "go" (your words of 18:06, entry 1428). No install, release, trial or run in a tree of yours is
   authorised. **The reading order of H-1 section 0 is adjusted, as you approved. Still owed, and not to be shown as
   done:** before slice 3, S1, S2, S3, S5 and the relevant parts of S6 of the integrated design, beside their code;
   before slice 4, S4 again beside the reporting code (the inventory, what is current, pending and failed); before
@@ -367,4 +368,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1429; RAT-195; task T053. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1430; RAT-195; task T053. The decision log's last entry is the authority.

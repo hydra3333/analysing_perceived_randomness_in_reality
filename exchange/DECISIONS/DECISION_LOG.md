@@ -31038,3 +31038,46 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   neither AI fetches these programs. `DB_OPEN.bat` is tested in the cloud with a stand-in, and with the real shell
   on Windows.
 - Next numbers: EX_334 (Claude's); entry 1429; RAT-195; task T053.
+
+## 1429. R-052 stage 4, slice 5 built: working in the database, with a note for the reviewer (24 Dec 2026)
+
+- **Built in two code commits: `05012bbd` (the tools) and `3ffc0059` (the examples).** In `a_p_r_i_r_DEV/DB/`:
+  - **which database is meant** (`db_find.py`): a game's name is the latest by the stamp in its name and nothing else;
+    a database through a later draw is named where there is one; none, or a file whose inside says another game, is
+    an error;
+  - **how it stands** (`db_status.py`): at every opening the file, the build that made it, and the five comparisons in
+    their four words, "not checked" with its reason; it warns and never refuses;
+  - **the connection** (`db_session.py`, also the helper for the owner's scripts): on the file or in memory, the two
+    settings on, the size check against 75 per cent of RAM, and saving back: over an ordinary file that shows no sign
+    of change, or else to a new stamped file;
+  - **`DB_QUERY.bat`:** a file of his SQL whole or not at all, `--readonly`, `--csv`, `--memory`, `--save`, `--save-as`;
+  - **`DB_SAVE.bat`:** `SCHEMA`, `TABLE`, `ALL`, `MINE`; his work goes into a newer build
+    exactly, each value by its kind;
+  - **`DB_OPEN.bat`** (the status, then the shipped shell and no other) and **`DB_PYTHON.bat`** (his scripts, the
+    supplied modules found first);
+  - **twelve worked examples** in `DB/examples`, each marked exploration, among them the choice made through a draw D
+    beside the same question asked wrongly.
+  - The project's list names the four launchers and the folder `examples`.
+- **Checks, all in the cloud, on invented data** (`exchange/CLAUDE_WEB_TOOLS/r052_build/`): `run_slice_5_checks.py
+  --quick`, 20 of 20 checks ended with exit code 0; the slice's own 71 tests OK, two of them for Windows alone and
+  passed over here; `plant_db_working_faults.py`, 112 of 112 planted faults caught (a first run of the first 74
+  caught 71, and three of the next 38 were missed at first: six tests were made stronger); the build's 47 faults
+  run again, 47 caught. On an invented database of 124 MB (`time_the_working_tools.py`): a question is immediate, a
+  change takes 0.8 seconds, a change in memory saved back 2.2 seconds, a whole copy 1.4 seconds, and every example
+  under half a second. **The whole DEV suite was not run:** the slice changed only the database's own files, and one
+  line of DEV's form checker (entry 1428), whose tests are in the run. It is due before slice 6's commit.
+- **The two SQLite programs** the owner committed (`a2a01ee5`): the bytes read, nothing run. The ZIP beside them in his
+  `SQLite/` folder has the SHA3-256 that sqlite.org publishes for `sqlite-tools-win-x64-3550000.zip`, and the two
+  programs in `DB/system/tools` are byte for byte those in it, version 3.55.0. His example script now lies in that
+  folder too (slice 7's look at the owner's two examples finds it there).
+- **For the reviewer:** `exchange/Claude_R052_Stage_4_Slice_5_For_Review_20261224.md` (what exists, seventeen readings
+  taken where the papers leave the detail to the build, what the build found, three questions, what was not tested
+  here). It asks for no approval and holds nothing.
+- **Differences from what the owner decided or was shown:** none known, but for his own change of the evening (RAT-194).
+- **No design question arose that needs Fable.** This session now reports Opus 5.6.
+- **Not tested here, and needing Windows:** the real shell and `sqldiff.exe`, the RAM figures, the launchers, files held
+  open by another program, Ctrl+C at a keyboard. They belong to the native tests of the build plan, section 4.
+- **Next:** slice 6, the delivery, after its reading (S7 and S8 of the integrated design, the amendments RAT-164 to
+  RAT-171, the requirements baseline, the manual's sections 10 and 11, paper B sections 6 to 9 beside the installer's
+  code). The owner is told before its commit.
+- Next numbers: EX_334 (Claude's); entry 1430; RAT-195; task T053.

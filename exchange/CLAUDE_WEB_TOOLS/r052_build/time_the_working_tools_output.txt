@@ -1,0 +1,20 @@
+the job: 0 146 s
+the build: 0 77.3 s; peak memory of this process (job and build) 438 MB
+foreign_key_check 0.6 s
+integrity_check 1.4 s
+== ask 0 0.0 s
+== change 0 0.8 s
+SAVED: /tmp/tmp1u86h2xa/tree_DEV/DB/DB_POWERBALL_d1596_20261224_191906099.sqlite, with the work done in memory.
+== memory, saved 0 2.2 s
+EXAMPLE 01_missing_history.sql 0 0.1 s
+EXAMPLE 02_draws_in_common.sql 0 0.0 s
+EXAMPLE 03_unique_picks.sql 0 0.0 s
+EXAMPLE 04_joint_successes.sql 0 0.0 s
+EXAMPLE 05_ranking_at_a_past_draw.sql 0 0.0 s
+EXAMPLE 06_leaders_or_a_complementary_group.sql 0 0.1 s
+EXAMPLE 07_choose_then_look_later.sql 0 0.0 s
+EXAMPLE 08_common_draws_or_whole_history.sql 0 0.1 s
+EXAMPLE 09_a_join_that_multiplies_rows.sql 0 0.2 s
+SAVE ['MINE'] 0 0.0 s
+SAVE ['ALL'] 0 1.4 s
+SAVE ['TABLE', 'forecast_number'] 0 3.5 s
