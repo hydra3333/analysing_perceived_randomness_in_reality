@@ -95,7 +95,7 @@ release or run in any tree.**
   `exchange/Claude_R052_Stage_4_Response_To_Slices_2_to_5_Review_20261224.md`, whose section 4 holds what slice 6 owed
   the review. Its recheck (`e6826075`) is answered too (entry 1432, `3c4f55a3`). The check queries are now 31. Slice 6: CONDITIONAL
   PASS with four findings (`6a56a995`), all corrected (entry 1435, `a2656578`). **Run on Windows:** nothing
-  of stage 4 yet; the runner's rulebook v0.11 must be ratified first. **Design questions raised by the build:** none yet; four questions for the reviewer are in the
+  of stage 4 yet; the runner's rulebook v0.11 is ratified (RAT-195). **Design questions raised by the build:** none yet; four questions for the reviewer are in the
   note on slice 2, and none holds the build.
 - **The reading that goes with each slice** (the reviewer's adjustment of H-1 section 0, approved by the owner, entry
   1417): before slice 3, S1, S2, S3, S5 and the relevant parts of S6 of the integrated design, beside their code;

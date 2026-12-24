@@ -31306,3 +31306,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   documents changed.
 - **H-1 v135** says that the next entry is 1438; it is 1439. The continuity page is right.
 - Next numbers: EX_334 (Claude's); entry 1439; RAT-195; task T053.
+
+## 1439. RAT-195, RAT-196 and RAT-197: the owner's yes to A, B and C (24 December 2026, 23:41)
+
+- **The owner's words:** "yes A B C. blurb now. please list the stages and where we are up to." He had first asked, of
+  B, "what dos that do to exe files which must remain unchanged ?" (23:39). Answered: nothing; "binary" means that the
+  checker neither reads nor changes them; checked, both are byte for byte as Git has them.
+- **RAT-195, the local runner's rulebook v0.11.** Installed as `CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md`: the
+  candidate with its status words alone changed. In force for the runner once he has pulled it.
+- **RAT-196, the file-form standard's two additions:** the project's `.sql` files are CRLF text; the two SQLite programs
+  are binary, by their exact paths. `doc/FILE_FORM_STANDARD_Amendment_SQL_And_SQLite_Programs_v0_1.md`.
+- **RAT-197, an amendment to RAT-193 (paper B, section 6.4):** a project file that the tree's record names and the new
+  project set no longer brings is removed, except where that record does not hold the whole approved set and the file
+  there is not, byte for byte, the one the record gives; such a file is left where it is and the plan names it. Built
+  already (`a2656578`).
+- **The reviewer has not yet read the corrections of entry 1435 or slice 7;** the owner was given the block for it with
+  this entry. He is advised to run `Make_Installable.bat INFRA` once, after that reading.
+- **H-1 v135 says that the three matters wait for his yes; this entry supersedes that.** It is put right at the next
+  refresh.
+- **Nothing is installed, released or run by any of this.**
+- Next numbers: EX_334 (Claude's); entry 1440; RAT-198; task T053.

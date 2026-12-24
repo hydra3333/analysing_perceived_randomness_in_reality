@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 23:30 (entries 1116 to 1438: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 23:42 (entries 1116 to 1439: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -23,9 +23,11 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   cloud only** (entries 1414 to 1436): a database of a game can be built and worked in by your own commands; its software
   and your own listed files can be approved, released, installed and copied; the guide `DB/DB_README.md`, the field
   reports, the diagrams and the manual's lines are written. The reviewer has read slices 2 to 6 and all it found is
-  corrected and answered (entries 1431, 1432 and 1435); **a note on slice 7 is ready to relay. Three short matters wait for
-  your yes** (`exchange/Claude_R052_Slice_7_Three_Matters_For_Ratification_20261224.md`); then the native Windows tests by
-  the local runner. **Stage 5, the trial, waits for your own GO;**
+  corrected and answered (entries 1431, 1432 and 1435); **the block on slice 7 was given to you at entry 1439.
+  You said yes to the three short matters (RAT-195, the runner's rulebook v0.11; RAT-196, the file-form standard's two
+  additions; RAT-197, the narrower rule for removing a file).** Next: the reviewer's reading, then
+  `Make_Installable.bat INFRA` once, then the native Windows tests by the local runner. **Stage 5, the trial, waits for
+  your own GO;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -367,4 +369,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1439; RAT-195; task T053. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1440; RAT-198; task T053. The decision log's last entry is the authority.
