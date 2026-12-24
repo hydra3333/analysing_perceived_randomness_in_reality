@@ -972,10 +972,11 @@ class TheForm(unittest.TestCase):
         reading = db_lists.read_list(REPO_DB, db_lists.PROJECT_LIST)
         self.assertEqual(reading.faults, ())
         self.assertEqual([(entry.kind, entry.path) for entry in reading.entries],
-                         [('folder', 'examples'), ('folder', 'system'), ('file', 'DB_BUILD.bat'),
-                          ('file', 'DB_INSTALL_PROJECT.ini'),
-                          ('file', 'DB_OPEN.bat'), ('file', 'DB_PYTHON.bat'), ('file', 'DB_QUERY.bat'),
-                          ('file', 'DB_SAVE.bat')])
+                         [('folder', 'examples'), ('folder', 'system')]
+                         + [('file', name) for name in (
+                             'DB_BUILD.bat', 'DB_DIAGRAMS_OZLOTTO.md', 'DB_DIAGRAMS_POWERBALL.md',
+                             'DB_FIELD_REPORT_OZLOTTO.md', 'DB_FIELD_REPORT_POWERBALL.md', 'DB_INSTALL_PROJECT.ini',
+                             'DB_OPEN.bat', 'DB_PYTHON.bat', 'DB_QUERY.bat', 'DB_README.md', 'DB_SAVE.bat')])
         self.assertEqual([path for path in reading.files if path.endswith(('.sqlite', db_build.REPORT_ENDING))], [])
 
 

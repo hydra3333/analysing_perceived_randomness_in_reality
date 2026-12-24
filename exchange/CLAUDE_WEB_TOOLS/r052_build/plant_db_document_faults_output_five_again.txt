@@ -1,0 +1,14 @@
+  caught  a parent that may be missing is drawn as exactly one
+              by test_the_ends_of_a_reference_are_read_rightly
+  caught  a departure is told of a field that is not there
+              by test_the_departures_from_third_normal_form_are_told_of_fields_that_are_there
+  caught  what empty means is left out of the patterns
+              by test_every_table_view_and_field_is_in_the_field_report_with_its_own_words
+  the copy as it is: OK
+PLANTED FAULTS - END - 3 of 3 caught
+  caught  a part of the guide is not listed
+              by test_its_parts_are_the_ones_it_lists_and_its_python_is_python
+  caught  the guide names an example that is not there
+              by test_every_name_it_gives_is_there
+  the copy as it is: OK
+PLANTED FAULTS - END - 2 of 2 caught

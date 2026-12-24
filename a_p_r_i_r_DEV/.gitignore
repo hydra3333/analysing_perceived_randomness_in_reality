@@ -10,6 +10,13 @@
 /records/
 /scratch/
 /transitory_data/
+# The results databases (R-052) and SQLite's companion files, wherever they lie, and the reports a build writes in DB.
+# Everything else in DB can be committed, the owner's own work there included.
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+/DB/*.build_report.txt
 __pycache__/
 # What a job leaves if it is stopped while writing a small file or a report.
 *.writing

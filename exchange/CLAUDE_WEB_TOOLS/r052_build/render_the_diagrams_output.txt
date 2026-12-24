@@ -1,0 +1,36 @@
+Mermaid 11.17.2
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 1: 677 by 1276, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 2: 446 by 374, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 3: 722 by 416, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 4: 966 by 102, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 5: 512 by 459, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 6: 351 by 144, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 7: 299 by 416, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 8: 1267 by 1087, shown at 80% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 9: 329 by 516, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 10: 561 by 558, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 11: 569 by 516, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 12: 596 by 415, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 13: 567 by 102, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 14: 1726 by 603, shown at 59% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 15: 356 by 372, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 16: 320 by 374, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_POWERBALL.md diagram 17: 790 by 2492, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 1: 677 by 1276, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 2: 446 by 374, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 3: 722 by 416, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 4: 966 by 102, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 5: 512 by 459, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 6: 351 by 144, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 7: 299 by 416, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 8: 1267 by 1087, shown at 80% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 9: 329 by 516, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 10: 561 by 558, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 11: 569 by 516, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 12: 596 by 415, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 13: 567 by 102, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 14: 1726 by 603, shown at 59% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 15: 356 by 372, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 16: 320 by 374, shown at 100% on a page 1012 wide
+  drawn  DB_DIAGRAMS_OZLOTTO.md diagram 17: 790 by 2492, shown at 100% on a page 1012 wide
+RENDER - END - every diagram was drawn

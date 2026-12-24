@@ -8,7 +8,8 @@ reviewer's two wording points), **and 16 December 2026** (R-043: Appendix B to 9
 and the R-040 programme among the leads; then 93 methods with E_075, 97 with E_056, and 100 with E_076), **and 17
 December 2026** (104 methods with E_077), **and 20 December 2026** (RAT-188: the studies, `Run_Studies.bat`, run
 after every clean research job; the R-040 programme's and E_68's lines brought up to date; then 106 methods with
-E_029 and E_030, RAT-191).
+E_029 and E_030, RAT-191), **and 24 December 2026** (R-052: the results databases, section 13; what a release and a
+copy of software now carry of `DB`; `Make_Installable.bat DB`; the helper BATs, now six; the launchers' description).
 Written by the Claude web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with
 RAT-164 to RAT-166). It replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
@@ -29,24 +30,25 @@ install gave it.
 After each draw. 3 Reading the results. 4 Methods. 5 Settings, Python and worker processes. 6 Changing the software,
 and the proof that a change moved no science. 7 Backups. 8 Ctrl+C, a lock kept, and removing a left lock. 9
 Messages, exit codes, and when the results updater stops. 10 The first install. 11 The release, the receiver and the
-checklists. 12 Standards. Appendix A Command reference. Appendix B Families and methods.
+checklists. 12 Standards. 13 The results databases. Appendix A Command reference. Appendix B Families and methods.
 
 ---
 
 ## Putting a release into the trees with the helper BATs (the usual order)
 
-The owner's five helper BATs make a release and put it into the trees on both PCs. They only call the project's
-own commands (section 11) in the order you would type them, so every check, backup and lock of those commands
-still applies. Each BAT shows what it will use, asks Y or N (either case) before each stage, stops at the first
-non-zero exit code, deletes nothing, retries nothing and never uses `--older`. **N at any question stops it** and
-says what was left. If a command pauses for the environment (exit code 6), do what it says, then type the rerun
+The owner's six helper BATs make a release and put it into the trees on both PCs, and bring PROD's data into DEV. They
+only call the project's own commands (section 11) in the order you would type them, so every check, backup and lock of
+those commands still applies. Each BAT shows what it will use, asks Y or N (either case) before each stage, stops at
+the first non-zero exit code, deletes nothing, retries nothing and never uses `--older`. **N at any question stops it**
+and says what was left. If a command pauses for the environment (exit code 6), do what it says, then type the rerun
 command the BAT prints. A dry run: answer N at the first question; nothing is changed.
 
 **Where they live.** The masters are in Git, in `exchange\OWNER_SCRIPTS\`. Copy them into each PC's transfer
 folder, and copy them again whenever a `git pull` changes them:
 
-- **The 3900X:** `1_Flag_And_Release_3900X.bat`, `2a_Update_QA_3900X.bat`, `2b_Update_PROD_3900X.bat` and
-  `3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat`, into `D:\DELETE_ME\a_p_r_i_r_transfer`.
+- **The 3900X:** `1_Flag_And_Release_3900X.bat`, `2a_Update_QA_3900X.bat`, `2b_Update_PROD_3900X.bat`,
+  `3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat` and `4_DEV_Copy_From_PROD_DATA_3900X.bat`, into
+  `D:\DELETE_ME\a_p_r_i_r_transfer`.
 - **The i5 (I4670):** `3_Update_PROD_I4670.bat`, into `E:\a_p_r_i_r\a_p_r_i_r_transfer`.
 
 **Before you start:** the change is reviewed and accepted; DEV's own run of it (`Run_Research.bat --no-update` in
@@ -58,7 +60,8 @@ DEV) finished as expected; no job is running in a tree you are about to change, 
 1. `D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat`
    - Y: `git pull --ff-only` in the repository, then `Make_Installable.bat ALL INFRA` in DEV: each new or changed
      method, and the infrastructure if it changed, says it was flagged; the rest are unchanged. It lists the flag
-     files waiting to be committed.
+     files waiting to be committed. **It does not approve the database software:** if that changed and is to go out
+     too, run `Make_Installable.bat DB` yourself at the PAUSE box, before you commit.
    - At its PAUSE box, commit and push the flags yourself in a second window, then close it:
 
          cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
@@ -82,6 +85,9 @@ DEV) finished as expected; no job is running in a tree you are about to change, 
      fetching, a backup after. QA then holds what PROD holds.
    - `2a_Update_QA_3900X.bat` instead installs a release into QA and keeps QA's own data, as 2b does for PROD. It
      is not needed when step 3 follows.
+4. **DEV's data, when you want it:** `D:\DELETE_ME\a_p_r_i_r_transfer\4_DEV_Copy_From_PROD_DATA_3900X.bat` (the same
+   newest backup and release, or `[backup ZIP] [release ZIP]`) copies PROD's data into DEV, never software: DEV's
+   software comes from Git.
 
 **(b) The i5 (I4670), afterwards** (software only: its PROD keeps its own data and fetches its own results):
 
@@ -122,6 +128,8 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 - Software: DEV to QA or PROD, only by a release and its receiver (section 11).
 - Results and research data: between trees, only by `Copy_From_Backup` from a backup (section 11).
 - Official results: the website to each tree, by each tree's own updater.
+- The database software, and the files of your own that you list: with the software (section 13). A results database:
+  never; each tree builds its own.
 - Settings files (`ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`) are never copied, installed over or written by a program
   (you may put back a tree's own settings from its own backup by hand).
 
@@ -132,8 +140,9 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 - **A STOP is a STOP.** Read its message (section 9) before anything else. Nothing retries by itself.
 - **Every replacement is backed up first.** If that backup cannot be made, nothing is replaced.
 - **One command at a time per tree.** Every command takes the tree's lock, `records\TREE.lock`, before anything else
-  and holds it to its end; a second command refuses while it exists. Taking no lock: `Who_Uses.bat` (reads only),
-  the comparison tool (reads only, refuses while a command runs) and the environment scripts (run by hand).
+  and holds it to its end; a second command refuses while it exists. Taking no lock: `Who_Uses.bat` (reads only), the
+  `DB` commands but `DB_BUILD.bat` (section 13), the comparison tool (reads only, refuses while a command runs) and the
+  environment scripts (run by hand).
 - **No command ends another process,** with one exception (RAT-141): a research job or `Run_Reports.bat` may end the
   worker processes it started itself in that run, only when one has failed or you pressed Ctrl+C, knowing them by
   the processes it started, never by name or number, and waiting until they have gone before it releases the lock.
@@ -147,7 +156,7 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 |---|---|---|
 | `ENVIRONMENT.ini` | the tree's settings (section 5) | no |
 | `ENVIRONMENT.example.ini` | the settings' form, each line explained | yes |
-| `*.bat` and `*.py` at the root | the launchers, each a BAT with its Python program; the environment scripts; `Run_Studies.bat`, the one list of the tree's studies (RAT-188) | yes |
+| `*.bat` at the root | the launchers, each a BAT that starts a program under `src\` (or, in DEV, `deploy\`); the environment scripts; `Run_Studies.bat`, the one list of the tree's studies (RAT-188) | yes |
 | `OPERATIONS_MANUAL.md` | this manual | yes (the master) |
 | `REPORT_SETTINGS.example.ini`, `REPORT_SETTINGS.ini` | the report settings explained; the tree's own, if made (section 3) | the example only |
 | `src\research\` | the engine: reading results, forecasting, scoring, OV-1, the job | yes |
@@ -159,7 +168,8 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 | `results\research\<GAME>\` | each method's `forecasts.jsonl` and `scores.jsonl` (under `variants\`), the OV-1 series, `reports\`, the game's record `SCIENCE_IDENTITY.json` | no |
 | `results\research\INFRASTRUCTURE` | the engine fingerprint the results were made with | no |
 | `results\studies\<study>\` | a study's reports and log, this tree's own (never copied between trees) | no |
-| `records\` | `TREE.lock` while a command runs; `JOB_LOG.jsonl`, one line a job; in QA and PROD `INSTALLED.json`, the installed record | no |
+| `records\` | `TREE.lock` while a command runs; `JOB_LOG.jsonl`, one line a job; in QA and PROD `INSTALLED.json`, the installed record, and `INSTALLED_DB.json`, the record of the `DB` files a release or a copy put there | no |
+| `DB\` | the results databases, their software and your own work with them (section 13) | all but the databases and their build reports |
 | `.venv\` | the tree's Python environment | no |
 
 **The fingerprints** (a SHA-256 over a set of files).
@@ -170,6 +180,8 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
   another.
 - **A method's:** its own files and the helpers its `VARIANT.json` names. A difference from its stored lists makes
   that method again.
+- **The database software's:** the files `DB\DB_INSTALL_PROJECT.ini` names. Makes nothing again; a database built by
+  another says so when it is opened.
 - **The updater's and the launchers':** decide only what may be installed and what the installed record checks;
   they make nothing again. This manual is in no fingerprint that makes anything again.
 
@@ -603,7 +615,8 @@ All software is written in DEV, in Git, and reaches QA and PROD only by a releas
    1301 tests in 1392 seconds (TASK_T048), one skipped (a POSIX-only test whose case others cover); the suite has
    grown since (1386 tests on 14 December 2026, in the cloud).
 2. **Run DEV's own job:** `Run_Research.bat --no-update`; look at its totals.
-3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`; commit the flag files. A flag records the files'
+3. **Flag what is ready:** `Make_Installable.bat ALL INFRA`, and `DB` too if the database software changed; commit
+   the flag files. A flag records the files'
    fingerprint; change a file afterwards and it will not be released.
 4. **Release and install:** `Make_Release.bat` in DEV; then `Install_Release.bat` from the unpacked release, into
    each tree (section 11).
@@ -619,7 +632,7 @@ protection.
 | a helper shared by methods (`_shared\`, a family's core) | every method using it (`Who_Uses.bat`) | depends |
 | the engine (`src\` outside methods, updater, reporting), `GAME_DEFINITIONS.json` included | everything, **both games**, even with `--game` (the other game is filled by the next job that works it) | about 15 to 30 minutes (observed 15 and 26) |
 | the reporting part (`src\reporting\`) | no forecast or score; every report held | `LAST` seconds; after `ALL` about 4 minutes |
-| the updater, a launcher, the environment scripts, the installer, this manual | nothing | none |
+| the updater, a launcher, the environment scripts, the installer, this manual, the database software | nothing | none |
 
 A rebuild prints one `REBUILD:` line saying why.
 
@@ -641,9 +654,9 @@ A rebuild prints one `REBUILD:` line saying why.
 1. **Back up DEV:** `Backup.bat`. Note the name it prints (`Backup made of the DEV tree at ...: <path>`).
 2. **Take the new software:** `git pull`.
 3. **Flag the infrastructure:** `Make_Installable.bat INFRA`; commit the flag file.
-4. **Make everything again:** `Run_Research.bat --no-update`. It prints `REBUILD:` (the engine changed), takes about
-   15 to 30 minutes at 10 workers (observed 15 and 26), and ends by making the reports (`LAST`). `--no-update` is required: the accepted
-   results must be the same file in the backup and in DEV.
+4. **Make everything again:** `Run_Research.bat --no-update`. It prints `REBUILD:` (the engine changed), takes about 15
+   to 30 minutes at 10 workers (observed 15 and 26), and ends by making the reports (`LAST`). `--no-update` is
+   required: the accepted results must be the same file in the backup and in DEV.
 5. **Compare:**
 
        .venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py DEV_3900X_20261130_101500_on_demand.zip
@@ -715,6 +728,9 @@ STOP:** nothing is released or installed; keep the backup; report the whole outp
   or the definitions are in trouble. It holds no `.venv`. If `.venv` cannot run, copy the tree's folder by hand.
 - **DEV is not restored from a tree backup:** its software is in Git; its results come back by its job, from your
   full-project backup, or by a copy of data from a PROD's or a QA's backup (`Copy_From_Backup`, section 11.3).
+- **A tree's backup holds its `DB` folder whole, every results database in it included,** and copies files as they
+  are: close whatever has a database open before a job or a backup, and delete the databases you have finished with
+  (section 13).
 - Run your full-project backup and copying script with the trees idle (it refuses while DEV's lock exists).
 
 ---
@@ -1002,18 +1018,21 @@ after its first history; its forecasts for past draws read as made after their r
 
 ### 11.1 A release
 
-- **Made in DEV only:** `Make_Release.bat [folder]` (Appendix A). It refuses unless DEV's infrastructure is approved
-  as it stands (`Make_Installable.bat INFRA`: the engine, the updater, the reporting part, every root file and the
-  installer) and DEV's `.venv` matches the list. It writes one file, `RELEASE_<PC>_<date>_<time>.zip`, never over a
-  name; nothing lies beside it. A method not approved as it stands is left out, its status still listed.
+- **Made in DEV only:** `Make_Release.bat [folder]` (Appendix A). It refuses unless DEV's infrastructure is approved as
+  it stands (`Make_Installable.bat INFRA`: the engine, the updater, the reporting part, every root file and the
+  installer), DEV's `.venv` matches the list, and neither of the two `DB` lists has a fault (section 13). It writes one
+  file, `RELEASE_<PC>_<date>_<time>.zip`, never over a name; nothing lies beside it. A method not approved as it stands
+  is left out, its status still listed; so is the database software if it is not (`Make_Installable.bat DB`), and the
+  release says so.
 - **What it holds:** DEV's approved software and every method's status (active or retired, a retirement's reason in
-  DEV's words). Never DEV's data, settings, draw numbers, start or retirement files.
+  DEV's words); the database software, if approved; and the files your own `DB` list names, as they stand. Never DEV's
+  data, settings, draw numbers, start or retirement files.
 - **Normally use the latest approved release**, and keep release ZIPs in a transfer folder on each PC, for example
   `D:\DELETE_ME\a_p_r_i_r_transfer`, a folder you clear from time to time (advice; older
   releases stay usable for recovery, with `--older` where they are older than what a tree last applied).
-- **Unpack it whole** into a new short folder outside every tree (for example `D:\DELETE_ME\RELEASE_...`): in that folder, `tar -xf "<the ZIP>"`. On any error:
-  delete the partial folder and unpack again (or use another ZIP). Never unpack over an earlier release, or into a
-  tree. Keep release folders outside every tree.
+- **Unpack it whole** into a new short folder outside every tree (for example `D:\DELETE_ME\RELEASE_...`): in that
+  folder, `tar -xf "<the ZIP>"`. On any error: delete the partial folder and unpack again (or use another ZIP). Never
+  unpack over an earlier release, or into a tree. Keep release folders outside every tree.
 - **Its own check:** each start program checks the unpacked release whole (every file against `RELEASE.json` and
   DEV's approval) before anything of a tree is read or changed. A release that fails is refused whole: delete the
   folder and unpack again. It does not check the ZIP's own SHA-256, paths or CRCs, and says so
@@ -1056,6 +1075,12 @@ Python, and only when that environment is ready; stage 1 starts it for you. You 
    held back; a method nobody can vouch for refuses the install (nothing deleted). Statuses follow the release: its
    retired method is retired here from this tree's next draw, with the release's reason; its active method retired
    here is reinstated; the same in both is left untouched, with its own reason.
+   **In `DB`** it touches only files that a list names: each one that arrives is put in place, whatever lay there;
+   one the project no longer supplies is removed (but left, and named, where it may be yours); one you no longer list
+   stays. Your databases and unlisted files are
+   never touched. The plan names every replacement and removal. If a file of yours takes the place of a project file
+   and no database software came in the same release, a box says that `DB_BUILD.bat` will refuse in that tree until
+   a release brings it.
 5. It verifies the tree against the installed record it is to have, then writes that record (only if it changes),
    and (an established tree with results) runs the tree's own job
    without fetching, under its lock. A fresh tree gets no job: your first ordinary `Run_Research.bat`.
@@ -1069,14 +1094,15 @@ missing, or Python is too old, the refusal names its remedy and points to this s
 ### 11.3 Copy_From_Backup
 
 From any unpacked release, `Copy_From_Backup.bat <backup.zip> <target> data|software|both [--show] [--older]`, or
-`--check <backup.zip> [<tree>]` (Appendix A). It runs in the same two stages as `Install_Release` (11.2). Stage 1,
-on this PC's own Python, checks the backup's paths and CRCs and unpacks it ONCE, into a new folder beside the release
+`--check <backup.zip> [<tree>]` (Appendix A). It runs in the same two stages as `Install_Release` (11.2). Stage 1, on
+this PC's own Python, checks the backup's paths and CRCs and unpacks it ONCE, into a new folder beside the release
 folder (`STAGED_...`, made by this command for itself), which both stages use and which is normally removed when the
-command ends, whatever its outcome; if it cannot be removed, the command says so and names it for you to delete. It checks the backup's role and the scope,
-its software against the installed record it carries, the target, `--older` for software, and the target's
-environment. Stage 2, on the target's own `.venv` Python, checks everything again but the ZIP itself, the backup's
-results pairs and records among them, and works the plan out again under the lock. No code from the backup is run.
-A refusal names the fault, then numbered steps for the whole copy with complete example commands.
+command ends, whatever its outcome; if it cannot be removed, the command says so and names it for you to delete. It
+checks the backup's role and the scope, its software against the installed record it carries, the target, `--older` for
+software, and the target's environment. Stage 2, on the target's own `.venv` Python, checks everything again but the
+ZIP itself, the backup's results pairs and records among them, and works the plan out again under the lock. No code
+from the backup is run. A refusal names the fault, then numbered steps for the whole copy with complete example
+commands.
 
 | From | Scope | Into | The backup must show |
 |---|---|---|---|
@@ -1088,7 +1114,10 @@ A refusal names the fault, then numbered steps for the whole copy with complete 
 - **Data** brings both games' accepted pairs, the lists, both OV-1 series, each game's record and the engine's
   marker; never software, settings, logs, `.venv`, the updater's kept files or the reports. **Software** brings
   `src\` (with start and retirement files), the root files and the installed record, one line naming the backup:
-  a trusted snapshot; DEV's next release has the last word. The tree keeps its settings, report settings, logs and
+  a trusted snapshot; DEV's next release has the last word. **Software also brings the `DB` files that the backup's own
+  record names:** the project's as one whole approved set or not at all, yours one by one as they stand in the backup;
+  never a database or a file no list named. A box, in the plan and at the end, says so if the tree will not be a full
+  clone of the backup's `DB` software. The tree keeps its settings, report settings, logs and
   reports.
 - It shows both games' last draws on each side and any draw that differs. Older data or software needs `--older`.
   Then the tree's own job, without fetching; its notices about starts and retirements are expected.
@@ -1146,6 +1175,29 @@ A refusal names the fault, then numbered steps for the whole copy with complete 
 - **Coding practices:** `doc\CODING_PRACTICES_v0_1.md`; every code commit says "coding practices met" or lists the
   exceptions.
 - **The records:** `exchange\DECISIONS\DECISION_LOG.md` holds every decision.
+
+---
+
+## 13. The results databases (`DB`)
+
+Each game can have a results database: one SQLite file, built from the tree's own stored science, that you question
+with SQL and work in. **The guide is `DB\DB_README.md`,** beside the commands; what every field means and how the
+tables join are in the two documents of each game there. In short, from the tree's `DB` folder:
+
+    DB_BUILD.bat BOTH
+    DB_QUERY.bat POWERBALL examples\01_missing_history.sql
+    DB_OPEN.bat POWERBALL
+
+- **It stands apart from the research.** A build reads the stored science and writes only in `DB`; it makes no
+  forecast, score or report again, and no job builds or changes a database. Only `DB_BUILD.bat` takes the tree's lock.
+  What you find in a database is suggestive; results count from the reviewed programs.
+- **Each build is a new file.** Nothing overwrites or removes an earlier one, your research in it included. You delete
+  them; until then each is in every backup of the tree (section 7).
+- **Two lists in DEV's `DB` folder say what travels** (11.1 to 11.3): `DB_INSTALL_PROJECT.ini`, the database software,
+  approved by `Make_Installable.bat DB`; and your own `DB_INSTALL_OWNER.ini`, which needs no approval and which no
+  approval touches. A fault in either stops `Make_Release.bat`, naming the line.
+- **In a QA or a PROD, `DB_BUILD.bat` refuses** if the database software there is not the set that was installed.
+  Remedy: install a release that carries it. Your databases stay usable meanwhile.
 
 ---
 
@@ -1318,8 +1370,8 @@ install_upgrade_dependencies_into_venv.bat [{INSTALL_UPGRADE | INSTALL | UPGRADE
 ### Make_Installable.bat (DEV only)
 
 ```
-Make_Installable.bat {family/variant ... | ALL} [INFRA]
-Make_Installable.bat INFRA
+Make_Installable.bat {family/variant ... | ALL} [INFRA] [DB]
+Make_Installable.bat {INFRA | DB} ...
 
   Writes the flag I_AM_INSTALLABLE with the current fingerprint. Prints "flagged:", "already flagged,
   unchanged:" or "NOT FLAGGED:" with the reason, for each.
@@ -1328,6 +1380,9 @@ Make_Installable.bat INFRA
   ALL              Every method.
   INFRA            The infrastructure: the engine's, updater's, reporting part's, root files' and
                    installer's fingerprints, in src\I_AM_INSTALLABLE.
+  DB               The database software: every file DB\DB_INSTALL_PROJECT.ini names, in
+                   DB\system\I_AM_INSTALLABLE. An approval of its own: it does not touch INFRA's, nor
+                   INFRA's it. It also says, for information, what your own list would send now.
 
   Exit: 0 done, 1 not everything flagged, 2 refused.
 
@@ -1343,7 +1398,8 @@ Make_Release.bat [folder]
   Writes one release ZIP, RELEASE_<PC>_<date>_<time>.zip, of DEV's approved software (section 11.1), in
   the folder named or, without one, in the settings' transfer_root; never over a name. Under DEV's lock.
   Refused, nothing written: the infrastructure not approved as it stands (Make_Installable.bat INFRA),
-  a package DEV's list requires not installed in DEV's .venv, or a folder that is not outside DEV.
+  a package DEV's list requires not installed in DEV's .venv, a fault in either DB list (section 13), or
+  a folder that is not outside DEV. Left out and said: a method, or the database software, not approved.
   Exit: 0 made, 2 refused.
 
   Example:
@@ -1396,6 +1452,10 @@ Copy_From_Backup.bat --check backup.zip [tree_folder]
     Copy_From_Backup.bat --check T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_after_job.zip G:\a_p_r_i_r_QA
     Copy_From_Backup.bat T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_after_job.zip E:\...\a_p_r_i_r_DEV data
 ```
+
+### DB\DB_BUILD.bat, DB_QUERY.bat, DB_SAVE.bat, DB_OPEN.bat, DB_PYTHON.bat (every tree)
+
+Section 13; their syntax, options and exit codes are in `DB\DB_README.md`, part 2.
 
 ### Who_Uses.bat (DEV only)
 

@@ -26,9 +26,9 @@ Which of the project's own modules it uses
     None: standard library only.
 
 What uses it
-    deploy/db_definitions.py (DEV's tool), db_build.py and db_writer.py (the build fills the dictionary table and
-    the descriptions of supplied_object from it) and tests/test_research_db_definitions.py. To come in stage 4:
-    DEV's tool that makes the readable field report.
+    deploy/db_definitions.py and deploy/db_documents.py (DEV's tools: the made parts of the definitions; the readable
+    field report and the diagrams), db_build.py and db_writer.py (the build fills the dictionary table and the
+    descriptions of supplied_object from it), and the tests.
 """
 from __future__ import annotations
 
