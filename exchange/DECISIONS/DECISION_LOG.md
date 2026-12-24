@@ -31272,3 +31272,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **How it went:** running the guide's own SQL, and looking at the diagrams as pictures, each found what reading had
   not.
 - Next numbers: EX_334 (Claude's); entry 1437; RAT-195; task T053.
+
+## 1437. Handover: H-1 v135 written, with stage 4 of R-052 coded (24 Dec 2026)
+
+- **Why now:** all seven slices are coded, the reviewer's findings on slice 6 are answered, and what is left of stage 4
+  (the reviewer's reading, three short matters for the owner, the native Windows tests) may fall to another chat.
+- **H-1 v135:** v134 with a new section 6ZK (entries 1435 to 1437) and its stale lines put right: sections 0 (item 11),
+  1 (the reviewer's handover, H-2 v141), 6ZJ (its "next" is history), 7, 8 and 9. Built from v134 by named
+  replacements, each found exactly once, every check before any write:
+  `exchange/CLAUDE_WEB_TOOLS/h1v135/make_h1_v135.py`. Ratified as committed under RAT-153.
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v135.md`,
+    SHA-256 `c1780c6bcae8c8e26978966ad3ad5fc42f7be2f2e90e0fcba18bf0675f16f76b`;
+  - its blurb beside it, SHA-256 `6aab419af0c1a15c88e9dceb02489db0c9cf3bb7c62276af0272639bd6c37cb1`.
+- **For the owner to look at in the blurb, since it speaks in his voice:** that all seven slices are coded; that INFRA
+  is due once before his next release; that a note on slice 7 waits to be relayed and three short matters for his yes.
+- **`doc/ROADMAP.md`'s Status column** says that R-052's stage 4 is coded (RAT-77).
+- **Not changed:** H-1 v134 stays as committed; nothing of the reviewer's is touched.
+- **Next:** the reviewer's reading of slice 7; the owner's word on A, B and C; the runner's task files for Windows.
+- Next numbers: EX_334 (Claude's); entry 1438; RAT-195; task T053.
