@@ -171,6 +171,8 @@ class AllOrNothing(QueryCase):
     @unittest.skipIf(sys.platform == 'win32', 'the signal is sent as Linux sends it; on Windows it is pressed by hand')
     def test_ctrl_c_in_a_long_statement_stops_it_and_keeps_nothing(self):
         before = everything_in(self.path)
+        kept = signal.signal(signal.SIGINT, signal.default_int_handler)     # a run in the background has it ignored
+        self.addCleanup(signal.signal, signal.SIGINT, kept)
         timer = threading.Timer(0.5, os.kill, (os.getpid(), signal.SIGINT))
         timer.start()
         code, said = self.run_sql(MAKE_MINE + 'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n) '
