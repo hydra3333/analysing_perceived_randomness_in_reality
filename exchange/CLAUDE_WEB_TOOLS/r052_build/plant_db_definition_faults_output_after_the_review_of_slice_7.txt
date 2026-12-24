@@ -1,0 +1,152 @@
+  the copy as it is: OK
+  caught  a "-" of a heading is kept in the field's name
+              by test_a_change_by_hand_outside_the_made_parts_is_left_as_it_is
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_a_field_is_named_from_its_heading_by_the_owners_pattern
+              by test_a_new_report_column_cannot_slip_past
+              by test_a_tall_view_returns_every_field_of_its_wide_table_under_the_right_measure_or_sort
+              by test_each_row_table_is_the_rule_field_for_field_with_its_type_and_whether_it_may_be_empty
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+  caught  a rank may be nought
+              by test_a_change_by_hand_outside_the_made_parts_is_left_as_it_is
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_a_new_report_column_cannot_slip_past
+              by test_a_rank_is_a_whole_number_from_1_and_a_yes_or_no_is_1_or_0_and_a_tracks_observed_is_real
+              by test_each_row_table_is_the_rule_field_for_field_with_its_type_and_whether_it_may_be_empty
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+  caught  a yes or no is kept as words
+              by test_a_change_by_hand_outside_the_made_parts_is_left_as_it_is
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_a_new_report_column_cannot_slip_past
+              by test_a_rank_is_a_whole_number_from_1_and_a_yes_or_no_is_1_or_0_and_a_tracks_observed_is_real
+              by test_each_row_table_is_the_rule_field_for_field_with_its_type_and_whether_it_may_be_empty
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+  caught  a track's "observed" takes the type of a count
+              by test_a_change_by_hand_outside_the_made_parts_is_left_as_it_is
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_a_rank_is_a_whole_number_from_1_and_a_yes_or_no_is_1_or_0_and_a_tracks_observed_is_real
+              by test_each_row_table_is_the_rule_field_for_field_with_its_type_and_whether_it_may_be_empty
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+  caught  every field may be empty
+              by test_a_change_by_hand_outside_the_made_parts_is_left_as_it_is
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_a_new_report_column_cannot_slip_past
+              by test_each_row_table_is_the_rule_field_for_field_with_its_type_and_whether_it_may_be_empty
+              by test_only_the_headings_the_writers_never_leave_empty_are_not_null
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+  caught  a heading that is there twice is accepted
+              by test_a_heading_twice_or_a_named_heading_gone_or_two_fields_alike_but_for_case_is_refused
+  caught  a heading the rule names may be gone
+              by test_a_heading_twice_or_a_named_heading_gone_or_two_fields_alike_but_for_case_is_refused
+  caught  two fields alike but for case are accepted
+              by test_a_heading_twice_or_a_named_heading_gone_or_two_fields_alike_but_for_case_is_refused
+  caught  a tall view gives a part under another part's name
+              by test_a_change_by_hand_outside_the_made_parts_is_left_as_it_is
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_a_new_report_column_cannot_slip_past
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+  caught  a tall view leaves out its last measure or sort
+              by test_a_change_by_hand_outside_the_made_parts_is_left_as_it_is
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_a_new_report_column_cannot_slip_past
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+  caught  NOT NULL is not written
+              by test_a_change_by_hand_outside_the_made_parts_is_left_as_it_is
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_a_new_report_column_cannot_slip_past
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+  caught  a field's CHECK is not written
+              by test_a_change_by_hand_outside_the_made_parts_is_left_as_it_is
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_a_new_report_column_cannot_slip_past
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+  caught  a made part that differs is not noticed
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_a_new_report_column_cannot_slip_past
+              by test_the_command_says_which_of_three_ends_it_came_to
+  caught  a field that is never empty says what empty means
+              by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+  caught  a new column with no entry and no pattern is passed over
+              by test_a_new_report_column_cannot_slip_past
+  caught  a field with two entries is accepted
+              by test_a_source_not_in_its_form_is_refused_with_its_line
+  caught  a view's field need not state its type
+              by test_a_source_not_in_its_form_is_refused_with_its_line
+  caught  a table or view described twice is accepted
+              by test_a_source_not_in_its_form_is_refused_with_its_line
+  caught  a table is not STRICT
+              by test_each_games_definition_is_valid_strict_sql_of_the_designs_size_and_carries_its_version
+              by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+  caught  a field of the hit-rate table has another type than the rule gives
+              by test_each_row_table_is_the_rule_field_for_field_with_its_type_and_whether_it_may_be_empty
+              by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+  caught  a field of the hit-rate table that is never empty may be empty
+              by test_each_row_table_is_the_rule_field_for_field_with_its_type_and_whether_it_may_be_empty
+              by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+              by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+  caught  a view selects a star
+              by test_each_games_definition_is_valid_strict_sql_of_the_designs_size_and_carries_its_version
+              by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+              by test_no_double_quoted_text_and_no_view_selects_a_star
+              by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+  caught  a text is in double quotes
+              by test_no_double_quoted_text_and_no_view_selects_a_star
+              by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+  caught  a keyword is in small letters
+              by test_no_name_is_a_keyword_and_every_keyword_is_in_capitals
+              by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+  caught  the version in the header is not the version in the PRAGMA
+              by test_each_games_definition_is_valid_strict_sql_of_the_designs_size_and_carries_its_version
+              by test_every_sql_file_opens_with_the_plain_english_header_naming_its_game_and_version
+              by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+  caught  a header heading is missing
+              by test_every_sql_file_opens_with_the_plain_english_header_naming_its_game_and_version
+  caught  one game's hand-written part differs from the other's
+              by test_the_two_games_definitions_differ_only_in_header_made_parts_and_the_one_view
+  caught  a field has no entry in the dictionary
+              by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+  caught  a field that may be empty does not say what empty means
+              by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+  caught  the dictionary says differently from the definition what one row is
+              by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+  caught  a table is described that the definition has not
+              by test_every_table_view_and_field_is_described_and_nothing_is_described_that_is_not_there
+  caught  a view's field states another type than its values have
+              by test_a_tall_view_returns_every_field_of_its_wide_table_under_the_right_measure_or_sort
+  caught  a made entry is changed by hand
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+  caught  the known upper end of a chance is said to be empty where only a bound is known (G4)
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+              by test_what_is_said_of_an_empty_figure_is_when_the_reporting_part_leaves_it_empty
+  caught  a tall view says that a logarithm is empty where the chance is too small
+              by test_what_is_said_of_an_empty_figure_is_when_the_reporting_part_leaves_it_empty
+  caught  an approximate measure is not named where its cells are empty
+              by test_what_is_said_of_an_empty_figure_is_when_the_reporting_part_leaves_it_empty
+  caught  an empty note is said to mean only that there is a Z
+              by test_a_copy_of_the_files_is_right_and_a_changed_made_part_is_named_and_written_right_again
+              by test_the_command_says_which_of_three_ends_it_came_to
+              by test_the_committed_files_are_exactly_what_the_tool_makes_from_the_reporting_part
+              by test_what_is_said_of_an_empty_figure_is_when_the_reporting_part_leaves_it_empty
+  caught  the reporting part leaves a cell empty that the dictionary does not say
+              by test_what_is_said_of_an_empty_figure_is_when_the_reporting_part_leaves_it_empty
+  caught  .sql is not a kind of project text
+              by test_sql_is_a_kind_of_project_text_and_every_file_of_this_slice_is_in_its_form
+  caught  a definition is saved with line feeds alone (raw)
+              by test_sql_is_a_kind_of_project_text_and_every_file_of_this_slice_is_in_its_form
+  caught  a line of a definition is longer than 120 characters
+              by test_every_sql_file_opens_with_the_plain_english_header_naming_its_game_and_version
+              by test_sql_is_a_kind_of_project_text_and_every_file_of_this_slice_is_in_its_form
+PLANTED FAULTS - END - 41 of 41 caught

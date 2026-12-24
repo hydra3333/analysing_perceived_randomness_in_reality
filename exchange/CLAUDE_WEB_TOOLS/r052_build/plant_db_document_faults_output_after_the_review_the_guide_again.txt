@@ -1,0 +1,17 @@
+  caught  the guide names a field that is not there
+              by test_every_name_it_gives_is_there
+              by test_every_sql_block_of_the_guide_runs_in_order_on_both_games_and_the_questions_have_answers
+  caught  the guide's words name a field that is not there
+              by test_every_name_it_gives_is_there
+  caught  the guide says a wrong thing of SQLite's form
+              by test_every_sql_block_of_the_guide_runs_in_order_on_both_games_and_the_questions_have_answers
+  caught  the guide loses the warning of paper A, N3(a)
+              by test_it_keeps_the_warnings_the_design_asks_of_it_and_what_it_says_of_a_databases_name_is_so
+  caught  the guide loses the cure's last step
+              by test_it_keeps_the_warnings_the_design_asks_of_it_and_what_it_says_of_a_databases_name_is_so
+  caught  a part of the guide is not listed
+              by test_its_parts_are_the_ones_it_lists_and_its_python_is_python
+  caught  the guide names an example that is not there
+              by test_every_name_it_gives_is_there
+  the copy as it is: OK
+PLANTED FAULTS - END - 7 of 7 caught

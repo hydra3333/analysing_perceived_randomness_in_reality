@@ -31326,3 +31326,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   refresh.
 - **Nothing is installed, released or run by any of this.**
 - Next numbers: EX_334 (Claude's); entry 1440; RAT-198; task T053.
+
+## 1440. R-052 stage 4: delivery PASS; the findings on slice 7 corrected; the manual is ready for INFRA (25 Dec 2026)
+
+- **What came:** `exchange/ChatGPT_R052_Stage_4_Slice_7_And_Delivery_Recheck_20261224.md` (`06778fe9`), relayed by the
+  owner at 00:01. **Delivery PASS** (S6-1 to S6-4 closed). **Slice 7 CONDITIONAL PASS:** G1 to G4, all in the words of
+  the manual, the guide and the dictionaries. The approach to the diagrams (R-052-DMD) passes.
+- **Claude's assessment: all four accepted.** No disagreement, no question for the owner, none that needs Fable.
+- **Corrected** (`884097ca`): the manual's section 13 (what a build leaves alone, what can change a database, why every
+  database's name ends in `.sqlite`); the guide's parts 2, 4 to 8, 10, 13 and 15 (exit code 4, moving and repairing a
+  database, the warning of paper A section 2 N3(a) with its whole cure, `report_coverage`); each figure's unit and each
+  reason for an empty cell, in both games' dictionaries; the field reports and diagrams made again.
+- **Found beyond the review:** the tall views' own entries had the same wrong reasons. A new test now asks the reporting
+  part itself when each cell is empty, so the words cannot drift from the code.
+- **Checks (the cloud, invented data):** `run_slice_7_checks.py` 16 of 16; planted faults 41 of 41 (definitions) and 37
+  of 37 (documents). The whole suite was not run: only words, a DEV tool's words and two test files changed. No file
+  under `src` and no installer file is changed; the definition stays version 4.
+- **For the owner:** the manual is ready. One `Make_Installable.bat INFRA`, when he likes; it also approves slice 6's
+  installer change. `Make_Installable.bat DB` is a separate approval, for when he wants the database software in a
+  release. The review authorises no flag, install, release, run or trial, and neither does this entry.
+- **For the reviewer:** `exchange/Claude_R052_Stage_4_Response_To_Slice_7_Review_20261225.md`; a focused recheck.
+- **Stage 4 closes** after that recheck and satisfactory native Windows evidence. The reviewer's three further Windows
+  cases are in the build plan, section 4.
+- **The reviewer's handover in force: H-2 v143** (`90d9e735`, `8304e0b3`), ratified as committed under RAT-153.
+- Next numbers: EX_334 (Claude's); entry 1441; RAT-198; task T053.

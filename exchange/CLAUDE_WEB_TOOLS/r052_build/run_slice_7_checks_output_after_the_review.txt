@@ -1,0 +1,120 @@
+
+== pyflakes on the Python
+   python -m pyflakes installer/db_delivery.py deploy/db_lists.py deploy/db_documents.p...    (in a_p_r_i_r_DEV)
+   exit code 0
+   
+
+== pyflakes on the evidence scripts
+   python -m pyflakes exchange/CLAUDE_WEB_TOOLS/r052_build    (in .)
+   exit code 0
+   
+
+== the made parts of the definitions
+   python -I -B deploy/db_definitions.py CHECK    (in a_p_r_i_r_DEV)
+   exit code 0
+   DB DEFINITIONS - START - CHECK in /home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV: the made p...
+   DB DEFINITIONS - END - the files are exactly what the reporting part gives.
+
+== the documents
+   python -I -B deploy/db_documents.py CHECK    (in a_p_r_i_r_DEV)
+   exit code 0
+   DB DOCUMENTS - START - CHECK in /home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV: the field re...
+   DB DOCUMENTS - END - the documents are exactly what the definitions and dictionaries give.
+
+== the tests of test_research_db_documents.py
+   python -B -m unittest discover -s tests -p test_research_db_documents.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..................
+   ----------------------------------------------------------------------
+   Ran 18 tests in 6.560s
+   
+   OK
+
+== the tests of test_research_db_definitions.py
+   python -B -m unittest discover -s tests -p test_research_db_definitions.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ...........................
+   ----------------------------------------------------------------------
+   Ran 27 tests in 1.360s
+   
+   OK
+
+== the tests of test_research_db_delivery.py
+   python -B -m unittest discover -s tests -p test_research_db_delivery.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .........................................
+   ----------------------------------------------------------------------
+   Ran 41 tests in 22.545s
+   
+   OK
+
+== the tests of test_research_db_lists.py
+   python -B -m unittest discover -s tests -p test_research_db_lists.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ........................
+   ----------------------------------------------------------------------
+   Ran 24 tests in 0.041s
+   
+   OK
+
+== the tests of test_research_db_save.py
+   python -B -m unittest discover -s tests -p test_research_db_save.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..................
+   ----------------------------------------------------------------------
+   Ran 18 tests in 3.451s
+   
+   OK
+
+== the tests of test_research_db_build.py
+   python -B -m unittest discover -s tests -p test_research_db_build.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .....................................
+   ----------------------------------------------------------------------
+   Ran 37 tests in 18.057s
+   
+   OK
+
+== the tests of test_research_release.py
+   python -B -m unittest discover -s tests -p test_research_release.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .................................................................
+   ----------------------------------------------------------------------
+   Ran 65 tests in 23.547s
+   
+   OK
+
+== the tests of test_research_file_form.py
+   python -B -m unittest discover -s tests -p test_research_file_form.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .............
+   ----------------------------------------------------------------------
+   Ran 13 tests in 4.065s
+   
+   OK
+
+== the tests of test_research_file_form_utf8.py
+   python -B -m unittest discover -s tests -p test_research_file_form_utf8.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ...................
+   ----------------------------------------------------------------------
+   Ran 19 tests in 0.987s
+   
+   OK
+
+== DEV's ignore lines, tried in Git
+   10 names of databases, companions and reports ignored; 59 other names of DB eligible: as they should be
+
+== S6-4: the parent's row alone, in plain SQLite 3.55.0, each on a new database
+   index last , checks deferred: refused at "INSERT INTO p VALUES (1, 'one')": foreign key mismatch - "k" referencing "p"
+   index last , checks at once : goes in
+   index first, checks deferred: goes in
+   index first, checks at once : goes in
+
+== the form of every file of a_p_r_i_r_DEV
+   python -c import subprocess, sys; sys.path.insert(0, "deploy"); import file_form; na...    (in a_p_r_i_r_DEV)
+   exit code 0
+   813 files of a_p_r_i_r_DEV checked; 0 not in their form
+   FILE FORM - END - every file is in its form
+
+SLICE 7 CHECKS - END - 16 of 16 as they should be

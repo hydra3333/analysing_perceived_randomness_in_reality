@@ -49,7 +49,7 @@ FAULTS = [
     ('the build is said to check a reference that is not there', TOOL, "('scoring', 'ticket_result'): 'exactly two", "('forecast', 'ticket_result'): 'exactly two"),
     ('a join is told of a field that is not there', TOOL, 'tkr_division = dvn_number', 'tkr_division = dvn_id'),
     ('a departure is told of a field that is not there', TOOL, "(('var_family', 'var_name'),", "(('var_family', 'var_words_not_there'),"),
-    ('the departures are left out', TOOL, 'in DEPARTURES]', 'in DEPARTURES[1:]]'),
+    ('the departures are left out', TOOL, 'in REPEATED_ON_PURPOSE]', 'in REPEATED_ON_PURPOSE[1:]]'),
     ('a table does not say who refers to it', TOOL, 'if used else []', 'if False else []'),
     ('a measure does not say what it measures', TOOL, "if hasattr(item, 'meaning') else '')", "if False else '')"),
     ('what empty means is left out of the patterns', TOOL, "entry_words(entry, bool(entry.null_means),\n", "entry_words(entry, bool(entry.null_means) and 0,\n"),
@@ -67,6 +67,8 @@ FAULTS = [
     ('the guide names a field that is not there', GUIDE, 'SELECT mea_id, mea_title FROM measure', 'SELECT mea_id, mea_name FROM measure'),
     ('the guide\'s words name a field that is not there', GUIDE, '`fnm_frozen_place` is a number\'s place', '`fnm_frozen_rank` is a number\'s place'),
     ('the guide says a wrong thing of SQLite\'s form', GUIDE, "'draw ' || 1596 AS joined", "'draw ' || AS joined"),
+    ('the guide loses the warning of paper A, N3(a)', GUIDE, 'That is not proof of where the file came from.', ''),
+    ('the guide loses the cure\'s last step', GUIDE, '**then build a new database.**', 'then look again.'),
     ('a part of the guide is not listed', GUIDE, '9. Questions "as at draw D"\n10. ', '10. '),
     ('the guide names an example that is not there', GUIDE, 'examples\\01_missing_history.sql\nDB_PYTHON', 'examples\\01_missing.sql\nDB_PYTHON'),
 ]

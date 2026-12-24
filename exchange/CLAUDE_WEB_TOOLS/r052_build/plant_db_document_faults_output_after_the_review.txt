@@ -1,0 +1,83 @@
+  caught  a document edited by hand
+              by test_every_table_view_and_field_is_in_the_field_report_with_its_own_words
+              by test_they_are_exactly_what_the_definitions_and_the_dictionaries_give_now
+  caught  the dictionary changed and the documents not
+              by test_a_change_is_seen_written_once_and_the_words_and_codes_say_so
+              by test_every_table_view_and_field_is_in_the_field_report_with_its_own_words
+              by test_they_are_exactly_what_the_definitions_and_the_dictionaries_give_now
+  caught  a parent that may be missing is drawn as exactly one
+              by test_the_ends_of_a_reference_are_read_rightly
+  caught  every parent is drawn as optional
+              by test_the_ends_of_a_reference_are_read_rightly
+  caught  a table of one row is drawn as many
+              by test_the_ends_of_a_reference_are_read_rightly
+  caught  a child that is one at most is drawn as many
+              by test_the_ends_of_a_reference_are_read_rightly
+  caught  every reference is called identifying
+              by test_the_ends_of_a_reference_are_read_rightly
+  caught  the two ends are given in another order
+              by test_a_table_says_both_ends_of_its_references_and_who_refers_to_it_and_a_measure_says_what_it_measures
+              by test_the_ends_of_a_reference_are_read_rightly
+              by test_the_files_are_in_their_form_and_no_line_of_words_is_wider_than_a_screen
+  caught  the references are not numbered in the order written
+              by test_a_table_says_both_ends_of_its_references_and_who_refers_to_it_and_a_measure_says_what_it_measures
+  caught  a reference is left out of the lists
+              by test_each_reference_is_shown_with_both_its_ends_and_every_word_said_of_one_is_of_a_real_one
+  caught  a line lacks its second pair of fields
+              by test_each_reference_is_shown_with_both_its_ends_and_every_word_said_of_one_is_of_a_real_one
+  caught  the overview loses what the hubs are parents of
+              by test_every_table_is_drawn_once_in_a_part_small_enough_to_read_and_the_overview_leaves_no_reference_out
+  caught  a part joined only to other groups is put with those that stand alone
+              by test_every_table_is_drawn_once_in_a_part_small_enough_to_read_and_the_overview_leaves_no_reference_out
+  caught  tables joined inside a group are drawn apart
+              by test_every_table_is_drawn_once_in_a_part_small_enough_to_read_and_the_overview_leaves_no_reference_out
+  caught  a view's key lacks a field
+              by test_each_views_own_key_is_never_empty_and_never_twice
+  caught  a view is said to read what it does not
+              by test_what_is_said_of_a_view_is_what_its_sql_reads_and_every_join_named_is_of_fields_that_are_there
+  caught  the build is said to check a reference that is not there
+              by test_each_reference_is_shown_with_both_its_ends_and_every_word_said_of_one_is_of_a_real_one
+  caught  a join is told of a field that is not there
+              by test_what_is_said_of_a_view_is_what_its_sql_reads_and_every_join_named_is_of_fields_that_are_there
+  caught  a departure is told of a field that is not there
+              by test_what_is_repeated_on_purpose_is_told_of_fields_that_are_there
+  caught  the departures are left out
+              by test_what_is_repeated_on_purpose_is_told_of_fields_that_are_there
+  caught  a table does not say who refers to it
+              by test_a_table_says_both_ends_of_its_references_and_who_refers_to_it_and_a_measure_says_what_it_measures
+  caught  a measure does not say what it measures
+              by test_a_table_says_both_ends_of_its_references_and_who_refers_to_it_and_a_measure_says_what_it_measures
+  caught  what empty means is left out of the patterns
+              by test_every_table_view_and_field_is_in_the_field_report_with_its_own_words
+  caught  a field of a view is left out
+              by test_every_table_view_and_field_is_in_the_field_report_with_its_own_words
+              by test_the_files_are_in_their_form_and_no_line_of_words_is_wider_than_a_screen
+  caught  the fields only the wide tables have include a tall one
+              by test_the_fields_only_the_wide_tables_have_are_listed_and_are_in_no_tall_view
+  caught  CHECK writes
+              by test_a_change_is_seen_written_once_and_the_words_and_codes_say_so
+  caught  WRITE writes every document again
+              by test_a_change_is_seen_written_once_and_the_words_and_codes_say_so
+  caught  CHECK ends as if all were right
+              by test_a_change_is_seen_written_once_and_the_words_and_codes_say_so
+  caught  a document that is not there passes
+              by test_a_change_is_seen_written_once_and_the_words_and_codes_say_so
+  caught  a refusal is a failure of the program
+              by test_another_word_and_a_source_that_cannot_be_read_are_refused
+  caught  the guide names a field that is not there
+              by test_every_name_it_gives_is_there
+              by test_every_sql_block_of_the_guide_runs_in_order_on_both_games_and_the_questions_have_answers
+  caught  the guide's words name a field that is not there
+              by test_every_name_it_gives_is_there
+  caught  the guide says a wrong thing of SQLite's form
+              by test_every_sql_block_of_the_guide_runs_in_order_on_both_games_and_the_questions_have_answers
+  caught  the guide loses the warning of paper A, N3(a)
+              by test_it_keeps_the_warnings_the_design_asks_of_it_and_what_it_says_of_a_databases_name_is_so
+  caught  the guide loses the cure's last step
+              by test_it_keeps_the_warnings_the_design_asks_of_it_and_what_it_says_of_a_databases_name_is_so
+  caught  a part of the guide is not listed
+              by test_its_parts_are_the_ones_it_lists_and_its_python_is_python
+  caught  the guide names an example that is not there
+              by test_every_name_it_gives_is_there
+  the copy as it is: OK
+PLANTED FAULTS - END - 37 of 37 caught

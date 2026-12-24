@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 23:42 (entries 1116 to 1439: seven families released on 14 December; E_73 and
+**Last updated:** 25 December 2026, 00:18 (entries 1116 to 1440: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -22,12 +22,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   goes on under your GO of entry 1413, with no further GO between slices:** **all seven slices are coded, tested in the
   cloud only** (entries 1414 to 1436): a database of a game can be built and worked in by your own commands; its software
   and your own listed files can be approved, released, installed and copied; the guide `DB/DB_README.md`, the field
-  reports, the diagrams and the manual's lines are written. The reviewer has read slices 2 to 6 and all it found is
-  corrected and answered (entries 1431, 1432 and 1435); **the block on slice 7 was given to you at entry 1439.
-  You said yes to the three short matters (RAT-195, the runner's rulebook v0.11; RAT-196, the file-form standard's two
-  additions; RAT-197, the narrower rule for removing a file).** Next: the reviewer's reading, then
-  `Make_Installable.bat INFRA` once, then the native Windows tests by the local runner. **Stage 5, the trial, waits for
-  your own GO;**
+  reports, the diagrams and the manual's lines are written. The reviewer has read all seven slices: **the delivery is
+  passed, and its last findings, on the words of slice 7, are corrected (entry 1440).** You said yes to the three short
+  matters (RAT-195, the runner's rulebook v0.11; RAT-196, the file-form standard's two additions; RAT-197, the narrower
+  rule for removing a file). **The manual is ready: `Make_Installable.bat INFRA` once, when you like.** Next: the
+  reviewer's focused recheck, and the native Windows tests by the local runner; then stage 4 closes. **Stage 5, the
+  trial, waits for your own GO;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -331,23 +331,24 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (SHA-256 `c1780c6bcae8c8e26978966ad3ad5fc42f7be2f2e90e0fcba18bf0675f16f76b`) and its blurb beside it
   (SHA-256 `6aab419af0c1a15c88e9dceb02489db0c9cf3bb7c62276af0272639bd6c37cb1`).
   H-1 v134 (entry 1434) and earlier are history.
-- **For the reviewer: H-2 v141, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1435; commits `787e9ee8`, `ac5521d0`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v141_20261224.md`
-  (SHA-256 `0dedd525125db43949bc8f857f693bf262db17f0bbdf4a7196bad9f90fe421aa`) and its blurb beside it
-  (SHA-256 `020406baac95a605e223fdacf7bac4ba5ca4e51ff6f69d528b2f37f1013fe289`). H-2 v140 and earlier
+- **For the reviewer: H-2 v143, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1440; commits `90d9e735`, `8304e0b3`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v143_20261225.md`
+  (SHA-256 `856363fb89dc19a0cb31821bfe5d9107293598036774c4c0d9c3c7a92ecb72a0`) and its blurb beside it
+  (SHA-256 `329a03a966415fc82bf0b053c48b9888397d7c17686293b1643ad02596c06401`). H-2 v142 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v141 at this writing; the present chat took over on 21 December).
+- A ChatGPT chat working from its own H-2 (v143 at this writing; the present chat took over on 21 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,
   R-038 to R-043, E_075's manual lines), finding what needed correcting each time. **Open findings: none that Claude
-  knows of:** S6-1 to S6-4 on R-052's slice 6 are answered (entry 1435) and await its reading, with slice 7. Claude designs on Fable and builds on Opus; it tells the reviewer
+  knows of:** G1 to G4 on R-052's slice 7 are answered (entry 1440) and
+  await its focused recheck. Claude designs on Fable and builds on Opus; it tells the reviewer
   when design work is done on Opus.
 
 ## Mode H state
@@ -369,4 +370,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1440; RAT-198; task T053. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1441; RAT-198; task T053. The decision log's last entry is the authority.
