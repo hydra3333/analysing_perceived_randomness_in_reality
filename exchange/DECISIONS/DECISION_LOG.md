@@ -31004,3 +31004,37 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Not changed:** H-1 v131 stays as committed; nothing of the reviewer's is touched.
 - **Next:** slice 5 of the build, working in the database, after its reading.
 - Next numbers: EX_334 (Claude's); entry 1428; RAT-194; task T053.
+
+## 1428. RAT-194: no TOOLS_SOURCE.txt; the two SQLite tools are in DEV; when to commit them (24 Dec 2026)
+
+- **The owner's direction, relayed with ChatGPT's assessment** (kept word for word:
+  `exchange/Owner_Relayed_ChatGPT_SQLite_Tools_Direction_20261224.md`): he has put `sqlite3.exe` (4,392,960 bytes) and
+  `sqldiff.exe` (3,537,408 bytes) in DEV's `DB\system\tools`, and welcomes dropping `TOOLS_SOURCE.txt`, unless
+  Claude finds a material reason to keep it that ChatGPT overlooked.
+- **Claude's assessment: no material reason; agreed.** What the file would have recorded is held elsewhere or
+  serves nothing: the bytes of each tool are in Git, and their digests in DB's approval, each release and each
+  tree's installed record; `sqlite3.exe` says its own version, which `DB_OPEN.bat` shows at every opening. What is
+  forgone: the ZIP's address, version and digest as found on the day, which nothing in the design reads. (`sqldiff.exe`
+  may not say its version by itself; the two come from one ZIP and are replaced together, and the commit message can
+  name the version.)
+- **RAT-194: paper B (RAT-193) is amended so.** Sections 3.1 and 11: `tools\TOOLS_SOURCE.txt` is struck out, and
+  nothing depends on it. The place to download and the steps to update are written once, in `DB_README.md` (slice
+  7), with the check of the ZIP against sqlite.org's published SHA3-256 recommended and no record of it asked for.
+  DB's approval, fingerprint, release and installed record cover the two programs as before. No new file, register or
+  approval. Paper B's text stays as ratified; this entry amends it, and a later version of the paper carries it.
+- **Consequences in the build.** The project's list needs no change (it names the folder `system`, whole); no test
+  and no code named the file. One thing was needed, and was not in the note: DEV's form checker refuses any kind of
+  file it does not know, and `.exe` was not known, so the two programs would have made DEV's form tests fail once
+  committed. `deploy/file_form.py` has one line more (`.exe`: not text). It is DEV's own tool and is in no fingerprint,
+  so no release is touched. The amendment of the file-form standard itself, already owed for `.sql`, takes `.exe`
+  with it (slice 7, for the owner's ratification).
+- **When he commits them:** as soon as he has pulled the commit that brings this entry; no slice of the build
+  needs to be waited for. Claude writes nothing under `DB/system/tools`, so the two cannot conflict. The steps were
+  given to him in the chat.
+- **In his words the same evening (18:06):** "where fable is needed pause and tell me". So a design question that
+  calls for Fable now stops the work until his "go"; it is no longer recorded and passed over (entry 1417, step 5).
+- **Also said to him:** Claude tried to fetch SQLite's source in the cloud, to build a shell to test against, and
+  was refused by the session's own safety check; nothing was fetched and it is not tried again. Paper B says that
+  neither AI fetches these programs. `DB_OPEN.bat` is tested in the cloud with a stand-in, and with the real shell
+  on Windows.
+- Next numbers: EX_334 (Claude's); entry 1429; RAT-195; task T053.
