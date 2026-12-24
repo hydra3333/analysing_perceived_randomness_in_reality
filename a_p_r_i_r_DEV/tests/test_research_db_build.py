@@ -133,9 +133,10 @@ def write_db_record(tree: Path, software, change=None) -> None:
     """Write DB's own installed record for a set of files as they stand; change is called with the record."""
     record = {'format': db_software.RECORD_FORM,
               'project': {'release': {'name': DB_RELEASE, 'time': '2026-12-24 10:00'},
-                          'fingerprint': software.fingerprint,
+                          'copied_from_backup': '', 'fingerprint': software.fingerprint,
                           'files': {path: db_software.sha256_of(tree / 'DB' / path) for path in software.files}},
-              'owner': {'files': {}}}
+              'owner': {'release': {'name': DB_RELEASE, 'time': '2026-12-24 10:00'}, 'copied_from_backup': '',
+                        'files': {}}}
     if change is not None:
         change(record)
     path = tree / db_software.RECORD
@@ -904,6 +905,20 @@ class ABuild(fx.JobCase):
                 self.assertEqual(code, db_build.EXIT_NOT_BUILT)
                 self.assertIn('the new file could not be made (FileExistsError', flowed(said))
                 self.assertEqual(working.read_bytes(), b'another program\'s')
+        working.unlink()
+
+        def stopped(path):
+            """In place of the claim: another program takes the name, and then Ctrl+C arrives."""
+            path.write_bytes(b'another program\'s')
+            raise KeyboardInterrupt
+        with mock.patch.object(db_build, 'stamp_now', return_value=stamp), \
+                mock.patch.object(db_writer, 'claim', stopped):
+            try:
+                code = build(tree, GAME)[0]
+            except KeyboardInterrupt:
+                self.fail('Ctrl+C is not met with a plain word')
+        self.assertNotEqual(code, db_build.EXIT_BUILT)
+        self.assertEqual(working.read_bytes(), b'another program\'s', 'only what was claimed is cleaned up')
         final = tree / 'DB' / db_build.DATABASE_NAME.format(game=GAME, draw=LAST[GAME], stamp='20261224_000000000')
         left = Path(f'{final}-wal')
         left.write_bytes(b'left')

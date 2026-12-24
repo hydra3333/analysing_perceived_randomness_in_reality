@@ -347,8 +347,9 @@ def check_luck(kind: str, rows: list, laws) -> None:
     """The fair reference's own figures, wherever the file gives one, against the very text the reporting part
     writes: in the track file luck's main hits, Powerball hits and prizes, each the track's scored draws times the
     fair figure a draw; in the hit-rate file each event's fair rate, and its expectation. A track with no scored draw
-    has "-" in each. Refuses (FileFault), naming the line. (The checks on the finished database hold the same figures
-    once more, against its own reference.)"""
+    has "-" in each. Refuses (FileFault), naming the line. It is a check of the writer's own form: the same number
+    written another way (with noughts at its end, say) is refused too, which says nothing against the figure. (The
+    checks on the finished database hold the same figures once more, against its own reference.)"""
     if kind == METHODS:
         return
     if kind == TRACKS:

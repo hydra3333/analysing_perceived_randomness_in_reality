@@ -79,12 +79,14 @@ class Session(sqlite3.Connection):
 
     found: db_find.Found.  facts: the build row, {field: value}.  signs: for a database worked in in memory, the
     signs of the file as it was at loading (signs_of); None for work on the file itself.  readonly: True if it was
-    opened so.
+    opened so.  saved: the file that holds the last save, set the moment it is in its place; None if the last one asked
+    for has not got that far.
     """
     found = None
     facts = None
     signs = None
     readonly = False
+    saved = None
 
 
 def installed_ram() -> int | None:
@@ -305,19 +307,25 @@ def save(database: Session, say=print) -> Path:
     if database.signs is None:
         raise DatabaseRefused('this database is worked in on the file itself: what is committed is already kept there.')
     check_can_be_saved(database)
+    database.saved = None
     original = database.found.path
     with sound_copy(database, original) as working:
         why = 'it, or a companion file of it, has changed since it was loaded, or it is not an ordinary closed file'
+        path = original
         if may_replace(database.signs, signs_of(original)):
             try:
                 os.replace(working, original)
-                database.signs = signs_of(original)
-                say(f'SAVED: {original}, with the work done in memory.')
-                return original
+                database.saved = original       # said of the file before anything that can still fail
             except OSError as fault:            # held open by another program: the work goes to a new name
                 why = f'it could not be replaced ({fault})'
-        path = db_find.new_database_path(original.parent, database.facts)
-        db_writer.name_it(working, path)
+        if database.saved != original:
+            path = db_find.new_database_path(original.parent, database.facts)
+            db_writer.name_it(working, path)
+            database.saved = path
+    if path == original:
+        database.signs = signs_of(original)
+        say(f'SAVED: {original}, with the work done in memory.')
+        return original
     for line in db_build.wrapped([f'SAVED: {path}, a NEW file with the work done in memory.',
                                   f'  {original.name} was NOT replaced and is as it was: {why}.']):
         say(line)
@@ -332,10 +340,12 @@ def save_as(database: Session, new_path, say=print) -> Path:
     there, and a save that fails.
     """
     check_can_be_saved(database)
+    database.saved = None
     path = Path(os.path.abspath(new_path))
     refuse_name(path, database=True)
     with sound_copy(database, path) as working:
         db_writer.name_it(working, path)
+        database.saved = path
     say(f'SAVED: {path}, a new file with the whole database in it.')
     return path
 

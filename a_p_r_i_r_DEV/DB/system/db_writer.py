@@ -80,15 +80,20 @@ def claim(path: Path) -> None:
 
 
 def open_new(path: Path, definition: str):
-    """Make a new database file from a game's definition and return the connection, ready for loading.
+    """Claim a name and make a new database file there: claim, then open_claimed. A file already there is an error
+    (FileExistsError) and is left as it is."""
+    claim(path)
+    return open_claimed(path, definition)
 
-    path: the working name, claimed here (claim): a file already there is an error (FileExistsError) and is left
-    as it is.
+
+def open_claimed(path: Path, definition: str):
+    """Make a new database from a game's definition and return the connection, ready for loading.
+
+    path: a new empty file that the caller has claimed (claim), and so his to clean up.
     definition: the whole text of definition_<GAME>.sql.
     Refuses (BuildFailed) a definition that SQLite does not accept, with SQLite's own words; the new file is then
     closed and left for the caller to remove.
     """
-    claim(path)
     database = sqlite3.connect(path)
     try:
         database.setconfig(sqlite3.SQLITE_DBCONFIG_DQS_DDL, False)

@@ -423,6 +423,20 @@ class SavingBack(DatabaseCase):
             Path(f'{taken}{ending}').unlink()
             path.unlink()
 
+    def test_a_session_says_where_the_last_save_lies_before_it_announces_it_and_never_where_an_earlier_one_does(self):
+        database, asked = self.worked(), []
+
+        def say(line):
+            asked.append((database.saved, line))
+        for made in (lambda: db_session.save(database, say=say),
+                     lambda: db_session.save_as(database, self.db / 'new.sqlite', say=say)):
+            asked.clear()
+            path = made()
+            self.assertEqual({saved for saved, _ in asked}, {path})
+        with self.assertRaisesRegex(DatabaseRefused, 'already there'):
+            db_session.save_as(database, self.db / 'new.sqlite')
+        self.assertIsNone(database.saved)
+
     def test_a_new_database_is_never_given_a_name_beside_which_anothers_companion_lies(self):
         database = self.worked()
         for ending in db_session.COMPANIONS:

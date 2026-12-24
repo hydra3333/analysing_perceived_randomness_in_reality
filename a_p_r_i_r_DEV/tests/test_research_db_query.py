@@ -11,6 +11,7 @@ Which of the project's own modules it uses
 What uses it
     The project's test suite.
 """
+import contextlib
 import csv
 import os
 import re
@@ -397,14 +398,58 @@ class WhatIsSaidAfterTheCommit(QueryCase):
         code, said = self.ended_at('run whole', KeyboardInterrupt(), '--memory', '--save')
         self.assertEqual((code, self.rows()), (PART, 0), said)
         self.assertIn('run whole in memory, and nothing was saved: the database file is as it was before', said)
+        with mock.patch.object(db_session, 'save', side_effect=KeyboardInterrupt):
+            code, said = self.run_sql(self.ADD, '--memory', '--save')
+        self.assertEqual((code, self.rows()), (PART, 0), said)
+        self.assertIn('stopped while it was being saved', said)
+        self.assertIn('Look there, and for a new file beside it, before you run the file again', ' '.join(said.split()))
+        with mock.patch.object(db_session, 'save_as', side_effect=KeyboardInterrupt):
+            said = self.run_sql(self.ADD, '--memory', '--save-as', str(self.db / 'new.sqlite'))[1]
+        self.assertIn(f'Look there, and for {self.db / "new.sqlite"}, before', ' '.join(said.split()))
         with mock.patch.object(db_session, 'save', side_effect=lambda *_: (real(*_), (_ for _ in ()).throw(KeyboardInterrupt))):
             code, said = self.run_sql(self.ADD, '--memory', '--save')
         self.assertEqual((code, self.rows()), (PART, 1), said)
-        self.assertIn('stopped while it was being saved', said)
-        self.assertIn('before you run the file again', said)
+        self.assertIn(f'the work is SAVED in {self.path}', said)
         code, said = self.ended_at('DB_QUERY - END - done', KeyboardInterrupt(), '--memory', '--save')
         self.assertEqual((code, self.rows()), (PART, 2), said)
         self.assertIn(f'the work is SAVED in {self.path}', said)
+
+
+    def test_a_save_that_is_made_and_cannot_be_announced_is_said_to_be_saved_and_is_not_made_again(self):
+        new = self.db / 'new.sqlite'
+        real = {name: getattr(db_session, name) for name in ('save', 'save_as')}
+        files = sorted(path.name for path in self.db.iterdir())
+        for name, options, kept in (('save', ('--save',), self.path), ('save_as', ('--save-as', str(new)), new)):
+            for ending in (OSError('the screen is gone'), KeyboardInterrupt()):
+                new.unlink(missing_ok=True)
+                before, due = self.rows(), [ending]
+
+                def say(line):
+                    if 'SAVED' in line and due:
+                        raise due.pop()
+                    sys.stdout.write(line + '\n')
+                with mock.patch.object(db_session, name, lambda *given: real[name](*given, say=say)):
+                    code, said = self.run_sql(self.ADD, '--memory', *options)
+                with self.subTest(name=name, ending=ending):
+                    self.assertEqual((code, due), (PART, []), said)
+                    flat = ' '.join(said.split())
+                    self.assertIn(f'the work is SAVED in {kept}. Do not run the file again before you have looked', flat)
+                    self.assertNotIn('NOTHING WAS SAVED', flat)
+                    self.assertNotIn('NOT SAVED', flat)
+                    self.assertEqual(self.rows(), before + (kept == self.path), 'one insertion, made once')
+                    with contextlib.closing(sqlite3.connect(kept)) as database:
+                        self.assertEqual(database.execute('SELECT count(*) FROM mine').fetchone()[0], before + 1)
+                    self.assertEqual(sorted(path.name for path in self.db.iterdir()),
+                                     sorted(set(files) | {kept.name}), 'no other file is made, and none is left')
+
+    def test_a_companion_beside_the_name_to_save_as_is_refused_before_anything_is_run(self):
+        left = self.db / 'new.sqlite-wal'
+        left.write_bytes(b'another\'s')
+        code, said = self.run_sql(self.ADD, '--memory', '--save-as', str(self.db / 'new.sqlite'))
+        self.assertEqual(code, REFUSED, said)
+        self.assertIn('lies a companion file', said)
+        self.assertNotIn('DB_QUERY - START', said)
+        self.assertEqual(left.read_bytes(), b'another\'s')
 
 
 class ReadOnlyAndMemory(QueryCase):

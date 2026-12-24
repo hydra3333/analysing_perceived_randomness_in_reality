@@ -4,11 +4,13 @@ rem DB_QUERY.bat (R-052): runs a file of your SQL against a results database, an
 rem Usage: DB_QUERY.bat ^<database^> my_query.sql [--readonly] [--csv out.csv]
 rem                    [--memory [--save ^| --save-as new.sqlite]]
 rem ^<database^> is POWERBALL or OZLOTTO (the latest database of that game in this folder) or a file's name.
-rem The file is run whole or not at all: on any fault the database is as it was. Your saved work goes into a newer
+rem The file is run whole or not at all: a fault while it runs leaves the database as it was. A fault after that undoes
+rem nothing, and the screen says what was kept: read it before you run the file again. Your saved work goes into a newer
 rem build this way: DB_QUERY.bat ^<the new database^> my_work.sql. Names are from the folder you are in.
 rem It starts system\db_query.py by this tree's own Python, in isolated mode and writing no cache, and passes its
-rem exit code back: 0 done; 2 refused, nothing run; 3 a fault, nothing kept; 4 run whole, but the CSV could not be
-rem named or the save from memory failed, as the screen says. The tree is the folder above this one.
+rem exit code back: 0 done; 2 refused, nothing run; 3 a fault, nothing kept; 4 the file was run whole and something
+rem after it (the CSV's name, the save from memory, a message) failed or was cut off, or it cannot be told whether it
+rem was run whole: look before you run it again. The tree is the folder above this one.
 set "HERE=%~dp0"
 for %%T in ("%HERE%..") do set "ROOT=%%~fT\"
 set "PY=%ROOT%.venv\Scripts\python.exe"

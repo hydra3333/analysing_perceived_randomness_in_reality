@@ -427,14 +427,14 @@ def build_game(settings, game_id: str, software) -> Outcome:
         print(f'{game_id}: accepted through draw {acceptance.records.results.last_draw}, with '
               f'{len(acceptance.roster.included)} variants. Building {final.name}.')
         try:
-            working = wanted                    # this attempt's own from here on, and so its own to clean up
             try:
-                database = db_writer.open_new(working, texts['definition'])
+                db_writer.claim(wanted)
             except OSError as fault:            # the file could not be made: what lies at that name is not ours
-                working = None
                 raise Failed([(BUILD_ITSELF, f'{wanted}: the new file could not be made ({type(fault).__name__}: '
                                              f'{fault}). Nothing there was touched. See that the folder can be '
                                              f'written to, and run the build again.')]) from None
+            working = wanted                    # claimed: this attempt's own, and only now its own to clean up
+            database = db_writer.open_claimed(working, texts['definition'])
             facts = load(database, settings, game_id, acceptance, software, stamp, texts)
             reopened = db_writer.finish(database, working, final, facts['version'], stamp)
         except db_writer.BuildFailed as failure:

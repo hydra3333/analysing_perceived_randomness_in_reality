@@ -222,15 +222,14 @@ class HisOwnWork(SaveCase):
         cases = (('CREATE TABLE p (a, b)', 'CREATE TABLE k (x REFERENCES p (a))', 'CREATE UNIQUE INDEX i ON p (a)', True),
                  ('CREATE TABLE p (a INTEGER PRIMARY KEY, b)', 'CREATE TABLE k (x REFERENCES p (b))',
                   'CREATE UNIQUE INDEX i ON p (b)', True),
-                 ('CREATE TABLE p (a, b)', 'CREATE TABLE k (x REFERENCES draw (drw_has_drawn_results))',
-                  'CREATE INDEX i ON p (a)', True),
                  ('CREATE TABLE p (a UNIQUE, b)', 'CREATE TABLE k (x REFERENCES p (A))', 'CREATE INDEX i ON p (b)', False),
                  ('CREATE TABLE p (a, b, PRIMARY KEY (b, a))', 'CREATE TABLE k (x, y, FOREIGN KEY (x, y) REFERENCES p (a, b))',
                   'CREATE INDEX i ON p (b)', False),
                  ('CREATE TABLE p (a INTEGER PRIMARY KEY)', 'CREATE TABLE k (x REFERENCES p)', 'CREATE INDEX i ON p (a)', False))
         for number, (parent, child, index, refused) in enumerate(cases):
             database = sqlite3.connect(self.path)
-            for sql in ('DROP TABLE IF EXISTS k', 'DROP TABLE IF EXISTS p', parent, child, index):
+            for sql in ('DROP TABLE IF EXISTS k', 'DROP TABLE IF EXISTS p', parent, child, index,
+                        'INSERT INTO p (a) VALUES (1)', 'INSERT INTO k (x) VALUES (NULL)'):
                 database.execute(sql)
             database.commit()
             database.close()
@@ -242,6 +241,43 @@ class HisOwnWork(SaveCase):
                     self.assertIn('k: a FOREIGN KEY refers to fields that are unique only by a separate CREATE UNIQUE INDEX',
                                   said)
                     self.assertIn('ALL', said)
+
+    def test_an_empty_table_with_such_a_reference_is_carried_and_works_and_one_with_no_key_behind_it_is_refused(self):
+        with sqlite3.connect(self.path) as database:
+            for sql in ('CREATE TABLE p (a, b)', 'CREATE TABLE k (x REFERENCES p (a))', 'CREATE UNIQUE INDEX i ON p (a)',
+                        'CREATE TABLE full (z)', 'INSERT INTO full VALUES (5)'):
+                database.execute(sql)
+        database.close()
+        self.assertEqual(self.save('MINE', self.db / 'w.sql')[0], DONE)
+        code, said = self.load(self.db / 'w.sql', self.newer)       # with the check of every reference at its end
+        self.assertEqual(code, DONE, said)
+        with sqlite3.connect(self.newer) as database:
+            database.execute('PRAGMA foreign_keys = ON')
+            database.execute("INSERT INTO p VALUES (1, 'one')")
+            database.execute('INSERT INTO k VALUES (1)')
+            with self.assertRaisesRegex(sqlite3.IntegrityError, 'FOREIGN KEY'):
+                database.execute('INSERT INTO k VALUES (2)')
+            self.assertEqual(database.execute('SELECT * FROM full').fetchall(), [(5,)])
+        database.close()
+        with sqlite3.connect(self.path) as database:                # the parent's rows alone: SQLite takes none of them
+            database.execute("INSERT INTO p VALUES (1, 'one')")     # while the checks are deferred and no index is there
+        database.close()
+        code, said = self.save('MINE', self.db / 'parent.sql')
+        self.assertEqual(code, REFUSED, said)
+        self.assertIn('k: a FOREIGN KEY refers to fields that are unique only by a separate CREATE UNIQUE INDEX', said)
+        with mock.patch.object(db_save, 'has_rows', return_value=False):
+            self.assertEqual(self.save('MINE', self.db / 'parent.sql')[0], DONE)
+        code, said = self.load(self.db / 'parent.sql', self.newer)
+        self.assertNotEqual(code, DONE, 'what the refusal spares him')
+        for wrong in ('CREATE TABLE bad (x REFERENCES draw (drw_has_drawn_results))', 'CREATE TABLE bad (x REFERENCES p (b))'):
+            with sqlite3.connect(self.path) as database:
+                database.execute('DROP TABLE IF EXISTS bad')
+                database.execute(wrong)
+            database.close()
+            code, said = self.save('MINE', self.db / 'bad.sql')
+            self.assertEqual((code, (self.db / 'bad.sql').exists()), (REFUSED, False), said)
+            self.assertIn('bad: a FOREIGN KEY refers to fields that nothing makes unique', ' '.join(said.split()))
+            self.assertNotIn('separate CREATE UNIQUE INDEX', said)
 
     def test_a_working_file_that_another_made_is_never_removed(self):
         with mock.patch.object(db_save.db_build, 'stamp_now', return_value='X'):

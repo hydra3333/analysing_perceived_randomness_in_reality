@@ -110,7 +110,7 @@ class Progress:
 
     in_memory: whether the work is on a copy in memory.  changed: whether the file changed anything, once it has been
     run whole.  stage: one of those below, moved on before each step that cannot be undone and again after it.
-    path: the file that holds a finished save.
+    path: the file that holds a finished save; before that, the new file asked for by --save-as.
     """
     in_memory: bool = False
     changed: bool = False
@@ -132,8 +132,9 @@ class Progress:
             return f'The file was run whole, and the work is SAVED in {self.path}.{again}'
         if self.stage == SAVING:
             return ('The file was run whole in memory, and the command was stopped while it was being saved. The '
-                    'database it came from is whole, with the work in it or without it. Look there, and for a new '
-                    'file beside it, before you run the file again.')
+                    'database it came from is whole, with the work in it or without it. Look there, and '
+                    + (f'for {self.path}' if self.path else 'for a new file beside it')
+                    + ', before you run the file again.')
         if self.in_memory:
             return ('The file was run whole in memory, and nothing was saved: the database file is as it was before. '
                     'The work in memory is gone with this command.')
@@ -473,7 +474,7 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
         if save_path is not None:
             if save_path == csv_path:
                 raise DatabaseRefused(f'--csv and --save-as both name {save_path}. Give two names.')
-            db_session.refuse_name(save_path)
+            db_session.refuse_name(save_path, database=True)
         database = db_session.connect(asked.database, memory=asked.memory, readonly=asked.readonly,
                                       isolation_level=None, tree_folder=tree_folder)
         if csv_path is not None:
@@ -511,10 +512,15 @@ def keep_from_memory(database, asked, save_path: Path | None, progress: Progress
     code."""
     try:
         if asked.save or save_path is not None:
-            progress.stage = SAVING
-            progress.path = (db_session.save(database) if asked.save else
-                             db_session.save_as(database, save_path))
-            progress.stage = SAVED
+            progress.stage, progress.path = SAVING, save_path
+            try:
+                if asked.save:
+                    db_session.save(database)
+                else:
+                    db_session.save_as(database, save_path)
+            finally:                            # whatever ended it: once the file is in its place, the work is saved
+                if database.saved is not None:
+                    progress.stage, progress.path = SAVED, database.saved
         elif progress.changed:
             print('The work was done in memory, and what it changed was NOT KEPT: neither --save nor --save-as was '
                   'given.')

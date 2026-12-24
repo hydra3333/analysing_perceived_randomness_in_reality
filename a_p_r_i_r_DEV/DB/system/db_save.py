@@ -240,10 +240,10 @@ def save_everything(database, path: Path) -> list:
     return ['The whole database, your work in it. It keeps the stamp of the build that made its data.']
 
 
-def leans_on_an_index(database, table: str) -> bool:
-    """Whether a table has a FOREIGN KEY to fields that are neither the other table's PRIMARY KEY nor UNIQUE in its
-    own definition: such a reference works only once a separate unique index is made."""
-    references = {}
+def leans_on_an_index(database, table: str) -> set:
+    """The tables, in lower case, that a table refers to by a FOREIGN KEY to fields that are neither their PRIMARY KEY
+    nor UNIQUE in their own definition: such a reference works only once a separate unique index is made."""
+    references, leant_on = {}, set()
     for number, _, parent, _, field, *_ in database.execute(f'PRAGMA foreign_key_list({quoted_name(table)})'):
         references.setdefault((number, parent), []).append(field)
     for (_, parent), fields in references.items():
@@ -256,14 +256,32 @@ def leans_on_an_index(database, table: str) -> bool:
                for index in database.execute(f'PRAGMA index_list({quoted_name(parent)})').fetchall()
                if index[2] and index[3] in ('u', 'pk')]
         if there and wanted not in [key, *own]:
+            leant_on.add(parent.lower())
+    return leant_on
+
+
+def has_rows(database, table: str) -> bool:
+    """Whether a table holds any row."""
+    return database.execute(f'SELECT 1 FROM {quoted_name(table)} LIMIT 1').fetchone() is not None
+
+
+def has_no_key_behind_it(database, table: str) -> bool:
+    """Whether a table has a FOREIGN KEY to fields that no key of any kind makes unique, by SQLite's own word (its
+    "foreign key mismatch"): no row can be put in such a table, and no check of the database's references passes."""
+    try:
+        database.execute(f'PRAGMA foreign_key_check({quoted_name(table)})').fetchone()
+        return False
+    except sqlite3.OperationalError as fault:
+        if 'foreign key mismatch' in str(fault):
             return True
-    return False
+        raise
 
 
 def his_objects(database) -> list:
     """The owner's own objects, as objects_of gives them: each whose kind and name are not in the build's own list.
     Refuses (DatabaseRefused) a database without that list, one with nothing of his, and one with work that this file
-    cannot carry faithfully: a virtual table, or a reference that only a separate index makes possible."""
+    cannot carry faithfully: a virtual table, a reference with no key behind it, or rows whose reference only a
+    separate index makes possible."""
     try:
         supplied = set(database.execute('SELECT sob_type, sob_name FROM supplied_object'))
     except sqlite3.Error as fault:
@@ -278,13 +296,23 @@ def his_objects(database) -> list:
     if virtual:
         raise DatabaseRefused(f'{", ".join(virtual)}: a virtual table cannot be carried faithfully as SQL, so nothing '
                               f'was written. Save everything instead: DB_SAVE.bat <database> ALL.')
-    leaning = [name for kind, name, _ in his if kind == 'table' and leans_on_an_index(database, name)]
+    tables = [name for kind, name, _ in his if kind == 'table']
+    keyless = [name for name in tables if has_no_key_behind_it(database, name)]
+    if keyless:
+        raise DatabaseRefused(f'{", ".join(keyless)}: a FOREIGN KEY refers to fields that nothing makes unique, '
+                              f'neither a PRIMARY KEY, nor UNIQUE, nor a unique index. SQLite takes no row of such a '
+                              f'table, and no database it is in passes the check of its references, so the file of '
+                              f'your work could not be loaded and nothing was written. Put the reference right, or '
+                              f'save everything instead: DB_SAVE.bat <database> ALL.')
+    filled = {name.lower() for name in tables if has_rows(database, name)}      # whose rows the file would write
+    leaning = [name for name in tables if (parents := leans_on_an_index(database, name))
+               and filled & {name.lower(), *parents}]
     if leaning:
         raise DatabaseRefused(f'{", ".join(leaning)}: a FOREIGN KEY refers to fields that are unique only by a '
-                              f'separate CREATE UNIQUE INDEX. The file of your work makes indexes after the rows, and '
-                              f'SQLite takes no row of such a table before that index is there, so nothing was '
-                              f'written. Save everything instead: DB_SAVE.bat <database> ALL. (Or make those fields '
-                              f'UNIQUE in their own table.)')
+                              f'separate CREATE UNIQUE INDEX, and rows of yours are in the one table or the other. '
+                              f'The file of your work makes indexes after the rows, and SQLite takes no row of '
+                              f'either before that index is there, so nothing was written. Save everything instead: '
+                              f'DB_SAVE.bat <database> ALL. (Or make those fields UNIQUE in their own table.)')
     return his
 
 
@@ -350,7 +378,7 @@ def file_to_write(database, kind: str, table: str | None, folder: Path) -> Path:
 def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
     """Run the command. words: what follows DB_SAVE.bat.  tree_folder: the tree (the tests give an invented one).
     Returns the exit code: 0 the file was written; 2 refused or failed, and no file was written."""
-    database = None
+    database = path = None
     try:
         word, kind, name, path = asked_for(words)
         database = db_session.connect(word, readonly=True, isolation_level=None, tree_folder=tree_folder)
@@ -369,7 +397,9 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
             print(line)
         return EXIT_REFUSED
     except KeyboardInterrupt:
-        print('DB_SAVE - END - STOPPED by Ctrl+C. No file was written.')
+        print('DB_SAVE - END - STOPPED by Ctrl+C. ' + (
+            'No file was written.' if path is None or not os.path.lexists(path) else
+            f'{path} is there: look at it before you use it or save again.'))
         return EXIT_REFUSED
     finally:
         if database is not None:
