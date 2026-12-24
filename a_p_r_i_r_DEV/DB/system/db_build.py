@@ -536,4 +536,6 @@ def main(arguments: list, tree_folder: Path = TREE_ROOT) -> int:
 
 
 if __name__ == '__main__':
+    from research.windows_text import set_up_standard_streams
+    set_up_standard_streams()               # UTF-8 and CRLF, as every entry point of a tree
     sys.exit(main(sys.argv[1:]))

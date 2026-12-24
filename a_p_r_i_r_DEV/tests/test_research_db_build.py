@@ -178,10 +178,10 @@ class TheDatabaseSoftwareOfATree(fx.JobCase):
     def test_in_dev_a_list_at_fault_or_missing_refuses_and_so_does_devs_reader_missing(self):
         listed = self.made / 'DB' / 'DB_INSTALL_PROJECT.ini'
         with open(listed, 'ab') as file:
-            file.write(b'DB_QUERY.bat\r\n')
+            file.write(b'NO_SUCH_FILE.bat\r\n')
         with self.assertRaises(db_software.SoftwareRefused) as refused:
             db_software.in_dev(self.made, REPOSITORY_ROOT)
-        self.assertIn('DB_QUERY.bat', str(refused.exception))
+        self.assertIn('NO_SUCH_FILE.bat', str(refused.exception))
         listed.unlink()
         with self.assertRaises(db_software.SoftwareRefused) as refused:
             db_software.in_dev(self.made, REPOSITORY_ROOT)
@@ -875,7 +875,9 @@ class TheForm(unittest.TestCase):
         reading = db_lists.read_list(REPO_DB, db_lists.PROJECT_LIST)
         self.assertEqual(reading.faults, ())
         self.assertEqual([(entry.kind, entry.path) for entry in reading.entries],
-                         [('folder', 'system'), ('file', 'DB_BUILD.bat'), ('file', 'DB_INSTALL_PROJECT.ini')])
+                         [('folder', 'system'), ('file', 'DB_BUILD.bat'), ('file', 'DB_INSTALL_PROJECT.ini'),
+                          ('file', 'DB_OPEN.bat'), ('file', 'DB_PYTHON.bat'), ('file', 'DB_QUERY.bat'),
+                          ('file', 'DB_SAVE.bat')])
         self.assertEqual([path for path in reading.files if path.endswith(('.sqlite', db_build.REPORT_ENDING))], [])
 
 

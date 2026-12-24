@@ -157,6 +157,21 @@ def installed(tree_root: Path) -> Software:
     return Software(project['fingerprint'], project['release']['name'], tuple(sorted(counted)))
 
 
+def fingerprint_as_it_stands(tree_root: Path, role: str, tools_root: Path) -> str:
+    """The fingerprint of the project's DB files of a tree as they lie there now, vouched for or not: DEV's working
+    files, or in a QA or a PROD the bytes now at the paths DB's record names. For the comparison at an opening,
+    which only says whether they are the files a database was built by. Refuses (SoftwareRefused) as in_dev and
+    read_record do, and where a file the record names is missing."""
+    if role == 'DEV':
+        return in_dev(tree_root, tools_root).fingerprint
+    db_folder = Path(tree_root) / DB_FOLDER
+    paths = [path for path in read_record(tree_root)['files'] if path != FLAG]
+    missing = [path for path in paths if not (db_folder / path).is_file()]
+    if missing:
+        raise SoftwareRefused(f'{db_folder}: {", ".join(missing)} of the installed database software is missing.')
+    return fingerprint_of({path: sha256_of(db_folder / path) for path in paths})
+
+
 def of_tree(tree_root: Path, role: str, tools_root: Path) -> Software:
     """The project's database software that a build in this tree runs: DEV's working files, or the installed set
     of a QA or a PROD checked against its record. Refuses (SoftwareRefused) as in_dev and installed do."""
