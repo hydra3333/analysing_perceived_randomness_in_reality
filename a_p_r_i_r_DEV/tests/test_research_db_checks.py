@@ -169,7 +169,8 @@ def sound_database(test, game: str):
                        dnm_bar_id='POWERBALL' if role == 'POWERBALL' else 'MAIN', dnm_number=number)
     insert(database, 'build', bld_id=1, bld_gam_id=game, bld_tree_role='DEV', bld_tree_root='invented', bld_pc='PC',
            bld_last_drw_number=LAST, bld_rsv_version=1, bld_results_sha256=DIGEST,
-           bld_science_identity_sha256=DIGEST, bld_report_inventory_state='ABSENT', bld_engine_fingerprint='e',
+           bld_science_identity_sha256=DIGEST, bld_report_inventory_state='READ',
+           bld_report_inventory_sha256=DIGEST, bld_engine_fingerprint='e',
            bld_reporting_fingerprint='r', bld_definition_version=VERSION, bld_loader_version='1',
            bld_stamp='20261224_010203004', bld_sqlite_version=sqlite3.sqlite_version, bld_database_fingerprint=DIGEST,
            bld_job_ending='invented')
@@ -198,8 +199,45 @@ def sound_database(test, game: str):
     low, high, _ = BARRELS[game]['MAIN']
     for number in range(low, high + 1):
         insert(database, 'ov1_weight', ovw_ovs_id='PREVAILING', ovw_drw_number=LAST, ovw_number=number, ovw_weight=1)
+    add_reports(database)
     database.commit()
     return database
+
+
+def filled(database, table: str, **values) -> dict:
+    """The values given, with every other field of the table that may not be empty given a plain value of its
+    type (0, 0.0 or 'x'): a wide table has many such fields, and the checks under test read few of them."""
+    plain = {'INTEGER': 0, 'REAL': 0.0, 'TEXT': 'x'}
+    for _, name, kind, not_null, _, in_key in database.execute(f'PRAGMA table_info({table})'):
+        if (not_null or in_key) and name not in values:
+            values[name] = plain[kind]
+    return values
+
+
+def add_reports(database) -> None:
+    """The report rows of the sound database: every draw an endpoint with its three kinds; the last draw's three
+    CSVs loaded, with one track, one method and one hit rate of the first variant, each agreeing with the fair
+    reference (0.5 main hits and 0.02 prizes a draw; an event of rate 1/4)."""
+    insert(database, 'measure', mea_id='M1', mea_level='TRACK', mea_title='invented', mea_is_tested=1,
+           mea_is_approximate=0, mea_field_stem='M1')
+    insert(database, 'event', evt_id='MR16.X', evt_title='invented', evt_same_test_as_mea_id='M1', evt_fair_rate=0.25,
+           evt_fair_rate_FRACTION='1/4')
+    for draw in range(FIRST, PENDING + 1):
+        insert(database, 'report_endpoint', rep_drw_number=draw, rep_is_eligible=int(draw <= LAST),
+               rep_is_held=int(draw == LAST), rep_is_pending=0, rep_workbook_was_asked=0)
+        for kind in ('TRACKS', 'METHODS', 'HIT_RATES'):
+            loaded = draw == LAST
+            insert(database, 'report_coverage', rcv_drw_number=draw, rcv_kind=kind, rcv_file_is_present=int(loaded),
+                   rcv_is_current=1 if loaded else None, rcv_is_valid=1 if loaded else None,
+                   rcv_is_loaded=int(loaded), rcv_reason=None if loaded else 'none was kept')
+    insert(database, 'track_ranking', **filled(database, 'track_ranking', trr_drw_number=LAST))
+    insert(database, 'track_result', **filled(database, 'track_result', trk_drw_number=LAST, trk_var_identity=ONE,
+                                              trk_type='TOP', trk_scored=2, trk_main_luck=1.0, trk_prize_luck=0.04))
+    insert(database, 'method_ranking', **filled(database, 'method_ranking', mtr_drw_number=LAST))
+    insert(database, 'method_result', **filled(database, 'method_result', mth_drw_number=LAST, mth_var_identity=ONE))
+    insert(database, 'hit_rate', **filled(database, 'hit_rate', hit_drw_number=LAST, hit_var_identity=ONE,
+                                          hit_type='TOP', hit_evt_id='MR16.X', hit_scored=2, hit_successes=1,
+                                          hit_fair_rate=0.25, hit_expected=0.5, hit_k_3_is_attainable=0))
 
 
 def tripped(database, game: str) -> list:
@@ -312,6 +350,33 @@ FAULTS = (
     ('ov1_six_logs_a_line', GAMES, 'a line with five log entries', 'DELETE FROM ov1_log WHERE ovg_ovd_index = 6'),
     ('ov1_a_weight_for_each_main_number', GAMES, 'a main number with no weight',
      'DELETE FROM ov1_weight WHERE ovw_number = 5'),
+    ('every_draw_is_a_report_endpoint_with_its_three_kinds', GAMES, 'a draw is no endpoint',
+     f'DELETE FROM report_endpoint WHERE rep_drw_number = {FIRST}'),
+    ('every_draw_is_a_report_endpoint_with_its_three_kinds', GAMES, 'a draw has two kinds only',
+     f"DELETE FROM report_coverage WHERE rcv_drw_number = {FIRST} AND rcv_kind = 'METHODS'"),
+    ('a_loaded_report_is_of_a_draw_that_is_eligible_held_and_not_pending', GAMES, 'a loaded draw is pending',
+     f'UPDATE report_endpoint SET rep_is_pending = 1 WHERE rep_drw_number = {LAST}'),
+    ('a_loaded_report_is_of_a_draw_that_is_eligible_held_and_not_pending', GAMES, 'a loaded draw is not eligible',
+     f'UPDATE report_endpoint SET rep_is_eligible = 0 WHERE rep_drw_number = {LAST}'),
+    ('a_loaded_report_is_of_a_draw_that_is_eligible_held_and_not_pending', GAMES, 'held is known for some draws only',
+     f'UPDATE report_endpoint SET rep_is_held = NULL, rep_is_pending = NULL, rep_workbook_was_asked = NULL WHERE '
+     f'rep_drw_number = {FIRST}'),
+    ('a_report_has_rows_only_where_it_is_loaded', GAMES, 'a loaded track file has no facts of its own',
+     'DELETE FROM track_ranking'),
+    ('a_report_has_rows_only_where_it_is_loaded', GAMES, 'a method file\'s facts with no file loaded',
+     f"UPDATE report_coverage SET rcv_is_loaded = 0, rcv_reason = 'x' WHERE rcv_drw_number = {LAST} AND rcv_kind = "
+     f"'METHODS'"),
+    ('a_report_has_rows_only_where_it_is_loaded', GAMES, 'hit rates of a draw whose file is not loaded',
+     f"UPDATE report_coverage SET rcv_is_loaded = 0, rcv_reason = 'x' WHERE rcv_drw_number = {LAST} AND rcv_kind = "
+     f"'HIT_RATES'"),
+    ('the_fair_reference_agrees_with_the_hit_rate_files', GAMES, 'a file\'s fair rate is not the reference\'s',
+     'UPDATE hit_rate SET hit_fair_rate = 0.2500001'),
+    ('the_fair_reference_agrees_with_the_hit_rate_files', GAMES, 'a file\'s expectation is not n times the rate',
+     'UPDATE hit_rate SET hit_expected = 0.6'),
+    ('the_fair_reference_agrees_with_the_track_files_luck', GAMES, 'luck\'s main hits are not n times the mean',
+     'UPDATE track_result SET trk_main_luck = 1.1'),
+    ('the_fair_reference_agrees_with_the_track_files_luck', GAMES, 'luck\'s prizes are not n times the chance',
+     'UPDATE track_result SET trk_prize_luck = 0.05'),
 )
 
 
@@ -367,7 +432,10 @@ class EachCheckWithAPlantedFault(unittest.TestCase):
 
     def test_a_fault_of_one_kind_is_not_blamed_on_the_checks_of_another(self):
         # Each of these faults touches one fact alone, so only its own check may speak.
-        alone = ('first_target_is_declared', 'counted_from_follows_established',
+        alone = ('the_fair_reference_agrees_with_the_hit_rate_files',
+                 'the_fair_reference_agrees_with_the_track_files_luck',
+                 'a_loaded_report_is_of_a_draw_that_is_eligible_held_and_not_pending',
+                 'first_target_is_declared', 'counted_from_follows_established',
                  'top_is_the_first_places', 'worst_is_the_last_places_from_the_back', 'scoring_names_its_forecast',
                  'scoring_has_two_results', 'method_figures_complete', 'ov1_six_logs_a_line',
                  'ov1_a_weight_for_each_main_number')
@@ -385,7 +453,7 @@ class TheReaderAndTheRunner(unittest.TestCase):
     def test_a_check_file_is_read_into_its_checks_each_with_its_words_and_one_statement(self):
         for game in GAMES:
             checks = checks_of(game)
-            self.assertEqual(len(checks), 25)
+            self.assertEqual(len(checks), 30)
             self.assertEqual(checks[0].name, 'one_build_row_and_one_game_row', 'the two rows the others read come first')
             for check in checks:
                 self.assertTrue(check.words.startswith(db_checks.FIRST_WORDS), check.name)

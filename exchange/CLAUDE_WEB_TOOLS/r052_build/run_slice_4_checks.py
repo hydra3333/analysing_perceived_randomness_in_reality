@@ -26,11 +26,13 @@ from pathlib import Path
 
 DEV = Path('a_p_r_i_r_DEV')
 HERE = 'exchange/CLAUDE_WEB_TOOLS/r052_build'
-NEW_PYTHON = ['DB/system/db_report_state.py', 'DB/system/db_build.py', 'DB/system/db_acceptance.py',
-              'tests/test_research_db_report_state.py', 'tests/test_research_db_build.py']
-TESTS = ['test_research_db_report_state.py', 'test_research_db_build.py', 'test_research_db_acceptance.py',
-         'test_research_db_rows.py', 'test_research_db_reference.py', 'test_research_db_definitions.py',
-         'test_research_db_checks.py', 'test_research_db_lists.py']
+NEW_PYTHON = ['DB/system/db_report_state.py', 'DB/system/db_report_files.py', 'DB/system/db_build.py',
+              'DB/system/db_writer.py', 'DB/system/db_acceptance.py', 'tests/test_research_db_report_state.py',
+              'tests/test_research_db_report_files.py', 'tests/test_research_db_build.py',
+              'tests/test_research_db_checks.py']
+TESTS = ['test_research_db_report_state.py', 'test_research_db_report_files.py', 'test_research_db_build.py',
+         'test_research_db_checks.py', 'test_research_db_acceptance.py', 'test_research_db_rows.py',
+         'test_research_db_reference.py', 'test_research_db_definitions.py', 'test_research_db_lists.py']
 # The planted faults that take minutes are run when their own part is built, and their outputs are kept beside
 # this file; --quick leaves them out of a later run.
 QUICK = '--quick' in sys.argv
@@ -78,8 +80,12 @@ def main() -> int:
     results.append(run('the form checker over every tracked or new file of a_p_r_i_r_DEV',
                        [python, '-B', '-c', FORM_CHECK], DEV))
     if not QUICK:
-        results.append(run('the planted faults: the state of the ranking reports',
-                           [python, '-I', '-B', f'{HERE}/plant_db_report_state_faults.py'], Path('.')))
+        results += [run('the planted faults: the state of the ranking reports',
+                        [python, '-I', '-B', f'{HERE}/plant_db_report_state_faults.py'], Path('.')),
+                    run('the planted faults: a ranking CSV read whole and checked',
+                        [python, '-I', '-B', f'{HERE}/plant_db_report_files_faults.py'], Path('.')),
+                    run('the planted faults: the build (the software, the fit, the writer, the command)',
+                        [python, '-I', '-B', f'{HERE}/plant_db_build_faults.py'], Path('.'))]
     print(f'\nSLICE 4 CHECKS - END - {sum(results)} of {len(results)} ended with exit code 0'
           + ('' if all(results) else '; NOT every check passed'))
     return 0 if all(results) else 1

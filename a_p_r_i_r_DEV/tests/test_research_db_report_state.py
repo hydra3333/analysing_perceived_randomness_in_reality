@@ -143,6 +143,22 @@ class TheStateOfTheReports(fx.JobCase):
         self.assertEqual(database.execute('SELECT count(*), sum(rcv_is_loaded), count(rcv_reason) FROM '
                                           'report_coverage').fetchone(), (len(DRAWS) * 3, 0, len(DRAWS) * 3))
 
+    def test_the_guides_words_are_given_for_the_fields_of_each_kind_whose_guide_the_tree_has(self):
+        state = self.look()
+        words = state_of_reports.guide_words(state)
+        self.assertTrue(words['trk_scored'].startswith('n: how many draws the track has a score for'))
+        self.assertIn('trk_RANKING_MR7_MAIN_Z', words)
+        self.assertIn('mth_scored', words)
+        self.assertIn('hit_fair_rate', words)
+        self.assertIn('trr_tracks', words)
+        self.assertNotIn('trk_foreign_lists_ignored', words, 'a heading that is not kept has no field')
+        (self.folder / 'rank_POWERBALL_methods_csv_columns.txt').unlink()
+        (self.folder / 'rank_POWERBALL_hit_rates_csv_columns.txt').unlink()
+        words = state_of_reports.guide_words(self.look())
+        self.assertIn('trk_scored', words)
+        self.assertEqual([name for name in words if name.startswith(('mth_', 'mtr_', 'hit_'))], [],
+                         'where the tree has no guide of a kind, that kind\'s fields have no words')
+
     def test_with_no_inventory_nothing_is_known_and_a_file_that_is_there_is_not_called_current(self):
         inventory.inventory_path(self.folder).unlink()
         for state_word, damage in ((state_of_reports.ABSENT, None), (state_of_reports.UNREADABLE, b'{ not json')):
@@ -238,7 +254,7 @@ class TheStateOfTheReports(fx.JobCase):
                           failed['rcv_reason']), (0, 0, None, 'its headings are not the set expected'))
         unread = rows[LAST, HIT_RATES]
         self.assertEqual((unread['rcv_is_valid'], unread['rcv_is_loaded'], unread['rcv_reason']),
-                         (None, 0, state_of_reports.NOT_READ_YET[0]))
+                         (None, 0, state_of_reports.NOT_EXAMINED[0]))
         none = rows[LAST - 1, TRACKS]
         self.assertEqual((none['rcv_file_is_present'], none['rcv_is_current'], none['rcv_is_valid'],
                           none['rcv_is_loaded'], none['rcv_reason']),

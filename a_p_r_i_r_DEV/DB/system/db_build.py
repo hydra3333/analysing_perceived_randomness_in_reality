@@ -18,11 +18,12 @@ What this file is for
     It writes only inside the DB folder (and the tree's lock while it runs). It runs no report, no research job and
     no updater, fills no gap, repairs nothing, and writes no line to the job log.
 
-    This version loads the science (the game and its fair reference, the accepted results, the included variants'
-    forecasts, tickets and scores, the method figures and both OV-1 series) and what the tree's records say of the
+    What it loads: the science (the game and its fair reference, the accepted results, the included variants'
+    forecasts, tickets and scores, the method figures and both OV-1 series); what the tree's records say of the
     ranking reports (the inventory, the settings now, every draw as an endpoint, and for each draw and kind of CSV
-    whether it is there and current, with the reason where it is not). The CSVs themselves are not read yet: their
-    tables are empty, and the validation report says so at its head; reading them is the next part of the build.
+    whether it is there and current); and the rows of every ranking CSV that is there, current and passes its
+    checks. A CSV that is not loaded is left out with its reason, said loudly at the head of the validation report:
+    it never fails a build, and the science never depends on it.
 
 Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md (RAT-193): section 7.1 (the steps), 7.2 (the
@@ -40,6 +41,7 @@ Which of the project's own modules it uses
     db_fit          whether this software fits the tree's reporting part
     db_reference    the rows of the game itself; db_rows: the rows of its stored science
     db_report_state the state of the ranking reports by the tree's records, and the report's head
+    db_report_files each ranking CSV read whole, its seven checks, and its rows
     db_dictionary, db_checks                the readers of the dictionary's source and of the check queries
     db_writer       the new file, the rows, what the build made, the checks, the finish
 
@@ -310,6 +312,38 @@ def write_report(path: Path, lines: list) -> Path | None:
         return None
 
 
+def load_reports(database, game_id: str, acceptance, reports, tally) -> dict:
+    """Read every ranking CSV that is present and current, whole, and load the rows of each that passes its checks.
+
+    reports: db_report_state.ReportState.  tally: db_report_files.Tally, fed with the science as it was loaded.
+    Returns {(draw, kind): (valid, the role the file says, why it failed or None)} for the files examined. A file
+    that fails is left out with its reason, and only that file; the build goes on.
+    """
+    import db_report_files
+    import db_writer
+    included = {variant.identity for variant in acceptance.roster.included}
+    omitted = {identity for identity, _ in acceptance.roster.omitted}
+    due = [(state.variant.identity, state.first_target) for state in acceptance.records.workable]
+    examined = {}
+    for draw in sorted({item.draw for item in reports.coverage.values() if item.reason is None}):
+        counted = tally.through(draw)
+        population = [identity for identity, first in due if first <= draw]
+        for kind in db_report_files.fields.KINDS:
+            item = reports.coverage[draw, kind]
+            if item.reason is not None:
+                continue
+            try:
+                rows, role = db_report_files.examine(reports.folder / item.name, kind, game_id, draw, population,
+                                                     counted, included, omitted)
+            except db_report_files.FileFault as fault:
+                examined[draw, kind] = (False, None, f'the file failed a check: {fault}')
+                continue
+            for table, found in rows.items():
+                db_writer.insert_rows(database, table, found)
+            examined[draw, kind] = (True, role, None)
+    return examined
+
+
 def load(database, settings, game_id: str, acceptance, software, stamp: str, texts: dict) -> dict:
     """Steps 4, 6 and 7 of the loader on a new database: the fit, the rows, what the build made, the checks.
 
@@ -320,6 +354,7 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
     import db_dictionary
     import db_fit
     import db_reference
+    import db_report_files
     import db_report_state
     import db_rows
     import db_writer
@@ -335,9 +370,12 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
     loading, unknown_e = db_writer.settings_of(database), []
     version = database.execute('PRAGMA user_version').fetchone()[0]
     try:
-        for table, rows in db_reference.reference_rows(game_id).items():
+        reference = db_reference.reference_rows(game_id)
+        tally = db_report_files.Tally(len(reference['division']))
+        for table, rows in reference.items():
             db_writer.insert_rows(database, table, rows)
         for part in db_rows.science_parts(settings.tree_root, acceptance):
+            tally.add_part(part)
             unknown_e += [row['var_identity'] for row in part.get('variant', ())
                           if row.get('var_established_drw_number') is None]
             for table, rows in part.items():
@@ -347,10 +385,11 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
         reports = db_report_state.look(settings.tree_root, acceptance, draws)
         for table, rows in db_report_state.state_rows(reports, draws).items():
             db_writer.insert_rows(database, table, rows)
-        db_writer.insert_rows(database, 'report_coverage', db_report_state.coverage_rows(reports))
+        examined = load_reports(database, game_id, acceptance, reports, tally)
+        db_writer.insert_rows(database, 'report_coverage', db_report_state.coverage_rows(reports, examined))
         row, files = build_row(settings, game_id, acceptance, software, stamp, version, reports)
         db_writer.insert_rows(database, 'source_file', files)
-        db_writer.describe(database, dictionary)
+        db_writer.describe(database, dictionary, db_report_state.guide_words(reports))
         db_writer.insert_rows(database, 'build', [row])
     except db_rows.LoadRefused as refusal:
         raise Failed([(refusal.kind, str(refusal))]) from None

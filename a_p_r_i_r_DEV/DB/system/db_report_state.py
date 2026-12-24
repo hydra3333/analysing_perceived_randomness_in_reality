@@ -50,6 +50,7 @@ from reporting import report_job, report_settings
 from reporting.track_table import TrackTable
 from research import code_identity
 
+import db_report_fields as fields
 from db_report_fields import HIT_RATES, KINDS, METHODS, TRACKS
 
 # The three states of the tree's report inventory at a build (bld_report_inventory_state).
@@ -244,9 +245,12 @@ def state_rows(state: ReportState, draws) -> dict:
     return rows
 
 
-# What is said, until the reading of the CSVs is built, of a file that is present and current. (Interim.)
-NOT_READ_YET = ('this version of the loader does not read the CSVs yet',
-                'nothing: the next version of the loader reads it')
+# What is said of a file that is present and current and that no examination was handed in for: the build examines
+# every such file, so this is a fault of the build itself to report, and is never taken for a file that passed.
+NOT_EXAMINED = ('it is present and current, and was not examined', 'report it: a build examines every such file')
+# The companion text of each kind's CSVs (its column guide), from the game's reports folder.
+GUIDE_OF = {TRACKS: ranking_reports.csv_columns_name, METHODS: method_reports.columns_name,
+            HIT_RATES: hit_rates.columns_name}
 # What puts right a file that failed one of the loader's checks.
 REMAKE = ('Run_Reports.bat ALL --game {game} makes every ranking report again, then DB_BUILD.bat {game}; if the '
           'same file fails again, report it')
@@ -264,7 +268,7 @@ def coverage_rows(state: ReportState, examined: dict | None = None) -> list:
     """The report_coverage rows: one for every draw of the database and each kind, whatever was kept.
 
     examined: {(draw, kind): (valid, the role the file says it was made in, why it failed or None)} for the files
-    that were present and current and so were opened; None while no file is read.
+    that were present and current and so were opened.
     A file is loaded only if it is present, current and valid; otherwise its reason is given in plain words.
     """
     rows = []
@@ -272,7 +276,7 @@ def coverage_rows(state: ReportState, examined: dict | None = None) -> list:
         reason, valid, role = item.reason, None, None
         if reason is None:
             valid, role, why = (examined or {}).get((draw, kind), (None, None, None))
-            reason = NOT_READ_YET if valid is None else (None if valid else (why, REMAKE))
+            reason = NOT_EXAMINED if valid is None else (None if valid else (why, REMAKE))
         item.reason = reason
         rows.append({'rcv_drw_number': draw, 'rcv_kind': kind, 'rcv_file_is_present': int(item.present),
                      'rcv_is_current': None if item.current is None else int(item.current),
@@ -311,3 +315,21 @@ def head_lines(state: ReportState) -> list:
                      f'(never loaded): {len(strays) + len(state.elsewhere)}')
         lines += [f'  {name}' for name in strays + state.elsewhere]
     return lines
+
+
+def guide_words(state: ReportState) -> dict:
+    """{field: the reporting part's own words for the report column it holds}, for the dictionary's
+    dic_report_words: for each kind of CSV whose column guide the tree has, every field a heading is kept in, with
+    the words of that column as the guide gives them. The words are taken from the reporting part's own list of
+    columns, from which it writes the guide; where the tree has no guide of a kind, that kind's fields have none.
+    """
+    laws, found = fair_laws.laws_of_game(state.game_id), {}
+    for kind in KINDS:
+        if not (state.folder / GUIDE_OF[kind](state.game_id)).is_file():
+            continue
+        columns = fields.report_columns(laws, kind)
+        words = {column.name: column.words for column in columns}
+        for item in fields.headings_of(kind, columns):
+            if item.field is not None and item.disposition in (fields.KEY, fields.ONCE, fields.ROW):
+                found.setdefault(item.field, words[item.heading])
+    return found

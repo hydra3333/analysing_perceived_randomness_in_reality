@@ -21,7 +21,8 @@
 --   foreign_key_check and PRAGMA integrity_check) are run by the loader beside these. So are the checks that
 --   need the files a database was built from, which cannot be asked of the database alone: each TARGET line's
 --   digest worked out afresh, the science identity's own counts and digests, and every line of both OV-1 files.
---   The checks of the report tables' rows are still to be added, with the loader of the reports.
+--   A ranking CSV's own checks (its headings, keys, forms and counts) are made on the whole file before a row
+--   of it is loaded (DB\system\db_report_files.py); the last five checks here hold what was loaded together.
 -- ======================================================================================================
 
 -- ---------------------------------------------------------------- the two rows every other check reads
@@ -336,3 +337,86 @@ WHERE bar_id = 'MAIN'
 GROUP BY ovl_ovs_id, ovl_drw_number, bar_low, bar_high
 HAVING count(ovw_number) <> bar_high - bar_low + 1 OR min(ovw_number) IS NOT bar_low
     OR max(ovw_number) IS NOT bar_high;
+
+-- ---------------------------------------------------------------- the ranking reports
+
+-- CHECK every_draw_is_a_report_endpoint_with_its_three_kinds
+--   Must return no rows. Every draw of the database is a report endpoint, and has exactly one row of
+--   report_coverage for each of the three kinds of CSV, whatever was kept. A row is a draw with how many kinds it
+--   has, or an endpoint or a coverage row of something that is no draw.
+SELECT drw_number AS chk_drw_number, count(rep_drw_number) AS chk_endpoints, count(rcv_kind) AS chk_kinds
+FROM draw
+LEFT JOIN report_endpoint ON rep_drw_number = drw_number
+LEFT JOIN report_coverage ON rcv_drw_number = rep_drw_number
+GROUP BY drw_number
+HAVING count(rep_drw_number) = 0 OR count(rcv_kind) <> 3
+UNION ALL
+SELECT rep_drw_number, 1, 0 FROM report_endpoint WHERE rep_drw_number NOT IN (SELECT drw_number FROM draw)
+UNION ALL
+SELECT rcv_drw_number, 0, 1 FROM report_coverage
+WHERE rcv_drw_number NOT IN (SELECT rep_drw_number FROM report_endpoint);
+
+-- CHECK a_loaded_report_is_of_a_draw_that_is_eligible_held_and_not_pending
+--   Must return no rows. A CSV is loaded only for a draw a report can run to, which the inventory holds and does
+--   not mark pending; and what the inventory says is known for every draw or for none. A row is a loaded CSV
+--   whose endpoint says otherwise, or a database whose endpoints are known for some draws only.
+SELECT rcv_drw_number AS chk_drw_number, rcv_kind AS chk_kind, rep_is_eligible AS chk_is_eligible,
+       rep_is_held AS chk_is_held, rep_is_pending AS chk_is_pending
+FROM report_coverage
+JOIN report_endpoint ON rep_drw_number = rcv_drw_number
+WHERE rcv_is_loaded = 1 AND NOT (rep_is_eligible = 1 AND rep_is_held IS 1 AND rep_is_pending IS 0)
+UNION ALL
+SELECT min(rep_drw_number), 'held is known for some draws only', NULL, count(rep_is_held), NULL
+FROM report_endpoint
+HAVING count(rep_is_held) NOT IN (0, count(*));
+
+-- CHECK a_report_has_rows_only_where_it_is_loaded
+--   Must return no rows. A track file's own facts and a method file's are there for exactly the draws whose CSV
+--   of that kind is loaded, and no row of the three row tables is of a draw whose CSV is not. A row names the
+--   table and the draw.
+SELECT 'track_ranking' AS chk_table, trr_drw_number AS chk_drw_number FROM track_ranking
+WHERE trr_drw_number NOT IN (SELECT rcv_drw_number FROM report_coverage
+                             WHERE rcv_kind = 'TRACKS' AND rcv_is_loaded = 1)
+UNION ALL
+SELECT 'method_ranking', mtr_drw_number FROM method_ranking
+WHERE mtr_drw_number NOT IN (SELECT rcv_drw_number FROM report_coverage
+                             WHERE rcv_kind = 'METHODS' AND rcv_is_loaded = 1)
+UNION ALL
+SELECT 'report_coverage: a loaded ' || rcv_kind || ' file has no facts of its own', rcv_drw_number
+FROM report_coverage
+WHERE rcv_is_loaded = 1
+  AND ((rcv_kind = 'TRACKS' AND rcv_drw_number NOT IN (SELECT trr_drw_number FROM track_ranking))
+    OR (rcv_kind = 'METHODS' AND rcv_drw_number NOT IN (SELECT mtr_drw_number FROM method_ranking)))
+UNION ALL
+SELECT DISTINCT 'hit_rate', hit_drw_number FROM hit_rate
+WHERE hit_drw_number NOT IN (SELECT rcv_drw_number FROM report_coverage
+                             WHERE rcv_kind = 'HIT_RATES' AND rcv_is_loaded = 1);
+
+-- CHECK the_fair_reference_agrees_with_the_hit_rate_files
+--   Must return no rows. Wherever a hit-rate file gives a fair rate, it is the fair reference's own rate of that
+--   event, the same number; and its expectation is the track's scored draws times that rate. A row is a hit rate
+--   with the file's figures and the reference's.
+SELECT hit_drw_number AS chk_drw_number, hit_var_identity AS chk_var_identity, hit_type AS chk_type,
+       hit_evt_id AS chk_evt_id, hit_fair_rate AS chk_file_fair_rate, evt_fair_rate AS chk_fair_rate,
+       hit_expected AS chk_file_expected, hit_scored * evt_fair_rate AS chk_expected
+FROM hit_rate
+JOIN event ON evt_id = hit_evt_id
+WHERE hit_fair_rate IS NOT NULL
+  AND (hit_fair_rate <> evt_fair_rate
+    OR hit_expected IS NULL
+    OR abs(hit_expected - hit_scored * evt_fair_rate) > 0.000000001 * (1 + abs(hit_expected)));
+
+-- CHECK the_fair_reference_agrees_with_the_track_files_luck
+--   Must return no rows. Wherever a track file gives luck's main hits or luck's prizes, each is the track's
+--   scored draws times the fair reference's own figure a draw. A row is a track with the file's figures and the
+--   reference's.
+SELECT trk_drw_number AS chk_drw_number, trk_var_identity AS chk_var_identity, trk_type AS chk_type,
+       trk_main_luck AS chk_file_main_luck, trk_scored * bar_fair_hits_a_draw AS chk_main_luck,
+       trk_prize_luck AS chk_file_prize_luck, trk_scored * gam_fair_any_prize AS chk_prize_luck
+FROM track_result
+CROSS JOIN game
+JOIN barrel ON bar_id = 'MAIN'
+WHERE (trk_main_luck IS NOT NULL
+       AND abs(trk_main_luck - trk_scored * bar_fair_hits_a_draw) > 0.000000001 * (1 + abs(trk_main_luck)))
+   OR (trk_prize_luck IS NOT NULL
+       AND abs(trk_prize_luck - trk_scored * gam_fair_any_prize) > 0.000000001 * (1 + abs(trk_prize_luck)));

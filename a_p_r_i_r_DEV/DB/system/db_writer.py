@@ -119,11 +119,12 @@ def insert_rows(database, table: str, rows: list) -> int:
     return len(rows)
 
 
-def describe(database, dictionary) -> None:
+def describe(database, dictionary, report_words: dict | None = None) -> None:
     """Write what the build made: supplied_object (every table and view of the definition, with its three letters
     and what one row is) and dictionary (every field of each: its place and type, and its entry of the source).
 
-    dictionary: the game's dictionary source, read (db_dictionary.Dictionary).
+    dictionary: the game's dictionary source, read (db_dictionary.Dictionary).  report_words: {field: the
+    reports' own words for its column}, for the fields that hold a report column; None for none.
     Refuses (BuildFailed) a table, a view or a field the source does not describe: the source and the definition
     are then out of step, which DEV's tests hold against.
     """
@@ -145,7 +146,8 @@ def describe(database, dictionary) -> None:
                 'dic_table': name, 'dic_field': field, 'dic_position': place,
                 'dic_type': entry.view_type if entry.origin == db_dictionary.VIEW_ORIGIN else kind_of_value,
                 'dic_meaning': entry.meaning, 'dic_unit': entry.unit or None,
-                'dic_null_means': entry.null_means or None, 'dic_origin': entry.origin, 'dic_source': entry.source})
+                'dic_null_means': entry.null_means or None, 'dic_origin': entry.origin, 'dic_source': entry.source,
+                'dic_report_words': (report_words or {}).get(field)})
     if missing:
         raise BuildFailed(f'the dictionary\'s source does not describe {len(missing)} of the definition\'s tables, '
                           f'views or fields ({", ".join(missing[:6])}). The database software is at fault: install a '

@@ -74,10 +74,10 @@ FAULTS = [
      "        return {row[0]: row[1] for row in csv.reader(io.StringIO(text)) if len(row) == 3 and row[0] != 'fil"
      "e'}"),
     ('a file that failed its checks is loaded',
-     '            reason = NOT_READ_YET if valid is None else (None if valid else (why, REMAKE))',
-     '            reason = NOT_READ_YET if valid is None else None'),
+     '            reason = NOT_EXAMINED if valid is None else (None if valid else (why, REMAKE))',
+     '            reason = NOT_EXAMINED if valid is None else None'),
     ('a file not examined is loaded',
-     '            reason = NOT_READ_YET if valid is None else (None if valid else (why, REMAKE))',
+     '            reason = NOT_EXAMINED if valid is None else (None if valid else (why, REMAKE))',
      '            reason = None if valid is None or valid else (why, REMAKE)'),
     ('the role a file says is kept though the file is not loaded',
      "'rcv_file_tree_role': role if reason is None else None,",

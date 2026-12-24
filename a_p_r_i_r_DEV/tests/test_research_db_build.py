@@ -541,7 +541,15 @@ class ABuild(fx.JobCase):
                                  (1, 1, 2, 55))
                 self.assertGreater(min(counts[name] for name in ('forecast', 'scoring', 'ticket_result',
                                                                  'method_draw_figure', 'dictionary')), 0)
-                self.assertEqual([counts[name] for name in ('track_result', 'method_result', 'hit_rate')], [0, 0, 0])
+                self.assertEqual([counts[name] for name in ('track_ranking', 'track_result', 'method_ranking',
+                                                            'method_result', 'hit_rate')],
+                                 [1, 4, 1, 2, 4 * counts['event']], 'the latest draw\'s three CSVs are loaded')
+                self.assertEqual(database.execute('SELECT sum(rcv_is_loaded), count(dic_report_words) FROM '
+                                                  'report_coverage, (SELECT count(dic_report_words) AS '
+                                                  'dic_report_words FROM dictionary WHERE dic_report_words IS NOT '
+                                                  'NULL)').fetchone()[0], 3)
+                self.assertGreater(database.execute('SELECT count(*) FROM dictionary WHERE dic_report_words IS NOT '
+                                                    'NULL').fetchone()[0], 500)
                 self.assertEqual((counts['report_inventory'], counts['report_endpoint'], counts['report_coverage']),
                                  (1, counts['draw'], counts['draw'] * 3), 'every draw of the database, each kind')
                 self.assertEqual(database.execute('SELECT bld_report_inventory_sha256 FROM build').fetchone()[0],
@@ -558,6 +566,28 @@ class ABuild(fx.JobCase):
                     (research_job.JOB_LOG, db_software.sha256_of(tree / research_job.JOB_LOG)))
                 self.assertEqual(database.execute('SELECT var_identity, var_established_drw_number FROM variant '
                                                   'ORDER BY 1').fetchall()[0][0], 'E_901/TOY_A_V1')
+
+    def test_every_view_runs_on_a_built_database_and_each_fields_values_are_of_the_dictionarys_type(self):
+        tree = worked_tree(self)
+        self.assertEqual(build(tree, 'BOTH')[0], db_build.EXIT_BUILT)
+        for name in made(tree)['databases']:
+            database = opened(self, tree / 'DB' / name)
+            views = [view for view, in database.execute("SELECT sob_name FROM supplied_object WHERE sob_type = "
+                                                        "'view' ORDER BY sob_name")]
+            self.assertEqual(len(views), 17)
+            empty, other = [], []
+            for view in views:
+                if not database.execute(f'SELECT count(*) FROM {view}').fetchone()[0]:
+                    empty.append(view)
+                for field, kind in database.execute('SELECT dic_field, dic_type FROM dictionary WHERE dic_table = ?',
+                                                    (view,)).fetchall():
+                    found = {word for word, in database.execute(f'SELECT DISTINCT typeof({field}) FROM {view}')}
+                    if found - {'null', kind.lower()}:
+                        other.append((view, field, kind, sorted(found)))
+            with self.subTest(database=name):
+                self.assertEqual(other, [], 'a view\'s field holds values of another type than its entry says')
+                self.assertEqual(empty, ['v_results_version_unmatched'],
+                                 'every view has rows to show but the one that lists what a sound tree lacks')
 
     def test_the_validation_report_says_what_the_design_asks_and_is_the_file_beside_the_database(self):
         tree = worked_tree(self, games=(GAME,))
@@ -576,9 +606,9 @@ class ABuild(fx.JobCase):
         lines = text.split('\r\n')
         self.assertEqual([line for line in lines if len(line) > db_build.REPORT_WIDTH and ' ' in line.strip()], [])
         for words in ('DB_BUILD - POWERBALL - A NEW DATABASE WAS BUILT', f'through draw {LAST[GAME]}',
-                      found['databases'][0], 'RANKING REPORTS LOADED: 0 files of 0 draws.',
+                      found['databases'][0], 'RANKING REPORTS LOADED: 3 files of 1 draws.',
                       'RANKING REPORTS NOT LOADED', 'why: none was kept', 'THE FIVE CONDITIONS OF ACCEPTANCE',
-                      '  5. the checks during and after loading: passed. (25 check queries',
+                      '  5. the checks during and after loading: passed. (30 check queries',
                       'INCLUDED: 2 variants', '  E_901/TOY_A_V1', 'LEFT OUT, AND WHY: 0', 'SET ASIDE OR ONLY SHOWN',
                       'WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN', '  E_901/TOY_B_V1',
                       'DEV\'s working files as they stand, approved or not', 'journal_mode off, synchronous 0',
@@ -774,6 +804,30 @@ class ABuild(fx.JobCase):
         self.assertIn('THE DATABASE SOFTWARE DIFFERS FROM ITS RECORD', said)
         self.assertIn('system/db_writer.py is not the file that was installed', flowed(said))
         self.assertEqual(len(made(tree)['databases']), 1)
+
+    def test_a_csv_that_fails_a_check_is_left_out_with_its_reason_and_everything_else_is_loaded(self):
+        tree = worked_tree(self, games=(GAME,))
+        reports = tree / 'results' / 'research' / GAME / 'reports'
+        methods = reports / 'rankings' / f'd{LAST[GAME]:05d}' / f'rank_{GAME}_d{LAST[GAME]:05d}_methods.csv'
+        kept = methods.read_bytes()
+        methods.write_bytes(kept.replace(b'grid as declared', b'grid as declared?', 1)[:-40])
+        before = outside_db(tree)
+        code, said = build(tree, GAME)
+        self.assertEqual(code, db_build.EXIT_BUILT, said[-600:])
+        self.assertEqual(outside_db(tree), before)
+        text = flowed(said)
+        self.assertIn('RANKING REPORTS LOADED: 2 files of 1 draws.', text)
+        self.assertIn(f'{GAME} draw {LAST[GAME]}: methods where:', text)
+        self.assertIn('why: the file failed a check: ', text)
+        self.assertIn('to fix: Run_Reports.bat ALL --game POWERBALL makes every ranking report again', text)
+        database = opened(self, tree / 'DB' / made(tree)['databases'][0])
+        rows = dict(database.execute('SELECT rcv_kind, rcv_is_valid || \'/\' || rcv_is_loaded FROM report_coverage '
+                                     'WHERE rcv_drw_number = ?', (LAST[GAME],)))
+        self.assertEqual(rows, {'TRACKS': '1/1', 'METHODS': '0/0', 'HIT_RATES': '1/1'})
+        counts = db_writer.row_counts(database)
+        self.assertEqual((counts['method_ranking'], counts['method_result'], counts['track_result']), (0, 0, 4))
+        self.assertEqual(database.execute("SELECT rcv_file_tree_role FROM report_coverage WHERE rcv_is_loaded = 1 "
+                                          "GROUP BY 1").fetchall(), [('DEV',)])
 
     def test_a_report_is_a_new_file_and_one_of_its_name_is_never_written_over(self):
         path = self.root / ('DB_POWERBALL_FAILED_20261224_101500123' + db_build.REPORT_ENDING)

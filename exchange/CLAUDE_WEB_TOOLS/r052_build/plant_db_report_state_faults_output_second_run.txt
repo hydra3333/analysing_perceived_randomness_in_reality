@@ -1,0 +1,55 @@
+  the copy as it is: OK
+  caught  a file with no inventory behind it is called current
+              by test_with_no_inventory_nothing_is_known_and_a_file_that_is_there_is_not_called_current
+  caught  a file the inventory does not hold is called current
+              by test_a_file_held_and_missing_a_file_not_held_and_files_of_no_draw_are_each_told_apart
+  caught  a pending draw's CSV is called current
+              by test_a_pending_draw_is_not_called_current_though_its_files_are_sound
+  caught  the CSV format switched off is no reason
+              by test_with_the_csv_format_off_or_the_settings_unreadable_no_csv_is_called_current
+  caught  unreadable settings are taken for the defaults
+              by test_with_the_csv_format_off_or_the_settings_unreadable_no_csv_is_called_current
+  caught  the stale rule is not asked
+              by test_a_report_whose_inputs_changed_is_stale_by_the_reviewed_rule_with_its_reason
+  caught  the stale rule is asked about the workbooks, not the tables
+              by test_a_report_whose_inputs_changed_is_stale_by_the_reviewed_rule_with_its_reason
+  caught  a file held and missing is to be examined
+              by test_a_file_held_and_missing_a_file_not_held_and_files_of_no_draw_are_each_told_apart
+  caught  a draw that cannot have a report is judged like any other
+              by test_a_file_held_and_missing_a_file_not_held_and_files_of_no_draw_are_each_told_apart
+              by test_after_a_job_the_latest_draw_is_current_the_earlier_scored_draws_have_none_and_the_rest_cannot
+  caught  an unreadable inventory is taken for an absent one
+              by test_with_no_inventory_nothing_is_known_and_a_file_that_is_there_is_not_called_current
+  caught  with no inventory, held is said to be no
+              by test_with_no_inventory_nothing_is_known_and_a_file_that_is_there_is_not_called_current
+  caught  pending is read from the draws held
+              by test_the_rows_say_what_the_inventory_and_the_settings_say_and_go_into_the_database
+  caught  the workbooks asked are not read
+              by test_the_rows_say_what_the_inventory_and_the_settings_say_and_go_into_the_database
+  caught  eligible is read from the inventory, not from the scored draws
+              by test_the_rows_say_what_the_inventory_and_the_settings_say_and_go_into_the_database
+              by test_with_no_inventory_nothing_is_known_and_a_file_that_is_there_is_not_called_current
+  caught  the status file's time of making is kept as its status
+              by test_a_file_is_loaded_only_if_present_current_and_valid_and_otherwise_has_its_reason
+              by test_after_a_job_the_latest_draw_is_current_the_earlier_scored_draws_have_none_and_the_rest_cannot
+              by test_the_status_file_is_read_for_its_status_alone_and_decides_nothing
+  caught  a file that failed its checks is loaded
+              by test_a_file_is_loaded_only_if_present_current_and_valid_and_otherwise_has_its_reason
+  caught  a file not examined is loaded
+              by test_a_file_is_loaded_only_if_present_current_and_valid_and_otherwise_has_its_reason
+              by test_the_rows_say_what_the_inventory_and_the_settings_say_and_go_into_the_database
+  caught  the role a file says is kept though the file is not loaded
+              by test_a_file_is_loaded_only_if_present_current_and_valid_and_otherwise_has_its_reason
+  caught  a file of no draw of the database is not named
+              by test_a_file_held_and_missing_a_file_not_held_and_files_of_no_draw_are_each_told_apart
+  caught  a file for a draw that cannot have a report is not named
+              by test_a_file_held_and_missing_a_file_not_held_and_files_of_no_draw_are_each_told_apart
+  caught  a draw that cannot have a report is listed as a report not loaded
+              by test_a_file_is_loaded_only_if_present_current_and_valid_and_otherwise_has_its_reason
+  caught  what current rests on is not said
+              by test_a_file_is_loaded_only_if_present_current_and_valid_and_otherwise_has_its_reason
+  caught  the tree's folder is given as the role the reports were made in
+              by test_the_rows_say_what_the_inventory_and_the_settings_say_and_go_into_the_database
+  caught  complete coverage is not read
+              by test_after_all_every_draw_a_report_can_run_to_is_held_and_current
+PLANTED FAULTS - END - 24 of 24 caught
