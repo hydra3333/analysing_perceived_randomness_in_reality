@@ -31,6 +31,7 @@ Which part of the design it carries out
     backup); S6 (the backup code, the settings, the list read as data); S8 section 1 (the exit codes 2, 6 and 7).
 
 Which of the project's own modules it uses
+    installer.db_delivery       what a release brings into the DB folder, its plan and the DB folder's own record
     installer.layout            the environment files, the example settings files, the root files
     installer.planner           the plan of the software, and carrying it out
     installer.release_check     the checked release; its words about what was not checked
@@ -53,7 +54,7 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from installer import layout, planner
+from installer import db_delivery, layout, planner
 from installer.release_check import RETIRED, Release
 from research import backup as backups
 from research import installed_record, package_list
@@ -540,6 +541,16 @@ def install_stage_one(release: Release, folder: Path, show: bool, older: bool, m
                                  'Install_Release.bat', moment, say, backup)
 
 
+def database_plan(delivery: db_delivery.Delivery, target: Target) -> db_delivery.DatabasePlan:
+    """The plan of a delivery into the target's DB folder. Refuses (Refused), before anything is changed, where a folder
+    lies in a file's way or a file in a folder's: neither is ever removed for the other."""
+    plan = db_delivery.plan_delivery(delivery, target.folder)
+    if plan.problems:
+        raise Refused(f'the DB files cannot be put in place: {"; ".join(plan.problems)}. Nothing was changed. Move or '
+                      f'rename what is there, then run the same command again.')
+    return plan
+
+
 @dataclass
 class InstallPlan:
     """What stage 2 worked out for an install (steps 1 and 2), before anything is changed."""
@@ -560,6 +571,7 @@ def work_out_install(release: Release, folder: Path, older: bool, ask, holding_l
     target = find_target(folder, holding_lock=holding_lock)
     older_lines = check_older(target.record, release.name, older, 'release')
     plan = planner.plan_install(release.tree, target.folder, release.methods)
+    plan.database = database_plan(db_delivery.delivery_of_release(release), target)
     will_hold = (set(installed_record.methods_now(target.folder)) | set(plan.replaced()))
     statuses = statuses_planned(release, target.folder, will_hold)
     authorised = authorised_methods(target, release, plan)
@@ -620,7 +632,8 @@ def carry_out(release: Release, folder: Path, older: bool, shown: InstallPlan, m
             now = work_out_install(release, folder, older, ask, holding_lock=True)
         except (method_status.StatusRefused, OSError) as fault:
             raise Refused(f'{fault} (checked again under the lock). Nothing was changed.') from None
-        if now.lines != shown.lines or now.target != target or now.record != shown.record:
+        if (now.lines != shown.lines or now.target != target or now.record != shown.record
+                or now.plan.database != shown.plan.database):
             raise Refused('the tree changed while the plan was shown (worked out again under the lock, the plan '
                           'differs). Nothing was changed; run the same command again to see the plan as it is now.')
         plan, statuses, record = now.plan, now.statuses, now.record
@@ -643,6 +656,7 @@ def carry_out(release: Release, folder: Path, older: bool, shown: InstallPlan, m
                          f'{"; ".join(found)}')
         if record_changes:
             installed_record.write_record(target.folder, record)
+        finish_database(plan.database, target.folder)
     except Refused as fault:
         lock.__exit__()
         say(f'REFUSED: {fault}')
@@ -674,6 +688,16 @@ def verify_install(release: Release, target: Path, plan: planner.Plan) -> None:
     wrong += [step.identity for step in plan.steps if now.get(step.identity) != step.variant.fingerprint]
     if wrong:
         raise Failed(f'after the install, these differ from the release: {", ".join(wrong)}')
+
+
+def finish_database(plan: db_delivery.DatabasePlan, target: Path) -> None:
+    """Step 6 for the DB files: verify, then write their record (only if it changes). Raises Failed naming what is
+    not as it was delivered."""
+    wrong = db_delivery.differences(plan, target)
+    if wrong:
+        raise Failed(f'after the change, {"; ".join(wrong)}')
+    if plan.record_changes:
+        db_delivery.write_record(target, plan.record)
 
 
 def record_of_release(release: Release, authorised: dict) -> dict:

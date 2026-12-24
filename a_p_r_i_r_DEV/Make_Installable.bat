@@ -1,8 +1,9 @@
 @echo off
 setlocal DisableDelayedExpansion
 rem DEV only (the simple scheme v0.2, sections 4 and 6): writes the flag I_AM_INSTALLABLE beside the methods
-rem named, or beside every method (ALL), and/or in src\ for the infrastructure (INFRA).
-rem Usage: Make_Installable.bat family/variant ... ^| ALL ^| INFRA      for example: Make_Installable.bat ALL INFRA
+rem named, or beside every method (ALL), and/or in src\ for the infrastructure (INFRA), and/or in DB\system\ for the
+rem project's database software (DB).
+rem Usage: Make_Installable.bat family/variant ... ^| ALL ^| INFRA ^| DB    for example: Make_Installable.bat ALL INFRA
 rem It starts deploy\dev_command.py with the word "make_installable", by this tree's own Python, in isolated mode and
 rem writing no cache; what is typed after the command is passed on unchanged. The tree is the folder this file is in.
 set "ROOT=%~dp0"

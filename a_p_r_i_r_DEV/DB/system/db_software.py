@@ -22,8 +22,9 @@ Which of the project's own modules it uses
     research.windows_text             text_of: the record is project text
 
 What uses it
-    db_build.py (the build), and the tests. To come in stage 4: DEV's approval of DB and the installer, which write
-    the fingerprint and the record this file reads.
+    db_build.py (the build), db_status.py (the lines at every opening), and the tests. The fingerprint is written by
+    DEV's approval (deploy/dev_tools.py), and the record by the installer (installer/db_delivery.py); a test holds
+    the three to one form.
 """
 from __future__ import annotations
 

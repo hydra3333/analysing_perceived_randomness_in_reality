@@ -214,9 +214,10 @@ read fails the backup: none is ever made that silently lacks part of the tree.
 
 ## DEV's own commands
 
-- `Make_Installable.bat family/variant ... | ALL | INFRA` writes the flag `I_AM_INSTALLABLE` beside each method
+- `Make_Installable.bat family/variant ... | ALL | INFRA | DB` writes the flag `I_AM_INSTALLABLE` beside each method
   named (ALL: every method) with the method's fingerprint, and for INFRA once in `src\` with the engine's
-  fingerprint, the updater's, the reporting part's, the root files' and the installer's. A flag is out of date as soon as a file
+  fingerprint, the updater's, the reporting part's, the root files' and the installer's, and for DB once in
+  `DB\system\` with the fingerprint of the project's database software, an approval of its own. A flag is out of date as soon as a file
   it vouches for changes. (Only the engine's fingerprint makes results again, and the reporting part's the reports;
   the others only decide what may be installed.)
 - `Who_Uses.bat helper_file` lists every method that uses a helper file. It changes nothing and takes no lock.

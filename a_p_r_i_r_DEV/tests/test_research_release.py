@@ -84,6 +84,7 @@ class ReleaseCase(fx.JobCase):
                         ignore=shutil.ignore_patterns('__pycache__'))
         for variant in variants:
             fx.add_toy_variant(dev, FAMILY, variant, games=(GAME,))
+        fx.make_db_folder(dev)
         self.flag(dev)
         return dev
 
@@ -157,6 +158,31 @@ class ReleaseCase(fx.JobCase):
         record = folder / 'transitory_data' / 'dependency_snapshots' / 'environment_20261213_092334_2156.txt'
         record.parent.mkdir(parents=True)
         record.write_bytes(b'numpy==2.5.5\r\n')
+
+    def prod_with_work(self, release) -> tuple:
+        """A PROD made by an install, with invented results of both games and its job's work, and a backup of it.
+        Returns (the PROD's folder, the backup's path)."""
+        prod = self.fresh_tree(release, role='PROD', name='prod')
+        fx.write_results(prod, GAME, fx.LAST_AT_START)
+        fx.write_results(prod, 'OZLOTTO', fx.get_profile('OZLOTTO').first_draw + 12)
+        code, said = fx.run_job(prod, games=('POWERBALL', 'OZLOTTO'))
+        self.assertEqual(code, 0, said)
+        return prod, backup.make_backup(settings.read_settings(prod), 'for a copy', MOMENT)
+
+    def copy(self, release, zip_path, folder, scope, *words, ask=environment_as_listed) -> tuple:
+        """Copy_From_Backup, in this process: stage 1, which hands over to stage 2 (called in this process). Returns
+        (exit code, lines said)."""
+        said = []
+        show, older = '--show' in words, '--older' in words
+
+        def stage_two(target, staged):
+            self.handed_over.append(target.folder)
+            self.staged_seen.append(staged)
+            return copying.copy_from_backup(release, str(staged), zip_path, folder, scope, show, older, LATER,
+                                            say=said.append, ask=ask, run_job=self.run_job)
+        code = copying.copy_stage_one(release, zip_path, folder, scope, show, older, LATER, say=said.append, ask=ask,
+                                      hand_over=stage_two)
+        return code, said
 
 
 class MakingARelease(ReleaseCase):
@@ -734,31 +760,6 @@ class InstallingARelease(ReleaseCase):
 class CopyingFromABackup(ReleaseCase):
     """S7 section 5: each scope of a copy, its refusals, and check-only."""
 
-    def prod_with_work(self, release) -> tuple:
-        """A PROD made by an install, with invented results of both games and its job's work, and a backup of it.
-        Returns (the PROD's folder, the backup's path)."""
-        prod = self.fresh_tree(release, role='PROD', name='prod')
-        fx.write_results(prod, GAME, fx.LAST_AT_START)
-        fx.write_results(prod, 'OZLOTTO', fx.get_profile('OZLOTTO').first_draw + 12)
-        code, said = fx.run_job(prod, games=('POWERBALL', 'OZLOTTO'))
-        self.assertEqual(code, 0, said)
-        return prod, backup.make_backup(settings.read_settings(prod), 'for a copy', MOMENT)
-
-    def copy(self, release, zip_path, folder, scope, *words, ask=environment_as_listed) -> tuple:
-        """Copy_From_Backup, in this process: stage 1, which hands over to stage 2 (called in this process). Returns
-        (exit code, lines said)."""
-        said = []
-        show, older = '--show' in words, '--older' in words
-
-        def stage_two(target, staged):
-            self.handed_over.append(target.folder)
-            self.staged_seen.append(staged)
-            return copying.copy_from_backup(release, str(staged), zip_path, folder, scope, show, older, LATER,
-                                            say=said.append, ask=ask, run_job=self.run_job)
-        code = copying.copy_stage_one(release, zip_path, folder, scope, show, older, LATER, say=said.append, ask=ask,
-                                      hand_over=stage_two)
-        return code, said
-
     def test_data_from_a_prods_backup_replaces_a_qas_calculations_and_keeps_what_the_tree_keeps(self):
         release = self.release(self.dev())
         prod, zip_path = self.prod_with_work(release)
@@ -1061,6 +1062,7 @@ class TheStartProgramsOnThePcsOwnPython(ReleaseCase):
         shutil.copytree(TREE_OF_THIS_FILE / 'installer', dev / 'installer',
                         ignore=shutil.ignore_patterns('__pycache__'))
         fx.add_toy_variant(dev, FAMILY, 'TOY_A_V1', games=(GAME,))
+        fx.make_db_folder(dev)
         self.flag(dev)
         return self.release(dev)
 

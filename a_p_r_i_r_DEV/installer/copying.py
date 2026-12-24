@@ -16,8 +16,11 @@ What this file is for
     marker), never software, start or retirement files, settings, logs, .venv, the updater's kept files or the
     reports. Software brings the software with its start and retirement files, its environment files and its
     installed record, to which one line naming the backup is added: a trusted snapshot, not an approval. The
-    receiving tree keeps its settings, report settings, logs, reports and inventory. A copy replaces its scope and
-    never merges; every line keeps its origin. Older data or software needs --older.
+    receiving tree keeps its settings, report settings, logs, reports and inventory. With the software go the files of
+    the DB folder that the backup's own record names (installer/db_delivery.py): the project's as one whole set or not
+    at all, the owner's one by one; and where the tree's DB software will then not be a whole clone of the backup's, a
+    boxed message says so, in the plan and at the end. A copy replaces its scope and never merges; every line keeps
+    its origin. Older data or software needs --older.
 
     IN TWO STAGES (RAT-167), as the receiver: stage 1 on the PC's own Python, with the standard library alone
     (copy_stage_one: the backup's path-and-CRC check and its one extraction, its role, the scope, its software
@@ -39,6 +42,7 @@ Which part of the design it carries out
 
 Which of the project's own modules it uses
     installer.receiver          the common contract: the target, the environment, the lock, the backup, the job
+    installer.db_delivery       what a backup brings into the DB folder, and its plan
     installer.planner           copying a file whole; telling which files differ
     installer.zip_check         the one path-and-CRC check, and staging the backup
     installer.layout            the root files
@@ -62,9 +66,10 @@ import re
 import shutil
 import tempfile
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 
-from installer import layout, planner, receiver, zip_check
+from installer import db_delivery, layout, planner, receiver, zip_check
 from installer.receiver import ESTABLISHED, EXIT_DONE, EXIT_REFUSED, GAMES, Refused
 from research import backup as backups
 from research import code_identity, installed_record, package_list
@@ -414,6 +419,7 @@ def copy_from_staged(release, staged: Path, zip_path: Path, folder: Path, scope:
             if target.record:
                 lines += receiver.check_older(target.record, receiver.last_applied(record_of_backup(staged)), older,
                                               'software')
+            lines += check_older_database(db_delivery.delivery_of_backup(staged, Path(zip_path).name), target, older)
             reasons = receiver.environment_reasons(target, staged / package_list.LIST_FILE_NAME, ask)
         else:
             problem = data_target_problem(target, ask)
@@ -453,24 +459,50 @@ def copy_from_backup(release, staged: str, zip_path: Path, folder: Path, scope: 
     say(f'COPY FROM BACKUP - stage 2 - {moment.strftime("%Y-%m-%d %H:%M")} - {scope} of {zip_path} into {folder}')
     try:
         staged = staged_for_stage_two(release, staged)
-        target, lines = plan_copy(staged, folder, scope, older, ask)
+        planned = plan_copy(staged, Path(zip_path).name, folder, scope, older, ask)
     except (Refused, ResultsRefused, OSError) as fault:
         say(f'REFUSED: {fault}' + ('' if isinstance(fault, Refused) else ' Nothing was changed.'))
         return EXIT_REFUSED
-    for line in lines:
+    for line in planned.lines:
         say(line)
     if show:
         say('Shown only (--show): nothing was written.')
         return EXIT_DONE
-    return carry_out_copy(staged, Path(zip_path).name, folder, scope, older, target, lines, moment, say, ask,
-                          run_job, backup)
+    return carry_out_copy(staged, Path(zip_path).name, folder, scope, older, planned, moment, say, ask, run_job,
+                          backup)
 
 
-def plan_copy(staged: Path, folder: Path, scope: str, older: bool, ask, holding_lock: bool = False) -> tuple:
+@dataclass(frozen=True)
+class CopyPlan:
+    """What stage 2 worked out for a copy, before anything is changed.  target: the receiver's Target.  lines: the plan,
+    for the owner.  database: what the copy does in the tree's DB folder (nothing, for a copy of data)."""
+    target: receiver.Target
+    lines: list
+    database: db_delivery.DatabasePlan
+
+
+def check_older_database(delivery, target, older: bool) -> list:
+    """The DB software's release against the one the target holds, by the rule of the main software (--older), whatever
+    the main software's own order. Returns lines to show. Refuses (Refused)."""
+    record, _ = db_delivery.read_record(target.folder)
+    if delivery.project is None or not (record or {}).get(db_delivery.PROJECT):
+        return []
+    arriving, held = delivery.project['release']['name'], record[db_delivery.PROJECT]
+    try:
+        lines = receiver.check_older(held, arriving, older, 'DB software')
+    except Refused as fault:
+        raise Refused(f'the DB software: {fault}') from None
+    if any('accepted with --older' in line for line in lines):
+        lines.append(f'  the DB software of {arriving} may lack definitions archived since.')
+    return lines
+
+
+def plan_copy(staged: Path, zip_name: str, folder: Path, scope: str, older: bool, ask,
+              holding_lock: bool = False) -> CopyPlan:
     """Steps 1 and 2 of a copy: the source, the target, the scope and the target's environment checked, changing
     nothing; and the plan. Made once before the plan is shown and again under the lock (holding_lock), where a
-    different answer refuses (S7 section 3 step 3). Returns (target, the plan's lines). Refuses (Refused); an
-    environment not ready is a refusal (stage 2 never pauses)."""
+    different answer refuses (S7 section 3 step 3). Returns the CopyPlan. Refuses (Refused); an environment not
+    ready is a refusal (stage 2 never pauses)."""
     target, source_role = source_and_target(staged, folder, scope, holding_lock)
     problems = (data_problems(staged) if scope in (DATA, BOTH) else []) + (
         software_problems(staged) if scope in (SOFTWARE, BOTH) else [])
@@ -505,7 +537,13 @@ def plan_copy(staged: Path, folder: Path, scope: str, older: bool, ask, holding_
         problem = data_target_problem(target, ask)
         if problem:
             raise Refused(f'{target.folder} cannot run its own job afterwards: {problem}. Nothing was changed.')
-    return target, lines + plan_lines(staged, target, scope)
+    database = db_delivery.DatabasePlan()
+    if scope in (SOFTWARE, BOTH):
+        delivery = db_delivery.delivery_of_backup(staged, zip_name)
+        lines += check_older_database(delivery, target, older)
+        database = receiver.database_plan(delivery, target)
+    return CopyPlan(target, lines + plan_lines(staged, target, scope) + list(database.lines) + list(database.box),
+                    database)
 
 
 def source_and_target(staged: Path, folder: Path, scope: str, holding_lock: bool = False) -> tuple:
@@ -643,11 +681,12 @@ def copy_software(staged: Path, target: Path, zip_name: str) -> dict:
     return record
 
 
-def carry_out_copy(staged: Path, zip_name: str, folder: Path, scope: str, older: bool, target, shown: list, moment,
-                   say, ask, run_job, backup) -> int:
+def carry_out_copy(staged: Path, zip_name: str, folder: Path, scope: str, older: bool, shown: CopyPlan, moment, say,
+                   ask, run_job, backup) -> int:
     """Steps 3 to 7 of a copy, stage 2, under the target's lock. Everything is worked out again under the lock; if it
     differs from the plan shown, or the environment is not ready, it refuses, changing nothing, and never pauses."""
     from research.reader import ResultsRefused
+    target = shown.target
     try:
         lock = tree_lock(target.folder, f'copy of {scope} from {zip_name}', moment.strftime('%Y-%m-%d %H:%M'))
         lock.__enter__()
@@ -657,10 +696,10 @@ def carry_out_copy(staged: Path, zip_name: str, folder: Path, scope: str, older:
     backup_path, changed = None, False
     try:
         try:
-            now, lines = plan_copy(staged, folder, scope, older, ask, holding_lock=True)
+            now = plan_copy(staged, zip_name, folder, scope, older, ask, holding_lock=True)
         except (ResultsRefused, OSError) as fault:
             raise Refused(f'{fault} (checked again under the lock). Nothing was changed.') from None
-        if lines != shown or now != target:
+        if now != shown:
             raise Refused('the tree changed while the plan was shown (worked out again under the lock, the plan '
                           'differs). Nothing was changed; run the same command again to see the plan as it is now.')
         if target.kind == ESTABLISHED:
@@ -676,6 +715,8 @@ def carry_out_copy(staged: Path, zip_name: str, folder: Path, scope: str, older:
             if found:
                 raise receiver.Failed(f'after the copy the software differs from its record: {"; ".join(found)}')
             installed_record.write_record(target.folder, record)
+            db_delivery.apply_plan(now.database, target.folder)
+            receiver.finish_database(now.database, target.folder)
         if scope in (DATA, BOTH):
             copied = copy_data(staged, target.folder)
             wrong = planner.differing(staged, target.folder, copied)
@@ -692,4 +733,6 @@ def carry_out_copy(staged: Path, zip_name: str, folder: Path, scope: str, older:
             return EXIT_REFUSED
         return receiver.failed_after_change(lock, target, fault, backup_path, say)
     say(f'Copied: {scope}.')
+    for line in now.database.lines + now.database.box:
+        say(line)
     return receiver.job_after_change(target, lock, 'copy', backup_path, run_job, say)

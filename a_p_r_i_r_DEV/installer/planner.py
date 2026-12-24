@@ -15,6 +15,7 @@ Which part of the design it carries out
     the tree can take; nothing unnamed is changed; no absent retired method is installed).
 
 Which of the project's own modules it uses
+    installer.db_delivery      the plan of the DB folder's files, and carrying it out
     installer.layout           the root files
     research.code_identity     the parts' files
     research.method_flags      the names of the three small files beside a method, never copied
@@ -32,7 +33,7 @@ import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from installer import layout
+from installer import db_delivery, layout
 from research import code_identity, method_flags
 from research.variant_folders import DECLARATION_NAME, find_variants
 from research.windows_text import text_of
@@ -64,6 +65,8 @@ class Plan:
     engine_differs: the engine's fingerprint changes, so the target's job makes everything again.
     steps: the methods added or replaced.  passed_over: (identity, why) for each method not installed.
     left_alone: methods the target holds and the release brings no software for.
+    database: what the release does in the tree's DB folder (installer/db_delivery.py), which is no part of the
+        software the research job runs.
     """
     infrastructure: list = field(default_factory=list)
     infrastructure_gone: list = field(default_factory=list)
@@ -71,11 +74,17 @@ class Plan:
     steps: list = field(default_factory=list)
     passed_over: list = field(default_factory=list)
     left_alone: list = field(default_factory=list)
+    database: db_delivery.DatabasePlan = field(default_factory=db_delivery.DatabasePlan)
+
+    @property
+    def software(self) -> bool:
+        """True if the install would change the software the research job runs, or a root file."""
+        return bool(self.infrastructure or self.infrastructure_gone or self.steps)
 
     @property
     def anything(self) -> bool:
-        """True if the install would change the target's software at all."""
-        return bool(self.infrastructure or self.infrastructure_gone or self.steps)
+        """True if the install would change the target at all, its DB files and their record included."""
+        return self.software or self.database.anything
 
     def replaced(self) -> list:
         """The identities of the methods the plan adds or replaces."""
@@ -234,15 +243,16 @@ def describe(plan: Plan, statuses: dict) -> list:
     lines += [f'  left alone: {identity} (' + ('the release names it but brings no software for it'
                                                if identity in statuses else 'the release does not name it') + ')'
               for identity in plan.left_alone]
-    if not plan.anything:
+    if not plan.software:
         lines.append('  software: nothing to install; the tree already holds every approved part the release brings.')
-    return lines
+    return lines + list(plan.database.lines) + list(plan.database.box)
 
 
 def apply_plan(source: Path, target: Path, plan: Plan) -> None:
     """Carry the plan out in the target: remove what the release no longer has, copy the engine, the updater and
     the reporting part, then each method (clearing what its declaration no longer lists; the three small files
-    stay), and the root files last. Raises OSError if a file cannot be removed or copied."""
+    stay), the DB folder's named files, and the root files last. Raises OSError if a file cannot be removed or
+    copied."""
     root = set(layout.ROOT_FILES)
     for relative in plan.infrastructure_gone:
         (target / relative).unlink()
@@ -258,5 +268,6 @@ def apply_plan(source: Path, target: Path, plan: Plan) -> None:
                 item.unlink()
         for relative in differing(source, target, method_paths(step.variant)):
             copy_file(source, target, relative)
+    db_delivery.apply_plan(plan.database, target)
     for relative in [path for path in plan.infrastructure if path in root]:
         copy_file(source, target, relative)

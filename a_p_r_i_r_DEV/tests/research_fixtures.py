@@ -213,6 +213,17 @@ def make_tree(root: Path, role: str = 'DEV') -> Path:
     return tree
 
 
+def make_db_folder(dev: Path) -> None:
+    """Give an invented DEV a small DB folder (R-052): the project's list, naming one launcher, the list itself and the
+    folder system with two files in it. The project's set is not approved, and the owner's list is absent."""
+    for name, text in (('DB_INSTALL_PROJECT.ini', '[Folders]\nsystem\n[Files]\nDB_BUILD.bat\nDB_INSTALL_PROJECT.ini\n'),
+                       ('DB_BUILD.bat', 'rem an invented launcher\n'), ('system/db_build.py', '# an invented build\n'),
+                       ('system/tools/reader.sql', '-- an invented reader\n')):
+        path = dev / 'DB' / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(text.replace('\n', '\r\n').encode('ascii'))
+
+
 def with_workers(tree: Path, workers: int) -> None:
     """Set the number of the job's workers in an invented tree's settings file, for example
     with_workers(tree, 2)."""

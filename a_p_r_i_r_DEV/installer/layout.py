@@ -21,7 +21,8 @@ Which of the project's own modules it uses
 
 What uses it
     deploy/tree_parts.py and deploy/dev_tools.py (DEV's approval), deploy/release_tools.py (Make_Release),
-    installer/release_check.py (the release's own check), installer/receiver.py, and the tests.
+    installer/release_check.py (the release's own check), installer/db_delivery.py, installer/receiver.py, and the
+    tests.
 """
 from __future__ import annotations
 
@@ -37,8 +38,9 @@ from research import code_identity
 RELEASE_FILE = 'RELEASE.json'
 INSTALLER_FOLDER = 'installer'
 TREE_FOLDER = 'tree'
-# The form of RELEASE.json, named in it, so that a later form is told apart.
-RELEASE_FORM = 'RELEASE-1'
+# The form of RELEASE.json, named in it, so that a later form is told apart. (The first form, RELEASE-1, had no
+# "database": releases of it are installed by the installer they hold.)
+RELEASE_FORM = 'RELEASE-2'
 # Where the start programs lie in DEV, inside the installer's folder; in a release they lie at the top.
 START_FOLDER = 'start'
 # The two start programs, each a thin BAT with its Python program beside it (S7 section 1).
@@ -63,6 +65,12 @@ EXAMPLE_SETTINGS = ('ENVIRONMENT.example.ini', 'REPORT_SETTINGS.example.ini')
 PARTS = ('engine', 'updater', 'reporting', 'root', 'installer')
 # The file in DEV's src folder (and in a release's tree\src) that holds DEV's approval of the infrastructure.
 INFRASTRUCTURE_FLAG = 'src/I_AM_INSTALLABLE'
+# The folder of a tree that holds the database facility and the owner's own work beside it (R-052), DEV's approval of
+# the project's files in it (from that folder), and a tree's own record of the files delivered into it. It is no part:
+# it has an approval of its own (Make_Installable.bat DB), and nothing of it is in the infrastructure's.
+DB_FOLDER = 'DB'
+DB_FLAG = 'system/I_AM_INSTALLABLE'
+DB_RECORD = 'records/INSTALLED_DB.json'
 # Python's own caches, which are never part of a release or a part.
 CACHE_FOLDER = '__pycache__'
 CACHE_SUFFIXES = ('.pyc', '.pyo')
@@ -85,7 +93,12 @@ def sha256_lines_fingerprint(named: dict) -> str:
     """One SHA-256 over files given by name, made as the engine's is: over the lines '<name><TAB><sha256><LF>' in
     name order. named: {name: the file's path}, for example {'installer/receiver.py': Path(...)}. Returns 64
     hexadecimal characters."""
-    text = ''.join(f'{name}\t{code_identity.sha256_of_file(named[name])}\n' for name in sorted(named))
+    return digests_fingerprint({name: code_identity.sha256_of_file(path) for name, path in named.items()})
+
+
+def digests_fingerprint(digests: dict) -> str:
+    """The same fingerprint from digests already worked out: {name: SHA-256}, as {'DB_BUILD.bat': 'ab12...'}."""
+    text = ''.join(f'{name}\t{digests[name]}\n' for name in sorted(digests))
     return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 

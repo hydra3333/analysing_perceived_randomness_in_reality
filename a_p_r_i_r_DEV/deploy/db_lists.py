@@ -15,11 +15,13 @@ Which of the project's own modules it uses
     file_form (deploy/)     is_link: whether a path is a link, a junction or another reparse point, never followed
 
 What uses it
-    tests/test_research_db_lists.py. To come in stage 4: DEV's approval of DB and its release (deploy/), and the
-    build of a database in DEV, where there is no installed record to say which files are the project's.
+    deploy/dev_tools.py (DEV's approval of DB) and deploy/release_tools.py (a release's two sets);
+    DB/system/db_software.py (the build of a database in DEV, where there is no installed record to say which files
+    are the project's); and the tests.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import stat
 from dataclasses import dataclass
@@ -287,6 +289,13 @@ def read_list(db_folder: Path, list_name: str) -> Reading:
     if faults:
         return Reading(list_name, True, tuple(entries), (), tuple(faults))
     return Reading(list_name, True, tuple(entries), tuple(sorted(files, key=lambda path: (path.lower(), path))), ())
+
+
+def digests_of(tree_root: Path, reading: Reading) -> dict:
+    """The files of a sound reading with the SHA-256 of each as it lies there now, {path from the DB folder: 64
+    hexadecimal characters}, for example {'DB_BUILD.bat': 'ab12...'}. Raises OSError if one cannot be read."""
+    folder = Path(tree_root) / DB_FOLDER
+    return {path: hashlib.sha256((folder / path).read_bytes()).hexdigest() for path in reading.files}
 
 
 def _covers(outer: Entry, inner_path: str) -> bool:

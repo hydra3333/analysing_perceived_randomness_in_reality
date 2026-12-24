@@ -20,6 +20,7 @@ Which part of the design it carries out
     and section 1 (what RELEASE.json holds).
 
 Which of the project's own modules it uses
+    installer.db_delivery      the DB files a release holds: their list's form, and their check
     installer.layout           the shape of a release, its parts and their fingerprints
     research.code_identity     the parts' files and fingerprints, worked out from the release's tree\ folder
     research.method_flags      DEV's approval marks (I_AM_INSTALLABLE) and how they stand against the files
@@ -38,7 +39,7 @@ import stat
 from dataclasses import dataclass
 from pathlib import Path
 
-from installer import layout
+from installer import db_delivery, layout
 from research import code_identity, method_flags
 from research.settings import inside
 from research.variant_folders import find_variants
@@ -127,6 +128,9 @@ def form_problems(document) -> list:
                     or type(entry['files']) is not list or not all(is_relative_name(n) for n in entry['files'])
                     or entry['files'] != sorted(set(entry['files']))):
                 problems.append(f'the part "{part}" is not a fingerprint with its files in order')
+    problem = db_delivery.release_problem(document.get('database'))
+    if problem:
+        problems.append(f'"database": {problem}')
     methods = document.get('methods')
     if type(methods) is not dict:
         problems.append('"methods" is not a map of each method to its status')
@@ -197,11 +201,13 @@ def files_found(release_root: Path) -> list:
 def expected_files(document: dict, variants) -> set:
     """Every file the release must hold, as paths from its folder: RELEASE.json; the installer part's files (the
     start programs at the top, the rest under installer/); each software part's files and DEV's approval of the
-    infrastructure under tree/; and, for each method found, its files and its approval mark under tree/."""
+    infrastructure under tree/; the DB files under tree/DB/; and, for each method found, its files and its
+    approval mark under tree/."""
     names = {layout.RELEASE_FILE} | set(document['parts']['installer']['files'])
     for part in ('engine', 'updater', 'reporting', 'root'):
         names |= {f'{layout.TREE_FOLDER}/{name}' for name in document['parts'][part]['files']}
     names.add(f'{layout.TREE_FOLDER}/{layout.INFRASTRUCTURE_FLAG}')
+    names |= {f'{layout.TREE_FOLDER}/{name}' for name in db_delivery.release_files(document['database'])}
     for variant in variants:
         names |= {f'{layout.TREE_FOLDER}/src/methods/{path}' for path, _ in variant.fingerprint_lines}
         names.add(f'{layout.TREE_FOLDER}/src/methods/{variant.identity}/{method_flags.INSTALLABLE_NAME}')
@@ -277,6 +283,9 @@ def check_release(release_root: Path) -> Release:
         raise refusal(release_root, f'{len(unlisted)} file(s) the release does not list, for example "{unlisted[0]}"')
     check_parts(release_root, document, tree)
     check_methods(release_root, document, variants, refused)
+    difference = db_delivery.release_difference(tree, document['database'])
+    if difference:
+        raise refusal(release_root, difference)
     return Release(root=release_root, document=document, name=document['name'], pc=document['pc'],
                    time=document['time'], tree=tree, methods=document['methods'])
 
@@ -290,6 +299,7 @@ def describe(release: Release) -> list:
              '  parts: ' + ', '.join(f'{part} {fingerprint[:12]}...' for part, fingerprint in release.parts().items()),
              f'  methods: {len(release.methods)} named; {len(included)} with their software; {len(retired)} retired '
              f'in DEV; {len(left_out)} left out (not approved as they stand in DEV, or retired and not held)']
+    lines += db_delivery.describe_release(release.document['database'])
     lines += [f'  retired in DEV: {identity}' + (f' ({release.methods[identity]["reason"]})'
                                                 if release.methods[identity]['reason'] else '')
               for identity in retired]
