@@ -30857,3 +30857,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: slice 4 (the loader of the reports), after its reading: S4 of the integrated design again beside the
   reporting code (the inventory, currency, pending, failure), and paper A 7.2A.
 - Next numbers: EX_334 (Claude's); entry 1424; RAT-194; task T053.
+
+## 1424. Handover: H-1 v131 written, at the end of slice 3 (24 Dec 2026)
+
+- **Why now:** slice 3 is whole, so a database can be built; a great deal has been built and read since H-1 v130,
+  whose blurb still says that slice 2 is next; and the owner's standing wish is that nothing be lost if a chat ends.
+  A chat taking over must also know the arrangements he approved at entry 1417, which v130 could not hold.
+- **H-1 v131:** v130 with a new section 6ZG (entries 1417 to 1424: the takeover and what it settled, in his words;
+  slices 2 and 3 as built, file by file; where the readings and the open questions are written down; the interim
+  states; what slice 4 needs; the reading done and the reading still owed, by name; what is known and waiting) and
+  its stale lines put right: section 0 (the manual's count of methods, 106 in 40 families; a new item 11 for the
+  build's own reading), section 5 (the state of the results), section 6ZF (its "next" marked as history), sections
+  7, 8 and 9. Built from v130 by named replacements, each found exactly once, every check before any write:
+  `exchange/CLAUDE_WEB_TOOLS/h1v131/make_h1_v131.py`. Ratified as committed under RAT-153.
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v131.md`,
+    SHA-256 `ef981d63a2a892bc578b4d8fed48f6d82ecec44047784c577e898578aab3ce26`;
+  - its blurb beside it, SHA-256 `9904f954730f4639907b90bbdc84eb7ae1cbbb1eee28276bdaa39b1fcb486ed5`.
+- **For the owner to look at in the blurb, since it speaks in his voice:** it now says that slices 1 to 3 are
+  built and tested in the cloud only; that slice 4 is next; and that the adjustments he approved at entry 1417 still
+  hold (the reviewer's reviews are opportunities, not gates; the reading may be taken progressively; a design
+  question is recorded and flagged while unaffected work goes on; he is told before an installer change, without a
+  wait). Each is from the record; the words are his to change.
+- **Not changed:** H-1 v130 stays as committed; nothing of the reviewer's is touched.
+- **Next:** slice 4 of the build, the loader of the reports, after its reading.
+- Next numbers: EX_334 (Claude's); entry 1425; RAT-194; task T053.

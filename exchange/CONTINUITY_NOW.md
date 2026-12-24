@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 10:27 (entries 1116 to 1423: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 10:31 (entries 1116 to 1424: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -153,8 +153,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v130 is in
-  force (entry 1415).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v131 is in
+  force (entry 1424).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -320,12 +320,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v130** (H-1 v129 with section 6ZF and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1415):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v130.md`
-  (SHA-256 `e5f1952cb175d2212d66f06c4e4060fda53099f8a0c13a492f0c6d04fa522122`) and its blurb beside it
-  (SHA-256 `8ba15fe8e20cdc6198732fa40486c15d4bce377e7309e29722bd5c4ded1b8d67`).
-  H-1 v129 (entry 1412) and earlier are history.
+- **For Claude: H-1 v131** (H-1 v130 with section 6ZG and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1424):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v131.md`
+  (SHA-256 `ef981d63a2a892bc578b4d8fed48f6d82ecec44047784c577e898578aab3ce26`) and its blurb beside it
+  (SHA-256 `9904f954730f4639907b90bbdc84eb7ae1cbbb1eee28276bdaa39b1fcb486ed5`).
+  H-1 v130 (entry 1415) and earlier are history.
 - **For the reviewer: H-2 v139, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1410; commits `ab83c2ae`, `3e988f5d`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v139_20261224.md`
@@ -364,4 +364,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1424; RAT-194; task T053. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1425; RAT-194; task T053. The decision log's last entry is the authority.
