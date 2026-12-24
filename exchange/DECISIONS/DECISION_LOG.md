@@ -30983,3 +30983,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `DB_PYTHON.bat` and the helper, the examples), after its reading: paper A section 8 and paper B sections 4, 5
   and 11 again, with the settings, lock and backup provisions.
 - Next numbers: EX_334 (Claude's); entry 1427; RAT-194; task T053.
+
+## 1427. Handover: H-1 v132 written, at the end of slice 4 (24 Dec 2026)
+
+- **Why now:** slice 4 is whole, an hour and a quarter after H-1 v131, whose blurb says that slice 4 is next. This
+  chat has built a great deal in one sitting; a chat taking over must find the state as it is, and the note for
+  the reviewer on slices 3 and 4 must not be overlooked.
+- **H-1 v132:** v131 with a new section 6ZH (entries 1425 to 1427: slice 4 as built, file by file; what running it
+  showed; the note for the reviewer, waiting to be relayed; the interim states as they are now; what slice 5 needs)
+  and its stale lines put right: section 0 (item 11), section 6ZG (its "next", its interim states and the views'
+  types marked as history or done), sections 7, 8 and 9. Built from v131 by named replacements, each found exactly
+  once, every check before any write: `exchange/CLAUDE_WEB_TOOLS/h1v132/make_h1_v132.py`. Ratified as committed
+  under RAT-153.
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v132.md`,
+    SHA-256 `2ed9164c1c8f1ca5063b8d09c179212640d19c5da1e6c47651bcab532a5fbd9d`;
+  - its blurb beside it, SHA-256 `2feb15d6ecc46b3fefd04745dc0dbe27d8888d38477c0037939415d41616d310`.
+- **For the owner to look at in the blurb, since it speaks in his voice:** beyond what entry 1424 listed, it now
+  says that slices 1 to 4 are built, that slice 5 is next, and that a note for the reviewer on slices 3 and 4 is
+  written, with "ask me whether I have relayed it". The words are his to change.
+- **Not changed:** H-1 v131 stays as committed; nothing of the reviewer's is touched.
+- **Next:** slice 5 of the build, working in the database, after its reading.
+- Next numbers: EX_334 (Claude's); entry 1428; RAT-194; task T053.
