@@ -31189,3 +31189,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Next:** slice 7, the documents: the guide `DB_README.md`, the field reports and diagrams, the manual's lines, the
   rulebook's next version and the file-form amendment (both for the owner's ratification), DEV's ignore lines.
 - Next numbers: EX_334 (Claude's); entry 1434; RAT-195; task T053.
+
+## 1434. Handover: H-1 v134 written, at the end of slice 6 (24 Dec 2026)
+
+- **Why now:** slice 6 changes the installer, two rounds of the reviewer's reading are answered, and a chat that took
+  over must know both, and what slice 7 owes.
+- **H-1 v134:** v133 with a new section 6ZJ (entries 1431 to 1434) and its stale lines put right: sections 0 (item 11),
+  1 (the reviewer's handover, H-2 v140), 6ZI (its "next" is history), 7, 8 and 9. Built from v133 by named
+  replacements, each found exactly once, every check before any write:
+  `exchange/CLAUDE_WEB_TOOLS/h1v134/make_h1_v134.py`. Ratified as committed under RAT-153.
+  - `doc/HANDOVER/Claude_Primary_Handover_H1_v134.md`,
+    SHA-256 `3adc2d7270c8ea4a6f02738dd953400b7cda6d6dd9f3f993051294ae85ff2d81`;
+  - its blurb beside it, SHA-256 `84600eb2a0f2412abff753670f9144fc73a1689ee762f04eb13c8f7fd0ead96c`.
+- **For the owner to look at in the blurb, since it speaks in his voice:** that slices 1 to 6 are built and slice 7 is
+  next; that INFRA is due before his next release; that a note on slice 6 is written for the reviewer.
+- **Not changed:** H-1 v133 stays as committed; nothing of the reviewer's is touched.
+- **Next:** slice 7 of the build, the documents.
+- Next numbers: EX_334 (Claude's); entry 1435; RAT-195; task T053.
