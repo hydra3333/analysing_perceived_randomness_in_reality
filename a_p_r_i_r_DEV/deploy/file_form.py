@@ -60,6 +60,7 @@ FORM_BY_SUFFIX = {
     '.gif': BINARY,
     '.ico': BINARY,
     '.pyc': BINARY,     # Python's compiled files
+    '.exe': BINARY,     # SQLite's two programs shipped with the results database's software (R-052)
 }
 # The standard's table for files known by their whole name (text without an extension; flag files).
 FORM_BY_NAME = {
