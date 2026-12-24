@@ -64,6 +64,8 @@ INSERT INTO by_key VALUES ('b', 'one'), ('a', 'two');
 INSERT INTO plain VALUES ('third', 3), ('first', 1), ('second', 2);
 CREATE INDEX plain_covering ON plain (a, rowid);
 '''
+# The stamp of one more small database, in which none of his names has ever been.
+FRESH_STAMP = '20261224_101500002'
 VALUES = [None, '', 'plain', "it's; -- not a comment", 'line\r\nends\nand\ttabs\x01\x7f', 'back\\slash \\u0041', 'both \\u0041\n\\', 'a\0b',
           '\0', 'caf\u00e9 \U0001f30d \u2028', '\ufeffbegins', "NULL", '5', b'', b'\x00\xff', 0, -1, 2 ** 63 - 1, -2 ** 63, 0.1,
           -0.1, 5.0, 1e300, 5e-324, 1.7976931348623157e308, math.pi, math.inf, -math.inf, 1e16, 123456789012345680.0]
@@ -267,8 +269,20 @@ class HisOwnWork(SaveCase):
         self.assertIn('k: a FOREIGN KEY refers to fields that are unique only by a separate CREATE UNIQUE INDEX', said)
         with mock.patch.object(db_save, 'has_rows', return_value=False):
             self.assertEqual(self.save('MINE', self.db / 'parent.sql')[0], DONE)
-        code, said = self.load(self.db / 'parent.sql', self.newer)
-        self.assertNotEqual(code, DONE, 'what the refusal spares him')
+        # What the refusal spares him, shown on a build that has never had these names, so that nothing else can stop it.
+        fresh = small_database(self.db, last_draw=LAST_DRAW + 1, stamp=FRESH_STAMP)
+        before, text = everything_in(fresh), (self.db / 'parent.sql').read_bytes().decode('utf-8')
+        code, said = self.load(self.db / 'parent.sql', fresh)
+        self.assertEqual(code, FAILED, said)
+        self.assertRegex(' '.join(said.split()), r'statement \d+ \(line \d+: "INSERT INTO "p".*foreign key mismatch - "k" referencing "p"')
+        self.assertEqual(everything_in(fresh), before, 'and nothing of the file was kept')
+        index = 'CREATE UNIQUE INDEX i ON p (a);'
+        first = text.index('INSERT INTO "p"')
+        self.assertEqual((text.count(index), text.index(index) > first), (1, True))
+        control = text[:first] + index + '\r\n' + text[first:].replace(index, '')
+        (self.db / 'control.sql').write_bytes(control.encode('utf-8'))
+        code, said = self.load(self.db / 'control.sql', fresh)
+        self.assertEqual(code, DONE, 'the same file with the index first goes in: the missing index is the whole cause\n' + said)
         for wrong in ('CREATE TABLE bad (x REFERENCES draw (drw_has_drawn_results))', 'CREATE TABLE bad (x REFERENCES p (b))'):
             with sqlite3.connect(self.path) as database:
                 database.execute('DROP TABLE IF EXISTS bad')

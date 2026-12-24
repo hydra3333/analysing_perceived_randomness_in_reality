@@ -153,6 +153,12 @@ class DevsApprovalOfDb(DeliveryCase):
         self.assertTrue(any(line.startswith('NOT FLAGGED: the database software: DB_INSTALL_PROJECT.ini, line 6, '
                                             '"not_there.bat"') for line in said), said)
         self.assertEqual(self.bytes_of(dev, FLAG), flag)
+        (dev / 'DB' / FLAG).unlink()
+        self.put(dev, PROJECT_LIST, f'[Files]\nDB_BUILD.bat\n{PROJECT_LIST}\nsystem/db_build.py\n')
+        said = []
+        self.assertEqual(dev_tools.make_installable(settings.read_settings(dev), ['DB'], MOMENT, say=said.append), 1)
+        self.assertTrue(any(f'it does not name "{FLAG}"' in line for line in said), said)
+        self.assertFalse((dev / 'DB' / FLAG).exists(), 'no flag is written where it would not travel')
 
 
 class WhatAReleaseCarriesOfDb(DeliveryCase):
@@ -213,6 +219,8 @@ class WhatAReleaseCarriesOfDb(DeliveryCase):
                 (OWNER_LIST, '[Folders]\nempty\ngone\n', f'{OWNER_LIST}, line 3, "gone": no such folder'),
                 (OWNER_LIST, b'[Files]\n\xff\xfe\n', f'{OWNER_LIST}: it cannot be read as UTF-8'),
                 (PROJECT_LIST, '[Files]\nDB_BUILD.bat\ngone.bat\n', f'{PROJECT_LIST}, line 3, "gone.bat": no such'),
+                (PROJECT_LIST, '[Folders]\nsystem\n[Files]\nDB_BUILD.bat\n', f'it does not name "{PROJECT_LIST}"'),
+                (PROJECT_LIST, f'[Files]\nDB_BUILD.bat\n{PROJECT_LIST}\nsystem/db_build.py\n', f'it does not name "{FLAG}"'),
                 (PROJECT_LIST, None, f'{PROJECT_LIST}: the list is not in')):
             with self.subTest(list=name, words=words):
                 (dev / 'DB' / name).unlink(missing_ok=True)
@@ -270,7 +278,7 @@ class WhatAReleaseCarriesOfDb(DeliveryCase):
         refused('DEV\'s approval of the DB software (system/I_AM_INSTALLABLE) does not vouch')
         for change in (lambda part: part.pop('owner'), lambda part: part.update(more=1),
                        lambda part: part['owner'].update(files=['mine.sql']),
-                       lambda part: part['project'].update(files={}),
+                       lambda part: part['project'].update(files={}), lambda part: part['project']['files'].pop(FLAG),
                        lambda part: part['owner']['files'].update({'SYSTEM/DB_build.py': 'a' * 64}),
                        lambda part: part['owner']['files'].update({'../src/toy_engine.py': 'a' * 64}),
                        lambda part: part['owner']['files'].update({'x.sql': 'short'})):
@@ -487,6 +495,105 @@ class InstallingDbFiles(DeliveryCase):
         (dev / 'DB' / FLAG).unlink()
         self.install(self.next_release(dev), folder)        # nothing arrives; the record still becomes a sound one
         self.assertEqual(self.named(folder), (None, []))
+
+    def test_a_record_in_doubt_removes_only_a_file_that_is_byte_for_byte_the_one_it_gives(self):
+        dev = self.dev()
+        for name in ('system/old.sql', 'system/older.sql', 'moving.sql'):
+            self.put(dev, name, f'the project\'s {name}\r\n')
+        listed = self.bytes_of(dev, PROJECT_LIST)
+        (dev / 'DB' / PROJECT_LIST).write_bytes(listed + b'moving.sql\r\n')
+        self.approve(dev)
+        first = self.next_release(dev)
+        damaged, taken = (self.established(first, name=name) for name in ('damaged', 'taken'))
+        # One tree's record is damaged: a name in it has become that of an unlisted file of the owner's.
+        good = (damaged / layout.DB_RECORD).read_bytes()
+        self.write_raw(damaged, good.replace(b'system/old.sql', b'system/his.sql'))
+        self.put(damaged, 'system/his.sql', 'his own work\n')
+        # In the other a path really passed to him, and he has edited one of the two files that are to go.
+        (dev / 'DB' / PROJECT_LIST).write_bytes(listed)
+        self.his_list(dev, 'moving.sql')
+        self.install(self.next_release(dev), taken)
+        self.put(taken, 'system/older.sql', 'edited here\n')
+        for name in ('system/old.sql', 'system/older.sql'):
+            (dev / 'DB' / name).unlink()
+        self.approve(dev)
+        release = self.next_release(dev)
+        said = self.install(release, damaged)
+        self.assertIn('    left alone: system/his.sql (no longer supplied, and the file there is not the one', said)
+        self.assertEqual(self.bytes_of(damaged, 'system/his.sql'), b'his own work\n')
+        self.assertTrue((damaged / 'DB/system/old.sql').is_file(), 'no record names it now')
+        self.assertFalse((damaged / 'DB/system/older.sql').exists(), 'the very file the record gives')
+        said = self.install(release, taken)
+        self.assertIn('    remove: system/old.sql (the project no longer supplies it)', said)
+        self.assertIn('    left alone: system/older.sql (no longer supplied, and the file there is not the one', said)
+        self.assertEqual(((taken / 'DB/system/old.sql').exists(), self.bytes_of(taken, 'system/older.sql')),
+                         (False, b'edited here\n'))
+        for folder in (damaged, taken):
+            self.assertEqual(self.named(folder), (PROJECT_SET, ['moving.sql']))
+            db_software.installed(folder)
+            self.assertNotIn('left alone', self.install(release, folder), 'the file is a local one from then on')
+
+    def test_a_file_of_his_that_needs_the_place_of_a_project_file_that_is_gone_leaves_a_record_that_reads_back(self):
+        for theirs, his in (('x.sql', 'x.sql/note.sql'), ('x.sql/note.sql', 'x.sql')):
+            with self.subTest(theirs=theirs):
+                word = theirs.count('/')
+                dev = self.dev(name=f'work_{word}')
+                self.put(dev, theirs, 'the project\'s\r\n')
+                listed = self.bytes_of(dev, PROJECT_LIST)
+                (dev / 'DB' / PROJECT_LIST).write_bytes(listed + theirs.encode() + b'\r\n')
+                self.approve(dev)
+                first = self.next_release(dev)
+                gone, there = (self.established(first, name=f'{name}_{word}') for name in ('gone', 'there'))
+                approved = self.record(gone)['project']['fingerprint']
+                for tree in (dev, gone):
+                    (tree / 'DB' / theirs).unlink()
+                    if word:
+                        (tree / 'DB' / theirs).parent.rmdir()
+                (dev / 'DB' / PROJECT_LIST).write_bytes(listed)
+                self.put(dev, his)
+                self.put(dev, 'other.sql')
+                self.his_list(dev, his, 'other.sql')
+                release, before = self.next_release(dev), self.db(there)
+                self.assert_refused(self.receive(release, there), 'where a folder must be' if not word else 'is a folder, and')
+                self.assertEqual(self.db(there), before, 'what really lies in the way still refuses')
+                said = self.install(release, gone)
+                self.assertIn(f'    {theirs}: no longer named as the project\'s (it is not there', said)
+                self.assertEqual(said.count(BOX), 4)
+                self.assertIn('NO LONGER THE APPROVED SET', said)
+                self.assertEqual(self.named(gone), (PROJECT_SET, sorted([his, 'other.sql'])), 'it reads back')
+                self.assertEqual(self.record(gone)['project']['fingerprint'], approved)
+                self.assertNotIn(BOX, self.install(release, gone))
+                self.approve(dev)
+                self.assertNotIn(BOX, self.install(self.next_release(dev), gone))
+                db_software.installed(gone)
+
+    def test_a_record_that_would_not_read_back_is_never_written(self):
+        dev = self.dev()
+        self.put(dev, 'x.sql/note.sql')
+        self.approve(dev)
+        folder = self.established(self.next_release(dev))
+        with open(folder / layout.DB_RECORD, 'rb') as file:
+            good = file.read()
+        self.write_raw(folder, good.replace(b'"DB_BUILD.bat"', b'"x.sql"'))
+        self.his_list(dev, 'x.sql/note.sql')
+        (dev / 'DB' / FLAG).unlink()
+        before = (self.db(folder), (folder / layout.DB_RECORD).read_bytes())
+        with mock.patch.object(db_delivery, 'meet', lambda one, other: False):
+            self.assert_refused(self.receive(self.next_release(dev), folder), 'the record this tree would then have is not sound')
+        self.assertEqual((self.db(folder), (folder / layout.DB_RECORD).read_bytes()), before)
+
+    def test_an_install_that_takes_the_db_software_back_to_an_older_release_says_so_and_a_later_one_does_not(self):
+        dev = self.dev()
+        first = self.next_release(dev)
+        self.approve(dev)
+        middle, last = self.next_release(dev), self.next_release(dev)
+        folder = self.established(last)
+        self.install(first, folder, '--older')                  # the main software goes back; the DB software stays
+        self.assertEqual(self.record(folder)['project']['release']['name'], last.name)
+        words = f'this tree\'s DB software is of a later release ({last.name}): it goes back to that of {middle.name}'
+        self.assertIn(words, self.install(middle, folder))
+        self.assertNotIn('goes back to that of', self.install(last, folder))
+        self.assertNotIn('goes back to that of', self.install(last, folder))
 
     def test_a_folder_in_a_files_way_a_file_in_a_folders_and_a_link_are_refused_at_the_plan(self):
         dev = self.dev()
@@ -712,6 +819,34 @@ class CopyingDbFiles(DeliveryCase):
         self.copied(self.zipped(prod), qa)
         self.assertEqual(self.named(qa), (PROJECT_SET, []), 'a copy that skips every file brings the section up to date')
 
+    def copy_over_a_lost_project_file(self, theirs: str, his: str) -> None:
+        """Copy a PROD that holds his file into a QA whose project file is gone and lay where his needs a place."""
+        dev = self.dev()
+        self.put(dev, theirs, 'the project\'s\r\n')
+        with open(dev / 'DB' / PROJECT_LIST, 'ab') as file:
+            file.write(theirs.encode() + b'\r\n')
+        self.approve(dev)
+        qa = self.established(self.next_release(dev))
+        (qa / 'DB' / theirs).unlink()
+        if '/' in theirs:
+            (qa / 'DB' / theirs).parent.rmdir()
+        other = self.dev(name='other')                          # a DEV whose release carries his files alone
+        for name in (his, 'other.sql'):
+            self.put(other, name)
+        self.his_list(other, his, 'other.sql')
+        said = self.copied(self.zipped(self.a_prod(other)), qa)
+        self.assertIn(f'    {theirs}: no longer named as the project\'s', said)
+        self.assertEqual(self.named(qa), (PROJECT_SET, sorted([his, 'other.sql'])))
+        delivery = db_delivery.delivery_of_backup(qa, 'a backup of it')
+        self.assertEqual((delivery.project, delivery.withheld, sorted(delivery.owner['files'])),
+                         (None, True, sorted([his, 'other.sql'])), 'his files go onward; the broken set does not')
+
+    def test_a_copy_whose_file_of_his_needs_a_folder_where_a_lost_project_file_was_reads_back_and_goes_onward(self):
+        self.copy_over_a_lost_project_file('x.sql', 'x.sql/note.sql')
+
+    def test_a_copy_whose_file_of_his_takes_the_name_of_a_lost_project_folder_reads_back_and_goes_onward(self):
+        self.copy_over_a_lost_project_file('x.sql/note.sql', 'x.sql')
+
     def test_a_skipped_path_that_was_the_projects_here_is_left_alone_and_named_by_neither_and_goes_no_further(self):
         dev = self.dev()
         listed = self.bytes_of(dev, PROJECT_LIST)
@@ -767,8 +902,9 @@ class CopyingDbFiles(DeliveryCase):
         passed_to_him()
         said = self.copied(self.zipped(prod), qa, 'software', '--older')
         flat = ' '.join(said.split())
-        self.assertIn('the set its record names is itself incomplete', flat)
-        self.assertIn('1 file of the project\'s approved DB set in this tree passed to the owner: system/db_build.py', flat)
+        self.assertIn('the set its record names is not the approved one: a path of it has passed', flat)
+        self.assertIn('1 file of the project\'s approved DB set in this tree passed, or gave way, to the owner\'s: '
+                      'system/db_build.py', flat)
         self.assertEqual(said.count(BOX), 4, 'both reasons in the one box, in the plan and at the end')
         self.assertEqual(self.bytes_of(qa, 'system/db_build.py'), whole)
         self.assertIn('system/db_build.py', self.named(qa)[1])
@@ -786,7 +922,7 @@ class CopyingDbFiles(DeliveryCase):
         (prod / layout.DB_RECORD).unlink()
         zip_path = self.zipped(prod)
         said = self.copied(zip_path, empty)
-        self.assertIn('DB: this backup holds no record of DB software', said)
+        self.assertIn('DB: no record of DB software was found in this backup', said)
         self.assertIn('Make_Installable.bat DB, then Make_Release.bat', said)
         self.assertNotIn(BOX, said)
         self.assertFalse((empty / layout.DB_RECORD).exists() or (empty / 'DB').exists())
@@ -863,6 +999,11 @@ class WhatTheTwoSidesShare(DeliveryCase):
         for written in ('x.sql', 'a/b/c.d.sql', 'tools of mine/x', '.gitignore', 'd\u00e9j\u00e0.sql'):
             self.assertEqual((db_delivery.name_problem(written), db_lists.entry_path(written)), (None, (written, None)))
 
+    def test_two_paths_meet_when_they_cannot_both_be_files(self):
+        found = {(one, other): db_delivery.meet(one, other) for one, other in (
+            ('a', 'a'), ('a', 'a/b'), ('a/b/c', 'a'), ('a', 'ab'), ('a/b', 'a/c'), ('a.sql', 'a'))}
+        self.assertEqual(list(found.values()), [True, True, True, False, False, False])
+
     def test_a_record_is_read_whole_or_not_at_all(self):
         release = {'name': 'R', 'time': 'T'}
         digest = 'a' * 64
@@ -881,6 +1022,14 @@ class WhatTheTwoSidesShare(DeliveryCase):
             db_delivery.write_record(self.root, bad)
             record, why = db_delivery.read_record(self.root)
             self.assertEqual((record, bool(why)), (None, True), bad)
+        db_delivery.write_record(self.root, good)
+        text = (self.root / layout.DB_RECORD).read_bytes()
+        for once, twice in ((b' "owner": {', b' "owner": {}, "owner": {'),
+                            (b'"x.py":', b'"x.py": "' + b'b' * 64 + b'", "x.py":')):
+            self.assertEqual(text.count(once), 1)
+            self.write_raw(self.root, text.replace(once, twice))
+            record, why = db_delivery.read_record(self.root)
+            self.assertEqual((record, why), (None, 'ValueError: it gives one name twice'))
 
 
 class TheRealDatabaseSoftwareDelivered(DeliveryCase):

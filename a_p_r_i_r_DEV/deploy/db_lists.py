@@ -34,6 +34,9 @@ DB_FOLDER = 'DB'
 # The two lists, directly in that folder. The project's is part of DB's approval and travels; the owner's stays.
 PROJECT_LIST = 'DB_INSTALL_PROJECT.ini'
 OWNER_LIST = 'DB_INSTALL_OWNER.ini'
+# What the project's list must cover, or its approval would not travel with it: the list itself, and the place of the
+# approval's flag (installer/layout.py's DB_FLAG, which a test holds equal; it need not be there before the first).
+ALWAYS_THE_PROJECTS = (PROJECT_LIST, 'system/I_AM_INSTALLABLE')
 # The two sections a list may have, as written between square brackets; compared without regard to case.
 FOLDERS_SECTION = 'Folders'
 FILES_SECTION = 'Files'
@@ -276,16 +279,21 @@ def read_list(db_folder: Path, list_name: str) -> Reading:
         return Reading(list_name, True, (), (), (_fault(list_name, None, None, 'it holds a NUL or begins with the '
                                                         'UTF-8 signature, which no project text file may'),))
     entries, faults = parse_list(text.removeprefix(SIGNATURE), list_name)
-    files, taken = [], set()
+    if not mine:
+        faults += [_fault(list_name, None, None, f'it does not name "{path}", by itself or by its folder, and the '
+                                                 f'approval of the project\'s files goes with that file')
+                   for path in ALWAYS_THE_PROJECTS if not any(_covers(entry, path) for entry in entries)]
+    files, taken = [], {}
     for entry in entries:
         found, why = files_of_entry(db_folder, entry)
+        for path in found or []:
+            other = taken.setdefault(path.lower(), path)
+            if other == path:
+                files += [] if path in files else [path]
+            elif not os.path.samefile(db_folder / other, db_folder / path):
+                why = f'it brings "{path}" beside "{other}", and Windows cannot hold two names that differ only in case'
         if why:
             faults.append(_fault(list_name, entry.line_number, entry.written, why))
-            continue
-        for path in found:
-            if path.lower() not in taken:
-                taken.add(path.lower())
-                files.append(path)
     if faults:
         return Reading(list_name, True, tuple(entries), (), tuple(faults))
     return Reading(list_name, True, tuple(entries), tuple(sorted(files, key=lambda path: (path.lower(), path))), ())

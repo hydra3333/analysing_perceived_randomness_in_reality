@@ -98,6 +98,12 @@ FAULTS = [
       '            kind = FILE\n'
       '        if False:\n'
       "            faults.append(_fault(list_name, line_number, written, f'it stands"),
+    ('the list need not name itself', "ALWAYS_THE_PROJECTS = (PROJECT_LIST, ", 'ALWAYS_THE_PROJECTS = ('),
+    ('the list need not cover the flag', ", 'system/I_AM_INSTALLABLE')", ',)'),
+    ("the owner's list must cover them too", '    if not mine:\n        faults +=', '    if True:\n        faults +='),
+    ('two names that differ in case are one file', '            elif not os.path.samefile(db_folder / other, db_folder / path):',
+     '            elif False:'),
+    ('a file named twice is in the set twice', 'files += [] if path in files else [path]', 'files += [path]'),
     ('a fault does not say what to do',
      "    return f'{where}: {why}. {WHAT_TO_DO}'",
      "    return f'{where}: {why}.'"),

@@ -27,6 +27,7 @@ import db_lists                                             # noqa: E402  (after
 import file_form                                            # noqa: E402
 
 PROJECT, OWNER = db_lists.PROJECT_LIST, db_lists.OWNER_LIST
+DB_FLAG = 'system/I_AM_INSTALLABLE'
 # A project's list like the design's own example, and the files it names, from the DB folder.
 PROJECT_TEXT = '[Folders]\nsystem\nexamples\n\n[Files]\nDB_BUILD.bat\nDB_README.md\nDB_INSTALL_PROJECT.ini\n'
 PROJECT_FILES = ('DB_BUILD.bat', 'DB_README.md', 'system/loader.py', 'system/archive/definition_POWERBALL_v0003.sql',
@@ -266,21 +267,54 @@ class TheTwoListsApart(InventedTree):
         self.assertFalse(set(owner.files) & set(project.files))
 
     def test_his_folder_that_holds_a_file_of_the_projects_is_an_overlap(self):
-        self.put('shared/theirs.sql', 'shared/mine.sql')
-        self.write_list(PROJECT, '[Files]\nshared/theirs.sql\n')
+        self.put(*PROJECT_FILES, 'shared/theirs.sql', 'shared/mine.sql')
+        self.write_list(PROJECT, PROJECT_TEXT + 'shared/theirs.sql\n')
         self.write_list(OWNER, '[Folders]\nshared\n')
         project, owner = db_lists.read_both(self.tree)
-        self.assertEqual(project.files, ('shared/theirs.sql',))
+        self.assertEqual(([path for path in project.files if path.startswith('shared')], project.faults),
+                         (['shared/theirs.sql'], ()))
         self.assertIn('lies inside or holds', owner.faults[0])
 
     def test_an_overlap_does_not_hide_a_fault_of_the_projects_own_list(self):
-        self.put('q.sql')
-        self.write_list(PROJECT, '[Files]\nq.sql\nnot_there.bat\n')
+        self.put(*PROJECT_FILES, 'q.sql')
+        self.write_list(PROJECT, PROJECT_TEXT + 'q.sql\nnot_there.bat\n')
         self.write_list(OWNER, '[Files]\nq.sql\n')
         project, owner = db_lists.read_both(self.tree)
         self.assertEqual(len(project.faults), 1)
         self.assertIn('no such file', project.faults[0])
         self.assertEqual(len(owner.faults), 1, 'the overlap is still found among the entries that could be read')
+
+
+    def test_the_projects_list_must_cover_itself_and_the_place_of_its_approval_and_the_owners_need_not(self):
+        self.assertEqual(db_lists.ALWAYS_THE_PROJECTS, (PROJECT, DB_FLAG))
+        self.put(*PROJECT_FILES)
+        self.write_list(PROJECT, PROJECT_TEXT)
+        self.assertFalse((self.db / DB_FLAG).exists(), 'before the first approval there is no flag, and that is no fault')
+        self.assertEqual(db_lists.read_list(self.db, PROJECT).faults, ())
+        for text, lacking in ((PROJECT_TEXT.replace(f'{PROJECT}\n', ''), [PROJECT]),
+                              (PROJECT_TEXT.replace('[Folders]\nsystem\n', '[Folders]\n'), [DB_FLAG]),
+                              ('[Files]\nDB_BUILD.bat\n', [PROJECT, DB_FLAG])):
+            self.write_list(PROJECT, text)
+            reading = db_lists.read_list(self.db, PROJECT)
+            self.assertEqual(reading.files, ())
+            self.assertEqual([path for path in (PROJECT, DB_FLAG) if any(
+                f'it does not name "{path}"' in fault for fault in reading.faults)], lacking, text)
+            self.assertEqual(len(reading.faults), len(lacking))
+        self.put('q.sql')
+        self.write_list(OWNER, '[Files]\nq.sql\n')
+        self.assertEqual(db_lists.read_list(self.db, OWNER).faults, ())
+
+    def test_two_files_whose_names_differ_only_in_case_are_a_fault_and_one_file_named_twice_is_not(self):
+        self.put('kit/one.sql')
+        self.write_list(OWNER, '[Folders]\nkit\n[Files]\nkit/one.sql\n')
+        self.assertEqual(db_lists.read_list(self.db, OWNER).files, ('kit/one.sql',))
+        self.put('kit/ONE.sql')
+        if len(list((self.db / 'kit').iterdir())) == 1:
+            self.skipTest('this disk does not tell the two names apart, so there can be no two')
+        self.write_list(OWNER, '[Folders]\nkit\n')
+        reading = db_lists.read_list(self.db, OWNER)
+        self.assertEqual((len(reading.faults), reading.files), (1, ()))
+        self.assertIn('Windows cannot hold two names that differ only in case', reading.faults[0])
 
 
 class TheReadersOwnForm(unittest.TestCase):

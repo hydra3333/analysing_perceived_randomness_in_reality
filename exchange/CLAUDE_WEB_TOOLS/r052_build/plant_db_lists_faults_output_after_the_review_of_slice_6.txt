@@ -1,0 +1,28 @@
+  caught  a folder that cannot be listed is left out without a word
+  caught  a file that cannot be looked at is passed over
+  caught  a list that cannot be looked at is read as absent
+  caught  a folder in a list's place is read as a list
+  caught  a link in a list's place is followed
+  caught  a database under a listed folder is carried
+  caught  an entry may climb out of the DB folder
+  caught  a wildcard is allowed
+  caught  an absolute path is allowed
+  caught  the owner's list overlapping the project's is not noticed
+  caught  an overlap with a folder of the project's is not noticed
+  caught  the project's list absent is read as a selection of none
+  caught  an entry again in another case is accepted
+  caught  an entry through a link is followed
+  caught  a link inside a listed folder is followed
+  caught  a list at fault still resolves its sound entries
+  caught  the project's list may begin with the signature
+  caught  a named file that is not there is accepted
+  caught  a named folder that is not there is accepted
+  caught  a line under no section is taken as a file
+  caught  the list need not name itself
+  caught  the list need not cover the flag
+  caught  the owner's list must cover them too
+  caught  two names that differ in case are one file
+  caught  a file named twice is in the set twice
+  caught  a fault does not say what to do
+  the reader as it is: OK (Ran 24 tests in 0.054s)
+PLANTED FAULTS - END - every fault caught
