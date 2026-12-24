@@ -27,7 +27,8 @@ BUILD, WRITER, SOFTWARE, FIT = (f'DB/system/db_{name}.py' for name in ('build', 
 # Each planted fault: what it breaks, the module, the module's own words (written once in it), what they become.
 FAULTS = [
     ("a file another made at the last moment is cleaned up as this build's own", 'DB/system/db_build.py',
-     '                working = None\n                raise Failed', '                raise Failed'),
+     "            try:\n                db_writer.claim(wanted)\n",
+     "            working = wanted\n            try:\n                db_writer.claim(wanted)\n"),
     ("a bad file's neighbours go with it", 'DB/system/db_build.py',
      '                examined[draw, kind] = (False, None, fault)\n                continue',
      '                examined[draw, kind] = (False, None, fault)\n                break'),
@@ -250,7 +251,8 @@ def main() -> int:
         if code != 0:
             print('PLANTED FAULTS - END - STOP: the tests do not pass before any fault is planted')
             return 1
-        for words, module, old, new in FAULTS:
+        only = sys.argv[1:] or ['']     # with words, only the faults whose own words hold one of them
+        for words, module, old, new in [fault for fault in FAULTS if any(word in fault[0] for word in only)]:
             path = tree / module
             kept = path.read_bytes()
             text = kept.decode('utf-8').replace('\r\n', '\n')

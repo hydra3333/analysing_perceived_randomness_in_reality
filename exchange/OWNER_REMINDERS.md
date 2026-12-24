@@ -1313,8 +1313,9 @@ definitions and the check queries, built (entries 1418 and 1419); slice 3, the l
 (entries 1420 to 1423: `DB_BUILD.bat` makes a database of a game from a tree's stored science; tested in the
 cloud only); slice 4, the loader of the reports, built (entries 1425 and 1426; cloud only); slice 5, working
 in the database, built (entry 1429; cloud only); the reviewer's ten findings on slices 2 to 5 corrected (entry
-1431); slice 6, the delivery, is next, and the owner is told before its
-installer commit. No install, release, trial or run in a tree is authorised.** Status: OPEN.
+1431); and its recheck's
+(entry 1432); slice 6, the delivery, built (entry 1433; cloud only; once pulled, `Make_Installable.bat INFRA` is due
+before the next release); slice 7, the documents, is next. No install, release, trial or run in a tree is authorised.** Status: OPEN.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.
 

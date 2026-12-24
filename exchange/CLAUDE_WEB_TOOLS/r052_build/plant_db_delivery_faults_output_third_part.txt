@@ -1,0 +1,6 @@
+  the copy as it is: OK
+  caught  the DB plan is not looked at again under the lock
+              by test_a_db_folder_that_changes_between_the_plan_and_the_lock_is_refused
+  caught  the plan of a copy is not compared under the lock
+              by test_a_db_that_changes_between_the_plan_of_a_copy_and_the_lock_is_refused
+PLANTED FAULTS - END - 2 of 2 caught

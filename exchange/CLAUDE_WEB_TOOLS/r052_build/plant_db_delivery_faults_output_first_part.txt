@@ -1,0 +1,147 @@
+  the copy as it is: OK
+  caught  the flag is in its own fingerprint
+              by test_a_db_folder_that_changes_between_the_plan_and_the_lock_is_refused
+              by test_a_file_of_his_that_the_backup_lacks_is_skipped_the_others_go_and_the_box_says_so_twice
+              by test_a_folder_in_a_files_way_a_file_in_a_folders_and_a_link_are_refused_at_the_plan
+              by test_a_fresh_tree_holds_nothing_of_db_at_its_pause_and_both_sets_after_stage_two
+              by test_a_missing_or_damaged_record_stops_nothing_removes_nothing_and_is_written_afresh
+              by test_a_path_passed_to_him_with_no_project_set_is_his_the_set_is_broken_and_a_project_set_puts_it_right
+              by test_a_path_passed_to_the_project_is_the_projects_and_his_and_the_projects_change_places_in_one_release
+              by test_a_project_file_goes_only_when_the_record_names_it_and_a_project_set_arrives_without_it
+              by test_a_qa_builds_with_the_installed_set_refuses_once_it_is_broken_and_builds_again_once_put_right
+              by test_a_selection_of_none_travels_and_the_databases_of_the_tree_stay
+              by test_a_skipped_path_that_was_the_projects_here_is_left_alone_and_named_by_neither_and_goes_no_further
+              by test_a_tree_without_the_facility_first_receives_it_and_a_repeat_changes_nothing
+              by test_an_install_stopped_between_its_files_and_its_record_is_finished_by_the_same_command
+              by test_an_older_db_software_needs_the_owners_word_even_under_a_newer_main_software
+              by test_both_sets_go_by_the_lists_as_the_files_stand_and_never_a_database_or_a_cache
+              by test_data_touches_nothing_of_db_and_both_brings_it_into_an_empty_prod
+              by test_his_files_off_the_list_stay_unlisted_ones_and_databases_are_never_touched_and_listed_again_replace
+              by test_software_carries_both_sets_as_the_record_names_them_with_the_delivered_bytes_and_the_backups_name
+              by test_the_backup_comes_before_any_change_and_the_check_of_the_files_before_the_record
+              by test_the_projects_set_changed_missing_or_incomplete_in_the_backup_is_not_carried_and_the_tree_keeps_its
+              by test_the_record_and_the_flag_have_one_name_and_a_set_one_fingerprint_on_every_side
+              by test_the_releases_own_check_refuses_db_files_that_are_not_its_lists_or_not_approved
+              by test_the_two_approvals_do_not_disturb_one_another
+              by test_whatever_lies_at_an_arriving_path_is_replaced_and_marked_and_is_in_the_backup
+  caught  a changed DB file passes the release's check
+              by test_the_releases_own_check_refuses_db_files_that_are_not_its_lists_or_not_approved
+  caught  the set's fingerprint is not checked
+              by test_the_releases_own_check_refuses_db_files_that_are_not_its_lists_or_not_approved
+  caught  the approval is not checked in the release
+              by test_the_releases_own_check_refuses_db_files_that_are_not_its_lists_or_not_approved
+  caught  the two sets may name one path
+              by test_the_releases_own_check_refuses_db_files_that_are_not_its_lists_or_not_approved
+  caught  a file no record names is not replaced
+              by test_a_missing_or_damaged_record_stops_nothing_removes_nothing_and_is_written_afresh
+              by test_his_files_off_the_list_stay_unlisted_ones_and_databases_are_never_touched_and_listed_again_replace
+              by test_whatever_lies_at_an_arriving_path_is_replaced_and_marked_and_is_in_the_backup
+  caught  an unnamed file is replaced without a mark
+              by test_his_files_off_the_list_stay_unlisted_ones_and_databases_are_never_touched_and_listed_again_replace
+              by test_whatever_lies_at_an_arriving_path_is_replaced_and_marked_and_is_in_the_backup
+  caught  a local edit is replaced without a mark
+              by test_whatever_lies_at_an_arriving_path_is_replaced_and_marked_and_is_in_the_backup
+  caught  what is already there is written again
+              by test_a_tree_without_the_facility_first_receives_it_and_a_repeat_changes_nothing
+              by test_whatever_lies_at_an_arriving_path_is_replaced_and_marked_and_is_in_the_backup
+  caught  absence is read as removal
+              by test_a_project_file_goes_only_when_the_record_names_it_and_a_project_set_arrives_without_it
+              by test_an_older_db_software_needs_the_owners_word_even_under_a_newer_main_software
+              by test_the_projects_set_changed_missing_or_incomplete_in_the_backup_is_not_carried_and_the_tree_keeps_its
+  caught  a file the project no longer supplies stays
+              by test_a_project_file_goes_only_when_the_record_names_it_and_a_project_set_arrives_without_it
+  caught  a path that passed to him is removed
+              by test_a_file_of_his_that_the_backup_lacks_is_skipped_the_others_go_and_the_box_says_so_twice
+              by test_a_path_passed_to_him_with_no_project_set_is_his_the_set_is_broken_and_a_project_set_puts_it_right
+              by test_a_path_passed_to_the_project_is_the_projects_and_his_and_the_projects_change_places_in_one_release
+              by test_a_project_file_goes_only_when_the_record_names_it_and_a_project_set_arrives_without_it
+              by test_a_qa_builds_with_the_installed_set_refuses_once_it_is_broken_and_builds_again_once_put_right
+              by test_a_selection_of_none_travels_and_the_databases_of_the_tree_stay
+              by test_a_skipped_path_that_was_the_projects_here_is_left_alone_and_named_by_neither_and_goes_no_further
+              by test_a_tree_without_the_facility_first_receives_it_and_a_repeat_changes_nothing
+              by test_an_older_db_software_needs_the_owners_word_even_under_a_newer_main_software
+              by test_his_files_off_the_list_stay_unlisted_ones_and_databases_are_never_touched_and_listed_again_replace
+              by test_whatever_lies_at_an_arriving_path_is_replaced_and_marked_and_is_in_the_backup
+  caught  a skipped path is removed
+              by test_a_skipped_path_that_was_the_projects_here_is_left_alone_and_named_by_neither_and_goes_no_further
+  caught  a path stays in both sections
+              by test_a_path_passed_to_him_with_no_project_set_is_his_the_set_is_broken_and_a_project_set_puts_it_right
+              by test_an_install_stopped_between_its_files_and_its_record_is_finished_by_the_same_command
+              by test_the_projects_set_changed_missing_or_incomplete_in_the_backup_is_not_carried_and_the_tree_keeps_its
+  caught  a release without the set drops the section
+              by test_a_path_passed_to_him_with_no_project_set_is_his_the_set_is_broken_and_a_project_set_puts_it_right
+              by test_a_project_file_goes_only_when_the_record_names_it_and_a_project_set_arrives_without_it
+              by test_a_qa_builds_with_the_installed_set_refuses_once_it_is_broken_and_builds_again_once_put_right
+              by test_an_install_stopped_between_its_files_and_its_record_is_finished_by_the_same_command
+              by test_an_older_db_software_needs_the_owners_word_even_under_a_newer_main_software
+              by test_the_projects_set_changed_missing_or_incomplete_in_the_backup_is_not_carried_and_the_tree_keeps_its
+  caught  a broken set is not said
+              by test_a_path_passed_to_him_with_no_project_set_is_his_the_set_is_broken_and_a_project_set_puts_it_right
+              by test_the_projects_set_changed_missing_or_incomplete_in_the_backup_is_not_carried_and_the_tree_keeps_its
+  caught  a change of owner is not said
+              by test_a_path_passed_to_him_with_no_project_set_is_his_the_set_is_broken_and_a_project_set_puts_it_right
+              by test_a_path_passed_to_the_project_is_the_projects_and_his_and_the_projects_change_places_in_one_release
+              by test_an_install_stopped_between_its_files_and_its_record_is_finished_by_the_same_command
+  NOT CAUGHT  a change of the names alone is no work
+  caught  a name no longer sent is not said
+              by test_his_files_off_the_list_stay_unlisted_ones_and_databases_are_never_touched_and_listed_again_replace
+  caught  a damaged record is left as it is
+              by test_a_missing_or_damaged_record_stops_nothing_removes_nothing_and_is_written_afresh
+  caught  an ordinary release leaves a record
+              by test_a_backup_without_a_record_or_with_a_damaged_one_moves_nothing_of_db
+              by test_a_tree_without_the_facility_first_receives_it_and_a_repeat_changes_nothing
+              by test_data_touches_nothing_of_db_and_both_brings_it_into_an_empty_prod
+              by test_the_backup_comes_before_any_change_and_the_check_of_the_files_before_the_record
+  caught  a folder in a file's way is not seen
+              by test_a_folder_in_a_files_way_a_file_in_a_folders_and_a_link_are_refused_at_the_plan
+  caught  a link on the way is followed
+              by test_a_folder_in_a_files_way_a_file_in_a_folders_and_a_link_are_refused_at_the_plan
+  caught  a file where a folder must be is not seen
+              by test_a_folder_in_a_files_way_a_file_in_a_folders_and_a_link_are_refused_at_the_plan
+  caught  the DB files are not verified
+              by test_the_backup_comes_before_any_change_and_the_check_of_the_files_before_the_record
+  caught  a fixed temporary name is used
+              by test_a_file_is_written_through_a_fresh_name_and_a_failure_leaves_none_behind
+  caught  a failed write leaves its temporary file
+              by test_a_file_is_written_through_a_fresh_name_and_a_failure_leaves_none_behind
+  NOT CAUGHT  a path that climbs out is accepted
+  caught  a database may be named
+              by test_a_missing_or_damaged_record_stops_nothing_removes_nothing_and_is_written_afresh
+              by test_what_a_list_refuses_as_a_path_a_record_and_a_release_refuse_too
+  caught  names are compared with regard to case
+              by test_a_record_is_read_whole_or_not_at_all
+              by test_the_releases_own_check_refuses_db_files_that_are_not_its_lists_or_not_approved
+  caught  a path may be in both sections of a record
+              by test_a_record_is_read_whole_or_not_at_all
+  caught  a file may be a folder of another
+              by test_a_record_is_read_whole_or_not_at_all
+  caught  a section is not looked at
+              by test_a_record_is_read_whole_or_not_at_all
+  caught  a changed project set is carried
+              by test_the_projects_set_changed_missing_or_incomplete_in_the_backup_is_not_carried_and_the_tree_keeps_its
+  caught  a project set with a file missing is carried
+              by test_the_projects_set_changed_missing_or_incomplete_in_the_backup_is_not_carried_and_the_tree_keeps_its
+  caught  an incomplete project set is carried
+              by test_the_projects_set_changed_missing_or_incomplete_in_the_backup_is_not_carried_and_the_tree_keeps_its
+  caught  one file missing holds back all of his
+              by test_a_file_of_his_that_the_backup_lacks_is_skipped_the_others_go_and_the_box_says_so_twice
+  caught  a skipped file is still named
+              by test_a_file_of_his_that_the_backup_lacks_is_skipped_the_others_go_and_the_box_says_so_twice
+              by test_a_skipped_path_that_was_the_projects_here_is_left_alone_and_named_by_neither_and_goes_no_further
+  caught  a skipped file is not said
+              by test_a_file_of_his_that_the_backup_lacks_is_skipped_the_others_go_and_the_box_says_so_twice
+  caught  the release's digest is written against edited bytes
+              by test_software_carries_both_sets_as_the_record_names_them_with_the_delivered_bytes_and_the_backups_name
+  caught  the backup's name is not in his section
+              by test_software_carries_both_sets_as_the_record_names_them_with_the_delivered_bytes_and_the_backups_name
+  caught  the backup's name is not in the project's section
+              by test_software_carries_both_sets_as_the_record_names_them_with_the_delivered_bytes_and_the_backups_name
+  caught  an edited file is not said
+              by test_software_carries_both_sets_as_the_record_names_them_with_the_delivered_bytes_and_the_backups_name
+  caught  everything else is said to be copied when the set was left out
+              by test_the_projects_set_changed_missing_or_incomplete_in_the_backup_is_not_carried_and_the_tree_keeps_its
+  caught  a damaged record of the backup is taken for none
+              by test_a_backup_without_a_record_or_with_a_damaged_one_moves_nothing_of_db
+  caught  a backup without a record says nothing of a tree that has DB software
+              by test_a_backup_without_a_record_or_with_a_damaged_one_moves_nothing_of_db
+PLANTED FAULTS - END - 44 of 46 caught; NOT every fault was caught

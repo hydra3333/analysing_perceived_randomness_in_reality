@@ -1,0 +1,7 @@
+  the copy as it is: OK
+  caught  a file another made at the last moment is cleaned up as this build's own
+              by test_a_working_name_that_another_took_is_not_touched_and_nor_are_companions_that_lie_there
+  caught  Ctrl+C leaves a traceback and no plain word
+              by test_a_working_name_that_another_took_is_not_touched_and_nor_are_companions_that_lie_there
+              by test_an_unforeseen_fault_is_a_failed_build_said_as_what_it_is_and_ctrl_c_stops_it_cleanly
+PLANTED FAULTS - END - 2 of 2 caught

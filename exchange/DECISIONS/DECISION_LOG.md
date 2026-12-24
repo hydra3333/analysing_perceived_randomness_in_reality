@@ -31135,3 +31135,57 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The reviewer's handover in force: H-2 v140** (`9c58c64b`, `f4a99fdd`; ratified as committed under RAT-153).
 - **Next:** slice 6, the delivery, after its reading. The owner is told before its commit.
 - Next numbers: EX_334 (Claude's); entry 1432; RAT-195; task T053.
+
+## 1432. R-052 stage 4: the reviewer's recheck of R01 to R10; the two residual corrections made (24 Dec 2026)
+
+- **The recheck:** `exchange/ChatGPT_R052_Stage_4_Slices_2_to_5_Recheck_20261224.md` (`e6826075`), relayed by the owner
+  at 21:18: CONDITIONAL PASS. R01 to R03 are clear for slice 6, and nothing in it delays that commit; R06 and R07 owe a
+  small correction each before any trial; R09 a qualification. No owner decision, and no question for Fable.
+- **Corrected (code commit `3c4f55a3`):** R07, a save is noted the moment its file is in its place, so a message that
+  fails is never taken for a failed save; R06, a build cleans up a working name only once it has claimed it, and a
+  companion beside the `--save-as` name is met before anything is run; `DB_QUERY.bat`'s remarks; and a sibling found on
+  the way, `DB_SAVE`'s words after Ctrl+C.
+- **R09, where Claude's replay differs from the reviewer's reading:** an empty child table is not enough. SQLite takes
+  no row of the parent either before the index is there, because the file defers its reference checks. So `MINE`
+  carries such a reference where both tables are empty, and refuses it where either has rows. A reference with no key
+  behind it is told apart and refused in its own words.
+- **The answer:** `exchange/Claude_R052_Stage_4_Response_To_Recheck_20261224.md`, with the checks and what is carried to
+  slice 7 and to Windows. **Differences from what the owner decided or was shown:** none.
+- Next numbers: EX_334 (Claude's); entry 1433; RAT-195; task T053.
+
+## 1433. R-052 stage 4, slice 6 built: the delivery; the installer changed, and the owner told before it (24 Dec 2026)
+
+- **The owner was told before the commit** (a notification, as agreed; no answer waited for). **Code commit
+  `08fe817a`.** Once he pulls it, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and
+  running that approves the installer change. Claude advised him to leave it until slice 7 is in, unless he needs a
+  release sooner: slice 7 changes the manual, which the same approval covers.
+- **What is built, to paper B sections 3.2, 6, 7 and 9:**
+  - **`Make_Installable.bat DB`**, an approval of DB's own: neither it nor INFRA's disturbs the other. It shows what the
+    owner's own list would send, and approves nothing of his;
+  - **a release** carries the project's set if it is approved as it stands (left out and said otherwise), and the files
+    his list names, which may be none; a list at fault refuses the release. `RELEASE.json` is now of the form RELEASE-2;
+  - **an install** puts named files in place and replaces whatever lies there; removes only a file that the tree's own
+    record names as the project's and that an arriving project set no longer brings; gives each path one owner;
+    verifies; then writes `records\INSTALLED_DB.json`. A folder in a file's way refuses the plan;
+  - **a copy of software from a backup** carries what the backup's own record names, the project's set whole or not at
+    all, and says in a box, in the plan and at the end, when the tree will not be a clone.
+  - The new code is one module, `installer/db_delivery.py`. No file under `src` is changed: no forecast, score or report
+    is made again, and a test shows every fingerprint the same before and after.
+- **The reading owed before this slice is done:** S7 (v0.7 r5) and S8 whole; the entries of RAT-164 to RAT-171; the
+  requirements baseline v1.4 r1, REQ-01 to REQ-37; the manual's sections 10 and 11; paper B sections 3, 6 to 9, 10.2 to
+  10.4 and 13; beside the installer's code.
+- **Checks, all in the cloud, on invented data** (`exchange/CLAUDE_WEB_TOOLS/r052_build/`): **the whole DEV suite, 2,006
+  tests OK, 9 skipped** (and 2,003 OK before the corrections of entry 1432); `run_slice_6_checks.py`, 19 of 19;
+  71 planted faults, every one caught in the end (three were missed at first). DEV's real database software was released
+  into an invented QA, which then built a database with it.
+- **For the reviewer:** `exchange/Claude_R052_Stage_4_Slice_6_For_Review_20261224.md` (ten readings to challenge). It
+  asks for no approval and holds nothing.
+- **Differences from what the owner decided or was shown:** none known. The boxed message uses the same words in the
+  plan and at the end, where the paper lets them differ. **No question arose that needs Fable.**
+- **Not shown yet, and needing Windows:** the launchers, files held open, junctions, a folder that may not be listed, a
+  real release and install. **Nothing has been installed, released or run in a tree of the owner's.**
+- **How it went:** the design's own list of tests, written first as tests, made most of the code plain. The planted
+  faults found two rules with no test behind them.
+- **Next:** slice 7, the documents: the guide `DB_README.md`, the field reports and diagrams, the manual's lines, the
+  rulebook's next version and the file-form amendment (both for the owner's ratification), DEV's ignore lines.
+- Next numbers: EX_334 (Claude's); entry 1434; RAT-195; task T053.

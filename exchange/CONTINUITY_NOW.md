@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 20:44 (entries 1116 to 1431: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 21:55 (entries 1116 to 1433: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -26,18 +26,20 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   too (entries 1425 and 1426: every ranking CSV that is there, current and valid is loaded, and the
   rest are named with the reason), with a note for the reviewer on slices 3 and 4; slice 5, working in
   the database, is built too (entry 1429: the status at every opening, DB_QUERY, DB_SAVE, DB_OPEN, DB_PYTHON
-  and twelve examples), with a note for the reviewer; the reviewer has read slices 2 to 5 (CONDITIONAL PASS, ten findings), and all
-  ten are corrected and answered (entry 1431); slice 6, the delivery, is next;
+  and twelve examples), with a note for the reviewer; the reviewer has read slices 2 to 5 twice (CONDITIONAL PASS each time), and
+  all it found is corrected and answered (entries 1431 and 1432); **slice 6, the delivery, is built (entry 1433):
+  `Make_Installable.bat DB`, the release, the install and the copy from a backup, with a note for the reviewer;
+  slice 7, the documents, is next;**
   where each slice stands is in section 5 of
-  `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You are told before slice 6's installer commit, without a
-  wait: once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
+  `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
+  once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
   that approves the installer change for release. A design question that needs Fable stops
   the work until your "go" (your words of 18:06, entry 1428). No install, release, trial or run in a tree of yours is
   authorised. **The reading order of H-1 section 0 is adjusted, as you approved. Still owed, and not to be shown as
   done:** before slice 3, S1, S2, S3, S5 and the relevant parts of S6 of the integrated design, beside their code;
   before slice 4, S4 again beside the reporting code (the inventory, what is current, pending and failed); before
-  slice 5, the settings, command, lock, backup and operating provisions that apply; before slice 6, the rest of the
-  integrated design (S7 and S8, the amendments, the requirements baseline) and the manual's sections 10 and 11;
+  slice 5, the settings, command, lock, backup and operating provisions that apply; (what was owed before slice 6 is
+  read: entry 1433);
   entries 956 to 1114 as their subjects arise (159 headings and six entries read so far); the research papers of H-1
   section 0 item 8 when research resumes; any other source before work that rests on it. The long bullet below is the
   history to entry 1416.
@@ -370,4 +372,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1432; RAT-195; task T053. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1434; RAT-195; task T053. The decision log's last entry is the authority.

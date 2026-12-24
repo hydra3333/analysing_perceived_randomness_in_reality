@@ -1,0 +1,18 @@
+The whole DEV suite, run in the cloud (Linux, Python 3.13.18), from a_p_r_i_r_DEV:
+  PYTHONPATH=src:src/methods:tests:deploy:. python3 -B -m unittest discover -s tests -p "test_*.py"
+
+First run, on slice 6 before the corrections of the recheck:
+Thu Dec 24 20:56:38 ACDT 2026
+Ran 2003 tests in 1299.876s
+OK (skipped=9)
+Thu Dec 24 21:19:00 ACDT 2026
+
+Second run, with the corrections of the recheck:
+Thu Dec 24 21:22:43 ACDT 2026
+Ran 2006 tests in 1618.327s
+OK (skipped=9)
+Thu Dec 24 21:50:21 ACDT 2026
+
+(The dots, and what the tests themselves print, are left out.) After the second run began, one phrase of
+installer/db_delivery.py, the order of two imports in its tests, and two tests of the database were changed;
+those files' own tests were run again on the final code (run_slice_6_checks_output.txt and entry 1433).

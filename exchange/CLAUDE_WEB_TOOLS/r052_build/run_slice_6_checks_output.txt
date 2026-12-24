@@ -1,0 +1,233 @@
+
+== pyflakes on the slice's Python
+   python -m pyflakes installer/db_delivery.py installer/layout.py installer/planner.py...    (in a_p_r_i_r_DEV)
+   exit code 0
+   
+
+== pyflakes on the evidence scripts
+   python -m pyflakes exchange/CLAUDE_WEB_TOOLS/r052_build    (in .)
+   exit code 0
+   
+
+== DEV's tool: the made parts against the reporting part
+   python -I -B deploy/db_definitions.py CHECK    (in a_p_r_i_r_DEV)
+   exit code 0
+   DB DEFINITIONS - START - CHECK in /home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV: the made p...
+   DB DEFINITIONS - END - the files are exactly what the reporting part gives.
+
+== the tests of test_research_db_delivery.py
+   python -B -m unittest discover -s tests -p test_research_db_delivery.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..................................
+   ----------------------------------------------------------------------
+   Ran 34 tests in 21.991s
+   
+   OK
+
+== the tests of test_research_release.py
+   python -B -m unittest discover -s tests -p test_research_release.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .................................................................
+   ----------------------------------------------------------------------
+   Ran 65 tests in 27.006s
+   
+   OK
+
+== the tests of test_research_tree_commands.py
+   python -B -m unittest discover -s tests -p test_research_tree_commands.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ......................
+   ----------------------------------------------------------------------
+   Ran 22 tests in 4.307s
+   
+   OK
+
+== the tests of test_research_installed_record.py
+   python -B -m unittest discover -s tests -p test_research_installed_record.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .....
+   ----------------------------------------------------------------------
+   Ran 5 tests in 0.039s
+   
+   OK
+
+== the tests of test_research_db_lists.py
+   python -B -m unittest discover -s tests -p test_research_db_lists.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ......................
+   ----------------------------------------------------------------------
+   Ran 22 tests in 0.034s
+   
+   OK
+
+== the tests of test_research_db_build.py
+   python -B -m unittest discover -s tests -p test_research_db_build.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .....................................
+   ----------------------------------------------------------------------
+   Ran 37 tests in 20.683s
+   
+   OK
+
+== the tests of test_research_db_session.py
+   python -B -m unittest discover -s tests -p test_research_db_session.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ...................s......
+   ----------------------------------------------------------------------
+   Ran 26 tests in 3.543s
+   
+   OK (skipped=1)
+
+== the tests of test_research_db_query.py
+   python -B -m unittest discover -s tests -p test_research_db_query.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ...............................
+   ----------------------------------------------------------------------
+   Ran 31 tests in 4.573s
+   
+   OK
+
+== the tests of test_research_db_save.py
+   python -B -m unittest discover -s tests -p test_research_db_save.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..................
+   ----------------------------------------------------------------------
+   Ran 18 tests in 3.438s
+   
+   OK
+
+== the tests of test_research_db_open.py
+   python -B -m unittest discover -s tests -p test_research_db_open.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ......s.
+   ----------------------------------------------------------------------
+   Ran 8 tests in 0.860s
+   
+   OK (skipped=1)
+
+== the tests of test_research_db_examples.py
+   python -B -m unittest discover -s tests -p test_research_db_examples.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ......
+   ----------------------------------------------------------------------
+   Ran 6 tests in 8.526s
+   
+   OK
+
+== the tests of test_research_db_report_files.py
+   python -B -m unittest discover -s tests -p test_research_db_report_files.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .................
+   ----------------------------------------------------------------------
+   Ran 17 tests in 40.262s
+   
+   OK
+
+== the tests of test_research_file_form.py
+   python -B -m unittest discover -s tests -p test_research_file_form.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .............
+   ----------------------------------------------------------------------
+   Ran 13 tests in 4.037s
+   
+   OK
+
+== the tests of test_research_file_form_utf8.py
+   python -B -m unittest discover -s tests -p test_research_file_form_utf8.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ...................
+   ----------------------------------------------------------------------
+   Ran 19 tests in 0.935s
+   
+   OK
+
+== what the owner sees at each command of the delivery
+   python -B ../exchange/CLAUDE_WEB_TOOLS/r052_build/show_what_the_delivery_says.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   
+   == Make_Installable.bat DB
+     | flagged: the database software (5 files, fingerprint 3965f7b533f6...)
+     |   For information, nothing of it approved: the owner's own list would send now: archived/old query.sql, mine.sql.
+   
+   == Install_Release.bat: a first install of the facility
+     |   software: nothing to install; the tree already holds every approved part the release brings.
+     |   DB, the project's files: 6 files from RELEASE_vm_20261212_153100: 6 new, 0 replaced, 0 already in place
+     |   DB, the owner's files: 2 files from RELEASE_vm_20261212_153100: 1 new, 1 replaced, 0 already in place; new: ...
+     |     replace: mine.sql (this tree's record does not name the file there)
+     |     this tree's record of DB files does not exist yet: it is written afresh, and nothing could be told to be r...
+     |   software: nothing to install; the tree already holds every approved part the release brings.
+     |   DB, the project's files: 6 files from RELEASE_vm_20261212_153100: 6 new, 0 replaced, 0 already in place
+     |   DB, the owner's files: 2 files from RELEASE_vm_20261212_153100: 1 new, 1 replaced, 0 already in place; new: ...
+     |     replace: mine.sql (this tree's record does not name the file there)
+     |     this tree's record of DB files does not exist yet: it is written afresh, and nothing could be told to be r...
+     | The installed record names RELEASE_vm_20261212_153100 and 2 method(s) the tree is authorised to hold.
+   
+   == Install_Release.bat: DB not approved, and a path passed to the owner
+     |   software: nothing to install; the tree already holds every approved part the release brings.
+     |   DB, the project's files: none in this release; this tree keeps what it has
+     |   DB, the owner's files: 2 files from RELEASE_vm_20261212_153400: 0 new, 0 replaced, 2 already in place
+     |     passing.sql: now the owner's; was the project's
+     |     no longer named: archived/old query.sql (the file itself stays)
+     | ******************************************************************************
+     |   THE DB SOFTWARE OF THIS TREE IS NO LONGER THE APPROVED SET
+     |     1 file of the project's approved DB set in this tree passed to the owner:
+     |     passing.sql. The set is no longer whole: DB_BUILD.bat refuses in this
+     |     tree, and a copy from its backup leaves the rest of the set out, until it
+     |     is put right by a release that carries the project's DB software (in DEV:
+     |     Make_Installable.bat DB, then Make_Release.bat), installed.
+     | ******************************************************************************
+     |   software: nothing to install; the tree already holds every approved part the release brings.
+     |   DB, the project's files: none in this release; this tree keeps what it has
+     |   DB, the owner's files: 2 files from RELEASE_vm_20261212_153400: 0 new, 0 replaced, 2 already in place
+     |     passing.sql: now the owner's; was the project's
+     |     no longer named: archived/old query.sql (the file itself stays)
+     | ******************************************************************************
+     |   THE DB SOFTWARE OF THIS TREE IS NO LONGER THE APPROVED SET
+     |     1 file of the project's approved DB set in this tree passed to the owner:
+     |     passing.sql. The set is no longer whole: DB_BUILD.bat refuses in this
+     |     tree, and a copy from its backup leaves the rest of the set out, until it
+     |     is put right by a release that carries the project's DB software (in DEV:
+     |     Make_Installable.bat DB, then Make_Release.bat), installed.
+     | ******************************************************************************
+     | The installed record names RELEASE_vm_20261212_153400 and 2 method(s) the tree is authorised to hold.
+   
+   == Copy_From_Backup.bat ... software: a backup that is no whole clone
+     |   software: src (the methods with their start and retirement files), the root files and the installed record a...
+     |   DB, the project's files: left out (see the box); this tree keeps what it has
+     |   DB, the owner's files: 1 file from RELEASE_vm_20261212_153300: 0 new, 0 replaced, 1 already in place
+     |     no longer named: mine.sql (the file itself stays)
+     |     no longer named: passing.sql (the file itself stays)
+     | ******************************************************************************
+     |   NOT A COMPLETE CLONE of the DB software in this backup
+     |     The project's DB software is left out, because in this backup it is not
+     |     the whole approved set: system/db_build.py (changed). This tree keeps the
+     |     DB software it has.
+     |     1 file of the owner's named by the backup's record and not in it:
+     |     mine.sql. A copy of it already in this tree is left as it is.
+     | ******************************************************************************
+     |   DB, the project's files: left out (see the box); this tree keeps what it has
+     |   DB, the owner's files: 1 file from RELEASE_vm_20261212_153300: 0 new, 0 replaced, 1 already in place
+     |     no longer named: mine.sql (the file itself stays)
+     |     no longer named: passing.sql (the file itself stays)
+     | ******************************************************************************
+     |   NOT A COMPLETE CLONE of the DB software in this backup
+     |     The project's DB software is left out, because in this backup it is not
+     |     the whole approved set: system/db_build.py (changed). This tree keeps the
+     |     DB software it has.
+     |     1 file of the owner's named by the backup's record and not in it:
+     |     mine.sql. A copy of it already in this tree is left as it is.
+     | ******************************************************************************
+   
+   WHAT THE OWNER SEES - END - printed
+   ----------------------------------------------------------------------
+   Ran 1 test in 1.234s
+   
+   OK
+
+== the form checker over every tracked or new file of a_p_r_i_r_DEV
+   python -B -c import subprocess, sys; sys.path.insert(0, "deploy"); import file_form;...    (in a_p_r_i_r_DEV)
+   exit code 0
+   806 files of a_p_r_i_r_DEV checked; 0 not in their form
+   FILE FORM - END - every file is in its form
+
+SLICE 6 CHECKS - END - 19 of 19 ended with exit code 0
