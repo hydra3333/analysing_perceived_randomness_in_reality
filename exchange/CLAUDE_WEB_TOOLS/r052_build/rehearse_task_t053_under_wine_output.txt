@@ -1,0 +1,142 @@
+TASK_T053 rehearsed in the cloud under Wine, 24 and 25 December 2026. A rehearsal, not Windows evidence.
+
+How: Wine 9.0 (Ubuntu's own package); a Windows build of Python 3.15.0b4 (python-build-standalone, by uv); drives D: and
+E: mapped so that the paths are the task's own; this repository cloned at the E: path. Three things of Wine's had to be
+gone round, none of them in the project's files: its missing CopyFile2 (a plain copy in its place); numpy's and scipy's
+missing complex functions (a small DLL); pip, which does not run there (the wheels unpacked by hand into each .venv).
+Wine has no icacls and makes no junction or link, so cases R06 and D04 could not be tried; and its strftime lacks a
+format that Python's calendar module asks for, so whatever loads the updater's module fails there.
+
+The program, TASK_T053_db_check.py, each command as the task gives it (settings and the environments apart):
+
+== j1
+CASE J01: invented results, then the research job: the stored science a build reads
+  CASE J01 PASS
+DB CHECK PASS: 1 cases, every one as expected
+
+== r1
+CASE R01: the methods and the infrastructure are approved; the database software not yet
+  CASE R01 PASS
+CASE R02: a release is made without the database software, and says so
+  CASE R02 PASS
+CASE R03: the first approval of the database software, from a tree that never had one
+  CASE R03 PASS
+CASE R04: an edit of the guide alone undoes DB's approval and not the infrastructure's
+  CASE R04 PASS
+CASE R05: the reviewer's first case: a file of the owner's several folders deep. Listed twice, in two cases, it is refused by its lines; by its folder and by itself, it travels once
+  CASE R05 PASS
+CASE R06: a listed folder that may not be listed stops the release, and names it
+  > NOT SO: the release is refused (exit code 0)
+  > NOT SO: it names the list and the folder
+  > NOT SO: no release was made
+  CASE R06 NOT AS EXPECTED
+CASE R07: the last release into two new trees: each pauses for its settings and Python
+  CASE R07 PASS
+STOP: 1 of 7 cases not as expected: R06
+
+== d1
+CASE D01: the same release again, the trees' settings and Python made: both sets arrive
+  CASE D01 PASS
+CASE D02: taken off the list: the QA's own copy, edited there, stays, and the record no longer names it
+  CASE D02 PASS
+CASE D03: listed again, in the other spelling: it replaces the QA's copy, recorded once
+  CASE D03 PASS
+CASE D04: a file the project no longer supplies, reached through a junction: nothing outside DB is touched
+  > NOT SO: the junction leads there
+  > NOT SO: it says "left alone: extra/old_tool.sql"
+  > the check itself met FileNotFoundError: [WinError 2] File not found: 'D:\\DELETE_ME\\a_p_r_i_r\\T053\\with spaces\\w_QA\\DB\\extra'
+  CASE D04 NOT AS EXPECTED
+CASE D05: the PROD is backed up, and its software copied into the QA
+  CASE D05 PASS
+STOP: 1 of 5 cases not as expected: D04
+
+== k1
+CASE W01: both games are built
+  CASE W01 PASS
+CASE W02: a second build is a second file; the first is byte for byte as it was
+  CASE W02 PASS
+CASE W03: asked by a game's name from another folder, and by a file's name in either case
+  CASE W03 PASS
+CASE W04: exit codes 2 and 3 reach CMD, and nothing is kept
+  CASE W04 PASS
+CASE W05: the owner's own table is made in the file
+  CASE W05 PASS
+CASE W06: the reviewer's second case: a CSV held open by another program, work in memory, --save-as and one statement that returns rows: code 4, saved once
+  CASE W06 PASS
+CASE W07: --memory --save puts the work in the file's place; without it nothing is kept
+  CASE W07 PASS
+CASE W08: --memory --save while another program holds the file: a new file, the original left
+  CASE W08 PASS
+CASE W09: the reviewer's third case: ALL from a database in WAL mode holds a committed row that still lies in the companion file
+  CASE W09 PASS
+CASE W10: the owner's work is carried to a newer build, and the other two saves are made
+  CASE W10 PASS
+CASE W11: the SQLite shell starts with foreign keys and recursive triggers on, and ends by .quit
+  CASE W11 PASS
+CASE W12: example 12: the two SQLite programs called directly, by a BAT
+  CASE W12 PASS
+CASE W13: a Python script of the owner's, its name with a space, with words and an exit code of its own
+  CASE W13 PASS
+CASE W14: a launcher in a folder that is not a tree refuses with code 2
+  CASE W14 PASS
+CASE W15: the QA builds with the software it was sent
+  CASE W15 PASS
+DB CHECK PASS: 15 cases, every one as expected
+
+The whole suite (REHEARSAL_HELPER run-tests), 1888 tests loaded, 20 not passed, every one for the two reasons above:
+ERROR: test_a_job_given_a_key_borrows_that_lock_and_a_kept_ending_keeps_the_lock (test_research_command_start.TheStart.test_a_job_given_a_key_borrows_that_lock_and_a_kept_ending_keeps_the_lock)
+ERROR: test_a_qa_whose_software_has_no_record_stops_before_any_work_and_a_backup_still_works (test_research_command_start.TheStart.test_a_qa_whose_software_has_no_record_stops_before_any_work_and_a_ba
+ERROR: test_each_missing_required_package_is_warned_at_once_and_again_at_the_end_and_nothing_else_is (test_research_command_start.TheStart.test_each_missing_required_package_is_warned_at_once_and_agai
+ERROR: test_settings_written_for_another_pc_are_warned_of_at_once_and_at_the_end_never_refused (test_research_command_start.TheStart.test_settings_written_for_another_pc_are_warned_of_at_once_and_at_t
+ERROR: test_settings_written_for_another_pc_are_warned_of_at_once_and_at_the_end_never_refused (test_research_command_start.TheStart.test_settings_written_for_another_pc_are_warned_of_at_once_and_at_t
+ERROR: test_the_software_is_checked_and_the_command_works_under_the_lock_taken_first (test_research_command_start.TheStart.test_the_software_is_checked_and_the_command_works_under_the_lock_taken_first
+ERROR: test_research_game_definitions (unittest.loader._FailedTest.test_research_game_definitions)
+ERROR: test_research_study_E_068 (unittest.loader._FailedTest.test_research_study_E_068)
+ERROR: test_a_folder_that_is_not_the_tree_its_file_says_runs_no_command_at_all (test_research_tree_commands.TheFirstStepOfEveryCommand.test_a_folder_that_is_not_the_tree_its_file_says_runs_no_command_
+ERROR: test_every_command_holds_the_one_lock_and_refuses_while_another_holds_it (test_research_tree_commands.TheFirstStepOfEveryCommand.test_every_command_holds_the_one_lock_and_refuses_while_another_
+ERROR: test_the_updater_and_the_backup_started_by_themselves_make_the_same_first_step (test_research_tree_commands.TheFirstStepOfEveryCommand.test_the_updater_and_the_backup_started_by_themselves_make
+ERROR: test_research_updater (unittest.loader._FailedTest.test_research_updater)
+FAIL: test_a_folder_in_a_files_way_a_file_in_a_folders_and_a_link_are_refused_at_the_plan (test_research_db_delivery.InstallingDbFiles.test_a_folder_in_a_files_way_a_file_in_a_folders_and_a_link_are_r
+FAIL: test_a_project_file_no_longer_supplied_is_never_removed_through_a_link (test_research_db_delivery.InstallingDbFiles.test_a_project_file_no_longer_supplied_is_never_removed_through_a_link)
+FAIL: test_an_entry_through_a_link_and_a_link_inside_a_listed_folder_are_faults (test_research_db_lists.ARefusedEntry.test_an_entry_through_a_link_and_a_link_inside_a_listed_folder_are_faults) (list='
+FAIL: test_an_entry_through_a_link_and_a_link_inside_a_listed_folder_are_faults (test_research_db_lists.ARefusedEntry.test_an_entry_through_a_link_and_a_link_inside_a_listed_folder_are_faults) (list='
+FAIL: test_an_entry_through_a_link_and_a_link_inside_a_listed_folder_are_faults (test_research_db_lists.ARefusedEntry.test_an_entry_through_a_link_and_a_link_inside_a_listed_folder_are_faults) (list='
+FAIL: test_a_path_through_a_link_refuses (test_research_identity.SettingsFile.test_a_path_through_a_link_refuses)
+FAIL: test_a_link_inside_the_release_refuses_it (test_research_release.TheReleasesOwnCheck.test_a_link_inside_the_release_refuses_it)
+FAIL: test_a_working_folder_linked_to_another_place_refuses_the_job_and_the_other_place_is_untouched (test_research_tree_commands.TheFirstStepOfEveryCommand.test_a_working_folder_linked_to_another_pla
+Ran 1888 tests in 2977.045s
+TESTS RUN 1888; FAILURES 8; ERRORS 12; SKIPPED 7
+SKIPPED: test_research_db_lists.TheTwoListsApart.test_two_files_whose_names_differ_only_in_case_are_a_fault_and_one_file_named_twice_is_not: this disk does not tell the two names apart, so there can b
+SKIPPED: test_research_db_query.AllOrNothing.test_ctrl_c_in_a_long_statement_stops_it_and_keeps_nothing: the signal is sent as Linux sends it; on Windows it is pressed by hand
+SKIPPED: test_research_job_workers.JobWithWorkersTests.test_eight_and_ten_placed_workers_write_the_same: needs a PC that places 8 and 10 workers (the 3900X; RAT-154 section 8.3 requires it there)
+SKIPPED: test_research_method_status.RetireTest.test_a_file_that_cannot_be_reached_stops: needs a file that cannot be read (POSIX, not root)
+SKIPPED: test_research_report_workers.ReportsWithWorkersTests.test_eight_and_ten_placed_workers_write_the_same_and_say_the_same: needs a PC that places 8 and 10 workers (the 3900X; RAT-154 section 8.3
+SKIPPED: test_research_worker_placement.WindowsPlacement.test_every_worker_reads_its_own_planned_core (workers=4): only 2 usable processors: 4 workers not covered
+SKIPPED: test_research_worker_placement.WindowsPlacement.test_every_worker_reads_its_own_planned_core (workers=10): only 2 usable processors: 10 workers not covered
+
+The 25 database tests that ended in an error before a_p_r_i_r_DEV/tests/research_fixtures.py was corrected:
+  test_research_db_build.ABuild.test_a_csv_that_fails_a_check_is_left_out_with_its_reason_and_everything_else_is_loaded
+  test_research_db_build.ABuild.test_a_qa_tree_builds_only_as_installed_and_says_the_two_releases
+  test_research_db_build.ABuild.test_a_report_only_failure_is_set_aside_in_the_loaders_own_words_and_shown
+  test_research_db_build.ABuild.test_a_second_build_is_a_second_file_and_the_first_stays_byte_for_byte_with_his_research_in_it
+  test_research_db_build.ABuild.test_both_games_are_built_each_a_new_file_with_its_report_and_nothing_else_of_the_tree_is_changed
+  test_research_db_build.ABuild.test_each_kind_of_bad_csv_costs_that_one_file_and_neither_its_neighbours_nor_the_science
+  test_research_db_build.ABuild.test_every_view_runs_on_a_built_database_and_each_fields_values_are_of_the_dictionarys_type
+  test_research_db_build.TheWriter.test_a_check_that_finds_rows_or_cannot_run_is_a_finding_with_its_own_words_and_rows
+  test_research_db_build.TheWriter.test_a_new_file_is_never_made_over_another_and_loads_with_the_owners_settings
+  test_research_db_build.TheWriter.test_a_row_is_written_whole_or_refused_and_nothing_of_it_is_dropped_silently
+  test_research_db_build.TheWriter.test_a_table_or_a_field_the_source_does_not_describe_fails_the_build
+  test_research_db_build.TheWriter.test_the_finish_closes_confirms_the_closed_file_and_names_it_and_never_takes_a_name_in_use
+  test_research_db_build.TheWriter.test_what_the_build_made_is_every_table_and_view_and_every_field_from_the_one_source
+  test_research_db_documents.OnBuiltDatabases.test_each_views_own_key_is_never_empty_and_never_twice
+  test_research_db_documents.OnBuiltDatabases.test_every_sql_block_of_the_guide_runs_in_order_on_both_games_and_the_questions_have_answers
+  test_research_db_query.AllOrNothing.test_a_commit_that_fails_keeps_nothing
+  test_research_db_query.TheAnswer.test_a_csv_takes_exactly_one_answer_and_an_earlier_csv_stays_whole_when_nothing_is_kept
+  test_research_db_save.TheOtherThree.test_all_is_a_sound_second_file_even_while_the_first_is_in_use
+  test_research_db_save.TheOtherThree.test_with_no_name_given_a_new_one_is_made_in_db_and_no_file_is_ever_written_over
+  test_research_db_session.HowItStands.test_a_database_just_built_matches_in_all_and_each_marker_that_moves_is_the_one_that_differs
+  test_research_db_session.SavingBack.test_a_file_in_wal_mode_goes_to_a_new_name_and_a_change_still_in_its_companion_is_in_the_copy
+  test_research_db_session.SavingBack.test_uncommitted_work_and_a_database_on_the_file_are_not_saved_back
+  test_research_db_session.TheConnection.test_read_only_refuses_every_change_on_the_file_and_in_memory
+  test_research_db_session.TheConnection.test_the_owners_settings_are_on_in_every_route_and_sqlites_own_for_the_rest
+  test_research_db_session.TheConnection.test_the_size_check_below_at_and_above_the_limit_and_which_figure_of_ram_it_used

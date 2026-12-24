@@ -84,6 +84,8 @@ release or run in any tree.**
   3. In the WAL test, the `ALL` copy is opened by itself and holds a committed row that still lies in the source's
      `-wal`. The first DB approval from a clean scratch copy without its flag; then again after an edit of the guide
      alone, INFRA unchanged by it.
+  **All of this is in TASK_T053** (entry 1441), with a release, an install and a copy by the real BATs, and DEV's whole
+  suite. Left for the owner's own hand, in the trial: Ctrl+C in a long query.
 - **The reviewer** reads the code after slices 2, 4, 5 and 6, on his "blurb now", and the whole before any trial. Its
   stage 4 notes in its four reviews of 23 and 24 December are checked as each is taken in.
 - **Stage 5, the trial in DEV, is his command and needs his separate word.** Nothing here runs anything in a tree of
@@ -107,7 +109,7 @@ release or run in any tree.**
   the review. Its recheck (`e6826075`) is answered too (entry 1432, `3c4f55a3`). The check queries are now 31. Slice 6: CONDITIONAL
   PASS with four findings (`6a56a995`), all corrected (entry 1435, `a2656578`) and passed by the reviewer
   (`06778fe9`: **delivery PASS**). Slice 7: CONDITIONAL PASS with four findings in the words (`06778fe9`), all corrected
-  (entry 1440, `884097ca`); its focused recheck is awaited. **Run on Windows:** nothing
+  (entry 1440, `884097ca`); its focused recheck is awaited. **Run on Windows:** TASK_T053 is written (entry 1441); nothing
   of stage 4 yet; the runner's rulebook v0.11 is ratified (RAT-195). **Design questions raised by the build:** none yet; four questions for the reviewer are in the
   note on slice 2, and none holds the build.
 - **The reading that goes with each slice** (the reviewer's adjustment of H-1 section 0, approved by the owner, entry

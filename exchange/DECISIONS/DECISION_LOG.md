@@ -31350,3 +31350,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   cases are in the build plan, section 4.
 - **The reviewer's handover in force: H-2 v143** (`90d9e735`, `8304e0b3`), ratified as committed under RAT-153.
 - Next numbers: EX_334 (Claude's); entry 1441; RAT-198; task T053.
+
+## 1441. TASK_T053 written: R-052 on Windows; its rehearsal under Wine found a fault in the tests (25 Dec 2026)
+
+- **The owner's words (00:21):** "ok i will wait until the Windows tests have run, continue". So
+  `Make_Installable.bat INFRA` waits until TASK_T053 has passed (Claude's advice: a fault found there in the installer
+  would mean approving a second time).
+- **TASK_T053** (`CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T053.md`, with its program `TASK_T053_db_check.py`): the
+  real BATs, typed into `cmd.exe`, in three scratch trees under `D:\DELETE_ME` whose path has spaces, on invented
+  results: 27 cases (approvals, lists and releases; installs, a withdrawal, a junction and a copy; work in a database),
+  the reviewer's three cases of 24 December among them; then DEV's whole suite. It runs only on the owner's word.
+- **Rehearsed first, in the cloud,** with a Windows build of Python 3.15 (a beta) under Wine: 25 of the 27 cases as
+  expected. The other two need a folder that may not be listed and a junction, which Wine does not have. **This is a
+  rehearsal and not Windows evidence.** Not rehearsed either: the two environment scripts, since pip does not run there.
+- **Found by it: 25 of the database tests would have ended in an error on Windows.** The shared test case removed its
+  folder before the tests' own clean-ups had closed their databases, and Windows does not remove an open file. Corrected
+  (`2d739cac`): test files only. The commands were not at fault. One test added: a project file no longer supplied is
+  never removed through a link or a junction.
+- **Checks:** the whole DEV suite, 2036 tests OK and 9 skipped, on Linux after the change to the shared test case. Under
+  Wine 20 did not pass, each for one of two things that Wine lacks (links; one date format). The outputs are in
+  `exchange/CLAUDE_WEB_TOOLS/r052_build/` (`rehearse_task_t053_under_wine_output.txt`,
+  `whole_dev_suite_after_the_shared_test_case_output.txt`).
+- **For the rulebook's next version (nothing is asked for now):** section 2A item 5 still describes a settings file that
+  names all three trees, a form the software has refused since 12 December. The task names the three in comment lines,
+  so it keeps to the letter of the rule.
+- **Left for the owner's own hand, in the trial:** Ctrl+C in a long query, which no program can press for him.
+- Next numbers: EX_334 (Claude's); entry 1442; RAT-198; task T054.

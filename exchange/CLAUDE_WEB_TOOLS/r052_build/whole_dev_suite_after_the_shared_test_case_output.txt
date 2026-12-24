@@ -1,0 +1,48 @@
+The whole DEV suite on Linux (the cloud, Python 3.13.18, invented data) after the change to the shared test case (2d739cac).
+Started without the Python path set, so two files did not load (test_research_command_start, test_research_compare_science);
+they were then run by themselves with it: 1968 and 68 tests, 2036 in all, every one OK, 9 skipped.
+
+ERROR: test_research_command_start (unittest.loader._FailedTest.test_research_command_start)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_research_command_start
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV/tests/test_research_command_start.py", line 21, in <module>
+    import research_fixtures as fx                              # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV/tests/research_fixtures.py", line 33, in <module>
+    from _common.game_profiles import get_profile
+ModuleNotFoundError: No module named '_common'
+
+
+======================================================================
+ERROR: test_research_compare_science (unittest.loader._FailedTest.test_research_compare_science)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_research_compare_science
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV/tests/test_research_compare_science.py", line 17, in <module>
+    import research_fixtures as fx
+  File "/home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV/tests/research_fixtures.py", line 33, in <module>
+    from _common.game_profiles import get_profile
+ModuleNotFoundError: No module named '_common'
+
+
+----------------------------------------------------------------------
+Ran 1970 tests in 1721.728s
+
+FAILED (errors=2, skipped=9)
+
+== test_research_com*.py, with the Python path
+----------------------------------------------------------------------
+Ran 68 tests in 49.515s
+
+OK
