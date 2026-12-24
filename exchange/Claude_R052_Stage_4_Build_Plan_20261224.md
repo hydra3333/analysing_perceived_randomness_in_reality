@@ -90,7 +90,10 @@ release or run in any tree.**
 | 6 delivery (the owner is told first) | not begun | | |
 | 7 the documents | not begun | | |
 
-- **Read by the reviewer:** nothing of stage 4 yet (a note on slice 2 is ready for it). **Run on Windows:** nothing
+- **Read by the reviewer:** slices 2 to 5, CONDITIONAL PASS with ten findings (`d77939ac`). All ten are corrected
+  (entry 1431, code commit `4308b644`) and answered one by one in
+  `exchange/Claude_R052_Stage_4_Response_To_Slices_2_to_5_Review_20261224.md`, whose section 4 holds what slice 6 owes
+  the review. The check queries are now 31. **Run on Windows:** nothing
   of stage 4 yet. **Design questions raised by the build:** none yet; four questions for the reviewer are in the
   note on slice 2, and none holds the build.
 - **The reading that goes with each slice** (the reviewer's adjustment of H-1 section 0, approved by the owner, entry

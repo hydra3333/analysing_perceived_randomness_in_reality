@@ -31099,3 +31099,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Not changed:** H-1 v132 stays as committed; nothing of the reviewer's is touched.
 - **Next:** slice 6 of the build, the delivery, after its reading.
 - Next numbers: EX_334 (Claude's); entry 1431; RAT-195; task T053.
+
+## 1431. R-052 stage 4: the reviewer's review of slices 2 to 5 answered; its ten findings corrected (24 Dec 2026)
+
+- **The review:** `exchange/ChatGPT_R052_Stage_4_Slices_2_to_5_Review_20261224.md` (`d77939ac`): CONDITIONAL PASS for
+  continued coding; R01 to R03 to be settled before slice 6 is committed, R04 to R10 during stage 4, before any trial;
+  Claude's seven questions answered. No new approval gate, and it authorises no install, release, run or trial. The
+  owner relayed it at 19:32.
+- **Claude's assessment: all ten findings are right,** each checked against the code first. All ten are corrected now
+  (code commit `4308b644`, 33 files, none of them of the engine, the reporting, the installer or a method):
+  - R01 a list that cannot be read whole refuses; R02 a copy being saved is named so that no release and no Git takes
+    it; R03 the two SQLite programs are allowed by their exact paths, not by a general `.exe` line (that line,
+    `6c98070f`, was Claude's mistake against paper B 10.1);
+  - R04 one bad report CSV costs that one file, not the build; R05 what the database keeps of a fault names no method
+    (a second way in, which the review does not name, is closed too: the reason of a stale report); R06 only a file
+    this program made is cleaned up;
+  - R07 every ending of `DB_QUERY` after the commit says what was kept; R08 a view made again word for word is tried;
+    R09 `DB_SAVE MINE` goes by kind and name, and refuses a reference that rests on a separate unique index, offering
+    `ALL`; R10 every stored SHA-256 is looked at, and each route's settings are read back.
+- **From its seven answers:** one new check in both games, that the main and Powerball matches agree with the draw (31
+  checks now); examples 02, 06, 07, 11 and 12 corrected. The definitions keep version 4: none has been installed.
+- **The answer to the reviewer:** `exchange/Claude_R052_Stage_4_Response_To_Slices_2_to_5_Review_20261224.md`, finding
+  by finding, with the readings that the review qualifies and what is carried into slice 6.
+- **Checks, all in the cloud, on invented data** (`exchange/CLAUDE_WEB_TOOLS/r052_build/`; the outputs are named
+  `..._after_the_review.txt`): `run_slice_5_checks.py --quick`, 21 of 21 ended with exit code 0. Planted faults: the
+  lists 21 of 21, the report's state 27 of 27, the CSV reader 56 of 56, the rows 23 of 23, the checks 42 of 42, the
+  build 49 of 49. The working tools: 129 of 130 in the whole run; the one missed was a condition that SQLite
+  itself makes needless, so it was taken out, and the 36 faults of `db_query.py` were run again, 36 caught. **The whole
+  DEV suite was not run:** nothing shared was changed but DEV's form checker, whose tests are in the run. It is due
+  before slice 6's commit.
+- **Differences from what the owner decided or was shown:** none. **No question arose that needs Fable.**
+- **Not tested here, and needing Windows:** as in entry 1429, and a real folder that may not be listed.
+- **How it went:** the review found by reading what the planted faults had not, because a planted fault tries a rule
+  that is there, and most of these were rules that were missing.
+- **The reviewer's handover in force: H-2 v140** (`9c58c64b`, `f4a99fdd`; ratified as committed under RAT-153).
+- **Next:** slice 6, the delivery, after its reading. The owner is told before its commit.
+- Next numbers: EX_334 (Claude's); entry 1432; RAT-195; task T053.

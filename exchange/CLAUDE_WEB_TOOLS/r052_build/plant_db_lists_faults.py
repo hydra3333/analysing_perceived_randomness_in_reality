@@ -23,6 +23,21 @@ READER = DEV / 'deploy' / 'db_lists.py'
 TEST = 'tests/test_research_db_lists.py'
 # Each planted fault: what rule it breaks, the reader's own words, and what they are changed to.
 FAULTS = [
+    ('a folder that cannot be listed is left out without a word', 'os.walk(place, onerror=_fail)', 'os.walk(place)'),
+    ('a file that cannot be looked at is passed over', '    except OSError as fault:\n        return None, (f\'not every',
+     '    except ZeroDivisionError as fault:\n        return None, (f\'not every'),
+    ("a list that cannot be looked at is read as absent", '    except FileNotFoundError:\n        if mine:',
+     '    except OSError:\n        if mine:'),
+    ("a folder in a list's place is read as a list", '    if file_form.is_link(place) or not stat.S_ISREG(kind):',
+     '    if file_form.is_link(place):'),
+    ("a link in a list's place is followed", '        kind = os.lstat(place).st_mode\n    except FileNotFoundError:\n'
+     '        if mine:\n            return Reading(list_name, False, (), (), ())\n'
+     "        return Reading(list_name, False, (), (), (_fault(list_name, None, None, f'the list is not in {db_folder}'),))\n"
+     "    except OSError as fault:\n"
+     "        return Reading(list_name, True, (), (), (_fault(list_name, None, None, f'it cannot be looked at ({fault})'),))\n"
+     '    if file_form.is_link(place) or not stat.S_ISREG(kind):',
+     '        kind = os.stat(place).st_mode\n    except OSError:\n        return Reading(list_name, False, (), (), ())\n'
+     '    if not stat.S_ISREG(kind):'),
     ('a database under a listed folder is carried',
      '    return name.lower().endswith(DATABASE_ENDINGS + CACHE_ENDINGS + UNFINISHED_ENDINGS)',
      '    return False'),

@@ -1,0 +1,370 @@
+  the copy as it is, tests/test_research_db_open.py: OK (skipped=1)
+  the copy as it is, tests/test_research_db_query.py: OK
+  the copy as it is, tests/test_research_db_save.py: OK
+  the copy as it is, tests/test_research_db_session.py: OK (skipped=1)
+
+  db_find.py
+  caught  the latest is by the draw, not by the stamp
+              by test_a_saved_copy_with_a_newer_stamp_is_chosen_and_a_later_draws_database_is_named
+  caught  a name that only begins as a built one is a candidate
+              by test_a_file_in_wal_mode_goes_to_a_new_name_and_a_change_still_in_its_companion_is_in_the_copy
+  caught  a file of another game is a candidate
+              by test_a_games_name_is_the_database_with_the_latest_stamp_in_its_name_among_the_built_names_only
+              by test_none_and_a_name_that_does_not_exist_are_errors_and_nothing_is_made
+  caught  a folder is a candidate
+              by test_a_games_name_is_the_database_with_the_latest_stamp_in_its_name_among_the_built_names_only
+  caught  files in subfolders are candidates
+              by test_a_games_name_is_the_database_with_the_latest_stamp_in_its_name_among_the_built_names_only
+  caught  a database through a later draw is not said
+              by test_a_saved_copy_with_a_newer_stamp_is_chosen_and_a_later_draws_database_is_named
+  caught  a game with no database is passed over
+              by test_none_and_a_name_that_does_not_exist_are_errors_and_nothing_is_made
+  caught  the word is taken only in capitals
+              by test_a_games_name_is_the_database_with_the_latest_stamp_in_its_name_among_the_built_names_only
+  caught  a file in DB goes before one in his own folder
+              by test_a_file_is_reached_by_its_name_from_the_folder_the_command_is_in_and_then_from_db
+  caught  a file without the mark is taken
+              by test_a_file_whose_inside_says_another_game_and_one_that_is_no_results_database_are_refused
+  caught  a build row that is gone is not noticed
+              by test_a_file_whose_inside_says_another_game_and_one_that_is_no_results_database_are_refused
+  caught  a file whose inside says another game is taken
+              by test_a_file_whose_inside_says_another_game_and_one_that_is_no_results_database_are_refused
+
+  db_status.py
+  caught  a marker that differs is said to match
+              by test_a_database_just_built_matches_in_all_and_each_marker_that_moves_is_the_one_that_differs
+              by test_in_a_qa_tree_the_software_is_compared_as_it_lies_there_and_a_missing_record_or_file_is_not_checked
+  caught  missing evidence is called a match
+              by test_a_database_just_built_matches_in_all_and_each_marker_that_moves_is_the_one_that_differs
+              by test_in_a_qa_tree_the_software_is_compared_as_it_lies_there_and_a_missing_record_or_file_is_not_checked
+  caught  a busy tree is compared all the same
+              by test_a_database_just_built_matches_in_all_and_each_marker_that_moves_is_the_one_that_differs
+  caught  an inventory the database never held is said to differ
+              by test_a_database_just_built_matches_in_all_and_each_marker_that_moves_is_the_one_that_differs
+  caught  the results' version is not compared
+              by test_a_database_just_built_matches_in_all_and_each_marker_that_moves_is_the_one_that_differs
+  caught  the reason for "not checked" is not said
+              by test_a_database_just_built_matches_in_all_and_each_marker_that_moves_is_the_one_that_differs
+  caught  the later draw is not said at the opening
+              by test_a_saved_copy_with_a_newer_stamp_is_chosen_and_a_later_draws_database_is_named
+  caught  the build's own stamp is not said
+              by test_a_database_just_built_matches_in_all_and_each_marker_that_moves_is_the_one_that_differs
+  caught  the reporting part is compared with the engine
+              by test_a_database_just_built_matches_in_all_and_each_marker_that_moves_is_the_one_that_differs
+
+  db_software.py
+  caught  a QA's record is believed without looking at the files
+              by test_in_a_qa_tree_the_software_is_compared_as_it_lies_there_and_a_missing_record_or_file_is_not_checked
+  caught  a missing file of the installed set is passed over
+              by test_in_a_qa_tree_the_software_is_compared_as_it_lies_there_and_a_missing_record_or_file_is_not_checked
+
+  db_session.py
+  caught  foreign keys are left off
+              by test_the_owners_settings_are_on_in_every_route_and_sqlites_own_for_the_rest
+  caught  recursive triggers are left off
+              by test_the_owners_settings_are_on_in_every_route_and_sqlites_own_for_the_rest
+  caught  a copy in memory has not the settings
+              by test_the_owners_settings_are_on_in_every_route_and_sqlites_own_for_the_rest
+  caught  opening makes a file that is not there
+              by test_none_and_a_name_that_does_not_exist_are_errors_and_nothing_is_made
+  caught  read-only is not asked of SQLite
+              by test_read_only_refuses_every_change_on_the_file_and_in_memory
+  caught  a read-only copy in memory can be changed
+              by test_read_only_refuses_every_change_on_the_file_and_in_memory
+  caught  a database at the limit is refused
+              by test_the_size_check_below_at_and_above_the_limit_and_which_figure_of_ram_it_used
+  caught  the limit is the whole of the RAM
+              by test_the_size_check_below_at_and_above_the_limit_and_which_figure_of_ram_it_used
+  caught  RAM that cannot be read is no bar
+              by test_the_size_check_below_at_and_above_the_limit_and_which_figure_of_ram_it_used
+  caught  which figure of RAM was used is not said
+              by test_the_size_check_below_at_and_above_the_limit_and_which_figure_of_ram_it_used
+  caught  a changed original is replaced
+              by test_a_file_changed_since_even_at_the_same_size_or_with_a_companion_file_is_left_and_a_new_one_made
+              by test_a_file_in_wal_mode_goes_to_a_new_name_and_a_change_still_in_its_companion_is_in_the_copy
+  caught  the change count is not looked at
+              by test_a_file_changed_since_even_at_the_same_size_or_with_a_companion_file_is_left_and_a_new_one_made
+  caught  a companion file is not looked at
+              by test_a_file_changed_since_even_at_the_same_size_or_with_a_companion_file_is_left_and_a_new_one_made
+  caught  WAL mode and a companion there from the start are passed over
+              by test_a_file_in_wal_mode_goes_to_a_new_name_and_a_change_still_in_its_companion_is_in_the_copy
+  caught  a copy of a WAL file is left in that mode
+              by test_a_file_in_wal_mode_goes_to_a_new_name_and_a_change_still_in_its_companion_is_in_the_copy
+  caught  a copy that is not sound is put in place
+              by test_a_copy_that_is_not_sound_is_never_put_in_place
+  caught  a copy being saved has an ending that a release would take
+              by test_a_copy_being_saved_ends_as_a_database_does_so_that_no_release_and_no_git_takes_it
+  caught  a new database is put beside another's companion file
+              by test_a_new_database_is_never_given_a_name_beside_which_anothers_companion_lies
+  caught  a working file is left behind
+              by test_a_copy_being_saved_ends_as_a_database_does_so_that_no_release_and_no_git_takes_it
+              by test_a_copy_that_is_not_sound_is_never_put_in_place
+              by test_a_save_that_fails_leaves_the_original_whole_no_working_file_and_the_work_in_memory
+  caught  an original held open loses the work
+              by test_a_file_held_by_another_program_goes_to_a_new_name
+  caught  a second save of a session goes elsewhere
+              by test_an_unchanged_ordinary_file_is_replaced_in_one_step_and_a_second_save_of_the_session_too
+  caught  save_as writes over a file
+              by test_a_copy_being_saved_ends_as_a_database_does_so_that_no_release_and_no_git_takes_it
+              by test_a_new_database_is_never_given_a_name_beside_which_anothers_companion_lies
+              by test_save_as_makes_a_new_file_and_never_writes_over_one
+  caught  uncommitted work is saved as if it were kept
+              by (the tests did not end within two minutes)
+  caught  a read-only database is saved
+              by test_read_only_refuses_every_change_on_the_file_and_in_memory
+  caught  that the original was not replaced is not said
+              by test_a_file_changed_since_even_at_the_same_size_or_with_a_companion_file_is_left_and_a_new_one_made
+  caught  nothing is said at an opening
+              by test_a_database_just_built_matches_in_all_and_each_marker_that_moves_is_the_one_that_differs
+
+  db_writer.py
+  caught  a companion of another's is no bar to a name
+              by test_a_new_database_is_never_given_a_name_beside_which_anothers_companion_lies
+              by test_a_working_name_that_another_took_and_its_companions_are_never_touched
+  caught  another's file is made one's own
+              by test_a_working_name_that_another_took_and_its_companions_are_never_touched
+
+  db_query.py
+  caught  a transaction of its own is allowed
+              by test_a_file_with_transaction_control_an_attach_or_a_fixed_setting_is_refused_there_and_nothing_is_kept
+  caught  a savepoint is allowed
+              by test_a_file_with_transaction_control_an_attach_or_a_fixed_setting_is_refused_there_and_nothing_is_kept
+  caught  an attach is allowed
+              by test_a_file_with_transaction_control_an_attach_or_a_fixed_setting_is_refused_there_and_nothing_is_kept
+              by test_readonly_refuses_every_change_an_attach_and_the_way_out_of_it_on_the_file_and_in_memory
+  caught  a fixed setting is passed over
+              by test_a_file_with_transaction_control_an_attach_or_a_fixed_setting_is_refused_there_and_nothing_is_kept
+              by test_readonly_refuses_every_change_an_attach_and_the_way_out_of_it_on_the_file_and_in_memory
+  caught  the way out of --readonly in memory is open
+              by test_readonly_refuses_every_change_an_attach_and_the_way_out_of_it_on_the_file_and_in_memory
+  caught  a fault keeps what went before it
+              by test_a_commit_that_fails_keeps_nothing
+              by test_a_csv_is_closed_before_the_commit_so_that_what_closing_finds_wrong_undoes_everything
+              by test_a_csv_takes_exactly_one_answer_and_an_earlier_csv_stays_whole_when_nothing_is_kept
+              by test_a_file_that_fails_part_way_leaves_the_database_as_it_was_and_names_the_statement_and_its_line
+              by test_a_file_with_transaction_control_an_attach_or_a_fixed_setting_is_refused_there_and_nothing_is_kept
+              by test_a_reference_broken_before_the_file_ran_stops_a_change_and_lets_a_repair_through
+              by test_a_reference_left_without_its_parent_at_the_end_stops_it_and_the_table_is_named
+              by test_a_view_made_again_word_for_word_is_tried_for_what_it_reads_may_have_changed
+              by test_a_view_the_file_makes_must_work_here_and_an_unfinished_one_elsewhere_stops_nothing
+              by test_ctrl_c_in_a_long_statement_stops_it_and_keeps_nothing
+  caught  a broken reference is not looked for
+              by test_a_reference_broken_before_the_file_ran_stops_a_change_and_lets_a_repair_through
+              by test_a_reference_left_without_its_parent_at_the_end_stops_it_and_the_table_is_named
+  caught  a view the file makes is not tried
+              by test_a_view_made_again_word_for_word_is_tried_for_what_it_reads_may_have_changed
+              by test_a_view_the_file_makes_must_work_here_and_an_unfinished_one_elsewhere_stops_nothing
+  caught  every view is tried
+              by test_a_view_made_again_word_for_word_is_tried_for_what_it_reads_may_have_changed
+              by test_a_view_the_file_makes_must_work_here_and_an_unfinished_one_elsewhere_stops_nothing
+  NOT CAUGHT  a view that lasts for the connection alone is taken for one of the file
+  caught  a temporary object stands in for the view tried
+              by test_a_view_made_again_word_for_word_is_tried_for_what_it_reads_may_have_changed
+  caught  after the commit it is said that nothing was kept
+              by test_a_csv_that_cannot_be_named_says_where_the_change_is_on_disk_and_in_memory
+              by test_ctrl_c_around_a_save_from_memory_says_what_was_saved
+              by test_ctrl_c_as_the_commit_is_made_says_that_it_cannot_tell
+              by test_ctrl_c_or_a_fault_after_the_commit_says_that_the_work_is_kept_and_not_to_run_it_again
+  caught  a commit that cannot be told of is said to be undone
+              by test_ctrl_c_as_the_commit_is_made_says_that_it_cannot_tell
+  caught  that the file must not be run again is not said
+              by test_ctrl_c_or_a_fault_after_the_commit_says_that_the_work_is_kept_and_not_to_run_it_again
+  caught  a CSV is closed after the commit
+              by test_a_csv_is_closed_before_the_commit_so_that_what_closing_finds_wrong_undoes_everything
+  caught  a change in memory is said to be kept on the disk
+              by test_a_csv_that_cannot_be_named_says_where_the_change_is_on_disk_and_in_memory
+  caught  an ending after the commit has the exit code of nothing kept
+              by test_a_csv_that_cannot_be_named_says_where_the_change_is_on_disk_and_in_memory
+              by test_ctrl_c_around_a_save_from_memory_says_what_was_saved
+              by test_ctrl_c_as_the_commit_is_made_says_that_it_cannot_tell
+              by test_ctrl_c_or_a_fault_after_the_commit_says_that_the_work_is_kept_and_not_to_run_it_again
+  caught  a finished save is said to be unfinished
+              by test_ctrl_c_around_a_save_from_memory_says_what_was_saved
+  caught  a semicolon ends a statement wherever it stands
+              by test_a_long_file_is_read_in_a_time_that_follows_its_length
+              by test_a_statement_ends_where_sqlite_says_and_knows_its_line
+              by test_a_triggers_own_begin_and_end_and_a_setting_read_or_free_to_change_are_not_refused
+  caught  the line of a statement is not counted
+              by test_a_statement_ends_where_sqlite_says_and_knows_its_line
+  caught  a NUL character is let through
+              by test_options_that_do_not_go_together_and_words_it_does_not_know_are_refused_before_anything
+  caught  an earlier file that is no CSV is replaced
+              by test_a_csv_never_replaces_anything_but_a_csv_nor_the_database_nor_the_sql_file_under_any_name
+  caught  the database under another name is written over
+              by test_a_csv_never_replaces_anything_but_a_csv_nor_the_database_nor_the_sql_file_under_any_name
+  caught  --csv takes the first of two answers
+              by test_a_csv_takes_exactly_one_answer_and_an_earlier_csv_stays_whole_when_nothing_is_kept
+  caught  --csv with no answer is accepted
+              by test_a_csv_takes_exactly_one_answer_and_an_earlier_csv_stays_whole_when_nothing_is_kept
+  caught  the CSV gets its name though nothing was kept
+              by test_a_commit_that_fails_keeps_nothing
+              by test_a_csv_is_closed_before_the_commit_so_that_what_closing_finds_wrong_undoes_everything
+              by test_a_csv_takes_exactly_one_answer_and_an_earlier_csv_stays_whole_when_nothing_is_kept
+  caught  NULL and an empty text look the same in a CSV
+              by test_a_csv_quotes_text_not_numbers_and_tells_null_from_empty
+  caught  numbers are quoted in a CSV
+              by test_a_csv_is_closed_before_the_commit_so_that_what_closing_finds_wrong_undoes_everything
+              by test_a_csv_quotes_text_not_numbers_and_tells_null_from_empty
+              by test_a_csv_takes_exactly_one_answer_and_an_earlier_csv_stays_whole_when_nothing_is_kept
+              by test_a_csv_that_cannot_be_named_says_where_the_change_is_on_disk_and_in_memory
+              by test_an_answer_that_cannot_be_given_its_name_is_left_whole_and_named_and_the_change_is_kept
+  caught  an answer without its name is not said to be so
+              by test_a_csv_that_cannot_be_named_says_where_the_change_is_on_disk_and_in_memory
+              by test_an_answer_that_cannot_be_given_its_name_is_left_whole_and_named_and_the_change_is_kept
+  caught  only the first part of a long answer is printed
+              by test_an_answer_of_no_rows_and_one_longer_than_a_part_are_whole
+  caught  --save without --memory is accepted
+              by test_options_that_do_not_go_together_and_words_it_does_not_know_are_refused_before_anything
+  caught  --save with --readonly is accepted
+              by test_options_that_do_not_go_together_and_words_it_does_not_know_are_refused_before_anything
+  caught  work not kept is not said
+              by test_a_csv_that_cannot_be_named_says_where_the_change_is_on_disk_and_in_memory
+              by test_memory_is_kept_only_with_a_save_and_never_after_an_error
+  caught  memory is saved after an error
+              by test_memory_is_kept_only_with_a_save_and_never_after_an_error
+  caught  a save that failed is said to be done
+              by test_a_save_that_fails_after_the_file_ran_is_said_plainly_with_its_own_exit_code
+  caught  Ctrl+C is taken for a fault of the statement
+              by test_ctrl_c_in_a_long_statement_stops_it_and_keeps_nothing
+
+  db_save.py
+  caught  the rows go in after the triggers
+              by test_a_name_taken_or_a_parent_gone_stops_the_load_by_name_and_the_newer_build_is_as_it_was
+              by test_a_table_as_wide_as_the_reports_is_carried
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+              by test_every_decimal_is_written_so_that_sqlite_reads_the_very_same_back
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+  caught  rows cannot come before the rows they refer to
+              by test_a_name_taken_or_a_parent_gone_stops_the_load_by_name_and_the_newer_build_is_as_it_was
+              by test_a_table_as_wide_as_the_reports_is_carried
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+              by test_every_decimal_is_written_so_that_sqlite_reads_the_very_same_back
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+  caught  a quote in a text is not doubled
+              by test_a_name_taken_or_a_parent_gone_stops_the_load_by_name_and_the_newer_build_is_as_it_was
+              by test_a_table_as_wide_as_the_reports_is_carried
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+              by test_every_decimal_is_written_so_that_sqlite_reads_the_very_same_back
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+  caught  a line end in a text is written as it is
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+  caught  a backslash beside an escape is not doubled
+              by test_a_name_taken_or_a_parent_gone_stops_the_load_by_name_and_the_newer_build_is_as_it_was
+              by test_a_table_as_wide_as_the_reports_is_carried
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+              by test_every_decimal_is_written_so_that_sqlite_reads_the_very_same_back
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+  caught  a text that ends at a NUL is cut there
+              by test_a_name_taken_or_a_parent_gone_stops_the_load_by_name_and_the_newer_build_is_as_it_was
+              by test_a_table_as_wide_as_the_reports_is_carried
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+              by test_every_decimal_is_written_so_that_sqlite_reads_the_very_same_back
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+  caught  a text is told from a blob no more
+              by test_a_name_taken_or_a_parent_gone_stops_the_load_by_name_and_the_newer_build_is_as_it_was
+              by test_a_table_as_wide_as_the_reports_is_carried
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+              by test_every_decimal_is_written_so_that_sqlite_reads_the_very_same_back
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+              by test_the_rows_are_in_the_order_of_their_hidden_numbers_whatever_order_sqlite_would_read_them_in
+  caught  infinity is written as Python writes it
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+  caught  a decimal is cut to fifteen places
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+  caught  a decimal that reads back as another is passed over
+              by test_what_cannot_be_carried_is_said_and_all_offered_and_nothing_is_written
+  caught  generated fields are written as if they were his
+              by test_a_name_taken_or_a_parent_gone_stops_the_load_by_name_and_the_newer_build_is_as_it_was
+              by test_a_table_as_wide_as_the_reports_is_carried
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+              by test_every_decimal_is_written_so_that_sqlite_reads_the_very_same_back
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+  caught  the rows are in whatever order an index gives
+              by test_the_rows_are_in_the_order_of_their_hidden_numbers_whatever_order_sqlite_would_read_them_in
+  caught  a field named rowid is taken for the row number
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+              by test_the_rows_are_in_the_order_of_their_hidden_numbers_whatever_order_sqlite_would_read_them_in
+  caught  the last number used is not carried
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+  caught  an object that ends in a comment loses its semicolon in it
+              by test_a_name_taken_or_a_parent_gone_stops_the_load_by_name_and_the_newer_build_is_as_it_was
+              by test_a_table_as_wide_as_the_reports_is_carried
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+              by test_every_decimal_is_written_so_that_sqlite_reads_the_very_same_back
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+              by test_the_schema_alone_makes_the_same_empty_database
+  caught  the build's own objects are taken for his
+              by test_a_database_with_nothing_of_his_and_one_without_the_builds_list_are_refused
+              by test_a_name_taken_or_a_parent_gone_stops_the_load_by_name_and_the_newer_build_is_as_it_was
+              by test_a_table_as_wide_as_the_reports_is_carried
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+              by test_every_decimal_is_written_so_that_sqlite_reads_the_very_same_back
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+              by test_it_says_which_is_history_which_reads_new_data_and_what_is_not_carried_on_the_screen_and_in_the_fil
+  caught  a trigger of his with a supplied table's name is lost without a word
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+  caught  a reference that rests on a separate index is written as if it could be loaded
+              by test_a_reference_that_only_a_separate_index_makes_possible_is_refused_by_name_and_all_offered
+  caught  every reference is taken to rest on a separate index
+              by test_a_name_taken_or_a_parent_gone_stops_the_load_by_name_and_the_newer_build_is_as_it_was
+              by test_a_reference_that_only_a_separate_index_makes_possible_is_refused_by_name_and_all_offered
+              by test_a_table_as_wide_as_the_reports_is_carried
+              by test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried
+              by test_every_decimal_is_written_so_that_sqlite_reads_the_very_same_back
+              by test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind
+              by test_it_says_which_is_history_which_reads_new_data_and_what_is_not_carried_on_the_screen_and_in_the_fil
+              by test_with_no_name_given_a_new_one_is_made_in_db_and_no_file_is_ever_written_over
+              by test_words_that_do_not_say_one_of_the_four_and_a_write_that_fails_leave_no_file
+  caught  a reference to a table with no key of its own is passed over
+              by test_a_reference_that_only_a_separate_index_makes_possible_is_refused_by_name_and_all_offered
+  caught  another's working file is removed
+              by test_a_working_file_that_another_made_is_never_removed
+  caught  a virtual table is written as if it could be carried
+              by test_what_cannot_be_carried_is_said_and_all_offered_and_nothing_is_written
+  caught  SQLite's own tables of a virtual one are in the schema
+              by test_what_cannot_be_carried_is_said_and_all_offered_and_nothing_is_written
+  caught  nothing of his is no bar
+              by test_a_database_with_nothing_of_his_and_one_without_the_builds_list_are_refused
+  caught  what is not carried is not said
+              by test_it_says_which_is_history_which_reads_new_data_and_what_is_not_carried_on_the_screen_and_in_the_fil
+  caught  what is history is not said
+              by test_it_says_which_is_history_which_reads_new_data_and_what_is_not_carried_on_the_screen_and_in_the_fil
+  caught  a file is written over
+              by test_with_no_name_given_a_new_one_is_made_in_db_and_no_file_is_ever_written_over
+  caught  a second database is written over
+              by test_with_no_name_given_a_new_one_is_made_in_db_and_no_file_is_ever_written_over
+  caught  a working file is left
+              by test_words_that_do_not_say_one_of_the_four_and_a_write_that_fails_leave_no_file
+  caught  the schema lacks the facility's mark
+              by test_the_schema_alone_makes_the_same_empty_database
+  caught  a table's name is taken only as spelt
+              by test_a_table_or_a_view_is_a_csv_with_its_headings_in_any_case_of_its_name
+
+  db_open.py
+  caught  a shell found on the PATH is started
+              by test_the_status_is_said_then_the_one_shell_is_started_on_that_file_with_the_supplied_start_up
+  caught  the start-up file is not given
+              by test_the_status_is_said_then_the_one_shell_is_started_on_that_file_with_the_supplied_start_up
+  caught  a shell that is not there is not noticed
+              by test_a_shell_that_is_missing_or_does_not_answer_and_a_wrong_word_are_refused_and_nothing_is_started
+  caught  a program that does not answer is taken for the shell
+              by test_a_shell_that_is_missing_or_does_not_answer_and_a_wrong_word_are_refused_and_nothing_is_started
+  caught  a Ctrl+C ends the command and leaves the shell
+              by test_a_ctrl_c_is_the_shells_to_answer_and_the_command_waits_for_it
+  caught  the shell's exit code is lost
+              by test_the_status_is_said_then_the_one_shell_is_started_on_that_file_with_the_supplied_start_up
+  caught  the version is not shown
+              by test_the_status_is_said_then_the_one_shell_is_started_on_that_file_with_the_supplied_start_up
+
+  db_python.py
+  caught  his folder comes before the supplied modules and Python's own
+              by test_a_script_of_his_has_the_helper_its_own_words_and_its_own_modules_and_never_loses_a_supplied_name
+  caught  his own modules are not found
+              by test_a_script_of_his_has_the_helper_its_own_words_and_its_own_modules_and_never_loses_a_supplied_name
+  caught  his script's words are not given
+              by test_a_script_of_his_has_the_helper_its_own_words_and_its_own_modules_and_never_loses_a_supplied_name
+  caught  the script is not the main program
+              by test_a_script_of_his_has_the_helper_its_own_words_and_its_own_modules_and_never_loses_a_supplied_name
+  caught  a script that is not there is not noticed
+              by test_no_script_and_one_that_is_not_there_are_refused_and_a_scripts_own_fault_is_shown
+PLANTED FAULTS - END - 129 of 130 caught; NOT every fault was caught

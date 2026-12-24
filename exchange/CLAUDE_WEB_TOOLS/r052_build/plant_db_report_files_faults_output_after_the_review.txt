@@ -1,0 +1,165 @@
+  the copy as it is: OK
+  caught  a heading that is missing or not known is let through
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+  caught  a heading there twice is let through
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+  caught  a row of another width is let through
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+  caught  a file with no row is let through
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+  caught  the columns must stand in the reporting part's order
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+  caught  a row of another game or draw is let through
+              by test_check_2_every_row_is_of_this_game_and_draw_and_no_key_is_there_twice
+  caught  a key there twice is let through
+              by test_check_2_every_row_is_of_this_game_and_draw_and_no_key_is_there_twice
+  caught  a missing key is let through
+              by test_check_3_the_keys_are_exactly_those_the_reporting_part_makes_for_the_draw
+              by test_what_is_kept_of_a_fault_names_no_method_and_what_was_found_does
+  caught  an unexpected key is let through
+              by test_check_3_the_keys_are_exactly_those_the_reporting_part_makes_for_the_draw
+  caught  a fact of the file may differ from row to row
+              by test_check_4_a_fact_of_the_file_is_the_same_on_every_row_and_its_count_is_its_rows
+  caught  the file's count of its rows is not held against its rows
+              by test_check_4_a_fact_of_the_file_is_the_same_on_every_row_and_its_count_is_its_rows
+  caught  an event's title and measure are not held against the game's
+              by test_check_4_a_fact_of_the_file_is_the_same_on_every_row_and_its_count_is_its_rows
+  caught  a rank beyond its population is let through
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  a rank of nought is let through
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  a hit rate's rank is held against the file's rows, not its tracks
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  a count that is not a whole number is let through
+              by test_a_fact_that_must_be_there_and_a_number_no_field_can_hold_are_found_before_a_row_exists
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  a number not of Python's form is let through
+              by test_a_fact_that_must_be_there_and_a_number_no_field_can_hold_are_found_before_a_row_exists
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  a number too great to hold is taken for one with no end
+              by test_a_fact_that_must_be_there_and_a_number_no_field_can_hold_are_found_before_a_row_exists
+  caught  a whole number that no field can hold is let through
+              by test_a_fact_that_must_be_there_and_a_number_no_field_can_hold_are_found_before_a_row_exists
+  caught  a very long number is turned into one to see
+              by test_a_fact_that_must_be_there_and_a_number_no_field_can_hold_are_found_before_a_row_exists
+  caught  a whole number may be written with noughts before it
+              by test_a_fact_that_must_be_there_and_a_number_no_field_can_hold_are_found_before_a_row_exists
+  caught  the names of methods are in what the database keeps of a fault
+              by test_what_is_kept_of_a_fault_names_no_method_and_what_was_found_does
+  caught  yes and no may be any word
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  empty words are let through
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  a dash where the reporting part never writes one is let through
+              by test_a_fact_that_must_be_there_and_a_number_no_field_can_hold_are_found_before_a_row_exists
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  not attainable in some of the five cells is let through
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  an unscored track with a figure is let through
+              by test_a_scored_track_cannot_pass_for_an_unscored_one_nor_the_reverse
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  a scored track with nothing in it passes for an unscored one
+              by test_a_scored_track_cannot_pass_for_an_unscored_one_nor_the_reverse
+  caught  a scored track with no fair rate is let through
+              by test_a_scored_track_cannot_pass_for_an_unscored_one_nor_the_reverse
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+  caught  inf is not a number
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+              by test_every_figure_of_luck_is_the_very_number_the_fair_reference_gives_or_the_file_is_left_out
+  caught  the counts are not held against the science
+              by test_check_7_the_files_counts_are_those_of_the_forecasts_and_scores_loaded
+  caught  the scored count is not checked
+              by test_check_7_the_files_counts_are_those_of_the_forecasts_and_scores_loaded
+  caught  the track file's hits are not checked
+              by test_check_7_the_files_counts_are_those_of_the_forecasts_and_scores_loaded
+  caught  the Powerball hits are not checked
+              by test_check_7_the_files_counts_are_those_of_the_forecasts_and_scores_loaded
+  caught  the wins of a division are not checked
+              by test_check_7_the_files_counts_are_those_of_the_forecasts_and_scores_loaded
+  caught  the method file's two tickets' hits are not checked
+              by test_check_7_the_files_counts_are_those_of_the_forecasts_and_scores_loaded
+  caught  the first and last scored draws and the expected targets are not checked
+              by test_check_7_the_files_counts_are_those_of_the_forecasts_and_scores_loaded
+  caught  the tally counts a draw with no forecast as no expected target
+              by test_a_file_that_fails_changes_nothing_and_names_which_check
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+              by test_check_3_the_keys_are_exactly_those_the_reporting_part_makes_for_the_draw
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+              by test_every_figure_of_luck_is_the_very_number_the_fair_reference_gives_or_the_file_is_left_out
+              by test_lucks_powerball_hits_are_the_scored_draws_times_the_fair_chance_to_the_bit
+              by test_the_loaders_own_count_is_the_reviewed_track_tables_at_every_draw
+              by test_the_owners_rule_keeps_the_included_variants_rows_and_the_files_own_counts_as_reported
+              by test_the_reporting_parts_own_files_pass_and_give_their_rows_field_by_field
+              by test_what_is_kept_of_a_fault_names_no_method_and_what_was_found_does
+  caught  the tally counts made-before as made-after
+              by test_a_file_that_fails_changes_nothing_and_names_which_check
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+              by test_check_3_the_keys_are_exactly_those_the_reporting_part_makes_for_the_draw
+              by test_check_7_the_files_counts_are_those_of_the_forecasts_and_scores_loaded
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+              by test_every_figure_of_luck_is_the_very_number_the_fair_reference_gives_or_the_file_is_left_out
+              by test_lucks_powerball_hits_are_the_scored_draws_times_the_fair_chance_to_the_bit
+              by test_the_loaders_own_count_is_the_reviewed_track_tables_at_every_draw
+              by test_the_owners_rule_keeps_the_included_variants_rows_and_the_files_own_counts_as_reported
+              by test_the_reporting_parts_own_files_pass_and_give_their_rows_field_by_field
+  caught  the tally counts a division of nought as a win
+              by test_a_file_that_fails_changes_nothing_and_names_which_check
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+              by test_check_3_the_keys_are_exactly_those_the_reporting_part_makes_for_the_draw
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+              by test_every_figure_of_luck_is_the_very_number_the_fair_reference_gives_or_the_file_is_left_out
+              by test_lucks_powerball_hits_are_the_scored_draws_times_the_fair_chance_to_the_bit
+              by test_the_loaders_own_count_is_the_reviewed_track_tables_at_every_draw
+              by test_the_owners_rule_keeps_the_included_variants_rows_and_the_files_own_counts_as_reported
+              by test_the_reporting_parts_own_files_pass_and_give_their_rows_field_by_field
+  caught  the tally counts a method before its first target
+              by test_a_file_that_fails_changes_nothing_and_names_which_check
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+              by test_every_figure_of_luck_is_the_very_number_the_fair_reference_gives_or_the_file_is_left_out
+              by test_lucks_powerball_hits_are_the_scored_draws_times_the_fair_chance_to_the_bit
+              by test_the_loaders_own_count_is_the_reviewed_track_tables_at_every_draw
+              by test_the_owners_rule_keeps_the_included_variants_rows_and_the_files_own_counts_as_reported
+              by test_the_reporting_parts_own_files_pass_and_give_their_rows_field_by_field
+  caught  the tally may be walked backwards
+              by test_the_loaders_own_count_is_the_reviewed_track_tables_at_every_draw
+  caught  the rows of an omitted variant are kept
+              by test_the_owners_rule_keeps_the_included_variants_rows_and_the_files_own_counts_as_reported
+  caught  a row of a variant neither included nor omitted is let through
+              by test_the_owners_rule_keeps_the_included_variants_rows_and_the_files_own_counts_as_reported
+              by test_what_is_kept_of_a_fault_names_no_method_and_what_was_found_does
+  caught  a kept variant the file calls retired is let through
+              by test_the_owners_rule_keeps_the_included_variants_rows_and_the_files_own_counts_as_reported
+  caught  the file's own count of tracks is replaced by the rows kept
+              by test_the_owners_rule_keeps_the_included_variants_rows_and_the_files_own_counts_as_reported
+  caught  a dash is kept as text
+              by test_a_file_that_fails_changes_nothing_and_names_which_check
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+              by test_check_3_the_keys_are_exactly_those_the_reporting_part_makes_for_the_draw
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+              by test_lucks_powerball_hits_are_the_scored_draws_times_the_fair_chance_to_the_bit
+              by test_the_hit_rate_files_two_kinds_of_empty_are_told_apart
+              by test_the_owners_rule_keeps_the_included_variants_rows_and_the_files_own_counts_as_reported
+              by test_the_reporting_parts_own_files_pass_and_give_their_rows_field_by_field
+  caught  a number is kept as its text
+              by test_checks_5_and_6_every_value_has_its_columns_form_and_every_rank_its_population
+              by test_the_hit_rate_files_two_kinds_of_empty_are_told_apart
+              by test_the_reporting_parts_own_files_pass_and_give_their_rows_field_by_field
+  caught  an unscored track is said to be unable to reach 3 sigma
+              by test_the_hit_rate_files_two_kinds_of_empty_are_told_apart
+  caught  not attainable is kept as words in a number's field
+              by test_the_hit_rate_files_two_kinds_of_empty_are_told_apart
+  caught  the role is taken from the tree, not from the file
+              by test_check_1_the_headings_are_exactly_the_set_expected_and_every_row_as_wide
+              by test_the_reporting_parts_own_files_pass_and_give_their_rows_field_by_field
+  caught  luck's Powerball hits are not held against the fair law
+              by test_lucks_powerball_hits_are_the_scored_draws_times_the_fair_chance_to_the_bit
+  caught  luck's main hits and prizes are left to the database's own checks
+              by test_every_figure_of_luck_is_the_very_number_the_fair_reference_gives_or_the_file_is_left_out
+  caught  a hit rate's fair rate is left to the database's own checks
+              by test_every_figure_of_luck_is_the_very_number_the_fair_reference_gives_or_the_file_is_left_out
+  caught  a hit rate's expectation is left to the database's own checks
+              by test_every_figure_of_luck_is_the_very_number_the_fair_reference_gives_or_the_file_is_left_out
+  caught  an unscored track may have a figure of luck
+              by test_lucks_powerball_hits_are_the_scored_draws_times_the_fair_chance_to_the_bit
+PLANTED FAULTS - END - 56 of 56 caught

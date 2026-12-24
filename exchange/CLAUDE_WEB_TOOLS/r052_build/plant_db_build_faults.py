@@ -26,6 +26,11 @@ TESTS = ('tests/test_research_db_build.py', 'tests/test_research_db_definitions.
 BUILD, WRITER, SOFTWARE, FIT = (f'DB/system/db_{name}.py' for name in ('build', 'writer', 'software', 'fit'))
 # Each planted fault: what it breaks, the module, the module's own words (written once in it), what they become.
 FAULTS = [
+    ("a file another made at the last moment is cleaned up as this build's own", 'DB/system/db_build.py',
+     '                working = None\n                raise Failed', '                raise Failed'),
+    ("a bad file's neighbours go with it", 'DB/system/db_build.py',
+     '                examined[draw, kind] = (False, None, fault)\n                continue',
+     '                examined[draw, kind] = (False, None, fault)\n                break'),
     ('a build writes over a file under its working name',
      WRITER,
      "    with open(path, 'xb'):",

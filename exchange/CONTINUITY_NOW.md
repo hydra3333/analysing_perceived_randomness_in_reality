@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 19:22 (entries 1116 to 1430: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 20:44 (entries 1116 to 1431: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -26,7 +26,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   too (entries 1425 and 1426: every ranking CSV that is there, current and valid is loaded, and the
   rest are named with the reason), with a note for the reviewer on slices 3 and 4; slice 5, working in
   the database, is built too (entry 1429: the status at every opening, DB_QUERY, DB_SAVE, DB_OPEN, DB_PYTHON
-  and twelve examples), with a note for the reviewer; slice 6, the delivery, is next;
+  and twelve examples), with a note for the reviewer; the reviewer has read slices 2 to 5 (CONDITIONAL PASS, ten findings), and all
+  ten are corrected and answered (entry 1431); slice 6, the delivery, is next;
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You are told before slice 6's installer commit, without a
   wait: once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -330,23 +331,24 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (SHA-256 `3599962c9d3f7954ecc637edd5d1375f7c9660b35a2be572c11320d452a67c00`) and its blurb beside it
   (SHA-256 `dc52d21ea4ee15570df5eb818f4f4d08487a343ba237a081426053d583c2a2a0`).
   H-1 v132 (entry 1427) and earlier are history.
-- **For the reviewer: H-2 v139, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1410; commits `ab83c2ae`, `3e988f5d`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v139_20261224.md`
-  (SHA-256 `c8f87a1f73b0acdcfdd4bf19ba3a9b8d4a50b39c308a38a0512f3389cd52f5de`) and its blurb beside it
-  (SHA-256 `1a365dd486d82b51bbb1141f68b8684233617b18c34318cfc96a83bf73a0dc12`). H-2 v138 and earlier
+- **For the reviewer: H-2 v140, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1431; commits `9c58c64b`, `f4a99fdd`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v140_20261224.md`
+  (SHA-256 `6b37a830ebd5eac82f83c94084660683ab484b5d7cc697a58a817d99d19bbc17`) and its blurb beside it
+  (SHA-256 `9a4b9d7e5c0e034e9f7816e95851b502df2ad54926cce94457ec3e93b687853d`). H-2 v139 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v139 at this writing; the present chat took over on 21 December).
+- A ChatGPT chat working from its own H-2 (v140 at this writing; the present chat took over on 21 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,
-  R-038 to R-043, E_075's manual lines), finding what needed correcting each time. **Open findings: none** (minor
-  tests deferred to consolidated acceptance). Claude designs on Fable and builds on Opus; it tells the reviewer
+  R-038 to R-043, E_075's manual lines), finding what needed correcting each time. **Open findings: none that Claude
+  knows of:** R01 to R10 on R-052 slices 2 to 5 are answered (entry 1431) and await its reading (minor tests are
+  deferred to consolidated acceptance). Claude designs on Fable and builds on Opus; it tells the reviewer
   when design work is done on Opus.
 
 ## Mode H state
@@ -368,4 +370,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1431; RAT-195; task T053. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1432; RAT-195; task T053. The decision log's last entry is the authority.

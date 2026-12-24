@@ -1,0 +1,16 @@
+SQLite 3.55.0, Python 3.13.18, linux
+       route                                       foreign   recursive journal   synchron. "text"    
+  yes  the loader, while loading                   1         1         off       0         refused   
+  yes  the helper (and DB_SAVE, which uses it)     1         1         delete    2         a text    
+  yes  the helper, read-only                       1         1         delete    2         a text    
+  yes  the helper, in memory                       1         1         memory    2         a text    
+  yes  DB_QUERY                                    1         1         delete    2         a text    
+  yes  DB_QUERY --readonly                         1         1         delete    2         a text    
+  yes  DB_QUERY --memory                           1         1         memory    2         a text    
+  --   the shell (DB_OPEN): NOT RUN HERE, a Windows program; shown on Windows only
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.215s
+
+OK
+SETTINGS ON EACH ROUTE - END - 7 of 7 as the design's table has them

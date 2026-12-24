@@ -27,6 +27,12 @@ TESTS = ('tests/test_research_db_rows.py', 'tests/test_research_db_definitions.p
 MODULE = 'DB/system/db_rows.py'
 # Each planted fault: what it breaks, the module's own words (written once in it), and what they become.
 FAULTS = [
+    ('a SHA-256 is taken as it comes', "    if type(text) is not str or reader.SHA256_FORM.fullmatch(text) is None:",
+     '    if False:'),
+    ("an earlier ledger line's SHA-256 is not looked at", "sha256_text(line['master_sha256'], f'{where}, master_sha256')",
+     "line['master_sha256']"),
+    ("a forecast's digests are not looked at", "sha256_text(content['permitted_view_digest'], f'{here}, "
+     "permitted_view_digest')", "content['permitted_view_digest']"),
     ('a key the loader does not know is passed over', '    if missing or unknown:', '    if missing:'),
     ('a line that lacks a key it must hold is not refused by the loader\'s own words', '    if missing or unknown:',
      '    if unknown:'),

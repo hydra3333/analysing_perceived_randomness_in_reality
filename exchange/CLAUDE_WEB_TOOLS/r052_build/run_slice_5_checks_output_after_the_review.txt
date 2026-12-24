@@ -1,0 +1,188 @@
+
+== pyflakes on the slice's Python
+   python -m pyflakes DB/system/db_find.py DB/system/db_status.py DB/system/db_session....    (in a_p_r_i_r_DEV)
+   exit code 0
+   
+
+== pyflakes on the evidence scripts
+   python -m pyflakes exchange/CLAUDE_WEB_TOOLS/r052_build    (in .)
+   exit code 0
+   
+
+== DEV's tool: the made parts against the reporting part
+   python -I -B deploy/db_definitions.py CHECK    (in a_p_r_i_r_DEV)
+   exit code 0
+   DB DEFINITIONS - START - CHECK in /home/claude/analysing_perceived_randomness_in_reality/a_p_r_i_r_DEV: the made p...
+   DB DEFINITIONS - END - the files are exactly what the reporting part gives.
+
+== the tests of test_research_db_session.py
+   python -B -m unittest discover -s tests -p test_research_db_session.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..................s......
+   ----------------------------------------------------------------------
+   Ran 25 tests in 2.959s
+   
+   OK (skipped=1)
+
+== the tests of test_research_db_query.py
+   python -B -m unittest discover -s tests -p test_research_db_query.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .............................
+   ----------------------------------------------------------------------
+   Ran 29 tests in 3.736s
+   
+   OK
+
+== the tests of test_research_db_save.py
+   python -B -m unittest discover -s tests -p test_research_db_save.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .................
+   ----------------------------------------------------------------------
+   Ran 17 tests in 2.737s
+   
+   OK
+
+== the tests of test_research_db_open.py
+   python -B -m unittest discover -s tests -p test_research_db_open.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ......s.
+   ----------------------------------------------------------------------
+   Ran 8 tests in 0.847s
+   
+   OK (skipped=1)
+
+== the tests of test_research_db_examples.py
+   python -B -m unittest discover -s tests -p test_research_db_examples.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ......
+   ----------------------------------------------------------------------
+   Ran 6 tests in 8.696s
+   
+   OK
+
+== the tests of test_research_db_build.py
+   python -B -m unittest discover -s tests -p test_research_db_build.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .....................................
+   ----------------------------------------------------------------------
+   Ran 37 tests in 17.603s
+   
+   OK
+
+== the tests of test_research_db_report_state.py
+   python -B -m unittest discover -s tests -p test_research_db_report_state.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..............
+   ----------------------------------------------------------------------
+   Ran 14 tests in 10.114s
+   
+   OK
+
+== the tests of test_research_db_report_files.py
+   python -B -m unittest discover -s tests -p test_research_db_report_files.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .................
+   ----------------------------------------------------------------------
+   Ran 17 tests in 33.221s
+   
+   OK
+
+== the tests of test_research_db_checks.py
+   python -B -m unittest discover -s tests -p test_research_db_checks.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ............
+   ----------------------------------------------------------------------
+   Ran 12 tests in 1.547s
+   
+   OK
+
+== the tests of test_research_db_acceptance.py
+   python -B -m unittest discover -s tests -p test_research_db_acceptance.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .................
+   ----------------------------------------------------------------------
+   Ran 17 tests in 11.774s
+   
+   OK
+
+== the tests of test_research_db_rows.py
+   python -B -m unittest discover -s tests -p test_research_db_rows.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ................
+   ----------------------------------------------------------------------
+   Ran 16 tests in 19.126s
+   
+   OK
+
+== the tests of test_research_db_reference.py
+   python -B -m unittest discover -s tests -p test_research_db_reference.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ......
+   ----------------------------------------------------------------------
+   Ran 6 tests in 0.046s
+   
+   OK
+
+== the tests of test_research_db_definitions.py
+   python -B -m unittest discover -s tests -p test_research_db_definitions.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ..........................
+   ----------------------------------------------------------------------
+   Ran 26 tests in 0.832s
+   
+   OK
+
+== the tests of test_research_db_lists.py
+   python -B -m unittest discover -s tests -p test_research_db_lists.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ......................
+   ----------------------------------------------------------------------
+   Ran 22 tests in 0.031s
+   
+   OK
+
+== the tests of test_research_file_form.py
+   python -B -m unittest discover -s tests -p test_research_file_form.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   .............
+   ----------------------------------------------------------------------
+   Ran 13 tests in 3.953s
+   
+   OK
+
+== the tests of test_research_file_form_utf8.py
+   python -B -m unittest discover -s tests -p test_research_file_form_utf8.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   ...................
+   ----------------------------------------------------------------------
+   Ran 19 tests in 1.695s
+   
+   OK
+
+== the settings read back on each way to a database (the review, finding R10)
+   python -B ../exchange/CLAUDE_WEB_TOOLS/r052_build/show_the_settings_on_each_route.py    (in a_p_r_i_r_DEV)
+   exit code 0
+   SQLite 3.55.0, Python 3.13.18, linux
+          route                                       foreign   recursive journal   synchron. "text"    
+     yes  the loader, while loading                   1         1         off       0         refused   
+     yes  the helper (and DB_SAVE, which uses it)     1         1         delete    2         a text    
+     yes  the helper, read-only                       1         1         delete    2         a text    
+     yes  the helper, in memory                       1         1         memory    2         a text    
+     yes  DB_QUERY                                    1         1         delete    2         a text    
+     yes  DB_QUERY --readonly                         1         1         delete    2         a text    
+     yes  DB_QUERY --memory                           1         1         memory    2         a text    
+     --   the shell (DB_OPEN): NOT RUN HERE, a Windows program; shown on Windows only
+   SETTINGS ON EACH ROUTE - END - 7 of 7 as the design's table has them
+   .
+   ----------------------------------------------------------------------
+   Ran 1 test in 0.140s
+   
+   OK
+
+== the form checker over every tracked or new file of a_p_r_i_r_DEV
+   python -B -c import subprocess, sys; sys.path.insert(0, "deploy"); import file_form;...    (in a_p_r_i_r_DEV)
+   exit code 0
+   804 files of a_p_r_i_r_DEV checked; 0 not in their form
+   FILE FORM - END - every file is in its form
+
+SLICE 5 CHECKS - END - 21 of 21 ended with exit code 0

@@ -28,8 +28,12 @@ DEV = Path('a_p_r_i_r_DEV')
 HERE = 'exchange/CLAUDE_WEB_TOOLS/r052_build'
 NEW_PYTHON = ['DB/system/db_find.py', 'DB/system/db_status.py', 'DB/system/db_session.py', 'DB/system/db_query.py',
               'DB/system/db_save.py', 'DB/system/db_open.py', 'DB/system/db_python.py', 'DB/system/db_software.py',
-              'DB/system/db_build.py', 'DB/examples/10_one_row_of_everything.py',
-              'DB/examples/11_work_in_memory.py', 'deploy/file_form.py', 'tests/db_fixtures.py',
+              'DB/system/db_build.py', 'DB/system/db_writer.py', 'DB/system/db_rows.py',
+              'DB/system/db_report_files.py', 'DB/system/db_report_fields.py', 'DB/system/db_report_state.py',
+              'DB/examples/10_one_row_of_everything.py', 'DB/examples/11_work_in_memory.py', 'deploy/file_form.py',
+              'deploy/db_lists.py', 'tests/db_fixtures.py', 'tests/test_research_db_lists.py',
+              'tests/test_research_db_report_files.py', 'tests/test_research_db_report_state.py',
+              'tests/test_research_db_checks.py', 'tests/test_research_db_rows.py', 'tests/test_research_file_form.py',
               'tests/test_research_db_session.py', 'tests/test_research_db_query.py', 'tests/test_research_db_save.py',
               'tests/test_research_db_open.py', 'tests/test_research_db_examples.py', 'tests/test_research_db_build.py']
 TESTS = ['test_research_db_session.py', 'test_research_db_query.py', 'test_research_db_save.py',
@@ -82,6 +86,9 @@ def main() -> int:
     for name in TESTS:
         results.append(run(f'the tests of {name}',
                            [python, '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', name], DEV, with_paths))
+    results.append(run('the settings read back on each way to a database (the review, finding R10)',
+                       [python, '-B', f'../{HERE}/show_the_settings_on_each_route.py'], DEV,
+                       dict(os.environ, PYTHONPATH=os.pathsep.join([paths, 'DB/system']))))
     results.append(run('the form checker over every tracked or new file of a_p_r_i_r_DEV',
                        [python, '-B', '-c', FORM_CHECK], DEV))
     if not QUICK:

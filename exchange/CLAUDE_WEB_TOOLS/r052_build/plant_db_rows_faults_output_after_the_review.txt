@@ -1,0 +1,57 @@
+  the copy as it is: OK
+  caught  a SHA-256 is taken as it comes
+              by test_a_barrel_that_is_not_the_games_or_a_ranking_that_is_not_every_number_once_is_refused
+              by test_results_and_a_ledger_that_cannot_be_stored_as_they_are_are_refused
+  caught  an earlier ledger line's SHA-256 is not looked at
+              by test_results_and_a_ledger_that_cannot_be_stored_as_they_are_are_refused
+  caught  a forecast's digests are not looked at
+              by test_a_barrel_that_is_not_the_games_or_a_ranking_that_is_not_every_number_once_is_refused
+  caught  a key the loader does not know is passed over
+              by test_a_key_the_loader_does_not_know_stops_the_build_naming_the_line_and_the_key
+              by test_a_series_that_is_missing_or_whose_line_is_not_whole_is_refused
+  caught  a line that lacks a key it must hold is not refused by the loader's own words
+              by test_a_key_the_loader_does_not_know_stops_the_build_naming_the_line_and_the_key
+              by test_a_series_that_is_missing_or_whose_line_is_not_whole_is_refused
+  caught  a TARGET line's digest is not worked out afresh
+              by test_a_line_whose_content_is_not_what_its_digest_says_is_refused
+  caught  the mains are stored sorted, not in their published order
+              by test_the_draws_keep_their_published_order_within_each_kind_and_n_plus_1_is_pending
+  caught  the pending draw N + 1 is not made
+              by test_the_draws_keep_their_published_order_within_each_kind_and_n_plus_1_is_pending
+              by test_the_rows_go_into_the_games_own_database_and_trip_no_check_in_either_game
+  caught  a score is given to the number in its place, not to its own number
+              by test_a_forecast_line_becomes_its_rows_and_a_declined_draw_has_its_reason_and_nothing_beneath
+              by test_the_rows_go_into_the_games_own_database_and_trip_no_check_in_either_game
+  caught  WORST is stored in another order than recorded
+              by test_a_forecast_line_becomes_its_rows_and_a_declined_draw_has_its_reason_and_nothing_beneath
+              by test_the_rows_go_into_the_games_own_database_and_trip_no_check_in_either_game
+  caught  a score line's copy of the draw is not held against the accepted results
+              by test_a_score_whose_copy_of_the_draw_is_not_the_accepted_results_is_refused
+  caught  an older line with no PC is refused
+              by test_an_older_line_with_no_pc_is_kept_distinct_and_a_rerun_and_a_failure_detail_are_stored
+  caught  only the last line of the ledger is kept
+              by test_every_ledger_line_is_kept_as_found_and_only_the_last_is_the_latest
+              by test_results_and_a_ledger_that_cannot_be_stored_as_they_are_are_refused
+  caught  every ledger line is called the latest
+              by test_every_ledger_line_is_kept_as_found_and_only_the_last_is_the_latest
+  caught  a version given twice in the ledger is accepted
+              by test_results_and_a_ledger_that_cannot_be_stored_as_they_are_are_refused
+  caught  an IN_PLACE_SINCE that cannot be read stops the build
+              by test_the_established_draw_is_read_where_it_is_known_and_is_empty_where_it_is_not
+  caught  a mean is stored as its total
+              by test_the_method_figures_are_the_reviewed_codes_and_their_means_are_totals_over_the_count_drawn
+              by test_the_rows_go_into_the_games_own_database_and_trip_no_check_in_either_game
+  caught  an OV-1 text is turned into a number
+              by test_both_series_are_kept_whole_and_exact_and_a_header_alone_is_a_series_with_no_line
+              by test_the_module_and_these_tests_are_in_their_form_and_the_module_writes_nothing
+  caught  an OV-1 line with too few log entries or weights is accepted
+              by test_a_series_that_is_missing_or_whose_line_is_not_whole_is_refused
+  caught  an OV-1 header of another game is accepted
+              by test_a_series_that_is_missing_or_whose_line_is_not_whole_is_refused
+  caught  a science that was not accepted is read all the same
+              by test_a_line_whose_content_is_not_what_its_digest_says_is_refused
+  caught  a draw out of its order is stored
+              by test_results_and_a_ledger_that_cannot_be_stored_as_they_are_are_refused
+  caught  a barrel that is not the game's is stored
+              by test_a_barrel_that_is_not_the_games_or_a_ranking_that_is_not_every_number_once_is_refused
+PLANTED FAULTS - END - 23 of 23 caught

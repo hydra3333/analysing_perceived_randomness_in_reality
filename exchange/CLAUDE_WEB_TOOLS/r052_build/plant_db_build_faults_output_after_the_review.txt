@@ -1,0 +1,131 @@
+  the copy as it is: OK
+  caught  a file another made at the last moment is cleaned up as this build's own
+              by test_a_working_name_that_another_took_is_not_touched_and_nor_are_companions_that_lie_there
+  caught  a bad file's neighbours go with it
+              by test_a_csv_that_fails_a_check_is_left_out_with_its_reason_and_everything_else_is_loaded
+              by test_each_kind_of_bad_csv_costs_that_one_file_and_neither_its_neighbours_nor_the_science
+  caught  a build writes over a file under its working name
+              by test_a_working_name_that_another_took_is_not_touched_and_nor_are_companions_that_lie_there
+  caught  double-quoted strings are accepted in the project's SQL
+              by test_a_new_file_is_never_made_over_another_and_loads_with_the_owners_settings
+  caught  the journal is left on while loading
+              by test_a_new_file_is_never_made_over_another_and_loads_with_the_owners_settings
+              by test_the_validation_report_says_what_the_design_asks_and_is_the_file_beside_the_database
+  caught  a field the table lacks is dropped silently
+              by test_a_row_is_written_whole_or_refused_and_nothing_of_it_is_dropped_silently
+  caught  a row SQLite refuses is passed over
+              by test_a_row_is_written_whole_or_refused_and_nothing_of_it_is_dropped_silently
+              by test_a_row_that_sqlite_refuses_from_a_file_that_passed_still_fails_the_build
+  caught  a view's field is given the type SQLite reports for it (none)
+              by test_every_view_runs_on_a_built_database_and_each_fields_values_are_of_the_dictionarys_type
+              by test_what_the_build_made_is_every_table_and_view_and_every_field_from_the_one_source
+  caught  nothing to say is stored as empty text
+              by test_what_the_build_made_is_every_table_and_view_and_every_field_from_the_one_source
+  caught  a field with no entry is passed over
+              by test_a_table_or_a_field_the_source_does_not_describe_fails_the_build
+  caught  a broken reference is not looked for
+              by test_a_check_that_finds_rows_or_cannot_run_is_a_finding_with_its_own_words_and_rows
+              by test_a_closed_file_that_is_not_the_one_checked_is_refused
+  caught  a check that cannot be run is taken as passed
+              by test_a_check_that_finds_rows_or_cannot_run_is_a_finding_with_its_own_words_and_rows
+  caught  a check's rows at fault are not a finding
+              by test_a_check_that_finds_rows_a_software_that_does_not_fit_and_a_file_of_its_own_missing_each_fail_it
+              by test_a_check_that_finds_rows_or_cannot_run_is_a_finding_with_its_own_words_and_rows
+  caught  the closed file's build row is not confirmed
+              by test_a_closed_file_that_is_not_the_one_checked_is_refused
+  caught  the closed file's version is not confirmed
+              by test_a_closed_file_that_is_not_the_one_checked_is_refused
+  caught  the closed file is not checked by SQLite again
+              by test_a_closed_file_that_is_not_the_one_checked_is_refused
+  caught  a database is named over one that is there
+              by test_the_finish_closes_confirms_the_closed_file_and_names_it_and_never_takes_a_name_in_use
+  caught  the approval flag is part of its own fingerprint
+              by test_devs_software_is_what_its_list_names_and_its_fingerprint_follows_every_byte_of_those_files_only
+              by test_the_flag_is_in_the_installed_set_and_out_of_its_fingerprint
+  caught  DEV's list at fault is read as far as it goes
+              by test_in_dev_a_list_at_fault_or_missing_refuses_and_so_does_devs_reader_missing
+              by test_it_refuses_before_any_work_and_writes_nothing
+  caught  an installed file's bytes are not compared
+              by test_a_qa_tree_builds_only_as_installed_and_says_the_two_releases
+              by test_a_qa_trees_set_is_the_recorded_one_checked_whole_for_its_membership_and_its_bytes
+              by test_the_flag_is_in_the_installed_set_and_out_of_its_fingerprint
+  caught  an installed file that is missing is passed over
+              by test_a_qa_trees_set_is_the_recorded_one_checked_whole_for_its_membership_and_its_bytes
+  caught  the record's own fingerprint is not held against its files
+              by test_a_record_missing_unreadable_of_another_form_with_no_set_or_a_wrong_fingerprint_refuses
+  caught  a record with no project set is taken for an empty one
+              by test_a_record_missing_unreadable_of_another_form_with_no_set_or_a_wrong_fingerprint_refuses
+  caught  a QA tree builds with DEV's working files
+              by test_a_qa_tree_builds_only_as_installed_and_says_the_two_releases
+              by test_a_qa_trees_set_is_the_recorded_one_checked_whole_for_its_membership_and_its_bytes
+  caught  a field the definition lacks is not a misfit
+              by test_a_column_the_definition_lacks_one_no_longer_given_and_one_of_another_type_are_each_named
+  caught  a field no longer given is not a misfit
+              by test_a_column_the_definition_lacks_one_no_longer_given_and_one_of_another_type_are_each_named
+  caught  a field of another type is not a misfit
+              by test_a_column_the_definition_lacks_one_no_longer_given_and_one_of_another_type_are_each_named
+  caught  a reviewed function that fails is taken to fit
+              by test_a_reviewed_function_that_answers_otherwise_or_in_another_shape_or_fails_is_named
+  caught  a reviewed answer that differs is taken to fit
+              by test_a_reviewed_function_that_answers_otherwise_or_in_another_shape_or_fails_is_named
+  caught  the build goes on when the software does not fit
+              by test_a_check_that_finds_rows_a_software_that_does_not_fit_and_a_file_of_its_own_missing_each_fail_it
+  caught  a game that is not accepted is built
+              by test_with_both_a_game_that_is_not_accepted_leaves_its_own_report_and_the_other_keeps_its_database
+  caught  the checks' findings do not fail the build
+              by test_a_check_that_finds_rows_a_software_that_does_not_fit_and_a_file_of_its_own_missing_each_fail_it
+  caught  the working file of a failed build is left behind
+              by test_a_check_that_finds_rows_a_software_that_does_not_fit_and_a_file_of_its_own_missing_each_fail_it
+              by test_a_source_at_fault_fails_the_build_with_its_kind_and_removes_only_its_own_working_file
+              by test_an_unforeseen_fault_is_a_failed_build_said_as_what_it_is_and_ctrl_c_stops_it_cleanly
+  caught  a failed build leaves no report
+              by test_a_check_that_finds_rows_a_software_that_does_not_fit_and_a_file_of_its_own_missing_each_fail_it
+              by test_a_source_at_fault_fails_the_build_with_its_kind_and_removes_only_its_own_working_file
+              by test_an_unforeseen_fault_is_a_failed_build_said_as_what_it_is_and_ctrl_c_stops_it_cleanly
+              by test_with_both_a_game_that_is_not_accepted_leaves_its_own_report_and_the_other_keeps_its_database
+  caught  a failure is reported as built
+              by test_a_check_that_finds_rows_a_software_that_does_not_fit_and_a_file_of_its_own_missing_each_fail_it
+              by test_a_row_that_sqlite_refuses_from_a_file_that_passed_still_fails_the_build
+              by test_a_source_at_fault_fails_the_build_with_its_kind_and_removes_only_its_own_working_file
+              by test_a_working_name_that_another_took_is_not_touched_and_nor_are_companions_that_lie_there
+              by test_an_unforeseen_fault_is_a_failed_build_said_as_what_it_is_and_ctrl_c_stops_it_cleanly
+              by test_with_both_a_game_that_is_not_accepted_leaves_its_own_report_and_the_other_keeps_its_database
+  caught  a report is written over one of the same name
+              by test_a_report_is_a_new_file_and_one_of_its_name_is_never_written_over
+  caught  the report is written with bare line feeds
+              by test_a_report_is_a_new_file_and_one_of_its_name_is_never_written_over
+              by test_the_validation_report_says_what_the_design_asks_and_is_the_file_beside_the_database
+  caught  the Python running is not checked to be the tree's own
+              by test_it_refuses_before_any_work_and_writes_nothing
+  caught  a build runs without the tree's lock
+              by test_it_refuses_before_any_work_and_writes_nothing
+  caught  a QA's installed software is not checked
+              by test_a_qa_tree_builds_only_as_installed_and_says_the_two_releases
+  caught  the job's free text is stored as the report-only note
+              by test_a_report_only_failure_is_set_aside_in_the_loaders_own_words_and_shown
+  caught  the database software's release is not recorded
+              by test_a_qa_tree_builds_only_as_installed_and_says_the_two_releases
+  caught  the tree's release is not recorded
+              by test_a_qa_tree_builds_only_as_installed_and_says_the_two_releases
+  caught  the build row's stamp is not the one in the file's name
+              by test_a_csv_that_fails_a_check_is_left_out_with_its_reason_and_everything_else_is_loaded
+              by test_a_qa_tree_builds_only_as_installed_and_says_the_two_releases
+              by test_a_report_only_failure_is_set_aside_in_the_loaders_own_words_and_shown
+              by test_a_second_build_is_a_second_file_and_the_first_stays_byte_for_byte_with_his_research_in_it
+              by test_both_games_are_built_each_a_new_file_with_its_report_and_nothing_else_of_the_tree_is_changed
+              by test_each_kind_of_bad_csv_costs_that_one_file_and_neither_its_neighbours_nor_the_science
+              by test_every_view_runs_on_a_built_database_and_each_fields_values_are_of_the_dictionarys_type
+              by test_the_owners_own_files_and_his_list_are_never_looked_at_and_never_touched
+              by test_the_validation_report_says_what_the_design_asks_and_is_the_file_beside_the_database
+              by test_with_both_a_game_that_is_not_accepted_leaves_its_own_report_and_the_other_keeps_its_database
+  caught  the job log is not listed among the files read
+              by test_both_games_are_built_each_a_new_file_with_its_report_and_nothing_else_of_the_tree_is_changed
+  caught  a report's lines are not wrapped
+              by test_the_validation_report_says_what_the_design_asks_and_is_the_file_beside_the_database
+  caught  Ctrl+C leaves a traceback and no plain word
+              by test_an_unforeseen_fault_is_a_failed_build_said_as_what_it_is_and_ctrl_c_stops_it_cleanly
+  caught  a word that is no game is taken for BOTH
+              by test_it_refuses_before_any_work_and_writes_nothing
+  caught  E not known is not said
+              by test_the_validation_report_says_what_the_design_asks_and_is_the_file_beside_the_database
+PLANTED FAULTS - END - 49 of 49 caught
