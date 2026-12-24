@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 10:31 (entries 1116 to 1424: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 10:48 (entries 1116 to 1425: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -22,7 +22,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   goes on under your GO of entry 1413, with no further GO between slices:** slices 1 and 2 of 7 are built (slice 2,
   the definitions and the check queries: entries 1418 and 1419, with a note for the reviewer); slice 3,
   the loader of the science, is built too (entries 1420 to 1423): DB_BUILD.bat makes a database of a game
-  from a tree's stored science, in the cloud's tests only; slice 4, the loader of the reports, is next;
+  from a tree's stored science, in the cloud's tests only; of slice 4, the loader of the reports, the first
+  part is built (entry 1425: which CSVs may be loaded) and the reading of the CSVs themselves is next;
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You are told before slice 6's installer commit, without a
   wait: once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -364,4 +365,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1425; RAT-194; task T053. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1426; RAT-194; task T053. The decision log's last entry is the authority.

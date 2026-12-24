@@ -30881,3 +30881,54 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Not changed:** H-1 v130 stays as committed; nothing of the reviewer's is touched.
 - **Next:** slice 4 of the build, the loader of the reports, after its reading.
 - Next numbers: EX_334 (Claude's); entry 1425; RAT-194; task T053.
+
+## 1425. R-052 stage 4, slice 4, first part: which ranking CSVs may be loaded (24 Dec 2026)
+
+- **Read first, as owed:** S4 of the integrated design again (whole); paper A 7.2A and 7.3 again; and beside them
+  `reporting/inventory.py` (the fields; `read_inventory`; `staleness`), `report_job.py` (`scored_draws`,
+  `expected_files`, `RankingPlan`, `make_reports`, where a run gives its records the tree's role),
+  `report_settings.py`, `printouts.py` (the status file), and the three CSV writers (`ranking_reports.table_values`,
+  `method_reports.values`, `hit_rates.values`) with `track_table.py`'s running counts, for the part to come.
+- **Built (commit `7fae31d6`), in `a_p_r_i_r_DEV`:**
+  - `DB/system/db_report_state.py`, new. For every draw of the database and each kind of CSV, each fact apart
+    (paper A 7.2A): **eligible** (the reviewed `report_job.scored_draws`); **held, pending, workbook asked** (the
+    inventory; not known, never "no", where none could be read); **present**; **current** (held, not pending, not
+    stale by the reviewed `inventory.staleness`, and the CSV format switched on now). Where a CSV is not to be
+    examined it has one of a short list of reasons, in plain words, with what puts it right. A file found for a
+    draw that cannot have a report, or for no draw of the database, is named and never loaded. It fills
+    `report_inventory`, `report_setting`, `report_endpoint` and `report_coverage`, and words the head of the
+    validation report ("RANKING REPORTS LOADED ... NOT LOADED ...": what, why, where, to fix).
+  - `DB/system/db_build.py`, changed: those rows are written and the report's head comes from them. **The CSVs
+    themselves are not read yet:** a file that is present and current has the interim reason "this version of the
+    loader does not read the CSVs yet", and the three row tables are empty. That is the next part.
+  - `DB/system/db_acceptance.py`, one line: the accepted records carry the tree's role, as `report_job` gives it
+    to its own records (the reviewed reader leaves it empty). Found by execution: without it the stale rule said
+    "the tree's role changed" of every report.
+  - `tests/test_research_db_report_state.py`, new: 11 tests, on trees worked by the real research job and the real
+    reports job, then changed as a lost inventory, a pending draw, a switched-off format, unreadable settings, a
+    changed input, a missing file and stray files would leave them. `tests/test_research_db_build.py` changed to
+    hold the new rows.
+- **Executed, in the cloud only** (`exchange/CLAUDE_WEB_TOOLS/r052_build/`): `run_slice_4_checks.py --quick`, 12
+  checks, each ended 0 (the tests 11, 32, 17, 16, 6, 26, 12 and 20, all OK; the form checker over 770 files);
+  `plant_db_report_state_faults.py`, **24 planted faults, each caught** (the first run caught 23; one test was
+  strengthened and the run repeated whole). The build's own 47 planted faults were not run again at this commit;
+  they are run again with the next part, which changes that program again. The whole suite was not run.
+- **Coding practices met.** No engine, updater, reporting, root or installer file is changed.
+- **Readings taken, for the reviewer to weigh; none changes a ratified rule that I can see:**
+  1. **The order in which a reason is given** for an eligible draw: no inventory; a draw the inventory does not
+     hold (a file there is a stray; none there is "none was kept"); pending; settings unreadable, or CSV off;
+     stale; held and missing. With no inventory, a file that is not there is "none was kept".
+  2. **Report settings that cannot be read** are a reason of their own ("whether the CSV format is on is not
+     known"). Paper A's list has "switched off now" and does not name this case; the reports job itself stops on
+     such a file. No CSV is called current, and the science is built.
+  3. **"Stale" is the one case where current is "no";** every other reason leaves it "not known". A file held and
+     missing is current "yes" and not present.
+  4. **`report_setting` holds the three formats and whether each sort of this game's two tables has a text file,**
+     as in force now.
+  5. **The status file is read for its status alone;** the time of making is never read out.
+  6. **A draw that cannot have a report is not listed among the reports not loaded** in the validation report: it
+     is no lost report. It has its row and its reason in `report_coverage`.
+- **Differences from what the owner decided or was shown:** none known. Interim, as above: no CSV is read yet.
+- Next: the reading of each CSV whole with its seven checks, the wide tables, the report checks in
+  `check_<GAME>.sql`, and `dic_report_words`.
+- Next numbers: EX_334 (Claude's); entry 1426; RAT-194; task T053.
