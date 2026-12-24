@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 24 December 2026, 21:57 (entries 1116 to 1434: seven families released on 14 December; E_73 and
+**Last updated:** 24 December 2026, 23:26 (entries 1116 to 1436: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -19,17 +19,13 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 - **Now (entry 1417, 24 December): a new Claude chat has taken over from H-1 v130, accepted by you at 07:57 with the
   reviewer's adjustments** (`exchange/Owner_Relayed_ChatGPT_H1_v130_Takeover_Assessment_20261224.md`). **R-052 stage 4
-  goes on under your GO of entry 1413, with no further GO between slices:** slices 1 and 2 of 7 are built (slice 2,
-  the definitions and the check queries: entries 1418 and 1419, with a note for the reviewer); slice 3,
-  the loader of the science, is built too (entries 1420 to 1423): DB_BUILD.bat makes a database of a game
-  from a tree's stored science, in the cloud's tests only; slice 4, the loader of the reports, is built
-  too (entries 1425 and 1426: every ranking CSV that is there, current and valid is loaded, and the
-  rest are named with the reason), with a note for the reviewer on slices 3 and 4; slice 5, working in
-  the database, is built too (entry 1429: the status at every opening, DB_QUERY, DB_SAVE, DB_OPEN, DB_PYTHON
-  and twelve examples), with a note for the reviewer; the reviewer has read slices 2 to 5 twice (CONDITIONAL PASS each time), and
-  all it found is corrected and answered (entries 1431 and 1432); **slice 6, the delivery, is built (entry 1433):
-  `Make_Installable.bat DB`, the release, the install and the copy from a backup, with a note for the reviewer;
-  slice 7, the documents, is next;**
+  goes on under your GO of entry 1413, with no further GO between slices:** **all seven slices are coded, tested in the
+  cloud only** (entries 1414 to 1436): a database of a game can be built and worked in by your own commands; its software
+  and your own listed files can be approved, released, installed and copied; the guide `DB/DB_README.md`, the field
+  reports, the diagrams and the manual's lines are written. The reviewer has read slices 2 to 6 and all it found is
+  corrected and answered (entries 1431, 1432 and 1435); **a note on slice 7 is ready to relay. Three short matters wait for
+  your yes** (`exchange/Claude_R052_Slice_7_Three_Matters_For_Ratification_20261224.md`); then the native Windows tests by
+  the local runner. **Stage 5, the trial, waits for your own GO;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -344,13 +340,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v140 at this writing; the present chat took over on 21 December).
+- A ChatGPT chat working from its own H-2 (v141 at this writing; the present chat took over on 21 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,
   R-038 to R-043, E_075's manual lines), finding what needed correcting each time. **Open findings: none that Claude
-  knows of:** R01 to R10 on R-052 slices 2 to 5 are answered (entry 1431) and await its reading (minor tests are
-  deferred to consolidated acceptance). Claude designs on Fable and builds on Opus; it tells the reviewer
+  knows of:** S6-1 to S6-4 on R-052's slice 6 are answered (entry 1435) and await its reading, with slice 7. Claude designs on Fable and builds on Opus; it tells the reviewer
   when design work is done on Opus.
 
 ## Mode H state
@@ -372,4 +367,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1435; RAT-195; task T053. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1437; RAT-195; task T053. The decision log's last entry is the authority.

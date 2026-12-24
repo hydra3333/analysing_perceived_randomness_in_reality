@@ -31206,3 +31206,69 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Not changed:** H-1 v133 stays as committed; nothing of the reviewer's is touched.
 - **Next:** slice 7 of the build, the documents.
 - Next numbers: EX_334 (Claude's); entry 1435; RAT-195; task T053.
+
+## 1435. The reviewer's reading of slice 6 (S6-1 to S6-4): all four accepted and corrected (24 Dec 2026)
+
+- **The review** (`6a56a995`; H-2 v141 `787e9ee8`, blurb `ac5521d0`), relayed by the owner at 22:14: CONDITIONAL PASS;
+  settle S6-1 and S6-2 before INFRA; slice 7 may proceed. Code commit `a2656578`: coding practices met.
+- **S6-1, a damaged record could have a file of the owner's removed:** true. Now, where the recorded project set does
+  not match its approved fingerprint, a file no longer supplied is removed only if it is byte for byte the one the
+  record gives; otherwise it is left and named. A name given twice in the record is refused. **This narrows a sentence
+  of RAT-193 (paper B, 6.4), so it is put to the owner** (C of the paper named in entry 1436), and is built meanwhile
+  because leaving a file alone is the safe side.
+- **S6-2, the installer could write a record its own reader rejects:** true, in both directions, by release and by copy.
+  Only the old claim that meets an arriving path of the owner's is retired; the combined record is judged in the plan
+  by the reader's own rule. A real obstruction still refuses.
+- **S6-3:** the project's list must cover itself and the place of its approval flag; a release's project set must hold
+  the flag; two names that differ only in case are a fault.
+- **S6-4:** the old replay test accepted any failure, as the reviewer said. Now: a build that never held those names
+  stops at the parent's own INSERT with SQLite's `foreign key mismatch`, nothing is kept, and the same file with only
+  the index first goes in. The cause is the deferred checks together with the missing index. The refusal stays.
+- **Also:** "no record of DB software was found" in place of a guess; one line in the plan when an ordinary install
+  takes the DB software back to an older release (information, no stop).
+- **Checks (cloud, invented data):** the delivery's 41 tests, the lists' 24, the saving's 18; planted faults: lists 26
+  of 26, delivery 84 of 84 (83 at first; a test was added).
+- **No question needed Fable.** Answered in `exchange/Claude_R052_Stage_4_Slice_7_For_Review_20261224.md`, section 1.
+- **How it went:** both faults were of a record that is neither sound nor plainly broken; Claude's tests had asked only
+  about the two ends.
+- Next numbers: EX_334 (Claude's); entry 1436; RAT-195; task T053.
+
+## 1436. R-052 stage 4, slice 7 built: the documents; R-052-DMD checked point by point. STAGE 4 IS CODED (24 Dec 2026)
+
+- **On the owner's "continue" (22:06).** Code commit `3bb05681`: coding practices met. **The manual is a root file, so
+  with slice 6's installer it needs `Make_Installable.bat INFRA` once before the next release.** Nothing under `src`
+  changed: no forecast, score or report is made again.
+- **What exists now:**
+  - **the guide, `DB/DB_README.md`:** the commands and their codes, what an opening says, the owner's own work and how
+    to carry it to a newer build, memory, backups, the fields easy to misread, questions as at draw D, SQLite beside
+    Access, SQL Server and Oracle, scripts, the shell, the two lists, updating the SQLite programs (RAT-194), what to
+    do when something goes wrong. Every SQL block in it is run by a test on a built database of each game;
+  - **the field report and the diagrams of each game,** made by a new DEV tool, `deploy/db_documents.py` (`CHECK`,
+    `WRITE`), from the definitions, the dictionary sources and the reports' registry; a test fails if they part;
+  - the five documents on `DB_INSTALL_PROJECT.ini`; the manual's section 13 and its changed lines (six helper BATs, the
+    launchers, what a release, an install and a copy carry); DEV's five ignore lines, tried in Git on the names the
+    software gives.
+- **R-052-DMD (the owner's requirement of 22 December, relayed again at 22:16):** six of the reviewer's seven points
+  were met by the drafts. **One was missing: the departures from third normal form** stood in paper A only; they are
+  now section 7 of the diagrams document. **Drawing the diagrams showed some too small to read:** they are now an
+  overview and sixteen parts. All were drawn here with Mermaid in a browser. The owner sees them by opening the file on
+  GitHub. Point by point: the note for the reviewer, section 3.
+- **For the owner's yes, one short paper, nothing held up by it**
+  (`exchange/Claude_R052_Slice_7_Three_Matters_For_Ratification_20261224.md`): A, the local runner's rulebook v0.11
+  (candidate `exchange/Claude_Local_Runner_Rulebook_v0_11_Candidate_20261224.md`); B, the file-form standard's two
+  additions (`.sql`; the two SQLite programs); C, the narrower rule for removing a file (entry 1435).
+- **The owner's two example files** ask for nothing the design dropped. One difference: he names each CHECK rule; the
+  supplied tables' rules have no names, and SQLite then quotes the rule itself.
+- **Checks (cloud, invented data):** the whole DEV suite, 2,033 tests OK, 9 skipped; `run_slice_7_checks.py`, 16 of 16;
+  planted faults in the documents' tool and the guide, 34, every one caught in the end (three tests were made stronger,
+  two faults put right).
+- **For the reviewer:** `exchange/Claude_R052_Stage_4_Slice_7_For_Review_20261224.md` (sections 1 to 3: the answers to
+  its review, slice 7, R-052-DMD).
+- **Differences from what the owner decided or was shown:** C above; the rulebook's candidate also puts QA on `G:` and
+  names six of today's commands beside those they replaced. None other known. **No question needed Fable.**
+- **STAGE 4 IS CODED, NOT FINISHED:** still to come are the reviewer's reading of slice 7, the native Windows tests by
+  the local runner (after the rulebook is ratified), and whatever they find. **Nothing has been installed, released or
+  run in a tree of the owner's, and stage 5 waits for his own GO.**
+- **How it went:** running the guide's own SQL, and looking at the diagrams as pictures, each found what reading had
+  not.
+- Next numbers: EX_334 (Claude's); entry 1437; RAT-195; task T053.

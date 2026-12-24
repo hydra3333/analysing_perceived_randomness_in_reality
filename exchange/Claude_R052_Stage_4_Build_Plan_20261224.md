@@ -88,13 +88,14 @@ release or run in any tree.**
 | 4 the loader, reports | BUILT (cloud only). Entry 1425: which CSVs may be loaded (the inventory, the settings, every draw as an endpoint, present and current, the reasons; the head of the validation report); 11 tests OK, 24 planted faults caught; cloud only. ALSO BUILT (entry 1426): each CSV read whole with its seven checks, the owner's rule, the wide tables, five report checks (30 in all), the guide's words; 13 tests OK, 46 planted faults caught; every view returns rows on a built database of each game. A note for the reviewer: `exchange/Claude_R052_Stage_4_Slices_3_And_4_For_Review_20261224.md` | 1425, 1426 | `7fae31d6`, `53bbc6a7` |
 | 5 working in it | BUILT (cloud only), entry 1429: which database is meant, the status lines at every opening, the connection on the file or in memory, saving back; `DB_QUERY`, `DB_SAVE`, `DB_OPEN`, `DB_PYTHON`; twelve worked examples; 71 tests OK (two run only on Windows), 112 planted faults caught. A note for the reviewer: `exchange/Claude_R052_Stage_4_Slice_5_For_Review_20261224.md` | 1428, 1429 | `05012bbd`, `3ffc0059` |
 | 6 delivery (the owner was told first) | BUILT (cloud only), entry 1433: `Make_Installable.bat DB`, the release's two sets, the install and its record, the copy from a backup with its boxed message; 34 tests OK, 71 planted faults caught; the whole DEV suite 2,006 tests OK. A note for the reviewer: `exchange/Claude_R052_Stage_4_Slice_6_For_Review_20261224.md` | 1433 | `08fe817a` |
-| 7 the documents | not begun | | |
+| 7 the documents | BUILT (cloud only), entry 1436: the guide; the field report and the diagrams of each game, made by DEV's `deploy/db_documents.py`; the manual's section 13 and its changed lines; DEV's ignore lines; 17 tests OK, 34 planted faults caught; the whole DEV suite 2,033 tests OK, 9 skipped. A note for the reviewer: `exchange/Claude_R052_Stage_4_Slice_7_For_Review_20261224.md` | 1436 | `3bb05681` |
 
 - **Read by the reviewer:** slices 2 to 5, CONDITIONAL PASS with ten findings (`d77939ac`). All ten are corrected
   (entry 1431, code commit `4308b644`) and answered one by one in
   `exchange/Claude_R052_Stage_4_Response_To_Slices_2_to_5_Review_20261224.md`, whose section 4 holds what slice 6 owed
-  the review. Its recheck (`e6826075`) is answered too (entry 1432, `3c4f55a3`). The check queries are now 31. **Run on Windows:** nothing
-  of stage 4 yet. **Design questions raised by the build:** none yet; four questions for the reviewer are in the
+  the review. Its recheck (`e6826075`) is answered too (entry 1432, `3c4f55a3`). The check queries are now 31. Slice 6: CONDITIONAL
+  PASS with four findings (`6a56a995`), all corrected (entry 1435, `a2656578`). **Run on Windows:** nothing
+  of stage 4 yet; the runner's rulebook v0.11 must be ratified first. **Design questions raised by the build:** none yet; four questions for the reviewer are in the
   note on slice 2, and none holds the build.
 - **The reading that goes with each slice** (the reviewer's adjustment of H-1 section 0, approved by the owner, entry
   1417): before slice 3, S1, S2, S3, S5 and the relevant parts of S6 of the integrated design, beside their code;
