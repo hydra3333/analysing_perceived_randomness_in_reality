@@ -87,7 +87,8 @@ class TheMadeDocuments(unittest.TestCase):
                 part = re.split(r'\n\n(?:\*\*R|#)', text.split(f'**R{reference.number:02}. ')[1])[0]
                 for above, below in zip(reference.parent_fields, reference.child_fields):
                     self.assertIn(f'- `{above}` = `{below}`', part)
-                self.assertRegex(text, rf'(?m)^    {reference.parent} \S+ {reference.child} : "R{reference.number:02}"$')
+                pairs_told = '<br/>'.join(f'{a} = {b}' for a, b in zip(reference.parent_fields, reference.child_fields))
+                self.assertRegex(text, rf'(?m)^    {reference.parent} \S+ {reference.child} : "R{reference.number:02}<br/>{pairs_told}"$')
 
     def test_every_table_is_drawn_once_in_a_part_small_enough_to_read_and_the_overview_leaves_no_reference_out(self):
         for model in self.models.values():

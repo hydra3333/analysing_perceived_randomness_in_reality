@@ -31290,3 +31290,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Not changed:** H-1 v134 stays as committed; nothing of the reviewer's is touched.
 - **Next:** the reviewer's reading of slice 7; the owner's word on A, B and C; the runner's task files for Windows.
 - Next numbers: EX_334 (Claude's); entry 1438; RAT-195; task T053.
+
+## 1438. R-052-DMD: the joining fields are now on the lines of the diagrams; a claim of Claude's corrected (24 Dec 2026)
+
+- **What was wrong:** Claude's note for the reviewer (`f5e54764`, section 3, point 2) said that putting the joining
+  fields on the diagrams' lines makes the drawings too wide. That had not been tested. Tested straight after the push,
+  it is wrong: the drawings stay readable.
+- **R-052-DMD asked for it in so many words** ("Label each link with the corresponding key fields at both ends"); paper
+  A 4.1 had settled for the reference's number with the fields in a list. **Now each line has both:** its number, and
+  each pair of fields on a line of its own. The list in words stays under each diagram.
+- **Changed:** `deploy/db_documents.py` (DEV's tool), both diagrams documents, one test, one planted fault (caught),
+  and the note. Nothing that INFRA approves is changed by this.
+- **Checks:** `run_slice_7_checks.py`, 16 of 16; every diagram drawn again in a browser (two of the 17 are shown smaller
+  than full size on a GitHub page, at 77 and 56 per cent). The whole suite was not run again: one DEV tool and its own
+  documents changed.
+- **H-1 v135** says that the next entry is 1438; it is 1439. The continuity page is right.
+- Next numbers: EX_334 (Claude's); entry 1439; RAT-195; task T053.

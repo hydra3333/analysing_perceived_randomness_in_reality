@@ -1,0 +1,10 @@
+  caught  the two ends are given in another order
+              by test_a_table_says_both_ends_of_its_references_and_who_refers_to_it_and_a_measure_says_what_it_measures
+              by test_the_ends_of_a_reference_are_read_rightly
+              by test_the_files_are_in_their_form_and_no_line_of_words_is_wider_than_a_screen
+  caught  a reference is left out of the lists
+              by test_each_reference_is_shown_with_both_its_ends_and_every_word_said_of_one_is_of_a_real_one
+  caught  a line lacks its second pair of fields
+              by test_each_reference_is_shown_with_both_its_ends_and_every_word_said_of_one_is_of_a_real_one
+  the copy as it is: OK
+PLANTED FAULTS - END - 3 of 3 caught

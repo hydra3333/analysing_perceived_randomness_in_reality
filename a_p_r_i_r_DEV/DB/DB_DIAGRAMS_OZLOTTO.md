@@ -8,8 +8,8 @@ in `DB_README.md`. GitHub draws the diagrams when this file is opened there; a p
 
 - `||` exactly one; `|o` none or one; `o{` any number; `o|` none or one. The parent is on the left.
 - A solid line: every joining field is part of the child's primary key (identifying). A dashed line: not.
-- A line's label is the reference's number. Under each diagram is every reference in it with both its ends, field by
-  field, in the key's order.
+- A line's label is the reference's number and the fields it joins, the parent's first. Under each diagram is every
+  reference in it again, in words, with what each end can have.
 - The diagrams show what SQLite ENFORCES. What the build makes sure of beyond that (exactly two, exactly six) is said
   under the diagram, and is not drawn.
 - PK, FK and UK mark the fields of the primary key, of a reference (a foreign key) and of another unique key, in the
@@ -59,8 +59,8 @@ flowchart LR
 
 ```mermaid
 erDiagram
-    game ||..o| build : "R01"
-    draw ||..o| build : "R02"
+    game ||..o| build : "R01<br/>gam_id = bld_gam_id"
+    draw ||..o| build : "R02<br/>drw_number = bld_last_drw_number"
     build {
         INTEGER bld_id PK
         TEXT bld_gam_id FK
@@ -85,8 +85,8 @@ row at most). Not identifying.
 
 ```mermaid
 erDiagram
-    measure ||..o{ sort : "R03"
-    measure ||..o{ event : "R04"
+    measure ||..o{ sort : "R03<br/>mea_id = srt_mea_id"
+    measure ||..o{ event : "R04<br/>mea_id = evt_same_test_as_mea_id"
     measure {
         TEXT mea_id PK
         TEXT mea_field_stem UK
@@ -131,8 +131,8 @@ erDiagram
 
 ```mermaid
 erDiagram
-    draw ||--o{ drawn_number : "R05"
-    barrel ||..o{ drawn_number : "R06"
+    draw ||--o{ drawn_number : "R05<br/>drw_number = dnm_drw_number"
+    barrel ||..o{ drawn_number : "R06<br/>bar_id = dnm_bar_id"
     draw {
         INTEGER drw_number PK
     }
@@ -171,7 +171,7 @@ erDiagram
 
 ```mermaid
 erDiagram
-    variant ||--o{ variant_game : "R07"
+    variant ||--o{ variant_game : "R07<br/>var_identity = vgm_var_identity"
     variant {
         TEXT var_identity PK
         TEXT var_family UK
@@ -195,15 +195,15 @@ Identifying.
 
 ```mermaid
 erDiagram
-    draw ||--o{ forecast : "R08"
-    variant ||--o{ forecast : "R09"
-    barrel ||--o{ forecast_number : "R10"
-    forecast ||--o{ forecast_number : "R11"
-    forecast_number ||..o{ ticket_number : "R12"
-    forecast ||--o| scoring : "R13"
-    scoring ||--o{ ticket_result : "R14"
-    barrel ||--o{ method_draw_figure : "R15"
-    scoring ||--o{ method_draw_figure : "R16"
+    draw ||--o{ forecast : "R08<br/>drw_number = fct_drw_number"
+    variant ||--o{ forecast : "R09<br/>var_identity = fct_var_identity"
+    barrel ||--o{ forecast_number : "R10<br/>bar_id = fnm_bar_id"
+    forecast ||--o{ forecast_number : "R11<br/>fct_drw_number = fnm_drw_number<br/>fct_var_identity = fnm_var_identity"
+    forecast_number ||..o{ ticket_number : "R12<br/>fnm_drw_number = tkn_drw_number<br/>fnm_var_identity = tkn_var_identity<br/>fnm_bar_id = tkn_bar_id<br/>fnm_number = tkn_number"
+    forecast ||--o| scoring : "R13<br/>fct_drw_number = scg_drw_number<br/>fct_var_identity = scg_var_identity"
+    scoring ||--o{ ticket_result : "R14<br/>scg_drw_number = tkr_drw_number<br/>scg_var_identity = tkr_var_identity"
+    barrel ||--o{ method_draw_figure : "R15<br/>bar_id = mdf_bar_id"
+    scoring ||--o{ method_draw_figure : "R16<br/>scg_drw_number = mdf_drw_number<br/>scg_var_identity = mdf_var_identity"
     forecast {
         INTEGER fct_drw_number PK, FK
         TEXT fct_var_identity PK, FK
@@ -301,8 +301,8 @@ Identifying.
 
 ```mermaid
 erDiagram
-    draw ||--o| report_endpoint : "R17"
-    report_endpoint ||--o{ report_coverage : "R18"
+    draw ||--o| report_endpoint : "R17<br/>drw_number = rep_drw_number"
+    report_endpoint ||--o{ report_coverage : "R18<br/>rep_drw_number = rcv_drw_number"
     report_endpoint {
         INTEGER rep_drw_number PK, FK
     }
@@ -327,9 +327,9 @@ Identifying.
 
 ```mermaid
 erDiagram
-    draw ||--o| track_ranking : "R19"
-    track_ranking ||--o{ track_result : "R20"
-    variant ||--o{ track_result : "R21"
+    draw ||--o| track_ranking : "R19<br/>drw_number = trr_drw_number"
+    track_ranking ||--o{ track_result : "R20<br/>trr_drw_number = trk_drw_number"
+    variant ||--o{ track_result : "R21<br/>var_identity = trk_var_identity"
     track_ranking {
         INTEGER trr_drw_number PK, FK
     }
@@ -359,9 +359,9 @@ Identifying.
 
 ```mermaid
 erDiagram
-    draw ||--o| method_ranking : "R22"
-    method_ranking ||--o{ method_result : "R23"
-    variant ||--o{ method_result : "R24"
+    draw ||--o| method_ranking : "R22<br/>drw_number = mtr_drw_number"
+    method_ranking ||--o{ method_result : "R23<br/>mtr_drw_number = mth_drw_number"
+    variant ||--o{ method_result : "R24<br/>var_identity = mth_var_identity"
     method_ranking {
         INTEGER mtr_drw_number PK, FK
     }
@@ -390,9 +390,9 @@ Identifying.
 
 ```mermaid
 erDiagram
-    draw ||--o{ hit_rate : "R25"
-    variant ||--o{ hit_rate : "R26"
-    event ||--o{ hit_rate : "R27"
+    draw ||--o{ hit_rate : "R25<br/>drw_number = hit_drw_number"
+    variant ||--o{ hit_rate : "R26<br/>var_identity = hit_var_identity"
+    event ||--o{ hit_rate : "R27<br/>evt_id = hit_evt_id"
     hit_rate {
         INTEGER hit_drw_number PK, FK
         TEXT hit_var_identity PK, FK
@@ -432,14 +432,14 @@ erDiagram
 
 ```mermaid
 erDiagram
-    ov1_series ||--o{ ov1_lambda : "R28"
-    ov1_series ||--o{ ov1_line : "R29"
-    draw ||--o{ ov1_line : "R30"
-    ov1_line ||--o{ ov1_log : "R31"
-    ov1_lambda ||--o{ ov1_log : "R32"
-    ov1_line ||--o{ ov1_weight : "R33"
-    ov1_line ||--o{ ov1_member : "R34"
-    ov1_line ||--o{ ov1_computed_in : "R35"
+    ov1_series ||--o{ ov1_lambda : "R28<br/>ovs_id = ovd_ovs_id"
+    ov1_series ||--o{ ov1_line : "R29<br/>ovs_id = ovl_ovs_id"
+    draw ||--o{ ov1_line : "R30<br/>drw_number = ovl_drw_number"
+    ov1_line ||--o{ ov1_log : "R31<br/>ovl_ovs_id = ovg_ovs_id<br/>ovl_drw_number = ovg_drw_number"
+    ov1_lambda ||--o{ ov1_log : "R32<br/>ovd_ovs_id = ovg_ovs_id<br/>ovd_index = ovg_ovd_index"
+    ov1_line ||--o{ ov1_weight : "R33<br/>ovl_ovs_id = ovw_ovs_id<br/>ovl_drw_number = ovw_drw_number"
+    ov1_line ||--o{ ov1_member : "R34<br/>ovl_ovs_id = ovm_ovs_id<br/>ovl_drw_number = ovm_drw_number"
+    ov1_line ||--o{ ov1_computed_in : "R35<br/>ovl_ovs_id = ovc_ovs_id<br/>ovl_drw_number = ovc_drw_number"
     ov1_series {
         TEXT ovs_id PK
     }
@@ -525,8 +525,8 @@ Identifying.
 
 ```mermaid
 erDiagram
-    variant |o..o{ source_file : "R36"
-    draw |o..o{ source_file : "R37"
+    variant |o..o{ source_file : "R36<br/>var_identity = sfl_var_identity"
+    draw |o..o{ source_file : "R37<br/>drw_number = sfl_drw_number"
     source_file {
         TEXT sfl_path PK
         TEXT sfl_var_identity FK
@@ -547,7 +547,7 @@ identifying.
 
 ```mermaid
 erDiagram
-    supplied_object ||--o{ dictionary : "R38"
+    supplied_object ||--o{ dictionary : "R38<br/>sob_name = dic_table"
     supplied_object {
         TEXT sob_name PK
     }

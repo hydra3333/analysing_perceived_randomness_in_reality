@@ -94,12 +94,12 @@ recommends beyond it.
 | # | Point | Where it stands |
 |---|---|---|
 | 1 | The diagram of the ACTUAL definitions, both games | **Done** (agreed). Read back from SQLite running `definition_<GAME>.sql`, version 4; a test fails if they part |
-| 2 | Crow's Foot: both ends' minimum and maximum, PK, FK, composite and other unique keys, the linking fields at both ends; views apart | **Done** (agreed). A line on a diagram bears its reference's number, and the fields at both ends stand directly under that diagram, in key order. Putting them on the line itself makes the drawing too wide; this is the form paper A 4.1 ratified |
+| 2 | Crow's Foot: both ends' minimum and maximum, PK, FK, composite and other unique keys, the linking fields at both ends; views apart | **Done** (agreed). Each line bears its reference's number AND the joining fields at both ends, pair by pair, as R-052-DMD first asked; paper A 4.1 had settled for the number alone. The same stand in words under each diagram. (The first version of this note, `f5e54764`, said that the fields would make the drawings too wide. That was not tested, and is wrong: corrected at entry 1438.) |
 | 3 | Every table, view and field, the full-width tables included | **Done** (agreed). 1,231 fields for Powerball. Each of the 600 fields of `track_result` and the 203 of `method_result` (Powerball) is there by its own name, its words given once for each pattern; the fields that only the wide tables have are listed |
 | 4 | Compact; fuller where a field is obscure; NULL and constraints | **Done** (agreed). One close line for a plain field. New since the sketch: each measure with the reports' own explanation of it, and who refers to each table. The twenty or so fields easiest to misread are explained in the guide, part 8 |
 | 5 | Departures from 3NF, with reasons | **Was missing from the documents** (it was in paper A 4.3 only). **Now done:** section 7 of the diagrams document, each with why, the authority and what keeps it in step |
-| 6 | Kept in step by generation | **Done** (agreed as an option; chosen in paper A 5.4). One command after a change; three small tables of words are in the tool, and tests hold them to the SQL |
-| 7 | Diagrams he can view and read | **Part agreed ("keep diagrams readable", overview and detail), part added.** New: an overview, and each group split into parts. All 17 of each game's drawings were drawn here with Mermaid in a browser: fifteen fit a GitHub page at full size, one at 80 per cent and the OV-1 one at 59. **He sees them by opening the file on GitHub.** In a text editor he sees text |
+| 6 | Kept in step by generation | **Done** (agreed as an option; chosen in paper A 5.4). One command after a change; four small tables of words are in the tool, and tests hold them to the SQL |
+| 7 | Diagrams he can view and read | **Part agreed ("keep diagrams readable", overview and detail), part added.** New: an overview, and each group split into parts. All 17 of each game's drawings were drawn here with Mermaid in a browser: fifteen fit a GitHub page at full size, one at 77 per cent and the OV-1 one at 56. **He sees them by opening the file on GitHub.** In a text editor he sees text |
 
 **Narrowed or left out, said so that it can be challenged:** no example row beside each table (the requirement says
 "where helpful"): example 10 prints a real row of every table and view of his own database, which is better than an
@@ -117,8 +117,8 @@ right. That is for reading, and the field report is the place to do it.
 - `plant_db_delivery_faults_output_after_the_review.txt`: 84 planted faults: 83 caught at first; the last (the
   project's list need not cover itself) was caught by the lists' own tests and now by the delivery's too
 - `plant_db_lists_faults_output_after_the_review_of_slice_6.txt`: 26 planted faults, all caught.
-- `plant_db_document_faults_output*.txt`: 34 planted faults; 29 caught at first, and all once three tests were made
-  stronger and two faults put right.
+- `plant_db_document_faults_output*.txt`: 35 planted faults, the last added at entry 1438; 29 of the first 34 caught at
+  first, and all once three tests were made stronger and two faults put right.
 - `render_the_diagrams_output.txt`: every diagram drawn. GitHub's own version of Mermaid may differ a little.
 
 **Not shown:** anything on Windows; the documents opened on GitHub by him.

@@ -37,6 +37,8 @@ FAULTS = [
     ('the references are not numbered in the order written', TOOL, 'for identity in sorted(found, reverse=True):', 'for identity in sorted(found):'),
     ('a reference is left out of the lists', TOOL, 'for reference in model.references if reference.child in names]:',
      'for reference in model.references[1:] if reference.child in names]:'),
+    ('a line lacks its second pair of fields', TOOL, 'reference.parent_fields, reference.child_fields))])',
+     'reference.parent_fields[:1], reference.child_fields))])'),
     ('the overview loses what the hubs are parents of', TOOL, 'for hub in hubs]', 'for hub in hubs[1:]]'),
     ('a part joined only to other groups is put with those that stand alone', TOOL,
      'if len(part) == 1 and part[0] not in children]', 'if len(part) == 1]'),

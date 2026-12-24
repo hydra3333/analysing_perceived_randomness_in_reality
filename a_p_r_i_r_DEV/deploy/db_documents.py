@@ -9,7 +9,7 @@ What this file is for
                                   key, the joins that are real and not enforced, and what each supplied view reads.
     The structure is read back from SQLite, which runs the game's definition in memory; the words are the
     dictionary source's; what SQL cannot say (what the build makes sure of, the joins not enforced, a view's own key)
-    is in the three small tables below. CHECK compares the committed documents with what this makes now and changes
+    is in the four small tables below. CHECK compares the committed documents with what this makes now and changes
     nothing; WRITE writes them. A test of the suite makes the same comparison, so a changed definition or dictionary
     without its documents cannot slip past.
 
@@ -350,8 +350,11 @@ def overview_lines(model: Model) -> list:
                          + '.', '  ') for hub in hubs]
 
 
-def link_line(reference: Reference, label: str) -> str:
-    """One reference as a line of a Mermaid diagram, its two ends and whether it is identifying shown."""
+def link_line(reference: Reference) -> str:
+    """One reference as a line of a Mermaid diagram: its two ends, whether it is identifying, and as its label its
+    number and the joining fields at both ends, each pair on a line of its own."""
+    label = '<br/>'.join([f'R{reference.number:02}', *(f'{above} = {below}' for above, below in zip(
+        reference.parent_fields, reference.child_fields))])
     return (f'    {reference.parent} {"||" if reference.parent_required else "|o"}'
             f'{"--" if reference.identifying else ".."}{"o|" if reference.at_most_one_child else "o{"} '
             f'{reference.child} : "{label}"')
@@ -360,8 +363,7 @@ def link_line(reference: Reference, label: str) -> str:
 def part_diagram(model: Model, names: list) -> list:
     """The Crow's Foot diagram (Mermaid) of the tables named, with their key fields, as lines."""
     lines = ['```mermaid', 'erDiagram']
-    lines += [link_line(reference, f'R{reference.number:02}') for reference in model.references
-              if reference.child in names]
+    lines += [link_line(reference) for reference in model.references if reference.child in names]
     for thing in [thing for thing in model.of_kind('table') if thing.name in names]:
         kinds = {name: kind for name, kind, *_ in thing.fields}
         lines.append(f'    {thing.name} {{')
@@ -398,8 +400,8 @@ def diagrams_text(model: Model) -> str:
     lines += [fill('- ' + words, '  ') for words in (
         '`||` exactly one; `|o` none or one; `o{` any number; `o|` none or one. The parent is on the left.',
         'A solid line: every joining field is part of the child\'s primary key (identifying). A dashed line: not.',
-        'A line\'s label is the reference\'s number. Under each diagram is every reference in it with both its ends, '
-        'field by field, in the key\'s order.',
+        'A line\'s label is the reference\'s number and the fields it joins, the parent\'s first. Under each diagram '
+        'is every reference in it again, in words, with what each end can have.',
         'The diagrams show what SQLite ENFORCES. What the build makes sure of beyond that (exactly two, exactly six) '
         'is said under the diagram, and is not drawn.',
         'PK, FK and UK mark the fields of the primary key, of a reference (a foreign key) and of another unique key, '
