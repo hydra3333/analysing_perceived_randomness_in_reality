@@ -42,6 +42,8 @@ APPLICATION_ID = 0x52303532
 SQLITE_OWN = "name NOT LIKE 'sqlite\\_%' ESCAPE '\\'"
 # What SQLite answers when it finds a file sound.
 SOUND = 'ok'
+# The companion files SQLite keeps beside a database while a change is outstanding.
+COMPANIONS = ('-journal', '-wal', '-shm')
 # The most rows at fault said of one check in a build's report.
 ROWS_SAID = 10
 
@@ -61,16 +63,32 @@ def settings_of(database) -> dict:
             for name in ('foreign_keys', 'recursive_triggers', 'journal_mode', 'synchronous')}
 
 
+def is_free(path: Path) -> bool:
+    """True if nothing lies at a database's name, nor at the names of its companion files. A companion left by
+    another database of that name would be taken by SQLite for the new one's own."""
+    return not any(os.path.lexists(f'{path}{ending}') for ending in ('',) + COMPANIONS)
+
+
+def claim(path: Path) -> None:
+    """Make a new empty file that is this program's own, for a database to be written in. Whoever claims a file, and
+    only he, may clean it up. Refuses (FileExistsError), having touched nothing, a name that is in use or that a
+    companion file of another database lies beside."""
+    if not is_free(path):
+        raise FileExistsError(f'{path}, or a companion file beside that name, is already there')
+    with open(path, 'xb'):
+        pass
+
+
 def open_new(path: Path, definition: str):
     """Make a new database file from a game's definition and return the connection, ready for loading.
 
-    path: the working name; a file already there is an error (FileExistsError) and is left as it is.
+    path: the working name, claimed here (claim): a file already there is an error (FileExistsError) and is left
+    as it is.
     definition: the whole text of definition_<GAME>.sql.
     Refuses (BuildFailed) a definition that SQLite does not accept, with SQLite's own words; the new file is then
     closed and left for the caller to remove.
     """
-    with open(path, 'xb'):
-        pass
+    claim(path)
     database = sqlite3.connect(path)
     try:
         database.setconfig(sqlite3.SQLITE_DBCONFIG_DQS_DDL, False)

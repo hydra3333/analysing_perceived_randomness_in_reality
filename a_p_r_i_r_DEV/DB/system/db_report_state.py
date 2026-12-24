@@ -91,7 +91,8 @@ class Coverage:
     draw, kind: the draw and TRACKS, METHODS or HIT_RATES.  name: the file's name from the reports folder.
     eligible, present: as the module's header says.  current: True, False (stale), or None (the evidence cannot
     say).  reason: (why it is not loaded, what puts it right), or None for a file that is present and current and
-    so is to be examined.  status: what made_times.csv says of it, or None.
+    so is to be examined.  status: what made_times.csv says of it, or None.  detail: what more is known of the
+    reason, which can name methods: for the validation report alone, never for the database.
     """
     draw: int
     kind: str
@@ -101,6 +102,7 @@ class Coverage:
     current: bool | None
     reason: tuple | None
     status: str | None
+    detail: str = ''
 
 
 @dataclass
@@ -166,7 +168,7 @@ def reason_of(state: ReportState, draw: int, present: bool) -> tuple:
     if not state.settings.wants(report_settings.CSV):
         return None, CSV_OFF
     if state.stale.is_stale(inventory.TABLES, draw):
-        return False, (STALE[0] + (': ' + '; '.join(state.stale.reasons) if state.stale.reasons else ''), STALE[1])
+        return False, STALE
     if not present:
         return True, HELD_MISSING
     return True, None
@@ -205,7 +207,8 @@ def look(tree_root: Path, acceptance, draws) -> ReportState:
             present = name in on_disk
             current, reason = reason_of(state, draw, present) if draw in eligible else (None, NOT_ELIGIBLE)
             state.coverage[draw, kind] = Coverage(draw, kind, name, draw in eligible, present, current, reason,
-                                                  statuses.get(name))
+                                                  statuses.get(name),
+                                                  '; '.join(stale.reasons) if reason is STALE else '')
     state.elsewhere = sorted(name for name in on_disk - expected if name.endswith('.csv'))
     return state
 
@@ -251,7 +254,8 @@ NOT_EXAMINED = ('it is present and current, and was not examined', 'report it: a
 # The companion text of each kind's CSVs (its column guide), from the game's reports folder.
 GUIDE_OF = {TRACKS: ranking_reports.csv_columns_name, METHODS: method_reports.columns_name,
             HIT_RATES: hit_rates.columns_name}
-# What puts right a file that failed one of the loader's checks.
+# How the reason of a file that failed one of the loader's checks begins, and what puts such a file right.
+FAILED = 'the file failed a check'
 REMAKE = ('Run_Reports.bat ALL --game {game} makes every ranking report again, then DB_BUILD.bat {game}; if the '
           'same file fails again, report it')
 # The words of each kind in the validation report.
@@ -267,16 +271,20 @@ CURRENT_WORDS = ('Each is current by this tree\'s report inventory and settings 
 def coverage_rows(state: ReportState, examined: dict | None = None) -> list:
     """The report_coverage rows: one for every draw of the database and each kind, whatever was kept.
 
-    examined: {(draw, kind): (valid, the role the file says it was made in, why it failed or None)} for the files
-    that were present and current and so were opened.
-    A file is loaded only if it is present, current and valid; otherwise its reason is given in plain words.
+    examined: {(draw, kind): (valid, the role the file says it was made in, db_report_files.FileFault or None)} for
+    the files that were present and current and so were opened.
+    A file is loaded only if it is present, current and valid; otherwise its reason is given in plain words that
+    name no method. What was found, with its names, is kept beside it for the validation report (Coverage.detail).
     """
     rows = []
     for (draw, kind), item in state.coverage.items():
         reason, valid, role = item.reason, None, None
         if reason is None:
-            valid, role, why = (examined or {}).get((draw, kind), (None, None, None))
-            reason = NOT_EXAMINED if valid is None else (None if valid else (why, REMAKE))
+            valid, role, fault = (examined or {}).get((draw, kind), (None, None, None))
+            if valid is None:
+                reason = NOT_EXAMINED
+            elif not valid:
+                reason, item.detail = (f'{FAILED}: {fault.check}', REMAKE), str(fault)
         item.reason = reason
         rows.append({'rcv_drw_number': draw, 'rcv_kind': kind, 'rcv_file_is_present': int(item.present),
                      'rcv_is_current': None if item.current is None else int(item.current),
@@ -296,17 +304,18 @@ def head_lines(state: ReportState) -> list:
     loaded = [item for item in items if item.reason is None]
     lines = [f'RANKING REPORTS LOADED: {len(loaded):,} files of {len({item.draw for item in loaded}):,} draws.'
              + (f' {CURRENT_WORDS}' if loaded else '')]
-    left, groups = [item for item in items if item.reason is not None], {}
+    left, by_draw, groups = [item for item in items if item.reason is not None], {}, {}
     for item in left:
-        groups.setdefault(item.reason, {}).setdefault(item.draw, []).append(KIND_WORDS[item.kind])
+        by_draw.setdefault((item.reason, item.detail, item.draw), []).append(KIND_WORDS[item.kind])
+    for (reason, detail, draw), kinds in by_draw.items():       # together only the draws that lack the very same kinds
+        groups.setdefault((reason, detail, ', '.join(kinds)), []).append(draw)
     lines.append(f'RANKING REPORTS NOT LOADED: {len(left):,} files of {len({item.draw for item in left}):,} draws, '
                  f'of the {len(state.scored):,} draws a report can run to. Everything else is loaded; the science '
                  f'is whole.')
-    for (why, fix), draws in groups.items():
-        kinds = sorted({', '.join(found) for found in draws.values()})
-        lines += [f'  {game_id} {report_job.draws_in_words(draws)}: {"; or ".join(kinds)}',
+    for ((why, fix), detail, kinds), draws in groups.items():
+        lines += [f'  {game_id} {report_job.draws_in_words(draws)}: {kinds}',
                   f'    where:  results\\research\\{game_id}\\reports\\rankings\\d<draw>\\',
-                  f'    why:    {why}',
+                  f'    why:    {why}{f" ({detail})" if detail else ""}',
                   '    so:     this database has no reported measures or rankings of that kind through those draws',
                   f'    to fix: {fix.format(game=game_id)}']
     strays = sorted(item.name for item in state.coverage.values() if item.present and not item.eligible)

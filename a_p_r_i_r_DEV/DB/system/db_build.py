@@ -156,12 +156,13 @@ def free_names(db_folder: Path, game_id: str, draw: int) -> tuple:
 
     Refuses (Failed) if no free stamp is found in STAMPS_TRIED tries, a millisecond apart: nothing is replaced.
     """
+    import db_writer
     for _ in range(STAMPS_TRIED):
         stamp = stamp_now()
         working = db_folder / WORKING_NAME.format(game=game_id, stamp=stamp)
         database = db_folder / DATABASE_NAME.format(game=game_id, draw=draw, stamp=stamp)
         report = database.with_name(database.name[:-len('.sqlite')] + REPORT_ENDING)
-        if not any(os.path.lexists(path) for path in (working, database, report)):
+        if db_writer.is_free(working) and db_writer.is_free(database) and not os.path.lexists(report):
             return stamp, working, database, report
         time.sleep(0.002)
     raise Failed([(BUILD_ITSELF, f'{db_folder}: no free name was found for a new database of {game_id}; files of '
@@ -316,8 +317,10 @@ def load_reports(database, game_id: str, acceptance, reports, tally) -> dict:
     """Read every ranking CSV that is present and current, whole, and load the rows of each that passes its checks.
 
     reports: db_report_state.ReportState.  tally: db_report_files.Tally, fed with the science as it was loaded.
-    Returns {(draw, kind): (valid, the role the file says, why it failed or None)} for the files examined. A file
-    that fails is left out with its reason, and only that file; the build goes on.
+    Returns {(draw, kind): (valid, the role the file says, the FileFault or None)} for the files examined. A file
+    that fails is left out with its reason, and only that file; the build goes on. (Rows that SQLite refuses from a
+    file that passed mean that the rule and the definition disagree: that is no fault of the file, and fails the
+    build.)
     """
     import db_report_files
     import db_writer
@@ -336,7 +339,7 @@ def load_reports(database, game_id: str, acceptance, reports, tally) -> dict:
                 rows, role = db_report_files.examine(reports.folder / item.name, kind, game_id, draw, population,
                                                      counted, included, omitted)
             except db_report_files.FileFault as fault:
-                examined[draw, kind] = (False, None, f'the file failed a check: {fault}')
+                examined[draw, kind] = (False, None, fault)
                 continue
             for table, found in rows.items():
                 db_writer.insert_rows(database, table, found)
@@ -420,11 +423,18 @@ def build_game(settings, game_id: str, software) -> Outcome:
             raise Failed([(NOT_ACCEPTED, words) for words in acceptance.refusals])
         texts = {name: text_beside(pattern, game_id) for name, pattern in
                  (('definition', DEFINITION_NAME), ('dictionary', DICTIONARY_NAME), ('check', CHECK_NAME))}
-        stamp, working, final, report_path = free_names(db_folder, game_id, acceptance.records.results.last_draw)
+        stamp, wanted, final, report_path = free_names(db_folder, game_id, acceptance.records.results.last_draw)
         print(f'{game_id}: accepted through draw {acceptance.records.results.last_draw}, with '
               f'{len(acceptance.roster.included)} variants. Building {final.name}.')
         try:
-            database = db_writer.open_new(working, texts['definition'])
+            working = wanted                    # this attempt's own from here on, and so its own to clean up
+            try:
+                database = db_writer.open_new(working, texts['definition'])
+            except OSError as fault:            # the file could not be made: what lies at that name is not ours
+                working = None
+                raise Failed([(BUILD_ITSELF, f'{wanted}: the new file could not be made ({type(fault).__name__}: '
+                                             f'{fault}). Nothing there was touched. See that the folder can be '
+                                             f'written to, and run the build again.')]) from None
             facts = load(database, settings, game_id, acceptance, software, stamp, texts)
             reopened = db_writer.finish(database, working, final, facts['version'], stamp)
         except db_writer.BuildFailed as failure:

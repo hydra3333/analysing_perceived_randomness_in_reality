@@ -380,6 +380,64 @@ class SavingBack(DatabaseCase):
             db_session.save(database)
         self.assertEqual(self.files(), before)
 
+    def test_a_copy_being_saved_ends_as_a_database_does_so_that_no_release_and_no_git_takes_it(self):
+        import db_lists
+        database = self.worked()
+        listed = self.db / 'his_folder'
+        listed.mkdir()
+        (listed / 'a.sql').write_bytes(b'SELECT 1;')
+        (self.db / db_lists.OWNER_LIST).write_bytes(b'[Folders]\r\nhis_folder\r\n')
+        found = []
+
+        def cut_off(working, final):
+            """In place of the naming: what lies in the folder at that moment, and what the list then gives."""
+            for ending in db_session.COMPANIONS:
+                Path(f'{working}{ending}').write_bytes(b'x')
+            found.append((working.name, db_lists.read_list(self.db, db_lists.OWNER_LIST).files,
+                          db_find.BUILT_FORM.fullmatch(working.name)))
+            raise OSError('cut off')
+        with mock.patch.object(db_session.db_writer, 'name_it', cut_off):
+            with self.assertRaisesRegex(DatabaseRefused, 'NOTHING WAS SAVED'):
+                db_session.save_as(database, listed / 'copy.sqlite')
+        self.assertRegex(found[0][0], r'^DB_POWERBALL_SAVING_\d{8}_\d{9}\.sqlite$')
+        self.assertEqual(found[0][1:], (('his_folder/a.sql',), None), 'not carried, and never "the latest"')
+        self.assertEqual([path.name for path in listed.iterdir()], ['a.sql'], 'and all of it is cleaned up')
+
+    def test_a_working_name_that_another_took_and_its_companions_are_never_touched(self):
+        database = self.worked()
+        taken = self.db / db_session.SAVING_NAME.format(game=GAME, stamp=STAMP)
+        for ending in ('', '-wal', '-journal'):
+            Path(f'{taken}{ending}').write_bytes(b'another program\'s')
+            with mock.patch.object(db_build, 'stamp_now', side_effect=[STAMP, LATER_STAMP]):
+                path = db_session.save_as(database, self.db / 'new.sqlite', say=self.said.append)
+            self.assertTrue(self.holds_the_work(path))
+            with mock.patch.object(db_build, 'stamp_now', return_value=STAMP):
+                with self.assertRaisesRegex(DatabaseRefused, 'no free working name'):
+                    db_session.save_as(database, self.db / 'other.sqlite')
+            with mock.patch.object(db_session.db_writer, 'is_free', return_value=True), \
+                    mock.patch.object(db_build, 'stamp_now', return_value=STAMP):
+                if ending == '':            # the name is taken between the look and the making
+                    with self.assertRaisesRegex(DatabaseRefused, 'no free working name'):
+                        db_session.save_as(database, self.db / 'other.sqlite')
+            self.assertEqual(Path(f'{taken}{ending}').read_bytes(), b'another program\'s')
+            Path(f'{taken}{ending}').unlink()
+            path.unlink()
+
+    def test_a_new_database_is_never_given_a_name_beside_which_anothers_companion_lies(self):
+        database = self.worked()
+        for ending in db_session.COMPANIONS:
+            left = Path(f'{self.db / "new.sqlite"}{ending}')
+            left.write_bytes(b'left behind')
+            with self.assertRaisesRegex(DatabaseRefused, 'a companion file'):
+                db_session.save_as(database, self.db / 'new.sqlite')
+            self.assertEqual(left.read_bytes(), b'left behind')
+            left.unlink()
+        with mock.patch.object(db_build, 'stamp_now', side_effect=[STAMP, LATER_STAMP]):
+            Path(f'{self.path}-shm').write_bytes(b'x')
+            self.path.rename(self.db / 'moved.sqlite')
+            path = db_find.new_database_path(self.db, database.facts)
+        self.assertIn(LATER_STAMP, path.name, 'nor by the tool itself')
+
     def test_save_as_makes_a_new_file_and_never_writes_over_one(self):
         database = self.worked()
         new = self.db / 'new.sqlite'

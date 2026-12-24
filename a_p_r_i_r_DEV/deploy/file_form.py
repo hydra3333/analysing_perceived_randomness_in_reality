@@ -60,7 +60,6 @@ FORM_BY_SUFFIX = {
     '.gif': BINARY,
     '.ico': BINARY,
     '.pyc': BINARY,     # Python's compiled files
-    '.exe': BINARY,     # SQLite's two programs shipped with the results database's software (R-052)
 }
 # The standard's table for files known by their whole name (text without an extension; flag files).
 FORM_BY_NAME = {
@@ -71,6 +70,12 @@ FORM_BY_NAME = {
     'I_AM_RETIRED': CRLF,
     'IN_PLACE_SINCE': CRLF,
     'INFRASTRUCTURE': CRLF,        # the engine's fingerprint kept beside the results
+}
+# The two programs shipped with the results database's software (R-052), from the tree root, compared without regard
+# to case: these two paths alone, and no rule for .exe (the Delivery design v0.8, section 10.1). Neither is text.
+FORM_BY_PATH = {
+    'db/system/tools/sqlite3.exe': BINARY,
+    'db/system/tools/sqldiff.exe': BINARY,
 }
 # Files left out by name, from the tree root with forward slashes: neither converted nor checked. The first
 # system's six (standard section 3A) are not part of this tree, so there are none.
@@ -143,14 +148,18 @@ def is_left_out_by_name(relative_path: str | os.PathLike) -> bool:
 
 
 def form_of(relative_path: str | os.PathLike) -> str | None:
-    """The form the standard gives a file, decided from its name alone.
+    """The form the standard gives a file, decided from its name alone; or, for the two programs of FORM_BY_PATH,
+    from its whole path.
 
-    relative_path   the file, from the tree root or just its name
+    relative_path   the file, from the tree root (or just its name, for a kind that goes by its name)
     Returns CRLF, LF or BINARY; or None when the standard's table does not name this kind of file (the caller
     refuses such a file: section 3B). For example 'CRLF' for 'Run_Research.bat' and for 'forecasts.jsonl',
     None for 'notes.docx'.
     """
-    name = as_root_path(relative_path).rsplit('/', 1)[-1]
+    path = as_root_path(relative_path)
+    if path.lower() in FORM_BY_PATH:
+        return FORM_BY_PATH[path.lower()]
+    name = path.rsplit('/', 1)[-1]
     if name in FORM_BY_NAME:
         return FORM_BY_NAME[name]
     return FORM_BY_SUFFIX.get(os.path.splitext(name)[1].lower())

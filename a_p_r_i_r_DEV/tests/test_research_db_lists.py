@@ -16,6 +16,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 # The reader is imported from deploy/, as the tools that will use it import it.
@@ -176,6 +177,44 @@ class ARefusedEntry(InventedTree):
                 self.assertEqual(len(reading.faults), 1, reading.faults)
                 self.assertIn('link or a junction', reading.faults[0])
         self.assertEqual(self.owner_reading('[Folders]\nreal\n').files, ('real/x.py',), 'the folder itself is sound')
+
+    def test_a_folder_that_cannot_be_listed_fails_the_whole_list_and_is_never_left_out_without_a_word(self):
+        self.put('tools/a.py', 'tools/deep/closed/b.py', 'tools/z.py')
+        whole = self.owner_reading('[Folders]\ntools\n')
+        self.assertEqual(whole.files, ('tools/a.py', 'tools/deep/closed/b.py', 'tools/z.py'))
+        real = os.scandir
+
+        def closed(path='.'):
+            """os.scandir, but that one nested folder may not be listed."""
+            if str(path).endswith('closed'):
+                raise PermissionError(13, 'Access is denied', str(path))
+            return real(path)
+        with mock.patch.object(os, 'scandir', closed):
+            reading = db_lists.read_list(self.db, OWNER)
+        self.assertEqual(reading.files, (), 'nothing of the set is given')
+        self.assertIn('not everything under it can be listed (PermissionError', reading.faults[0])
+        self.assertIn('line 2, "tools"', reading.faults[0])
+        with mock.patch.object(db_lists.os, 'lstat', side_effect=PermissionError(13, 'Access is denied')):
+            found, why = db_lists.files_of_entry(self.db, whole.entries[0])
+        self.assertEqual((found, 'can be listed (PermissionError' in why), (None, True), 'a file that cannot be looked at')
+
+    def test_only_a_list_that_is_not_there_is_absent_and_anything_else_in_its_place_is_a_fault(self):
+        self.project()
+        self.assertEqual(db_lists.read_list(self.db, OWNER), db_lists.Reading(OWNER, False, (), (), ()))
+        for name in (OWNER, PROJECT):
+            place = self.db / name
+            place.unlink(missing_ok=True)
+            place.mkdir()
+            reading = db_lists.read_list(self.db, name)
+            self.assertEqual((reading.present, reading.files, reading.sound), (True, (), False), name)
+            self.assertIn('not an ordinary file', reading.faults[0])
+            place.rmdir()
+            self.write_list(name, '[Files]\nDB_BUILD.bat\n')
+            with mock.patch.object(db_lists.os, 'lstat', side_effect=PermissionError(13, 'Access is denied')):
+                reading = db_lists.read_list(self.db, name)
+            self.assertIn('it cannot be looked at', reading.faults[0], name)
+            with mock.patch.object(file_form, 'is_link', return_value=True):
+                self.assertIn('a link or a junction', db_lists.read_list(self.db, name).faults[0], name)
 
     def test_a_list_that_is_not_utf8_text_or_holds_a_nul_is_a_fault(self):
         (self.db / OWNER).write_bytes(b'[Files]\r\n\xff\xfe.sql\r\n')

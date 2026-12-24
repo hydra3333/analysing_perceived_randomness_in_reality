@@ -16,7 +16,7 @@ Which part of the specification it carries out
 
 Which of the project's own modules it uses
     db_build     GAMES, stamp_now, DATABASE_NAME: the names a build gives
-    db_writer    APPLICATION_ID: the facility's mark inside a database
+    db_writer    APPLICATION_ID: the facility's mark inside a database; is_free: a name with no companion file
 
 What uses it
     db_session.py (every opening), db_save.py, and the tests.
@@ -131,13 +131,14 @@ def build_facts(database, found: Found) -> dict:
 
 
 def new_database_path(folder: Path, facts: dict) -> Path:
-    """A free name of the built form for a saved copy, by the PC's time now: DB_<GAME>_d<N>_<stamp now>.sqlite.
+    """A free name of the built form for a saved copy, by the PC's time now: DB_<GAME>_d<N>_<stamp now>.sqlite. Free:
+    neither a file nor a companion file of one lies there.
 
     folder: where it will lie.  facts: build_facts of the database being saved; the game and the draw are its own.
     """
     while True:
         path = Path(folder) / db_build.DATABASE_NAME.format(game=facts['bld_gam_id'], draw=facts['bld_last_drw_number'],
                                                             stamp=db_build.stamp_now())
-        if not os.path.lexists(path):
+        if db_writer.is_free(path):
             return path
         time.sleep(NEXT_STAMP)

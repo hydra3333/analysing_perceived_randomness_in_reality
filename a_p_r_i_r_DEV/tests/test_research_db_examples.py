@@ -106,6 +106,20 @@ class TheExamples(fx.JobCase):
         common = self.run_example('02_draws_in_common.sql')[0]
         self.assertEqual({row['scored_for']: row['draws'] for row in common}, {'both': whole[1]['whole_draws'], 'only A': '1'})
 
+    def test_two_tracks_of_his_own_put_in_as_the_example_says_answer_and_a_small_group_says_its_size(self):
+        text = (EXAMPLES / '02_draws_in_common.sql').read_text(encoding='utf-8')
+        example = re.search(r'--     (VALUES .*)', text)[1].replace('E_002/RECUR_MEAN_ALL_V1', METHOD_A)
+        begins = text.index('AS (', text.index('WITH chosen')) + 4
+        mine = self.made / 'DB' / 'mine.sql'
+        mine.write_text(text[:begins] + example + text[text.index('\n)', begins):], encoding='utf-8')
+        code, said = printed(db_query.main, [GAME, str(mine)], self.made)
+        self.assertEqual(code, 0, said)
+        self.assertEqual([(row['scored_for'], row['track_b']) for row in answers_in(said)[0]], [('both', f'{METHOD_A} WORST')])
+        groups = self.run_example('06_leaders_or_a_complementary_group.sql')[0]
+        for row in groups:
+            self.assertEqual(int(row['group_size']), len(row['methods'].split(', ')))
+        self.assertLess(int(groups[1]['group_size']), 3, 'with two methods there are no three')
+
     def test_joint_outcomes_and_unique_picks_agree_with_a_count_made_another_way(self):
         path = self.paths[GAME]
         with sqlite3.connect(path) as database:
@@ -168,6 +182,8 @@ class TheForm(unittest.TestCase):
             limit = 140 if path.startswith('tests/') else 120
             lines = (REPOSITORY_ROOT / path).read_bytes().decode('utf-8').split('\r\n')
             self.assertEqual([number for number, line in enumerate(lines, 1) if len(line) > limit], [], path)
+        for path in sorted(EXAMPLES.iterdir()):
+            self.assertIn(b'EXPLORATION', path.read_bytes()[:140], path.name)
         for name in SQL_EXAMPLES:
             text = (EXAMPLES / name).read_bytes().decode('utf-8')
             self.assertTrue(text.startswith('-- EXPLORATION'), name)

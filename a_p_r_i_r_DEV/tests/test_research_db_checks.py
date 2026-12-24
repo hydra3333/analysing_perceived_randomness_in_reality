@@ -332,6 +332,12 @@ FAULTS = (
      f'UPDATE ticket_result SET tkr_powerball_matches = 0 WHERE tkr_drw_number {AT.format("tkr")}'),
     ('ticket_result_fields_fit_the_game', ('OZLOTTO',), 'no supplementary matches in Oz Lotto',
      f'UPDATE ticket_result SET tkr_supplementary_matches = NULL WHERE tkr_drw_number {AT.format("tkr")}'),
+    ('main_and_powerball_matches_agree_with_the_draw', GAMES, 'a count of main hits that is not so',
+     'UPDATE ticket_result SET tkr_main_matches = (tkr_main_matches + 1) % 8 '
+     f"WHERE tkr_drw_number {AT.format('tkr')} AND tkr_type = 'WORST'"),
+    ('main_and_powerball_matches_agree_with_the_draw', ('POWERBALL',), 'a Powerball match that is not so',
+     f"UPDATE ticket_result SET tkr_powerball_matches = 1 - tkr_powerball_matches WHERE tkr_drw_number {AT.format('tkr')} "
+     "AND tkr_type = 'TOP'"),
     ('supplementary_matches_agree_with_the_draw', ('OZLOTTO',), 'a count of supplementary matches that is not so',
      'UPDATE ticket_result SET tkr_supplementary_matches = (tkr_supplementary_matches + 1) % 4 '
      f"WHERE tkr_drw_number {AT.format('tkr')} AND tkr_type = 'TOP'"),
@@ -431,12 +437,13 @@ class EachCheckWithAPlantedFault(unittest.TestCase):
                 database.close()
 
     def test_a_fault_of_one_kind_is_not_blamed_on_the_checks_of_another(self):
-        # Each of these faults touches one fact alone, so only its own check may speak.
+        # Each of these faults touches one fact alone, so only its own check may speak. (A changed ticket is not one of
+        # them: its count of hits changes with it.)
         alone = ('the_fair_reference_agrees_with_the_hit_rate_files',
                  'the_fair_reference_agrees_with_the_track_files_luck',
                  'a_loaded_report_is_of_a_draw_that_is_eligible_held_and_not_pending',
                  'first_target_is_declared', 'counted_from_follows_established',
-                 'top_is_the_first_places', 'worst_is_the_last_places_from_the_back', 'scoring_names_its_forecast',
+                 'scoring_names_its_forecast',
                  'scoring_has_two_results', 'method_figures_complete', 'ov1_six_logs_a_line',
                  'ov1_a_weight_for_each_main_number')
         for name, games, words, statement in FAULTS:
@@ -453,7 +460,7 @@ class TheReaderAndTheRunner(unittest.TestCase):
     def test_a_check_file_is_read_into_its_checks_each_with_its_words_and_one_statement(self):
         for game in GAMES:
             checks = checks_of(game)
-            self.assertEqual(len(checks), 30)
+            self.assertEqual(len(checks), 31)
             self.assertEqual(checks[0].name, 'one_build_row_and_one_game_row', 'the two rows the others read come first')
             for check in checks:
                 self.assertTrue(check.words.startswith(db_checks.FIRST_WORDS), check.name)

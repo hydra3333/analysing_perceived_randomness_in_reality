@@ -147,6 +147,37 @@ class AllOrNothing(QueryCase):
         code, said = self.run_sql('DROP VIEW fine; CREATE VIEW fine AS SELECT nothing_here FROM mine;')
         self.assertEqual(code, FAILED, 'a view made again is one the file made: ' + said)
 
+    def test_a_view_made_again_word_for_word_is_tried_for_what_it_reads_may_have_changed(self):
+        view = 'CREATE VIEW v AS SELECT a FROM t'
+        with sqlite3.connect(self.path) as other:
+            other.execute('CREATE TABLE t (a INTEGER)')
+            other.execute(view)
+            other.execute('CREATE VIEW unfinished AS SELECT * FROM not_yet_made')
+        other.close()
+        before = everything_in(self.path)
+        again = f'DROP VIEW v; DROP TABLE t; CREATE TABLE t (b INTEGER); {view};'
+        for shadow in ('', ' CREATE TEMP VIEW V AS SELECT 1 AS a; CREATE TEMP TABLE u (a);'):
+            code, said = self.run_sql(again + shadow)
+            self.assertEqual(code, FAILED, said)
+            self.assertIn('the view v, which the file makes, cannot be used', said)
+            self.assert_as_it_was(before)
+        self.assertEqual(self.run_sql(again.replace('(b INTEGER)', '(a INTEGER)'))[0], DONE)
+        self.assertEqual(self.run_sql('CREATE VIEW w AS SELECT * FROM nowhere; DROP VIEW w;')[0], DONE,
+                         'a view the file made and did not leave there is not tried')
+        self.assertEqual(self.run_sql('CREATE TEMP VIEW unfinished AS SELECT * FROM t; CREATE TABLE x (a);')[0], DONE,
+                         'his unfinished view of that name in the database is not one the file made')
+
+    def test_a_reference_broken_before_the_file_ran_stops_a_change_and_lets_a_repair_through(self):
+        self.assertEqual(self.run_sql(MAKE_MINE)[0], DONE)
+        with sqlite3.connect(self.path) as other:           # another program, with foreign keys off
+            other.execute("INSERT INTO mine VALUES (9999, 'broken')")
+        other.close()
+        code, said = self.run_sql('CREATE TABLE more (a);')
+        self.assertEqual(code, FAILED)
+        self.assertIn('a row of the table mine (rowid 1) refers to a row of draw that is not there', said)
+        self.assertEqual(self.run_sql('SELECT * FROM mine;')[0], DONE, 'a question repairs nothing and is not stopped')
+        self.assertEqual(self.run_sql('DELETE FROM mine WHERE a = 9999; CREATE TABLE more (a);')[0], DONE)
+
     def test_a_commit_that_fails_keeps_nothing(self):
         other = sqlite3.connect(self.path, isolation_level=None)
         self.addCleanup(other.close)
@@ -265,6 +296,115 @@ class TheAnswer(QueryCase):
         self.assertIn(left[0], said)
         self.assertEqual(self.query(self.path, 'SELECT count(*) FROM mine'), [(0,)])
         self.assertIn('NOT ALL DONE', said)
+
+
+class WhatIsSaidAfterTheCommit(QueryCase):
+    """Whatever ends a run, what is said is what is so. The file adds a row each time it is run, so a message that
+    wrongly called for another run would do harm."""
+
+    ADD = 'INSERT INTO mine VALUES (1150, NULL);'
+
+    def setUp(self):
+        super().setUp()
+        self.assertEqual(self.run_sql(MAKE_MINE)[0], DONE)
+
+    def rows(self, path=None) -> int:
+        """How many rows the owner's table has in the file."""
+        return self.query(path or self.path, 'SELECT count(*) FROM mine')[0][0]
+
+    def ended_at(self, words: str, ending: BaseException, *options, sql=ADD) -> tuple:
+        """Run the file with a fault raised as the line that holds some words is printed."""
+        due = [ending]
+
+        def print_or_end(*what, **more):
+            line = ' '.join(map(str, what))
+            if words in line and due:
+                raise due.pop()
+            sys.stdout.write(line + '\n')
+        with mock.patch.object(db_query, 'print', print_or_end, create=True):
+            return self.run_sql(sql, *options)
+
+    def test_ctrl_c_or_a_fault_after_the_commit_says_that_the_work_is_kept_and_not_to_run_it_again(self):
+        for count, ending in enumerate((KeyboardInterrupt(), OSError('the screen is gone')), 1):
+            code, said = self.ended_at('run whole', ending)
+            self.assertEqual((code, self.rows()), (PART, count), said)
+            self.assertIn('its changes ARE KEPT in the database. Do not run the file again before you have looked', said)
+            self.assertNotIn('Nothing of the file was kept', said)
+        code, said = self.ended_at('nothing in the database was changed', KeyboardInterrupt(), sql='SELECT 1;')
+        self.assertEqual(code, PART)
+        self.assertIn('It changed nothing in the database.', said)
+        self.assertNotIn('Do not run', said)
+
+    def test_ctrl_c_as_the_commit_is_made_says_that_it_cannot_tell(self):
+        real = sqlite3.Connection.execute
+
+        class Interrupted(db_session.Session):
+            """A connection on which Ctrl+C arrives in the moment after SQLite has made the commit."""
+            def execute(self, sql, *more):
+                answer = real(self, sql, *more)
+                if sql == 'COMMIT':
+                    raise KeyboardInterrupt
+                return answer
+        with mock.patch.object(db_session, 'Session', Interrupted):
+            code, said = self.run_sql(self.ADD)
+            self.assertEqual((code, self.rows()), (PART, 1), said)
+            self.assertIn('cannot tell whether it was. Look in the database before you run the file again', said)
+            code, said = self.run_sql(self.ADD, '--memory', '--save')
+        self.assertEqual((code, self.rows()), (FAILED, 1), 'in memory it is certain: nothing reached the file')
+        self.assertIn('Nothing of the file was kept', said)
+
+    def test_a_csv_is_closed_before_the_commit_so_that_what_closing_finds_wrong_undoes_everything(self):
+        before = everything_in(self.path)
+        real = open
+
+        def failing(path, mode='r', *more, **options):
+            """open, but the new CSV's file cannot be closed once: a full disk seen at the last moment."""
+            file = real(path, mode, *more, **options)
+            if mode != 'xb':
+                return file
+            closing = mock.Mock(wraps=file)
+            closing.close.side_effect = lambda: (file.close(), (_ for _ in ()).throw(OSError('disk full')))[0]
+            closing.__enter__ = lambda _: closing
+            closing.__exit__ = lambda *_: file.close()
+            return closing
+        with mock.patch.object(db_query, 'open', failing, create=True):
+            code, said = self.run_sql(self.ADD + ' SELECT 1 AS a;', '--csv', self.db / 'out.csv')
+        self.assertEqual(code, FAILED, said)
+        self.assertIn('disk full', said)
+        self.assertIn('Nothing of the file was kept', said)
+        self.assert_as_it_was(before)
+        self.assertFalse((self.db / 'out.csv').exists())
+
+    def test_a_csv_that_cannot_be_named_says_where_the_change_is_on_disk_and_in_memory(self):
+        sql = self.ADD + ' SELECT 7 AS a;'
+        with mock.patch.object(db_query.os, 'replace', side_effect=PermissionError('open elsewhere')):
+            code, said = self.run_sql(sql, '--csv', self.db / 'out.csv')
+            self.assertEqual((code, self.rows()), (PART, 1), said)
+            self.assertIn('What the file changed in the database IS KEPT, so do not run it again', said)
+            code, said = self.run_sql(sql, '--csv', self.db / 'out.csv', '--memory')
+            self.assertEqual((code, self.rows()), (PART, 1), said)
+            self.assertIn('is in memory still, and is kept only by a save below', said)
+            self.assertIn('was NOT KEPT: neither --save nor --save-as was given', said)
+            self.assertNotIn('IS KEPT', said)
+            code, said = self.run_sql('SELECT 7 AS a;', '--csv', self.db / 'out.csv')
+            self.assertNotIn('KEPT', said, 'nothing was changed, so nothing is said of it')
+        code, said = self.ended_at('SAVED: the answer', KeyboardInterrupt(), '--csv', self.db / 'out.csv', sql=sql)
+        self.assertEqual((code, self.rows()), (PART, 2), said)
+        self.assertIn('its changes ARE KEPT', said)
+
+    def test_ctrl_c_around_a_save_from_memory_says_what_was_saved(self):
+        real = db_session.save
+        code, said = self.ended_at('run whole', KeyboardInterrupt(), '--memory', '--save')
+        self.assertEqual((code, self.rows()), (PART, 0), said)
+        self.assertIn('run whole in memory, and nothing was saved: the database file is as it was before', said)
+        with mock.patch.object(db_session, 'save', side_effect=lambda *_: (real(*_), (_ for _ in ()).throw(KeyboardInterrupt))):
+            code, said = self.run_sql(self.ADD, '--memory', '--save')
+        self.assertEqual((code, self.rows()), (PART, 1), said)
+        self.assertIn('stopped while it was being saved', said)
+        self.assertIn('before you run the file again', said)
+        code, said = self.ended_at('DB_QUERY - END - done', KeyboardInterrupt(), '--memory', '--save')
+        self.assertEqual((code, self.rows()), (PART, 2), said)
+        self.assertIn(f'the work is SAVED in {self.path}', said)
 
 
 class ReadOnlyAndMemory(QueryCase):

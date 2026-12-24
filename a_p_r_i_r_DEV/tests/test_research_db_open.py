@@ -111,12 +111,14 @@ class TheShell(DatabaseCase):
     @unittest.skipUnless(ON_WINDOWS and db_open.SHELL.is_file(), 'the shipped shell is a Windows program')
     def test_the_real_shell_starts_with_his_settings_on_and_shows_a_boxed_table_with_null_a_word(self):
         self.assertRegex(db_open.shell_version(db_open.SHELL), r'^3\.\d+\.\d+$')
-        ask = 'PRAGMA foreign_keys;\nPRAGMA recursive_triggers;\nSELECT NULL AS none, bld_stamp FROM build;\n.quit\n'
+        ask = 'PRAGMA foreign_keys;\nPRAGMA recursive_triggers;\nPRAGMA journal_mode;\nPRAGMA synchronous;\n'
+        ask += 'SELECT NULL AS none, bld_stamp FROM build;\n.quit\n'
         done = subprocess.run([str(db_open.SHELL), '-init', str(db_open.START_UP), str(self.path)], input=ask,
                               capture_output=True, encoding='utf-8', timeout=60)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn('foreign_keys', done.stdout)
-        self.assertRegex(done.stdout, r'(?s)foreign_keys.*?\b1\b.*?recursive_triggers.*?\b1\b.*?none.*?NULL')
+        self.assertRegex(done.stdout, r'(?s)foreign_keys.*?\b1\b.*?recursive_triggers.*?\b1\b.*?'
+                                      r'journal_mode.*?\bdelete\b.*?synchronous.*?\b2\b.*?none.*?NULL')
         self.assertIn('\u2502', done.stdout, 'the box')
 
 

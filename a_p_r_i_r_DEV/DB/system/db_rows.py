@@ -123,6 +123,15 @@ def whole_number(text: str, where: str) -> int:
     return int(text)
 
 
+def sha256_text(text, where: str) -> str:
+    """A SHA-256 copied from a stored line, as it is: 64 lower-case hexadecimal characters. Refuses (LoadRefused)
+    anything else."""
+    if type(text) is not str or reader.SHA256_FORM.fullmatch(text) is None:
+        raise LoadRefused(f'{where}: "{str(text)[:70]}" is not a SHA-256 (64 lower-case hexadecimal characters).',
+                          NOT_VALID)
+    return text
+
+
 def draw_rows(results) -> dict:
     """The draws and their numbers, from the accepted results as read (research.reader.ResultsOnFile, whose
     bytes the shared acceptance check has passed): one draw for each line, its numbers in the published order
@@ -168,7 +177,7 @@ def ledger_rows(tree_root: Path, game_id: str) -> dict:
     Only the last line is the one the acceptance check certifies against the results file (rsv_is_latest 1);
     earlier lines are evidence as found. The time, the fetched and backup files, the tool and the note are not
     stored. Refuses (LoadRefused) a line that cannot be stored as it is: another count of fields, a version or a
-    draw that is not a whole number, a version given twice.
+    draw that is not a whole number, a version given twice, a SHA-256 that is not one.
     """
     _, path = reader.results_paths(Path(tree_root), game_id)
     rows = list(csv.reader(io.StringIO(path.read_bytes().decode('ascii'), newline=''), strict=True))
@@ -185,7 +194,8 @@ def ledger_rows(tree_root: Path, game_id: str) -> dict:
         versions.add(version)
         added = [whole_number(line[key], where) if line[key] else None
                  for key in ('added_count', 'added_first', 'added_last')]
-        found.append({'rsv_version': version, 'rsv_action': line['action'], 'rsv_master_sha256': line['master_sha256'],
+        found.append({'rsv_version': version, 'rsv_action': line['action'],
+                      'rsv_master_sha256': sha256_text(line['master_sha256'], f'{where}, master_sha256'),
                       'rsv_first_drw_number': whole_number(line['first_draw'], where),
                       'rsv_last_drw_number': whole_number(line['last_draw'], where),
                       'rsv_draw_count': whole_number(line['draw_count'], where), 'rsv_added_count': added[0],
@@ -240,10 +250,12 @@ def forecast_rows(variant, game_id: str, listed, where: str) -> dict:
         forecasts.append({
             'fct_drw_number': draw, 'fct_var_identity': variant.identity, 'fct_status': content['status'],
             'fct_reason': content.get('reason'), 'fct_failure_detail': envelope.get('detail'),
-            'fct_view_digest': content['permitted_view_digest'], 'fct_content_digest': line['content_digest'],
-            'fct_var_fingerprint': configuration['variant_fingerprint'],
+            'fct_view_digest': sha256_text(content['permitted_view_digest'], f'{here}, permitted_view_digest'),
+            'fct_content_digest': line['content_digest'],
+            'fct_var_fingerprint': sha256_text(configuration['variant_fingerprint'], f'{here}, variant_fingerprint'),
             'fct_seed': None if content['seed'] is None else str(content['seed']),
-            'fct_rsv_version': envelope['results_version'], 'fct_results_sha256': envelope['results_sha256'],
+            'fct_rsv_version': envelope['results_version'],
+            'fct_results_sha256': sha256_text(envelope['results_sha256'], f'{here}, results_sha256'),
             'fct_computed_role': role[0], 'fct_computed_tree_root': role[1], 'fct_computed_pc': role[2],
             'fct_result_was_on_file': int(bool(envelope['target_result_on_file'])),
             'fct_rerun_name': envelope.get('rerun')})
@@ -300,9 +312,11 @@ def score_rows(variant, game_id: str, listed, outcomes: dict, where: str) -> dic
         if supplementary is not None:
             place_keys(supplementary, PAIR, f'{here}, supplementary_matches')
         scorings.append({'scg_drw_number': draw, 'scg_var_identity': variant.identity,
-                         'scg_fct_content_digest': content['forecast_content_digest'],
+                         'scg_fct_content_digest': sha256_text(content['forecast_content_digest'],
+                                                          f'{here}, forecast_content_digest'),
                          'scg_rsv_version': envelope['results_version'],
-                         'scg_results_sha256': envelope['results_sha256'], 'scg_computed_role': role[0],
+                         'scg_results_sha256': sha256_text(envelope['results_sha256'], f'{here}, results_sha256'),
+                         'scg_computed_role': role[0],
                          'scg_computed_tree_root': role[1], 'scg_computed_pc': role[2]})
         for kind in (TOP, WORST):
             which = kind.lower()
@@ -456,6 +470,8 @@ def source_file_row(tree_root: Path, path: Path, kind: str, identity, variant: s
     SHA-256 the science identity records for it (identity: [size, SHA-256]), or its size alone (identity None:
     sfl_sha256 is then empty, "not hashed")."""
     size, digest = (path.stat().st_size, None) if identity is None else identity
+    if digest is not None:
+        sha256_text(digest, f'the science identity, {path.name}')
     return {'sfl_path': path.relative_to(tree_root).as_posix(), 'sfl_kind': kind, 'sfl_size': size,
             'sfl_sha256': digest, 'sfl_var_identity': variant, 'sfl_drw_number': None}
 

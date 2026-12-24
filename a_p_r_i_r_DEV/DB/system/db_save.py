@@ -86,7 +86,12 @@ def new_file(path: Path):
     db_session.refuse_name(path)
     working = path.with_name(f'{path.name}.{db_build.stamp_now()}.writing')
     try:
-        with open(working, 'xb') as file:
+        file = open(working, 'xb')
+    except OSError as fault:                # not made, so what lies at that name is not this command's to remove
+        raise DatabaseRefused(f'{path} could not be written, and nothing was saved: {type(fault).__name__}: '
+                              f'{fault}.') from None
+    try:
+        with file:
             yield file
         db_writer.name_it(working, path)
     except OSError as fault:
@@ -229,22 +234,43 @@ def save_table(database, table: str, path: Path) -> list:
 
 def save_everything(database, path: Path) -> list:
     """Write the whole database as a second file. Returns what to say of it."""
-    db_session.refuse_name(path)
+    db_session.refuse_name(path, database=True)
     with db_session.sound_copy(database, path) as working:
         db_writer.name_it(working, path)
     return ['The whole database, your work in it. It keeps the stamp of the build that made its data.']
 
 
+def leans_on_an_index(database, table: str) -> bool:
+    """Whether a table has a FOREIGN KEY to fields that are neither the other table's PRIMARY KEY nor UNIQUE in its
+    own definition: such a reference works only once a separate unique index is made."""
+    references = {}
+    for number, _, parent, _, field, *_ in database.execute(f'PRAGMA foreign_key_list({quoted_name(table)})'):
+        references.setdefault((number, parent), []).append(field)
+    for (_, parent), fields in references.items():
+        if None in fields:                  # it names no field: the parent's PRIMARY KEY is meant
+            continue
+        wanted = {field.lower() for field in fields}
+        there = database.execute(f'PRAGMA table_info({quoted_name(parent)})').fetchall()
+        key = {row[1].lower() for row in there if row[5]}
+        own = [{part[2].lower() for part in database.execute(f'PRAGMA index_info({quoted_name(index[1])})')}
+               for index in database.execute(f'PRAGMA index_list({quoted_name(parent)})').fetchall()
+               if index[2] and index[3] in ('u', 'pk')]
+        if there and wanted not in [key, *own]:
+            return True
+    return False
+
+
 def his_objects(database) -> list:
-    """The owner's own objects, as objects_of gives them: each that is not in the build's own list. Refuses
-    (DatabaseRefused) a database without that list, one with nothing of his, and one with a virtual table of his."""
+    """The owner's own objects, as objects_of gives them: each whose kind and name are not in the build's own list.
+    Refuses (DatabaseRefused) a database without that list, one with nothing of his, and one with work that this file
+    cannot carry faithfully: a virtual table, or a reference that only a separate index makes possible."""
     try:
-        supplied = {row[0] for row in database.execute('SELECT sob_name FROM supplied_object')}
+        supplied = set(database.execute('SELECT sob_type, sob_name FROM supplied_object'))
     except sqlite3.Error as fault:
         raise DatabaseRefused(f'the build\'s own list of what it made cannot be read (SQLite says "{fault}"), so your '
                               f'work cannot be told from the supplied. Save everything: DB_SAVE.bat <database> '
                               f'ALL.') from None
-    his = [row for row in objects_of(database) if row[1] not in supplied]
+    his = [row for row in objects_of(database) if row[:2] not in supplied]
     if not his:
         raise DatabaseRefused(f'there is nothing of yours in {database.found.path.name}: every table, view, index and '
                               f'trigger in it is the build\'s. Nothing was written.')
@@ -252,6 +278,13 @@ def his_objects(database) -> list:
     if virtual:
         raise DatabaseRefused(f'{", ".join(virtual)}: a virtual table cannot be carried faithfully as SQL, so nothing '
                               f'was written. Save everything instead: DB_SAVE.bat <database> ALL.')
+    leaning = [name for kind, name, _ in his if kind == 'table' and leans_on_an_index(database, name)]
+    if leaning:
+        raise DatabaseRefused(f'{", ".join(leaning)}: a FOREIGN KEY refers to fields that are unique only by a '
+                              f'separate CREATE UNIQUE INDEX. The file of your work makes indexes after the rows, and '
+                              f'SQLite takes no row of such a table before that index is there, so nothing was '
+                              f'written. Save everything instead: DB_SAVE.bat <database> ALL. (Or make those fields '
+                              f'UNIQUE in their own table.)')
     return his
 
 

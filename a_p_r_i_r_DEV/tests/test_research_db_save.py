@@ -208,6 +208,49 @@ class HisOwnWork(SaveCase):
             with self.assertRaisesRegex(db_save.DatabaseRefused, 'cannot be written so that SQLite reads the same back'):
                 db_save.literal(memory, 0.1)
 
+    def test_an_object_of_his_that_has_a_supplied_objects_name_but_is_of_another_kind_is_carried(self):
+        with sqlite3.connect(self.path) as database:
+            database.execute('CREATE TRIGGER draw AFTER INSERT ON child BEGIN INSERT INTO trail VALUES (new.id); END')
+        database.close()
+        self.assertEqual(self.save('MINE', self.db / 'w.sql')[0], DONE)
+        self.assertEqual(self.load(self.db / 'w.sql', self.newer)[0], DONE)
+        ask = "SELECT type, tbl_name, sql FROM sqlite_master WHERE name = 'draw' ORDER BY type"
+        self.assertEqual(self.query(self.newer, ask), self.query(self.path, ask))
+        self.assertEqual(len(self.query(self.newer, ask)), 2, 'the supplied table, and his trigger')
+
+    def test_a_reference_that_only_a_separate_index_makes_possible_is_refused_by_name_and_all_offered(self):
+        cases = (('CREATE TABLE p (a, b)', 'CREATE TABLE k (x REFERENCES p (a))', 'CREATE UNIQUE INDEX i ON p (a)', True),
+                 ('CREATE TABLE p (a INTEGER PRIMARY KEY, b)', 'CREATE TABLE k (x REFERENCES p (b))',
+                  'CREATE UNIQUE INDEX i ON p (b)', True),
+                 ('CREATE TABLE p (a, b)', 'CREATE TABLE k (x REFERENCES draw (drw_has_drawn_results))',
+                  'CREATE INDEX i ON p (a)', True),
+                 ('CREATE TABLE p (a UNIQUE, b)', 'CREATE TABLE k (x REFERENCES p (A))', 'CREATE INDEX i ON p (b)', False),
+                 ('CREATE TABLE p (a, b, PRIMARY KEY (b, a))', 'CREATE TABLE k (x, y, FOREIGN KEY (x, y) REFERENCES p (a, b))',
+                  'CREATE INDEX i ON p (b)', False),
+                 ('CREATE TABLE p (a INTEGER PRIMARY KEY)', 'CREATE TABLE k (x REFERENCES p)', 'CREATE INDEX i ON p (a)', False))
+        for number, (parent, child, index, refused) in enumerate(cases):
+            database = sqlite3.connect(self.path)
+            for sql in ('DROP TABLE IF EXISTS k', 'DROP TABLE IF EXISTS p', parent, child, index):
+                database.execute(sql)
+            database.commit()
+            database.close()
+            code, said = self.save('MINE', self.db / f'w{number}.sql')
+            with self.subTest(child=child):
+                self.assertEqual(code, REFUSED if refused else DONE, said)
+                self.assertEqual((self.db / f'w{number}.sql').exists(), not refused)
+                if refused:
+                    self.assertIn('k: a FOREIGN KEY refers to fields that are unique only by a separate CREATE UNIQUE INDEX',
+                                  said)
+                    self.assertIn('ALL', said)
+
+    def test_a_working_file_that_another_made_is_never_removed(self):
+        with mock.patch.object(db_save.db_build, 'stamp_now', return_value='X'):
+            other = self.db / 'w.sql.X.writing'
+            other.write_bytes(b'another program\'s')
+            code, said = self.save('MINE', self.db / 'w.sql')
+        self.assertEqual((code, other.read_bytes()), (REFUSED, b'another program\'s'), said)
+        self.assertFalse((self.db / 'w.sql').exists())
+
     def test_a_database_with_nothing_of_his_and_one_without_the_builds_list_are_refused(self):
         code, said = printed(db_save.main, [str(self.newer), 'MINE', str(self.db / 'w.sql')], self.made)
         self.assertEqual(code, REFUSED)

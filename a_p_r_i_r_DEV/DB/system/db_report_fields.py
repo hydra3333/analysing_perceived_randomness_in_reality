@@ -86,15 +86,19 @@ LOADER_FIELDS = {'hit_k_3_is_attainable': ('k_3', 'needed_rate', 'needed_ratio',
 # The headings whose cells say yes or no, stored as 1 or 0 (ranking_reports.table_values, method_reports.values
 # and hit_rates.values each write 'yes' if row.low_n else 'no').
 YES_NO_HEADINGS = ('low_n',)
-# The ROW headings of each kind in which the reporting part never writes "-" (read in the three writers named
-# above: each is a count that is nought, not empty, for a track with no scored draw, or words always given). The
+# The headings of each kind in which the reporting part never writes "-" (read in the three writers named above:
+# each is a count that is nought, not empty, for a track with no scored draw, or words always given): of a row, and
+# (the second line of each) the file's own facts whose field is NOT NULL, and the role of the tree. The
 # wins of a division, MR0.W<n>, are of that kind too (NEVER_EMPTY_BEGINNINGS). Every other ROW field may be
 # empty: an empty cell there means what the reports' "-" meant, which the dictionary says for each field.
 NEVER_EMPTY = {
     TRACKS: ('scored', 'expected_targets', 'missing', 'grid_tag', 'low_n', 'main_hits', 'pb_hits', 'prizes',
-             'made_before', 'made_after'),
-    METHODS: ('scored', 'expected_targets', 'missing', 'grid_tag', 'low_n'),
-    HIT_RATES: ('scored', 'grid_tag', 'low_n')}
+             'made_before', 'made_after',
+             'tree_role', 'tree_root', 'tracks', 'tracks_with_scores', 'tests_a_track', 'tests_in_scope'),
+    METHODS: ('scored', 'expected_targets', 'missing', 'grid_tag', 'low_n',
+              'tree_role', 'methods', 'methods_with_scores', 'tests_a_method', 'tests_in_scope', 'approximate_tests'),
+    HIT_RATES: ('scored', 'grid_tag', 'low_n',
+                'tree_role')}
 NEVER_EMPTY_BEGINNINGS = {TRACKS: ('MR0.W',), METHODS: (), HIT_RATES: ()}
 # The types a field can have (every table is STRICT), and the part of a tested measure of a track whose field is
 # REAL whatever the reporting part's kind for it: the design's pattern gives one type to every measure's
@@ -183,7 +187,7 @@ def type_and_check(kind: str, column) -> tuple:
 
 
 def is_never_empty(kind: str, heading: str) -> bool:
-    """Whether the reporting part never writes "-" under a ROW heading of a kind of CSV, so that its field is
+    """Whether the reporting part never writes "-" under a heading of a kind of CSV, so that its field is
     NOT NULL. For example is_never_empty(TRACKS, 'MR0.W3') and is_never_empty(METHODS, 'scored') are True, and
     is_never_empty(TRACKS, 'first_scored') is False."""
     return heading in NEVER_EMPTY[kind] or heading.startswith(NEVER_EMPTY_BEGINNINGS[kind] or ('\x00',))

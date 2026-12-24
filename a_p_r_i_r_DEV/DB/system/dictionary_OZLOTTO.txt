@@ -1688,8 +1688,9 @@ dic_null_means | LOADER | the dictionary's source | what NULL means in it |  | i
     meaning
 dic_origin | LOADER | the dictionary's source | IN, CALC, VIEW or LOADER
 dic_source | LOADER | the dictionary's source | the file and its exact heading or key
-dic_report_words | IN | the reports' column guide | the guide's own words for a report column, as they are |  | the tree
-    has no guide, or the field is not a report column
+dic_report_words | IN | the reporting part's own list of columns, where the tree has the guide it writes from it | the
+    reporting part's own words for a report column, as they are |  | the tree has no guide, or the field is not a report
+    column
 
 @ v_draw_wide | vdw | a draw on one row, its numbers as drawn
 vdw_drw_number | VIEW INTEGER | draw | the draw

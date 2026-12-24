@@ -305,6 +305,9 @@ class AFileAtFaultStopsBeforeItsFirstRow(ATreeOfBothGames):
                                'its range or its count selected is not that of the game\'s barrel'),
                               (lambda line: line['content']['barrels']['MAIN']['ranking'].__setitem__(0, 99),
                                'it does not hold one score and one place for every number'),
+                              (lambda line: line['content'].update(permitted_view_digest='F' * 64),
+                               'permitted_view_digest: "FFFF'),
+                              (lambda line: line['envelope'].update(results_sha256='x' * 64), 'is not a SHA-256'),
                               (lambda line: line['content'].update(game=OTHER), 'of another game or method')):
             path, _ = self.list_of(GAME, 'TOY_A_V1', 0)
             kept = path.read_bytes()
@@ -351,6 +354,12 @@ class AFileAtFaultStopsBeforeItsFirstRow(ATreeOfBothGames):
         last = whole.rstrip(b'\r\n').split(b'\r\n')[-1]
         path.write_bytes(whole + last + b'\r\n')
         self.refused('line 4: version 2 is given twice', db_rows.ledger_rows, self.made, GAME)
+        fields = last.split(b',')
+        for planted in (b'A' * 64, b'g' * 64, b'a' * 63, b''):
+            line = list(fields)
+            line[0], line[reader.LEDGER_COLUMNS.index('master_sha256')] = b'3', planted
+            path.write_bytes(whole + b','.join(line) + b'\r\n')
+            self.refused('line 4, master_sha256: "', db_rows.ledger_rows, self.made, GAME)
         path.write_bytes(whole + b'3,only,three\r\n')
         self.refused('line 4: it has 3 fields where 17 are due', db_rows.ledger_rows, self.made, GAME)
 

@@ -4,7 +4,8 @@
 --
 -- DRAWS IN COMMON: two tracks (a track is a method's TOP or WORST ticket), the draws both were scored at, and those
 -- only one was. Any comparison of the two should be made on the draws in common, or say that it was not (08).
--- To choose your own two, put for example ('E_002/RECUR_MEAN_ALL_V1', 'TOP') in place of each SELECT in brackets.
+-- To choose your own two, put in place of all four lines in the brackets after AS, for example:
+--     VALUES ('A', 'E_002/RECUR_MEAN_ALL_V1', 'TOP'), ('B', 'E_002/RECUR_MEAN_ALL_V1', 'WORST')
 
 WITH chosen (track, method, ticket) AS (
     SELECT 'A', min(var_identity), 'TOP' FROM variant

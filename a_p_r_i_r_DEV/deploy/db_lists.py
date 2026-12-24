@@ -21,6 +21,7 @@ What uses it
 from __future__ import annotations
 
 import os
+import stat
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -190,6 +191,11 @@ def _link_on_the_way(db_folder: Path, path: str) -> str | None:
     return None
 
 
+def _fail(fault: OSError) -> None:
+    """Pass on a folder that cannot be listed, which os.walk would otherwise leave out without a word."""
+    raise fault
+
+
 def files_of_entry(db_folder: Path, entry: Entry) -> tuple:
     """The files one sound entry resolves to on disk now.
 
@@ -197,7 +203,8 @@ def files_of_entry(db_folder: Path, entry: Entry) -> tuple:
     Returns (files, why): for example (['my_research_tools/a.py', 'my_research_tools/deep/b.sql'], None); a folder
     with nothing to carry gives ([], None). Databases, Python's caches and files still being written under a
     listed folder are passed over. (None, why) if the entry names what is not there, a folder where a file is
-    meant or the reverse, or passes through or holds a link or a junction.
+    meant or the reverse, passes through or holds a link or a junction, or if anything under a folder cannot be
+    listed or looked at: a set is never given in part.
     """
     linked = _link_on_the_way(db_folder, entry.path)
     if linked is not None:
@@ -214,13 +221,23 @@ def files_of_entry(db_folder: Path, entry: Entry) -> tuple:
     if not place.is_dir():
         return None, 'no such folder is in the DB folder'
     found = []
-    for current, folders, names in os.walk(place):
-        folders[:] = sorted(name for name in folders if name != CACHE_FOLDER)
-        relative = Path(current).relative_to(db_folder).as_posix()
-        for name in folders + sorted(names):
-            if file_form.is_link(Path(current) / name):
-                return None, f'"{relative}/{name}" is a link or a junction, and a list is never followed through one'
-        found += [f'{relative}/{name}' for name in sorted(names) if not never_carried(name)]
+    try:
+        for current, folders, names in os.walk(place, onerror=_fail):
+            folders[:] = sorted(name for name in folders if name != CACHE_FOLDER)
+            relative = Path(current).relative_to(db_folder).as_posix()
+            for name in folders + sorted(names):
+                if file_form.is_link(Path(current) / name):
+                    return None, (f'"{relative}/{name}" is a link or a junction, and a list is never followed '
+                                  f'through one')
+            for name in sorted(names):
+                if never_carried(name):
+                    continue
+                if not stat.S_ISREG(os.lstat(Path(current) / name).st_mode):
+                    return None, f'"{relative}/{name}" is not an ordinary file'
+                found.append(f'{relative}/{name}')
+    except OSError as fault:
+        return None, (f'not everything under it can be listed ({type(fault).__name__}: {fault}), and a set is never '
+                      f'given in part')
     return found, None
 
 
@@ -229,16 +246,25 @@ def read_list(db_folder: Path, list_name: str) -> Reading:
 
     db_folder: the tree's DB folder.  list_name: PROJECT_LIST or OWNER_LIST.
     Returns a Reading. The owner's list absent is a sound reading with no file (a selection of none); the
-    project's list absent is a fault. Any fault leaves files empty: a list is never resolved in part. For example
+    project's list absent is a fault. Absent means that nothing of that name is there: a folder, a link or a name
+    that cannot be looked at in the list's place is a fault of either list, never an absence. Any fault leaves
+    files empty: a list is never resolved in part. For example
     Reading('DB_INSTALL_OWNER.ini', True, (Entry(5, 'file', 'prize_analysis.py', 'prize_analysis.py'),),
     ('prize_analysis.py',), ()).
     """
     db_folder, mine = Path(db_folder), list_name == OWNER_LIST
     place = db_folder / list_name
-    if not place.is_file():
+    try:
+        kind = os.lstat(place).st_mode
+    except FileNotFoundError:
         if mine:
             return Reading(list_name, False, (), (), ())
         return Reading(list_name, False, (), (), (_fault(list_name, None, None, f'the list is not in {db_folder}'),))
+    except OSError as fault:
+        return Reading(list_name, True, (), (), (_fault(list_name, None, None, f'it cannot be looked at ({fault})'),))
+    if file_form.is_link(place) or not stat.S_ISREG(kind):
+        return Reading(list_name, True, (), (), (_fault(list_name, None, None, 'what is there under that name is a '
+                                                        'folder, a link or a junction, not an ordinary file'),))
     try:
         text = place.read_bytes().decode('utf-8')
     except (OSError, UnicodeDecodeError) as fault:

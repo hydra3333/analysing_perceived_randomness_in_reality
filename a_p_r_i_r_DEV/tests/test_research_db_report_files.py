@@ -19,6 +19,7 @@ What uses it
 import contextlib
 import csv
 import io
+import sqlite3
 import sys
 import unittest
 from pathlib import Path
@@ -29,14 +30,16 @@ for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
         sys.path.insert(0, str(REPOSITORY_ROOT / _folder))
 
 import db_acceptance                                        # noqa: E402  (after the path lines above)
+import db_report_fields as fields                          # noqa: E402
 import db_report_files as files                             # noqa: E402
 import db_report_state                                      # noqa: E402
 import db_rows                                              # noqa: E402
 import file_form                                            # noqa: E402
 import research_fixtures as fx                              # noqa: E402
 from db_report_fields import HIT_RATES, KINDS, METHODS, TRACKS         # noqa: E402
-from reporting import hit_rates, printouts, report_job      # noqa: E402
+from reporting import fair_laws, hit_rates, printouts, report_job      # noqa: E402
 from reporting.track_table import TrackTable                # noqa: E402
+from test_research_db_definitions import definition_text    # noqa: E402
 
 GAME = fx.GAME
 LAST = fx.LAST_AT_START
@@ -283,6 +286,82 @@ class TheFiles(fx.JobCase):
                 self.refused(f'and the forecasts and scores loaded give {was}', kind)
             self.path(kind).write_bytes(kept)
 
+    def test_every_figure_of_luck_is_the_very_number_the_fair_reference_gives_or_the_file_is_left_out(self):
+        for kind, heading, line in ((TRACKS, 'main_luck', 1), (TRACKS, 'prize_luck', 3), (HIT_RATES, 'fair_rate', 2),
+                                    (HIT_RATES, 'expected', 20)):
+            kept = self.path(kind).read_bytes()
+            table = list(csv.reader(io.StringIO(kept.decode('utf-8'), newline='')))
+            was = float(table[line][table[0].index(heading)])
+            for wrong in (repr(was * (1 + 1e-12)), 'inf', '-inf'):
+                self.set_cell(kind, heading, wrong, line)
+                with self.subTest(kind=kind, heading=heading, wrong=wrong):
+                    self.refused(f'line {line + 1}: "{heading}" says {wrong}, where {was!r} is due', kind)
+            self.path(kind).write_bytes(kept)
+
+    def test_a_scored_track_cannot_pass_for_an_unscored_one_nor_the_reverse(self):
+        five = ('k_3', 'needed_rate', 'needed_ratio', 'power_1.5x', 'power_2x')
+        kept = self.path(HIT_RATES).read_bytes()
+
+        def emptied(table):
+            for heading in ('successes', 'rate', 'fair_rate', 'expected') + five:
+                table[1][table[0].index(heading)] = '-'
+        self.change(HIT_RATES, emptied)
+        self.refused('line 2: a scored track has "-" where a figure is due', HIT_RATES)
+        self.path(HIT_RATES).write_bytes(kept)
+        early = self.path(HIT_RATES, FIRST_SCORED).read_bytes()
+        table = list(csv.reader(io.StringIO(early.decode('utf-8'), newline='')))
+        unscored = next(line for line, row in enumerate(table) if row[table[0].index('scored')] == '0')
+
+        def filled(table):
+            for heading in ('successes', 'rate', 'fair_rate', 'expected') + five:
+                table[unscored][table[0].index(heading)] = '0'
+        self.change(HIT_RATES, filled, FIRST_SCORED)
+        self.refused('an unscored track has a figure where "-" is due', HIT_RATES, FIRST_SCORED)
+
+    def test_a_fact_that_must_be_there_and_a_number_no_field_can_hold_are_found_before_a_row_exists(self):
+        for kind, heading in ((TRACKS, 'tree_root'), (TRACKS, 'tests_in_scope'), (METHODS, 'approximate_tests'),
+                              (HIT_RATES, 'tree_role')):
+            kept = self.path(kind).read_bytes()
+            self.change(kind, lambda table: [row.__setitem__(table[0].index(heading), '-') for row in table[1:]])
+            with self.subTest(kind=kind, heading=heading):
+                self.refused(f'"{heading}" is "-", which the reporting part never writes there', kind)
+            self.path(kind).write_bytes(kept)
+        for kind, heading, value in ((TRACKS, 'prizes', str(2 ** 63)), (TRACKS, 'prizes', '9' * 5000),
+                                     (TRACKS, 'prizes', '-' + str(2 ** 63 + 1)), (TRACKS, 'prizes', '007'),
+                                     (TRACKS, 'prizes', 'inf'), (METHODS, 'missing', '1e999'),
+                                     (TRACKS, 'MR7.MAIN.observed', '1e999'), (TRACKS, 'MR7.MAIN.Z_high', '1e999')):
+            kept = self.path(kind).read_bytes()
+            self.set_cell(kind, heading, value)
+            with self.subTest(heading=heading, value=value[:12]):
+                self.refused('which is not of its column\'s form', kind)
+            self.path(kind).write_bytes(kept)
+        self.assertTrue(files.is_whole(str(2 ** 63 - 1)) and files.is_whole(str(-2 ** 63)))
+        definition = sqlite3.connect(':memory:')
+        self.addCleanup(definition.close)
+        definition.executescript(definition_text(GAME))
+        laws = fair_laws.laws_of_game(GAME)
+        for kind, table in files.RANKING_TABLE.items():
+            needed = {row[1] for row in definition.execute(f'PRAGMA table_info({table})') if row[3] and not row[5]}
+            held = {item.field for item in fields.headings_of(kind, fields.report_columns(laws, kind))
+                    if item.disposition == fields.ONCE and item.field.startswith(('trr_', 'mtr_'))
+                    and fields.is_never_empty(kind, item.heading)}
+            self.assertEqual(held, needed, 'the facts that must be there are those the definition will not have empty')
+
+    def test_what_is_kept_of_a_fault_names_no_method_and_what_was_found_does(self):
+        kept = self.path(METHODS).read_bytes()
+        self.change(METHODS, lambda table: table.pop())
+        with self.assertRaises(files.FileFault) as fault:
+            self.examine(METHODS)
+        self.assertEqual(fault.exception.check, files.KEYS)
+        self.assertIn(C, str(fault.exception))
+        self.path(METHODS).write_bytes(kept)
+        with self.assertRaises(files.FileFault) as fault:
+            self.examine(METHODS, included=self.included - {B})
+        self.assertEqual(fault.exception.check, files.OWNERS)
+        for check in (files.UNREADABLE, files.HEADINGS, files.KEYS, files.FACTS, files.FORMS, files.COUNTS, files.LUCK,
+                      files.OWNERS):
+            self.assertNotIn('E_', check)
+
     def test_lucks_powerball_hits_are_the_scored_draws_times_the_fair_chance_to_the_bit(self):
         table = list(csv.reader(io.StringIO(self.path(TRACKS).read_bytes().decode('utf-8'), newline='')))
         cells = dict(zip(table[0], table[1]))
@@ -292,7 +371,7 @@ class TheFiles(fx.JobCase):
         unscored = 1 + 2 + 1                        # TOY_C's TOP row at its first target, after TOY_A's two
         self.assertEqual(self.examine(TRACKS, FIRST_SCORED)[0]['track_result'][2]['trk_pb_luck'], None)
         self.set_cell(TRACKS, 'pb_luck', '0.0', line=unscored - 1, draw=FIRST_SCORED)
-        self.assertEqual(self.examine(TRACKS, FIRST_SCORED)[0]['track_result'][2]['trk_pb_luck'], 0.0)
+        self.refused('"pb_luck" says 0.0, where - is due for 0 scored draws', TRACKS, FIRST_SCORED)
 
     def test_the_owners_rule_keeps_the_included_variants_rows_and_the_files_own_counts_as_reported(self):
         included = self.included - {B}

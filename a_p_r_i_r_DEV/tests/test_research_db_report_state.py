@@ -35,6 +35,7 @@ import db_report_state as state_of_reports                  # noqa: E402
 import file_form                                            # noqa: E402
 import research_fixtures as fx                              # noqa: E402
 from db_report_fields import HIT_RATES, KINDS, METHODS, TRACKS         # noqa: E402
+from db_report_files import FileFault                       # noqa: E402
 from reporting import inventory, printouts, report_job, report_settings   # noqa: E402
 from test_research_db_definitions import definition_text    # noqa: E402
 
@@ -204,8 +205,30 @@ class TheStateOfTheReports(fx.JobCase):
         self.change_inventory(lambda noted: noted.made_from.update(reporting='0' * 64))
         latest = self.of(self.look(), LAST, HIT_RATES)
         self.assertEqual((latest.present, latest.current), (True, False))
-        self.assertEqual(latest.reason[0], state_of_reports.STALE[0] + ': the reporting part changed')
-        self.assertEqual(latest.reason[1], state_of_reports.STALE[1])
+        self.assertEqual((latest.reason, latest.detail), (state_of_reports.STALE, 'the reporting part changed'))
+        state = self.look()
+        rows = state_of_reports.coverage_rows(state)
+        self.assertIn(state_of_reports.STALE[0], {row['rcv_reason'] for row in rows})
+        self.assertIn(f'    why:    {state_of_reports.STALE[0]} (the reporting part changed)',
+                      state_of_reports.head_lines(state))
+
+    def test_a_method_that_made_a_report_stale_is_named_in_the_validation_report_and_not_in_the_database(self):
+        name = next(iter(self.look().noted.lists))
+        self.change_inventory(lambda noted: noted.lists[name].update(forecasts=[1, '0' * 64]))
+        state = self.look()
+        rows = state_of_reports.coverage_rows(state)
+        self.assertFalse(any(name in str(row['rcv_reason']) for row in rows), 'no name is stored')
+        self.assertIn(f'({name}: its forecasts list changed before its end)', '\n'.join(state_of_reports.head_lines(state)))
+
+    def test_draws_that_lack_different_kinds_for_one_reason_are_told_apart(self):
+        state = self.look()
+        for (draw, kind), item in state.coverage.items():
+            lost = (draw, kind) in ((LAST - 3, TRACKS), (LAST - 2, METHODS), (LAST - 1, METHODS))
+            item.eligible, item.reason, item.detail = draw >= LAST - 3, None, ''
+            if lost:
+                item.reason = state_of_reports.HELD_MISSING
+        text = [line for line in state_of_reports.head_lines(state) if line.startswith('  POWERBALL draw')]
+        self.assertEqual(text, [f'  POWERBALL draw {LAST - 3}: tracks', f'  POWERBALL draws {LAST - 2} to {LAST - 1} (2 draws): methods'])
 
     def test_a_file_held_and_missing_a_file_not_held_and_files_of_no_draw_are_each_told_apart(self):
         state = self.look()
@@ -240,8 +263,8 @@ class TheStateOfTheReports(fx.JobCase):
 
     def test_a_file_is_loaded_only_if_present_current_and_valid_and_otherwise_has_its_reason(self):
         state = self.look()
-        examined = {(LAST, TRACKS): (True, 'DEV', None), (LAST, METHODS): (False, 'QA', 'its headings are not the '
-                                                                                         'set expected')}
+        examined = {(LAST, TRACKS): (True, 'DEV', None), (LAST, METHODS): (
+            False, 'QA', FileFault('its headings are not the set expected', 'E_901/TOY_X_V1 is missing'))}
         rows = {(row['rcv_drw_number'], row['rcv_kind']): row for row in
                 state_of_reports.coverage_rows(state, examined)}
         self.assertEqual(len(rows), len(DRAWS) * 3)
@@ -251,7 +274,8 @@ class TheStateOfTheReports(fx.JobCase):
                           loaded['rcv_made_times_status']), (1, 1, 1, 1, 'DEV', None, 'current'))
         failed = rows[LAST, METHODS]
         self.assertEqual((failed['rcv_is_valid'], failed['rcv_is_loaded'], failed['rcv_file_tree_role'],
-                          failed['rcv_reason']), (0, 0, None, 'its headings are not the set expected'))
+                          failed['rcv_reason']),
+                         (0, 0, None, 'the file failed a check: its headings are not the set expected'), 'and no name in it')
         unread = rows[LAST, HIT_RATES]
         self.assertEqual((unread['rcv_is_valid'], unread['rcv_is_loaded'], unread['rcv_reason']),
                          (None, 0, state_of_reports.NOT_EXAMINED[0]))
@@ -268,7 +292,8 @@ class TheStateOfTheReports(fx.JobCase):
         self.assertIn(f'RANKING REPORTS NOT LOADED: {len(state.scored) * 3 - 1} files of {len(state.scored)} draws, '
                       f'of the {len(state.scored)} draws a report can run to.', text)
         self.assertIn(f'  POWERBALL draw {LAST}: methods\n    where:  results\\research\\POWERBALL\\reports\\'
-                      f'rankings\\d<draw>\\\n    why:    its headings are not the set expected\n', text)
+                      f'rankings\\d<draw>\\\n    why:    the file failed a check: its headings are not the set expected '
+                      f'(E_901/TOY_X_V1 is missing)\n', text)
         self.assertIn('    to fix: Run_Reports.bat ALL --game POWERBALL makes every ranking report again, then '
                       'DB_BUILD.bat POWERBALL; if the same file fails again, report it', text)
         self.assertNotIn('no report can run to this draw', text, 'a draw that cannot have a report is no lost report')

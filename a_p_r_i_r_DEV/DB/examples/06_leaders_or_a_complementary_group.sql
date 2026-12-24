@@ -6,7 +6,8 @@
 --   Leaders: the three TOP tracks with the most main hits above luck through D.
 --   Complementary group: the track with the most prize-winning draws through D; then the one that won at the most of
 --   the draws the first did not; then the same again for the third. (One simple meaning of "complementary"; others are
---   as good.)
+--   as good.) Where no track won at a draw the group had not already, there is no further member: the group then has
+--   fewer than three, and its size is shown.
 -- For each group: at how many of the draws through D at least one of its three won a prize. The complementary group
 -- was chosen to make that number large, so its being larger says nothing by itself: 07 shows how to look honestly,
 -- on later draws. D is halfway through this game's draws, as in 07; put your own number in its place.
@@ -51,7 +52,7 @@ members AS (
 SELECT which_group, (SELECT through_draw FROM asked) AS through_draw,
        (SELECT group_concat(method, ', ') FROM members AS listed WHERE listed.which_group = members.which_group)
            AS methods,
-       count(DISTINCT draw_number) AS draws_with_a_prize
+       count(DISTINCT method) AS group_size, count(DISTINCT draw_number) AS draws_with_a_prize
 FROM members
 LEFT JOIN wins USING (method)
 GROUP BY which_group

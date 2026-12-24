@@ -1,4 +1,4 @@
-"""A worked example of R-052: work on a whole database in memory, and keep the work in a new file.
+"""EXPLORATION, a worked example of R-052: work on a whole database in memory, and keep the work in a new file.
 
 Run it from the DB folder:   DB_PYTHON.bat examples\\11_work_in_memory.py POWERBALL my_copy.sqlite
 It copies the latest Powerball database into memory, makes a small table of its own there, and saves the whole to a new

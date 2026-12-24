@@ -178,5 +178,18 @@ class EverythingAJobWrites(fx.JobCase):
         self.assertEqual(named, {report, listed})
 
 
+class TheTwoProgramsOfTheDatabaseSoftware(unittest.TestCase):
+
+    def test_the_two_shipped_programs_are_allowed_at_their_exact_paths_and_no_other_executable_is(self):
+        for path in ('DB/system/tools/sqlite3.exe', 'DB\\system\\tools\\sqldiff.exe', 'db/system/tools/SQLITE3.EXE'):
+            self.assertEqual(file_form.form_of(path), file_form.BINARY, path)
+        for path in ('DB/system/tools/sqlite3_rsync.exe', 'DB/system/sqlite3.exe', 'sqlite3.exe', 'src/sqldiff.exe',
+                     'DB/examples/tools/sqlite3.exe'):
+            self.assertIsNone(file_form.form_of(path), path)
+            found = file_form.faults_of_file('.', path)
+            self.assertEqual(len(found), 1, path)
+            self.assertIn('of a kind the standard does not name', found[0].what)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -258,6 +258,24 @@ WHERE (tkr_powerball_matches IS NOT NULL) <> EXISTS (SELECT 1 FROM barrel WHERE 
    OR (tkr_supplementary_matches IS NOT NULL) <> (gam_supplementary_count > 0)
    OR (tkr_division <> 0 AND tkr_division NOT IN (SELECT dvn_number FROM division));
 
+-- CHECK main_and_powerball_matches_agree_with_the_draw
+--   Must return no rows. A result's stored counts of main hits and, in Powerball, of the Powerball are the counts of
+--   the ticket's numbers that were drawn in their own barrel, worked out afresh from the ticket and the draw. The
+--   stored counts are kept as they are; this only holds them. A row is a result whose stored count differs, with
+--   the barrel.
+WITH afresh (af_drw_number, af_var_identity, af_type, af_bar_id, af_matches) AS (
+    SELECT vth_drw_number, vth_var_identity, vth_type, vth_bar_id, sum(vth_was_drawn)
+    FROM v_ticket_number_hit
+    GROUP BY vth_drw_number, vth_var_identity, vth_type, vth_bar_id)
+SELECT tkr_drw_number AS chk_drw_number, tkr_var_identity AS chk_var_identity, tkr_type AS chk_type,
+       bar_id AS chk_bar_id, af_matches AS chk_afresh,
+       CASE bar_id WHEN 'MAIN' THEN tkr_main_matches ELSE tkr_powerball_matches END AS chk_stored
+FROM ticket_result
+CROSS JOIN barrel
+LEFT JOIN afresh ON af_drw_number = tkr_drw_number AND af_var_identity = tkr_var_identity AND af_type = tkr_type
+                AND af_bar_id = bar_id
+WHERE CASE bar_id WHEN 'MAIN' THEN tkr_main_matches ELSE tkr_powerball_matches END IS NOT af_matches;
+
 -- CHECK supplementary_matches_agree_with_the_draw
 --   Must return no rows. Where a result carries a count of supplementary matches, it is the count of the ticket's
 --   main numbers that were drawn as supplementaries, worked out afresh from the ticket and the draw. A row is a

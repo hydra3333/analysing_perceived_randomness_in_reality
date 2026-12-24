@@ -20,6 +20,7 @@ What uses it
     The project's test suite.
 """
 import contextlib
+import csv
 import dataclasses
 import io
 import json
@@ -608,7 +609,7 @@ class ABuild(fx.JobCase):
         for words in ('DB_BUILD - POWERBALL - A NEW DATABASE WAS BUILT', f'through draw {LAST[GAME]}',
                       found['databases'][0], 'RANKING REPORTS LOADED: 3 files of 1 draws.',
                       'RANKING REPORTS NOT LOADED', 'why: none was kept', 'THE FIVE CONDITIONS OF ACCEPTANCE',
-                      '  5. the checks during and after loading: passed. (30 check queries',
+                      '  5. the checks during and after loading: passed. (31 check queries',
                       'INCLUDED: 2 variants', '  E_901/TOY_A_V1', 'LEFT OUT, AND WHY: 0', 'SET ASIDE OR ONLY SHOWN',
                       'WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN', '  E_901/TOY_B_V1',
                       'DEV\'s working files as they stand, approved or not', 'journal_mode off, synchronous 0',
@@ -828,6 +829,87 @@ class ABuild(fx.JobCase):
         self.assertEqual((counts['method_ranking'], counts['method_result'], counts['track_result']), (0, 0, 4))
         self.assertEqual(database.execute("SELECT rcv_file_tree_role FROM report_coverage WHERE rcv_is_loaded = 1 "
                                           "GROUP BY 1").fetchall(), [('DEV',)])
+
+    def test_each_kind_of_bad_csv_costs_that_one_file_and_neither_its_neighbours_nor_the_science(self):
+        tree = worked_tree(self, games=(GAME,))
+        folder = tree / 'results' / 'research' / GAME / 'reports' / 'rankings' / f'd{LAST[GAME]:05d}'
+        stem = f'rank_{GAME}_d{LAST[GAME]:05d}'
+        rename = lambda text: text.replace('E_901/TOY_B_V1', 'E_901/TOY_GONE_V1')
+        for kind, name, heading, value in (
+                ('TRACKS', '', 'tree_root', '-'), ('TRACKS', '', 'prizes', '9' * 30), ('METHODS', '_methods', 'missing', str(2 ** 64)),
+                ('HIT_RATES', '_hit_rates', 'fair_rate', '0.5'), ('HIT_RATES', '_hit_rates', 'expected', 'inf'),
+                ('TRACKS', '', 'main_luck', '1.0'), ('METHODS', '_methods', 'line', rename)):
+            path = folder / f'{stem}{name}.csv'
+            kept = path.read_bytes()
+            table = list(csv.reader(io.StringIO(kept.decode('utf-8'), newline='')))
+            at = table[0].index(heading)
+            for row in table[1:]:
+                row[at] = value(row[at]) if callable(value) else value
+            out = io.StringIO()
+            csv.writer(out, lineterminator='\r\n').writerows(table)
+            path.write_bytes(out.getvalue().encode('utf-8'))
+            before = made(tree)['databases']
+            code, said = build(tree, GAME)
+            path.write_bytes(kept)
+            with self.subTest(kind=kind, heading=heading):
+                self.assertEqual(code, db_build.EXIT_BUILT, said[-900:])
+                new = next(name for name in made(tree)['databases'] if name not in before)
+                database = opened(self, tree / 'DB' / new)
+                loaded = dict(database.execute('SELECT rcv_kind, rcv_is_loaded FROM report_coverage WHERE rcv_drw_number = ?',
+                                               (LAST[GAME],)))
+                self.assertEqual(loaded, {other: int(other != kind) for other in loaded})
+                self.assertGreater(database.execute('SELECT count(*) FROM ticket_result').fetchone()[0], 0)
+                reason = database.execute('SELECT rcv_reason FROM report_coverage WHERE rcv_drw_number = ? AND rcv_kind = ?',
+                                          (LAST[GAME], kind)).fetchone()[0]
+                self.assertTrue(reason.startswith('the file failed a check: '))
+                everything = '\n'.join(str(row) for table, in database.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'table'").fetchall()
+                    for row in database.execute(f'SELECT * FROM {table}'))
+                self.assertNotIn('TOY_GONE', everything, 'a method that is not in the database is named nowhere in it')
+                if callable(value):
+                    self.assertIn('E_901/TOY_GONE_V1', said, 'and the validation report names it')
+
+    def test_a_row_that_sqlite_refuses_from_a_file_that_passed_still_fails_the_build(self):
+        import db_report_files
+        tree = worked_tree(self, games=(GAME,))
+        real = db_report_files.rows_of
+
+        def another_rule(*arguments):
+            found = real(*arguments)
+            for table, rows in found.items():
+                if table == 'track_result':
+                    rows[0]['trk_scored'] = 'twelve'
+            return found
+        with mock.patch.object(db_report_files, 'rows_of', another_rule):
+            code, said = build(tree, GAME)
+        self.assertEqual(code, db_build.EXIT_NOT_BUILT)
+        self.assertIn('track_result: SQLite refused a row', flowed(said))
+        self.assertEqual(made(tree)['databases'], [])
+
+    def test_a_working_name_that_another_took_is_not_touched_and_nor_are_companions_that_lie_there(self):
+        tree = worked_tree(self, games=(GAME,))
+        stamp = '20261224_235959999'
+        working = tree / 'DB' / db_build.WORKING_NAME.format(game=GAME, stamp=stamp)
+        real = db_writer.is_free
+        working.write_bytes(b'another program\'s')
+        with mock.patch.object(db_build, 'stamp_now', return_value=stamp):
+            code, said = build(tree, GAME)
+            self.assertEqual(code, db_build.EXIT_NOT_BUILT)
+            self.assertIn('no free name was found', flowed(said))
+            self.assertEqual(working.read_bytes(), b'another program\'s')
+            for free in (2, 3):         # free at the first looks (at the last too); taken by the time it is made
+                looks = iter([True] * free)
+                with mock.patch.object(db_writer, 'is_free', lambda path: next(looks, None) or real(path)):
+                    code, said = build(tree, GAME)
+                self.assertEqual(code, db_build.EXIT_NOT_BUILT)
+                self.assertIn('the new file could not be made (FileExistsError', flowed(said))
+                self.assertEqual(working.read_bytes(), b'another program\'s')
+        final = tree / 'DB' / db_build.DATABASE_NAME.format(game=GAME, draw=LAST[GAME], stamp='20261224_000000000')
+        left = Path(f'{final}-wal')
+        left.write_bytes(b'left')
+        with mock.patch.object(db_build, 'stamp_now', return_value='20261224_000000000'):
+            self.assertEqual(build(tree, GAME)[0], db_build.EXIT_NOT_BUILT, 'nor is a database put beside a companion')
+        self.assertEqual((left.read_bytes(), final.exists()), (b'left', False))
 
     def test_a_report_is_a_new_file_and_one_of_its_name_is_never_written_over(self):
         path = self.root / ('DB_POWERBALL_FAILED_20261224_101500123' + db_build.REPORT_ENDING)

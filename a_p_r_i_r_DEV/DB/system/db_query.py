@@ -9,15 +9,18 @@ What this file is for
     it, and ends it. While they run, SQLite is told to refuse any statement that would begin, commit or roll back a
     transaction, set a savepoint, attach or detach a database, or change a setting that cannot change inside a
     transaction. Before the commit no row may refer to a parent that is not there, and each view the file itself made
-    is tried. On any fault everything is undone and the database is as it was. A view of the owner's that the file
+    is tried. On any fault up to there everything is undone and the database is as it was. Once the commit is made the
+    work is kept, whatever fails afterwards, and every message from then on says so: what is so is known at each step
+    (Progress) and never assumed. A view of the owner's that the file
     did not make is not tried: an unfinished experiment elsewhere stops nothing.
     What this catches is what SQLite can see. A supplied table that keeps its names and changes its meaning in a
     later definition passes; the definition's version is how that is seen.
 
-    --csv writes the answer of the one statement that returns rows. It goes to a temporary file before the commit,
-    which gets its name only after it. It replaces only an earlier file whose name ends .csv, and never the database
-    or the SQL file. --readonly is for SQL one did not write, after reading it; it is not a sandbox. --memory works
-    on a copy in memory, kept only with --save or --save-as and only when every statement succeeded.
+    --csv writes the answer of the one statement that returns rows. It goes to a temporary file, written and closed
+    before the commit, which gets its name only after it. It replaces only an earlier file whose name ends .csv, and
+    never the database or the SQL file. --readonly is for SQL one did not write, after reading it; it is not a
+    sandbox. --memory works on a copy in memory, kept only with --save or --save-as and only when every statement
+    succeeded.
 
 Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md (RAT-193), section 4, command 2;
@@ -70,12 +73,15 @@ ROWS_AT_A_TIME = 1000
 NULL_SHOWN, CSV_ENDING = 'NULL', '.csv'
 # How often a long statement looks for Ctrl+C, in steps of SQLite's own machine.
 STEPS_BETWEEN_LOOKS = 200_000
+# The stages of a run: its statements are being run; the commit is being made; it is made; a save from memory is being
+# made; it is made.
+RUNNING, COMMITTING, COMMITTED, SAVING, SAVED = 'RUNNING', 'COMMITTING', 'COMMITTED', 'SAVING', 'SAVED'
 # The most of a statement's own words quoted in a message.
 WORDS_QUOTED = 70
 # What is so whenever the file was not run whole.
 NOTHING_KEPT = 'Nothing of the file was kept: the database is as it was before.'
-# Exit codes: done; refused before anything was run; a fault, and nothing kept; the database was changed or answered
-# and something after it (naming the CSV, saving from memory) failed.
+# Exit codes: done; refused before anything was run; a fault, and nothing kept; the file was run whole and something
+# after it failed, or was cut off (naming the CSV, saving from memory, a message), or it cannot be told whether it was.
 EXIT_DONE, EXIT_REFUSED, EXIT_FAILED, EXIT_PART = 0, 2, 3, 4
 
 
@@ -96,6 +102,44 @@ class Statement:
         words = ' '.join(self.text.split())
         shown = words if len(words) <= WORDS_QUOTED else words[:WORDS_QUOTED] + '...'
         return f'statement {self.number} (line {self.line}: "{shown}")'
+
+
+@dataclass
+class Progress:
+    """How far a run has come, so that whatever ends it, what is said is what is so.
+
+    in_memory: whether the work is on a copy in memory.  changed: whether the file changed anything, once it has been
+    run whole.  stage: one of those below, moved on before each step that cannot be undone and again after it.
+    path: the file that holds a finished save.
+    """
+    in_memory: bool = False
+    changed: bool = False
+    stage: str = RUNNING
+    path: Path | None = None
+
+    def words(self) -> str:
+        """What is so now, and whether the file may be run again, for the message of an ending that was not the
+        ordinary one."""
+        again = (' Do not run the file again before you have looked: its changes would be made a second time.'
+                 if self.changed else '')
+        if self.stage == RUNNING:
+            return NOTHING_KEPT
+        if self.stage == COMMITTING:
+            return ('It was stopped just as the work was being kept, and cannot tell whether it was. Look in the '
+                    'database before you run the file again: its changes may be there.' if not self.in_memory else
+                    NOTHING_KEPT)
+        if self.stage == SAVED:
+            return f'The file was run whole, and the work is SAVED in {self.path}.{again}'
+        if self.stage == SAVING:
+            return ('The file was run whole in memory, and the command was stopped while it was being saved. The '
+                    'database it came from is whole, with the work in it or without it. Look there, and for a new '
+                    'file beside it, before you run the file again.')
+        if self.in_memory:
+            return ('The file was run whole in memory, and nothing was saved: the database file is as it was before. '
+                    'The work in memory is gone with this command.')
+        if not self.changed:
+            return 'The file was run whole. It changed nothing in the database.'
+        return f'The file was run whole, and its changes ARE KEPT in the database.{again}'
 
 
 def text_of_sql(path: Path) -> str:
@@ -204,15 +248,19 @@ def write_answer(names: list, answer, file) -> int:
 
 class Refuser:
     """SQLite's authoriser while the file's statements run: it refuses what would end or leave the one transaction,
-    and remembers why, for the message. readonly: whether the setting that keeps a copy in memory unchanged is fixed
-    too."""
+    and remembers why, for the message; and it notes each view the file makes. readonly: whether the setting that
+    keeps a copy in memory unchanged is fixed too."""
 
     def __init__(self, readonly: bool) -> None:
         self.why = None
+        self.views_made = set()
         self.fixed = FIXED_SETTINGS + ((READONLY_SETTING,) if readonly else ())
 
-    def __call__(self, action, first, second, *_place) -> int:
-        """SQLite asks before each thing a statement would do. first, second: for a PRAGMA, its name and value."""
+    def __call__(self, action, first, second, _schema, _within) -> int:
+        """SQLite asks before each thing a statement would do. first, second: for a PRAGMA, its name and value; for a
+        new view, its name. (A view that lasts only for the connection is another action, and is not noted.)"""
+        if action == sqlite3.SQLITE_CREATE_VIEW:
+            self.views_made.add(first.lower())
         why = REFUSED_ACTIONS.get(action)
         if action == sqlite3.SQLITE_PRAGMA and second is not None and first.lower() in self.fixed:
             why = f'changes the setting {first.lower()}'
@@ -222,14 +270,9 @@ class Refuser:
         return sqlite3.SQLITE_DENY
 
 
-def views_of(database) -> dict:
-    """{a view's name: its SQL} of a database."""
-    return dict(database.execute("SELECT name, sql FROM sqlite_master WHERE type = 'view'"))
-
-
-def run_statements(database, statements: list, readonly: bool, csv_file) -> int:
+def run_statements(database, statements: list, readonly: bool, csv_file) -> set:
     """Run a file's statements in the transaction already begun, printing each answer, or writing the one answer to
-    csv_file where it is given. Returns how many statements answered with rows. Refuses (QueryFailed)."""
+    csv_file where it is given. Returns the names of the views the file made, in lower case. Refuses (QueryFailed)."""
     refuser, answers = Refuser(readonly), 0
     database.set_authorizer(refuser)
     try:
@@ -261,22 +304,23 @@ def run_statements(database, statements: list, readonly: bool, csv_file) -> int:
     if csv_file is not None and answers == 0:
         raise QueryFailed('--csv takes the answer of exactly one statement that returns rows, and no statement of the '
                           'file returned any.')
-    return answers
+    return refuser.views_made
 
 
-def check_before_commit(database, views_before: dict) -> None:
+def check_before_commit(database, views_made: set) -> None:
     """What must hold before the commit where the file changed something: no row refers to a parent that is not there,
-    and each view the file made can be used here. Refuses (QueryFailed), naming the table or the view."""
+    and each view the file made, and left there, can be used here. (A view made again word for word is one the file
+    made: what it reads may have changed.) Refuses (QueryFailed), naming the table or the view."""
     broken = database.execute('PRAGMA foreign_key_check').fetchone()
     if broken is not None:
         raise QueryFailed(f'a row of the table {broken[0]} (rowid {broken[1]}) refers to a row of {broken[2]} that is '
                           f'not there, for example a variant since retired. Put that right in the file and run it '
                           f'again.')
-    for name, sql in views_of(database).items():
-        if views_before.get(name) == sql:
+    for name, in database.execute("SELECT name FROM main.sqlite_master WHERE type = 'view'").fetchall():
+        if name.lower() not in views_made:
             continue
         try:
-            database.execute(f'SELECT * FROM {quoted_name(name)} LIMIT 0')
+            database.execute(f'SELECT * FROM main.{quoted_name(name)} LIMIT 0')
         except sqlite3.Error as fault:
             raise QueryFailed(f'the view {name}, which the file makes, cannot be used in this database: SQLite says '
                               f'"{fault}". It may name a table or a field that this build does not have.') from None
@@ -288,41 +332,47 @@ def state_of(database) -> tuple:
     return database.total_changes, database.execute('PRAGMA schema_version').fetchone()[0]
 
 
-def run_file(database, statements: list, readonly: bool, csv_file=None) -> bool:
+def run_file(database, statements: list, readonly: bool, progress: Progress, csv_file=None) -> None:
     """Run a file's statements all or nothing: one transaction that this begins and ends.
 
     database: a Session with no transaction of Python's own (isolation_level None).  statements: statements_of's.
-    csv_file: an open file for the one answer, or None to print every answer.
-    Says what was done, and returns True if the file changed anything in the database. Refuses (QueryFailed) on any
-    fault, with everything undone.
+    progress: moved on here; its changed says at the end whether the file changed anything.
+    csv_file: an open file for the one answer, closed here before the commit; or None to print every answer.
+    Says what was done. Refuses (QueryFailed) on any fault up to the commit, with everything undone. What ends it
+    after the commit (Ctrl+C, a screen that cannot be written to) passes through, and progress says what is kept.
     """
     database.set_progress_handler(lambda: 0, STEPS_BETWEEN_LOOKS)   # Python then sees a Ctrl+C in a long statement
     try:
         database.execute('BEGIN')
-        before, views_before = state_of(database), views_of(database)
-        run_statements(database, statements, readonly, csv_file)
+        before = state_of(database)
+        views_made = run_statements(database, statements, readonly, csv_file)
         after = state_of(database)
         if after != before:
-            check_before_commit(database, views_before)
+            check_before_commit(database, views_made)
         if csv_file is not None:
             csv_file.flush()
             os.fsync(csv_file.fileno())
+            csv_file.close()                # whatever closing can find wrong is found while all can still be undone
+        progress.changed, progress.stage = after != before, COMMITTING
         database.execute('COMMIT')
+        progress.stage = COMMITTED
     except BaseException as fault:
-        if database.in_transaction:
+        undone = database.in_transaction
+        if undone:
             database.execute('ROLLBACK')
+        if undone or isinstance(fault, sqlite3.Error):
+            progress.stage = RUNNING        # the commit was never made, or SQLite refused it: all of it is undone
         if isinstance(fault, sqlite3.Error):
             raise QueryFailed(f'the work could not be kept: SQLite says "{fault}".') from None
         if isinstance(fault, OSError):
             raise QueryFailed(f'the answer could not be written: {type(fault).__name__}: {fault}.') from None
         raise
     said = f'{len(statements)} statement{"" if len(statements) == 1 else "s"} run'
-    if after == before:
+    if not progress.changed:
         print(f'{said}; nothing in the database was changed.')
-        return False
+        return
     print(f'{said} whole; rows added, changed or removed: {after[0] - before[0]:,}'
           + ('; tables, views or other objects made, changed or dropped.' if after[1] != before[1] else '.'))
-    return True
 
 
 def same_file(first: Path, second: Path) -> bool:
@@ -346,30 +396,37 @@ def check_csv_name(path: Path, database_path: Path, sql_path: Path) -> None:
         raise DatabaseRefused(f'there is no folder {path.parent} to write {path.name} in.')
 
 
-def run_to_csv(database, statements: list, readonly: bool, path: Path, sql_path: Path) -> tuple:
-    """Run a file with its one answer saved as a CSV. Returns (the exit code, whether the file changed anything in
-    the database). The answer is written to a temporary file
-    before the commit and gets its name after it; refuses (QueryFailed) with no temporary file left and nothing kept."""
+def run_to_csv(database, statements: list, readonly: bool, progress: Progress, path: Path, sql_path: Path) -> int:
+    """Run a file with its one answer saved as a CSV. Returns the exit code. The answer is written to a temporary file
+    before the commit and gets its name after it. Refuses (QueryFailed) up to the commit, with no temporary file left
+    and nothing kept."""
     working = path.with_name(f'{path.name}.{db_build.stamp_now()}.writing')
     try:
-        with open(working, 'xb') as file:
-            changed = run_file(database, statements, readonly, file)
+        file = open(working, 'xb')
     except OSError as fault:
         raise QueryFailed(f'the answer could not be written to {working}: {type(fault).__name__}: {fault}.') from None
+    try:
+        with file:
+            run_file(database, statements, readonly, progress, file)
     except BaseException:
-        working.unlink(missing_ok=True)
+        if progress.stage == RUNNING:
+            working.unlink(missing_ok=True)
+        else:
+            print(f'The answer is whole, in {working}.')
         raise
     try:
         check_csv_name(path, database.found.path, sql_path)         # once more: it may have come since the start
         os.replace(working, path)
     except (OSError, DatabaseRefused) as fault:
+        kept = ('' if not progress.changed else ' What the file changed is in memory still, and is kept only by a save '
+                'below.' if progress.in_memory else ' What the file changed in the database IS KEPT, so do not run it '
+                'again to get the answer: give this file its name by hand.')
         for line in db_build.wrapped([f'THE ANSWER IS NOT IN {path}: it could not be given that name ({fault}). The '
-                                      f'answer is whole, in {working}. Any change the file made to the database is '
-                                      f'kept.']):
+                                      f'answer is whole, in {working}.{kept}']):
             print(line)
-        return EXIT_PART, changed
+        return EXIT_PART
     print(f'SAVED: the answer is in {path}.')
-    return EXIT_DONE, changed
+    return EXIT_DONE
 
 
 def arguments_of(words: list) -> argparse.Namespace:
@@ -402,8 +459,9 @@ def arguments_of(words: list) -> argparse.Namespace:
 def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
     """Run the command. words: what follows DB_QUERY.bat.  tree_folder: the tree (the tests give an invented one).
     Returns the exit code: 0 done; 2 refused before anything was run; 3 a fault, and nothing kept; 4 the file was run
-    whole and what came after it (naming the CSV, or the save from memory) failed, as the screen says."""
-    database = None
+    whole and what came after it (naming the CSV, the save from memory, a message) failed or was cut off, or it
+    cannot be told whether it was run whole: the screen says which."""
+    database, progress = None, Progress()
     try:
         asked = arguments_of(words)
         sql_path = Path(os.path.abspath(asked.sql))
@@ -421,12 +479,15 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
         if csv_path is not None:
             check_csv_name(csv_path, database.found.path, sql_path)
         print(f'DB_QUERY - START - {sql_path}')
+        progress.in_memory, code = asked.memory, EXIT_DONE
         if csv_path is not None:
-            code, changed = run_to_csv(database, statements, asked.readonly, csv_path, sql_path)
+            code = run_to_csv(database, statements, asked.readonly, progress, csv_path, sql_path)
         else:
-            code, changed = EXIT_DONE, run_file(database, statements, asked.readonly)
+            run_file(database, statements, asked.readonly, progress)
         if asked.memory:
-            code = max(code, keep_from_memory(database, asked, save_path, changed))
+            code = max(code, keep_from_memory(database, asked, save_path, progress))
+        print('DB_QUERY - END - ' + ('done.' if code == EXIT_DONE else 'NOT ALL DONE: see above.'))
+        return code
     except DatabaseRefused as refusal:
         print(f'REFUSED: {refusal}')
         return EXIT_REFUSED
@@ -434,25 +495,27 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
         for line in db_build.wrapped([f'DB_QUERY - END - NOT DONE: {failure}', NOTHING_KEPT]):
             print(line)
         return EXIT_FAILED
-    except KeyboardInterrupt:
-        print(f'DB_QUERY - END - STOPPED by Ctrl+C. {NOTHING_KEPT}')
-        return EXIT_FAILED
+    except (KeyboardInterrupt, OSError) as ending:
+        why = ('STOPPED by Ctrl+C.' if isinstance(ending, KeyboardInterrupt) else
+               f'STOPPED by a fault: {type(ending).__name__}: {ending}.')
+        for line in db_build.wrapped([f'DB_QUERY - END - {why}', progress.words()]):
+            print(line)
+        return EXIT_FAILED if progress.words() == NOTHING_KEPT else EXIT_PART
     finally:
         if database is not None:
             database.close()
-    print('DB_QUERY - END - ' + ('done.' if code == EXIT_DONE else 'NOT ALL DONE: see above.'))
-    return code
 
 
-def keep_from_memory(database, asked, save_path: Path | None, changed: bool) -> int:
+def keep_from_memory(database, asked, save_path: Path | None, progress: Progress) -> int:
     """After a file run whole in memory: save as asked, or say that what it changed was not kept. Returns the exit
     code."""
     try:
-        if asked.save:
-            db_session.save(database)
-        elif save_path is not None:
-            db_session.save_as(database, save_path)
-        elif changed:
+        if asked.save or save_path is not None:
+            progress.stage = SAVING
+            progress.path = (db_session.save(database) if asked.save else
+                             db_session.save_as(database, save_path))
+            progress.stage = SAVED
+        elif progress.changed:
             print('The work was done in memory, and what it changed was NOT KEPT: neither --save nor --save-as was '
                   'given.')
     except DatabaseRefused as refusal:

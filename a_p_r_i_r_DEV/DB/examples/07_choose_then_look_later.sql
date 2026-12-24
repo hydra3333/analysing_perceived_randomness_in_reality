@@ -5,9 +5,9 @@
 -- CHOOSE THROUGH A DRAW D, THEN LOOK AT LATER DRAWS ONLY, beside the same question asked wrongly.
 --   Right: the TOP track with the most main hits above luck a draw THROUGH D, and what it did AFTER D.
 --   Wrong: the track is chosen on its whole history, the draws after D included, and then "tested" on those same later
---   draws. Its later wins are part of why it was chosen, so it looks better than it is. The two rows show the
---   difference: often another track, and nearly always a rosier figure.
--- D is halfway through this game's draws; put your own number in its place. Even the right way counts as exploration:
+--   draws. Its later wins are part of why it was chosen, so the later figure is biased in its favour. The two rows
+--   show both answers. They can be the same track, and then the same figure: the bias is in the way of choosing.
+-- D is halfway through this game's draws; put your own number in its place. Even the right way is exploration only:
 -- the rule was made after the outcomes were there to be seen.
 
 WITH asked (through_draw) AS (

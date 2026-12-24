@@ -38,7 +38,7 @@ Which of the project's own modules it uses
     db_build        TREE_ROOT, DB_FOLDER, stamp_now, wrapped
     db_find         find, build_facts, new_database_path; DatabaseRefused, which every refusal here is
     db_status       status_lines: what is said at every opening
-    db_writer       name_it: a rename that never replaces a file
+    db_writer       claim, is_free: a new file of this program's own; name_it: a rename that never replaces a file
     research.settings    read_settings: the tree this file lies in
 
 What uses it
@@ -49,6 +49,7 @@ from __future__ import annotations
 import ctypes
 import os
 import sqlite3
+import time
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -66,9 +67,10 @@ RAM_SHARE = (3, 4)
 HEADER_LENGTH = 100
 VERSION_BYTES, CHANGE_COUNTER, ORDINARY = slice(18, 20), slice(24, 28), (1, 1)
 # The companion files SQLite keeps beside a database while a change is outstanding.
-COMPANIONS = ('-journal', '-wal', '-shm')
-# The working name of a file being saved, beside where it will lie.
-SAVING_NAME = '{name}.{stamp}.saving'
+COMPANIONS = db_writer.COMPANIONS
+# The working name of a copy being saved, beside where it will lie. It ends .sqlite, so that what keeps databases out
+# of Git and of a release keeps this out too if a save is cut off; and it is never taken for the latest database.
+SAVING_NAME = 'DB_{game}_SAVING_{stamp}.sqlite'
 GIGABYTE = 1024 ** 3
 
 
@@ -228,19 +230,36 @@ def copied_into_memory(on_file: Session, readonly: bool, isolation_level) -> Ses
     return in_memory
 
 
+def own_working_file(database: Session, beside: Path) -> Path:
+    """Make the new empty file a copy is written in, beside the place it is for, and return it. Only a name that is
+    free, its companions too, is taken; one that is taken in the same moment by another is left, and the next stamp
+    tried. Refuses (DatabaseRefused) a folder in which no file can be made."""
+    for _ in range(db_build.STAMPS_TRIED):
+        working = beside.with_name(SAVING_NAME.format(game=database.facts['bld_gam_id'], stamp=db_build.stamp_now()))
+        try:
+            db_writer.claim(working)
+            return working
+        except FileExistsError:
+            time.sleep(db_find.NEXT_STAMP)
+        except OSError as fault:
+            raise DatabaseRefused(f'the save failed, and NOTHING WAS SAVED: no file can be made in {beside.parent} '
+                                  f'({type(fault).__name__}: {fault}). {database.found.path.name} is '
+                                  f'untouched.') from None
+    raise DatabaseRefused(f'the save failed, and NOTHING WAS SAVED: no free working name was found in {beside.parent}. '
+                          f'{database.found.path.name} is untouched. Run the command again.')
+
+
 @contextmanager
 def sound_copy(database: Session, beside: Path):
     """A whole copy of a database, written to a new file beside the place it is for and checked sound:
     `with sound_copy(database, path) as working:` gives the working file, which the block puts in its place.
 
     Made by SQLite's own copy route, so it is consistent even while the database is in use. Whatever happens, no
-    working file is left. Refuses (DatabaseRefused) a copy that cannot be written (a full disk) or is not sound.
+    working file of this save is left, and a file of any other maker is not touched. Refuses (DatabaseRefused) a
+    copy that cannot be written (a full disk) or is not sound.
     """
-    working = beside.with_name(SAVING_NAME.format(name=beside.name, stamp=db_build.stamp_now()))
-    copy = None
+    working, copy = own_working_file(database, beside), None
     try:
-        with open(working, 'xb'):
-            pass
         copy = sqlite3.connect(working)
         database.backup(copy)
         copy.execute('PRAGMA journal_mode = DELETE')        # a copy of a WAL file would be one: no tool makes one
@@ -314,16 +333,20 @@ def save_as(database: Session, new_path, say=print) -> Path:
     """
     check_can_be_saved(database)
     path = Path(os.path.abspath(new_path))
-    refuse_name(path)
+    refuse_name(path, database=True)
     with sound_copy(database, path) as working:
         db_writer.name_it(working, path)
     say(f'SAVED: {path}, a new file with the whole database in it.')
     return path
 
 
-def refuse_name(path: Path) -> None:
-    """Refuse (DatabaseRefused) the name of a new file that is in use, or whose folder is not there."""
+def refuse_name(path: Path, database: bool = False) -> None:
+    """Refuse (DatabaseRefused) the name of a new file that is in use, or whose folder is not there; and, for a new
+    database, one beside which another database's companion file lies: SQLite would take it for the new one's."""
     if os.path.lexists(path):
         raise DatabaseRefused(f'{path} is already there, and it is never written over. Give another name.')
+    if database and not db_writer.is_free(path):
+        raise DatabaseRefused(f'beside the name {path} lies a companion file (-journal, -wal or -shm) of another '
+                              f'database, which SQLite would take for the new one\'s. Give another name.')
     if not path.parent.is_dir():
         raise DatabaseRefused(f'there is no folder {path.parent} to write {path.name} in.')
