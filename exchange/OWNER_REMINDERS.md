@@ -1311,8 +1311,8 @@ the build is under way by `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`,
 its seven slices stands; slice 1 built (entry 1414); a new Claude chat took over at entry 1417; slice 2, the
 definitions and the check queries, built (entries 1418 and 1419); slice 3, the loader of the science, built
 (entries 1420 to 1423: `DB_BUILD.bat` makes a database of a game from a tree's stored science; tested in the
-cloud only); slice 4, the loader of the reports, is next. No install, release, trial or run in a tree is
-authorised.** Status: OPEN.
+cloud only); slice 4, the loader of the reports, built (entries 1425 and 1426; cloud only); slice 5, working
+in the database, is next. No install, release, trial or run in a tree is authorised.** Status: OPEN.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.
 

@@ -30932,3 +30932,54 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Next: the reading of each CSV whole with its seven checks, the wide tables, the report checks in
   `check_<GAME>.sql`, and `dic_report_words`.
 - Next numbers: EX_334 (Claude's); entry 1426; RAT-194; task T053.
+
+## 1426. R-052 stage 4, slice 4, last part: each ranking CSV read whole and checked; slice 4 is built (24 Dec 2026)
+
+- **Built (commit `53bbc6a7`), in `a_p_r_i_r_DEV`. With it slice 4 (the loader of the reports) is whole: a build now
+  loads every ranking CSV that is there, current and valid, and says loudly which it left out and why. Cloud only.**
+  - `DB/system/db_report_files.py`, new. One CSV read whole, and the seven checks of paper A 7.2A before any row of
+    it exists: its headings exactly the set expected; every row of this game and draw, no key twice; its keys
+    exactly those the reporting part makes for the draw (its own population, the retired included); its repeated
+    facts the same on every row and its count its rows; every rank within its population; every value of its
+    column's form, with the hit-rate file's two kinds of empty; its counts those of the forecasts and scores
+    loaded. Then the owner's rule: only included variants' rows are kept, every row left out must belong to an
+    omitted one, and the file's own counts and yardsticks are stored as reported. A file that fails is left out,
+    with which check failed, and only that file.
+  - **The loader's own count** (`Tally`) is fed the science as it is loaded and walked once in draw order. A test
+    holds it equal to the reviewed track table's counts at every draw.
+  - `DB/system/check_<GAME>.sql`, changed: **five checks added (30 in all)**: every draw an endpoint with its three
+    kinds; a loaded CSV only for a draw that is eligible, held and not pending; rows only where a file is loaded;
+    the hit-rate files' fair rate the fair reference's own number and their expectation n times it; the track
+    files' luck n times the reference's figure. The header's line "still to be added" is gone.
+  - `DB/system/db_build.py`, changed: the CSVs are read after the science, draw by draw; the head of the validation
+    report gives "RANKING REPORTS LOADED" with what "current" rests on, then every CSV not loaded: what, why,
+    where, to fix. `db_report_state.py`: the guide's words for `dic_report_words`. `db_writer.py`: that field.
+  - Tests: `test_research_db_report_files.py`, new, 13; `test_research_db_build.py`, 34 (a CSV damaged on purpose is
+    left out and everything else is loaded; **every one of the 17 views returns rows on a built database of each
+    game, and each field's values are of the type its dictionary entry says:** the known and waiting item on the
+    views' types is done); `test_research_db_report_state.py`, 12; `test_research_db_checks.py`, its sound database
+    given report rows and a planted fault or more for each new check.
+- **On the reporting part's own output, both games:** the three CSVs of a draw load; all 30 checks pass; the tall
+  views over the wide tables return their rows.
+- **Executed, in the cloud only** (`exchange/CLAUDE_WEB_TOOLS/r052_build/`): `run_slice_4_checks.py --quick`, its
+  second output:
+  13 checks, each ended 0: the tests 12, 13, 34, 12, 17, 16, 6, 26 and 20, all OK; the form checker over 772 files;
+  `plant_db_report_files_faults.py`, **46 planted faults, each caught** (the first run caught 41 of 45: two tests
+  were strengthened, one clause that could never matter was removed and its real rule planted instead, one fault
+  was re-planted so that it could be seen, and one rule and its fault were added; the run was repeated whole);
+  `plant_db_report_state_faults.py` again, 24 of 24; `plant_db_build_faults.py` again, 47 of 47. The whole suite was
+  not run (assessed: files of the database's own folder and its tests only). It is due before slice 6's commit.
+- **Coding practices met.** No engine, updater, reporting, root or installer file is changed; nothing under `src`.
+- **The readings taken, eleven, and the questions, are in a note for the reviewer** (commit `eae238c5`):
+  `exchange/Claude_R052_Stage_4_Slices_3_And_4_For_Review_20261224.md`. It asks for no approval and holds nothing.
+  The ones most worth weighing: the order in which a reason is given; settings that cannot be read as a reason of
+  their own; a rank's population; a CSV row that SQLite refuses fails the build, not the file; `dic_report_words`
+  taken from the reporting part's own list of columns where the tree has that kind's guide; luck's Powerball hits
+  held in Python, since the two games share one check file.
+- **Differences from what the owner decided or was shown:** none known.
+- **Interim, until its slice:** no QA or PROD has `records/INSTALLED_DB.json` (slice 6); DEV has no ignore line for
+  databases (slice 7); the start's words on how long a build takes are provisional until the trial.
+- Next: slice 5 (working in the database: the status lines, `DB_QUERY.bat`, `DB_SAVE.bat`, `DB_OPEN.bat`,
+  `DB_PYTHON.bat` and the helper, the examples), after its reading: paper A section 8 and paper B sections 4, 5
+  and 11 again, with the settings, lock and backup provisions.
+- Next numbers: EX_334 (Claude's); entry 1427; RAT-194; task T053.
